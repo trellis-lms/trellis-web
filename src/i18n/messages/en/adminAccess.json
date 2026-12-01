@@ -5,7 +5,8 @@
     "workspace": "CONTROL CENTER",
     "navigation": "Administration navigation",
     "upcoming": "Other capabilities · coming later",
-    "back": "Back to learning"
+    "back": "Back to learning",
+    "openMenu": "Menu"
   },
   "preview": {
     "banner": "Interactive UI preview · sample data only · resets on reload",
@@ -34,7 +35,8 @@
     "auditor": "Read-only auditor",
     "scoped": "Scoped admin · Academy only",
     "recipient": "Minh Anh · live recipient access",
-    "none": "No portal access"
+    "none": "No portal access",
+    "announcer": "Announcement operator only"
   },
   "screenStates": {
     "ready": "Ready",
@@ -69,7 +71,11 @@
     "datasets": "Datasets",
     "evaluations": "AI evaluation lab",
     "analytics": "Learning analytics",
-    "settings": "Platform settings"
+    "settings": "Platform settings",
+    "cohorts": "Cohorts",
+    "privacy": "Privacy requests",
+    "flags": "Feature flags",
+    "announcements": "Announcements"
   },
   "scopes": {
     "global": "Platform · global",
@@ -83,7 +89,15 @@
     "readAccess": "Read roles & grants",
     "manageAccess": "Grant & revoke access",
     "createCourses": "Create course drafts",
-    "readAudit": "Read audit history"
+    "readAudit": "Read audit history",
+    "readOverview": "Read platform overview",
+    "readGovernance": "Read course & organization governance",
+    "manageGovernance": "Manage course entitlement",
+    "readPrivacy": "Read privacy requests",
+    "readSettings": "Read platform settings",
+    "manageSettings": "Manage platform settings",
+    "readAnnouncements": "Read announcement management",
+    "manageAnnouncements": "Manage announcements"
   },
   "capabilityDescriptions": {
     "portalAccess": "Portal entry only; does not grant management capabilities.",
@@ -92,7 +106,15 @@
     "readAccess": "Inspect role definitions and scoped assignments.",
     "manageAccess": "Delegate approved roles with reason and scope checks.",
     "createCourses": "Create drafts within the assignment scope; no global course management.",
-    "readAudit": "Read permitted immutable activity records."
+    "readAudit": "Read permitted immutable activity records.",
+    "readOverview": "Inspect permitted snapshot metrics and attention items.",
+    "readGovernance": "Read organizations, cohorts, courses and enrollment history within scope.",
+    "manageGovernance": "Suspend or restore course entitlement according to policy.",
+    "readPrivacy": "Monitor privacy requests without exporting or deleting data.",
+    "readSettings": "Read allowlisted platform configuration and safe defaults.",
+    "manageSettings": "Change approved settings with version, audit and rollback.",
+    "readAnnouncements": "Inspect announcement drafts and lifecycle state.",
+    "manageAnnouncements": "Edit, publish and archive announcements; separate from portal access."
   },
   "roles": {
     "platformAdmin": {
@@ -239,7 +261,10 @@
     "duplicateGrant": "An active assignment already exists for this account, role and scope.",
     "invalidTarget": "The selected account, role, session or expiry is no longer valid. Refresh and check again.",
     "error": "Simulated service failure. No changes were saved. Your inputs are preserved for retry.",
-    "conflict": "Simulated stale revision. No changes were saved. Close and refresh the preview before retrying."
+    "conflict": "Simulated stale revision. No changes were saved. Close and refresh the preview before retrying.",
+    "invalidSetting": "Choose an allowlisted value within the permitted range. Nothing was saved.",
+    "locked": "This record cannot be changed in its current lifecycle state.",
+    "enrollmentPolicy": "Restore requires an active account, a published course and a currently suspended enrollment."
   },
   "states": {
     "forbidden": "Access unavailable",
@@ -250,5 +275,194 @@
     "errorDescription": "This is a simulated loading error. Retry to restore the ready state.",
     "notFound": "Record not found",
     "notFoundDescription": "The record does not exist in this preview or is outside the current scope."
+  },
+  "workspace": {
+    "allScopes": "All permitted scopes",
+    "search": "Search this view",
+    "loadMore": "Load more records",
+    "newValue": "New value",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "range": "Allowed integer range: {min}–{max}",
+    "diff": "Version {version}: {before} → {after}",
+    "title": "Title",
+    "body": "Message body",
+    "setting": "Setting",
+    "currentValue": "Current value",
+    "safeDefault": "Safe default",
+    "version": "Version",
+    "history": "Version history",
+    "edit": "Edit",
+    "versionValue": "Version {version} · {value}",
+    "flagsTitle": "Feature flags",
+    "settingsTitle": "Platform settings",
+    "settingsDescription": "Review allowlisted configuration, validate changes and inspect version history.",
+    "settingsNote": "Preview values only. Rollback creates a new audited version. Flags never grant permissions and do not change the live application configuration.",
+    "organization": "Organization",
+    "owner": "Owner",
+    "cohorts": "Cohorts",
+    "cohort": "Cohort",
+    "course": "Course",
+    "instructor": "Instructor",
+    "members": "Members",
+    "published": "Published",
+    "draft": "Draft",
+    "detail": "Governance detail",
+    "restricted": "Restricted account",
+    "lifecycleNote": "Enrollment suspension changes course entitlement only. Account suspension and course unpublishing are separate. Attempts and pinned versions remain intact; restoring requires an active account and published course.",
+    "cohortAssignments": "Cohort & instructor assignments",
+    "noCohort": "No cohort is assigned to this course yet.",
+    "enrollments": "Course access & learning history",
+    "noEnrollment": "No enrollment records in this scope.",
+    "entitlement": "Course entitlement",
+    "attempts": "Preserved attempts",
+    "pinned": "Pinned version",
+    "auditTitle": "Audit explorer",
+    "auditDescription": "Search by actor, action, resource, outcome, time or correlation reference.",
+    "auditNote": "Read-only local audit. User, grant, enrollment, settings and announcement changes appear together after success. Restricted metadata is redacted; this view cannot modify history.",
+    "time": "Time",
+    "actor": "Actor",
+    "action": "Action",
+    "resource": "Resource",
+    "outcome": "Outcome",
+    "inspect": "Inspect",
+    "all": "All",
+    "timeWindow": "Time window",
+    "correlation": "Correlation reference",
+    "metadata": "Restricted metadata",
+    "redacted": "Redacted · credentials, session tokens and answer keys are omitted.",
+    "privacyTitle": "Privacy requests",
+    "privacyDescription": "Monitor data-rights request status and retention exceptions within scope.",
+    "request": "Request",
+    "requestType": "Request type",
+    "retention": "Retention exception",
+    "noRetentionException": "No recorded retention exception.",
+    "openAudit": "Open audit explorer",
+    "privacyNote": "Monitoring only. Export and deletion execution stays with the existing privacy workflow; this preview does not export or erase data.",
+    "announcementsTitle": "Announcements",
+    "announcementsDescription": "Manage sample drafts, publication and archiving with independent announcement authority.",
+    "newAnnouncement": "New announcement",
+    "deliveryUnavailable": "Delivery status unavailable: no delivery service is connected to this preview.",
+    "audience": "Audience",
+    "unavailable": "Unavailable",
+    "severity": "Severity",
+    "enrollmentTarget": "{user} · {course}"
+  },
+  "workspaceViews": {
+    "organizations": {
+      "title": "Organizations",
+      "description": "Explore organization ownership, cohorts and course assignments."
+    },
+    "cohorts": {
+      "title": "Cohorts",
+      "description": "Inspect members, instructors and assigned courses without duplicating authoring workflows."
+    },
+    "courses": {
+      "title": "Course governance",
+      "description": "Review course state and manage learner entitlement with preserved history."
+    }
+  },
+  "workspaceActions": {
+    "suspendEnrollment": "Suspend enrollment",
+    "restoreEnrollment": "Restore enrollment",
+    "saveSetting": "Save configuration",
+    "rollbackSetting": "Roll back configuration",
+    "saveAnnouncement": "Save draft",
+    "publishAnnouncement": "Publish announcement",
+    "archiveAnnouncement": "Archive announcement"
+  },
+  "enrollmentStates": {
+    "active": "Access active",
+    "suspended": "Access suspended"
+  },
+  "privacyTypes": {
+    "export": "Data export",
+    "deletion": "Data deletion"
+  },
+  "privacyStates": {
+    "requested": "Requested",
+    "processing": "Processing",
+    "completed": "Completed",
+    "retentionHold": "Retention hold"
+  },
+  "notificationStates": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived"
+  },
+  "notificationAudiences": {
+    "ALL": "All readers",
+    "STAFF": "Staff only"
+  },
+  "auditOutcomes": {
+    "success": "Succeeded",
+    "denied": "Denied"
+  },
+  "timeWindows": {
+    "all": "All recorded activity",
+    "today": "Today in the sample timeline"
+  },
+  "settingLabels": {
+    "uploadLimitMiB": "Upload limit (MiB)",
+    "inactivityMinutes": "Inactivity window (minutes)",
+    "notificationSearch": "Notification search"
+  },
+  "settingDescriptions": {
+    "uploadLimitMiB": "Illustrative allowlisted upload policy; no storage service is changed.",
+    "inactivityMinutes": "Illustrative policy only; the real session lifetime remains unchanged.",
+    "notificationSearch": "Uses the existing flag vocabulary and its safe false default in local preview state."
+  },
+  "overview": {
+    "title": "Platform overview",
+    "description": "A scoped snapshot of sample accounts, learning access and pending requests.",
+    "source": "Fixture source state",
+    "activityWindow": "Privacy attention window",
+    "asOf": "As of {date} · {state}",
+    "staleNote": "The sample snapshot is stale. Values are retained with their original timestamp; do not interpret them as current health.",
+    "unavailableNote": "The source is unavailable. Counts are omitted instead of reporting zero or healthy.",
+    "snapshotNote": "Counts describe the current sample snapshot. The time window filters privacy attention only; scope is preserved when navigating to lists.",
+    "attention": "Needs attention",
+    "sourcesTitle": "Source availability",
+    "metrics": {
+      "users": "Accounts",
+      "courses": "Courses",
+      "suspended": "Suspended enrollments",
+      "privacy": "Open privacy requests"
+    },
+    "sources": {
+      "identity": "Identity sample",
+      "content": "Learning content sample",
+      "ai": "AI usage ledger",
+      "jobs": "Job failures",
+      "reviews": "Question reviews"
+    }
+  },
+  "sourceStates": {
+    "current": "Current sample",
+    "stale": "Stale snapshot",
+    "unavailable": "Unavailable"
+  },
+  "notificationSeverities": {
+    "INFO": "Information",
+    "WARNING": "Warning",
+    "CRITICAL": "Critical"
+  },
+  "announcement": {
+    "back": "All announcements",
+    "description": "Prepare, review and track your communication in one place.",
+    "previewLabel": "Message preview",
+    "previewHint": "How this announcement appears to your audience",
+    "sender": "Platform announcement",
+    "revision": "Revision {version}",
+    "details": "Publication details",
+    "timeline": "Publication timeline",
+    "steps": {
+      "created": "Draft created",
+      "published": "Published to audience",
+      "archived": "Archived"
+    },
+    "notYet": "Not yet",
+    "recorded": "Recorded in this revision",
+    "deliveryTitle": "Delivery insights"
   }
 }

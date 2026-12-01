@@ -60,8 +60,14 @@ export function personaCapabilities(
 ): readonly Capability[] {
   switch (persona) {
     case PERSONAS.ADMIN:
-    case PERSONAS.SCOPED:
       return Object.values(CAPABILITIES);
+    case PERSONAS.SCOPED:
+      return Object.values(CAPABILITIES).filter(
+        (capability) =>
+          capability !== CAPABILITIES.SETTINGS_READ && capability !== CAPABILITIES.SETTINGS_WRITE,
+      );
+    case PERSONAS.ANNOUNCER:
+      return [CAPABILITIES.PORTAL, CAPABILITIES.ANNOUNCEMENTS_READ, CAPABILITIES.ANNOUNCEMENTS_WRITE];
     case PERSONAS.OPERATOR:
       return [CAPABILITIES.PORTAL, CAPABILITIES.USERS_READ, CAPABILITIES.USERS_WRITE];
     case PERSONAS.AUDITOR:
@@ -70,6 +76,11 @@ export function personaCapabilities(
         CAPABILITIES.USERS_READ,
         CAPABILITIES.ACCESS_READ,
         CAPABILITIES.AUDIT_READ,
+        CAPABILITIES.OVERVIEW_READ,
+        CAPABILITIES.GOVERNANCE_READ,
+        CAPABILITIES.PRIVACY_READ,
+        CAPABILITIES.SETTINGS_READ,
+        CAPABILITIES.ANNOUNCEMENTS_READ,
       ];
     case PERSONAS.RECIPIENT:
       return recipient;

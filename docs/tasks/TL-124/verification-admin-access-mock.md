@@ -5,6 +5,11 @@ Jira: [TL-124](https://tama-nguyen.atlassian.net/browse/TL-124)
 Observed 2026-12-01. Scope: P1, TL-127/TL-128 and the prerequisite TL-125 preview shell.
 Source baseline `a6771e3`. This is fixture-only UI, independent of real authorization or delivery.
 
+Historical checkpoint: commit `51f49b0`. The [P2 verification](verification-admin-platform-mock.md)
+supersedes the development-only import/route guard and horizontal mobile navigation used at this
+checkpoint. Current preview routes depend on auth mocks, without a NODE_ENV condition, and use a
+right-side mobile navigation drawer. The current preview root renders the dashboard.
+
 ## Routes and startup
 
 Run `NEXT_PUBLIC_MOCK_DOMAINS=true npm run dev -- --port 3100`, then open

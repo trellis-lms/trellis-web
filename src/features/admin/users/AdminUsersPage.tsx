@@ -25,6 +25,7 @@ import { formatDate, formatNumber } from "@/shared/lib/format";
 import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { AdminStatus } from "../shared/AdminStatus";
+import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
 import { AccessActionDialog } from "../shared/AccessActionDialog";
 import { previewCommand } from "../shared/adminPreview.commands";
 
@@ -32,11 +33,12 @@ export function AdminUsersPage() {
   const t = useTranslations("adminAccess");
   const locale = useLocale();
   const { model, persona, can } = useAdminPreview();
+  const { inScope } = useAdminWorkspace();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<string>(FILTER_ALL);
   const [limit, setLimit] = useState(PREVIEW_PAGE_SIZE);
   const [action, setAction] = useState<PreviewCommand | null>(null);
-  const users = model.users.filter((user) => visibleUser(user, persona));
+  const users = model.users.filter((user) => visibleUser(user, persona) && inScope(user.scope));
   const matching = users.filter(
     (user) =>
       (status === FILTER_ALL || user.state === status) &&

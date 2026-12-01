@@ -24,6 +24,14 @@ export const CAPABILITIES = {
   ACCESS_WRITE: "manageAccess",
   COURSE_CREATE: "createCourses",
   AUDIT_READ: "readAudit",
+  OVERVIEW_READ: "readOverview",
+  GOVERNANCE_READ: "readGovernance",
+  GOVERNANCE_WRITE: "manageGovernance",
+  PRIVACY_READ: "readPrivacy",
+  SETTINGS_READ: "readSettings",
+  SETTINGS_WRITE: "manageSettings",
+  ANNOUNCEMENTS_READ: "readAnnouncements",
+  ANNOUNCEMENTS_WRITE: "manageAnnouncements",
 } as const;
 
 export const PERSONAS = {
@@ -33,6 +41,7 @@ export const PERSONAS = {
   SCOPED: "scoped",
   RECIPIENT: "recipient",
   NONE: "none",
+  ANNOUNCER: "announcer",
 } as const;
 
 export const COMMANDS = {

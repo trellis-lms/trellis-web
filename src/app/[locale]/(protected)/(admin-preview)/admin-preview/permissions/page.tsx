@@ -1,13 +1,8 @@
-import { notFound } from "next/navigation";
+import { AdminPermissionsPage } from "@/features/admin/access/AdminPermissionsPage";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 
 export const generateMetadata = createLocalizedMetadata("adminAccess.access.permissionsTitle");
 
-export default async function Page() {
-  if (process.env.NODE_ENV === "development") {
-    const { AdminPermissionsPage } = await import("@/features/admin/access/AdminPermissionsPage");
-    return <AdminPermissionsPage />;
-  }
-
-  notFound();
+export default function Page() {
+  return <AdminPermissionsPage />;
 }

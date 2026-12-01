@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { AdminPreviewProvider } from "../shared/AdminPreviewProvider";
+import { AdminPreviewProvider, useAdminPreview } from "../shared/AdminPreviewProvider";
+import { AdminWorkspaceProvider } from "../shared/AdminWorkspaceProvider";
 import { AdminPreviewInternationalization } from "../shared/AdminPreviewInternationalization";
 import { AdminPreviewShell } from "./AdminPreviewShell";
 
@@ -15,8 +16,17 @@ export function AdminPreviewEnvironment({
   return (
     <AdminPreviewInternationalization>
       <AdminPreviewProvider>
-        <AdminPreviewShell controls={controls}>{children}</AdminPreviewShell>
+        <WorkspaceEnvironment controls={controls}>{children}</WorkspaceEnvironment>
       </AdminPreviewProvider>
     </AdminPreviewInternationalization>
+  );
+}
+
+function WorkspaceEnvironment({ children, controls }: { children: ReactNode; controls: ReactNode }) {
+  const { resetToken } = useAdminPreview();
+  return (
+    <AdminWorkspaceProvider key={resetToken}>
+      <AdminPreviewShell controls={controls}>{children}</AdminPreviewShell>
+    </AdminWorkspaceProvider>
   );
 }

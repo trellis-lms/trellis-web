@@ -36,6 +36,8 @@ type PreviewContextValue = {
   screen: ScreenState;
   connection: Connection;
   recipient: RecipientSnapshot;
+  resetToken: number;
+  takeOutcome: () => Outcome;
   can: (capability: Capability) => boolean;
   setPersona: (value: Persona) => void;
   setOutcome: (value: Outcome) => void;
@@ -60,6 +62,7 @@ export function AdminPreviewProvider({ children }: { children: ReactNode }) {
   const [screen, setScreen] = useState<ScreenState>(SCREEN_STATES.READY);
   const [connection, setConnectionState] = useState<Connection>(CONNECTIONS.ONLINE);
   const [recipient, setRecipient] = useState<RecipientSnapshot>(initialRecipient);
+  const [resetToken, setResetToken] = useState(0);
   const recipientRef = useRef(recipient);
   const capabilities = personaCapabilities(
     persona,
@@ -107,6 +110,7 @@ export function AdminPreviewProvider({ children }: { children: ReactNode }) {
     return result;
   }
   function reset() {
+    setResetToken((current) => current + 1);
     const next = createPreviewModel();
     modelRef.current = next;
     setModel(next);
@@ -125,6 +129,11 @@ export function AdminPreviewProvider({ children }: { children: ReactNode }) {
     screen,
     connection,
     recipient,
+    resetToken,
+    takeOutcome: () => {
+      setOutcome(OUTCOMES.SUCCESS);
+      return outcome;
+    },
     setPersona,
     setOutcome,
     setScreen,

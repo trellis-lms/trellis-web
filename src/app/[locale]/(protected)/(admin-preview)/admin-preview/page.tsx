@@ -1,13 +1,8 @@
-import { notFound } from "next/navigation";
+import { AdminOverviewPage } from "@/features/admin/overview/AdminOverviewPage";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 
-export const generateMetadata = createLocalizedMetadata("adminAccess.users.title");
+export const generateMetadata = createLocalizedMetadata("adminAccess.overview.title");
 
-export default async function Page() {
-  if (process.env.NODE_ENV === "development") {
-    const { AdminUsersPage } = await import("@/features/admin/users/AdminUsersPage");
-    return <AdminUsersPage />;
-  }
-
-  notFound();
+export default function Page() {
+  return <AdminOverviewPage />;
 }
