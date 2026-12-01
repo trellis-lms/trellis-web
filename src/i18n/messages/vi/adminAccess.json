@@ -1,0 +1,254 @@
+{
+  "shell": {
+    "brand": "Trellis",
+    "title": "Quản trị hệ thống",
+    "workspace": "TRUNG TÂM QUẢN TRỊ",
+    "navigation": "Điều hướng quản trị",
+    "upcoming": "Các chức năng ở giai đoạn sau",
+    "back": "Về trang học tập"
+  },
+  "preview": {
+    "banner": "Bản xem thử tương tác · dữ liệu mô phỏng · tải lại để khôi phục",
+    "controls": "Kịch bản mô phỏng & cập nhật quyền",
+    "persona": "Góc nhìn mô phỏng",
+    "screen": "Trạng thái màn hình",
+    "outcome": "Kết quả thao tác tiếp theo",
+    "connection": "Kết nối của người nhận",
+    "recipient": "Minh Anh · xem thử quyền cá nhân",
+    "recipientHint": "Cấp hoặc thu hồi role cho Minh Anh. Khung cá nhân này đọc lại quyền hiện tại khi nhận sự kiện.",
+    "revision": "Nguồn v{current} · đã nhận v{seen} · {count} thông báo",
+    "noAccess": "Chưa được cấp quyền",
+    "createDraft": "Tạo bản nháp khóa học (mô phỏng)",
+    "checkAccess": "Kiểm tra quyền hiện tại",
+    "reconnect": "Kết nối lại / đọc lại quyền",
+    "duplicate": "Gửi lại sự kiện gần nhất",
+    "stale": "Gửi sự kiện cũ",
+    "feedback": "{count, plural, =0 {Chưa có thông báo thay đổi quyền cá nhân.} other {Đã nhận # thông báo thay đổi quyền cá nhân.}}",
+    "allowed": "Fixture hiện tại cho phép tạo khóa học. Chưa tạo khóa học thật.",
+    "denied": "Fixture hiện tại từ chối tạo khóa học, kể cả khi UI còn hiển thị quyền cũ.",
+    "personalUpdate": "Quyền mô phỏng của bạn đã thay đổi. Role và điều hướng đã được cập nhật."
+  },
+  "personas": {
+    "admin": "Người review đầy đủ quyền",
+    "operator": "Quản lý user · không được cấp role",
+    "auditor": "Kiểm toán viên chỉ đọc",
+    "scoped": "Quản trị theo scope · chỉ Academy",
+    "recipient": "Minh Anh · quyền nhận trực tiếp",
+    "none": "Không có quyền vào portal"
+  },
+  "screenStates": {
+    "ready": "Có dữ liệu",
+    "loading": "Đang tải",
+    "empty": "Rỗng",
+    "error": "Lỗi",
+    "notFound": "Không tìm thấy / ngoài scope"
+  },
+  "outcomes": {
+    "success": "Thành công",
+    "error": "Lỗi mô phỏng",
+    "conflict": "Xung đột phiên bản cũ"
+  },
+  "connections": {
+    "online": "Trực tuyến",
+    "offline": "Mất kết nối · giữ quyền cũ trên UI",
+    "expired": "Phiên đã hết hạn"
+  },
+  "nav": {
+    "users": "Người dùng",
+    "roles": "Vai trò",
+    "permissions": "Quyền hạn",
+    "grants": "Phân quyền",
+    "dashboard": "Tổng quan",
+    "organizations": "Tổ chức & nhóm học",
+    "courses": "Quản trị khóa học",
+    "audit": "Audit & quyền riêng tư",
+    "operations": "Vận hành hệ thống",
+    "providers": "AI providers & ngân sách",
+    "runs": "Lượt chạy agent",
+    "questions": "Kiểm duyệt câu hỏi",
+    "datasets": "Bộ dữ liệu",
+    "evaluations": "Phòng đánh giá AI",
+    "analytics": "Phân tích học tập",
+    "settings": "Cài đặt nền tảng"
+  },
+  "scopes": {
+    "global": "Nền tảng · toàn cục",
+    "academy": "Academy",
+    "lab": "Learning Lab"
+  },
+  "capabilities": {
+    "portalAccess": "Truy cập admin portal",
+    "readUsers": "Xem người dùng",
+    "manageUsers": "Quản lý user & session",
+    "readAccess": "Xem role & phân quyền",
+    "manageAccess": "Cấp & thu hồi quyền",
+    "createCourses": "Tạo bản nháp khóa học",
+    "readAudit": "Xem lịch sử audit"
+  },
+  "capabilityDescriptions": {
+    "portalAccess": "Chỉ cho vào portal; không tự cấp quyền quản lý.",
+    "readUsers": "Xem hồ sơ người dùng trong scope được phép.",
+    "manageUsers": "Tạo tài khoản, đình chỉ truy cập và thu hồi session.",
+    "readAccess": "Xem định nghĩa role và các phân quyền theo scope.",
+    "manageAccess": "Cấp role được phép với lý do và kiểm tra scope.",
+    "createCourses": "Tạo bản nháp trong scope được cấp; không quản lý mọi khóa học.",
+    "readAudit": "Xem bản ghi hoạt động bất biến trong phạm vi được phép."
+  },
+  "roles": {
+    "platformAdmin": {
+      "name": "Quản trị nền tảng",
+      "description": "Quyền khôi phục được bảo vệ. Preview không cho cấp role này."
+    },
+    "instructor": {
+      "name": "Giảng viên",
+      "description": "Soạn khóa học trong scope; không tự có quyền admin."
+    },
+    "auditor": {
+      "name": "Kiểm toán viên",
+      "description": "Chỉ xem user, phân quyền và lịch sử audit."
+    }
+  },
+  "accountStates": {
+    "active": "Đang hoạt động",
+    "invited": "Chờ kích hoạt",
+    "suspended": "Đã đình chỉ"
+  },
+  "common": {
+    "none": "Chưa có",
+    "all": "Tất cả trạng thái",
+    "separator": ", "
+  },
+  "fields": {
+    "user": "Người dùng",
+    "name": "Họ tên",
+    "email": "Địa chỉ email",
+    "state": "Trạng thái",
+    "scope": "Phạm vi tài nguyên",
+    "role": "Vai trò",
+    "roles": "Vai trò được cấp",
+    "created": "Ngày tạo",
+    "subject": "Tài khoản",
+    "expiry": "Thời hạn",
+    "initialRole": "Vai trò ban đầu",
+    "reason": "Lý do",
+    "actions": "Thao tác",
+    "description": "Mô tả",
+    "selectUser": "Chọn tài khoản"
+  },
+  "expiry": {
+    "never": "Không hết hạn",
+    "month": "31 tháng 12 năm 2026"
+  },
+  "actions": {
+    "invite": "Mời người dùng",
+    "create": "Tạo tài khoản",
+    "grant": "Cấp vai trò",
+    "revoke": "Thu hồi vai trò",
+    "suspend": "Đình chỉ tài khoản",
+    "restore": "Khôi phục tài khoản",
+    "revokeSession": "Thu hồi phiên",
+    "cancel": "Hủy",
+    "done": "Hoàn tất",
+    "reset": "Khôi phục mô phỏng",
+    "retry": "Thử lại",
+    "clear": "Xóa bộ lọc",
+    "loadMore": "Tải thêm người dùng"
+  },
+  "users": {
+    "title": "Người dùng",
+    "description": "Quản lý tài khoản, kích hoạt và phiên truy cập trong phạm vi được phép.",
+    "search": "Tìm người dùng",
+    "searchHint": "Tìm theo tên hoặc email",
+    "clearHint": "Thử từ khóa khác hoặc xóa bộ lọc hiện tại.",
+    "count": "Đang hiển thị {count} người dùng",
+    "detail": "Chi tiết người dùng",
+    "back": "Về danh sách người dùng",
+    "identifier": "Tài khoản #{id}",
+    "sections": "Các mục chi tiết người dùng",
+    "profile": "Hồ sơ tài khoản",
+    "security": "Tổng quan bảo mật",
+    "activation": "Kích hoạt",
+    "pendingActivation": "Chờ thiết lập mật khẩu / kích hoạt",
+    "activationComplete": "Đã hoàn tất kích hoạt",
+    "securitySummary": "{count} phiên đang hoạt động",
+    "roleSummary": "{count} phân quyền còn hiệu lực",
+    "noSecrets": "Không hiển thị thông tin đăng nhập hoặc session token thô."
+  },
+  "tabs": {
+    "overview": "Tổng quan",
+    "access": "Phân quyền",
+    "sessions": "Phiên truy cập",
+    "activity": "Hoạt động"
+  },
+  "sessions": {
+    "device": "Thiết bị",
+    "lastActive": "Hoạt động gần nhất",
+    "active": "Phiên hoạt động",
+    "revoked": "Đã thu hồi",
+    "empty": "Chưa có phiên truy cập",
+    "emptyHint": "Tài khoản mẫu này chưa có phiên truy cập được ghi nhận."
+  },
+  "activity": {
+    "empty": "Chưa có hoạt động",
+    "emptyHint": "Các thao tác thành công trong preview sẽ được ghi tại đây.",
+    "actor": "Alex Morgan thực hiện · {scope} · mô phỏng"
+  },
+  "access": {
+    "grantsTitle": "Phân quyền truy cập",
+    "grantsDescription": "Xem phân quyền theo tài khoản, vai trò và phạm vi tài nguyên.",
+    "scopeNote": "Role gom các quyền. Mỗi phân quyền giữ scope và thời hạn riêng; vào portal không đồng nghĩa có quyền quản lý.",
+    "noGrants": "Chưa có phân quyền",
+    "noGrantsHint": "Cấp vai trò được phép với phạm vi tài nguyên cụ thể.",
+    "search": "Tìm tài khoản, role hoặc quyền",
+    "rolesTitle": "Vai trò",
+    "rolesDescription": "Xem danh mục vai trò hỗ trợ và phân quyền theo scope.",
+    "permissionsTitle": "Danh mục quyền hạn",
+    "permissionsDescription": "Các capability phục vụ preview; contract quyền backend vẫn là nguồn chính thức.",
+    "capabilities": "Các quyền",
+    "capability": "Quyền",
+    "assignments": "Phân quyền trong scope",
+    "assignmentCount": "{count} phân quyền",
+    "back": "Về danh sách vai trò"
+  },
+  "grantStates": {
+    "active": "Còn hiệu lực",
+    "revoked": "Đã thu hồi",
+    "expired": "Đã hết hạn"
+  },
+  "form": {
+    "target": "{name} · {email}",
+    "provisioningHint": "Tạo tài khoản mẫu mà không xử lý mật khẩu vĩnh viễn.",
+    "activationPolicy": "Luồng đề xuất: kích hoạt và thiết lập mật khẩu. Thời hạn lời mời còn chờ quyết định; không gửi email.",
+    "noRole": "Không cấp role ban đầu",
+    "grantAuthority": "Bạn có thể tạo tài khoản nhưng không có quyền cấp role.",
+    "reasonHint": "Ghi mục đích thay đổi quyền hoặc tài khoản.",
+    "scopeSummary": "Phạm vi tác động: {scope}",
+    "localOnly": "Thao tác chỉ đổi dữ liệu preview trong bộ nhớ. Không thay đổi tài khoản, quyền hoặc phiên thật.",
+    "success": "Đã hoàn tất thay đổi mô phỏng. Các màn hình liên quan và lịch sử đã cập nhật.",
+    "provisioned": "Đã lưu tài khoản mẫu và role ban đầu cùng lúc. Đang chờ kích hoạt; chưa gửi email."
+  },
+  "errors": {
+    "required": "Điền các trường bắt buộc và nhập lý do.",
+    "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+    "duplicateEmail": "Tài khoản đã tồn tại. Hãy tìm user hiện có; thông tin đăng nhập sẽ không bị ghi đè.",
+    "forbidden": "Góc nhìn này không có quyền thực hiện thao tác.",
+    "outOfScope": "Đối tượng hoặc tài nguyên nằm ngoài phạm vi được ủy quyền.",
+    "delegation": "Preview không cho phép cấp role quản trị khôi phục.",
+    "selfEscalation": "Không thể tự cấp thêm quyền cho chính mình.",
+    "lastAdmin": "Phải giữ tài khoản khôi phục có đặc quyền cuối cùng và role quản trị của tài khoản đó.",
+    "duplicateGrant": "Đã có phân quyền còn hiệu lực cho tài khoản, role và scope này.",
+    "invalidTarget": "Tài khoản, role, phiên hoặc thời hạn không còn hợp lệ. Đọc lại và kiểm tra.",
+    "error": "Lỗi dịch vụ mô phỏng. Chưa lưu thay đổi; dữ liệu nhập được giữ để thử lại.",
+    "conflict": "Xung đột phiên bản mô phỏng. Chưa lưu thay đổi. Đóng dialog và đọc lại preview trước khi thử lại."
+  },
+  "states": {
+    "forbidden": "Không có quyền truy cập",
+    "forbiddenDescription": "Góc nhìn mô phỏng chưa có quyền này. Chọn góc nhìn khác để review.",
+    "empty": "Chưa có dữ liệu phù hợp",
+    "emptyDescription": "Chọn Có dữ liệu trong panel kịch bản hoặc khôi phục preview để xem dữ liệu mẫu.",
+    "error": "Không tải được màn hình",
+    "errorDescription": "Đây là lỗi tải mô phỏng. Thử lại để về trạng thái có dữ liệu.",
+    "notFound": "Không tìm thấy bản ghi",
+    "notFoundDescription": "Bản ghi không tồn tại trong preview hoặc nằm ngoài scope hiện tại."
+  }
+}

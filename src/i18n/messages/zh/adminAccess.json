@@ -1,0 +1,254 @@
+{
+  "shell": {
+    "brand": "Trellis",
+    "title": "系统管理",
+    "workspace": "管理中心",
+    "navigation": "管理导航",
+    "upcoming": "后续功能",
+    "back": "返回学习平台"
+  },
+  "preview": {
+    "banner": "交互预览 · 仅示例数据 · 刷新后重置",
+    "controls": "预览场景与实时权限",
+    "persona": "预览身份",
+    "screen": "页面状态",
+    "outcome": "下一操作结果",
+    "connection": "接收者连接",
+    "recipient": "Minh Anh · 个人权限预览",
+    "recipientHint": "为 Minh Anh 授予或撤销角色。收到事件后，此个人工作区重新读取当前权限。",
+    "revision": "来源 v{current} · 已接收 v{seen} · {count} 条消息",
+    "noAccess": "尚未分配权限",
+    "createDraft": "创建课程草稿（模拟）",
+    "checkAccess": "检查当前权限",
+    "reconnect": "重新连接 / 刷新权限",
+    "duplicate": "重复最近事件",
+    "stale": "发送旧事件",
+    "feedback": "{count, plural, =0 {尚无个人权限变更消息。} other {已收到 # 条个人权限变更消息。}}",
+    "allowed": "当前示例允许创建课程。未创建实际课程。",
+    "denied": "当前示例拒绝创建课程，即使显示的权限快照已过期。",
+    "personalUpdate": "您的示例权限已更改，角色与导航已刷新。"
+  },
+  "personas": {
+    "admin": "完整权限预览",
+    "operator": "用户操作员 · 无角色授权权",
+    "auditor": "只读审计员",
+    "scoped": "范围管理员 · 仅 Academy",
+    "recipient": "Minh Anh · 实时接收权限",
+    "none": "无管理入口权限"
+  },
+  "screenStates": {
+    "ready": "就绪",
+    "loading": "加载中",
+    "empty": "空数据",
+    "error": "错误",
+    "notFound": "未找到 / 超出范围"
+  },
+  "outcomes": {
+    "success": "成功",
+    "error": "模拟失败",
+    "conflict": "版本冲突"
+  },
+  "connections": {
+    "online": "在线",
+    "offline": "离线 · 保留旧快照",
+    "expired": "会话过期"
+  },
+  "nav": {
+    "users": "用户",
+    "roles": "角色",
+    "permissions": "权限",
+    "grants": "权限分配",
+    "dashboard": "总览",
+    "organizations": "组织与学习群组",
+    "courses": "课程治理",
+    "audit": "审计与隐私",
+    "operations": "系统运维",
+    "providers": "AI 提供商与预算",
+    "runs": "智能体运行",
+    "questions": "题目审核",
+    "datasets": "数据集",
+    "evaluations": "AI 评估实验室",
+    "analytics": "学习分析",
+    "settings": "平台设置"
+  },
+  "scopes": {
+    "global": "平台 · 全局",
+    "academy": "Academy",
+    "lab": "Learning Lab"
+  },
+  "capabilities": {
+    "portalAccess": "进入管理中心",
+    "readUsers": "查看用户",
+    "manageUsers": "管理用户与会话",
+    "readAccess": "查看角色与授权",
+    "manageAccess": "授予与撤销权限",
+    "createCourses": "创建课程草稿",
+    "readAudit": "查看审计记录"
+  },
+  "capabilityDescriptions": {
+    "portalAccess": "仅允许进入管理中心，不附带管理权限。",
+    "readUsers": "查看授权范围内的用户资料。",
+    "manageUsers": "创建账户、暂停访问并撤销会话。",
+    "readAccess": "查看角色定义及范围授权。",
+    "manageAccess": "在权限范围内授予角色，并记录原因。",
+    "createCourses": "在授权范围内创建草稿，不代表全局课程管理权。",
+    "readAudit": "读取授权范围内的不可变活动记录。"
+  },
+  "roles": {
+    "platformAdmin": {
+      "name": "平台管理员",
+      "description": "受保护的恢复权限。此预览不允许授予该角色。"
+    },
+    "instructor": {
+      "name": "讲师",
+      "description": "在范围内编写课程，不自动获得管理员权限。"
+    },
+    "auditor": {
+      "name": "审计员",
+      "description": "只读查看用户、授权及审计记录。"
+    }
+  },
+  "accountStates": {
+    "active": "正常",
+    "invited": "待激活",
+    "suspended": "已暂停"
+  },
+  "common": {
+    "none": "无",
+    "all": "全部状态",
+    "separator": "、"
+  },
+  "fields": {
+    "user": "用户",
+    "name": "姓名",
+    "email": "电子邮箱",
+    "state": "状态",
+    "scope": "资源范围",
+    "role": "角色",
+    "roles": "已分配角色",
+    "created": "创建日期",
+    "subject": "账户",
+    "expiry": "到期时间",
+    "initialRole": "初始角色",
+    "reason": "原因",
+    "actions": "操作",
+    "description": "说明",
+    "selectUser": "选择账户"
+  },
+  "expiry": {
+    "never": "永不过期",
+    "month": "2026年12月31日"
+  },
+  "actions": {
+    "invite": "邀请用户",
+    "create": "创建账户",
+    "grant": "授予角色",
+    "revoke": "撤销角色",
+    "suspend": "暂停账户",
+    "restore": "恢复账户",
+    "revokeSession": "撤销会话",
+    "cancel": "取消",
+    "done": "完成",
+    "reset": "重置预览",
+    "retry": "重试",
+    "clear": "清除筛选",
+    "loadMore": "加载更多用户"
+  },
+  "users": {
+    "title": "用户",
+    "description": "管理授权工作区内的账户、激活与会话。",
+    "search": "查找用户",
+    "searchHint": "按姓名或邮箱搜索",
+    "clearHint": "尝试其他搜索词或清除筛选条件。",
+    "count": "显示 {count} 位用户",
+    "detail": "用户详情",
+    "back": "返回用户列表",
+    "identifier": "账户 #{id}",
+    "sections": "用户详情分区",
+    "profile": "账户资料",
+    "security": "安全总览",
+    "activation": "激活状态",
+    "pendingActivation": "待设置密码 / 激活",
+    "activationComplete": "已激活",
+    "securitySummary": "{count} 个活跃会话",
+    "roleSummary": "{count} 个有效角色授权",
+    "noSecrets": "不显示凭据或原始会话令牌。"
+  },
+  "tabs": {
+    "overview": "概览",
+    "access": "权限",
+    "sessions": "会话",
+    "activity": "活动"
+  },
+  "sessions": {
+    "device": "设备",
+    "lastActive": "最近活动",
+    "active": "活跃会话",
+    "revoked": "已撤销",
+    "empty": "无会话",
+    "emptyHint": "此示例账户没有会话记录。"
+  },
+  "activity": {
+    "empty": "暂无活动",
+    "emptyHint": "此预览中的成功操作将记录在此处。",
+    "actor": "操作者 Alex Morgan · {scope} · 模拟"
+  },
+  "access": {
+    "grantsTitle": "访问授权",
+    "grantsDescription": "按账户、角色及资源范围查看授权。",
+    "scopeNote": "角色组合权限。每项授权保留其范围和有效期，进入管理中心不代表拥有管理权。",
+    "noGrants": "暂无角色授权",
+    "noGrantsHint": "授予允许的角色并指定资源范围。",
+    "search": "搜索账户、角色或权限",
+    "rolesTitle": "角色",
+    "rolesDescription": "查看支持的角色目录及范围授权。",
+    "permissionsTitle": "权限目录",
+    "permissionsDescription": "此处为预览能力词汇，后端权限契约仍是权威来源。",
+    "capabilities": "能力权限",
+    "capability": "能力权限",
+    "assignments": "范围内授权",
+    "assignmentCount": "{count} 项授权",
+    "back": "返回角色列表"
+  },
+  "grantStates": {
+    "active": "有效",
+    "revoked": "已撤销",
+    "expired": "已到期"
+  },
+  "form": {
+    "target": "{name} · {email}",
+    "provisioningHint": "创建示例账户，无需处理永久密码。",
+    "activationPolicy": "建议流程：激活并设置密码。邀请有效期尚待决定，不会发送邮件。",
+    "noRole": "不分配初始角色",
+    "grantAuthority": "您可以创建账户，但不能授予角色。",
+    "reasonHint": "记录权限或账户变更的目的。",
+    "scopeSummary": "目标范围：{scope}",
+    "localOnly": "此操作仅更改内存中的预览数据，不影响真实账户、权限或会话。",
+    "success": "模拟变更已完成，相关视图与活动已更新。",
+    "provisioned": "示例账户与初始角色已一起保存。待激活，未发送邮件。"
+  },
+  "errors": {
+    "required": "请填写必填字段并提供原因。",
+    "invalidEmail": "请输入有效邮箱。",
+    "duplicateEmail": "账户已存在。请查找现有用户，不会覆盖凭据。",
+    "forbidden": "此预览身份无权执行该操作。",
+    "outOfScope": "目标或资源超出您的授权范围。",
+    "delegation": "此预览不允许授予恢复管理员角色。",
+    "selfEscalation": "您不能向自己授予额外权限。",
+    "lastAdmin": "必须保留最后一个特权恢复账户及其管理员授权。",
+    "duplicateGrant": "此账户、角色与范围已有有效授权。",
+    "invalidTarget": "所选账户、角色、会话或有效期已无效，请刷新后检查。",
+    "error": "模拟服务失败。未保存变更，输入内容已保留以便重试。",
+    "conflict": "模拟版本冲突。未保存变更，请关闭对话框并刷新预览后重试。"
+  },
+  "states": {
+    "forbidden": "无访问权限",
+    "forbiddenDescription": "此预览身份没有该权限，请选择其他身份。",
+    "empty": "无匹配记录",
+    "emptyDescription": "在场景面板中选择就绪，或重置预览以恢复示例数据。",
+    "error": "无法加载此视图",
+    "errorDescription": "这是模拟加载错误，重试以恢复就绪状态。",
+    "notFound": "未找到记录",
+    "notFoundDescription": "此记录不存在于预览中，或超出当前范围。"
+  }
+}

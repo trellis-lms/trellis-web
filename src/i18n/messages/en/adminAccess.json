@@ -1,0 +1,254 @@
+{
+  "shell": {
+    "brand": "Trellis",
+    "title": "Administration",
+    "workspace": "CONTROL CENTER",
+    "navigation": "Administration navigation",
+    "upcoming": "Other capabilities · coming later",
+    "back": "Back to learning"
+  },
+  "preview": {
+    "banner": "Interactive UI preview · sample data only · resets on reload",
+    "controls": "Preview scenarios & live access",
+    "persona": "Review as",
+    "screen": "Screen state",
+    "outcome": "Next action result",
+    "connection": "Recipient connection",
+    "recipient": "Minh Anh · personal access preview",
+    "recipientHint": "Grant or revoke a role for Minh Anh. This recipient workspace refreshes its access snapshot when an event arrives.",
+    "revision": "Source v{current} · received v{seen} · messages {count}",
+    "noAccess": "No assigned capabilities",
+    "createDraft": "Create course draft (simulated)",
+    "checkAccess": "Check current access",
+    "reconnect": "Reconnect / refresh access",
+    "duplicate": "Repeat latest event",
+    "stale": "Send old event",
+    "feedback": "{count, plural, =0 {No personal access messages yet.} one {# personal access change received.} other {# personal access changes received.}}",
+    "allowed": "Current fixture allows course creation. No course was created.",
+    "denied": "Current fixture denies course creation, even if the visible snapshot is stale.",
+    "personalUpdate": "Your sample access changed. Roles and navigation have been refreshed."
+  },
+  "personas": {
+    "admin": "Full access reviewer",
+    "operator": "User operator · no grant authority",
+    "auditor": "Read-only auditor",
+    "scoped": "Scoped admin · Academy only",
+    "recipient": "Minh Anh · live recipient access",
+    "none": "No portal access"
+  },
+  "screenStates": {
+    "ready": "Ready",
+    "loading": "Loading",
+    "empty": "Empty",
+    "error": "Error",
+    "notFound": "Not found / outside scope"
+  },
+  "outcomes": {
+    "success": "Success",
+    "error": "Simulated failure",
+    "conflict": "Stale revision conflict"
+  },
+  "connections": {
+    "online": "Online",
+    "offline": "Offline · keep old snapshot",
+    "expired": "Session expired"
+  },
+  "nav": {
+    "users": "Users",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "grants": "Access grants",
+    "dashboard": "Overview",
+    "organizations": "Organizations & cohorts",
+    "courses": "Course governance",
+    "audit": "Audit & privacy",
+    "operations": "System operations",
+    "providers": "AI providers & budgets",
+    "runs": "Agent runs",
+    "questions": "Question review",
+    "datasets": "Datasets",
+    "evaluations": "AI evaluation lab",
+    "analytics": "Learning analytics",
+    "settings": "Platform settings"
+  },
+  "scopes": {
+    "global": "Platform · global",
+    "academy": "Academy",
+    "lab": "Learning Lab"
+  },
+  "capabilities": {
+    "portalAccess": "Enter admin portal",
+    "readUsers": "Read users",
+    "manageUsers": "Manage users & sessions",
+    "readAccess": "Read roles & grants",
+    "manageAccess": "Grant & revoke access",
+    "createCourses": "Create course drafts",
+    "readAudit": "Read audit history"
+  },
+  "capabilityDescriptions": {
+    "portalAccess": "Portal entry only; does not grant management capabilities.",
+    "readUsers": "View user profiles within the permitted scope.",
+    "manageUsers": "Provision accounts, suspend access and revoke sessions.",
+    "readAccess": "Inspect role definitions and scoped assignments.",
+    "manageAccess": "Delegate approved roles with reason and scope checks.",
+    "createCourses": "Create drafts within the assignment scope; no global course management.",
+    "readAudit": "Read permitted immutable activity records."
+  },
+  "roles": {
+    "platformAdmin": {
+      "name": "Platform administrator",
+      "description": "Protected recovery access. This preview cannot delegate this role."
+    },
+    "instructor": {
+      "name": "Instructor",
+      "description": "Course authoring within scope; no implicit admin access."
+    },
+    "auditor": {
+      "name": "Auditor",
+      "description": "Read-only user, access and audit exploration."
+    }
+  },
+  "accountStates": {
+    "active": "Active",
+    "invited": "Pending activation",
+    "suspended": "Suspended"
+  },
+  "common": {
+    "none": "None",
+    "all": "All statuses",
+    "separator": ", "
+  },
+  "fields": {
+    "user": "User",
+    "name": "Full name",
+    "email": "Email address",
+    "state": "Status",
+    "scope": "Resource scope",
+    "role": "Role",
+    "roles": "Assigned roles",
+    "created": "Created",
+    "subject": "Account",
+    "expiry": "Expiry",
+    "initialRole": "Initial role",
+    "reason": "Reason",
+    "actions": "Actions",
+    "description": "Description",
+    "selectUser": "Choose an account"
+  },
+  "expiry": {
+    "never": "No expiry",
+    "month": "31 December 2026"
+  },
+  "actions": {
+    "invite": "Invite user",
+    "create": "Create account",
+    "grant": "Grant role",
+    "revoke": "Revoke role",
+    "suspend": "Suspend account",
+    "restore": "Restore account",
+    "revokeSession": "Revoke session",
+    "cancel": "Cancel",
+    "done": "Done",
+    "reset": "Reset preview",
+    "retry": "Try again",
+    "clear": "Clear filters",
+    "loadMore": "Load more users"
+  },
+  "users": {
+    "title": "Users",
+    "description": "Manage accounts, activation and sessions across your permitted workspace.",
+    "search": "Find a user",
+    "searchHint": "Search by name or email",
+    "clearHint": "Try another search or clear the current filters.",
+    "count": "{count, plural, one {# user displayed} other {# users displayed}}",
+    "detail": "User detail",
+    "back": "Back to users",
+    "identifier": "Account #{id}",
+    "sections": "User detail sections",
+    "profile": "Account profile",
+    "security": "Security overview",
+    "activation": "Activation",
+    "pendingActivation": "Pending password setup / activation",
+    "activationComplete": "Activation completed",
+    "securitySummary": "{count, plural, one {# active session} other {# active sessions}}",
+    "roleSummary": "{count, plural, one {# active role assignment} other {# active role assignments}}",
+    "noSecrets": "Credentials and raw session tokens are never displayed."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "access": "Access",
+    "sessions": "Sessions",
+    "activity": "Activity"
+  },
+  "sessions": {
+    "device": "Device",
+    "lastActive": "Last active",
+    "active": "Active session",
+    "revoked": "Revoked",
+    "empty": "No sessions",
+    "emptyHint": "This sample account has no recorded sessions."
+  },
+  "activity": {
+    "empty": "No activity yet",
+    "emptyHint": "Actions in this preview appear here after they succeed.",
+    "actor": "By Alex Morgan · {scope} · simulated"
+  },
+  "access": {
+    "grantsTitle": "Access grants",
+    "grantsDescription": "Inspect assignments by account, role and resource scope.",
+    "scopeNote": "Roles group capabilities. Every assignment retains its scope and expiry; portal access does not imply management authority.",
+    "noGrants": "No role assignments",
+    "noGrantsHint": "Grant an approved role with an explicit resource scope.",
+    "search": "Search accounts, roles or capabilities",
+    "rolesTitle": "Roles",
+    "rolesDescription": "Explore the supported role catalog and scoped assignments.",
+    "permissionsTitle": "Permission catalog",
+    "permissionsDescription": "Preview capability vocabulary; backend permission contracts remain authoritative.",
+    "capabilities": "Capabilities",
+    "capability": "Capability",
+    "assignments": "Assignments in scope",
+    "assignmentCount": "{count, plural, one {# assignment} other {# assignments}}",
+    "back": "Back to roles"
+  },
+  "grantStates": {
+    "active": "Active",
+    "revoked": "Revoked",
+    "expired": "Expired"
+  },
+  "form": {
+    "target": "{name} · {email}",
+    "provisioningHint": "Create a sample account without handling a permanent password.",
+    "activationPolicy": "Proposed onboarding: activation and password setup. Invitation expiry is a pending policy decision; no email is sent.",
+    "noRole": "No initial role",
+    "grantAuthority": "You can create an account but cannot assign roles.",
+    "reasonHint": "Record the purpose of this access or account change.",
+    "scopeSummary": "Target scope: {scope}",
+    "localOnly": "This action only changes the in-memory preview. No real account, permission or session is modified.",
+    "success": "Simulated change completed. Related views and activity have been updated.",
+    "provisioned": "Sample account and initial role saved together. Activation is pending; no email was sent."
+  },
+  "errors": {
+    "required": "Complete the required fields and provide a reason.",
+    "invalidEmail": "Enter a valid email address.",
+    "duplicateEmail": "This account already exists. Find the existing user instead; credentials will not be overwritten.",
+    "forbidden": "This reviewer cannot perform the requested action.",
+    "outOfScope": "The target or resource is outside your delegated scope.",
+    "delegation": "The recovery administrator role cannot be delegated in this preview.",
+    "selfEscalation": "You cannot grant yourself additional access.",
+    "lastAdmin": "Keep the last privileged recovery account and its administrator grant.",
+    "duplicateGrant": "An active assignment already exists for this account, role and scope.",
+    "invalidTarget": "The selected account, role, session or expiry is no longer valid. Refresh and check again.",
+    "error": "Simulated service failure. No changes were saved. Your inputs are preserved for retry.",
+    "conflict": "Simulated stale revision. No changes were saved. Close and refresh the preview before retrying."
+  },
+  "states": {
+    "forbidden": "Access unavailable",
+    "forbiddenDescription": "Your preview identity does not have this capability. Choose another review persona.",
+    "empty": "No matching records",
+    "emptyDescription": "Choose Ready in the scenario panel or reset the preview to restore sample data.",
+    "error": "Unable to load this view",
+    "errorDescription": "This is a simulated loading error. Retry to restore the ready state.",
+    "notFound": "Record not found",
+    "notFoundDescription": "The record does not exist in this preview or is outside the current scope."
+  }
+}
