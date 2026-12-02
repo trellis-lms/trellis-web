@@ -6,7 +6,8 @@
     "navigation": "管理导航",
     "upcoming": "后续功能",
     "back": "返回学习平台",
-    "openMenu": "菜单"
+    "openMenu": "菜单",
+    "content": "管理内容"
   },
   "preview": {
     "banner": "交互预览 · 仅示例数据 · 刷新后重置",

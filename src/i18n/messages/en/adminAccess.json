@@ -6,7 +6,8 @@
     "navigation": "Administration navigation",
     "upcoming": "Other capabilities · coming later",
     "back": "Back to learning",
-    "openMenu": "Menu"
+    "openMenu": "Menu",
+    "content": "Administration content"
   },
   "preview": {
     "banner": "Interactive UI preview · sample data only · resets on reload",
