@@ -39,7 +39,8 @@
     "announcer": "Announcement operator only",
     "replayer": "System operator · processing recovery",
     "rebuilder": "System operator · data synchronization",
-    "technical": "Technical operator · diagnostics only"
+    "technical": "Technical operator · diagnostics only",
+    "aiOperator": "AI operator"
   },
   "screenStates": {
     "ready": "Ready",
@@ -104,7 +105,12 @@
     "readOperations": "View service status and failed tasks",
     "replayEvents": "Retry failed processing",
     "rebuildProjections": "Request data synchronization",
-    "readDiagnostics": "View technical diagnostics"
+    "readDiagnostics": "View technical diagnostics",
+    "readAi": "View AI tasks and costs",
+    "manageAiPolicies": "Manage AI service settings",
+    "manageAiBudgets": "Manage AI spending limits",
+    "manageAiRuns": "Retry and stop AI tasks",
+    "pauseAiCalls": "Pause new AI work"
   },
   "capabilityDescriptions": {
     "portalAccess": "Portal entry only; does not grant management capabilities.",
@@ -125,7 +131,12 @@
     "readOperations": "Review affected features, pending updates and recovery progress.",
     "replayEvents": "Request another attempt after automatic processing has failed. Does not allow data synchronization requests.",
     "rebuildProjections": "Request supported synchronization for displayed data. Does not allow retrying failed deliveries.",
-    "readDiagnostics": "Inspect approved diagnostic identifiers and system evidence. Recovery permissions are granted separately."
+    "readDiagnostics": "Inspect approved diagnostic identifiers and system evidence. Recovery permissions are granted separately.",
+    "readAi": "Review permitted services, scoped AI work and spending without changing policy.",
+    "manageAiPolicies": "Choose approved models and managed connection references; no raw credentials.",
+    "manageAiBudgets": "Update limits and confirm usage with recorded reasons.",
+    "manageAiRuns": "Recover permitted work with budget, source and retry checks.",
+    "pauseAiCalls": "Pause or resume new calls; already running work can still incur charges."
   },
   "roles": {
     "platformAdmin": {

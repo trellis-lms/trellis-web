@@ -39,7 +39,8 @@
     "announcer": "Chỉ quản lý thông báo",
     "replayer": "Vận hành hệ thống · xử lý tác vụ lỗi",
     "rebuilder": "Vận hành hệ thống · đồng bộ dữ liệu",
-    "technical": "Vận hành kỹ thuật · chỉ xem chẩn đoán"
+    "technical": "Vận hành kỹ thuật · chỉ xem chẩn đoán",
+    "aiOperator": "Người vận hành AI"
   },
   "screenStates": {
     "ready": "Có dữ liệu",
@@ -104,7 +105,12 @@
     "readOperations": "Xem tình trạng dịch vụ và tác vụ lỗi",
     "replayEvents": "Thử lại tác vụ xử lý lỗi",
     "rebuildProjections": "Yêu cầu đồng bộ dữ liệu",
-    "readDiagnostics": "Xem chẩn đoán kỹ thuật"
+    "readDiagnostics": "Xem chẩn đoán kỹ thuật",
+    "readAi": "Xem tác vụ và chi phí AI",
+    "manageAiPolicies": "Quản lý cài đặt dịch vụ AI",
+    "manageAiBudgets": "Quản lý giới hạn chi phí AI",
+    "manageAiRuns": "Thử lại và dừng tác vụ AI",
+    "pauseAiCalls": "Tạm dừng công việc AI mới"
   },
   "capabilityDescriptions": {
     "portalAccess": "Chỉ cho vào portal; không tự cấp quyền quản lý.",
@@ -125,7 +131,12 @@
     "readOperations": "Xem tính năng bị ảnh hưởng, dữ liệu chờ cập nhật và tiến độ xử lý.",
     "replayEvents": "Yêu cầu thử lại sau khi xử lý tự động thất bại. Không bao gồm quyền yêu cầu đồng bộ dữ liệu.",
     "rebuildProjections": "Yêu cầu đồng bộ dữ liệu hiển thị cho các tính năng được hỗ trợ. Không bao gồm quyền thử lại tác vụ gửi lỗi.",
-    "readDiagnostics": "Xem mã chẩn đoán và bằng chứng hệ thống được cho phép. Quyền khôi phục được cấp riêng."
+    "readDiagnostics": "Xem mã chẩn đoán và bằng chứng hệ thống được cho phép. Quyền khôi phục được cấp riêng.",
+    "readAi": "Xem dịch vụ, tác vụ và chi phí trong phạm vi được phép, không đổi chính sách.",
+    "manageAiPolicies": "Chọn mô hình được phép và tham chiếu kết nối quản lý; không xử lý khóa thật.",
+    "manageAiBudgets": "Cập nhật hạn mức và xác nhận sử dụng, có lý do được ghi lại.",
+    "manageAiRuns": "Khôi phục tác vụ được phép với kiểm tra ngân sách, nguồn và số lần thử.",
+    "pauseAiCalls": "Dừng hoặc cho phép cuộc gọi mới; công việc đang chạy vẫn có thể phát sinh phí."
   },
   "roles": {
     "platformAdmin": {

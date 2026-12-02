@@ -16,6 +16,8 @@ import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
 import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
 import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { useAdminAi } from "../shared/AdminAiProvider";
+import { AI_ACTIONS } from "@/entities/adminAi/adminAi.constants";
 
 type AuditRow = {
   id: string;
@@ -37,15 +39,24 @@ const DETAIL_WIDTH = "40rem";
 
 export function AdminAuditPage() {
   const t = useTranslations("adminAccess");
+  const tAi = useTranslations("adminAi");
   const locale = useLocale();
   const preview = useAdminPreview();
   const workspace = useAdminWorkspace();
   const operations = useAdminOperations();
+  const ai = useAdminAi();
   const [detail, setDetail] = useState<AuditRow | null>(null);
   const [outcome, setOutcome] = useState<string>(FILTER_ALL);
   const [window, setWindow] = useState<string>(TIME_WINDOWS.ALL);
   const [action, setAction] = useState<string>(FILTER_ALL);
   function targetLabel(id: string): string {
+    const aiTarget =
+      ai.model.runs.find((item) => item.id === id)?.title ??
+      ai.model.providers.find((item) => item.id === id)?.name ??
+      ai.model.budgets.find((item) => item.id === id)?.name;
+    if (aiTarget) {
+      return aiTarget;
+    }
     const user = preview.model.users.find((item) => item.id === id);
     const setting = workspace.model.settings.find((item) => item.id === id);
     const announcement = workspace.model.announcements.find((item) => item.id === id);
@@ -62,6 +73,18 @@ export function AdminAuditPage() {
     );
   }
   const rows: AuditRow[] = [
+    ...ai.model.audit.map<AuditRow>((entry) => ({
+      id: entry.id,
+      actor: AUDIT_ACTOR,
+      action: tAi(`actions.${entry.action}`),
+      target: targetLabel(entry.target),
+      targetId: entry.target,
+      scope: entry.scope,
+      at: entry.at,
+      reason: entry.reason,
+      correlationId: entry.correlationId,
+      outcome: entry.action === AI_ACTIONS.FAIL ? AUDIT_FAILED : AUDIT_SUCCESS,
+    })),
     ...operations.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
       actor: AUDIT_ACTOR,

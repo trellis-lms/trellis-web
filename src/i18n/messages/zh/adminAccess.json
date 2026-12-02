@@ -39,7 +39,8 @@
     "announcer": "仅公告操作员",
     "replayer": "系统操作员 · 失败任务恢复",
     "rebuilder": "系统操作员 · 数据同步",
-    "technical": "技术操作员 · 仅诊断"
+    "technical": "技术操作员 · 仅诊断",
+    "aiOperator": "AI 操作员"
   },
   "screenStates": {
     "ready": "就绪",
@@ -104,7 +105,12 @@
     "readOperations": "查看服务状态及失败任务",
     "replayEvents": "重试失败处理",
     "rebuildProjections": "请求数据同步",
-    "readDiagnostics": "查看技术诊断"
+    "readDiagnostics": "查看技术诊断",
+    "readAi": "查看 AI 任务及费用",
+    "manageAiPolicies": "管理 AI 服务设置",
+    "manageAiBudgets": "管理 AI 费用限额",
+    "manageAiRuns": "重试及停止 AI 任务",
+    "pauseAiCalls": "暂停新 AI 工作"
   },
   "capabilityDescriptions": {
     "portalAccess": "仅允许进入管理中心，不附带管理权限。",
@@ -125,7 +131,12 @@
     "readOperations": "查看受影响功能、待更新数据及处理进度。",
     "replayEvents": "在自动处理失败后请求重试。不包含数据同步请求权限。",
     "rebuildProjections": "请求同步受支持功能的显示数据。不包含失败投递重试权限。",
-    "readDiagnostics": "查看允许的诊断标识和系统证据。恢复权限单独授予。"
+    "readDiagnostics": "查看允许的诊断标识和系统证据。恢复权限单独授予。",
+    "readAi": "查看获准服务、范围内 AI 工作及费用，不更改策略。",
+    "manageAiPolicies": "选择获准模型及管理连接引用，不处理原始凭据。",
+    "manageAiBudgets": "记录原因并更新限额及确认用量。",
+    "manageAiRuns": "在预算、来源及尝试次数检查后恢复获准工作。",
+    "pauseAiCalls": "暂停或恢复新调用，运行中工作仍可能收费。"
   },
   "roles": {
     "platformAdmin": {

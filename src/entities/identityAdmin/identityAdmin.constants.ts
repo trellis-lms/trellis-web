@@ -36,6 +36,11 @@ export const CAPABILITIES = {
   OPERATIONS_REPLAY: "replayEvents",
   OPERATIONS_REBUILD: "rebuildProjections",
   DIAGNOSTICS_READ: "readDiagnostics",
+  AI_READ: "readAi",
+  AI_POLICY_WRITE: "manageAiPolicies",
+  AI_BUDGET_WRITE: "manageAiBudgets",
+  AI_RUN_WRITE: "manageAiRuns",
+  AI_STOP: "pauseAiCalls",
 } as const;
 
 export const PERSONAS = {
@@ -49,6 +54,7 @@ export const PERSONAS = {
   REPLAYER: "replayer",
   REBUILDER: "rebuilder",
   TECHNICAL: "technical",
+  AI_OPERATOR: "aiOperator",
 } as const;
 
 export const COMMANDS = {

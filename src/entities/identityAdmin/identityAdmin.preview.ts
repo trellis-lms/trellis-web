@@ -68,14 +68,29 @@ export function personaCapabilities(
           capability !== CAPABILITIES.SETTINGS_WRITE &&
           capability !== CAPABILITIES.OPERATIONS_REPLAY &&
           capability !== CAPABILITIES.OPERATIONS_REBUILD &&
-          capability !== CAPABILITIES.DIAGNOSTICS_READ,
+          capability !== CAPABILITIES.DIAGNOSTICS_READ &&
+          capability !== CAPABILITIES.AI_POLICY_WRITE &&
+          capability !== CAPABILITIES.AI_BUDGET_WRITE &&
+          capability !== CAPABILITIES.AI_RUN_WRITE &&
+          capability !== CAPABILITIES.AI_STOP,
       );
     case PERSONAS.ANNOUNCER:
       return [CAPABILITIES.PORTAL, CAPABILITIES.ANNOUNCEMENTS_READ, CAPABILITIES.ANNOUNCEMENTS_WRITE];
+    case PERSONAS.AI_OPERATOR:
+      return [
+        CAPABILITIES.PORTAL,
+        CAPABILITIES.OVERVIEW_READ,
+        CAPABILITIES.AI_READ,
+        CAPABILITIES.AI_POLICY_WRITE,
+        CAPABILITIES.AI_BUDGET_WRITE,
+        CAPABILITIES.AI_RUN_WRITE,
+        CAPABILITIES.AI_STOP,
+      ];
     case PERSONAS.TECHNICAL:
       return [
         CAPABILITIES.PORTAL,
         CAPABILITIES.OPERATIONS_READ,
+        CAPABILITIES.AI_READ,
         CAPABILITIES.AUDIT_READ,
         CAPABILITIES.DIAGNOSTICS_READ,
       ];
@@ -97,6 +112,7 @@ export function personaCapabilities(
         CAPABILITIES.SETTINGS_READ,
         CAPABILITIES.ANNOUNCEMENTS_READ,
         CAPABILITIES.OPERATIONS_READ,
+        CAPABILITIES.AI_READ,
       ];
     case PERSONAS.RECIPIENT:
       return recipient;

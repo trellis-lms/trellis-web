@@ -19,6 +19,7 @@ import {
   Settings,
   Bell,
   Menu,
+  Sparkles,
 } from "@/ui/icons/lucide";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
@@ -99,8 +100,15 @@ const NAV = [
     capability: CAPABILITIES.OPERATIONS_READ,
     icon: History,
   },
+  {
+    key: "providers",
+    href: ADMIN_PREVIEW_ROUTES.aiProviders,
+    capability: CAPABILITIES.AI_READ,
+    icon: Sparkles,
+  },
+  { key: "runs", href: ADMIN_PREVIEW_ROUTES.aiRuns, capability: CAPABILITIES.AI_READ, icon: ListChecks },
 ] as const;
-const LATER = ["providers", "runs", "questions", "datasets", "evaluations", "analytics"] as const;
+const LATER = ["questions", "datasets", "evaluations", "analytics"] as const;
 
 const MOBILE_NAV_ID = "admin-preview-mobile-nav";
 const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
@@ -129,7 +137,14 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
         .sort((left, right) => right.href.length - left.href.length)
         .find((entry) => pathname === entry.href || pathname.startsWith(`${entry.href}/`))?.href;
       const inOperations = pathname.startsWith(ADMIN_PREVIEW_ROUTES.operations);
-      const active = item.key === "operations" ? inOperations : !inOperations && activeHref === item.href;
+      const groupHref = pathname.startsWith(ADMIN_PREVIEW_ROUTES.ai)
+        ? pathname.startsWith(ADMIN_PREVIEW_ROUTES.aiRuns)
+          ? ADMIN_PREVIEW_ROUTES.aiRuns
+          : ADMIN_PREVIEW_ROUTES.aiProviders
+        : inOperations
+          ? ADMIN_PREVIEW_ROUTES.events
+          : activeHref;
+      const active = item.href === groupHref;
       return (
         <Link
           key={item.key}
