@@ -90,15 +90,15 @@
     "lab": "Learning Lab"
   },
   "capabilities": {
-    "portalAccess": "Truy cập admin portal",
+    "portalAccess": "Vào khu vực quản trị",
     "readUsers": "Xem người dùng",
-    "manageUsers": "Quản lý user & session",
+    "manageUsers": "Quản lý người dùng và phiên đăng nhập",
     "readAccess": "Xem vai trò và phân công",
     "manageAccess": "Cấp và thu hồi vai trò",
     "createCourses": "Tạo bản nháp khóa học",
-    "readAudit": "Xem lịch sử audit",
+    "readAudit": "Xem lịch sử hoạt động",
     "readOverview": "Xem tổng quan nền tảng",
-    "readGovernance": "Xem quản trị khóa học & tổ chức",
+    "readGovernance": "Xem khóa học và tổ chức",
     "manageGovernance": "Quản lý quyền học khóa học",
     "readPrivacy": "Xem yêu cầu quyền riêng tư",
     "readSettings": "Xem cài đặt nền tảng",
@@ -117,7 +117,7 @@
     "readQuestions": "Xem câu hỏi và trạng thái duyệt",
     "reviewQuestions": "Duyệt hoặc từ chối bản nháp câu hỏi",
     "readQuestionAnswers": "Xem bằng chứng đáp án dành cho người duyệt",
-    "readDatasets": "Xem quản trị nguồn được phép",
+    "readDatasets": "Xem tài liệu được phép sử dụng",
     "manageDatasets": "Duyệt và thu hồi quyền sử dụng nguồn"
   },
   "capabilityDescriptions": {

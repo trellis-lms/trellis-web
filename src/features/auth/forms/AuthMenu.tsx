@@ -1,16 +1,16 @@
 "use client";
 
-import { LogIn, LogOut } from "@/ui/icons/lucide";
+import { CircleUserRound, LogIn, LogOut } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { PERMISSIONS } from "@/entities/auth/auth.constants";
-import { useCan, useLogout, useMe } from "@/entities/auth/auth.queries";
+import { useLogout, useMe } from "@/entities/auth/auth.queries";
 import { useSession } from "@/entities/auth/auth.session";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { EventType, track } from "@/shared/lib/analytics";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import { AdminNavigationLink } from "./AdminNavigationLink";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 /** Header area: sign-in link when signed out; account, admin (if permitted) and sign-out when in. */
@@ -19,7 +19,6 @@ export function AuthMenu() {
   const tAuth = useTranslations("auth");
   const { tokens, hydrated } = useSession();
   const me = useMe();
-  const { can } = useCan();
   const logout = useLogout();
   const router = useRouter();
 
@@ -46,14 +45,21 @@ export function AuthMenu() {
 
   return (
     <div className="flex min-w-0 items-center gap-1">
-      {can(PERMISSIONS.NOTIFICATION_MANAGE) ? (
-        <Button variant="ghost" size="sm" href={SITE_ROUTES.admin} label={t("admin")} />
-      ) : null}
+      <AdminNavigationLink className="hidden md:inline-flex" />
+      <Button
+        variant="ghost"
+        size="sm"
+        isIconOnly
+        className="sm:hidden"
+        href={AUTH_ROUTES.account}
+        icon={<Icon icon={CircleUserRound} size="sm" />}
+        label={t("account")}
+      />
       <Button
         variant="ghost"
         size="sm"
         href={AUTH_ROUTES.account}
-        className="max-w-28 sm:max-w-48"
+        className="hidden max-w-28 sm:inline-flex sm:max-w-48"
         label={me.data?.displayName ?? t("account")}
       />
       <Button

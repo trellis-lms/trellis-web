@@ -4,18 +4,18 @@
   },
   "nav": {
     "brandName": "Trellis LMS",
-    "courses": "Courses",
-    "educators": "For Educators",
-    "pricing": "Pricing",
-    "resources": "Resources",
-    "searchPlaceholder": "Search courses, topics, or skills…",
+    "courses": "Khóa học",
+    "educators": "Dành cho giảng viên",
+    "pricing": "Bảng giá",
+    "resources": "Tài nguyên",
+    "searchPlaceholder": "Tìm khóa học, chủ đề hoặc kỹ năng…",
     "searchShortcut": "⌘K",
-    "searchLabel": "Search courses",
+    "searchLabel": "Tìm khóa học",
     "signIn": "Sign in",
     "getStarted": "Get started",
-    "label": "Main",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "label": "Điều hướng chính",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
   },
   "hero": {
     "badge": "Trellis LMS",

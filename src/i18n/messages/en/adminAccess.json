@@ -90,15 +90,15 @@
     "lab": "Learning Lab"
   },
   "capabilities": {
-    "portalAccess": "Enter admin portal",
+    "portalAccess": "Open administration",
     "readUsers": "Read users",
-    "manageUsers": "Manage users & sessions",
+    "manageUsers": "Manage users and sign-in sessions",
     "readAccess": "View roles and assignments",
     "manageAccess": "Assign and remove roles",
     "createCourses": "Create course drafts",
     "readAudit": "View activity history",
     "readOverview": "View the platform overview",
-    "readGovernance": "View organizations and course access",
+    "readGovernance": "View courses and organizations",
     "manageGovernance": "Manage learner course access",
     "readPrivacy": "Read privacy requests",
     "readSettings": "Read platform settings",
@@ -117,7 +117,7 @@
     "readQuestions": "View questions and review status",
     "reviewQuestions": "Approve or reject question drafts",
     "readQuestionAnswers": "View reviewer answer evidence",
-    "readDatasets": "View authorized source governance",
+    "readDatasets": "View permitted teaching materials",
     "manageDatasets": "Review and withdraw source usage rights"
   },
   "capabilityDescriptions": {

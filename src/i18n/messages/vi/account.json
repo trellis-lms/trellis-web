@@ -1,10 +1,104 @@
 {
   "title": "Tài khoản của bạn",
-  "description": "Thông tin tài khoản đang đăng nhập.",
+  "description": "Hồ sơ cá nhân và những chức năng bạn được phép sử dụng trên Trellis.",
   "fields": {
     "displayName": "Tên",
     "email": "Email",
     "permissions": "Quyền"
   },
-  "noPermissions": "Không có quyền bổ sung."
+  "noPermissions": "Không có quyền bổ sung.",
+  "profile": {
+    "title": "Hồ sơ tài khoản",
+    "eyebrow": "HỒ SƠ CÁ NHÂN",
+    "fallbackName": "Hồ sơ của bạn",
+    "signedIn": "Bạn đang đăng nhập bằng tài khoản này"
+  },
+  "access": {
+    "title": "Quyền truy cập của bạn",
+    "description": "Các mục được đánh dấu là chức năng bạn được phép sử dụng.",
+    "count": "{count} / {total} chức năng được cấp",
+    "notifications": "Thông báo",
+    "notificationsDescription": "Đọc thông tin cập nhật và quản lý thông báo theo quyền được phân công.",
+    "granted": "Được cấp",
+    "notGranted": "Chưa được cấp",
+    "additional": "Quyền bổ sung · {count}",
+    "additionalDescription": "Tài khoản có một số quyền chưa có mô tả chức năng tại đây. Quản trị viên có thể giải thích mục đích của những quyền này.",
+    "groupCount": "{count} / {total} nhóm chức năng",
+    "adminDescription": "Quản trị hệ thống có toàn quyền trong bản xem thử. Mở từng chức năng để xem các thao tác được cấp.",
+    "allGroups": "Quyền theo chức năng",
+    "actionCount": "{count} / {total} thao tác được cấp",
+    "expand": "Mở tất cả nhóm",
+    "collapse": "Thu gọn các nhóm",
+    "actions": "{count} quyền"
+  },
+  "permissions": {
+    "read": {
+      "label": "Đọc thông báo",
+      "description": "Xem các thông báo dành cho tài khoản của bạn."
+    },
+    "staff": {
+      "label": "Xem thông báo nội bộ",
+      "description": "Đọc thông báo dành riêng cho nhân viên."
+    },
+    "manage": {
+      "label": "Quản lý thông báo",
+      "description": "Tạo, chỉnh sửa, xuất bản và lưu trữ thông báo."
+    }
+  },
+  "help": {
+    "title": "Bạn cần thay đổi quyền sử dụng?",
+    "description": "Quyền sử dụng do quản trị viên phân công. Nếu chưa có chức năng cần dùng, hãy nhờ quản trị viên kiểm tra tài khoản và phạm vi công việc của bạn."
+  },
+  "backToLearning": "Về trang học tập",
+  "previewNote": "Hồ sơ xem thử · thông tin tổ chức, bảo mật và quyền Admin bên dưới là dữ liệu minh họa. Quyền đăng nhập hiện tại được giữ nguyên.",
+  "unavailable": "Chưa có thông tin",
+  "roles": {
+    "admin": "Quản trị hệ thống",
+    "member": "Thành viên"
+  },
+  "organizations": {
+    "platform": "Nền tảng Trellis",
+    "academy": "Academy"
+  },
+  "teams": {
+    "operations": "Vận hành nền tảng",
+    "learning": "Cộng đồng học tập"
+  },
+  "scopes": {
+    "global": "Toàn nền tảng",
+    "personal": "Không gian học tập cá nhân"
+  },
+  "themes": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo thiết bị"
+  },
+  "details": {
+    "organizationTitle": "Tổ chức & trách nhiệm",
+    "securityTitle": "Bảo mật & tùy chọn",
+    "organization": "Tổ chức",
+    "team": "Bộ phận",
+    "scope": "Phạm vi quản lý",
+    "joined": "Ngày tham gia",
+    "emailVerification": "Xác thực email",
+    "verified": "Đã xác thực",
+    "unverified": "Chưa xác thực",
+    "lastSignIn": "Đăng nhập gần nhất",
+    "language": "Ngôn ngữ giao diện",
+    "appearance": "Giao diện"
+  },
+  "groups": {
+    "workspace": "Tổng quan quản trị",
+    "users": "Tài khoản người dùng",
+    "access": "Vai trò & phân quyền",
+    "courses": "Tổ chức & khóa học",
+    "privacy": "Lịch sử & quyền riêng tư",
+    "operations": "Vận hành hệ thống",
+    "ai": "Dịch vụ & ngân sách AI",
+    "runs": "Tác vụ AI",
+    "questions": "Duyệt câu hỏi",
+    "sources": "Tài liệu giảng dạy",
+    "platform": "Cài đặt nền tảng",
+    "announcements": "Thông báo"
+  }
 }
