@@ -26,17 +26,6 @@ export type LearnerNote = {
   body: readonly string[];
 };
 
-export type MessageThread = {
-  id: string;
-  /** Who the learner is talking to. */
-  correspondent: string;
-  role: "instructor" | "support";
-  courseTitle: string;
-  lastMessage: string;
-  lastMessageAt: string;
-  unreadCount: number;
-};
-
 export const STUDY_SESSION_STATES = { DONE: "done", TODAY: "today", PLANNED: "planned" } as const;
 export type StudySessionState = (typeof STUDY_SESSION_STATES)[keyof typeof STUDY_SESSION_STATES];
 

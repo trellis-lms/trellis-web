@@ -37,8 +37,13 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Button } from "@astryxdesign/core/Button";
+import dynamic from "next/dynamic";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
+
+const LearningMobileNav = dynamic(() =>
+  import("./LearningMobileNav").then((module) => module.LearningMobileNav),
+);
 
 type NavKey = Parameters<ReturnType<typeof useTranslations<"learning.nav">>>[0];
 
@@ -49,7 +54,7 @@ type NavItem = {
   hasDot?: boolean;
 };
 
-type NavGroup = {
+export type NavGroup = {
   /** `null` for the first group, which carries no heading. */
   titleKey: "toolsLabel" | "instructorToolsLabel" | null;
   items: readonly NavItem[];
@@ -125,6 +130,7 @@ export function LearningShell({ role = SHELL_ROLES.LEARNER, children }: Learning
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Below `xl` there is no sidebar, so the same nav opens from a menu button in the top bar.
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
 
   return (
     <div className="flex flex-1 gap-3 bg-canvas p-3">
@@ -135,8 +141,23 @@ export function LearningShell({ role = SHELL_ROLES.LEARNER, children }: Learning
         onToggle={() => setIsCollapsed((collapsed) => !collapsed)}
       />
       <div className="flex min-w-0 flex-1 flex-col rounded-card bg-surface">
-        <TopBar role={role} isMenuOpen={isMenuOpen} onToggleMenu={() => setIsMenuOpen((open) => !open)} />
-        {isMenuOpen ? <MobileNav groups={groups} onNavigate={() => setIsMenuOpen(false)} /> : null}
+        <TopBar
+          role={role}
+          isMenuOpen={isMenuOpen}
+          onToggleMenu={() => {
+            setHasOpenedMenu(true);
+            setIsMenuOpen((open) => !open);
+          }}
+        />
+        {hasOpenedMenu ? (
+          <LearningMobileNav
+            id={MOBILE_NAV_ID}
+            groups={groups}
+            isOpen={isMenuOpen}
+            onOpenChange={setIsMenuOpen}
+            onNavigate={() => setIsMenuOpen(false)}
+          />
+        ) : null}
         <main className="min-w-0 px-4 py-4 pb-8 md:px-6">{children}</main>
       </div>
     </div>
@@ -210,40 +231,6 @@ function Sidebar({
 }
 
 /** The nav as a panel under the top bar, for screens without the sidebar. It closes on navigation. */
-function MobileNav({ groups, onNavigate }: { groups: readonly NavGroup[]; onNavigate: () => void }) {
-  const t = useTranslations("learning.shell");
-  const tNav = useTranslations("learning.nav");
-  const pathname = usePathname();
-  return (
-    <nav
-      id={MOBILE_NAV_ID}
-      aria-label={t("navLabel")}
-      className="animate-slide-in border-b border-border px-4 pb-3 md:px-6 xl:hidden"
-    >
-      <ul className="grid gap-1 sm:grid-cols-2">
-        {groups
-          .flatMap((group) => group.items)
-          .map((item) => (
-            <li key={item.key}>
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className={cn(
-                  NAV_ITEM_CLASSES,
-                  "w-full text-fg-muted hover:bg-surface-hover hover:text-fg",
-                  pathname === item.href && "bg-info-subtle font-medium text-fg-brand",
-                )}
-              >
-                <Icon icon={item.icon} size="sm" />
-                {tNav(item.key)}
-              </Link>
-            </li>
-          ))}
-      </ul>
-    </nav>
-  );
-}
 
 function NavGroupList({ group, isCollapsed }: { group: NavGroup; isCollapsed: boolean }) {
   const t = useTranslations("learning.shell");
@@ -331,19 +318,8 @@ function TopBar({
   const t = useTranslations("learning.shell");
   return (
     <div className="flex items-center justify-end gap-2 px-4 py-4 md:px-6">
-      <div className="mr-auto xl:hidden">
-        <Button
-          variant="secondary"
-          isIconOnly
-          icon={<Icon icon={Menu} size="sm" />}
-          label={t("menu")}
-          aria-expanded={isMenuOpen}
-          aria-controls={MOBILE_NAV_ID}
-          onClick={onToggleMenu}
-        />
-      </div>
       <AreaSwitcher role={role} />
-      <LocaleSwitcher />
+      <LocaleSwitcher isCompact />
       <ThemeToggle />
       <button
         type="button"
@@ -364,6 +340,18 @@ function TopBar({
         </span>
         <Icon icon={ChevronDown} size="sm" className="text-fg-subtle" />
       </button>
+      <div className="shrink-0 xl:hidden">
+        <Button
+          variant="ghost"
+          size="sm"
+          isIconOnly
+          icon={<Icon icon={Menu} size="sm" />}
+          label={t("menu")}
+          aria-expanded={isMenuOpen}
+          aria-controls={MOBILE_NAV_ID}
+          onClick={onToggleMenu}
+        />
+      </div>
     </div>
   );
 }

@@ -42,6 +42,10 @@ export function formatDateTime(
   }).format(new Date(iso));
 }
 
+export function formatTime(iso: IsoDateTime, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { timeStyle: DATE_STYLES.SHORT }).format(new Date(iso));
+}
+
 /** "3 days ago", "in 2 hours". `now` is injectable so callers rendering on the server stay deterministic. */
 export function formatRelativeTime(iso: IsoDateTime, locale: Locale, now: Date = new Date()): string {
   const diffSeconds = Math.round((new Date(iso).getTime() - now.getTime()) / MS_PER_SECOND);
