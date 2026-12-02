@@ -61,6 +61,7 @@ export type AiRun = {
   modelId: AiModelId;
   budgetId: string;
   datasetId: string;
+  datasetVersion: number;
   state: AiRunState;
   attempt: number;
   parentRunId: string | null;
@@ -139,5 +140,10 @@ export type AiCommand = AiCommandBase &
         runId: string;
       }
   );
-export type AiActor = { persona: Persona; can: (capability: Capability) => boolean; outcome: Outcome };
+export type AiActor = {
+  canUseSource: (datasetId: string, version: number, scope: ScopeId) => boolean;
+  persona: Persona;
+  can: (capability: Capability) => boolean;
+  outcome: Outcome;
+};
 export type AiResult = { ok: true; model: AiModel; runId?: string } | { ok: false; error: AiError };

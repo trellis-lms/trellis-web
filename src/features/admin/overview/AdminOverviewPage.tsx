@@ -19,6 +19,9 @@ import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
 import { useAdminOperations } from "../shared/AdminOperationsProvider";
 import { EVENT_STATES, JOB_STATES } from "@/entities/adminOperations/adminOperations.constants";
+import { useAdminContent } from "../shared/AdminContentProvider";
+import { QUESTION_STATES } from "@/entities/adminContent/adminContent.constants";
+import { datasetRightsApproved } from "@/entities/adminContent/adminContent.preview";
 import { useAdminAi } from "../shared/AdminAiProvider";
 import { AI_RUN_STATES } from "@/entities/adminAi/adminAi.constants";
 import { formatAiCost } from "../ai/adminAi.format";
@@ -28,11 +31,19 @@ const OVERVIEW_SOURCE_KEYS = ["identity", "content", "ai", "jobs", "reviews"] as
 export function AdminOverviewPage() {
   const t = useTranslations("adminAccess");
   const tAi = useTranslations("adminAi");
+  const tContent = useTranslations("adminContent");
   const locale = useLocale();
   const preview = useAdminPreview();
   const workspace = useAdminWorkspace();
   const operations = useAdminOperations();
   const ai = useAdminAi();
+  const content = useAdminContent();
+  const pendingQuestions = content.model.questions.filter(
+    (item) => workspace.inScope(item.scope) && item.state === QUESTION_STATES.DRAFT,
+  );
+  const blockedDatasets = content.model.datasets.filter(
+    (item) => workspace.inScope(item.scope) && !datasetRightsApproved(item),
+  );
   const aiUsage = ai.model.usage.filter((row) => workspace.inScope(row.scope));
   const aiRuns = ai.model.runs.filter((row) => workspace.inScope(row.scope));
   const deadLetters = operations.model.events.filter(
@@ -123,6 +134,36 @@ export function AdminOverviewPage() {
             {t(workspace.source === SOURCE_STATES.STALE ? "overview.staleNote" : "overview.unavailableNote")}
           </p>
         ) : null}
+        <dl className="grid gap-4 sm:grid-cols-2">
+          {preview.can(CAPABILITIES.QUESTIONS_READ) ? (
+            <div className="rounded-card border border-border bg-surface p-4">
+              <dt className="text-sm text-fg-muted">{tContent("pendingReviews")}</dt>
+              <dd className="mt-2 text-2xl font-semibold">
+                {available ? (
+                  <Link className="text-fg-brand" href={ADMIN_PREVIEW_ROUTES.questions}>
+                    {formatNumber(pendingQuestions.length, locale)}
+                  </Link>
+                ) : (
+                  t("workspace.unavailable")
+                )}
+              </dd>
+            </div>
+          ) : null}
+          {preview.can(CAPABILITIES.DATASETS_READ) ? (
+            <div className="rounded-card border border-border bg-surface p-4">
+              <dt className="text-sm text-fg-muted">{tContent("blockedSources")}</dt>
+              <dd className="mt-2 text-2xl font-semibold">
+                {available ? (
+                  <Link className="text-fg-brand" href={ADMIN_PREVIEW_ROUTES.datasets}>
+                    {formatNumber(blockedDatasets.length, locale)}
+                  </Link>
+                ) : (
+                  t("workspace.unavailable")
+                )}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
         <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {cards
             .filter((card) => preview.can(card.capability))
@@ -255,7 +296,11 @@ export function AdminOverviewPage() {
                   <dt>{t(`overview.sources.${key}`)}</dt>
                   <dd className="text-fg-muted">
                     {t(
-                      key === "identity" || key === "content" || key === "jobs" || key === "ai"
+                      key === "identity" ||
+                        key === "content" ||
+                        key === "jobs" ||
+                        key === "ai" ||
+                        key === "reviews"
                         ? `sourceStates.${workspace.source}`
                         : "workspace.unavailable",
                     )}

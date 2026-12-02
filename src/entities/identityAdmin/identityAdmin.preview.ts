@@ -72,15 +72,42 @@ export function personaCapabilities(
           capability !== CAPABILITIES.AI_POLICY_WRITE &&
           capability !== CAPABILITIES.AI_BUDGET_WRITE &&
           capability !== CAPABILITIES.AI_RUN_WRITE &&
-          capability !== CAPABILITIES.AI_STOP,
+          capability !== CAPABILITIES.AI_STOP &&
+          capability !== CAPABILITIES.QUESTIONS_REVIEW &&
+          capability !== CAPABILITIES.QUESTION_ANSWERS &&
+          capability !== CAPABILITIES.DATASETS_WRITE,
       );
     case PERSONAS.ANNOUNCER:
       return [CAPABILITIES.PORTAL, CAPABILITIES.ANNOUNCEMENTS_READ, CAPABILITIES.ANNOUNCEMENTS_WRITE];
+    case PERSONAS.CONTENT_REVIEWER:
+      return [
+        CAPABILITIES.PORTAL,
+        CAPABILITIES.OVERVIEW_READ,
+        CAPABILITIES.QUESTIONS_READ,
+        CAPABILITIES.QUESTIONS_REVIEW,
+        CAPABILITIES.QUESTION_ANSWERS,
+        CAPABILITIES.DATASETS_READ,
+        CAPABILITIES.AI_READ,
+        CAPABILITIES.AUDIT_READ,
+      ];
+    case PERSONAS.DATA_STEWARD:
+      return [
+        CAPABILITIES.PORTAL,
+        CAPABILITIES.OVERVIEW_READ,
+        CAPABILITIES.DATASETS_READ,
+        CAPABILITIES.DATASETS_WRITE,
+        CAPABILITIES.QUESTIONS_READ,
+        CAPABILITIES.AI_READ,
+        CAPABILITIES.OPERATIONS_READ,
+        CAPABILITIES.OPERATIONS_REBUILD,
+        CAPABILITIES.AUDIT_READ,
+      ];
     case PERSONAS.AI_OPERATOR:
       return [
         CAPABILITIES.PORTAL,
         CAPABILITIES.OVERVIEW_READ,
         CAPABILITIES.AI_READ,
+        CAPABILITIES.DATASETS_READ,
         CAPABILITIES.AI_POLICY_WRITE,
         CAPABILITIES.AI_BUDGET_WRITE,
         CAPABILITIES.AI_RUN_WRITE,
@@ -113,6 +140,8 @@ export function personaCapabilities(
         CAPABILITIES.ANNOUNCEMENTS_READ,
         CAPABILITIES.OPERATIONS_READ,
         CAPABILITIES.AI_READ,
+        CAPABILITIES.QUESTIONS_READ,
+        CAPABILITIES.DATASETS_READ,
       ];
     case PERSONAS.RECIPIENT:
       return recipient;
@@ -126,7 +155,9 @@ export function visibleUser(user: AdminUser, persona: Persona): boolean {
 }
 
 export function visibleScope(scope: ScopeId, persona: Persona): boolean {
-  return persona !== PERSONAS.SCOPED || scope === SCOPE_IDS.ACADEMY;
+  return (
+    (persona !== PERSONAS.SCOPED && persona !== PERSONAS.CONTENT_REVIEWER) || scope === SCOPE_IDS.ACADEMY
+  );
 }
 
 function validateAuthority(context: CommandContext): PreviewError | null {

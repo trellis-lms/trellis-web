@@ -1,0 +1,220 @@
+/** Linked UI fixtures only; authorized source, question and ingestion contracts replace these read models. */
+import { PREVIEW_NOW, SCOPE_IDS } from "@/entities/identityAdmin/identityAdmin.constants";
+import {
+  DATASET_LICENSES,
+  DATASET_VISIBILITY,
+  QUESTION_FLAGS,
+  QUESTION_STATES,
+  RIGHTS_STATES,
+} from "./adminContent.constants";
+import type { ContentModel, ContentQuestion, Dataset } from "./adminContent.types";
+
+export function createContentModel(): ContentModel {
+  const dataset = (id: string, title: string, changes: Partial<Dataset> = {}): Dataset => ({
+    id,
+    title,
+    owner: "Learning content team",
+    source: "Project-authored reading materials",
+    scope: SCOPE_IDS.ACADEMY,
+    license: DATASET_LICENSES.AUTHORED,
+    rights: RIGHTS_STATES.APPROVED,
+    evidence: "Authorship and educational use checked in the sample rights register.",
+    visibility: DATASET_VISIBILITY,
+    language: "English",
+    objective: "Find key details in a short text (English A1)",
+    revision: 1,
+    rightsHistory: [],
+    currentVersion: 8,
+    versions: [
+      { version: 8, hash: "sha256:sample-reading-v8", at: PREVIEW_NOW, document: "Reading practice guide" },
+      {
+        version: 7,
+        hash: "sha256:sample-reading-v7",
+        at: "2026-11-28T09:00:00Z",
+        document: "Reading practice guide",
+      },
+      {
+        version: 6,
+        hash: "sha256:sample-reading-v6",
+        at: "2026-11-20T09:00:00Z",
+        document: "Reading practice guide",
+      },
+    ],
+    projectionId: "projection-search",
+    ingestionRun: "ingestion-reading-8",
+    chunks: [
+      {
+        id: "chunk-reading-hours",
+        label: "Library opening hours",
+        excerpt: "The library opens at nine in the morning and closes at five in the afternoon.",
+      },
+      {
+        id: "chunk-reading-loans",
+        label: "Borrowing books",
+        excerpt: "Learners may borrow two books for one week.",
+      },
+    ],
+    artifacts: [{ id: "artifact-reading-slides", title: "Library practice slides", version: 2 }],
+    quality: { checked: 24, accepted: 22 },
+    ...changes,
+  });
+  const question = (id: string, title: string, changes: Partial<ContentQuestion> = {}): ContentQuestion => ({
+    id,
+    title,
+    familyId: "family-reading",
+    scope: SCOPE_IDS.ACADEMY,
+    state: QUESTION_STATES.DRAFT,
+    revision: 1,
+    stem: "What time does the library open?",
+    options: [
+      { id: "a", text: "Nine in the morning" },
+      { id: "b", text: "Five in the morning" },
+      { id: "c", text: "Nine in the evening" },
+    ],
+    answerId: "a",
+    rationale: "The source explicitly says the library opens at nine in the morning.",
+    objective: "Find a stated time in a short notice (English A1)",
+    estimatedDifficulty: 35,
+    qualityEstimate: 82,
+    flags: [],
+    datasetId: "dataset-language",
+    datasetVersion: 8,
+    chunkId: "chunk-reading-hours",
+    generationRunId: "ai-run-101",
+    usageReferences: [],
+    parentId: "question-master",
+    ...changes,
+  });
+  return {
+    sequence: 300,
+    audit: [],
+    datasets: [
+      dataset("dataset-language", "English A1 reading guide"),
+      dataset("dataset-pending", "Reading practice handout", {
+        license: DATASET_LICENSES.UNKNOWN,
+        rights: RIGHTS_STATES.PENDING,
+        evidence: "",
+        source: "Unverified sample import",
+        currentVersion: 1,
+        versions: [
+          {
+            version: 1,
+            hash: "sha256:sample-import-v1",
+            at: PREVIEW_NOW,
+            document: "Reading practice handout",
+          },
+        ],
+        projectionId: null,
+        ingestionRun: "ingestion-quarantined-1",
+        chunks: [],
+        artifacts: [],
+        quality: { checked: 0, accepted: 0 },
+      }),
+      dataset("dataset-library", "Research reading guide", {
+        scope: SCOPE_IDS.LAB,
+        rights: RIGHTS_STATES.REVOKED,
+        license: DATASET_LICENSES.EDUCATIONAL,
+        evidence: "Sample permission expired; source denied pending a new rights review.",
+        owner: "Research learning team",
+        source: "Educational use agreement · example.test",
+        currentVersion: 2,
+        versions: [
+          {
+            version: 2,
+            hash: "sha256:sample-library-v2",
+            at: PREVIEW_NOW,
+            document: "Library research notes",
+          },
+          {
+            version: 1,
+            hash: "sha256:sample-library-v1",
+            at: "2026-11-20T09:00:00Z",
+            document: "Library research notes",
+          },
+        ],
+        projectionId: "projection-library",
+        ingestionRun: "ingestion-library-2",
+        chunks: [
+          {
+            id: "chunk-research",
+            label: "Research reading introduction",
+            excerpt: "Restricted sample content; must never appear after source revocation.",
+          },
+        ],
+        artifacts: [{ id: "artifact-research-slides", title: "Research introduction slides", version: 1 }],
+        quality: { checked: 10, accepted: 8 },
+      }),
+    ],
+    families: [
+      {
+        id: "family-imported",
+        title: "Imported reading practice",
+        scope: SCOPE_IDS.ACADEMY,
+        masterId: "question-unlicensed",
+      },
+      {
+        id: "family-reading",
+        title: "Reading a library schedule",
+        scope: SCOPE_IDS.ACADEMY,
+        masterId: "question-master",
+      },
+      {
+        id: "family-research",
+        title: "Research introduction",
+        scope: SCOPE_IDS.LAB,
+        masterId: "question-research",
+      },
+    ],
+    questions: [
+      question("question-unlicensed", "Practice introduction", {
+        familyId: "family-imported",
+        datasetId: "dataset-pending",
+        datasetVersion: 1,
+        chunkId: "chunk-not-admitted",
+        generationRunId: null,
+        parentId: null,
+        stem: "Which paragraph introduces the practice task?",
+      }),
+      question("question-master", "Library opening hours", {
+        state: QUESTION_STATES.APPROVED,
+        revision: 3,
+        generationRunId: null,
+        usageReferences: ["Library reading practice — learner attempt"],
+        parentId: null,
+      }),
+      question("question-candidate", "Library closing hours", {
+        stem: "When does the library close?",
+        options: [
+          { id: "a", text: "At five in the afternoon" },
+          { id: "b", text: "At nine in the morning" },
+          { id: "c", text: "At noon" },
+        ],
+        rationale: "The source says the library closes at five in the afternoon.",
+      }),
+      question("question-duplicate", "Library opening hours — alternative wording"),
+      question("question-ambiguous", "Planning a library visit", {
+        stem: "When is a good time to visit the library?",
+        flags: [QUESTION_FLAGS.AMBIGUOUS, QUESTION_FLAGS.DISTRACTOR],
+        qualityEstimate: 48,
+        estimatedDifficulty: 55,
+      }),
+      question("question-answer", "Borrowing books", {
+        stem: "How many books may learners borrow?",
+        answerId: "missing",
+        chunkId: "chunk-reading-loans",
+        qualityEstimate: 60,
+      }),
+      question("question-research", "Introduction to research reading", {
+        familyId: "family-research",
+        scope: SCOPE_IDS.LAB,
+        datasetId: "dataset-library",
+        datasetVersion: 2,
+        chunkId: "chunk-research",
+        generationRunId: "ai-run-105",
+        state: QUESTION_STATES.APPROVED,
+        parentId: null,
+        stem: "What is the purpose of the research introduction?",
+      }),
+    ],
+  };
+}

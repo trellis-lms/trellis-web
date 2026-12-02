@@ -88,7 +88,8 @@
     "retries": "Tác vụ đã hết số lần thử được phép. Hãy kiểm tra nguyên nhân trước khi yêu cầu xử lý thêm.",
     "duplicate": "Đã có lần thử đang chạy hoặc đã hoàn tất. Hãy theo dõi lần thử hiện có thay vì tạo thêm.",
     "state": "Trạng thái hiện tại chưa cho phép thao tác hoặc vẫn đang chờ xác nhận chi phí.",
-    "failure": "Chưa thực hiện được yêu cầu minh họa. Dữ liệu chưa thay đổi; thông tin đã nhập được giữ để thử lại."
+    "failure": "Chưa thực hiện được yêu cầu minh họa. Dữ liệu chưa thay đổi; thông tin đã nhập được giữ để thử lại.",
+    "source": "Nguồn đã ghi nhận không còn được phép trong phạm vi này. Nhờ người quản trị dữ liệu kiểm tra quyền trước khi thử lại."
   },
   "providerDescription": "Chọn dịch vụ và mô hình AI được phép cho công việc sắp tới, không cần xử lý khóa bí mật.",
   "providerScopeNote": "Cài đặt dịch vụ áp dụng toàn nền tảng. Người quản lý tổ chức có thể xem tác vụ và ngân sách trong phạm vi của mình ở các mục khác.",

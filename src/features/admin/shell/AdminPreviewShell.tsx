@@ -107,8 +107,20 @@ const NAV = [
     icon: Sparkles,
   },
   { key: "runs", href: ADMIN_PREVIEW_ROUTES.aiRuns, capability: CAPABILITIES.AI_READ, icon: ListChecks },
+  {
+    key: "questions",
+    href: ADMIN_PREVIEW_ROUTES.questions,
+    capability: CAPABILITIES.QUESTIONS_READ,
+    icon: BookOpen,
+  },
+  {
+    key: "datasets",
+    href: ADMIN_PREVIEW_ROUTES.datasets,
+    capability: CAPABILITIES.DATASETS_READ,
+    icon: Layers,
+  },
 ] as const;
-const LATER = ["questions", "datasets", "evaluations", "analytics"] as const;
+const LATER = ["evaluations", "analytics"] as const;
 
 const MOBILE_NAV_ID = "admin-preview-mobile-nav";
 const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";

@@ -40,7 +40,9 @@
     "replayer": "System operator · processing recovery",
     "rebuilder": "System operator · data synchronization",
     "technical": "Technical operator · diagnostics only",
-    "aiOperator": "AI operator"
+    "aiOperator": "AI operator",
+    "contentReviewer": "Content reviewer · Academy",
+    "dataSteward": "Data steward"
   },
   "screenStates": {
     "ready": "Ready",
@@ -71,8 +73,8 @@
     "operations": "System operations",
     "providers": "AI services & budgets",
     "runs": "AI tasks",
-    "questions": "Question review",
-    "datasets": "Document sources",
+    "questions": "Review questions",
+    "datasets": "Teaching materials",
     "evaluations": "AI quality checks",
     "analytics": "Learning analytics",
     "settings": "Platform settings",
@@ -110,7 +112,12 @@
     "manageAiPolicies": "Manage AI service settings",
     "manageAiBudgets": "Manage AI spending limits",
     "manageAiRuns": "Retry and stop AI tasks",
-    "pauseAiCalls": "Pause new AI work"
+    "pauseAiCalls": "Pause new AI work",
+    "readQuestions": "View questions and review status",
+    "reviewQuestions": "Approve or reject question drafts",
+    "readQuestionAnswers": "View reviewer answer evidence",
+    "readDatasets": "View authorized source governance",
+    "manageDatasets": "Review and withdraw source usage rights"
   },
   "capabilityDescriptions": {
     "portalAccess": "Portal entry only; does not grant management capabilities.",
@@ -136,7 +143,12 @@
     "manageAiPolicies": "Choose approved models and managed connection references; no raw credentials.",
     "manageAiBudgets": "Update limits and confirm usage with recorded reasons.",
     "manageAiRuns": "Recover permitted work with budget, source and retry checks.",
-    "pauseAiCalls": "Pause or resume new calls; already running work can still incur charges."
+    "pauseAiCalls": "Pause or resume new calls; already running work can still incur charges.",
+    "readQuestions": "View authorized question content and provenance; answer evidence requires a separate capability.",
+    "reviewQuestions": "Make scoped decisions with a reason; approval requires verified answers and permitted sources.",
+    "readQuestionAnswers": "View answer evidence only for permitted sources; this does not grant approval authority.",
+    "readDatasets": "View authorized source governance and permitted excerpts; private sources remain restricted to their scope.",
+    "manageDatasets": "Record or withdraw usage rights with a reason and history; this never makes private data public."
   },
   "roles": {
     "platformAdmin": {

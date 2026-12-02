@@ -2,6 +2,11 @@ import { fillPath } from "@/shared/lib/url";
 
 export const ADMIN_PREVIEW_ROUTES = {
   root: "/admin-preview",
+  questions: "/admin-preview/questions",
+  datasets: "/admin-preview/datasets",
+  question: (questionId: string) => fillPath("/admin-preview/questions/:questionId", { questionId }),
+  questionFamily: (familyId: string) => fillPath("/admin-preview/questions/families/:familyId", { familyId }),
+  dataset: (datasetId: string) => fillPath("/admin-preview/datasets/:datasetId", { datasetId }),
   users: "/admin-preview/users",
   roles: "/admin-preview/roles",
   permissions: "/admin-preview/permissions",

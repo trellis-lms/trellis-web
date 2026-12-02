@@ -40,6 +40,7 @@ export const AI_ERRORS = {
   DUPLICATE: "duplicate",
   STATE: "state",
   FAILURE: "failure",
+  SOURCE: "source",
 } as const;
 export const AI_LEDGER_STATES = { PENDING: "pending", RECONCILED: "reconciled" } as const;
 export const AI_TIMELINE_STEPS = {

@@ -190,6 +190,14 @@ function validateAiCommand(model: AiModel, command: AiCommand, actor: AiActor): 
   if (!run || !visibleScope(run.scope, actor.persona)) {
     return AI_ERRORS.NOT_FOUND;
   }
+  if (
+    (command.kind === AI_ACTIONS.RETRY ||
+      command.kind === AI_ACTIONS.START ||
+      command.kind === AI_ACTIONS.COMPLETE) &&
+    !actor.canUseSource(run.datasetId, run.datasetVersion, run.scope)
+  ) {
+    return AI_ERRORS.SOURCE;
+  }
   const usage = model.usage.find((item) => item.runId === run.id);
   switch (command.kind) {
     case AI_ACTIONS.RETRY: {

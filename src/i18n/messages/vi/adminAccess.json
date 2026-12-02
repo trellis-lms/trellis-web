@@ -40,7 +40,9 @@
     "replayer": "Vận hành hệ thống · xử lý tác vụ lỗi",
     "rebuilder": "Vận hành hệ thống · đồng bộ dữ liệu",
     "technical": "Vận hành kỹ thuật · chỉ xem chẩn đoán",
-    "aiOperator": "Người vận hành AI"
+    "aiOperator": "Người vận hành AI",
+    "contentReviewer": "Người duyệt nội dung · Academy",
+    "dataSteward": "Người quản trị dữ liệu"
   },
   "screenStates": {
     "ready": "Có dữ liệu",
@@ -71,8 +73,8 @@
     "operations": "Vận hành hệ thống",
     "providers": "Dịch vụ AI & ngân sách",
     "runs": "Tác vụ AI",
-    "questions": "Kiểm duyệt câu hỏi",
-    "datasets": "Nguồn tài liệu",
+    "questions": "Duyệt câu hỏi",
+    "datasets": "Tài liệu giảng dạy",
     "evaluations": "Đánh giá chất lượng AI",
     "analytics": "Phân tích học tập",
     "settings": "Cài đặt nền tảng",
@@ -110,7 +112,12 @@
     "manageAiPolicies": "Quản lý cài đặt dịch vụ AI",
     "manageAiBudgets": "Quản lý giới hạn chi phí AI",
     "manageAiRuns": "Thử lại và dừng tác vụ AI",
-    "pauseAiCalls": "Tạm dừng công việc AI mới"
+    "pauseAiCalls": "Tạm dừng công việc AI mới",
+    "readQuestions": "Xem câu hỏi và trạng thái duyệt",
+    "reviewQuestions": "Duyệt hoặc từ chối bản nháp câu hỏi",
+    "readQuestionAnswers": "Xem bằng chứng đáp án dành cho người duyệt",
+    "readDatasets": "Xem quản trị nguồn được phép",
+    "manageDatasets": "Duyệt và thu hồi quyền sử dụng nguồn"
   },
   "capabilityDescriptions": {
     "portalAccess": "Chỉ cho vào portal; không tự cấp quyền quản lý.",
@@ -136,7 +143,12 @@
     "manageAiPolicies": "Chọn mô hình được phép và tham chiếu kết nối quản lý; không xử lý khóa thật.",
     "manageAiBudgets": "Cập nhật hạn mức và xác nhận sử dụng, có lý do được ghi lại.",
     "manageAiRuns": "Khôi phục tác vụ được phép với kiểm tra ngân sách, nguồn và số lần thử.",
-    "pauseAiCalls": "Dừng hoặc cho phép cuộc gọi mới; công việc đang chạy vẫn có thể phát sinh phí."
+    "pauseAiCalls": "Dừng hoặc cho phép cuộc gọi mới; công việc đang chạy vẫn có thể phát sinh phí.",
+    "readQuestions": "Xem câu hỏi và nguồn gốc trong phạm vi được phép; bằng chứng đáp án cần quyền riêng.",
+    "reviewQuestions": "Quyết định duyệt trong phạm vi, có lý do; duyệt yêu cầu xác minh đáp án và nguồn được phép.",
+    "readQuestionAnswers": "Chỉ xem bằng chứng đáp án của nguồn được phép; không tự cấp quyền duyệt.",
+    "readDatasets": "Xem quản trị nguồn và trích đoạn được phép; nguồn riêng tư vẫn bị giới hạn theo phạm vi.",
+    "manageDatasets": "Ghi nhận hoặc thu hồi quyền sử dụng với lý do và lịch sử; không biến dữ liệu riêng tư thành công khai."
   },
   "roles": {
     "platformAdmin": {
