@@ -32,6 +32,10 @@ export const CAPABILITIES = {
   SETTINGS_WRITE: "manageSettings",
   ANNOUNCEMENTS_READ: "readAnnouncements",
   ANNOUNCEMENTS_WRITE: "manageAnnouncements",
+  OPERATIONS_READ: "readOperations",
+  OPERATIONS_REPLAY: "replayEvents",
+  OPERATIONS_REBUILD: "rebuildProjections",
+  DIAGNOSTICS_READ: "readDiagnostics",
 } as const;
 
 export const PERSONAS = {
@@ -42,6 +46,9 @@ export const PERSONAS = {
   RECIPIENT: "recipient",
   NONE: "none",
   ANNOUNCER: "announcer",
+  REPLAYER: "replayer",
+  REBUILDER: "rebuilder",
+  TECHNICAL: "technical",
 } as const;
 
 export const COMMANDS = {

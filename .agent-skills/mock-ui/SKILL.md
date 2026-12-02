@@ -9,6 +9,10 @@ description: >
 
 # Mock a screen in trellis-web
 
+For Admin screens, apply [Admin UI content guidelines](../../docs/guide/admin-ui-content.md): lead
+with user impact and contextual actions, and put permission-scoped diagnostics behind progressive
+disclosure. Keep developer simulation controls separate from product workflows.
+
 A mock here is production code with fixture data behind it, not a throwaway. It ships through the
 same gates as a feature (`npm run typecheck && npm run lint && npm run i18n:check`), so build it the way the
 repo builds features. The rules are in `../../AGENTS.md`; this skill is only the order of work and

@@ -107,6 +107,15 @@ export function WorkspaceActionDialog({
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-4 p-4">
+          <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">
+            {t(
+              setting
+                ? "product.settingImpact"
+                : enrollment
+                  ? "workspace.lifecycleNote"
+                  : "product.announcementImpact",
+            )}
+          </p>
           {saveSetting && setting ? (
             setting.kind === SETTING_KINDS.BOOLEAN ? (
               <Switch

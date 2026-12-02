@@ -21,6 +21,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
 import { AdminStatus } from "../shared/AdminStatus";
+import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
 import { AccessActionDialog } from "../shared/AccessActionDialog";
 import { GrantTable } from "../shared/GrantTable";
 import { previewCommand } from "../shared/adminPreview.commands";
@@ -129,9 +130,11 @@ export function AdminUserDetailPage({ userId }: { userId: string }) {
             <div className="flex flex-wrap items-center gap-3">
               <AdminStatus state={user.state} />
               <span className="text-sm text-fg-muted">{t(`scopes.${user.scope}`)}</span>
-              <span className="font-mono text-xs text-fg-muted">
-                {t("users.identifier", { id: user.id })}
-              </span>
+              <AdminTechnicalDetails>
+                <span className="font-mono text-xs text-fg-muted">
+                  {t("users.identifier", { id: user.id })}
+                </span>
+              </AdminTechnicalDetails>
             </div>
             <TabList
               value={selectedTab}

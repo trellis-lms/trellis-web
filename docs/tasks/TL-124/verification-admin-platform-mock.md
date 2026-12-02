@@ -3,7 +3,9 @@
 Jira: [TL-124](https://tama-nguyen.atlassian.net/browse/TL-124)
 
 Observed 2026-12-01. P2 covers TL-129, TL-130, TL-138 and the foundation dashboard from TL-126.
-Parent checkpoint: P1 `51f49b0`. P3–P6 remain planned. These are local fixture transitions;
+P2 checkpoint: owner commit `a656dcf`. Parent: P1 `51f49b0`.
+The [P3 verification](verification-admin-operations-mock.md) supersedes product wording, diagnostic
+disclosure and unavailable operations sources described here. P3–P6 remain planned. These are local fixture transitions;
 no enrollment, privacy, configuration, delivery or authorization API is called.
 
 ## Routes and setup
@@ -11,17 +13,17 @@ no enrollment, privacy, configuration, delivery or authorization API is called.
 Run `NEXT_PUBLIC_MOCK_DOMAINS=true npm run dev -- --port 3100`, then use the ordinary mock login
 from `src/mocks/auth.seed.ts`. All paths below have the `/[locale]/admin-preview` prefix.
 
-| Path | Reviewable content |
-| --- | --- |
-| `/` | Scoped fixture counts, source freshness, unavailable sources, attention links |
-| `/organizations`, `/organizations/[resourceId]` | Organizations, cohort assignments and enrollments |
-| `/cohorts`, `/cohorts/[resourceId]` | Membership, instructors, assigned courses and enrollments |
-| `/courses`, `/courses/[resourceId]` | Publication/version summary, enrollment suspend/restore |
-| `/audit` | Identity/workspace audit, filters, correlation and redacted detail dialog |
-| `/privacy-requests`, `/privacy-requests/[requestId]` | Monitoring, lifecycle and retention exceptions |
-| `/settings` | Allowlisted numeric settings, range validation, diff, version history and rollback |
-| `/settings/feature-flags` | Boolean Switch, safe defaults and versioned updates |
-| `/announcements`, `/announcements/[announcementId]` | Draft editor, audience/severity/scope, publish/archive, preview and timeline |
+| Path                                                 | Reviewable content                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `/`                                                  | Scoped fixture counts, source freshness, unavailable sources, attention links      |
+| `/organizations`, `/organizations/[resourceId]`      | Organizations, cohort assignments and enrollments                                  |
+| `/cohorts`, `/cohorts/[resourceId]`                  | Membership, instructors, assigned courses and enrollments                          |
+| `/courses`, `/courses/[resourceId]`                  | Publication/version summary, enrollment suspend/restore                            |
+| `/audit`                                             | Identity/workspace audit, filters, correlation and redacted detail dialog          |
+| `/privacy-requests`, `/privacy-requests/[requestId]` | Monitoring, lifecycle and retention exceptions                                     |
+| `/settings`                                          | Allowlisted numeric settings, range validation, diff, version history and rollback |
+| `/settings/feature-flags`                            | Boolean Switch, safe defaults and versioned updates                                |
+| `/announcements`, `/announcements/[announcementId]`  | Draft editor, audience/severity/scope, publish/archive, preview and timeline       |
 
 Unknown or scope-hidden records use the shared not-found state. The shared scenario control exposes
 loading, empty, error/retry, not-found and ready states, capability presets and one-shot mutation

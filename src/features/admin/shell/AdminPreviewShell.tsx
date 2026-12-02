@@ -93,16 +93,14 @@ const NAV = [
     capability: CAPABILITIES.ANNOUNCEMENTS_READ,
     icon: Bell,
   },
+  {
+    key: "operations",
+    href: ADMIN_PREVIEW_ROUTES.events,
+    capability: CAPABILITIES.OPERATIONS_READ,
+    icon: History,
+  },
 ] as const;
-const LATER = [
-  "operations",
-  "providers",
-  "runs",
-  "questions",
-  "datasets",
-  "evaluations",
-  "analytics",
-] as const;
+const LATER = ["providers", "runs", "questions", "datasets", "evaluations", "analytics"] as const;
 
 const MOBILE_NAV_ID = "admin-preview-mobile-nav";
 const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
@@ -130,7 +128,8 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
       const activeHref = [...NAV]
         .sort((left, right) => right.href.length - left.href.length)
         .find((entry) => pathname === entry.href || pathname.startsWith(`${entry.href}/`))?.href;
-      const active = activeHref === item.href;
+      const inOperations = pathname.startsWith(ADMIN_PREVIEW_ROUTES.operations);
+      const active = item.key === "operations" ? inOperations : !inOperations && activeHref === item.href;
       return (
         <Link
           key={item.key}

@@ -5,8 +5,8 @@
     "notifications": "Notifications"
   },
   "dashboard": {
-    "title": "Admin",
-    "emptyTitle": "Nothing to manage yet",
-    "emptyDescription": "Admin pages for your product go here."
+    "title": "Administration overview",
+    "emptyTitle": "No overview information yet",
+    "emptyDescription": "Open an available section from the menu to continue. Contact your administrator if a section you need is missing."
   }
 }

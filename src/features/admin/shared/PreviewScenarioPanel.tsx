@@ -12,10 +12,12 @@ import {
 } from "@/entities/identityAdmin/identityAdmin.constants";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { useAdminPreview } from "./AdminPreviewProvider";
+import { useAdminOperations } from "./AdminOperationsProvider";
 
 export function PreviewScenarioPanel() {
   const t = useTranslations("adminAccess");
   const preview = useAdminPreview();
+  const operations = useAdminOperations();
   const [check, setCheck] = useState<boolean | null>(null);
   return (
     <details className="rounded-control border border-border bg-surface px-4 py-3">
@@ -70,6 +72,15 @@ export function PreviewScenarioPanel() {
           }}
         />
       </div>
+      {preview.can(CAPABILITIES.OPERATIONS_READ) ? (
+        <div className="mt-4 border-t border-border pt-4">
+          <Button
+            size="sm"
+            label={t("operations.simulateProgressGap")}
+            onClick={operations.simulateProgressGap}
+          />
+        </div>
+      ) : null}
       <section
         className="mt-4 flex flex-col gap-3 border-t border-border pt-4"
         aria-label={t("preview.recipient")}

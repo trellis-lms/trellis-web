@@ -5,8 +5,8 @@
     "notifications": "通知"
   },
   "dashboard": {
-    "title": "管理",
-    "emptyTitle": "暂无可管理的内容",
-    "emptyDescription": "产品的管理页面将放在这里。"
+    "title": "管理概况",
+    "emptyTitle": "暂无概况信息",
+    "emptyDescription": "请从菜单打开可用功能。如缺少所需功能，请联系管理员。"
   }
 }

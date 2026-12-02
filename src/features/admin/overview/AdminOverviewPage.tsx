@@ -17,6 +17,8 @@ import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
 import { WorkspaceScopeFilter } from "../shared/AdminCollection";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { EVENT_STATES, JOB_STATES } from "@/entities/adminOperations/adminOperations.constants";
 
 const OVERVIEW_SOURCE_KEYS = ["identity", "content", "ai", "jobs", "reviews"] as const;
 
@@ -25,6 +27,14 @@ export function AdminOverviewPage() {
   const locale = useLocale();
   const preview = useAdminPreview();
   const workspace = useAdminWorkspace();
+  const operations = useAdminOperations();
+  const deadLetters = operations.model.events.filter(
+    (row) => workspace.inScope(row.scope) && row.state === EVENT_STATES.DEAD,
+  );
+  const activeJobs = operations.model.jobs.filter(
+    (row) =>
+      workspace.inScope(row.scope) && (row.state === JOB_STATES.QUEUED || row.state === JOB_STATES.RUNNING),
+  );
   const [window, setWindow] = useState<string>(TIME_WINDOWS.ALL);
   const users = preview.model.users.filter((row) => workspace.inScope(row.scope));
   const courses = workspace.model.courses.filter((row) => workspace.inScope(row.scope));
@@ -130,6 +140,29 @@ export function AdminOverviewPage() {
             <h2 className="text-base font-semibold">{t("overview.attention")}</h2>
             {available ? (
               <ul className="mt-4 divide-y divide-border">
+                {preview.can(CAPABILITIES.OPERATIONS_READ) ? (
+                  <>
+                    {deadLetters.map((row) => (
+                      <li key={row.id} className="py-3">
+                        <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.event(row.id)}>
+                          {t(`operations.features.${row.feature}`)} · {t("operations.states.dead")}
+                        </Link>
+                      </li>
+                    ))}
+                    {activeJobs.map((row) => (
+                      <li key={row.id} className="py-3">
+                        <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.job(row.id)}>
+                          {t(`operations.features.${row.feature}`)} · {t(`operations.states.${row.state}`)}
+                        </Link>
+                      </li>
+                    ))}
+                    <li className="py-3">
+                      <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.health}>
+                        {t("operations.views.health")}
+                      </Link>
+                    </li>
+                  </>
+                ) : null}
                 {preview.can(CAPABILITIES.PRIVACY_READ)
                   ? pendingPrivacy.map((row) => (
                       <li key={row.id} className="py-3">
@@ -137,7 +170,7 @@ export function AdminOverviewPage() {
                           className="text-sm text-fg-brand"
                           href={ADMIN_PREVIEW_ROUTES.privacyRequest(row.id)}
                         >
-                          {row.id} · {t(`privacyStates.${row.state}`)}
+                          {t(`privacyTypes.${row.kind}`)} · {t(`privacyStates.${row.state}`)}
                         </Link>
                       </li>
                     ))
@@ -166,7 +199,7 @@ export function AdminOverviewPage() {
                   <dt>{t(`overview.sources.${key}`)}</dt>
                   <dd className="text-fg-muted">
                     {t(
-                      key === "identity" || key === "content"
+                      key === "identity" || key === "content" || key === "jobs"
                         ? `sourceStates.${workspace.source}`
                         : "workspace.unavailable",
                     )}

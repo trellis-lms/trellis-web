@@ -8,26 +8,31 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Selector } from "@astryxdesign/core/Selector";
 import { CAPABILITIES, FILTER_ALL, PREVIEW_NOW } from "@/entities/identityAdmin/identityAdmin.constants";
 import { TIME_WINDOWS } from "@/entities/adminWorkspace/adminWorkspace.constants";
+import { RECOVERY_AUDIT_ACTIONS } from "@/entities/adminOperations/adminOperations.constants";
 import type { ScopeId } from "@/entities/identityAdmin/identityAdmin.types";
 import { formatDateTime } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
+import { useAdminOperations } from "../shared/AdminOperationsProvider";
 
 type AuditRow = {
   id: string;
   actor: string;
   action: string;
   target: string;
+  targetId: string;
   scope: ScopeId;
   at: string;
   reason: string;
   correlationId: string;
-  outcome: typeof AUDIT_SUCCESS | typeof AUDIT_DENIED;
+  outcome: typeof AUDIT_SUCCESS | typeof AUDIT_DENIED | typeof AUDIT_FAILED;
 };
 const AUDIT_ACTOR = "Alex Morgan";
 const AUDIT_SUCCESS = "success";
 const AUDIT_DENIED = "denied";
+const AUDIT_FAILED = "failed";
 const DETAIL_WIDTH = "40rem";
 
 export function AdminAuditPage() {
@@ -35,16 +40,46 @@ export function AdminAuditPage() {
   const locale = useLocale();
   const preview = useAdminPreview();
   const workspace = useAdminWorkspace();
+  const operations = useAdminOperations();
   const [detail, setDetail] = useState<AuditRow | null>(null);
   const [outcome, setOutcome] = useState<string>(FILTER_ALL);
   const [window, setWindow] = useState<string>(TIME_WINDOWS.ALL);
   const [action, setAction] = useState<string>(FILTER_ALL);
+  function targetLabel(id: string): string {
+    const user = preview.model.users.find((item) => item.id === id);
+    const setting = workspace.model.settings.find((item) => item.id === id);
+    const announcement = workspace.model.announcements.find((item) => item.id === id);
+    const enrollment = workspace.model.enrollments.find((item) => item.id === id);
+    const course = workspace.model.courses.find((item) => item.id === enrollment?.courseId);
+    const job = operations.model.jobs.find((item) => item.id === id);
+    return (
+      user?.name ??
+      (setting
+        ? t(`settingLabels.${setting.id}`)
+        : (announcement?.title ??
+          course?.title ??
+          (job ? t(`operations.features.${job.feature}`) : t("workspace.restricted"))))
+    );
+  }
   const rows: AuditRow[] = [
+    ...operations.model.audit.map<AuditRow>((entry) => ({
+      id: entry.id,
+      actor: AUDIT_ACTOR,
+      action: t(`operations.auditActions.${entry.action}`),
+      target: targetLabel(entry.target),
+      targetId: entry.target,
+      scope: entry.scope,
+      at: entry.at,
+      reason: entry.reason,
+      correlationId: entry.correlationId,
+      outcome: entry.action === RECOVERY_AUDIT_ACTIONS.FAIL ? AUDIT_FAILED : AUDIT_SUCCESS,
+    })),
     ...preview.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
       actor: AUDIT_ACTOR,
       action: t(`actions.${entry.kind}`),
-      target: entry.userId,
+      target: targetLabel(entry.userId),
+      targetId: entry.userId,
       scope: entry.scope,
       at: entry.at,
       reason: entry.reason,
@@ -55,7 +90,8 @@ export function AdminAuditPage() {
       id: entry.id,
       actor: AUDIT_ACTOR,
       action: t(`workspaceActions.${entry.action}`),
-      target: entry.target,
+      target: targetLabel(entry.target),
+      targetId: entry.target,
       scope: entry.scope,
       at: entry.at,
       reason: entry.reason,
@@ -105,7 +141,9 @@ export function AdminAuditPage() {
         capability={CAPABILITIES.AUDIT_READ}
         rows={matching}
         columns={columns}
-        searchText={(row) => `${row.actor} ${row.action} ${row.target} ${row.correlationId} ${row.reason}`}
+        searchText={(row) =>
+          `${row.actor} ${row.action} ${row.target} ${preview.can(CAPABILITIES.DIAGNOSTICS_READ) ? row.correlationId : ""} ${row.reason}`
+        }
         filters={
           <div className="grid gap-3 md:grid-cols-3">
             <Selector
@@ -115,6 +153,7 @@ export function AdminAuditPage() {
                 { value: FILTER_ALL, label: t("workspace.all") },
                 { value: AUDIT_SUCCESS, label: t("auditOutcomes.success") },
                 { value: AUDIT_DENIED, label: t("auditOutcomes.denied") },
+                { value: AUDIT_FAILED, label: t("auditOutcomes.failed") },
               ]}
               onChange={setOutcome}
             />
@@ -152,14 +191,13 @@ export function AdminAuditPage() {
           purpose="info"
           width={DETAIL_WIDTH}
         >
-          <DialogHeader title={detail.action} subtitle={detail.id} onOpenChange={() => setDetail(null)} />
+          <DialogHeader title={detail.action} subtitle={detail.target} onOpenChange={() => setDetail(null)} />
           <dl className="grid gap-4 p-4 text-sm">
             {[
               [t("workspace.actor"), detail.actor],
               [t("workspace.resource"), detail.target],
               [t("fields.scope"), t(`scopes.${detail.scope}`)],
               [t("fields.reason"), detail.reason],
-              [t("workspace.correlation"), detail.correlationId],
               [t("workspace.time"), formatDateTime(detail.at, locale)],
             ].map(([label, value]) => (
               <div key={label}>
@@ -167,10 +205,15 @@ export function AdminAuditPage() {
                 <dd className="mt-1 break-all">{value}</dd>
               </div>
             ))}
-            <div>
-              <dt className="text-xs text-fg-muted">{t("workspace.metadata")}</dt>
-              <dd className="mt-1">{t("workspace.redacted")}</dd>
-            </div>
+            <AdminTechnicalDetails>
+              <p>
+                {detail.id} · {detail.targetId}
+              </p>
+              <p>
+                {t("workspace.correlation")}: {detail.correlationId}
+              </p>
+              <p>{t("workspace.redacted")}</p>
+            </AdminTechnicalDetails>
           </dl>
         </Dialog>
       ) : null}

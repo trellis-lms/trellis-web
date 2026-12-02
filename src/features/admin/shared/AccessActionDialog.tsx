@@ -93,6 +93,17 @@ export function AccessActionDialog({ initial, onClose }: { initial: PreviewComma
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-4 px-4 py-5">
+          {!provisioning ? (
+            <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">
+              {t(
+                command.kind === COMMANDS.REVOKE_SESSION
+                  ? "product.sessionImpact"
+                  : command.kind === COMMANDS.SUSPEND || command.kind === COMMANDS.RESTORE
+                    ? "product.accountImpact"
+                    : "product.roleImpact",
+              )}
+            </p>
+          ) : null}
           {provisioning ? (
             <>
               <TextInput

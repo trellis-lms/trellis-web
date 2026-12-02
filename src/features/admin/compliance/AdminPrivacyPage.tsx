@@ -10,6 +10,7 @@ import { PRIVACY_STATES } from "@/entities/adminWorkspace/adminWorkspace.constan
 import type { PrivacyRequest } from "@/entities/adminWorkspace/adminWorkspace.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
+import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
 import { AdminCollection } from "../shared/AdminCollection";
 import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
@@ -29,7 +30,7 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
       width: proportional(2),
       renderCell: (row) => (
         <Link className="font-medium text-fg-brand" href={ADMIN_PREVIEW_ROUTES.privacyRequest(row.id)}>
-          {row.id}
+          {t(`privacyTypes.${row.kind}`)}
         </Link>
       ),
     },
@@ -61,7 +62,7 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
   if (requestId) {
     return (
       <AdminPreviewScreen
-        title={request?.id ?? t("workspace.privacyTitle")}
+        title={request ? t(`privacyTypes.${request.kind}`) : t("workspace.privacyTitle")}
         capability={CAPABILITIES.PRIVACY_READ}
         missing={!request}
       >
@@ -74,7 +75,11 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
               {[
                 [t("fields.state"), t(`privacyStates.${request.state}`)],
                 [t("workspace.requestType"), t(`privacyTypes.${request.kind}`)],
-                [t("workspace.correlation"), request.correlationId],
+                [
+                  t("fields.user"),
+                  preview.model.users.find((user) => user.id === request.userId)?.name ??
+                    t("workspace.restricted"),
+                ],
                 [t("workspace.time"), formatDateTime(request.createdAt, locale)],
                 [t("workspace.retention"), request.retentionReason ?? t("workspace.noRetentionException")],
               ].map(([label, value]) => (
@@ -84,6 +89,12 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
                 </div>
               ))}
             </dl>
+            <AdminTechnicalDetails>
+              <p>{request.id}</p>
+              <p>
+                {t("workspace.correlation")}: {request.correlationId}
+              </p>
+            </AdminTechnicalDetails>
             <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.audit}>
               {t("workspace.openAudit")}
             </Link>
@@ -102,7 +113,7 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
       )}
       columns={columns}
       searchText={(row) =>
-        `${row.id} ${row.correlationId} ${preview.model.users.find((user) => user.id === row.userId)?.name ?? ""}`
+        `${t(`privacyTypes.${row.kind}`)} ${row.correlationId} ${preview.model.users.find((user) => user.id === row.userId)?.name ?? ""}`
       }
       filters={
         <Selector
