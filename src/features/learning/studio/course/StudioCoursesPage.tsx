@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptionalInstructorPreview } from "./shared/InstructorPreviewProvider";
+import { useOptionalInstructorPreview } from "../shared/InstructorPreviewProvider";
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { ChevronRight, Layers, Plus, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
@@ -11,9 +11,9 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
-import { CourseArtwork } from "../shared/CourseArtwork";
-import { SHORT_DATE } from "../shared/learning.format";
-import { LANGUAGE_TONES, PUBLISH_TONES } from "../shared/learning.tones";
+import { CourseArtwork } from "../../shared/CourseArtwork";
+import { SHORT_DATE } from "../../shared/learning.format";
+import { LANGUAGE_TONES, PUBLISH_TONES } from "../../shared/learning.tones";
 
 /** M10 — what an instructor owns. The entry point the studio never had. */
 export function StudioCoursesPage() {

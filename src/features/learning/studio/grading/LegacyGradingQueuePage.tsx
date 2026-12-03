@@ -9,9 +9,9 @@ import { SUBMISSION_STATES, type SubmissionRow } from "@/entities/learning/teach
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { SHORT_DATE } from "../shared/learning.format";
-import { submissionTone } from "../shared/learning.tones";
-import { PageHeading } from "../shell/PageHeading";
+import { SHORT_DATE } from "../../shared/learning.format";
+import { submissionTone } from "../../shared/learning.tones";
+import { PageHeading } from "../../shell/PageHeading";
 
 /** M18 — the marking queue. A mark is appended, never overwritten (BR-06). */
 export function LegacyGradingQueuePage() {

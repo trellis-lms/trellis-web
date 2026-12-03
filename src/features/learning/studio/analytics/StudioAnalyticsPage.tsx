@@ -7,8 +7,8 @@ import type { SkillGapRow } from "@/entities/learning/teaching.types";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { AsOfBadge } from "../shell/AsOfBadge";
-import { PageHeading } from "../shell/PageHeading";
+import { AsOfBadge } from "../../shell/AsOfBadge";
+import { PageHeading } from "../../shell/PageHeading";
 
 /** M21 — skill gaps. Two rules show on screen: the projection lag, and the small-group cut-off. */
 export function StudioAnalyticsPage() {

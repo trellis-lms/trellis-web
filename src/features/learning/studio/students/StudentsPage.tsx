@@ -10,9 +10,9 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SHORT_DATE } from "../shared/learning.format";
-import { AT_RISK_TONE } from "../shared/learning.tones";
-import { PageHeading } from "../shell/PageHeading";
+import { SHORT_DATE } from "../../shared/learning.format";
+import { AT_RISK_TONE } from "../../shared/learning.tones";
+import { PageHeading } from "../../shell/PageHeading";
 
 export function StudentsPage() {
   const t = useTranslations("learning.studentsPage");

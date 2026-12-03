@@ -43,11 +43,11 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { CourseArtwork } from "../shared/CourseArtwork";
+import { CourseArtwork } from "../../shared/CourseArtwork";
 import { StudioDetailsTab } from "./StudioDetailsTab";
 import { StudioSettingsTab } from "./StudioSettingsTab";
-import { formatClock, toMegabytes } from "../shared/learning.format";
-import { PUBLISH_TONES, TAG_TONE } from "../shared/learning.tones";
+import { formatClock, toMegabytes } from "../../shared/learning.format";
+import { PUBLISH_TONES, TAG_TONE } from "../../shared/learning.tones";
 
 const LESSON_KIND_ICONS: Record<LessonKind, LucideIcon> = {
   [LESSON_KINDS.VIDEO]: Play,

@@ -10,7 +10,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { frozenTone, LANGUAGE_TONES } from "../shared/learning.tones";
+import { frozenTone, LANGUAGE_TONES } from "../../shared/learning.tones";
 
 /**
  * M16 — the question bank. The interesting state is the frozen revision: an assessment cites a
