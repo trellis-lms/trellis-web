@@ -43,3 +43,7 @@ I7 is complete. I8 (five question types and full assessment review) passed. All 
 | [Assessments verification](verification-instructor-assessments.md) | I8 passed; five question types, catalog/settings/rehearsal and full attempt review | Instructor questions/attempt fixtures, course draft settings, Studio catalog/preview/review, vi/en/zh | `78f966e`, `763a4a4`, `9bf3c7e` |
 
 I5 document review and lesson withdrawal are next; original I6 integration previews remain planned.
+
+| [Materials verification](verification-instructor-materials.md) | I5 passed; private document review and selected-lesson withdrawal | Instructor document/access model, resource routes, course source/preflight and vi/en/zh | `d2244bc`, `25b5fb3` |
+
+I5 passed. I6 integration previews remain planned.
