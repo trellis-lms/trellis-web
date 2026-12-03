@@ -26,7 +26,7 @@ import type {
 import type { InstructorError } from "@/entities/instructor/instructor.types";
 import { useRouter } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 const FIELD_ERROR = "error" as const;
 export function QuestionAuthoringForm({

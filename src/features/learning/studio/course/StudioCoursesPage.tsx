@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { ChevronRight, Layers, Plus, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";

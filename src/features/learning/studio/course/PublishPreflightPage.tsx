@@ -1,7 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
-import { InstructorPublishPage } from "./InstructorPublishPage";
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewProvider";
+const InstructorPublishPage = dynamic(() =>
+  import("./InstructorPublishPage").then((module) => module.InstructorPublishPage),
+);
+import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
 const LegacyPublishPreflightPage = dynamic(() =>
   import("./LegacyPublishPreflightPage").then((module) => module.LegacyPublishPreflightPage),
 );

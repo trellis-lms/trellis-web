@@ -24,7 +24,7 @@ import { COURSE_VERSION_STATES } from "@/entities/instructor/courseVersion.const
 import type { AssignmentInput } from "@/entities/instructor/teachingGroups.types";
 import type { InstructorError } from "@/entities/instructor/instructor.types";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function CourseAssignmentDialog({
   assignmentKey,
   onClose,

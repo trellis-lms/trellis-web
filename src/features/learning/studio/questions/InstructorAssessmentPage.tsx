@@ -11,7 +11,7 @@ import { QUESTION_ACTIONS } from "@/entities/instructor/questionAuthoring.consta
 import { canReadQuestion, resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
 import { validateQuestionPayload } from "@/entities/instructor/questionAuthoring.validation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import type { QuestionDialogTarget } from "./QuestionActionDialog";
 const ActionDialog = dynamic(() =>
   import("./QuestionActionDialog").then((module) => module.QuestionActionDialog),

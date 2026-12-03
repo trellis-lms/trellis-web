@@ -20,7 +20,7 @@ import type {
   Prerequisite,
   VersionContent,
 } from "@/entities/instructor/courseVersion.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function InstructorLessonRules({
   record,
   lessonId,

@@ -8,7 +8,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { canReadTeachingCohort } from "@/entities/instructor/teachingGroups.preview";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function TeachingGroupsPage({ cohortId }: { cohortId?: string }) {
   const t = useTranslations("instructor.groups");
   const preview = useInstructorPreview();

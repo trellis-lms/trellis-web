@@ -10,7 +10,7 @@ import { gradingDraftTotal } from "@/entities/instructor/grading.validation";
 import { GRADING_ACTIONS } from "@/entities/instructor/grading.constants";
 import { INSTRUCTOR_ERRORS, INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/instructor.constants";
 import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { GradingHistory } from "./GradingHistory";
 export function ConfirmGradeDialog({
   submissionId,

@@ -6,25 +6,15 @@ import {
   gradingContext,
 } from "@/entities/instructor/grading.preview";
 import { GRADING_DELEGATION_STATES } from "@/entities/instructor/grading.constants";
-import type {
-  GradingDraft,
-  GradingCommand,
-  GradingResult,
-  GradingSubmission,
-  GradeEntry,
-} from "@/entities/instructor/grading.types";
+import type { GradingDraft, GradingSubmission, GradeEntry } from "@/entities/instructor/grading.types";
 import {
   TEACHING_FOUNDATIONS_ID,
   TEACHING_REMOVED_MEMBER_ID,
   NEW_ASSIGNMENT_KEY,
 } from "@/entities/instructor/teachingGroups.constants";
 import { applyTeachingCommand } from "@/entities/instructor/teachingGroups.preview";
-import type {
-  AssignmentInput,
-  TeachingCommand,
-  TeachingResult,
-} from "@/entities/instructor/teachingGroups.types";
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import type { AssignmentInput } from "@/entities/instructor/teachingGroups.types";
+import { useRef, useState, type ReactNode } from "react";
 import { canReadQuestion } from "@/entities/instructor/questionAuthoring.selectors";
 import { applyQuestionCommand } from "@/entities/instructor/questionAuthoring.preview";
 import { questionFormOf, questionPayloadOf } from "@/entities/instructor/questionAuthoring.validation";
@@ -34,8 +24,6 @@ import {
   QUESTION_ERRORS,
 } from "@/entities/instructor/questionAuthoring.constants";
 import type {
-  AuthoredQuestion,
-  AuthoredRevision,
   QuestionCommand,
   QuestionFormDraft,
   QuestionResult,
@@ -70,62 +58,15 @@ import type {
 import type { StudioLessonDraft } from "@/entities/learning/studio.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 
-type RulesDraft = { value: LessonRules; expectedRevision: number };
-type LessonDraft = { value: LessonEdit; expectedRevision: number };
-type InstructorContextValue = {
-  model: InstructorModel;
-  persona: InstructorPersona;
-  setPersona: (value: InstructorPersona) => void;
-  screen: ScreenState;
-  setScreen: (value: ScreenState) => void;
-  outcome: InstructorOutcome;
-  setOutcome: (value: InstructorOutcome) => void;
-  reset: () => void;
-  generation: number;
-  canRead: (record: InstructorCourse) => boolean;
-  canEdit: boolean;
-  selectedLesson: (record: InstructorCourse) => string | undefined;
-  selectLesson: (record: InstructorCourse, id: string) => void;
-  draftFor: (record: InstructorCourse, lesson: StudioLessonDraft) => LessonDraft;
-  updateDraft: (record: InstructorCourse, lesson: StudioLessonDraft, value: LessonEdit) => void;
-  reviewDraft: (record: InstructorCourse, lesson: StudioLessonDraft) => void;
-  selectedVersion: (record: InstructorCourse) => string;
-  selectVersion: (record: InstructorCourse, id: string) => void;
-  rulesDraftFor: (record: InstructorCourse, lessonId: string) => RulesDraft;
-  updateRulesDraft: (record: InstructorCourse, lessonId: string, value: LessonRules) => void;
-  reviewRulesDraft: (record: InstructorCourse, lessonId: string) => void;
-  hasUnsaved: (record: InstructorCourse) => boolean;
-  applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
-  questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
-  newQuestionDraft: (course: InstructorCourse) => QuestionFormDraft;
-  updateQuestionDraft: (key: string, value: QuestionFormDraft) => void;
-  reviewQuestionDraft: (key: string, expectedRevision: number) => void;
-  selectedQuestionRevision: (question: AuthoredQuestion) => string;
-  selectQuestionRevision: (question: AuthoredQuestion, id: string) => void;
-  applyQuestion: (command: QuestionCommand, generation: number) => QuestionResult;
-  assignmentDrafts: Record<string, AssignmentInput>;
-  updateAssignmentDraft: (key: string, input: AssignmentInput) => void;
-  applyTeaching: (command: TeachingCommand, generation: number) => TeachingResult;
-  membershipChanged: () => void;
-  notificationFailed: boolean;
-  setNotificationFailed: (value: boolean) => void;
-  gradingDraftFor: (submission: GradingSubmission) => GradingDraft;
-  updateGradingDraft: (submissionId: string, draft: GradingDraft) => void;
-  savedGradingFeedback: Record<string, string>;
-  saveGradingFeedback: (submissionId: string) => void;
-  applyGrading: (command: GradingCommand, generation: number) => GradingResult;
-  reviewGradingDraft: (submissionId: string) => void;
-  simulateConcurrentGrade: (submissionId: string) => void;
-  revokeGradingDelegations: () => void;
-  save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
-};
-const InstructorContext = createContext<InstructorContextValue | null>(null);
 function initialEdit(lesson: StudioLessonDraft): LessonEdit {
   return { ...lesson, duration: String(lesson.durationMinutes) };
 }
 const lessonKey = (record: InstructorCourse, id: string) =>
   `${record.course.slug}:${record.versioning.draft?.id}:${id}`;
 
+type RulesDraft = { value: LessonRules; expectedRevision: number };
+type LessonDraft = { value: LessonEdit; expectedRevision: number };
+import { InstructorContext } from "./InstructorPreviewContext";
 export function InstructorPreviewProvider({ children }: { children: ReactNode }) {
   const [model, setModel] = useState(createInstructorModel);
   const current = useRef(model);
@@ -596,14 +537,4 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       {children}
     </InstructorContext.Provider>
   );
-}
-export function useOptionalInstructorPreview(): InstructorContextValue | null {
-  return useContext(InstructorContext);
-}
-export function useInstructorPreview(): InstructorContextValue {
-  const context = useOptionalInstructorPreview();
-  if (!context) {
-    throw new Error("Instructor preview requires its provider");
-  }
-  return context;
 }

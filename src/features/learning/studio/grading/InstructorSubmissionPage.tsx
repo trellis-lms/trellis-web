@@ -15,7 +15,7 @@ import {
 } from "@/entities/instructor/grading.preview";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { GradingHistory } from "./GradingHistory";
 const GradingEditor = dynamic(() =>
   import("./SubmissionGradingEditor").then((module) => module.SubmissionGradingEditor),

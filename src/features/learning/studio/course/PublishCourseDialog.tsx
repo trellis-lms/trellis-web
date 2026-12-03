@@ -8,7 +8,7 @@ import { coursePreflight } from "@/entities/instructor/courseVersion.preview";
 import { VERSION_ACTIONS } from "@/entities/instructor/courseVersion.constants";
 import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
 import type { InstructorCourse, InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function PublishCourseDialog({
   record,
   onClose,

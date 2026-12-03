@@ -17,7 +17,7 @@ import { formatNumber } from "@/shared/lib/format";
 import type { InstructorCourse, InstructorError } from "@/entities/instructor/instructor.types";
 import { LESSON_KINDS } from "@/entities/learning/learning.constants";
 import type { StudioLessonDraft } from "@/entities/learning/studio.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 
 const FIELD_ERROR = "error" as const;
 

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
 import { InstructorCourseWorkspace } from "./InstructorCourseWorkspace";
 
 const LegacyCourseStudioPage = dynamic(() =>

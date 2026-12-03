@@ -17,7 +17,7 @@ import {
 import { editableQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { QuestionAuthoringForm } from "./QuestionAuthoringForm";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 const ActionDialog = dynamic(() =>

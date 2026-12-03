@@ -10,7 +10,7 @@ import { coursePreflight } from "@/entities/instructor/courseVersion.preview";
 import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
 import { instructorCan } from "@/entities/instructor/instructor.preview";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { CourseVersionControls } from "./CourseVersionControls";
 const PublishDialog = dynamic(() =>
   import("./PublishCourseDialog").then((module) => module.PublishCourseDialog),

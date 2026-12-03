@@ -10,7 +10,7 @@ import { validateGradingScores, gradingDraftTotal } from "@/entities/instructor/
 import { GRADING_ERRORS, GRADING_MIN_SCORE } from "@/entities/instructor/grading.constants";
 import type { GradingSubmission, GradingDraft } from "@/entities/instructor/grading.types";
 import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 const ConfirmDialog = dynamic(() =>
   import("./ConfirmGradeDialog").then((module) => module.ConfirmGradeDialog),
 );

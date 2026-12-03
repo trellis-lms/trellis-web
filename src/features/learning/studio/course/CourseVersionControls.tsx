@@ -6,7 +6,7 @@ import { Button } from "@astryxdesign/core/Button";
 import type { InstructorCourse } from "@/entities/instructor/instructor.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useRouter } from "@/i18n/navigation";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 const DraftDialog = dynamic(() =>
   import("./CreateCourseDraftDialog").then((module) => module.CreateCourseDraftDialog),
 );

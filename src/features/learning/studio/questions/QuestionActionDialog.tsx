@@ -10,7 +10,7 @@ import { QUESTION_ACTIONS } from "@/entities/instructor/questionAuthoring.consta
 import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
 import { canReadQuestion, resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
 import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 export type QuestionDialogTarget =
   | { kind: typeof QUESTION_ACTIONS.REVISE; questionId: string; revisionId: string }

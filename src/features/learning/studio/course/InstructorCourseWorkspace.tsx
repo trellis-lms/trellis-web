@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { cn } from "@/ui/lib/cn";
 import { CourseArtwork } from "../../shared/CourseArtwork";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { InstructorLessonEditor } from "./InstructorLessonEditor";
 
 export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }) {

@@ -18,7 +18,7 @@ import {
 import { editableQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
 import { QUESTION_KINDS } from "@/entities/learning/studio.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function InstructorQuestionBank() {
   const t = useTranslations("instructor.questions");
   const tLearning = useTranslations("learning");

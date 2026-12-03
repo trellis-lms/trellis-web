@@ -12,7 +12,7 @@ import type { VersionContent } from "@/entities/instructor/courseVersion.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useRouter } from "@/i18n/navigation";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { CourseVersionControls } from "./CourseVersionControls";
 export function InstructorVersionsPage({ courseSlug }: { courseSlug: string }) {
   const t = useTranslations("instructor");

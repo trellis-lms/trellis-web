@@ -18,7 +18,11 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { usePathname } from "@/i18n/navigation";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { InstructorPreviewProvider, useInstructorPreview } from "./InstructorPreviewProvider";
+import dynamic from "next/dynamic";
+import { useInstructorPreview } from "./InstructorPreviewContext";
+const InstructorPreviewProvider = dynamic(() =>
+  import("./InstructorPreviewProvider").then((module) => module.InstructorPreviewProvider),
+);
 
 type EnvironmentProps = {
   children: ReactNode;

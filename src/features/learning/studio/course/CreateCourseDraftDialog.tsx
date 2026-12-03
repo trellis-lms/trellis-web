@@ -11,7 +11,7 @@ import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
 import type { InstructorCourse, InstructorError } from "@/entities/instructor/instructor.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useRouter } from "@/i18n/navigation";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function CreateCourseDraftDialog({
   record,
   onClose,

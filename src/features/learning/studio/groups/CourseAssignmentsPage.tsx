@@ -16,7 +16,7 @@ import {
 } from "@/entities/instructor/teachingGroups.constants";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 const AssignmentDialog = dynamic(() =>
   import("./CourseAssignmentDialog").then((module) => module.CourseAssignmentDialog),
 );

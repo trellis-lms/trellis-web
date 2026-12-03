@@ -16,7 +16,7 @@ import {
 } from "@/entities/instructor/grading.preview";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewProvider";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function InstructorGradingQueue() {
   const t = useTranslations("instructor.grading");
   const locale = useLocale();
