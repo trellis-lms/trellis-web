@@ -1,0 +1,141 @@
+"use client";
+import { useLocale, useTranslations } from "next-intl";
+import { Avatar } from "@astryxdesign/core/Avatar";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { canReadReviewAttempt, attemptScore } from "@/entities/instructor/assessmentReview.preview";
+import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading.preview";
+import { instructorCan } from "@/entities/instructor/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/instructor.constants";
+import { resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { formatDateTime } from "@/shared/lib/format";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { QuestionPayloadView } from "../questions/QuestionPayloadView";
+export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
+  const t = useTranslations("instructor.assessments"),
+    tRoot = useTranslations("instructor"),
+    locale = useLocale(),
+    preview = useInstructorPreview();
+  const own = preview.model.assessmentAttempts.filter((item) =>
+    canReadReviewAttempt(preview.model, preview.persona, item),
+  );
+  const attempt = own.find((item) => item.id === attemptId);
+  if (!attemptId)
+    return (
+      <div className="flex min-w-0 flex-col gap-5">
+        <h1 className="text-2xl font-semibold">{t("reviewAttempts")}</h1>
+        <p className="text-sm text-fg-muted">{t("reviewNote")}</p>
+        <ul className="divide-y divide-border rounded-card border border-border bg-surface px-5">
+          {own.map((item) => {
+            const result = attemptScore(preview.model, item);
+            return (
+              <li key={item.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Avatar name={item.studentName} size="md" />
+                  <div>
+                    <h2 className="font-semibold">{item.studentName}</h2>
+                    <p className="mt-1 text-xs text-fg-muted">{formatDateTime(item.submittedAt, locale)}</p>
+                    <p className="mt-2 text-sm text-fg-brand">
+                      {t(result.pending ? "pendingTotal" : "completedTotal", {
+                        score: result.score,
+                        count: result.pending,
+                      })}
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  label={t("openAttempt")}
+                  href={STUDIO_ROUTES.studioAttemptReview(item.id)}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        {!own.length ? <EmptyState title={t("emptyAttempts")} description={t("reviewNote")} /> : null}
+      </div>
+    );
+  if (!attempt)
+    return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
+  const result = attemptScore(preview.model, attempt);
+  const course = preview.model.courses.find((item) => item.course.slug === attempt.courseSlug);
+  const version = course?.versioning.history.find((item) => item.id === attempt.versionId);
+  const assessment = version?.content.assessments.find((item) => item.id === attempt.assessmentId);
+  return (
+    <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-5">
+      <Button
+        size="sm"
+        variant="ghost"
+        label={t("reviewAttempts")}
+        href={STUDIO_ROUTES.studioAttemptReviews}
+      />
+      <header className="rounded-card border border-border bg-info-subtle p-5">
+        <h1 className="text-2xl font-semibold">{attempt.studentName}</h1>
+        <p className="mt-2 text-sm">{assessment?.title}</p>
+        <p className="mt-1 text-xs text-fg-muted">
+          {t("pinnedVersion", { number: version?.number ?? 1 })} ·{" "}
+          {formatDateTime(attempt.submittedAt, locale)}
+        </p>
+        <p className="mt-4 text-lg font-semibold">
+          {t(result.pending ? "pendingTotal" : "completedTotal", {
+            score: result.score,
+            count: result.pending,
+          })}
+        </p>
+        <p className="mt-2 text-xs text-fg-muted">{t("reviewNote")}</p>
+      </header>
+      <ol className="space-y-4">
+        {attempt.answers.map((answer, index) => {
+          const entry = resolveQuestionRevision(preview.model, answer.revisionId);
+          if (!entry) return null;
+          const manual = preview.model.gradingSubmissions.find(
+            (item) =>
+              item.id === answer.manualSubmissionId &&
+              canReadSubmission(preview.model, preview.persona, item),
+          );
+          const grade = manual?.grades.at(-1);
+          const points = manual ? (grade ? gradeTotal(grade) : null) : answer.points;
+          return (
+            <li key={answer.revisionId} className="min-w-0 rounded-card border border-border bg-surface p-5">
+              <p className="mb-3 text-xs font-semibold text-fg-brand">
+                {t("questionNumber", { number: index + 1, points: entry.revision.payload.points })}
+              </p>
+              <QuestionPayloadView
+                payload={entry.revision.payload}
+                showAnswers={instructorCan(preview.persona, C.ANSWER_READ)}
+              />
+              <h3 className="mt-5 text-sm font-semibold">{t("learnerAnswer")}</h3>
+              <p className="mt-2 rounded-control bg-canvas p-3 text-sm whitespace-pre-wrap">
+                {answer.text ||
+                  answer.selectedOptionIds
+                    .map(
+                      (id) =>
+                        entry.revision.payload.options.find((item) => item.id === id)?.text ??
+                        t("unavailableAnswer"),
+                    )
+                    .join(" · ") ||
+                  t("unanswered")}
+              </p>
+              <p className="mt-3 text-sm font-semibold">
+                {points === null
+                  ? t("manualPending")
+                  : t("scoreValue", { score: points, max: entry.revision.payload.points })}
+              </p>
+              {manual ? (
+                <Button
+                  className="mt-3"
+                  size="sm"
+                  variant="secondary"
+                  label={t("manualReview")}
+                  href={STUDIO_ROUTES.studioSubmission(manual.id)}
+                />
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}

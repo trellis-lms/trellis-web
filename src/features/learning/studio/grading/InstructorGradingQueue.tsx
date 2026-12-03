@@ -43,6 +43,13 @@ export function InstructorGradingQueue() {
     <div className="flex min-w-0 flex-col gap-5">
       <header>
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <Button
+          className="mt-3"
+          size="sm"
+          variant="secondary"
+          label={t("fullAttempts")}
+          href={STUDIO_ROUTES.studioAttemptReviews}
+        />
         <p className="mt-2 max-w-2xl text-sm text-fg-muted">{t("description")}</p>
       </header>
       <div className="grid gap-3 rounded-card border border-border bg-surface p-4 sm:grid-cols-2">
