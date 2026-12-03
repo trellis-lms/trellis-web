@@ -15,6 +15,9 @@ import { cn } from "@/ui/lib/cn";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import dynamic from "next/dynamic";
+const LessonToolPanel = dynamic(() =>
+  import("../resources/LessonToolPanel").then((module) => module.LessonToolPanel),
+);
 const LessonAccessPanel = dynamic(() =>
   import("../resources/LessonAccessPanel").then((module) => module.LessonAccessPanel),
 );
@@ -161,6 +164,12 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
               record={record}
               readOnly={readOnly}
               lesson={lesson}
+            />
+            <LessonToolPanel
+              key={`${versionId}:${lesson.id}`}
+              courseSlug={courseSlug}
+              lessonId={lesson.id}
+              versionId={versionId}
             />
             <LessonAccessPanel courseSlug={courseSlug} versionId={versionId} lessonId={lesson.id} />
             <InstructorLessonRules
