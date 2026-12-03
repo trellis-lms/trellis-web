@@ -40,7 +40,8 @@
     "certificates": "Certificates",
     "resources": "Resources",
     "cohorts": "Teaching groups",
-    "courseAssignments": "Course assignments"
+    "courseAssignments": "Course assignments",
+    "activity": "Activity history"
   },
   "languages": {
     "english": "English",

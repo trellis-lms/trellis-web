@@ -140,7 +140,10 @@ export function LearningShell({
                 item.key === "assignments" ? { ...item, key: "courseAssignments" as const } : item,
               ),
               ...(index === 0
-                ? [{ key: "cohorts" as const, icon: Users, href: STUDIO_ROUTES.studioCohorts }]
+                ? [
+                    { key: "cohorts" as const, icon: Users, href: STUDIO_ROUTES.studioCohorts },
+                    { key: "activity" as const, icon: FileText, href: STUDIO_ROUTES.studioActivity },
+                  ]
                 : []),
             ],
           }))

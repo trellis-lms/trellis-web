@@ -40,7 +40,8 @@
     "certificates": "证书",
     "resources": "资源",
     "cohorts": "教学小组",
-    "courseAssignments": "课程分配"
+    "courseAssignments": "课程分配",
+    "activity": "活动记录"
   },
   "languages": {
     "english": "英语",
