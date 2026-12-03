@@ -25,9 +25,13 @@ export function PublishCourseDialog({
   const [revision, setRevision] = useState(record.revision);
   const [error, setError] = useState<InstructorError | null>(null);
   const [reviewed, setReviewed] = useState(false);
-  const ready = coursePreflight(record, preview.hasUnsaved(record), preview.model.questionBank).every(
-    (item) => item.passed,
-  );
+  const ready = coursePreflight(
+    record,
+    preview.hasUnsaved(record),
+    preview.model.questionBank,
+    preview.model.learningDocuments,
+    preview.model.withdrawals,
+  ).every((item) => item.passed);
   return (
     <Dialog isOpen onOpenChange={onClose} purpose="form">
       <DialogHeader

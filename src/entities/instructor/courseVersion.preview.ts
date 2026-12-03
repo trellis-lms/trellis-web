@@ -1,3 +1,6 @@
+import { MATERIAL_STATES } from "./material.constants";
+import { documentEligible } from "./material.selectors";
+import type { LearningDocument, LessonWithdrawal } from "./material.types";
 import type { AuthoredQuestion } from "./questionAuthoring.types";
 import { validateQuestionPayload } from "./questionAuthoring.validation";
 import { DATASET_LICENSES, RIGHTS_STATES } from "@/entities/adminContent/adminContent.constants";
@@ -103,10 +106,18 @@ export function coursePreflight(
   record: InstructorCourse,
   hasUnsaved: boolean,
   questions: readonly AuthoredQuestion[],
+  documents: readonly LearningDocument[] = [],
+  withdrawals: readonly LessonWithdrawal[] = [],
 ): PreflightCheck[] {
   const content = workingVersionContent(record);
   const source = createContentModel().datasets.find(
     (item) => item.id === record.sourceReference?.datasetId && item.scope === record.scope,
+  );
+  const reviewedSource = documents.find(
+    (item) =>
+      item.courseSlug === record.course.slug &&
+      item.sourceId === record.sourceReference?.datasetId &&
+      item.version === record.sourceReference?.version,
   );
   return [
     {
@@ -135,12 +146,20 @@ export function coursePreflight(
     },
     {
       id: PREFLIGHT_CHECKS.SOURCE,
-      passed: Boolean(
-        source &&
-        source.rights === RIGHTS_STATES.APPROVED &&
-        source.license !== DATASET_LICENSES.UNKNOWN &&
-        source.versions.some((version) => version.version === record.sourceReference?.version),
-      ),
+      passed:
+        !withdrawals.some(
+          (item) =>
+            item.courseSlug === record.course.slug &&
+            record.lessons.some((lesson) => lesson.id === item.lessonId),
+        ) &&
+        Boolean(
+          reviewedSource
+            ? reviewedSource.state === MATERIAL_STATES.APPROVED && documentEligible(reviewedSource)
+            : source &&
+                source.rights === RIGHTS_STATES.APPROVED &&
+                source.license !== DATASET_LICENSES.UNKNOWN &&
+                source.versions.some((version) => version.version === record.sourceReference?.version),
+        ),
     },
     {
       id: PREFLIGHT_CHECKS.ASSESSMENTS,
@@ -229,7 +248,13 @@ export function applyVersionCommand(
   } else {
     if (
       !command.confirmed ||
-      !coursePreflight(record, command.hasUnsaved, model.questionBank).every((item) => item.passed)
+      !coursePreflight(
+        record,
+        command.hasUnsaved,
+        model.questionBank,
+        model.learningDocuments,
+        model.withdrawals,
+      ).every((item) => item.passed)
     )
       return { ok: false, error: VERSION_ERRORS.PREFLIGHT };
     const draft = record.versioning.draft;

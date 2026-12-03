@@ -14,6 +14,10 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { cn } from "@/ui/lib/cn";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import dynamic from "next/dynamic";
+const LessonAccessPanel = dynamic(() =>
+  import("../resources/LessonAccessPanel").then((module) => module.LessonAccessPanel),
+);
 import { InstructorLessonEditor } from "./InstructorLessonEditor";
 
 export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }) {
@@ -158,6 +162,7 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
               readOnly={readOnly}
               lesson={lesson}
             />
+            <LessonAccessPanel courseSlug={courseSlug} versionId={versionId} lessonId={lesson.id} />
             <InstructorLessonRules
               record={record}
               lessonId={lesson.id}

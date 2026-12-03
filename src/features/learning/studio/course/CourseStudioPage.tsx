@@ -3,7 +3,11 @@
 import dynamic from "next/dynamic";
 import { STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
 import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
-import { InstructorCourseWorkspace } from "./InstructorCourseWorkspace";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+const InstructorCourseWorkspace = dynamic(
+  () => import("./InstructorCourseWorkspace").then((module) => module.InstructorCourseWorkspace),
+  { loading: () => <Skeleton className="h-80 w-full rounded-card" /> },
+);
 
 const LegacyCourseStudioPage = dynamic(() =>
   import("./LegacyCourseStudioPage").then((module) => module.LegacyCourseStudioPage),
