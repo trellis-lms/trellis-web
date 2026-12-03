@@ -39,7 +39,13 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
-    preview.model.courses.some((record) => pathname === STUDIO_ROUTES.studioCourse(record.course.slug));
+    preview.model.courses.some((record) =>
+      [
+        STUDIO_ROUTES.studioCourse(record.course.slug),
+        STUDIO_ROUTES.studioPublish(record.course.slug),
+        STUDIO_ROUTES.studioVersions(record.course.slug),
+      ].includes(pathname),
+    );
   const denied = !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.COURSE_READ);
   const restricted = preview.persona !== INSTRUCTOR_PERSONAS.INSTRUCTOR && !courseRoute;
   const ownState = denied ? (

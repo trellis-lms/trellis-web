@@ -2,6 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
+import { Selector } from "@astryxdesign/core/Selector";
+import { versionContent } from "@/entities/instructor/courseVersion.preview";
+import { CourseVersionControls } from "./CourseVersionControls";
+import { InstructorLessonRules } from "./InstructorLessonRules";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ArrowLeft, BookOpen, FileText } from "@/ui/icons/lucide";
@@ -22,9 +26,14 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
   if (!record) {
     return <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />;
   }
-  const course = record.course;
+  const versionId = preview.selectedVersion(record);
+  const content = versionContent(record, versionId);
+  if (!content)
+    return <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />;
+  const readOnly = !preview.canEdit || versionId !== record.versioning.draft?.id;
+  const course = content.course;
   const selectedId = preview.selectedLesson(record);
-  const lesson = record.lessons.find((item) => item.id === selectedId);
+  const lesson = content.lessons.find((item) => item.id === selectedId);
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <Link
@@ -49,6 +58,48 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
           {tLearning(`studio.publishStates.${course.publishState}`)}
         </p>
       </header>
+      <section className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-4">
+        <Selector
+          label={t("versions.selected")}
+          value={versionId}
+          options={[
+            ...record.versioning.history.map((item) => ({
+              value: item.id,
+              label: t("versions.entry", { number: item.number, state: t(`versions.states.${item.state}`) }),
+            })),
+            ...(record.versioning.draft
+              ? [
+                  {
+                    value: record.versioning.draft.id,
+                    label: t("versions.entry", {
+                      number: record.versioning.draft.number,
+                      state: t("versions.states.draft"),
+                    }),
+                  },
+                ]
+              : []),
+          ]}
+          onChange={(id) => preview.selectVersion(record, id)}
+        />
+        {versionId !== record.versioning.draft?.id ? (
+          <p className="text-sm text-fg-muted">{t("versions.readOnly")}</p>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            label={t("versions.title")}
+            href={STUDIO_ROUTES.studioVersions(courseSlug)}
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            label={t("preflight.title")}
+            href={STUDIO_ROUTES.studioPublish(courseSlug)}
+          />
+          <CourseVersionControls record={record} />
+        </div>
+      </section>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <section className="min-w-0 rounded-card border border-border bg-surface p-4">
           <h2 className="flex items-center gap-2 text-base font-semibold">
@@ -89,11 +140,20 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
           </nav>
         </section>
         {lesson ? (
-          <InstructorLessonEditor
-            key={`${record.course.slug}:${lesson.id}`}
-            record={record}
-            lesson={lesson}
-          />
+          <div className="flex min-w-0 flex-col gap-4" key={`${versionId}:${lesson.id}`}>
+            <InstructorLessonEditor
+              key={`${record.course.slug}:${lesson.id}`}
+              record={record}
+              readOnly={readOnly}
+              lesson={lesson}
+            />
+            <InstructorLessonRules
+              record={record}
+              lessonId={lesson.id}
+              content={content}
+              readOnly={readOnly}
+            />
+          </div>
         ) : (
           <EmptyState title={t("course.noLesson")} description={t("course.noLessonDescription")} />
         )}

@@ -69,6 +69,136 @@
     "required": "Enter a lesson title and description.",
     "duration": "Enter a whole number of minutes between {min} and {max}.",
     "conflict": "The saved content changed. Review the current lesson before saving again.",
-    "failure": "The simulated save failed. Your edits are kept; try again."
+    "failure": "The simulated save failed. Your edits are kept; try again.",
+    "locked": "This edition is read-only. Open the current draft.",
+    "exists": "A draft is already open. Continue editing it instead of creating another.",
+    "summary": "Describe the planned changes and confirm creation.",
+    "self": "A lesson cannot require itself or its own knowledge check. Choose a different lesson.",
+    "cycle": "These requirements create a circular learning sequence. Remove a requirement shown in the sequence below.",
+    "target": "Choose a lesson or assessment in this course edition. Score conditions require an assessment.",
+    "score": "Enter a whole minimum score between 0 and 100.",
+    "taxonomy": "Choose at least one active goal from an available catalog edition. Remove retired goals.",
+    "language": "This goal belongs to another language. Choose a goal matching the course language.",
+    "preflight": "Publication is blocked. Resolve the checks and confirm the saved draft.",
+    "unsaved": "Save all draft edits before publishing."
+  },
+  "cancel": "Cancel",
+  "versions": {
+    "title": "Course versions",
+    "back": "Back to course",
+    "number": "Version {number}",
+    "entry": "Version {number} · {state}",
+    "selected": "Viewing version",
+    "openDraft": "Open current draft",
+    "create": "Create a new draft",
+    "createNote": "Start from a saved edition. The original stays unchanged. This preview permits one open draft per course; runtime policy still needs review.",
+    "source": "Start from version",
+    "summary": "What will change?",
+    "confirmCreate": "Create a separate draft and keep the source edition unchanged.",
+    "reviewConflict": "I reviewed the current saved information before trying again.",
+    "protectedTitle": "Published editions stay unchanged",
+    "protectedNote": "Review history, compare teaching content, or open a saved edition in view mode. Your unsaved lesson edits stay with their draft.",
+    "readOnly": "This saved edition is read-only. Open or create a draft to change teaching content.",
+    "you": "You · preview",
+    "by": "{name} · {date}",
+    "view": "View edition",
+    "compare": "Compare saved teaching content",
+    "earlier": "Compare from",
+    "later": "Compare with",
+    "references": "Learning that keeps an earlier edition",
+    "referenceNote": "Existing sample enrollments and completed attempts stay linked to their original edition. Publishing does not move learners or change past results.",
+    "referenceKinds": {
+      "enrollment": "Enrollment",
+      "attempt": "Completed attempt"
+    },
+    "minutes": "{count} minutes",
+    "noDraft": "No open draft",
+    "states": {
+      "draft": "Draft",
+      "published": "Published",
+      "unpublished": "Withdrawn"
+    }
+  },
+  "rules": {
+    "title": "Learning requirements and goals",
+    "description": "Set what learners need before this lesson and which skills they will practice.",
+    "prerequisites": "Before starting this lesson",
+    "combination": "Review preset: every listed condition must be met. This does not define the final product rule.",
+    "noPrerequisites": "No earlier lesson is required.",
+    "target": "Lesson or knowledge check in this edition",
+    "condition": "Requirement",
+    "score": "Minimum score (0–100)",
+    "kinds": {
+      "completed": "Completed",
+      "score": "Minimum assessment score"
+    },
+    "addRule": "Add requirement",
+    "removeNamed": "Remove {name}",
+    "unavailable": "Unavailable in this edition",
+    "learnerPreview": "Try a sample learner",
+    "previewNote": "Sample learner completed Pinyin and has no completed knowledge checks. Preview only; no learner progress is changed.",
+    "unlocked": "This lesson can be opened in the sample.",
+    "locked": "The sample learner must finish the requirements first.",
+    "graph": "Required learning sequence",
+    "graphRow": "{lesson} requires: {required}",
+    "outcomes": "Skills and learning goals",
+    "taxonomyNote": "CEFR and Chinese goals are independent sample catalogs. HSK labels are proposals under review, without an official edition or CEFR equivalence. At least one active goal is required by this preview.",
+    "framework": "Goal catalog",
+    "frameworks": {
+      "cefr": "English · CEFR sample",
+      "chineseSample": "Chinese · HSK proposal"
+    },
+    "taxonomyVersion": "Catalog edition",
+    "search": "Find a learning goal",
+    "outcomeChoice": "{level} · {label} · {state}",
+    "active": "Current sample",
+    "retired": "Retired sample",
+    "removeOutcome": "Remove goal",
+    "noMatches": "No matching goal. Try a different search or catalog.",
+    "save": "Save lesson requirements",
+    "saved": "Lesson requirements saved in this preview.",
+    "savedComparison": "Current saved requirements: {prerequisites}. Current goals: {outcomes}.",
+    "cyclePath": "Circular sequence: {path}"
+  },
+  "preflight": {
+    "title": "Review before publishing",
+    "description": "Checks use the saved draft, selected learning goals and referenced teaching materials. Failed or pending checks block publication.",
+    "checksTitle": "What needs attention?",
+    "pass": "Ready",
+    "blocked": "Needs attention",
+    "fix": "Open draft to fix",
+    "permission": "Publishing requires a separate responsibility. You can still review the checks.",
+    "publish": "Simulate publishing",
+    "confirmTitle": "Publish this saved draft?",
+    "confirmNote": "Create published version {number} from saved content. Earlier editions and existing learning records stay unchanged. This is a local preview only.",
+    "acknowledge": "I reviewed the saved draft and understand existing learners stay on their original edition.",
+    "published": "Simulated published version {number}. Existing learning records keep their original edition.",
+    "checks": {
+      "content": {
+        "title": "Lesson content",
+        "pass": "Saved lessons have a title, description and duration.",
+        "fix": "Complete and save the missing lesson content."
+      },
+      "rules": {
+        "title": "Learning conditions and goals",
+        "pass": "Saved requirements have no circular dependencies and use active goals in the course language.",
+        "fix": "Open each lesson and resolve circular requirements, missing goals or outdated catalogs."
+      },
+      "source": {
+        "title": "Permission to use teaching materials",
+        "pass": "The referenced source edition has approved usage rights in the sample review register.",
+        "fix": "A reviewed source edition is missing or its usage rights are unconfirmed. Ask the content reviewer to approve the material; rechecking does not grant permission."
+      },
+      "assessments": {
+        "title": "Knowledge-check editions",
+        "pass": "Sample knowledge checks keep their selected question editions. Question authoring is reviewed in the next phase.",
+        "fix": "Review missing or unready question editions before publishing."
+      },
+      "saved": {
+        "title": "All edits saved",
+        "pass": "This preview has no unsaved lesson or requirement edits for the current draft.",
+        "fix": "Return to the draft and save your lesson content and requirements. Unsubmitted edits are excluded from publication."
+      }
+    }
   }
 }

@@ -69,6 +69,136 @@
     "required": "Nhập tên và mô tả bài học.",
     "duration": "Nhập số phút nguyên từ {min} đến {max}.",
     "conflict": "Nội dung đang lưu đã thay đổi. Kiểm tra bài học hiện tại trước khi lưu lại.",
-    "failure": "Lưu mô phỏng thất bại. Nội dung nhập vẫn được giữ; hãy thử lại."
+    "failure": "Lưu mô phỏng thất bại. Nội dung nhập vẫn được giữ; hãy thử lại.",
+    "locked": "Phiên bản này chỉ để xem. Hãy mở bản nháp hiện tại.",
+    "exists": "Đã có bản nháp đang mở. Hãy tiếp tục bản đó thay vì tạo thêm.",
+    "summary": "Mô tả thay đổi dự định thực hiện và xác nhận tạo bản nháp.",
+    "self": "Bài học không thể yêu cầu hoàn thành chính nó hoặc bài kiểm tra của nó. Hãy chọn bài khác.",
+    "cycle": "Các điều kiện tạo thành vòng lặp học tập. Hãy bỏ một điều kiện trong thứ tự bên dưới.",
+    "target": "Chọn bài học hoặc bài kiểm tra trong cùng phiên bản khóa. Điều kiện điểm cần một bài kiểm tra.",
+    "score": "Nhập điểm tối thiểu là số nguyên từ 0 đến 100.",
+    "taxonomy": "Chọn ít nhất một mục tiêu còn hiệu lực trong bộ mục tiêu khả dụng và bỏ mục tiêu hết hiệu lực.",
+    "language": "Mục tiêu thuộc ngôn ngữ khác. Hãy chọn mục tiêu đúng ngôn ngữ khóa học.",
+    "preflight": "Chưa thể xuất bản. Hãy xử lý các mục kiểm tra và xác nhận bản nháp đã lưu.",
+    "unsaved": "Hãy lưu mọi thay đổi của bản nháp trước khi xuất bản."
+  },
+  "cancel": "Hủy",
+  "versions": {
+    "title": "Phiên bản khóa học",
+    "back": "Về khóa học",
+    "number": "Phiên bản {number}",
+    "entry": "Phiên bản {number} · {state}",
+    "selected": "Phiên bản đang xem",
+    "openDraft": "Mở bản nháp hiện tại",
+    "create": "Tạo bản nháp mới",
+    "createNote": "Bắt đầu từ phiên bản đã lưu và giữ nguyên bản gốc. Mô phỏng chỉ có một bản nháp mở cho mỗi khóa; quy tắc thực tế còn cần duyệt.",
+    "source": "Tạo từ phiên bản",
+    "summary": "Bạn dự định thay đổi gì?",
+    "confirmCreate": "Tạo bản nháp riêng và giữ nguyên phiên bản gốc.",
+    "reviewConflict": "Tôi đã kiểm tra thông tin đang lưu trước khi thử lại.",
+    "protectedTitle": "Giữ nguyên các phiên bản đã xuất bản",
+    "protectedNote": "Xem lịch sử, so sánh nội dung giảng dạy hoặc mở phiên bản cũ ở chế độ chỉ xem. Thay đổi chưa lưu vẫn được giữ cùng bản nháp.",
+    "readOnly": "Phiên bản đã lưu này chỉ dùng để xem. Hãy mở hoặc tạo bản nháp để chỉnh nội dung.",
+    "you": "Bạn · mô phỏng",
+    "by": "{name} · {date}",
+    "view": "Xem phiên bản",
+    "compare": "So sánh nội dung đã lưu",
+    "earlier": "So sánh từ",
+    "later": "So sánh với",
+    "references": "Lượt học đang giữ phiên bản cũ",
+    "referenceNote": "Lượt học và bài làm mẫu đã hoàn thành vẫn gắn với phiên bản ban đầu. Xuất bản không chuyển học viên hoặc thay đổi kết quả cũ.",
+    "referenceKinds": {
+      "enrollment": "Lượt học",
+      "attempt": "Bài làm đã hoàn thành"
+    },
+    "minutes": "{count} phút",
+    "noDraft": "Chưa có bản nháp đang mở",
+    "states": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "unpublished": "Đã ngừng xuất bản"
+    }
+  },
+  "rules": {
+    "title": "Điều kiện học và mục tiêu",
+    "description": "Xác định học viên cần hoàn thành gì trước bài này và kỹ năng sẽ luyện tập.",
+    "prerequisites": "Trước khi bắt đầu bài học",
+    "combination": "Quy tắc mẫu để review: cần đạt tất cả điều kiện đã liệt kê. Đây chưa phải quy tắc sản phẩm chính thức.",
+    "noPrerequisites": "Không yêu cầu hoàn thành bài trước.",
+    "target": "Bài học hoặc bài kiểm tra trong phiên bản này",
+    "condition": "Điều kiện cần đạt",
+    "score": "Điểm tối thiểu (0–100)",
+    "kinds": {
+      "completed": "Đã hoàn thành",
+      "score": "Điểm kiểm tra tối thiểu"
+    },
+    "addRule": "Thêm điều kiện",
+    "removeNamed": "Bỏ {name}",
+    "unavailable": "Không có trong phiên bản này",
+    "learnerPreview": "Thử với học viên mẫu",
+    "previewNote": "Học viên mẫu đã hoàn thành Pinyin và chưa làm bài kiểm tra. Đây là mô phỏng, không thay đổi tiến độ của học viên.",
+    "unlocked": "Học viên mẫu có thể mở bài này.",
+    "locked": "Học viên mẫu cần hoàn thành điều kiện trước.",
+    "graph": "Thứ tự học cần hoàn thành",
+    "graphRow": "{lesson} yêu cầu: {required}",
+    "outcomes": "Kỹ năng và mục tiêu học tập",
+    "taxonomyNote": "CEFR và mục tiêu tiếng Trung là hai bộ mẫu độc lập. Nhãn HSK đang được đề xuất để review, chưa xác định phiên bản chính thức hay quy đổi sang CEFR. Mô phỏng yêu cầu ít nhất một mục tiêu còn hiệu lực.",
+    "framework": "Bộ mục tiêu",
+    "frameworks": {
+      "cefr": "Tiếng Anh · CEFR mẫu",
+      "chineseSample": "Tiếng Trung · đề xuất HSK"
+    },
+    "taxonomyVersion": "Phiên bản bộ mục tiêu",
+    "search": "Tìm mục tiêu học tập",
+    "outcomeChoice": "{level} · {label} · {state}",
+    "active": "Mẫu còn hiệu lực",
+    "retired": "Mẫu hết hiệu lực",
+    "removeOutcome": "Bỏ mục tiêu",
+    "noMatches": "Không có mục tiêu phù hợp. Hãy đổi từ khóa hoặc bộ mục tiêu.",
+    "save": "Lưu điều kiện và mục tiêu",
+    "saved": "Đã lưu điều kiện và mục tiêu trong phiên mô phỏng.",
+    "savedComparison": "Điều kiện đang lưu: {prerequisites}. Mục tiêu đang lưu: {outcomes}.",
+    "cyclePath": "Thứ tự học bị vòng lặp: {path}"
+  },
+  "preflight": {
+    "title": "Kiểm tra trước khi xuất bản",
+    "description": "Kiểm tra dựa trên bản nháp đã lưu, mục tiêu đã chọn và nguồn học liệu đang dùng. Mục chưa đạt hoặc chưa kiểm tra sẽ chặn xuất bản.",
+    "checksTitle": "Những gì cần kiểm tra",
+    "pass": "Đã sẵn sàng",
+    "blocked": "Cần xử lý",
+    "fix": "Mở bản nháp để sửa",
+    "permission": "Xuất bản cần trách nhiệm được cấp riêng. Bạn vẫn có thể xem kết quả kiểm tra.",
+    "publish": "Mô phỏng xuất bản",
+    "confirmTitle": "Xuất bản bản nháp đã lưu này?",
+    "confirmNote": "Tạo phiên bản {number} từ nội dung đã lưu. Phiên bản cũ và lượt học hiện có được giữ nguyên. Thao tác chỉ có hiệu lực trong phiên mô phỏng.",
+    "acknowledge": "Tôi đã kiểm tra bản nháp đã lưu và hiểu học viên hiện có vẫn dùng phiên bản ban đầu.",
+    "published": "Đã mô phỏng xuất bản phiên bản {number}. Các lượt học hiện có vẫn giữ phiên bản ban đầu.",
+    "checks": {
+      "content": {
+        "title": "Nội dung bài học",
+        "pass": "Các bài đã lưu có tên, mô tả và thời lượng.",
+        "fix": "Bổ sung và lưu nội dung bài còn thiếu."
+      },
+      "rules": {
+        "title": "Điều kiện học và mục tiêu",
+        "pass": "Điều kiện không có vòng lặp và mục tiêu còn hiệu lực, đúng ngôn ngữ khóa học.",
+        "fix": "Mở từng bài để sửa điều kiện vòng lặp, mục tiêu còn thiếu hoặc bộ mục tiêu hết hiệu lực."
+      },
+      "source": {
+        "title": "Quyền sử dụng học liệu",
+        "pass": "Phiên bản nguồn đang dùng đã được duyệt quyền sử dụng trong sổ kiểm tra mẫu.",
+        "fix": "Chưa có phiên bản nguồn được duyệt hoặc chưa xác nhận quyền sử dụng. Hãy nhờ người kiểm duyệt học liệu xác nhận; kiểm tra lại không tự cấp quyền."
+      },
+      "assessments": {
+        "title": "Phiên bản câu hỏi kiểm tra",
+        "pass": "Bài kiểm tra mẫu giữ các phiên bản câu hỏi đã chọn. Luồng biên soạn câu hỏi sẽ được review ở phase tiếp theo.",
+        "fix": "Kiểm tra các phiên bản câu hỏi còn thiếu hoặc chưa sẵn sàng trước khi xuất bản."
+      },
+      "saved": {
+        "title": "Đã lưu mọi thay đổi",
+        "pass": "Bản nháp hiện tại không còn thay đổi bài học hoặc điều kiện chưa lưu trong phiên này.",
+        "fix": "Về bản nháp để lưu nội dung và điều kiện học. Thay đổi chưa lưu sẽ không được xuất bản."
+      }
+    }
   }
 }

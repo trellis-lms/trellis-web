@@ -69,6 +69,136 @@
     "required": "请输入课时名称和说明。",
     "duration": "请输入 {min} 至 {max} 之间的整数分钟。",
     "conflict": "已保存内容发生变化。再次保存前请检查当前课时。",
-    "failure": "模拟保存失败。修改已保留，请重试。"
+    "failure": "模拟保存失败。修改已保留，请重试。",
+    "locked": "此版本为只读。请打开当前草稿。",
+    "exists": "已有正在编辑的草稿。请继续编辑该草稿。",
+    "summary": "请说明计划修改的内容并确认创建。",
+    "self": "课时不能要求先完成自身或自身的测验。请选择其他课时。",
+    "cycle": "这些条件形成循环学习顺序。请移除下方顺序中的一个条件。",
+    "target": "请选择同一课程版本中的课时或测验。分数条件必须针对测验。",
+    "score": "请输入 0 到 100 之间的整数最低分。",
+    "taxonomy": "请从可用目录选择至少一个有效目标，并移除已停用目标。",
+    "language": "此目标属于其他语言。请选择与课程语言一致的目标。",
+    "preflight": "无法发布。请处理检查项并确认保存的草稿。",
+    "unsaved": "发布前请保存草稿的全部修改。"
+  },
+  "cancel": "取消",
+  "versions": {
+    "title": "课程版本",
+    "back": "返回课程",
+    "number": "版本 {number}",
+    "entry": "版本 {number} · {state}",
+    "selected": "当前查看的版本",
+    "openDraft": "打开当前草稿",
+    "create": "创建新草稿",
+    "createNote": "从已保存的版本开始，原版保持不变。此预览每门课程只允许一个草稿；实际规则仍需确认。",
+    "source": "基于哪个版本",
+    "summary": "计划修改什么？",
+    "confirmCreate": "创建独立草稿并保留原始版本。",
+    "reviewConflict": "我已检查当前保存的信息，然后重试。",
+    "protectedTitle": "已发布版本保持不变",
+    "protectedNote": "查看历史、比较教学内容或以只读模式打开已保存的版本。未保存的修改仍保留在所属草稿中。",
+    "readOnly": "此版本为只读。请打开或创建草稿以修改教学内容。",
+    "you": "您 · 预览",
+    "by": "{name} · {date}",
+    "view": "查看版本",
+    "compare": "比较已保存的教学内容",
+    "earlier": "比较起始版本",
+    "later": "比较目标版本",
+    "references": "继续使用旧版的学习记录",
+    "referenceNote": "现有示例学习记录和已完成的作答仍使用原版本。发布不会迁移学员或更改历史成绩。",
+    "referenceKinds": {
+      "enrollment": "学习记录",
+      "attempt": "已完成的作答"
+    },
+    "minutes": "{count} 分钟",
+    "noDraft": "没有正在编辑的草稿",
+    "states": {
+      "draft": "草稿",
+      "published": "已发布",
+      "unpublished": "已下架"
+    }
+  },
+  "rules": {
+    "title": "学习条件与目标",
+    "description": "设置本课开始前的要求，以及学员将练习的技能。",
+    "prerequisites": "开始本课之前",
+    "combination": "评审示例：所有列出的条件都必须满足。这不是最终产品规则。",
+    "noPrerequisites": "无需先完成其他课程内容。",
+    "target": "本版本中的课时或知识测验",
+    "condition": "需要满足的条件",
+    "score": "最低分数（0–100）",
+    "kinds": {
+      "completed": "已完成",
+      "score": "测验最低分数"
+    },
+    "addRule": "添加条件",
+    "removeNamed": "移除 {name}",
+    "unavailable": "此版本中不可用",
+    "learnerPreview": "以示例学员试用",
+    "previewNote": "示例学员已完成拼音课，尚未完成知识测验。仅供预览，不会修改学员进度。",
+    "unlocked": "示例学员可以打开本课。",
+    "locked": "示例学员需要先满足学习条件。",
+    "graph": "需要完成的学习顺序",
+    "graphRow": "{lesson} 的前置要求：{required}",
+    "outcomes": "技能与学习目标",
+    "taxonomyNote": "CEFR 与中文学习目标使用独立的示例目录。HSK 标签仍在评审，未指定正式版本，也不与 CEFR 自动换算。此预览要求至少选择一个有效目标。",
+    "framework": "目标目录",
+    "frameworks": {
+      "cefr": "英语 · CEFR 示例",
+      "chineseSample": "中文 · HSK 提案"
+    },
+    "taxonomyVersion": "目录版本",
+    "search": "查找学习目标",
+    "outcomeChoice": "{level} · {label} · {state}",
+    "active": "当前示例",
+    "retired": "已停用示例",
+    "removeOutcome": "移除目标",
+    "noMatches": "没有匹配的目标。请更改搜索词或目录。",
+    "save": "保存条件与目标",
+    "saved": "已在预览中保存条件与目标。",
+    "savedComparison": "当前保存的条件：{prerequisites}。当前目标：{outcomes}。",
+    "cyclePath": "循环学习顺序：{path}"
+  },
+  "preflight": {
+    "title": "发布前检查",
+    "description": "检查依据已保存的草稿、所选学习目标和引用的教学资料。未通过或待检查的项目会阻止发布。",
+    "checksTitle": "哪些项目需要处理？",
+    "pass": "已就绪",
+    "blocked": "需要处理",
+    "fix": "打开草稿修正",
+    "permission": "发布需要单独授权。您仍可查看检查结果。",
+    "publish": "模拟发布",
+    "confirmTitle": "发布这份已保存的草稿？",
+    "confirmNote": "从已保存内容创建已发布版本 {number}。旧版及现有学习记录保持不变。此操作仅作用于本地预览。",
+    "acknowledge": "我已检查保存的草稿，并了解现有学员仍使用原版本。",
+    "published": "已模拟发布版本 {number}。现有学习记录仍使用原版本。",
+    "checks": {
+      "content": {
+        "title": "课时内容",
+        "pass": "保存的课时均有标题、说明和时长。",
+        "fix": "补全并保存缺失的课时内容。"
+      },
+      "rules": {
+        "title": "学习条件与目标",
+        "pass": "保存的条件不存在循环依赖，目标有效且与课程语言一致。",
+        "fix": "请逐课修正循环条件、缺失目标或失效目录。"
+      },
+      "source": {
+        "title": "教学资料使用权",
+        "pass": "引用的资料版本已在示例审核记录中获准使用。",
+        "fix": "缺少已审核的资料版本或使用权尚未确认。请联系内容审核人员；重新检查不会自动授权。"
+      },
+      "assessments": {
+        "title": "测验题目版本",
+        "pass": "示例测验保留所选的题目版本。题目编写将在下一阶段评审。",
+        "fix": "发布前请检查缺失或未就绪的题目版本。"
+      },
+      "saved": {
+        "title": "修改已全部保存",
+        "pass": "当前草稿在此预览中没有未保存的课时或条件修改。",
+        "fix": "返回草稿保存内容和学习条件。未保存的修改不会被发布。"
+      }
+    }
   }
 }

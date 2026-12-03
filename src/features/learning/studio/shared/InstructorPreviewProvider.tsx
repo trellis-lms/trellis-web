@@ -1,6 +1,9 @@
 "use client";
 
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { applyVersionCommand } from "@/entities/instructor/courseVersion.preview";
+import type { LessonRules, VersionCommand } from "@/entities/instructor/courseVersion.types";
+import { VERSION_ACTIONS } from "@/entities/instructor/courseVersion.constants";
 import { createInstructorModel } from "@/entities/instructor/instructor.fixtures";
 import {
   INSTRUCTOR_CAPABILITIES,
@@ -25,6 +28,7 @@ import type {
 import type { StudioLessonDraft } from "@/entities/learning/studio.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 
+type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 type InstructorContextValue = {
   model: InstructorModel;
@@ -43,13 +47,21 @@ type InstructorContextValue = {
   draftFor: (record: InstructorCourse, lesson: StudioLessonDraft) => LessonDraft;
   updateDraft: (record: InstructorCourse, lesson: StudioLessonDraft, value: LessonEdit) => void;
   reviewDraft: (record: InstructorCourse, lesson: StudioLessonDraft) => void;
+  selectedVersion: (record: InstructorCourse) => string;
+  selectVersion: (record: InstructorCourse, id: string) => void;
+  rulesDraftFor: (record: InstructorCourse, lessonId: string) => RulesDraft;
+  updateRulesDraft: (record: InstructorCourse, lessonId: string, value: LessonRules) => void;
+  reviewRulesDraft: (record: InstructorCourse, lessonId: string) => void;
+  hasUnsaved: (record: InstructorCourse) => boolean;
+  applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
   save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 const InstructorContext = createContext<InstructorContextValue | null>(null);
 function initialEdit(lesson: StudioLessonDraft): LessonEdit {
   return { ...lesson, duration: String(lesson.durationMinutes) };
 }
-const lessonKey = (slug: string, id: string) => `${slug}:${id}`;
+const lessonKey = (record: InstructorCourse, id: string) =>
+  `${record.course.slug}:${record.versioning.draft?.id}:${id}`;
 
 export function InstructorPreviewProvider({ children }: { children: ReactNode }) {
   const [model, setModel] = useState(createInstructorModel);
@@ -62,6 +74,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   const [generation, setGeneration] = useState(0);
   const epoch = useRef(generation);
   const [drafts, setDrafts] = useState<Record<string, LessonDraft>>({});
+  const [versions, setVersions] = useState<Record<string, string>>({});
+  const [ruleDrafts, setRuleDrafts] = useState<Record<string, RulesDraft>>({});
   const [selected, setSelected] = useState<Record<string, string>>({});
   const canRead = (record: InstructorCourse) => instructorCanReadCourse(persona, record);
   const canEdit = instructorCan(persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE);
@@ -70,7 +84,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     current.current = next;
     setModel(next);
     setDrafts({});
+    setRuleDrafts({});
     setSelected({});
+    setVersions({});
     epoch.current += 1;
     setGeneration(epoch.current);
     setScreen(SCREEN_STATES.READY);
@@ -81,6 +97,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     actor.current = value;
     setPersonaState(value);
     setDrafts({});
+    setRuleDrafts({});
     epoch.current += 1;
     setGeneration(epoch.current);
   }
@@ -90,7 +107,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   }
   function draftFor(record: InstructorCourse, lesson: StudioLessonDraft): LessonDraft {
     return (
-      drafts[lessonKey(record.course.slug, lesson.id)] ?? {
+      drafts[lessonKey(record, lesson.id)] ?? {
         value: initialEdit(lesson),
         expectedRevision: record.lessonRevisions[lesson.id] ?? record.revision,
       }
@@ -104,7 +121,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       return;
     }
     setDrafts((previous) => {
-      const key = lessonKey(record.course.slug, lesson.id);
+      const key = lessonKey(record, lesson.id);
       return {
         ...previous,
         [key]: {
@@ -127,7 +144,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       return;
     }
     setDrafts((previous) => {
-      const key = lessonKey(record.course.slug, lesson.id);
+      const key = lessonKey(record, lesson.id);
       const draft = previous[key];
       return draft ? { ...previous, [key]: { ...draft, expectedRevision: revision } } : previous;
     });
@@ -146,9 +163,63 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       current.current = result.model;
       setModel(result.model);
       setDrafts((previous) => {
-        const target = lessonKey(command.courseSlug, command.lesson.id);
+        const target = `${command.courseSlug}:${command.draftId}:${command.lesson.id}`;
         return Object.fromEntries(Object.entries(previous).filter(([key]) => key !== target));
       });
+    }
+    return result;
+  }
+  function rulesDraftFor(record: InstructorCourse, lessonId: string): RulesDraft {
+    return (
+      ruleDrafts[lessonKey(record, lessonId)] ?? {
+        value: record.versioning.rules[lessonId] ?? { prerequisites: [], outcomeIds: [] },
+        expectedRevision: record.revision,
+      }
+    );
+  }
+  function hasUnsaved(record: InstructorCourse): boolean {
+    return record.lessons.some((lesson) => {
+      const input = drafts[lessonKey(record, lesson.id)]?.value;
+      const rules = ruleDrafts[lessonKey(record, lesson.id)]?.value;
+      return (
+        Boolean(
+          input &&
+          (input.title !== lesson.title ||
+            input.description !== lesson.description ||
+            input.kind !== lesson.kind ||
+            input.duration !== String(lesson.durationMinutes)),
+        ) || Boolean(rules && JSON.stringify(rules) !== JSON.stringify(record.versioning.rules[lesson.id]))
+      );
+    });
+  }
+  function applyVersion(command: VersionCommand, expectedGeneration: number): InstructorResult {
+    if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+    const record = current.current.courses.find((item) => item.course.slug === command.courseSlug);
+    const nextCommand =
+      command.kind === VERSION_ACTIONS.PUBLISH && record
+        ? { ...command, hasUnsaved: hasUnsaved(record) }
+        : command;
+    const result = applyVersionCommand(current.current, nextCommand, {
+      persona: actor.current,
+      outcome: nextOutcome.current,
+    });
+    setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+    if (result.ok) {
+      current.current = result.model;
+      setModel(result.model);
+      if (command.kind === VERSION_ACTIONS.RULES) {
+        setRuleDrafts((previous) =>
+          Object.fromEntries(
+            Object.entries(previous).filter(
+              ([key]) => key !== `${command.courseSlug}:${command.draftId}:${command.lessonId}`,
+            ),
+          ),
+        );
+      } else {
+        setVersions((previous) =>
+          Object.fromEntries(Object.entries(previous).filter(([key]) => key !== command.courseSlug)),
+        );
+      }
     }
     return result;
   }
@@ -176,6 +247,37 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         updateDraft,
         save,
         reviewDraft,
+        selectedVersion: (record) =>
+          versions[record.course.slug] ??
+          record.versioning.draft?.id ??
+          record.versioning.history.at(-1)?.id ??
+          "",
+        selectVersion: (record, id) => {
+          if (
+            canRead(record) &&
+            (record.versioning.draft?.id === id || record.versioning.history.some((item) => item.id === id))
+          )
+            setVersions((previous) => ({ ...previous, [record.course.slug]: id }));
+        },
+        rulesDraftFor,
+        updateRulesDraft: (record, lessonId, value) => {
+          if (!canRead(record) || !canEdit || !record.versioning.draft) return;
+          const key = lessonKey(record, lessonId);
+          setRuleDrafts((previous) => ({
+            ...previous,
+            [key]: { value, expectedRevision: previous[key]?.expectedRevision ?? record.revision },
+          }));
+        },
+        reviewRulesDraft: (record, lessonId) => {
+          const key = lessonKey(record, lessonId);
+          setRuleDrafts((previous) =>
+            previous[key]
+              ? { ...previous, [key]: { ...previous[key], expectedRevision: record.revision } }
+              : previous,
+          );
+        },
+        hasUnsaved,
+        applyVersion,
       }}
     >
       {children}

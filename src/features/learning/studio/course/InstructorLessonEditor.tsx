@@ -24,9 +24,11 @@ const FIELD_ERROR = "error" as const;
 export function InstructorLessonEditor({
   record,
   lesson,
+  readOnly = false,
 }: {
   record: InstructorCourse;
   lesson: StudioLessonDraft;
+  readOnly?: boolean;
 }) {
   const t = useTranslations("instructor");
   const locale = useLocale();
@@ -39,7 +41,10 @@ export function InstructorLessonEditor({
       : t(`errors.${code}`);
   const tKinds = useTranslations("learning.lessonKinds");
   const preview = useInstructorPreview();
-  const draft = preview.draftFor(record, lesson);
+  const canEdit = preview.canEdit && !readOnly;
+  const draft = readOnly
+    ? { value: { ...lesson, duration: String(lesson.durationMinutes) }, expectedRevision: 0 }
+    : preview.draftFor(record, lesson);
   const input = draft.value;
   const [pending, setPending] = useState(false);
   const busy = useRef(false);
@@ -57,7 +62,7 @@ export function InstructorLessonEditor({
   };
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy.current || !preview.canEdit || !dirty || (error === INSTRUCTOR_ERRORS.CONFLICT && !reviewed)) {
+    if (busy.current || !canEdit || !dirty || (error === INSTRUCTOR_ERRORS.CONFLICT && !reviewed)) {
       return;
     }
     busy.current = true;
@@ -66,6 +71,7 @@ export function InstructorLessonEditor({
     const generation = preview.generation;
     const command = {
       courseSlug: record.course.slug,
+      draftId: record.versioning.draft?.id ?? "",
       lesson: input,
       expectedRevision: draft.expectedRevision,
     };
@@ -93,7 +99,7 @@ export function InstructorLessonEditor({
           {t(dirty ? "course.unsaved" : "course.stored")}
         </p>
       </header>
-      {!preview.canEdit ? (
+      {!canEdit ? (
         <p className="mb-4 rounded-control bg-info-subtle p-3 text-sm text-fg-brand">
           {t("course.readOnly")}
         </p>
@@ -104,7 +110,7 @@ export function InstructorLessonEditor({
           value={input.title}
           onChange={(title) => change({ title })}
           isRequired
-          isReadOnly={!preview.canEdit}
+          isReadOnly={!canEdit}
           isDisabled={pending}
           status={
             error === INSTRUCTOR_ERRORS.REQUIRED && !input.title.trim()
@@ -123,7 +129,7 @@ export function InstructorLessonEditor({
               }
             }}
             options={Object.values(LESSON_KINDS).map((value) => ({ value, label: tKinds(value) }))}
-            isReadOnly={!preview.canEdit}
+            isReadOnly={!canEdit}
             isDisabled={pending}
           />
           <TextInput
@@ -132,7 +138,7 @@ export function InstructorLessonEditor({
             onChange={(duration) => change({ duration })}
             inputMode="numeric"
             isRequired
-            isReadOnly={!preview.canEdit}
+            isReadOnly={!canEdit}
             isDisabled={pending}
             status={
               error === INSTRUCTOR_ERRORS.DURATION
@@ -147,7 +153,7 @@ export function InstructorLessonEditor({
           onChange={(description) => change({ description })}
           rows={4}
           isRequired
-          isReadOnly={!preview.canEdit}
+          isReadOnly={!canEdit}
           isDisabled={pending}
           status={
             error === INSTRUCTOR_ERRORS.REQUIRED && !input.description.trim()
@@ -185,7 +191,7 @@ export function InstructorLessonEditor({
             {t("course.saved")}
           </p>
         ) : null}
-        {preview.canEdit ? (
+        {canEdit ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-fg-muted">{t("course.draftNote")}</p>
             <Button

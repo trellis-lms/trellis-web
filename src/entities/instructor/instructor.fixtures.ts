@@ -4,7 +4,8 @@ import { LESSON_KINDS, COURSE_LANGUAGES, COURSE_ART } from "@/entities/learning/
 import { PUBLISH_STATES, LESSON_VISIBILITIES } from "@/entities/learning/studio.constants";
 import type { StudioCourseRow, StudioLessonDraft } from "@/entities/learning/studio.types";
 import { INSTRUCTOR_SCOPES, INSTRUCTOR_NOW } from "./instructor.constants";
-import type { InstructorModel } from "./instructor.types";
+import { createCourseVersioning } from "./courseVersion.fixtures";
+import type { InstructorCourse, InstructorModel } from "./instructor.types";
 
 export function createInstructorModel(): InstructorModel {
   const rowFor = (slug: string): StudioCourseRow => {
@@ -59,70 +60,76 @@ export function createInstructorModel(): InstructorModel {
     visibility: LESSON_VISIBILITIES.VISIBLE,
     tags: ["Reading", "English A1"],
   };
-  const model: InstructorModel = {
-    courses: [
-      {
-        scope: INSTRUCTOR_SCOPES.ACADEMY,
-        sourceReference: null,
-        revision: 1,
-        lessonRevisions: {},
-        course: {
-          ...STUDIO_COURSE,
-          modules: STUDIO_COURSE.modules.map((module) => ({
-            ...module,
-            lessons: module.lessons.map((item) => ({ ...item })),
-          })),
-        },
-        row: rowFor(STUDIO_COURSE.slug),
-        lessons: chineseLessons,
+  const records: Omit<InstructorCourse, "versioning">[] = [
+    {
+      scope: INSTRUCTOR_SCOPES.ACADEMY,
+      sourceReference: null,
+      revision: 1,
+      lessonRevisions: {},
+      course: {
+        ...STUDIO_COURSE,
+        modules: STUDIO_COURSE.modules.map((module) => ({
+          ...module,
+          lessons: module.lessons.map((item) => ({ ...item })),
+        })),
       },
-      {
-        scope: INSTRUCTOR_SCOPES.ACADEMY,
-        sourceReference: { datasetId: "dataset-language", version: 8 },
-        revision: 1,
-        lessonRevisions: {},
-        course: {
-          slug: "english-everyday-communication",
-          title: "English for Everyday Communication",
-          art: COURSE_ART.LANDMARK,
-          language: COURSE_LANGUAGES.ENGLISH,
-          publishState: PUBLISH_STATES.DRAFT,
-          savedMinutesAgo: 0,
-          openLesson: reading,
-          modules: [
-            {
-              id: "reading-notices",
-              number: 1,
-              title: "Everyday reading",
-              durationMinutes: 15,
-              lessons: [reading],
-            },
-          ],
-        },
-        row: { ...rowFor("english-everyday-communication"), updatedAt: INSTRUCTOR_NOW },
-        lessons: [reading],
+      row: rowFor(STUDIO_COURSE.slug),
+      lessons: chineseLessons,
+    },
+    {
+      scope: INSTRUCTOR_SCOPES.ACADEMY,
+      sourceReference: { datasetId: "dataset-language", version: 8 },
+      revision: 1,
+      lessonRevisions: {},
+      course: {
+        slug: "english-everyday-communication",
+        title: "English for Everyday Communication",
+        art: COURSE_ART.LANDMARK,
+        language: COURSE_LANGUAGES.ENGLISH,
+        publishState: PUBLISH_STATES.DRAFT,
+        savedMinutesAgo: 0,
+        openLesson: reading,
+        modules: [
+          {
+            id: "reading-notices",
+            number: 1,
+            title: "Everyday reading",
+            durationMinutes: 15,
+            lessons: [reading],
+          },
+        ],
       },
-      {
-        scope: INSTRUCTOR_SCOPES.RESEARCH,
-        sourceReference: null,
-        revision: 1,
-        lessonRevisions: {},
-        course: {
-          ...STUDIO_COURSE,
-          slug: "business-chinese",
-          title: "Business Chinese",
-          art: COURSE_ART.SKYLINE,
-          modules: [],
-          openLesson: STUDIO_COURSE.openLesson,
-        },
-        row: rowFor("business-chinese"),
-        lessons: [],
+      row: { ...rowFor("english-everyday-communication"), updatedAt: INSTRUCTOR_NOW },
+      lessons: [reading],
+    },
+    {
+      scope: INSTRUCTOR_SCOPES.RESEARCH,
+      sourceReference: null,
+      revision: 1,
+      lessonRevisions: {},
+      course: {
+        ...STUDIO_COURSE,
+        slug: "business-chinese",
+        title: "Business Chinese",
+        art: COURSE_ART.SKYLINE,
+        modules: [],
+        openLesson: STUDIO_COURSE.openLesson,
       },
-    ],
-  };
+      row: rowFor("business-chinese"),
+      lessons: [],
+    },
+  ];
   return {
-    courses: model.courses.map((record) => ({
+    courses: records.map((record) => ({
       ...record,
+      versioning: createCourseVersioning(record),
+      row: {
+        ...record.row,
+        versionCount: 1,
+        publishState: PUBLISH_STATES.DRAFT,
+        learnerCount: record.lessons.length ? 1 : 0,
+        updatedAt: INSTRUCTOR_NOW,
+      },
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
   };

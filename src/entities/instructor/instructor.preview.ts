@@ -1,3 +1,4 @@
+import { VERSION_ERRORS } from "./courseVersion.constants";
 import { LESSON_KINDS } from "@/entities/learning/learning.constants";
 import {
   INSTRUCTOR_COURSE_IDS,
@@ -26,7 +27,8 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
     case INSTRUCTOR_PERSONAS.UNRELATED:
       return (
         capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
-        capability === INSTRUCTOR_CAPABILITIES.CONTENT_WRITE
+        capability === INSTRUCTOR_CAPABILITIES.CONTENT_WRITE ||
+        (persona === INSTRUCTOR_PERSONAS.INSTRUCTOR && capability === INSTRUCTOR_CAPABILITIES.COURSE_PUBLISH)
       );
     case INSTRUCTOR_PERSONAS.ASSISTANT:
       return capability === INSTRUCTOR_CAPABILITIES.COURSE_READ;
@@ -57,6 +59,9 @@ export function saveInstructorLesson(
   }
   if (!instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE)) {
     return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+  }
+  if (!record.versioning.draft || record.versioning.draft.id !== command.draftId) {
+    return { ok: false, error: VERSION_ERRORS.LOCKED };
   }
   if (record.lessonRevisions[command.lesson.id] !== command.expectedRevision) {
     return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
