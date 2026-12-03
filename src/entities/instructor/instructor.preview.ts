@@ -28,7 +28,17 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
       return (
         capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
         capability === INSTRUCTOR_CAPABILITIES.CONTENT_WRITE ||
+        capability === INSTRUCTOR_CAPABILITIES.QUESTION_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.QUESTION_WRITE ||
+        capability === INSTRUCTOR_CAPABILITIES.ANSWER_READ ||
+        (persona === INSTRUCTOR_PERSONAS.INSTRUCTOR &&
+          capability === INSTRUCTOR_CAPABILITIES.ASSESSMENT_WRITE) ||
         (persona === INSTRUCTOR_PERSONAS.INSTRUCTOR && capability === INSTRUCTOR_CAPABILITIES.COURSE_PUBLISH)
+      );
+    case INSTRUCTOR_PERSONAS.READER:
+      return (
+        capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.QUESTION_READ
       );
     case INSTRUCTOR_PERSONAS.ASSISTANT:
       return capability === INSTRUCTOR_CAPABILITIES.COURSE_READ;
@@ -105,6 +115,7 @@ export function saveInstructorLesson(
   return {
     ok: true,
     model: {
+      ...model,
       courses: model.courses.map((item) =>
         item !== record
           ? item

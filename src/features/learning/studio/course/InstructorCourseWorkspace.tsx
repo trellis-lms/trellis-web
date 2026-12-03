@@ -98,6 +98,17 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
             href={STUDIO_ROUTES.studioPublish(courseSlug)}
           />
           <CourseVersionControls record={record} />
+          {versionId === record.versioning.draft?.id
+            ? content.assessments.map((assessment) => (
+                <Button
+                  key={assessment.id}
+                  size="sm"
+                  variant="secondary"
+                  label={t("questions.openAssessment")}
+                  href={STUDIO_ROUTES.studioAssessment(assessment.id)}
+                />
+              ))
+            : null}
         </div>
       </section>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">

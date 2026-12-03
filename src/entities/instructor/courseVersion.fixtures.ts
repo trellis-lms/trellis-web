@@ -1,3 +1,4 @@
+import { ASSESSMENT_DRAFT } from "@/entities/learning/studio.fixtures";
 /** Version and taxonomy samples, not an official CEFR/HSK mapping or a publishing contract. */
 import { COURSE_LANGUAGES } from "@/entities/learning/learning.constants";
 import { PUBLISH_STATES } from "@/entities/learning/studio.constants";
@@ -74,10 +75,19 @@ export function createCourseVersioning(record: Omit<InstructorCourse, "versionin
   const assessments = first
     ? [
         {
-          id: `${record.course.slug}:intro-check`,
-          title: "Introductory knowledge check",
+          id:
+            record.course.language === COURSE_LANGUAGES.CHINESE
+              ? ASSESSMENT_DRAFT.id
+              : "reading-knowledge-check",
+          title:
+            record.course.language === COURSE_LANGUAGES.CHINESE
+              ? ASSESSMENT_DRAFT.title
+              : "Reading and communication check",
           lessonId: first.id,
-          questionRevisionIds: ["intro-question:r2"],
+          questionRevisionIds:
+            record.course.language === COURSE_LANGUAGES.CHINESE
+              ? [...ASSESSMENT_DRAFT.selectedRevisionIds]
+              : ["rev-6"],
           ready: true,
         },
       ]

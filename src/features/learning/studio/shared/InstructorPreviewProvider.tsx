@@ -1,6 +1,23 @@
 "use client";
 
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { canReadQuestion } from "@/entities/instructor/questionAuthoring.selectors";
+import { applyQuestionCommand } from "@/entities/instructor/questionAuthoring.preview";
+import { questionFormOf, questionPayloadOf } from "@/entities/instructor/questionAuthoring.validation";
+import {
+  NEW_QUESTION_DRAFT_KEY,
+  QUESTION_ACTIONS,
+  QUESTION_ERRORS,
+} from "@/entities/instructor/questionAuthoring.constants";
+import type {
+  AuthoredQuestion,
+  AuthoredRevision,
+  QuestionCommand,
+  QuestionFormDraft,
+  QuestionResult,
+} from "@/entities/instructor/questionAuthoring.types";
+import { COURSE_SKILLS } from "@/entities/learning/learning.constants";
+import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio.constants";
 import { applyVersionCommand } from "@/entities/instructor/courseVersion.preview";
 import type { LessonRules, VersionCommand } from "@/entities/instructor/courseVersion.types";
 import { VERSION_ACTIONS } from "@/entities/instructor/courseVersion.constants";
@@ -54,6 +71,13 @@ type InstructorContextValue = {
   reviewRulesDraft: (record: InstructorCourse, lessonId: string) => void;
   hasUnsaved: (record: InstructorCourse) => boolean;
   applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
+  questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
+  newQuestionDraft: (course: InstructorCourse) => QuestionFormDraft;
+  updateQuestionDraft: (key: string, value: QuestionFormDraft) => void;
+  reviewQuestionDraft: (key: string, expectedRevision: number) => void;
+  selectedQuestionRevision: (question: AuthoredQuestion) => string;
+  selectQuestionRevision: (question: AuthoredQuestion, id: string) => void;
+  applyQuestion: (command: QuestionCommand, generation: number) => QuestionResult;
   save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 const InstructorContext = createContext<InstructorContextValue | null>(null);
@@ -76,6 +100,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   const [drafts, setDrafts] = useState<Record<string, LessonDraft>>({});
   const [versions, setVersions] = useState<Record<string, string>>({});
   const [ruleDrafts, setRuleDrafts] = useState<Record<string, RulesDraft>>({});
+  const [questionDrafts, setQuestionDrafts] = useState<Record<string, QuestionFormDraft>>({});
+  const [questionVersions, setQuestionVersions] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Record<string, string>>({});
   const canRead = (record: InstructorCourse) => instructorCanReadCourse(persona, record);
   const canEdit = instructorCan(persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE);
@@ -84,8 +110,10 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     current.current = next;
     setModel(next);
     setDrafts({});
+    setQuestionDrafts({});
     setRuleDrafts({});
     setSelected({});
+    setQuestionVersions({});
     setVersions({});
     epoch.current += 1;
     setGeneration(epoch.current);
@@ -97,6 +125,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     actor.current = value;
     setPersonaState(value);
     setDrafts({});
+    setQuestionDrafts({});
     setRuleDrafts({});
     epoch.current += 1;
     setGeneration(epoch.current);
@@ -223,6 +252,45 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     }
     return result;
   }
+  function applyQuestion(command: QuestionCommand, expectedGeneration: number): QuestionResult {
+    if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+    if (command.kind === QUESTION_ACTIONS.PIN || command.kind === QUESTION_ACTIONS.ADD) {
+      const id = command.kind === QUESTION_ACTIONS.PIN ? command.toRevisionId : command.revisionId;
+      const question = current.current.questionBank.find(
+        (item) =>
+          canReadQuestion(current.current, actor.current, item) &&
+          item.revisions.some((revision) => revision.id === id),
+      );
+      const revision = question?.revisions.find((item) => item.id === id);
+      const unsaved = question ? questionDrafts[`${question.id}:${id}`]?.value : undefined;
+      if (
+        revision &&
+        unsaved &&
+        JSON.stringify(questionPayloadOf(unsaved)) !== JSON.stringify(revision.payload)
+      )
+        return { ok: false, error: QUESTION_ERRORS.UNSAVED };
+    }
+    const result = applyQuestionCommand(current.current, command, {
+      persona: actor.current,
+      outcome: nextOutcome.current,
+    });
+    setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+    if (result.ok) {
+      current.current = result.model;
+      setModel(result.model);
+      setQuestionVersions((previous) => ({ ...previous, [result.questionId]: result.revisionId }));
+      if (command.kind === QUESTION_ACTIONS.CREATE || command.kind === QUESTION_ACTIONS.SAVE) {
+        const target =
+          command.kind === QUESTION_ACTIONS.CREATE
+            ? NEW_QUESTION_DRAFT_KEY
+            : `${command.questionId}:${command.revisionId}`;
+        setQuestionDrafts((previous) =>
+          Object.fromEntries(Object.entries(previous).filter(([key]) => key !== target)),
+        );
+      }
+    }
+    return result;
+  }
   return (
     <InstructorContext.Provider
       value={{
@@ -278,6 +346,54 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         },
         hasUnsaved,
         applyVersion,
+        questionDraft: (question, revision) =>
+          questionDrafts[`${question.id}:${revision.id}`] ?? {
+            courseSlug: question.courseSlug,
+            value: questionFormOf(revision),
+            expectedRevision: question.revision,
+            creationKey: question.creationKey ?? question.id,
+          },
+        newQuestionDraft: (course) =>
+          questionDrafts[NEW_QUESTION_DRAFT_KEY] ?? {
+            courseSlug: course.course.slug,
+            expectedRevision: 0,
+            creationKey: `${generation}:question-${model.questionSequence}`,
+            value: {
+              prompt: "",
+              kind: QUESTION_KINDS.SINGLE_CHOICE,
+              points: "1",
+              difficulty: QUESTION_DIFFICULTIES.EASY,
+              language: course.course.language,
+              skill: COURSE_SKILLS.READING,
+              options: [
+                { id: "option-1", text: "" },
+                { id: "option-2", text: "" },
+              ],
+              correctOptionId: "",
+              acceptedAnswersText: "",
+              rationale: "",
+              nextOptionNumber: 3,
+            },
+          },
+        updateQuestionDraft: (key, value) => {
+          if (
+            !instructorCan(actor.current, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
+            !instructorCan(actor.current, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
+          )
+            return;
+          setQuestionDrafts((previous) => ({ ...previous, [key]: value }));
+        },
+        reviewQuestionDraft: (key, expectedRevision) =>
+          setQuestionDrafts((previous) =>
+            previous[key] ? { ...previous, [key]: { ...previous[key], expectedRevision } } : previous,
+          ),
+        selectedQuestionRevision: (question) =>
+          questionVersions[question.id] ?? question.revisions.at(-1)?.id ?? "",
+        selectQuestionRevision: (question, id) => {
+          if (question.revisions.some((item) => item.id === id))
+            setQuestionVersions((previous) => ({ ...previous, [question.id]: id }));
+        },
+        applyQuestion,
       }}
     >
       {children}

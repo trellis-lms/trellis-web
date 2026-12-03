@@ -1,3 +1,4 @@
+import { createAuthoredQuestions } from "./questionAuthoring.fixtures";
 /** Session-only Studio fixtures; authorized authoring contracts replace this model when integrated. */
 import { STUDIO_COURSE, STUDIO_COURSES } from "@/entities/learning/studio.fixtures";
 import { LESSON_KINDS, COURSE_LANGUAGES, COURSE_ART } from "@/entities/learning/learning.constants";
@@ -120,6 +121,8 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   return {
+    questionBank: createAuthoredQuestions(),
+    questionSequence: 1,
     courses: records.map((record) => ({
       ...record,
       versioning: createCourseVersioning(record),

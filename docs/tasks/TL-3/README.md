@@ -10,14 +10,15 @@ Canonical scope and dependencies: [Instructor plan](../../../../trellis-backend/
 
 | Document                                                 | Purpose/current status                                                                                     | Affected areas                                                                                                                         | Relevant commits                    |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [I1 verification](verification-instructor-versions.md)   | Immutable published snapshots, separate drafts, prerequisite and outcome validation, publish preflight     | Instructor version model/provider, Studio course/versions/publish, vi/en/zh; no contracts                                              | Parent `4829663`; I1 in this change |
+| [I2 verification](verification-instructor-questions.md)  | Revision payloads, question authoring, history/compare and explicit assessment selection                   | Instructor question model/provider, Studio bank/detail/new/assessment, I1 preflight, vi/en/zh; no contracts                            | Parent `fbe4dbf`; I2 in this change |
+| [I1 verification](verification-instructor-versions.md)   | Immutable published snapshots, separate drafts, prerequisite and outcome validation, publish preflight     | Instructor version model/provider, Studio course/versions/publish, vi/en/zh; no contracts                                              | `fbe4dbf` (pushed)                  |
 | [I0 verification](verification-instructor-foundation.md) | Scoped session fixture, correct selected-lesson editing, draft retention and passing foundation checkpoint | Instructor entity/provider, Studio layout/course list/editor, query-owned header identity, responsive frame and vi/en/zh; no contracts | `4829663` (pushed)                  |
 
 | Phase | Scope                                                                   | Repository status                      |
 | ----- | ----------------------------------------------------------------------- | -------------------------------------- |
 | I0    | Linked course/lesson fixtures, scope presets, local drafts and frame    | Passed and pushed                      |
-| I1    | Course versions, prerequisites, learning outcomes and publish preflight | Implemented; checkpoint in this change |
-| I2    | Revisioned question authoring                                           | Planned                                |
+| I1    | Course versions, prerequisites, learning outcomes and publish preflight | Passed and pushed                      |
+| I2    | Revisioned question authoring                                           | Implemented; checkpoint in this change |
 | I3    | Teaching groups and course assignment                                   | Planned                                |
 | I4    | Delegated submissions and grading                                       | Planned                                |
 | I5    | Document review and safe unpublish/access lifecycle                     | Planned                                |
@@ -25,4 +26,4 @@ Canonical scope and dependencies: [Instructor plan](../../../../trellis-backend/
 
 I0 is a foundation checkpoint. It does not mark the thirteen Instructor stories Done.
 
-Owner checkpoint: stop after the I1 commit/push. I2–I6 remain planned; Admin P6 stays deferred.
+Owner authorized I2 after the I1 checkpoint. I3 is next; I3–I6 remain planned and Admin P6 stays deferred.

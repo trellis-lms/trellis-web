@@ -1,10 +1,14 @@
+import { createLocalizedMetadata } from "@/i18n/metadata";
 import { setRequestLocale } from "next-intl/server";
 import { AssessmentAuthorPage } from "@/features/learning/studio/AssessmentAuthorPage";
 import type { Locale } from "@/i18n/routing";
 
 type PageProps = { params: Promise<{ locale: Locale; assessmentId: string }> };
 
+export const generateMetadata = createLocalizedMetadata("instructor.questions.openAssessment");
+
 export default async function AssessmentAuthorRoute({ params }: PageProps) {
-  setRequestLocale((await params).locale);
-  return <AssessmentAuthorPage />;
+  const { locale, assessmentId } = await params;
+  setRequestLocale(locale);
+  return <AssessmentAuthorPage assessmentId={assessmentId} />;
 }

@@ -2,11 +2,16 @@ export const INSTRUCTOR_PERSONAS = {
   INSTRUCTOR: "instructor",
   ASSISTANT: "assistant",
   UNRELATED: "unrelated",
+  READER: "reader",
   NONE: "none",
 } as const;
 export const INSTRUCTOR_CAPABILITIES = {
   COURSE_READ: "readCourse",
   CONTENT_WRITE: "editContent",
+  QUESTION_READ: "readQuestions",
+  QUESTION_WRITE: "editQuestions",
+  ANSWER_READ: "readAnswerKeys",
+  ASSESSMENT_WRITE: "editAssessments",
   COURSE_PUBLISH: "publishCourse",
 } as const;
 export const INSTRUCTOR_SCOPES = { ACADEMY: "academy", RESEARCH: "lab" } as const;

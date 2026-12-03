@@ -1,3 +1,5 @@
+import type { AuthoredQuestion } from "./questionAuthoring.types";
+import { validateQuestionPayload } from "./questionAuthoring.validation";
 import { DATASET_LICENSES, RIGHTS_STATES } from "@/entities/adminContent/adminContent.constants";
 import { createContentModel } from "@/entities/adminContent/adminContent.fixtures";
 import { PUBLISH_STATES } from "@/entities/learning/studio.constants";
@@ -97,7 +99,11 @@ export function validateLessonRules(
   }
   return null;
 }
-export function coursePreflight(record: InstructorCourse, hasUnsaved: boolean): PreflightCheck[] {
+export function coursePreflight(
+  record: InstructorCourse,
+  hasUnsaved: boolean,
+  questions: readonly AuthoredQuestion[],
+): PreflightCheck[] {
   const content = workingVersionContent(record);
   const source = createContentModel().datasets.find(
     (item) => item.id === record.sourceReference?.datasetId && item.scope === record.scope,
@@ -138,7 +144,23 @@ export function coursePreflight(record: InstructorCourse, hasUnsaved: boolean): 
     },
     {
       id: PREFLIGHT_CHECKS.ASSESSMENTS,
-      passed: content.assessments.every((item) => item.ready && item.questionRevisionIds.length > 0),
+      passed: content.assessments.every(
+        (item) =>
+          item.ready &&
+          item.questionRevisionIds.length > 0 &&
+          item.questionRevisionIds.every((id) =>
+            questions.some(
+              (question) =>
+                question.courseSlug === record.course.slug &&
+                question.revisions.some(
+                  (revision) =>
+                    revision.id === id &&
+                    revision.payload.language === record.course.language &&
+                    validateQuestionPayload(revision.payload) === null,
+                ),
+            ),
+          ),
+      ),
     },
     { id: PREFLIGHT_CHECKS.SAVED, passed: !hasUnsaved },
   ];
@@ -205,7 +227,10 @@ export function applyVersionCommand(
       row: { ...record.row, updatedAt: INSTRUCTOR_NOW },
     };
   } else {
-    if (!command.confirmed || !coursePreflight(record, command.hasUnsaved).every((item) => item.passed))
+    if (
+      !command.confirmed ||
+      !coursePreflight(record, command.hasUnsaved, model.questionBank).every((item) => item.passed)
+    )
       return { ok: false, error: VERSION_ERRORS.PREFLIGHT };
     const draft = record.versioning.draft;
     if (!draft) return { ok: false, error: VERSION_ERRORS.LOCKED };
@@ -238,5 +263,8 @@ export function applyVersionCommand(
           ? INSTRUCTOR_ERRORS.CONFLICT
           : INSTRUCTOR_ERRORS.FAILURE,
     };
-  return { ok: true, model: { courses: model.courses.map((item) => (item === record ? next : item)) } };
+  return {
+    ok: true,
+    model: { ...model, courses: model.courses.map((item) => (item === record ? next : item)) },
+  };
 }

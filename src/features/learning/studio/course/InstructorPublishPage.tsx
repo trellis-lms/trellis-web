@@ -26,7 +26,7 @@ export function InstructorPublishPage({ courseSlug }: { courseSlug: string }) {
   if (!record)
     return <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />;
   const draft = record.versioning.draft;
-  const checks = coursePreflight(record, preview.hasUnsaved(record));
+  const checks = coursePreflight(record, preview.hasUnsaved(record), preview.model.questionBank);
   const ready = checks.every((item) => item.passed);
   const canPublish = instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.COURSE_PUBLISH);
   return (

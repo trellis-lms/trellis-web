@@ -39,11 +39,15 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioQuestionBank ||
+    pathname === STUDIO_ROUTES.studioNewQuestion ||
+    preview.model.questionBank.some((question) => pathname === STUDIO_ROUTES.studioQuestion(question.id)) ||
     preview.model.courses.some((record) =>
       [
         STUDIO_ROUTES.studioCourse(record.course.slug),
         STUDIO_ROUTES.studioPublish(record.course.slug),
         STUDIO_ROUTES.studioVersions(record.course.slug),
+        ...record.versioning.assessments.map((item) => STUDIO_ROUTES.studioAssessment(item.id)),
       ].includes(pathname),
     );
   const denied = !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.COURSE_READ);
