@@ -38,4 +38,8 @@ Owner scope amendment: [Instructor UI completion](plan-instructor-completion.md)
 | [Completion amendment](plan-instructor-completion.md)                 | Current owner-approved scope and sequence         | Instructor UI only; original I5/I6 retained                                     | This documentation change                                                  |
 | [Learners/activity verification](verification-instructor-learners.md) | I7 passed; learner management and scoped activity | Instructor model/provider, learner/profile/activity routes, shell nav, vi/en/zh | `8eb0cb1`, `f2678c0`, `cc1c511`; organization `b1debe1`, context `23cfb95` |
 
-I7 is complete. I8 (five question types and full assessment review) is in progress. All courses remain free; payment UI is explicitly excluded by the owner.
+I7 is complete. I8 (five question types and full assessment review) passed. All courses remain free; payment UI is explicitly excluded by the owner.
+
+| [Assessments verification](verification-instructor-assessments.md) | I8 passed; five question types, catalog/settings/rehearsal and full attempt review | Instructor questions/attempt fixtures, course draft settings, Studio catalog/preview/review, vi/en/zh | `78f966e`, `763a4a4`, `9bf3c7e` |
+
+I5 document review and lesson withdrawal are next; original I6 integration previews remain planned.
