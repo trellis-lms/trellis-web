@@ -1,3 +1,4 @@
+import { createManagedLearners, INITIAL_ACTIVITY } from "./learnerManagement.fixtures";
 import {
   createGradingRubrics,
   createGradingSubmissions,
@@ -127,7 +128,10 @@ export function createInstructorModel(): InstructorModel {
       lessons: [],
     },
   ];
-  return linkGradingGraph({
+  const model = linkGradingGraph({
+    managedLearners: [],
+    activity: [INITIAL_ACTIVITY],
+    activitySequence: 2,
     gradingSubmissions: createGradingSubmissions(),
     gradingRubrics: createGradingRubrics(),
     submissionDelegations: createSubmissionDelegations(),
@@ -150,4 +154,5 @@ export function createInstructorModel(): InstructorModel {
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
   });
+  return { ...model, managedLearners: createManagedLearners(model) };
 }

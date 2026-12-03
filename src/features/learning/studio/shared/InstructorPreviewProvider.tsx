@@ -66,9 +66,10 @@ const lessonKey = (record: InstructorCourse, id: string) =>
 
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
+import { applyLearnerCommand, recordModelActivity } from "@/entities/instructor/learnerManagement.preview";
 import { InstructorContext } from "./InstructorPreviewContext";
 export function InstructorPreviewProvider({ children }: { children: ReactNode }) {
-  const [model, setModel] = useState(createInstructorModel);
+  const [model, setModelState] = useState(createInstructorModel);
   const current = useRef(model);
   const [persona, setPersonaState] = useState<InstructorPersona>(INSTRUCTOR_PERSONAS.INSTRUCTOR);
   const actor = useRef(persona);
@@ -89,10 +90,18 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   const [selected, setSelected] = useState<Record<string, string>>({});
   const canRead = (record: InstructorCourse) => instructorCanReadCourse(persona, record);
   const canEdit = instructorCan(persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE);
+  const activityBaseline = useRef(model);
+  function setModel(next: InstructorModel) {
+    const recorded = recordModelActivity(activityBaseline.current, next, actor.current);
+    activityBaseline.current = recorded;
+    current.current = recorded;
+    setModelState(recorded);
+  }
   function reset() {
     const next = createInstructorModel();
     current.current = next;
-    setModel(next);
+    activityBaseline.current = next;
+    setModelState(next);
     setDrafts({});
     setQuestionDrafts({});
     setAssignmentDrafts({});
@@ -302,6 +311,16 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   return (
     <InstructorContext.Provider
       value={{
+        applyLearner: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+          const result = applyLearnerCommand(current.current, command, {
+            persona: actor.current,
+            outcome: nextOutcome.current,
+          });
+          setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+          if (result.ok) setModel(result.model);
+          return result;
+        },
         model,
         persona,
         setPersona,

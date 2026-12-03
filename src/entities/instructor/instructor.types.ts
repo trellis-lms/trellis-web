@@ -1,3 +1,4 @@
+import type { ManagedLearner, InstructorActivity, ManagementError } from "./learnerManagement.types";
 import type { GradingSubmission, GradingRubric, SubmissionDelegation, GradingError } from "./grading.types";
 import type { TeachingCohort, CourseAssignment, TeachingError } from "./teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "./questionAuthoring.types";
@@ -18,7 +19,8 @@ export type InstructorError =
   | VersionError
   | QuestionAuthoringError
   | TeachingError
-  | GradingError;
+  | GradingError
+  | ManagementError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -32,6 +34,9 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  managedLearners: ManagedLearner[];
+  activity: InstructorActivity[];
+  activitySequence: number;
   courses: InstructorCourse[];
   questionBank: AuthoredQuestion[];
   questionSequence: number;

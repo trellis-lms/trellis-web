@@ -7,6 +7,9 @@ export const INSTRUCTOR_PERSONAS = {
   NONE: "none",
 } as const;
 export const INSTRUCTOR_CAPABILITIES = {
+  LEARNER_READ: "readLearners",
+  LEARNER_MANAGE: "manageLearners",
+  ACTIVITY_READ: "readActivity",
   SUBMISSION_READ: "readSubmissions",
   GRADE_WRITE: "gradeSubmissions",
   GRADING_KEY_READ: "readGradingKeys",
