@@ -12,7 +12,8 @@
     "unrelated": "教师 · Research",
     "none": "无编写权限",
     "reader": "教师 · 仅阅读题目，不可查看答案",
-    "assistantGrader": "助教 · 单独授予评分权限"
+    "assistantGrader": "助教 · 单独授予评分权限",
+    "documentReviewer": "资料审核员 · Academy"
   },
   "outcomes": {
     "success": "成功",
@@ -108,7 +109,10 @@
     "learnerEmail": "请输入姓名及有效邮箱。",
     "learnerDuplicate": "此学员已有该课程的参与记录或有效邀请。",
     "learnerState": "参与状态已变更，请核对最新记录。",
-    "learnerReason": "请填写原因并确认影响后继续。"
+    "learnerReason": "请填写原因并确认影响后继续。",
+    "materialEligibility": "此示例尚未满足安全检查或使用许可条件。",
+    "materialState": "审核状态已变更，请打开最新记录。",
+    "materialRequired": "请选择有效课程及课时，填写原因并确认。"
   },
   "cancel": "取消",
   "versions": {
@@ -627,6 +631,84 @@
       "afterReview": "评阅后",
       "afterClose": "测验关闭后",
       "hidden": "暂不展示"
+    }
+  },
+  "materials": {
+    "title": "教学资料",
+    "description": "审核所负责课程的资料、使用权限及发布条件。",
+    "sample": "资料场景",
+    "lesson": "关联课时",
+    "course": "课程",
+    "reason": "原因",
+    "confirm": "我已核对资料或课时及访问权限影响。",
+    "confirmAction": "在预览中确认",
+    "metadataOnly": "仅含示例文件信息，不上传、扫描、下载或打开真实文件。",
+    "withdrawImpact": "在预览中撤回学员对此课时版本的访问，保留课程快照和成绩；搜索清理另行处理。",
+    "reviewLatest": "我已核对最新保存的记录。",
+    "search": "查找资料",
+    "reviewState": "审核状态",
+    "all": "全部",
+    "open": "查看资料",
+    "empty": "无匹配资料",
+    "emptyNote": "调整筛选或为负责的课程提交示例资料。",
+    "back": "返回资料列表",
+    "useStatus": "教学使用情况",
+    "eligible": "示例信息已满足审核条件。",
+    "blocked": "批准前请完成检查或确认使用许可。",
+    "published": "已批准并被已发布的示例课程引用。",
+    "notPublished": "尚未通过已发布课程提供。",
+    "approvalSeparate": "审核与发布是独立步骤，仅已审核且发布的来源可进入检索预览。",
+    "fileDetails": "文件与来源详情",
+    "format": "文件格式",
+    "size": "文件大小",
+    "bytes": "{size} 字节",
+    "provenance": "来源及使用证据",
+    "version": "来源版本",
+    "checksum": "示例校验码",
+    "history": "审核历史",
+    "noHistory": "本次会话暂无审核决定。",
+    "lessonAccess": "教学资料与课时访问",
+    "sourceLink": "查看来源：{name}",
+    "withdrawn": "预览中已撤回学员对此课时版本的访问。",
+    "accessNote": "查看相关来源或撤回已发布课时。授权教师仍可查看历史。",
+    "cleanupPending": "访问已阻止，示例搜索数据待清理，保留成绩及历史作答。",
+    "staleScenario": "高级访问检查场景",
+    "tryStale": "测试旧搜索数据、停止的任务及延迟发布",
+    "staleDenied": "三条示例路径均被拒绝，旧记录不会恢复访问。",
+    "selectPublished": "请选择已发布版本以撤回学员访问。",
+    "actions": {
+      "uploadDocument": "提交示例资料",
+      "approveDocument": "批准资料",
+      "rejectDocument": "拒绝资料",
+      "resubmitDocument": "重新提交修订示例",
+      "attachDocument": "关联课程草稿来源",
+      "withdrawLesson": "撤回已发布课时"
+    },
+    "states": {
+      "pending": "待审核",
+      "approved": "已批准",
+      "rejected": "已拒绝"
+    },
+    "scans": {
+      "clean": "示例检查通过",
+      "pending": "示例检查待完成",
+      "blocked": "示例文件不受支持"
+    },
+    "licenses": {
+      "permitted": "示例使用许可已确认",
+      "unknown": "使用许可待确认"
+    },
+    "samples": {
+      "clean": "文件有效且许可确认",
+      "scanPending": "文件待安全检查",
+      "unknownRights": "许可未确认的文件",
+      "unsupported": "不支持的文件格式"
+    },
+    "blockedPaths": {
+      "lesson": "课时内容：已阻止",
+      "asset": "资料访问：已阻止",
+      "search": "搜索片段：已阻止",
+      "assistant": "AI 引用：已阻止"
     }
   }
 }

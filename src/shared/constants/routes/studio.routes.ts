@@ -19,6 +19,7 @@ export const STUDIO_ROUTES = {
   studioAnalytics: "/studio/analytics",
   studioAssignments: "/studio/assignments",
   studioCertificates: "/studio/certificates",
+  studioResource: (id: string) => `/studio/resources/${encodeURIComponent(id)}`,
   studioResources: "/studio/resources",
   studioCourse: (courseSlug: string) => `/studio/courses/${encodeURIComponent(courseSlug)}`,
   studioVersions: (courseSlug: string) => `/studio/courses/${encodeURIComponent(courseSlug)}/versions`,

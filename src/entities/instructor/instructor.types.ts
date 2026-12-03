@@ -1,3 +1,4 @@
+import type { LearningDocument, LessonWithdrawal, MaterialError } from "./material.types";
 import type { ReviewAttempt } from "./assessmentReview.types";
 import type { ManagedLearner, InstructorActivity, ManagementError } from "./learnerManagement.types";
 import type { GradingSubmission, GradingRubric, SubmissionDelegation, GradingError } from "./grading.types";
@@ -21,7 +22,8 @@ export type InstructorError =
   | QuestionAuthoringError
   | TeachingError
   | GradingError
-  | ManagementError;
+  | ManagementError
+  | MaterialError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -35,6 +37,8 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  learningDocuments: LearningDocument[];
+  withdrawals: LessonWithdrawal[];
   assessmentAttempts: ReviewAttempt[];
   managedLearners: ManagedLearner[];
   activity: InstructorActivity[];

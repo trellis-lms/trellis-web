@@ -1,3 +1,4 @@
+import { createLearningDocuments } from "./material.fixtures";
 import { addAssessmentSamples } from "./assessmentReview.fixtures";
 import { createManagedLearners, INITIAL_ACTIVITY } from "./learnerManagement.fixtures";
 import {
@@ -130,6 +131,8 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   const model = linkGradingGraph({
+    learningDocuments: createLearningDocuments(),
+    withdrawals: [],
     assessmentAttempts: [],
     managedLearners: [],
     activity: [INITIAL_ACTIVITY],

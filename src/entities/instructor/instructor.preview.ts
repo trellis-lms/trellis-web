@@ -26,6 +26,8 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
     case INSTRUCTOR_PERSONAS.INSTRUCTOR:
     case INSTRUCTOR_PERSONAS.UNRELATED:
       return (
+        capability === INSTRUCTOR_CAPABILITIES.DOCUMENT_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.DOCUMENT_WRITE ||
         capability === INSTRUCTOR_CAPABILITIES.LEARNER_READ ||
         capability === INSTRUCTOR_CAPABILITIES.LEARNER_MANAGE ||
         capability === INSTRUCTOR_CAPABILITIES.ACTIVITY_READ ||
@@ -43,8 +45,15 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
           capability === INSTRUCTOR_CAPABILITIES.ASSESSMENT_WRITE) ||
         (persona === INSTRUCTOR_PERSONAS.INSTRUCTOR && capability === INSTRUCTOR_CAPABILITIES.COURSE_PUBLISH)
       );
+    case INSTRUCTOR_PERSONAS.REVIEWER:
+      return (
+        capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.DOCUMENT_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.DOCUMENT_REVIEW
+      );
     case INSTRUCTOR_PERSONAS.READER:
       return (
+        capability === INSTRUCTOR_CAPABILITIES.DOCUMENT_READ ||
         capability === INSTRUCTOR_CAPABILITIES.LEARNER_READ ||
         capability === INSTRUCTOR_CAPABILITIES.ACTIVITY_READ ||
         capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||

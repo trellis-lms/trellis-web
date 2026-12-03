@@ -12,7 +12,8 @@
     "unrelated": "Instructor · Research",
     "none": "No authoring access",
     "reader": "Instructor · question view only, no keys",
-    "assistantGrader": "Teaching assistant · explicit grading permission"
+    "assistantGrader": "Teaching assistant · explicit grading permission",
+    "documentReviewer": "Document reviewer · Academy"
   },
   "outcomes": {
     "success": "Success",
@@ -108,7 +109,10 @@
     "learnerEmail": "Enter a name and valid email address.",
     "learnerDuplicate": "This learner already has an active participation record or invitation for the course.",
     "learnerState": "The participation status has changed. Review the current record.",
-    "learnerReason": "Provide a reason and confirm the impact before continuing."
+    "learnerReason": "Provide a reason and confirm the impact before continuing.",
+    "materialEligibility": "This sample has not met safety or usage-permission checks.",
+    "materialState": "Review status changed. Open the current record.",
+    "materialRequired": "Provide a valid course/lesson, reason and confirmation."
   },
   "cancel": "Cancel",
   "versions": {
@@ -627,6 +631,84 @@
       "afterReview": "After review",
       "afterClose": "After assessment closes",
       "hidden": "Hidden"
+    }
+  },
+  "materials": {
+    "title": "Teaching documents",
+    "description": "Review course-scoped documents, permitted use and publication eligibility.",
+    "sample": "Document scenario",
+    "lesson": "Related lesson",
+    "course": "Course",
+    "reason": "Reason",
+    "confirm": "I reviewed the document or lesson and the access impact.",
+    "confirmAction": "Confirm in preview",
+    "metadataOnly": "Metadata-only samples. No real file is uploaded, scanned, downloaded or opened.",
+    "withdrawImpact": "Withdraw learner access to this lesson edition in the preview. Keep course snapshots and grades; search cleanup remains separate.",
+    "reviewLatest": "I reviewed the latest saved record.",
+    "search": "Find a document",
+    "reviewState": "Review status",
+    "all": "All",
+    "open": "View document",
+    "empty": "No matching documents",
+    "emptyNote": "Change filters or submit a document sample for an assigned course.",
+    "back": "Back to documents",
+    "useStatus": "Use in learning content",
+    "eligible": "The sample metadata meets the conditions for review.",
+    "blocked": "Resolve pending checks or unconfirmed usage permission before approval.",
+    "published": "Approved and referenced by a published sample edition.",
+    "notPublished": "Not available through a published course edition.",
+    "approvalSeparate": "Approval and publication are separate. Only an approved published source can be used in retrieval previews.",
+    "fileDetails": "File and source details",
+    "format": "File format",
+    "size": "File size",
+    "bytes": "{size} bytes",
+    "provenance": "Source and usage evidence",
+    "version": "Source version",
+    "checksum": "Example checksum",
+    "history": "Review history",
+    "noHistory": "No review decisions in this session yet.",
+    "lessonAccess": "Teaching materials and learner access",
+    "sourceLink": "View source: {name}",
+    "withdrawn": "Learner access is withdrawn for this lesson edition in the preview.",
+    "accessNote": "Review related sources or withdraw a published lesson edition. Historical Instructor views remain available to authorized teachers.",
+    "cleanupPending": "Access is blocked now; search-data cleanup is pending in the sample. Grades and past attempts stay unchanged.",
+    "staleScenario": "Advanced access-check scenarios",
+    "tryStale": "Try stale search, stopped worker and late publication",
+    "staleDenied": "Denied in all three sample paths. A stale record does not restore access.",
+    "selectPublished": "Select a published edition to withdraw learner access.",
+    "actions": {
+      "uploadDocument": "Submit document sample",
+      "approveDocument": "Approve document",
+      "rejectDocument": "Decline document",
+      "resubmitDocument": "Resubmit corrected sample",
+      "attachDocument": "Link source to course draft",
+      "withdrawLesson": "Withdraw published lesson"
+    },
+    "states": {
+      "pending": "Awaiting review",
+      "approved": "Approved",
+      "rejected": "Declined"
+    },
+    "scans": {
+      "clean": "Sample checks passed",
+      "pending": "Sample checks pending",
+      "blocked": "Sample file unsupported"
+    },
+    "licenses": {
+      "permitted": "Usage permission confirmed in sample",
+      "unknown": "Usage permission unconfirmed"
+    },
+    "samples": {
+      "clean": "Supported document with usage permission",
+      "scanPending": "Document awaiting safety checks",
+      "unknownRights": "Document with unconfirmed rights",
+      "unsupported": "Unsupported file format"
+    },
+    "blockedPaths": {
+      "lesson": "Lesson content: blocked",
+      "asset": "Document access: blocked",
+      "search": "Search excerpt: blocked",
+      "assistant": "AI citation: blocked"
     }
   }
 }

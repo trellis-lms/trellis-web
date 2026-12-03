@@ -12,7 +12,8 @@
     "unrelated": "Giảng viên · Research",
     "none": "Không có quyền biên soạn",
     "reader": "Giảng viên · chỉ đọc câu hỏi, không xem đáp án",
-    "assistantGrader": "Trợ giảng · được cấp quyền chấm riêng"
+    "assistantGrader": "Trợ giảng · được cấp quyền chấm riêng",
+    "documentReviewer": "Người duyệt tài liệu · Academy"
   },
   "outcomes": {
     "success": "Thành công",
@@ -108,7 +109,10 @@
     "learnerEmail": "Nhập tên và địa chỉ email hợp lệ.",
     "learnerDuplicate": "Học viên đã có quyền tham gia hoặc lời mời còn hiệu lực cho khóa này.",
     "learnerState": "Trạng thái tham gia đã thay đổi. Hãy kiểm tra bản đang lưu.",
-    "learnerReason": "Nhập lý do và xác nhận ảnh hưởng trước khi tiếp tục."
+    "learnerReason": "Nhập lý do và xác nhận ảnh hưởng trước khi tiếp tục.",
+    "materialEligibility": "Tài liệu mẫu chưa đạt kiểm tra an toàn hoặc quyền sử dụng.",
+    "materialState": "Trạng thái duyệt đã thay đổi. Hãy mở bản đang lưu.",
+    "materialRequired": "Chọn khóa/bài học hợp lệ, nhập lý do và xác nhận."
   },
   "cancel": "Hủy",
   "versions": {
@@ -627,6 +631,84 @@
       "afterReview": "Sau khi duyệt điểm",
       "afterClose": "Sau khi bài kiểm tra đóng",
       "hidden": "Chưa hiển thị"
+    }
+  },
+  "materials": {
+    "title": "Tài liệu giảng dạy",
+    "description": "Kiểm tra tài liệu trong khóa phụ trách, quyền sử dụng và điều kiện đưa vào bài học.",
+    "sample": "Kịch bản tài liệu",
+    "lesson": "Bài học liên quan",
+    "course": "Khóa học",
+    "reason": "Lý do",
+    "confirm": "Tôi đã kiểm tra tài liệu hoặc bài học và ảnh hưởng đến quyền truy cập.",
+    "confirmAction": "Xác nhận trong mô phỏng",
+    "metadataOnly": "Chỉ có thông tin tệp mẫu. Không tải lên, quét, tải xuống hoặc mở tệp thật.",
+    "withdrawImpact": "Ngừng quyền học viên truy cập phiên bản bài học này trong mô phỏng. Giữ bản khóa học và điểm cũ; việc dọn dữ liệu tìm kiếm là bước riêng.",
+    "reviewLatest": "Tôi đã kiểm tra bản đang lưu mới nhất.",
+    "search": "Tìm tài liệu",
+    "reviewState": "Trạng thái duyệt",
+    "all": "Tất cả",
+    "open": "Xem tài liệu",
+    "empty": "Không có tài liệu phù hợp",
+    "emptyNote": "Đổi bộ lọc hoặc gửi tài liệu mẫu trong khóa được phân công.",
+    "back": "Về danh sách tài liệu",
+    "useStatus": "Sử dụng trong bài học",
+    "eligible": "Thông tin mẫu đã đủ điều kiện để người duyệt xem xét.",
+    "blocked": "Hoàn tất kiểm tra hoặc xác nhận quyền sử dụng trước khi duyệt.",
+    "published": "Đã duyệt và được tham chiếu bởi phiên bản khóa học mẫu đã xuất bản.",
+    "notPublished": "Chưa được cung cấp qua phiên bản khóa học đã xuất bản.",
+    "approvalSeparate": "Duyệt và xuất bản là hai bước riêng. Chỉ nguồn đã duyệt và xuất bản mới đủ điều kiện xuất hiện trong phần tìm kiếm mẫu.",
+    "fileDetails": "Thông tin tệp và nguồn",
+    "format": "Định dạng tệp",
+    "size": "Dung lượng tệp",
+    "bytes": "{size} byte",
+    "provenance": "Nguồn và bằng chứng quyền sử dụng",
+    "version": "Phiên bản nguồn",
+    "checksum": "Mã kiểm tra mẫu",
+    "history": "Lịch sử duyệt",
+    "noHistory": "Chưa có quyết định duyệt trong phiên này.",
+    "lessonAccess": "Học liệu và quyền truy cập bài học",
+    "sourceLink": "Xem nguồn: {name}",
+    "withdrawn": "Quyền học viên truy cập phiên bản bài học này đã bị chặn trong mô phỏng.",
+    "accessNote": "Xem nguồn liên quan hoặc ngừng cung cấp bản bài học đã xuất bản. Giảng viên có quyền vẫn xem được lịch sử.",
+    "cleanupPending": "Truy cập đã chặn; dữ liệu tìm kiếm mẫu đang chờ dọn. Điểm và lượt làm trước được giữ nguyên.",
+    "staleScenario": "Kịch bản kiểm tra truy cập nâng cao",
+    "tryStale": "Thử dữ liệu tìm kiếm cũ, tác vụ dừng và xuất bản đến muộn",
+    "staleDenied": "Cả ba đường dẫn mẫu đều bị từ chối. Bản ghi cũ không khôi phục quyền truy cập.",
+    "selectPublished": "Chọn phiên bản đã xuất bản để ngừng cung cấp cho học viên.",
+    "actions": {
+      "uploadDocument": "Gửi tài liệu mẫu",
+      "approveDocument": "Duyệt tài liệu",
+      "rejectDocument": "Từ chối tài liệu",
+      "resubmitDocument": "Gửi lại tài liệu đã sửa",
+      "attachDocument": "Gắn nguồn vào bản khóa học nháp",
+      "withdrawLesson": "Ngừng cung cấp bài học"
+    },
+    "states": {
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Đã từ chối"
+    },
+    "scans": {
+      "clean": "Kiểm tra mẫu đạt",
+      "pending": "Đang chờ kiểm tra mẫu",
+      "blocked": "Tệp mẫu không được hỗ trợ"
+    },
+    "licenses": {
+      "permitted": "Quyền sử dụng đã xác nhận trong mẫu",
+      "unknown": "Chưa xác nhận quyền sử dụng"
+    },
+    "samples": {
+      "clean": "Tài liệu hợp lệ, có quyền sử dụng",
+      "scanPending": "Tài liệu đang chờ kiểm tra an toàn",
+      "unknownRights": "Tài liệu chưa rõ quyền sử dụng",
+      "unsupported": "Định dạng tệp không hỗ trợ"
+    },
+    "blockedPaths": {
+      "lesson": "Nội dung bài học: đã chặn",
+      "asset": "Truy cập tài liệu: đã chặn",
+      "search": "Trích đoạn tìm kiếm: đã chặn",
+      "assistant": "Trích dẫn AI: đã chặn"
     }
   }
 }

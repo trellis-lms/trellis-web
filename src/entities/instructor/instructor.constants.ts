@@ -1,4 +1,5 @@
 export const INSTRUCTOR_PERSONAS = {
+  REVIEWER: "documentReviewer",
   INSTRUCTOR: "instructor",
   ASSISTANT: "assistant",
   UNRELATED: "unrelated",
@@ -7,6 +8,9 @@ export const INSTRUCTOR_PERSONAS = {
   NONE: "none",
 } as const;
 export const INSTRUCTOR_CAPABILITIES = {
+  DOCUMENT_READ: "readDocuments",
+  DOCUMENT_WRITE: "writeDocuments",
+  DOCUMENT_REVIEW: "reviewDocuments",
   LEARNER_READ: "readLearners",
   LEARNER_MANAGE: "manageLearners",
   ACTIVITY_READ: "readActivity",
