@@ -1,5 +1,6 @@
 "use client";
 import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview.types";
+import type { IntegrationCommand } from "@/entities/instructor/integration.types";
 import type { MaterialCommand } from "@/entities/instructor/material.types";
 import type { LearnerCommand } from "@/entities/instructor/learnerManagement.types";
 
@@ -37,6 +38,7 @@ import type { ScreenState } from "@/ui/layout/PageShell";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  applyIntegration: (command: IntegrationCommand, generation: number) => InstructorResult;
   applyMaterial: (command: MaterialCommand, generation: number) => InstructorResult;
   applyAssessment: (command: AssessmentSettingsCommand, generation: number) => InstructorResult;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;

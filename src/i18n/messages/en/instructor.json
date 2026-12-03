@@ -112,7 +112,9 @@
     "learnerReason": "Provide a reason and confirm the impact before continuing.",
     "materialEligibility": "This sample has not met safety or usage-permission checks.",
     "materialState": "Review status changed. Open the current record.",
-    "materialRequired": "Provide a valid course/lesson, reason and confirmation."
+    "materialRequired": "Provide a valid course/lesson, reason and confirmation.",
+    "importInvalid": "The complete package must have valid supported mappings. No partial import was saved.",
+    "toolUnavailable": "This tool is not approved for the selected lesson and course."
   },
   "cancel": "Cancel",
   "versions": {
@@ -709,6 +711,37 @@
       "asset": "Document access: blocked",
       "search": "Search excerpt: blocked",
       "assistant": "AI citation: blocked"
+    }
+  },
+  "integrations": {
+    "back": "Back to question bank",
+    "importTitle": "Import question package sample",
+    "importNote": "QTI mapping rehearsal only. Select a sample package; no real archive is uploaded, parsed or certified as compliant.",
+    "course": "Teaching course",
+    "package": "Package scenario",
+    "mapping": "Review question mapping",
+    "atomic": "All rows must be valid. Import adds separate draft questions only; existing revisions and quizzes stay unchanged.",
+    "rowReady": "Supported mapping · ready for draft import",
+    "rowBlocked": "Blocked: unsupported type or incomplete mapping",
+    "noRows": "No valid sample questions for this course.",
+    "reason": "Reason",
+    "confirmImport": "I reviewed the complete mapping; import all valid rows as drafts only.",
+    "imported": "Draft questions imported in this session. Repeating the same sample does not create duplicates.",
+    "importAction": "Import sample into drafts",
+    "toolTitle": "Approved learning tools",
+    "toolNote": "Choose an administrator-approved sample tool for this draft lesson. No configuration secrets or external launch are used.",
+    "tool": "Approved tool",
+    "confirmTool": "I reviewed the course, lesson and approved tool.",
+    "linkTool": "Link tool to lesson draft",
+    "toolSaved": "Tool link kept with this lesson draft. No external launch occurred.",
+    "trustCheck": "Advanced launch trust scenario",
+    "tryUntrusted": "Simulate an untrusted launch",
+    "untrustedDenied": "Untrusted or mismatched launch denied in the preview. No external page was opened.",
+    "noTools": "No approved tools in this teaching scope. Ask an administrator to review the connection.",
+    "samples": {
+      "valid": "Valid sample",
+      "missingMapping": "Missing mapping",
+      "unsupported": "Unsupported question type"
     }
   }
 }

@@ -112,7 +112,9 @@
     "learnerReason": "请填写原因并确认影响后继续。",
     "materialEligibility": "此示例尚未满足安全检查或使用许可条件。",
     "materialState": "审核状态已变更，请打开最新记录。",
-    "materialRequired": "请选择有效课程及课时，填写原因并确认。"
+    "materialRequired": "请选择有效课程及课时，填写原因并确认。",
+    "importInvalid": "完整包必须具有有效且受支持的映射，未保存部分导入。",
+    "toolUnavailable": "此工具未获批准用于所选课时及课程。"
   },
   "cancel": "取消",
   "versions": {
@@ -709,6 +711,37 @@
       "asset": "资料访问：已阻止",
       "search": "搜索片段：已阻止",
       "assistant": "AI 引用：已阻止"
+    }
+  },
+  "integrations": {
+    "back": "返回题库",
+    "importTitle": "导入示例题目包",
+    "importNote": "仅演练 QTI 映射。选择示例包，不上传或解析真实压缩包，也不宣称标准合规。",
+    "course": "教学课程",
+    "package": "题目包场景",
+    "mapping": "审核题目映射",
+    "atomic": "全部行有效后才导入独立草稿，保留旧题目版本和测验。",
+    "rowReady": "映射受支持 · 可导入草稿",
+    "rowBlocked": "已阻止：题型不受支持或映射不完整",
+    "noRows": "该课程暂无有效示例题目。",
+    "reason": "原因",
+    "confirmImport": "我已审核完整映射，仅将有效题目导入草稿。",
+    "imported": "本次会话已导入草稿，重复同一示例不会产生重复题目。",
+    "importAction": "将示例导入草稿",
+    "toolTitle": "已批准学习工具",
+    "toolNote": "为此课时草稿选择管理员已批准的示例工具，不配置密钥或启动外部工具。",
+    "tool": "已批准工具",
+    "confirmTool": "我已核对课程、课时及已批准工具。",
+    "linkTool": "关联至课时草稿",
+    "toolSaved": "已在课时草稿保留关联，未启动外部工具。",
+    "trustCheck": "高级启动信任场景",
+    "tryUntrusted": "模拟不可信启动请求",
+    "untrustedDenied": "预览已拒绝不可信或范围不符的请求，未打开外部页面。",
+    "noTools": "此教学范围暂无已批准工具，请联系管理员审核连接。",
+    "samples": {
+      "valid": "有效示例",
+      "missingMapping": "缺少映射",
+      "unsupported": "不支持的题型"
     }
   }
 }

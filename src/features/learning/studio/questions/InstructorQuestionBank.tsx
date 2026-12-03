@@ -21,6 +21,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function InstructorQuestionBank() {
   const t = useTranslations("instructor.questions");
+  const tIntegration = useTranslations("instructor.integrations");
   const tLearning = useTranslations("learning");
   const preview = useInstructorPreview();
   const [search, setSearch] = useState("");
@@ -57,6 +58,13 @@ export function InstructorQuestionBank() {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <Button
+            className="mt-3"
+            size="sm"
+            variant="secondary"
+            label={tIntegration("importTitle")}
+            href={STUDIO_ROUTES.studioQuestionImport}
+          />
           <p className="mt-1 text-sm text-fg-muted">{t("description")}</p>
         </div>
         {writable ? (

@@ -2,6 +2,7 @@
 export const STUDIO_ROUTES = {
   studio: "/studio",
   studioNewCourse: "/studio/courses/new",
+  studioQuestionImport: "/studio/question-bank/import",
   studioQuestionBank: "/studio/question-bank",
   studioNewQuestion: "/studio/question-bank/new",
   studioQuestion: (questionId: string) => `/studio/question-bank/${encodeURIComponent(questionId)}`,

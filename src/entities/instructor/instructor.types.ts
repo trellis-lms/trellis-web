@@ -1,3 +1,4 @@
+import type { IntegrationError, ToolLink } from "./integration.types";
 import type { LearningDocument, LessonWithdrawal, MaterialError } from "./material.types";
 import type { ReviewAttempt } from "./assessmentReview.types";
 import type { ManagedLearner, InstructorActivity, ManagementError } from "./learnerManagement.types";
@@ -23,7 +24,8 @@ export type InstructorError =
   | TeachingError
   | GradingError
   | ManagementError
-  | MaterialError;
+  | MaterialError
+  | IntegrationError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -37,6 +39,8 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  importedPackages: string[];
+  toolLinks: ToolLink[];
   learningDocuments: LearningDocument[];
   withdrawals: LessonWithdrawal[];
   assessmentAttempts: ReviewAttempt[];

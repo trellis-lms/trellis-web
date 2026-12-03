@@ -112,7 +112,9 @@
     "learnerReason": "Nhập lý do và xác nhận ảnh hưởng trước khi tiếp tục.",
     "materialEligibility": "Tài liệu mẫu chưa đạt kiểm tra an toàn hoặc quyền sử dụng.",
     "materialState": "Trạng thái duyệt đã thay đổi. Hãy mở bản đang lưu.",
-    "materialRequired": "Chọn khóa/bài học hợp lệ, nhập lý do và xác nhận."
+    "materialRequired": "Chọn khóa/bài học hợp lệ, nhập lý do và xác nhận.",
+    "importInvalid": "Cả gói phải có ánh xạ hợp lệ và được hỗ trợ. Không có phần nào được nhập dở.",
+    "toolUnavailable": "Công cụ chưa được duyệt cho bài học và khóa đã chọn."
   },
   "cancel": "Hủy",
   "versions": {
@@ -709,6 +711,37 @@
       "asset": "Truy cập tài liệu: đã chặn",
       "search": "Trích đoạn tìm kiếm: đã chặn",
       "assistant": "Trích dẫn AI: đã chặn"
+    }
+  },
+  "integrations": {
+    "back": "Về ngân hàng câu hỏi",
+    "importTitle": "Nhập gói câu hỏi mẫu",
+    "importNote": "Chỉ xem thử ánh xạ QTI. Chọn gói mẫu; không tải lên, đọc gói thật hoặc khẳng định tuân thủ tiêu chuẩn.",
+    "course": "Khóa học phụ trách",
+    "package": "Kịch bản gói câu hỏi",
+    "mapping": "Kiểm tra ánh xạ câu hỏi",
+    "atomic": "Mọi dòng phải hợp lệ. Chỉ thêm câu hỏi nháp riêng; không đổi phiên bản câu hỏi hoặc bài kiểm tra cũ.",
+    "rowReady": "Ánh xạ được hỗ trợ · có thể nhập bản nháp",
+    "rowBlocked": "Đã chặn: dạng không hỗ trợ hoặc thiếu ánh xạ",
+    "noRows": "Khóa này chưa có câu hỏi mẫu hợp lệ.",
+    "reason": "Lý do",
+    "confirmImport": "Tôi đã kiểm tra toàn bộ ánh xạ; chỉ nhập các câu hợp lệ vào bản nháp.",
+    "imported": "Đã nhập câu hỏi nháp trong phiên. Nhập lại cùng gói mẫu không tạo bản trùng.",
+    "importAction": "Nhập mẫu vào bản nháp",
+    "toolTitle": "Công cụ học tập đã duyệt",
+    "toolNote": "Chọn công cụ mẫu đã được quản trị viên duyệt cho bản bài học nháp. Không cấu hình thông tin bí mật hoặc mở công cụ thật.",
+    "tool": "Công cụ đã duyệt",
+    "confirmTool": "Tôi đã kiểm tra khóa học, bài học và công cụ đã duyệt.",
+    "linkTool": "Gắn công cụ vào bài học nháp",
+    "toolSaved": "Đã giữ liên kết trong bài học nháp. Chưa mở công cụ bên ngoài.",
+    "trustCheck": "Kịch bản kiểm tra nguồn mở công cụ",
+    "tryUntrusted": "Mô phỏng yêu cầu mở không đáng tin cậy",
+    "untrustedDenied": "Yêu cầu không đáng tin cậy hoặc sai phạm vi đã bị chặn trong mô phỏng. Không mở trang ngoài.",
+    "noTools": "Chưa có công cụ được duyệt trong phạm vi này. Hãy nhờ quản trị viên kiểm tra kết nối.",
+    "samples": {
+      "valid": "Gói mẫu hợp lệ",
+      "missingMapping": "Thiếu ánh xạ",
+      "unsupported": "Dạng câu hỏi không hỗ trợ"
     }
   }
 }
