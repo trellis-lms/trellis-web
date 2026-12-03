@@ -1,0 +1,32 @@
+import type { Dataset } from "@/entities/adminContent/adminContent.types";
+import type { StudioCourse, StudioCourseRow, StudioLessonDraft } from "@/entities/learning/studio.types";
+import type {
+  INSTRUCTOR_CAPABILITIES,
+  INSTRUCTOR_ERRORS,
+  INSTRUCTOR_OUTCOMES,
+  INSTRUCTOR_PERSONAS,
+  INSTRUCTOR_SCOPES,
+} from "./instructor.constants";
+export type InstructorPersona = (typeof INSTRUCTOR_PERSONAS)[keyof typeof INSTRUCTOR_PERSONAS];
+export type InstructorCapability = (typeof INSTRUCTOR_CAPABILITIES)[keyof typeof INSTRUCTOR_CAPABILITIES];
+export type InstructorError = (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS];
+export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
+export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
+export type InstructorCourse = {
+  scope: InstructorScope;
+  sourceReference: { datasetId: Dataset["id"]; version: number } | null;
+  course: StudioCourse;
+  row: StudioCourseRow;
+  revision: number;
+  lessonRevisions: Record<string, number>;
+  lessons: StudioLessonDraft[];
+};
+export type InstructorModel = { courses: InstructorCourse[] };
+export type LessonEdit = Omit<StudioLessonDraft, "durationMinutes"> & { duration: string };
+export type SaveInstructorLesson = {
+  courseSlug: string;
+  expectedRevision: number;
+  lesson: LessonEdit;
+};
+export type InstructorActor = { persona: InstructorPersona; outcome: InstructorOutcome };
+export type InstructorResult = { ok: true; model: InstructorModel } | { ok: false; error: InstructorError };

@@ -3,6 +3,7 @@ import type account from "./messages/en/account.json";
 import type admin from "./messages/en/admin.json";
 import type adminAccess from "./messages/en/adminAccess.json";
 import type adminAi from "./messages/en/adminAi.json";
+import type instructor from "./messages/en/instructor.json";
 import type adminContent from "./messages/en/adminContent.json";
 import type messaging from "./messages/en/messaging.json";
 import type auth from "./messages/en/auth.json";
@@ -24,6 +25,7 @@ export type AppMessages = {
   adminAccess: typeof adminAccess;
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
+  instructor: typeof instructor;
   messaging: typeof messaging;
   notification: typeof notification;
   learning: typeof learning;

@@ -15,6 +15,7 @@ export const NAMESPACES = [
   "adminAi",
   "adminContent",
   "messaging",
+  "instructor",
   "notification",
   "learning",
   "home",

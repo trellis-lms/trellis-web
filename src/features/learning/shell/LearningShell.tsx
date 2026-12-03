@@ -7,7 +7,6 @@ import {
   BookOpen,
   Bookmark,
   Calendar,
-  ChevronDown,
   ClipboardCheck,
   FileText,
   Folder,
@@ -30,7 +29,8 @@ import { useState, type ReactNode } from "react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { SHELL_ROLES, type ShellRole } from "@/entities/learning/learning.constants";
-import { SAMPLE_LEARNER } from "@/entities/learning/progress.fixtures";
+import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
@@ -316,6 +316,16 @@ function TopBar({
   onToggleMenu: () => void;
 }) {
   const t = useTranslations("learning.shell");
+  const tAccount = useTranslations("common.nav");
+  const me = useAuthenticatedUser();
+  const displayName = me?.displayName ?? tAccount("account");
+  const initials = displayName
+    .trim()
+    .split(/\s+/u)
+    .map((part) => part.charAt(0))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
   return (
     <div className="flex items-center justify-end gap-2 px-4 py-4 md:px-6">
       <AreaSwitcher role={role} />
@@ -328,18 +338,21 @@ function TopBar({
       >
         <Icon icon={Bell} size="sm" />
       </button>
-      <button type="button" aria-label={t("accountMenu")} className="flex items-center gap-2 text-left">
+      <Link
+        href={AUTH_ROUTES.account}
+        aria-label={tAccount("account")}
+        className="flex items-center gap-2 text-left"
+      >
         <span className="grid size-10 place-items-center rounded-full bg-surface-sunken text-sm font-medium text-fg">
-          {SAMPLE_LEARNER.initials}
+          {initials}
         </span>
         <span className="hidden flex-col leading-tight sm:flex">
-          <span className="text-sm font-semibold text-fg">{SAMPLE_LEARNER.name}</span>
+          <span className="text-sm font-semibold text-fg">{displayName}</span>
           <span className="text-xs text-fg-subtle">
             {role === SHELL_ROLES.INSTRUCTOR ? t("roleInstructor") : t("roleLearner")}
           </span>
         </span>
-        <Icon icon={ChevronDown} size="sm" className="text-fg-subtle" />
-      </button>
+      </Link>
       <div className="shrink-0 xl:hidden">
         <Button
           variant="ghost"

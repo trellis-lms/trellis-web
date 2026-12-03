@@ -1,0 +1,74 @@
+{
+  "banner": "Instructor preview · sample courses · edits stay in this session and reset on reload.",
+  "scenarios": "Preview scenarios",
+  "persona": "Review as",
+  "screen": "Page state",
+  "outcome": "Next save result",
+  "reset": "Reset preview",
+  "retry": "Try again",
+  "personas": {
+    "instructor": "Instructor · Academy",
+    "assistant": "Teaching assistant · course view only",
+    "unrelated": "Instructor · Research",
+    "none": "No authoring access"
+  },
+  "outcomes": {
+    "success": "Success",
+    "failure": "Save failure",
+    "conflict": "Changed content"
+  },
+  "screenStates": {
+    "ready": "Ready",
+    "loading": "Loading",
+    "empty": "Empty",
+    "error": "Error",
+    "notFound": "Unavailable or outside your scope"
+  },
+  "states": {
+    "denied": "Authoring access is unavailable",
+    "deniedDescription": "Ask your administrator to review your teaching responsibilities.",
+    "notFound": "Course information is unavailable",
+    "notFoundDescription": "Return to your course list and check which courses are assigned to you.",
+    "empty": "Nothing to show yet",
+    "emptyDescription": "Open an assigned course or check your filters.",
+    "error": "This page could not load",
+    "errorDescription": "Try again. Your saved preview work is retained."
+  },
+  "sampleOnly": "This preview uses sample courses",
+  "sampleOnlyDescription": "Open an assigned sample course to review authoring. Creating a new course belongs to a separate workflow.",
+  "course": {
+    "title": "Course authoring",
+    "back": "Back to my courses",
+    "outline": "Course contents",
+    "lessonNavigation": "Choose a lesson",
+    "lessonLabel": "{number} · {title}",
+    "emptyModule": "No lessons in this section yet.",
+    "noLesson": "No lesson selected",
+    "noLessonDescription": "Choose an available lesson from the course contents.",
+    "editor": "Selected lesson",
+    "lessonTitle": "Lesson title",
+    "kind": "Learning activity",
+    "duration": "Duration in minutes",
+    "description": "Lesson description",
+    "unsaved": "Unsaved changes",
+    "stored": "Saved lesson",
+    "readOnly": "You can view this course. Editing requires a separate teaching responsibility.",
+    "save": "Save lesson draft",
+    "saved": "Lesson draft saved in this preview session.",
+    "draftNote": "Unsaved edits are kept when you switch lessons in this session.",
+    "supportingContent": "Learning goals and supporting content",
+    "objectives": "Learning goals",
+    "media": "Attached media",
+    "noMedia": "No media is attached to this lesson.",
+    "currentSaved": "Current saved lesson",
+    "reviewCurrent": "I compared the saved content and want to continue with this draft."
+  },
+  "errors": {
+    "notFound": "This lesson is unavailable in your assigned courses. Return to the course list.",
+    "forbidden": "Your current responsibility does not allow editing this course.",
+    "required": "Enter a lesson title and description.",
+    "duration": "Enter a whole number of minutes between {min} and {max}.",
+    "conflict": "The saved content changed. Review the current lesson before saving again.",
+    "failure": "The simulated save failed. Your edits are kept; try again."
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useOptionalInstructorPreview } from "./shared/InstructorPreviewProvider";
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { ChevronRight, Layers, Plus, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
@@ -17,7 +18,11 @@ import { LANGUAGE_TONES, PUBLISH_TONES } from "../shared/learning.tones";
 /** M10 — what an instructor owns. The entry point the studio never had. */
 export function StudioCoursesPage() {
   const t = useTranslations("learning.studio.home");
-  const courses = STUDIO_COURSES;
+  const tPreview = useTranslations("instructor");
+  const preview = useOptionalInstructorPreview();
+  const courses = preview
+    ? preview.model.courses.filter(preview.canRead).map((item) => item.row)
+    : STUDIO_COURSES;
 
   return (
     <div className="flex flex-col gap-4">
@@ -29,7 +34,9 @@ export function StudioCoursesPage() {
         <Button
           variant="primary"
           icon={<Icon icon={Plus} size="sm" />}
-          href={STUDIO_ROUTES.studioNewCourse}
+          href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
+          isDisabled={Boolean(preview)}
+          tooltip={preview ? tPreview("sampleOnlyDescription") : undefined}
           label={t("newCourse")}
         />
       </header>
@@ -39,7 +46,14 @@ export function StudioCoursesPage() {
           icon={<Icon icon={Layers} size="lg" />}
           title={t("emptyTitle")}
           description={t("emptyDescription")}
-          actions={<Button variant="primary" href={STUDIO_ROUTES.studioNewCourse} label={t("newCourse")} />}
+          actions={
+            <Button
+              variant="primary"
+              href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
+              isDisabled={Boolean(preview)}
+              label={t("newCourse")}
+            />
+          }
         />
       ) : (
         <ul className="flex flex-col gap-3">

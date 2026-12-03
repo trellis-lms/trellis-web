@@ -268,15 +268,15 @@
     "comingSoonTitle": "Chưa có trong bản mock",
     "comingSoonDescription": "Bản dựng này mới làm tab Nội dung.",
     "home": {
-      "title": "My Courses",
-      "description": "Courses you own, newest change first.",
-      "newCourse": "New course",
-      "versions": "{count, plural, =0 {No published version} one {# version} other {# versions}}",
-      "learners": "{count, plural, =0 {No learners} one {# learner} other {# learners}}",
-      "updated": "Updated {date}",
-      "open": "Open",
-      "emptyTitle": "You have not created a course yet",
-      "emptyDescription": "Start a draft; nothing is visible to learners until you publish it."
+      "title": "Khóa học phụ trách",
+      "description": "Các khóa học được phân công trong không gian giảng dạy của bạn.",
+      "newCourse": "Tạo khóa học",
+      "versions": "{count, plural, =0 {Chưa có bản xuất bản} other {# phiên bản}}",
+      "learners": "{count, plural, =0 {Chưa có học viên} other {# học viên}}",
+      "updated": "Cập nhật {date}",
+      "open": "Mở khóa học",
+      "emptyTitle": "Chưa có khóa học được phân công",
+      "emptyDescription": "Nhờ quản trị viên kiểm tra nhiệm vụ giảng dạy của bạn."
     },
     "draft": {
       "title": "New course",
@@ -601,13 +601,13 @@
     "pending": "Still running"
   },
   "roleSwitch": {
-    "label": "Switch area",
-    "learn": "Learning",
-    "studio": "Studio"
+    "label": "Chuyển khu vực",
+    "learn": "Học tập",
+    "studio": "Giảng dạy"
   },
   "sidebar": {
-    "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "collapse": "Thu gọn thanh bên",
+    "expand": "Mở rộng thanh bên"
   },
   "savedKinds": {
     "vocabulary": "Vocabulary",

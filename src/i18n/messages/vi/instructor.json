@@ -1,0 +1,74 @@
+{
+  "banner": "Bản xem thử giảng viên · khóa học mẫu · chỉnh sửa chỉ lưu trong phiên và được đặt lại khi tải lại trang.",
+  "scenarios": "Kịch bản mô phỏng",
+  "persona": "Góc nhìn mô phỏng",
+  "screen": "Trạng thái màn hình",
+  "outcome": "Kết quả lưu tiếp theo",
+  "reset": "Đặt lại mô phỏng",
+  "retry": "Thử lại",
+  "personas": {
+    "instructor": "Giảng viên · Academy",
+    "assistant": "Trợ giảng · chỉ xem khóa học",
+    "unrelated": "Giảng viên · Research",
+    "none": "Không có quyền biên soạn"
+  },
+  "outcomes": {
+    "success": "Thành công",
+    "failure": "Lưu thất bại",
+    "conflict": "Nội dung đã thay đổi"
+  },
+  "screenStates": {
+    "ready": "Có dữ liệu",
+    "loading": "Đang tải",
+    "empty": "Chưa có dữ liệu",
+    "error": "Có lỗi",
+    "notFound": "Không tìm thấy hoặc ngoài phạm vi"
+  },
+  "states": {
+    "denied": "Bạn chưa có quyền biên soạn",
+    "deniedDescription": "Nhờ quản trị viên kiểm tra nhiệm vụ giảng dạy được phân công.",
+    "notFound": "Không tìm thấy thông tin khóa học",
+    "notFoundDescription": "Quay về danh sách và kiểm tra khóa học được phân công cho bạn.",
+    "empty": "Chưa có nội dung phù hợp",
+    "emptyDescription": "Mở khóa học được phân công hoặc kiểm tra bộ lọc.",
+    "error": "Chưa tải được màn hình",
+    "errorDescription": "Hãy thử lại. Nội dung đã lưu trong phiên xem thử vẫn được giữ."
+  },
+  "sampleOnly": "Bản xem thử sử dụng khóa học mẫu",
+  "sampleOnlyDescription": "Mở khóa học mẫu được phân công để xem quy trình biên soạn. Tạo khóa học mới là một quy trình riêng.",
+  "course": {
+    "title": "Biên soạn khóa học",
+    "back": "Về khóa học của tôi",
+    "outline": "Nội dung khóa học",
+    "lessonNavigation": "Chọn bài học",
+    "lessonLabel": "{number} · {title}",
+    "emptyModule": "Phần này chưa có bài học.",
+    "noLesson": "Chưa chọn bài học",
+    "noLessonDescription": "Chọn một bài có sẵn trong nội dung khóa học.",
+    "editor": "Bài học đang chọn",
+    "lessonTitle": "Tên bài học",
+    "kind": "Hoạt động học tập",
+    "duration": "Thời lượng (phút)",
+    "description": "Mô tả bài học",
+    "unsaved": "Có thay đổi chưa lưu",
+    "stored": "Nội dung đã lưu",
+    "readOnly": "Bạn được xem khóa học này. Chỉnh sửa cần được phân công nhiệm vụ riêng.",
+    "save": "Lưu nháp bài học",
+    "saved": "Đã lưu nháp bài học trong phiên xem thử.",
+    "draftNote": "Thay đổi chưa lưu được giữ khi bạn chuyển bài trong phiên này.",
+    "supportingContent": "Mục tiêu và nội dung tham khảo",
+    "objectives": "Mục tiêu học tập",
+    "media": "Nội dung đính kèm",
+    "noMedia": "Bài học này chưa có nội dung đính kèm.",
+    "currentSaved": "Bài học đang được lưu",
+    "reviewCurrent": "Tôi đã đối chiếu nội dung đang lưu và muốn tiếp tục với bản nháp này."
+  },
+  "errors": {
+    "notFound": "Bài học không có trong phạm vi khóa học được phân công. Hãy quay về danh sách.",
+    "forbidden": "Nhiệm vụ hiện tại chưa cho phép chỉnh sửa khóa học này.",
+    "required": "Nhập tên và mô tả bài học.",
+    "duration": "Nhập số phút nguyên từ {min} đến {max}.",
+    "conflict": "Nội dung đang lưu đã thay đổi. Kiểm tra bài học hiện tại trước khi lưu lại.",
+    "failure": "Lưu mô phỏng thất bại. Nội dung nhập vẫn được giữ; hãy thử lại."
+  }
+}

@@ -269,14 +269,14 @@
     "comingSoonDescription": "Only the Content tab is built out in this prototype.",
     "home": {
       "title": "My Courses",
-      "description": "Courses you own, newest change first.",
+      "description": "Courses assigned to your teaching workspace.",
       "newCourse": "New course",
       "versions": "{count, plural, =0 {No published version} one {# version} other {# versions}}",
       "learners": "{count, plural, =0 {No learners} one {# learner} other {# learners}}",
       "updated": "Updated {date}",
       "open": "Open",
-      "emptyTitle": "You have not created a course yet",
-      "emptyDescription": "Start a draft; nothing is visible to learners until you publish it."
+      "emptyTitle": "No courses are assigned yet",
+      "emptyDescription": "Ask your administrator to check your teaching assignments."
     },
     "draft": {
       "title": "New course",

@@ -1,0 +1,123 @@
+"use client";
+
+import type { ComponentProps, ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import {
+  INSTRUCTOR_CAPABILITIES,
+  INSTRUCTOR_OUTCOMES,
+  INSTRUCTOR_PERSONAS,
+} from "@/entities/instructor/instructor.constants";
+import { instructorCan } from "@/entities/instructor/instructor.preview";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { usePathname } from "@/i18n/navigation";
+import { SCREEN_STATES } from "@/ui/layout/PageShell";
+import { ErrorState } from "@/ui/feedback/ErrorState";
+import { InstructorPreviewProvider, useInstructorPreview } from "./InstructorPreviewProvider";
+
+type EnvironmentProps = {
+  children: ReactNode;
+  messages: ComponentProps<typeof InternationalizationProvider>["messages"];
+};
+export function InstructorPreviewEnvironment({ children, messages }: EnvironmentProps) {
+  const locale = useLocale();
+  return (
+    <InternationalizationProvider locale={locale} messages={messages}>
+      <InstructorPreviewProvider>
+        <Workspace>{children}</Workspace>
+      </InstructorPreviewProvider>
+    </InternationalizationProvider>
+  );
+}
+function Workspace({ children }: { children: ReactNode }) {
+  const t = useTranslations("instructor");
+  const preview = useInstructorPreview();
+  const pathname = usePathname();
+  const courseRoute =
+    pathname === STUDIO_ROUTES.studio ||
+    preview.model.courses.some((record) => pathname === STUDIO_ROUTES.studioCourse(record.course.slug));
+  const denied = !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.COURSE_READ);
+  const restricted = preview.persona !== INSTRUCTOR_PERSONAS.INSTRUCTOR && !courseRoute;
+  const ownState = denied ? (
+    <EmptyState title={t("states.denied")} description={t("states.deniedDescription")} />
+  ) : restricted ? (
+    <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />
+  ) : pathname === STUDIO_ROUTES.studioNewCourse ? (
+    <EmptyState title={t("sampleOnly")} description={t("sampleOnlyDescription")} />
+  ) : preview.screen === SCREEN_STATES.LOADING ? (
+    <Skeleton className="h-80 w-full rounded-card" />
+  ) : preview.screen === SCREEN_STATES.EMPTY ? (
+    <EmptyState title={t("states.empty")} description={t("states.emptyDescription")} />
+  ) : preview.screen === SCREEN_STATES.NOT_FOUND ? (
+    <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />
+  ) : preview.screen === SCREEN_STATES.ERROR ? (
+    <ErrorState
+      title={t("states.error")}
+      description={t("states.errorDescription")}
+      retryLabel={t("retry")}
+      onRetry={() => preview.setScreen(SCREEN_STATES.READY)}
+    />
+  ) : null;
+  return (
+    <div className="flex min-w-0 flex-col gap-5">
+      <p className="rounded-control border border-border bg-warning-subtle px-4 py-3 text-xs leading-relaxed">
+        {t("banner")}
+      </p>
+      <details className="rounded-control border border-border bg-surface px-4 py-3">
+        <summary className="cursor-pointer text-sm font-medium">{t("scenarios")}</summary>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          <Selector
+            label={t("persona")}
+            value={preview.persona}
+            options={Object.values(INSTRUCTOR_PERSONAS).map((value) => ({
+              value,
+              label: t(`personas.${value}`),
+            }))}
+            onChange={(value) => {
+              const found = Object.values(INSTRUCTOR_PERSONAS).find((item) => item === value);
+              if (found) {
+                preview.setPersona(found);
+              }
+            }}
+          />
+          <Selector
+            label={t("screen")}
+            value={preview.screen}
+            options={Object.values(SCREEN_STATES).map((value) => ({
+              value,
+              label: t(`screenStates.${value}`),
+            }))}
+            onChange={(value) => {
+              const found = Object.values(SCREEN_STATES).find((item) => item === value);
+              if (found) {
+                preview.setScreen(found);
+              }
+            }}
+          />
+          <Selector
+            label={t("outcome")}
+            value={preview.outcome}
+            options={Object.values(INSTRUCTOR_OUTCOMES).map((value) => ({
+              value,
+              label: t(`outcomes.${value}`),
+            }))}
+            onChange={(value) => {
+              const found = Object.values(INSTRUCTOR_OUTCOMES).find((item) => item === value);
+              if (found) {
+                preview.setOutcome(found);
+              }
+            }}
+          />
+        </div>
+        <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />
+      </details>
+      <div key={`${preview.persona}:${preview.generation}`} className="min-w-0">
+        {ownState ?? children}
+      </div>
+    </div>
+  );
+}

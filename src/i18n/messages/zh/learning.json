@@ -268,15 +268,15 @@
     "comingSoonTitle": "本原型未包含",
     "comingSoonDescription": "这个原型只实现了「内容」标签页。",
     "home": {
-      "title": "My Courses",
-      "description": "Courses you own, newest change first.",
-      "newCourse": "New course",
-      "versions": "{count, plural, =0 {No published version} one {# version} other {# versions}}",
-      "learners": "{count, plural, =0 {No learners} one {# learner} other {# learners}}",
-      "updated": "Updated {date}",
-      "open": "Open",
-      "emptyTitle": "You have not created a course yet",
-      "emptyDescription": "Start a draft; nothing is visible to learners until you publish it."
+      "title": "我的教学课程",
+      "description": "分配到您教学工作区的课程。",
+      "newCourse": "新建课程",
+      "versions": "{count, plural, =0 {尚未发布} other {# 个版本}}",
+      "learners": "{count, plural, =0 {暂无学习者} other {# 名学习者}}",
+      "updated": "更新于 {date}",
+      "open": "打开课程",
+      "emptyTitle": "尚未分配课程",
+      "emptyDescription": "请管理员检查您的教学分配。"
     },
     "draft": {
       "title": "New course",
@@ -601,13 +601,13 @@
     "pending": "Still running"
   },
   "roleSwitch": {
-    "label": "Switch area",
-    "learn": "Learning",
-    "studio": "Studio"
+    "label": "切换区域",
+    "learn": "学习",
+    "studio": "教学"
   },
   "sidebar": {
-    "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "collapse": "收起侧边栏",
+    "expand": "展开侧边栏"
   },
   "savedKinds": {
     "vocabulary": "Vocabulary",

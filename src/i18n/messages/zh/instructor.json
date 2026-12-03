@@ -1,0 +1,74 @@
+{
+  "banner": "教师预览 · 示例课程 · 修改仅保留在本次会话，刷新后重置。",
+  "scenarios": "预览场景",
+  "persona": "预览身份",
+  "screen": "页面状态",
+  "outcome": "下一次保存结果",
+  "reset": "重置预览",
+  "retry": "重试",
+  "personas": {
+    "instructor": "教师 · Academy",
+    "assistant": "助教 · 仅查看课程",
+    "unrelated": "教师 · Research",
+    "none": "无编写权限"
+  },
+  "outcomes": {
+    "success": "成功",
+    "failure": "保存失败",
+    "conflict": "内容已变化"
+  },
+  "screenStates": {
+    "ready": "就绪",
+    "loading": "加载中",
+    "empty": "暂无内容",
+    "error": "错误",
+    "notFound": "不可用或不在授权范围"
+  },
+  "states": {
+    "denied": "暂无编写权限",
+    "deniedDescription": "请管理员检查您的教学职责。",
+    "notFound": "课程信息不可用",
+    "notFoundDescription": "返回课程列表，检查分配给您的课程。",
+    "empty": "暂无符合条件的内容",
+    "emptyDescription": "打开已分配课程或检查筛选条件。",
+    "error": "此页面暂时无法加载",
+    "errorDescription": "请重试。预览中已保存的内容会保留。"
+  },
+  "sampleOnly": "此预览使用示例课程",
+  "sampleOnlyDescription": "打开已分配的示例课程以查看编写流程。新建课程属于独立流程。",
+  "course": {
+    "title": "课程编写",
+    "back": "返回我的课程",
+    "outline": "课程内容",
+    "lessonNavigation": "选择课时",
+    "lessonLabel": "{number} · {title}",
+    "emptyModule": "此章节暂无课时。",
+    "noLesson": "尚未选择课时",
+    "noLessonDescription": "请从课程内容中选择可用课时。",
+    "editor": "当前课时",
+    "lessonTitle": "课时名称",
+    "kind": "学习活动",
+    "duration": "时长（分钟）",
+    "description": "课时说明",
+    "unsaved": "有未保存的修改",
+    "stored": "已保存内容",
+    "readOnly": "您可以查看此课程。编辑需要另行分配教学职责。",
+    "save": "保存课时草稿",
+    "saved": "课时草稿已保存在本次预览会话。",
+    "draftNote": "在本次会话内切换课时时，未保存修改会保留。",
+    "supportingContent": "学习目标与参考内容",
+    "objectives": "学习目标",
+    "media": "附加媒体",
+    "noMedia": "此课时尚未附加媒体。",
+    "currentSaved": "当前已保存课时",
+    "reviewCurrent": "我已对照已保存内容，并希望继续使用此草稿。"
+  },
+  "errors": {
+    "notFound": "此课时不在您的已分配课程范围内，请返回列表。",
+    "forbidden": "您当前的职责不允许编辑此课程。",
+    "required": "请输入课时名称和说明。",
+    "duration": "请输入 {min} 至 {max} 之间的整数分钟。",
+    "conflict": "已保存内容发生变化。再次保存前请检查当前课时。",
+    "failure": "模拟保存失败。修改已保留，请重试。"
+  }
+}
