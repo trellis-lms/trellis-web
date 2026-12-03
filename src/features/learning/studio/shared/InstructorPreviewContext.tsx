@@ -1,4 +1,5 @@
 "use client";
+import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview.types";
 import type { LearnerCommand } from "@/entities/instructor/learnerManagement.types";
 
 import { createContext, useContext } from "react";
@@ -35,6 +36,7 @@ import type { ScreenState } from "@/ui/layout/PageShell";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  applyAssessment: (command: AssessmentSettingsCommand, generation: number) => InstructorResult;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;
   persona: InstructorPersona;

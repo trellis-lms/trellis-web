@@ -88,7 +88,7 @@
     "questionOptions": "Use two to six different choices and fill in the text for every choice.",
     "questionKey": "Choose one correct answer from the listed options.",
     "questionAnswers": "Enter at least one distinct accepted answer, one per line.",
-    "questionUnsupported": "This format is view-only in the initial authoring scope.",
+    "questionUnsupported": "This question type is not supported by this preview.",
     "questionFrozen": "This wording is already in use. Create a new revision to edit it.",
     "questionDraftExists": "An editable revision already exists. Open that draft instead.",
     "questionLanguage": "Choose the same language as the assigned teaching course.",
@@ -268,7 +268,7 @@
     "openDraft": "Open existing question draft",
     "readOnly": "You can read question content. Editing and viewing answer keys require separate responsibilities.",
     "unsupportedNote": "This question format is view-only. The initial review scope supports single choice and exact-answer samples; other scoring rules still need approval.",
-    "subsetNote": "Create a single-choice question or a sample with an explicit set of accepted answers. Saving creates a local draft; it does not publish a question or change existing assessments.",
+    "subsetNote": "Author five sample question types. Existing editions and attempt answer keys remain unchanged.",
     "usedBy": "Where this wording is used",
     "pinsNote": "Earlier published editions and completed attempts keep their selected question wording, answer key and points. A new revision does not update them.",
     "notUsed": "This edition is not referenced yet.",
@@ -294,7 +294,8 @@
       "singleChoice": "Single correct choice",
       "shortAnswer": "Exact-answer sample",
       "multiChoice": "Multiple correct choices",
-      "essay": "Written response"
+      "essay": "Written response",
+      "trueFalse": "True / false"
     },
     "options": "Answer choices",
     "optionsNote": "Use two to six distinct choices. Reordering keeps the correct choice attached to its content.",
@@ -357,7 +358,10 @@
       "medium": "Medium",
       "hard": "Hard"
     },
-    "noComparison": "There is only one saved edition. Create a separate revision when this wording needs to change."
+    "noComparison": "There is only one saved edition. Create a separate revision when this wording needs to change.",
+    "multipleKeys": "Select every correct option",
+    "manualGuide": "Manual grading guidance",
+    "manualGuideNote": "Free responses are reviewed by a permitted instructor. Provide a grading guide; no automatic score is assumed."
   },
   "groups": {
     "title": "My teaching groups",
@@ -482,7 +486,8 @@
       "waiting": "Awaiting first score",
       "graded": "Has recorded score",
       "delegated": "Delegated to this reviewer"
-    }
+    },
+    "fullAttempts": "Review complete attempts"
   },
   "management": {
     "title": "Learners",
@@ -577,6 +582,51 @@
       "success": "Completed",
       "failed": "Failed",
       "denied": "Denied"
+    }
+  },
+  "assessments": {
+    "title": "Assessments",
+    "description": "Build a question set, review learner experience and trace submitted results.",
+    "reviewAttempts": "Review complete attempts",
+    "create": "Create assessment",
+    "settings": "Assessment settings",
+    "policy": "Timing, attempts and feedback visibility are preview settings for review. They do not run a real exam or release feedback.",
+    "name": "Assessment name",
+    "lesson": "Linked lesson",
+    "duration": "Time limit in minutes (1–180)",
+    "attempts": "Maximum attempts (1–5)",
+    "feedback": "Feedback visibility proposal",
+    "confirmSettings": "I reviewed the draft; published editions and past attempts stay unchanged.",
+    "save": "Save assessment draft",
+    "course": "Course",
+    "questionCount": "{count} selected questions",
+    "durationValue": "{minutes} minutes · up to {attempts} attempts",
+    "questions": "Edit question set",
+    "preview": "Try learner view",
+    "empty": "No assessments yet",
+    "emptyNote": "Create a draft assessment in an editable course.",
+    "back": "Back to assessments",
+    "previewNote": "Instructor rehearsal: responses stay here only. No real attempt, grade, timer or learner notification is created.",
+    "questionNumber": "Question {number} · {points} points",
+    "yourAnswer": "Your example answer",
+    "finishPreview": "Finish rehearsal",
+    "previewFinished": "Rehearsal complete. Your example responses were not submitted or graded.",
+    "reviewNote": "Objective scores are frozen examples. Manual review is separate; totals remain provisional until every response is graded.",
+    "pendingTotal": "{score, number} points recorded · {count} response(s) awaiting review",
+    "completedTotal": "Recorded total: {score, number} points",
+    "openAttempt": "Review whole attempt",
+    "emptyAttempts": "No permitted attempts",
+    "pinnedVersion": "Pinned course version {number}",
+    "learnerAnswer": "Learner response",
+    "unavailableAnswer": "Unavailable answer",
+    "unanswered": "No response",
+    "manualPending": "Awaiting manual review",
+    "scoreValue": "{score, number} / {max, number} points",
+    "manualReview": "Open manual grading and history",
+    "feedbackOptions": {
+      "afterReview": "After review",
+      "afterClose": "After assessment closes",
+      "hidden": "Hidden"
     }
   }
 }

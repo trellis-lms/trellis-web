@@ -2,6 +2,7 @@ import { COURSE_LANGUAGES, COURSE_SKILLS } from "@/entities/learning/learning.co
 import { QUESTION_DIFFICULTIES, QUESTION_KINDS } from "@/entities/learning/studio.constants";
 import {
   AUTHORING_QUESTION_KINDS,
+  BOOLEAN_OPTIONS,
   QUESTION_ERRORS,
   QUESTION_MIN_POINTS,
   QUESTION_MAX_POINTS,
@@ -14,6 +15,13 @@ import type {
   QuestionFormValue,
   QuestionPayload,
 } from "./questionAuthoring.types";
+export function choiceQuestionKind(kind: QuestionPayload["kind"]): boolean {
+  return (
+    kind === QUESTION_KINDS.SINGLE_CHOICE ||
+    kind === QUESTION_KINDS.MULTI_CHOICE ||
+    kind === QUESTION_KINDS.TRUE_FALSE
+  );
+}
 export function editableQuestionKind(kind: QuestionPayload["kind"]): boolean {
   return AUTHORING_QUESTION_KINDS.some((item) => item === kind);
 }
@@ -34,11 +42,16 @@ export function questionPayloadOf(input: QuestionFormValue): QuestionPayload {
     difficulty: input.difficulty,
     language: input.language,
     skill: input.skill,
-    options:
-      input.kind === QUESTION_KINDS.SINGLE_CHOICE
-        ? input.options.map((item) => ({ id: item.id, text: item.text.trim() }))
-        : [],
-    correctOptionId: input.kind === QUESTION_KINDS.SINGLE_CHOICE ? input.correctOptionId : "",
+    options: choiceQuestionKind(input.kind)
+      ? input.options.map((item) => ({ id: item.id, text: item.text.trim() }))
+      : [],
+    correctOptionId:
+      choiceQuestionKind(input.kind) && input.kind !== QUESTION_KINDS.MULTI_CHOICE
+        ? input.correctOptionId
+        : "",
+    ...(input.kind === QUESTION_KINDS.MULTI_CHOICE
+      ? { correctOptionIds: [...(input.correctOptionIds ?? [])] }
+      : {}),
     acceptedAnswers:
       input.kind === QUESTION_KINDS.SHORT_ANSWER
         ? input.acceptedAnswersText
@@ -64,7 +77,7 @@ export function validateQuestionPayload(payload: QuestionPayload): QuestionAutho
     payload.points > QUESTION_MAX_POINTS
   )
     return QUESTION_ERRORS.POINTS;
-  if (payload.kind === QUESTION_KINDS.SINGLE_CHOICE) {
+  if (choiceQuestionKind(payload.kind)) {
     if (
       payload.options.length < QUESTION_MIN_OPTIONS ||
       payload.options.length > QUESTION_MAX_OPTIONS ||
@@ -73,7 +86,22 @@ export function validateQuestionPayload(payload: QuestionPayload): QuestionAutho
       new Set(payload.options.map((option) => option.text.trim())).size !== payload.options.length
     )
       return QUESTION_ERRORS.OPTIONS;
-    if (!payload.options.some((item) => item.id === payload.correctOptionId)) return QUESTION_ERRORS.KEY;
+    if (payload.kind === QUESTION_KINDS.MULTI_CHOICE) {
+      const keys = payload.correctOptionIds ?? [];
+      if (
+        !keys.length ||
+        new Set(keys).size !== keys.length ||
+        keys.some((id) => !payload.options.some((item) => item.id === id))
+      )
+        return QUESTION_ERRORS.KEY;
+    } else if (!payload.options.some((item) => item.id === payload.correctOptionId))
+      return QUESTION_ERRORS.KEY;
+    if (
+      payload.kind === QUESTION_KINDS.TRUE_FALSE &&
+      (payload.options.length !== 2 ||
+        !BOOLEAN_OPTIONS.every((option) => payload.options.some((item) => item.id === option.id)))
+    )
+      return QUESTION_ERRORS.OPTIONS;
   }
   if (
     payload.kind === QUESTION_KINDS.SHORT_ANSWER &&
@@ -82,5 +110,6 @@ export function validateQuestionPayload(payload: QuestionPayload): QuestionAutho
       new Set(payload.acceptedAnswers).size !== payload.acceptedAnswers.length)
   )
     return QUESTION_ERRORS.ANSWERS;
+  if (payload.kind === QUESTION_KINDS.ESSAY && !payload.rationale.trim()) return QUESTION_ERRORS.REQUIRED;
   return null;
 }

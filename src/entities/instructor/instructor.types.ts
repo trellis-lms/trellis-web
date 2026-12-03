@@ -1,3 +1,4 @@
+import type { ReviewAttempt } from "./assessmentReview.types";
 import type { ManagedLearner, InstructorActivity, ManagementError } from "./learnerManagement.types";
 import type { GradingSubmission, GradingRubric, SubmissionDelegation, GradingError } from "./grading.types";
 import type { TeachingCohort, CourseAssignment, TeachingError } from "./teachingGroups.types";
@@ -34,6 +35,7 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  assessmentAttempts: ReviewAttempt[];
   managedLearners: ManagedLearner[];
   activity: InstructorActivity[];
   activitySequence: number;

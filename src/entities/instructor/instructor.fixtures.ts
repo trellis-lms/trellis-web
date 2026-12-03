@@ -1,3 +1,4 @@
+import { addAssessmentSamples } from "./assessmentReview.fixtures";
 import { createManagedLearners, INITIAL_ACTIVITY } from "./learnerManagement.fixtures";
 import {
   createGradingRubrics,
@@ -129,6 +130,7 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   const model = linkGradingGraph({
+    assessmentAttempts: [],
     managedLearners: [],
     activity: [INITIAL_ACTIVITY],
     activitySequence: 2,
@@ -154,5 +156,5 @@ export function createInstructorModel(): InstructorModel {
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
   });
-  return { ...model, managedLearners: createManagedLearners(model) };
+  return addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) });
 }

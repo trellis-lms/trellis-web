@@ -88,7 +88,7 @@
     "questionOptions": "请使用二至六个不同选项，并填写每个选项的内容。",
     "questionKey": "请从已填写的选项中选择一个正确答案。",
     "questionAnswers": "请输入至少一个不同的可接受答案，每行一个。",
-    "questionUnsupported": "此题型在初始编写范围中仅可查看。",
+    "questionUnsupported": "此预览不支持该题型。",
     "questionFrozen": "此内容已被使用。请创建新版本进行编辑。",
     "questionDraftExists": "已有可编辑版本。请打开该草稿。",
     "questionLanguage": "请选择与负责课程一致的语言。",
@@ -268,7 +268,7 @@
     "openDraft": "打开现有题目草稿",
     "readOnly": "您可以阅读题目。编辑和查看答案需要单独授权。",
     "unsupportedNote": "此题型仅供查看。初始评审范围支持单选和明确答案集示例；其他评分规则仍需批准。",
-    "subsetNote": "创建单选题或具有明确可接受答案的示例。保存仅创建本地草稿，不会发布题目或修改现有测验。",
+    "subsetNote": "编写五种示例题型，保留旧版本及既有作答的答案。",
     "usedBy": "此内容的使用位置",
     "pinsNote": "已发布版本和已完成作答保留原选题目、答案与分值。创建新版本不会自动更新这些引用。",
     "notUsed": "此版本尚未被引用。",
@@ -294,7 +294,8 @@
       "singleChoice": "选择一个正确答案",
       "shortAnswer": "明确答案示例",
       "multiChoice": "多选题",
-      "essay": "书面作答"
+      "essay": "书面作答",
+      "trueFalse": "判断题"
     },
     "options": "答案选项",
     "optionsNote": "使用二至六个不同选项。调整顺序后，正确答案仍与原内容关联。",
@@ -357,7 +358,10 @@
       "medium": "中等",
       "hard": "困难"
     },
-    "noComparison": "目前只有一个已保存版本。如需修改已使用的内容，请创建独立版本。"
+    "noComparison": "目前只有一个已保存版本。如需修改已使用的内容，请创建独立版本。",
+    "multipleKeys": "勾选所有正确选项",
+    "manualGuide": "人工评分指南",
+    "manualGuideNote": "自由回答由授权教师评阅。请填写评分指南，不自动赋分。"
   },
   "groups": {
     "title": "我的教学小组",
@@ -482,7 +486,8 @@
       "waiting": "尚未首次评分",
       "graded": "已有评分记录",
       "delegated": "委派给当前审核者的作业"
-    }
+    },
+    "fullAttempts": "评阅完整作答"
   },
   "management": {
     "title": "学员",
@@ -577,6 +582,51 @@
       "success": "成功",
       "failed": "失败",
       "denied": "被拒绝"
+    }
+  },
+  "assessments": {
+    "title": "测验",
+    "description": "编排题目、预览学员体验并查看每次作答的结果。",
+    "reviewAttempts": "评阅完整作答",
+    "create": "创建测验",
+    "settings": "测验设置",
+    "policy": "时间、次数及反馈展示为待评审的示例设置，不运行真实考试或发布反馈。",
+    "name": "测验名称",
+    "lesson": "关联课时",
+    "duration": "时间限制，分钟（1–180）",
+    "attempts": "最多作答次数（1–5）",
+    "feedback": "反馈展示方案",
+    "confirmSettings": "我已核对草稿，保留已发布版本及历史作答。",
+    "save": "保存测验草稿",
+    "course": "课程",
+    "questionCount": "已选 {count} 题",
+    "durationValue": "{minutes} 分钟 · 最多 {attempts} 次",
+    "questions": "编辑题目集",
+    "preview": "预览学员视图",
+    "empty": "暂无测验",
+    "emptyNote": "请在可编辑课程中创建测验草稿。",
+    "back": "返回测验列表",
+    "previewNote": "教师演练：回答仅保留在本页，不创建真实作答、成绩、计时或通知。",
+    "questionNumber": "第 {number} 题 · {points} 分",
+    "yourAnswer": "示例回答",
+    "finishPreview": "完成演练",
+    "previewFinished": "演练已完成，示例回答未提交或评分。",
+    "reviewNote": "客观题成绩为固定示例。自由回答单独评阅，全部评分前总分仍为暂定。",
+    "pendingTotal": "已记录 {score, number} 分 · {count} 题待评阅",
+    "completedTotal": "已记录总分：{score, number} 分",
+    "openAttempt": "查看完整作答",
+    "emptyAttempts": "暂无可查看的作答",
+    "pinnedVersion": "固定课程版本 {number}",
+    "learnerAnswer": "学员回答",
+    "unavailableAnswer": "答案不可用",
+    "unanswered": "尚未回答",
+    "manualPending": "待人工评阅",
+    "scoreValue": "{score, number} / {max, number} 分",
+    "manualReview": "打开人工评分及历史",
+    "feedbackOptions": {
+      "afterReview": "评阅后",
+      "afterClose": "测验关闭后",
+      "hidden": "暂不展示"
     }
   }
 }

@@ -1,5 +1,9 @@
 import { QUESTION_KINDS } from "@/entities/learning/studio.constants";
-export const AUTHORING_QUESTION_KINDS = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.SHORT_ANSWER] as const;
+export const AUTHORING_QUESTION_KINDS = Object.values(QUESTION_KINDS);
+export const BOOLEAN_OPTIONS = [
+  { id: "true", text: "True" },
+  { id: "false", text: "False" },
+] as const;
 export const QUESTION_ACTIONS = {
   CREATE: "createQuestion",
   SAVE: "saveQuestion",

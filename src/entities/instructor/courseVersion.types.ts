@@ -1,3 +1,4 @@
+import type { AssessmentSettings } from "./assessmentReview.types";
 import type { CourseLanguage } from "@/entities/learning/learning.constants";
 import type { StudioCourse, StudioLessonDraft } from "@/entities/learning/studio.types";
 import type { InstructorCourse } from "./instructor.types";
@@ -39,6 +40,7 @@ export type VersionContent = {
     lessonId: string;
     questionRevisionIds: string[];
     ready: boolean;
+    settings?: AssessmentSettings;
   }[];
 };
 export type CourseVersion = Readonly<{

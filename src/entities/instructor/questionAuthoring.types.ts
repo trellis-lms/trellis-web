@@ -12,6 +12,7 @@ export type QuestionPayload = {
   skill: CourseSkill;
   options: { id: string; text: string }[];
   correctOptionId: string;
+  correctOptionIds?: string[];
   acceptedAnswers: string[];
   rationale: string;
 };

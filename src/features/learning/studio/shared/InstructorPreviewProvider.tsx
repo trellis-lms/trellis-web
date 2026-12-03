@@ -67,6 +67,7 @@ const lessonKey = (record: InstructorCourse, id: string) =>
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 import { applyLearnerCommand, recordModelActivity } from "@/entities/instructor/learnerManagement.preview";
+import { applyAssessmentSettings } from "@/entities/instructor/assessmentReview.preview";
 import { InstructorContext } from "./InstructorPreviewContext";
 export function InstructorPreviewProvider({ children }: { children: ReactNode }) {
   const [model, setModelState] = useState(createInstructorModel);
@@ -311,6 +312,16 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   return (
     <InstructorContext.Provider
       value={{
+        applyAssessment: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+          const result = applyAssessmentSettings(current.current, command, {
+            persona: actor.current,
+            outcome: nextOutcome.current,
+          });
+          setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+          if (result.ok) setModel(result.model);
+          return result;
+        },
         applyLearner: (command, expectedGeneration) => {
           if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
           const result = applyLearnerCommand(current.current, command, {

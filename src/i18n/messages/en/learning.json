@@ -591,7 +591,8 @@
     "singleChoice": "Single answer",
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
-    "essay": "Essay"
+    "essay": "Essay",
+    "trueFalse": "True / false"
   },
   "questionDifficulties": {
     "easy": "Easy",

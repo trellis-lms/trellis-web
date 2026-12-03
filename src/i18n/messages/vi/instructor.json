@@ -88,7 +88,7 @@
     "questionOptions": "Dùng từ hai đến sáu lựa chọn khác nhau và nhập đầy đủ nội dung cho mỗi lựa chọn.",
     "questionKey": "Chọn một đáp án đúng trong các lựa chọn đã nhập.",
     "questionAnswers": "Nhập ít nhất một đáp án được chấp nhận, mỗi dòng một đáp án khác nhau.",
-    "questionUnsupported": "Dạng câu hỏi này chỉ được xem trong phạm vi biên soạn ban đầu.",
+    "questionUnsupported": "Dạng câu hỏi này chưa được hỗ trợ trong mô phỏng.",
     "questionFrozen": "Nội dung này đang được sử dụng. Hãy tạo phiên bản mới để chỉnh sửa.",
     "questionDraftExists": "Đã có phiên bản có thể sửa. Hãy mở bản nháp đó.",
     "questionLanguage": "Chọn ngôn ngữ trùng với khóa học đang phụ trách.",
@@ -268,7 +268,7 @@
     "openDraft": "Mở bản nháp câu hỏi hiện có",
     "readOnly": "Bạn có thể đọc nội dung câu hỏi. Chỉnh sửa và xem đáp án cần trách nhiệm được cấp riêng.",
     "unsupportedNote": "Dạng câu hỏi này chỉ dùng để xem. Phạm vi review ban đầu hỗ trợ chọn một đáp án và bộ đáp án chính xác mẫu; các quy tắc chấm khác còn cần duyệt.",
-    "subsetNote": "Tạo câu hỏi chọn một đáp án hoặc câu hỏi có tập đáp án mẫu được chấp nhận. Lưu chỉ tạo bản nháp cục bộ, chưa xuất bản câu hỏi hay thay đổi bài kiểm tra đang dùng.",
+    "subsetNote": "Soạn 5 dạng câu hỏi mẫu. Phiên bản cũ và đáp án của lượt làm trước được giữ nguyên.",
     "usedBy": "Những nơi đang dùng nội dung này",
     "pinsNote": "Phiên bản đã xuất bản và bài làm đã hoàn thành giữ nguyên câu hỏi, đáp án và điểm đã chọn. Tạo phiên bản mới không tự cập nhật những nơi đó.",
     "notUsed": "Phiên bản này chưa được tham chiếu.",
@@ -294,7 +294,8 @@
       "singleChoice": "Chọn một đáp án đúng",
       "shortAnswer": "Đáp án chính xác mẫu",
       "multiChoice": "Chọn nhiều đáp án",
-      "essay": "Bài viết tự luận"
+      "essay": "Bài viết tự luận",
+      "trueFalse": "Đúng / Sai"
     },
     "options": "Các lựa chọn trả lời",
     "optionsNote": "Dùng từ hai đến sáu lựa chọn khác nhau. Đổi thứ tự vẫn giữ đáp án đúng gắn với nội dung của nó.",
@@ -357,7 +358,10 @@
       "medium": "Trung bình",
       "hard": "Khó"
     },
-    "noComparison": "Mới có một phiên bản đã lưu. Hãy tạo phiên bản riêng khi cần thay đổi nội dung đã được sử dụng."
+    "noComparison": "Mới có một phiên bản đã lưu. Hãy tạo phiên bản riêng khi cần thay đổi nội dung đã được sử dụng.",
+    "multipleKeys": "Đánh dấu tất cả đáp án đúng",
+    "manualGuide": "Hướng dẫn chấm tự luận",
+    "manualGuideNote": "Câu tự luận cần người có quyền chấm. Nhập hướng dẫn chấm; không tự gán điểm."
   },
   "groups": {
     "title": "Nhóm giảng dạy",
@@ -482,7 +486,8 @@
       "waiting": "Chưa chấm lần đầu",
       "graded": "Đã ghi điểm",
       "delegated": "Bài được ủy quyền cho góc nhìn này"
-    }
+    },
+    "fullAttempts": "Chấm toàn bộ bài kiểm tra"
   },
   "management": {
     "title": "Học viên",
@@ -577,6 +582,51 @@
       "success": "Thành công",
       "failed": "Thất bại",
       "denied": "Không được phép"
+    }
+  },
+  "assessments": {
+    "title": "Bài kiểm tra",
+    "description": "Xây bộ câu hỏi, xem thử trải nghiệm học viên và theo dõi kết quả từng lượt làm.",
+    "reviewAttempts": "Chấm toàn bộ bài kiểm tra",
+    "create": "Tạo bài kiểm tra",
+    "settings": "Thiết lập bài kiểm tra",
+    "policy": "Thời gian, số lượt làm và thời điểm xem nhận xét là thiết lập mẫu để review. Chưa chạy kỳ kiểm tra hoặc công bố nhận xét thật.",
+    "name": "Tên bài kiểm tra",
+    "lesson": "Bài học liên kết",
+    "duration": "Thời gian làm bài, phút (1–180)",
+    "attempts": "Số lượt làm tối đa (1–5)",
+    "feedback": "Đề xuất thời điểm xem nhận xét",
+    "confirmSettings": "Tôi đã kiểm tra bản nháp; phiên bản xuất bản và lượt làm trước được giữ nguyên.",
+    "save": "Lưu bài kiểm tra nháp",
+    "course": "Khóa học",
+    "questionCount": "Đã chọn {count} câu hỏi",
+    "durationValue": "{minutes} phút · tối đa {attempts} lượt làm",
+    "questions": "Biên soạn câu hỏi",
+    "preview": "Xem thử như học viên",
+    "empty": "Chưa có bài kiểm tra",
+    "emptyNote": "Tạo bài kiểm tra nháp trong khóa được phép chỉnh sửa.",
+    "back": "Về danh sách bài kiểm tra",
+    "previewNote": "Giảng viên đang xem thử: câu trả lời chỉ ở màn hình này. Không tạo lượt làm, điểm, bộ đếm giờ hay thông báo học viên thật.",
+    "questionNumber": "Câu {number} · {points} điểm",
+    "yourAnswer": "Câu trả lời thử",
+    "finishPreview": "Hoàn tất xem thử",
+    "previewFinished": "Đã hoàn tất xem thử. Câu trả lời thử không được nộp hoặc chấm điểm.",
+    "reviewNote": "Điểm tự động là dữ liệu mẫu đã cố định. Tự luận được chấm riêng; tổng điểm chưa hoàn tất khi vẫn còn câu chưa chấm.",
+    "pendingTotal": "Đã ghi {score, number} điểm · còn {count} câu chờ chấm",
+    "completedTotal": "Tổng điểm đã ghi: {score, number} điểm",
+    "openAttempt": "Xem toàn bộ bài làm",
+    "emptyAttempts": "Chưa có lượt làm được phép xem",
+    "pinnedVersion": "Giữ theo phiên bản khóa học {number}",
+    "learnerAnswer": "Câu trả lời của học viên",
+    "unavailableAnswer": "Đáp án không khả dụng",
+    "unanswered": "Chưa trả lời",
+    "manualPending": "Chờ chấm tự luận",
+    "scoreValue": "{score, number} / {max, number} điểm",
+    "manualReview": "Mở chấm tự luận và lịch sử điểm",
+    "feedbackOptions": {
+      "afterReview": "Sau khi duyệt điểm",
+      "afterClose": "Sau khi bài kiểm tra đóng",
+      "hidden": "Chưa hiển thị"
     }
   }
 }
