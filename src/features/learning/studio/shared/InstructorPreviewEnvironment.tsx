@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -39,6 +40,9 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioCohorts ||
+    pathname === STUDIO_ROUTES.studioAssignments ||
+    preview.model.teachingCohorts.some((item) => pathname === STUDIO_ROUTES.studioCohort(item.id)) ||
     pathname === STUDIO_ROUTES.studioQuestionBank ||
     pathname === STUDIO_ROUTES.studioNewQuestion ||
     preview.model.questionBank.some((question) => pathname === STUDIO_ROUTES.studioQuestion(question.id)) ||
@@ -121,6 +125,21 @@ function Workspace({ children }: { children: ReactNode }) {
                 preview.setOutcome(found);
               }
             }}
+          />
+        </div>
+        <div className="mt-4">
+          <CheckboxInput
+            size="sm"
+            label={t("groups.notificationFailure")}
+            value={preview.notificationFailed}
+            onChange={preview.setNotificationFailed}
+          />
+          <Button
+            className="mt-3"
+            size="sm"
+            variant="secondary"
+            label={t("groups.simulateMembers")}
+            onClick={preview.membershipChanged}
           />
         </div>
         <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />

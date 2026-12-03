@@ -38,7 +38,9 @@
     "assignments": "Assignments",
     "questionBank": "Question Bank",
     "certificates": "Certificates",
-    "resources": "Resources"
+    "resources": "Resources",
+    "cohorts": "Teaching groups",
+    "courseAssignments": "Course assignments"
   },
   "languages": {
     "english": "English",

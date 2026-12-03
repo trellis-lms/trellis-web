@@ -115,6 +115,7 @@ const NAV_ITEM_CLASSES =
   "flex shrink-0 items-center gap-3 rounded-control px-3 py-2.5 text-sm whitespace-nowrap";
 
 export type LearningShellProps = {
+  instructorPreview?: boolean;
   role?: ShellRole;
   children: ReactNode;
 };
@@ -124,8 +125,27 @@ export type LearningShellProps = {
  * included — is one rounded white panel. The header is a row inside that panel, not a bar of its
  * own, so the page starts at the same left edge as its own content.
  */
-export function LearningShell({ role = SHELL_ROLES.LEARNER, children }: LearningShellProps) {
-  const groups = role === SHELL_ROLES.INSTRUCTOR ? INSTRUCTOR_NAV : LEARNER_NAV;
+export function LearningShell({
+  role = SHELL_ROLES.LEARNER,
+  children,
+  instructorPreview = false,
+}: LearningShellProps) {
+  const groups =
+    role === SHELL_ROLES.INSTRUCTOR
+      ? instructorPreview
+        ? INSTRUCTOR_NAV.map((group, index) => ({
+            ...group,
+            items: [
+              ...group.items.map((item) =>
+                item.key === "assignments" ? { ...item, key: "courseAssignments" as const } : item,
+              ),
+              ...(index === 0
+                ? [{ key: "cohorts" as const, icon: Users, href: STUDIO_ROUTES.studioCohorts }]
+                : []),
+            ],
+          }))
+        : INSTRUCTOR_NAV
+      : LEARNER_NAV;
   // Layout state, so it survives navigation inside the area without a store or storage.
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Below `xl` there is no sidebar, so the same nav opens from a menu button in the top bar.

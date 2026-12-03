@@ -5,6 +5,8 @@ export const STUDIO_ROUTES = {
   studioQuestionBank: "/studio/question-bank",
   studioNewQuestion: "/studio/question-bank/new",
   studioQuestion: (questionId: string) => `/studio/question-bank/${encodeURIComponent(questionId)}`,
+  studioCohorts: "/studio/cohorts",
+  studioCohort: (id: string) => `/studio/cohorts/${encodeURIComponent(id)}`,
   studioStudents: "/studio/students",
   studioGrading: "/studio/grading",
   studioAnalytics: "/studio/analytics",

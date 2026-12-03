@@ -92,7 +92,14 @@
     "questionDraftExists": "Đã có phiên bản có thể sửa. Hãy mở bản nháp đó.",
     "questionLanguage": "Chọn ngôn ngữ trùng với khóa học đang phụ trách.",
     "questionConfirm": "Mô tả thay đổi phiên bản và xác nhận thao tác dự định thực hiện.",
-    "questionUnsaved": "Hãy lưu nháp câu hỏi trước khi dùng phiên bản này trong bài kiểm tra. Thay đổi chưa lưu vẫn được giữ."
+    "questionUnsaved": "Hãy lưu nháp câu hỏi trước khi dùng phiên bản này trong bài kiểm tra. Thay đổi chưa lưu vẫn được giữ.",
+    "assignmentDue": "Nhập hạn hoàn thành hợp lệ trong tương lai theo múi giờ đang hiển thị.",
+    "assignmentException": "Kiểm tra thành viên được phép, hạn riêng và lý do cho mỗi ngoại lệ.",
+    "assignmentDuplicate": "Nhóm đã có phiên bản khóa học này. Hãy mở lần giao hiện có.",
+    "membershipChanged": "Thành viên nhóm đã thay đổi. Kiểm tra lại danh sách và hạn riêng trước khi thử lại.",
+    "assignmentVersion": "Chọn phiên bản đã xuất bản trong phạm vi phụ trách.",
+    "assignmentLocked": "Lần giao này đã xác nhận và chỉ dùng để xem.",
+    "assignmentConfirm": "Nhập lý do giao khóa và xác nhận thông tin đã kiểm tra."
   },
   "cancel": "Hủy",
   "versions": {
@@ -342,5 +349,56 @@
       "hard": "Khó"
     },
     "noComparison": "Mới có một phiên bản đã lưu. Hãy tạo phiên bản riêng khi cần thay đổi nội dung đã được sử dụng."
+  },
+  "groups": {
+    "title": "Nhóm giảng dạy",
+    "description": "Xem nhóm được phân công và các thành viên trong phạm vi được phép.",
+    "adminOnly": "Quản trị viên quản lý việc tạo nhóm, thành viên và phân công giảng viên.",
+    "back": "Về nhóm giảng dạy",
+    "responsibility": "Phân công giảng dạy",
+    "period": "Từ {from} đến {until}",
+    "members": "{count} thành viên được phép xem",
+    "assignedCourses": "Phiên bản khóa đã giao cho nhóm",
+    "assignments": "Các khóa đã giao",
+    "version": "Phiên bản {number}",
+    "open": "Xem nhóm",
+    "search": "Tìm nhóm giảng dạy",
+    "empty": "Chưa có nhóm phù hợp được phân công",
+    "emptyNote": "Hãy đổi từ khóa hoặc nhờ quản trị viên kiểm tra phạm vi giảng dạy.",
+    "unavailable": "Nhóm này không khả dụng",
+    "unavailableNote": "Hãy quay về các nhóm được phân công.",
+    "assignmentNote": "Giao khóa học tạo nhiệm vụ học tập cho nhóm. Thao tác không tự ghi danh, chuyển lượt học hiện có hoặc gửi thông báo thật.",
+    "newAssignment": "Giao khóa học",
+    "review": "Kiểm tra lần giao khóa học",
+    "dueValue": "Hạn hoàn thành {date} · {zone}",
+    "emptyAssignments": "Chưa có khóa học được giao",
+    "group": "Nhóm học",
+    "course": "Khóa học phụ trách",
+    "publishedVersion": "Phiên bản đã xuất bản",
+    "due": "Hạn hoàn thành",
+    "dueHint": "Nhập YYYY-MM-DD HH:mm theo {zone}, ví dụ 2026-12-20 17:00.",
+    "reason": "Lý do giao khóa học",
+    "exceptionsNote": "Hạn riêng là đề xuất để review, chỉ áp dụng cho thành viên hiện tại. Không loại thành viên hay tự ghi danh.",
+    "override": "Hạn riêng cho {name}",
+    "dueFor": "Hạn hoàn thành của {name}",
+    "exceptionReason": "Lý do áp dụng hạn riêng",
+    "openExisting": "Xem lần giao đã có",
+    "reviewMembers": "Tôi đã kiểm tra thành viên hiện tại và thông tin đang lưu trước khi thử lại.",
+    "confirm": "Tôi đã kiểm tra nhóm, phiên bản, hạn hoàn thành và hạn riêng; lượt học hiện có được giữ nguyên.",
+    "saveDraft": "Lưu nháp lần giao",
+    "assign": "Mô phỏng giao khóa học",
+    "notificationFailure": "Mô phỏng thông báo thất bại sau khi giao khóa",
+    "simulateMembers": "Mô phỏng thay đổi thành viên nhóm",
+    "states": {
+      "draft": "Bản nháp",
+      "assigned": "Đã giao trong mô phỏng"
+    },
+    "notifications": {
+      "none": "Chưa yêu cầu thông báo.",
+      "pending": "Lần giao được giữ. Thông báo đang chờ trong mô phỏng; chưa gửi gì.",
+      "failed": "Lần giao được giữ. Thông báo mô phỏng thất bại; chưa gửi thông tin đến học viên."
+    },
+    "departedException": "Một hạn riêng thuộc thành viên không còn trong danh sách được phép. Hãy bỏ hạn riêng này trước khi tiếp tục.",
+    "removeException": "Bỏ hạn riêng này"
   }
 }

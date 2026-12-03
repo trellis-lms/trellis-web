@@ -1,3 +1,4 @@
+import type { TeachingCohort, CourseAssignment, TeachingError } from "./teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "./questionAuthoring.types";
 import type { CourseVersioning, VersionError } from "./courseVersion.types";
 import type { Dataset } from "@/entities/adminContent/adminContent.types";
@@ -12,7 +13,10 @@ import type {
 export type InstructorPersona = (typeof INSTRUCTOR_PERSONAS)[keyof typeof INSTRUCTOR_PERSONAS];
 export type InstructorCapability = (typeof INSTRUCTOR_CAPABILITIES)[keyof typeof INSTRUCTOR_CAPABILITIES];
 export type InstructorError =
-  (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS] | VersionError | QuestionAuthoringError;
+  | (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS]
+  | VersionError
+  | QuestionAuthoringError
+  | TeachingError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -29,6 +33,9 @@ export type InstructorModel = {
   courses: InstructorCourse[];
   questionBank: AuthoredQuestion[];
   questionSequence: number;
+  teachingCohorts: TeachingCohort[];
+  courseAssignments: CourseAssignment[];
+  assignmentSequence: number;
 };
 export type LessonEdit = Omit<StudioLessonDraft, "durationMinutes"> & { duration: string };
 export type SaveInstructorLesson = {

@@ -38,7 +38,9 @@
     "assignments": "作业",
     "questionBank": "题库",
     "certificates": "证书",
-    "resources": "资源"
+    "resources": "资源",
+    "cohorts": "教学小组",
+    "courseAssignments": "课程分配"
   },
   "languages": {
     "english": "英语",

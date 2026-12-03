@@ -92,7 +92,14 @@
     "questionDraftExists": "已有可编辑版本。请打开该草稿。",
     "questionLanguage": "请选择与负责课程一致的语言。",
     "questionConfirm": "请说明版本变更并确认要执行的操作。",
-    "questionUnsaved": "将此版本用于测验前，请先保存题目草稿。未保存的修改会保留。"
+    "questionUnsaved": "将此版本用于测验前，请先保存题目草稿。未保存的修改会保留。",
+    "assignmentDue": "请按显示时区输入有效的未来截止时间。",
+    "assignmentException": "请检查每个例外的成员、期限及原因。",
+    "assignmentDuplicate": "本组已有此课程版本，请打开现有分配。",
+    "membershipChanged": "小组成员已变化，请检查成员及个别期限后重试。",
+    "assignmentVersion": "请选择职责范围内已发布的版本。",
+    "assignmentLocked": "此分配已确认，仅可查看。",
+    "assignmentConfirm": "请输入分配原因并确认审核结果。"
   },
   "cancel": "取消",
   "versions": {
@@ -342,5 +349,56 @@
       "hard": "困难"
     },
     "noComparison": "目前只有一个已保存版本。如需修改已使用的内容，请创建独立版本。"
+  },
+  "groups": {
+    "title": "我的教学小组",
+    "description": "查看分配给您的小组及可访问成员。",
+    "adminOnly": "小组创建、成员和教师分配由管理员管理。",
+    "back": "返回教学小组",
+    "responsibility": "教学职责",
+    "period": "从 {from} 到 {until}",
+    "members": "可查看 {count} 名成员",
+    "assignedCourses": "已分配给本组的课程版本",
+    "assignments": "课程分配",
+    "version": "版本 {number}",
+    "open": "查看小组",
+    "search": "查找教学小组",
+    "empty": "没有匹配的已分配小组",
+    "emptyNote": "请更改搜索词或联系管理员检查职责范围。",
+    "unavailable": "此小组暂不可用",
+    "unavailableNote": "请返回已分配的小组。",
+    "assignmentNote": "分配课程会为小组创建学习任务，不会自动注册、迁移学习记录或发送真实通知。",
+    "newAssignment": "分配课程",
+    "review": "审核课程分配",
+    "dueValue": "截止 {date} · {zone}",
+    "emptyAssignments": "尚无课程分配",
+    "group": "教学小组",
+    "course": "负责的课程",
+    "publishedVersion": "已发布版本",
+    "due": "完成期限",
+    "dueHint": "按 {zone} 输入 YYYY-MM-DD HH:mm，例如 2026-12-20 17:00。",
+    "reason": "分配原因",
+    "exceptionsNote": "个别期限仅为当前成员的评审提案，不会移除成员或自动注册。",
+    "override": "为 {name} 设置个别期限",
+    "dueFor": "{name} 的截止时间",
+    "exceptionReason": "设置此期限的原因",
+    "openExisting": "打开现有分配",
+    "reviewMembers": "我已检查当前成员及保存信息，然后重试。",
+    "confirm": "我已审核小组、版本、期限及例外；现有学习记录保持不变。",
+    "saveDraft": "保存分配草稿",
+    "assign": "模拟分配课程",
+    "notificationFailure": "模拟分配后的通知失败",
+    "simulateMembers": "模拟小组成员变化",
+    "states": {
+      "draft": "草稿",
+      "assigned": "已在预览中分配"
+    },
+    "notifications": {
+      "none": "尚未请求通知。",
+      "pending": "分配已保留，预览通知待处理；尚未发送任何内容。",
+      "failed": "分配已保留，模拟通知失败；未向学员发送消息。"
+    },
+    "departedException": "某个别期限对应的成员已不在可访问名单中，请移除此例外后继续。",
+    "removeException": "移除此例外"
   }
 }

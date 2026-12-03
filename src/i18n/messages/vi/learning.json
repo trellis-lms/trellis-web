@@ -38,7 +38,9 @@
     "assignments": "Bài tập",
     "questionBank": "Ngân hàng câu hỏi",
     "certificates": "Chứng chỉ",
-    "resources": "Tài nguyên"
+    "resources": "Tài nguyên",
+    "cohorts": "Nhóm giảng dạy",
+    "courseAssignments": "Các khóa đã giao"
   },
   "languages": {
     "english": "Tiếng Anh",

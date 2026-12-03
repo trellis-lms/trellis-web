@@ -92,7 +92,14 @@
     "questionDraftExists": "An editable revision already exists. Open that draft instead.",
     "questionLanguage": "Choose the same language as the assigned teaching course.",
     "questionConfirm": "Describe the revision change and confirm the intended action.",
-    "questionUnsaved": "Save the question draft before using this edition in an assessment. Your unsaved changes are retained."
+    "questionUnsaved": "Save the question draft before using this edition in an assessment. Your unsaved changes are retained.",
+    "assignmentDue": "Enter a valid future deadline in the displayed timezone.",
+    "assignmentException": "Check the permitted member, deadline and reason for each override.",
+    "assignmentDuplicate": "This group already has this course edition. Open the existing assignment.",
+    "membershipChanged": "Group membership changed. Review the current members and exceptions before retrying.",
+    "assignmentVersion": "Choose a published edition in your teaching scope.",
+    "assignmentLocked": "This assignment is already confirmed and is view-only.",
+    "assignmentConfirm": "Enter a teaching reason and confirm the reviewed assignment."
   },
   "cancel": "Cancel",
   "versions": {
@@ -342,5 +349,56 @@
       "hard": "Hard"
     },
     "noComparison": "There is only one saved edition. Create a separate revision when this wording needs to change."
+  },
+  "groups": {
+    "title": "My teaching groups",
+    "description": "Review groups assigned to you and their permitted members.",
+    "adminOnly": "Group creation, membership and instructor assignment are managed by an administrator.",
+    "back": "Back to my groups",
+    "responsibility": "Teaching responsibility",
+    "period": "From {from} until {until}",
+    "members": "{count} permitted members",
+    "assignedCourses": "Course editions assigned to this group",
+    "assignments": "Course assignments",
+    "version": "Version {number}",
+    "open": "View group",
+    "search": "Find a teaching group",
+    "empty": "No assigned groups match",
+    "emptyNote": "Ask your administrator to review your teaching scope or change your search.",
+    "unavailable": "This group is unavailable",
+    "unavailableNote": "Return to your assigned groups.",
+    "assignmentNote": "Assigning a course creates a teaching task for the group. It does not enroll members, move existing learners or send a real message.",
+    "newAssignment": "Assign a course",
+    "review": "Review course assignment",
+    "dueValue": "Due {date} · {zone}",
+    "emptyAssignments": "No course assignments yet",
+    "group": "Teaching group",
+    "course": "Assigned teaching course",
+    "publishedVersion": "Published edition",
+    "due": "Completion deadline",
+    "dueHint": "Enter YYYY-MM-DD HH:mm in {zone}, for example 2026-12-20 17:00.",
+    "reason": "Teaching reason",
+    "exceptionsNote": "Deadline overrides are review proposals for current members only. No member is removed or automatically enrolled.",
+    "override": "Individual deadline for {name}",
+    "dueFor": "Deadline for {name}",
+    "exceptionReason": "Reason for this deadline",
+    "openExisting": "Open existing assignment",
+    "reviewMembers": "I reviewed the current membership and saved assignment before trying again.",
+    "confirm": "I reviewed the group, edition, deadline and exceptions; existing enrollments stay unchanged.",
+    "saveDraft": "Save assignment draft",
+    "assign": "Simulate assigning course",
+    "notificationFailure": "Simulate notification failure after assignment",
+    "simulateMembers": "Simulate changed group membership",
+    "states": {
+      "draft": "Draft",
+      "assigned": "Assigned in preview"
+    },
+    "notifications": {
+      "none": "No notification requested.",
+      "pending": "Assignment retained. Notification is pending in this preview; nothing was sent.",
+      "failed": "Assignment retained. The simulated notification failed; no learner message was delivered."
+    },
+    "departedException": "A deadline exception refers to someone no longer in the permitted membership. Remove it before continuing.",
+    "removeException": "Remove this exception"
   }
 }

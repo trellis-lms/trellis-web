@@ -1,5 +1,16 @@
 "use client";
 
+import {
+  TEACHING_FOUNDATIONS_ID,
+  TEACHING_REMOVED_MEMBER_ID,
+  NEW_ASSIGNMENT_KEY,
+} from "@/entities/instructor/teachingGroups.constants";
+import { applyTeachingCommand } from "@/entities/instructor/teachingGroups.preview";
+import type {
+  AssignmentInput,
+  TeachingCommand,
+  TeachingResult,
+} from "@/entities/instructor/teachingGroups.types";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { canReadQuestion } from "@/entities/instructor/questionAuthoring.selectors";
 import { applyQuestionCommand } from "@/entities/instructor/questionAuthoring.preview";
@@ -78,6 +89,12 @@ type InstructorContextValue = {
   selectedQuestionRevision: (question: AuthoredQuestion) => string;
   selectQuestionRevision: (question: AuthoredQuestion, id: string) => void;
   applyQuestion: (command: QuestionCommand, generation: number) => QuestionResult;
+  assignmentDrafts: Record<string, AssignmentInput>;
+  updateAssignmentDraft: (key: string, input: AssignmentInput) => void;
+  applyTeaching: (command: TeachingCommand, generation: number) => TeachingResult;
+  membershipChanged: () => void;
+  notificationFailed: boolean;
+  setNotificationFailed: (value: boolean) => void;
   save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 const InstructorContext = createContext<InstructorContextValue | null>(null);
@@ -102,6 +119,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   const [ruleDrafts, setRuleDrafts] = useState<Record<string, RulesDraft>>({});
   const [questionDrafts, setQuestionDrafts] = useState<Record<string, QuestionFormDraft>>({});
   const [questionVersions, setQuestionVersions] = useState<Record<string, string>>({});
+  const [assignmentDrafts, setAssignmentDrafts] = useState<Record<string, AssignmentInput>>({});
+  const [notificationFailed, setNotificationFailed] = useState(false);
   const [selected, setSelected] = useState<Record<string, string>>({});
   const canRead = (record: InstructorCourse) => instructorCanReadCourse(persona, record);
   const canEdit = instructorCan(persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE);
@@ -111,8 +130,10 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     setModel(next);
     setDrafts({});
     setQuestionDrafts({});
+    setAssignmentDrafts({});
     setRuleDrafts({});
     setSelected({});
+    setNotificationFailed(false);
     setQuestionVersions({});
     setVersions({});
     epoch.current += 1;
@@ -126,6 +147,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     setPersonaState(value);
     setDrafts({});
     setQuestionDrafts({});
+    setAssignmentDrafts({});
     setRuleDrafts({});
     epoch.current += 1;
     setGeneration(epoch.current);
@@ -394,6 +416,47 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             setQuestionVersions((previous) => ({ ...previous, [question.id]: id }));
         },
         applyQuestion,
+        assignmentDrafts,
+        updateAssignmentDraft: (key, input) =>
+          setAssignmentDrafts((previous) => ({ ...previous, [key]: input })),
+        notificationFailed,
+        setNotificationFailed,
+        membershipChanged: () => {
+          const next = {
+            ...current.current,
+            teachingCohorts: current.current.teachingCohorts.map((item) =>
+              item.id === TEACHING_FOUNDATIONS_ID
+                ? {
+                    ...item,
+                    revision: item.revision + 1,
+                    members: item.members.filter((member) => member.id !== TEACHING_REMOVED_MEMBER_ID),
+                  }
+                : item,
+            ),
+          };
+          current.current = next;
+          setModel(next);
+        },
+        applyTeaching: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+          const result = applyTeachingCommand(current.current, command, {
+            persona: actor.current,
+            outcome: nextOutcome.current,
+          });
+          setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+          if (result.ok) {
+            current.current = result.model;
+            setModel(result.model);
+            setAssignmentDrafts((previous) =>
+              Object.fromEntries(
+                Object.entries(previous).filter(
+                  ([key]) => key !== (command.input.assignmentId || NEW_ASSIGNMENT_KEY),
+                ),
+              ),
+            );
+          }
+          return result;
+        },
       }}
     >
       {children}
