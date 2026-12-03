@@ -44,6 +44,16 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioAssessments ||
+    pathname === STUDIO_ROUTES.studioAttemptReviews ||
+    preview.model.assessmentAttempts.some(
+      (item) => pathname === STUDIO_ROUTES.studioAttemptReview(item.id),
+    ) ||
+    preview.model.courses.some((course) =>
+      course.versioning.assessments.some(
+        (item) => pathname === STUDIO_ROUTES.studioAssessmentPreview(item.id),
+      ),
+    ) ||
     pathname === STUDIO_ROUTES.studioStudents ||
     pathname === STUDIO_ROUTES.studioActivity ||
     preview.model.managedLearners.some((item) => pathname === STUDIO_ROUTES.studioLearner(item.id)) ||

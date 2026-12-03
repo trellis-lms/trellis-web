@@ -137,7 +137,11 @@ export function LearningShell({
             ...group,
             items: [
               ...group.items.map((item) =>
-                item.key === "assignments" ? { ...item, key: "courseAssignments" as const } : item,
+                item.key === "assignments"
+                  ? { ...item, key: "courseAssignments" as const }
+                  : item.key === "assessments"
+                    ? { ...item, href: STUDIO_ROUTES.studioAssessments }
+                    : item,
               ),
               ...(index === 0
                 ? [

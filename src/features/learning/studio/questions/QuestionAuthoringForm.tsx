@@ -11,12 +11,13 @@ import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studi
 import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
 import {
   AUTHORING_QUESTION_KINDS,
+  BOOLEAN_OPTIONS,
   NEW_QUESTION_DRAFT_KEY,
   QUESTION_ACTIONS,
   QUESTION_ERRORS,
   QUESTION_MAX_OPTIONS,
 } from "@/entities/instructor/questionAuthoring.constants";
-import { questionPayloadOf } from "@/entities/instructor/questionAuthoring.validation";
+import { choiceQuestionKind, questionPayloadOf } from "@/entities/instructor/questionAuthoring.validation";
 import type {
   AuthoredQuestion,
   AuthoredRevision,
@@ -132,7 +133,17 @@ export function QuestionAuthoringForm({
           options={AUTHORING_QUESTION_KINDS.map((value) => ({ value, label: t(`kinds.${value}`) }))}
           onChange={(value) => {
             const kind = AUTHORING_QUESTION_KINDS.find((item) => item === value);
-            if (kind) change({ kind });
+            if (kind)
+              change({
+                kind,
+                ...(kind === QUESTION_KINDS.TRUE_FALSE
+                  ? {
+                      options: BOOLEAN_OPTIONS.map((item) => ({ ...item })),
+                      correctOptionId: "",
+                      correctOptionIds: [],
+                    }
+                  : {}),
+              });
           }}
           isDisabled={pending}
         />
@@ -189,7 +200,7 @@ export function QuestionAuthoringForm({
           isDisabled={pending}
         />
       </div>
-      {input.kind === QUESTION_KINDS.SINGLE_CHOICE ? (
+      {choiceQuestionKind(input.kind) ? (
         <fieldset className="min-w-0 rounded-control border border-border p-4">
           <legend className="px-2 text-sm font-semibold">{t("options")}</legend>
           <p className="mb-3 text-xs text-fg-muted">{t("optionsNote")}</p>
@@ -214,25 +225,30 @@ export function QuestionAuthoringForm({
                     variant="ghost"
                     size="sm"
                     label={t("moveUp", { number: index + 1 })}
-                    isDisabled={pending || index === 0}
+                    isDisabled={pending || input.kind === QUESTION_KINDS.TRUE_FALSE || index === 0}
                     onClick={() => move(option.id, -1)}
                   />
                   <Button
                     variant="ghost"
                     size="sm"
                     label={t("moveDown", { number: index + 1 })}
-                    isDisabled={pending || index === input.options.length - 1}
+                    isDisabled={
+                      pending ||
+                      input.kind === QUESTION_KINDS.TRUE_FALSE ||
+                      index === input.options.length - 1
+                    }
                     onClick={() => move(option.id, 1)}
                   />
                   <Button
                     variant="ghost"
                     size="sm"
                     label={t("removeOption", { number: index + 1 })}
-                    isDisabled={pending}
+                    isDisabled={pending || input.kind === QUESTION_KINDS.TRUE_FALSE}
                     onClick={() =>
                       change({
                         options: input.options.filter((item) => item.id !== option.id),
                         correctOptionId: input.correctOptionId === option.id ? "" : input.correctOptionId,
+                        correctOptionIds: input.correctOptionIds?.filter((id) => id !== option.id),
                       })
                     }
                   />
@@ -245,7 +261,11 @@ export function QuestionAuthoringForm({
             variant="secondary"
             size="sm"
             label={t("addOption")}
-            isDisabled={pending || input.options.length >= QUESTION_MAX_OPTIONS}
+            isDisabled={
+              pending ||
+              input.kind === QUESTION_KINDS.TRUE_FALSE ||
+              input.options.length >= QUESTION_MAX_OPTIONS
+            }
             onClick={() => {
               let number = input.nextOptionNumber;
               while (input.options.some((item) => item.id === `new-option-${number}`)) number += 1;
@@ -256,20 +276,42 @@ export function QuestionAuthoringForm({
             }}
           />
           <div className="mt-4">
-            <Selector
-              label={t("correctAnswer")}
-              value={input.correctOptionId}
-              placeholder={t("selectAnswer")}
-              options={input.options.map((option, index) => ({
-                value: option.id,
-                label: option.text.trim() || t("optionNumber", { number: index + 1 }),
-              }))}
-              onChange={(correctOptionId) => change({ correctOptionId })}
-              isDisabled={pending}
-            />
+            {input.kind === QUESTION_KINDS.MULTI_CHOICE ? (
+              <fieldset className="space-y-2">
+                <legend className="mb-2 text-sm font-semibold">{t("multipleKeys")}</legend>
+                {input.options.map((option) => (
+                  <CheckboxInput
+                    key={option.id}
+                    size="sm"
+                    label={option.text || t("noAnswer")}
+                    value={(input.correctOptionIds ?? []).includes(option.id)}
+                    isDisabled={pending}
+                    onChange={(checked) =>
+                      change({
+                        correctOptionIds: checked
+                          ? [...(input.correctOptionIds ?? []), option.id]
+                          : (input.correctOptionIds ?? []).filter((id) => id !== option.id),
+                      })
+                    }
+                  />
+                ))}
+              </fieldset>
+            ) : (
+              <Selector
+                label={t("correctAnswer")}
+                value={input.correctOptionId}
+                placeholder={t("selectAnswer")}
+                options={input.options.map((option, index) => ({
+                  value: option.id,
+                  label: option.text.trim() || t("optionNumber", { number: index + 1 }),
+                }))}
+                onChange={(correctOptionId) => change({ correctOptionId })}
+                isDisabled={pending}
+              />
+            )}
           </div>
         </fieldset>
-      ) : (
+      ) : input.kind === QUESTION_KINDS.SHORT_ANSWER ? (
         <TextArea
           label={t("acceptedAnswers")}
           description={t("exactNote")}
@@ -284,9 +326,11 @@ export function QuestionAuthoringForm({
               : undefined
           }
         />
+      ) : (
+        <p className="rounded-control bg-info-subtle p-3 text-sm">{t("manualGuideNote")}</p>
       )}
       <TextArea
-        label={t("rationale")}
+        label={t(input.kind === QUESTION_KINDS.ESSAY ? "manualGuide" : "rationale")}
         value={input.rationale}
         onChange={(rationale) => change({ rationale })}
         rows={2}

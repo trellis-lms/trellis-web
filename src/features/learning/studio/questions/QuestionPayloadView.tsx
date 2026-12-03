@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { choiceQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
 import { QUESTION_KINDS } from "@/entities/learning/studio.constants";
 import type { QuestionPayload } from "@/entities/instructor/questionAuthoring.types";
 export function QuestionPayloadView({
@@ -49,11 +50,17 @@ export function QuestionPayloadView({
       {showAnswers ? (
         <details className="mt-4 rounded-control bg-info-subtle p-3">
           <summary className="cursor-pointer text-sm font-medium">{t("answerReview")}</summary>
-          {payload.kind === QUESTION_KINDS.SINGLE_CHOICE ? (
+          {choiceQuestionKind(payload.kind) ? (
             <p className="mt-3 text-sm">
               {t("correctAnswerValue", {
                 answer:
-                  payload.options.find((item) => item.id === payload.correctOptionId)?.text ?? t("noAnswer"),
+                  payload.kind === QUESTION_KINDS.MULTI_CHOICE
+                    ? payload.options
+                        .filter((item) => payload.correctOptionIds?.includes(item.id))
+                        .map((item) => item.text)
+                        .join(" · ") || t("noAnswer")
+                    : (payload.options.find((item) => item.id === payload.correctOptionId)?.text ??
+                      t("noAnswer")),
               })}
             </p>
           ) : payload.kind === QUESTION_KINDS.SHORT_ANSWER ? (
@@ -67,7 +74,7 @@ export function QuestionPayloadView({
               <p className="mt-2 text-xs text-fg-muted">{t("exactNote")}</p>
             </div>
           ) : (
-            <p className="mt-3 text-sm">{t("unsupportedNote")}</p>
+            <p className="mt-3 text-sm">{t("manualGuideNote")}</p>
           )}
           <p className="mt-3 text-xs leading-relaxed text-fg-muted">{payload.rationale}</p>
         </details>
