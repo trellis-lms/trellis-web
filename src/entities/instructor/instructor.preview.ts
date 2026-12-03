@@ -26,6 +26,9 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
     case INSTRUCTOR_PERSONAS.INSTRUCTOR:
     case INSTRUCTOR_PERSONAS.UNRELATED:
       return (
+        capability === INSTRUCTOR_CAPABILITIES.SUBMISSION_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.GRADE_WRITE ||
+        capability === INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ ||
         capability === INSTRUCTOR_CAPABILITIES.GROUP_READ ||
         capability === INSTRUCTOR_CAPABILITIES.COURSE_ASSIGN ||
         capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
@@ -40,11 +43,22 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
     case INSTRUCTOR_PERSONAS.READER:
       return (
         capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.SUBMISSION_READ ||
         capability === INSTRUCTOR_CAPABILITIES.QUESTION_READ ||
         capability === INSTRUCTOR_CAPABILITIES.GROUP_READ
       );
+    case INSTRUCTOR_PERSONAS.GRADER:
+      return (
+        capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.SUBMISSION_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.GRADE_WRITE ||
+        capability === INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ
+      );
     case INSTRUCTOR_PERSONAS.ASSISTANT:
-      return capability === INSTRUCTOR_CAPABILITIES.COURSE_READ;
+      return (
+        capability === INSTRUCTOR_CAPABILITIES.COURSE_READ ||
+        capability === INSTRUCTOR_CAPABILITIES.SUBMISSION_READ
+      );
     case INSTRUCTOR_PERSONAS.NONE:
     default:
       return false;
@@ -56,7 +70,8 @@ export function instructorCanReadCourse(persona: InstructorPersona, record: Inst
     (persona === INSTRUCTOR_PERSONAS.UNRELATED
       ? record.scope === INSTRUCTOR_SCOPES.RESEARCH
       : record.scope === INSTRUCTOR_SCOPES.ACADEMY) &&
-    (persona !== INSTRUCTOR_PERSONAS.ASSISTANT || record.course.slug === INSTRUCTOR_COURSE_IDS.CHINESE)
+    (!(persona === INSTRUCTOR_PERSONAS.ASSISTANT || persona === INSTRUCTOR_PERSONAS.GRADER) ||
+      record.course.slug === INSTRUCTOR_COURSE_IDS.CHINESE)
   );
 }
 export function saveInstructorLesson(

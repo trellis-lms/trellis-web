@@ -1,3 +1,9 @@
+import {
+  createGradingRubrics,
+  createGradingSubmissions,
+  createSubmissionDelegations,
+  linkGradingGraph,
+} from "./grading.fixtures";
 import { createTeachingCohorts, createCourseAssignments } from "./teachingGroups.fixtures";
 import { createAuthoredQuestions } from "./questionAuthoring.fixtures";
 /** Session-only Studio fixtures; authorized authoring contracts replace this model when integrated. */
@@ -121,7 +127,11 @@ export function createInstructorModel(): InstructorModel {
       lessons: [],
     },
   ];
-  return {
+  return linkGradingGraph({
+    gradingSubmissions: createGradingSubmissions(),
+    gradingRubrics: createGradingRubrics(),
+    submissionDelegations: createSubmissionDelegations(),
+    gradeSequence: 1,
     questionBank: createAuthoredQuestions(),
     questionSequence: 1,
     teachingCohorts: createTeachingCohorts(),
@@ -139,5 +149,5 @@ export function createInstructorModel(): InstructorModel {
       },
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
-  };
+  });
 }

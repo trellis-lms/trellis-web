@@ -1,6 +1,19 @@
 "use client";
 
 import {
+  applyGradingCommand,
+  canGradeSubmission,
+  gradingContext,
+} from "@/entities/instructor/grading.preview";
+import { GRADING_DELEGATION_STATES } from "@/entities/instructor/grading.constants";
+import type {
+  GradingDraft,
+  GradingCommand,
+  GradingResult,
+  GradingSubmission,
+  GradeEntry,
+} from "@/entities/instructor/grading.types";
+import {
   TEACHING_FOUNDATIONS_ID,
   TEACHING_REMOVED_MEMBER_ID,
   NEW_ASSIGNMENT_KEY,
@@ -38,6 +51,7 @@ import {
   INSTRUCTOR_ERRORS,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_PERSONAS,
+  INSTRUCTOR_NOW,
 } from "@/entities/instructor/instructor.constants";
 import {
   instructorCan,
@@ -95,6 +109,14 @@ type InstructorContextValue = {
   membershipChanged: () => void;
   notificationFailed: boolean;
   setNotificationFailed: (value: boolean) => void;
+  gradingDraftFor: (submission: GradingSubmission) => GradingDraft;
+  updateGradingDraft: (submissionId: string, draft: GradingDraft) => void;
+  savedGradingFeedback: Record<string, string>;
+  saveGradingFeedback: (submissionId: string) => void;
+  applyGrading: (command: GradingCommand, generation: number) => GradingResult;
+  reviewGradingDraft: (submissionId: string) => void;
+  simulateConcurrentGrade: (submissionId: string) => void;
+  revokeGradingDelegations: () => void;
   save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 const InstructorContext = createContext<InstructorContextValue | null>(null);
@@ -121,6 +143,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
   const [questionVersions, setQuestionVersions] = useState<Record<string, string>>({});
   const [assignmentDrafts, setAssignmentDrafts] = useState<Record<string, AssignmentInput>>({});
   const [notificationFailed, setNotificationFailed] = useState(false);
+  const [gradingDrafts, setGradingDrafts] = useState<Record<string, GradingDraft>>({});
+  const [savedGradingFeedback, setSavedGradingFeedback] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Record<string, string>>({});
   const canRead = (record: InstructorCourse) => instructorCanReadCourse(persona, record);
   const canEdit = instructorCan(persona, INSTRUCTOR_CAPABILITIES.CONTENT_WRITE);
@@ -131,6 +155,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     setDrafts({});
     setQuestionDrafts({});
     setAssignmentDrafts({});
+    setGradingDrafts({});
+    setSavedGradingFeedback({});
     setRuleDrafts({});
     setSelected({});
     setNotificationFailed(false);
@@ -148,6 +174,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     setDrafts({});
     setQuestionDrafts({});
     setAssignmentDrafts({});
+    setGradingDrafts({});
+    setSavedGradingFeedback({});
     setRuleDrafts({});
     epoch.current += 1;
     setGeneration(epoch.current);
@@ -313,6 +341,23 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     }
     return result;
   }
+  function gradingDraftFor(submission: GradingSubmission): GradingDraft {
+    const latest = submission.grades.at(-1);
+    const context = gradingContext(model, submission);
+    return (
+      gradingDrafts[submission.id] ?? {
+        expectedRevision: submission.revision,
+        scores: Object.fromEntries(
+          (context?.rubric.criteria ?? []).map((criterion) => [
+            criterion.id,
+            latest?.scores[criterion.id] === undefined ? "" : String(latest.scores[criterion.id]),
+          ]),
+        ),
+        feedback: latest?.feedback ?? "",
+        reason: "",
+      }
+    );
+  }
   return (
     <InstructorContext.Provider
       value={{
@@ -416,6 +461,95 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             setQuestionVersions((previous) => ({ ...previous, [question.id]: id }));
         },
         applyQuestion,
+        gradingDraftFor,
+        savedGradingFeedback,
+        updateGradingDraft: (id, draft) => {
+          const submission = current.current.gradingSubmissions.find(
+            (item) => item.id === id && canGradeSubmission(current.current, actor.current, item),
+          );
+          if (submission) setGradingDrafts((previous) => ({ ...previous, [id]: draft }));
+        },
+        saveGradingFeedback: (id) => {
+          const submission = current.current.gradingSubmissions.find(
+            (item) => item.id === id && canGradeSubmission(current.current, actor.current, item),
+          );
+          if (submission)
+            setSavedGradingFeedback((previous) => ({
+              ...previous,
+              [id]: gradingDraftFor(submission).feedback,
+            }));
+        },
+        reviewGradingDraft: (id) => {
+          const submission = current.current.gradingSubmissions.find(
+            (item) => item.id === id && canGradeSubmission(current.current, actor.current, item),
+          );
+          if (submission)
+            setGradingDrafts((previous) =>
+              previous[id]
+                ? { ...previous, [id]: { ...previous[id], expectedRevision: submission.revision } }
+                : previous,
+            );
+        },
+        applyGrading: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
+          const result = applyGradingCommand(current.current, command, {
+            persona: actor.current,
+            outcome: nextOutcome.current,
+          });
+          setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+          if (result.ok) {
+            current.current = result.model;
+            setModel(result.model);
+            setGradingDrafts((previous) =>
+              Object.fromEntries(Object.entries(previous).filter(([id]) => id !== command.submissionId)),
+            );
+          }
+          return result;
+        },
+        simulateConcurrentGrade: (id) => {
+          const submission = current.current.gradingSubmissions.find(
+            (item) => item.id === id && canGradeSubmission(current.current, actor.current, item),
+          );
+          if (!submission) return;
+          const context = gradingContext(current.current, submission);
+          if (!context) return;
+          const entry: GradeEntry = {
+            id: `grade-${current.current.gradeSequence}`,
+            actor: "Second reviewer",
+            at: INSTRUCTOR_NOW,
+            rubricId: submission.rubricId,
+            scores: Object.fromEntries(
+              context.rubric.criteria.map((criterion, index) => [
+                criterion.id,
+                index === 0 ? Math.min(1, criterion.max) : 0,
+              ]),
+            ),
+            feedback: "A second sample reviewer completed a review.",
+            reason: "Concurrent review scenario",
+          };
+          const next = {
+            ...current.current,
+            gradeSequence: current.current.gradeSequence + 1,
+            gradingSubmissions: current.current.gradingSubmissions.map((item) =>
+              item === submission
+                ? { ...item, revision: item.revision + 1, grades: [...item.grades, entry] }
+                : item,
+            ),
+          };
+          current.current = next;
+          setModel(next);
+        },
+        revokeGradingDelegations: () => {
+          const next = {
+            ...current.current,
+            submissionDelegations: current.current.submissionDelegations.map((item) => ({
+              ...item,
+              state: GRADING_DELEGATION_STATES.REVOKED,
+            })),
+          };
+          current.current = next;
+          setModel(next);
+        },
         assignmentDrafts,
         updateAssignmentDraft: (key, input) =>
           setAssignmentDrafts((previous) => ({ ...previous, [key]: input })),

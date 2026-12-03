@@ -1,3 +1,4 @@
+import type { GradingSubmission, GradingRubric, SubmissionDelegation, GradingError } from "./grading.types";
 import type { TeachingCohort, CourseAssignment, TeachingError } from "./teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "./questionAuthoring.types";
 import type { CourseVersioning, VersionError } from "./courseVersion.types";
@@ -16,7 +17,8 @@ export type InstructorError =
   | (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS]
   | VersionError
   | QuestionAuthoringError
-  | TeachingError;
+  | TeachingError
+  | GradingError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -36,6 +38,10 @@ export type InstructorModel = {
   teachingCohorts: TeachingCohort[];
   courseAssignments: CourseAssignment[];
   assignmentSequence: number;
+  gradingSubmissions: GradingSubmission[];
+  gradingRubrics: GradingRubric[];
+  submissionDelegations: SubmissionDelegation[];
+  gradeSequence: number;
 };
 export type LessonEdit = Omit<StudioLessonDraft, "durationMinutes"> & { duration: string };
 export type SaveInstructorLesson = {

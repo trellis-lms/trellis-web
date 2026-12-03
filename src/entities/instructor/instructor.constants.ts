@@ -2,10 +2,14 @@ export const INSTRUCTOR_PERSONAS = {
   INSTRUCTOR: "instructor",
   ASSISTANT: "assistant",
   UNRELATED: "unrelated",
+  GRADER: "assistantGrader",
   READER: "reader",
   NONE: "none",
 } as const;
 export const INSTRUCTOR_CAPABILITIES = {
+  SUBMISSION_READ: "readSubmissions",
+  GRADE_WRITE: "gradeSubmissions",
+  GRADING_KEY_READ: "readGradingKeys",
   GROUP_READ: "readTeachingGroups",
   COURSE_ASSIGN: "assignCourses",
   COURSE_READ: "readCourse",

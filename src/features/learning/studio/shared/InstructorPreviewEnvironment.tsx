@@ -40,6 +40,8 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioGrading ||
+    preview.model.gradingSubmissions.some((item) => pathname === STUDIO_ROUTES.studioSubmission(item.id)) ||
     pathname === STUDIO_ROUTES.studioCohorts ||
     pathname === STUDIO_ROUTES.studioAssignments ||
     preview.model.teachingCohorts.some((item) => pathname === STUDIO_ROUTES.studioCohort(item.id)) ||
@@ -142,6 +144,13 @@ function Workspace({ children }: { children: ReactNode }) {
             onClick={preview.membershipChanged}
           />
         </div>
+        <Button
+          className="mt-3"
+          size="sm"
+          variant="secondary"
+          label={t("grading.revokeDelegation")}
+          onClick={preview.revokeGradingDelegations}
+        />
         <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />
       </details>
       <div key={`${preview.persona}:${preview.generation}`} className="min-w-0">
