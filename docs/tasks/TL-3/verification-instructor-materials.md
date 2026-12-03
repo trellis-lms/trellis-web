@@ -30,4 +30,4 @@ parity (2,506 keys), production build and unchanged bundle thresholds with zero 
 Astryx doctor reported no failures. Native/token purity warnings remain consistent with Studio.
 No feature tests under T5, generated edits, runtime API/backend changes or Jira writes.
 
-Commits: `d2244bc` (TL-44), `25b5fb3` (TL-64). I6 integration previews are next.
+Commits: `90d0370` (TL-44), `b92586a` (TL-64). I6 integration previews are next.

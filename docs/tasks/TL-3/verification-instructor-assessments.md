@@ -28,4 +28,4 @@ parity (2,438 keys), production build and unchanged bundle thresholds with zero 
 Astryx doctor had no failures. No feature tests, backend changes, real grading service, API changes,
 generated edits, paid-course UI or Jira writes. Mock UI readiness does not mark the Jira tickets Done.
 
-Commits: `78f966e` (TL-27 model), `763a4a4` (TL-91 authoring/rehearsal UI), `9bf3c7e` (TL-32 review).
+Commits: `6db728f` (TL-27 model), `00c74c6` (TL-91 authoring/rehearsal UI), `23121d3` (TL-32 review).

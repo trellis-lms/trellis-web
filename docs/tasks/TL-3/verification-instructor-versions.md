@@ -4,7 +4,7 @@ Jira: [TL-3](https://tama-nguyen.atlassian.net/browse/TL-3).
 Related stories: [TL-19](https://tama-nguyen.atlassian.net/browse/TL-19),
 [TL-20](https://tama-nguyen.atlassian.net/browse/TL-20),
 [TL-21](https://tama-nguyen.atlassian.net/browse/TL-21).
-Date: 2026-12-03. Branch: `feat/TL-3-instructor-mock`; parent `4829663`.
+Date: 2026-12-03. Branch: `feat/TL-3-instructor-mock`; parent `ede061f`.
 
 ## Scope
 

@@ -3,7 +3,7 @@
 Jira owner: [TL-3](https://tama-nguyen.atlassian.net/browse/TL-3).
 Related: [TL-37](https://tama-nguyen.atlassian.net/browse/TL-37) (Instructor read-only surface) and
 [TL-38](https://tama-nguyen.atlassian.net/browse/TL-38) (course-to-cohort assignment).
-2026-12-03; branch `feat/TL-3-instructor-mock`, parent `f456cc7`.
+2026-12-03; branch `feat/TL-3-instructor-mock`, parent `f7a0249`.
 
 I3 adds assigned-group list/detail, read-only teaching responsibility and permitted membership,
 member/teacher avatars, and a dedicated Instructor course-assignment page. Group snapshots reuse

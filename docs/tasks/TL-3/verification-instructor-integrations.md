@@ -27,6 +27,6 @@ manifest audit found three Instructor answer-bearing chunks and none in the 12 L
 initial bundles examined. No feature tests under T5; no generated, API/backend, auth-token or Jira edits.
 All courses are free and no payment, pricing or upgrade UI was added. Admin P6 remains deferred.
 
-Commits: `99c81ce` (TL-60), `61f4d20` (TL-61). I0–I8 mock UI checkpoints are complete. Completion
+Commits: `0e1dc4d` (TL-60), `9ed44c5` (TL-61). I0–I8 mock UI checkpoints are complete. Completion
 means reviewable local UI, not Jira Done or production integration; remaining policy decisions in the
 original plan remain relevant before runtime implementation.

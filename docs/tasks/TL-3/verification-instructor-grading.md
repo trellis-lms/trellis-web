@@ -3,7 +3,7 @@
 Jira owner: [TL-3](https://tama-nguyen.atlassian.net/browse/TL-3).
 Related: [TL-15](https://tama-nguyen.atlassian.net/browse/TL-15) and
 [TL-32](https://tama-nguyen.atlassian.net/browse/TL-32).
-2026-12-03; branch `feat/TL-3-instructor-mock`, parent `ff13a5d`.
+2026-12-03; branch `feat/TL-3-instructor-mock`, parent `ee71906`.
 
 I4 adds a scoped review queue and actual-ID submission detail with learner avatars, the submitted
 response, attachment metadata, and pinned course, assessment, question and rubric editions. Ungraded

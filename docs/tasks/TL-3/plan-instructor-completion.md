@@ -2,7 +2,7 @@
 
 Jira owner: [TL-3 — [EPIC-02] Course Authoring & Publishing](https://tama-nguyen.atlassian.net/browse/TL-3).
 2026-12-03. Owner explicitly authorized all missing Instructor UI after reviewing the scope gaps.
-Baseline: `3b120a0`. This amendment extends the original thirteen-story mock plan; it does not
+Baseline: `893a06d`. This amendment extends the original thirteen-story mock plan; it does not
 claim additional requirements already exist in Jira, create issues or change ticket acceptance.
 
 | Checkpoint                               | User-visible deliverables                                                                                                                                                                             | Ticket relationship and boundary                                                                                                                                                                           |

@@ -3,7 +3,7 @@
 Jira: [TL-3](https://tama-nguyen.atlassian.net/browse/TL-3).
 Related stories: [TL-27](https://tama-nguyen.atlassian.net/browse/TL-27) and
 [TL-91](https://tama-nguyen.atlassian.net/browse/TL-91).
-Date: 2026-12-03. Branch: `feat/TL-3-instructor-mock`; parent `fbe4dbf`.
+Date: 2026-12-03. Branch: `feat/TL-3-instructor-mock`; parent `20d25a1`.
 The owner requested the next Instructor phase after the I1 checkpoint. Admin P6 remains deferred.
 
 ## Implemented behavior
