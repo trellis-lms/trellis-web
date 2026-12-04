@@ -72,5 +72,8 @@
     "failure": "Thao tác mô phỏng thất bại. Nội dung nhập vẫn được giữ.",
     "duplicate": "Mục này đã được lưu.",
     "consent": "Kiểm tra lựa chọn dữ liệu cần thiết trước."
-  }
+  },
+  "savedLocal": "Đã lưu trong phiên xem thử.",
+  "askTutor": "Hỏi trợ giảng theo bài",
+  "practiceVoice": "Luyện phát âm"
 }

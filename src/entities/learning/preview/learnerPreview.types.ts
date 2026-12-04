@@ -1,5 +1,10 @@
 import type { RecallLog } from "../library/flashcard.types";
 import type { PracticeEntry } from "../library/practiceLibrary.types";
+import type { StudySession, SkillEvidence } from "../personalization/personalization.types";
+import type { LEARNING_GOALS } from "../personalization/personalization.constants";
+import type { TutorExchange, TutorReport } from "../tutor/tutor.types";
+import type { PronunciationAttempt } from "../pronunciation/pronunciation.types";
+import type { LearnerPrivacyRequest } from "../privacy/privacy.types";
 import type { CourseArt, CourseLanguage } from "../learning.constants";
 import type {
   LEARNER_PERSONAS,
@@ -46,12 +51,21 @@ export type LearnerSource = {
   state: (typeof LEARNER_SOURCE_STATES)[keyof typeof LEARNER_SOURCE_STATES];
 };
 export type LearnerPreferences = {
+  updatedAt: string;
+  revision: number;
+  goal: (typeof LEARNING_GOALS)[keyof typeof LEARNING_GOALS];
   personalization: boolean;
   voice: boolean;
   tutorHistory: boolean;
   dailyMinutes: number;
 };
 export type LearnerPreviewModel = {
+  studySessions: StudySession[];
+  skills: SkillEvidence[];
+  tutorExchanges: TutorExchange[];
+  tutorReports: TutorReport[];
+  pronunciationAttempts: PronunciationAttempt[];
+  privacyRequests: LearnerPrivacyRequest[];
   library: PracticeEntry[];
   recallLog: RecallLog[];
   courses: LearnerCourse[];

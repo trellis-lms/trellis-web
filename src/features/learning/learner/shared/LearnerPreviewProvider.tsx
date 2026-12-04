@@ -19,7 +19,21 @@ import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { applyRecallCommand } from "@/entities/learning/library/flashcard.preview";
 import { applyLibraryCommand } from "@/entities/learning/library/practiceLibrary.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
+import { applyLearnerWorkflow } from "@/entities/learning/preview/learnerWorkflow.preview";
+import { PERSONALIZATION_MODES } from "@/entities/learning/personalization/personalization.constants";
+import { TUTOR_MODES } from "@/entities/learning/tutor/tutor.constants";
+import { PRONUNCIATION_MODES } from "@/entities/learning/pronunciation/pronunciation.constants";
+import type { PersonalizationMode } from "@/entities/learning/personalization/personalization.types";
+import type { TutorMode } from "@/entities/learning/tutor/tutor.types";
+import type { PronunciationMode } from "@/entities/learning/pronunciation/pronunciation.types";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
+  const [personalizationMode, setPersonalizationMode] = useState<PersonalizationMode>(
+    PERSONALIZATION_MODES.AVAILABLE,
+  );
+  const [tutorMode, setTutorMode] = useState<TutorMode>(TUTOR_MODES.AVAILABLE);
+  const [pronunciationMode, setPronunciationMode] = useState<PronunciationMode>(
+    PRONUNCIATION_MODES.AVAILABLE,
+  );
   const [model, setModel] = useState(createLearnerPreviewModel),
     [persona, setPersonaState] = useState<LearnerPersona>(LEARNER_PERSONAS.MAIN),
     [access, setAccessState] = useState<LearnerAccess>(LEARNER_ACCESS.AVAILABLE),
@@ -53,6 +67,24 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         screen,
         generation,
         selectedLessons,
+        personalizationMode,
+        setPersonalizationMode,
+        tutorMode,
+        setTutorMode,
+        pronunciationMode,
+        setPronunciationMode,
+        runWorkflow: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
+          const result = applyLearnerWorkflow(current.current, command, {
+            persona: actor.current,
+            access: currentAccess.current,
+            outcome: nextOutcome.current,
+          });
+          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
+          setOutcome(LEARNER_OUTCOMES.SUCCESS);
+          if (result.result.ok) updateModel(result.model);
+          return result.result;
+        },
         setOutcome: (value) => {
           nextOutcome.current = value;
           setOutcome(value);
@@ -108,6 +140,9 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
           invalidate();
         },
         reset: () => {
+          setPersonalizationMode(PERSONALIZATION_MODES.AVAILABLE);
+          setTutorMode(TUTOR_MODES.AVAILABLE);
+          setPronunciationMode(PRONUNCIATION_MODES.AVAILABLE);
           updateModel(createLearnerPreviewModel());
           currentAccess.current = LEARNER_ACCESS.AVAILABLE;
           nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;

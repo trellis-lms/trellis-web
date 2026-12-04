@@ -9,7 +9,21 @@ import type {
 } from "@/entities/learning/preview/learnerPreview.types";
 import type { LibraryCommand, LibraryResult } from "@/entities/learning/library/practiceLibrary.types";
 import type { ScreenState } from "@/ui/layout/PageShell";
+import type {
+  LearnerWorkflowCommand,
+  LearnerWorkflowResult,
+} from "@/entities/learning/preview/learnerWorkflow.types";
+import type { PersonalizationMode } from "@/entities/learning/personalization/personalization.types";
+import type { TutorMode } from "@/entities/learning/tutor/tutor.types";
+import type { PronunciationMode } from "@/entities/learning/pronunciation/pronunciation.types";
 export type LearnerPreviewContextValue = {
+  runWorkflow: (command: LearnerWorkflowCommand, generation: number) => LearnerWorkflowResult;
+  personalizationMode: PersonalizationMode;
+  setPersonalizationMode: (value: PersonalizationMode) => void;
+  tutorMode: TutorMode;
+  setTutorMode: (value: TutorMode) => void;
+  pronunciationMode: PronunciationMode;
+  setPronunciationMode: (value: PronunciationMode) => void;
   model: LearnerPreviewModel;
   runReview: (command: RecallCommand, generation: number) => RecallResult;
   runLibrary: (command: LibraryCommand, generation: number) => LibraryResult;

@@ -1,4 +1,8 @@
 import { createPracticeLibrary } from "../library/practiceLibrary.fixtures";
+import { createSkillEvidence } from "../personalization/personalization.fixtures";
+import { LEARNING_GOALS } from "../personalization/personalization.constants";
+import { LEARNER_NOW } from "./learnerPreview.constants";
+import { createPrivacyRequests } from "../privacy/privacy.fixtures";
 /** In-memory learner samples; replace with scoped learning/practice contracts at integration. No answer keys. */
 import { CATALOG_COURSES, COURSE_DETAIL } from "../courses/course.fixtures";
 import {
@@ -117,6 +121,12 @@ export function createLearnerPreviewModel(): LearnerPreviewModel {
       ],
     });
   return {
+    studySessions: [],
+    skills: createSkillEvidence(),
+    tutorExchanges: [],
+    tutorReports: [],
+    pronunciationAttempts: [],
+    privacyRequests: createPrivacyRequests(),
     revision: 1,
     library: createPracticeLibrary(),
     recallLog: [],
@@ -163,7 +173,15 @@ export function createLearnerPreviewModel(): LearnerPreviewModel {
     preferences: Object.fromEntries(
       Object.values(LEARNER_IDENTITIES).map((actor) => [
         actor.id,
-        { personalization: false, voice: false, tutorHistory: false, dailyMinutes: 15 },
+        {
+          revision: 1,
+          updatedAt: LEARNER_NOW,
+          goal: LEARNING_GOALS.BALANCED,
+          personalization: false,
+          voice: false,
+          tutorHistory: false,
+          dailyMinutes: 15,
+        },
       ]),
     ),
     officialResults: [

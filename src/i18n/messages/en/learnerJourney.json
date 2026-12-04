@@ -1,0 +1,86 @@
+{
+  "minutes": "{count} minutes",
+  "save": "Save preferences",
+  "cancel": "Cancel changes",
+  "remove": "Remove from plan",
+  "openLesson": "Open lesson",
+  "unavailable": "Learning content unavailable",
+  "unavailableNote": "Review your learning access or choose another permitted lesson.",
+  "officialNote": "Practice estimates and suggestions never change official grades, completion or access. Instructor decisions remain authoritative.",
+  "recommendations": {
+    "title": "A useful next step",
+    "empty": "No eligible lesson right now",
+    "emptyNote": "Check your learning assignments or choose a permitted course. Unpublished or withdrawn material is excluded.",
+    "why": "Why this suggestion?",
+    "reasons": {
+      "resume": "Continue the lesson already in progress in your pinned course edition.",
+      "next": "This published lesson follows the accessible course sequence and its prerequisites are met.",
+      "review": "Revisit a completed lesson for optional practice."
+    },
+    "fallback": {
+      "consentOff": "Suggestions follow course order because personalization is off.",
+      "unavailable": "Personalized suggestions are unavailable; accessible course order is used instead.",
+      "insufficient": "There is not enough evidence for personalization; accessible course order is used."
+    },
+    "personalized": "Sample suggestions prioritize lessons that fit your daily practice time.",
+    "confidence": "A reviewable sample rule, not a prediction of ability or a requirement.",
+    "asOf": "Sample information as of {date}",
+    "version": "Rule version: {version}"
+  },
+  "plan": {
+    "title": "Study plan",
+    "note": "Plan your own practice separately from suggestions. Changes stay in this preview session.",
+    "preferences": "Your practice goal",
+    "goal": "Learning focus",
+    "goals": {
+      "balanced": "Balanced practice",
+      "conversation": "Conversation",
+      "reading": "Reading"
+    },
+    "dailyMinutes": "Daily practice time",
+    "mySchedule": "Your planned sessions",
+    "scheduleNote": "These are your plans, not deadlines set by your instructor. No reminders are sent.",
+    "lesson": "Permitted lesson",
+    "day": "When",
+    "duration": "Time reserved",
+    "days": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "weekend": "Weekend"
+    },
+    "session": "{day} · {minutes} minutes",
+    "add": "Add practice session",
+    "empty": "No planned sessions. Choose a lesson and reserve some practice time.",
+    "removeTitle": "Remove this planned session?",
+    "removeNote": "Only this plan is removed. Course assignments, results and your learning access stay unchanged."
+  },
+  "evidence": {
+    "title": "Progress and practice evidence",
+    "note": "Course completion, released results and practice estimates are separate records.",
+    "completion": "Course completion",
+    "completionValue": "{value}% of the assigned edition completed",
+    "official": "Released results",
+    "releaseNote": "Only released sample results appear here. Draft grades, hidden answers and instructor-only corrections are not displayed.",
+    "score": "{score} / {max}",
+    "skills": "Practice evidence by skill",
+    "states": {
+      "estimate": "Sample estimate with uncertainty",
+      "stale": "Older evidence — practice again",
+      "insufficient": "Not enough evidence to estimate"
+    },
+    "range": "Illustrative estimate range: {low}–{high}%",
+    "count": "{count} sample observations · updated {date}",
+    "details": "Review evidence",
+    "noData": "No evidence yet; this is not a zero score.",
+    "practice": "Practice this skill",
+    "back": "Back to progress"
+  },
+  "scenario": {
+    "label": "Personalization scenario",
+    "modes": {
+      "available": "Sample personalization available",
+      "unavailable": "Model unavailable — baseline",
+      "insufficient": "Insufficient evidence — baseline"
+    }
+  }
+}

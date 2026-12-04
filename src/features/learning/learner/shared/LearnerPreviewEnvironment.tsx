@@ -17,6 +17,7 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { LearningShell } from "../../shell/LearningShell";
 import { useLearnerPreview } from "./LearnerPreviewContext";
 import { LEARNER_PREVIEW_NAV } from "./learnerPreview.navigation";
+import { LearnerPracticeScenarios } from "./LearnerPracticeScenarios";
 const Provider = dynamic(
   () => import("./LearnerPreviewProvider").then((module) => module.LearnerPreviewProvider),
   { loading: () => <Skeleton className="h-80 w-full rounded-card" /> },
@@ -100,6 +101,7 @@ function Workspace({ children }: { children: ReactNode }) {
             }))}
           />
         </div>
+        <LearnerPracticeScenarios />
         <Button className="mt-4" size="sm" variant="secondary" label={t("reset")} onClick={preview.reset} />
       </details>
       <div key={`${preview.persona}:${preview.generation}`} className="min-w-0">

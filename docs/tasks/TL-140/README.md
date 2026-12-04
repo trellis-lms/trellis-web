@@ -10,7 +10,7 @@ No backend, contracts, database, real examination, upload, grading service or ex
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | [Assessment operations plan](plan-instructor-assessment-operations.md) | Current I11/AO scope; completed for the selected sample policies                            | Studio sessions/participants/results/offline/insights, local fixture transitions, vi/en/zh; no contracts            | Plan `cf7caef`; graph `2e361cf`; AO-1 `e2b841b`; completion in this change |
 | [Implementation record](implementation-assessment-operations.md)       | Current decisions, completed checkpoints, browser evidence and explicitly deferred features | Instructor entity graph, shared editor consumers, route guard, Webpack icon sharing; no contracts                   | Baseline `955c496`; AO-1 `e2b841b`; completion branch above                |
-| [Source organization](../../guide/source-organization.md)              | Current capability map and prevention rules, owner-requested follow-up                      | Instructor/Learning entities, Studio/Learner feature folders, Admin shared, import paths and ESLint placement guard | Completion `6aaf581`; restructuring in this change                         |
+| [Source organization](../../guide/source-organization.md)              | Current capability map and prevention rules, owner-requested follow-up                      | Instructor/Learning entities, Studio/Learner feature folders, Admin shared, import paths and ESLint placement guard | Completion `6aaf581`; restructuring `3c2f823`                              |
 
 Subtasks, all **To Do** in Jira re-read 2026-12-05: [TL-142](../TL-142/README.md)
 configuration, [TL-143](../TL-143/README.md) participants/sharing,
@@ -56,3 +56,9 @@ Browser smoke checked session configuration/rich-editor preview, Admin maintenan
 bank/new-question form and Student library/review entry. The initial dev smoke encountered a
 corrupt generated prerender JSON cache; preserving and regenerating `.next/dev` restored both
 routes without source changes. Historical verification paths refer to their original commits.
+
+Student follow-up — owner authorized 2026-12-05: L2–L5 mock practice/Tutor/pronunciation/privacy
+now continues on this same branch at the owner's explicit request. See [Student completion and
+Instructor consistency](../TL-9/implementation-student-completion.md). This supersedes the former
+Student sequencing hold; real examination delivery and cross-provider synchronization remain
+outside these practice mock checkpoints.

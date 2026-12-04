@@ -1,0 +1,84 @@
+{
+  "settingsTitle": "Cài đặt học tập",
+  "settingsNote": "Lựa chọn luyện tập chỉ áp dụng cho bản xem thử. Tài khoản thật và bài giảng viên giao giữ nguyên.",
+  "unavailable": "Thông tin cá nhân này không khả dụng",
+  "unavailableNote": "Chọn đúng học viên mẫu của bạn. Không thể mở yêu cầu của người khác.",
+  "choices": {
+    "title": "Lựa chọn dữ liệu của bạn",
+    "note": "Các lựa chọn mặc định tắt và độc lập. Tắt một lựa chọn không thay đổi quyền học hay điểm.",
+    "personalization": {
+      "label": "Gợi ý mẫu theo cá nhân",
+      "note": "Dùng mục tiêu và thời gian mẫu để xếp bài đủ điều kiện. Khi tắt, dùng thứ tự bài còn quyền học."
+    },
+    "voice": {
+      "label": "Lựa chọn dữ liệu luyện giọng mẫu",
+      "note": "Âm thanh có thể chứa thông tin cá nhân trong dịch vụ thật sau này. Bản xem thử không ghi âm hoặc tải âm thanh. Chính sách lưu giữ và nhà cung cấp chưa được chốt."
+    },
+    "tutorHistory": {
+      "label": "Giữ lịch sử trợ giảng mẫu",
+      "note": "Chỉ giữ hội thoại mới trong phiên này. Tắt sẽ ẩn lịch sử đã giữ và ngừng lưu hội thoại mới. Tải lại sẽ xóa dữ liệu xem thử."
+    },
+    "details": "Bản ghi lựa chọn mẫu",
+    "updated": "Cập nhật {date} · chính sách mẫu {version}. Đây chưa phải chính sách riêng tư production đã duyệt."
+  },
+  "requests": {
+    "title": "Yêu cầu dữ liệu cá nhân",
+    "note": "Xem thử yêu cầu xuất và xóa bằng dữ liệu mẫu. Không gửi, xuất hay xóa dữ liệu tài khoản thật.",
+    "open": "Xem yêu cầu và quyền riêng tư",
+    "view": "Xem yêu cầu",
+    "history": "Yêu cầu mẫu của bạn",
+    "empty": "Chưa có yêu cầu mẫu.",
+    "formNote": "Chọn dữ liệu luyện tập của chính bạn. Không nhập mật khẩu, giấy tờ định danh hay thông tin người khác.",
+    "submit": "Lưu yêu cầu mẫu",
+    "saved": "Đã lưu yêu cầu mẫu. Vẫn cần xác minh danh tính; chưa gửi yêu cầu thật.",
+    "duplicate": "Đã có yêu cầu mẫu cùng loại và phạm vi chưa kết thúc. Xem lại yêu cầu đó thay vì tạo trùng."
+  },
+  "backSettings": "Về cài đặt",
+  "back": "Về danh sách yêu cầu",
+  "kinds": {
+    "export": "Yêu cầu xuất dữ liệu",
+    "delete": "Yêu cầu xóa dữ liệu"
+  },
+  "scopes": {
+    "practice": "Thư viện và lịch sử luyện tập",
+    "tutor": "Hội thoại và báo cáo trợ giảng",
+    "voice": "Mẫu luyện phát âm",
+    "all": "Toàn bộ dữ liệu học cá nhân đủ điều kiện"
+  },
+  "scope": "Phạm vi dữ liệu cá nhân",
+  "note": "Ghi chú tùy chọn",
+  "confirmation": "Tôi hiểu đây chỉ là yêu cầu mẫu, không xuất hoặc xóa dữ liệu thật.",
+  "cancel": "Hủy",
+  "policy": "Cần duyệt quy trình xác minh, phạm vi, ngoại lệ lưu giữ và xử lý trước khi bật dịch vụ thật. Không cam kết ngày hoàn tất.",
+  "retention": "Hồ sơ đánh giá có thể cần giữ khi đang xem xét. Mẫu này không xóa quyết định của giảng viên, điều chỉnh điểm hay lịch sử kiểm tra.",
+  "timeline": "Lịch sử yêu cầu mẫu",
+  "states": {
+    "requested": "Đã tạo yêu cầu",
+    "verificationNeeded": "Cần xác minh danh tính",
+    "processing": "Mẫu đang xử lý",
+    "retentionHold": "Đang xem xét lưu giữ",
+    "completed": "Mẫu đã hoàn tất",
+    "rejected": "Mẫu yêu cầu bị từ chối",
+    "policyUnavailable": "Chưa có chính sách",
+    "inReview": "Đang xem xét",
+    "failed": "Mẫu xử lý thất bại"
+  },
+  "stateNotes": {
+    "requested": "Yêu cầu mẫu đã tạo, chưa gửi đến người xử lý.",
+    "verificationNeeded": "Yêu cầu thật cần xác minh theo quy trình được duyệt. Không gửi giấy tờ định danh trong bản xem thử.",
+    "processing": "Lịch sử chỉ đọc minh họa xử lý sau xác minh; không có xử lý thật.",
+    "retentionHold": "Một số hồ sơ đánh giá còn cần xem xét. Chưa xóa dữ liệu.",
+    "completed": "Chỉ là ví dụ hoàn tất. Không tạo, tải xuống hoặc xóa tệp.",
+    "rejected": "Mẫu chưa qua kiểm tra danh tính hoặc điều kiện. Chưa cấu hình quy trình khiếu nại thật.",
+    "policyUnavailable": "Yêu cầu thật chưa thể tiếp tục khi chính sách riêng tư chưa được duyệt.",
+    "inReview": "Ví dụ chỉ đọc về xem xét điều kiện. Không có người xử lý đang xem bản mô phỏng.",
+    "failed": "Ví dụ này chưa xử lý được. Bạn có thể tạo yêu cầu mẫu mới; chưa xuất hoặc xóa dữ liệu."
+  },
+  "display": {
+    "title": "Ngôn ngữ và thời gian hiển thị",
+    "language": "Ngôn ngữ: {value}",
+    "timeZone": "Múi giờ thiết bị: {value}",
+    "device": "thiết lập của thiết bị",
+    "note": "Đổi ngôn ngữ và giao diện bằng nút trên đầu trang. Ngày giờ dùng múi giờ thiết bị."
+  }
+}

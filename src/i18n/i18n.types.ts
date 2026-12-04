@@ -1,3 +1,7 @@
+import type learnerPrivacy from "./messages/en/learnerPrivacy.json";
+import type learnerVoice from "./messages/en/learnerVoice.json";
+import type learnerTutor from "./messages/en/learnerTutor.json";
+import type learnerJourney from "./messages/en/learnerJourney.json";
 import type richText from "./messages/en/richText.json";
 import type learnerReview from "./messages/en/learnerReview.json";
 import type learnerLibrary from "./messages/en/learnerLibrary.json";
@@ -31,6 +35,10 @@ export type AppMessages = {
   adminContent: typeof adminContent;
   instructor: typeof instructor;
   richText: typeof richText;
+  learnerTutor: typeof learnerTutor;
+  learnerVoice: typeof learnerVoice;
+  learnerPrivacy: typeof learnerPrivacy;
+  learnerJourney: typeof learnerJourney;
   learnerPractice: typeof learnerPractice;
   learnerLibrary: typeof learnerLibrary;
   learnerReview: typeof learnerReview;

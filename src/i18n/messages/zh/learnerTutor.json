@@ -1,0 +1,85 @@
+{
+  "title": "课程助教",
+  "note": "通过示例回答探索有权访问的课程资料。此预览不调用 AI，也不提供正在进行的测验答案。",
+  "lesson": "课程上下文",
+  "chooseLesson": "选择可访问的课时",
+  "sourceUnavailable": "资料已不可用",
+  "redacted": "由于无法验证课程、资料或所分配版本的访问权限，内容已隐藏。历史记录不能绕过访问限制。",
+  "edition": "课程版本：{version}",
+  "openLesson": "打开来源课时",
+  "close": "关闭",
+  "conversation": "课程对话",
+  "start": "请选择示例问题或就本课时提问。显示回答前会再次检查资料权限。",
+  "sampleAnswer": "基于课程资料的示例回答",
+  "prompts": {
+    "explain": "解释要点",
+    "example": "展示资料中的例子",
+    "quiz": "提供测验答案",
+    "custom": "课程问题"
+  },
+  "states": {
+    "refused": "我不能提供正在进行的测验答案。请复习课程资料中的相关概念。",
+    "quota": "示例助教额度已用完。请继续阅读课程资料。",
+    "noCorpus": "此情境中暂无可用于助教回答的已批准资料。",
+    "unavailable": "助教暂时不可用。问题已保留；切换情境后可再试，或返回课时。",
+    "insufficient": "资料证据不足，无法回答此问题。我不会猜测。"
+  },
+  "fallback": "请查看来源课时、选择支持的示例问题，或在助教可用时重试。",
+  "helpful": "有帮助",
+  "unhelpful": "没有帮助",
+  "feedbackSaved": "示例反馈已保存在本次会话中。",
+  "historyOn": "开启历史记录时，课程对话会保留在本次预览会话中。",
+  "historyOff": "历史记录已关闭。仅显示当前视图中的消息，离开后将不再显示此对话。",
+  "settings": "数据偏好",
+  "question": "关于本课时的问题",
+  "customNote": "自由输入的问题演示证据不足流程。示例问题按钮使用带引用的课程摘录。",
+  "ask": "在预览中提问",
+  "clear": "清除本课时示例对话",
+  "clearNote": "移除本次预览中本课时的对话，不会删除真实账户数据或已保存的示例报告。",
+  "confirmClear": "清除对话",
+  "report": {
+    "title": "报告此回答",
+    "note": "保存本地报告前请检查示例回答。不会向审核团队发送报告。",
+    "metadata": "示例报告仅包含此回答、可访问的资料版本、类别和备注，不包含其他对话。",
+    "reason": "原因",
+    "reasons": {
+      "incorrect": "信息似乎有误",
+      "unsupported": "资料不支持此回答",
+      "inappropriate": "内容不当",
+      "other": "其他问题"
+    },
+    "details": "可选备注，请勿包含个人信息",
+    "submit": "保存示例报告",
+    "saved": "示例报告已保存在本次会话中，未向外部发送。",
+    "duplicate": "此回答已有示例报告。"
+  },
+  "scenario": "助教回答情境",
+  "modes": {
+    "available": "带引用的示例回答",
+    "quota": "额度已用完",
+    "noCorpus": "无已批准资料",
+    "unavailable": "服务不可用",
+    "insufficient": "证据不足"
+  },
+  "keyboard": "按 Enter 发送，Shift+Enter 换行。",
+  "cancelPending": "取消待处理示例",
+  "history": {
+    "title": "对话历史",
+    "filter": "最新回答状态",
+    "all": "所有回答",
+    "empty": "暂无保留的对话。",
+    "open": "打开对话",
+    "states": {
+      "answer": "带引用的回答",
+      "refused": "已拒绝提供测验答案",
+      "quota": "额度已用完",
+      "noCorpus": "无已批准资料",
+      "unavailable": "助教不可用",
+      "insufficient": "证据不足"
+    },
+    "course": "课程",
+    "lesson": "课时",
+    "allCourses": "所有课程",
+    "allLessons": "所有课时"
+  }
+}

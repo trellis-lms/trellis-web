@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { LEARNER_IDENTITIES } from "@/entities/learning/preview/learnerPreview.constants";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
+import { LearnerRecommendations } from "../personal/LearnerRecommendations";
 import { LearnerCourseCollection } from "../shared/LearnerCourseCollection";
 export function LearnerPreviewHome() {
   const t = useTranslations("learnerPractice"),
@@ -24,6 +25,7 @@ export function LearnerPreviewHome() {
           <p className="mt-2 text-sm text-fg-muted">{t("homeNote")}</p>
         </div>
       </header>
+      <LearnerRecommendations compact />
       <LearnerCourseCollection />
       <section className="rounded-card border border-border bg-canvas p-5">
         <h2 className="text-lg font-semibold">{t("privacyTitle")}</h2>
