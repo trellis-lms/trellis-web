@@ -1,3 +1,4 @@
+import type { RecallLog } from "./flashcard.types";
 import type { PracticeEntry } from "./practiceLibrary.types";
 import type { CourseArt, CourseLanguage } from "./learning.constants";
 import type {
@@ -52,6 +53,7 @@ export type LearnerPreferences = {
 };
 export type LearnerPreviewModel = {
   library: PracticeEntry[];
+  recallLog: RecallLog[];
   courses: LearnerCourse[];
   sources: LearnerSource[];
   preferences: Record<string, LearnerPreferences>;

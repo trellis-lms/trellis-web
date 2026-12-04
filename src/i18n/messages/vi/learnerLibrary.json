@@ -53,5 +53,6 @@
     "failure": "Thao tác mẫu chưa thành công. Bản nháp vẫn được giữ; hãy thử lại.",
     "duplicate": "Nội dung này đã có trong thư viện của bạn.",
     "consent": "Kiểm tra lựa chọn dữ liệu trước khi tiếp tục."
-  }
+  },
+  "review": "Ôn thẻ đến hạn"
 }

@@ -18,6 +18,7 @@ export const NAMESPACES = [
   "instructor",
   "learnerPractice",
   "learnerLibrary",
+  "learnerReview",
   "notification",
   "learning",
   "home",

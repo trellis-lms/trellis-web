@@ -48,3 +48,31 @@ policy, pending approval. This does not change real data retention or claim back
 No external delivery/storage, grades or lesson completion changed. No feature tests under T5.
 TypeScript, ESLint, contracts, Prettier, 76 tooling tests, locale parity (2650 keys), production build
 and unchanged bundle budgets passed (38 warnings, 0 failures). Flashcard workflow TL-51 follows.
+
+## L1b — flashcards / TL-51, 2026-12-04
+
+Jira [TL-51 — [UC-039] Review flashcards and reschedule](https://tama-nguyen.atlassian.net/browse/TL-51)
+was re-read (To Do). Only the learner's due vocabulary/grammar cards enter a session. Reveal is
+required before rating. Four ratings display their next dates before submission, based on the
+versioned fixed-interval preview preset (10 minutes / 1 / 3 / 7 days). UTC fixture timestamps are
+formatted in the viewer's local timezone. This is not an FSRS implementation or real server time.
+
+One local transition updates the schedule and appends an immutable review record. A stable review
+reference is reused on retry; repeat delivery of the same reference/payload returns its receipt,
+and a changed payload/revision conflicts. Pending blocks ratings; conflict reloads the current due
+session. Exiting never rates a card, and course grades/completion remain untouched. Removing an
+item later does not rewrite the recorded review history. No real event is emitted.
+
+Browser: zero rating controls before reveal; four dated ratings afterward. Forced failure kept
+the revealed card; retry advanced once and history showed one entry. A second rating completed
+2/2 with zero still due; re-entering showed no-due rather than empty-library. Exit confirmation was
+canceled without changing the card. Forced conflict showed reload, which restored an unrated
+session. All four phone rating controls measured 251px wide and document width stayed 375px.
+English/Chinese entry copy rendered without keys. The L0 boundary supplies five screen states.
+
+Checks: contracts, TypeScript, ESLint, Prettier, 76 existing tooling tests, locale parity (2698 keys),
+production build and unchanged bundle budgets passed (38 warnings, 0 failures). Astryx doctor
+reported 12 pass, 1 source-composition warning, 0 failures. No feature tests added under T5.
+
+L0 and L1 are complete preview checkpoints. L2–L5 are still planned; no real Tutor, personalization,
+voice recording, consent persistence or privacy request processing is claimed.

@@ -49,6 +49,7 @@ export function LearnerLibrary() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-muted">{t("description")}</p>
         </div>
       </header>
+      <Button className="self-start" variant="primary" size="sm" label={t("review")} href={R.review} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <TextInput label={t("search")} value={search} onChange={setSearch} hasClear />
         <Selector

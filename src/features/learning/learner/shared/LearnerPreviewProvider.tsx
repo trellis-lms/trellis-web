@@ -12,6 +12,7 @@ import {
 import { learnerCanOpenLesson } from "@/entities/learning/learnerPreview.selectors";
 import type { LearnerPersona, LearnerAccess, LearnerOutcome } from "@/entities/learning/learnerPreview.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
+import { applyRecallCommand } from "@/entities/learning/flashcard.preview";
 import { applyLibraryCommand } from "@/entities/learning/practiceLibrary.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
@@ -51,6 +52,14 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         setOutcome: (value) => {
           nextOutcome.current = value;
           setOutcome(value);
+        },
+        runReview: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
+          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current);
+          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
+          setOutcome(LEARNER_OUTCOMES.SUCCESS);
+          if (result.result.ok) updateModel(result.model);
+          return result.result;
         },
         runLibrary: (command, expectedGeneration) => {
           if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };

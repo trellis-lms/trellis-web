@@ -53,5 +53,6 @@
     "failure": "The sample action failed. Your draft is still here; try again.",
     "duplicate": "This item is already in your collection.",
     "consent": "Review your data choices before continuing."
-  }
+  },
+  "review": "Review due cards"
 }

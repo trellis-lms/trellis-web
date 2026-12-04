@@ -1,4 +1,5 @@
 "use client";
+import type { RecallCommand, RecallResult } from "@/entities/learning/flashcard.types";
 import { createContext, useContext } from "react";
 import type {
   LearnerPreviewModel,
@@ -10,6 +11,7 @@ import type { LibraryCommand, LibraryResult } from "@/entities/learning/practice
 import type { ScreenState } from "@/ui/layout/PageShell";
 export type LearnerPreviewContextValue = {
   model: LearnerPreviewModel;
+  runReview: (command: RecallCommand, generation: number) => RecallResult;
   runLibrary: (command: LibraryCommand, generation: number) => LibraryResult;
   setSourcesAvailable: (available: boolean) => void;
   persona: LearnerPersona;

@@ -119,6 +119,7 @@ export function createLearnerPreviewModel(): LearnerPreviewModel {
   return {
     revision: 1,
     library: createPracticeLibrary(),
+    recallLog: [],
     courses,
     sources: [
       {
