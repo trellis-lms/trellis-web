@@ -1,3 +1,4 @@
+import type { RichDocument } from "@/ui/editor/richText.types";
 /**
  * What an instructor authors and publishes.
  */
@@ -43,6 +44,7 @@ export type StudioLessonDraft = {
   kind: LessonKind;
   durationMinutes: number;
   description: string;
+  descriptionDocument?: RichDocument;
   objectives: readonly string[];
   mediaFileName: string;
   mediaSizeBytes: number;
@@ -52,6 +54,7 @@ export type StudioLessonDraft = {
 };
 
 export type StudioCourse = {
+  descriptionDocument?: RichDocument;
   slug: string;
   title: string;
   art: CourseArt;

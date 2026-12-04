@@ -132,6 +132,7 @@ export function createInstructorModel(): InstructorModel {
   ];
   const model = linkGradingGraph({
     importedPackages: [],
+    revokedAuthoringAssets: [],
     toolLinks: [],
     learningDocuments: createLearningDocuments(),
     withdrawals: [],

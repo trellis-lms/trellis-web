@@ -743,5 +743,14 @@
       "missingMapping": "缺少映射",
       "unsupported": "不支持的题型"
     }
+  },
+  "documents": {
+    "instructions": "开始前的说明",
+    "courseOverview": "课程简介",
+    "reviewCurrent": "已查看当前版本，保留我的草稿",
+    "revokeAssets": "试用图片撤回场景",
+    "restoreAssets": "恢复示例编辑图片",
+    "currentOverview": "当前保存的简介",
+    "saveCourse": "保存课程介绍"
   }
 }

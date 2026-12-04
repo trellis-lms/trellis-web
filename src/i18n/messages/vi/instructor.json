@@ -743,5 +743,14 @@
       "missingMapping": "Thiếu ánh xạ",
       "unsupported": "Dạng câu hỏi không hỗ trợ"
     }
+  },
+  "documents": {
+    "instructions": "Hướng dẫn trước khi làm bài",
+    "courseOverview": "Giới thiệu khóa học",
+    "reviewCurrent": "Đã xem bản hiện tại; giữ bản nháp của tôi",
+    "revokeAssets": "Thử thu hồi ảnh trong editor",
+    "restoreAssets": "Khôi phục ảnh mẫu trong editor",
+    "currentOverview": "Giới thiệu đang được lưu",
+    "saveCourse": "Lưu giới thiệu khóa học"
   }
 }

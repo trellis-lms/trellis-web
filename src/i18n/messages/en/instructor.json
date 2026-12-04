@@ -743,5 +743,14 @@
       "missingMapping": "Missing mapping",
       "unsupported": "Unsupported question type"
     }
+  },
+  "documents": {
+    "instructions": "Instructions before starting",
+    "courseOverview": "Course overview",
+    "reviewCurrent": "I reviewed the current version; keep my draft",
+    "revokeAssets": "Try revoked editor images",
+    "restoreAssets": "Restore sample editor images",
+    "currentOverview": "Current saved overview",
+    "saveCourse": "Save course overview"
   }
 }

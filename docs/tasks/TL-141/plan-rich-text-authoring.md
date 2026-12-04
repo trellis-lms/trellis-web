@@ -3,7 +3,8 @@
 Jira: [TL-141 — [FE] Rich text authoring for course, lesson and assessment instructions](https://tama-nguyen.atlassian.net/browse/TL-141).
 
 2026-12-04. Owner explicitly requested the missing rich text area/editor be added to the Instructor
-plan. Status: **planned, not implemented**; Jira To Do verified today. Parent:
+plan. Status: **implementation checkpoint delivered; acceptance remains open**; Jira To Do verified today.
+See [current implementation and remaining acceptance](implementation-rich-text-authoring.md). Parent:
 [TL-3 — Course Authoring & Publishing](https://tama-nguyen.atlassian.net/browse/TL-3).
 Baseline: web `f149576`. This is the new Instructor **I10**, separate from I11/TL-140 assessment
 operations. Screenshots illustrate authoring capabilities, not a requirement to copy arbitrary HTML,
@@ -119,7 +120,7 @@ its owning contracts and required review.
 Each checkpoint uses TL-141 in its commit message and only commits after the relevant gates pass.
 The implementation can split subtask ownership later if checkpoints need independent branches;
 no extra ticket/branch per file is needed. TL-140 consumes the finished adapter rather than building
-another editor. No implementation is included in this planning change.
+another editor. The original planning change included no implementation; the linked checkpoint now records current source.
 
 Verify empty/loading/error+retry/unavailable/ready; valid and read-only personas; draft versus
 published version; failed save/stale revision/reset/identity switch; nested lists/long links/CJK
@@ -141,3 +142,6 @@ Browser evidence and tooling checks establish mock readiness, not runtime securi
 
 Learner L2–L5 and Admin P6 keep their existing status. This request adds planned Instructor work;
 it does not imply those phases have been implemented or canceled.
+
+Owner amendment: image editing includes replacement, alt text, removal, alignment and size presets.
+The implementation checkpoint selects Tiptap with validated JSON source mode; raw HTML is not supported.

@@ -1,3 +1,4 @@
+import type richText from "./messages/en/richText.json";
 import type learnerReview from "./messages/en/learnerReview.json";
 import type learnerLibrary from "./messages/en/learnerLibrary.json";
 import type { MessageKeys, NestedKeyOf } from "next-intl";
@@ -29,6 +30,7 @@ export type AppMessages = {
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
   instructor: typeof instructor;
+  richText: typeof richText;
   learnerPractice: typeof learnerPractice;
   learnerLibrary: typeof learnerLibrary;
   learnerReview: typeof learnerReview;
