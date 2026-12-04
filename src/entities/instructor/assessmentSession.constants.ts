@@ -39,6 +39,7 @@ export const SESSION_ERRORS = {
   SELECTION: "sessionSelection",
   RESULT: "sessionResult",
   PACKAGE: "sessionPackage",
+  UNFINISHED: "sessionUnfinished",
 } as const;
 export const SESSION_LIMITS = { DURATION: 480, ATTEMPTS: 20, TITLE: 160, ALIAS: 40 } as const;
 export const PARTICIPATION = {
@@ -57,6 +58,8 @@ export const SESSION_OFFLINE_PACKAGES = {
   COMPLETE: "offline-writing-complete",
   MISSING: "offline-writing-missing",
   UNSUPPORTED: "offline-writing-unsupported",
+  AMBIGUOUS: "offline-writing-ambiguous",
+  LOW_CONFIDENCE: "offline-writing-low-confidence",
 } as const;
 export const SESSION_TIMEZONE = "UTC";
 export const SESSION_FILTER_ALL = "all";
@@ -94,6 +97,7 @@ export const OFFLINE_MAPPING = {
   AMBIGUOUS: "ambiguous",
   DUPLICATE: "duplicate",
   READY: "ready",
+  LOW_CONFIDENCE: "lowConfidence",
 } as const;
 export const SESSION_DEFAULTS = { DURATION: 30, ATTEMPTS: 1, THRESHOLD: 0 } as const;
 export const SESSION_CHECKS = {
@@ -105,3 +109,5 @@ export const SESSION_CHECKS = {
   DISCLOSURE: "disclosure",
   RESOURCES: "resources",
 } as const;
+
+export const SESSION_OPERATOR = "Noor Ali";

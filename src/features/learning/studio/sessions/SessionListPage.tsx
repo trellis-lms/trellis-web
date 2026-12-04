@@ -50,6 +50,7 @@ export function SessionListPage() {
           <p className="mt-2 max-w-3xl text-sm text-fg-muted">{t("description")}</p>
         </div>
         <Button
+          variant="primary"
           label={t("create")}
           href={STUDIO_ROUTES.studioNewSession}
           isDisabled={!canManageSession(preview.persona)}
@@ -58,16 +59,16 @@ export function SessionListPage() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <TextInput label={t("name")} value={search} onChange={setSearch} />
         <Selector
-          label={t("source")}
+          label={t("courseFilter")}
           value={course}
           onChange={setCourse}
           options={[
-            { value: ALL, label: t("any") },
+            { value: ALL, label: t("anyCourse") },
             ...courses.map((c) => ({ value: c.course.slug, label: c.course.title })),
           ]}
         />
         <Selector
-          label={t("filter")}
+          label={t("sessionStatus")}
           value={state}
           onChange={setState}
           options={[
@@ -80,7 +81,7 @@ export function SessionListPage() {
           value={mode}
           onChange={setMode}
           options={[
-            { value: ALL, label: t("any") },
+            { value: ALL, label: t("anyMode") },
             ...Object.values(SESSION_MODES).map((value) => ({ value, label: t(value) })),
           ]}
         />

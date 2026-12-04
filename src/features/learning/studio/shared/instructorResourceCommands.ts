@@ -1,5 +1,5 @@
 import { canReadSession } from "@/entities/instructor/assessmentSession.selectors";
-import { applySessionCommand } from "@/entities/instructor/assessmentSession.preview";
+import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
 import { createInstructorCourse } from "@/entities/instructor/courseCreation.preview";
 import type { InstructorPreviewStore } from "./useInstructorModel";
 import type { InstructorContextValue } from "./InstructorPreviewContext";
@@ -39,7 +39,14 @@ export function instructorResourceCommands(
       });
       store.invalidate();
     },
-    applySession: (command, generation) => store.run(command, generation, applySessionCommand),
+    applySession: async (command, generation) => {
+      try {
+        const { applySessionCommand } = await import("@/entities/instructor/assessmentSession.preview");
+        return store.run(command, generation, applySessionCommand);
+      } catch {
+        return { ok: false, error: INSTRUCTOR_ERRORS.FAILURE };
+      }
+    },
     createCourse: (command, generation) => store.run(command, generation, createInstructorCourse),
     applyIntegration: (command, generation) => store.run(command, generation, applyIntegrationCommand),
     applyMaterial: (command, generation) => store.run(command, generation, applyMaterialCommand),

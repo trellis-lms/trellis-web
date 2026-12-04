@@ -2,7 +2,7 @@
 
 2026-12-04. Owner authorized implementation and requested a commit before the usage window expires.
 This checkpoint adds existing-course overview, lesson description and assessment instruction adapters.
-I11/TL-140 assessment delivery and operations has not started.
+That was the original checkpoint; the current I11 mock is recorded under TL-140.
 
 ## Decisions
 
@@ -76,12 +76,12 @@ Hardware IME/browser compatibility beyond the observed CJK text entry, exhaustiv
 coverage, runtime persistence/private assets and backend integration remain integration verification,
 not implemented services or Jira Done. Learner L2–L5 are not completed by adding this read-only adapter.
 
-## Mechanical checks
+## Mechanical verification — current record
 
-Contracts, TypeScript, zero-warning ESLint, Prettier, all 76 tooling tests, locale parity and production
-build passed. Astryx doctor: 0 failures (one source-purity warning for native editor/rendering markup).
-The first bundle check found two routes above the unchanged hard threshold. A fresh source-baseline
-comparison also reproduced an existing progress-route excess. Client Webpack shared-chunk minimum
-size is now 10 KB so route-specific controls can remain in smaller chunks; the standard Turbopack
-configuration stays explicit for development. The resulting workspace budget check has no hard failures;
-soft warnings remain. No budget limits were raised. No learner feature/layout change was retained.
+The final Instructor gate record is maintained in [TL-140](../TL-140/README.md).
+Earlier claims of a clean budget with only a 10 KB shared-chunk minimum are superseded: the
+completion build reproduced four hard failures. Isolating the RSC client icon adapter and Lucide
+in one named shared chunk resolved them without raising budgets (2 within budget, 38 warnings,
+0 hard failures, 72 routes without recorded budgets in that measured build). The final complete
+source tree is checked again before commit. Source-purity warnings and runtime integration/IME
+verification limits remain explicitly separate from successful mechanical checks.

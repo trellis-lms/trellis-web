@@ -1,4 +1,5 @@
 "use client";
+import { recordSessionGradeActivity } from "@/entities/instructor/sessionGradeActivity.preview";
 import { useRef, useState } from "react";
 import { createInstructorModel } from "@/entities/instructor/instructor.fixtures";
 import { recordModelActivity } from "@/entities/instructor/learnerManagement.preview";
@@ -34,7 +35,11 @@ export function useInstructorModel() {
     setOutcomeState(value);
   }
   function commit(next: InstructorModel) {
-    const recorded = recordModelActivity(current.current, next, actor.current);
+    const recorded = recordSessionGradeActivity(
+      current.current,
+      recordModelActivity(current.current, next, actor.current),
+      actor.current,
+    );
     current.current = recorded;
     setModelState(recorded);
   }

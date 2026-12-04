@@ -1,3 +1,4 @@
+import { SESSION_OPERATOR } from "./assessmentSession.constants";
 import { withActivity } from "./learnerManagement.preview";
 import type { AssessmentSession, SessionCommand } from "./assessmentSession.types";
 import type { InstructorActor, InstructorModel, InstructorResult } from "./instructor.types";
@@ -5,7 +6,7 @@ export function sessionActivity(
   model: InstructorModel,
   session: AssessmentSession,
   command: SessionCommand,
-  actor: InstructorActor,
+  _actor: InstructorActor,
 ): InstructorResult {
   const next = { ...session, revision: session.revision + 1 };
   const updated = {
@@ -17,8 +18,9 @@ export function sessionActivity(
     model: withActivity(updated, {
       courseSlug: session.courseSlug,
       action: command.kind,
-      actor: actor.persona,
-      target: session.id,
+      actor: SESSION_OPERATOR,
+      resourceId: session.id,
+      target: session.settings.name,
       reason: command.reason.trim(),
       outcome: "success",
     }),

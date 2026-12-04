@@ -5,9 +5,10 @@ import { useTranslations } from "next-intl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { COURSE_VERSION_STATES } from "@/entities/instructor/courseVersion.constants";
 import { SESSION_STATES } from "@/entities/instructor/assessmentSession.constants";
-import { defaultSessionSettings } from "@/entities/instructor/assessmentSession.preview";
+import { defaultSessionSettings } from "@/entities/instructor/assessmentSession.defaults";
 import { canManageSession } from "@/entities/instructor/assessmentSession.selectors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
@@ -29,7 +30,9 @@ export function NewSessionPage() {
         })),
       ),
   );
-  const [selected, setSelected] = useState(sources[0]?.key ?? "");
+  const [selected, setSelected] = useState(sources[0]?.key ?? ""),
+    [dirty, setDirty] = useState(false),
+    [nextSource, setNextSource] = useState<string | null>(null);
   const source = sources.find((s) => s.key === selected);
   if (!canManageSession(preview.persona) || !source) return <EmptyState title={t("empty")} />;
   return (
@@ -40,11 +43,16 @@ export function NewSessionPage() {
         label={t("source")}
         value={selected}
         options={sources.map((s) => ({ value: s.key, label: s.label }))}
-        onChange={setSelected}
+        onChange={(key) => {
+          if (key === selected) return;
+          if (dirty) setNextSource(key);
+          else setSelected(key);
+        }}
       />
       <SessionSettingsForm
         key={source.key}
         isNew
+        onDirtyChange={setDirty}
         session={{
           id: NEW_SESSION_ID,
           ...source,
@@ -60,6 +68,31 @@ export function NewSessionPage() {
           receipts: [],
         }}
       />
+      {nextSource ? (
+        <Dialog
+          isOpen
+          purpose="form"
+          onOpenChange={(open) => {
+            if (!open) setNextSource(null);
+          }}
+        >
+          <DialogHeader title={t("changeSource")} />
+          <section className="space-y-4 p-5">
+            <p className="text-sm">{t("changeSourceNote")}</p>
+            <footer className="flex flex-wrap justify-end gap-2">
+              <Button variant="secondary" label={t("cancel")} onClick={() => setNextSource(null)} />
+              <Button
+                label={t("discardAndChange")}
+                onClick={() => {
+                  setSelected(nextSource);
+                  setDirty(false);
+                  setNextSource(null);
+                }}
+              />
+            </footer>
+          </section>
+        </Dialog>
+      ) : null}
     </section>
   );
 }

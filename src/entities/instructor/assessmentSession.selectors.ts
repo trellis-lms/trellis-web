@@ -221,6 +221,15 @@ export function releasedParticipantView(
   );
   if (!result || !release) return null;
   const available = (channel: SessionChannel) => flags[channel] && release.channels[channel];
+  const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
+    if (!session.settings.hideIncorrectAnswers) return true;
+    const maximum = resolveQuestionRevision(model, a.revisionId)?.revision.payload.points;
+    const grade = a.manualSubmissionId
+      ? model.gradingSubmissions.find((s) => s.id === a.manualSubmissionId)?.grades.at(-1)
+      : undefined;
+    const points = a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
+    return maximum !== undefined && points !== null && points >= maximum;
+  };
   return {
     score: available("score") ? result.score : undefined,
     responses: available("responses")
@@ -231,7 +240,7 @@ export function releasedParticipantView(
         }))
       : undefined,
     answers: available("answers")
-      ? result.attempt.answers.map((a) => {
+      ? result.attempt.answers.filter(canRevealAnswer).map((a) => {
           const payload = resolveQuestionRevision(model, a.revisionId)?.revision.payload;
           return {
             revisionId: a.revisionId,
@@ -241,9 +250,10 @@ export function releasedParticipantView(
         })
       : undefined,
     explanations: available("explanations")
-      ? result.attempt.answers.map(
-          (a) => resolveQuestionRevision(model, a.revisionId)?.revision.payload.rationale ?? "",
-        )
+      ? result.attempt.answers.filter(canRevealAnswer).map((a) => ({
+          revisionId: a.revisionId,
+          text: resolveQuestionRevision(model, a.revisionId)?.revision.payload.rationale ?? "",
+        }))
       : undefined,
   };
 }
@@ -272,7 +282,15 @@ export function sessionPreflight(
     errors.push(CHECK.NAME);
   if (
     !Object.values(A).includes(settings.audience) ||
-    !audienceLearners(model, session, settings, persona).length
+    !audienceLearners(model, session, settings, persona).length ||
+    new Set(settings.audienceIds).size !== settings.audienceIds.length ||
+    (settings.audience !== A.ALL &&
+      settings.audienceIds.some(
+        (id) =>
+          !eligibleSessionLearners(model, session, persona).some(
+            (l) => (settings.audience === A.COHORTS ? l.cohortId : l.id) === id,
+          ),
+      ))
   )
     errors.push(CHECK.AUDIENCE);
   if (
@@ -296,6 +314,7 @@ export function sessionPreflight(
   )
     errors.push(CHECK.LIMITS);
   if (
+    typeof settings.hideIncorrectAnswers !== "boolean" ||
     !Number.isFinite(settings.threshold) ||
     settings.threshold < 0 ||
     settings.threshold > sessionMaximum(model, session) ||

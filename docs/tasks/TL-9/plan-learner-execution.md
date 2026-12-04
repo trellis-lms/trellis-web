@@ -38,3 +38,9 @@ Owner follow-ups: account visual refinement `b9aad8e` is separate from Learner (
 On 2026-12-04 the owner also identified the missing Instructor rich-text authoring surface; the
 current lesson/course descriptions use plain TextArea. Track its implementation separately from
 Learner practice and preserve Instructor draft/version save behavior.
+
+## Owner sequencing — 2026-12-05
+
+L0–L1 is closed at the existing verified mock checkpoint. Complete Instructor configuration/I11
+before beginning L2–L5 or connecting Student assessment delivery. This amendment authorizes no
+new Student functionality and does not change runtime Jira status.

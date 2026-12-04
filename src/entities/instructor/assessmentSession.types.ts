@@ -28,6 +28,7 @@ export type SessionSettings = {
   audienceIds: string[];
   disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
   threshold: number;
+  hideIncorrectAnswers: boolean;
 };
 export type SessionParticipant = {
   learnerId: string;

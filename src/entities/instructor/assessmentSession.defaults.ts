@@ -1,0 +1,45 @@
+import { richTextFromPlain } from "@/ui/editor/richText.document";
+import {
+  SESSION_DEFAULTS as DEFAULTS,
+  SESSION_MODES as M,
+  SESSION_AUDIENCES as AU,
+  SESSION_DISCLOSURES as D,
+  SESSION_TIMEZONE,
+} from "./assessmentSession.constants";
+import type { SessionSettings } from "./assessmentSession.types";
+export function sessionModePreset(
+  mode: SessionSettings["mode"],
+): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
+  const practice = mode === M.PRACTICE;
+  return {
+    mode,
+    durationMinutes: practice ? null : DEFAULTS.DURATION,
+    maxAttempts: practice ? null : DEFAULTS.ATTEMPTS,
+    disclosure: {
+      score: D.FINAL,
+      responses: practice ? D.FINAL : D.CLOSED,
+      answers: practice ? D.FINAL : D.CLOSED,
+      explanations: practice ? D.FINAL : D.CLOSED,
+    },
+  };
+}
+export function defaultSessionSettings(name: string): SessionSettings {
+  return {
+    name,
+    mode: M.EXAM,
+    purpose: "",
+    instructions: richTextFromPlain(""),
+    notice: richTextFromPlain(""),
+    paperHeader: "",
+    opensAt: "",
+    closesAt: "",
+    timezone: SESSION_TIMEZONE,
+    durationMinutes: DEFAULTS.DURATION,
+    maxAttempts: DEFAULTS.ATTEMPTS,
+    audience: AU.ALL,
+    audienceIds: [],
+    disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
+    threshold: DEFAULTS.THRESHOLD,
+    hideIncorrectAnswers: false,
+  };
+}

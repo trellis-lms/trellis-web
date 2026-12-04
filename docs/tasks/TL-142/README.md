@@ -1,7 +1,7 @@
 # TL-142 — [AO-1] Configure assessment sessions and eligible audiences
 
-Jira: [TL-142](https://tama-nguyen.atlassian.net/browse/TL-142), To Do last verified 2026-12-04.
-Repository status: AO-1 mock configuration implemented; no runtime Jira DoD claim.
+Jira: [TL-142](https://tama-nguyen.atlassian.net/browse/TL-142), To Do re-read 2026-12-05.
+Repository status: AO-1 mock configuration completed, including unified visibility settings, audience search and preview; no runtime Jira DoD claim.
 
 | Document                                                              | Purpose/status                                    | Affected areas                                                     | Commits             |
 | --------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------ | ------------------- |

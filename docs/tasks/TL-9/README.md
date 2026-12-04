@@ -20,10 +20,15 @@ Sequence: Admin P4 → Chat C0–C3 → Admin P5. Other learner phases remain pl
 
 Current branch: `feat/TL-9-learner-mock`, baseline `6ee5b79`. Human Chat is complete and remains separate.
 
-| Document                                       | Purpose/current status                                       | Affected areas/contracts                                                                             | Commits                                                                 |
-| ---------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [Learner execution](plan-learner-execution.md) | Current implementation sequence; L0–L1 passed; L2–L5 planned | Learner preview routes, LearningShell navigation, typed course/source/privacy fixtures; no contracts | Parent `6ee5b79`; L0 `21d3ee2`; library `2e24aa1`; TL-51 in this change |
+| Document                                       | Purpose/current status                                                | Affected areas/contracts                                                                             | Commits                                                                 |
+| ---------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Learner execution](plan-learner-execution.md) | Current implementation sequence; L0–L1 closed by owner; L2–L5 planned | Learner preview routes, LearningShell navigation, typed course/source/privacy fixtures; no contracts | Parent `6ee5b79`; L0 `21d3ee2`; library `2e24aa1`; TL-51 in this change |
 
 | [Learner verification](verification-learner-mock.md) | Current L0/L1 evidence and mock boundaries | Protected learner preview, scoped fixtures, shared navigation and vi/en/zh; no contracts | L0 `21d3ee2`; TL-50 `2e24aa1`; TL-51 in this change |
 
 The original Learner plan-only status is historical. No Jira status or runtime scope changed.
+
+2026-12-05: owner explicitly closed L0–L1 and prioritized Instructor completion; do not start L2–L5
+as part of that work. Browser smoke rechecked library and review entry/unrevealed-card state;
+full L0/L1 evidence remains in [verification](verification-learner-mock.md). No Student source changed.
+Cross-workspace production gates for this checkpoint are recorded under [TL-140](../TL-140/README.md).

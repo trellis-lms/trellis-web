@@ -26,7 +26,12 @@ import { authoringAssets } from "@/entities/instructor/authoringDocument.preview
 import { useRouter } from "@/i18n/navigation";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 import { SessionCommandDialog } from "./SessionCommandDialog";
+import { SessionParticipants } from "../participants/SessionParticipants";
 const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm));
+const Results = dynamic(() => import("../results/SessionResults").then((m) => m.SessionResults));
+const Offline = dynamic(() => import("../offline/SessionOffline").then((m) => m.SessionOffline));
+const Insights = dynamic(() => import("./SessionInsights").then((m) => m.SessionInsights));
+const Share = dynamic(() => import("../participants/SessionShareDialog").then((m) => m.SessionShareDialog));
 export function SessionWorkspace({
   sessionId,
   section = "overview",
@@ -39,7 +44,8 @@ export function SessionWorkspace({
     tRich = useTranslations("richText"),
     preview = useInstructorPreview(),
     router = useRouter();
-  const [command, setCommand] = useState<SessionCommand | null>(null);
+  const [command, setCommand] = useState<SessionCommand | null>(null),
+    [share, setShare] = useState(false);
   const session = preview.model.assessmentSessions.find(
     (s) => s.id === sessionId && canReadSession(preview.model, preview.persona, s),
   );
@@ -51,6 +57,7 @@ export function SessionWorkspace({
   if (session.state === S.DRAFT) actions.push(A.SCHEDULE, A.OPEN, A.CANCEL);
   if (session.state === S.SCHEDULED) actions.push(A.OPEN, A.CANCEL);
   if (session.state === S.OPEN) actions.push(A.CLOSE, A.CANCEL);
+  if (session.state === S.CLOSED) actions.push(A.ARCHIVE);
   return (
     <section className="min-w-0 space-y-5">
       <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioSessions} />
@@ -66,19 +73,16 @@ export function SessionWorkspace({
           </p>
           <p className="mt-1 text-xs text-fg-muted">{t("revision", { number: session.revision })}</p>
         </div>
+        <Button size="sm" variant="secondary" label={t("share")} onClick={() => setShare(true)} />
       </header>
       <Selector
         label={t("section")}
         value={section}
         onChange={(value) => {
-          const found = SESSION_SECTIONS.filter((value) => value === "overview" || value === "settings").find(
-            (s) => s === value,
-          );
+          const found = SESSION_SECTIONS.find((s) => s === value);
           if (found) router.push(STUDIO_ROUTES.studioSession(session.id, found));
         }}
-        options={SESSION_SECTIONS.filter((value) => value === "overview" || value === "settings").map(
-          (value) => ({ value, label: t(value) }),
-        )}
+        options={SESSION_SECTIONS.map((value) => ({ value, label: t(value) }))}
       />
       {manage && actions.length ? (
         <div className="flex flex-wrap gap-2">
@@ -127,10 +131,18 @@ export function SessionWorkspace({
               tableLabel={tRich("table")}
             />
           </details>
+          <SessionParticipants session={session} />
         </>
       ) : section === "settings" ? (
         <Settings session={session} />
-      ) : null}
+      ) : section === "results" ? (
+        <Results session={session} />
+      ) : section === "offline" ? (
+        <Offline session={session} />
+      ) : (
+        <Insights session={session} />
+      )}
+      {share ? <Share sessionId={session.id} onClose={() => setShare(false)} /> : null}
       {command ? (
         <SessionCommandDialog
           command={command}

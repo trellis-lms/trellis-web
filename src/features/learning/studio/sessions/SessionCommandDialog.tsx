@@ -33,7 +33,7 @@ export function SessionCommandDialog({
     setError(null);
     const generation = preview.generation;
     await new Promise((resolve) => setTimeout(resolve, INSTRUCTOR_ACTION_DELAY));
-    const result = preview.applySession({ ...command, reason, confirmed: true }, generation);
+    const result = await preview.applySession({ ...command, reason, confirmed: true }, generation);
     busy.current = false;
     setPending(false);
     if (!result.ok) {
@@ -78,6 +78,7 @@ export function SessionCommandDialog({
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" label={t("cancel")} isDisabled={pending} onClick={onClose} />
           <Button
+            variant="primary"
             label={t("confirm")}
             isDisabled={!reason.trim()}
             isLoading={pending}

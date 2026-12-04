@@ -1,7 +1,7 @@
 import { INSTRUCTOR_COURSE_IDS } from "./instructor.constants";
 import { GRADING_MANUAL_ASSESSMENT_ID } from "./grading.constants";
 import { SESSION_STATES as S } from "./assessmentSession.constants";
-import { defaultSessionSettings } from "./assessmentSession.preview";
+import { defaultSessionSettings } from "./assessmentSession.defaults";
 import type { InstructorModel } from "./instructor.types";
 import type { ReviewAttempt } from "./assessmentReview.types";
 /** Each delivered sample attempt owns one session, learner, frozen assessment and rubric submission. */

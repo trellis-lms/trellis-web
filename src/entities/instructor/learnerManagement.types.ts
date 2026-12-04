@@ -25,6 +25,7 @@ export type ManagedLearner = {
   reason: string;
 };
 export type InstructorActivity = {
+  resourceId?: string;
   id: string;
   courseSlug: string;
   action:

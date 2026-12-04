@@ -1,16 +1,15 @@
-import { SESSION_DEFAULTS as DEFAULTS } from "./assessmentSession.constants";
+import { SESSION_OPERATOR } from "./assessmentSession.constants";
+import { applySessionOffline } from "./sessionOffline.preview";
+import { applySessionResults } from "./sessionResults.preview";
 import { sessionActivity } from "./sessionActivity.preview";
-import { richTextFromPlain } from "@/ui/editor/richText.document";
+import { applySessionParticipants } from "./sessionParticipants.preview";
 import { withActivity } from "./learnerManagement.preview";
 import { INSTRUCTOR_ERRORS as E, INSTRUCTOR_OUTCOMES as O } from "./instructor.constants";
 import {
   SESSION_ACTIONS as A,
   SESSION_STATES as S,
-  SESSION_MODES as M,
-  SESSION_AUDIENCES as AU,
-  SESSION_DISCLOSURES as D,
   SESSION_ERRORS as SE,
-  SESSION_TIMEZONE,
+  SESSION_CHANNELS,
 } from "./assessmentSession.constants";
 import {
   canReadSession,
@@ -18,44 +17,11 @@ import {
   sessionPreflight,
   audienceLearners,
   sessionHasAttempts,
+  participantResult,
+  allowedDisclosures,
 } from "./assessmentSession.selectors";
 import type { InstructorActor, InstructorModel, InstructorResult } from "./instructor.types";
 import type { AssessmentSession, SessionCommand, SessionSettings } from "./assessmentSession.types";
-export function sessionModePreset(
-  mode: SessionSettings["mode"],
-): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
-  const practice = mode === M.PRACTICE;
-  return {
-    mode,
-    durationMinutes: practice ? null : DEFAULTS.DURATION,
-    maxAttempts: practice ? null : DEFAULTS.ATTEMPTS,
-    disclosure: {
-      score: D.FINAL,
-      responses: practice ? D.FINAL : D.CLOSED,
-      answers: practice ? D.FINAL : D.CLOSED,
-      explanations: practice ? D.FINAL : D.CLOSED,
-    },
-  };
-}
-export function defaultSessionSettings(name: string): SessionSettings {
-  return {
-    name,
-    mode: M.EXAM,
-    purpose: "",
-    instructions: richTextFromPlain(""),
-    notice: richTextFromPlain(""),
-    paperHeader: "",
-    opensAt: "",
-    closesAt: "",
-    timezone: SESSION_TIMEZONE,
-    durationMinutes: DEFAULTS.DURATION,
-    maxAttempts: DEFAULTS.ATTEMPTS,
-    audience: AU.ALL,
-    audienceIds: [],
-    disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
-    threshold: DEFAULTS.THRESHOLD,
-  };
-}
 export function applySessionCommand(
   model: InstructorModel,
   command: SessionCommand,
@@ -102,8 +68,9 @@ export function applySessionCommand(
         {
           courseSlug: session.courseSlug,
           action: A.CREATE,
-          actor: actor.persona,
-          target: session.id,
+          actor: SESSION_OPERATOR,
+          resourceId: session.id,
+          target: session.settings.name,
           reason: command.reason.trim(),
           outcome: "success",
         },
@@ -114,13 +81,33 @@ export function applySessionCommand(
     (s) => s.id === command.sessionId && canReadSession(model, actor.persona, s),
   );
   if (!session) return { ok: false, error: E.NOT_FOUND };
+  if (command.kind === A.OFFLINE && session.receipts.some((r) => r.packageId === command.packageId))
+    return applySessionOffline(model, session, command, actor);
   if (session.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
-  if (session.state === S.ARCHIVED || session.state === S.CANCELLED) return { ok: false, error: SE.STATE };
+  if (
+    session.state === S.CANCELLED ||
+    (session.state === S.ARCHIVED && command.kind !== A.RELEASE && command.kind !== A.INVALIDATE)
+  )
+    return { ok: false, error: SE.STATE };
   if (command.kind === A.SAVE) {
     const next = {
       ...session,
       settings: structuredClone(command.settings),
-      policyRevision: session.policyRevision + 1,
+      policyRevision:
+        JSON.stringify([
+          session.settings.mode,
+          session.settings.disclosure,
+          session.settings.threshold,
+          session.settings.hideIncorrectAnswers,
+        ]) ===
+        JSON.stringify([
+          command.settings.mode,
+          command.settings.disclosure,
+          command.settings.threshold,
+          command.settings.hideIncorrectAnswers,
+        ])
+          ? session.policyRevision
+          : session.policyRevision + 1,
     };
     if (sessionPreflight(model, next, actor.persona).length) return { ok: false, error: SE.PREFLIGHT };
     const affecting = (s: SessionSettings) =>
@@ -167,6 +154,27 @@ export function applySessionCommand(
   }
   if (command.kind === A.CLOSE || command.kind === A.CANCEL || command.kind === A.ARCHIVE) {
     if (session.participants.some((p) => p.started && !p.attemptId)) return { ok: false, error: SE.STATE };
+    if (
+      command.kind === A.ARCHIVE &&
+      session.participants.some((p) => {
+        if (!p.attemptId || p.invalidated) return false;
+        const result = participantResult(model, session, p);
+        if (!result || result.pending) return true;
+        const allowed = allowedDisclosures(model, session, p);
+        return SESSION_CHANNELS.some(
+          (channel) =>
+            allowed[channel] &&
+            !session.releases.some(
+              (r) =>
+                r.learnerId === p.learnerId &&
+                r.signature === result.signature &&
+                r.policyRevision === session.policyRevision &&
+                r.channels[channel],
+            ),
+        );
+      })
+    )
+      return { ok: false, error: SE.UNFINISHED };
     const allowed =
       command.kind === A.CLOSE
         ? session.state === S.OPEN
@@ -184,5 +192,10 @@ export function applySessionCommand(
       actor,
     );
   }
+  if (command.kind === A.RESTRICT || command.kind === A.RESTORE || command.kind === A.ALIAS)
+    return applySessionParticipants(model, session, command, actor);
+  if (command.kind === A.RELEASE || command.kind === A.INVALIDATE)
+    return applySessionResults(model, session, command, actor);
+  if (command.kind === A.OFFLINE) return applySessionOffline(model, session, command, actor);
   return { ok: false, error: E.FORBIDDEN };
 }
