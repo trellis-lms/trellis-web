@@ -44,6 +44,7 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioNewCourse ||
     pathname === STUDIO_ROUTES.studioQuestionImport ||
     pathname === STUDIO_ROUTES.studioResources ||
     preview.model.learningDocuments.some((item) => pathname === STUDIO_ROUTES.studioResource(item.id)) ||
@@ -82,8 +83,6 @@ function Workspace({ children }: { children: ReactNode }) {
     <EmptyState title={t("states.denied")} description={t("states.deniedDescription")} />
   ) : restricted ? (
     <EmptyState title={t("states.notFound")} description={t("states.notFoundDescription")} />
-  ) : pathname === STUDIO_ROUTES.studioNewCourse ? (
-    <EmptyState title={t("sampleOnly")} description={t("sampleOnlyDescription")} />
   ) : preview.screen === SCREEN_STATES.LOADING ? (
     <Skeleton className="h-80 w-full rounded-card" />
   ) : preview.screen === SCREEN_STATES.EMPTY ? (

@@ -1,3 +1,4 @@
+import type { RichDocument } from "@/ui/editor/richText.types";
 /**
  * Assessments, attempts and results.
  */
@@ -23,6 +24,7 @@ export type AssessmentQuestion = {
 };
 
 export type Assessment = {
+  instructions?: RichDocument;
   id: string;
   courseTitle: string;
   title: string;

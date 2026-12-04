@@ -1,3 +1,4 @@
+import { createInstructorCourse } from "@/entities/instructor/courseCreation.preview";
 import type { InstructorPreviewStore } from "./useInstructorModel";
 import type { InstructorContextValue } from "./InstructorPreviewContext";
 import { applyIntegrationCommand } from "@/entities/instructor/integration.preview";
@@ -10,9 +11,15 @@ export function instructorResourceCommands(
   store: InstructorPreviewStore,
 ): Pick<
   InstructorContextValue,
-  "applyIntegration" | "applyMaterial" | "applyAssessment" | "applyLearner" | "setAuthoringAssetsAvailable"
+  | "createCourse"
+  | "applyIntegration"
+  | "applyMaterial"
+  | "applyAssessment"
+  | "applyLearner"
+  | "setAuthoringAssetsAvailable"
 > {
   return {
+    createCourse: (command, generation) => store.run(command, generation, createInstructorCourse),
     applyIntegration: (command, generation) => store.run(command, generation, applyIntegrationCommand),
     applyMaterial: (command, generation) => store.run(command, generation, applyMaterialCommand),
     applyAssessment: (command, generation) => store.run(command, generation, applyAssessmentSettings),

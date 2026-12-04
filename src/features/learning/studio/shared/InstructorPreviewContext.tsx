@@ -36,9 +36,11 @@ import type {
 import type { LessonRules, VersionCommand } from "@/entities/instructor/courseVersion.types";
 import type { StudioLessonDraft } from "@/entities/learning/studio.types";
 import type { ScreenState } from "@/ui/layout/PageShell";
+import type { CreateInstructorCourse } from "@/entities/instructor/courseCreation.preview";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  createCourse: (command: CreateInstructorCourse, generation: number) => InstructorResult;
   courseDocumentDraft: (record: InstructorCourse) => { value: RichDocument; expectedRevision: number };
   updateCourseDocument: (record: InstructorCourse, value: RichDocument) => void;
   reviewCourseDocument: (record: InstructorCourse) => void;

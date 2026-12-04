@@ -54,6 +54,8 @@ export type StudioLessonDraft = {
 };
 
 export type StudioCourse = {
+  framework?: LevelFramework;
+  level?: string;
   descriptionDocument?: RichDocument;
   slug: string;
   title: string;

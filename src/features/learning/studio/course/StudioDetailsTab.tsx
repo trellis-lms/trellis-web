@@ -8,7 +8,8 @@ import { STUDIO_COURSE_DETAILS } from "@/entities/learning/studio.fixtures";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
-import { TextArea } from "@astryxdesign/core/TextArea";
+import { InstructorRichTextField } from "../shared/InstructorRichTextField";
+import { richTextFromPlain } from "@/ui/editor/richText.document";
 
 /**
  * M12 — the Details tab. Once a version is published its fields are locked: the published snapshot
@@ -19,7 +20,7 @@ export function StudioDetailsTab() {
   const tPolicies = useTranslations("learning.enrolmentPolicies");
   const details = STUDIO_COURSE_DETAILS;
   const isLocked = details.hasPublishedVersion;
-  const [summary, setSummary] = useState(details.summary);
+  const [summary, setSummary] = useState(() => richTextFromPlain(details.summary));
   const [policy, setPolicy] = useState<string>(details.enrolmentPolicy);
 
   return (
@@ -36,12 +37,13 @@ export function StudioDetailsTab() {
         </div>
       ) : null}
 
-      <TextArea
+      <InstructorRichTextField
+        id="legacy-course-summary"
         label={t("summaryLabel")}
-        rows={3}
         value={summary}
         onChange={setSummary}
-        isDisabled={isLocked}
+        isReadOnly={isLocked}
+        assets={[]}
       />
 
       <div className="flex flex-col gap-2">

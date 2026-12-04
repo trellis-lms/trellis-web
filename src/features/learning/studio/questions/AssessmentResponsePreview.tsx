@@ -1,4 +1,6 @@
 "use client";
+import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
+import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
@@ -14,6 +16,7 @@ import { resolveQuestionRevision } from "@/entities/instructor/questionAuthoring
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/InstructorPreviewContext";
 export function AssessmentResponsePreview({ assessmentId }: { assessmentId: string }) {
+  const tRich = useTranslations("richText");
   const t = useTranslations("instructor.assessments"),
     tQuestion = useTranslations("instructor.questions"),
     tRoot = useTranslations("instructor"),
@@ -34,6 +37,14 @@ export function AssessmentResponsePreview({ assessmentId }: { assessmentId: stri
         <h1 className="mt-2 text-2xl font-semibold">{assessment.title}</h1>
         <p className="mt-3 text-sm text-fg-muted">{t("previewNote")}</p>
       </header>
+      {course && assessment.settings?.instructions ? (
+        <RichTextRenderer
+          value={assessment.settings.instructions}
+          assets={authoringAssets(course, preview.model.revokedAuthoringAssets)}
+          unavailableLabel={tRich("unavailableAsset")}
+          tableLabel={tRich("table")}
+        />
+      ) : null}
       <ol className="space-y-4">
         {assessment.questionRevisionIds.map((id, index) => {
           const entry = resolveQuestionRevision(preview.model, id);

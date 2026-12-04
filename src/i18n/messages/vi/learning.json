@@ -288,20 +288,20 @@
       "emptyDescription": "Nhờ quản trị viên kiểm tra nhiệm vụ giảng dạy của bạn."
     },
     "draft": {
-      "title": "New course",
-      "description": "A draft is private. Choose a level framework now, because the two scales do not convert into each other.",
-      "titleLabel": "Course title",
-      "titlePlaceholder": "For example: Chinese II — Daily Life",
-      "languageLabel": "Language",
-      "frameworkLabel": "Level framework",
-      "frameworkNote": "CEFR and the Chinese curriculum are separate scales. A course declares one, and levels never map across.",
-      "levelLabel": "Level",
-      "summaryLabel": "Summary",
-      "summaryPlaceholder": "One or two sentences a learner reads before enrolling.",
-      "create": "Create draft",
-      "cancel": "Cancel",
-      "titleRequired": "Give the course a title.",
-      "levelRequired": "Choose a level on the selected framework."
+      "title": "Tạo khóa học",
+      "description": "Tạo bản nháp riêng và chọn khung trình độ cho khóa học.",
+      "titleLabel": "Tên khóa học",
+      "titlePlaceholder": "Ví dụ: Tiếng Trung II — Cuộc sống hằng ngày",
+      "languageLabel": "Ngôn ngữ",
+      "frameworkLabel": "Khung trình độ",
+      "frameworkNote": "CEFR và HSK là hai thang riêng biệt. Trình độ được chọn theo khung và không tự quy đổi.",
+      "levelLabel": "Trình độ",
+      "summaryLabel": "Giới thiệu khóa học",
+      "summaryPlaceholder": "Thông tin học viên đọc trước khi ghi danh.",
+      "create": "Tạo bản nháp",
+      "cancel": "Hủy",
+      "titleRequired": "Nhập tên khóa học.",
+      "levelRequired": "Chọn trình độ trong khung đã chọn."
     },
     "detailsTab": {
       "title": "Course details",
@@ -591,7 +591,7 @@
   },
   "levelFrameworks": {
     "cefr": "CEFR",
-    "chineseCurriculum": "Chinese curriculum (HSK)"
+    "chineseCurriculum": "Khung HSK"
   },
   "questionKinds": {
     "singleChoice": "Single answer",

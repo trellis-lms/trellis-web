@@ -1,3 +1,4 @@
+import { richTextFromPlain } from "@/ui/editor/richText.document";
 /**
  * Sample assessment, attempts and one graded result.
  */
@@ -21,6 +22,9 @@ const CHINESE = "zh";
 
 export const SAMPLE_ASSESSMENT: Assessment = {
   id: "chinese-i-unit-4",
+  instructions: richTextFromPlain(
+    "Read each question carefully. Review your responses before submitting. 作答前请仔细阅读每道题。",
+  ),
   courseTitle: "Chinese I",
   title: "Unit 4 — Language in everyday life",
   attempt: 1,

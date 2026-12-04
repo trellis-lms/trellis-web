@@ -18,7 +18,6 @@ import { LANGUAGE_TONES, PUBLISH_TONES } from "../../shared/learning.tones";
 /** M10 — what an instructor owns. The entry point the studio never had. */
 export function StudioCoursesPage() {
   const t = useTranslations("learning.studio.home");
-  const tPreview = useTranslations("instructor");
   const preview = useOptionalInstructorPreview();
   const courses = preview
     ? preview.model.courses.filter(preview.canRead).map((item) => item.row)
@@ -34,9 +33,8 @@ export function StudioCoursesPage() {
         <Button
           variant="primary"
           icon={<Icon icon={Plus} size="sm" />}
-          href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
-          isDisabled={Boolean(preview)}
-          tooltip={preview ? tPreview("sampleOnlyDescription") : undefined}
+          href={STUDIO_ROUTES.studioNewCourse}
+          isDisabled={preview ? !preview.canEdit : false}
           label={t("newCourse")}
         />
       </header>
@@ -49,8 +47,8 @@ export function StudioCoursesPage() {
           actions={
             <Button
               variant="primary"
-              href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
-              isDisabled={Boolean(preview)}
+              href={STUDIO_ROUTES.studioNewCourse}
+              isDisabled={preview ? !preview.canEdit : false}
               label={t("newCourse")}
             />
           }
