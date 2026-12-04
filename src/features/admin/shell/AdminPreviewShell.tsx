@@ -85,6 +85,12 @@ const NAV = [
     icon: Settings,
   },
   {
+    key: "maintenance",
+    href: ADMIN_PREVIEW_ROUTES.maintenance,
+    capability: CAPABILITIES.SETTINGS_READ,
+    icon: Settings,
+  },
+  {
     key: "flags",
     href: ADMIN_PREVIEW_ROUTES.flags,
     capability: CAPABILITIES.SETTINGS_READ,

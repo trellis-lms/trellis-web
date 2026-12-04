@@ -82,7 +82,8 @@
     "cohorts": "Nhóm học",
     "privacy": "Yêu cầu quyền riêng tư",
     "flags": "Bật/tắt tính năng",
-    "announcements": "Thông báo nền tảng"
+    "announcements": "Thông báo nền tảng",
+    "maintenance": "Chế độ bảo trì"
   },
   "scopes": {
     "global": "Nền tảng · toàn cục",
@@ -647,5 +648,51 @@
     "cancellation": "Hủy sẽ đóng biểu mẫu trước khi gửi. Sau khi tiếp nhận, bản minh họa chưa hỗ trợ hủy hoặc hoàn tác; việc sửa tiếp theo có thể cần yêu cầu mới.",
     "healthyHint": "Chưa ghi nhận sự cố dịch vụ tại thời điểm được báo cáo. Các tác vụ đang chờ vẫn có thể chưa xử lý xong.",
     "simulateProgressGap": "Mô phỏng tiến độ học tập chưa cập nhật"
+  },
+  "maintenance": {
+    "title": "Chế độ bảo trì",
+    "description": "Tạm dừng truy cập và thông báo rõ tình hình cho học viên, giảng viên.",
+    "mockNotice": "Bản xem thử trên trình duyệt: cấu hình chỉ áp dụng cho các tab cùng trình duyệt và địa chỉ. Không chặn backend hoặc thiết bị khác.",
+    "controls": "Truy cập và thông báo",
+    "active": "Đang bật bảo trì",
+    "inactive": "Hệ thống đang mở",
+    "enable": "Bật chế độ bảo trì",
+    "noticeTitle": "Tiêu đề thông báo",
+    "message": "Thông báo cho người truy cập",
+    "limits": "Tiêu đề tối đa {title} ký tự. Thông báo tối đa {message} ký tự.",
+    "impact": "Khách, học viên và giảng viên sẽ thấy trang bảo trì. Tài khoản Admin mẫu vẫn truy cập được; trang đăng nhập được giữ để Admin có thể quay lại.",
+    "readOnly": "Chỉ tài khoản Admin mẫu có quyền cấu hình mới được áp dụng thay đổi.",
+    "save": "Kiểm tra thay đổi",
+    "openSite": "Mở website",
+    "loadCurrent": "Tải cấu hình hiện tại",
+    "saved": "Đã lưu cấu hình bảo trì.",
+    "preview": "Xem trước",
+    "history": "Thay đổi gần đây trên trình duyệt",
+    "noHistory": "Chưa có thay đổi bảo trì.",
+    "confirmTitle": "Áp dụng cấu hình bảo trì?",
+    "confirmEnable": "Người truy cập không phải Admin sẽ thấy thông báo bên dưới. Admin vẫn giữ quyền truy cập.",
+    "confirmDisable": "Mở lại website cho mọi người trên trình duyệt này.",
+    "cancel": "Hủy",
+    "confirm": "Áp dụng thay đổi",
+    "publicEyebrow": "Trellis · cập nhật dịch vụ",
+    "publicTitle": "Chúng tôi sẽ sớm trở lại",
+    "defaultMessage": "Trellis đang được nâng cấp. Bạn vui lòng quay lại sau ít phút. Cảm ơn bạn đã kiên nhẫn chờ đợi.",
+    "publicHint": "Dữ liệu học tập của bạn được giữ nguyên.",
+    "checkAgain": "Kiểm tra truy cập",
+    "adminLogin": "Đăng nhập quản trị",
+    "home": "Về website",
+    "errors": {
+      "forbidden": "Bạn không có quyền thay đổi cấu hình này.",
+      "conflict": "Cấu hình đã đổi ở tab khác. Tải phiên bản hiện tại trước khi lưu.",
+      "required": "Nhập thông báo và kiểm tra giới hạn ký tự.",
+      "storage": "Trình duyệt chưa lưu được thay đổi. Nội dung đã nhập vẫn được giữ; vui lòng thử lại."
+    },
+    "actions": {
+      "enabled": "Admin bật bảo trì",
+      "disabled": "Admin mở lại truy cập",
+      "updated": "Admin cập nhật thông báo"
+    },
+    "access": "Quyền truy cập",
+    "scopeNote": "Phạm vi bản xem thử"
   }
 }

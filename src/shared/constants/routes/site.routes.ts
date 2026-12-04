@@ -2,4 +2,5 @@
 export const SITE_ROUTES = {
   home: "/",
   admin: "/admin",
+  maintenance: "/maintenance",
 } as const;

@@ -82,7 +82,8 @@
     "cohorts": "学习群组",
     "privacy": "隐私请求",
     "flags": "功能开关",
-    "announcements": "平台公告"
+    "announcements": "平台公告",
+    "maintenance": "维护模式"
   },
   "scopes": {
     "global": "平台 · 全局",
@@ -647,5 +648,51 @@
     "roleImpact": "此操作更改用户在所选范围内可执行的操作。移除角色不会删除账户或作答。",
     "settingImpact": "保存前请检查新旧值。此演示支持从变更历史恢复旧值。",
     "announcementImpact": "发布后所选受众可查看此消息。归档会从当前公告中移除。此处不确认各读者是否收到。"
+  },
+  "maintenance": {
+    "title": "维护模式",
+    "description": "暂时暂停访问，并向学员和教师说明当前情况。",
+    "mockNotice": "浏览器预览：设置仅适用于当前浏览器同一地址的标签页，不会阻止后端或其他设备访问。",
+    "controls": "访问和通知",
+    "active": "维护已开启",
+    "inactive": "平台正常开放",
+    "enable": "开启维护模式",
+    "noticeTitle": "通知标题",
+    "message": "访客通知",
+    "limits": "标题最多 {title} 字符，通知最多 {message} 字符。",
+    "impact": "访客、学员和教师将看到维护页面。示例管理员仍可访问，登录页保持可用以便管理员返回。",
+    "readOnly": "只有具备配置权限的示例管理员可以应用更改。",
+    "save": "检查更改",
+    "openSite": "打开网站",
+    "loadCurrent": "加载当前设置",
+    "saved": "维护设置已保存。",
+    "preview": "预览",
+    "history": "此浏览器的最近更改",
+    "noHistory": "暂无维护更改。",
+    "confirmTitle": "应用维护设置？",
+    "confirmEnable": "非管理员访客将看到以下通知。管理员仍可访问。",
+    "confirmDisable": "恢复此浏览器中所有用户的网站访问。",
+    "cancel": "取消",
+    "confirm": "应用更改",
+    "publicEyebrow": "Trellis · 服务更新",
+    "publicTitle": "我们即将回来",
+    "defaultMessage": "Trellis 正在升级，请稍后再试。感谢您的耐心等待。",
+    "publicHint": "您的学习数据保持不变。",
+    "checkAgain": "检查可用性",
+    "adminLogin": "管理员登录",
+    "home": "返回网站",
+    "errors": {
+      "forbidden": "您无权更改此设置。",
+      "conflict": "其他标签页已更新设置，请先加载当前版本。",
+      "required": "请输入通知并检查字符限制。",
+      "storage": "浏览器无法保存更改。输入内容已保留，请重试。"
+    },
+    "actions": {
+      "enabled": "管理员开启维护",
+      "disabled": "管理员恢复访问",
+      "updated": "管理员更新通知"
+    },
+    "access": "访问",
+    "scopeNote": "预览范围"
   }
 }

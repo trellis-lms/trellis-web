@@ -82,7 +82,8 @@
     "cohorts": "Cohorts",
     "privacy": "Privacy requests",
     "flags": "Feature availability",
-    "announcements": "Announcements"
+    "announcements": "Announcements",
+    "maintenance": "Maintenance mode"
   },
   "scopes": {
     "global": "Platform · global",
@@ -647,5 +648,51 @@
     "roleImpact": "This changes the actions the user can perform in the selected area. Removing a role does not remove their account or learning work.",
     "settingImpact": "Review the old and new values before saving. In this demonstration, a previous value can be restored from the change history.",
     "announcementImpact": "Publishing makes this message available to its chosen audience. Archiving removes it from current announcements. Delivery to individual readers is not confirmed here."
+  },
+  "maintenance": {
+    "title": "Maintenance mode",
+    "description": "Temporarily pause access and tell learners and educators what is happening.",
+    "mockNotice": "Browser preview: this setting applies only to tabs on this browser and origin. It does not block the backend or other devices.",
+    "controls": "Access and message",
+    "active": "Maintenance is on",
+    "inactive": "The platform is open",
+    "enable": "Enable maintenance mode",
+    "noticeTitle": "Notice title",
+    "message": "Message for visitors",
+    "limits": "Title: up to {title} characters. Message: up to {message} characters.",
+    "impact": "Visitors, learners and instructors will see the maintenance page. The sample Admin account keeps access; sign-in remains available so an Admin can return.",
+    "readOnly": "Only the sample Admin with configuration permission can apply changes.",
+    "save": "Review changes",
+    "openSite": "Open website",
+    "loadCurrent": "Load current settings",
+    "saved": "Maintenance settings saved.",
+    "preview": "Preview",
+    "history": "Recent changes on this browser",
+    "noHistory": "No maintenance changes yet.",
+    "confirmTitle": "Apply maintenance settings?",
+    "confirmEnable": "Non-admin visitors will see the message below. Admin access remains available.",
+    "confirmDisable": "Restore access to the website for everyone in this browser.",
+    "cancel": "Cancel",
+    "confirm": "Apply changes",
+    "publicEyebrow": "Trellis · service update",
+    "publicTitle": "We will be back soon",
+    "defaultMessage": "We are improving Trellis. Please check back shortly. Thank you for your patience.",
+    "publicHint": "Your learning data is unchanged.",
+    "checkAgain": "Check availability",
+    "adminLogin": "Admin sign-in",
+    "home": "Back to website",
+    "errors": {
+      "forbidden": "You do not have permission to change this setting.",
+      "conflict": "This setting changed in another tab. Load the current version before saving.",
+      "required": "Add a message and stay within the character limits.",
+      "storage": "Your browser could not save this change. Your input is preserved; please try again."
+    },
+    "actions": {
+      "enabled": "Admin enabled maintenance",
+      "disabled": "Admin restored access",
+      "updated": "Admin updated the notice"
+    },
+    "access": "Access",
+    "scopeNote": "Preview scope"
   }
 }

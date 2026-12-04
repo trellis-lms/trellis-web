@@ -7,7 +7,8 @@ import { useEffect, useState, type ReactNode } from "react";
 // Side-effect import: registers the auth adapter with the HTTP client before the first request.
 import "@/entities/auth/auth.session";
 import { startMockBackend } from "@/mocks/browser";
-import { mockedDomains } from "@/mocks/domains";
+import dynamic from "next/dynamic";
+import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
 import { Link } from "@/i18n/navigation";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
@@ -15,6 +16,11 @@ import { trellisTheme } from "@/styles/trellis";
 import { PageViewTracker } from "./PageViewTracker";
 
 const MOCKING = mockedDomains().size > 0;
+const MAINTENANCE_PREVIEW = mockedDomains().has(MOCK_DOMAIN.AUTH);
+const MaintenanceGate = dynamic(
+  () => import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
+  { ssr: false },
+);
 
 /**
  * Holds the tree back until the mock backend is installed; otherwise the first queries race it
@@ -47,7 +53,7 @@ export function Providers({ children }: { children: ReactNode }) {
       {/* Every Astryx Button or Link with an `href` goes through next-intl's Link, so it keeps the locale prefix. */}
       <LinkProvider component={Link}>
         <QueryClientProvider client={getQueryClient()}>
-          {mockReady ? children : null}
+          {mockReady ? MAINTENANCE_PREVIEW ? <MaintenanceGate>{children}</MaintenanceGate> : children : null}
           <PageViewTracker />
         </QueryClientProvider>
       </LinkProvider>
