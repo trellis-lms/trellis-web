@@ -30,6 +30,7 @@ export type PublishCheckState = (typeof PUBLISH_CHECK_STATES)[keyof typeof PUBLI
 
 export const QUESTION_KINDS = {
   SINGLE_CHOICE: "singleChoice",
+  TRUE_FALSE: "trueFalse",
   MULTI_CHOICE: "multiChoice",
   SHORT_ANSWER: "shortAnswer",
   ESSAY: "essay",

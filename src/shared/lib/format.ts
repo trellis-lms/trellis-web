@@ -35,9 +35,11 @@ export function formatDateTime(
   iso: IsoDateTime,
   locale: Locale,
   style: DateStyle = DATE_STYLES.MEDIUM,
+  timeZone?: string,
 ): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {
     dateStyle: style,
+    timeZone,
     timeStyle: DATE_STYLES.SHORT,
   }).format(new Date(iso));
 }

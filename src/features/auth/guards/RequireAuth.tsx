@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { AuthenticatedUserProvider } from "../shared/AuthenticatedUserContext";
 import { useMe } from "@/entities/auth/auth.queries";
 import { useSession } from "@/entities/auth/auth.session";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -34,7 +35,8 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }, [signedOut, router, returnTo]);
 
   const state = !hydrated || signedOut ? SCREEN_STATES.LOADING : screenStateOf(me);
-  if (state === SCREEN_STATES.READY) return children;
+  if (state === SCREEN_STATES.READY)
+    return <AuthenticatedUserProvider user={me.data}>{children}</AuthenticatedUserProvider>;
 
   return (
     <PageShell
