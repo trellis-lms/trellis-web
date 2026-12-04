@@ -1,0 +1,638 @@
+{
+  "shell": {
+    "brand": "Trellis",
+    "title": "Quản trị hệ thống",
+    "workspace": "TRUNG TÂM QUẢN TRỊ",
+    "navigation": "Điều hướng quản trị",
+    "upcoming": "Các chức năng ở giai đoạn sau",
+    "back": "Về trang học tập",
+    "openMenu": "Menu"
+  },
+  "preview": {
+    "banner": "Bản xem thử tương tác · dữ liệu mô phỏng · tải lại để khôi phục",
+    "controls": "Kịch bản mô phỏng & cập nhật quyền",
+    "persona": "Góc nhìn mô phỏng",
+    "screen": "Trạng thái màn hình",
+    "outcome": "Kết quả thao tác tiếp theo",
+    "connection": "Kết nối của người nhận",
+    "recipient": "Minh Anh · xem thử quyền cá nhân",
+    "recipientHint": "Cấp hoặc thu hồi role cho Minh Anh. Khung cá nhân này đọc lại quyền hiện tại khi nhận sự kiện.",
+    "revision": "Nguồn v{current} · đã nhận v{seen} · {count} thông báo",
+    "noAccess": "Chưa được cấp quyền",
+    "createDraft": "Tạo bản nháp khóa học (mô phỏng)",
+    "checkAccess": "Kiểm tra quyền hiện tại",
+    "reconnect": "Kết nối lại / đọc lại quyền",
+    "duplicate": "Gửi lại sự kiện gần nhất",
+    "stale": "Gửi sự kiện cũ",
+    "feedback": "{count, plural, =0 {Chưa có thông báo thay đổi quyền cá nhân.} other {Đã nhận # thông báo thay đổi quyền cá nhân.}}",
+    "allowed": "Fixture hiện tại cho phép tạo khóa học. Chưa tạo khóa học thật.",
+    "denied": "Fixture hiện tại từ chối tạo khóa học, kể cả khi UI còn hiển thị quyền cũ.",
+    "personalUpdate": "Quyền mô phỏng của bạn đã thay đổi. Role và điều hướng đã được cập nhật."
+  },
+  "personas": {
+    "admin": "Người review đầy đủ quyền",
+    "operator": "Quản lý user · không được cấp role",
+    "auditor": "Kiểm toán viên chỉ đọc",
+    "scoped": "Quản trị tổ chức · Academy",
+    "recipient": "Minh Anh · quyền nhận trực tiếp",
+    "none": "Không có quyền vào portal",
+    "announcer": "Chỉ quản lý thông báo",
+    "replayer": "Vận hành hệ thống · xử lý tác vụ lỗi",
+    "rebuilder": "Vận hành hệ thống · đồng bộ dữ liệu",
+    "technical": "Vận hành kỹ thuật · chỉ xem chẩn đoán",
+    "aiOperator": "Người vận hành AI"
+  },
+  "screenStates": {
+    "ready": "Có dữ liệu",
+    "loading": "Đang tải",
+    "empty": "Rỗng",
+    "error": "Lỗi",
+    "notFound": "Không tìm thấy / ngoài scope"
+  },
+  "outcomes": {
+    "success": "Thành công",
+    "error": "Lỗi mô phỏng",
+    "conflict": "Xung đột phiên bản cũ"
+  },
+  "connections": {
+    "online": "Trực tuyến",
+    "offline": "Mất kết nối · giữ quyền cũ trên UI",
+    "expired": "Phiên đã hết hạn"
+  },
+  "nav": {
+    "users": "Người dùng",
+    "roles": "Vai trò",
+    "permissions": "Quyền hạn",
+    "grants": "Phân công vai trò",
+    "dashboard": "Tổng quan",
+    "organizations": "Tổ chức",
+    "courses": "Quản trị khóa học",
+    "audit": "Lịch sử hoạt động",
+    "operations": "Vận hành hệ thống",
+    "providers": "Dịch vụ AI & ngân sách",
+    "runs": "Tác vụ AI",
+    "questions": "Kiểm duyệt câu hỏi",
+    "datasets": "Nguồn tài liệu",
+    "evaluations": "Đánh giá chất lượng AI",
+    "analytics": "Phân tích học tập",
+    "settings": "Cài đặt nền tảng",
+    "cohorts": "Nhóm học",
+    "privacy": "Yêu cầu quyền riêng tư",
+    "flags": "Bật/tắt tính năng",
+    "announcements": "Thông báo nền tảng"
+  },
+  "scopes": {
+    "global": "Nền tảng · toàn cục",
+    "academy": "Academy",
+    "lab": "Learning Lab"
+  },
+  "capabilities": {
+    "portalAccess": "Truy cập admin portal",
+    "readUsers": "Xem người dùng",
+    "manageUsers": "Quản lý user & session",
+    "readAccess": "Xem vai trò và phân công",
+    "manageAccess": "Cấp và thu hồi vai trò",
+    "createCourses": "Tạo bản nháp khóa học",
+    "readAudit": "Xem lịch sử audit",
+    "readOverview": "Xem tổng quan nền tảng",
+    "readGovernance": "Xem quản trị khóa học & tổ chức",
+    "manageGovernance": "Quản lý quyền học khóa học",
+    "readPrivacy": "Xem yêu cầu quyền riêng tư",
+    "readSettings": "Xem cài đặt nền tảng",
+    "manageSettings": "Quản lý cài đặt nền tảng",
+    "readAnnouncements": "Xem quản trị thông báo",
+    "manageAnnouncements": "Quản lý thông báo",
+    "readOperations": "Xem tình trạng dịch vụ và tác vụ lỗi",
+    "replayEvents": "Thử lại tác vụ xử lý lỗi",
+    "rebuildProjections": "Yêu cầu đồng bộ dữ liệu",
+    "readDiagnostics": "Xem chẩn đoán kỹ thuật",
+    "readAi": "Xem tác vụ và chi phí AI",
+    "manageAiPolicies": "Quản lý cài đặt dịch vụ AI",
+    "manageAiBudgets": "Quản lý giới hạn chi phí AI",
+    "manageAiRuns": "Thử lại và dừng tác vụ AI",
+    "pauseAiCalls": "Tạm dừng công việc AI mới"
+  },
+  "capabilityDescriptions": {
+    "portalAccess": "Chỉ cho vào portal; không tự cấp quyền quản lý.",
+    "readUsers": "Xem hồ sơ người dùng trong scope được phép.",
+    "manageUsers": "Tạo tài khoản, tạm khóa đăng nhập và đăng xuất người dùng trên thiết bị được chọn.",
+    "readAccess": "Xem định nghĩa role và các phân quyền theo scope.",
+    "manageAccess": "Cấp role được phép với lý do và kiểm tra scope.",
+    "createCourses": "Tạo bản nháp trong scope được cấp; không quản lý mọi khóa học.",
+    "readAudit": "Xem bản ghi hoạt động bất biến trong phạm vi được phép.",
+    "readOverview": "Xem số liệu snapshot và các mục cần xử lý được phép.",
+    "readGovernance": "Xem tổ chức, nhóm học, khóa và lịch sử enrollment trong scope.",
+    "manageGovernance": "Đình chỉ hoặc khôi phục quyền học theo chính sách.",
+    "readPrivacy": "Theo dõi yêu cầu privacy, không xuất hoặc xóa dữ liệu.",
+    "readSettings": "Xem cấu hình trong allowlist và mặc định an toàn.",
+    "manageSettings": "Đổi cấu hình được phép có phiên bản, audit và rollback.",
+    "readAnnouncements": "Xem bản nháp thông báo và trạng thái vòng đời.",
+    "manageAnnouncements": "Sửa, xuất bản và lưu trữ thông báo; độc lập với quyền portal.",
+    "readOperations": "Xem tính năng bị ảnh hưởng, dữ liệu chờ cập nhật và tiến độ xử lý.",
+    "replayEvents": "Yêu cầu thử lại sau khi xử lý tự động thất bại. Không bao gồm quyền yêu cầu đồng bộ dữ liệu.",
+    "rebuildProjections": "Yêu cầu đồng bộ dữ liệu hiển thị cho các tính năng được hỗ trợ. Không bao gồm quyền thử lại tác vụ gửi lỗi.",
+    "readDiagnostics": "Xem mã chẩn đoán và bằng chứng hệ thống được cho phép. Quyền khôi phục được cấp riêng.",
+    "readAi": "Xem dịch vụ, tác vụ và chi phí trong phạm vi được phép, không đổi chính sách.",
+    "manageAiPolicies": "Chọn mô hình được phép và tham chiếu kết nối quản lý; không xử lý khóa thật.",
+    "manageAiBudgets": "Cập nhật hạn mức và xác nhận sử dụng, có lý do được ghi lại.",
+    "manageAiRuns": "Khôi phục tác vụ được phép với kiểm tra ngân sách, nguồn và số lần thử.",
+    "pauseAiCalls": "Dừng hoặc cho phép cuộc gọi mới; công việc đang chạy vẫn có thể phát sinh phí."
+  },
+  "roles": {
+    "platformAdmin": {
+      "name": "Quản trị nền tảng",
+      "description": "Quyền khôi phục được bảo vệ. Preview không cho cấp role này."
+    },
+    "instructor": {
+      "name": "Giảng viên",
+      "description": "Soạn khóa học trong scope; không tự có quyền admin."
+    },
+    "auditor": {
+      "name": "Kiểm toán viên",
+      "description": "Chỉ xem user, phân quyền và lịch sử audit."
+    }
+  },
+  "accountStates": {
+    "active": "Đang hoạt động",
+    "invited": "Chờ kích hoạt",
+    "suspended": "Đã đình chỉ"
+  },
+  "common": {
+    "none": "Chưa có",
+    "all": "Tất cả trạng thái",
+    "separator": ", "
+  },
+  "fields": {
+    "user": "Người dùng",
+    "name": "Họ tên",
+    "email": "Địa chỉ email",
+    "state": "Trạng thái",
+    "scope": "Phạm vi áp dụng",
+    "role": "Vai trò",
+    "roles": "Vai trò được cấp",
+    "created": "Ngày tạo",
+    "subject": "Tài khoản người dùng",
+    "expiry": "Quyền có hiệu lực đến",
+    "initialRole": "Vai trò ban đầu",
+    "reason": "Lý do",
+    "actions": "Thao tác",
+    "description": "Mô tả",
+    "selectUser": "Chọn tài khoản"
+  },
+  "expiry": {
+    "never": "Không hết hạn",
+    "month": "31 tháng 12 năm 2026"
+  },
+  "actions": {
+    "invite": "Mời người dùng",
+    "create": "Tạo tài khoản",
+    "grant": "Cấp vai trò",
+    "revoke": "Thu hồi vai trò",
+    "suspend": "Đình chỉ tài khoản",
+    "restore": "Khôi phục tài khoản",
+    "revokeSession": "Đăng xuất thiết bị này",
+    "cancel": "Hủy",
+    "done": "Hoàn tất",
+    "reset": "Khôi phục mô phỏng",
+    "retry": "Thử lại",
+    "clear": "Xóa bộ lọc",
+    "loadMore": "Tải thêm người dùng"
+  },
+  "users": {
+    "title": "Người dùng",
+    "description": "Quản lý tài khoản, kích hoạt và phiên truy cập trong phạm vi được phép.",
+    "search": "Tìm người dùng",
+    "searchHint": "Tìm theo tên hoặc email",
+    "clearHint": "Thử từ khóa khác hoặc xóa bộ lọc hiện tại.",
+    "count": "Đang hiển thị {count} người dùng",
+    "detail": "Chi tiết người dùng",
+    "back": "Về danh sách người dùng",
+    "identifier": "Tài khoản #{id}",
+    "sections": "Các mục chi tiết người dùng",
+    "profile": "Hồ sơ tài khoản",
+    "security": "Tổng quan bảo mật",
+    "activation": "Kích hoạt",
+    "pendingActivation": "Chờ thiết lập mật khẩu / kích hoạt",
+    "activationComplete": "Đã hoàn tất kích hoạt",
+    "securitySummary": "{count} phiên đang hoạt động",
+    "roleSummary": "{count} phân quyền còn hiệu lực",
+    "noSecrets": "Không hiển thị thông tin đăng nhập hoặc session token thô."
+  },
+  "tabs": {
+    "overview": "Tổng quan",
+    "access": "Phân quyền",
+    "sessions": "Phiên truy cập",
+    "activity": "Hoạt động"
+  },
+  "sessions": {
+    "device": "Thiết bị",
+    "lastActive": "Hoạt động gần nhất",
+    "active": "Đang đăng nhập",
+    "revoked": "Đã đăng xuất",
+    "empty": "Chưa có phiên truy cập",
+    "emptyHint": "Tài khoản mẫu này chưa có phiên truy cập được ghi nhận."
+  },
+  "activity": {
+    "empty": "Chưa có hoạt động",
+    "emptyHint": "Các thao tác thành công trong preview sẽ được ghi tại đây.",
+    "actor": "Alex Morgan thực hiện · {scope} · mô phỏng"
+  },
+  "access": {
+    "grantsTitle": "Phân công vai trò",
+    "grantsDescription": "Xem mỗi người được làm gì, vai trò áp dụng ở đâu và có hiệu lực đến khi nào.",
+    "scopeNote": "Mỗi vai trò có trách nhiệm cụ thể trong phạm vi được phân công. Truy cập trang quản trị không đồng nghĩa được thực hiện mọi thao tác.",
+    "noGrants": "Chưa có phân quyền",
+    "noGrantsHint": "Liên hệ người quản trị có quyền để cấp vai trò phù hợp trong phạm vi này.",
+    "search": "Tìm tài khoản, role hoặc quyền",
+    "rolesTitle": "Vai trò",
+    "rolesDescription": "Tìm hiểu trách nhiệm của từng vai trò trước khi cấp cho người dùng.",
+    "permissionsTitle": "Các quyền sử dụng",
+    "permissionsDescription": "Tìm hiểu các thao tác mà từng vai trò cho phép. Quyền sử dụng còn phụ thuộc phạm vi được phân công.",
+    "capabilities": "Thao tác được phép",
+    "capability": "Quyền sử dụng",
+    "assignments": "Phân quyền trong scope",
+    "assignmentCount": "{count} phân quyền",
+    "back": "Về danh sách vai trò"
+  },
+  "grantStates": {
+    "active": "Còn hiệu lực",
+    "revoked": "Đã thu hồi",
+    "expired": "Đã hết hạn"
+  },
+  "form": {
+    "target": "{name} · {email}",
+    "provisioningHint": "Tạo tài khoản và chọn trách nhiệm ban đầu cho người dùng.",
+    "activationPolicy": "Người dùng cần kích hoạt tài khoản. Bản minh họa này không gửi thư mời; thời hạn lời mời chưa được thiết lập.",
+    "noRole": "Không cấp role ban đầu",
+    "grantAuthority": "Bạn có thể tạo tài khoản; người quản trị có quyền cần cấp vai trò cho tài khoản đó.",
+    "reasonHint": "Ghi mục đích thay đổi quyền hoặc tài khoản.",
+    "scopeSummary": "Phạm vi áp dụng: {scope}",
+    "localOnly": "Chỉ là thao tác minh họa, không thay đổi dữ liệu hoặc quyền sử dụng thật.",
+    "success": "Đã lưu thay đổi trong bản minh họa và cập nhật thông tin liên quan.",
+    "provisioned": "Đã lưu tài khoản và vai trò ban đầu trong bản minh họa. Tài khoản vẫn chờ kích hoạt; chưa gửi thư mời."
+  },
+  "errors": {
+    "required": "Điền các trường bắt buộc và nhập lý do.",
+    "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+    "duplicateEmail": "Tài khoản đã tồn tại. Hãy tìm user hiện có; thông tin đăng nhập sẽ không bị ghi đè.",
+    "forbidden": "Bạn chưa có quyền thực hiện thao tác này. Hãy liên hệ người quản trị phụ trách phạm vi này.",
+    "outOfScope": "Tài khoản hoặc tài nguyên nằm ngoài phạm vi bạn quản lý.",
+    "delegation": "Preview không cho phép cấp role quản trị khôi phục.",
+    "selfEscalation": "Không thể tự cấp thêm quyền cho chính mình.",
+    "lastAdmin": "Phải giữ tài khoản khôi phục có đặc quyền cuối cùng và role quản trị của tài khoản đó.",
+    "duplicateGrant": "Đã có phân quyền còn hiệu lực cho tài khoản, role và scope này.",
+    "invalidTarget": "Tài khoản, role, phiên hoặc thời hạn không còn hợp lệ. Đọc lại và kiểm tra.",
+    "error": "Chưa lưu được thay đổi minh họa. Dữ liệu chưa bị thay đổi; thông tin đã nhập được giữ lại để bạn thử lại.",
+    "conflict": "Thông tin đã thay đổi trước khi bạn lưu. Hãy đóng biểu mẫu, kiểm tra giá trị mới nhất rồi thử lại.",
+    "invalidSetting": "Nhập giá trị hợp lệ trong khoảng cho phép. Chưa có thay đổi nào được lưu.",
+    "locked": "Không thể chỉnh sửa ở trạng thái hiện tại. Hãy kiểm tra trạng thái trước khi tiếp tục.",
+    "enrollmentPolicy": "Khôi phục cần tài khoản đang hoạt động, khóa học đã xuất bản và quyền học đang bị đình chỉ."
+  },
+  "states": {
+    "forbidden": "Bạn chưa có quyền xem trang này",
+    "forbiddenDescription": "Liên hệ người quản trị phụ trách nếu bạn cần sử dụng chức năng này.",
+    "empty": "Chưa có dữ liệu phù hợp",
+    "emptyDescription": "Chưa có thông tin cần xem. Hãy kiểm tra từ khóa, phạm vi quản lý hoặc quay lại sau khi có dữ liệu.",
+    "error": "Không tải được màn hình",
+    "errorDescription": "Chưa hiển thị được thông tin. Hãy thử lại; nếu vẫn gặp lỗi, liên hệ bộ phận hỗ trợ.",
+    "notFound": "Không tìm thấy bản ghi",
+    "notFoundDescription": "Không tìm thấy thông tin trong phạm vi bạn quản lý. Hãy quay lại danh sách và kiểm tra phạm vi đã chọn."
+  },
+  "workspace": {
+    "allScopes": "Tất cả phạm vi được phép",
+    "search": "Tìm trong danh sách",
+    "loadMore": "Tải thêm bản ghi",
+    "newValue": "Giá trị mới",
+    "enabled": "Đã bật",
+    "disabled": "Đã tắt",
+    "range": "Số nguyên được phép: {min}–{max}",
+    "diff": "Hiện tại: {before} → dự kiến: {after} · lần thay đổi {version}",
+    "title": "Tiêu đề",
+    "body": "Nội dung thông báo",
+    "setting": "Cấu hình",
+    "currentValue": "Giá trị hiện tại",
+    "safeDefault": "Giá trị mặc định đề xuất",
+    "version": "Phiên bản",
+    "history": "Lịch sử thay đổi",
+    "edit": "Chỉnh sửa",
+    "versionValue": "Phiên bản {version} · {value}",
+    "flagsTitle": "Bật/tắt tính năng",
+    "settingsTitle": "Cài đặt nền tảng",
+    "settingsDescription": "Điều chỉnh cách nền tảng phục vụ người dùng; xem lại thay đổi trước khi cập nhật cài đặt.",
+    "settingsNote": "Thay đổi ở đây chỉ để minh họa. Khôi phục giá trị trước đó sẽ thêm một mục lịch sử mới. Bật tính năng không tự cấp quyền sử dụng cho người dùng.",
+    "organization": "Tổ chức",
+    "owner": "Người phụ trách",
+    "cohorts": "Nhóm học",
+    "cohort": "Nhóm học",
+    "course": "Khóa học",
+    "instructor": "Giảng viên",
+    "members": "Thành viên",
+    "published": "Đã xuất bản",
+    "draft": "Bản nháp",
+    "detail": "Chi tiết tổ chức và khóa học",
+    "restricted": "Tài khoản hạn chế hiển thị",
+    "lifecycleNote": "Tạm dừng quyền học sẽ ngăn học viên tiếp tục khóa học nhưng vẫn giữ bài đã làm. Chỉ có thể khôi phục khi tài khoản hoạt động và khóa học đã xuất bản.",
+    "cohortAssignments": "Phân công nhóm học & giảng viên",
+    "noCohort": "Chưa có nhóm học được gán cho khóa này.",
+    "enrollments": "Quyền học & lịch sử học tập",
+    "noEnrollment": "Chưa có enrollment trong phạm vi này.",
+    "entitlement": "Quyền học",
+    "attempts": "Lượt làm bài đã lưu",
+    "pinned": "Phiên bản nội dung học",
+    "auditTitle": "Lịch sử hoạt động",
+    "auditDescription": "Tìm hiểu ai đã thay đổi thông tin gì, vào lúc nào và vì sao.",
+    "auditNote": "Lịch sử chỉ cho phép xem. Thay đổi về người dùng, quyền học, cài đặt, thông báo và khôi phục được ghi tại đây; thông tin nhạy cảm được ẩn.",
+    "time": "Thời gian",
+    "actor": "Người thực hiện",
+    "action": "Hành động",
+    "resource": "Thông tin được thay đổi",
+    "outcome": "Kết quả",
+    "inspect": "Xem chi tiết",
+    "all": "Tất cả",
+    "timeWindow": "Khoảng thời gian",
+    "correlation": "Mã correlation",
+    "metadata": "Metadata hạn chế",
+    "redacted": "Đã che · không hiển thị mật khẩu, session token hoặc đáp án.",
+    "privacyTitle": "Yêu cầu quyền riêng tư",
+    "privacyDescription": "Theo dõi yêu cầu nhận bản sao hoặc xóa dữ liệu cá nhân, bao gồm các yêu cầu cần kiểm tra thêm.",
+    "request": "Yêu cầu",
+    "requestType": "Loại yêu cầu",
+    "retention": "Lý do cần giữ lại dữ liệu",
+    "noRetentionException": "Chưa ghi nhận ngoại lệ lưu giữ.",
+    "openAudit": "Xem lịch sử hoạt động",
+    "privacyNote": "Bạn có thể theo dõi yêu cầu tại đây. Bản minh họa chưa hỗ trợ xuất hoặc xóa dữ liệu cá nhân.",
+    "announcementsTitle": "Thông báo nền tảng",
+    "announcementsDescription": "Soạn thông báo, chọn người nhận và quản lý việc xuất bản hoặc lưu trữ.",
+    "newAnnouncement": "Tạo thông báo",
+    "deliveryUnavailable": "Bản minh họa chưa có thông tin gửi. Trạng thái đã xuất bản không xác nhận người đọc đã nhận thông báo.",
+    "audience": "Đối tượng",
+    "unavailable": "Chưa có thông tin",
+    "severity": "Mức độ",
+    "enrollmentTarget": "{user} · {course}"
+  },
+  "workspaceViews": {
+    "organizations": {
+      "title": "Tổ chức",
+      "description": "Xem người phụ trách, nhóm học và phân công khóa học của tổ chức."
+    },
+    "cohorts": {
+      "title": "Nhóm học",
+      "description": "Xem thành viên nhóm học, người hướng dẫn và khóa học được phân công."
+    },
+    "courses": {
+      "title": "Quản trị khóa học",
+      "description": "Xem tình trạng khóa học và quản lý quyền học mà vẫn giữ bài đã làm của học viên."
+    }
+  },
+  "workspaceActions": {
+    "suspendEnrollment": "Tạm dừng quyền học",
+    "restoreEnrollment": "Khôi phục quyền học",
+    "saveSetting": "Lưu thay đổi",
+    "rollbackSetting": "Khôi phục giá trị trước",
+    "saveAnnouncement": "Lưu bản nháp",
+    "publishAnnouncement": "Xuất bản thông báo",
+    "archiveAnnouncement": "Lưu trữ thông báo"
+  },
+  "enrollmentStates": {
+    "active": "Được phép học",
+    "suspended": "Đã đình chỉ quyền học"
+  },
+  "privacyTypes": {
+    "export": "Xuất dữ liệu",
+    "deletion": "Xóa dữ liệu"
+  },
+  "privacyStates": {
+    "requested": "Đã tiếp nhận",
+    "processing": "Đang xử lý",
+    "completed": "Đã hoàn tất",
+    "retentionHold": "Cần kiểm tra trước khi xóa"
+  },
+  "notificationStates": {
+    "DRAFT": "Bản nháp",
+    "PUBLISHED": "Đã xuất bản",
+    "ARCHIVED": "Đã lưu trữ"
+  },
+  "notificationAudiences": {
+    "ALL": "Tất cả người đọc",
+    "STAFF": "Chỉ nhân sự"
+  },
+  "auditOutcomes": {
+    "success": "Thành công",
+    "denied": "Bị từ chối",
+    "failed": "Chưa hoàn tất"
+  },
+  "timeWindows": {
+    "all": "Tất cả hoạt động đã ghi",
+    "today": "Hôm nay theo mốc mô phỏng"
+  },
+  "settingLabels": {
+    "uploadLimitMiB": "Giới hạn tải lên (MiB)",
+    "inactivityMinutes": "Thời gian không hoạt động (phút)",
+    "notificationSearch": "Tìm kiếm thông báo"
+  },
+  "settingDescriptions": {
+    "uploadLimitMiB": "Kích thước tệp tối đa người dùng có thể tải lên. Bản minh họa không đổi giới hạn tải lên thật.",
+    "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi phiên đăng nhập thật.",
+    "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa."
+  },
+  "overview": {
+    "title": "Tổng quan nền tảng",
+    "description": "Xem việc cần xử lý, phạm vi bị ảnh hưởng và nơi tiếp tục thực hiện.",
+    "source": "Tình trạng thông tin",
+    "activityWindow": "Khoảng thời gian yêu cầu cần xử lý",
+    "asOf": "Tại thời điểm {date} · {state}",
+    "staleNote": "Snapshot mẫu đã cũ. Giữ giá trị và thời điểm gốc; không coi đây là health hiện tại.",
+    "unavailableNote": "Nguồn không khả dụng. Ẩn số liệu thay vì báo 0 hoặc hệ thống khỏe.",
+    "snapshotNote": "Số liệu theo phạm vi quản lý đã chọn. Một số thông tin chưa có trong bản minh họa.",
+    "attention": "Cần xử lý",
+    "sourcesTitle": "Tình trạng nguồn dữ liệu",
+    "metrics": {
+      "users": "Tài khoản",
+      "courses": "Khóa học",
+      "suspended": "Quyền học bị đình chỉ",
+      "privacy": "Yêu cầu privacy đang mở"
+    },
+    "sources": {
+      "identity": "Nguồn identity mẫu",
+      "content": "Nguồn nội dung học mẫu",
+      "ai": "Usage ledger AI",
+      "jobs": "Lỗi job",
+      "reviews": "Kiểm duyệt câu hỏi"
+    }
+  },
+  "sourceStates": {
+    "current": "Dữ liệu mẫu đã cập nhật",
+    "stale": "Dữ liệu đã cũ",
+    "unavailable": "Chưa có dữ liệu"
+  },
+  "notificationSeverities": {
+    "INFO": "Thông tin",
+    "WARNING": "Cảnh báo",
+    "CRITICAL": "Nghiêm trọng"
+  },
+  "announcement": {
+    "back": "Quay lại danh sách thông báo",
+    "description": "Soạn, xem trước và theo dõi tình trạng thông báo tại một nơi.",
+    "previewLabel": "Xem trước thông báo",
+    "previewHint": "Cách thông báo sẽ hiển thị với người đọc",
+    "sender": "Thông báo từ Trellis",
+    "revision": "Phiên bản {version}",
+    "details": "Thông tin xuất bản",
+    "timeline": "Lịch sử xuất bản",
+    "steps": {
+      "created": "Đã tạo bản nháp",
+      "published": "Đã xuất bản thông báo",
+      "archived": "Đã lưu trữ"
+    },
+    "notYet": "Chưa thực hiện",
+    "recorded": "Đã ghi nhận ở phiên bản này",
+    "deliveryTitle": "Tình trạng gửi thông báo"
+  },
+  "product": {
+    "technicalDetails": "Chi tiết kỹ thuật",
+    "feature": "Tính năng hoặc khu vực",
+    "impact": "Ảnh hưởng đến người dùng",
+    "lastSuccessfulUpdate": "Cập nhật thành công gần nhất",
+    "lastUpdate": "Lần cập nhật được ghi nhận",
+    "nextAction": "Việc cần làm",
+    "contactOperator": "Liên hệ người vận hành phụ trách phạm vi này. Bạn có thể xem vấn đề nhưng chưa có quyền yêu cầu khôi phục.",
+    "demoData": "Điều khiển bản minh họa",
+    "accountImpact": "Tạm khóa tài khoản sẽ ngăn truy cập nền tảng. Khôi phục cho phép đăng nhập lại; bài học và bài đã làm vẫn được giữ.",
+    "sessionImpact": "Thiết bị này sẽ được đăng xuất; người dùng cần đăng nhập lại. Các thiết bị khác và bài đã làm không thay đổi.",
+    "roleImpact": "Thao tác thay đổi những việc người dùng được phép làm trong phạm vi đã chọn. Thu hồi vai trò không xóa tài khoản hoặc bài đã làm.",
+    "settingImpact": "Kiểm tra giá trị cũ và mới trước khi lưu. Trong bản minh họa, bạn có thể khôi phục giá trị trước đó từ lịch sử thay đổi.",
+    "announcementImpact": "Xuất bản cho phép nhóm người nhận đã chọn xem thông báo. Lưu trữ đưa thông báo khỏi danh sách hiện hành. Chưa xác nhận việc gửi tới từng người đọc."
+  },
+  "operations": {
+    "navigation": "Menu vận hành hệ thống",
+    "views": {
+      "events": "Theo dõi sự kiện",
+      "deadLetters": "Sự kiện xử lý thất bại",
+      "jobs": "Tác vụ khôi phục",
+      "health": "Tình trạng hệ thống",
+      "projections": "Đồng bộ dữ liệu"
+    },
+    "states": {
+      "delivered": "Đã gửi thành công",
+      "pending": "Đang chờ gửi",
+      "dead": "Xử lý thất bại",
+      "recovering": "Đã lên lịch khôi phục",
+      "queued": "Chờ xử lý",
+      "running": "Đang xử lý",
+      "succeeded": "Thành công",
+      "failed": "Thất bại",
+      "healthy": "Hoạt động ổn định",
+      "degraded": "Hoạt động bị ảnh hưởng",
+      "unavailable": "Chưa có dữ liệu"
+    },
+    "kinds": {
+      "replay": "Thử xử lý lại sự kiện",
+      "rebuild": "Khôi phục dữ liệu hiển thị",
+      "reindex": "Cập nhật dữ liệu tìm kiếm"
+    },
+    "steps": {
+      "start": "Mô phỏng bắt đầu xử lý",
+      "succeed": "Mô phỏng xử lý thành công",
+      "fail": "Mô phỏng xử lý thất bại"
+    },
+    "auditActions": {
+      "queue": "Đã yêu cầu khôi phục",
+      "start": "Đã bắt đầu xử lý",
+      "succeed": "Khôi phục thành công",
+      "fail": "Khôi phục thất bại"
+    },
+    "errors": {
+      "busy": "Mục này đã có tác vụ đang chờ hoặc đang xử lý. Hãy mở tác vụ hiện có để theo dõi.",
+      "duplicate": "Sự kiện đã được gửi thành công. Không thể gửi lại vì có thể tạo bản ghi trùng.",
+      "state": "Dữ liệu đã thay đổi hoặc trạng thái hiện tại không cho phép khôi phục. Hãy tải lại dữ liệu và xem lịch sử xử lý.",
+      "confirm": "Vui lòng xác nhận mục cần khôi phục và phạm vi ảnh hưởng trước khi tiếp tục."
+    },
+    "event": "Sự kiện",
+    "type": "Loại sự kiện",
+    "consumer": "Dịch vụ xử lý",
+    "failure": "Mã lỗi gần nhất",
+    "noFailure": "Chưa ghi nhận lỗi",
+    "payload": "Thông tin sự kiện",
+    "redaction": "Chỉ hiển thị các thông tin được phép. Dữ liệu cá nhân, thông tin đăng nhập và nội dung kỹ thuật gốc được ẩn. Không thể sửa nội dung sự kiện hoặc thay đổi vị trí đọc sự kiện.",
+    "eventDescription": "Theo dõi quá trình xử lý sự kiện, tìm các sự kiện liên quan bằng mã theo dõi và kiểm tra lỗi. Khi yêu cầu xử lý lại, hệ thống sẽ ghi nhận một tác vụ khôi phục.",
+    "safeNote": "Kiểm tra thông tin trước khi yêu cầu xử lý lại. Quyền xem, xử lý lại sự kiện và khôi phục dữ liệu được quản lý riêng. Mọi yêu cầu khôi phục đều cần lý do và xác nhận.",
+    "job": "Tác vụ",
+    "jobDescription": "Theo dõi tiến độ và kết quả của các tác vụ khôi phục được phép. Hoàn tất khôi phục không có nghĩa là nội dung đã được phê duyệt hoặc xuất bản.",
+    "progress": "Tiến độ xử lý",
+    "timeline": "Lịch sử xử lý",
+    "finished": "Hoàn tất",
+    "workerSimulation": "Mô phỏng quá trình xử lý tác vụ",
+    "simulationHint": "Thay đổi trạng thái tác vụ mẫu để kiểm tra các tình huống thành công và thất bại. Bản dùng thử chưa kết nối dịch vụ xử lý hoặc khôi phục thật.",
+    "projection": "Dữ liệu cần đồng bộ",
+    "sourceRevision": "Phiên bản dữ liệu nguồn",
+    "indexedRevision": "Phiên bản đã đồng bộ",
+    "projectionDescription": "Kiểm tra và cập nhật dữ liệu hiển thị hoặc kết quả tìm kiếm khi thông tin chưa đồng bộ. Thao tác không sửa nội dung sự kiện gốc hoặc thay đổi vị trí đọc sự kiện.",
+    "projectionNote": "Mỗi mục chỉ được có một tác vụ khôi phục đang xử lý tại một thời điểm. Nếu thất bại, dữ liệu cũ vẫn được giữ. Nếu thành công, thay đổi chỉ áp dụng trong bản dùng thử.",
+    "activeJob": "Tác vụ đang xử lý: {id}",
+    "healthDescription": "Theo dõi tình trạng xử lý sự kiện và hoạt động của các dịch vụ tại thời điểm ghi nhận. Khi thiếu dữ liệu, chưa thể xác định tình trạng hiện tại.",
+    "metrics": {
+      "backlog": "Sự kiện đang chờ gửi",
+      "deadLetters": "Sự kiện xử lý thất bại",
+      "runningJobs": "Tác vụ khôi phục đang xử lý"
+    },
+    "worker": "Dịch vụ xử lý nền",
+    "lag": "Số sự kiện chờ xử lý",
+    "heartbeat": "Tín hiệu hoạt động gần nhất",
+    "consumers": "Các dịch vụ xử lý",
+    "healthNote": "Đây là số liệu mô phỏng tại một thời điểm cố định. Hoàn tất khôi phục chỉ cập nhật số sự kiện và tác vụ mẫu, không phản ánh hoạt động của dịch vụ thật. Nếu thiếu tín hiệu hoạt động hoặc số sự kiện chờ xử lý, tình trạng vẫn chưa xác định.",
+    "impact": "Kiểm tra mục được chọn và phạm vi ảnh hưởng trước khi tiếp tục. Thao tác sẽ tạo hoặc cập nhật một tác vụ khôi phục và ghi lại lịch sử. Nội dung sự kiện gốc, vị trí đọc sự kiện và trạng thái xuất bản nội dung học không bị thay đổi.",
+    "confirm": "Tôi đã kiểm tra mục được chọn, phạm vi và ảnh hưởng của việc khôi phục.",
+    "accepted": "Đã ghi nhận thay đổi trong bản dùng thử. Bạn có thể mở tác vụ để theo dõi tiến độ và lịch sử xử lý.",
+    "openJob": "Xem chi tiết tác vụ",
+    "openJobs": "Xem tất cả tác vụ",
+    "history": "Lịch sử khôi phục",
+    "attention": "Tác vụ cần chú ý",
+    "attentionHint": "Có sự kiện xử lý thất bại hoặc tác vụ khôi phục cần kiểm tra.",
+    "deliveryAttempts": "Số lần thử gửi",
+    "features": {
+      "search": "Tìm kiếm nội dung",
+      "progress": "Tiến độ học tập",
+      "library": "Thư viện tài liệu",
+      "announcements": "Thông báo"
+    },
+    "featureActions": {
+      "search": "Cập nhật tìm kiếm",
+      "progress": "Khôi phục tiến độ học tập",
+      "library": "Đồng bộ tài liệu",
+      "announcements": "Cập nhật thông báo"
+    },
+    "impacts": {
+      "search": "Một số nội dung mới có thể chưa xuất hiện trong kết quả tìm kiếm.",
+      "progress": "Học viên có thể thấy tiến độ chưa cập nhật. Bài đã nộp vẫn được giữ.",
+      "library": "Một số tài liệu mới có thể chưa xuất hiện trong thư viện.",
+      "announcements": "Một số người đọc có thể chưa nhận được thông báo mới nhất."
+    },
+    "syncStates": {
+      "synced": "Đã đồng bộ",
+      "outdated": "Chưa đồng bộ",
+      "processing": "Đang xử lý"
+    },
+    "syncedHint": "Thông tin hiển thị đã được đồng bộ trong bản minh họa.",
+    "noAction": "Không cần xử lý",
+    "followProgress": "Theo dõi tiến độ",
+    "reviewIssue": "Kiểm tra vấn đề",
+    "viewProgress": "Xem tình trạng",
+    "checkSync": "Kiểm tra đồng bộ dữ liệu",
+    "unknownImpact": "Chưa xác nhận được tình trạng hiện tại. Hãy kiểm tra tính năng trước khi yêu cầu khôi phục.",
+    "recommendations": {
+      "delivered": "Không cần thực hiện thêm thao tác cho lần cập nhật này.",
+      "pending": "Thông tin đang chờ xử lý. Đây chưa phải lỗi; chưa cần thử lại thủ công.",
+      "dead": "Các lần xử lý tự động chưa hoàn tất cập nhật mẫu này. Hãy kiểm tra phạm vi bị ảnh hưởng và chỉ yêu cầu thử lại sau khi đã kiểm tra nguyên nhân.",
+      "recovering": "Đã yêu cầu thử lại. Hãy theo dõi tiến độ thay vì gửi thêm yêu cầu."
+    },
+    "jobGuidance": {
+      "queued": "Yêu cầu đang chờ xử lý. Việc tiếp nhận chưa có nghĩa là vấn đề đã được giải quyết.",
+      "running": "Tác vụ đang được xử lý. Hãy theo dõi kết quả tại đây, tránh gửi lại yêu cầu cho cùng phạm vi.",
+      "succeeded": "Khôi phục đã hoàn tất trong bản minh họa. Hãy kiểm tra lại tính năng để xem kết quả hiển thị.",
+      "failed": "Quá trình xử lý dừng trước khi hoàn tất; thông tin trước đó vẫn được giữ. Hãy cùng người vận hành kiểm tra nguyên nhân trước khi thử lại."
+    },
+    "cancellation": "Hủy sẽ đóng biểu mẫu trước khi gửi. Sau khi tiếp nhận, bản minh họa chưa hỗ trợ hủy hoặc hoàn tác; việc sửa tiếp theo có thể cần yêu cầu mới.",
+    "healthyHint": "Chưa ghi nhận sự cố dịch vụ tại thời điểm được báo cáo. Các tác vụ đang chờ vẫn có thể chưa xử lý xong.",
+    "simulateProgressGap": "Mô phỏng tiến độ học tập chưa cập nhật"
+  }
+}

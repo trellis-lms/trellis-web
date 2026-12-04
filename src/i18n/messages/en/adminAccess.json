@@ -1,0 +1,638 @@
+{
+  "shell": {
+    "brand": "Trellis",
+    "title": "Administration",
+    "workspace": "CONTROL CENTER",
+    "navigation": "Administration navigation",
+    "upcoming": "Other capabilities · coming later",
+    "back": "Back to learning",
+    "openMenu": "Menu"
+  },
+  "preview": {
+    "banner": "Interactive UI preview · sample data only · resets on reload",
+    "controls": "Preview scenarios & live access",
+    "persona": "Review as",
+    "screen": "Screen state",
+    "outcome": "Next action result",
+    "connection": "Recipient connection",
+    "recipient": "Minh Anh · personal access preview",
+    "recipientHint": "Grant or revoke a role for Minh Anh. This recipient workspace refreshes its access snapshot when an event arrives.",
+    "revision": "Source v{current} · received v{seen} · messages {count}",
+    "noAccess": "No assigned capabilities",
+    "createDraft": "Create course draft (simulated)",
+    "checkAccess": "Check current access",
+    "reconnect": "Reconnect / refresh access",
+    "duplicate": "Repeat latest event",
+    "stale": "Send old event",
+    "feedback": "{count, plural, =0 {No personal access messages yet.} one {# personal access change received.} other {# personal access changes received.}}",
+    "allowed": "Current fixture allows course creation. No course was created.",
+    "denied": "Current fixture denies course creation, even if the visible snapshot is stale.",
+    "personalUpdate": "Your sample access changed. Roles and navigation have been refreshed."
+  },
+  "personas": {
+    "admin": "Full access reviewer",
+    "operator": "User operator · no grant authority",
+    "auditor": "Read-only auditor",
+    "scoped": "Organization admin · Academy",
+    "recipient": "Minh Anh · live recipient access",
+    "none": "No portal access",
+    "announcer": "Announcement operator only",
+    "replayer": "System operator · processing recovery",
+    "rebuilder": "System operator · data synchronization",
+    "technical": "Technical operator · diagnostics only",
+    "aiOperator": "AI operator"
+  },
+  "screenStates": {
+    "ready": "Ready",
+    "loading": "Loading",
+    "empty": "Empty",
+    "error": "Error",
+    "notFound": "Not found / outside scope"
+  },
+  "outcomes": {
+    "success": "Success",
+    "error": "Simulated failure",
+    "conflict": "Stale revision conflict"
+  },
+  "connections": {
+    "online": "Online",
+    "offline": "Offline · keep old snapshot",
+    "expired": "Session expired"
+  },
+  "nav": {
+    "users": "Users",
+    "roles": "Roles",
+    "permissions": "Permissions",
+    "grants": "Role assignments",
+    "dashboard": "Overview",
+    "organizations": "Organizations",
+    "courses": "Course governance",
+    "audit": "Activity history",
+    "operations": "System operations",
+    "providers": "AI services & budgets",
+    "runs": "AI tasks",
+    "questions": "Question review",
+    "datasets": "Document sources",
+    "evaluations": "AI quality checks",
+    "analytics": "Learning analytics",
+    "settings": "Platform settings",
+    "cohorts": "Cohorts",
+    "privacy": "Privacy requests",
+    "flags": "Feature availability",
+    "announcements": "Announcements"
+  },
+  "scopes": {
+    "global": "Platform · global",
+    "academy": "Academy",
+    "lab": "Learning Lab"
+  },
+  "capabilities": {
+    "portalAccess": "Enter admin portal",
+    "readUsers": "Read users",
+    "manageUsers": "Manage users & sessions",
+    "readAccess": "View roles and assignments",
+    "manageAccess": "Assign and remove roles",
+    "createCourses": "Create course drafts",
+    "readAudit": "View activity history",
+    "readOverview": "View the platform overview",
+    "readGovernance": "View organizations and course access",
+    "manageGovernance": "Manage learner course access",
+    "readPrivacy": "Read privacy requests",
+    "readSettings": "Read platform settings",
+    "manageSettings": "Manage platform settings",
+    "readAnnouncements": "Read announcement management",
+    "manageAnnouncements": "Manage announcements",
+    "readOperations": "View service status and failed tasks",
+    "replayEvents": "Retry failed processing",
+    "rebuildProjections": "Request data synchronization",
+    "readDiagnostics": "View technical diagnostics",
+    "readAi": "View AI tasks and costs",
+    "manageAiPolicies": "Manage AI service settings",
+    "manageAiBudgets": "Manage AI spending limits",
+    "manageAiRuns": "Retry and stop AI tasks",
+    "pauseAiCalls": "Pause new AI work"
+  },
+  "capabilityDescriptions": {
+    "portalAccess": "Portal entry only; does not grant management capabilities.",
+    "readUsers": "View user profiles within the permitted scope.",
+    "manageUsers": "Create accounts, pause sign-in access and sign users out of selected devices.",
+    "readAccess": "View role responsibilities and who has been assigned to them.",
+    "manageAccess": "Assign supported roles within the area you are authorized to manage.",
+    "createCourses": "Create a new course draft in your assigned area; this does not include managing all courses.",
+    "readAudit": "Review recorded changes within your management area. History cannot be edited.",
+    "readOverview": "View the selected area's current information and items needing attention.",
+    "readGovernance": "View organizations, learning groups, courses and past access changes in the assigned area.",
+    "manageGovernance": "Pause or restore a learner's course access while keeping their work.",
+    "readPrivacy": "Monitor privacy requests without exporting or deleting data.",
+    "readSettings": "View supported platform settings and their recommended defaults.",
+    "manageSettings": "Change supported settings and restore previous values with a recorded reason.",
+    "readAnnouncements": "View announcement drafts, audiences and publication status.",
+    "manageAnnouncements": "Prepare, publish or archive announcements for an approved audience.",
+    "readOperations": "Review affected features, pending updates and recovery progress.",
+    "replayEvents": "Request another attempt after automatic processing has failed. Does not allow data synchronization requests.",
+    "rebuildProjections": "Request supported synchronization for displayed data. Does not allow retrying failed deliveries.",
+    "readDiagnostics": "Inspect approved diagnostic identifiers and system evidence. Recovery permissions are granted separately.",
+    "readAi": "Review permitted services, scoped AI work and spending without changing policy.",
+    "manageAiPolicies": "Choose approved models and managed connection references; no raw credentials.",
+    "manageAiBudgets": "Update limits and confirm usage with recorded reasons.",
+    "manageAiRuns": "Recover permitted work with budget, source and retry checks.",
+    "pauseAiCalls": "Pause or resume new calls; already running work can still incur charges."
+  },
+  "roles": {
+    "platformAdmin": {
+      "name": "Platform administrator",
+      "description": "Broad platform responsibilities, including recovery. This protected role cannot be assigned in this demonstration."
+    },
+    "instructor": {
+      "name": "Instructor",
+      "description": "Prepare course content in an assigned area. This role does not include administration."
+    },
+    "auditor": {
+      "name": "Auditor",
+      "description": "Review people, access and activity without making changes."
+    }
+  },
+  "accountStates": {
+    "active": "Active",
+    "invited": "Pending activation",
+    "suspended": "Suspended"
+  },
+  "common": {
+    "none": "None",
+    "all": "All statuses",
+    "separator": ", "
+  },
+  "fields": {
+    "user": "User",
+    "name": "Full name",
+    "email": "Email address",
+    "state": "Status",
+    "scope": "Applies to",
+    "role": "Role",
+    "roles": "Assigned roles",
+    "created": "Created",
+    "subject": "User account",
+    "expiry": "Access ends",
+    "initialRole": "Starting role",
+    "reason": "Reason",
+    "actions": "Actions",
+    "description": "Description",
+    "selectUser": "Choose an account"
+  },
+  "expiry": {
+    "never": "No expiry",
+    "month": "31 December 2026"
+  },
+  "actions": {
+    "invite": "Invite user",
+    "create": "Create account",
+    "grant": "Assign role",
+    "revoke": "Remove role",
+    "suspend": "Suspend account",
+    "restore": "Restore account",
+    "revokeSession": "Sign out this device",
+    "cancel": "Cancel",
+    "done": "Done",
+    "reset": "Reset preview",
+    "retry": "Try again",
+    "clear": "Clear filters",
+    "loadMore": "Load more users"
+  },
+  "users": {
+    "title": "Users",
+    "description": "Manage accounts, activation and sessions across your permitted workspace.",
+    "search": "Find a user",
+    "searchHint": "Search by name or email",
+    "clearHint": "Try another search or clear the current filters.",
+    "count": "{count, plural, one {# user displayed} other {# users displayed}}",
+    "detail": "User detail",
+    "back": "Back to users",
+    "identifier": "Account #{id}",
+    "sections": "User detail sections",
+    "profile": "Account profile",
+    "security": "Security overview",
+    "activation": "Activation",
+    "pendingActivation": "Pending password setup / activation",
+    "activationComplete": "Activation completed",
+    "securitySummary": "{count, plural, one {# active session} other {# active sessions}}",
+    "roleSummary": "{count, plural, one {# active role assignment} other {# active role assignments}}",
+    "noSecrets": "Credentials and raw session tokens are never displayed."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "access": "Access",
+    "sessions": "Sessions",
+    "activity": "Activity"
+  },
+  "sessions": {
+    "device": "Device",
+    "lastActive": "Last active",
+    "active": "Signed in",
+    "revoked": "Signed out",
+    "empty": "No sessions",
+    "emptyHint": "This sample account has no recorded sessions."
+  },
+  "activity": {
+    "empty": "No activity yet",
+    "emptyHint": "Actions in this preview appear here after they succeed.",
+    "actor": "By Alex Morgan · {scope} · simulated"
+  },
+  "access": {
+    "grantsTitle": "Role assignments",
+    "grantsDescription": "See who can do what, where their role applies and when access ends.",
+    "scopeNote": "A role gives specific responsibilities within an assigned area. Entering this portal does not allow every management action.",
+    "noGrants": "No role assignments",
+    "noGrantsHint": "Ask an authorized administrator to assign a suitable role for this area.",
+    "search": "Search accounts, roles or capabilities",
+    "rolesTitle": "Roles",
+    "rolesDescription": "Review each role's responsibilities before assigning it to a user.",
+    "permissionsTitle": "Available permissions",
+    "permissionsDescription": "Understand which actions each role allows. Access still depends on the user's assigned area.",
+    "capabilities": "Allowed actions",
+    "capability": "Permission",
+    "assignments": "Assignments in scope",
+    "assignmentCount": "{count, plural, one {# assignment} other {# assignments}}",
+    "back": "Back to roles"
+  },
+  "grantStates": {
+    "active": "Active",
+    "revoked": "Revoked",
+    "expired": "Expired"
+  },
+  "form": {
+    "target": "{name} · {email}",
+    "provisioningHint": "Create an account and choose the user's starting responsibilities.",
+    "activationPolicy": "The user will need to activate their account. This demonstration does not send invitations; invitation expiry is not configured.",
+    "noRole": "No initial role",
+    "grantAuthority": "You can create an account. An authorized administrator must assign its role.",
+    "reasonHint": "Record the purpose of this access or account change.",
+    "scopeSummary": "Applies to: {scope}",
+    "localOnly": "Demonstration only. No real data or access is changed.",
+    "success": "Change saved in this demonstration. Related information has been updated.",
+    "provisioned": "Account and starting role saved in this demonstration. The user still needs activation; no invitation was sent."
+  },
+  "errors": {
+    "required": "Complete the required fields and provide a reason.",
+    "invalidEmail": "Enter a valid email address.",
+    "duplicateEmail": "This account already exists. Find the existing user instead; credentials will not be overwritten.",
+    "forbidden": "You do not have permission for this action. Contact the administrator responsible for this area.",
+    "outOfScope": "This account or resource is outside your management area.",
+    "delegation": "This protected administrator role cannot be assigned here. Contact the platform owner.",
+    "selfEscalation": "You cannot grant yourself additional access.",
+    "lastAdmin": "Keep at least one administrator who can restore access to the platform.",
+    "duplicateGrant": "An active assignment already exists for this account, role and scope.",
+    "invalidTarget": "The selected account, role, session or expiry is no longer valid. Refresh and check again.",
+    "error": "Unable to save this demonstration change. Nothing was changed. Your entries are kept so you can try again.",
+    "conflict": "This information changed before you saved. Close this form, review the latest values and try again.",
+    "invalidSetting": "Enter a supported value within the shown range. Nothing was saved.",
+    "locked": "This item cannot be edited at its current stage. Review its status before continuing.",
+    "enrollmentPolicy": "Course access can be restored only when the learner's account is active and the course is published."
+  },
+  "states": {
+    "forbidden": "You do not have access to this page",
+    "forbiddenDescription": "Contact the administrator responsible for this area if you need access.",
+    "empty": "No matching records",
+    "emptyDescription": "There is nothing to review here yet. Check your search and management area, or come back after records are added.",
+    "error": "Unable to load this view",
+    "errorDescription": "We could not display this information. Try again; if the problem continues, contact your support team.",
+    "notFound": "Record not found",
+    "notFoundDescription": "This item is unavailable or outside your management area. Return to the list and check the selected area."
+  },
+  "workspace": {
+    "allScopes": "All permitted scopes",
+    "search": "Search this view",
+    "loadMore": "Load more records",
+    "newValue": "New value",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "range": "Allowed integer range: {min}–{max}",
+    "diff": "Current: {before} → proposed: {after} · change {version}",
+    "title": "Title",
+    "body": "Message body",
+    "setting": "Setting",
+    "currentValue": "Current value",
+    "safeDefault": "Recommended default",
+    "version": "Change number",
+    "history": "Change history",
+    "edit": "Edit",
+    "versionValue": "Change {version} · {value}",
+    "flagsTitle": "Feature availability",
+    "settingsTitle": "Platform settings",
+    "settingsDescription": "Choose how the platform works for users and review previous changes before updating a setting.",
+    "settingsNote": "Changes here are demonstrations. Restoring a previous value adds a new history entry. Enabling a feature does not give users permission to use it.",
+    "organization": "Organization",
+    "owner": "Owner",
+    "cohorts": "Cohorts",
+    "cohort": "Cohort",
+    "course": "Course",
+    "instructor": "Instructor",
+    "members": "Members",
+    "published": "Published",
+    "draft": "Draft",
+    "detail": "Organization and course details",
+    "restricted": "Restricted account",
+    "lifecycleNote": "Pausing course access stops this learner from continuing the course. Their past work is kept. Restoring access requires an active account and a published course.",
+    "cohortAssignments": "Cohort & instructor assignments",
+    "noCohort": "No learning group has been assigned yet.",
+    "enrollments": "Course access & learning history",
+    "noEnrollment": "No learners have course access in the selected area yet.",
+    "entitlement": "Learning access",
+    "attempts": "Previous attempts",
+    "pinned": "Learning content version",
+    "auditTitle": "Activity history",
+    "auditDescription": "Find out who changed what, when it happened and why.",
+    "auditNote": "This history is read-only. Changes to people, course access, settings, announcements and recovery appear here; sensitive information is hidden.",
+    "time": "Time",
+    "actor": "Changed by",
+    "action": "Action",
+    "resource": "Affected item",
+    "outcome": "Outcome",
+    "inspect": "View details",
+    "all": "All",
+    "timeWindow": "Time window",
+    "correlation": "Correlation reference",
+    "metadata": "Restricted metadata",
+    "redacted": "Sensitive details are hidden. Credentials and private learning information are never shown.",
+    "privacyTitle": "Privacy requests",
+    "privacyDescription": "Follow requests to receive or remove personal data, including requests that need further review.",
+    "request": "Request",
+    "requestType": "Request type",
+    "retention": "Why data must be kept",
+    "noRetentionException": "No reason to retain data has been recorded.",
+    "openAudit": "View activity history",
+    "privacyNote": "You can track requests here. Exporting or deleting personal data is not available in this demonstration.",
+    "announcementsTitle": "Announcements",
+    "announcementsDescription": "Prepare messages, choose their audience and manage publication or archiving.",
+    "newAnnouncement": "New announcement",
+    "deliveryUnavailable": "Delivery information is not available in this demonstration. Publication does not confirm that readers received the message.",
+    "audience": "Audience",
+    "unavailable": "Information unavailable",
+    "severity": "Severity",
+    "enrollmentTarget": "{user} · {course}"
+  },
+  "workspaceViews": {
+    "organizations": {
+      "title": "Organizations",
+      "description": "Explore organization ownership, cohorts and course assignments."
+    },
+    "cohorts": {
+      "title": "Cohorts",
+      "description": "See who is learning together, their instructor and their assigned courses."
+    },
+    "courses": {
+      "title": "Course governance",
+      "description": "Review available courses and manage learners' access while keeping their past work."
+    }
+  },
+  "workspaceActions": {
+    "suspendEnrollment": "Pause course access",
+    "restoreEnrollment": "Restore course access",
+    "saveSetting": "Save changes",
+    "rollbackSetting": "Restore previous value",
+    "saveAnnouncement": "Save draft",
+    "publishAnnouncement": "Publish announcement",
+    "archiveAnnouncement": "Archive announcement"
+  },
+  "enrollmentStates": {
+    "active": "Access active",
+    "suspended": "Access suspended"
+  },
+  "privacyTypes": {
+    "export": "Data export",
+    "deletion": "Data deletion"
+  },
+  "privacyStates": {
+    "requested": "Requested",
+    "processing": "Processing",
+    "completed": "Completed",
+    "retentionHold": "Needs review before deletion"
+  },
+  "notificationStates": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived"
+  },
+  "notificationAudiences": {
+    "ALL": "All readers",
+    "STAFF": "Staff only"
+  },
+  "auditOutcomes": {
+    "success": "Succeeded",
+    "denied": "Denied",
+    "failed": "Could not complete"
+  },
+  "timeWindows": {
+    "all": "All recorded activity",
+    "today": "Today in the sample timeline"
+  },
+  "settingLabels": {
+    "uploadLimitMiB": "Upload limit (MiB)",
+    "inactivityMinutes": "Sign out after inactivity (minutes)",
+    "notificationSearch": "Notification search"
+  },
+  "settingDescriptions": {
+    "uploadLimitMiB": "Maximum file size a user may upload. This demonstration does not change real upload limits.",
+    "inactivityMinutes": "Time without activity before a sign-in should end. This demonstration does not change real sign-in sessions.",
+    "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration."
+  },
+  "overview": {
+    "title": "Platform overview",
+    "description": "See what needs attention, which areas are affected and where to continue.",
+    "source": "Information status",
+    "activityWindow": "Privacy attention window",
+    "asOf": "As of {date} · {state}",
+    "staleNote": "This information may be outdated. Check the recorded time and confirm the affected feature before taking action.",
+    "unavailableNote": "Current information is unavailable. We cannot confirm counts or service status; try again later or contact the responsible team.",
+    "snapshotNote": "Counts reflect the selected management area. Some information is not yet available in this demonstration.",
+    "attention": "Needs attention",
+    "sourcesTitle": "Information by area",
+    "metrics": {
+      "users": "Accounts",
+      "courses": "Courses",
+      "suspended": "Paused course access",
+      "privacy": "Open privacy requests"
+    },
+    "sources": {
+      "identity": "User accounts",
+      "content": "Courses and learning access",
+      "ai": "AI resource usage",
+      "jobs": "Processing and recovery",
+      "reviews": "Content review"
+    }
+  },
+  "sourceStates": {
+    "current": "Up to date",
+    "stale": "May be outdated",
+    "unavailable": "Information unavailable"
+  },
+  "notificationSeverities": {
+    "INFO": "Information",
+    "WARNING": "Warning",
+    "CRITICAL": "Critical"
+  },
+  "announcement": {
+    "back": "All announcements",
+    "description": "Prepare, review and track your communication in one place.",
+    "previewLabel": "Message preview",
+    "previewHint": "How this announcement appears to your audience",
+    "sender": "Platform announcement",
+    "revision": "Revision {version}",
+    "details": "Publication details",
+    "timeline": "Publication timeline",
+    "steps": {
+      "created": "Draft created",
+      "published": "Published to audience",
+      "archived": "Archived"
+    },
+    "notYet": "Not yet",
+    "recorded": "Recorded in this revision",
+    "deliveryTitle": "Delivery insights"
+  },
+  "operations": {
+    "navigation": "Operations navigation",
+    "views": {
+      "events": "Processing activity",
+      "deadLetters": "Failed processing tasks",
+      "jobs": "Recovery progress",
+      "health": "System status",
+      "projections": "Data synchronization"
+    },
+    "states": {
+      "delivered": "Completed",
+      "pending": "Waiting to send",
+      "dead": "Processing failed",
+      "recovering": "Retry requested",
+      "queued": "Waiting to process",
+      "running": "In progress",
+      "succeeded": "Completed",
+      "failed": "Processing failed",
+      "healthy": "Operating normally",
+      "degraded": "Some functions may be affected",
+      "unavailable": "Information unavailable"
+    },
+    "kinds": {
+      "replay": "Retry processing",
+      "rebuild": "Restore displayed data",
+      "reindex": "Update search results"
+    },
+    "steps": {
+      "start": "Simulate worker start",
+      "succeed": "Simulate success",
+      "fail": "Simulate failure"
+    },
+    "auditActions": {
+      "queue": "Recovery requested",
+      "start": "Processing started",
+      "succeed": "Recovery completed",
+      "fail": "Recovery could not complete"
+    },
+    "errors": {
+      "busy": "This area already has a request in progress. Follow the current request instead of creating another.",
+      "duplicate": "This update has already completed. No further attempt is needed.",
+      "state": "This item changed or does not support that action. Review its latest status before continuing.",
+      "confirm": "Confirm the resource and impact before continuing."
+    },
+    "event": "Event",
+    "type": "Event type",
+    "consumer": "Consumer",
+    "failure": "Last failure code",
+    "noFailure": "No recorded failure",
+    "payload": "Safe payload summary",
+    "redaction": "Only allowlisted resource metadata is shown. Personal data, credentials and original payload content are withheld. Payload editing and offset resets are unavailable.",
+    "eventDescription": "See which updates are waiting, completed or need attention, and how they affect people using the platform.",
+    "safeNote": "Waiting work does not need a manual retry. Failed work should be reviewed before an authorized operator requests another attempt.",
+    "job": "Job",
+    "jobDescription": "Track recovery requests and check whether the affected feature has been updated.",
+    "progress": "Job progress",
+    "timeline": "Execution timeline",
+    "finished": "Finished",
+    "workerSimulation": "Demonstration controls",
+    "simulationHint": "Use these demonstration controls to review different outcomes. They do not control a real background service.",
+    "projection": "Read model / index",
+    "sourceRevision": "Source revision",
+    "indexedRevision": "Indexed revision",
+    "projectionDescription": "Keep information shown to users accurate and up to date. Request a supported synchronization if displayed information is missing or outdated.",
+    "projectionNote": "Only areas that need attention have an action. An existing request must finish before another can start. This demonstration does not run automatic background synchronization.",
+    "activeJob": "Active job: {id}",
+    "healthDescription": "Check which services may affect users and where work needs attention.",
+    "metrics": {
+      "backlog": "Waiting to send",
+      "deadLetters": "Need processing review",
+      "runningJobs": "Recovery in progress"
+    },
+    "worker": "Worker",
+    "lag": "Pending data updates",
+    "heartbeat": "Last heartbeat",
+    "consumers": "Affected features",
+    "healthNote": "These are demonstration status reports. Missing information cannot confirm a service is healthy. Recovery results do not prove that every affected service is working normally.",
+    "impact": "This request updates displayed information in the background demonstration. Original course content and submitted learning work stay unchanged. Completion is not guaranteed when a request is accepted.",
+    "confirm": "I have reviewed the resource, scope and recovery impact.",
+    "accepted": "The request was recorded in this demonstration. Follow its status to see the outcome.",
+    "openJob": "Follow this request",
+    "openJobs": "View recovery progress",
+    "history": "Processing history",
+    "attention": "Delivery requires attention",
+    "attentionHint": "Dead letters or active recovery jobs need review.",
+    "deliveryAttempts": "Delivery attempts",
+    "features": {
+      "search": "Content search",
+      "progress": "Learning progress",
+      "library": "Document library",
+      "announcements": "Announcements"
+    },
+    "featureActions": {
+      "search": "Update search results",
+      "progress": "Restore learning progress",
+      "library": "Synchronize documents",
+      "announcements": "Update announcements"
+    },
+    "impacts": {
+      "search": "Some recently added content may not appear in search results yet.",
+      "progress": "Learners may see older progress information. Their submitted work is kept.",
+      "library": "Some new documents may not be available in the library yet.",
+      "announcements": "Some readers may not have received the latest announcement."
+    },
+    "syncStates": {
+      "synced": "Up to date",
+      "outdated": "Not yet up to date",
+      "processing": "In progress"
+    },
+    "syncedHint": "The information displayed to users is up to date in this demonstration.",
+    "noAction": "No action needed",
+    "followProgress": "Follow progress",
+    "reviewIssue": "Review issue",
+    "viewProgress": "View status",
+    "checkSync": "Check data status",
+    "unknownImpact": "We cannot confirm the current state. Check the feature before requesting recovery.",
+    "recommendations": {
+      "delivered": "No further action is needed for this update.",
+      "pending": "This update is waiting for processing. Waiting does not mean it failed; no manual retry is needed yet.",
+      "dead": "Automatic attempts did not complete this sample update. Review the affected area and request another attempt only after the cause has been checked.",
+      "recovering": "Another attempt has been requested. Follow its progress instead of creating a second request."
+    },
+    "jobGuidance": {
+      "queued": "Your request is waiting to be processed. A queued request does not mean the issue is resolved.",
+      "running": "Processing is underway. Follow the result here; avoid submitting another request for the same area.",
+      "succeeded": "This recovery completed in the demonstration. Review the feature to confirm the displayed result.",
+      "failed": "Processing stopped before completion. Previous information was kept. Review the issue with the responsible operator before trying again."
+    },
+    "cancellation": "Cancel closes this form before submission. This demonstration has no cancellation or undo control after a request is accepted; a later correction may need a new request.",
+    "healthyHint": "No service issue was reported at the recorded time. Pending work may still be processing.",
+    "simulateProgressGap": "Simulate outdated learning progress"
+  },
+  "product": {
+    "technicalDetails": "Technical details",
+    "feature": "Feature or area",
+    "impact": "Impact on users",
+    "lastSuccessfulUpdate": "Last successful update",
+    "lastUpdate": "Last recorded update",
+    "nextAction": "Next action",
+    "contactOperator": "Contact the system operator responsible for this area. You can review the issue but cannot request recovery.",
+    "demoData": "Demonstration controls",
+    "accountImpact": "Pausing an account prevents access to the platform. Restoring it allows sign-in again; this does not remove past learning work.",
+    "sessionImpact": "This device will be signed out and the user will need to sign in again. Other devices and learning work remain unchanged.",
+    "roleImpact": "This changes the actions the user can perform in the selected area. Removing a role does not remove their account or learning work.",
+    "settingImpact": "Review the old and new values before saving. In this demonstration, a previous value can be restored from the change history.",
+    "announcementImpact": "Publishing makes this message available to its chosen audience. Archiving removes it from current announcements. Delivery to individual readers is not confirmed here."
+  }
+}

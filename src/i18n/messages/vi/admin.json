@@ -5,8 +5,8 @@
     "notifications": "Thông báo"
   },
   "dashboard": {
-    "title": "Quản trị",
-    "emptyTitle": "Chưa có gì để quản lý",
-    "emptyDescription": "Các trang quản trị của sản phẩm sẽ nằm ở đây."
+    "title": "Tổng quan quản trị",
+    "emptyTitle": "Chưa có thông tin tổng quan",
+    "emptyDescription": "Mở chức năng đang có trong menu để tiếp tục. Liên hệ người quản trị nếu thiếu chức năng bạn cần."
   }
 }
