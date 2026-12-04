@@ -1,0 +1,92 @@
+import type { RichDocument } from "@/ui/editor/richText.types";
+import type {
+  SESSION_STATES,
+  SESSION_MODES,
+  SESSION_AUDIENCES,
+  SESSION_DISCLOSURES,
+  SESSION_CHANNELS,
+  SESSION_ACTIONS,
+  SESSION_ERRORS,
+} from "./assessmentSession.constants";
+export type SessionState = (typeof SESSION_STATES)[keyof typeof SESSION_STATES];
+export type SessionError = (typeof SESSION_ERRORS)[keyof typeof SESSION_ERRORS];
+export type SessionAction = (typeof SESSION_ACTIONS)[keyof typeof SESSION_ACTIONS];
+export type SessionChannel = (typeof SESSION_CHANNELS)[number];
+export type SessionSettings = {
+  name: string;
+  mode: (typeof SESSION_MODES)[keyof typeof SESSION_MODES];
+  purpose: string;
+  instructions: RichDocument;
+  notice: RichDocument;
+  paperHeader: string;
+  opensAt: string;
+  closesAt: string;
+  timezone: string;
+  durationMinutes: number | null;
+  maxAttempts: number | null;
+  audience: (typeof SESSION_AUDIENCES)[keyof typeof SESSION_AUDIENCES];
+  audienceIds: string[];
+  disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
+  threshold: number;
+};
+export type SessionParticipant = {
+  learnerId: string;
+  restricted: boolean;
+  invalidated: boolean;
+  started: boolean;
+  attemptId: string | null;
+  alias: string;
+  aliasHistory: { before: string; after: string; reason: string; at: string }[];
+};
+export type SessionRelease = {
+  learnerId: string;
+  signature: string;
+  policyRevision: number;
+  channels: Record<SessionChannel, boolean>;
+  at: string;
+};
+export type AssessmentSession = {
+  id: string;
+  courseSlug: string;
+  versionId: string;
+  assessmentId: string;
+  revision: number;
+  policyRevision: number;
+  state: SessionState;
+  settings: SessionSettings;
+  participants: SessionParticipant[];
+  releases: SessionRelease[];
+  receipts: { packageId: string; attemptId: string; learnerId: string; at: string }[];
+};
+export type SessionCommand = {
+  sessionId: string;
+  expectedRevision: number;
+  reason: string;
+  confirmed: boolean;
+} & (
+  | {
+      kind: typeof SESSION_ACTIONS.CREATE;
+      courseSlug: string;
+      versionId: string;
+      assessmentId: string;
+      settings: SessionSettings;
+    }
+  | { kind: typeof SESSION_ACTIONS.SAVE; settings: SessionSettings }
+  | {
+      kind:
+        | typeof SESSION_ACTIONS.SCHEDULE
+        | typeof SESSION_ACTIONS.OPEN
+        | typeof SESSION_ACTIONS.CLOSE
+        | typeof SESSION_ACTIONS.CANCEL
+        | typeof SESSION_ACTIONS.ARCHIVE;
+    }
+  | {
+      kind:
+        typeof SESSION_ACTIONS.RESTRICT | typeof SESSION_ACTIONS.RESTORE | typeof SESSION_ACTIONS.INVALIDATE;
+      learnerIds: string[];
+    }
+  | { kind: typeof SESSION_ACTIONS.RELEASE; learnerIds: string[]; signatures: Record<string, string> }
+  | { kind: typeof SESSION_ACTIONS.ALIAS; learnerId: string; alias: string }
+  | { kind: typeof SESSION_ACTIONS.OFFLINE; packageId: string; learnerId: string; pageId: string }
+);
+export type SessionSection = "overview" | "settings" | "results" | "offline" | "insights";

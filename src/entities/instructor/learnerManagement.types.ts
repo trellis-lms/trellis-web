@@ -1,3 +1,4 @@
+import type { SessionAction } from "./assessmentSession.types";
 import type {
   LEARNER_STATES,
   LEARNER_ACTIONS,
@@ -26,7 +27,8 @@ export type ManagedLearner = {
 export type InstructorActivity = {
   id: string;
   courseSlug: string;
-  action: (typeof ACTIVITY_KINDS)[keyof typeof ACTIVITY_KINDS] | LearnerAction | "workspaceOpened";
+  action:
+    (typeof ACTIVITY_KINDS)[keyof typeof ACTIVITY_KINDS] | LearnerAction | SessionAction | "workspaceOpened";
   actor: string;
   target: string;
   at: string;

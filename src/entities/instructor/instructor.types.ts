@@ -1,3 +1,4 @@
+import type { AssessmentSession, SessionError } from "./assessmentSession.types";
 import type { IntegrationError, ToolLink } from "./integration.types";
 import type { LearningDocument, LessonWithdrawal, MaterialError } from "./material.types";
 import type { ReviewAttempt } from "./assessmentReview.types";
@@ -25,7 +26,8 @@ export type InstructorError =
   | GradingError
   | ManagementError
   | MaterialError
-  | IntegrationError;
+  | IntegrationError
+  | SessionError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 export type InstructorCourse = {
@@ -39,6 +41,8 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  assessmentSessions: AssessmentSession[];
+  sessionSequence: number;
   revokedAuthoringAssets: string[];
   importedPackages: string[];
   toolLinks: ToolLink[];
