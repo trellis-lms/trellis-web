@@ -40,3 +40,20 @@ known root-layout script warning during locale client navigation is outside this
 No backend schema/contract, real security setting, permission grant or Jira status changed.
 
 Admin P6 remains deferred. Instructor I0–I6 follows this owner-requested correction.
+
+## Visual refinement — 2026-12-04
+
+Owner requested more hierarchy, then narrowed the direction to restrained Design System styling.
+The final profile uses the existing info-subtle surface and a surfaced avatar frame/contact panel.
+Organization and security use neutral canvas headers and standard IconTile accents. Access groups
+use the same blue icon treatment, a subtle section header and a quiet open-state border. No large
+brand fill or multicolored panels remain. Read-only checkboxes and group behavior are unchanged.
+
+Browser checked the final light desktop and dark 375×812 layouts. Document/client widths both
+375px on mobile; all four sections remained 343px wide, with readable identity and full email.
+No theme token, copy, permission, fixture or dependency changed. Temporary viewport reset.
+This owner follow-up is a separate TL-124 commit on the current Learner branch to avoid another
+branch; Learner L0 is already committed and pushed as `21d3ee2`.
+
+Final checks: contracts, TypeScript, ESLint, Prettier, 76 tooling tests, 2601-key locale parity,
+production build and unchanged bundle budgets all passed (38 warnings, 0 failures).

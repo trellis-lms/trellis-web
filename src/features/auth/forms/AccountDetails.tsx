@@ -6,6 +6,7 @@ import type { AccountPreviewProfile } from "@/entities/auth/account.types";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
 import { formatDate, formatDateTime } from "@/shared/lib/format";
 import { LockKeyhole, Users, Globe } from "@/ui/icons/lucide";
+import { IconTile } from "@/ui/primitives/IconTile";
 
 export function AccountDetails({ profile }: { profile?: AccountPreviewProfile }) {
   const t = useTranslations("account");
@@ -38,12 +39,12 @@ export function AccountDetails({ profile }: { profile?: AccountPreviewProfile })
   ];
   return (
     <div className="grid items-stretch gap-5 md:grid-cols-2">
-      <section className="rounded-card border border-border bg-surface p-5 md:p-6">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Icon icon={Users} size="sm" />
+      <section className="overflow-hidden rounded-card border border-border bg-surface">
+        <h2 className="flex items-center gap-3 border-b border-border bg-canvas px-5 py-4 text-base font-semibold md:px-6">
+          <IconTile icon={Users} />
           {t("details.organizationTitle")}
         </h2>
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 p-5 md:p-6">
           {organization.map((item) => (
             <div key={item.label} className="min-w-0">
               <dt className="text-xs text-fg-muted">{item.label}</dt>
@@ -52,12 +53,12 @@ export function AccountDetails({ profile }: { profile?: AccountPreviewProfile })
           ))}
         </dl>
       </section>
-      <section className="rounded-card border border-border bg-surface p-5 md:p-6">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Icon icon={LockKeyhole} size="sm" />
+      <section className="overflow-hidden rounded-card border border-border bg-surface">
+        <h2 className="flex items-center gap-3 border-b border-border bg-canvas px-5 py-4 text-base font-semibold md:px-6">
+          <IconTile icon={LockKeyhole} />
           {t("details.securityTitle")}
         </h2>
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 p-5 md:p-6">
           {security.map((item) => (
             <div key={item.label} className="min-w-0">
               <dt className="text-xs text-fg-muted">{item.label}</dt>

@@ -32,14 +32,16 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
         ) : null}
         <section
           aria-label={t("profile.title")}
-          className="grid items-center gap-6 rounded-card border border-border bg-surface p-5 md:grid-cols-2 md:gap-8 md:p-6"
+          className="grid overflow-hidden rounded-card border border-border bg-info-subtle md:grid-cols-2"
         >
-          <div className="flex min-w-0 items-center gap-4">
-            <Avatar
-              name={me.displayName || t("profile.fallbackName")}
-              size={ACCOUNT_AVATAR_SIZE}
-              tooltip={false}
-            />
+          <div className="flex min-w-0 items-center gap-4 p-5 md:p-6">
+            <div className="shrink-0 rounded-full border border-brand/20 bg-surface p-2">
+              <Avatar
+                name={me.displayName || t("profile.fallbackName")}
+                size={ACCOUNT_AVATAR_SIZE}
+                tooltip={false}
+              />
+            </div>
             <div className="min-w-0">
               <p className="text-xs font-medium text-fg-brand">{t("profile.eyebrow")}</p>
               <h2 className="mt-2 text-xl font-semibold break-words">
@@ -50,7 +52,7 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
               </p>
             </div>
           </div>
-          <div className="min-w-0 border-t border-border pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <div className="min-w-0 rounded-t-card bg-surface p-5 text-fg md:m-2 md:rounded-control md:p-5">
             <p className="text-xs text-fg-muted">{t("fields.email")}</p>
             <p className="mt-1 text-sm font-medium break-all">{me.email}</p>
             <div className="mt-3 flex items-center gap-2 text-xs text-success">
