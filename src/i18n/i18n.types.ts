@@ -1,8 +1,12 @@
+import type richText from "./messages/en/richText.json";
+import type learnerReview from "./messages/en/learnerReview.json";
+import type learnerLibrary from "./messages/en/learnerLibrary.json";
 import type { MessageKeys, NestedKeyOf } from "next-intl";
 import type account from "./messages/en/account.json";
 import type admin from "./messages/en/admin.json";
 import type adminAccess from "./messages/en/adminAccess.json";
 import type adminAi from "./messages/en/adminAi.json";
+import type learnerPractice from "./messages/en/learnerPractice.json";
 import type instructor from "./messages/en/instructor.json";
 import type adminContent from "./messages/en/adminContent.json";
 import type messaging from "./messages/en/messaging.json";
@@ -26,6 +30,10 @@ export type AppMessages = {
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
   instructor: typeof instructor;
+  richText: typeof richText;
+  learnerPractice: typeof learnerPractice;
+  learnerLibrary: typeof learnerLibrary;
+  learnerReview: typeof learnerReview;
   messaging: typeof messaging;
   notification: typeof notification;
   learning: typeof learning;

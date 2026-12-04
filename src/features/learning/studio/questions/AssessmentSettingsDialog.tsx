@@ -1,10 +1,13 @@
 "use client";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { InstructorRichTextField } from "../shared/InstructorRichTextField";
+import { richTextFromPlain } from "@/ui/editor/richText.document";
+import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
 import { Button } from "@astryxdesign/core/Button";
 import {
   ASSESSMENT_SETTINGS_DEFAULT,
@@ -28,6 +31,13 @@ export function AssessmentSettingsDialog({
     preview = useInstructorPreview();
   const course = preview.model.courses.find((item) => item.course.slug === courseSlug);
   const assessment = course?.versioning.assessments.find((item) => item.id === assessmentId);
+  const assets = useMemo(
+    () => (course ? authoringAssets(course, preview.model.revokedAuthoringAssets) : []),
+    [course, preview.model.revokedAuthoringAssets],
+  );
+  const [instructions, setInstructions] = useState(
+    assessment?.settings?.instructions ?? richTextFromPlain(""),
+  );
   const [title, setTitle] = useState(assessment?.title ?? ""),
     [lessonId, setLesson] = useState(assessment?.lessonId ?? course?.lessons[0]?.id ?? ""),
     [duration, setDuration] = useState(
@@ -57,7 +67,12 @@ export function AssessmentSettingsDialog({
         title,
         lessonId,
         expectedRevision,
-        settings: { durationMinutes: Number(duration), maxAttempts: Number(attempts), feedback },
+        settings: {
+          durationMinutes: Number(duration),
+          maxAttempts: Number(attempts),
+          feedback,
+          instructions,
+        },
         confirmed,
       },
       generation,
@@ -92,6 +107,14 @@ export function AssessmentSettingsDialog({
         />
         <TextInput label={t("duration")} value={duration} onChange={setDuration} inputMode="numeric" />
         <TextInput label={t("attempts")} value={attempts} onChange={setAttempts} inputMode="numeric" />
+        <InstructorRichTextField
+          id={`assessment-instructions-${assessmentId ?? courseSlug}`}
+          label={tRoot("documents.instructions")}
+          value={instructions}
+          onChange={setInstructions}
+          assets={assets}
+          isDisabled={pending}
+        />
         <Selector
           label={t("feedback")}
           value={feedback}

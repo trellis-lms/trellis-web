@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { TextArea } from "@astryxdesign/core/TextArea";
+import { InstructorRichTextField } from "../shared/InstructorRichTextField";
+import { richTextFromPlain, richTextPlain } from "@/ui/editor/richText.document";
+import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
 import { Selector } from "@astryxdesign/core/Selector";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Button } from "@astryxdesign/core/Button";
@@ -41,6 +43,10 @@ export function InstructorLessonEditor({
       : t(`errors.${code}`);
   const tKinds = useTranslations("learning.lessonKinds");
   const preview = useInstructorPreview();
+  const assets = useMemo(
+    () => authoringAssets(record, preview.model.revokedAuthoringAssets),
+    [record, preview.model.revokedAuthoringAssets],
+  );
   const canEdit = preview.canEdit && !readOnly;
   const draft = readOnly
     ? { value: { ...lesson, duration: String(lesson.durationMinutes) }, expectedRevision: 0 }
@@ -55,6 +61,8 @@ export function InstructorLessonEditor({
     input.title !== lesson.title ||
     input.kind !== lesson.kind ||
     input.description !== lesson.description ||
+    JSON.stringify(input.descriptionDocument ?? richTextFromPlain(input.description)) !==
+      JSON.stringify(lesson.descriptionDocument ?? richTextFromPlain(lesson.description)) ||
     input.duration !== String(lesson.durationMinutes);
   const change = (values: Partial<typeof input>) => {
     preview.updateDraft(record, lesson, { ...input, ...values });
@@ -147,19 +155,16 @@ export function InstructorLessonEditor({
             }
           />
         </div>
-        <TextArea
+        <InstructorRichTextField
+          id={`lesson-document-${record.course.slug}-${lesson.id}`}
           label={t("course.description")}
-          value={input.description}
-          onChange={(description) => change({ description })}
-          rows={4}
-          isRequired
+          value={input.descriptionDocument ?? richTextFromPlain(input.description)}
+          assets={assets}
+          onChange={(descriptionDocument) =>
+            change({ descriptionDocument, description: richTextPlain(descriptionDocument) })
+          }
           isReadOnly={!canEdit}
           isDisabled={pending}
-          status={
-            error === INSTRUCTOR_ERRORS.REQUIRED && !input.description.trim()
-              ? { type: FIELD_ERROR, message: t("errors.required") }
-              : undefined
-          }
         />
         {error ? (
           <p role="alert" className="text-sm text-danger">

@@ -47,11 +47,13 @@ const LearningMobileNav = dynamic(() =>
 
 type NavKey = Parameters<ReturnType<typeof useTranslations<"learning.nav">>>[0];
 
-type NavItem = {
+export type NavItem = {
   key: NavKey;
   icon: LucideIcon;
   href: string;
   hasDot?: boolean;
+  isDisabled?: boolean;
+  matchDescendants?: boolean;
 };
 
 export type NavGroup = {
@@ -115,6 +117,7 @@ const NAV_ITEM_CLASSES =
   "flex shrink-0 items-center gap-3 rounded-control px-3 py-2.5 text-sm whitespace-nowrap";
 
 export type LearningShellProps = {
+  navigation?: readonly NavGroup[];
   instructorPreview?: boolean;
   role?: ShellRole;
   children: ReactNode;
@@ -129,9 +132,11 @@ export function LearningShell({
   role = SHELL_ROLES.LEARNER,
   children,
   instructorPreview = false,
+  navigation,
 }: LearningShellProps) {
   const groups =
-    role === SHELL_ROLES.INSTRUCTOR
+    navigation ??
+    (role === SHELL_ROLES.INSTRUCTOR
       ? instructorPreview
         ? INSTRUCTOR_NAV.map((group, index) => ({
             ...group,
@@ -152,7 +157,7 @@ export function LearningShell({
             ],
           }))
         : INSTRUCTOR_NAV
-      : LEARNER_NAV;
+      : LEARNER_NAV);
   // Layout state, so it survives navigation inside the area without a store or storage.
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Below `xl` there is no sidebar, so the same nav opens from a menu button in the top bar.
@@ -278,7 +283,22 @@ function NavGroupList({ group, isCollapsed }: { group: NavGroup; isCollapsed: bo
       ) : null}
       <ul className="flex flex-col gap-1">
         {group.items.map((item) => {
-          const isCurrent = pathname === item.href;
+          const isCurrent =
+            pathname === item.href || Boolean(item.matchDescendants && pathname.startsWith(`${item.href}/`));
+          if (item.isDisabled)
+            return (
+              <li key={item.key}>
+                <span
+                  role="link"
+                  aria-disabled="true"
+                  title={tNav("previewSoon")}
+                  className={cn(NAV_ITEM_CLASSES, "text-fg-subtle", isCollapsed && "justify-center px-0")}
+                >
+                  <Icon icon={item.icon} size="md" />
+                  {isCollapsed ? null : <span className="truncate">{tNav(item.key)}</span>}
+                </span>
+              </li>
+            );
           return (
             <li key={item.key}>
               <Link

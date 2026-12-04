@@ -1,0 +1,76 @@
+{
+  "banner": "Bản xem thử học viên · dữ liệu mẫu · thay đổi chỉ trong phiên và đặt lại khi tải lại trang.",
+  "scenarios": "Kịch bản mô phỏng",
+  "persona": "Học viên mẫu",
+  "access": "Quyền học",
+  "screen": "Trạng thái màn hình",
+  "outcome": "Kết quả thao tác tiếp theo",
+  "reset": "Đặt lại mô phỏng",
+  "retry": "Thử lại",
+  "welcome": "Chào {name}",
+  "homeTitle": "Dành một chút thời gian để luyện tập",
+  "homeNote": "Tiếp tục bài học mẫu theo nhịp của bạn. Tất cả khóa học đều miễn phí.",
+  "continueTitle": "Tiếp tục học",
+  "courseCount": "{count} khóa có thể học",
+  "freeCourse": "Khóa học miễn phí",
+  "completion": "Tiến độ hoàn thành khóa",
+  "continue": "Học tiếp bài này",
+  "viewCourse": "Xem khóa học",
+  "accessUnavailable": "Quyền học không khả dụng trong kịch bản này.",
+  "privacyTitle": "Lựa chọn dữ liệu của bạn",
+  "privacyNote": "Cá nhân hóa, luyện giọng nói và lưu lịch sử Tutor mặc định tắt trong mô phỏng. Không thay đổi tài khoản thật hoặc gửi dữ liệu ra dịch vụ.",
+  "enabled": "Đã bật trong mô phỏng",
+  "disabled": "Đang tắt",
+  "backHome": "Về trang học tập",
+  "edition": "Đang học phiên bản: {version}",
+  "courseNote": "Bài học thuộc lượt tham gia mẫu của bạn. Phiên bản và kết quả chính thức được giữ nguyên.",
+  "lessons": "Các bài học",
+  "lessonUnavailable": "Chưa khả dụng",
+  "lessonDuration": "Khoảng {minutes} phút",
+  "sourceUnavailable": "Nguồn không khả dụng. Nội dung học từ nguồn này đã được ẩn.",
+  "sources": "Nguồn học liệu",
+  "officialNote": "Mở bản xem thử không đánh dấu hoàn thành bài, đổi điểm hoặc chuyển bạn sang phiên bản khác.",
+  "personas": {
+    "learner": "Minh Anh · học viên mẫu",
+    "otherLearner": "Taylor Reed · học viên khác",
+    "noAccess": "Chưa được phân công học"
+  },
+  "accessStates": {
+    "available": "Có thể truy cập",
+    "expired": "Đã hết hạn",
+    "revoked": "Đã thu hồi"
+  },
+  "screenStates": {
+    "loading": "Đang tải",
+    "empty": "Chưa có dữ liệu",
+    "error": "Có lỗi",
+    "notFound": "Không khả dụng",
+    "ready": "Có dữ liệu"
+  },
+  "outcomes": {
+    "success": "Thành công",
+    "failure": "Lưu thất bại",
+    "conflict": "Thông tin đã thay đổi"
+  },
+  "states": {
+    "error": "Chưa mở được màn hình",
+    "errorNote": "Hãy thử lại. Công việc đã lưu trong phiên mô phỏng vẫn được giữ.",
+    "empty": "Chưa có nội dung để hiển thị",
+    "emptyNote": "Kiểm tra phân công học mẫu hoặc đặt lại mô phỏng.",
+    "notFound": "Nội dung học này không khả dụng",
+    "notFoundNote": "Quay về các khóa được phép học và kiểm tra quyền truy cập."
+  },
+  "consents": {
+    "personalization": "Gợi ý cá nhân hóa",
+    "voice": "Luyện giọng nói",
+    "tutorHistory": "Lưu lịch sử Tutor"
+  },
+  "errors": {
+    "notFound": "Mục này không khả dụng.",
+    "required": "Điền đủ thông tin bắt buộc.",
+    "conflict": "Mục đang lưu đã thay đổi. Kiểm tra lại trước khi thử.",
+    "failure": "Thao tác mô phỏng thất bại. Nội dung nhập vẫn được giữ.",
+    "duplicate": "Mục này đã được lưu.",
+    "consent": "Kiểm tra lựa chọn dữ liệu cần thiết trước."
+  }
+}

@@ -1,3 +1,5 @@
+import { validAuthoringDocument } from "./authoringDocument.preview";
+import { richTextPlain, richAssetIds } from "@/ui/editor/richText.document";
 import { VERSION_ERRORS } from "./courseVersion.constants";
 import { LESSON_KINDS } from "@/entities/learning/learning.constants";
 import {
@@ -111,6 +113,12 @@ export function saveInstructorLesson(
   if (
     !command.lesson.title.trim() ||
     !command.lesson.description.trim() ||
+    (command.lesson.descriptionDocument !== undefined &&
+      (!validAuthoringDocument(command.lesson.descriptionDocument, command.courseSlug) ||
+        !richTextPlain(command.lesson.descriptionDocument).trim() ||
+        richAssetIds(command.lesson.descriptionDocument).some((id) =>
+          model.revokedAuthoringAssets.includes(id),
+        ))) ||
     !Object.values(LESSON_KINDS).includes(command.lesson.kind)
   ) {
     return { ok: false, error: INSTRUCTOR_ERRORS.REQUIRED };
@@ -141,6 +149,9 @@ export function saveInstructorLesson(
     ...original,
     title: command.lesson.title.trim(),
     description: command.lesson.description.trim(),
+    descriptionDocument: command.lesson.descriptionDocument
+      ? structuredClone(command.lesson.descriptionDocument)
+      : undefined,
     kind: command.lesson.kind,
     durationMinutes,
   };

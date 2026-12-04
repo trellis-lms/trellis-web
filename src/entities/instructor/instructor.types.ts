@@ -39,6 +39,7 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  revokedAuthoringAssets: string[];
   importedPackages: string[];
   toolLinks: ToolLink[];
   learningDocuments: LearningDocument[];

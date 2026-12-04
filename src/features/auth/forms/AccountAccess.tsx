@@ -62,9 +62,9 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
       aria-labelledby="account-access-title"
       className="overflow-hidden rounded-card border border-border bg-surface"
     >
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-5 md:p-6">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-info-subtle p-5 md:p-6">
         <div className="flex min-w-0 items-start gap-3">
-          <IconTile icon={ShieldCheck} />
+          <IconTile icon={ShieldCheck} className="bg-surface text-fg-brand" />
           <div className="min-w-0">
             <h2 id="account-access-title" className="text-lg font-semibold">
               {t("access.title")}
@@ -74,7 +74,7 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
             </p>
           </div>
         </div>
-        <p className="rounded-control bg-info-subtle px-3 py-2 text-xs font-medium text-fg-brand">
+        <p className="rounded-control bg-surface px-3 py-2 text-xs font-medium text-fg-brand">
           {t(fullAdmin ? "access.groupCount" : "access.count", {
             count: formatNumber(count, locale),
             total: formatNumber(
@@ -103,7 +103,7 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
                 <details
                   key={feature.key}
                   open={opened.has(feature.key)}
-                  className="group min-w-0 overflow-hidden rounded-control border border-border"
+                  className="group min-w-0 overflow-hidden rounded-control border border-border open:border-brand/40"
                   onToggle={(event) => {
                     const isOpen = event.currentTarget.open;
                     setOpened((current) => {
@@ -120,8 +120,8 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
                     });
                   }}
                 >
-                  <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 hover:bg-surface-hover">
-                    <Icon icon={FEATURE_ICONS[feature.key]} size="sm" className="shrink-0 text-fg-muted" />
+                  <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 group-open:bg-canvas hover:bg-surface-hover">
+                    <IconTile icon={FEATURE_ICONS[feature.key]} className="size-8" />
                     <h4 className="min-w-0 flex-1 text-sm font-medium">{t(`groups.${feature.key}`)}</h4>
                     <span className="shrink-0 text-xs text-fg-muted">
                       {t("access.actions", { count: formatNumber(feature.capabilities.length, locale) })}

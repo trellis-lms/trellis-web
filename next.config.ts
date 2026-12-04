@@ -28,6 +28,18 @@ const nextConfig: NextConfig = {
   output,
   reactStrictMode: true,
   poweredByHeader: false,
+  turbopack: {},
+  webpack(config, { isServer }) {
+    // Keep route-specific controls out of larger shared chunks as authoring features grow.
+    if (
+      !isServer &&
+      config.optimization?.splitChunks &&
+      typeof config.optimization.splitChunks === "object"
+    ) {
+      config.optimization.splitChunks.minSize = 10_000;
+    }
+    return config;
+  },
   async headers() {
     return [
       {

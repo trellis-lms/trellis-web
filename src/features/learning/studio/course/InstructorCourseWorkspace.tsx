@@ -21,6 +21,7 @@ const LessonToolPanel = dynamic(() =>
 const LessonAccessPanel = dynamic(() =>
   import("../resources/LessonAccessPanel").then((module) => module.LessonAccessPanel),
 );
+import { InstructorCourseOverview } from "./InstructorCourseOverview";
 import { InstructorLessonEditor } from "./InstructorLessonEditor";
 
 export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }) {
@@ -118,6 +119,12 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
             : null}
         </div>
       </section>
+      <InstructorCourseOverview
+        key={`${versionId}:overview`}
+        record={record}
+        document={course.descriptionDocument}
+        readOnly={readOnly || !preview.canEdit}
+      />
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <section className="min-w-0 rounded-card border border-border bg-surface p-4">
           <h2 className="flex items-center gap-2 text-base font-semibold">

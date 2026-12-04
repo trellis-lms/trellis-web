@@ -1,0 +1,76 @@
+{
+  "banner": "Learner preview · sample data · changes stay in this session and reset on reload.",
+  "scenarios": "Preview scenarios",
+  "persona": "Sample learner",
+  "access": "Learning access",
+  "screen": "Screen state",
+  "outcome": "Next action outcome",
+  "reset": "Reset preview",
+  "retry": "Try again",
+  "welcome": "Welcome, {name}",
+  "homeTitle": "Make room for a little practice",
+  "homeNote": "Pick up your sample lesson at your own pace. All courses are free.",
+  "continueTitle": "Continue learning",
+  "courseCount": "{count, plural, one {# available course} other {# available courses}}",
+  "freeCourse": "Free course",
+  "completion": "Course completion",
+  "continue": "Continue lesson",
+  "viewCourse": "View course",
+  "accessUnavailable": "Learning access is unavailable in this scenario.",
+  "privacyTitle": "Your data choices",
+  "privacyNote": "Personalization, voice practice and Tutor history start off in this preview. They do not change your real account or send data to a service.",
+  "enabled": "Enabled in preview",
+  "disabled": "Off",
+  "backHome": "Back to learning",
+  "edition": "Pinned edition: {version}",
+  "courseNote": "This lesson belongs to your sample enrollment. The edition and official results stay unchanged.",
+  "lessons": "Lessons",
+  "lessonUnavailable": "Not available yet",
+  "lessonDuration": "About {minutes} minutes",
+  "sourceUnavailable": "The source is unavailable. Its teaching content is hidden.",
+  "sources": "Teaching sources",
+  "officialNote": "Opening this preview does not mark the lesson complete, change your grade or enroll you in another edition.",
+  "personas": {
+    "learner": "Minh Anh · sample learner",
+    "otherLearner": "Taylor Reed · another learner",
+    "noAccess": "No assigned learning"
+  },
+  "accessStates": {
+    "available": "Available",
+    "expired": "Expired",
+    "revoked": "Withdrawn"
+  },
+  "screenStates": {
+    "loading": "Loading",
+    "empty": "No data",
+    "error": "Error",
+    "notFound": "Unavailable",
+    "ready": "Ready"
+  },
+  "outcomes": {
+    "success": "Success",
+    "failure": "Save failure",
+    "conflict": "Changed information"
+  },
+  "states": {
+    "error": "We could not open this screen",
+    "errorNote": "Try again. Saved preview work stays in this session.",
+    "empty": "Nothing to show yet",
+    "emptyNote": "Check your sample learning assignment or reset the preview.",
+    "notFound": "This learning content is unavailable",
+    "notFoundNote": "Return to your permitted courses and review your learning access."
+  },
+  "consents": {
+    "personalization": "Personalized suggestions",
+    "voice": "Voice practice",
+    "tutorHistory": "Tutor conversation history"
+  },
+  "errors": {
+    "notFound": "This item is unavailable.",
+    "required": "Complete the required information.",
+    "conflict": "The saved item changed. Review it before trying again.",
+    "failure": "The preview action failed. Your draft is kept.",
+    "duplicate": "This item is already saved.",
+    "consent": "Review the required data choice first."
+  }
+}

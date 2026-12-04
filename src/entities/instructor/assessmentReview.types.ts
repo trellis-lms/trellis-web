@@ -1,5 +1,7 @@
+import type { RichDocument } from "@/ui/editor/richText.types";
 import type { ASSESSMENT_FEEDBACK } from "./assessmentReview.constants";
 export type AssessmentSettings = {
+  instructions?: RichDocument;
   durationMinutes: number;
   maxAttempts: number;
   feedback: (typeof ASSESSMENT_FEEDBACK)[keyof typeof ASSESSMENT_FEEDBACK];

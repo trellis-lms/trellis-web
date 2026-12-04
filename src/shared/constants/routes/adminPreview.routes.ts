@@ -17,6 +17,7 @@ export const ADMIN_PREVIEW_ROUTES = {
   audit: "/admin-preview/audit",
   privacy: "/admin-preview/privacy-requests",
   settings: "/admin-preview/settings",
+  maintenance: "/admin-preview/settings/maintenance",
   flags: "/admin-preview/settings/feature-flags",
   announcements: "/admin-preview/announcements",
   events: "/admin-preview/operations/events",

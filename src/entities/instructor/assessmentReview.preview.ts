@@ -1,3 +1,5 @@
+import { validAuthoringDocument } from "./authoringDocument.preview";
+import { richAssetIds } from "@/ui/editor/richText.document";
 import { instructorCan, instructorCanReadCourse } from "./instructor.preview";
 import {
   INSTRUCTOR_CAPABILITIES as C,
@@ -84,6 +86,9 @@ export function applyAssessmentSettings(
   if (course.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
   const settings = command.settings;
   if (
+    (settings.instructions !== undefined &&
+      (!validAuthoringDocument(settings.instructions, command.courseSlug) ||
+        richAssetIds(settings.instructions).some((id) => model.revokedAuthoringAssets.includes(id)))) ||
     !command.confirmed ||
     !command.title.trim() ||
     !course.lessons.some((item) => item.id === command.lessonId) ||

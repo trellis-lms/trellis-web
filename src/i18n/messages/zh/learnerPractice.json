@@ -1,0 +1,76 @@
+{
+  "banner": "学员预览 · 示例数据 · 修改仅保留在本次会话，刷新后重置。",
+  "scenarios": "预览场景",
+  "persona": "示例学员",
+  "access": "学习权限",
+  "screen": "页面状态",
+  "outcome": "下次操作结果",
+  "reset": "重置预览",
+  "retry": "重试",
+  "welcome": "欢迎，{name}",
+  "homeTitle": "留一点时间练习",
+  "homeNote": "按自己的节奏继续示例课时。所有课程均免费。",
+  "continueTitle": "继续学习",
+  "courseCount": "{count} 门可学习课程",
+  "freeCourse": "免费课程",
+  "completion": "课程完成进度",
+  "continue": "继续此课时",
+  "viewCourse": "查看课程",
+  "accessUnavailable": "此场景中的学习权限不可用。",
+  "privacyTitle": "你的数据选择",
+  "privacyNote": "此预览默认关闭个性化、语音练习及 Tutor 历史，不更改真实账户或发送数据。",
+  "enabled": "预览中已启用",
+  "disabled": "已关闭",
+  "backHome": "返回学习主页",
+  "edition": "固定学习版本：{version}",
+  "courseNote": "此课时属于你的示例选课，课程版本及正式成绩保持不变。",
+  "lessons": "课时列表",
+  "lessonUnavailable": "暂不可用",
+  "lessonDuration": "约 {minutes} 分钟",
+  "sourceUnavailable": "来源不可用，已隐藏相应教学内容。",
+  "sources": "教学来源",
+  "officialNote": "打开预览不会标记课时完成、更改成绩或切换课程版本。",
+  "personas": {
+    "learner": "Minh Anh · 示例学员",
+    "otherLearner": "Taylor Reed · 其他学员",
+    "noAccess": "未分配学习"
+  },
+  "accessStates": {
+    "available": "可访问",
+    "expired": "已过期",
+    "revoked": "已撤回"
+  },
+  "screenStates": {
+    "loading": "加载中",
+    "empty": "暂无数据",
+    "error": "出错",
+    "notFound": "不可用",
+    "ready": "就绪"
+  },
+  "outcomes": {
+    "success": "成功",
+    "failure": "保存失败",
+    "conflict": "信息已更改"
+  },
+  "states": {
+    "error": "暂时无法打开此页面",
+    "errorNote": "请重试，会话中已保存的预览工作仍保留。",
+    "empty": "暂无可展示内容",
+    "emptyNote": "检查示例学习分配或重置预览。",
+    "notFound": "此学习内容不可用",
+    "notFoundNote": "返回可学习课程并核对访问权限。"
+  },
+  "consents": {
+    "personalization": "个性化建议",
+    "voice": "语音练习",
+    "tutorHistory": "Tutor 对话历史"
+  },
+  "errors": {
+    "notFound": "此项目不可用。",
+    "required": "请填写必填信息。",
+    "conflict": "保存项目已更改，请核对后重试。",
+    "failure": "预览操作失败，已保留草稿。",
+    "duplicate": "此项目已保存。",
+    "consent": "请先核对所需的数据选择。"
+  }
+}

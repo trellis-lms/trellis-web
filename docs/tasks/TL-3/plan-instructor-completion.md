@@ -25,3 +25,20 @@ No backend/API/generated contract/auth-token changes. Existing 76 tooling tests 
 production bundle budgets (unchanged), Astryx doctor and browser workflows verify each checkpoint.
 All courses are free; no pricing, payment, subscription or upgrade UI is authorized.
 T5 remains in force: no new feature test suites.
+
+## Owner-requested extensions — 2026-12-04
+
+The original checkpoints above have passed in the mock implementation; they did not include a
+rich text editor or a delivery/session workspace. This additive amendment supersedes only the
+assumption that no further Instructor UI was planned:
+
+| Checkpoint                               | Current owning plan/tickets                                              | Status and dependencies                                                                                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I10 — Shared rich text authoring         | [TL-141 / RE-0–RE-3](../TL-141/plan-rich-text-authoring.md)              | Implementation checkpoint; existing-course/lesson/assessment instructions, Visual/preview, image edit/alignment, tables/links, validated JSON source; [remaining acceptance](../TL-141/implementation-rich-text-authoring.md) |
+| I11 — Assessment delivery and operations | [TL-140 / AO-0–AO-5](../TL-140/plan-instructor-assessment-operations.md) | Planned; TL-142–146 cover settings/audience, participants/sharing, release/corrections, offline reconciliation and insights/activity/archive; reuse TL-27–32, consume TL-141 instead of duplicating editor                    |
+
+These are feature additions inside existing contexts, not new backend modules or a second grading
+engine. I9 remains the activity work folded into I7. The linked plans own the new detailed scope,
+open product policies and phase gates. No point/VIP/payment UI, real proctoring/OCR, raw unsafe HTML,
+historical-grade deletion or unapproved app-only capability is included. Learner L2–L5 and deferred
+Admin P6 are unchanged. This change updates plans/Jira only, not application source.

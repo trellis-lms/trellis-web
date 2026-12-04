@@ -41,7 +41,13 @@
     "resources": "资源",
     "cohorts": "教学小组",
     "courseAssignments": "课程分配",
-    "activity": "活动记录"
+    "activity": "活动记录",
+    "practiceLibrary": "词汇与语法",
+    "practiceReview": "卡片复习",
+    "aiTutor": "AI Tutor",
+    "pronunciation": "发音练习",
+    "privacy": "数据选择",
+    "previewSoon": "此预览暂不可用"
   },
   "languages": {
     "english": "英语",

@@ -171,6 +171,20 @@ function Workspace({ children }: { children: ReactNode }) {
           label={t("grading.revokeDelegation")}
           onClick={preview.revokeGradingDelegations}
         />
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            label={t("documents.revokeAssets")}
+            onClick={() => preview.setAuthoringAssetsAvailable(false)}
+          />
+          <Button
+            size="sm"
+            variant="ghost"
+            label={t("documents.restoreAssets")}
+            onClick={() => preview.setAuthoringAssetsAvailable(true)}
+          />
+        </div>
         <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />
       </details>
       <div key={`${preview.persona}:${preview.generation}`} className="min-w-0">

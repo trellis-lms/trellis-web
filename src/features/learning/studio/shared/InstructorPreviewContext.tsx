@@ -1,4 +1,5 @@
 "use client";
+import type { RichDocument } from "@/ui/editor/richText.types";
 import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview.types";
 import type { IntegrationCommand } from "@/entities/instructor/integration.types";
 import type { MaterialCommand } from "@/entities/instructor/material.types";
@@ -38,6 +39,14 @@ import type { ScreenState } from "@/ui/layout/PageShell";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  courseDocumentDraft: (record: InstructorCourse) => { value: RichDocument; expectedRevision: number };
+  updateCourseDocument: (record: InstructorCourse, value: RichDocument) => void;
+  reviewCourseDocument: (record: InstructorCourse) => void;
+  applyCourseDocument: (
+    command: { courseSlug: string; draftId: string; expectedRevision: number; document: RichDocument },
+    generation: number,
+  ) => InstructorResult;
+  setAuthoringAssetsAvailable: (available: boolean) => void;
   applyIntegration: (command: IntegrationCommand, generation: number) => InstructorResult;
   applyMaterial: (command: MaterialCommand, generation: number) => InstructorResult;
   applyAssessment: (command: AssessmentSettingsCommand, generation: number) => InstructorResult;

@@ -41,7 +41,13 @@
     "resources": "Tài nguyên",
     "cohorts": "Nhóm giảng dạy",
     "courseAssignments": "Các khóa đã giao",
-    "activity": "Nhật ký hoạt động"
+    "activity": "Nhật ký hoạt động",
+    "practiceLibrary": "Từ vựng & ngữ pháp",
+    "practiceReview": "Ôn thẻ ghi nhớ",
+    "aiTutor": "AI Tutor",
+    "pronunciation": "Luyện phát âm",
+    "privacy": "Lựa chọn dữ liệu",
+    "previewSoon": "Chưa khả dụng trong bản xem thử này"
   },
   "languages": {
     "english": "Tiếng Anh",
