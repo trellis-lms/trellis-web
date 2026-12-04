@@ -1,3 +1,4 @@
+import type { PracticeEntry } from "./practiceLibrary.types";
 import type { CourseArt, CourseLanguage } from "./learning.constants";
 import type {
   LEARNER_PERSONAS,
@@ -50,6 +51,7 @@ export type LearnerPreferences = {
   dailyMinutes: number;
 };
 export type LearnerPreviewModel = {
+  library: PracticeEntry[];
   courses: LearnerCourse[];
   sources: LearnerSource[];
   preferences: Record<string, LearnerPreferences>;

@@ -8,6 +8,7 @@ import {
   learnerCanReadSource,
 } from "@/entities/learning/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
+import { LessonSaveItems } from "../library/LessonSaveItems";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 export function LearnerPreviewCourse({
   courseSlug,
@@ -80,6 +81,7 @@ export function LearnerPreviewCourse({
           ) : (
             <p className="mt-4 rounded-control bg-warning-subtle p-3 text-sm">{t("sourceUnavailable")}</p>
           )}
+          {canRead ? <LessonSaveItems sourceIds={lesson.sourceIds} /> : null}
           <details className="mt-6 border-t border-border pt-4">
             <summary className="cursor-pointer text-sm font-medium">{t("sources")}</summary>
             <ul className="mt-3 space-y-3">

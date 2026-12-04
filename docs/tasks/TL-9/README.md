@@ -20,10 +20,10 @@ Sequence: Admin P4 → Chat C0–C3 → Admin P5. Other learner phases remain pl
 
 Current branch: `feat/TL-9-learner-mock`, baseline `6ee5b79`. Human Chat is complete and remains separate.
 
-| Document                                       | Purpose/current status                                    | Affected areas/contracts                                                                             | Commits                             |
-| ---------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [Learner execution](plan-learner-execution.md) | Current implementation sequence; L0 passed, L1–L5 planned | Learner preview routes, LearningShell navigation, typed course/source/privacy fixtures; no contracts | Parent `6ee5b79`; L0 in this change |
+| Document                                       | Purpose/current status                                                                    | Affected areas/contracts                                                                             | Commits                                                |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [Learner execution](plan-learner-execution.md) | Current implementation sequence; L0 passed; L1 library passed, review next; L2–L5 planned | Learner preview routes, LearningShell navigation, typed course/source/privacy fixtures; no contracts | Parent `6ee5b79`; L0 `21d3ee2`; library in this change |
 
-| [Learner verification](verification-learner-mock.md) | Current L0 evidence and mock boundaries | Protected learner preview, scoped fixtures, shared navigation and vi/en/zh; no contracts | L0 in this change |
+| [Learner verification](verification-learner-mock.md) | Current L0/library evidence and mock boundaries | Protected learner preview, scoped fixtures, shared navigation and vi/en/zh; no contracts | L0 `21d3ee2`; TL-50 in this change |
 
 The original Learner plan-only status is historical. No Jira status or runtime scope changed.

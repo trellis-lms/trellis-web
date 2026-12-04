@@ -1,3 +1,4 @@
+import { createPracticeLibrary } from "./practiceLibrary.fixtures";
 /** In-memory learner samples; replace with scoped learning/practice contracts at integration. No answer keys. */
 import { CATALOG_COURSES, COURSE_DETAIL } from "./course.fixtures";
 import {
@@ -117,6 +118,7 @@ export function createLearnerPreviewModel(): LearnerPreviewModel {
     });
   return {
     revision: 1,
+    library: createPracticeLibrary(),
     courses,
     sources: [
       {

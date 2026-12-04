@@ -6,9 +6,12 @@ import type {
   LearnerAccess,
   LearnerOutcome,
 } from "@/entities/learning/learnerPreview.types";
+import type { LibraryCommand, LibraryResult } from "@/entities/learning/practiceLibrary.types";
 import type { ScreenState } from "@/ui/layout/PageShell";
 export type LearnerPreviewContextValue = {
   model: LearnerPreviewModel;
+  runLibrary: (command: LibraryCommand, generation: number) => LibraryResult;
+  setSourcesAvailable: (available: boolean) => void;
   persona: LearnerPersona;
   setPersona: (value: LearnerPersona) => void;
   access: LearnerAccess;

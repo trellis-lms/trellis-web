@@ -1,3 +1,4 @@
+import type learnerLibrary from "./messages/en/learnerLibrary.json";
 import type { MessageKeys, NestedKeyOf } from "next-intl";
 import type account from "./messages/en/account.json";
 import type admin from "./messages/en/admin.json";
@@ -28,6 +29,7 @@ export type AppMessages = {
   adminContent: typeof adminContent;
   instructor: typeof instructor;
   learnerPractice: typeof learnerPractice;
+  learnerLibrary: typeof learnerLibrary;
   messaging: typeof messaging;
   notification: typeof notification;
   learning: typeof learning;

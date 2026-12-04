@@ -27,3 +27,24 @@ No feature tests added (T5). Auth-mock-off layout returns notFound by source ins
 run against a real backend. Access checks here are preview behavior, not backend authorization.
 No real AI, microphone, upload, privacy fulfillment, enrollment, official grade or completion
 mutation. All courses are free. L1–L5 remain planned at this checkpoint.
+
+## L1a — personal library / TL-50, 2026-12-04
+
+Jira [TL-50 — [UC-038] Save vocabulary and grammar for review](https://tama-nguyen.atlassian.net/browse/TL-50)
+was re-read (To Do). Added an isolated user-owned collection, vocabulary/grammar/lesson filters,
+term/meaning search, language/course/due filters, actual item details and lesson save controls.
+Repeated saves resolve to the existing item; new saves validate current source access. Personal
+notes use revision checks. Removal confirms the item and its schedule impact; cancel leaves it.
+Identity changes/reset invalidate delayed actions, and commands serialize the local snapshot.
+
+Browser: saved greeting from its real lesson, then saw the saved/open presentation; searched by
+meaning, saved a personal note, forced failure and retried with the draft preserved. Revoking source
+access hid its example/link while retaining the saved note. Confirm/cancel/remove returned to the
+collection; another learner saw only their own item, and switching identities on an open foreign
+detail returned generic unavailable. Mobile detail/lesson stayed 375px wide in dark mode.
+
+Retention of personal word/meaning/note after source withdrawal is an explicitly labelled preview
+policy, pending approval. This does not change real data retention or claim backend authorization.
+No external delivery/storage, grades or lesson completion changed. No feature tests under T5.
+TypeScript, ESLint, contracts, Prettier, 76 tooling tests, locale parity (2650 keys), production build
+and unchanged bundle budgets passed (38 warnings, 0 failures). Flashcard workflow TL-51 follows.

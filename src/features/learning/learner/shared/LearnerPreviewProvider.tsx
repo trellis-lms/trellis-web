@@ -5,10 +5,14 @@ import {
   LEARNER_PERSONAS,
   LEARNER_ACCESS,
   LEARNER_OUTCOMES,
+  LEARNER_ERRORS,
+  LEARNER_SOURCE_STATES,
+  LEARNER_IDENTITIES,
 } from "@/entities/learning/learnerPreview.constants";
 import { learnerCanOpenLesson } from "@/entities/learning/learnerPreview.selectors";
 import type { LearnerPersona, LearnerAccess, LearnerOutcome } from "@/entities/learning/learnerPreview.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
+import { applyLibraryCommand } from "@/entities/learning/practiceLibrary.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   const [model, setModel] = useState(createLearnerPreviewModel),
@@ -19,6 +23,16 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
     [generation, setGeneration] = useState(0),
     [selectedLessons, setSelectedLessons] = useState<Record<string, string>>({});
   const epoch = useRef(generation);
+  const current = useRef(model);
+  const actor = useRef(persona);
+  const currentAccess = useRef(access);
+  const nextOutcome = useRef(outcome);
+  // Commands update the in-memory snapshot before another event can observe it.
+  function updateModel(next: typeof model) {
+    current.current = next;
+    setModel(next);
+  }
+
   function invalidate() {
     epoch.current += 1;
     setGeneration(epoch.current);
@@ -34,18 +48,56 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         screen,
         generation,
         selectedLessons,
-        setOutcome,
+        setOutcome: (value) => {
+          nextOutcome.current = value;
+          setOutcome(value);
+        },
+        runLibrary: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
+          const result = applyLibraryCommand(
+            current.current,
+            command,
+            actor.current,
+            currentAccess.current,
+            nextOutcome.current,
+          );
+          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
+          setOutcome(LEARNER_OUTCOMES.SUCCESS);
+          if (result.result.ok) updateModel(result.model);
+          return result.result;
+        },
+        setSourcesAvailable: (available) => {
+          const owned = current.current.courses.filter(
+            (item) => item.learnerId === LEARNER_IDENTITIES[actor.current].id,
+          );
+          updateModel({
+            ...current.current,
+            sources: current.current.sources.map((item) =>
+              owned.some((course) => course.slug === item.courseSlug)
+                ? {
+                    ...item,
+                    state: available ? LEARNER_SOURCE_STATES.AVAILABLE : LEARNER_SOURCE_STATES.REVOKED,
+                  }
+                : item,
+            ),
+          });
+          invalidate();
+        },
         setScreen,
         setPersona: (value) => {
+          actor.current = value;
           setPersonaState(value);
           invalidate();
         },
         setAccess: (value) => {
+          currentAccess.current = value;
           setAccessState(value);
           invalidate();
         },
         reset: () => {
-          setModel(createLearnerPreviewModel());
+          updateModel(createLearnerPreviewModel());
+          currentAccess.current = LEARNER_ACCESS.AVAILABLE;
+          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
           setAccessState(LEARNER_ACCESS.AVAILABLE);
           setOutcome(LEARNER_OUTCOMES.SUCCESS);
           setScreen(SCREEN_STATES.READY);
