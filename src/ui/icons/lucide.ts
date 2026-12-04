@@ -73,6 +73,7 @@ export {
   Megaphone,
   Menu,
   MessageSquare,
+  Mic,
   Minus,
   MonitorSmartphone,
   Moon,

@@ -1,0 +1,30 @@
+"use client";
+import { createContext, useContext } from "react";
+import type {
+  LearnerPreviewModel,
+  LearnerPersona,
+  LearnerAccess,
+  LearnerOutcome,
+} from "@/entities/learning/learnerPreview.types";
+import type { ScreenState } from "@/ui/layout/PageShell";
+export type LearnerPreviewContextValue = {
+  model: LearnerPreviewModel;
+  persona: LearnerPersona;
+  setPersona: (value: LearnerPersona) => void;
+  access: LearnerAccess;
+  setAccess: (value: LearnerAccess) => void;
+  outcome: LearnerOutcome;
+  setOutcome: (value: LearnerOutcome) => void;
+  screen: ScreenState;
+  setScreen: (value: ScreenState) => void;
+  generation: number;
+  reset: () => void;
+  selectedLessons: Record<string, string>;
+  selectLesson: (courseSlug: string, id: string) => void;
+};
+export const LearnerPreviewContext = createContext<LearnerPreviewContextValue | null>(null);
+export function useLearnerPreview(): LearnerPreviewContextValue {
+  const value = useContext(LearnerPreviewContext);
+  if (!value) throw new Error("Learner preview requires its provider");
+  return value;
+}

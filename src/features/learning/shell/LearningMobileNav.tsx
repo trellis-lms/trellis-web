@@ -44,19 +44,38 @@ export function LearningMobileNav({
               .flatMap((group) => group.items)
               .map((item) => (
                 <li key={item.key}>
-                  <Link
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={cn(
-                      MOBILE_NAV_ITEM_CLASSES,
-                      "w-full text-fg-muted hover:bg-surface-hover hover:text-fg",
-                      pathname === item.href && "bg-info-subtle font-medium text-fg-brand",
-                    )}
-                  >
-                    <Icon icon={item.icon} size="sm" />
-                    {tNav(item.key)}
-                  </Link>
+                  {item.isDisabled ? (
+                    <span
+                      role="link"
+                      aria-disabled="true"
+                      title={tNav("previewSoon")}
+                      className={cn(MOBILE_NAV_ITEM_CLASSES, "text-fg-subtle")}
+                    >
+                      <Icon icon={item.icon} size="sm" />
+                      {tNav(item.key)}
+                    </span>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={
+                        pathname === item.href ||
+                        (item.matchDescendants && pathname.startsWith(`${item.href}/`))
+                          ? "page"
+                          : undefined
+                      }
+                      className={cn(
+                        MOBILE_NAV_ITEM_CLASSES,
+                        "w-full text-fg-muted hover:bg-surface-hover hover:text-fg",
+                        (pathname === item.href ||
+                          (item.matchDescendants && pathname.startsWith(`${item.href}/`))) &&
+                          "bg-info-subtle font-medium text-fg-brand",
+                      )}
+                    >
+                      <Icon icon={item.icon} size="sm" />
+                      {tNav(item.key)}
+                    </Link>
+                  )}
                 </li>
               ))}
           </ul>

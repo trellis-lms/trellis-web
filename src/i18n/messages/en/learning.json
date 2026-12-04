@@ -41,7 +41,13 @@
     "resources": "Resources",
     "cohorts": "Teaching groups",
     "courseAssignments": "Course assignments",
-    "activity": "Activity history"
+    "activity": "Activity history",
+    "practiceLibrary": "Words & grammar",
+    "practiceReview": "Flashcard review",
+    "aiTutor": "AI Tutor",
+    "pronunciation": "Pronunciation",
+    "privacy": "Data choices",
+    "previewSoon": "Not available in this preview yet"
   },
   "languages": {
     "english": "English",
