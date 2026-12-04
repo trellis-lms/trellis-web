@@ -4,7 +4,6 @@ import {
   SAVED_KINDS,
   STUDY_SESSION_STATES,
   type LearnerNote,
-  type MessageThread,
   type SavedItem,
   type StudySession,
 } from "./library.types";
@@ -78,36 +77,6 @@ export const LEARNER_NOTES: readonly LearnerNote[] = [
       "The third tone is rarely said in full — it dips and stops.",
       "Practise tone pairs, not single syllables.",
     ],
-  },
-];
-
-export const MESSAGE_THREADS: readonly MessageThread[] = [
-  {
-    id: "thread-ms-chen",
-    correspondent: "Ms Chen",
-    role: "instructor",
-    courseTitle: "Chinese I: Foundations",
-    lastMessage: "Your tone practice is improving. Try the Unit 4 recording before Friday.",
-    lastMessageAt: "2026-01-26T14:02:00Z",
-    unreadCount: 2,
-  },
-  {
-    id: "thread-mr-hughes",
-    correspondent: "Mr Hughes",
-    role: "instructor",
-    courseTitle: "English for Everyday Communication",
-    lastMessage: "I have left feedback on your Lesson 5 writing task.",
-    lastMessageAt: "2026-01-23T08:41:00Z",
-    unreadCount: 0,
-  },
-  {
-    id: "thread-support",
-    correspondent: "Trellis support",
-    role: "support",
-    courseTitle: "Account",
-    lastMessage: "Your certificate download should work now. Let us know if it does not.",
-    lastMessageAt: "2026-01-14T16:20:00Z",
-    unreadCount: 0,
   },
 ];
 
