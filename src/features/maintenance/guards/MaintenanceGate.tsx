@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { MaintenanceAdminLogin } from "@/features/auth/shared/MaintenanceAdminLogin";
+import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { useMe } from "@/entities/auth/auth.queries";
 import { useSession } from "@/entities/auth/auth.session";
@@ -10,6 +10,9 @@ import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.rou
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { MaintenancePage } from "../pages/MaintenancePage";
+const MaintenanceAdminLogin = dynamic(() =>
+  import("@/features/auth/shared/MaintenanceAdminLogin").then((module) => module.MaintenanceAdminLogin),
+);
 export function MaintenanceGate({ children }: { children: ReactNode }) {
   const t = useTranslations("adminAccess.maintenance");
   const state = useMaintenancePreview();

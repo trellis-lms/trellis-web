@@ -87,6 +87,7 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
             <Switch
               size="sm"
               label={t("enable")}
+              description={t("toggleHint")}
               value={enabled}
               onChange={(value) => {
                 setEnabled(value);

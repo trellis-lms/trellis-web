@@ -697,6 +697,7 @@
     "recoveryHint": "The platform is under maintenance. Only the Admin account can enter; learner and instructor accounts still receive the maintenance notice.",
     "backToNotice": "Back to maintenance notice",
     "verifying": "Verifying access…",
-    "unavailable": "Configuration unavailable · access temporarily blocked"
+    "unavailable": "Configuration unavailable · access temporarily blocked",
+    "toggleHint": "Changes apply only after saving."
   }
 }
