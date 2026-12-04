@@ -1,3 +1,4 @@
+import { ACCOUNT_PREVIEW_USER_IDS } from "@/entities/auth/account.constants";
 import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
 
 /**
@@ -14,14 +15,14 @@ export type SeedUser = {
 
 export const SEED_USERS: readonly SeedUser[] = [
   {
-    id: "u-member",
+    id: ACCOUNT_PREVIEW_USER_IDS.MEMBER,
     email: "member@example.test",
     password: "member-pass",
     displayName: "Minh Anh",
     permissions: [PERMISSIONS.NOTIFICATION_READ],
   },
   {
-    id: "u-admin",
+    id: ACCOUNT_PREVIEW_USER_IDS.ADMIN,
     email: "admin@example.test",
     password: "admin-pass",
     displayName: "Lan Chi",

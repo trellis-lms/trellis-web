@@ -45,6 +45,7 @@ export function AdminCollection<T extends Record<string, unknown>>({
   actions,
   filters,
   children,
+  renderMobileRow,
 }: {
   title: string;
   description: string;
@@ -55,6 +56,7 @@ export function AdminCollection<T extends Record<string, unknown>>({
   actions?: ReactNode;
   filters?: ReactNode;
   children?: ReactNode;
+  renderMobileRow?: (row: T) => ReactNode;
 }) {
   const t = useTranslations("adminAccess");
   const [query, setQuery] = useState("");
@@ -77,9 +79,26 @@ export function AdminCollection<T extends Record<string, unknown>>({
         {filters}
         {children}
         {matching.length ? (
-          <div className="min-w-0 rounded-control border border-border bg-surface">
-            <Table data={matching.slice(0, limit)} columns={columns} idKey={ROW_ID_KEY} hasHover />
-          </div>
+          <>
+            {renderMobileRow ? (
+              <ul className="divide-y divide-border rounded-control border border-border bg-surface md:hidden">
+                {matching.slice(0, limit).map((row) => (
+                  <li key={String(row[ROW_ID_KEY])} className="min-w-0 p-4">
+                    {renderMobileRow(row)}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <div
+              className={
+                renderMobileRow
+                  ? "hidden min-w-0 rounded-control border border-border bg-surface md:block"
+                  : "min-w-0 rounded-control border border-border bg-surface"
+              }
+            >
+              <Table data={matching.slice(0, limit)} columns={columns} idKey={ROW_ID_KEY} hasHover />
+            </div>
+          </>
         ) : (
           <EmptyState title={t("states.empty")} description={t("users.clearHint")} />
         )}

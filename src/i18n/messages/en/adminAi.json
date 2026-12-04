@@ -88,7 +88,8 @@
     "retries": "This task has reached its allowed number of attempts. Review the cause before requesting further work.",
     "duplicate": "Another attempt is active or a result already completed. Follow the existing attempt instead of creating a duplicate.",
     "state": "This action is not available in the current state, or a cost confirmation is still pending.",
-    "failure": "The demonstration could not complete this request. Nothing changed; your entries are kept for retry."
+    "failure": "The demonstration could not complete this request. Nothing changed; your entries are kept for retry.",
+    "source": "The recorded source is no longer permitted in this scope. Ask the data steward to review its rights before retrying."
   },
   "providerDescription": "Choose approved AI services and models for upcoming work, without handling secret keys.",
   "providerScopeNote": "These service settings apply across the platform. Organization managers can review their own tasks and budgets in the other sections.",

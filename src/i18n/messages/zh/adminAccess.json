@@ -6,7 +6,8 @@
     "navigation": "管理导航",
     "upcoming": "后续功能",
     "back": "返回学习平台",
-    "openMenu": "菜单"
+    "openMenu": "菜单",
+    "content": "管理内容"
   },
   "preview": {
     "banner": "交互预览 · 仅示例数据 · 刷新后重置",
@@ -40,7 +41,9 @@
     "replayer": "系统操作员 · 失败任务恢复",
     "rebuilder": "系统操作员 · 数据同步",
     "technical": "技术操作员 · 仅诊断",
-    "aiOperator": "AI 操作员"
+    "aiOperator": "AI 操作员",
+    "contentReviewer": "内容审核人员 · Academy",
+    "dataSteward": "数据管理员"
   },
   "screenStates": {
     "ready": "就绪",
@@ -72,7 +75,7 @@
     "providers": "AI 服务与预算",
     "runs": "AI 任务",
     "questions": "题目审核",
-    "datasets": "文档来源",
+    "datasets": "教学资料",
     "evaluations": "AI 质量评估",
     "analytics": "学习分析",
     "settings": "平台设置",
@@ -87,15 +90,15 @@
     "lab": "Learning Lab"
   },
   "capabilities": {
-    "portalAccess": "进入管理中心",
+    "portalAccess": "进入管理区域",
     "readUsers": "查看用户",
-    "manageUsers": "管理用户与会话",
+    "manageUsers": "管理用户与登录会话",
     "readAccess": "查看角色与分配",
     "manageAccess": "分配及移除角色",
     "createCourses": "创建课程草稿",
-    "readAudit": "查看操作记录",
+    "readAudit": "查看活动历史",
     "readOverview": "查看平台概况",
-    "readGovernance": "查看组织与课程访问",
+    "readGovernance": "查看课程与组织",
     "manageGovernance": "管理学员课程访问",
     "readPrivacy": "查看隐私请求",
     "readSettings": "查看平台设置",
@@ -110,7 +113,12 @@
     "manageAiPolicies": "管理 AI 服务设置",
     "manageAiBudgets": "管理 AI 费用限额",
     "manageAiRuns": "重试及停止 AI 任务",
-    "pauseAiCalls": "暂停新 AI 工作"
+    "pauseAiCalls": "暂停新 AI 工作",
+    "readQuestions": "查看题目和审核状态",
+    "reviewQuestions": "批准或拒绝题目草稿",
+    "readQuestionAnswers": "查看审核人员答案证据",
+    "readDatasets": "查看获准使用的教学资料",
+    "manageDatasets": "审核和撤销来源使用权"
   },
   "capabilityDescriptions": {
     "portalAccess": "仅允许进入管理中心，不附带管理权限。",
@@ -136,7 +144,12 @@
     "manageAiPolicies": "选择获准模型及管理连接引用，不处理原始凭据。",
     "manageAiBudgets": "记录原因并更新限额及确认用量。",
     "manageAiRuns": "在预算、来源及尝试次数检查后恢复获准工作。",
-    "pauseAiCalls": "暂停或恢复新调用，运行中工作仍可能收费。"
+    "pauseAiCalls": "暂停或恢复新调用，运行中工作仍可能收费。",
+    "readQuestions": "查看授权范围内的题目内容和来源；答案证据需要独立权限。",
+    "reviewQuestions": "在授权范围内记录审核决定和原因；批准需验证答案及来源许可。",
+    "readQuestionAnswers": "仅查看获准来源的答案证据，不授予批准权限。",
+    "readDatasets": "查看授权来源治理和获准片段；私有来源仍受范围限制。",
+    "manageDatasets": "记录或撤销使用权并保留原因与历史，不会将私有数据公开。"
   },
   "roles": {
     "platformAdmin": {

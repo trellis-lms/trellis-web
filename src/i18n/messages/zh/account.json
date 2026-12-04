@@ -1,10 +1,104 @@
 {
   "title": "您的账户",
-  "description": "当前登录账户的信息。",
+  "description": "查看您的个人资料和在 Trellis 中可使用的功能。",
   "fields": {
     "displayName": "姓名",
     "email": "邮箱",
     "permissions": "权限"
   },
-  "noPermissions": "没有额外权限。"
+  "noPermissions": "没有额外权限。",
+  "profile": {
+    "title": "账户资料",
+    "eyebrow": "个人资料",
+    "fallbackName": "您的资料",
+    "signedIn": "您正使用此账户登录"
+  },
+  "access": {
+    "title": "您的访问权限",
+    "description": "勾选的项目表示您可以使用的功能。",
+    "count": "已授予 {count} / {total} 项功能",
+    "notifications": "通知",
+    "notificationsDescription": "根据已分配的权限阅读更新和管理通知。",
+    "granted": "已授予",
+    "notGranted": "未授予",
+    "additional": "其他权限 · {count}",
+    "additionalDescription": "您的账户还有尚未在此处提供功能说明的权限。管理员可以解释这些权限的用途。",
+    "groupCount": "{count} / {total} 个功能组",
+    "adminDescription": "系统管理员在此预览中拥有全部权限。展开功能可查看包含的操作。",
+    "allGroups": "按功能分组的权限",
+    "actionCount": "已授予 {count} / {total} 项操作",
+    "expand": "展开所有功能",
+    "collapse": "收起功能组",
+    "actions": "{count} 项权限"
+  },
+  "permissions": {
+    "read": {
+      "label": "阅读通知",
+      "description": "查看您账户有权访问的通知。"
+    },
+    "staff": {
+      "label": "查看内部通知",
+      "description": "阅读面向员工的内部通知。"
+    },
+    "manage": {
+      "label": "管理通知",
+      "description": "创建、编辑、发布和归档通知。"
+    }
+  },
+  "help": {
+    "title": "需要调整访问权限？",
+    "description": "权限由管理员分配。如果缺少工作所需的功能，请联系管理员检查您的账户及职责范围。"
+  },
+  "backToLearning": "返回学习平台",
+  "previewNote": "账户预览 · 下方的组织、安全信息及管理员权限均为示例数据。当前登录权限保持不变。",
+  "unavailable": "尚未提供",
+  "roles": {
+    "admin": "系统管理员",
+    "member": "成员"
+  },
+  "organizations": {
+    "platform": "Trellis 平台",
+    "academy": "Academy"
+  },
+  "teams": {
+    "operations": "平台运营",
+    "learning": "学习社区"
+  },
+  "scopes": {
+    "global": "整个平台",
+    "personal": "个人学习空间"
+  },
+  "themes": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "details": {
+    "organizationTitle": "组织与职责",
+    "securityTitle": "安全与偏好",
+    "organization": "组织",
+    "team": "部门",
+    "scope": "管理范围",
+    "joined": "加入日期",
+    "emailVerification": "邮箱验证",
+    "verified": "已验证",
+    "unverified": "未验证",
+    "lastSignIn": "最近登录",
+    "language": "界面语言",
+    "appearance": "外观"
+  },
+  "groups": {
+    "workspace": "管理总览",
+    "users": "用户账户",
+    "access": "角色与权限",
+    "courses": "组织与课程",
+    "privacy": "活动与隐私",
+    "operations": "系统运维",
+    "ai": "AI 服务与预算",
+    "runs": "AI 任务",
+    "questions": "题目审核",
+    "sources": "教学资料",
+    "platform": "平台设置",
+    "announcements": "公告"
+  }
 }

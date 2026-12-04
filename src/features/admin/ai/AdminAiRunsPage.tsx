@@ -13,6 +13,7 @@ import {
   AI_LEDGER_STATES,
   AI_MAX_ATTEMPTS,
   AI_RUN_STATES,
+  AI_WORKLOADS,
 } from "@/entities/adminAi/adminAi.constants";
 import { AI_MODELS } from "@/entities/adminAi/adminAi.fixtures";
 import { activeAiRun } from "@/entities/adminAi/adminAi.preview";
@@ -25,6 +26,7 @@ import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
 import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
 import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
 import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { useAdminContent } from "../shared/AdminContentProvider";
 import { useAdminAi } from "../shared/AdminAiProvider";
 import { AiActionDialog } from "./AiActionDialog";
 import { AiNavigation } from "./AiNavigation";
@@ -35,13 +37,19 @@ const COMPLETED_PROGRESS = 100;
 export function AdminAiRunsPage({ runId }: { runId?: string }) {
   const t = useTranslations("adminAi");
   const tCommon = useTranslations("adminAccess");
+  const tContent = useTranslations("adminContent");
   const locale = useLocale();
   const ai = useAdminAi();
+  const content = useAdminContent();
   const workspace = useAdminWorkspace();
   const { can } = useAdminPreview();
   const [state, setState] = useState<string>(FILTER_ALL);
   const [action, setAction] = useState<AiCommand | null>(null);
   const run = ai.model.runs.find((item) => item.id === runId && workspace.inScope(item.scope));
+  const sourceAllowed = Boolean(run && content.canUseSource(run.datasetId, run.datasetVersion, run.scope));
+  const source = content.model.datasets.find(
+    (item) => item.id === run?.datasetId && workspace.inScope(item.scope),
+  );
   const usage = ai.model.usage.find((item) => item.runId === runId);
   const rows = ai.model.runs.filter(
     (item) => workspace.inScope(item.scope) && (state === FILTER_ALL || state === item.state),
@@ -98,6 +106,17 @@ export function AdminAiRunsPage({ runId }: { runId?: string }) {
           {run ? (
             <div className="flex flex-col gap-6">
               <AiNavigation active={AI_VIEWS.RUNS} />
+              {!sourceAllowed ? (
+                <p className="rounded-control bg-warning-subtle p-4 text-sm">{tContent("sourceBlocked")}</p>
+              ) : null}
+              {source && can(CAPABILITIES.DATASETS_READ) ? (
+                <Link
+                  href={ADMIN_PREVIEW_ROUTES.dataset(source.id)}
+                  className="text-sm font-medium text-fg-brand"
+                >
+                  {source.title}
+                </Link>
+              ) : null}
               <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <AiStatus state={run.state} />
@@ -184,14 +203,18 @@ export function AdminAiRunsPage({ runId }: { runId?: string }) {
                   ))}
                 </ol>
               </section>
-              {run.output ? (
+              {run.output && sourceAllowed ? (
                 <section className="rounded-card border border-border bg-surface p-5">
                   <h2 className="text-base font-semibold">{t("draftTitle")}</h2>
                   <p className="mt-3 rounded-control bg-warning-subtle p-3 text-sm">{t("draftNote")}</p>
-                  <p className="mt-4 text-sm leading-relaxed whitespace-pre-wrap">{run.output}</p>
+                  {run.workload !== AI_WORKLOADS.QUESTIONS || can(CAPABILITIES.QUESTION_ANSWERS) ? (
+                    <p className="mt-4 text-sm leading-relaxed whitespace-pre-wrap">{run.output}</p>
+                  ) : (
+                    <p className="mt-4 text-sm text-fg-muted">{tContent("answersRestricted")}</p>
+                  )}
                 </section>
               ) : null}
-              {run.toolCalls.length ? (
+              {run.toolCalls.length && sourceAllowed ? (
                 <section className="rounded-card border border-border bg-surface p-5">
                   <h2 className="text-base font-semibold">{t("approvedEvidence")}</h2>
                   <ul className="mt-4 divide-y divide-border">

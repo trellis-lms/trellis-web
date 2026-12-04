@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AdminPreviewProvider, useAdminPreview } from "../shared/AdminPreviewProvider";
 import { AdminWorkspaceProvider } from "../shared/AdminWorkspaceProvider";
 import { AdminOperationsProvider } from "../shared/AdminOperationsProvider";
+import { AdminContentProvider } from "../shared/AdminContentProvider";
 import { AdminAiProvider } from "../shared/AdminAiProvider";
 import { AdminPreviewInternationalization } from "../shared/AdminPreviewInternationalization";
 import { AdminPreviewShell } from "./AdminPreviewShell";
@@ -29,9 +30,11 @@ function WorkspaceEnvironment({ children, controls }: { children: ReactNode; con
   return (
     <AdminWorkspaceProvider key={resetToken}>
       <AdminOperationsProvider>
-        <AdminAiProvider>
-          <AdminPreviewShell controls={controls}>{children}</AdminPreviewShell>
-        </AdminAiProvider>
+        <AdminContentProvider>
+          <AdminAiProvider>
+            <AdminPreviewShell controls={controls}>{children}</AdminPreviewShell>
+          </AdminAiProvider>
+        </AdminContentProvider>
       </AdminOperationsProvider>
     </AdminWorkspaceProvider>
   );

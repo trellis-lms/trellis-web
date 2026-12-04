@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { MobileNav } from "@astryxdesign/core/MobileNav";
 import { useTranslations } from "next-intl";
@@ -20,9 +20,11 @@ import {
   Bell,
   Menu,
   Sparkles,
+  CircleUserRound,
 } from "@/ui/icons/lucide";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { CAPABILITIES, PERSONAS } from "@/entities/identityAdmin/identityAdmin.constants";
 import { IconTile } from "@/ui/primitives/IconTile";
@@ -107,15 +109,29 @@ const NAV = [
     icon: Sparkles,
   },
   { key: "runs", href: ADMIN_PREVIEW_ROUTES.aiRuns, capability: CAPABILITIES.AI_READ, icon: ListChecks },
+  {
+    key: "questions",
+    href: ADMIN_PREVIEW_ROUTES.questions,
+    capability: CAPABILITIES.QUESTIONS_READ,
+    icon: BookOpen,
+  },
+  {
+    key: "datasets",
+    href: ADMIN_PREVIEW_ROUTES.datasets,
+    capability: CAPABILITIES.DATASETS_READ,
+    icon: Layers,
+  },
 ] as const;
-const LATER = ["questions", "datasets", "evaluations", "analytics"] as const;
+const LATER = ["evaluations", "analytics"] as const;
 
 const MOBILE_NAV_ID = "admin-preview-mobile-nav";
 const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
 
 export function AdminPreviewShell({ children, controls }: { children: ReactNode; controls: ReactNode }) {
   const t = useTranslations("adminAccess");
+  const tAccount = useTranslations("common.nav");
   const pathname = usePathname();
+  const contentRef = useRef<HTMLDivElement>(null);
   const { can, persona } = useAdminPreview();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -130,6 +146,10 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
 
     return () => query.removeEventListener("change", onChange);
   }, []);
+
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [pathname]);
 
   const navigationLinks = NAV.filter((item) => can(CAPABILITIES.PORTAL) && can(item.capability)).map(
     (item) => {
@@ -164,11 +184,11 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
   );
 
   return (
-    <div className="min-h-screen bg-canvas text-fg">
-      <div className="border-b border-border bg-warning-subtle px-4 py-2 text-center text-xs text-fg">
+    <div className="flex h-dvh flex-col overflow-hidden bg-canvas text-fg">
+      <div className="shrink-0 border-b border-border bg-warning-subtle px-4 py-2 text-center text-xs text-fg">
         {t("preview.banner")}
       </div>
-      <header className="flex h-16 items-center gap-2 border-b border-border bg-surface px-4 lg:gap-3 lg:px-8">
+      <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface px-4 lg:gap-3 lg:px-8">
         <Link
           href={ADMIN_PREVIEW_ROUTES.users}
           className="flex shrink-0 items-center gap-2 font-semibold text-fg lg:gap-3"
@@ -180,6 +200,16 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
           </span>
         </Link>
         <div className="ml-auto flex shrink-0 items-center gap-1">{controls}</div>
+        <Button
+          variant="ghost"
+          size="sm"
+          isIconOnly
+          label={tAccount("account")}
+          tooltip={tAccount("account")}
+          href={AUTH_ROUTES.account}
+          icon={<Icon icon={CircleUserRound} size="md" />}
+          className="shrink-0"
+        />
         <Button
           variant="ghost"
           size="sm"
@@ -205,14 +235,17 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
           {navigationLinks}
         </nav>
       </MobileNav>
-      <div className="grid min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside className="hidden min-w-0 border-r border-border bg-surface p-4 lg:block">
-          <p className="mb-4 text-xs font-medium text-fg-muted">{t("shell.workspace")}</p>
-          <nav aria-label={t("shell.navigation")} className="flex flex-col gap-1">
-            {navigationLinks}
+      <div className="grid min-h-0 min-w-0 flex-1 overflow-hidden lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside className="sticky top-0 hidden min-h-0 min-w-0 flex-col overflow-hidden border-r border-border bg-surface p-4 lg:flex">
+          <p className="mb-4 shrink-0 text-xs font-medium text-fg-muted">{t("shell.workspace")}</p>
+          <nav
+            aria-label={t("shell.navigation")}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          >
+            <div className="flex flex-col gap-1">{navigationLinks}</div>
           </nav>
           {can(CAPABILITIES.PORTAL) ? (
-            <details className="mt-5 hidden lg:block">
+            <details className="mt-5 hidden shrink-0 lg:block">
               <summary className="cursor-pointer text-xs text-fg-muted">{t("shell.upcoming")}</summary>
               <ul className="mt-3 flex flex-col gap-3">
                 {LATER.map((key) => (
@@ -223,7 +256,7 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
               </ul>
             </details>
           ) : null}
-          <div className="mt-6 hidden border-t border-border pt-4 text-xs text-fg-muted lg:block">
+          <div className="mt-6 hidden shrink-0 border-t border-border pt-4 text-xs text-fg-muted lg:block">
             <p>{t(`personas.${persona}`)}</p>
             <p className="mt-1">{t(persona === PERSONAS.SCOPED ? "scopes.academy" : "scopes.global")}</p>
             <Link className="mt-4 flex items-center gap-2" href={SITE_ROUTES.home}>
@@ -232,7 +265,13 @@ export function AdminPreviewShell({ children, controls }: { children: ReactNode;
             </Link>
           </div>
         </aside>
-        <div className="min-w-0">
+        <div
+          ref={contentRef}
+          role="region"
+          aria-label={t("shell.content")}
+          tabIndex={0}
+          className="min-h-0 min-w-0 overflow-y-auto overscroll-contain"
+        >
           <div className="px-4 pt-5 lg:px-8">
             <PreviewScenarioPanel />
           </div>

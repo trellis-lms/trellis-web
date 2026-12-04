@@ -4,18 +4,18 @@
   },
   "nav": {
     "brandName": "Trellis LMS",
-    "courses": "Courses",
-    "educators": "For Educators",
-    "pricing": "Pricing",
-    "resources": "Resources",
-    "searchPlaceholder": "Search courses, topics, or skills…",
+    "courses": "课程",
+    "educators": "教师专区",
+    "pricing": "价格",
+    "resources": "资源",
+    "searchPlaceholder": "搜索课程、主题或技能…",
     "searchShortcut": "⌘K",
-    "searchLabel": "Search courses",
+    "searchLabel": "搜索课程",
     "signIn": "Sign in",
     "getStarted": "Get started",
-    "label": "Main",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "label": "主导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
   },
   "hero": {
     "badge": "Trellis LMS",

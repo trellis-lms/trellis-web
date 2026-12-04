@@ -32,6 +32,7 @@ export {
   CircleDot,
   CirclePlay,
   CircleX,
+  CircleUserRound,
   ClipboardCheck,
   Clock,
   Clock3,

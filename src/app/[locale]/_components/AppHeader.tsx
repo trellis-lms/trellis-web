@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminNavigationLink } from "@/features/auth/forms/AdminNavigationLink";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
 import { GraduationCap, Menu, Search, X } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
@@ -40,15 +41,6 @@ export function AppHeader() {
     <header className="sticky top-0 z-sticky scroll-raise border-b border-border bg-surface">
       <Container className="flex h-16 items-center gap-3 lg:gap-4">
         {/* The logo always returns to the landing page, from every screen that shows this header. */}
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
-          aria-expanded={isMenuOpen}
-          className="grid size-9 shrink-0 place-items-center rounded-control text-fg-muted hover:bg-surface-hover hover:text-fg lg:hidden"
-        >
-          <Icon icon={isMenuOpen ? X : Menu} size="sm" />
-        </button>
 
         <Link href={SITE_ROUTES.home} className="flex shrink-0 items-center gap-2">
           <span className="grid size-8 place-items-center rounded-control bg-info-subtle text-fg-brand">
@@ -59,7 +51,7 @@ export function AppHeader() {
 
         <nav
           aria-label={t("label")}
-          className="hidden items-stretch self-stretch border-l border-border pl-3 lg:flex"
+          className="hidden items-stretch self-stretch border-l border-border pl-3 xl:flex"
         >
           {NAV.map((entry) => (
             <Link key={entry.key} href={entry.href} className={NAV_LINK_CLASSES}>
@@ -68,7 +60,7 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <label className="ml-auto hidden w-72 min-w-0 shrink items-center gap-2 rounded-control border border-border bg-canvas px-3 py-2 transition-colors duration-fast ease-standard focus-within:border-brand focus-within:bg-surface hover:border-border-strong xl:flex">
+        <label className="ml-auto hidden w-72 min-w-0 shrink items-center gap-2 rounded-control border border-border bg-canvas px-3 py-2 transition-colors duration-fast ease-standard focus-within:border-brand focus-within:bg-surface hover:border-border-strong 2xl:flex">
           <Icon icon={Search} size="sm" className="text-fg-subtle" />
           <span className="sr-only">{t("searchLabel")}</span>
           <input
@@ -85,7 +77,7 @@ export function AppHeader() {
           <Link
             href={LEARNING_ROUTES.search}
             aria-label={t("searchLabel")}
-            className="grid size-9 place-items-center rounded-control border border-border text-fg-muted hover:bg-surface-hover hover:text-fg xl:hidden"
+            className="grid size-9 place-items-center rounded-control border border-border text-fg-muted hover:bg-surface-hover hover:text-fg 2xl:hidden"
           >
             <Icon icon={Search} size="sm" />
           </Link>
@@ -97,13 +89,22 @@ export function AppHeader() {
           </div>
           <AuthMenu />
         </div>
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
+          aria-expanded={isMenuOpen}
+          className="grid size-9 shrink-0 place-items-center rounded-control text-fg-muted hover:bg-surface-hover hover:text-fg xl:hidden"
+        >
+          <Icon icon={isMenuOpen ? X : Menu} size="sm" />
+        </button>
       </Container>
 
       {/* Below `lg` the nav lives here instead of being unreachable. */}
       {isMenuOpen ? (
         <nav
           aria-label={t("label")}
-          className="mx-auto flex w-full animate-slide-in flex-col gap-1 border-t border-border px-4 py-3 sm:px-6 lg:hidden"
+          className="mx-auto flex w-full animate-slide-in flex-col gap-1 border-t border-border px-4 py-3 sm:px-6 xl:hidden"
         >
           {NAV.map((entry) => (
             <Link
@@ -115,6 +116,7 @@ export function AppHeader() {
               {t(entry.key)}
             </Link>
           ))}
+          <AdminNavigationLink className="self-start md:hidden" />
           <div className="mt-2 flex items-center gap-2 border-t border-border pt-3 sm:hidden">
             <LocaleSwitcher />
             <ThemeToggle />

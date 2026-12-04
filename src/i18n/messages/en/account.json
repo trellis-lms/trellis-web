@@ -1,10 +1,104 @@
 {
   "title": "Your account",
-  "description": "Details of the signed-in account.",
+  "description": "Your profile and the features you are allowed to use on Trellis.",
   "fields": {
     "displayName": "Name",
     "email": "Email",
     "permissions": "Permissions"
   },
-  "noPermissions": "No extra permissions."
+  "noPermissions": "No extra permissions.",
+  "profile": {
+    "title": "Account profile",
+    "eyebrow": "PERSONAL PROFILE",
+    "fallbackName": "Your profile",
+    "signedIn": "You are signed in to this account"
+  },
+  "access": {
+    "title": "Your access",
+    "description": "Checked features are available to your account.",
+    "count": "{count} / {total} features enabled",
+    "notifications": "Notifications",
+    "notificationsDescription": "Read updates and manage announcements according to your assigned access.",
+    "granted": "Granted",
+    "notGranted": "Not granted",
+    "additional": "Additional access · {count}",
+    "additionalDescription": "Your account has additional permissions that do not yet have a product description here. Your administrator can explain their purpose.",
+    "groupCount": "{count} / {total} feature groups",
+    "adminDescription": "System administrators have all access in this preview. Expand a feature to see the actions included.",
+    "allGroups": "Access by feature",
+    "actionCount": "{count} / {total} actions granted",
+    "expand": "Show all features",
+    "collapse": "Collapse features",
+    "actions": "{count} actions"
+  },
+  "permissions": {
+    "read": {
+      "label": "Read notifications",
+      "description": "View notifications available to your account."
+    },
+    "staff": {
+      "label": "View staff updates",
+      "description": "Read internal notifications intended for staff."
+    },
+    "manage": {
+      "label": "Manage announcements",
+      "description": "Create, edit, publish and archive notifications."
+    }
+  },
+  "help": {
+    "title": "Need a change to your access?",
+    "description": "Access is assigned by your administrator. If a feature you need is unavailable, ask your administrator to review your account and responsibilities."
+  },
+  "backToLearning": "Back to learning",
+  "previewNote": "Account preview · organization, security details and Admin access below use illustrative data. Your sign-in permissions are unchanged.",
+  "unavailable": "Not provided",
+  "roles": {
+    "admin": "System administrator",
+    "member": "Member"
+  },
+  "organizations": {
+    "platform": "Trellis platform",
+    "academy": "Academy"
+  },
+  "teams": {
+    "operations": "Platform operations",
+    "learning": "Learning community"
+  },
+  "scopes": {
+    "global": "Entire platform",
+    "personal": "Your learning workspace"
+  },
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System preference"
+  },
+  "details": {
+    "organizationTitle": "Organization & responsibilities",
+    "securityTitle": "Security & preferences",
+    "organization": "Organization",
+    "team": "Team",
+    "scope": "Management scope",
+    "joined": "Joined",
+    "emailVerification": "Email verification",
+    "verified": "Verified",
+    "unverified": "Not verified",
+    "lastSignIn": "Last sign-in",
+    "language": "Interface language",
+    "appearance": "Appearance"
+  },
+  "groups": {
+    "workspace": "Administration overview",
+    "users": "User accounts",
+    "access": "Roles & permissions",
+    "courses": "Organizations & courses",
+    "privacy": "Activity & privacy",
+    "operations": "System operations",
+    "ai": "AI services & budgets",
+    "runs": "AI tasks",
+    "questions": "Question review",
+    "sources": "Teaching materials",
+    "platform": "Platform settings",
+    "announcements": "Announcements"
+  }
 }

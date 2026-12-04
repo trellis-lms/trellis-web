@@ -4,6 +4,7 @@ import { createContext, useContext, useRef, useState, type ReactNode } from "rea
 import { createAiModel } from "@/entities/adminAi/adminAi.fixtures";
 import { applyAiCommand } from "@/entities/adminAi/adminAi.preview";
 import type { AiCommand, AiModel, AiResult } from "@/entities/adminAi/adminAi.types";
+import { useAdminContent } from "./AdminContentProvider";
 import { useAdminPreview } from "./AdminPreviewProvider";
 
 type AiContextValue = { model: AiModel; execute: (command: AiCommand) => AiResult };
@@ -11,10 +12,13 @@ const AiContext = createContext<AiContextValue | null>(null);
 
 export function AdminAiProvider({ children }: { children: ReactNode }) {
   const preview = useAdminPreview();
+  const content = useAdminContent();
   const [model, setModel] = useState(createAiModel);
   const modelRef = useRef(model);
+
   function execute(command: AiCommand): AiResult {
     const result = applyAiCommand(modelRef.current, command, {
+      canUseSource: content.canUseSource,
       persona: preview.persona,
       can: preview.can,
       outcome: preview.takeOutcome(),
