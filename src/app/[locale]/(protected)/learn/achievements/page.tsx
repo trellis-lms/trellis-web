@@ -1,6 +1,6 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import { setRequestLocale } from "next-intl/server";
-import { AchievementsPage } from "@/features/learning/learner/AchievementsPage";
+import { AchievementsPage } from "@/features/learning/learner/progress/AchievementsPage";
 import type { Locale } from "@/i18n/routing";
 
 type PageProps = { params: Promise<{ locale: Locale }> };

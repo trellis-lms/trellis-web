@@ -7,8 +7,8 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { COURSE_LANGUAGES, COURSE_SKILLS } from "@/entities/learning/learning.constants";
-import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio.constants";
-import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
+import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
+import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import {
   AUTHORING_QUESTION_KINDS,
   BOOLEAN_OPTIONS,
@@ -16,18 +16,21 @@ import {
   QUESTION_ACTIONS,
   QUESTION_ERRORS,
   QUESTION_MAX_OPTIONS,
-} from "@/entities/instructor/questionAuthoring.constants";
-import { choiceQuestionKind, questionPayloadOf } from "@/entities/instructor/questionAuthoring.validation";
+} from "@/entities/instructor/questions/questionAuthoring.constants";
+import {
+  choiceQuestionKind,
+  questionPayloadOf,
+} from "@/entities/instructor/questions/questionAuthoring.validation";
 import type {
   AuthoredQuestion,
   AuthoredRevision,
   QuestionFormDraft,
   QuestionFormValue,
-} from "@/entities/instructor/questionAuthoring.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
+} from "@/entities/instructor/questions/questionAuthoring.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useRouter } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 const FIELD_ERROR = "error" as const;
 export function QuestionAuthoringForm({

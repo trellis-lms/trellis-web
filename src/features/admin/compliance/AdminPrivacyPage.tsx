@@ -10,11 +10,11 @@ import { PRIVACY_STATES } from "@/entities/adminWorkspace/adminWorkspace.constan
 import type { PrivacyRequest } from "@/entities/adminWorkspace/adminWorkspace.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 
 export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
   const t = useTranslations("adminAccess");

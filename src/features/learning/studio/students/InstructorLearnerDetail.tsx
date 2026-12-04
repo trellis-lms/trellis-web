@@ -6,15 +6,18 @@ import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { LEARNER_STATES as S, LEARNER_ACTIONS as A } from "@/entities/instructor/learnerManagement.constants";
-import { canReadManagedLearner } from "@/entities/instructor/learnerManagement.preview";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading.preview";
+import {
+  LEARNER_STATES as S,
+  LEARNER_ACTIONS as A,
+} from "@/entities/instructor/learners/learnerManagement.constants";
+import { canReadManagedLearner } from "@/entities/instructor/learners/learnerManagement.preview";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading/grading.preview";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import type { LearnerAction } from "@/entities/instructor/learnerManagement.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import type { LearnerAction } from "@/entities/instructor/learners/learnerManagement.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const ActionDialog = dynamic(() =>
   import("./LearnerActionDialog").then((module) => module.LearnerActionDialog),
 );

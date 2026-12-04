@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Button } from "@astryxdesign/core/Button";
-import { gradingContext } from "@/entities/instructor/grading.preview";
-import { validateGradingScores, gradingDraftTotal } from "@/entities/instructor/grading.validation";
-import { GRADING_ERRORS, GRADING_MIN_SCORE } from "@/entities/instructor/grading.constants";
-import type { GradingSubmission, GradingDraft } from "@/entities/instructor/grading.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { gradingContext } from "@/entities/instructor/grading/grading.preview";
+import { validateGradingScores, gradingDraftTotal } from "@/entities/instructor/grading/grading.validation";
+import { GRADING_ERRORS, GRADING_MIN_SCORE } from "@/entities/instructor/grading/grading.constants";
+import type { GradingSubmission, GradingDraft } from "@/entities/instructor/grading/grading.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const ConfirmDialog = dynamic(() =>
   import("./ConfirmGradeDialog").then((module) => module.ConfirmGradeDialog),
 );

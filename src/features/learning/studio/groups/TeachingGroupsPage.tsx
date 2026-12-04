@@ -5,10 +5,10 @@ import { Button } from "@astryxdesign/core/Button";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canReadTeachingCohort } from "@/entities/instructor/teachingGroups.preview";
+import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function TeachingGroupsPage({ cohortId }: { cohortId?: string }) {
   const t = useTranslations("instructor.groups");
   const preview = useInstructorPreview();

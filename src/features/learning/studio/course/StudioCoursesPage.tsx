@@ -1,11 +1,11 @@
 "use client";
 
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { ChevronRight, Layers, Plus, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { STUDIO_COURSES } from "@/entities/learning/studio.fixtures";
-import type { StudioCourseRow } from "@/entities/learning/studio.types";
+import { STUDIO_COURSES } from "@/entities/learning/studio/studio.fixtures";
+import type { StudioCourseRow } from "@/entities/learning/studio/studio.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";

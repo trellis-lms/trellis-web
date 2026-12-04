@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { COURSE_LANGUAGES, type CourseLanguage } from "@/entities/learning/learning.constants";
 import { LEVEL_FRAMEWORKS, type LevelFramework } from "@/entities/learning/learning.constants";
-import { FRAMEWORK_LEVELS } from "@/entities/learning/studio.fixtures";
+import { FRAMEWORK_LEVELS } from "@/entities/learning/studio/studio.fixtures";
 import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { FormLayout } from "@astryxdesign/core/FormLayout";
@@ -14,10 +14,10 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import { InstructorRichTextField } from "../shared/InstructorRichTextField";
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { useRouter } from "@/i18n/navigation";
 import { richTextPlain, richTextFromPlain } from "@/ui/editor/richText.document";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { TextInput } from "@astryxdesign/core/TextInput";
 
 /**

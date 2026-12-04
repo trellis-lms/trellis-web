@@ -8,17 +8,20 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { FileText, Plus, Search } from "@/ui/icons/lucide";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { canReadQuestion, questionRevisionFrozen } from "@/entities/instructor/questionAuthoring.selectors";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import {
+  canReadQuestion,
+  questionRevisionFrozen,
+} from "@/entities/instructor/questions/questionAuthoring.selectors";
 import {
   QUESTION_FILTER_ALL,
   QUESTION_FILTER_STATES,
-} from "@/entities/instructor/questionAuthoring.constants";
-import { editableQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
-import { QUESTION_KINDS } from "@/entities/learning/studio.constants";
+} from "@/entities/instructor/questions/questionAuthoring.constants";
+import { editableQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
+import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function InstructorQuestionBank() {
   const t = useTranslations("instructor.questions");
   const tIntegration = useTranslations("instructor.integrations");

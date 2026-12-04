@@ -1,16 +1,16 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { PARTICIPATION } from "@/entities/instructor/assessmentSession.constants";
+import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   participationStatus,
   participantResult,
   sessionMaximum,
   canManageSession,
-} from "@/entities/instructor/assessmentSession.selectors";
-import { INSTRUCTOR_NOW } from "@/entities/instructor/instructor.constants";
-import type { AssessmentSession } from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import { INSTRUCTOR_NOW } from "@/entities/instructor/model/instructor.constants";
+import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 
 const DISTRIBUTION_MIN_RESULTS = 2,
   MID_PERCENT = 50,

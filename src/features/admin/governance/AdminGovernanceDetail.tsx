@@ -21,9 +21,9 @@ import type {
 } from "@/entities/adminWorkspace/adminWorkspace.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatNumber } from "@/shared/lib/format";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { WorkspaceActionDialog } from "../shared/WorkspaceActionDialog";
 
 export function AdminGovernanceDetail({ view, resourceId }: { view: WorkspaceView; resourceId: string }) {

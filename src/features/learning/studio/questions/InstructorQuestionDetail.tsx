@@ -6,18 +6,21 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { QUESTION_ACTIONS, QUESTION_USE_KINDS } from "@/entities/instructor/questionAuthoring.constants";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import {
+  QUESTION_ACTIONS,
+  QUESTION_USE_KINDS,
+} from "@/entities/instructor/questions/questionAuthoring.constants";
 import {
   canReadQuestion,
   questionRevisionFrozen,
   questionUses,
-} from "@/entities/instructor/questionAuthoring.selectors";
-import { editableQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
+} from "@/entities/instructor/questions/questionAuthoring.selectors";
+import { editableQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { QuestionAuthoringForm } from "./QuestionAuthoringForm";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 const ActionDialog = dynamic(() =>

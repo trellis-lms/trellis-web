@@ -9,22 +9,22 @@ import {
   canReadSession,
   sessionSource,
   canManageSession,
-} from "@/entities/instructor/assessmentSession.selectors";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
 import {
   SESSION_SECTIONS,
   SESSION_STATES as S,
   SESSION_ACTIONS as A,
-} from "@/entities/instructor/assessmentSession.constants";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import type {
   SessionSection,
   SessionCommand,
   SessionAction,
-} from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
-import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
+import { authoringAssets } from "@/entities/instructor/courses/authoringDocument.preview";
 import { useRouter } from "@/i18n/navigation";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "./SessionCommandDialog";
 import { SessionParticipants } from "../participants/SessionParticipants";
 const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm));

@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
-import { LEARNER_IDENTITIES } from "@/entities/learning/learnerPreview.constants";
+import { LEARNER_IDENTITIES } from "@/entities/learning/preview/learnerPreview.constants";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 import { LearnerCourseCollection } from "../shared/LearnerCourseCollection";
 export function LearnerPreviewHome() {

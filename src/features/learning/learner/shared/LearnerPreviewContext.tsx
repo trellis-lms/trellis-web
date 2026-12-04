@@ -1,13 +1,13 @@
 "use client";
-import type { RecallCommand, RecallResult } from "@/entities/learning/flashcard.types";
+import type { RecallCommand, RecallResult } from "@/entities/learning/library/flashcard.types";
 import { createContext, useContext } from "react";
 import type {
   LearnerPreviewModel,
   LearnerPersona,
   LearnerAccess,
   LearnerOutcome,
-} from "@/entities/learning/learnerPreview.types";
-import type { LibraryCommand, LibraryResult } from "@/entities/learning/practiceLibrary.types";
+} from "@/entities/learning/preview/learnerPreview.types";
+import type { LibraryCommand, LibraryResult } from "@/entities/learning/library/practiceLibrary.types";
 import type { ScreenState } from "@/ui/layout/PageShell";
 export type LearnerPreviewContextValue = {
   model: LearnerPreviewModel;

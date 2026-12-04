@@ -1,6 +1,6 @@
 "use client";
-import { OFFLINE_MAPPING as M } from "@/entities/instructor/assessmentSession.constants";
-import { canReadSubmission } from "@/entities/instructor/grading.preview";
+import { OFFLINE_MAPPING as M } from "@/entities/instructor/sessions/assessmentSession.constants";
+import { canReadSubmission } from "@/entities/instructor/grading/grading.preview";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -9,15 +9,18 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import {
   SESSION_OFFLINE_PACKAGES as P,
   SESSION_ACTIONS as A,
-} from "@/entities/instructor/assessmentSession.constants";
-import { OFFLINE_SAMPLE, offlineMappingStatus } from "@/entities/instructor/sessionOffline.preview";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
+import { OFFLINE_SAMPLE, offlineMappingStatus } from "@/entities/instructor/sessions/sessionOffline.preview";
 import {
   canManageSession,
   releasedParticipantView,
   sessionMaximum,
-} from "@/entities/instructor/assessmentSession.selectors";
-import type { AssessmentSession, SessionCommand } from "@/entities/instructor/assessmentSession.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import type {
+  AssessmentSession,
+  SessionCommand,
+} from "@/entities/instructor/sessions/assessmentSession.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionOffline({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),

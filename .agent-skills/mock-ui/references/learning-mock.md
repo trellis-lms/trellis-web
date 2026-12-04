@@ -1,16 +1,17 @@
 # Worked example: the learning (LMS) mock
 
 Five screens built from screenshots in one pass: learner dashboard, course catalog, course player,
-instructor course studio, assessment. Everything below is what that code actually does — copy the
+instructor course studio, assessment. The entity/feature paths follow the current capability layout;
+see [source organization](../../../docs/guide/source-organization.md). Everything below describes the original mock — copy the
 shapes, not the content.
 
 ```text
-src/entities/learning/     learning.constants.ts   learning.types.ts   learning.fixtures.ts
+src/entities/learning/     learning.constants.ts   courses/   assessment/   progress/   studio/
 src/features/learning/     shell/       LearningShell.tsx
                            shared/      CourseArtwork.tsx  learning.format.ts  learning.tones.ts
-                           learner/     LearningDashboardPage.tsx  CoursePlayerPage.tsx
+                           learner/     home/LearningDashboardPage.tsx  courses/CoursePlayerPage.tsx
                            catalog/     CourseCatalogPage.tsx
-                           studio/      CourseStudioPage.tsx
+                           studio/      course/CourseStudioPage.tsx
                            assessment/  AssessmentPage.tsx
 src/ui/                    feedback/ProgressRing.tsx  primitives/IconTile.tsx  (Badge, ProgressBar come from Astryx)
 src/app/[locale]/learn/    layout.tsx (shell)  page.tsx  catalog/  courses/[courseSlug]/

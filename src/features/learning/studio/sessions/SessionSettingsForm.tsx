@@ -2,8 +2,8 @@
 import {
   SESSION_FIELDS as F,
   SESSION_DEFAULTS as DEFAULTS,
-} from "@/entities/instructor/assessmentSession.constants";
-import { sessionModePreset } from "@/entities/instructor/assessmentSession.defaults";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
+import { sessionModePreset } from "@/entities/instructor/sessions/assessmentSession.defaults";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -17,25 +17,28 @@ import {
   SESSION_MODES as M,
   SESSION_ACTIONS as ACT,
   SESSION_STATES as S,
-} from "@/entities/instructor/assessmentSession.constants";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   audienceLearners,
   sessionPreflight,
   sessionHasAttempts,
   sessionMaximum,
   canManageSession,
-} from "@/entities/instructor/assessmentSession.selectors";
-import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
-import type { AssessmentSession, SessionCommand } from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import { authoringAssets } from "@/entities/instructor/courses/authoringDocument.preview";
+import type {
+  AssessmentSession,
+  SessionCommand,
+} from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useRouter } from "@/i18n/navigation";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { InstructorRichTextField } from "../shared/InstructorRichTextField";
 import { SessionCommandDialog } from "./SessionCommandDialog";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { SessionAudienceField } from "./SessionAudienceField";
 import { SessionDisclosureFields } from "./SessionDisclosureFields";
-import type { SessionSettings } from "@/entities/instructor/assessmentSession.types";
+import type { SessionSettings } from "@/entities/instructor/sessions/assessmentSession.types";
 import { SessionSettingsPreview } from "./SessionSettingsPreview";
 export function SessionSettingsForm({
   session,

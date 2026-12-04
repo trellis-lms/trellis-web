@@ -4,7 +4,7 @@ import { Lock, Plus, Target, X } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ENROLMENT_POLICIES, type EnrolmentPolicy } from "@/entities/learning/learning.constants";
-import { STUDIO_COURSE_DETAILS } from "@/entities/learning/studio.fixtures";
+import { STUDIO_COURSE_DETAILS } from "@/entities/learning/studio/studio.fixtures";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";

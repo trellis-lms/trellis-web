@@ -11,7 +11,7 @@ import {
   LEARNER_PERSONAS,
   LEARNER_ACCESS,
   LEARNER_OUTCOMES,
-} from "@/entities/learning/learnerPreview.constants";
+} from "@/entities/learning/preview/learnerPreview.constants";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { LearningShell } from "../../shell/LearningShell";

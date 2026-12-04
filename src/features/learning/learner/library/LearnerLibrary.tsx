@@ -7,14 +7,14 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { IconTile } from "@/ui/primitives/IconTile";
 import { Library, ArrowRight } from "@/ui/icons/lucide";
-import { LEARNER_IDENTITIES, LEARNER_NOW } from "@/entities/learning/learnerPreview.constants";
+import { LEARNER_IDENTITIES, LEARNER_NOW } from "@/entities/learning/preview/learnerPreview.constants";
 import {
   LIBRARY_DUE_FILTERS as D,
   LIBRARY_FILTER_ALL as ALL,
-} from "@/entities/learning/practiceLibrary.constants";
-import { SAVED_KINDS } from "@/entities/learning/library.types";
+} from "@/entities/learning/library/practiceLibrary.constants";
+import { SAVED_KINDS } from "@/entities/learning/library/library.types";
 import { COURSE_LANGUAGES } from "@/entities/learning/learning.constants";
-import { learnerCanReadSource } from "@/entities/learning/learnerPreview.selectors";
+import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";

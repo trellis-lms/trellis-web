@@ -7,16 +7,16 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { GRADING_FILTERS } from "@/entities/instructor/grading.constants";
+import { GRADING_FILTERS } from "@/entities/instructor/grading/grading.constants";
 import {
   canReadSubmission,
   activeSubmissionDelegation,
   gradingContext,
   gradeTotal,
-} from "@/entities/instructor/grading.preview";
+} from "@/entities/instructor/grading/grading.preview";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function InstructorGradingQueue() {
   const t = useTranslations("instructor.grading");
   const locale = useLocale();

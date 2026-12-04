@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
-import { createLearnerPreviewModel } from "@/entities/learning/learnerPreview.fixtures";
+import { createLearnerPreviewModel } from "@/entities/learning/preview/learnerPreview.fixtures";
 import {
   LEARNER_PERSONAS,
   LEARNER_ACCESS,
@@ -8,12 +8,16 @@ import {
   LEARNER_ERRORS,
   LEARNER_SOURCE_STATES,
   LEARNER_IDENTITIES,
-} from "@/entities/learning/learnerPreview.constants";
-import { learnerCanOpenLesson } from "@/entities/learning/learnerPreview.selectors";
-import type { LearnerPersona, LearnerAccess, LearnerOutcome } from "@/entities/learning/learnerPreview.types";
+} from "@/entities/learning/preview/learnerPreview.constants";
+import { learnerCanOpenLesson } from "@/entities/learning/preview/learnerPreview.selectors";
+import type {
+  LearnerPersona,
+  LearnerAccess,
+  LearnerOutcome,
+} from "@/entities/learning/preview/learnerPreview.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
-import { applyRecallCommand } from "@/entities/learning/flashcard.preview";
-import { applyLibraryCommand } from "@/entities/learning/practiceLibrary.preview";
+import { applyRecallCommand } from "@/entities/learning/library/flashcard.preview";
+import { applyLibraryCommand } from "@/entities/learning/library/practiceLibrary.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   const [model, setModel] = useState(createLearnerPreviewModel),

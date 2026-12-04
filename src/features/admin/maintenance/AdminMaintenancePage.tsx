@@ -14,8 +14,8 @@ import {
 } from "@/entities/maintenance/maintenance.preview";
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { formatDateTime } from "@/shared/lib/format";

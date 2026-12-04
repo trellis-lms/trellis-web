@@ -12,12 +12,12 @@ import { RECOVERY_AUDIT_ACTIONS } from "@/entities/adminOperations/adminOperatio
 import type { ScopeId } from "@/entities/identityAdmin/identityAdmin.types";
 import { formatDateTime } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
-import { useAdminContent } from "../shared/AdminContentProvider";
-import { useAdminAi } from "../shared/AdminAiProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
 import { AI_ACTIONS } from "@/entities/adminAi/adminAi.constants";
 
 type AuditRow = {

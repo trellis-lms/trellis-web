@@ -3,14 +3,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canReadReviewAttempt, attemptScore } from "@/entities/instructor/assessmentReview.preview";
-import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading.preview";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/instructor.constants";
-import { resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
+import {
+  canReadReviewAttempt,
+  attemptScore,
+} from "@/entities/instructor/assessmentReview/assessmentReview.preview";
+import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading/grading.preview";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
+import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { QuestionPayloadView } from "../questions/QuestionPayloadView";
 export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const t = useTranslations("instructor.assessments"),

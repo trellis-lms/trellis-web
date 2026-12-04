@@ -5,10 +5,16 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { SESSION_AUDIENCES as A } from "@/entities/instructor/assessmentSession.constants";
-import { audienceLearners, eligibleSessionLearners } from "@/entities/instructor/assessmentSession.selectors";
-import type { AssessmentSession, SessionSettings } from "@/entities/instructor/assessmentSession.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { SESSION_AUDIENCES as A } from "@/entities/instructor/sessions/assessmentSession.constants";
+import {
+  audienceLearners,
+  eligibleSessionLearners,
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import type {
+  AssessmentSession,
+  SessionSettings,
+} from "@/entities/instructor/sessions/assessmentSession.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 
 export function SessionAudienceField({
   session,

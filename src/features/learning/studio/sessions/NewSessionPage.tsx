@@ -1,17 +1,17 @@
 "use client";
-import { NEW_SESSION_ID } from "@/entities/instructor/assessmentSession.constants";
+import { NEW_SESSION_ID } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
-import { COURSE_VERSION_STATES } from "@/entities/instructor/courseVersion.constants";
-import { SESSION_STATES } from "@/entities/instructor/assessmentSession.constants";
-import { defaultSessionSettings } from "@/entities/instructor/assessmentSession.defaults";
-import { canManageSession } from "@/entities/instructor/assessmentSession.selectors";
+import { COURSE_VERSION_STATES } from "@/entities/instructor/courses/courseVersion.constants";
+import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
+import { defaultSessionSettings } from "@/entities/instructor/sessions/assessmentSession.defaults";
+import { canManageSession } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionSettingsForm } from "./SessionSettingsForm";
 export function NewSessionPage() {
   const t = useTranslations("instructor.sessions"),

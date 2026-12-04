@@ -6,7 +6,7 @@ import {
   learnerCanOpenCourse,
   learnerCanOpenLesson,
   learnerCanReadSource,
-} from "@/entities/learning/learnerPreview.selectors";
+} from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { LessonSaveItems } from "../library/LessonSaveItems";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";

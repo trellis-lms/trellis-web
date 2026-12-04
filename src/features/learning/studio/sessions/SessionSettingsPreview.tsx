@@ -4,8 +4,11 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import type { RichAsset } from "@/ui/editor/richText.types";
-import type { SessionSettings } from "@/entities/instructor/assessmentSession.types";
-import { SESSION_CHANNELS, SESSION_TIMEZONE } from "@/entities/instructor/assessmentSession.constants";
+import type { SessionSettings } from "@/entities/instructor/sessions/assessmentSession.types";
+import {
+  SESSION_CHANNELS,
+  SESSION_TIMEZONE,
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import { formatDateTime, DATE_STYLES } from "@/shared/lib/format";
 
 export function SessionSettingsPreview({

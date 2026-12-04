@@ -1,5 +1,5 @@
 "use client";
-import { PARTICIPATION } from "@/entities/instructor/assessmentSession.constants";
+import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -11,14 +11,14 @@ import {
   participationStatus,
   canReadSession,
   canManageSession,
-} from "@/entities/instructor/assessmentSession.selectors";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
 import {
   SESSION_STATES,
   SESSION_MODES,
   SESSION_FILTER_ALL as ALL,
-} from "@/entities/instructor/assessmentSession.constants";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function SessionListPage() {
   const t = useTranslations("instructor.sessions"),
     preview = useInstructorPreview();

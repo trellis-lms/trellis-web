@@ -1,4 +1,4 @@
-import { SESSION_PANELS } from "@/entities/instructor/assessmentSession.constants";
+import { SESSION_PANELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { setRequestLocale } from "next-intl/server";
 import { SessionWorkspace } from "@/features/learning/studio/sessions/SessionWorkspace";
 import type { Locale } from "@/i18n/routing";

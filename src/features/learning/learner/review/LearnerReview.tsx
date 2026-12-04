@@ -12,14 +12,14 @@ import {
   LEARNER_NOW,
   LEARNER_ACTION_DELAY,
   LEARNER_ERRORS,
-} from "@/entities/learning/learnerPreview.constants";
-import { SAVED_KINDS } from "@/entities/learning/library.types";
-import { RECALL_RATINGS } from "@/entities/learning/flashcard.constants";
-import { recallDueAt } from "@/entities/learning/flashcard.preview";
-import type { RecallCommand, RecallRating } from "@/entities/learning/flashcard.types";
-import type { PracticeEntry } from "@/entities/learning/practiceLibrary.types";
-import type { LearnerError } from "@/entities/learning/learnerPreview.types";
-import { learnerCanReadSource } from "@/entities/learning/learnerPreview.selectors";
+} from "@/entities/learning/preview/learnerPreview.constants";
+import { SAVED_KINDS } from "@/entities/learning/library/library.types";
+import { RECALL_RATINGS } from "@/entities/learning/library/flashcard.constants";
+import { recallDueAt } from "@/entities/learning/library/flashcard.preview";
+import type { RecallCommand, RecallRating } from "@/entities/learning/library/flashcard.types";
+import type { PracticeEntry } from "@/entities/learning/library/practiceLibrary.types";
+import type { LearnerError } from "@/entities/learning/preview/learnerPreview.types";
+import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";

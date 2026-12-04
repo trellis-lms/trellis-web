@@ -4,13 +4,13 @@ import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import { ArrowLeft, ArrowRight, CircleCheck, Clock, Flag, GraduationCap } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ANSWER_LETTERS, QUESTION_STATES } from "@/entities/learning/assessment.constants";
+import { ANSWER_LETTERS, QUESTION_STATES } from "@/entities/learning/assessment/assessment.constants";
 import {
   SAMPLE_ASSESSMENT,
   SAMPLE_ASSESSMENT_OPEN_QUESTION_ID,
-} from "@/entities/learning/assessment.fixtures";
-import { type AssessmentQuestion } from "@/entities/learning/assessment.types";
-import { SAMPLE_LEARNER } from "@/entities/learning/progress.fixtures";
+} from "@/entities/learning/assessment/assessment.fixtures";
+import { type AssessmentQuestion } from "@/entities/learning/assessment/assessment.types";
+import { SAMPLE_LEARNER } from "@/entities/learning/progress/progress.fixtures";
 import { Link } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ASSESSMENT_ROUTES } from "@/shared/constants/routes/assessment.routes";

@@ -10,10 +10,13 @@ import {
   LEARNER_IDENTITIES,
   LEARNER_SOURCE_STATES,
   LEARNER_ERRORS,
-} from "@/entities/learning/learnerPreview.constants";
-import { LIBRARY_ACTIONS as A, LIBRARY_NOTE_LIMIT } from "@/entities/learning/practiceLibrary.constants";
-import type { PracticeEntry } from "@/entities/learning/practiceLibrary.types";
-import { learnerCanReadSource } from "@/entities/learning/learnerPreview.selectors";
+} from "@/entities/learning/preview/learnerPreview.constants";
+import {
+  LIBRARY_ACTIONS as A,
+  LIBRARY_NOTE_LIMIT,
+} from "@/entities/learning/library/practiceLibrary.constants";
+import type { PracticeEntry } from "@/entities/learning/library/practiceLibrary.types";
+import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";

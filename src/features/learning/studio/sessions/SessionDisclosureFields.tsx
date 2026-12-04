@@ -6,8 +6,8 @@ import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import {
   SESSION_CHANNELS,
   SESSION_DISCLOSURES as D,
-} from "@/entities/instructor/assessmentSession.constants";
-import type { SessionSettings } from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
+import type { SessionSettings } from "@/entities/instructor/sessions/assessmentSession.types";
 
 export function SessionDisclosureFields({
   settings,

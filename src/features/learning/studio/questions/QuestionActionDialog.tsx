@@ -6,11 +6,14 @@ import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { QUESTION_ACTIONS } from "@/entities/instructor/questionAuthoring.constants";
-import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
-import { canReadQuestion, resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { QUESTION_ACTIONS } from "@/entities/instructor/questions/questionAuthoring.constants";
+import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
+import {
+  canReadQuestion,
+  resolveQuestionRevision,
+} from "@/entities/instructor/questions/questionAuthoring.selectors";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 export type QuestionDialogTarget =
   | { kind: typeof QUESTION_ACTIONS.REVISE; questionId: string; revisionId: string }

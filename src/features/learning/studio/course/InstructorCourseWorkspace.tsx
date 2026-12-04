@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
-import { versionContent } from "@/entities/instructor/courseVersion.preview";
-import { CourseVersionControls } from "./CourseVersionControls";
-import { InstructorLessonRules } from "./InstructorLessonRules";
+import { versionContent } from "@/entities/instructor/courses/courseVersion.preview";
+import { CourseVersionControls } from "../versions/CourseVersionControls";
+import { InstructorLessonRules } from "../lessons/InstructorLessonRules";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ArrowLeft, BookOpen, FileText } from "@/ui/icons/lucide";
@@ -13,7 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { cn } from "@/ui/lib/cn";
 import { CourseArtwork } from "../../shared/CourseArtwork";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import dynamic from "next/dynamic";
 const LessonToolPanel = dynamic(() =>
   import("../resources/LessonToolPanel").then((module) => module.LessonToolPanel),
@@ -22,7 +22,7 @@ const LessonAccessPanel = dynamic(() =>
   import("../resources/LessonAccessPanel").then((module) => module.LessonAccessPanel),
 );
 import { InstructorCourseOverview } from "./InstructorCourseOverview";
-import { InstructorLessonEditor } from "./InstructorLessonEditor";
+import { InstructorLessonEditor } from "../lessons/InstructorLessonEditor";
 
 export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }) {
   const t = useTranslations("instructor");

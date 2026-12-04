@@ -4,10 +4,10 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import type { SessionCommand } from "@/entities/instructor/assessmentSession.types";
-import type { InstructorError, InstructorResult } from "@/entities/instructor/instructor.types";
-import { INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/instructor.constants";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
+import type { InstructorError, InstructorResult } from "@/entities/instructor/model/instructor.types";
+import { INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/model/instructor.constants";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function SessionCommandDialog({
   command,
   affected = [],

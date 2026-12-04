@@ -11,9 +11,9 @@ import { NOTIFICATION_STATUSES } from "@/entities/notification/notification.cons
 import type { AdminAnnouncement, WorkspaceCommand } from "@/entities/adminWorkspace/adminWorkspace.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { AnnouncementDetail, AnnouncementStatus } from "./AnnouncementDetail";
 import { WorkspaceActionDialog } from "../shared/WorkspaceActionDialog";
 

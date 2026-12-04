@@ -1,5 +1,5 @@
 "use client";
-import { SESSION_SORT as SORT } from "@/entities/instructor/assessmentSession.constants";
+import { SESSION_SORT as SORT } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -13,17 +13,20 @@ import {
   SESSION_STATES as S,
   PARTICIPATION,
   SESSION_FILTER_ALL as ALL,
-} from "@/entities/instructor/assessmentSession.constants";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   participationStatus,
   participantAttempt,
   manualSessionSubmission,
   canManageSession,
-} from "@/entities/instructor/assessmentSession.selectors";
-import { canReadReviewAttempt } from "@/entities/instructor/assessmentReview.preview";
-import type { AssessmentSession, SessionCommand } from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import { canReadReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.preview";
+import type {
+  AssessmentSession,
+  SessionCommand,
+} from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionParticipants({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),

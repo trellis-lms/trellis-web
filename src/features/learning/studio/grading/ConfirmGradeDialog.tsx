@@ -5,12 +5,16 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canGradeSubmission, gradingContext, gradeTotal } from "@/entities/instructor/grading.preview";
-import { gradingDraftTotal } from "@/entities/instructor/grading.validation";
-import { GRADING_ACTIONS } from "@/entities/instructor/grading.constants";
-import { INSTRUCTOR_ERRORS, INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/instructor.constants";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import {
+  canGradeSubmission,
+  gradingContext,
+  gradeTotal,
+} from "@/entities/instructor/grading/grading.preview";
+import { gradingDraftTotal } from "@/entities/instructor/grading/grading.validation";
+import { GRADING_ACTIONS } from "@/entities/instructor/grading/grading.constants";
+import { INSTRUCTOR_ERRORS, INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/model/instructor.constants";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { GradingHistory } from "./GradingHistory";
 export function ConfirmGradeDialog({
   submissionId,

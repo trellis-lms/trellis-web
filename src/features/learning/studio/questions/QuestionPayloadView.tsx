@@ -1,8 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { choiceQuestionKind } from "@/entities/instructor/questionAuthoring.validation";
-import { QUESTION_KINDS } from "@/entities/learning/studio.constants";
-import type { QuestionPayload } from "@/entities/instructor/questionAuthoring.types";
+import { choiceQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
+import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
+import type { QuestionPayload } from "@/entities/instructor/questions/questionAuthoring.types";
 export function QuestionPayloadView({
   payload,
   showAnswers,

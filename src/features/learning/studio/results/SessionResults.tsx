@@ -8,7 +8,7 @@ import {
   SESSION_ACTIONS as A,
   SESSION_STATES as S,
   SESSION_PANELS,
-} from "@/entities/instructor/assessmentSession.constants";
+} from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   participantResult,
   releasedParticipantView,
@@ -16,11 +16,14 @@ import {
   manualSessionSubmission,
   canManageSession,
   allowedDisclosures,
-} from "@/entities/instructor/assessmentSession.selectors";
-import { resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
-import type { AssessmentSession, SessionCommand } from "@/entities/instructor/assessmentSession.types";
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
+import type {
+  AssessmentSession,
+  SessionCommand,
+} from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionResults({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),

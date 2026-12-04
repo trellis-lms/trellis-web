@@ -31,7 +31,7 @@ import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { SHELL_ROLES, type ShellRole } from "@/entities/learning/learning.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
+import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio/studio.fixtures";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";

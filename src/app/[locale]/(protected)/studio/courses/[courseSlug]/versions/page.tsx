@@ -1,7 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
-import { InstructorVersionsPage } from "@/features/learning/studio/course/InstructorVersionsPage";
+import { InstructorVersionsPage } from "@/features/learning/studio/versions/InstructorVersionsPage";
 import type { Locale } from "@/i18n/routing";
 type Props = { params: Promise<{ locale: Locale; courseSlug: string }> };
 export async function generateMetadata({ params }: Props) {

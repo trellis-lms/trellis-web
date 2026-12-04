@@ -12,10 +12,10 @@ import {
   canReadGradingKey,
   canGradeSubmission,
   gradeTotal,
-} from "@/entities/instructor/grading.preview";
+} from "@/entities/instructor/grading/grading.preview";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { GradingHistory } from "./GradingHistory";
 const GradingEditor = dynamic(() =>
   import("./SubmissionGradingEditor").then((module) => module.SubmissionGradingEditor),

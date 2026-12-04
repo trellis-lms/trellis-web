@@ -6,17 +6,20 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { INTEGRATION_ACTIONS, IMPORT_SAMPLES } from "@/entities/instructor/integration.constants";
+import {
+  INTEGRATION_ACTIONS,
+  IMPORT_SAMPLES,
+} from "@/entities/instructor/integrations/integration.constants";
 import {
   INSTRUCTOR_CAPABILITIES as C,
   INSTRUCTOR_ACTION_DELAY,
-} from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { validateQuestionPayload } from "@/entities/instructor/questionAuthoring.validation";
+} from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { validateQuestionPayload } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import type { IntegrationCommand } from "@/entities/instructor/integration.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import type { IntegrationCommand } from "@/entities/instructor/integrations/integration.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function QuestionImportPage() {
   const t = useTranslations("instructor.integrations"),
     tRoot = useTranslations("instructor"),
