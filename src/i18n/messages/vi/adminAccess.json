@@ -693,6 +693,10 @@
       "updated": "Admin cập nhật thông báo"
     },
     "access": "Quyền truy cập",
-    "scopeNote": "Phạm vi bản xem thử"
+    "scopeNote": "Phạm vi bản xem thử",
+    "recoveryHint": "Hệ thống đang bảo trì. Chỉ tài khoản quản trị được truy cập; tài khoản học viên và giảng viên vẫn sẽ thấy thông báo bảo trì.",
+    "backToNotice": "Về thông báo bảo trì",
+    "verifying": "Đang xác minh quyền truy cập…",
+    "unavailable": "Chưa xác minh được cấu hình · tạm chặn truy cập"
   }
 }

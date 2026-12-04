@@ -693,6 +693,10 @@
       "updated": "管理员更新通知"
     },
     "access": "访问",
-    "scopeNote": "预览范围"
+    "scopeNote": "预览范围",
+    "recoveryHint": "平台正在维护。仅管理员账户可访问，学员和教师账户仍会看到维护通知。",
+    "backToNotice": "返回维护通知",
+    "verifying": "正在验证访问权限…",
+    "unavailable": "无法验证配置 · 暂停访问"
   }
 }

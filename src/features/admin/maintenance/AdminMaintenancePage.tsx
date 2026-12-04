@@ -78,7 +78,7 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
             role="status"
             className="rounded-control bg-surface-sunken px-2 py-1 text-xs font-medium text-fg-brand"
           >
-            {t(current.enabled ? "active" : "inactive")}
+            {t(current.unavailable ? "unavailable" : current.enabled ? "active" : "inactive")}
           </p>
         </header>
         <div className="grid gap-2 border-b border-border p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">

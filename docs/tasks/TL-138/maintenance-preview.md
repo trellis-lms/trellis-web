@@ -48,3 +48,15 @@ were inspected; the 375px document stays 375px. No backend or device-wide enforc
 Mechanical checks: contracts, TypeScript, zero-warning ESLint, Prettier, 76 tooling tests, locale
 parity, production build and unchanged bundle budgets. Astryx doctor has no failures (one source
 purity warning for native layout/markup).
+
+## Root gate hardening (owner amendment, 2026-12-04)
+
+All localized app children, including chrome and page analytics, sit behind the maintenance gate.
+Enabled or unreadable configuration withholds app content until the current authenticated user is
+verified as the mock Admin. Fetching/error states do not reuse a cached Admin decision. Exact login
+route shows a minimal Admin recovery form without public navigation; authenticating as a member
+does not bypass maintenance. Storage clear, cross-tab changes, focus and page restoration refresh
+the local state. This remains browser-local mock enforcement, as explicitly chosen by the owner.
+
+TypeScript, lint and locale parity checked for the hardening; full integration/browser evidence will
+be recorded with the completion checkpoint on the same branch.
