@@ -60,3 +60,12 @@ the local state. This remains browser-local mock enforcement, as explicitly chos
 
 TypeScript, lint and locale parity checked for the hardening; full integration/browser evidence will
 be recorded with the completion checkpoint on the same branch.
+
+Owner refinement: the public maintenance notice has **no Admin sign-in button**. Direct admin URLs
+show the minimal recovery form to an unauthenticated/non-admin visitor; only verified Admin receives
+admin children. The form now uses a Switch and direct Save changes action, with pending changes
+applied only on save, preserving validation, stale-revision review and local audit.
+
+Observed: enabled mode blocked a guest and a successfully authenticated member, including direct
+English Studio navigation, while the verified Admin retained Studio and admin-settings access.
+The recovery route rendered no public header/footer. Further toggle/save verification follows.
