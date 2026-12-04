@@ -13,6 +13,7 @@ const Settings = dynamic(() =>
   import("./AssessmentSettingsDialog").then((module) => module.AssessmentSettingsDialog),
 );
 export function AssessmentCatalogPage() {
+  const tSessions = useTranslations("instructor.sessions");
   const t = useTranslations("instructor.assessments"),
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
@@ -31,6 +32,12 @@ export function AssessmentCatalogPage() {
           <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            label={tSessions("title")}
+            href={STUDIO_ROUTES.studioSessions}
+          />
           <Button
             size="sm"
             variant="secondary"

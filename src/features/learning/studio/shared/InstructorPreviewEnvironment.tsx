@@ -44,6 +44,9 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioSessions ||
+    pathname === STUDIO_ROUTES.studioNewSession ||
+    pathname.startsWith(`${STUDIO_ROUTES.studioSessions}/`) ||
     pathname === STUDIO_ROUTES.studioNewCourse ||
     pathname === STUDIO_ROUTES.studioQuestionImport ||
     pathname === STUDIO_ROUTES.studioResources ||
@@ -182,6 +185,20 @@ function Workspace({ children }: { children: ReactNode }) {
             variant="ghost"
             label={t("documents.restoreAssets")}
             onClick={() => preview.setAuthoringAssetsAvailable(true)}
+          />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            label={t("sessions.sampleStart")}
+            onClick={() => preview.setSessionInProgress(true)}
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            label={t("sessions.sampleClear")}
+            onClick={() => preview.setSessionInProgress(false)}
           />
         </div>
         <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />

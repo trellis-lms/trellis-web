@@ -101,6 +101,7 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
     titleKey: "instructorToolsLabel",
     items: [
       { key: "courseStudio", icon: Pencil, href: STUDIO_ROUTES.studioCourse(STUDIO_COURSE.slug) },
+      { key: "assessmentSessions", icon: ClipboardCheck, href: STUDIO_ROUTES.studioSessions },
       { key: "assessments", icon: ClipboardCheck, href: STUDIO_ROUTES.studioAssessment(ASSESSMENT_DRAFT.id) },
       { key: "assignments", icon: NotebookPen, href: STUDIO_ROUTES.studioAssignments },
       { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },

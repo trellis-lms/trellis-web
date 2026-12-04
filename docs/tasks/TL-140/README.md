@@ -22,3 +22,5 @@ Related: [Instructor execution index](../TL-3/README.md),
 No real exam operation, scoring, monitoring, upload, result release or status transition was performed.
 
 [Implementation and sample policies](implementation-assessment-operations.md) is the current implementation record; affected areas are the Instructor entity graph, Studio UI and vi/en/zh, with no contract changes.
+
+Checkpoint index: [AO-1 / TL-142](../TL-142/README.md) records configuration and audience delivery.

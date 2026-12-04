@@ -1,0 +1,145 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { Selector } from "@astryxdesign/core/Selector";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import {
+  canReadSession,
+  sessionSource,
+  canManageSession,
+} from "@/entities/instructor/assessmentSession.selectors";
+import {
+  SESSION_SECTIONS,
+  SESSION_STATES as S,
+  SESSION_ACTIONS as A,
+} from "@/entities/instructor/assessmentSession.constants";
+import type {
+  SessionSection,
+  SessionCommand,
+  SessionAction,
+} from "@/entities/instructor/assessmentSession.types";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
+import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
+import { useRouter } from "@/i18n/navigation";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { SessionCommandDialog } from "./SessionCommandDialog";
+const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm));
+export function SessionWorkspace({
+  sessionId,
+  section = "overview",
+}: {
+  sessionId: string;
+  section?: SessionSection;
+}) {
+  const t = useTranslations("instructor.sessions"),
+    tRoot = useTranslations("instructor"),
+    tRich = useTranslations("richText"),
+    preview = useInstructorPreview(),
+    router = useRouter();
+  const [command, setCommand] = useState<SessionCommand | null>(null);
+  const session = preview.model.assessmentSessions.find(
+    (s) => s.id === sessionId && canReadSession(preview.model, preview.persona, s),
+  );
+  if (!session)
+    return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
+  const source = sessionSource(preview.model, session),
+    manage = canManageSession(preview.persona),
+    actions: SessionAction[] = [];
+  if (session.state === S.DRAFT) actions.push(A.SCHEDULE, A.OPEN, A.CANCEL);
+  if (session.state === S.SCHEDULED) actions.push(A.OPEN, A.CANCEL);
+  if (session.state === S.OPEN) actions.push(A.CLOSE, A.CANCEL);
+  return (
+    <section className="min-w-0 space-y-5">
+      <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioSessions} />
+      <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-48">
+          <p className="text-xs text-fg-brand">
+            {t(`states.${session.state}`)} · {t(session.settings.mode)}
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold break-words">{session.settings.name}</h1>
+          <p className="mt-2 text-sm text-fg-muted">
+            {source?.course.course.title} · {source?.assessment.title} ·{" "}
+            {tRoot("versions.number", { number: source?.version.number ?? 0 })}
+          </p>
+          <p className="mt-1 text-xs text-fg-muted">{t("revision", { number: session.revision })}</p>
+        </div>
+      </header>
+      <Selector
+        label={t("section")}
+        value={section}
+        onChange={(value) => {
+          const found = SESSION_SECTIONS.filter((value) => value === "overview" || value === "settings").find(
+            (s) => s === value,
+          );
+          if (found) router.push(STUDIO_ROUTES.studioSession(session.id, found));
+        }}
+        options={SESSION_SECTIONS.filter((value) => value === "overview" || value === "settings").map(
+          (value) => ({ value, label: t(value) }),
+        )}
+      />
+      {manage && actions.length ? (
+        <div className="flex flex-wrap gap-2">
+          {actions.map((kind) => (
+            <Button
+              key={kind}
+              size="sm"
+              variant="secondary"
+              label={t(`actions.${kind}`)}
+              onClick={() => {
+                if (
+                  kind === A.SCHEDULE ||
+                  kind === A.OPEN ||
+                  kind === A.CLOSE ||
+                  kind === A.CANCEL ||
+                  kind === A.ARCHIVE
+                )
+                  setCommand({
+                    kind,
+                    sessionId: session.id,
+                    expectedRevision: session.revision,
+                    reason: "",
+                    confirmed: false,
+                  });
+              }}
+            />
+          ))}
+        </div>
+      ) : null}
+      {section === "overview" ? (
+        <>
+          <details className="rounded-control border border-border bg-surface p-4">
+            <summary className="cursor-pointer text-sm font-semibold">{t("instructions")}</summary>
+            <p className="mt-3 text-sm whitespace-pre-wrap">{session.settings.purpose}</p>
+            <p className="mt-3 text-sm whitespace-pre-wrap">{session.settings.paperHeader}</p>
+            <RichTextRenderer
+              value={session.settings.instructions}
+              assets={source ? authoringAssets(source.course, preview.model.revokedAuthoringAssets) : []}
+              unavailableLabel={tRich("unavailableAsset")}
+              tableLabel={tRich("table")}
+            />
+            <RichTextRenderer
+              value={session.settings.notice}
+              assets={source ? authoringAssets(source.course, preview.model.revokedAuthoringAssets) : []}
+              unavailableLabel={tRich("unavailableAsset")}
+              tableLabel={tRich("table")}
+            />
+          </details>
+        </>
+      ) : section === "settings" ? (
+        <Settings session={session} />
+      ) : null}
+      {command ? (
+        <SessionCommandDialog
+          command={command}
+          affected={session.participants.flatMap((p) =>
+            preview.model.managedLearners.filter((l) => l.id === p.learnerId).map((l) => l.name),
+          )}
+          onClose={() => setCommand(null)}
+        />
+      ) : null}
+    </section>
+  );
+}

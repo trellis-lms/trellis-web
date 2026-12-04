@@ -1,4 +1,5 @@
 "use client";
+import type { SessionCommand } from "@/entities/instructor/assessmentSession.types";
 import type { RichDocument } from "@/ui/editor/richText.types";
 import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview.types";
 import type { IntegrationCommand } from "@/entities/instructor/integration.types";
@@ -40,6 +41,8 @@ import type { CreateInstructorCourse } from "@/entities/instructor/courseCreatio
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  setSessionInProgress: (active: boolean) => void;
+  applySession: (command: SessionCommand, generation: number) => InstructorResult;
   createCourse: (command: CreateInstructorCourse, generation: number) => InstructorResult;
   courseDocumentDraft: (record: InstructorCourse) => { value: RichDocument; expectedRevision: number };
   updateCourseDocument: (record: InstructorCourse, value: RichDocument) => void;

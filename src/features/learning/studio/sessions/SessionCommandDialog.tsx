@@ -1,0 +1,92 @@
+"use client";
+import { useState, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import type { SessionCommand } from "@/entities/instructor/assessmentSession.types";
+import type { InstructorError, InstructorResult } from "@/entities/instructor/instructor.types";
+import { INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/instructor.constants";
+import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+export function SessionCommandDialog({
+  command,
+  affected = [],
+  onClose,
+  onSuccess,
+}: {
+  command: SessionCommand;
+  affected?: string[];
+  onClose: () => void;
+  onSuccess?: (result: Extract<InstructorResult, { ok: true }>) => void;
+}) {
+  const t = useTranslations("instructor.sessions"),
+    tRoot = useTranslations("instructor"),
+    preview = useInstructorPreview();
+  const [reason, setReason] = useState(command.reason),
+    [error, setError] = useState<InstructorError | null>(null),
+    [pending, setPending] = useState(false);
+  const busy = useRef(false);
+  async function apply() {
+    if (busy.current || !reason.trim()) return;
+    busy.current = true;
+    setPending(true);
+    setError(null);
+    const generation = preview.generation;
+    await new Promise((resolve) => setTimeout(resolve, INSTRUCTOR_ACTION_DELAY));
+    const result = preview.applySession({ ...command, reason, confirmed: true }, generation);
+    busy.current = false;
+    setPending(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    onSuccess?.(result);
+    onClose();
+  }
+  return (
+    <Dialog
+      isOpen
+      purpose="form"
+      onOpenChange={(value) => {
+        if (!value && !pending) onClose();
+      }}
+    >
+      <DialogHeader
+        title={t(`actions.${command.kind}`)}
+        onOpenChange={(value) => {
+          if (!value && !pending) onClose();
+        }}
+      />
+      <div className="flex min-w-0 flex-col gap-4 p-5">
+        <p className="text-sm text-fg-muted">{t("impact")}</p>
+        <p className="text-xs text-fg-muted">{t("revision", { number: command.expectedRevision })}</p>
+        {affected.length ? (
+          <ul className="max-h-48 list-inside list-disc overflow-y-auto text-sm">
+            {affected.map((name, i) => (
+              <li key={i} className="break-words">
+                {name}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <TextArea label={t("reason")} value={reason} onChange={setReason} isRequired isDisabled={pending} />
+        {error ? (
+          <p role="alert" className="text-sm text-danger">
+            {tRoot(`errors.${error}`)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" label={t("cancel")} isDisabled={pending} onClick={onClose} />
+          <Button
+            label={t("confirm")}
+            isDisabled={!reason.trim()}
+            isLoading={pending}
+            onClick={() => {
+              void apply();
+            }}
+          />
+        </div>
+      </div>
+    </Dialog>
+  );
+}

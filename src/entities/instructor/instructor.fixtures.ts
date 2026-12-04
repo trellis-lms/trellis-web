@@ -1,3 +1,4 @@
+import { addSessionSamples } from "./assessmentSession.fixtures";
 import { createLearningDocuments } from "./material.fixtures";
 import { addAssessmentSamples } from "./assessmentReview.fixtures";
 import { createManagedLearners, INITIAL_ACTIVITY } from "./learnerManagement.fixtures";
@@ -164,5 +165,5 @@ export function createInstructorModel(): InstructorModel {
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
   });
-  return addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) });
+  return addSessionSamples(addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }));
 }

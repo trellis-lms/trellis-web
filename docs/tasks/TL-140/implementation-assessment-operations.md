@@ -25,7 +25,7 @@ content remains in its authored language; changing UI locale does not translate 
 | Checkpoint    | Repository status                                   | Evidence / commits                                        |
 | ------------- | --------------------------------------------------- | --------------------------------------------------------- |
 | AO-0 / TL-140 | Typed graph and read/ownership boundary implemented | This change; TypeScript/lint verification follows         |
-| AO-1 / TL-142 | In progress                                         | Settings, source selection, preflight and lifecycle       |
+| AO-1 / TL-142 | Mock UI implemented                                 | Settings, source selection, preflight and lifecycle       |
 | AO-2 / TL-143 | Pending                                             | Scoped roster, sharing, restriction and aliases           |
 | AO-3 / TL-144 | Pending                                             | Result release, projection and existing grade adjustments |
 | AO-4 / TL-145 | Pending                                             | Approved offline staging, receipts and report             |
