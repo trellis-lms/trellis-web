@@ -37,7 +37,7 @@ export function InstructorAssessmentPage({ assessmentId }: { assessmentId: strin
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
   const selected = assessment.questionRevisionIds.map((id) => resolveQuestionRevision(preview.model, id));
   const missing = selected.some(
-    (item) => !item || !canReadQuestion(preview.model, preview.persona, item.question),
+    (item) => !item || !canReadQuestion(preview.model, preview.persona, item.question, preview.userId),
   );
   if (missing)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
@@ -49,7 +49,7 @@ export function InstructorAssessmentPage({ assessmentId }: { assessmentId: strin
     .filter(
       (question) =>
         question.courseSlug === course.course.slug &&
-        canReadQuestion(preview.model, preview.persona, question) &&
+        canReadQuestion(preview.model, preview.persona, question, preview.userId) &&
         !selected.some((entry) => entry?.question.id === question.id),
     )
     .flatMap((question) =>

@@ -8,7 +8,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { FileText, Plus, Search } from "@/ui/icons/lucide";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { TEACHING_CONTEXTS, INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import {
   canReadQuestion,
@@ -19,11 +19,13 @@ import {
   QUESTION_FILTER_STATES,
 } from "@/entities/instructor/questions/questionAuthoring.constants";
 import { editableQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
-import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
+import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { QuestionBankManager } from "./QuestionBankManager";
 export function InstructorQuestionBank() {
   const t = useTranslations("instructor.questions");
+  const tBank = useTranslations("teaching.banks");
   const tIntegration = useTranslations("instructor.integrations");
   const tLearning = useTranslations("learning");
   const preview = useInstructorPreview();
@@ -31,11 +33,14 @@ export function InstructorQuestionBank() {
   const [course, setCourse] = useState(QUESTION_FILTER_ALL);
   const [kind, setKind] = useState(QUESTION_FILTER_ALL);
   const [state, setState] = useState(QUESTION_FILTER_ALL);
+  const [subject, setSubject] = useState("");
+  const [topic, setTopic] = useState("");
+  const [difficulty, setDifficulty] = useState(QUESTION_FILTER_ALL);
   if (!instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_READ))
     return <EmptyState title={t("denied")} description={t("deniedNote")} />;
   const assigned = preview.model.courses.filter(preview.canRead);
   const own = preview.model.questionBank.filter((item) =>
-    canReadQuestion(preview.model, preview.persona, item),
+    canReadQuestion(preview.model, preview.persona, item, preview.userId),
   );
   const questions = own.filter((question) => {
     const latest = question.revisions.at(-1);
@@ -50,7 +55,10 @@ export function InstructorQuestionBank() {
           : state === QUESTION_FILTER_STATES.VIEW_ONLY
             ? !editableQuestionKind(latest.payload.kind)
             : !frozen && editableQuestionKind(latest.payload.kind))) &&
-      latest.payload.prompt.toLowerCase().includes(search.trim().toLowerCase())
+      latest.payload.prompt.toLowerCase().includes(search.trim().toLowerCase()) &&
+      (latest.payload.subject ?? "").toLowerCase().includes(subject.trim().toLowerCase()) &&
+      (latest.payload.topic ?? "").toLowerCase().includes(topic.trim().toLowerCase()) &&
+      (difficulty === QUESTION_FILTER_ALL || latest.payload.difficulty === difficulty)
     );
   });
   const writable =
@@ -80,6 +88,7 @@ export function InstructorQuestionBank() {
           />
         ) : null}
       </header>
+      <QuestionBankManager />
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
         <TextInput label={t("search")} value={search} onChange={setSearch} startIcon={Search} type="search" />
         <div className="mt-3 grid min-w-0 gap-3 md:grid-cols-3">
@@ -115,14 +124,38 @@ export function InstructorQuestionBank() {
           />
         </div>
       </section>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <TextInput label={tBank("subjectFilter")} value={subject} onChange={setSubject} />
+        <TextInput label={tBank("topicFilter")} value={topic} onChange={setTopic} />
+        <Selector
+          label={t("difficulty")}
+          value={difficulty}
+          onChange={setDifficulty}
+          options={[
+            { value: QUESTION_FILTER_ALL, label: tBank("allDifficulties") },
+            ...Object.values(QUESTION_DIFFICULTIES).map((value) => ({
+              value,
+              label: t(`difficulties.${value}`),
+            })),
+          ]}
+        />
+      </div>
       <p role="status" className="text-xs text-fg-muted">
         {t("resultCount", { count: questions.length })}
       </p>
       {!questions.length ? (
         <EmptyState
           icon={<Icon icon={FileText} size="lg" />}
-          title={t(own.length ? "noMatches" : "empty")}
-          description={t(own.length ? "noMatchesNote" : "emptyNote")}
+          title={
+            !own.length && preview.context === TEACHING_CONTEXTS.PERSONAL
+              ? tBank("emptyQuestions")
+              : t(own.length ? "noMatches" : "empty")
+          }
+          description={
+            !own.length && preview.context === TEACHING_CONTEXTS.PERSONAL
+              ? tBank("emptyQuestionsNote")
+              : t(own.length ? "noMatchesNote" : "emptyNote")
+          }
         />
       ) : (
         <ul className="grid min-w-0 gap-3 xl:grid-cols-2">
@@ -136,7 +169,8 @@ export function InstructorQuestionBank() {
                 className="flex min-w-0 flex-col rounded-card border border-border bg-surface p-4"
               >
                 <p className="text-xs text-fg-muted">
-                  {assigned.find((item) => item.course.slug === question.courseSlug)?.course.title}
+                  {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name ??
+                    assigned.find((item) => item.course.slug === question.courseSlug)?.course.title}
                 </p>
                 <h2 className="mt-2 text-base font-semibold break-words">{revision.payload.prompt}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -147,7 +181,10 @@ export function InstructorQuestionBank() {
                       !editableQuestionKind(revision.payload.kind) ? "viewOnly" : frozen ? "frozen" : "draft",
                     )}
                   />
-                  <Badge label={tLearning(`languages.${revision.payload.language}`)} />
+                  {revision.payload.language ? (
+                    <Badge label={tLearning(`languages.${revision.payload.language}`)} />
+                  ) : null}
+                  {revision.payload.subject ? <Badge label={revision.payload.subject} /> : null}
                 </div>
                 <p className="mt-3 text-xs text-fg-muted">
                   {t("cardSummary", {

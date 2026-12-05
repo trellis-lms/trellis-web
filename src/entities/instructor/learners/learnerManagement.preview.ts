@@ -171,6 +171,7 @@ export function recordModelActivity(
   before: InstructorModel,
   after: InstructorModel,
   persona: InstructorPersona,
+  actorName?: string,
 ): InstructorModel {
   if (before.activity !== after.activity) return after;
   let action: InstructorActivity["action"] | undefined,
@@ -197,7 +198,7 @@ export function recordModelActivity(
   } else if (question) {
     action = K.QUESTION;
     target = question.revisions.at(-1)?.payload.prompt ?? question.id;
-    courseSlug = question.courseSlug;
+    courseSlug = question.courseSlug ?? "";
     reason = question.revisions.at(-1)?.summary ?? "";
   } else if (course) {
     action = K.COURSE;
@@ -217,11 +218,12 @@ export function recordModelActivity(
     courseSlug,
     reason,
     actor:
-      persona === INSTRUCTOR_PERSONAS.UNRELATED
+      actorName ??
+      (persona === INSTRUCTOR_PERSONAS.UNRELATED
         ? "Lin Wei"
         : persona === INSTRUCTOR_PERSONAS.GRADER
           ? "Delegated reviewer"
-          : "Noor Ali",
+          : "Noor Ali"),
     outcome: "success",
   });
 }

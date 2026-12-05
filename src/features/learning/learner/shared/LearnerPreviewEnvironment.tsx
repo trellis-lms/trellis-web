@@ -1,5 +1,4 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
@@ -18,10 +17,6 @@ import { LearningShell } from "../../shell/LearningShell";
 import { useLearnerPreview } from "./LearnerPreviewContext";
 import { LEARNER_PREVIEW_NAV } from "./learnerPreview.navigation";
 import { LearnerPracticeScenarios } from "./LearnerPracticeScenarios";
-const Provider = dynamic(
-  () => import("./LearnerPreviewProvider").then((module) => module.LearnerPreviewProvider),
-  { loading: () => <Skeleton className="h-80 w-full rounded-card" /> },
-);
 export function LearnerPreviewEnvironment({
   children,
   messages,
@@ -32,11 +27,9 @@ export function LearnerPreviewEnvironment({
   const locale = useLocale();
   return (
     <InternationalizationProvider locale={locale} messages={messages}>
-      <Provider>
-        <LearningShell navigation={LEARNER_PREVIEW_NAV}>
-          <Workspace>{children}</Workspace>
-        </LearningShell>
-      </Provider>
+      <LearningShell navigation={LEARNER_PREVIEW_NAV}>
+        <Workspace>{children}</Workspace>
+      </LearningShell>
     </InternationalizationProvider>
   );
 }

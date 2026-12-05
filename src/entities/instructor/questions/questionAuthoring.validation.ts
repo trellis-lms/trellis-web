@@ -40,6 +40,9 @@ export function questionPayloadOf(input: QuestionFormValue): QuestionPayload {
     kind: input.kind,
     points: Number(input.points),
     difficulty: input.difficulty,
+    subject: input.subject?.trim(),
+    topic: input.topic?.trim(),
+    objective: input.objective?.trim(),
     language: input.language,
     skill: input.skill,
     options: choiceQuestionKind(input.kind)
@@ -66,8 +69,9 @@ export function validateQuestionPayload(payload: QuestionPayload): QuestionAutho
   if (!editableQuestionKind(payload.kind)) return QUESTION_ERRORS.UNSUPPORTED;
   if (
     !payload.prompt.trim() ||
-    !Object.values(COURSE_LANGUAGES).includes(payload.language) ||
-    !Object.values(COURSE_SKILLS).includes(payload.skill) ||
+    (!payload.subject?.trim() && !payload.language) ||
+    (payload.language !== undefined && !Object.values(COURSE_LANGUAGES).includes(payload.language)) ||
+    (payload.skill !== undefined && !Object.values(COURSE_SKILLS).includes(payload.skill)) ||
     !Object.values(QUESTION_DIFFICULTIES).includes(payload.difficulty)
   )
     return QUESTION_ERRORS.REQUIRED;

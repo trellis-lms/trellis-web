@@ -5,11 +5,17 @@ import { ARCHIVED_QUESTION_USES } from "./questionAuthoring.fixtures";
 import { VERSION_REFERENCE_KINDS } from "../courses/courseVersion.constants";
 import type { InstructorModel, InstructorPersona } from "../model/instructor.types";
 import type { AuthoredQuestion, AuthoredRevision, QuestionUse } from "./questionAuthoring.types";
+import { canReadQuestionBank } from "./questionBank.preview";
 export function canReadQuestion(
   model: InstructorModel,
   persona: InstructorPersona,
   question: AuthoredQuestion,
+  userId?: string,
 ): boolean {
+  if (question.bankId) {
+    const bank = model.questionBanks.find((item) => item.id === question.bankId);
+    return Boolean(bank && canReadQuestionBank(persona, bank, userId));
+  }
   const course = model.courses.find((item) => item.course.slug === question.courseSlug);
   return Boolean(
     course &&

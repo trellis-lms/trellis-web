@@ -15,6 +15,7 @@ import type {
 } from "../grading/grading.types";
 import type { TeachingCohort, CourseAssignment, TeachingError } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
+import type { OwnedQuestionBank } from "../questions/questionBank.types";
 import type { CourseVersioning, VersionError } from "../courses/courseVersion.types";
 import type { Dataset } from "@/entities/adminContent/adminContent.types";
 import type {
@@ -54,6 +55,8 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  questionBanks: OwnedQuestionBank[];
+  groupSequence: number;
   assessmentSessions: AssessmentSession[];
   sessionSequence: number;
   revokedAuthoringAssets: string[];
@@ -83,5 +86,11 @@ export type SaveInstructorLesson = {
   draftId: string;
   lesson: LessonEdit;
 };
-export type InstructorActor = { persona: InstructorPersona; outcome: InstructorOutcome };
+export type InstructorActor = {
+  persona: InstructorPersona;
+  outcome: InstructorOutcome;
+  userId?: string;
+  displayName?: string;
+  now?: string;
+};
 export type InstructorResult = { ok: true; model: InstructorModel } | { ok: false; error: InstructorError };

@@ -132,6 +132,8 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   const model = linkGradingGraph({
+    questionBanks: [],
+    groupSequence: 1,
     assessmentSessions: [],
     sessionSequence: 1,
     importedPackages: [],
@@ -166,4 +168,25 @@ export function createInstructorModel(): InstructorModel {
     })),
   });
   return addSessionSamples(addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }));
+}
+
+/** Personal mock records begin empty; institutional examples remain an explicit developer scenario. */
+export function createPersonalInstructorModel(): InstructorModel {
+  return {
+    ...createInstructorModel(),
+    courses: [],
+    questionBank: [],
+    teachingCohorts: [],
+    courseAssignments: [],
+    assessmentSessions: [],
+    assessmentAttempts: [],
+    gradingSubmissions: [],
+    gradingRubrics: [],
+    submissionDelegations: [],
+    managedLearners: [],
+    learningDocuments: [],
+    withdrawals: [],
+    toolLinks: [],
+    activity: [],
+  };
 }

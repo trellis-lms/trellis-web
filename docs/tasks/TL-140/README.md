@@ -2,7 +2,7 @@
 
 Jira: [TL-140](https://tama-nguyen.atlassian.net/browse/TL-140), **To Do**, re-read 2026-12-05.
 Parent: [TL-5 — [EPIC-04] Assessment & Grading](https://tama-nguyen.atlassian.net/browse/TL-5).
-Repository status: **AO-0–AO-5 mock UI delivered** on `codex/TL-140-instructor-completion`.
+Repository status: **AO-0–AO-5 mock UI delivered** on `feat/TL-140-instructor-completion`.
 Owner priority: close existing Student L0–L1; complete Instructor configuration; Student L2–L5 later.
 No backend, contracts, database, real examination, upload, grading service or external publication.
 
@@ -62,3 +62,8 @@ now continues on this same branch at the owner's explicit request. See [Student 
 Instructor consistency](../TL-9/implementation-student-completion.md). This supersedes the former
 Student sequencing hold; real examination delivery and cross-provider synchronization remain
 outside these practice mock checkpoints.
+
+Unified workflow continuation — owner authorized 2026-12-05: the same branch now carries the first
+TL-147 implementation checkpoint. See [business workflow refinement](../TL-147/business-workflow-refinement.md)
+for the saved brief, current source changes, verification and exact remaining phases. The earlier
+assessment operations checkpoint remains unchanged; connected personal homework is not yet delivered.

@@ -31,6 +31,7 @@ import type { InstructorError } from "@/entities/instructor/model/instructor.typ
 import { useRouter } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { canReadQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { QuestionPayloadView } from "./QuestionPayloadView";
 const FIELD_ERROR = "error" as const;
 export function QuestionAuthoringForm({
@@ -43,6 +44,7 @@ export function QuestionAuthoringForm({
   revision?: AuthoredRevision;
 }) {
   const t = useTranslations("instructor.questions");
+  const tBank = useTranslations("teaching.banks");
   const tRoot = useTranslations("instructor");
   const tLearning = useTranslations("learning");
   const preview = useInstructorPreview();
@@ -54,6 +56,9 @@ export function QuestionAuthoringForm({
   const [reviewed, setReviewed] = useState(false);
   const key = question && revision ? `${question.id}:${revision.id}` : NEW_QUESTION_DRAFT_KEY;
   const input = draft.value;
+  const banks = preview.model.questionBanks.filter((bank) =>
+    canReadQuestionBank(preview.persona, bank, preview.userId),
+  );
   const dirty = !revision || JSON.stringify(questionPayloadOf(input)) !== JSON.stringify(revision.payload);
   function change(value: Partial<QuestionFormValue>) {
     preview.updateQuestionDraft(key, { ...draft, value: { ...input, ...value } });
@@ -87,6 +92,7 @@ export function QuestionAuthoringForm({
           }
         : {
             kind: QUESTION_ACTIONS.CREATE,
+            bankId: draft.bankId,
             courseSlug: draft.courseSlug,
             creationKey: draft.creationKey,
             value: input,
@@ -106,15 +112,58 @@ export function QuestionAuthoringForm({
   return (
     <form className="flex min-w-0 flex-col gap-4" onSubmit={submit} noValidate aria-busy={pending}>
       {!question ? (
-        <Selector
-          label={t("course")}
-          value={draft.courseSlug}
-          options={preview.model.courses
-            .filter(preview.canRead)
-            .map((course) => ({ value: course.course.slug, label: course.course.title }))}
-          onChange={(courseSlug) => preview.updateQuestionDraft(key, { ...draft, courseSlug })}
-          isDisabled={pending}
-        />
+        <>
+          {banks.length ? (
+            <Selector
+              label={tBank("bank")}
+              value={draft.bankId ?? ""}
+              options={banks.map((bank) => ({ value: bank.id, label: bank.name }))}
+              onChange={(bankId) => {
+                const bank = banks.find((item) => item.id === bankId);
+                if (bank)
+                  preview.updateQuestionDraft(key, {
+                    ...draft,
+                    bankId,
+                    courseSlug: null,
+                    value: { ...input, subject: bank.subject, language: undefined, skill: undefined },
+                  });
+              }}
+            />
+          ) : null}
+          <Selector
+            label={t("course")}
+            value={draft.courseSlug ?? ""}
+            options={[
+              ...(draft.bankId ? [{ value: "", label: tBank("withoutCourse") }] : []),
+              ...preview.model.courses
+                .filter(preview.canRead)
+                .map((course) => ({ value: course.course.slug, label: course.course.title })),
+            ]}
+            onChange={(courseSlug) =>
+              preview.updateQuestionDraft(key, { ...draft, courseSlug: courseSlug || null })
+            }
+            isDisabled={pending}
+          />
+        </>
+      ) : null}
+      {draft.bankId ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <TextInput
+            label={tBank("subject")}
+            value={input.subject ?? ""}
+            onChange={(subject) => change({ subject })}
+          />
+          <TextInput
+            label={tBank("topic")}
+            value={input.topic ?? ""}
+            onChange={(topic) => change({ topic })}
+          />
+          <TextInput
+            label={tBank("objective")}
+            value={input.objective ?? ""}
+            onChange={(objective) => change({ objective })}
+          />
+        </div>
       ) : null}
       <TextArea
         label={t("prompt")}
@@ -178,27 +227,33 @@ export function QuestionAuthoringForm({
         />
         <Selector
           label={t("language")}
-          value={input.language}
-          options={Object.values(COURSE_LANGUAGES).map((value) => ({
-            value,
-            label: tLearning(`languages.${value}`),
-          }))}
+          value={input.language ?? ""}
+          options={[
+            { value: "", label: tBank("noLanguage") },
+            ...Object.values(COURSE_LANGUAGES).map((value) => ({
+              value,
+              label: tLearning(`languages.${value}`),
+            })),
+          ]}
           onChange={(value) => {
             const language = Object.values(COURSE_LANGUAGES).find((item) => item === value);
-            if (language) change({ language });
+            change({ language, skill: language ? input.skill : undefined });
           }}
           isDisabled={pending}
         />
         <Selector
           label={t("skill")}
-          value={input.skill}
-          options={Object.values(COURSE_SKILLS).map((value) => ({
-            value,
-            label: tLearning(`skills.${value}`),
-          }))}
+          value={input.skill ?? ""}
+          options={[
+            { value: "", label: tBank("noLanguageSkill") },
+            ...Object.values(COURSE_SKILLS).map((value) => ({
+              value,
+              label: tLearning(`skills.${value}`),
+            })),
+          ]}
           onChange={(value) => {
             const skill = Object.values(COURSE_SKILLS).find((item) => item === value);
-            if (skill) change({ skill });
+            change({ skill });
           }}
           isDisabled={pending}
         />

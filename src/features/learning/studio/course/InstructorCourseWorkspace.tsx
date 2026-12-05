@@ -60,7 +60,9 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-fg-brand">{t("course.title")}</p>
           <h1 className="mt-1 text-2xl font-semibold break-words">{course.title}</h1>
-          <p className="mt-2 text-sm text-fg-muted">{tLearning(`languages.${course.language}`)}</p>
+          <p className="mt-2 text-sm text-fg-muted">
+            {course.subject ?? (course.language ? tLearning(`languages.${course.language}`) : "")}
+          </p>
         </div>
         <p className="col-start-2 justify-self-start rounded-control bg-info-subtle px-3 py-2 text-xs font-medium text-fg-brand sm:col-start-auto">
           {tLearning(`studio.publishStates.${course.publishState}`)}

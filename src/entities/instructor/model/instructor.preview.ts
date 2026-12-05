@@ -25,6 +25,25 @@ import type {
 
 export function instructorCan(persona: InstructorPersona, capability: InstructorCapability): boolean {
   switch (persona) {
+    case INSTRUCTOR_PERSONAS.PERSONAL:
+      return [
+        INSTRUCTOR_CAPABILITIES.DOCUMENT_READ,
+        INSTRUCTOR_CAPABILITIES.DOCUMENT_WRITE,
+        INSTRUCTOR_CAPABILITIES.LEARNER_READ,
+        INSTRUCTOR_CAPABILITIES.LEARNER_MANAGE,
+        INSTRUCTOR_CAPABILITIES.ACTIVITY_READ,
+        INSTRUCTOR_CAPABILITIES.SUBMISSION_READ,
+        INSTRUCTOR_CAPABILITIES.GRADE_WRITE,
+        INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ,
+        INSTRUCTOR_CAPABILITIES.GROUP_READ,
+        INSTRUCTOR_CAPABILITIES.COURSE_ASSIGN,
+        INSTRUCTOR_CAPABILITIES.COURSE_READ,
+        INSTRUCTOR_CAPABILITIES.CONTENT_WRITE,
+        INSTRUCTOR_CAPABILITIES.QUESTION_READ,
+        INSTRUCTOR_CAPABILITIES.QUESTION_WRITE,
+        INSTRUCTOR_CAPABILITIES.ANSWER_READ,
+        INSTRUCTOR_CAPABILITIES.ASSESSMENT_WRITE,
+      ].some((value) => value === capability);
     case INSTRUCTOR_PERSONAS.INSTRUCTOR:
     case INSTRUCTOR_PERSONAS.UNRELATED:
       return (
@@ -83,9 +102,11 @@ export function instructorCan(persona: InstructorPersona, capability: Instructor
 export function instructorCanReadCourse(persona: InstructorPersona, record: InstructorCourse): boolean {
   return (
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.COURSE_READ) &&
-    (persona === INSTRUCTOR_PERSONAS.UNRELATED
-      ? record.scope === INSTRUCTOR_SCOPES.RESEARCH
-      : record.scope === INSTRUCTOR_SCOPES.ACADEMY) &&
+    (persona === INSTRUCTOR_PERSONAS.PERSONAL
+      ? record.scope === INSTRUCTOR_SCOPES.PERSONAL
+      : persona === INSTRUCTOR_PERSONAS.UNRELATED
+        ? record.scope === INSTRUCTOR_SCOPES.RESEARCH
+        : record.scope === INSTRUCTOR_SCOPES.ACADEMY) &&
     (!(persona === INSTRUCTOR_PERSONAS.ASSISTANT || persona === INSTRUCTOR_PERSONAS.GRADER) ||
       record.course.slug === INSTRUCTOR_COURSE_IDS.CHINESE)
   );

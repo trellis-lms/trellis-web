@@ -12,10 +12,17 @@ export function QuestionPayloadView({
 }) {
   const t = useTranslations("instructor.questions");
   const tLearning = useTranslations("learning");
+  const tBank = useTranslations("teaching.banks");
   return (
     <div className="min-w-0">
       <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{payload.prompt}</p>
       <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
+        {payload.subject ? (
+          <div>
+            <dt className="text-fg-muted">{tBank("subject")}</dt>
+            <dd className="mt-1 font-medium">{payload.subject}</dd>
+          </div>
+        ) : null}
         <div>
           <dt className="text-fg-muted">{t("kind")}</dt>
           <dd className="mt-1 font-medium">{t(`kinds.${payload.kind}`)}</dd>
@@ -28,14 +35,18 @@ export function QuestionPayloadView({
           <dt className="text-fg-muted">{t("difficulty")}</dt>
           <dd className="mt-1 font-medium">{t(`difficulties.${payload.difficulty}`)}</dd>
         </div>
-        <div>
-          <dt className="text-fg-muted">{t("language")}</dt>
-          <dd className="mt-1 font-medium">{tLearning(`languages.${payload.language}`)}</dd>
-        </div>
-        <div>
-          <dt className="text-fg-muted">{t("skill")}</dt>
-          <dd className="mt-1 font-medium">{tLearning(`skills.${payload.skill}`)}</dd>
-        </div>
+        {payload.language ? (
+          <div>
+            <dt className="text-fg-muted">{t("language")}</dt>
+            <dd className="mt-1 font-medium">{tLearning(`languages.${payload.language}`)}</dd>
+          </div>
+        ) : null}
+        {payload.skill ? (
+          <div>
+            <dt className="text-fg-muted">{t("skill")}</dt>
+            <dd className="mt-1 font-medium">{tLearning(`skills.${payload.skill}`)}</dd>
+          </div>
+        ) : null}
       </dl>
       {payload.options.length ? (
         <ol className="mt-4 space-y-2">

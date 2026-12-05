@@ -24,6 +24,7 @@ import type {
 } from "@/entities/instructor/grading/grading.types";
 import type {
   AssignmentInput,
+  PersonalClassCommand,
   TeachingCommand,
   TeachingResult,
 } from "@/entities/instructor/groups/teachingGroups.types";
@@ -38,9 +39,20 @@ import type { LessonRules, VersionCommand } from "@/entities/instructor/courses/
 import type { StudioLessonDraft } from "@/entities/learning/studio/studio.types";
 import type { ScreenState } from "@/ui/layout/PageShell";
 import type { CreateInstructorCourse } from "@/entities/instructor/courses/courseCreation.preview";
+import type { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
+import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
 export type InstructorContextValue = {
+  userId: string;
+  classNow: string;
+  setClassNow: (value: string) => void;
+  createQuestionBank: (command: CreateQuestionBank, generation: number) => InstructorResult;
+  learnerIdentity: { id: string; name: string };
+  joinPersonalClass: (code: string) => InstructorResult;
+  applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
+  context: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS];
+  setContext: (value: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS]) => void;
   setSessionInProgress: (active: boolean) => void;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   createCourse: (command: CreateInstructorCourse, generation: number) => InstructorResult;
@@ -80,7 +92,7 @@ export type InstructorContextValue = {
   hasUnsaved: (record: InstructorCourse) => boolean;
   applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
-  newQuestionDraft: (course: InstructorCourse) => QuestionFormDraft;
+  newQuestionDraft: (course?: InstructorCourse) => QuestionFormDraft;
   updateQuestionDraft: (key: string, value: QuestionFormDraft) => void;
   reviewQuestionDraft: (key: string, expectedRevision: number) => void;
   selectedQuestionRevision: (question: AuthoredQuestion) => string;

@@ -34,7 +34,7 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
   const [revise, setRevise] = useState(false);
   const [compareId, setCompareId] = useState("");
   const question = preview.model.questionBank.find(
-    (item) => item.id === questionId && canReadQuestion(preview.model, preview.persona, item),
+    (item) => item.id === questionId && canReadQuestion(preview.model, preview.persona, item, preview.userId),
   );
   if (!question)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
@@ -60,7 +60,8 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioQuestionBank} />
         <h1 className="mt-4 text-2xl font-semibold">{t("detailTitle")}</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          {preview.model.courses.find((item) => item.course.slug === question.courseSlug)?.course.title}
+          {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name ??
+            preview.model.courses.find((item) => item.course.slug === question.courseSlug)?.course.title}
         </p>
       </header>
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
@@ -193,14 +194,23 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
 }
 export function InstructorNewQuestion() {
   const t = useTranslations("instructor.questions");
+  const tBank = useTranslations("teaching.banks");
   const preview = useInstructorPreview();
   const course = preview.model.courses.find(preview.canRead);
   if (
-    !course ||
+    (!course && !preview.model.questionBanks.length) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
   )
-    return <EmptyState title={t("denied")} description={t("deniedNote")} />;
+    return (
+      <EmptyState
+        title={tBank("empty")}
+        description={tBank("description")}
+        actions={
+          <Button variant="secondary" href={STUDIO_ROUTES.studioQuestionBank} label={tBank("create")} />
+        }
+      />
+    );
   return (
     <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5">
       <header>

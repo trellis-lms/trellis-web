@@ -13,7 +13,8 @@
     "none": "Không có quyền biên soạn",
     "reader": "Giảng viên · chỉ đọc câu hỏi, không xem đáp án",
     "assistantGrader": "Trợ giảng · được cấp quyền chấm riêng",
-    "documentReviewer": "Người duyệt tài liệu · Academy"
+    "documentReviewer": "Người duyệt tài liệu · Academy",
+    "personal": "Giảng dạy cá nhân"
   },
   "outcomes": {
     "success": "Thành công",

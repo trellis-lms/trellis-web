@@ -18,7 +18,9 @@ import { useOptionalInstructorPreview } from "../shared/preview/InstructorPrevie
 import { useRouter } from "@/i18n/navigation";
 import { richTextPlain, richTextFromPlain } from "@/ui/editor/richText.document";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 import { TextInput } from "@astryxdesign/core/TextInput";
+import { useWorkspaceNavigation } from "../../shared/WorkspaceNavigationContext";
 
 /**
  * M11 — creating a draft. The framework choice comes first and changes the level list outright:
@@ -26,17 +28,22 @@ import { TextInput } from "@astryxdesign/core/TextInput";
  * so offering one merged list would teach the wrong model from the first screen.
  */
 export function CourseDraftForm() {
+  const navigation = useWorkspaceNavigation();
+  const preview = useOptionalInstructorPreview();
+  const tBank = useTranslations("teaching.banks");
   const t = useTranslations("learning.studio.draft");
   const tLanguages = useTranslations("learning.languages");
   const tFrameworks = useTranslations("learning.levelFrameworks");
 
   const [title, setTitle] = useState("");
-  const [language, setLanguage] = useState<CourseLanguage>(COURSE_LANGUAGES.CHINESE);
+  const [language, setLanguage] = useState<CourseLanguage | undefined>(
+    preview?.context === TEACHING_CONTEXTS.PERSONAL ? undefined : COURSE_LANGUAGES.CHINESE,
+  );
+  const [subject, setSubject] = useState("");
   const [framework, setFramework] = useState<LevelFramework>(LEVEL_FRAMEWORKS.CHINESE_CURRICULUM);
   const [level, setLevel] = useState("");
   const [summary, setSummary] = useState(() => richTextFromPlain(""));
-  const preview = useOptionalInstructorPreview(),
-    router = useRouter();
+  const router = useRouter();
   const tInstructor = useTranslations("instructor");
   const [error, setError] = useState<InstructorError | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -44,7 +51,7 @@ export function CourseDraftForm() {
   const submitting = useRef(false);
   const levels = FRAMEWORK_LEVELS[framework];
   const titleError = isSubmitted && title.trim() === "" ? t("titleRequired") : undefined;
-  const levelError = isSubmitted && level === "" ? t("levelRequired") : undefined;
+  const levelError = isSubmitted && language && level === "" ? t("levelRequired") : undefined;
 
   return (
     <section className="min-w-0 space-y-4">
@@ -57,17 +64,26 @@ export function CourseDraftForm() {
       </Link>
 
       <h1 className="text-2xl font-semibold text-fg">{t("title")}</h1>
-      <p className="max-w-3xl text-sm text-fg-muted">{t("description")}</p>
+      <p className="max-w-3xl text-sm text-fg-muted">{tBank("courseDescription")}</p>
 
       <form
         className="min-w-0 rounded-card border border-border bg-surface p-4 sm:p-5"
         onSubmit={(event) => {
           event.preventDefault();
           setIsSubmitted(true);
-          if (submitting.current || !preview || !title.trim() || !level) return;
+          if (submitting.current || !preview || !title.trim() || (language ? !level : !subject.trim()))
+            return;
           submitting.current = true;
           const result = preview.createCourse(
-            { title, language, framework, level, summary: richTextPlain(summary), document: summary },
+            {
+              title,
+              subject,
+              language,
+              framework: language ? framework : undefined,
+              level: language ? level : undefined,
+              summary: richTextPlain(summary),
+              document: summary,
+            },
             preview.generation,
           );
           if (!result.ok) {
@@ -76,6 +92,7 @@ export function CourseDraftForm() {
             return;
           }
           const created = result.model.courses.at(-1);
+          navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, false);
           if (created) router.push(STUDIO_ROUTES.studioCourse(created.course.slug));
         }}
       >
@@ -84,59 +101,104 @@ export function CourseDraftForm() {
             size="sm"
             label={t("titleLabel")}
             value={title}
-            onChange={setTitle}
-            placeholder={t("titlePlaceholder")}
+            onChange={(value) => {
+              setTitle(value);
+              navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
+            }}
+            placeholder={
+              preview?.context === TEACHING_CONTEXTS.PERSONAL
+                ? tBank("courseTitlePlaceholder")
+                : t("titlePlaceholder")
+            }
             status={fieldError(titleError)}
             statusVariant="detached"
             width="100%"
           />
 
           <section className="grid min-w-0 gap-4 md:grid-cols-3">
-            <Selector
+            <TextInput
               size="sm"
-              label={t("languageLabel")}
-              value={language}
-              onChange={(next) => setLanguage(next as CourseLanguage)}
-              width="100%"
-              options={Object.values(COURSE_LANGUAGES).map((value) => ({
-                value,
-                label: tLanguages(value),
-              }))}
+              label={tBank("subject")}
+              status={fieldError(
+                isSubmitted && !language && !subject.trim() ? tBank("subjectRequired") : undefined,
+              )}
+              value={subject}
+              onChange={(value) => {
+                setSubject(value);
+                navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
+              }}
             />
-
             <Selector
               size="sm"
-              label={t("frameworkLabel")}
-              value={framework}
+              label={tBank("languageStudy")}
+              value={language ?? ""}
               onChange={(next) => {
-                setFramework(next as LevelFramework);
-                // Levels belong to one scale, so switching scales cannot keep the old choice.
+                const language = Object.values(COURSE_LANGUAGES).find((value) => value === next);
+                setLanguage(language);
+                setFramework(
+                  language === COURSE_LANGUAGES.ENGLISH
+                    ? LEVEL_FRAMEWORKS.CEFR
+                    : LEVEL_FRAMEWORKS.CHINESE_CURRICULUM,
+                );
                 setLevel("");
+                navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
               }}
               width="100%"
-              options={Object.values(LEVEL_FRAMEWORKS).map((value) => ({
-                value,
-                label: tFrameworks(value),
-              }))}
+              options={[
+                { value: "", label: tBank("noLanguage") },
+                ...Object.values(COURSE_LANGUAGES).map((value) => ({
+                  value,
+                  label: tLanguages(value),
+                })),
+              ]}
             />
 
-            <Selector
-              size="sm"
-              label={t("levelLabel")}
-              value={level}
-              onChange={setLevel}
-              status={fieldError(levelError)}
-              statusVariant="detached"
-              width="100%"
-              options={levels.map((value) => ({ value, label: value }))}
-            />
+            {language ? (
+              <>
+                <Selector
+                  size="sm"
+                  label={t("frameworkLabel")}
+                  value={framework}
+                  onChange={(next) => {
+                    setFramework(next as LevelFramework);
+                    navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
+                    // Levels belong to one scale, so switching scales cannot keep the old choice.
+                    setLevel("");
+                  }}
+                  width="100%"
+                  options={Object.values(LEVEL_FRAMEWORKS).map((value) => ({
+                    value,
+                    label: tFrameworks(value),
+                  }))}
+                />
+
+                <Selector
+                  size="sm"
+                  label={t("levelLabel")}
+                  value={level}
+                  onChange={(value) => {
+                    setLevel(value);
+                    navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
+                  }}
+                  status={fieldError(levelError)}
+                  statusVariant="detached"
+                  width="100%"
+                  options={levels.map((value) => ({ value, label: value }))}
+                />
+              </>
+            ) : null}
           </section>
-          <p className="text-xs leading-relaxed text-fg-muted">{t("frameworkNote")}</p>
+          <p className="text-xs leading-relaxed text-fg-muted">
+            {language ? t("frameworkNote") : tBank("subjectNote")}
+          </p>
           <InstructorRichTextField
             id="course-create-summary"
             label={t("summaryLabel")}
             value={summary}
-            onChange={setSummary}
+            onChange={(value) => {
+              setSummary(value);
+              navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
+            }}
             assets={[]}
             size="sm"
           />

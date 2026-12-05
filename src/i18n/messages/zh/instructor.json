@@ -13,7 +13,8 @@
     "none": "无编写权限",
     "reader": "教师 · 仅阅读题目，不可查看答案",
     "assistantGrader": "助教 · 单独授予评分权限",
-    "documentReviewer": "资料审核员 · Academy"
+    "documentReviewer": "资料审核员 · Academy",
+    "personal": "个人教学"
   },
   "outcomes": {
     "success": "成功",

@@ -4,6 +4,8 @@ import {
   INSTRUCTOR_NOW,
   INSTRUCTOR_ERRORS,
   INSTRUCTOR_OUTCOMES,
+  INSTRUCTOR_PERSONAS,
+  INSTRUCTOR_SCOPES,
 } from "../model/instructor.constants";
 import { instructorCan, instructorCanReadCourse } from "../model/instructor.preview";
 import {
@@ -18,6 +20,8 @@ import {
 import type { InstructorPersona, InstructorModel, InstructorActor } from "../model/instructor.types";
 import type { TeachingCohort, TeachingCommand, TeachingResult } from "./teachingGroups.types";
 export function canReadTeachingCohort(persona: InstructorPersona, cohort: TeachingCohort): boolean {
+  if ((persona === INSTRUCTOR_PERSONAS.PERSONAL) !== (cohort.scope === INSTRUCTOR_SCOPES.PERSONAL))
+    return false;
   return (
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.GROUP_READ) &&
     cohort.grants.some(

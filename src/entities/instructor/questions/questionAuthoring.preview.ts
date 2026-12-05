@@ -19,6 +19,7 @@ import {
 } from "./questionAuthoring.validation";
 import type { InstructorActor, InstructorModel } from "../model/instructor.types";
 import type { AuthoredQuestion, QuestionCommand, QuestionResult } from "./questionAuthoring.types";
+import { canReadQuestionBank } from "./questionBank.preview";
 export function applyQuestionCommand(
   model: InstructorModel,
   command: QuestionCommand,
@@ -60,7 +61,7 @@ export function applyQuestionCommand(
     if (
       !entry ||
       entry.question.courseSlug !== course.course.slug ||
-      !canReadQuestion(model, actor.persona, entry.question)
+      !canReadQuestion(model, actor.persona, entry.question, actor.userId)
     )
       return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
     let selected: string[];
@@ -71,7 +72,7 @@ export function applyQuestionCommand(
     } else {
       const invalid = validateQuestionPayload(entry.revision.payload);
       if (invalid) return { ok: false, error: invalid };
-      if (entry.revision.payload.language !== course.course.language)
+      if (course.course.language && entry.revision.payload.language !== course.course.language)
         return { ok: false, error: QUESTION_ERRORS.LANGUAGE };
       if (
         assessment.questionRevisionIds.some(
@@ -132,25 +133,41 @@ export function applyQuestionCommand(
     };
   }
   if (command.kind === QUESTION_ACTIONS.CREATE) {
+    const bank = command.bankId
+      ? model.questionBanks.find(
+          (item) =>
+            item.id === command.bankId &&
+            item.ownerId === actor.userId &&
+            canReadQuestionBank(actor.persona, item, actor.userId),
+        )
+      : undefined;
     const course = model.courses.find(
       (item) => item.course.slug === command.courseSlug && instructorCanReadCourse(actor.persona, item),
     );
-    if (!course) return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
+    if (
+      (command.bankId && !bank) ||
+      (!bank && !course) ||
+      (command.courseSlug && !course) ||
+      (bank && course && bank.scope !== course.scope)
+    )
+      return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
     const existing = model.questionBank.find((item) => item.creationKey === command.creationKey);
     if (existing)
-      return existing.courseSlug === course.course.slug
+      return existing.courseSlug === (course?.course.slug ?? null) && existing.bankId === bank?.id
         ? { ok: true, model, questionId: existing.id, revisionId: existing.revisions[0]?.id ?? "" }
         : { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
     const payload = questionPayloadOf(command.value);
     const invalid = validateQuestionPayload(payload);
     if (invalid) return { ok: false, error: invalid };
-    if (payload.language !== course.course.language) return { ok: false, error: QUESTION_ERRORS.LANGUAGE };
+    if (course?.course.language && payload.language !== course.course.language)
+      return { ok: false, error: QUESTION_ERRORS.LANGUAGE };
     if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS) return outcomeError();
     const id = `question-${model.questionSequence}`;
     const revisionId = `${id}:r1`;
     const question: AuthoredQuestion = {
       id,
-      courseSlug: course.course.slug,
+      bankId: bank?.id,
+      courseSlug: course?.course.slug ?? null,
       creationKey: command.creationKey,
       revision: 1,
       revisions: [
@@ -159,7 +176,7 @@ export function applyQuestionCommand(
           id: revisionId,
           number: 1,
           at: INSTRUCTOR_NOW,
-          author: VERSION_AUTHOR,
+          author: actor.displayName ?? VERSION_AUTHOR,
           summary: "Created a question draft",
           payload,
         },
@@ -177,9 +194,19 @@ export function applyQuestionCommand(
     };
   }
   const question = model.questionBank.find(
-    (item) => item.id === command.questionId && canReadQuestion(model, actor.persona, item),
+    (item) => item.id === command.questionId && canReadQuestion(model, actor.persona, item, actor.userId),
   );
   if (!question) return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
+  if (
+    question.bankId &&
+    !model.questionBanks.some(
+      (bank) =>
+        bank.id === question.bankId &&
+        bank.ownerId === actor.userId &&
+        canReadQuestionBank(actor.persona, bank, actor.userId),
+    )
+  )
+    return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
   if (question.revision !== command.expectedRevision) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
   if (command.kind === QUESTION_ACTIONS.REVISE) {
     const source = question.revisions.find((item) => item.id === command.sourceRevisionId);
@@ -196,7 +223,7 @@ export function applyQuestionCommand(
       id: revisionId,
       number,
       at: INSTRUCTOR_NOW,
-      author: VERSION_AUTHOR,
+      author: actor.displayName ?? VERSION_AUTHOR,
       summary: command.summary.trim(),
       payload: structuredClone(source.payload),
     };
@@ -221,7 +248,10 @@ export function applyQuestionCommand(
   const invalid = validateQuestionPayload(payload);
   if (invalid) return { ok: false, error: invalid };
   const course = model.courses.find((item) => item.course.slug === question.courseSlug);
-  if (!course || payload.language !== course.course.language)
+  if (
+    question.courseSlug &&
+    (!course || (course.course.language && payload.language !== course.course.language))
+  )
     return { ok: false, error: QUESTION_ERRORS.LANGUAGE };
   if (!editableQuestionKind(revision.payload.kind)) return { ok: false, error: QUESTION_ERRORS.UNSUPPORTED };
   if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS) return outcomeError();

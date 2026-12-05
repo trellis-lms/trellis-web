@@ -1,0 +1,131 @@
+{
+  "account": "Tài khoản",
+  "accountMenu": "Mở menu tài khoản",
+  "learn": "Chế độ học",
+  "teach": "Chế độ dạy",
+  "switchMode": "Chuyển chế độ học hoặc dạy",
+  "currentMode": "Chế độ hiện tại",
+  "context": "Không gian giảng dạy",
+  "activeContext": "Không gian: {context}",
+  "contexts": {
+    "personal": "Giảng dạy cá nhân",
+    "examples": "Ví dụ tổ chức · kịch bản phát triển",
+    "learning": "Không gian học của tôi"
+  },
+  "settings": "Cài đặt tài khoản",
+  "signOut": "Đăng xuất",
+  "sessionOnly": "Không gian mock: dữ liệu đã lưu được giữ khi chuyển trang trong phiên đăng nhập này. Tải lại trang hoặc đăng xuất sẽ xóa dữ liệu mô phỏng.",
+  "unsaved": {
+    "title": "Rời nội dung chưa lưu?",
+    "description": "Biểu mẫu này có thay đổi chưa lưu. Hãy ở lại để lưu hoặc bỏ thay đổi trước khi tiếp tục. Dữ liệu đã lưu trước đó vẫn được giữ trong không gian mock.",
+    "stay": "Tiếp tục chỉnh sửa",
+    "leave": "Bỏ thay đổi và tiếp tục"
+  },
+  "welcome": {
+    "title": "Không gian dạy của bạn, {name}",
+    "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay phê duyệt từ quản trị viên.",
+    "class": {
+      "title": "Tạo lớp đầu tiên",
+      "description": "Mời học viên và quản lý bài tập cùng tiến độ học.",
+      "action": "Lớp của tôi"
+    },
+    "bank": {
+      "title": "Xây dựng ngân hàng câu hỏi",
+      "description": "Sắp xếp câu hỏi có thể dùng lại theo môn học.",
+      "action": "Ngân hàng câu hỏi"
+    },
+    "homework": {
+      "title": "Chuẩn bị bài tập",
+      "description": "Chọn câu hỏi và thời điểm học viên được xem phản hồi.",
+      "action": "Bài tập"
+    },
+    "import": {
+      "title": "Dùng bộ câu hỏi sẵn có",
+      "description": "Kiểm tra bản nhập mẫu và đáp án trước khi lưu.",
+      "action": "Nhập câu hỏi"
+    }
+  },
+  "classes": {
+    "title": "Lớp của tôi",
+    "create": "Tạo lớp riêng",
+    "edit": "Chỉnh sửa lớp",
+    "save": "Lưu lớp",
+    "name": "Tên lớp",
+    "description": "Mô tả",
+    "optionalCourse": "Liên kết khóa học (không bắt buộc)",
+    "withoutCourse": "Lớp độc lập · không cần khóa học",
+    "noCourseRequired": "Lớp riêng thuộc không gian giảng dạy cá nhân của bạn. Bắt đầu dạy mà không cần tạo tổ chức hay xuất bản khóa học.",
+    "cancel": "Hủy",
+    "details": "Thông tin lớp",
+    "active": "Đang hoạt động",
+    "archived": "Đã lưu trữ",
+    "archive": "Lưu trữ lớp",
+    "archiveNote": "Lớp này chỉ còn được xem. Lời mời đã thu hồi; kết quả học vẫn được giữ.",
+    "personal": "Lớp cá nhân",
+    "invitations": "Lời mời học viên",
+    "invite": "Tạo mã mời",
+    "inviteNote": "Mã mời mock chỉ áp dụng cho lớp này, hết hạn vào ngày hiển thị và dùng một lần. Chia sẻ mã với học viên mock đủ điều kiện khác; mã không cấp quyền giảng dạy.",
+    "noInvitations": "Chưa có lời mời. Tạo mã để mời học viên đầu tiên.",
+    "invitationStates": {
+      "pending": "Đang chờ",
+      "accepted": "Đã chấp nhận",
+      "expired": "Đã hết hạn",
+      "revoked": "Đã thu hồi"
+    },
+    "expires": "Hết hạn {date}",
+    "copyCode": "Sao chép mã",
+    "copied": "Đã sao chép",
+    "revoke": "Thu hồi lời mời",
+    "members": "Học viên ({count})",
+    "noMembers": "Chưa có học viên tham gia. Người chấp nhận lời mời sẽ xuất hiện tại đây.",
+    "remove": "Xóa khỏi lớp",
+    "formerMembers": "Học viên từng tham gia",
+    "retainedHistory": "Xóa học viên khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
+    "confirm": "Xác nhận",
+    "clock": "Ngày nhận lời mời · kịch bản mẫu",
+    "clockInitial": "Ngày mẫu ban đầu",
+    "clockLater": "Ngày mẫu sau hạn lời mời",
+    "descriptionIntro": "Tạo và quản lý lớp riêng, lời mời và học viên của bạn.",
+    "copyUnavailable": "Không thể truy cập bộ nhớ tạm. Bạn có thể chọn và sao chép mã đang hiển thị."
+  },
+  "enrollment": {
+    "title": "Tham gia lớp riêng",
+    "description": "Dùng mã mời do gia sư chia sẻ. Tham gia chỉ cấp quyền học viên; chủ lớp không thể tự tham gia lớp của mình với vai trò học viên.",
+    "code": "Mã mời",
+    "join": "Tham gia lớp",
+    "joined": "Bạn đã tham gia lớp. Gia sư đã thấy tư cách thành viên của bạn.",
+    "teacher": "Gia sư: {name}",
+    "archived": "Lớp đã lưu trữ. Lịch sử học hiện có vẫn được giữ."
+  },
+  "emptyCourses": {
+    "title": "Chưa có khóa học",
+    "description": "Tạo khóa học khi bạn cần bài giảng có cấu trúc. Bạn đã có thể tạo lớp riêng mà không cần khóa học."
+  },
+  "mockNotice": "Mock giảng dạy cá nhân · dữ liệu đã lưu được giữ khi chuyển giữa Học và Dạy trong phiên đăng nhập này.",
+  "banks": {
+    "title": "Ngân hàng câu hỏi của bạn",
+    "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào. Ngân hàng không cần liên kết khóa học.",
+    "create": "Tạo ngân hàng câu hỏi",
+    "name": "Tên ngân hàng",
+    "subject": "Môn học",
+    "subjectNote": "Nhập tên môn của bạn, chẳng hạn Toán, Vật lý hoặc Hệ điều hành. Đây là ví dụ, không phải danh mục cố định.",
+    "cancel": "Hủy",
+    "questions": "{count} câu hỏi",
+    "empty": "Tạo ngân hàng câu hỏi đầu tiên",
+    "bank": "Ngân hàng câu hỏi",
+    "withoutCourse": "Không liên kết khóa học",
+    "topic": "Chủ đề (không bắt buộc)",
+    "objective": "Mục tiêu học tập (không bắt buộc)",
+    "noLanguage": "Không áp dụng ngôn ngữ",
+    "noLanguageSkill": "Không áp dụng kỹ năng ngôn ngữ",
+    "subjectFilter": "Lọc theo môn học",
+    "topicFilter": "Lọc theo chủ đề",
+    "allDifficulties": "Mọi mức độ",
+    "subjectRequired": "Nhập môn học hoặc chọn ngôn ngữ.",
+    "courseDescription": "Tạo khóa học riêng cho bất kỳ môn nào. Chỉ chọn cấp độ ngôn ngữ khi dạy ngôn ngữ.",
+    "courseTitlePlaceholder": "Ví dụ: Nền tảng Đại số",
+    "languageStudy": "Môn ngôn ngữ (không bắt buộc)",
+    "emptyQuestions": "Ngân hàng chưa có câu hỏi",
+    "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn. Bạn có thể liên kết khóa học sau."
+  }
+}

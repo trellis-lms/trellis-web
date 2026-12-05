@@ -54,13 +54,14 @@ export type StudioLessonDraft = {
 };
 
 export type StudioCourse = {
+  subject?: string;
   framework?: LevelFramework;
   level?: string;
   descriptionDocument?: RichDocument;
   slug: string;
   title: string;
   art: CourseArt;
-  language: CourseLanguage;
+  language?: CourseLanguage;
   publishState: PublishState;
   /** Minutes since the autosave, so the mock does not go stale on screen. */
   savedMinutesAgo: number;
@@ -69,9 +70,10 @@ export type StudioCourse = {
 };
 
 export type StudioCourseRow = {
+  subject?: string;
   slug: string;
   title: string;
-  language: CourseLanguage;
+  language?: CourseLanguage;
   art: CourseArt;
   publishState: PublishState;
   /** How many versions exist; a draft has none published yet. */
@@ -82,10 +84,11 @@ export type StudioCourseRow = {
 
 /** What creating a course asks for. The framework decides which levels are offered (BR-12). */
 export type CourseDraftInput = {
+  subject?: string;
   title: string;
-  language: CourseLanguage;
-  framework: LevelFramework;
-  level: string;
+  language?: CourseLanguage;
+  framework?: LevelFramework;
+  level?: string;
   summary: string;
 };
 

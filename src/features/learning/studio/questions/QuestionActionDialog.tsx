@@ -63,7 +63,9 @@ export function QuestionActionDialog({
     target.kind === QUESTION_ACTIONS.PIN ? target.toRevisionId : target.revisionId,
   );
   const question =
-    entry && canReadQuestion(preview.model, preview.persona, entry.question) ? entry.question : undefined;
+    entry && canReadQuestion(preview.model, preview.persona, entry.question, preview.userId)
+      ? entry.question
+      : undefined;
   const currentRevision = target.kind === QUESTION_ACTIONS.REVISE ? question?.revision : course?.revision;
   const [expected, setExpected] = useState(currentRevision ?? 0);
   const [summary, setSummary] = useState("");

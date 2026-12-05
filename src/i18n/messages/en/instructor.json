@@ -13,7 +13,8 @@
     "none": "No authoring access",
     "reader": "Instructor · question view only, no keys",
     "assistantGrader": "Teaching assistant · explicit grading permission",
-    "documentReviewer": "Document reviewer · Academy"
+    "documentReviewer": "Document reviewer · Academy",
+    "personal": "Personal teaching"
   },
   "outcomes": {
     "success": "Success",

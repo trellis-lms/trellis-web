@@ -8,8 +8,11 @@ export type QuestionPayload = {
   kind: QuestionKind;
   points: number;
   difficulty: QuestionDifficulty;
-  language: CourseLanguage;
-  skill: CourseSkill;
+  subject?: string;
+  topic?: string;
+  objective?: string;
+  language?: CourseLanguage;
+  skill?: CourseSkill;
   options: { id: string; text: string }[];
   correctOptionId: string;
   correctOptionIds?: string[];
@@ -26,8 +29,9 @@ export type AuthoredRevision = {
   payload: QuestionPayload;
 };
 export type AuthoredQuestion = {
+  bankId?: string;
   id: string;
-  courseSlug: string;
+  courseSlug: string | null;
   revision: number;
   creationKey: string | null;
   revisions: AuthoredRevision[];
@@ -38,7 +42,8 @@ export type QuestionFormValue = Omit<QuestionPayload, "points" | "acceptedAnswer
   nextOptionNumber: number;
 };
 export type QuestionFormDraft = {
-  courseSlug: string;
+  bankId?: string;
+  courseSlug: string | null;
   value: QuestionFormValue;
   expectedRevision: number;
   creationKey: string;
@@ -55,7 +60,8 @@ export type QuestionUse = {
 export type QuestionCommand =
   | {
       kind: typeof QUESTION_ACTIONS.CREATE;
-      courseSlug: string;
+      bankId?: string;
+      courseSlug: string | null;
       creationKey: string;
       value: QuestionFormValue;
     }

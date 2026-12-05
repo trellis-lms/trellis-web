@@ -12,17 +12,15 @@ import {
   INSTRUCTOR_CAPABILITIES,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_PERSONAS,
+  TEACHING_CONTEXTS,
 } from "@/entities/instructor/model/instructor.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { usePathname } from "@/i18n/navigation";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import dynamic from "next/dynamic";
+import { CLASS_CLOCKS } from "@/entities/instructor/groups/teachingGroups.constants";
 import { useInstructorPreview } from "./InstructorPreviewContext";
-const InstructorPreviewProvider = dynamic(() =>
-  import("./InstructorPreviewProvider").then((module) => module.InstructorPreviewProvider),
-);
 
 type EnvironmentProps = {
   children: ReactNode;
@@ -32,14 +30,13 @@ export function InstructorPreviewEnvironment({ children, messages }: Environment
   const locale = useLocale();
   return (
     <InternationalizationProvider locale={locale} messages={messages}>
-      <InstructorPreviewProvider>
-        <Workspace>{children}</Workspace>
-      </InstructorPreviewProvider>
+      <Workspace>{children}</Workspace>
     </InternationalizationProvider>
   );
 }
 function Workspace({ children }: { children: ReactNode }) {
   const t = useTranslations("instructor");
+  const tTeaching = useTranslations("teaching");
   const preview = useInstructorPreview();
   const pathname = usePathname();
   const courseRoute =
@@ -81,7 +78,10 @@ function Workspace({ children }: { children: ReactNode }) {
       ].includes(pathname),
     );
   const denied = !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.COURSE_READ);
-  const restricted = preview.persona !== INSTRUCTOR_PERSONAS.INSTRUCTOR && !courseRoute;
+  const restricted =
+    preview.persona !== INSTRUCTOR_PERSONAS.INSTRUCTOR &&
+    preview.persona !== INSTRUCTOR_PERSONAS.PERSONAL &&
+    !courseRoute;
   const ownState = denied ? (
     <EmptyState title={t("states.denied")} description={t("states.deniedDescription")} />
   ) : restricted ? (
@@ -103,25 +103,52 @@ function Workspace({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <p className="rounded-control border border-border bg-warning-subtle px-4 py-3 text-xs leading-relaxed">
-        {t("banner")}
+        {preview.context === TEACHING_CONTEXTS.PERSONAL ? tTeaching("mockNotice") : t("banner")}
       </p>
       <details className="rounded-control border border-border bg-surface px-4 py-3">
         <summary className="cursor-pointer text-sm font-medium">{t("scenarios")}</summary>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {preview.context === TEACHING_CONTEXTS.PERSONAL ? (
+            <Selector
+              label={tTeaching("classes.clock")}
+              value={preview.classNow}
+              options={[
+                { value: CLASS_CLOCKS.INITIAL, label: tTeaching("classes.clockInitial") },
+                { value: CLASS_CLOCKS.LATER, label: tTeaching("classes.clockLater") },
+              ]}
+              onChange={(value) => {
+                if (Object.values(CLASS_CLOCKS).some((item) => item === value)) preview.setClassNow(value);
+              }}
+            />
+          ) : null}
           <Selector
-            label={t("persona")}
-            value={preview.persona}
-            options={Object.values(INSTRUCTOR_PERSONAS).map((value) => ({
+            label={tTeaching("context")}
+            value={preview.context}
+            options={Object.values(TEACHING_CONTEXTS).map((value) => ({
               value,
-              label: t(`personas.${value}`),
+              label: tTeaching(`contexts.${value}`),
             }))}
             onChange={(value) => {
-              const found = Object.values(INSTRUCTOR_PERSONAS).find((item) => item === value);
-              if (found) {
-                preview.setPersona(found);
-              }
+              const next = Object.values(TEACHING_CONTEXTS).find((item) => item === value);
+              if (next) preview.setContext(next);
             }}
           />
+          {preview.context === TEACHING_CONTEXTS.EXAMPLES ? (
+            <Selector
+              label={t("persona")}
+              value={preview.persona}
+              options={Object.values(INSTRUCTOR_PERSONAS).map((value) => ({
+                value,
+                label: t(`personas.${value}`),
+              }))}
+              onChange={(value) => {
+                const found = Object.values(INSTRUCTOR_PERSONAS).find((item) => item === value);
+                if (found) {
+                  preview.setPersona(found);
+                }
+              }}
+            />
+          ) : null}
           <Selector
             label={t("screen")}
             value={preview.screen}

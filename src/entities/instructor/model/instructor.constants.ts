@@ -1,4 +1,5 @@
 export const INSTRUCTOR_PERSONAS = {
+  PERSONAL: "personal",
   REVIEWER: "documentReviewer",
   INSTRUCTOR: "instructor",
   ASSISTANT: "assistant",
@@ -27,7 +28,8 @@ export const INSTRUCTOR_CAPABILITIES = {
   ASSESSMENT_WRITE: "editAssessments",
   COURSE_PUBLISH: "publishCourse",
 } as const;
-export const INSTRUCTOR_SCOPES = { ACADEMY: "academy", RESEARCH: "lab" } as const;
+export const INSTRUCTOR_SCOPES = { PERSONAL: "personal", ACADEMY: "academy", RESEARCH: "lab" } as const;
+export const TEACHING_CONTEXTS = { PERSONAL: "personal", EXAMPLES: "examples" } as const;
 export const INSTRUCTOR_ERRORS = {
   NOT_FOUND: "notFound",
   FORBIDDEN: "forbidden",

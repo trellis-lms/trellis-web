@@ -29,8 +29,12 @@ export function createInstructorCourse(
   if (!instructorCan(actor.persona, C.CONTENT_WRITE)) return { ok: false, error: E.FORBIDDEN };
   if (
     !command.title.trim() ||
-    !Object.values(COURSE_LANGUAGES).includes(command.language) ||
-    !FRAMEWORK_LEVELS[command.framework]?.includes(command.level) ||
+    (!command.subject?.trim() && !command.language) ||
+    (command.language !== undefined &&
+      (!Object.values(COURSE_LANGUAGES).includes(command.language) ||
+        !command.framework ||
+        !command.level ||
+        !FRAMEWORK_LEVELS[command.framework]?.includes(command.level))) ||
     !isRichDocument(command.document, [])
   )
     return { ok: false, error: E.REQUIRED };
@@ -38,12 +42,18 @@ export function createInstructorCourse(
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   const slug = `${COURSE_PREFIX}${model.courses.length + 1}`;
   const course: InstructorCourse = {
-    scope: actor.persona === P.UNRELATED ? INSTRUCTOR_SCOPES.RESEARCH : INSTRUCTOR_SCOPES.ACADEMY,
+    scope:
+      actor.persona === P.PERSONAL
+        ? INSTRUCTOR_SCOPES.PERSONAL
+        : actor.persona === P.UNRELATED
+          ? INSTRUCTOR_SCOPES.RESEARCH
+          : INSTRUCTOR_SCOPES.ACADEMY,
     sourceReference: null,
     revision: 1,
     lessonRevisions: {},
     lessons: [],
     row: {
+      subject: command.subject?.trim(),
       slug,
       title: command.title.trim(),
       language: command.language,
@@ -54,6 +64,7 @@ export function createInstructorCourse(
       updatedAt: INSTRUCTOR_NOW,
     },
     course: {
+      subject: command.subject?.trim(),
       slug,
       title: command.title.trim(),
       language: command.language,
