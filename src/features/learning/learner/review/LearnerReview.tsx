@@ -1,4 +1,5 @@
 "use client";
+import { PersonalRecallLibrary } from "../../shared/personalPrep/PersonalRecallLibrary";
 import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -9,7 +10,6 @@ import { IconTile } from "@/ui/primitives/IconTile";
 import { RotateCcw } from "@/ui/icons/lucide";
 import {
   LEARNER_IDENTITIES,
-  LEARNER_NOW,
   LEARNER_ACTION_DELAY,
   LEARNER_ERRORS,
 } from "@/entities/learning/preview/learnerPreview.constants";
@@ -38,14 +38,18 @@ export function LearnerReview() {
     [error, setError] = useState<LearnerError | null>(null),
     [exit, setExit] = useState(false);
   const owned = preview.model.library.filter(
-    (item) => item.ownerId === LEARNER_IDENTITIES[preview.persona].id && item.kind !== SAVED_KINDS.LESSON,
+    (item) =>
+      !item.personal &&
+      item.ownerId === LEARNER_IDENTITIES[preview.persona].id &&
+      item.kind !== SAVED_KINDS.LESSON,
   );
-  const due = owned.filter((item) => item.dueAt <= LEARNER_NOW);
+  const due = owned.filter((item) => item.dueAt <= preview.getNow());
   const current = session?.entries[session.index];
   const live =
     current &&
     preview.model.library.find(
-      (item) => item.id === current.id && item.ownerId === LEARNER_IDENTITIES[preview.persona].id,
+      (item) =>
+        item.id === current.id && !item.personal && item.ownerId === LEARNER_IDENTITIES[preview.persona].id,
     );
   const source = live && preview.model.sources.find((item) => item.id === live.sourceId);
   const readable = source && learnerCanReadSource(preview.model, preview.persona, preview.access, source);
@@ -87,6 +91,7 @@ export function LearnerReview() {
   }
   return (
     <div className="flex min-w-0 flex-col gap-5">
+      <PersonalRecallLibrary />
       <header className="flex items-start gap-3 rounded-card border border-border bg-info-subtle p-5">
         <IconTile icon={RotateCcw} className="bg-surface" />
         <div className="min-w-0">
@@ -179,7 +184,9 @@ export function LearnerReview() {
                       }}
                     />
                     <p className="mt-2 text-xs leading-relaxed text-fg-muted">
-                      {t("nextDue", { date: formatDateTime(recallDueAt(rating), locale) })}
+                      {t("nextDue", {
+                        date: formatDateTime(recallDueAt(rating, preview.getNow()), locale),
+                      })}
                     </p>
                   </div>
                 ))}

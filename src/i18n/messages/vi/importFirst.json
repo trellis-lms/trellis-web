@@ -75,7 +75,10 @@
     "runtimeAnswers": "Một số câu trả lời không khớp câu hỏi đã công bố.",
     "runtimeLimit": "Đã đạt giới hạn số lượt làm.",
     "assign": "Giao đề đã công bố",
-    "history": "Lịch sử bài làm"
+    "history": "Lịch sử bài làm",
+    "personalPractice": "Luyện tập cá nhân",
+    "practiceScore": "Luyện tập: {score} / {maximum} điểm khách quan. Câu trả lời tự luận chưa được chấm.",
+    "samplePractice": "Luyện tập mẫu"
   },
   "import": {
     "back": "Về ngân hàng câu hỏi",

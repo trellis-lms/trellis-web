@@ -1,3 +1,4 @@
+import type { StudyPackAssessmentSource } from "../studyPacks/studyPack.types";
 import type { InstructorScope } from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
 import type { SCORING_POLICIES } from "./scoring.constants";
@@ -12,7 +13,9 @@ export type StandaloneAssessmentSource = {
   assessmentId: string;
   pinnedRevisionId: string;
 };
-export type AssessmentSource = CourseAssessmentSource | StandaloneAssessmentSource;
+import type { PersonalPracticeSource } from "../personalization/examPrep.types";
+export type AssessmentSource =
+  PersonalPracticeSource | CourseAssessmentSource | StandaloneAssessmentSource | StudyPackAssessmentSource;
 export type StandaloneAssessmentRevision = Readonly<{
   id: string;
   number: number;

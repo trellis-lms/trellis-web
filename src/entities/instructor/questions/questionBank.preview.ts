@@ -49,7 +49,7 @@ export function createQuestionBank(
   if (actor.outcome !== O.SUCCESS)
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   const bank: OwnedQuestionBank = {
-    id: `${BANK_ID_PREFIX}${model.questionBanks.length + 1}`,
+    id: `${BANK_ID_PREFIX}${model.contentNamespace ? `${model.contentNamespace}:` : ""}${model.questionBanks.length + 1}`,
     ownerId: actor.userId,
     scope: actor.persona === P.PERSONAL ? S.PERSONAL : actor.persona === P.UNRELATED ? S.RESEARCH : S.ACADEMY,
     name: command.name.trim(),

@@ -121,6 +121,10 @@ export function createLearnerPreviewModel(): LearnerPreviewModel {
       ],
     });
   return {
+    examGoals: [],
+    prepReceipts: [],
+    mistakeNotes: [],
+    prepQuotas: {},
     studySessions: [],
     skills: createSkillEvidence(),
     tutorExchanges: [],

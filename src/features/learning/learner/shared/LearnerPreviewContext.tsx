@@ -24,6 +24,12 @@ export type LearnerPreviewContextValue = {
   setTutorMode: (value: TutorMode) => void;
   pronunciationMode: PronunciationMode;
   setPronunciationMode: (value: PronunciationMode) => void;
+  commitPersonal: (model: LearnerPreviewModel, expectedRevision: number, generation: number) => boolean;
+  getNow: () => string;
+  clockOverride: string | null;
+  setClock: (value: string | null) => void;
+  getClockGeneration: () => number;
+  getModel: () => LearnerPreviewModel;
   getPersona: () => LearnerPersona;
   getAccess: () => LearnerAccess;
   getGeneration: () => number;

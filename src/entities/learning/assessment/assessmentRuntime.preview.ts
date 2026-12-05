@@ -1,3 +1,5 @@
+import { PRACTICE_CONFIDENCE } from "../personalization/examPrep.constants";
+import { personalPracticeAllowed } from "../personalization/examPrep.access";
 import { expiredAttempt } from "./assessmentRuntime.lifecycle";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
@@ -53,6 +55,34 @@ export function canRuntimeParticipate(
   p: SessionParticipant,
   actor: RuntimeActor,
 ) {
+  if (session.source.kind === SOURCE.PERSONAL)
+    return (
+      personalPracticeAllowed(model, session.source, actor) &&
+      p.userId === actor.userId &&
+      !p.restricted &&
+      !p.invalidated
+    );
+  if (session.source.kind === SOURCE.PACK) {
+    const source = session.source,
+      pack = model.studyPacks.find((entry) => entry.id === source.packId && !entry.archived);
+    return (
+      actor.available &&
+      p.userId === actor.userId &&
+      !p.restricted &&
+      !p.invalidated &&
+      Boolean(
+        pack &&
+        (pack.ownerId === actor.userId ||
+          model.packShares.some(
+            (share) =>
+              share.id === source.shareId &&
+              share.packId === pack.id &&
+              share.revisionId === source.revisionId &&
+              !share.revoked,
+          )),
+      )
+    );
+  }
   return (
     actor.available &&
     !p.restricted &&
@@ -102,7 +132,14 @@ function expire(model: InstructorModel, attempt: ReviewAttempt): RuntimeResult {
   };
 }
 function responseSignature(responses: RuntimeResponse[]) {
-  return JSON.stringify(responses.map((r) => [r.revisionId, [...r.selectedOptionIds].sort(), r.text]));
+  return JSON.stringify(
+    responses.map((r) => [
+      r.revisionId,
+      [...r.selectedOptionIds].sort(),
+      r.text,
+      ...(r.confidence ? [r.confidence] : []),
+    ]),
+  );
 }
 /** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
 function objectiveUnits(
@@ -258,6 +295,16 @@ export function applyAssessmentRuntime(
     })
   )
     return { ok: false, error: E.ANSWERS };
+  if (
+    ordered.some(
+      (r) =>
+        r?.confidence &&
+        (!Object.values(PRACTICE_CONFIDENCE).includes(r.confidence) ||
+          !actor.personalization ||
+          (session.source.kind !== SOURCE.PACK && session.source.kind !== SOURCE.PERSONAL)),
+    )
+  )
+    return { ok: false, error: E.ANSWERS };
   const submissions: GradingSubmission[] = [];
   const answers = ordered.flatMap((response) => {
     if (!response) return [];
@@ -265,7 +312,10 @@ export function applyAssessmentRuntime(
     if (!payload) return [];
     const submitting = command.kind === A.SUBMIT;
     const manualSubmissionId =
-      submitting && payload.kind === QUESTION_KINDS.ESSAY
+      submitting &&
+      payload.kind === QUESTION_KINDS.ESSAY &&
+      session.source.kind !== SOURCE.PACK &&
+      session.source.kind !== SOURCE.PERSONAL
         ? `${attempt.id}:${response.revisionId}:submission`
         : null;
     if (manualSubmissionId)

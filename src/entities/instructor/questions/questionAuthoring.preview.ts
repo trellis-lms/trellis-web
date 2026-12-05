@@ -159,7 +159,7 @@ function applyQuestionTransition(
     if (course?.course.language && payload.language !== course.course.language)
       return { ok: false, error: QUESTION_ERRORS.LANGUAGE };
     if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS) return outcomeError();
-    const id = `question-${model.questionSequence}`;
+    const id = `question-${model.contentNamespace ? `${model.contentNamespace}:` : ""}${model.questionSequence}`;
     const revisionId = `${id}:r1`;
     const question: AuthoredQuestion = {
       id,

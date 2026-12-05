@@ -1,9 +1,13 @@
 "use client";
 import { recordSessionGradeActivity } from "@/entities/instructor/sessions/sessionGradeActivity.preview";
 import { useRef, useState } from "react";
-import { createInstructorModel } from "@/entities/instructor/model/instructor.fixtures";
+import {
+  createInstructorModel,
+  createGuestInstructorModel,
+} from "@/entities/instructor/model/instructor.fixtures";
 import { recordModelActivity } from "@/entities/instructor/learners/learnerManagement.preview";
 import {
+  MOCK_CONTENT_NAMESPACE_PREFIX,
   INSTRUCTOR_ERRORS,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_PERSONAS,
@@ -21,6 +25,7 @@ import { teachingActor } from "@/entities/learning/assessment/runtimeActor";
 import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
 import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
 import { CLASS_CLOCKS } from "@/entities/instructor/groups/teachingGroups.constants";
+import { randomId } from "@/shared/lib/id";
 type FailedGeneration = { ok: false; error: typeof INSTRUCTOR_ERRORS.CONFLICT };
 export function useInstructorModel() {
   const user = useAuthenticatedUser();
@@ -29,7 +34,9 @@ export function useInstructorModel() {
     [CONTENT_AREAS.LEARNING]: "",
     [CONTENT_AREAS.TEACHING]: "",
   });
-  const [model, setModelState] = useState(createInstructorModel),
+  const [model, setModelState] = useState(() =>
+      user ? createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX)) : createGuestInstructorModel(),
+    ),
     [context, setContext] = useState<(typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS]>(
       TEACHING_CONTEXTS.PERSONAL,
     ),

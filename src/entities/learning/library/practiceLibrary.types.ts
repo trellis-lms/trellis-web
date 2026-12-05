@@ -1,12 +1,27 @@
 import type { SavedItem } from "./library.types";
 import type { LearnerError } from "../preview/learnerPreview.types";
 import type { LIBRARY_ACTIONS } from "./practiceLibrary.constants";
-export type PracticeCandidate = Omit<SavedItem, "id" | "savedAt" | "isSourceAvailable"> & {
+type CourseCandidate = Omit<SavedItem, "id" | "savedAt" | "isSourceAvailable"> & {
   identity: string;
   sourceId: string;
   example: string;
 };
+type PersonalCandidate = {
+  kind: "concept";
+  identity: string;
+  term: string;
+  meaning: string;
+  example: string;
+  sourceId?: never;
+  sourceCourse?: never;
+  sourceLesson?: never;
+  language?: never;
+};
+export type PracticeCandidate = CourseCandidate | PersonalCandidate;
+import type { PersonalRecall } from "./recallAuthoring.types";
 export type PracticeEntry = PracticeCandidate & {
+  personal?: PersonalRecall;
+  contentRevision?: number;
   id: string;
   ownerId: string;
   savedAt: string;

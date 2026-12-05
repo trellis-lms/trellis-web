@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPersonalPrepClock } from "../../shared/personalPrep/personalPrepClock";
 import { createLearnerPreviewModel } from "@/entities/learning/preview/learnerPreview.fixtures";
 import {
   LEARNER_PERSONAS,
@@ -27,6 +28,8 @@ import type { PersonalizationMode } from "@/entities/learning/personalization/pe
 import type { TutorMode } from "@/entities/learning/tutor/tutor.types";
 import type { PronunciationMode } from "@/entities/learning/pronunciation/pronunciation.types";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
+  const [clock] = useState(createPersonalPrepClock);
+  useSyncExternalStore(clock.subscribe, clock.snapshot, clock.serverSnapshot);
   const [personalizationMode, setPersonalizationMode] = useState<PersonalizationMode>(
     PERSONALIZATION_MODES.AVAILABLE,
   );
@@ -60,6 +63,19 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   return (
     <LearnerPreviewContext.Provider
       value={{
+        commitPersonal: (next, revision, expected) => {
+          if (revision !== current.current.revision || expected !== epoch.current) return false;
+          updateModel(next);
+          return true;
+        },
+        getNow: clock.getNow,
+        clockOverride: clock.getOverride(),
+        getClockGeneration: clock.snapshot,
+        setClock: (value) => {
+          clock.set(value);
+          invalidate();
+        },
+        getModel: () => current.current,
         getPersona: () => actor.current,
         getAccess: () => currentAccess.current,
         getGeneration: () => epoch.current,
@@ -82,6 +98,7 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
             persona: actor.current,
             access: currentAccess.current,
             outcome: nextOutcome.current,
+            now: clock.getNow(),
           });
           nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
           setOutcome(LEARNER_OUTCOMES.SUCCESS);
@@ -94,7 +111,11 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         },
         runReview: (command, expectedGeneration) => {
           if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
-          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current);
+          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current, {
+            ownerId: LEARNER_IDENTITIES[actor.current].id,
+            now: clock.getNow(),
+            available: currentAccess.current === LEARNER_ACCESS.AVAILABLE,
+          });
           nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
           setOutcome(LEARNER_OUTCOMES.SUCCESS);
           if (result.result.ok) updateModel(result.model);

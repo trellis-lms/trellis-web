@@ -60,7 +60,7 @@ export type SessionRelease = {
 };
 export type SessionSourceRef =
   | { source: Extract<AssessmentSource, { kind: "course" }>; courseSlug: string; versionId: string }
-  | { source: Extract<AssessmentSource, { kind: "standalone" }>; courseSlug?: never; versionId?: never };
+  | { source: Exclude<AssessmentSource, { kind: "course" }>; courseSlug?: never; versionId?: never };
 export type AssessmentSession = SessionSourceRef & {
   classId?: string;
   publishedAt?: string;

@@ -1,4 +1,6 @@
 "use client";
+import { PersonalPrepWorkspace } from "../../shared/personalPrep/PersonalPrepWorkspace";
+import { courseStudySessions } from "@/entities/learning/personalization/examPrep.tasks";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -23,6 +25,19 @@ import { LearnerActionNotice } from "../shared/LearnerActionNotice";
 import { LearningPreferencesForm } from "./LearningPreferencesForm";
 import { LearnerRecommendations } from "./LearnerRecommendations";
 export function LearnerStudyPlan() {
+  const t = useTranslations("personalPrep"),
+    preview = useLearnerPreview();
+  return (
+    <section className="min-w-0 space-y-6">
+      <PersonalPrepWorkspace key={preview.persona} />
+      <details className="space-y-4 rounded-card border border-border p-4">
+        <summary className="cursor-pointer font-semibold">{t("coursePlan")}</summary>
+        <CourseStudyPlan />
+      </details>
+    </section>
+  );
+}
+function CourseStudyPlan() {
   const t = useTranslations("learnerJourney"),
     preview = useLearnerPreview(),
     action = useLearnerAction();
@@ -40,7 +55,7 @@ export function LearnerStudyPlan() {
     [remove, setRemove] = useState<string | null>(null),
     [saved, setSaved] = useState(false);
   const ownerId = LEARNER_IDENTITIES[preview.persona].id;
-  const sessions = preview.model.studySessions.filter((item) => item.ownerId === ownerId);
+  const sessions = courseStudySessions(preview.model).filter((item) => item.ownerId === ownerId);
   const chosen = choices.find((item) => `${item.courseSlug}:${item.lessonId}` === selected);
   if (preview.persona === LEARNER_PERSONAS.NONE)
     return <EmptyState title={t("unavailable")} description={t("unavailableNote")} />;

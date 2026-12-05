@@ -13,8 +13,14 @@ const Workspace = dynamic(
 );
 
 /** The authenticated layout survives area navigation; logout/account replacement destroys its private state. */
-export function UnifiedMockEnvironment({ children }: { children: ReactNode }) {
+export function UnifiedMockEnvironment({
+  children,
+  allowGuest = false,
+}: {
+  children: ReactNode;
+  allowGuest?: boolean;
+}) {
   const user = useAuthenticatedUser();
-  if (!user) return null;
-  return <Workspace key={user.id}>{children}</Workspace>;
+  if (!user && !allowGuest) return null;
+  return <Workspace key={user?.id ?? "anonymous-study-pack"}>{children}</Workspace>;
 }

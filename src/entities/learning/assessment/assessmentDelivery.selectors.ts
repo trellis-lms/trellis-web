@@ -1,3 +1,6 @@
+import { packQuestionIds } from "../studyPacks/studyPack.sources";
+import { QUESTION_KINDS } from "../studio/studio.constants";
+import { INSTRUCTOR_SCOPES } from "@/entities/instructor/model/instructor.constants";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { COURSE_VERSION_STATES } from "@/entities/instructor/courses/courseVersion.constants";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
@@ -9,6 +12,35 @@ import { scorePoints, scoreUnits } from "./scoring";
 /** Both deliveries resolve immutable content; standalone never manufactures a course/version. */
 export function deliverySnapshot(model: InstructorModel, session: AssessmentSession) {
   if (session.assessmentId !== session.source.assessmentId) return null;
+  if (session.source.kind === SOURCE.PERSONAL)
+    return {
+      title: session.settings.name,
+      questionRevisionIds: [...session.source.questionRevisionIds],
+      pointUnits: session.source.pointUnits,
+      rubricIds: {},
+      ownerId: session.source.ownerId,
+      scope: INSTRUCTOR_SCOPES.PERSONAL,
+    };
+  if (session.source.kind === SOURCE.PACK) {
+    const source = session.source,
+      pack = model.studyPacks.find((p) => p.id === source.packId),
+      revision = pack?.versions.find((v) => v.id === source.revisionId);
+    if (!pack || !revision) return null;
+    const questionRevisionIds = packQuestionIds(model, pack, revision.id, source.sample);
+    return {
+      title: revision.title,
+      questionRevisionIds,
+      pointUnits: Object.fromEntries(
+        questionRevisionIds.map((id) => {
+          const payload = resolveQuestionRevision(model, id)?.revision.payload;
+          return [id, payload?.kind === QUESTION_KINDS.ESSAY ? 0 : (scoreUnits(payload?.points ?? 0) ?? 0)];
+        }),
+      ),
+      rubricIds: {},
+      ownerId: pack.ownerId,
+      scope: INSTRUCTOR_SCOPES.PERSONAL,
+    };
+  }
   if (session.source.kind === SOURCE.STANDALONE) {
     const resolved = resolveStandaloneAssessment(model, session.source);
     if (!resolved) return null;

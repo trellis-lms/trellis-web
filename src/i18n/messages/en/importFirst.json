@@ -75,7 +75,10 @@
     "runtimeAnswers": "Some responses do not match the published questions.",
     "runtimeLimit": "You have reached the attempt limit.",
     "assign": "Assign a published assessment",
-    "history": "Attempt history"
+    "history": "Attempt history",
+    "personalPractice": "Personal practice",
+    "practiceScore": "Practice: {score} / {maximum} objective points. Written responses are ungraded.",
+    "samplePractice": "Sample practice"
   },
   "import": {
     "back": "Back to question banks",

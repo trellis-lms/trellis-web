@@ -13,7 +13,9 @@ export function LessonSaveItems({ sourceIds }: { sourceIds: readonly string[] })
   const t = useTranslations("learnerLibrary"),
     preview = useLearnerPreview(),
     action = useLibraryAction();
-  const candidates = PRACTICE_CANDIDATES.filter((item) => sourceIds.includes(item.sourceId));
+  const candidates = PRACTICE_CANDIDATES.filter(
+    (item) => Boolean(item.sourceId) && sourceIds.includes(item.sourceId ?? ""),
+  );
   if (!candidates.length) return null;
   return (
     <section className="mt-6 border-t border-border pt-4">

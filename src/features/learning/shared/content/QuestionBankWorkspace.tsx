@@ -1,4 +1,6 @@
 "use client";
+import { QuestionFamilyManager } from "../personalPrep/QuestionFamilyManager";
+import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -41,6 +43,7 @@ export function QuestionBankWorkspace({
   onNew?: () => void;
   onOpen?: (id: string) => void;
 }) {
+  const tPacks = useTranslations("studyPacks");
   const t = useTranslations("instructor.questions");
   const tBank = useTranslations("teaching.banks");
   const tImport = useTranslations("importFirst.import");
@@ -100,6 +103,13 @@ export function QuestionBankWorkspace({
             className="mt-3"
             size="sm"
             variant="secondary"
+            label={tPacks("title")}
+            href={area === CONTENT_AREAS.LEARNING ? STUDY_PACK_ROUTES.learning : STUDY_PACK_ROUTES.teaching}
+          />
+          <Button
+            className="mt-3"
+            size="sm"
+            variant="secondary"
             label={tImport("title")}
             href={onImport ? undefined : STUDIO_ROUTES.studioQuestionImport}
             onClick={onImport}
@@ -119,6 +129,9 @@ export function QuestionBankWorkspace({
         ) : null}
       </header>
       <QuestionBankManager area={area} />
+      {selectedBankId ? (
+        <QuestionFamilyManager key={selectedBankId} bankId={selectedBankId} area={area} />
+      ) : null}
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
         <TextInput label={t("search")} value={search} onChange={setSearch} startIcon={Search} type="search" />
         <div className="mt-3 grid min-w-0 gap-3 md:grid-cols-3">

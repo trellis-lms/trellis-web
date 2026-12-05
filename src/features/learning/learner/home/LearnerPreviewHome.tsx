@@ -1,4 +1,5 @@
 "use client";
+import { PersonalToday } from "../../shared/personalPrep/PersonalToday";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -34,6 +35,7 @@ export function LearnerPreviewHome() {
           <p className="mt-2 text-sm text-fg-muted">{t("homeNote")}</p>
         </div>
       </header>
+      <PersonalToday />
       <PersonalClassEnrollment />
       <ConnectedAssessments />
       <LearnerRecommendations compact />

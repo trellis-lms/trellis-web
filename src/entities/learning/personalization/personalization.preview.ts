@@ -1,3 +1,4 @@
+import { courseStudySessions } from "./examPrep.tasks";
 import {
   LEARNER_ERRORS as E,
   LEARNER_IDENTITIES,
@@ -36,14 +37,20 @@ export function applyPlanCommand(
         revision: model.revision + 1,
         preferences: {
           ...model.preferences,
-          [ownerId]: { ...command.value, revision: existing.revision + 1, updatedAt: LEARNER_NOW },
+          [ownerId]: {
+            ...command.value,
+            revision: existing.revision + 1,
+            updatedAt: actor.now ?? LEARNER_NOW,
+          },
         },
       },
       result: { ok: true },
     };
   }
   if (command.kind === A.REMOVE) {
-    const existing = model.studySessions.find((item) => item.id === command.id && item.ownerId === ownerId);
+    const existing = courseStudySessions(model).find(
+      (item) => item.id === command.id && item.ownerId === ownerId,
+    );
     if (!existing) return fail(E.NOT_FOUND);
     if (actor.outcome !== O.SUCCESS) return fail(actor.outcome);
     return {
@@ -63,7 +70,7 @@ export function applyPlanCommand(
   if (!course) return fail(E.NOT_FOUND);
   if (!STUDY_DAYS.includes(command.day) || !DAILY_MINUTES.some((value) => value === command.minutes))
     return fail(E.REQUIRED);
-  const existing = model.studySessions.find(
+  const existing = courseStudySessions(model).find(
     (item) =>
       item.ownerId === ownerId &&
       item.courseSlug === course.slug &&

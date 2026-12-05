@@ -17,6 +17,7 @@ export type AssessmentSettingsCommand = {
   settings: AssessmentSettings;
   confirmed: boolean;
 };
+import type { PracticeConfidence } from "@/entities/learning/personalization/examPrep.types";
 export type ReviewAttempt = {
   id: string;
   source?: AssessmentSource;
@@ -35,6 +36,7 @@ export type ReviewAttempt = {
   assessmentId: string;
   submittedAt: string | null;
   answers: {
+    confidence?: PracticeConfidence;
     revisionId: string;
     selectedOptionIds: string[];
     text: string;

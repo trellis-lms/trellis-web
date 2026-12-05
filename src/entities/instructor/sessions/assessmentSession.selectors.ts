@@ -66,6 +66,7 @@ export function canReadSession(
 ): boolean {
   if (session.source.kind === SOURCE.STANDALONE)
     return canReadStandaloneAssessment(model, session.source, { persona, userId, outcome: "success" });
+  if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) return false;
   const source = sessionSource(model, session);
   return Boolean(
     source &&
@@ -81,6 +82,10 @@ export function eligibleSessionLearners(
   session: AssessmentSession,
   persona: InstructorPersona,
 ) {
+  if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL)
+    return session.participants.flatMap((p) =>
+      p.userId ? [{ id: p.learnerId, studentId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
+    );
   if (session.source.kind === SOURCE.STANDALONE) return personalAudience(model, session);
   return model.managedLearners.filter(
     (l) =>
@@ -117,7 +122,7 @@ export function participantAttempt(
   p: SessionParticipant,
 ) {
   const learner =
-    session.source.kind === SOURCE.STANDALONE
+    session.source.kind !== SOURCE.COURSE
       ? p.userId
         ? { studentId: p.userId, cohortId: p.cohortId }
         : null
@@ -132,7 +137,7 @@ export function participantAttempt(
       a.studentId === learner?.studentId &&
       a.cohortId === learner?.cohortId &&
       a.assessmentId === session.assessmentId &&
-      (session.source.kind === SOURCE.STANDALONE
+      (session.source.kind !== SOURCE.COURSE
         ? a.sessionId === session.id && JSON.stringify(a.source) === JSON.stringify(session.source)
         : a.courseSlug === session.courseSlug && a.versionId === session.versionId),
   );
@@ -172,7 +177,15 @@ export function participantResult(model: InstructorModel, session: AssessmentSes
       ? model.gradingSubmissions.find((s) => s.id === a.manualSubmissionId)?.grades.at(-1)
       : a.points,
   );
-  const pending = values.some((v) => v === null || v === undefined);
+  const pending = values.some(
+    (v, index) =>
+      (v === null || v === undefined) &&
+      !(
+        (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) &&
+        resolveQuestionRevision(model, attempt.answers[index]?.revisionId ?? "")?.revision.payload.kind ===
+          QUESTION_KINDS.ESSAY
+      ),
+  );
   const score = sumScorePoints(values.map((v) => (typeof v === "number" ? v : v ? gradeTotal(v) : 0))) ?? 0;
   const signature = JSON.stringify([attempt.id, attempt.answers, values]);
   return { attempt, pending, score, signature };
@@ -319,6 +332,24 @@ export function sessionPreflight(
     !deliverySnapshot(model, session)?.questionRevisionIds.length ||
     deliverySnapshot(model, session)?.questionRevisionIds.some((id) => {
       const q = resolveQuestionRevision(model, id);
+      if (
+        session.settings.mode === SESSION_MODES.EXAM &&
+        model.packShares.some(
+          (share) =>
+            !share.revoked &&
+            model.studyPacks.some(
+              (pack) =>
+                pack.id === share.packId &&
+                !pack.archived &&
+                pack.versions.some(
+                  (version) =>
+                    version.id === share.revisionId &&
+                    version.items.some((item) => item.kind === "question" && item.revisionId === id),
+                ),
+            ),
+        )
+      )
+        return true;
       if (!q || (session.source.kind === SOURCE.COURSE && q.question.courseSlug !== session.courseSlug))
         return true;
       if (q.revision.payload.kind !== QUESTION_KINDS.ESSAY) return false;

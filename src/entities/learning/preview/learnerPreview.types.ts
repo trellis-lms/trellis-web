@@ -59,8 +59,19 @@ export type LearnerPreferences = {
   tutorHistory: boolean;
   dailyMinutes: number;
 };
+import type {
+  ExamGoal,
+  PrepTask,
+  PrepReceipt,
+  MistakeNote,
+  PrepQuotas,
+} from "../personalization/examPrep.types";
 export type LearnerPreviewModel = {
-  studySessions: StudySession[];
+  examGoals: ExamGoal[];
+  prepReceipts: PrepReceipt[];
+  mistakeNotes: MistakeNote[];
+  prepQuotas: Record<string, PrepQuotas>;
+  studySessions: (StudySession | PrepTask)[];
   skills: SkillEvidence[];
   tutorExchanges: TutorExchange[];
   tutorReports: TutorReport[];

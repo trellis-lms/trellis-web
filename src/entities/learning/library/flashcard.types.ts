@@ -8,6 +8,7 @@ export type RecallCommand = {
   expectedRevision: number;
 };
 export type RecallLog = {
+  contentRevision?: number;
   id: string;
   ownerId: string;
   itemId: string;

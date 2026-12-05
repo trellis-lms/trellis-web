@@ -13,6 +13,7 @@ export type LearnerWorkflowCommand = PlanCommand | TutorCommand | PronunciationC
 export type LearnerWorkflowResult =
   { ok: true; id?: string; duplicate?: boolean } | { ok: false; error: LearnerError };
 export type LearnerWorkflowActor = {
+  now?: string;
   persona: LearnerPersona;
   access: LearnerAccess;
   outcome: LearnerOutcome;

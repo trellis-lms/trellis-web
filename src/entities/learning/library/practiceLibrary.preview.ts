@@ -67,7 +67,12 @@ export function applyLibraryCommand(
           ? model.library.filter((item) => item.id !== entry.id)
           : model.library.map((item) =>
               item.id === entry.id
-                ? { ...item, personalNote: command.note.trim(), revision: item.revision + 1 }
+                ? {
+                    ...item,
+                    contentRevision: item.contentRevision ?? item.revision,
+                    personalNote: command.note.trim(),
+                    revision: item.revision + 1,
+                  }
                 : item,
             ),
     },

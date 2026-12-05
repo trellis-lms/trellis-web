@@ -75,7 +75,10 @@
     "runtimeAnswers": "部分回答与已发布题目不符。",
     "runtimeLimit": "已达到作答次数限制。",
     "assign": "分配已发布的测评",
-    "history": "作答历史"
+    "history": "作答历史",
+    "personalPractice": "个人练习",
+    "practiceScore": "练习：{score} / {maximum} 客观题分数，书面回答未评分。",
+    "samplePractice": "示例练习"
   },
   "import": {
     "back": "返回题库",

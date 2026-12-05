@@ -1,3 +1,4 @@
+import { addPublicStudyPack, emptyPackModel } from "@/entities/learning/studyPacks/studyPack.fixtures";
 import { addSessionSamples } from "../sessions/assessmentSession.fixtures";
 import { createLearningDocuments } from "../materials/material.fixtures";
 import { addAssessmentSamples } from "../assessmentReview/assessmentReview.fixtures";
@@ -19,7 +20,7 @@ import { INSTRUCTOR_SCOPES, INSTRUCTOR_NOW } from "./instructor.constants";
 import { createCourseVersioning } from "../courses/courseVersion.fixtures";
 import type { InstructorCourse, InstructorModel } from "./instructor.types";
 
-export function createInstructorModel(): InstructorModel {
+export function createInstructorModel(contentNamespace = ""): InstructorModel {
   const rowFor = (slug: string): StudioCourseRow => {
     const row = STUDIO_COURSES.find((item) => item.slug === slug);
     if (!row) {
@@ -132,6 +133,10 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   const model = linkGradingGraph({
+    studyPacks: [],
+    packShares: [],
+    savedPacks: [],
+    packClaims: [],
     contentImports: [],
     standaloneAssessments: [],
     standaloneSequence: 1,
@@ -153,6 +158,8 @@ export function createInstructorModel(): InstructorModel {
     submissionDelegations: createSubmissionDelegations(),
     gradeSequence: 1,
     questionBank: createAuthoredQuestions(),
+    questionFamilies: [],
+    contentNamespace,
     questionSequence: 1,
     teachingCohorts: createTeachingCohorts(),
     courseAssignments: createCourseAssignments(),
@@ -173,7 +180,7 @@ export function createInstructorModel(): InstructorModel {
   const sampled = addSessionSamples(
     addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }),
   );
-  return {
+  return addPublicStudyPack({
     ...sampled,
     questionBanks: sampled.courses.map((record) => ({
       id: `course-bank-${record.course.slug}`,
@@ -189,5 +196,9 @@ export function createInstructorModel(): InstructorModel {
       ...question,
       bankId: `course-bank-${question.courseSlug}`,
     })),
-  };
+  });
+}
+
+export function createGuestInstructorModel(): InstructorModel {
+  return addPublicStudyPack(emptyPackModel(createInstructorModel()));
 }

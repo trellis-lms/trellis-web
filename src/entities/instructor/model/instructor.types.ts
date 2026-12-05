@@ -1,3 +1,9 @@
+import type {
+  StudyPack,
+  PackShare,
+  SavedPack,
+  PackClaimReceipt,
+} from "@/entities/learning/studyPacks/studyPack.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
@@ -56,7 +62,14 @@ export type InstructorCourse = {
   lessonRevisions: Record<string, number>;
   lessons: StudioLessonDraft[];
 };
+import type { QuestionFamily } from "../questions/questionFamily.types";
 export type InstructorModel = {
+  questionFamilies: QuestionFamily[];
+  contentNamespace: string;
+  studyPacks: StudyPack[];
+  packShares: PackShare[];
+  savedPacks: SavedPack[];
+  packClaims: PackClaimReceipt[];
   contentImports: ImportReceipt[];
   standaloneAssessments: StandaloneAssessment[];
   standaloneSequence: number;

@@ -1,4 +1,10 @@
 "use client";
+import { PersonalPrepContext } from "@/features/learning/shared/personalPrep/PersonalPrepContext";
+import { usePersonalPrepWorkspace } from "../workspaces/usePersonalPrepWorkspace";
+import { StudyPackContext } from "@/features/learning/shared/studyPacks/StudyPackContext";
+import { useStudyPackWorkspace } from "../workspaces/useStudyPackWorkspace";
+import { PACK_IDS } from "@/entities/learning/studyPacks/studyPack.constants";
+import { LEARNER_SOURCE_STATES } from "@/entities/learning/preview/learnerPreview.constants";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
@@ -44,6 +50,35 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       : LEARNER_IDENTITIES[persona];
   }
   const store = useInstructorModel();
+  const packs = useStudyPackWorkspace(
+    store,
+    (area) => {
+      const actor = contentActor(area),
+        nativeId = actor.userId ?? PACK_IDS.GUEST;
+      return {
+        userId: user ? nativeId : PACK_IDS.GUEST,
+        name: actor.displayName ?? "Guest",
+        available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
+        guest: !user,
+        now: store.getNow(),
+        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+      };
+    },
+    () => {
+      const model = learner.getModel();
+      return {
+        library: model.library.filter(
+          (entry) =>
+            Boolean(entry.personal) ||
+            model.sources.some(
+              (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
+            ),
+        ),
+      };
+    },
+    learner.getGeneration,
+  );
+  const personalPrep = usePersonalPrepWorkspace(store, learner, packs.api, packs.rights);
   const runtime = useConnectedAssessmentWorkspace(
     store,
     () => {
@@ -53,7 +88,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         name: identity.name,
         now: store.getNow(),
         available:
-          learner.getPersona() !== LEARNER_PERSONAS.NONE && learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
+          Boolean(user) &&
+          learner.getPersona() !== LEARNER_PERSONAS.NONE &&
+          learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
         institutionalStudentId:
           learner.getPersona() === LEARNER_PERSONAS.MAIN
             ? INSTITUTIONAL_LEARNER_IDS[identity.id]
@@ -61,6 +98,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       };
     },
     learner.getGeneration,
+    packs.rights,
   );
   const documents = useInstructorDocumentWorkspace(store);
   const course = useInstructorCourseWorkspace(store, documents),
@@ -71,7 +109,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     return area === CONTENT_AREAS.LEARNING
       ? {
           persona:
-            learner.getPersona() === LEARNER_PERSONAS.NONE || learner.getAccess() !== LEARNER_ACCESS.AVAILABLE
+            !user ||
+            learner.getPersona() === LEARNER_PERSONAS.NONE ||
+            learner.getAccess() !== LEARNER_ACCESS.AVAILABLE
               ? INSTRUCTOR_PERSONAS.NONE
               : INSTRUCTOR_PERSONAS.PERSONAL,
           userId: currentLearnerIdentity().id,
@@ -165,7 +205,11 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         ...instructorResourceCommands(store),
       }}
     >
-      <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
+      <StudyPackContext.Provider value={packs.api}>
+        <PersonalPrepContext.Provider value={personalPrep}>
+          <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
+        </PersonalPrepContext.Provider>
+      </StudyPackContext.Provider>
     </InstructorContext.Provider>
   );
 }

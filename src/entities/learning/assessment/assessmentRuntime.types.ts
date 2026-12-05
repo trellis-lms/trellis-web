@@ -1,14 +1,21 @@
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { ATTEMPT_STATES, RUNTIME_ACTIONS, RUNTIME_ERRORS } from "./assessmentRuntime.constants";
 export type AttemptState = (typeof ATTEMPT_STATES)[keyof typeof ATTEMPT_STATES];
+import type { PracticeConfidence } from "../personalization/examPrep.types";
 export type RuntimeActor = {
+  personalization?: boolean;
   userId: string;
   name: string;
   now: string;
   available: boolean;
   institutionalStudentId?: string;
 };
-export type RuntimeResponse = { revisionId: string; selectedOptionIds: string[]; text: string };
+export type RuntimeResponse = {
+  confidence?: PracticeConfidence;
+  revisionId: string;
+  selectedOptionIds: string[];
+  text: string;
+};
 export type RuntimeCommand = { sessionId: string } & (
   | { kind: typeof RUNTIME_ACTIONS.START; expectedSessionRevision: number }
   | {

@@ -18,11 +18,15 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
       .filter((a) => runtimeOwnsAttempt(a, session, actor))
       .map((attempt) => {
         const state = attempt.state ?? S.SUBMITTED;
-        const released = participantReleaseProjection(model, session, {
-          ...p,
-          attemptId: attempt.id,
-          invalidated: state === S.INVALIDATED || (p.invalidated && p.attemptId === attempt.id),
-        });
+        const released =
+          (session.source.kind !== "studyPack" && session.source.kind !== "personalPractice") ||
+          canRuntimeParticipate(model, session, p, actor)
+            ? participantReleaseProjection(model, session, {
+                ...p,
+                attemptId: attempt.id,
+                invalidated: state === S.INVALIDATED || (p.invalidated && p.attemptId === attempt.id),
+              })
+            : null;
         const maximum = deliveryMaximum(model, session);
         const active =
           (session.state === SESSION_STATES.OPEN || session.state === SESSION_STATES.SCHEDULED) &&
@@ -46,6 +50,7 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                   revisionId: a.revisionId,
                   selectedOptionIds: [...a.selectedOptionIds],
                   text: a.text,
+                  ...(actor.personalization && a.confidence ? { confidence: a.confidence } : {}),
                 })),
                 questions: snapshot.questionRevisionIds.flatMap((id) => {
                   const payload = resolveQuestionRevision(model, id)?.revision.payload;
@@ -71,6 +76,18 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
       });
     return [
       {
+        personalPractice: session.source.kind === "studyPack" || session.source.kind === "personalPractice",
+        confidenceAllowed:
+          actor.personalization === true &&
+          (session.source.kind === "studyPack" || session.source.kind === "personalPractice"),
+        pack:
+          session.source.kind === "studyPack"
+            ? {
+                packId: session.source.packId,
+                revisionId: session.source.revisionId,
+                sample: session.source.sample,
+              }
+            : undefined,
         id: session.id,
         revision: session.revision,
         name: session.settings.name,

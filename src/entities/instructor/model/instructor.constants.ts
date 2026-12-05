@@ -1,3 +1,4 @@
+export const MOCK_CONTENT_NAMESPACE_PREFIX = "workspace-";
 export const INSTRUCTOR_PERSONAS = {
   PERSONAL: "personal",
   REVIEWER: "documentReviewer",

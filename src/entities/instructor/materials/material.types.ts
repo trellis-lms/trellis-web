@@ -1,3 +1,4 @@
+import type { PersonalResourceContext } from "@/entities/learning/studyPacks/studyPack.types";
 import type {
   MATERIAL_STATES,
   MATERIAL_SCANS,
@@ -7,9 +8,10 @@ import type {
 } from "./material.constants";
 export type MaterialError = (typeof MATERIAL_ERRORS)[keyof typeof MATERIAL_ERRORS];
 export type LearningDocument = {
+  context?: PersonalResourceContext;
   id: string;
-  courseSlug: string;
-  lessonId: string;
+  courseSlug?: string;
+  lessonId?: string;
   sourceId: string;
   version: number;
   fileName: string;
