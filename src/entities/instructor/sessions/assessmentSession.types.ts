@@ -1,3 +1,8 @@
+import type {
+  SESSION_LATE_POLICIES,
+  SESSION_ASSISTANCE,
+} from "@/entities/learning/assessment/assessmentRuntime.constants";
+import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { RichDocument } from "@/ui/editor/richText.types";
 import type {
   SESSION_STATES,
@@ -19,6 +24,9 @@ export type SessionSettings = {
   instructions: RichDocument;
   notice: RichDocument;
   paperHeader: string;
+  dueAt: string;
+  lateSubmission: (typeof SESSION_LATE_POLICIES)[keyof typeof SESSION_LATE_POLICIES];
+  assistance: (typeof SESSION_ASSISTANCE)[keyof typeof SESSION_ASSISTANCE];
   opensAt: string;
   closesAt: string;
   timezone: string;
@@ -32,6 +40,10 @@ export type SessionSettings = {
 };
 export type SessionParticipant = {
   learnerId: string;
+  userId?: string;
+  name?: string;
+  cohortId?: string;
+  attemptIds?: string[];
   restricted: boolean;
   invalidated: boolean;
   started: boolean;
@@ -46,10 +58,14 @@ export type SessionRelease = {
   channels: Record<SessionChannel, boolean>;
   at: string;
 };
-export type AssessmentSession = {
+export type SessionSourceRef =
+  | { source: Extract<AssessmentSource, { kind: "course" }>; courseSlug: string; versionId: string }
+  | { source: Extract<AssessmentSource, { kind: "standalone" }>; courseSlug?: never; versionId?: never };
+export type AssessmentSession = SessionSourceRef & {
+  classId?: string;
+  publishedAt?: string;
+  membershipRevision?: number;
   id: string;
-  courseSlug: string;
-  versionId: string;
   assessmentId: string;
   revision: number;
   policyRevision: number;
@@ -67,9 +83,8 @@ export type SessionCommand = {
 } & (
   | {
       kind: typeof SESSION_ACTIONS.CREATE;
-      courseSlug: string;
-      versionId: string;
-      assessmentId: string;
+      source: AssessmentSource;
+      classId?: string;
       settings: SessionSettings;
     }
   | { kind: typeof SESSION_ACTIONS.SAVE; settings: SessionSettings }

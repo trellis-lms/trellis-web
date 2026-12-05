@@ -165,6 +165,7 @@ export function LearningShell({
           }))
         : INSTRUCTOR_NAV
       : LEARNER_NAV);
+  const initialCourse = preview?.model.courses.find(preview.canRead);
   const visibleGroups =
     preview?.context === TEACHING_CONTEXTS.PERSONAL && role === SHELL_ROLES.INSTRUCTOR
       ? groups.map((group) => ({
@@ -177,8 +178,8 @@ export function LearningShell({
                 : item.key === "courseStudio"
                   ? {
                       ...item,
-                      href: preview.model.courses[0]
-                        ? STUDIO_ROUTES.studioCourse(preview.model.courses[0].course.slug)
+                      href: initialCourse
+                        ? STUDIO_ROUTES.studioCourse(initialCourse.course.slug)
                         : STUDIO_ROUTES.studioNewCourse,
                     }
                   : item,

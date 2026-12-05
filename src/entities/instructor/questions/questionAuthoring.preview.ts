@@ -19,8 +19,8 @@ import {
 } from "./questionAuthoring.validation";
 import type { InstructorActor, InstructorModel } from "../model/instructor.types";
 import type { AuthoredQuestion, QuestionCommand, QuestionResult } from "./questionAuthoring.types";
-import { canReadQuestionBank } from "./questionBank.preview";
-export function applyQuestionCommand(
+import { canWriteQuestionBank } from "./questionBank.preview";
+function applyQuestionTransition(
   model: InstructorModel,
   command: QuestionCommand,
   actor: InstructorActor,
@@ -135,10 +135,7 @@ export function applyQuestionCommand(
   if (command.kind === QUESTION_ACTIONS.CREATE) {
     const bank = command.bankId
       ? model.questionBanks.find(
-          (item) =>
-            item.id === command.bankId &&
-            item.ownerId === actor.userId &&
-            canReadQuestionBank(actor.persona, item, actor.userId),
+          (item) => item.id === command.bankId && canWriteQuestionBank(actor.persona, item, actor.userId),
         )
       : undefined;
     const course = model.courses.find(
@@ -200,10 +197,7 @@ export function applyQuestionCommand(
   if (
     question.bankId &&
     !model.questionBanks.some(
-      (bank) =>
-        bank.id === question.bankId &&
-        bank.ownerId === actor.userId &&
-        canReadQuestionBank(actor.persona, bank, actor.userId),
+      (bank) => bank.id === question.bankId && canWriteQuestionBank(actor.persona, bank, actor.userId),
     )
   )
     return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
@@ -271,6 +265,32 @@ export function applyQuestionCommand(
                 entry !== revision ? entry : { ...entry, payload, at: INSTRUCTOR_NOW },
               ),
             },
+      ),
+    },
+  };
+}
+
+export function applyQuestionCommand(
+  model: InstructorModel,
+  command: QuestionCommand,
+  actor: InstructorActor,
+): QuestionResult {
+  const result = applyQuestionTransition(model, command, actor);
+  if (
+    !result.ok ||
+    result.model === model ||
+    ![QUESTION_ACTIONS.CREATE, QUESTION_ACTIONS.SAVE, QUESTION_ACTIONS.REVISE].some(
+      (kind) => kind === command.kind,
+    )
+  )
+    return result;
+  const bankId = result.model.questionBank.find((question) => question.id === result.questionId)?.bankId;
+  return {
+    ...result,
+    model: {
+      ...result.model,
+      questionBanks: result.model.questionBanks.map((bank) =>
+        bank.id === bankId ? { ...bank, revision: bank.revision + 1 } : bank,
       ),
     },
   };

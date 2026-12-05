@@ -27,7 +27,7 @@ export type ManagedLearner = {
 export type InstructorActivity = {
   resourceId?: string;
   id: string;
-  courseSlug: string;
+  courseSlug?: string;
   action:
     (typeof ACTIVITY_KINDS)[keyof typeof ACTIVITY_KINDS] | LearnerAction | SessionAction | "workspaceOpened";
   actor: string;

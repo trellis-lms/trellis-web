@@ -1,3 +1,10 @@
+import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
+import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import { resolveStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
+import { resolveQuestionRevision } from "../questions/questionAuthoring.selectors";
+import { INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
+import { scorePoints } from "@/entities/learning/assessment/scoring";
+import { sumScorePoints } from "@/entities/learning/assessment/scoring";
 import { validateGradingScores } from "./grading.validation";
 import {
   INSTRUCTOR_CAPABILITIES,
@@ -12,6 +19,48 @@ import { GRADING_DELEGATION_STATES, GRADING_ERRORS, GRADING_AUTHOR } from "./gra
 import type { InstructorModel, InstructorPersona, InstructorActor } from "../model/instructor.types";
 import type { GradingSubmission, GradingCommand, GradingResult, GradeEntry } from "./grading.types";
 export function gradingContext(model: InstructorModel, submission: GradingSubmission) {
+  if (submission.source?.kind === SOURCE.STANDALONE) {
+    const session = model.assessmentSessions.find(
+      (s) => s.id === submission.sessionId && JSON.stringify(s.source) === JSON.stringify(submission.source),
+    );
+    const snapshot = session && deliverySnapshot(model, session);
+    const definition = resolveStandaloneAssessment(model, submission.source);
+    const cohort = model.teachingCohorts.find(
+      (c) => c.id === submission.cohortId && c.id === session?.classId,
+    );
+    const pinned = session?.participants.some(
+      (p) =>
+        p.userId === submission.studentId &&
+        (p.attemptIds ?? [p.attemptId]).some((id) =>
+          model.assessmentAttempts.some(
+            (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === submission.id),
+          ),
+        ),
+    );
+    const entry = resolveQuestionRevision(model, submission.questionRevisionId);
+    const rubric = model.gradingRubrics.find(
+      (r) =>
+        r.id === submission.rubricId &&
+        r.questionRevisionId === submission.questionRevisionId &&
+        snapshot?.rubricIds[submission.questionRevisionId] === r.id,
+    );
+    const units = snapshot?.pointUnits[submission.questionRevisionId];
+    return session && snapshot && definition && cohort && pinned && entry && rubric && units !== undefined
+      ? {
+          kind: SOURCE.STANDALONE,
+          course: null,
+          version: null,
+          title: definition.revision.title,
+          edition: definition.revision.number,
+          maximum: scorePoints(units),
+          assessment: { title: definition.revision.title },
+          cohort,
+          ...entry,
+          rubric,
+          ownerId: snapshot.ownerId,
+        }
+      : null;
+  }
   const course = model.courses.find((item) => item.course.slug === submission.courseSlug);
   const version = course?.versioning.history.find((item) => item.id === submission.courseVersionId);
   const assessment = version?.content.assessments.find(
@@ -31,10 +80,26 @@ export function gradingContext(model: InstructorModel, submission: GradingSubmis
   );
   const revision = question?.revisions.find((item) => item.id === submission.questionRevisionId);
   const rubric = model.gradingRubrics.find(
-    (item) => item.id === submission.rubricId && item.questionRevisionId === submission.questionRevisionId,
+    (item) =>
+      item.id === submission.rubricId &&
+      item.questionRevisionId === submission.questionRevisionId &&
+      (!assessment?.rubricIds || assessment.rubricIds[submission.questionRevisionId] === item.id),
   );
   return course && version && assessment && cohort && question && revision && rubric
-    ? { course, version, assessment, cohort, question, revision, rubric }
+    ? {
+        kind: SOURCE.COURSE,
+        course,
+        version,
+        assessment,
+        cohort,
+        question,
+        revision,
+        rubric,
+        title: course.course.title,
+        edition: version.number,
+        maximum: revision.payload.points,
+        ownerId: null,
+      }
     : null;
 }
 export function activeSubmissionDelegation(
@@ -60,6 +125,7 @@ function groupSubmissionAccess(
   const context = gradingContext(model, submission);
   return Boolean(
     context &&
+    context.kind === SOURCE.COURSE &&
     instructorCanReadCourse(persona, context.course) &&
     canReadTeachingCohort(persona, context.cohort) &&
     model.courseAssignments.some(
@@ -75,7 +141,18 @@ export function canReadSubmission(
   model: InstructorModel,
   persona: InstructorPersona,
   submission: GradingSubmission,
+  userId?: string,
 ): boolean {
+  if (submission.source?.kind === SOURCE.STANDALONE) {
+    const context = gradingContext(model, submission);
+    return Boolean(
+      context &&
+      context.ownerId === userId &&
+      userId !== submission.studentId &&
+      userId !== submission.actorId &&
+      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+    );
+  }
   return (
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.SUBMISSION_READ) &&
     Boolean(gradingContext(model, submission)) &&
@@ -87,7 +164,18 @@ export function canReadGradingKey(
   model: InstructorModel,
   persona: InstructorPersona,
   submission: GradingSubmission,
+  userId?: string,
 ): boolean {
+  if (submission.source?.kind === SOURCE.STANDALONE) {
+    const context = gradingContext(model, submission);
+    return Boolean(
+      context &&
+      context.ownerId === userId &&
+      userId !== submission.studentId &&
+      userId !== submission.actorId &&
+      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+    );
+  }
   return (
     canReadSubmission(model, persona, submission) &&
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ) &&
@@ -99,7 +187,18 @@ export function canGradeSubmission(
   model: InstructorModel,
   persona: InstructorPersona,
   submission: GradingSubmission,
+  userId?: string,
 ): boolean {
+  if (submission.source?.kind === SOURCE.STANDALONE) {
+    const context = gradingContext(model, submission);
+    return Boolean(
+      context &&
+      context.ownerId === userId &&
+      userId !== submission.studentId &&
+      userId !== submission.actorId &&
+      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+    );
+  }
   return (
     canReadGradingKey(model, persona, submission) &&
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADE_WRITE) &&
@@ -108,7 +207,10 @@ export function canGradeSubmission(
   );
 }
 export function gradeTotal(entry: GradeEntry): number {
-  return Object.values(entry.scores).reduce((total, value) => total + value, 0);
+  return (
+    sumScorePoints(Object.values(entry.scores)) ??
+    Object.values(entry.scores).reduce((total, value) => total + value, 0)
+  );
 }
 export function applyGradingCommand(
   model: InstructorModel,
@@ -116,16 +218,13 @@ export function applyGradingCommand(
   actor: InstructorActor,
 ): GradingResult {
   const submission = model.gradingSubmissions.find(
-    (item) => item.id === command.submissionId && canReadSubmission(model, actor.persona, item),
+    (item) => item.id === command.submissionId && canReadSubmission(model, actor.persona, item, actor.userId),
   );
   if (!submission) return { ok: false, error: INSTRUCTOR_ERRORS.NOT_FOUND };
-  if (!canGradeSubmission(model, actor.persona, submission))
+  if (!canGradeSubmission(model, actor.persona, submission, actor.userId))
     return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
   const context = gradingContext(model, submission);
-  if (
-    !context ||
-    context.rubric.criteria.reduce((sum, item) => sum + item.max, 0) !== context.revision.payload.points
-  )
+  if (!context || sumScorePoints(context.rubric.criteria.map((item) => item.max)) !== context.maximum)
     return { ok: false, error: GRADING_ERRORS.GRAPH };
   if (submission.revision !== command.draft.expectedRevision)
     return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
@@ -146,7 +245,7 @@ export function applyGradingCommand(
   const entry: GradeEntry = {
     id: `grade-${model.gradeSequence}`,
     actor: delegation ? "Delegated reviewer" : context.cohort.instructorName || GRADING_AUTHOR,
-    at: INSTRUCTOR_NOW,
+    at: actor.now ?? INSTRUCTOR_NOW,
     rubricId: submission.rubricId,
     scores: Object.fromEntries(criteria.map((item) => [item.id, Number(command.draft.scores[item.id])])),
     feedback: command.draft.feedback.trim(),

@@ -21,14 +21,39 @@ import {
 import { editableQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { useInstructorPreview } from "../../studio/shared/preview/InstructorPreviewContext";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
+import {
+  canReadQuestionBank,
+  canWriteQuestionBank,
+} from "@/entities/instructor/questions/questionBank.preview";
+import { instructorCanReadCourse } from "@/entities/instructor/model/instructor.preview";
 import { QuestionBankManager } from "./QuestionBankManager";
-export function InstructorQuestionBank() {
+export function QuestionBankWorkspace({
+  area = CONTENT_AREAS.TEACHING,
+  onImport,
+  onNew,
+  onOpen,
+}: {
+  area?: ContentArea;
+  onImport?: () => void;
+  onNew?: () => void;
+  onOpen?: (id: string) => void;
+}) {
   const t = useTranslations("instructor.questions");
   const tBank = useTranslations("teaching.banks");
-  const tIntegration = useTranslations("instructor.integrations");
+  const tImport = useTranslations("importFirst.import");
   const tLearning = useTranslations("learning");
   const preview = useInstructorPreview();
+  const actor = preview.contentActor(area);
+  const banks = preview.model.questionBanks.filter((bank) =>
+    canReadQuestionBank(actor.persona, bank, actor.userId),
+  );
+  const selectedBankId = banks.some((bank) => bank.id === preview.selectedBanks[area])
+    ? preview.selectedBanks[area]
+    : "";
+  const selectedBank = banks.find((bank) => bank.id === selectedBankId);
   const [search, setSearch] = useState("");
   const [course, setCourse] = useState(QUESTION_FILTER_ALL);
   const [kind, setKind] = useState(QUESTION_FILTER_ALL);
@@ -36,17 +61,18 @@ export function InstructorQuestionBank() {
   const [subject, setSubject] = useState("");
   const [topic, setTopic] = useState("");
   const [difficulty, setDifficulty] = useState(QUESTION_FILTER_ALL);
-  if (!instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_READ))
+  if (!instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.QUESTION_READ))
     return <EmptyState title={t("denied")} description={t("deniedNote")} />;
-  const assigned = preview.model.courses.filter(preview.canRead);
+  const assigned = preview.model.courses.filter((course) => instructorCanReadCourse(actor.persona, course));
   const own = preview.model.questionBank.filter((item) =>
-    canReadQuestion(preview.model, preview.persona, item, preview.userId),
+    canReadQuestion(preview.model, actor.persona, item, actor.userId),
   );
   const questions = own.filter((question) => {
     const latest = question.revisions.at(-1);
     if (!latest) return false;
     const frozen = questionRevisionFrozen(preview.model, latest.id);
     return (
+      (!selectedBankId || question.bankId === selectedBankId) &&
       (course === QUESTION_FILTER_ALL || question.courseSlug === course) &&
       (kind === QUESTION_FILTER_ALL || latest.payload.kind === kind) &&
       (state === QUESTION_FILTER_ALL ||
@@ -62,8 +88,9 @@ export function InstructorQuestionBank() {
     );
   });
   const writable =
-    instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) &&
-    instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ);
+    instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) &&
+    instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ) &&
+    Boolean(selectedBank && canWriteQuestionBank(actor.persona, selectedBank, actor.userId));
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -73,8 +100,10 @@ export function InstructorQuestionBank() {
             className="mt-3"
             size="sm"
             variant="secondary"
-            label={tIntegration("importTitle")}
-            href={STUDIO_ROUTES.studioQuestionImport}
+            label={tImport("title")}
+            href={onImport ? undefined : STUDIO_ROUTES.studioQuestionImport}
+            onClick={onImport}
+            isDisabled={!writable}
           />
           <p className="mt-1 text-sm text-fg-muted">{t("description")}</p>
         </div>
@@ -84,11 +113,12 @@ export function InstructorQuestionBank() {
             size="sm"
             icon={<Icon icon={Plus} size="sm" />}
             label={t("create")}
-            href={STUDIO_ROUTES.studioNewQuestion}
+            href={onNew ? undefined : STUDIO_ROUTES.studioNewQuestion}
+            onClick={onNew}
           />
         ) : null}
       </header>
-      <QuestionBankManager />
+      <QuestionBankManager area={area} />
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
         <TextInput label={t("search")} value={search} onChange={setSearch} startIcon={Search} type="search" />
         <div className="mt-3 grid min-w-0 gap-3 md:grid-cols-3">
@@ -147,12 +177,12 @@ export function InstructorQuestionBank() {
         <EmptyState
           icon={<Icon icon={FileText} size="lg" />}
           title={
-            !own.length && preview.context === TEACHING_CONTEXTS.PERSONAL
+            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
               ? tBank("emptyQuestions")
               : t(own.length ? "noMatches" : "empty")
           }
           description={
-            !own.length && preview.context === TEACHING_CONTEXTS.PERSONAL
+            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
               ? tBank("emptyQuestionsNote")
               : t(own.length ? "noMatchesNote" : "emptyNote")
           }
@@ -209,7 +239,8 @@ export function InstructorQuestionBank() {
                     variant="secondary"
                     size="sm"
                     label={t("open")}
-                    href={STUDIO_ROUTES.studioQuestion(question.id)}
+                    href={onOpen ? undefined : STUDIO_ROUTES.studioQuestion(question.id)}
+                    onClick={onOpen ? () => onOpen(question.id) : undefined}
                   />
                 </div>
               </li>

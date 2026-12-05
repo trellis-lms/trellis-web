@@ -12,11 +12,21 @@ export function QuestionPayloadView({
 }) {
   const t = useTranslations("instructor.questions");
   const tLearning = useTranslations("learning");
+  const tImport = useTranslations("importFirst.import");
   const tBank = useTranslations("teaching.banks");
   return (
     <div className="min-w-0">
+      {payload.passage ? (
+        <p className="mb-4 rounded-control bg-canvas p-4 text-sm whitespace-pre-wrap">{payload.passage}</p>
+      ) : null}
       <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{payload.prompt}</p>
       <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
+        {payload.contentLanguage ? (
+          <div>
+            <dt className="text-fg-muted">{tImport("contentLanguage")}</dt>
+            <dd className="mt-1 font-medium">{payload.contentLanguage}</dd>
+          </div>
+        ) : null}
         {payload.subject ? (
           <div>
             <dt className="text-fg-muted">{tBank("subject")}</dt>

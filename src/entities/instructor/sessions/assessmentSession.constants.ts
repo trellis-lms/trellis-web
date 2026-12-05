@@ -43,6 +43,7 @@ export const SESSION_ERRORS = {
 } as const;
 export const SESSION_LIMITS = { DURATION: 480, ATTEMPTS: 20, TITLE: 160, ALIAS: 40 } as const;
 export const PARTICIPATION = {
+  EXPIRED: "expired",
   NOT_STARTED: "notStarted",
   IN_PROGRESS: "inProgress",
   SUBMITTED: "submitted",
@@ -65,6 +66,8 @@ export const SESSION_TIMEZONE = "UTC";
 export const SESSION_FILTER_ALL = "all";
 
 export const SESSION_FIELDS = {
+  DUE: "dueAt",
+  LATE: "lateSubmission",
   NAME: "name",
   MODE: "mode",
   PURPOSE: "purpose",

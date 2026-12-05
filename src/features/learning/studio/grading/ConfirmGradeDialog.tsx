@@ -34,7 +34,8 @@ export function ConfirmGradeDialog({
   const busy = useRef(false);
   const [error, setError] = useState<InstructorError | null>(null);
   const submission = preview.model.gradingSubmissions.find(
-    (item) => item.id === submissionId && canGradeSubmission(preview.model, preview.persona, item),
+    (item) =>
+      item.id === submissionId && canGradeSubmission(preview.model, preview.persona, item, preview.userId),
   );
   const context = submission ? gradingContext(preview.model, submission) : null;
   const draft = submission ? preview.gradingDraftFor(submission) : null;
@@ -91,7 +92,7 @@ export function ConfirmGradeDialog({
           <>
             <p className="text-base font-semibold">{submission.studentName}</p>
             <p className="text-sm text-fg-muted">
-              {context.assessment.title} · {context.course.course.title}
+              {context.assessment.title} · {context.title}
             </p>
             <dl className="grid gap-3 rounded-control bg-info-subtle p-4 sm:grid-cols-2">
               <div>
@@ -105,7 +106,7 @@ export function ConfirmGradeDialog({
                 <dd className="mt-1 text-lg font-semibold">
                   {total === null
                     ? t("incompleteScores")
-                    : t("score", { score: total, max: context.revision.payload.points })}
+                    : t("score", { score: total, max: context.maximum })}
                 </dd>
               </div>
             </dl>

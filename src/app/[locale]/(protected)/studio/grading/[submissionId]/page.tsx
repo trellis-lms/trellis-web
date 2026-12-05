@@ -13,5 +13,12 @@ export default async function SubmissionRoute({
   const { locale, submissionId } = await params;
   setRequestLocale(locale);
   if (!mockedDomains().has(MOCK_DOMAIN.AUTH)) notFound();
-  return <InstructorSubmissionPage submissionId={submissionId} />;
+  // This runtime preserves encoded revision separators in dynamic route params.
+  let resourceId: string;
+  try {
+    resourceId = decodeURIComponent(submissionId);
+  } catch {
+    notFound();
+  }
+  return <InstructorSubmissionPage submissionId={resourceId} />;
 }

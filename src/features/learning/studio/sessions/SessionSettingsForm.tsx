@@ -3,6 +3,7 @@ import {
   SESSION_FIELDS as F,
   SESSION_DEFAULTS as DEFAULTS,
 } from "@/entities/instructor/sessions/assessmentSession.constants";
+import { SESSION_LATE_POLICIES as LP } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionModePreset } from "@/entities/instructor/sessions/assessmentSession.defaults";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -31,6 +32,7 @@ import type {
   SessionCommand,
 } from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useWorkspaceNavigation } from "../../shared/WorkspaceNavigationContext";
 import { useRouter } from "@/i18n/navigation";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { InstructorRichTextField } from "../shared/InstructorRichTextField";
@@ -50,8 +52,10 @@ export function SessionSettingsForm({
   onDirtyChange?: (dirty: boolean) => void;
 }) {
   const t = useTranslations("instructor.sessions"),
+    tRuntime = useTranslations("importFirst.runtime"),
     preview = useInstructorPreview(),
-    router = useRouter();
+    router = useRouter(),
+    navigation = useWorkspaceNavigation();
   const [settings, setSettings] = useState(session.settings),
     [revision, setRevision] = useState(session.revision),
     [command, setCommand] = useState<SessionCommand | null>(null),
@@ -65,7 +69,12 @@ export function SessionSettingsForm({
   const dirty = JSON.stringify(settings) !== JSON.stringify(session.settings);
   function change(next: SessionSettings) {
     setSettings(next);
-    onDirtyChange?.(JSON.stringify(next) !== JSON.stringify(session.settings));
+    const dirty = JSON.stringify(next) !== JSON.stringify(session.settings);
+    onDirtyChange?.(dirty);
+    navigation?.markDirty(
+      isNew ? STUDIO_ROUTES.studioNewSession : STUDIO_ROUTES.studioSession(session.id),
+      dirty,
+    );
   }
   const update = <K extends keyof typeof settings>(key: K, value: (typeof settings)[K]) =>
     change({ ...settings, [key]: value });
@@ -154,7 +163,32 @@ export function SessionSettingsForm({
           />
         </fieldset>
       </div>
-      <SessionAudienceField session={session} settings={settings} onChange={change} isReadOnly={locked} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <DateTimeInput
+          hasClear
+          label={tRuntime("dueAt")}
+          value={settings.dueAt ? (settings.dueAt.slice(0, 16) as ISODateTimeString) : undefined}
+          onChange={(v) => update(F.DUE, v ? `${v.slice(0, 16)}:00Z` : "")}
+          isDisabled={locked}
+        />
+        <Selector
+          label={tRuntime("latePolicy")}
+          value={settings.lateSubmission}
+          options={[
+            { value: LP.REJECT, label: tRuntime("reject") },
+            { value: LP.UNTIL_CLOSE, label: tRuntime("untilClose") },
+          ]}
+          onChange={(value) => update(F.LATE, value === LP.UNTIL_CLOSE ? LP.UNTIL_CLOSE : LP.REJECT)}
+          isDisabled={locked}
+        />
+        <p className="text-sm text-fg-muted">{tRuntime("noAssistance")}</p>
+      </div>
+      <SessionAudienceField
+        session={session}
+        settings={settings}
+        onChange={change}
+        isReadOnly={locked || Boolean(session.publishedAt)}
+      />
       <SessionDisclosureFields
         settings={settings}
         maximum={sessionMaximum(preview.model, session)}
@@ -220,9 +254,8 @@ export function SessionSettingsForm({
                     kind: ACT.CREATE,
                     sessionId: "",
                     expectedRevision: 0,
-                    courseSlug: session.courseSlug,
-                    versionId: session.versionId,
-                    assessmentId: session.assessmentId,
+                    source: session.source,
+                    classId: session.classId,
                     settings,
                     reason: "",
                     confirmed: false,
@@ -279,6 +312,10 @@ export function SessionSettingsForm({
           affected={included.map((l) => l.name)}
           onClose={() => setCommand(null)}
           onSuccess={(result) => {
+            navigation?.markDirty(
+              isNew ? STUDIO_ROUTES.studioNewSession : STUDIO_ROUTES.studioSession(session.id),
+              false,
+            );
             if (isNew) {
               const created = result.model.assessmentSessions.at(-1);
               if (created) router.push(STUDIO_ROUTES.studioSession(created.id));

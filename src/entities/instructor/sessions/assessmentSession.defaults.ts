@@ -1,3 +1,7 @@
+import {
+  SESSION_LATE_POLICIES,
+  SESSION_ASSISTANCE,
+} from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { richTextFromPlain } from "@/ui/editor/richText.document";
 import {
   SESSION_DEFAULTS as DEFAULTS,
@@ -31,6 +35,9 @@ export function defaultSessionSettings(name: string): SessionSettings {
     instructions: richTextFromPlain(""),
     notice: richTextFromPlain(""),
     paperHeader: "",
+    dueAt: "",
+    lateSubmission: SESSION_LATE_POLICIES.REJECT,
+    assistance: SESSION_ASSISTANCE.DISABLED,
     opensAt: "",
     closesAt: "",
     timezone: SESSION_TIMEZONE,

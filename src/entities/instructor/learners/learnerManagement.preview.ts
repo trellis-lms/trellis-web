@@ -38,12 +38,15 @@ export function canReadManagedLearner(
 }
 export function withActivity(
   model: InstructorModel,
-  entry: Omit<InstructorActivity, "id" | "at">,
+  entry: Omit<InstructorActivity, "id" | "at"> & { at?: string },
 ): InstructorModel {
   return {
     ...model,
     activitySequence: model.activitySequence + 1,
-    activity: [{ ...entry, id: `activity-${model.activitySequence}`, at: INSTRUCTOR_NOW }, ...model.activity],
+    activity: [
+      { ...entry, id: `activity-${model.activitySequence}`, at: entry.at ?? INSTRUCTOR_NOW },
+      ...model.activity,
+    ],
   };
 }
 export function applyLearnerCommand(
@@ -193,7 +196,7 @@ export function recordModelActivity(
   if (grade) {
     action = K.GRADE;
     target = grade.studentName;
-    courseSlug = grade.courseSlug;
+    courseSlug = grade.courseSlug ?? "";
     reason = grade.grades.at(-1)?.reason ?? "";
   } else if (question) {
     action = K.QUESTION;

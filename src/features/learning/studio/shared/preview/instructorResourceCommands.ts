@@ -28,7 +28,7 @@ export function instructorResourceCommands(
       store.commit({
         ...model,
         assessmentSessions: model.assessmentSessions.map((s) =>
-          canReadSession(model, store.getActor().persona, s)
+          canReadSession(model, store.getActor().persona, s, store.getActor().userId)
             ? {
                 ...s,
                 revision: s.revision + 1,

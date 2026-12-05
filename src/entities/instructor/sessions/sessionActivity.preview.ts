@@ -6,7 +6,7 @@ export function sessionActivity(
   model: InstructorModel,
   session: AssessmentSession,
   command: SessionCommand,
-  _actor: InstructorActor,
+  actor: InstructorActor,
 ): InstructorResult {
   const next = { ...session, revision: session.revision + 1 };
   const updated = {
@@ -18,7 +18,8 @@ export function sessionActivity(
     model: withActivity(updated, {
       courseSlug: session.courseSlug,
       action: command.kind,
-      actor: SESSION_OPERATOR,
+      at: actor.now,
+      actor: actor.displayName ?? SESSION_OPERATOR,
       resourceId: session.id,
       target: session.settings.name,
       reason: command.reason.trim(),

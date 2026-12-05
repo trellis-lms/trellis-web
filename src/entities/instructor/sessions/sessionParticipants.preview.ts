@@ -34,7 +34,12 @@ export function applySessionParticipants(
                 alias,
                 aliasHistory: [
                   ...row.aliasHistory,
-                  { before: row.alias, after: alias, reason: command.reason, at: INSTRUCTOR_NOW },
+                  {
+                    before: row.alias,
+                    after: alias,
+                    reason: command.reason,
+                    at: actor.now ?? INSTRUCTOR_NOW,
+                  },
                 ],
               }
             : row,

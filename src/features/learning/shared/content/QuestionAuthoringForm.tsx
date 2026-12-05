@@ -12,7 +12,7 @@ import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructo
 import {
   AUTHORING_QUESTION_KINDS,
   BOOLEAN_OPTIONS,
-  NEW_QUESTION_DRAFT_KEY,
+  newQuestionDraftKey,
   QUESTION_ACTIONS,
   QUESTION_ERRORS,
   QUESTION_MAX_OPTIONS,
@@ -30,15 +30,21 @@ import type {
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useRouter } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
-import { canReadQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
-import { QuestionPayloadView } from "./QuestionPayloadView";
+import { useInstructorPreview } from "../../studio/shared/preview/InstructorPreviewContext";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
+import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
+import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 const FIELD_ERROR = "error" as const;
 export function QuestionAuthoringForm({
   draft,
   question,
   revision,
+  area = CONTENT_AREAS.TEACHING,
+  onSaved,
 }: {
+  area?: ContentArea;
+  onSaved?: (id: string) => void;
   draft: QuestionFormDraft;
   question?: AuthoredQuestion;
   revision?: AuthoredRevision;
@@ -54,14 +60,15 @@ export function QuestionAuthoringForm({
   const [error, setError] = useState<InstructorError | null>(null);
   const [saved, setSaved] = useState(false);
   const [reviewed, setReviewed] = useState(false);
-  const key = question && revision ? `${question.id}:${revision.id}` : NEW_QUESTION_DRAFT_KEY;
+  const actor = preview.contentActor(area);
+  const key = question && revision ? `${question.id}:${revision.id}` : newQuestionDraftKey(draft.bankId);
   const input = draft.value;
   const banks = preview.model.questionBanks.filter((bank) =>
-    canReadQuestionBank(preview.persona, bank, preview.userId),
+    canWriteQuestionBank(actor.persona, bank, actor.userId),
   );
   const dirty = !revision || JSON.stringify(questionPayloadOf(input)) !== JSON.stringify(revision.payload);
   function change(value: Partial<QuestionFormValue>) {
-    preview.updateQuestionDraft(key, { ...draft, value: { ...input, ...value } });
+    preview.updateQuestionDraft(key, { ...draft, value: { ...input, ...value } }, area);
     setSaved(false);
   }
   function move(id: string, offset: number) {
@@ -98,7 +105,7 @@ export function QuestionAuthoringForm({
             value: input,
           };
     await new Promise<void>((resolve) => setTimeout(resolve, INSTRUCTOR_ACTION_DELAY));
-    const result = preview.applyQuestion(command, generation);
+    const result = preview.applyQuestion(command, generation, area);
     busy.current = false;
     setPending(false);
     if (!result.ok) {
@@ -107,7 +114,8 @@ export function QuestionAuthoringForm({
       return;
     }
     setSaved(true);
-    if (!question) router.push(STUDIO_ROUTES.studioQuestion(result.questionId));
+    if (onSaved) onSaved(result.questionId);
+    else if (!question) router.push(STUDIO_ROUTES.studioQuestion(result.questionId));
   }
   return (
     <form className="flex min-w-0 flex-col gap-4" onSubmit={submit} noValidate aria-busy={pending}>
@@ -118,16 +126,7 @@ export function QuestionAuthoringForm({
               label={tBank("bank")}
               value={draft.bankId ?? ""}
               options={banks.map((bank) => ({ value: bank.id, label: bank.name }))}
-              onChange={(bankId) => {
-                const bank = banks.find((item) => item.id === bankId);
-                if (bank)
-                  preview.updateQuestionDraft(key, {
-                    ...draft,
-                    bankId,
-                    courseSlug: null,
-                    value: { ...input, subject: bank.subject, language: undefined, skill: undefined },
-                  });
-              }}
+              onChange={(bankId) => preview.selectQuestionBank(bankId, area)}
             />
           ) : null}
           <Selector
@@ -140,7 +139,7 @@ export function QuestionAuthoringForm({
                 .map((course) => ({ value: course.course.slug, label: course.course.title })),
             ]}
             onChange={(courseSlug) =>
-              preview.updateQuestionDraft(key, { ...draft, courseSlug: courseSlug || null })
+              preview.updateQuestionDraft(key, { ...draft, courseSlug: courseSlug || null }, area)
             }
             isDisabled={pending}
           />
@@ -203,7 +202,7 @@ export function QuestionAuthoringForm({
           label={t("points")}
           value={input.points}
           onChange={(points) => change({ points })}
-          inputMode="numeric"
+          inputMode="decimal"
           isRequired
           isDisabled={pending}
           status={

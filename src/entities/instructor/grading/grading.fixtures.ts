@@ -253,6 +253,11 @@ export function linkGradingGraph(model: InstructorModel): InstructorModel {
         title: chinese ? "Unit 4 — Language in everyday life" : "Unit 3 — Meetings",
         lessonId: chinese ? "practice-greetings" : "",
         questionRevisionIds: [chinese ? "rev-5" : GRADING_RESEARCH_REVISION_ID],
+        rubricIds: {
+          [chinese ? "rev-5" : GRADING_RESEARCH_REVISION_ID]: chinese
+            ? "writing-rubric-v1"
+            : "meeting-rubric-v1",
+        },
         ready: false,
       };
       return {

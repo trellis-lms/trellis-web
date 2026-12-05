@@ -15,6 +15,7 @@ import {
   SESSION_FILTER_ALL as ALL,
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
+  sessionParticipantProfile,
   participationStatus,
   participantAttempt,
   manualSessionSubmission,
@@ -40,9 +41,7 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
     [alias, setAlias] = useState(""),
     [aliasTarget, setAliasTarget] = useState<string | null>(null);
   const rows = session.participants.flatMap((p) => {
-    const learner = preview.model.managedLearners.find(
-      (l) => l.id === p.learnerId && l.courseSlug === session.courseSlug && l.versionId === session.versionId,
-    );
+    const learner = sessionParticipantProfile(preview.model, session, p);
     return learner
       ? [{ participant: p, learner, status: participationStatus(preview.model, session, p) }]
       : [];
@@ -126,7 +125,7 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
       <ul className="divide-y divide-border rounded-card border border-border bg-surface px-4">
         {visible.map(({ learner, participant: p, status: state }) => {
           const attempt = participantAttempt(preview.model, session, p),
-            subs = manualSessionSubmission(preview.model, preview.persona, session, p);
+            subs = manualSessionSubmission(preview.model, preview.persona, session, p, preview.userId);
           return (
             <li key={learner.id} className="flex min-w-0 flex-wrap items-start gap-3 py-4">
               <Avatar name={learner.name} size="md" />

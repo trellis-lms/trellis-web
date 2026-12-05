@@ -24,6 +24,9 @@ export type LearnerPreviewContextValue = {
   setTutorMode: (value: TutorMode) => void;
   pronunciationMode: PronunciationMode;
   setPronunciationMode: (value: PronunciationMode) => void;
+  getPersona: () => LearnerPersona;
+  getAccess: () => LearnerAccess;
+  getGeneration: () => number;
   model: LearnerPreviewModel;
   runReview: (command: RecallCommand, generation: number) => RecallResult;
   runLibrary: (command: LibraryCommand, generation: number) => LibraryResult;

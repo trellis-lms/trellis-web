@@ -2,17 +2,21 @@
 
 Jira: [TL-147](https://tama-nguyen.atlassian.net/browse/TL-147). Jira was not updated or refreshed
 for this implementation; last observed status in this session was **To Do**, 2026-12-05.
-Repository status: **first unified-workflow mock checkpoint implemented and verified; nine-phase
-program incomplete**. Runtime stories are not marked complete.
+Repository status: **import-first phases A–C implemented and verified as mock UI**. Later study-pack,
+planning, revision and companion slices remain pending; no production story completion is claimed.
 
-The owner explicitly continued on `feat/TL-140-instructor-completion` and authorized commit/push
-when verified. Baseline: `3dfabeeb240af6fbce1bfc7ec17dff6ee57e9009`.
+The owner continued on `feat/TL-140-instructor-completion`. The earlier checkpoint was committed
+and pushed as `2d2a5905b3cc113ce9dca646658f2b764cef6815`; the current implementation starts there
+and is recorded in the checkpoint containing this index. The owner authorized this commit before
+continuing with slice D; no push was requested.
 
-| Document                                                            | Purpose / current status                                                                                          | Affected areas                                                                                                 | Relevant commit                                                           |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [Business workflow requirements](business-workflow-requirements.md) | Saved owner brief; current nine-phase scope                                                                       | Frontend Learning, Teaching, Admin mock boundaries; no backend/contracts                                       | Baseline `3dfabee`; owner brief added in this checkpoint                  |
-| [Business workflow refinement](business-workflow-refinement.md)     | Current implementation handoff: delivered account/class/bank foundations, verification and exact remaining phases | Authenticated composition, Learning/Studio shell, cohorts/invitations, question bank/course metadata, vi/en/zh | Baseline `3dfabee`; implementation is in the commit containing this index |
+| Document                                                            | Purpose / current status                                                                                                             | Affected areas                                                                                                 | Relevant commit                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [Business workflow requirements](business-workflow-requirements.md) | Saved owner brief; historical nine-phase context; current delivery scope is in the import-first handoff                              | Frontend Learning, Teaching, Admin mock boundaries; no backend/contracts                                       | Baseline `3dfabee`; owner brief added in this checkpoint |
+| [Business workflow refinement](business-workflow-refinement.md)     | Historical checkpoint handoff: account/class/bank foundations; its continuation sequence is superseded by the import-first A–C scope | Authenticated composition, Learning/Studio shell, cohorts/invitations, question bank/course metadata, vi/en/zh | Baseline `3dfabee`; historical checkpoint `2d2a590`      |
+| [Import-first implementation](import-first-implementation.md)       | Current handoff: implemented A–C, requirement IDs, changed owners, actual verification and limitations                               | Shared content/scoring/runtime/import entities, session/grading adapters, Learning/Teaching UI and vi/en/zh    | Baseline `2d2a590`; checkpoint containing this index     |
 
-No earlier audit was regenerated, and no document is superseded by this package. Backend schemas,
-contracts, dependencies, Jira and Confluence remain unchanged. Continue with phase 4; phases 5–9
-and the remaining connected assignment/progress/material flows are explicitly pending in the handoff.
+No earlier audit was regenerated. Earlier checkpoint documents are retained as history; their
+continuation sequence is superseded by the current handoff. Backend schemas, contracts, dependencies,
+Jira and Confluence remain unchanged. The next proposed slice is D — Study Packs. No later slice was
+implemented in this change.

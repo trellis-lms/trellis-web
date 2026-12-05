@@ -26,14 +26,15 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
   const locale = useLocale();
   const preview = useInstructorPreview();
   const submission = preview.model.gradingSubmissions.find(
-    (item) => item.id === submissionId && canReadSubmission(preview.model, preview.persona, item),
+    (item) =>
+      item.id === submissionId && canReadSubmission(preview.model, preview.persona, item, preview.userId),
   );
   const context = submission ? gradingContext(preview.model, submission) : null;
   if (!submission || !context)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
   const delegated = activeSubmissionDelegation(preview.model, preview.persona, submission);
-  const showKey = canReadGradingKey(preview.model, preview.persona, submission);
-  const writable = canGradeSubmission(preview.model, preview.persona, submission);
+  const showKey = canReadGradingKey(preview.model, preview.persona, submission, preview.userId);
+  const writable = canGradeSubmission(preview.model, preview.persona, submission, preview.userId);
   const current = submission.grades.at(-1);
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -47,7 +48,7 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
           </div>
         </div>
         <p className="mt-3 text-sm text-fg-muted">
-          {context.course.course.title} · {context.cohort.name}
+          {context.title} · {context.cohort.name}
         </p>
       </header>
       {delegated ? (
@@ -55,7 +56,7 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
           <h2 className="text-sm font-semibold">{t("delegatedScope")}</h2>
           <p className="mt-2 text-sm">
             {t("delegationNote", {
-              course: context.course.course.title,
+              course: context.title,
               date: formatDateTime(delegated.until, locale),
             })}
           </p>
@@ -97,14 +98,12 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
         <aside className="min-w-0 rounded-card border border-border bg-surface p-5">
           <Badge variant={current ? "success" : "warning"} label={t(current ? "graded" : "waiting")} />
           <p className="mt-3 text-2xl font-semibold">
-            {current
-              ? t("score", { score: gradeTotal(current), max: context.revision.payload.points })
-              : t("ungraded")}
+            {current ? t("score", { score: gradeTotal(current), max: context.maximum }) : t("ungraded")}
           </p>
           <dl className="mt-5 space-y-3 text-sm">
             <div>
               <dt className="text-fg-muted">{t("courseEdition")}</dt>
-              <dd className="mt-1 font-medium">{t("edition", { number: context.version.number })}</dd>
+              <dd className="mt-1 font-medium">{t("edition", { number: context.edition })}</dd>
             </div>
             <div>
               <dt className="text-fg-muted">{t("questionEdition")}</dt>

@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
@@ -7,6 +8,9 @@ import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 import { LearnerRecommendations } from "../personal/LearnerRecommendations";
 import { LearnerCourseCollection } from "../shared/LearnerCourseCollection";
 import { PersonalClassEnrollment } from "../courses/PersonalClassEnrollment";
+const ConnectedAssessments = dynamic(() =>
+  import("../../shared/assessment/LearnerAssessmentRuntime").then((m) => m.LearnerAssessmentRuntime),
+);
 export function LearnerPreviewHome() {
   const t = useTranslations("learnerPractice"),
     preview = useLearnerPreview();
@@ -31,6 +35,7 @@ export function LearnerPreviewHome() {
         </div>
       </header>
       <PersonalClassEnrollment />
+      <ConnectedAssessments />
       <LearnerRecommendations compact />
       <LearnerCourseCollection />
       <section className="rounded-card border border-border bg-canvas p-5">

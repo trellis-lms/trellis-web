@@ -57,7 +57,9 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
       const submission = store
         .getModel()
         .gradingSubmissions.find(
-          (item) => item.id === id && canGradeSubmission(store.getModel(), store.getActor().persona, item),
+          (item) =>
+            item.id === id &&
+            canGradeSubmission(store.getModel(), store.getActor().persona, item, store.getActor().userId),
         );
       if (submission) setGradingDrafts((previous) => ({ ...previous, [id]: draft }));
     },
@@ -65,7 +67,9 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
       const submission = store
         .getModel()
         .gradingSubmissions.find(
-          (item) => item.id === id && canGradeSubmission(store.getModel(), store.getActor().persona, item),
+          (item) =>
+            item.id === id &&
+            canGradeSubmission(store.getModel(), store.getActor().persona, item, store.getActor().userId),
         );
       if (submission)
         setSavedGradingFeedback((previous) => ({
@@ -77,7 +81,9 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
       const submission = store
         .getModel()
         .gradingSubmissions.find(
-          (item) => item.id === id && canGradeSubmission(store.getModel(), store.getActor().persona, item),
+          (item) =>
+            item.id === id &&
+            canGradeSubmission(store.getModel(), store.getActor().persona, item, store.getActor().userId),
         );
       if (submission)
         setGradingDrafts((previous) =>
@@ -89,10 +95,7 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
     applyGrading: (command, expectedGeneration) => {
       if (expectedGeneration !== store.getGeneration())
         return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
-      const result = applyGradingCommand(store.getModel(), command, {
-        persona: store.getActor().persona,
-        outcome: store.getActor().outcome,
-      });
+      const result = applyGradingCommand(store.getModel(), command, store.getActor());
       store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
       if (result.ok) {
         store.commit(result.model);
@@ -106,7 +109,9 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
       const submission = store
         .getModel()
         .gradingSubmissions.find(
-          (item) => item.id === id && canGradeSubmission(store.getModel(), store.getActor().persona, item),
+          (item) =>
+            item.id === id &&
+            canGradeSubmission(store.getModel(), store.getActor().persona, item, store.getActor().userId),
         );
       if (!submission) return;
       const context = gradingContext(store.getModel(), submission);

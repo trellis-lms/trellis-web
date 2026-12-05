@@ -1,10 +1,7 @@
 "use client";
 import { recordSessionGradeActivity } from "@/entities/instructor/sessions/sessionGradeActivity.preview";
 import { useRef, useState } from "react";
-import {
-  createInstructorModel,
-  createPersonalInstructorModel,
-} from "@/entities/instructor/model/instructor.fixtures";
+import { createInstructorModel } from "@/entities/instructor/model/instructor.fixtures";
 import { recordModelActivity } from "@/entities/instructor/learners/learnerManagement.preview";
 import {
   INSTRUCTOR_ERRORS,
@@ -20,12 +17,19 @@ import type {
 } from "@/entities/instructor/model/instructor.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { teachingActor } from "@/entities/learning/assessment/runtimeActor";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
 import { CLASS_CLOCKS } from "@/entities/instructor/groups/teachingGroups.constants";
 type FailedGeneration = { ok: false; error: typeof INSTRUCTOR_ERRORS.CONFLICT };
 export function useInstructorModel() {
   const user = useAuthenticatedUser();
-  const [classNow, setClassNow] = useState<string>(CLASS_CLOCKS.INITIAL);
-  const [model, setModelState] = useState(createPersonalInstructorModel),
+  const [classNow, setClassNowState] = useState<string>(CLASS_CLOCKS.INITIAL);
+  const [selectedBanks, setSelectedBanks] = useState<Record<ContentArea, string>>({
+    [CONTENT_AREAS.LEARNING]: "",
+    [CONTENT_AREAS.TEACHING]: "",
+  });
+  const [model, setModelState] = useState(createInstructorModel),
     [context, setContext] = useState<(typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS]>(
       TEACHING_CONTEXTS.PERSONAL,
     ),
@@ -33,11 +37,8 @@ export function useInstructorModel() {
     [outcome, setOutcomeState] = useState<InstructorOutcome>(INSTRUCTOR_OUTCOMES.SUCCESS),
     [screen, setScreen] = useState<ScreenState>(SCREEN_STATES.READY),
     [generation, setGeneration] = useState(0);
+  const clock = useRef(classNow);
   const current = useRef(model),
-    contexts = useRef<
-      Partial<Record<(typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS], InstructorModel>>
-    >({}),
-    activeContext = useRef(context),
     actor = useRef(persona),
     nextOutcome = useRef(outcome),
     epoch = useRef(generation);
@@ -45,40 +46,39 @@ export function useInstructorModel() {
     epoch.current += 1;
     setGeneration(epoch.current);
   }
+  function setClassNow(value: string) {
+    if (!Number.isFinite(Date.parse(value))) return;
+    clock.current = value;
+    setClassNowState(value);
+    invalidate();
+  }
   function setOutcome(value: InstructorOutcome) {
     nextOutcome.current = value;
     setOutcomeState(value);
   }
-  function commit(next: InstructorModel) {
+  function commit(next: InstructorModel, commandActor = getActor()) {
     const recorded = recordSessionGradeActivity(
       current.current,
-      recordModelActivity(
-        current.current,
-        next,
-        actor.current,
-        actor.current === INSTRUCTOR_PERSONAS.PERSONAL ? user?.displayName : undefined,
-      ),
-      actor.current,
+      recordModelActivity(current.current, next, commandActor.persona, commandActor.displayName),
+      commandActor.persona,
     );
     current.current = recorded;
     setModelState(recorded);
+  }
+  function getActor(): InstructorActor {
+    return teachingActor(actor.current, user, clock.current, nextOutcome.current);
   }
   /** One serialized boundary owns generation checks, scenario consumption and committed audit. */
   function run<Command, Result extends { ok: boolean; model?: InstructorModel }>(
     command: Command,
     expectedGeneration: number,
     transition: (model: InstructorModel, command: Command, actor: InstructorActor) => Result,
+    commandActor = getActor(),
   ): Result | FailedGeneration {
     if (expectedGeneration !== epoch.current) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
-    const result = transition(current.current, command, {
-      persona: actor.current,
-      outcome: nextOutcome.current,
-      userId: user?.id,
-      displayName: user?.displayName,
-      now: classNow,
-    });
+    const result = transition(current.current, command, commandActor);
     setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
-    if (result.ok && result.model) commit(result.model);
+    if (result.ok && result.model) commit(result.model, commandActor);
     return result;
   }
   return {
@@ -86,19 +86,15 @@ export function useInstructorModel() {
     setClassNow,
     context,
     setContext: (value: typeof context) => {
-      contexts.current[activeContext.current] = current.current;
-      const next =
-        contexts.current[value] ??
-        (value === TEACHING_CONTEXTS.PERSONAL ? createPersonalInstructorModel() : createInstructorModel());
-      activeContext.current = value;
       setContext(value);
-      current.current = next;
-      setModelState(next);
       actor.current =
         value === TEACHING_CONTEXTS.PERSONAL ? INSTRUCTOR_PERSONAS.PERSONAL : INSTRUCTOR_PERSONAS.INSTRUCTOR;
       setPersonaState(actor.current);
       invalidate();
     },
+    selectedBanks,
+    selectBank: (area: ContentArea, bankId: string) =>
+      setSelectedBanks((previous) => ({ ...previous, [area]: bankId })),
     model,
     persona,
     outcome,
@@ -110,13 +106,8 @@ export function useInstructorModel() {
     commit,
     invalidate,
     getModel: () => current.current,
-    getActor: (): InstructorActor => ({
-      persona: actor.current,
-      outcome: nextOutcome.current,
-      userId: user?.id,
-      displayName: user?.displayName,
-      now: classNow,
-    }),
+    getNow: () => clock.current,
+    getActor,
     getGeneration: () => epoch.current,
     setPersona: (value: InstructorPersona) => {
       actor.current = value;
@@ -125,10 +116,8 @@ export function useInstructorModel() {
     },
     reset: () => {
       setClassNow(CLASS_CLOCKS.INITIAL);
-      const next =
-        activeContext.current === TEACHING_CONTEXTS.PERSONAL
-          ? createPersonalInstructorModel()
-          : createInstructorModel();
+      const next = createInstructorModel();
+      setSelectedBanks({ [CONTENT_AREAS.LEARNING]: "", [CONTENT_AREAS.TEACHING]: "" });
       current.current = next;
       setModelState(next);
       setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);

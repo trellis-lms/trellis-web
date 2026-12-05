@@ -27,6 +27,18 @@ export function questionUses(model: InstructorModel, revisionId: string): Questi
   const uses: QuestionUse[] = [
     ...ARCHIVED_QUESTION_USES.filter((item) => item.revisionIds.includes(revisionId)),
   ];
+  for (const definition of model.standaloneAssessments) {
+    for (const revision of definition.revisions)
+      if (revision.questionRevisionIds.includes(revisionId))
+        uses.push({
+          id: revision.id,
+          title: revision.title,
+          kind: QUESTION_USE_KINDS.STANDALONE,
+          assessmentId: definition.id,
+          revisionIds: [...revision.questionRevisionIds],
+          versionNumber: revision.number,
+        });
+  }
   for (const course of model.courses) {
     for (const assessment of course.versioning.assessments) {
       if (course.versioning.draft && assessment.questionRevisionIds.includes(revisionId))

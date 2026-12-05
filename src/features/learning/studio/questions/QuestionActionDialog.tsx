@@ -14,7 +14,7 @@ import {
 } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
-import { QuestionPayloadView } from "./QuestionPayloadView";
+import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 export type QuestionDialogTarget =
   | { kind: typeof QUESTION_ACTIONS.REVISE; questionId: string; revisionId: string }
   | {

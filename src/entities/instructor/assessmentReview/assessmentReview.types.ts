@@ -1,3 +1,5 @@
+import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
+import type { AttemptState } from "@/entities/learning/assessment/assessmentRuntime.types";
 import type { RichDocument } from "@/ui/editor/richText.types";
 import type { ASSESSMENT_FEEDBACK } from "./assessmentReview.constants";
 export type AssessmentSettings = {
@@ -17,13 +19,21 @@ export type AssessmentSettingsCommand = {
 };
 export type ReviewAttempt = {
   id: string;
-  courseSlug: string;
+  source?: AssessmentSource;
+  sessionId?: string;
+  actorId?: string;
+  revision?: number;
+  state?: AttemptState;
+  startedAt?: string;
+  expiresAt?: string | null;
+  receipt?: { id: string; signature: string };
+  courseSlug?: string;
   cohortId: string;
-  versionId: string;
+  versionId?: string;
   studentId: string;
   studentName: string;
   assessmentId: string;
-  submittedAt: string;
+  submittedAt: string | null;
   answers: {
     revisionId: string;
     selectedOptionIds: string[];

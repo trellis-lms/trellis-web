@@ -39,6 +39,7 @@ export type VersionContent = {
     title: string;
     lessonId: string;
     questionRevisionIds: string[];
+    rubricIds?: Readonly<Record<string, string>>;
     ready: boolean;
     settings?: AssessmentSettings;
   }[];

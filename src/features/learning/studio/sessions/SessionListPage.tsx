@@ -1,4 +1,5 @@
 "use client";
+import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -35,7 +36,7 @@ export function SessionListPage() {
     }).length;
   const sessions = preview.model.assessmentSessions.filter(
     (s) =>
-      canReadSession(preview.model, preview.persona, s) &&
+      canReadSession(preview.model, preview.persona, s, preview.userId) &&
       (!attentionOnly || attention(s) > 0) &&
       (course === ALL || s.courseSlug === course) &&
       (state === ALL || s.state === state) &&
@@ -93,8 +94,7 @@ export function SessionListPage() {
             <div className="min-w-0 flex-1 basis-48">
               <h2 className="font-semibold break-words">{s.settings.name}</h2>
               <p className="mt-1 text-xs text-fg-muted">
-                {courses.find((c) => c.course.slug === s.courseSlug)?.course.title} · {t(s.settings.mode)} ·{" "}
-                {t(`states.${s.state}`)}
+                {deliverySnapshot(preview.model, s)?.title} · {t(s.settings.mode)} · {t(`states.${s.state}`)}
               </p>
               <p className="mt-1 text-xs text-fg-muted">
                 {t("included", { count: s.participants.length })} · {t("attention", { count: attention(s) })}

@@ -38,7 +38,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
     (item) =>
       item.studentId === row.studentId &&
       item.courseSlug === row.courseSlug &&
-      canReadSubmission(preview.model, preview.persona, item),
+      canReadSubmission(preview.model, preview.persona, item, preview.userId),
   );
   const actions =
     row.state === S.PENDING

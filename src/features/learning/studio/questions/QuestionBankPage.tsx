@@ -3,7 +3,10 @@ import dynamic from "next/dynamic";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const PreviewPage = dynamic(
-  () => import("./InstructorQuestionBank").then((module) => module.InstructorQuestionBank),
+  () =>
+    import("@/features/learning/shared/content/QuestionBankWorkspace").then(
+      (module) => module.QuestionBankWorkspace,
+    ),
   { loading: () => <Skeleton className="h-80 w-full rounded-card" /> },
 );
 const LegacyPage = dynamic(() =>

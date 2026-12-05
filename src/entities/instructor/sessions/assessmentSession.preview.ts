@@ -1,3 +1,6 @@
+import { expireDueSessionAttempts } from "@/entities/learning/assessment/assessmentRuntime.lifecycle";
+import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import { sessionSourceFields } from "./assessmentSession.source";
 import { SESSION_OPERATOR } from "./assessmentSession.constants";
 import { applySessionOffline } from "./sessionOffline.preview";
 import { applySessionResults } from "./sessionResults.preview";
@@ -34,9 +37,9 @@ export function applySessionCommand(
   if (command.kind === A.CREATE) {
     const session: AssessmentSession = {
       id: `session-${model.sessionSequence}`,
-      courseSlug: command.courseSlug,
-      versionId: command.versionId,
-      assessmentId: command.assessmentId,
+      ...sessionSourceFields(command.source),
+      classId: command.classId,
+      assessmentId: command.source.assessmentId,
       revision: 1,
       policyRevision: 1,
       state: S.DRAFT,
@@ -45,11 +48,16 @@ export function applySessionCommand(
       releases: [],
       receipts: [],
     };
-    if (!canReadSession(model, actor.persona, session)) return { ok: false, error: E.NOT_FOUND };
+    if (!canReadSession(model, actor.persona, session, actor.userId))
+      return { ok: false, error: E.NOT_FOUND };
     if (command.expectedRevision !== 0 || sessionPreflight(model, session, actor.persona).length)
       return { ok: false, error: SE.PREFLIGHT };
     session.participants = audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
       learnerId: l.id,
+      userId: l.studentId,
+      name: l.name,
+      cohortId: l.cohortId,
+      attemptIds: [],
       restricted: false,
       invalidated: false,
       started: false,
@@ -68,7 +76,8 @@ export function applySessionCommand(
         {
           courseSlug: session.courseSlug,
           action: A.CREATE,
-          actor: SESSION_OPERATOR,
+          actor: actor.displayName ?? SESSION_OPERATOR,
+          at: actor.now,
           resourceId: session.id,
           target: session.settings.name,
           reason: command.reason.trim(),
@@ -78,7 +87,7 @@ export function applySessionCommand(
     };
   }
   const session = model.assessmentSessions.find(
-    (s) => s.id === command.sessionId && canReadSession(model, actor.persona, s),
+    (s) => s.id === command.sessionId && canReadSession(model, actor.persona, s, actor.userId),
   );
   if (!session) return { ok: false, error: E.NOT_FOUND };
   if (command.kind === A.OFFLINE && session.receipts.some((r) => r.packageId === command.packageId))
@@ -109,6 +118,12 @@ export function applySessionCommand(
           ? session.policyRevision
           : session.policyRevision + 1,
     };
+    if (
+      session.publishedAt &&
+      JSON.stringify([session.settings.audience, [...session.settings.audienceIds].sort()]) !==
+        JSON.stringify([next.settings.audience, [...next.settings.audienceIds].sort()])
+    )
+      return { ok: false, error: SE.LOCKED };
     if (sessionPreflight(model, next, actor.persona).length) return { ok: false, error: SE.PREFLIGHT };
     const affecting = (s: SessionSettings) =>
       JSON.stringify([
@@ -117,16 +132,23 @@ export function applySessionCommand(
         s.closesAt,
         s.durationMinutes,
         s.maxAttempts,
+        s.dueAt,
+        s.lateSubmission,
+        s.assistance,
         s.audience,
         [...s.audienceIds].sort(),
       ]);
     if (sessionHasAttempts(session) && affecting(session.settings) !== affecting(command.settings))
       return { ok: false, error: SE.LOCKED };
-    if (!sessionHasAttempts(session))
+    if (!sessionHasAttempts(session) && session.state === S.DRAFT)
       next.participants = audienceLearners(model, next, next.settings, actor.persona).map(
         (l) =>
           session.participants.find((p) => p.learnerId === l.id) ?? {
             learnerId: l.id,
+            userId: l.studentId,
+            name: l.name,
+            cohortId: l.cohortId,
+            attemptIds: [],
             restricted: false,
             invalidated: false,
             started: false,
@@ -147,17 +169,53 @@ export function applySessionCommand(
       return { ok: false, error: SE.PREFLIGHT };
     return sessionActivity(
       model,
-      { ...session, state: command.kind === A.OPEN ? S.OPEN : S.SCHEDULED },
+      {
+        ...session,
+        state: command.kind === A.OPEN ? S.OPEN : S.SCHEDULED,
+        publishedAt: session.publishedAt ?? actor.now,
+        membershipRevision: model.teachingCohorts.find((c) => c.id === session.classId)?.revision,
+        participants: session.publishedAt
+          ? session.participants
+          : audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
+              learnerId: l.id,
+              userId: l.studentId,
+              name: l.name,
+              cohortId: l.cohortId,
+              restricted: false,
+              invalidated: false,
+              started: false,
+              attemptId: null,
+              attemptIds: [],
+              alias: "",
+              aliasHistory: [],
+            })),
+      },
       command,
       actor,
     );
   }
   if (command.kind === A.CLOSE || command.kind === A.CANCEL || command.kind === A.ARCHIVE) {
-    if (session.participants.some((p) => p.started && !p.attemptId)) return { ok: false, error: SE.STATE };
+    const settled = expireDueSessionAttempts(model, session, actor.now);
+    if (
+      session.participants.some(
+        (p) =>
+          (p.started && !p.attemptId) ||
+          settled.assessmentAttempts.some(
+            (attempt) => attempt.id === p.attemptId && attempt.state === ATTEMPT_STATES.ACTIVE,
+          ),
+      )
+    )
+      return { ok: false, error: SE.STATE };
     if (
       command.kind === A.ARCHIVE &&
       session.participants.some((p) => {
-        if (!p.attemptId || p.invalidated) return false;
+        if (
+          !p.attemptId ||
+          p.invalidated ||
+          settled.assessmentAttempts.find((attempt) => attempt.id === p.attemptId)?.state ===
+            ATTEMPT_STATES.EXPIRED
+        )
+          return false;
         const result = participantResult(model, session, p);
         if (!result || result.pending) return true;
         const allowed = allowedDisclosures(model, session, p);
@@ -183,7 +241,7 @@ export function applySessionCommand(
           : session.state === S.DRAFT || session.state === S.SCHEDULED || session.state === S.OPEN;
     if (!allowed) return { ok: false, error: SE.STATE };
     return sessionActivity(
-      model,
+      settled,
       {
         ...session,
         state: command.kind === A.CLOSE ? S.CLOSED : command.kind === A.ARCHIVE ? S.ARCHIVED : S.CANCELLED,

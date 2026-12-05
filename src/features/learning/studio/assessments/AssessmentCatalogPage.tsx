@@ -9,6 +9,9 @@ import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+const StandaloneBuilder = dynamic(() =>
+  import("./StandaloneAssessmentBuilder").then((module) => module.StandaloneAssessmentBuilder),
+);
 const Settings = dynamic(() =>
   import("./AssessmentSettingsDialog").then((module) => module.AssessmentSettingsDialog),
 );
@@ -54,12 +57,15 @@ export function AssessmentCatalogPage() {
           ) : null}
         </div>
       </header>
-      <Selector
-        label={t("course")}
-        value={selected}
-        onChange={setSelected}
-        options={courses.map((item) => ({ value: item.course.slug, label: item.course.title }))}
-      />
+      <StandaloneBuilder />
+      {courses.length ? (
+        <Selector
+          label={t("course")}
+          value={selected}
+          onChange={setSelected}
+          options={courses.map((item) => ({ value: item.course.slug, label: item.course.title }))}
+        />
+      ) : null}
       <ul className="divide-y divide-border rounded-card border border-border bg-surface px-5">
         {course?.versioning.assessments.map((item) => (
           <li key={item.id} className="flex min-w-0 flex-wrap items-center justify-between gap-4 py-5">
@@ -100,7 +106,7 @@ export function AssessmentCatalogPage() {
           </li>
         ))}
       </ul>
-      {!course?.versioning.assessments.length ? (
+      {course && !course.versioning.assessments.length ? (
         <EmptyState title={t("empty")} description={t("emptyNote")} />
       ) : null}
       {edit ? <Settings {...edit} onClose={() => setEdit(null)} /> : null}

@@ -42,7 +42,7 @@ export function SessionOffline({ session }: { session: AssessmentSession }) {
       s.courseVersionId === session.versionId &&
       s.assessmentId === session.assessmentId &&
       canManageSession(preview.persona) &&
-      canReadSubmission(preview.model, preview.persona, s),
+      canReadSubmission(preview.model, preview.persona, s, preview.userId),
   );
   const reportRows = session.participants.flatMap((p) => {
     const view = releasedParticipantView(preview.model, preview.persona, session, p),

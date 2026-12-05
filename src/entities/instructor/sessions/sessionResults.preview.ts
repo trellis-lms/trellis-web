@@ -1,3 +1,4 @@
+import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import {
   SESSION_ACTIONS as A,
   SESSION_ERRORS as E,
@@ -26,10 +27,26 @@ export function applySessionResults(
     return { ok: false, error: E.SELECTION };
   const rows = session.participants.filter((p) => command.learnerIds.includes(p.learnerId));
   if (command.kind === A.INVALIDATE) {
-    if (rows.some((p) => p.invalidated || !participantResult(model, session, p)))
+    if (
+      rows.some(
+        (p) =>
+          p.invalidated ||
+          (!participantResult(model, session, p) &&
+            !model.assessmentAttempts.some(
+              (a) => a.id === p.attemptId && a.sessionId === session.id && a.studentId === p.userId,
+            )),
+      )
+    )
       return { ok: false, error: E.RESULT };
     return sessionActivity(
-      model,
+      {
+        ...model,
+        assessmentAttempts: model.assessmentAttempts.map((attempt) =>
+          rows.some((p) => p.attemptId === attempt.id)
+            ? { ...attempt, state: ATTEMPT_STATES.INVALIDATED, revision: (attempt.revision ?? 0) + 1 }
+            : attempt,
+        ),
+      },
       {
         ...session,
         participants: session.participants.map((p) => (rows.includes(p) ? { ...p, invalidated: true } : p)),
@@ -40,7 +57,7 @@ export function applySessionResults(
   }
   if (command.kind !== A.RELEASE) return { ok: false, error: E.SELECTION };
   const eligible = audienceLearners(model, session, session.settings, actor.persona);
-  if (rows.some((p) => !eligible.some((l) => l.id === p.learnerId)))
+  if (session.source.kind === "course" && rows.some((p) => !eligible.some((l) => l.id === p.learnerId)))
     return { ok: false, error: E.ELIGIBILITY };
   if (rows.some((p) => participantResult(model, session, p)?.signature !== command.signatures[p.learnerId]))
     return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
@@ -61,7 +78,7 @@ export function applySessionResults(
             signature: result.signature,
             policyRevision: session.policyRevision,
             channels: allowedDisclosures(model, session, p),
-            at: INSTRUCTOR_NOW,
+            at: actor.now ?? INSTRUCTOR_NOW,
           },
         ]
       : [];

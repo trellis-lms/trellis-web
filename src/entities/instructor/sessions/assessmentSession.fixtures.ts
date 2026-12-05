@@ -31,6 +31,10 @@ export function addSessionSamples(model: InstructorModel): InstructorModel {
     .filter((l) => l.courseSlug === courseSlug && l.state === "active" && l.versionId === versionId)
     .map((l) => ({
       learnerId: l.id,
+      userId: l.studentId,
+      name: l.name,
+      cohortId: l.cohortId,
+      attemptIds: l.studentId === "1002" ? [attempt.id] : [],
       restricted: false,
       invalidated: false,
       started: l.studentId === "1002",
@@ -45,6 +49,7 @@ export function addSessionSamples(model: InstructorModel): InstructorModel {
     assessmentSessions: [
       {
         id: "session-1",
+        source: { kind: "course", courseSlug, versionId, assessmentId: GRADING_MANUAL_ASSESSMENT_ID },
         courseSlug,
         versionId,
         assessmentId: GRADING_MANUAL_ASSESSMENT_ID,

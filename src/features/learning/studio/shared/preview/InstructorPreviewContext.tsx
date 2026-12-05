@@ -40,14 +40,29 @@ import type { StudioLessonDraft } from "@/entities/learning/studio/studio.types"
 import type { ScreenState } from "@/ui/layout/PageShell";
 import type { CreateInstructorCourse } from "@/entities/instructor/courses/courseCreation.preview";
 import type { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
+import type { DefinitionCommand } from "@/entities/learning/assessment/assessmentDefinition.types";
+import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
+import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
 import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
 type RulesDraft = { value: LessonRules; expectedRevision: number };
 type LessonDraft = { value: LessonEdit; expectedRevision: number };
+import type { ImportCommand, ImportResult } from "@/entities/learning/contentImport/contentImport.types";
 export type InstructorContextValue = {
+  contentGeneration: (area: ContentArea) => string;
+  importContent: (command: ImportCommand, generation: string, area: ContentArea) => Promise<ImportResult>;
+  publishDefinition: (command: DefinitionCommand, generation: number) => InstructorResult;
   userId: string;
   classNow: string;
   setClassNow: (value: string) => void;
-  createQuestionBank: (command: CreateQuestionBank, generation: number) => InstructorResult;
+  selectedBanks: Record<ContentArea, string>;
+  selectQuestionBank: (bankId: string, area?: ContentArea) => void;
+  contentActor: (area?: ContentArea) => InstructorActor;
+  applyBank: (command: BankCommand, generation: number, area?: ContentArea) => InstructorResult;
+  createQuestionBank: (
+    command: CreateQuestionBank,
+    generation: number,
+    area?: ContentArea,
+  ) => InstructorResult;
   learnerIdentity: { id: string; name: string };
   joinPersonalClass: (code: string) => InstructorResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
@@ -92,12 +107,12 @@ export type InstructorContextValue = {
   hasUnsaved: (record: InstructorCourse) => boolean;
   applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
-  newQuestionDraft: (course?: InstructorCourse) => QuestionFormDraft;
-  updateQuestionDraft: (key: string, value: QuestionFormDraft) => void;
+  newQuestionDraft: (course?: InstructorCourse, area?: ContentArea) => QuestionFormDraft;
+  updateQuestionDraft: (key: string, value: QuestionFormDraft, area?: ContentArea) => void;
   reviewQuestionDraft: (key: string, expectedRevision: number) => void;
   selectedQuestionRevision: (question: AuthoredQuestion) => string;
   selectQuestionRevision: (question: AuthoredQuestion, id: string) => void;
-  applyQuestion: (command: QuestionCommand, generation: number) => QuestionResult;
+  applyQuestion: (command: QuestionCommand, generation: number, area?: ContentArea) => QuestionResult;
   assignmentDrafts: Record<string, AssignmentInput>;
   updateAssignmentDraft: (key: string, input: AssignmentInput) => void;
   applyTeaching: (command: TeachingCommand, generation: number) => TeachingResult;

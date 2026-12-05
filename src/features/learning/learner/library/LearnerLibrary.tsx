@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -18,7 +19,12 @@ import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
+const PersonalContent = dynamic(() =>
+  import("../../shared/content/PersonalContentLibrary").then((module) => module.PersonalContentLibrary),
+);
 export function LearnerLibrary() {
+  const tFoundation = useTranslations("importFirst.foundation");
+  const [content, setContent] = useState(false);
   const t = useTranslations("learnerLibrary"),
     tLearning = useTranslations("learning"),
     locale = useLocale(),
@@ -40,8 +46,10 @@ export function LearnerLibrary() {
       (course === ALL || item.sourceCourse === course) &&
       (due === D.ALL || (due === D.DUE ? item.dueAt <= LEARNER_NOW : item.dueAt > LEARNER_NOW)),
   );
+  if (content) return <PersonalContent onBack={() => setContent(false)} />;
   return (
     <div className="flex min-w-0 flex-col gap-5">
+      <Button variant="secondary" size="sm" label={tFoundation("myBanks")} onClick={() => setContent(true)} />
       <header className="flex items-start gap-3 rounded-card border border-border bg-info-subtle p-5">
         <IconTile icon={Library} className="bg-surface" />
         <div className="min-w-0">

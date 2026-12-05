@@ -132,6 +132,9 @@ export function createInstructorModel(): InstructorModel {
     },
   ];
   const model = linkGradingGraph({
+    contentImports: [],
+    standaloneAssessments: [],
+    standaloneSequence: 1,
     questionBanks: [],
     groupSequence: 1,
     assessmentSessions: [],
@@ -167,26 +170,24 @@ export function createInstructorModel(): InstructorModel {
       lessonRevisions: Object.fromEntries(record.lessons.map((lesson) => [lesson.id, 1])),
     })),
   });
-  return addSessionSamples(addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }));
-}
-
-/** Personal mock records begin empty; institutional examples remain an explicit developer scenario. */
-export function createPersonalInstructorModel(): InstructorModel {
+  const sampled = addSessionSamples(
+    addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }),
+  );
   return {
-    ...createInstructorModel(),
-    courses: [],
-    questionBank: [],
-    teachingCohorts: [],
-    courseAssignments: [],
-    assessmentSessions: [],
-    assessmentAttempts: [],
-    gradingSubmissions: [],
-    gradingRubrics: [],
-    submissionDelegations: [],
-    managedLearners: [],
-    learningDocuments: [],
-    withdrawals: [],
-    toolLinks: [],
-    activity: [],
+    ...sampled,
+    questionBanks: sampled.courses.map((record) => ({
+      id: `course-bank-${record.course.slug}`,
+      ownerId: record.scope === INSTRUCTOR_SCOPES.RESEARCH ? "1003" : "1006",
+      scope: record.scope,
+      name: record.course.title,
+      subject: record.course.subject ?? record.course.language ?? record.course.title,
+      revision: 1,
+      archived: false,
+      writerIds: [],
+    })),
+    questionBank: sampled.questionBank.map((question) => ({
+      ...question,
+      bankId: `course-bank-${question.courseSlug}`,
+    })),
   };
 }

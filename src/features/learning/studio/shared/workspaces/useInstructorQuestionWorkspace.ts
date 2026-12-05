@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { InstructorPreviewStore } from "../preview/useInstructorModel";
 import type { InstructorContextValue } from "../preview/InstructorPreviewContext";
-import { canReadQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
+import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { canReadQuestion } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { applyQuestionCommand } from "@/entities/instructor/questions/questionAuthoring.preview";
 import {
@@ -10,7 +10,7 @@ import {
   questionPayloadOf,
 } from "@/entities/instructor/questions/questionAuthoring.validation";
 import {
-  NEW_QUESTION_DRAFT_KEY,
+  newQuestionDraftKey,
   QUESTION_ACTIONS,
   QUESTION_ERRORS,
 } from "@/entities/instructor/questions/questionAuthoring.constants";
@@ -20,21 +20,28 @@ import {
   INSTRUCTOR_ERRORS,
   INSTRUCTOR_OUTCOMES,
 } from "@/entities/instructor/model/instructor.constants";
-import { COURSE_SKILLS } from "@/entities/learning/learning.constants";
 import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
+import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
 import type {
   QuestionCommand,
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
-export function useInstructorQuestionWorkspace(store: InstructorPreviewStore) {
+export function useInstructorQuestionWorkspace(
+  store: InstructorPreviewStore,
+  actorForArea: (area?: ContentArea) => InstructorActor,
+) {
   const { model, generation } = store;
-  const bank = model.questionBanks.find((item) =>
-    canReadQuestionBank(store.persona, item, store.getActor().userId),
-  );
   const [questionDrafts, setQuestionDrafts] = useState<Record<string, QuestionFormDraft>>({}),
     [questionVersions, setQuestionVersions] = useState<Record<string, string>>({});
-  function applyQuestion(command: QuestionCommand, expectedGeneration: number): QuestionResult {
+  function applyQuestion(
+    command: QuestionCommand,
+    expectedGeneration: number,
+    area: ContentArea = CONTENT_AREAS.TEACHING,
+  ): QuestionResult {
+    const commandActor = actorForArea(area);
     if (expectedGeneration !== store.getGeneration()) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
     if (command.kind === QUESTION_ACTIONS.PIN || command.kind === QUESTION_ACTIONS.ADD) {
       const id = command.kind === QUESTION_ACTIONS.PIN ? command.toRevisionId : command.revisionId;
@@ -42,7 +49,7 @@ export function useInstructorQuestionWorkspace(store: InstructorPreviewStore) {
         .getModel()
         .questionBank.find(
           (item) =>
-            canReadQuestion(store.getModel(), store.getActor().persona, item, store.getActor().userId) &&
+            canReadQuestion(store.getModel(), commandActor.persona, item, commandActor.userId) &&
             item.revisions.some((revision) => revision.id === id),
         );
       const revision = question?.revisions.find((item) => item.id === id);
@@ -54,15 +61,15 @@ export function useInstructorQuestionWorkspace(store: InstructorPreviewStore) {
       )
         return { ok: false, error: QUESTION_ERRORS.UNSAVED };
     }
-    const result = applyQuestionCommand(store.getModel(), command, store.getActor());
+    const result = applyQuestionCommand(store.getModel(), command, commandActor);
     store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
     if (result.ok) {
-      store.commit(result.model);
+      store.commit(result.model, commandActor);
       setQuestionVersions((previous) => ({ ...previous, [result.questionId]: result.revisionId }));
       if (command.kind === QUESTION_ACTIONS.CREATE || command.kind === QUESTION_ACTIONS.SAVE) {
         const target =
           command.kind === QUESTION_ACTIONS.CREATE
-            ? NEW_QUESTION_DRAFT_KEY
+            ? newQuestionDraftKey(command.bankId)
             : `${command.questionId}:${command.revisionId}`;
         setQuestionDrafts((previous) =>
           Object.fromEntries(Object.entries(previous).filter(([key]) => key !== target)),
@@ -90,34 +97,43 @@ export function useInstructorQuestionWorkspace(store: InstructorPreviewStore) {
         expectedRevision: question.revision,
         creationKey: question.creationKey ?? question.id,
       },
-    newQuestionDraft: (course) =>
-      questionDrafts[NEW_QUESTION_DRAFT_KEY] ?? {
-        bankId: course ? undefined : bank?.id,
-        courseSlug: course?.course.slug ?? null,
-        expectedRevision: 0,
-        creationKey: `${generation}:question-${model.questionSequence}`,
-        value: {
-          prompt: "",
-          kind: QUESTION_KINDS.SINGLE_CHOICE,
-          points: "1",
-          difficulty: QUESTION_DIFFICULTIES.EASY,
-          subject: course?.course.subject ?? bank?.subject,
-          language: course?.course.language,
-          skill: course?.course.language ? COURSE_SKILLS.READING : undefined,
-          options: [
-            { id: "option-1", text: "" },
-            { id: "option-2", text: "" },
-          ],
-          correctOptionId: "",
-          acceptedAnswersText: "",
-          rationale: "",
-          nextOptionNumber: 3,
-        },
-      },
-    updateQuestionDraft: (key, value) => {
+    newQuestionDraft: (_course, area = CONTENT_AREAS.TEACHING) => {
+      const actor = actorForArea(area);
+      const bank = model.questionBanks.find(
+        (item) =>
+          item.id === store.selectedBanks[area] && canWriteQuestionBank(actor.persona, item, actor.userId),
+      );
+      return (
+        questionDrafts[newQuestionDraftKey(bank?.id)] ?? {
+          bankId: bank?.id,
+          courseSlug: null,
+          expectedRevision: 0,
+          creationKey: `${generation}:${bank?.id}:question-${model.questionSequence}`,
+          value: {
+            prompt: "",
+            kind: QUESTION_KINDS.SINGLE_CHOICE,
+            points: "1",
+            difficulty: QUESTION_DIFFICULTIES.EASY,
+            subject: bank?.subject,
+            language: undefined,
+            skill: undefined,
+            options: [
+              { id: "option-1", text: "" },
+              { id: "option-2", text: "" },
+            ],
+            correctOptionId: "",
+            acceptedAnswersText: "",
+            rationale: "",
+            nextOptionNumber: 3,
+          },
+        }
+      );
+    },
+    updateQuestionDraft: (key, value, area = CONTENT_AREAS.TEACHING) => {
+      const draftActor = actorForArea(area);
       if (
-        !instructorCan(store.getActor().persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
-        !instructorCan(store.getActor().persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
+        !instructorCan(draftActor.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
+        !instructorCan(draftActor.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
       )
         return;
       setQuestionDrafts((previous) => ({ ...previous, [key]: value }));
@@ -135,6 +151,18 @@ export function useInstructorQuestionWorkspace(store: InstructorPreviewStore) {
     applyQuestion,
   };
   return {
+    hasUnsavedQuestion: (revisionId: string) => {
+      const entry = store
+        .getModel()
+        .questionBank.find((question) => question.revisions.some((revision) => revision.id === revisionId));
+      const revision = entry?.revisions.find((item) => item.id === revisionId);
+      const draft = entry && questionDrafts[`${entry.id}:${revisionId}`];
+      return Boolean(
+        revision &&
+        draft &&
+        JSON.stringify(questionPayloadOf(draft.value)) !== JSON.stringify(revision.payload),
+      );
+    },
     api,
     clear: () => {
       setQuestionDrafts({});

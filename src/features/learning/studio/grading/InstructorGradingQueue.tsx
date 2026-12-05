@@ -24,7 +24,7 @@ export function InstructorGradingQueue() {
   const [search, setSearch] = useState("");
   const [state, setState] = useState<string>(GRADING_FILTERS.ALL);
   const own = preview.model.gradingSubmissions.filter((item) =>
-    canReadSubmission(preview.model, preview.persona, item),
+    canReadSubmission(preview.model, preview.persona, item, preview.userId),
   );
   const rows = own.filter((item) => {
     const context = gradingContext(preview.model, item);
@@ -34,7 +34,7 @@ export function InstructorGradingQueue() {
         (state === GRADING_FILTERS.GRADED && item.grades.length > 0) ||
         (state === GRADING_FILTERS.DELEGATED &&
           Boolean(activeSubmissionDelegation(preview.model, preview.persona, item)))) &&
-      `${item.studentName} ${context?.assessment.title} ${context?.course.course.title}`
+      `${item.studentName} ${context?.assessment.title} ${context?.title}`
         .toLowerCase()
         .includes(search.toLowerCase())
     );
@@ -84,14 +84,14 @@ export function InstructorGradingQueue() {
                   />
                 </div>
                 <p className="mt-4 text-sm font-medium">{context?.assessment.title}</p>
-                <p className="mt-1 text-xs text-fg-muted">{context?.course.course.title}</p>
+                <p className="mt-1 text-xs text-fg-muted">{context?.title}</p>
                 <p className="mt-3 text-xs text-fg-muted">
                   {t("submitted", { date: formatDateTime(submission.submittedAt, locale) })}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold">
                     {current
-                      ? t("score", { score: gradeTotal(current), max: context?.revision.payload.points ?? 0 })
+                      ? t("score", { score: gradeTotal(current), max: context?.maximum ?? 0 })
                       : t("ungraded")}
                   </p>
                   <Button

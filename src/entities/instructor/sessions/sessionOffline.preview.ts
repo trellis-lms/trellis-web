@@ -80,6 +80,7 @@ export function applySessionOffline(
   command: SessionCommand,
   actor: InstructorActor,
 ): InstructorResult {
+  if (session.source.kind !== "course") return { ok: false, error: E.PACKAGE };
   if (command.kind !== A.OFFLINE) return { ok: false, error: E.PACKAGE };
   const receipt = session.receipts.find((r) => r.packageId === command.packageId);
   if (receipt)
@@ -108,8 +109,8 @@ export function applySessionOffline(
       ...model.assessmentAttempts,
       {
         id,
-        courseSlug: session.courseSlug,
-        versionId: session.versionId,
+        courseSlug: session.source.courseSlug,
+        versionId: session.source.versionId,
         assessmentId: session.assessmentId,
         studentId: learner.studentId,
         studentName: learner.name,
@@ -132,7 +133,14 @@ export function applySessionOffline(
     {
       ...session,
       participants: session.participants.map((p) =>
-        p.learnerId === learner.id ? { ...p, started: true, attemptId: id } : p,
+        p.learnerId === learner.id
+          ? {
+              ...p,
+              started: true,
+              attemptId: id,
+              attemptIds: [...new Set([...(p.attemptIds ?? []), ...(p.attemptId ? [p.attemptId] : []), id])],
+            }
+          : p,
       ),
       receipts: [
         ...session.receipts,

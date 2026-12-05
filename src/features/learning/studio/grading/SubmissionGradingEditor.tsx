@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { scoreUnits } from "@/entities/learning/assessment/scoring";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -58,7 +59,7 @@ export function SubmissionGradingEditor({ submission }: { submission: GradingSub
             const value = draft.scores[criterion.id] ?? "";
             const invalid =
               !value.trim() ||
-              !Number.isInteger(Number(value)) ||
+              scoreUnits(Number(value)) === null ||
               Number(value) < GRADING_MIN_SCORE ||
               Number(value) > criterion.max;
             return (
@@ -87,7 +88,7 @@ export function SubmissionGradingEditor({ submission }: { submission: GradingSub
         <p role="status" className="rounded-control bg-info-subtle p-3 text-sm font-semibold">
           {total === null
             ? t("incompleteScores")
-            : t("proposedTotal", { score: total, max: context.revision.payload.points })}
+            : t("proposedTotal", { score: total, max: context.maximum })}
         </p>
         <TextArea
           label={t("feedback")}

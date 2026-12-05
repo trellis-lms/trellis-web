@@ -1,4 +1,5 @@
 "use client";
+import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -47,7 +48,7 @@ export function SessionWorkspace({
   const [command, setCommand] = useState<SessionCommand | null>(null),
     [share, setShare] = useState(false);
   const session = preview.model.assessmentSessions.find(
-    (s) => s.id === sessionId && canReadSession(preview.model, preview.persona, s),
+    (s) => s.id === sessionId && canReadSession(preview.model, preview.persona, s, preview.userId),
   );
   if (!session)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
@@ -68,8 +69,9 @@ export function SessionWorkspace({
           </p>
           <h1 className="mt-2 text-2xl font-semibold break-words">{session.settings.name}</h1>
           <p className="mt-2 text-sm text-fg-muted">
-            {source?.course.course.title} · {source?.assessment.title} ·{" "}
-            {tRoot("versions.number", { number: source?.version.number ?? 0 })}
+            {source
+              ? `${source.course.course.title} · ${source.assessment.title} · v${source.version.number}`
+              : deliverySnapshot(preview.model, session)?.title}
           </p>
           <p className="mt-1 text-xs text-fg-muted">{t("revision", { number: session.revision })}</p>
         </div>
@@ -82,7 +84,9 @@ export function SessionWorkspace({
           const found = SESSION_SECTIONS.find((s) => s === value);
           if (found) router.push(STUDIO_ROUTES.studioSession(session.id, found));
         }}
-        options={SESSION_SECTIONS.map((value) => ({ value, label: t(value) }))}
+        options={SESSION_SECTIONS.filter(
+          (value) => session.source.kind === "course" || value !== "offline",
+        ).map((value) => ({ value, label: t(value) }))}
       />
       {manage && actions.length ? (
         <div className="flex flex-wrap gap-2">
@@ -138,7 +142,9 @@ export function SessionWorkspace({
       ) : section === "results" ? (
         <Results session={session} />
       ) : section === "offline" ? (
-        <Offline session={session} />
+        session.source.kind === "course" ? (
+          <Offline session={session} />
+        ) : null
       ) : (
         <Insights session={session} />
       )}
@@ -147,7 +153,9 @@ export function SessionWorkspace({
         <SessionCommandDialog
           command={command}
           affected={session.participants.flatMap((p) =>
-            preview.model.managedLearners.filter((l) => l.id === p.learnerId).map((l) => l.name),
+            p.name
+              ? [p.name]
+              : preview.model.managedLearners.filter((l) => l.id === p.learnerId).map((l) => l.name),
           )}
           onClose={() => setCommand(null)}
         />

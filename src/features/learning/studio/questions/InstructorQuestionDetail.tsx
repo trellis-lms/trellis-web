@@ -17,17 +17,19 @@ import {
   questionRevisionFrozen,
   questionUses,
 } from "@/entities/instructor/questions/questionAuthoring.selectors";
+import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { editableQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
-import { QuestionAuthoringForm } from "./QuestionAuthoringForm";
-import { QuestionPayloadView } from "./QuestionPayloadView";
+import { QuestionAuthoringForm } from "@/features/learning/shared/content/QuestionAuthoringForm";
+import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 const ActionDialog = dynamic(() =>
   import("./QuestionActionDialog").then((module) => module.QuestionActionDialog),
 );
 export function InstructorQuestionDetail({ questionId }: { questionId: string }) {
   const t = useTranslations("instructor.questions");
+  const tImport = useTranslations("importFirst.import");
   const tRoot = useTranslations("instructor");
   const locale = useLocale();
   const preview = useInstructorPreview();
@@ -44,15 +46,26 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
   const allUses = questionUses(preview.model, revision.id);
   const frozen = questionRevisionFrozen(preview.model, revision.id);
   const showAnswers = instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ);
-  const writable = instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) && showAnswers;
+  const writable =
+    instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) &&
+    showAnswers &&
+    (!question.bankId ||
+      preview.model.questionBanks.some(
+        (bank) => bank.id === question.bankId && canWriteQuestionBank(preview.persona, bank, preview.userId),
+      ));
   const supported = editableQuestionKind(revision.payload.kind);
   const existingDraft = question.revisions.find((item) => !questionRevisionFrozen(preview.model, item.id));
   const compared =
     question.revisions.find((item) => item.id === compareId) ??
     question.revisions.find((item) => item.id !== revision.id) ??
     revision;
-  const uses = allUses.filter((use) =>
-    preview.model.courses.some((item) => item.course.slug === use.courseSlug && preview.canRead(item)),
+  const uses = allUses.filter(
+    (use) =>
+      (use.kind === QUESTION_USE_KINDS.STANDALONE &&
+        preview.model.standaloneAssessments.some(
+          (item) => item.id === use.assessmentId && item.ownerId === preview.userId,
+        )) ||
+      preview.model.courses.some((item) => item.course.slug === use.courseSlug && preview.canRead(item)),
   );
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -99,6 +112,15 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
         ) : null}
       </section>
       <section className="min-w-0 rounded-card border border-border bg-surface p-5">
+        {revision.importSource ? (
+          <p className="mb-4 text-xs break-words text-fg-muted">
+            {tImport("provenance", {
+              id: revision.importSource.localId,
+              location: revision.importSource.location,
+              receipt: revision.importSource.receiptId,
+            })}
+          </p>
+        ) : null}
         {writable && !frozen && supported ? (
           <QuestionAuthoringForm
             key={revision.id}
@@ -195,16 +217,21 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
 export function InstructorNewQuestion() {
   const t = useTranslations("instructor.questions");
   const tBank = useTranslations("teaching.banks");
+  const tFoundation = useTranslations("importFirst.foundation");
   const preview = useInstructorPreview();
-  const course = preview.model.courses.find(preview.canRead);
+  const bank = preview.model.questionBanks.find(
+    (item) =>
+      item.id === preview.selectedBanks.teaching &&
+      canWriteQuestionBank(preview.persona, item, preview.userId),
+  );
   if (
-    (!course && !preview.model.questionBanks.length) ||
+    !bank ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
   )
     return (
       <EmptyState
-        title={tBank("empty")}
+        title={tFoundation("selectBank")}
         description={tBank("description")}
         actions={
           <Button variant="secondary" href={STUDIO_ROUTES.studioQuestionBank} label={tBank("create")} />
@@ -219,7 +246,7 @@ export function InstructorNewQuestion() {
         <p className="mt-2 text-sm text-fg-muted">{t("subsetNote")}</p>
       </header>
       <section className="rounded-card border border-border bg-surface p-5">
-        <QuestionAuthoringForm draft={preview.newQuestionDraft(course)} />
+        <QuestionAuthoringForm draft={preview.newQuestionDraft()} />
       </section>
     </div>
   );

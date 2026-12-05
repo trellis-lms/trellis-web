@@ -1,3 +1,4 @@
+import { scoreUnits, sumScorePoints } from "@/entities/learning/assessment/scoring";
 import { GRADING_ERRORS, GRADING_MIN_SCORE } from "./grading.constants";
 import type { GradingDraft, GradingRubric, GradingError } from "./grading.types";
 export function validateGradingScores(rubric: GradingRubric, draft: GradingDraft): GradingError | null {
@@ -9,7 +10,7 @@ export function validateGradingScores(rubric: GradingRubric, draft: GradingDraft
       return (
         score === undefined ||
         !score.trim() ||
-        !Number.isInteger(Number(score)) ||
+        scoreUnits(Number(score)) === null ||
         Number(score) < GRADING_MIN_SCORE ||
         Number(score) > item.max
       );
@@ -21,5 +22,5 @@ export function validateGradingScores(rubric: GradingRubric, draft: GradingDraft
 export function gradingDraftTotal(rubric: GradingRubric, draft: GradingDraft): number | null {
   return validateGradingScores(rubric, draft)
     ? null
-    : rubric.criteria.reduce((sum, item) => sum + Number(draft.scores[item.id]), 0);
+    : sumScorePoints(rubric.criteria.map((item) => Number(draft.scores[item.id])));
 }

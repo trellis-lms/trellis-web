@@ -1,3 +1,4 @@
+import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { InstructorModel, InstructorError, InstructorPersona } from "../model/instructor.types";
 import type { GRADING_ACTIONS, GRADING_ERRORS, GRADING_DELEGATION_STATES } from "./grading.constants";
 export type GradingError = (typeof GRADING_ERRORS)[keyof typeof GRADING_ERRORS];
@@ -22,8 +23,11 @@ export type GradingSubmission = {
   studentId: string;
   studentName: string;
   cohortId: string;
-  courseSlug: string;
-  courseVersionId: string;
+  source?: AssessmentSource;
+  sessionId?: string;
+  actorId?: string;
+  courseSlug?: string;
+  courseVersionId?: string;
   assessmentId: string;
   questionRevisionId: string;
   rubricId: string;

@@ -60,6 +60,9 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   return (
     <LearnerPreviewContext.Provider
       value={{
+        getPersona: () => actor.current,
+        getAccess: () => currentAccess.current,
+        getGeneration: () => epoch.current,
         model,
         persona,
         access,

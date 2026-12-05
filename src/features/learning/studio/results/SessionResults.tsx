@@ -10,6 +10,7 @@ import {
   SESSION_PANELS,
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
+  sessionParticipantProfile,
   participantResult,
   releasedParticipantView,
   sessionMaximum,
@@ -35,7 +36,9 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
       manage && (session.state === S.OPEN || session.state === S.CLOSED || session.state === S.ARCHIVED),
     maximum = sessionMaximum(preview.model, session);
   const names = (ids: string[]) =>
-    preview.model.managedLearners.filter((l) => ids.includes(l.id)).map((l) => l.name);
+    session.participants
+      .filter((p) => ids.includes(p.learnerId))
+      .map((p) => sessionParticipantProfile(preview.model, session, p)?.name ?? p.learnerId);
   const base = { sessionId: session.id, expectedRevision: session.revision, reason: "", confirmed: false };
   const keyText = (id: string, options: string[], accepted: string[]) => {
     const payload = resolveQuestionRevision(preview.model, id)?.revision.payload;
@@ -102,9 +105,11 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
       ) : null}
       <ul className="divide-y divide-border rounded-card border border-border bg-surface px-4">
         {session.participants.map((p) => {
-          const learner = preview.model.managedLearners.find((l) => l.id === p.learnerId),
+          const learner = sessionParticipantProfile(preview.model, session, p),
             result = participantResult(preview.model, session, p),
-            released = manage ? releasedParticipantView(preview.model, preview.persona, session, p) : null,
+            released = manage
+              ? releasedParticipantView(preview.model, preview.persona, session, p, preview.userId)
+              : null,
             flags = allowedDisclosures(preview.model, session, p);
           return (
             <li key={p.learnerId} className="min-w-0 space-y-3 py-4">
@@ -135,20 +140,27 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                           : t("withheld")
                       : t("noScore")}
                   </p>
+                  {(p.attemptIds ?? (p.attemptId ? [p.attemptId] : [])).map((id) => (
+                    <p key={id} className="mt-1 text-xs break-all text-fg-muted">
+                      {id}
+                    </p>
+                  ))}
                   {p.invalidated ? (
                     <p className="mt-1 text-sm text-danger">{t("participation.invalidated")}</p>
                   ) : null}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {manualSessionSubmission(preview.model, preview.persona, session, p).map((sub) => (
-                    <Button
-                      key={sub.id}
-                      variant="secondary"
-                      size="sm"
-                      label={t(manage ? "grade" : "reviewSubmission")}
-                      href={STUDIO_ROUTES.studioSubmission(sub.id)}
-                    />
-                  ))}
+                  {manualSessionSubmission(preview.model, preview.persona, session, p, preview.userId).map(
+                    (sub) => (
+                      <Button
+                        key={sub.id}
+                        variant="secondary"
+                        size="sm"
+                        label={t(manage ? "grade" : "reviewSubmission")}
+                        href={STUDIO_ROUTES.studioSubmission(sub.id)}
+                      />
+                    ),
+                  )}
                 </div>
               </div>
               {manage ? (

@@ -1,3 +1,5 @@
+import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
+import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
 import type { IntegrationError, ToolLink } from "../integrations/integration.types";
 import type { LearningDocument, LessonWithdrawal, MaterialError } from "../materials/material.types";
@@ -55,6 +57,9 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 export type InstructorModel = {
+  contentImports: ImportReceipt[];
+  standaloneAssessments: StandaloneAssessment[];
+  standaloneSequence: number;
   questionBanks: OwnedQuestionBank[];
   groupSequence: number;
   assessmentSessions: AssessmentSession[];
