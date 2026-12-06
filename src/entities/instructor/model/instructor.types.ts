@@ -1,3 +1,4 @@
+import type { FeedbackTemplate } from "@/entities/learning/revisions/revision.types";
 import type {
   StudyPack,
   PackShare,
@@ -63,7 +64,10 @@ export type InstructorCourse = {
   lessons: StudioLessonDraft[];
 };
 import type { QuestionFamily } from "../questions/questionFamily.types";
+import type { Workbook } from "@/entities/learning/workbooks/workbook.types";
 export type InstructorModel = {
+  feedbackTemplates: FeedbackTemplate[];
+  workbooks: Workbook[];
   questionFamilies: QuestionFamily[];
   contentNamespace: string;
   studyPacks: StudyPack[];

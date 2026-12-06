@@ -110,6 +110,11 @@ export function ConfirmGradeDialog({
                 </dd>
               </div>
             </dl>
+            <ul className="list-inside list-disc">
+              {draft.tasks?.map((task) => (
+                <li key={task.id}>{task.text}</li>
+              ))}
+            </ul>
             <p className="text-xs leading-relaxed text-fg-muted">{t("confirmationImpact")}</p>
             <div className="rounded-control border border-border p-3">
               <h3 className="text-sm font-semibold">{t("reason")}</h3>

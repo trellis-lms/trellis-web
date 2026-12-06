@@ -311,7 +311,9 @@
       "shortAnswer": "Đáp án chính xác mẫu",
       "multiChoice": "Chọn nhiều đáp án",
       "essay": "Bài viết tự luận",
-      "trueFalse": "Đúng / Sai"
+      "trueFalse": "Đúng / Sai",
+      "matching": "Ghép cặp",
+      "ordering": "Sắp xếp thứ tự"
     },
     "options": "Các lựa chọn trả lời",
     "optionsNote": "Dùng từ hai đến sáu lựa chọn khác nhau. Đổi thứ tự vẫn giữ đáp án đúng gắn với nội dung của nó.",
@@ -471,7 +473,7 @@
     "scoreRange": "Nhập điểm từ {min} đến {max}, tối đa hai chữ số thập phân.",
     "incompleteScores": "Điền đủ điểm các tiêu chí để tính tổng.",
     "proposedTotal": "Tổng điểm đề xuất: {score, number} / {max, number}",
-    "feedback": "Nhận xét nội bộ",
+    "feedback": "Phản hồi chấm bài",
     "feedbackNote": "Lưu nháp nhận xét không ghi điểm hoặc gửi nhận xét cho học viên.",
     "saveFeedback": "Lưu nháp nhận xét",
     "feedbackSaved": "Đã giữ nháp nhận xét trong mô phỏng.",
@@ -489,7 +491,7 @@
     "confirmTitle": "Xác nhận bản ghi điểm này?",
     "currentScore": "Điểm đang ghi nhận",
     "newScore": "Điểm đề xuất",
-    "confirmationImpact": "Thao tác thêm bản ghi cục bộ cho bài làm này. Phiên bản câu hỏi, bản ghi điểm trước và lượt học được giữ nguyên. Nhận xét vẫn là nội bộ trong mô phỏng.",
+    "confirmationImpact": "Thêm điểm vào lịch sử của bài nộp và rubric đã chốt. Học sinh chỉ thấy phản hồi khi được công bố theo quyền phù hợp.",
     "reviewLatest": "Tôi đã kiểm tra lịch sử điểm mới nhất và muốn thử lại với đề xuất này.",
     "confirm": "Tôi đã kiểm tra học viên, bài kiểm tra, các tiêu chí và thay đổi điểm.",
     "confirmRecord": "Ghi điểm trong mô phỏng",
@@ -858,7 +860,7 @@
     "withheld": "Đang ẩn hoặc chờ công bố lại.",
     "learnerPreview": "Nội dung học viên được xem",
     "grade": "Chấm / điều chỉnh theo rubric",
-    "correctionNote": "Điều chỉnh dùng lịch sử chấm hiện có. Điểm hiệu lực thay đổi làm bản công bố cũ mất hiệu lực; cần kiểm tra và công bố lại.",
+    "correctionNote": "Điều chỉnh được thêm vào lịch sử chấm. Kết quả đã công bố vẫn hiển thị đến khi giáo viên có quyền công bố kết quả thay thế đã duyệt.",
     "noScore": "Chưa có kết quả cuối",
     "scoreValue": "{score} / {maximum}",
     "package": "Gói mẫu đã duyệt",
@@ -968,6 +970,7 @@
     "sessionStatus": "Trạng thái phiên",
     "anyCourse": "Tất cả khóa học",
     "anyMode": "Tất cả chế độ",
-    "archivedResultsNote": "Phiên đã lưu trữ. Thiết lập và danh sách được giữ cố định; người có quyền vẫn có thể điều chỉnh điểm và công bố lại kết quả, kèm lịch sử."
+    "archivedResultsNote": "Phiên đã lưu trữ. Thiết lập và danh sách được giữ cố định; người có quyền vẫn có thể điều chỉnh điểm và công bố lại kết quả, kèm lịch sử.",
+    "homework": "Bài về nhà"
   }
 }

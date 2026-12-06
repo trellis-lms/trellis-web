@@ -1,6 +1,6 @@
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import { PACK_ITEM_KINDS as K, PACK_ERRORS as E } from "./studyPack.constants";
-import { resolvePackItem, questionShareable } from "./studyPack.sources";
+import { resolvePackItem, questionShareable, packItemCopyable } from "./studyPack.sources";
 import type { PackActor, PackSources, PackRevision, PackShare, StudyPack } from "./studyPack.types";
 export function resolvePackAccess(
   model: InstructorModel,
@@ -51,6 +51,16 @@ export function packView(
         revisionId: resolved.question.id,
         questionKind: resolved.question.payload.kind,
       };
+    if (resolved.kind === K.WORKBOOK)
+      return {
+        order: index + 1,
+        kind: K.WORKBOOK,
+        available: true as const,
+        title: resolved.title,
+        workbookId: resolved.workbook.id,
+        revisionId: resolved.revision.id,
+        view: resolved.view,
+      };
     if (resolved.kind === K.RESOURCE)
       return {
         order: index + 1,
@@ -88,10 +98,7 @@ export function packView(
     canCopy:
       !actor.guest &&
       Boolean(share?.allowCopy) &&
-      revision.items.every((ref) => {
-        const source = resolvePackItem(model, ref, sources);
-        return source && (source.kind !== K.RESOURCE || source.version.allowCopy);
-      }),
+      revision.items.every((ref) => packItemCopyable(model, ref, sources)),
     canSave: !actor.guest && pack.ownerId !== actor.userId,
     guest: actor.guest,
     attribution: pack.attribution

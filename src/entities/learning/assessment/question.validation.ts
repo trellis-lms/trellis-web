@@ -1,3 +1,4 @@
+import { validStructuredPayload } from "./question.interactions";
 import { COURSE_LANGUAGES, COURSE_SKILLS } from "../learning.constants";
 import { QUESTION_DIFFICULTIES, QUESTION_KINDS } from "../studio/studio.constants";
 import {
@@ -38,6 +39,7 @@ export function validateQuestionPayload(payload: QuestionPayload): QuestionValid
     payload.points > QUESTION_MAX_POINTS
   )
     return QUESTION_ERRORS.POINTS;
+  if (!validStructuredPayload(payload)) return QUESTION_ERRORS.KEY;
   if (choiceQuestionKind(payload.kind)) {
     if (
       payload.options.length < QUESTION_MIN_OPTIONS ||

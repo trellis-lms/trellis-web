@@ -52,6 +52,8 @@ export type SessionParticipant = {
   aliasHistory: { before: string; after: string; reason: string; at: string }[];
 };
 export type SessionRelease = {
+  attemptId?: string;
+  gradeRefs?: Record<string, { submissionId: string; gradeId: string }>;
   learnerId: string;
   signature: string;
   policyRevision: number;

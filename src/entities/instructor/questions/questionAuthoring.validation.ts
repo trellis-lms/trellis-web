@@ -18,6 +18,12 @@ export function questionFormOf(revision: AuthoredRevision): QuestionFormValue {
 export function questionPayloadOf(input: QuestionFormValue): QuestionPayload {
   return {
     prompt: input.prompt.trim(),
+    ...(input.kind === QUESTION_KINDS.MATCHING && input.matching
+      ? { matching: structuredClone(input.matching) }
+      : {}),
+    ...(input.kind === QUESTION_KINDS.ORDERING && input.ordering
+      ? { ordering: structuredClone(input.ordering) }
+      : {}),
     contentLanguage: input.contentLanguage,
     passage: input.passage,
     groupId: input.groupId,

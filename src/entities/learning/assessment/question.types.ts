@@ -1,6 +1,9 @@
 import type { CourseLanguage, CourseSkill } from "../learning.constants";
 import type { QuestionDifficulty, QuestionKind } from "../studio/studio.constants";
+import type { MatchingPayload, OrderingPayload } from "./question.interactions";
 export type QuestionPayload = {
+  matching?: MatchingPayload;
+  ordering?: OrderingPayload;
   contentLanguage?: string;
   passage?: string;
   groupId?: string;

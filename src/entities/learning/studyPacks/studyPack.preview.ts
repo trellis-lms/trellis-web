@@ -1,3 +1,4 @@
+import { workbookDependencies } from "../workbooks/workbook.sources";
 import { createQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { applyQuestionCommand } from "@/entities/instructor/questions/questionAuthoring.preview";
 import { QUESTION_ACTIONS } from "@/entities/instructor/questions/questionAuthoring.constants";
@@ -62,7 +63,14 @@ export function applyStudyPack(
       !access.share.allowCopy ||
       access.revision.items.some((i) => {
         const r = resolvePackItem(model, i, sources);
-        return r?.kind === K.RESOURCE && !r.version.allowCopy;
+        return (
+          (r?.kind === K.RESOURCE && !r.version.allowCopy) ||
+          (r?.kind === K.WORKBOOK &&
+            workbookDependencies(r.revision).some((ref) => {
+              const dep = resolvePackItem(model, ref, sources);
+              return dep?.kind === K.RESOURCE && !dep.version.allowCopy;
+            }))
+        );
       })
     )
       return { ok: false, error: E.RIGHTS };

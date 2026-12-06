@@ -14,8 +14,13 @@ export type StandaloneAssessmentSource = {
   pinnedRevisionId: string;
 };
 import type { PersonalPracticeSource } from "../personalization/examPrep.types";
+import type { WorkbookAssessmentSource } from "../workbooks/workbook.types";
 export type AssessmentSource =
-  PersonalPracticeSource | CourseAssessmentSource | StandaloneAssessmentSource | StudyPackAssessmentSource;
+  | WorkbookAssessmentSource
+  | PersonalPracticeSource
+  | CourseAssessmentSource
+  | StandaloneAssessmentSource
+  | StudyPackAssessmentSource;
 export type StandaloneAssessmentRevision = Readonly<{
   id: string;
   number: number;

@@ -1,3 +1,4 @@
+import { matchingFromUnknown, orderingFromUnknown } from "../assessment/question.interactions";
 import { QUESTION_KINDS as K, QUESTION_DIFFICULTIES } from "../studio/studio.constants";
 import type { QuestionPayload } from "../assessment/question.types";
 import { validateQuestionPayload, choiceQuestionKind } from "../assessment/question.validation";
@@ -21,6 +22,8 @@ import type {
   ImportIssue,
 } from "./contentImport.types";
 const ROW_FIELDS = new Set([
+  "matching",
+  "ordering",
   "localId",
   "kind",
   "prompt",
@@ -46,6 +49,8 @@ export function contentIdentity(payload: QuestionPayload) {
     payload.prompt.trim().normalize("NFC"),
     payload.passage?.trim().normalize("NFC") ?? "",
     payload.options.map((o) => [o.id, o.text.trim().normalize("NFC")]),
+    ...(payload.matching ? [payload.matching.left, payload.matching.right] : []),
+    ...(payload.ordering ? [payload.ordering.items] : []),
   ]);
 }
 function candidate(
@@ -137,7 +142,8 @@ function candidate(
   if (repair?.answer === undefined && new Set(answerSources.map((a) => equal(a.values))).size > 1)
     add(E.CONFLICT, "answer");
   const answer = repair?.answer ?? answerSources[0]?.values ?? [];
-  if (kind !== K.ESSAY && !answer.length) add(E.MISSING, "answer");
+  if (kind !== K.ESSAY && kind !== K.MATCHING && kind !== K.ORDERING && !answer.length)
+    add(E.MISSING, "answer");
   if (
     kind &&
     choiceQuestionKind(kind) &&
@@ -158,6 +164,8 @@ function candidate(
     !(typeof raw.explanation === "string" && raw.explanation.trim())
   )
     add(E.MANUAL, "manualGrading");
+  const matching = matchingFromUnknown(raw.matching),
+    ordering = orderingFromUnknown(raw.ordering);
   const payload: QuestionPayload | null = kind
     ? {
         kind,
@@ -171,6 +179,8 @@ function candidate(
         ...(typeof raw.contentLanguage === "string" ? { contentLanguage: raw.contentLanguage } : {}),
         ...(typeof raw.passage === "string" ? { passage: raw.passage } : {}),
         ...(typeof raw.groupId === "string" ? { groupId: raw.groupId } : {}),
+        ...(kind === K.MATCHING && matching ? { matching } : {}),
+        ...(kind === K.ORDERING && ordering ? { ordering } : {}),
         manualGrading: raw.manualGrading === true,
         options,
         correctOptionId: kind === K.SINGLE_CHOICE || kind === K.TRUE_FALSE ? (answer[0] ?? "") : "",

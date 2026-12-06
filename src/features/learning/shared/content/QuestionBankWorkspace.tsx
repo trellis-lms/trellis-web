@@ -1,4 +1,5 @@
 "use client";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { QuestionFamilyManager } from "../personalPrep/QuestionFamilyManager";
 import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { useState } from "react";
@@ -44,6 +45,7 @@ export function QuestionBankWorkspace({
   onOpen?: (id: string) => void;
 }) {
   const tPacks = useTranslations("studyPacks");
+  const tWorkbook = useTranslations("workbooks");
   const t = useTranslations("instructor.questions");
   const tBank = useTranslations("teaching.banks");
   const tImport = useTranslations("importFirst.import");
@@ -96,6 +98,11 @@ export function QuestionBankWorkspace({
     Boolean(selectedBank && canWriteQuestionBank(actor.persona, selectedBank, actor.userId));
   return (
     <div className="flex min-w-0 flex-col gap-5">
+      <Button
+        variant="secondary"
+        label={tWorkbook("title")}
+        href={area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.learning : WORKBOOK_ROUTES.teaching}
+      />
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>

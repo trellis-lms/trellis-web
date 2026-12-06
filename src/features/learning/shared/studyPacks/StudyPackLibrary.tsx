@@ -1,4 +1,5 @@
 "use client";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { HStack, Stack } from "@astryxdesign/core/Stack";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -27,6 +28,7 @@ import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 const NEW_PACK = "new-pack";
 export function StudyPackLibrary({ area = CONTENT_AREAS.LEARNING }: { area?: ContentArea }) {
+  const tWorkbook = useTranslations("workbooks");
   const t = useTranslations("studyPacks"),
     packs = useStudyPacks(),
     query = useSearchParams();
@@ -71,6 +73,11 @@ export function StudyPackLibrary({ area = CONTENT_AREAS.LEARNING }: { area?: Con
   );
   return (
     <section className="min-w-0 space-y-5">
+      <Button
+        variant="secondary"
+        label={tWorkbook("title")}
+        href={area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.learning : WORKBOOK_ROUTES.teaching}
+      />
       <Button
         size="sm"
         variant="ghost"

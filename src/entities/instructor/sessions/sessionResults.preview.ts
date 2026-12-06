@@ -76,6 +76,8 @@ export function applySessionResults(
           {
             learnerId: p.learnerId,
             signature: result.signature,
+            attemptId: result.attempt.id,
+            gradeRefs: result.gradeRefs,
             policyRevision: session.policyRevision,
             channels: allowedDisclosures(model, session, p),
             at: actor.now ?? INSTRUCTOR_NOW,

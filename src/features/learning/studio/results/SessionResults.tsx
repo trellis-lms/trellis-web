@@ -182,7 +182,7 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                           <ol className="list-inside list-decimal">
                             {released.responses.map((r, i) => (
                               <li key={i} className="break-words whitespace-pre-wrap">
-                                {r.text || keyText(r.revisionId, r.options, [])}
+                                {r.text || r.structuredText || keyText(r.revisionId, r.options, [])}
                               </li>
                             ))}
                           </ol>
@@ -202,7 +202,9 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                                 }
                                 className="break-words"
                               >
-                                {keyText(a.revisionId, a.options, a.accepted) || t("manualAnswer")}
+                                {a.structuredText ||
+                                  keyText(a.revisionId, a.options, a.accepted) ||
+                                  t("manualAnswer")}
                               </li>
                             ))}
                           </ol>

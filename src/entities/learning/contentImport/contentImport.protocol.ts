@@ -1,5 +1,19 @@
 import { IMPORT_SCHEMA_VERSION, IMPORT_LIMITS } from "./contentImport.constants";
 import { QUESTION_KINDS, QUESTION_DIFFICULTIES } from "../studio/studio.constants";
+const STRUCTURED_ITEMS_SCHEMA = {
+  type: "array",
+  minItems: 2,
+  maxItems: 6,
+  items: {
+    type: "object",
+    additionalProperties: false,
+    required: ["id", "text"],
+    properties: {
+      id: { type: "string", minLength: 1 },
+      text: { type: "string", minLength: 1, maxLength: IMPORT_LIMITS.TEXT_FIELD },
+    },
+  },
+} as const;
 export const CONTENT_IMPORT_SCHEMA = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   title: "Trellis content import v1",
@@ -56,6 +70,42 @@ export const CONTENT_IMPORT_SCHEMA = {
             },
           },
           answer: { type: "array", items: { type: "string" } },
+          matching: {
+            type: "object",
+            additionalProperties: false,
+            required: ["left", "right", "answer"],
+            properties: {
+              left: STRUCTURED_ITEMS_SCHEMA,
+              right: STRUCTURED_ITEMS_SCHEMA,
+              answer: {
+                type: "array",
+                minItems: 2,
+                maxItems: 6,
+                uniqueItems: true,
+                items: {
+                  type: "object",
+                  additionalProperties: false,
+                  required: ["leftId", "rightId"],
+                  properties: { leftId: { type: "string" }, rightId: { type: "string" } },
+                },
+              },
+            },
+          },
+          ordering: {
+            type: "object",
+            additionalProperties: false,
+            required: ["items", "answer"],
+            properties: {
+              items: STRUCTURED_ITEMS_SCHEMA,
+              answer: {
+                type: "array",
+                minItems: 2,
+                maxItems: 6,
+                uniqueItems: true,
+                items: { type: "string" },
+              },
+            },
+          },
           acceptedAnswers: { type: "array", items: { type: "string" } },
           explanation: { type: "string" },
           manualGrading: { type: "boolean" },
@@ -158,6 +208,7 @@ EXPLANATION: <optional explanation / essay grading guidance>
 END
 Group passage: GROUP <id>, PASSAGE: <text>, questions, ENDGROUP.
 True/false option IDs must be true and false.
+Matching and ordering use the JSON schema, with stable item IDs and explicit pair/order arrays; this text grammar does not parse them.
 ANSWER_KEY ... END_ANSWER_KEY: one <localId>: <IDs separated by commas> per line.
 For short answers, ANSWER_KEY contains exact accepted text; use ACCEPTED for alternatives.
 Blank lines and # comment lines are ignored. Unknown lines are errors. All strings are inert text.

@@ -1,3 +1,4 @@
+import { workbookSnapshot } from "../workbooks/workbook.sources";
 import { packQuestionIds } from "../studyPacks/studyPack.sources";
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { INSTRUCTOR_SCOPES } from "@/entities/instructor/model/instructor.constants";
@@ -12,6 +13,7 @@ import { scorePoints, scoreUnits } from "./scoring";
 /** Both deliveries resolve immutable content; standalone never manufactures a course/version. */
 export function deliverySnapshot(model: InstructorModel, session: AssessmentSession) {
   if (session.assessmentId !== session.source.assessmentId) return null;
+  if (session.source.kind === SOURCE.WORKBOOK) return workbookSnapshot(model, session.source);
   if (session.source.kind === SOURCE.PERSONAL)
     return {
       title: session.settings.name,

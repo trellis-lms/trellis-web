@@ -1,3 +1,6 @@
+import { revisionRoot } from "@/entities/learning/revisions/revision.selectors";
+import { REVISION_STATES, REVISION_LIMITS } from "@/entities/learning/revisions/revision.types";
+import { workbookRevision } from "@/entities/learning/workbooks/workbook.sources";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { resolveStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
@@ -18,13 +21,28 @@ import { TEACHING_ASSIGNMENT_STATES } from "../groups/teachingGroups.constants";
 import { GRADING_DELEGATION_STATES, GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
 import type { InstructorModel, InstructorPersona, InstructorActor } from "../model/instructor.types";
 import type { GradingSubmission, GradingCommand, GradingResult, GradeEntry } from "./grading.types";
-export function gradingContext(model: InstructorModel, submission: GradingSubmission) {
-  if (submission.source?.kind === SOURCE.STANDALONE) {
+export function gradingContext(model: InstructorModel, submission: GradingSubmission): GradingContext {
+  if (submission.revisionInfo) {
+    const root = revisionRoot(model, submission);
+    return root && submission.revisionInfo.state !== REVISION_STATES.DRAFT
+      ? rootGradingContext(model, root)
+      : null;
+  }
+  return rootGradingContext(model, submission);
+}
+type GradingContext = ReturnType<typeof rootGradingContext>;
+function rootGradingContext(model: InstructorModel, submission: GradingSubmission) {
+  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
     const session = model.assessmentSessions.find(
       (s) => s.id === submission.sessionId && JSON.stringify(s.source) === JSON.stringify(submission.source),
     );
     const snapshot = session && deliverySnapshot(model, session);
-    const definition = resolveStandaloneAssessment(model, submission.source);
+    const definition =
+      submission.source.kind === SOURCE.STANDALONE
+        ? resolveStandaloneAssessment(model, submission.source)
+        : workbookRevision(model, submission.source.workbookId, submission.source.revisionId);
+    const root = revisionRoot(model, submission);
+    if (!root || submission.revisionInfo?.state === REVISION_STATES.DRAFT) return null;
     const cohort = model.teachingCohorts.find(
       (c) => c.id === submission.cohortId && c.id === session?.classId,
     );
@@ -33,7 +51,7 @@ export function gradingContext(model: InstructorModel, submission: GradingSubmis
         p.userId === submission.studentId &&
         (p.attemptIds ?? [p.attemptId]).some((id) =>
           model.assessmentAttempts.some(
-            (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === submission.id),
+            (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === root.id),
           ),
         ),
     );
@@ -61,6 +79,7 @@ export function gradingContext(model: InstructorModel, submission: GradingSubmis
         }
       : null;
   }
+  if (submission.revisionInfo) return null;
   const course = model.courses.find((item) => item.course.slug === submission.courseSlug);
   const version = course?.versioning.history.find((item) => item.id === submission.courseVersionId);
   const assessment = version?.content.assessments.find(
@@ -143,7 +162,7 @@ export function canReadSubmission(
   submission: GradingSubmission,
   userId?: string,
 ): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE) {
+  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
     const context = gradingContext(model, submission);
     return Boolean(
       context &&
@@ -166,7 +185,7 @@ export function canReadGradingKey(
   submission: GradingSubmission,
   userId?: string,
 ): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE) {
+  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
     const context = gradingContext(model, submission);
     return Boolean(
       context &&
@@ -189,7 +208,7 @@ export function canGradeSubmission(
   submission: GradingSubmission,
   userId?: string,
 ): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE) {
+  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
     const context = gradingContext(model, submission);
     return Boolean(
       context &&
@@ -231,6 +250,20 @@ export function applyGradingCommand(
   const criteria = context.rubric.criteria;
   const invalidScores = validateGradingScores(context.rubric, command.draft);
   if (invalidScores) return { ok: false, error: invalidScores };
+  const tasks = command.draft.tasks ?? [];
+  if (
+    tasks.length > REVISION_LIMITS.TASKS ||
+    new Set(tasks.map((t) => t.id)).size !== tasks.length ||
+    tasks.some(
+      (t) =>
+        !t.id.trim() ||
+        !t.text.trim() ||
+        t.text.length > REVISION_LIMITS.NOTE ||
+        !criteria.some((c) => c.id === t.criterionId),
+    ) ||
+    command.draft.feedback.length > REVISION_LIMITS.NOTE
+  )
+    return { ok: false, error: GRADING_ERRORS.REASON };
   if (!command.draft.reason.trim()) return { ok: false, error: GRADING_ERRORS.REASON };
   if (!command.confirmed) return { ok: false, error: GRADING_ERRORS.CONFIRM };
   if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS)
@@ -249,6 +282,7 @@ export function applyGradingCommand(
     rubricId: submission.rubricId,
     scores: Object.fromEntries(criteria.map((item) => [item.id, Number(command.draft.scores[item.id])])),
     feedback: command.draft.feedback.trim(),
+    ...(tasks.length ? { tasks: structuredClone(tasks) } : {}),
     reason: command.draft.reason.trim(),
   };
   return {

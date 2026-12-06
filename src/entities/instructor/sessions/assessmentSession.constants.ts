@@ -6,7 +6,7 @@ export const SESSION_STATES = {
   CANCELLED: "cancelled",
   ARCHIVED: "archived",
 } as const;
-export const SESSION_MODES = { EXAM: "exam", PRACTICE: "practice" } as const;
+export const SESSION_MODES = { EXAM: "exam", PRACTICE: "practice", HOMEWORK: "homework" } as const;
 export const SESSION_AUDIENCES = { ALL: "all", COHORTS: "cohorts", INDIVIDUALS: "individuals" } as const;
 export const SESSION_DISCLOSURES = {
   NEVER: "never",

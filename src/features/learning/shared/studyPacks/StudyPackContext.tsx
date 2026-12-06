@@ -38,6 +38,12 @@ export type StudyPackContextValue = {
     guestId: string | undefined,
     area: ContentArea,
   ) => Promise<PackOutcome>;
+  workbookPractice: (
+    id: string,
+    revisionId: string,
+    token: string | undefined,
+    area: ContentArea,
+  ) => Promise<PackOutcome>;
   runtime: (area: ContentArea) => AssessmentRuntimeValue;
   guestRuntime: (guestId: string) => AssessmentRuntimeValue;
   saveGuest: (token: string, guestId: string, area: ContentArea) => Promise<PackOutcome>;

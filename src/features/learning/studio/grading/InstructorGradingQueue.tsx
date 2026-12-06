@@ -1,4 +1,7 @@
 "use client";
+import { REVISION_QUEUE_FILTERS } from "@/entities/learning/revisions/revision.types";
+import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
+import { useWorkbooks } from "@/features/learning/shared/workbooks/WorkbookContext";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -19,7 +22,10 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function InstructorGradingQueue() {
   const t = useTranslations("instructor.grading");
-  const locale = useLocale();
+  const locale = useLocale(),
+    tWorkbook = useTranslations("workbooks"),
+    workbooks = useWorkbooks();
+  const [revisionFilter, setRevisionFilter] = useState("all");
   const preview = useInstructorPreview();
   const [search, setSearch] = useState("");
   const [state, setState] = useState<string>(GRADING_FILTERS.ALL);
@@ -29,6 +35,28 @@ export function InstructorGradingQueue() {
   const rows = own.filter((item) => {
     const context = gradingContext(preview.model, item);
     return (
+      (revisionFilter === "all" ||
+        (revisionFilter === "pending" && !item.grades.length) ||
+        (revisionFilter === "ready" && Boolean(item.revisionInfo) && !item.grades.length) ||
+        (revisionFilter === "requestedQueue" &&
+          Boolean(
+            item.revisionRequests?.some(
+              (r) =>
+                !r.childId ||
+                preview.model.gradingSubmissions.find((s) => s.id === r.childId)?.revisionInfo?.state ===
+                  "draft",
+            ),
+          )) ||
+        (revisionFilter === "overdue" &&
+          Boolean(
+            item.revisionRequests?.some(
+              (r) =>
+                Date.parse(workbooks.now()) >= Date.parse(r.deadline) &&
+                (!r.childId ||
+                  preview.model.gradingSubmissions.find((s) => s.id === r.childId)?.revisionInfo?.state ===
+                    "draft"),
+            ),
+          ))) &&
       (state === GRADING_FILTERS.ALL ||
         (state === GRADING_FILTERS.WAITING && !item.grades.length) ||
         (state === GRADING_FILTERS.GRADED && item.grades.length > 0) ||
@@ -39,6 +67,19 @@ export function InstructorGradingQueue() {
         .includes(search.toLowerCase())
     );
   });
+  const unmet = new Map<string, { label: string; count: number }>();
+  for (const item of own) {
+    if (latestSubmitted(preview.model, item.revisionInfo?.rootId ?? item.id)?.id !== item.id) continue;
+    const context = gradingContext(preview.model, item),
+      grade = item.grades.at(-1);
+    if (!context || !grade) continue;
+    for (const c of context.rubric.criteria) {
+      if ((grade.scores[c.id] ?? c.max) >= c.max) continue;
+      const key = `${context.rubric.id}:${c.id}`,
+        before = unmet.get(key);
+      unmet.set(key, { label: c.label, count: (before?.count ?? 0) + 1 });
+    }
+  }
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header>
@@ -61,6 +102,25 @@ export function InstructorGradingQueue() {
           onChange={setState}
         />
       </div>
+      <Selector
+        label={tWorkbook("revisionQueue")}
+        value={revisionFilter}
+        onChange={setRevisionFilter}
+        options={Object.values(REVISION_QUEUE_FILTERS).map((value) => ({
+          value,
+          label: tWorkbook(value),
+        }))}
+      />
+      {unmet.size ? (
+        <section className="space-y-2 rounded-control border border-border p-4">
+          <h2 className="font-semibold">{tWorkbook("unmet")}</h2>
+          <ul className="space-y-2">
+            {[...unmet.entries()].map(([key, row]) => (
+              <li key={key}>{tWorkbook("unmetCount", row)}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <p role="status" className="text-xs text-fg-muted">
         {t("queueSummary", { count: rows.length, waiting: own.filter((item) => !item.grades.length).length })}
       </p>

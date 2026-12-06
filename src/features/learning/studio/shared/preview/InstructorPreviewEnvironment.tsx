@@ -15,6 +15,7 @@ import {
   TEACHING_CONTEXTS,
 } from "@/entities/instructor/model/instructor.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { usePathname } from "@/i18n/navigation";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
@@ -65,6 +66,7 @@ function Workspace({ children }: { children: ReactNode }) {
     preview.model.gradingSubmissions.some((item) => pathname === STUDIO_ROUTES.studioSubmission(item.id)) ||
     pathname === STUDIO_ROUTES.studioCohorts ||
     pathname === STUDIO_ROUTES.studioAssignments ||
+    pathname === WORKBOOK_ROUTES.teaching ||
     preview.model.teachingCohorts.some((item) => pathname === STUDIO_ROUTES.studioCohort(item.id)) ||
     pathname === STUDIO_ROUTES.studioQuestionBank ||
     pathname === STUDIO_ROUTES.studioNewQuestion ||

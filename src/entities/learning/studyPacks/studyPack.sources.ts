@@ -1,3 +1,10 @@
+import {
+  workbookRevision,
+  workbookQuestionBlocks,
+  workbookShareable,
+  workbookDependencies,
+} from "../workbooks/workbook.sources";
+import { workbookView } from "../workbooks/workbook.selectors";
 import { INSTRUCTOR_SCOPES } from "@/entities/instructor/model/instructor.constants";
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { SESSION_MODES, SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
@@ -44,20 +51,44 @@ export function questionShareable(model: InstructorModel, revisionId: string, ow
                   ),
               ),
           )
-        : s.source.kind === "standalone" &&
-          model.standaloneAssessments.some(
-            (d) =>
-              d.id === s.source.assessmentId &&
-              d.revisions.some(
-                (r) =>
-                  "pinnedRevisionId" in s.source &&
-                  r.id === s.source.pinnedRevisionId &&
-                  r.questionRevisionIds.includes(revisionId),
-              ),
-          )),
+        : s.source.kind === "workbook"
+          ? workbookQuestionBlocks(
+              workbookRevision(model, s.source.workbookId, s.source.revisionId)?.revision ?? {
+                title: "",
+                subject: "",
+                description: "",
+                bankId: "",
+                blocks: [],
+              },
+            ).some((b) => b.revisionId === revisionId)
+          : s.source.kind === "standalone" &&
+            model.standaloneAssessments.some(
+              (d) =>
+                d.id === s.source.assessmentId &&
+                d.revisions.some(
+                  (r) =>
+                    "pinnedRevisionId" in s.source &&
+                    r.id === s.source.pinnedRevisionId &&
+                    r.questionRevisionIds.includes(revisionId),
+                ),
+            )),
   );
 }
 export function resolvePackItem(model: InstructorModel, item: PackItem, sources: PackSources) {
+  if (item.kind === K.WORKBOOK) {
+    const entry = workbookRevision(model, item.workbookId, item.revisionId);
+    return entry &&
+      !entry.workbook.archived &&
+      workbookShareable(model, item.workbookId, item.revisionId, sources)
+      ? {
+          kind: K.WORKBOOK,
+          title: entry.revision.title,
+          workbook: entry.workbook,
+          revision: entry.revision,
+          view: workbookView(model, item.workbookId, item.revisionId, true, sources),
+        }
+      : null;
+  }
   if (item.kind === K.QUESTION) {
     const entry = resolveQuestionRevision(model, item.revisionId);
     return entry
@@ -134,6 +165,13 @@ export function validatePackItems(
   for (const item of items) {
     const entry = resolvePackItem(model, item, sources);
     if (!entry) return E.SOURCE;
+    if (
+      item.kind === K.WORKBOOK &&
+      entry.kind === K.WORKBOOK &&
+      entry.workbook.ownerId !== actor.userId &&
+      !copied(item)
+    )
+      return E.ACCESS;
     if (item.kind === K.QUESTION && !questionShareable(model, item.revisionId, actor.userId))
       return E.RESTRICTED;
     if (
@@ -160,10 +198,37 @@ export function packQuestionIds(
   sample: boolean,
 ) {
   const revision = pack.versions.find((v) => v.id === revisionId);
-  const ids = revision?.items.filter((i) => i.kind === K.QUESTION).map((i) => i.revisionId) ?? [];
+  const ids = [
+    ...new Set(
+      revision?.items.flatMap((i) =>
+        i.kind === K.QUESTION
+          ? [i.revisionId]
+          : i.kind === K.WORKBOOK
+            ? workbookQuestionBlocks(
+                workbookRevision(model, i.workbookId, i.revisionId)?.revision ?? {
+                  title: "",
+                  subject: "",
+                  description: "",
+                  bankId: "",
+                  blocks: [],
+                },
+              ).map((b) => b.revisionId)
+            : [],
+      ) ?? [],
+    ),
+  ];
   return sample
     ? ids
         .filter((id) => resolveQuestionRevision(model, id)?.revision.payload.kind !== QUESTION_KINDS.ESSAY)
         .slice(0, L.GUEST_ITEMS)
     : ids;
+}
+
+export function packItemCopyable(model: InstructorModel, item: PackItem, sources: PackSources): boolean {
+  const entry = resolvePackItem(model, item, sources);
+  if (!entry) return false;
+  if (entry.kind === K.RESOURCE) return entry.version.allowCopy;
+  if (entry.kind === K.WORKBOOK)
+    return workbookDependencies(entry.revision).every((ref) => packItemCopyable(model, ref, sources));
+  return true;
 }

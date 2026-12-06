@@ -1,5 +1,6 @@
 export const ASSESSMENT_SOURCE_KINDS = {
   PERSONAL: "personalPractice",
+  WORKBOOK: "workbook",
   PACK: "studyPack",
   COURSE: "course",
   STANDALONE: "standalone",

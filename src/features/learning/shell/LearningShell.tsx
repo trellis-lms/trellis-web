@@ -36,6 +36,7 @@ import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio/stud
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Button } from "@astryxdesign/core/Button";
 import dynamic from "next/dynamic";
@@ -110,6 +111,7 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
       { key: "assessments", icon: ClipboardCheck, href: STUDIO_ROUTES.studioAssessment(ASSESSMENT_DRAFT.id) },
       { key: "assignments", icon: NotebookPen, href: STUDIO_ROUTES.studioAssignments },
       { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },
+      { key: "workbooks", icon: NotebookPen, href: WORKBOOK_ROUTES.teaching },
       { key: "certificates", icon: Award, href: STUDIO_ROUTES.studioCertificates },
       { key: "resources", icon: Folder, href: STUDIO_ROUTES.studioResources },
     ],

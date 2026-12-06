@@ -68,10 +68,41 @@ export function QuestionPayloadView({
           ))}
         </ol>
       ) : null}
+      {payload.matching ? (
+        <ul className="mt-4 space-y-2">
+          {payload.matching.left.map((item, i) => (
+            <li key={item.id}>
+              {item.text} · {payload.matching?.right[i]?.text}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {payload.ordering ? (
+        <ol className="mt-4 list-inside list-decimal space-y-2">
+          {payload.ordering.items.map((item) => (
+            <li key={item.id}>{item.text}</li>
+          ))}
+        </ol>
+      ) : null}
       {showAnswers ? (
         <details className="mt-4 rounded-control bg-info-subtle p-3">
           <summary className="cursor-pointer text-sm font-medium">{t("answerReview")}</summary>
-          {choiceQuestionKind(payload.kind) ? (
+          {payload.matching ? (
+            <ul className="mt-3 space-y-2">
+              {payload.matching.answer.map((pair) => (
+                <li key={pair.leftId}>
+                  {payload.matching?.left.find((i) => i.id === pair.leftId)?.text} →{" "}
+                  {payload.matching?.right.find((i) => i.id === pair.rightId)?.text}
+                </li>
+              ))}
+            </ul>
+          ) : payload.ordering ? (
+            <ol className="mt-3 list-inside list-decimal space-y-2">
+              {payload.ordering.answer.map((id) => (
+                <li key={id}>{payload.ordering?.items.find((i) => i.id === id)?.text}</li>
+              ))}
+            </ol>
+          ) : choiceQuestionKind(payload.kind) ? (
             <p className="mt-3 text-sm">
               {t("correctAnswerValue", {
                 answer:

@@ -311,7 +311,9 @@
       "shortAnswer": "明确答案示例",
       "multiChoice": "多选题",
       "essay": "书面作答",
-      "trueFalse": "判断题"
+      "trueFalse": "判断题",
+      "matching": "配对",
+      "ordering": "排序"
     },
     "options": "答案选项",
     "optionsNote": "使用二至六个不同选项。调整顺序后，正确答案仍与原内容关联。",
@@ -471,7 +473,7 @@
     "scoreRange": "输入 {min} 到 {max} 的分数，最多保留两位小数。",
     "incompleteScores": "请填写所有标准的分数后再计算总分。",
     "proposedTotal": "建议总分：{score, number} / {max, number}",
-    "feedback": "内部审核反馈",
+    "feedback": "审阅反馈",
     "feedbackNote": "保存反馈草稿不会记录分数或向学员发送反馈。",
     "saveFeedback": "保存反馈草稿",
     "feedbackSaved": "反馈草稿已保留在此预览中。",
@@ -489,7 +491,7 @@
     "confirmTitle": "确认此评分记录？",
     "currentScore": "当前记录分数",
     "newScore": "建议分数",
-    "confirmationImpact": "此操作仅为该作业添加本地审核记录。现有题目版本、早期评分及学习记录不变。反馈仍仅用于内部预览。",
+    "confirmationImpact": "为固定的提交版本与量表追加评分。学生仅在获授权且符合策略的公布后看到反馈。",
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
     "confirmRecord": "在预览中记录分数",
@@ -858,7 +860,7 @@
     "withheld": "已隐藏或等待重新发布。",
     "learnerPreview": "学员可见的已发布内容",
     "grade": "检查／调整量规评分",
-    "correctionNote": "调整使用现有评分历史。有效分数变化会使旧发布失效，需要重新检查并发布。",
+    "correctionNote": "更正追加到评分历史中，之前公布的结果持续显示，直到获授权教师公布已审阅的替代结果。",
     "noScore": "暂无最终结果",
     "scoreValue": "{score} / {maximum}",
     "package": "已批准的样例包",
@@ -968,6 +970,7 @@
     "sessionStatus": "场次状态",
     "anyCourse": "全部课程",
     "anyMode": "全部模式",
-    "archivedResultsNote": "该场次已归档。设置与学员名单保持固定；有权限的教师仍可更正分数并重新发布结果，操作记录会保留。"
+    "archivedResultsNote": "该场次已归档。设置与学员名单保持固定；有权限的教师仍可更正分数并重新发布结果，操作记录会保留。",
+    "homework": "家庭作业"
   }
 }

@@ -18,7 +18,10 @@ export type AssessmentSettingsCommand = {
   confirmed: boolean;
 };
 import type { PracticeConfidence } from "@/entities/learning/personalization/examPrep.types";
+import type { WorkbookProgress } from "@/entities/learning/workbooks/workbook.types";
+import type { MatchingPair } from "@/entities/learning/assessment/question.interactions";
 export type ReviewAttempt = {
+  workbook?: WorkbookProgress;
   id: string;
   source?: AssessmentSource;
   sessionId?: string;
@@ -36,6 +39,8 @@ export type ReviewAttempt = {
   assessmentId: string;
   submittedAt: string | null;
   answers: {
+    pairs?: MatchingPair[];
+    orderedIds?: string[];
     confidence?: PracticeConfidence;
     revisionId: string;
     selectedOptionIds: string[];

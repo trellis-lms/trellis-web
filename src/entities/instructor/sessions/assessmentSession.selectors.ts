@@ -1,3 +1,7 @@
+import { structuredResponseText } from "@/entities/learning/assessment/question.interactions";
+import { packQuestionIds } from "@/entities/learning/studyPacks/studyPack.sources";
+import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
+import type { SessionRelease } from "./assessmentSession.types";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import {
@@ -64,6 +68,14 @@ export function canReadSession(
   session: AssessmentSession,
   userId?: string,
 ): boolean {
+  if (session.source.kind === SOURCE.WORKBOOK) {
+    const source = deliverySnapshot(model, session);
+    return (
+      !session.source.practiceOwnerId &&
+      source?.ownerId === userId &&
+      (persona === P.PERSONAL || persona === P.INSTRUCTOR)
+    );
+  }
   if (session.source.kind === SOURCE.STANDALONE)
     return canReadStandaloneAssessment(model, session.source, { persona, userId, outcome: "success" });
   if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) return false;
@@ -82,11 +94,16 @@ export function eligibleSessionLearners(
   session: AssessmentSession,
   persona: InstructorPersona,
 ) {
-  if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL)
+  if (
+    session.source.kind === SOURCE.PACK ||
+    session.source.kind === SOURCE.PERSONAL ||
+    (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
+  )
     return session.participants.flatMap((p) =>
       p.userId ? [{ id: p.learnerId, studentId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
     );
-  if (session.source.kind === SOURCE.STANDALONE) return personalAudience(model, session);
+  if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
+    return personalAudience(model, session);
   return model.managedLearners.filter(
     (l) =>
       l.courseSlug === session.courseSlug &&
@@ -161,7 +178,7 @@ export function participantAttempt(
             sub.cohortId === attempt.cohortId &&
             sub.assessmentId === session.assessmentId &&
             sub.questionRevisionId === a.revisionId &&
-            (session.source.kind === SOURCE.STANDALONE
+            (session.source.kind !== SOURCE.COURSE
               ? sub.sessionId === session.id
               : sub.courseSlug === session.courseSlug && sub.courseVersionId === session.versionId),
         )),
@@ -169,26 +186,43 @@ export function participantAttempt(
     ? attempt
     : null;
 }
-export function participantResult(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
+export function participantResult(
+  model: InstructorModel,
+  session: AssessmentSession,
+  p: SessionParticipant,
+  pinned?: SessionRelease,
+) {
   const attempt = participantAttempt(model, session, p);
   if (!attempt) return null;
+  const gradeRefs: NonNullable<SessionRelease["gradeRefs"]> = {};
+  const gradeFor = (rootId: string) => {
+    const ref = pinned?.gradeRefs?.[rootId];
+    const submission = pinned
+      ? model.gradingSubmissions.find(
+          (s) => s.id === ref?.submissionId && (s.id === rootId || s.revisionInfo?.rootId === rootId),
+        )
+      : latestSubmitted(model, rootId);
+    const grade = pinned ? submission?.grades.find((g) => g.id === ref?.gradeId) : submission?.grades.at(-1);
+    if (submission && grade) gradeRefs[rootId] = { submissionId: submission.id, gradeId: grade.id };
+    return grade;
+  };
   const values = attempt.answers.map((a) =>
-    a.manualSubmissionId
-      ? model.gradingSubmissions.find((s) => s.id === a.manualSubmissionId)?.grades.at(-1)
-      : a.points,
+    a.manualSubmissionId ? gradeFor(a.manualSubmissionId) : a.points,
   );
   const pending = values.some(
     (v, index) =>
       (v === null || v === undefined) &&
       !(
-        (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) &&
+        (session.source.kind === SOURCE.PACK ||
+          session.source.kind === SOURCE.PERSONAL ||
+          (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)) &&
         resolveQuestionRevision(model, attempt.answers[index]?.revisionId ?? "")?.revision.payload.kind ===
           QUESTION_KINDS.ESSAY
       ),
   );
   const score = sumScorePoints(values.map((v) => (typeof v === "number" ? v : v ? gradeTotal(v) : 0))) ?? 0;
   const signature = JSON.stringify([attempt.id, attempt.answers, values]);
-  return { attempt, pending, score, signature };
+  return { attempt, pending, score, signature, gradeRefs };
 }
 export function participationStatus(
   model: InstructorModel,
@@ -271,22 +305,44 @@ export function participantReleaseProjection(
   session: AssessmentSession,
   p: SessionParticipant,
 ) {
-  const result = participantResult(model, session, p),
-    flags = allowedDisclosures(model, session, p);
+  const current = participantResult(model, session, p);
   const release = session.releases.findLast(
     (r) =>
       r.learnerId === p.learnerId &&
-      r.signature === result?.signature &&
-      r.policyRevision === session.policyRevision,
+      r.policyRevision === session.policyRevision &&
+      (r.attemptId ? r.attemptId === current?.attempt.id : r.signature === current?.signature),
   );
-  if (!result || !release) return null;
+  const result = release?.gradeRefs ? participantResult(model, session, p, release) : current;
+  if (!result || !release || result.pending || p.invalidated || p.restricted || session.state === S.CANCELLED)
+    return null;
+  // Thresholds use the pinned released score, never a newer private grade.
+  const flags = Object.fromEntries(
+    SESSION_CHANNELS.map((channel) => {
+      const rule = session.settings.disclosure[channel],
+        closed = session.state === S.CLOSED || session.state === S.ARCHIVED;
+      return [
+        channel,
+        rule !== D.NEVER &&
+          (rule === D.FINAL ||
+            (rule === D.CLOSED && closed) ||
+            (rule === D.THRESHOLD && result.score >= session.settings.threshold)) &&
+          !(
+            session.settings.mode === SESSION_MODES.EXAM &&
+            !closed &&
+            (channel === "answers" || channel === "explanations")
+          ),
+      ];
+    }),
+  ) as Record<SessionChannel, boolean>;
   const available = (channel: SessionChannel) => flags[channel] && release.channels[channel];
   const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
     if (!session.settings.hideIncorrectAnswers) return true;
     const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
     const maximum = units === undefined ? undefined : scorePoints(units);
     const grade = a.manualSubmissionId
-      ? model.gradingSubmissions.find((s) => s.id === a.manualSubmissionId)?.grades.at(-1)
+      ? model.gradingSubmissions
+          .find((s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId)
+          ?.grades.find((g) => g.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.gradeId)
       : undefined;
     const points = a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
     return maximum !== undefined && points !== null && points >= maximum;
@@ -296,7 +352,17 @@ export function participantReleaseProjection(
     responses: available("responses")
       ? result.attempt.answers.map((a) => ({
           revisionId: a.revisionId,
-          text: a.text,
+          text: a.manualSubmissionId
+            ? (model.gradingSubmissions.find(
+                (s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId,
+              )?.response ?? a.text)
+            : a.text,
+          structuredText: structuredResponseText(
+            resolveQuestionRevision(model, a.revisionId)?.revision.payload,
+            a,
+          ),
+          ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
+          ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
           options: [...a.selectedOptionIds],
         }))
       : undefined,
@@ -309,6 +375,12 @@ export function participantReleaseProjection(
               ...(payload?.correctOptionIds ?? (payload?.correctOptionId ? [payload.correctOptionId] : [])),
             ],
             accepted: [...(payload?.acceptedAnswers ?? [])],
+            structuredText: structuredResponseText(payload, {
+              pairs: payload?.matching?.answer,
+              orderedIds: payload?.ordering?.answer,
+            }),
+            ...(payload?.matching ? { pairs: structuredClone(payload.matching.answer) } : {}),
+            ...(payload?.ordering ? { orderedIds: [...payload.ordering.answer] } : {}),
           };
         })
       : undefined,
@@ -329,7 +401,8 @@ export function sessionPreflight(
     errors: (typeof CHECK)[keyof typeof CHECK][] = [];
   if (
     !deliverySnapshot(model, session) ||
-    !deliverySnapshot(model, session)?.questionRevisionIds.length ||
+    (session.source.kind !== SOURCE.WORKBOOK &&
+      !deliverySnapshot(model, session)?.questionRevisionIds.length) ||
     deliverySnapshot(model, session)?.questionRevisionIds.some((id) => {
       const q = resolveQuestionRevision(model, id);
       if (
@@ -344,7 +417,7 @@ export function sessionPreflight(
                 pack.versions.some(
                   (version) =>
                     version.id === share.revisionId &&
-                    version.items.some((item) => item.kind === "question" && item.revisionId === id),
+                    packQuestionIds(model, pack, version.id, false).includes(id),
                 ),
             ),
         )
@@ -449,11 +522,12 @@ export function manualSessionSubmission(
   userId?: string,
 ) {
   return (
-    participantAttempt(model, session, p)?.answers.flatMap((a) =>
-      model.gradingSubmissions.filter(
-        (s) => s.id === a.manualSubmissionId && canReadSubmission(model, persona, s, userId),
-      ),
-    ) ?? []
+    participantAttempt(model, session, p)?.answers.flatMap((answer) => {
+      const submission = answer.manualSubmissionId
+        ? latestSubmitted(model, answer.manualSubmissionId)
+        : undefined;
+      return submission && canReadSubmission(model, persona, submission, userId) ? [submission] : [];
+    }) ?? []
   );
 }
 
@@ -462,7 +536,7 @@ export function sessionParticipantProfile(
   session: AssessmentSession,
   p: SessionParticipant,
 ) {
-  if (session.source.kind === SOURCE.STANDALONE)
+  if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
     return p.userId && p.cohortId
       ? { id: p.learnerId, studentId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
       : null;

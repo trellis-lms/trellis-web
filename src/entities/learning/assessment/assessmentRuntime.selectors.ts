@@ -1,3 +1,5 @@
+import type { PackSources } from "../studyPacks/studyPack.types";
+import { workbookView } from "../workbooks/workbook.selectors";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import { participantReleaseProjection } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -8,9 +10,16 @@ import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { RuntimeActor } from "./assessmentRuntime.types";
 
 /** Explicit projection: keys, rubrics, grader reasons and other learners never enter this DTO. */
-export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
-  if (!actor.available) return [];
+export function learnerDeliveries(
+  model: InstructorModel,
+  baseActor: RuntimeActor,
+  workbookNow?: string,
+  sources?: PackSources,
+) {
+  if (!baseActor.available) return [];
   return model.assessmentSessions.flatMap((session) => {
+    const actor =
+      session.source.kind === "workbook" && workbookNow ? { ...baseActor, now: workbookNow } : baseActor;
     const p = runtimeParticipant(session, actor),
       snapshot = deliverySnapshot(model, session);
     if (!p || !snapshot || (!session.publishedAt && session.state === SESSION_STATES.DRAFT)) return [];
@@ -19,7 +28,9 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
       .map((attempt) => {
         const state = attempt.state ?? S.SUBMITTED;
         const released =
-          (session.source.kind !== "studyPack" && session.source.kind !== "personalPractice") ||
+          (session.source.kind !== "studyPack" &&
+            session.source.kind !== "personalPractice" &&
+            !(session.source.kind === "workbook" && session.source.practiceOwnerId)) ||
           canRuntimeParticipate(model, session, p, actor)
             ? participantReleaseProjection(model, session, {
                 ...p,
@@ -50,6 +61,8 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                   revisionId: a.revisionId,
                   selectedOptionIds: [...a.selectedOptionIds],
                   text: a.text,
+                  ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
+                  ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
                   ...(actor.personalization && a.confidence ? { confidence: a.confidence } : {}),
                 })),
                 questions: snapshot.questionRevisionIds.flatMap((id) => {
@@ -61,6 +74,17 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                           kind: payload.kind,
                           prompt: payload.prompt,
                           ...(payload.passage ? { passage: payload.passage } : {}),
+                          ...(payload.matching
+                            ? {
+                                matching: {
+                                  left: structuredClone(payload.matching.left),
+                                  right: structuredClone(payload.matching.right),
+                                },
+                              }
+                            : {}),
+                          ...(payload.ordering
+                            ? { ordering: { items: structuredClone(payload.ordering.items) } }
+                            : {}),
                           options: payload.options.map((o) => ({ id: o.id, text: o.text })),
                         },
                       ]
@@ -68,6 +92,7 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                 }),
               }
             : {}),
+          ...(attempt.workbook ? { workbook: structuredClone(attempt.workbook) } : {}),
           ...(released?.score !== undefined ? { score: released.score, maximum } : {}),
           ...(released?.responses ? { releasedResponses: released.responses } : {}),
           ...(released?.answers ? { answers: released.answers } : {}),
@@ -76,7 +101,21 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
       });
     return [
       {
-        personalPractice: session.source.kind === "studyPack" || session.source.kind === "personalPractice",
+        workbook:
+          session.source.kind === "workbook"
+            ? workbookView(
+                model,
+                session.source.workbookId,
+                session.source.revisionId,
+                session.source.practiceOwnerId !== undefined ||
+                  Boolean(participantReleaseProjection(model, session, p)?.explanations),
+                sources,
+              )
+            : undefined,
+        personalPractice:
+          session.source.kind === "studyPack" ||
+          session.source.kind === "personalPractice" ||
+          (session.source.kind === "workbook" && Boolean(session.source.practiceOwnerId)),
         confidenceAllowed:
           actor.personalization === true &&
           (session.source.kind === "studyPack" || session.source.kind === "personalPractice"),

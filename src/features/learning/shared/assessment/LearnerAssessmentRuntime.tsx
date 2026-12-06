@@ -1,4 +1,8 @@
 "use client";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
+import { WorkbookBlocks } from "../workbooks/WorkbookBlocks";
+import type { WorkbookProgress } from "@/entities/learning/workbooks/workbook.types";
+import { StructuredResponseInput } from "./StructuredResponseInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { PRACTICE_CONFIDENCE } from "@/entities/learning/personalization/examPrep.constants";
 import { useState } from "react";
@@ -22,8 +26,12 @@ export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) 
     t = useTranslations("importFirst.runtime");
   const [error, setError] = useState<RuntimeError | null>(null),
     [busy, setBusy] = useState(false);
+  const tWorkbook = useTranslations("workbooks");
   return (
     <section className="min-w-0 space-y-4" aria-label={t(sessionId ? "personalPractice" : "assigned")}>
+      {!sessionId ? (
+        <Button variant="secondary" label={tWorkbook("openRevisions")} href={WORKBOOK_ROUTES.revisions} />
+      ) : null}
       <h2 className="text-xl font-semibold">{t(sessionId ? "personalPractice" : "assigned")}</h2>
       {!runtime.deliveries.filter((s) => (sessionId ? s.id === sessionId : !s.personalPractice)).length ? (
         <EmptyState title={t("empty")} />
@@ -90,6 +98,9 @@ export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) 
                       attempt={attempt}
                     />
                   ) : null}
+                  {attempt.state !== S.ACTIVE && session.workbook ? (
+                    <WorkbookBlocks view={session.workbook} progress={attempt.workbook} />
+                  ) : null}
                   {attempt.receipt ? (
                     <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
                   ) : null}
@@ -107,7 +118,13 @@ export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) 
                     <ol className="list-inside list-decimal text-sm">
                       {attempt.releasedResponses.map((r) => (
                         <li key={r.revisionId} className="whitespace-pre-wrap">
-                          {r.text || r.options.join(" · ")}
+                          {r.text ||
+                            r.structuredText ||
+                            [
+                              ...r.options,
+                              ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
+                              ...(r.orderedIds ?? []),
+                            ].join(" · ")}
                         </li>
                       ))}
                     </ol>
@@ -118,7 +135,15 @@ export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) 
                       <ol className="list-inside list-decimal text-sm">
                         {attempt.answers.map((a) => (
                           <li key={a.revisionId}>
-                            {[...a.options, ...a.accepted].join(" · ") || t("manual")}
+                            {[
+                              ...(a.structuredText ? [a.structuredText] : []),
+                              ...a.options,
+                              ...a.accepted,
+                              ...(!a.structuredText
+                                ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
+                                : []),
+                              ...(!a.structuredText ? (a.orderedIds ?? []) : []),
+                            ].join(" · ") || t("manual")}
                           </li>
                         ))}
                       </ol>
@@ -160,7 +185,17 @@ function RuntimeAnswerForm({
     t = useTranslations("importFirst.runtime"),
     tPrep = useTranslations("personalPrep"),
     navigation = useWorkspaceNavigation();
-  const [responses, setResponses] = useState<RuntimeResponse[]>(attempt.responses ?? []),
+  const [workbook, setWorkbook] = useState<WorkbookProgress>(
+    attempt.workbook ?? { checks: [], selfReviews: [] },
+  );
+  const [responses, setResponses] = useState<RuntimeResponse[]>(() =>
+      (attempt.responses ?? []).map((r) => {
+        const q = attempt.questions?.find((q) => q.revisionId === r.revisionId);
+        return q?.ordering && !r.orderedIds?.length
+          ? { ...r, orderedIds: q.ordering.items.map((i) => i.id) }
+          : r;
+      }),
+    ),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<RuntimeError | null>(null),
     [saved, setSaved] = useState(false);
@@ -174,7 +209,14 @@ function RuntimeAnswerForm({
     setBusy(true);
     setError(null);
     const result = await runtime.run(
-      { kind, sessionId: session.id, attemptId: attempt.id, expectedRevision: attempt.revision, responses },
+      {
+        kind,
+        sessionId: session.id,
+        attemptId: attempt.id,
+        expectedRevision: attempt.revision,
+        responses,
+        ...(session.workbook ? { workbook } : {}),
+      },
       runtime.generation,
     );
     if (result.ok) {
@@ -185,79 +227,105 @@ function RuntimeAnswerForm({
     } else setError(result.error);
     setBusy(false);
   }
+  function questionContent(q: NonNullable<typeof attempt.questions>[number], index: number) {
+    const response = responses.find((r) => r.revisionId === q.revisionId);
+    if (!response) return null;
+    return (
+      <section key={q.revisionId} className="min-w-0 space-y-3">
+        {q.passage ? (
+          <blockquote className="rounded-control bg-canvas p-3 text-sm whitespace-pre-wrap">
+            {q.passage}
+          </blockquote>
+        ) : null}
+        <h4 className="font-medium whitespace-pre-wrap">
+          {index + 1}. {q.prompt}
+        </h4>
+        {session.confidenceAllowed ? (
+          <Selector
+            label={tPrep("confidenceLabel", { number: index + 1 })}
+            value={response.confidence ?? ""}
+            isDisabled={busy}
+            onChange={(value) =>
+              change({
+                ...response,
+                confidence: Object.values(PRACTICE_CONFIDENCE).find((v) => v === value),
+              })
+            }
+            options={[
+              { value: "", label: tPrep("skipConfidence") },
+              ...Object.values(PRACTICE_CONFIDENCE).map((value) => ({
+                value,
+                label: tPrep(`confidence.${value}`),
+              })),
+            ]}
+          />
+        ) : null}
+        {q.matching || q.ordering ? (
+          <StructuredResponseInput question={q} response={response} onChange={change} disabled={busy} />
+        ) : q.options.length ? (
+          <fieldset className="space-y-2">
+            <legend className="sr-only">{q.prompt}</legend>
+            {q.options.map((option) => (
+              <CheckboxInput
+                key={option.id}
+                label={option.text}
+                value={response.selectedOptionIds.includes(option.id)}
+                isDisabled={busy}
+                onChange={(checked) =>
+                  change({
+                    ...response,
+                    selectedOptionIds:
+                      q.kind === QUESTION_KINDS.MULTI_CHOICE
+                        ? checked
+                          ? [...response.selectedOptionIds, option.id]
+                          : response.selectedOptionIds.filter((id) => id !== option.id)
+                        : checked
+                          ? [option.id]
+                          : [],
+                  })
+                }
+              />
+            ))}
+          </fieldset>
+        ) : (
+          <TextArea
+            label={t("response", { number: index + 1 })}
+            value={response.text}
+            onChange={(text) => change({ ...response, text })}
+            isDisabled={busy}
+          />
+        )}
+      </section>
+    );
+  }
   return (
     <section className="min-w-0 space-y-5">
-      <ol className="space-y-5">
-        {attempt.questions?.map((q, index) => {
-          const response = responses.find((r) => r.revisionId === q.revisionId);
-          if (!response) return null;
-          return (
-            <li key={q.revisionId} className="min-w-0 space-y-3">
-              {q.passage ? (
-                <blockquote className="rounded-control bg-canvas p-3 text-sm whitespace-pre-wrap">
-                  {q.passage}
-                </blockquote>
-              ) : null}
-              <h4 className="font-medium whitespace-pre-wrap">
-                {index + 1}. {q.prompt}
-              </h4>
-              {session.confidenceAllowed ? (
-                <Selector
-                  label={tPrep("confidenceLabel", { number: index + 1 })}
-                  value={response.confidence ?? ""}
-                  isDisabled={busy}
-                  onChange={(value) =>
-                    change({
-                      ...response,
-                      confidence: Object.values(PRACTICE_CONFIDENCE).find((v) => v === value),
-                    })
-                  }
-                  options={[
-                    { value: "", label: tPrep("skipConfidence") },
-                    ...Object.values(PRACTICE_CONFIDENCE).map((value) => ({
-                      value,
-                      label: tPrep(`confidence.${value}`),
-                    })),
-                  ]}
-                />
-              ) : null}
-              {q.options.length ? (
-                <fieldset className="space-y-2">
-                  <legend className="sr-only">{q.prompt}</legend>
-                  {q.options.map((option) => (
-                    <CheckboxInput
-                      key={option.id}
-                      label={option.text}
-                      value={response.selectedOptionIds.includes(option.id)}
-                      isDisabled={busy}
-                      onChange={(checked) =>
-                        change({
-                          ...response,
-                          selectedOptionIds:
-                            q.kind === QUESTION_KINDS.MULTI_CHOICE
-                              ? checked
-                                ? [...response.selectedOptionIds, option.id]
-                                : response.selectedOptionIds.filter((id) => id !== option.id)
-                              : checked
-                                ? [option.id]
-                                : [],
-                        })
-                      }
-                    />
-                  ))}
-                </fieldset>
-              ) : (
-                <TextArea
-                  label={t("response", { number: index + 1 })}
-                  value={response.text}
-                  onChange={(text) => change({ ...response, text })}
-                  isDisabled={busy}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {session.workbook ? (
+        <WorkbookBlocks
+          view={session.workbook}
+          progress={workbook}
+          onChange={
+            busy
+              ? undefined
+              : (next) => {
+                  setWorkbook(next);
+                  setSaved(false);
+                  navigation?.markDirty(LEARNING_ROUTES.learn, true);
+                }
+          }
+          question={(id) => {
+            const index = attempt.questions?.findIndex((q) => q.revisionId === id) ?? -1,
+              q = attempt.questions?.[index];
+            return q ? questionContent(q, index) : null;
+          }}
+        />
+      ) : (
+        <ol className="space-y-5">
+          {attempt.questions?.map((q, index) => (
+            <li key={q.revisionId}>{questionContent(q, index)}</li>
+          ))}
+        </ol>
+      )}
       <p className="text-xs text-fg-muted">{t("saveNote")}</p>
       <footer className="flex flex-wrap gap-2">
         <Button

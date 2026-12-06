@@ -14,11 +14,11 @@ import type { SessionSettings } from "./assessmentSession.types";
 export function sessionModePreset(
   mode: SessionSettings["mode"],
 ): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
-  const practice = mode === M.PRACTICE;
+  const practice = mode !== M.EXAM;
   return {
     mode,
     durationMinutes: practice ? null : DEFAULTS.DURATION,
-    maxAttempts: practice ? null : DEFAULTS.ATTEMPTS,
+    maxAttempts: mode === M.PRACTICE ? null : DEFAULTS.ATTEMPTS,
     disclosure: {
       score: D.FINAL,
       responses: practice ? D.FINAL : D.CLOSED,

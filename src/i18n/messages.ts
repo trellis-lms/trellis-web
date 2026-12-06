@@ -20,6 +20,7 @@ export const NAMESPACES = [
   "importFirst",
   "studyPacks",
   "personalPrep",
+  "workbooks",
   "richText",
   "learnerTutor",
   "learnerVoice",

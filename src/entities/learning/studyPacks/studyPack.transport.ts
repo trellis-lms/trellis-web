@@ -1,3 +1,5 @@
+import { workbookDependencies, workbookRevision } from "../workbooks/workbook.sources";
+import { decodeWorkbookPublications, type WorkbookPublication } from "../workbooks/workbook.transport";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { AuthoredQuestion } from "@/entities/instructor/questions/questionAuthoring.types";
 import type { LearningDocument } from "@/entities/instructor/materials/material.types";
@@ -31,6 +33,7 @@ import type {
   GuestClaim,
 } from "./studyPack.types";
 export type PackEnvelope = {
+  workbooks?: WorkbookPublication[];
   version: number;
   token: string;
   revoked: boolean;
@@ -78,7 +81,53 @@ export function exportPackShare(
   const questionRefs: PackEnvelope["questionRefs"] = [];
   const resources: LearningDocument[] = [],
     recall: PackEnvelope["recall"] = [];
-  const questions = access.revision.items.flatMap((item) => {
+  const workbooks: WorkbookPublication[] = access.revision.items.flatMap((i) => {
+    if (i.kind !== K.WORKBOOK) return [];
+    const entry = workbookRevision(model, i.workbookId, i.revisionId);
+    if (!entry) return [];
+    const version = {
+      ...structuredClone(entry.revision),
+      blocks: entry.revision.blocks.map((b) =>
+        b.kind === "recall" ? { ...b, ownerId: PACK_IDS.PUBLIC_OWNER } : structuredClone(b),
+      ),
+    };
+    const rubricIds = new Set(
+      version.blocks.flatMap((b) => ("rubricId" in b && b.rubricId ? [b.rubricId] : [])),
+    );
+    return [
+      {
+        workbook: {
+          id: entry.workbook.id,
+          ownerId: PACK_IDS.PUBLIC_OWNER,
+          revision: version.number,
+          archived: false,
+          draft: version,
+          versions: [version],
+        },
+        rubrics: model.gradingRubrics.filter((r) => rubricIds.has(r.id)).map((r) => structuredClone(r)),
+      },
+    ];
+  });
+  const dependencies = access.revision.items.flatMap((i) =>
+    i.kind === K.WORKBOOK
+      ? workbookDependencies(
+          workbookRevision(model, i.workbookId, i.revisionId)?.revision ?? {
+            id: "",
+            number: 0,
+            at: "",
+            title: "",
+            subject: "",
+            description: "",
+            bankId: "",
+            blocks: [],
+          },
+        )
+      : [i],
+  );
+  const unique = dependencies.filter(
+    (i, index) => dependencies.findIndex((other) => JSON.stringify(other) === JSON.stringify(i)) === index,
+  );
+  const questions = unique.flatMap((item) => {
     const entry = resolvePackItem(model, item, sources);
     if (item.kind === K.RESOURCE && !entry) {
       const unavailable = model.learningDocuments.find((d) => d.id === item.resourceId);
@@ -136,9 +185,13 @@ export function exportPackShare(
             ? p.correctOptionIds
             : p.kind === QUESTION_KINDS.SHORT_ANSWER
               ? p.acceptedAnswers
-              : p.kind === QUESTION_KINDS.ESSAY
+              : p.kind === QUESTION_KINDS.ESSAY ||
+                  p.kind === QUESTION_KINDS.MATCHING ||
+                  p.kind === QUESTION_KINDS.ORDERING
                 ? undefined
                 : [p.correctOptionId],
+        ...(p.matching ? { matching: structuredClone(p.matching) } : {}),
+        ...(p.ordering ? { ordering: structuredClone(p.ordering) } : {}),
         manualGrading: p.manualGrading,
         explanation: p.rationale,
       },
@@ -160,12 +213,19 @@ export function exportPackShare(
     allowCopy: access.share.allowCopy,
     questions: JSON.stringify({ schemaVersion: 1, questions }),
     questionRefs,
+    workbooks,
     resources: mergeSharedResources([], resources),
     recall,
   };
 }
 function parseItem(value: unknown): PackItem | null {
   if (!record(value)) return null;
+  if (
+    value.kind === K.WORKBOOK &&
+    typeof value.workbookId === "string" &&
+    typeof value.revisionId === "string"
+  )
+    return { kind: K.WORKBOOK, workbookId: value.workbookId, revisionId: value.revisionId };
   if (value.kind === K.QUESTION && typeof value.revisionId === "string")
     return { kind: K.QUESTION, revisionId: value.revisionId };
   if (
@@ -214,6 +274,8 @@ export function decodePackEnvelope(json: string): PackEnvelope | null {
     r.items.length > PACK_LIMITS.ITEMS
   )
     return null;
+  const workbooks = decodeWorkbookPublications(raw.workbooks);
+  if (!workbooks) return null;
   const items = r.items.map(parseItem);
   if (items.some((i) => !i)) return null;
   const questionRefs: PackEnvelope["questionRefs"] = [];
@@ -318,6 +380,7 @@ export function decodePackEnvelope(json: string): PackEnvelope | null {
     allowCopy: raw.allowCopy,
     questions: raw.questions,
     questionRefs,
+    workbooks,
     resources: mergeSharedResources([], resources),
     recall,
     revision: {
@@ -335,12 +398,13 @@ export function decodePackEnvelope(json: string): PackEnvelope | null {
 }
 export function hydratePackShare(model: InstructorModel, envelope: PackEnvelope): InstructorModel | null {
   if (envelope.revoked) return null;
-  const parsed = envelope.revision.items.some((i) => i.kind === K.QUESTION)
-    ? parseContentImport(
-        { source: envelope.questions, format: IMPORT_FORMATS.JSON, repairs: {} },
-        envelope.revision.subject,
-      )
-    : { rows: [], issues: [] };
+  const parsed =
+    envelope.questionRefs.length > 0
+      ? parseContentImport(
+          { source: envelope.questions, format: IMPORT_FORMATS.JSON, repairs: {} },
+          envelope.revision.subject,
+        )
+      : { rows: [], issues: [] };
   if (parsed.issues.length || parsed.rows.some((r) => r.issues.length)) return null;
   const questions: AuthoredQuestion[] = [];
   for (const r of parsed.rows) {
@@ -365,7 +429,12 @@ export function hydratePackShare(model: InstructorModel, envelope: PackEnvelope)
       ],
     });
   }
-  const banks = [...new Set(questions.map((q) => q.bankId).filter((id) => id !== undefined))]
+  const banks = [
+    ...new Set([
+      ...questions.map((q) => q.bankId).filter((id) => id !== undefined),
+      ...(envelope.workbooks ?? []).flatMap((entry) => entry.workbook.versions.map((v) => v.bankId)),
+    ]),
+  ]
     .filter((id) => !model.questionBanks.some((b) => b.id === id))
     .map((id) => ({
       id,
@@ -418,6 +487,28 @@ export function hydratePackShare(model: InstructorModel, envelope: PackEnvelope)
     ],
     questionBanks: [...model.questionBanks, ...banks],
     questionBank,
+    workbooks: (envelope.workbooks ?? []).reduce((all, entry) => {
+      const existing = all.find((w) => w.id === entry.workbook.id);
+      if (existing && existing.ownerId !== PACK_IDS.PUBLIC_OWNER) return all;
+      return [
+        ...all.filter((w) => w.id !== entry.workbook.id),
+        {
+          ...entry.workbook,
+          versions: [
+            ...(existing?.versions.filter(
+              (v) => !entry.workbook.versions.some((incoming) => incoming.id === v.id),
+            ) ?? []),
+            ...entry.workbook.versions,
+          ],
+        },
+      ];
+    }, model.workbooks),
+    gradingRubrics: [
+      ...model.gradingRubrics,
+      ...(envelope.workbooks ?? [])
+        .flatMap((w) => w.rubrics)
+        .filter((r) => !model.gradingRubrics.some((existing) => existing.id === r.id)),
+    ],
     learningDocuments: mergeSharedResources(model.learningDocuments, envelope.resources),
   };
 }
@@ -441,8 +532,30 @@ export function decodeGuestClaim(json: string): GuestClaim | null {
     record(r) &&
     typeof r.revisionId === "string" &&
     typeof r.text === "string" &&
+    (r.pairs === undefined ||
+      (Array.isArray(r.pairs) &&
+        r.pairs.every(
+          (p: unknown) => record(p) && typeof p.leftId === "string" && typeof p.rightId === "string",
+        ))) &&
+    (r.orderedIds === undefined || strings(r.orderedIds)) &&
     strings(r.selectedOptionIds)
-      ? [{ revisionId: r.revisionId, text: r.text, selectedOptionIds: strings(r.selectedOptionIds) ?? [] }]
+      ? [
+          {
+            revisionId: r.revisionId,
+            text: r.text,
+            selectedOptionIds: strings(r.selectedOptionIds) ?? [],
+            ...(Array.isArray(r.pairs)
+              ? {
+                  pairs: r.pairs.flatMap((p: unknown) =>
+                    record(p) && typeof p.leftId === "string" && typeof p.rightId === "string"
+                      ? [{ leftId: p.leftId, rightId: p.rightId }]
+                      : [],
+                  ),
+                }
+              : {}),
+            ...(strings(r.orderedIds) ? { orderedIds: strings(r.orderedIds) ?? [] } : {}),
+          },
+        ]
       : [],
   );
   return responses.length === v.responses.length

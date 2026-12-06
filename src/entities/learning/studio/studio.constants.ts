@@ -29,6 +29,8 @@ export const PUBLISH_CHECK_STATES = { PASS: "pass", FAIL: "fail", PENDING: "pend
 export type PublishCheckState = (typeof PUBLISH_CHECK_STATES)[keyof typeof PUBLISH_CHECK_STATES];
 
 export const QUESTION_KINDS = {
+  MATCHING: "matching",
+  ORDERING: "ordering",
   SINGLE_CHOICE: "singleChoice",
   TRUE_FALSE: "trueFalse",
   MULTI_CHOICE: "multiChoice",

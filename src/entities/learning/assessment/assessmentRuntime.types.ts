@@ -10,7 +10,9 @@ export type RuntimeActor = {
   available: boolean;
   institutionalStudentId?: string;
 };
-export type RuntimeResponse = {
+import type { StructuredResponse } from "./question.interactions";
+import type { WorkbookProgress } from "../workbooks/workbook.types";
+export type RuntimeResponse = StructuredResponse & {
   confidence?: PracticeConfidence;
   revisionId: string;
   selectedOptionIds: string[];
@@ -28,6 +30,7 @@ export type RuntimeCommand = { sessionId: string } & (
       attemptId: string;
       expectedRevision: number;
       responses: RuntimeResponse[];
+      workbook?: WorkbookProgress;
     }
 );
 export type RuntimeResult =

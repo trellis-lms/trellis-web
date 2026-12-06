@@ -1,3 +1,4 @@
+import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
 import { validAuthoringDocument } from "../courses/authoringDocument.preview";
 import { richAssetIds } from "@/ui/editor/richText.document";
 import { instructorCan, instructorCanReadCourse } from "../model/instructor.preview";
@@ -62,7 +63,7 @@ export function canReadReviewAttempt(
 export function attemptScore(model: InstructorModel, attempt: ReviewAttempt) {
   const values = attempt.answers.map((answer) => {
     if (!answer.manualSubmissionId) return answer.points;
-    const sub = model.gradingSubmissions.find((item) => item.id === answer.manualSubmissionId);
+    const sub = latestSubmitted(model, answer.manualSubmissionId);
     const latest = sub?.grades.at(-1);
     return latest ? gradeTotal(latest) : null;
   });

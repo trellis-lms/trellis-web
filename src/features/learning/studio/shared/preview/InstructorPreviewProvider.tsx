@@ -1,4 +1,6 @@
 "use client";
+import { WorkbookContext } from "@/features/learning/shared/workbooks/WorkbookContext";
+import { useWorkbookWorkspace } from "../workspaces/useWorkbookWorkspace";
 import { PersonalPrepContext } from "@/features/learning/shared/personalPrep/PersonalPrepContext";
 import { usePersonalPrepWorkspace } from "../workspaces/usePersonalPrepWorkspace";
 import { StudyPackContext } from "@/features/learning/shared/studyPacks/StudyPackContext";
@@ -77,6 +79,40 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       };
     },
     learner.getGeneration,
+    learner.getNow,
+  );
+  const workbooks = useWorkbookWorkspace(
+    store,
+    (area) => {
+      const actor = contentActor(area),
+        nativeId = actor.userId ?? PACK_IDS.GUEST;
+      return {
+        ...actor,
+        userId: nativeId,
+        name: actor.displayName ?? "Guest",
+        available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
+        guest: !user,
+        now: learner.getNow(),
+        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+        institutionalStudentId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+      };
+    },
+    () => ({
+      library: learner
+        .getModel()
+        .library.filter(
+          (entry) =>
+            Boolean(entry.personal) ||
+            learner
+              .getModel()
+              .sources.some(
+                (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
+              ),
+        ),
+    }),
+    learner.getGeneration,
+    learner.getNow,
+    packs.sync,
   );
   const personalPrep = usePersonalPrepWorkspace(store, learner, packs.api, packs.rights);
   const runtime = useConnectedAssessmentWorkspace(
@@ -99,11 +135,25 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     },
     learner.getGeneration,
     packs.rights,
+    learner.getNow,
+    () => ({
+      library: learner
+        .getModel()
+        .library.filter(
+          (entry) =>
+            Boolean(entry.personal) ||
+            learner
+              .getModel()
+              .sources.some(
+                (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
+              ),
+        ),
+    }),
   );
   const documents = useInstructorDocumentWorkspace(store);
   const course = useInstructorCourseWorkspace(store, documents),
     questions = useInstructorQuestionWorkspace(store, contentActor),
-    grading = useInstructorGradingWorkspace(store),
+    grading = useInstructorGradingWorkspace(store, learner.getNow),
     teaching = useInstructorTeachingWorkspace(store);
   function contentActor(area: ContentArea = CONTENT_AREAS.TEACHING) {
     return area === CONTENT_AREAS.LEARNING
@@ -202,12 +252,14 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         ...questions.api,
         ...grading.api,
         ...teaching.api,
-        ...instructorResourceCommands(store),
+        ...instructorResourceCommands(store, learner.getNow),
       }}
     >
       <StudyPackContext.Provider value={packs.api}>
         <PersonalPrepContext.Provider value={personalPrep}>
-          <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
+          <WorkbookContext.Provider value={workbooks}>
+            <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
+          </WorkbookContext.Provider>
         </PersonalPrepContext.Provider>
       </StudyPackContext.Provider>
     </InstructorContext.Provider>

@@ -1,4 +1,5 @@
 "use client";
+import { SubmissionRevisionPanel } from "./SubmissionRevisionPanel";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -138,6 +139,7 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
       ) : (
         <p className="text-sm text-fg-muted">{t("readOnly")}</p>
       )}
+      {writable ? <SubmissionRevisionPanel submission={submission} /> : null}
       <GradingHistory submission={submission} showNotes={showKey} />
       {writable ? (
         <details className="rounded-card border border-border bg-canvas p-4">

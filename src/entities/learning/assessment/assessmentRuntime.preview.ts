@@ -1,3 +1,6 @@
+import type { WorkbookProgress } from "../workbooks/workbook.types";
+import { workbookReadable, validWorkbookProgress } from "../workbooks/workbook.sources";
+import { structuredAnswerCorrect, validStructuredResponse } from "./question.interactions";
 import { PRACTICE_CONFIDENCE } from "../personalization/examPrep.constants";
 import { personalPracticeAllowed } from "../personalization/examPrep.access";
 import { expiredAttempt } from "./assessmentRuntime.lifecycle";
@@ -55,6 +58,21 @@ export function canRuntimeParticipate(
   p: SessionParticipant,
   actor: RuntimeActor,
 ) {
+  if (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
+    return (
+      actor.available &&
+      session.source.practiceOwnerId === actor.userId &&
+      p.userId === actor.userId &&
+      !p.restricted &&
+      !p.invalidated &&
+      workbookReadable(
+        model,
+        session.source.workbookId,
+        session.source.revisionId,
+        actor.userId,
+        session.source.shareId,
+      )
+    );
   if (session.source.kind === SOURCE.PERSONAL)
     return (
       personalPracticeAllowed(model, session.source, actor) &&
@@ -91,7 +109,7 @@ export function canRuntimeParticipate(
       model,
       session,
       session.settings,
-      session.source.kind === SOURCE.STANDALONE
+      session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK
         ? INSTRUCTOR_PERSONAS.PERSONAL
         : INSTRUCTOR_PERSONAS.INSTRUCTOR,
     ).some((l) => l.id === p.learnerId)
@@ -131,15 +149,18 @@ function expire(model: InstructorModel, attempt: ReviewAttempt): RuntimeResult {
     model: replaceAttempt(model, expiredAttempt(attempt)),
   };
 }
-function responseSignature(responses: RuntimeResponse[]) {
-  return JSON.stringify(
+function responseSignature(responses: RuntimeResponse[], workbook?: WorkbookProgress) {
+  const answers = JSON.stringify(
     responses.map((r) => [
       r.revisionId,
       [...r.selectedOptionIds].sort(),
       r.text,
       ...(r.confidence ? [r.confidence] : []),
+      ...(r.pairs ? [r.pairs] : []),
+      ...(r.orderedIds ? [r.orderedIds] : []),
     ]),
   );
+  return workbook ? JSON.stringify([answers, workbook]) : answers;
 }
 /** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
 function objectiveUnits(
@@ -147,6 +168,8 @@ function objectiveUnits(
   response: RuntimeResponse,
   maximum: number,
 ) {
+  if (payload.kind === QUESTION_KINDS.MATCHING || payload.kind === QUESTION_KINDS.ORDERING)
+    return structuredAnswerCorrect(payload, response) ? maximum : 0;
   if (payload.kind === QUESTION_KINDS.ESSAY) return null;
   if (payload.kind === QUESTION_KINDS.SHORT_ANSWER)
     return payload.acceptedAnswers.some(
@@ -207,6 +230,7 @@ export function applyAssessmentRuntime(
       submittedAt: null,
       revision: 1,
       state: S.ACTIVE,
+      ...(session.source.kind === SOURCE.WORKBOOK ? { workbook: { checks: [], selfReviews: [] } } : {}),
       answers: snapshot.questionRevisionIds.map((revisionId) => ({
         revisionId,
         selectedOptionIds: [],
@@ -256,7 +280,10 @@ export function applyAssessmentRuntime(
     );
     return ordered.every((r) => r !== undefined) &&
       command.responses.length === ordered.length &&
-      responseSignature(ordered.filter((r) => r !== undefined)) === attempt.receipt.signature
+      responseSignature(
+        ordered.filter((r) => r !== undefined),
+        command.workbook,
+      ) === attempt.receipt.signature
       ? { ok: true, model, attemptId: attempt.id, receipt: attempt.receipt.id }
       : { ok: false, error: E.CONFLICT };
   }
@@ -285,6 +312,9 @@ export function applyAssessmentRuntime(
       return (
         !r ||
         !payload ||
+        !validStructuredResponse(payload, r) ||
+        ((payload.kind === QUESTION_KINDS.MATCHING || payload.kind === QUESTION_KINDS.ORDERING) &&
+          (r.selectedOptionIds.length > 0 || r.text.length > 0)) ||
         r.text.length > L.RESPONSE ||
         new Set(r.selectedOptionIds).size !== r.selectedOptionIds.length ||
         r.selectedOptionIds.some((id) => !payload.options.some((o) => o.id === id)) ||
@@ -305,6 +335,10 @@ export function applyAssessmentRuntime(
     )
   )
     return { ok: false, error: E.ANSWERS };
+  if (session.source.kind === SOURCE.WORKBOOK) {
+    if (!command.workbook || !validWorkbookProgress(model, session.source, command.workbook))
+      return { ok: false, error: E.ANSWERS };
+  } else if (command.workbook) return { ok: false, error: E.ANSWERS };
   const submissions: GradingSubmission[] = [];
   const answers = ordered.flatMap((response) => {
     if (!response) return [];
@@ -315,7 +349,8 @@ export function applyAssessmentRuntime(
       submitting &&
       payload.kind === QUESTION_KINDS.ESSAY &&
       session.source.kind !== SOURCE.PACK &&
-      session.source.kind !== SOURCE.PERSONAL
+      session.source.kind !== SOURCE.PERSONAL &&
+      !(session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
         ? `${attempt.id}:${response.revisionId}:submission`
         : null;
     if (manualSubmissionId)
@@ -356,12 +391,19 @@ export function applyAssessmentRuntime(
   if (submissions.some((sub) => !sub.rubricId)) return { ok: false, error: E.ANSWERS };
   const receipt =
     command.kind === A.SUBMIT
-      ? { id: `${attempt.id}:receipt`, signature: responseSignature(ordered.filter((r) => r !== undefined)) }
+      ? {
+          id: `${attempt.id}:receipt`,
+          signature: responseSignature(
+            ordered.filter((r) => r !== undefined),
+            command.workbook,
+          ),
+        }
       : undefined;
   const next = replaceAttempt(model, {
     ...attempt,
     revision: (attempt.revision ?? 0) + 1,
     answers,
+    ...(command.workbook ? { workbook: structuredClone(command.workbook) } : {}),
     state: command.kind === A.SUBMIT ? S.SUBMITTED : S.ACTIVE,
     submittedAt: command.kind === A.SUBMIT ? actor.now : null,
     receipt,

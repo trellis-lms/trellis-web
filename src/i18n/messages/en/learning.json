@@ -49,7 +49,9 @@
     "privacy": "Data choices",
     "previewSoon": "Not available in this preview yet",
     "assessmentSessions": "Assessment sessions",
-    "myClasses": "My classes"
+    "myClasses": "My classes",
+    "workbooks": "Workbooks",
+    "revisions": "Feedback and revisions"
   },
   "languages": {
     "english": "English",
@@ -600,7 +602,9 @@
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
     "essay": "Essay",
-    "trueFalse": "True / false"
+    "trueFalse": "True / false",
+    "matching": "Matching",
+    "ordering": "Ordering"
   },
   "questionDifficulties": {
     "easy": "Easy",

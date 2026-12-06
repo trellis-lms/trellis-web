@@ -10,11 +10,13 @@ export function recordSessionGradeActivity(
 ): InstructorModel {
   let next = after;
   for (const grade of after.gradingSubmissions.filter(
-    (s) => s.revision !== before.gradingSubmissions.find((old) => old.id === s.id)?.revision,
+    (s) => s.grades.length > (before.gradingSubmissions.find((old) => old.id === s.id)?.grades.length ?? 0),
   )) {
     for (const session of after.assessmentSessions.filter((s) =>
       s.participants.some((p) =>
-        participantAttempt(after, s, p)?.answers.some((a) => a.manualSubmissionId === grade.id),
+        participantAttempt(after, s, p)?.answers.some(
+          (a) => a.manualSubmissionId === (grade.revisionInfo?.rootId ?? grade.id),
+        ),
       ),
     )) {
       next = withActivity(next, {

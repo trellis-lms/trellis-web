@@ -11,6 +11,7 @@ import { authoringAssetId } from "@/entities/instructor/courses/authoringDocumen
 import { instructorCanReadCourse } from "@/entities/instructor/model/instructor.preview";
 export function instructorResourceCommands(
   store: InstructorPreviewStore,
+  workbookNow?: () => string,
 ): Pick<
   InstructorContextValue,
   | "setSessionInProgress"
@@ -43,7 +44,15 @@ export function instructorResourceCommands(
       try {
         const { applySessionCommand } =
           await import("@/entities/instructor/sessions/assessmentSession.preview");
-        return store.run(command, generation, applySessionCommand);
+        const source =
+          command.kind === "sessionCreated"
+            ? command.source
+            : store.getModel().assessmentSessions.find((s) => s.id === command.sessionId)?.source;
+        const actor =
+          source?.kind === "workbook" && workbookNow
+            ? { ...store.getActor(), now: workbookNow() }
+            : store.getActor();
+        return store.run(command, generation, applySessionCommand, actor);
       } catch {
         return { ok: false, error: INSTRUCTOR_ERRORS.FAILURE };
       }

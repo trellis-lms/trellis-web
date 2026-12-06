@@ -54,6 +54,7 @@ export function writeCachedShares(envelopes: PackEnvelope[], revoked: string[]) 
         revoked: true,
         questions: "",
         questionRefs: [],
+        workbooks: [],
         resources: [],
         recall: [],
       });

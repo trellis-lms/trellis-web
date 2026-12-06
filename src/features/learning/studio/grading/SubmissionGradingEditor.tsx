@@ -1,4 +1,5 @@
 "use client";
+import { GradingTasksEditor } from "./GradingTasksEditor";
 import dynamic from "next/dynamic";
 import { scoreUnits } from "@/entities/learning/assessment/scoring";
 import { useState, type FormEvent } from "react";
@@ -97,6 +98,7 @@ export function SubmissionGradingEditor({ submission }: { submission: GradingSub
           onChange={(feedback) => change({ feedback })}
           rows={4}
         />
+        <GradingTasksEditor draft={draft} rubric={context.rubric} submission={submission} onChange={change} />
         <div className="flex flex-wrap items-center gap-3">
           <Button
             size="sm"

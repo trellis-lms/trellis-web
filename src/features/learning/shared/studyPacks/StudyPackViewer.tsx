@@ -1,4 +1,5 @@
 "use client";
+import { WorkbookBlocks } from "../workbooks/WorkbookBlocks";
 import { HStack } from "@astryxdesign/core/Stack";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -88,6 +89,27 @@ export function StudyPackViewer({
           <li key={item.order} className="min-w-0 space-y-2 py-4">
             <h3 className="font-medium break-words">{item.available ? item.title : t("unavailable")}</h3>
             <p className="text-xs text-fg-muted">{t(`itemKinds.${item.kind}`)}</p>
+            {item.available && item.kind === K.WORKBOOK && item.view ? (
+              <>
+                <WorkbookBlocks view={item.view} />
+                {!guest ? (
+                  <Button
+                    variant="secondary"
+                    label={t("practice")}
+                    onClick={async () => {
+                      const result = await packs.workbookPractice(
+                        item.workbookId,
+                        item.revisionId,
+                        token,
+                        area,
+                      );
+                      if (result.ok) setSessionId(result.sessionId ?? null);
+                      else setError(result.error);
+                    }}
+                  />
+                ) : null}
+              </>
+            ) : null}
             {item.available && item.kind === K.RESOURCE ? (
               <>
                 {item.body ? <p className="text-sm break-words whitespace-pre-wrap">{item.body}</p> : null}
@@ -189,7 +211,7 @@ export function StudyPackViewer({
         ) : null}
       </HStack>
       <AssessmentRuntimeContext.Provider value={runtime}>
-        {sessionIds.map((id) => (
+        {[...new Set([...sessionIds, ...(sessionId ? [sessionId] : [])])].map((id) => (
           <LearnerAssessmentRuntime key={id} sessionId={id} />
         ))}
       </AssessmentRuntimeContext.Provider>

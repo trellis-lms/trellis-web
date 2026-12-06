@@ -13,7 +13,9 @@ export function releasePracticeResult(
   const session = model.assessmentSessions.find(
     (s) =>
       s.id === sessionId &&
-      (s.source.kind === ASSESSMENT_SOURCE_KINDS.PACK || s.source.kind === ASSESSMENT_SOURCE_KINDS.PERSONAL),
+      (s.source.kind === ASSESSMENT_SOURCE_KINDS.PACK ||
+        s.source.kind === ASSESSMENT_SOURCE_KINDS.PERSONAL ||
+        (s.source.kind === ASSESSMENT_SOURCE_KINDS.WORKBOOK && Boolean(s.source.practiceOwnerId))),
   );
   const participant = session?.participants.find((p) => p.userId === actor.userId);
   const result = session && participant && participantResult(model, session, participant);
@@ -42,6 +44,8 @@ export function releasePracticeResult(
               {
                 learnerId: participant.learnerId,
                 signature: result.signature,
+                attemptId: result.attempt.id,
+                gradeRefs: result.gradeRefs,
                 policyRevision: session.policyRevision,
                 channels: allowedDisclosures(model, session, participant),
                 at: actor.now,

@@ -5,7 +5,6 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { BookOpen, Clock, Flame } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CATALOG_COURSES } from "@/entities/learning/courses/course.fixtures";
 import { COURSE_PROGRESS, PROGRESS_SUMMARY } from "@/entities/learning/progress/progress.fixtures";
 import type { CourseProgressRow } from "@/entities/learning/progress/progress.types";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -19,14 +18,19 @@ import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Section } from "@astryxdesign/core/Section";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { AsOfBadge } from "../../shell/AsOfBadge";
+
 import { PageHeading } from "../../shell/PageHeading";
-import { CourseArtwork } from "../../shared/CourseArtwork";
+import dynamic from "next/dynamic";
 import { useDurationLabel } from "@/features/learning/hooks/useDurationLabel";
+
+const AsOfBadge = dynamic(() => import("../../shell/AsOfBadge").then((module) => module.AsOfBadge));
+
+const CourseProgressArtwork = dynamic(() =>
+  import("./CourseProgressArtwork").then((module) => module.CourseProgressArtwork),
+);
 
 const COURSE_LIST_EDGE = "flush" as const;
 const COURSE_LIST_DENSITY = "balanced" as const;
-const COURSE_ARTWORK_SIZES = "44px";
 
 /** M4 — progress and grades. The summary is a projection; the grade is not. */
 export function LearnerProgressPage() {
@@ -132,24 +136,12 @@ function ProgressStat({ icon, label, value }: { icon: LucideIcon; label: string;
 
 function CourseProgressItem({ course }: { course: CourseProgressRow }) {
   const t = useTranslations("learning.progressPage");
-  const courseArt = CATALOG_COURSES.find((catalogCourse) => catalogCourse.slug === course.slug)?.art;
 
   return (
     <ListItem
       href={LEARNING_ROUTES.learnCourse(course.slug)}
       align="start"
-      startContent={
-        courseArt ? (
-          <CourseArtwork
-            art={courseArt}
-            title=""
-            sizes={COURSE_ARTWORK_SIZES}
-            className="size-11 shrink-0 rounded-control"
-          />
-        ) : (
-          <Icon icon={BookOpen} size="md" className="text-fg-subtle" />
-        )
-      }
+      startContent={<CourseProgressArtwork slug={course.slug} />}
       label={<Text weight="semibold">{course.title}</Text>}
       description={
         <VStack gap={2} className="mt-1 min-w-0">

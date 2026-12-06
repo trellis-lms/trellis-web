@@ -44,6 +44,7 @@ export function useStudyPackWorkspace(
   actorFor: (area: ContentArea) => PackActor,
   learnerSources: () => PackSources,
   learnerGeneration: () => number,
+  workbookNow?: () => string,
 ) {
   useSyncExternalStore(subscribePackCache, packCacheRevision, packCacheServerRevision);
   const sources = (): PackSources => ({ ...learnerSources(), sharedRecall: cachedShareSources() });
@@ -159,10 +160,38 @@ export function useStudyPackWorkspace(
         view = model && sharedPackView(model, share.token, actorFor(area), sources());
       return view ? { view, token: share.token } : null;
     },
+    workbookPractice: async (id, revisionId, token, area) => {
+      const { applyWorkbook } = await import("@/entities/learning/workbooks/workbook.preview");
+      const actor = actorFor(area),
+        before = store.getModel(),
+        model = token ? forToken(before, token) : rights(before);
+      if (!model) return { ok: false, error: E.REVOKED };
+      const result = applyWorkbook(
+        model,
+        { kind: "practiceWorkbook", workbookId: id, revisionId, token },
+        {
+          actor: { ...actor, now: workbookNow?.() ?? actor.now, persona: "personal", outcome: "success" },
+          sources: sources(),
+        },
+      );
+      if (!result.outcome.ok) return { ok: false, error: E.ACCESS };
+      store.commit(result.model);
+      return { ok: true, sessionId: result.outcome.sessionId };
+    },
     candidates: (area) => {
       const actor = actorFor(area),
         model = store.model;
       return [
+        ...model.workbooks
+          .filter((w) => !w.archived && w.ownerId === actor.userId)
+          .flatMap((w) =>
+            w.versions.map((v) => ({
+              item: { kind: K.WORKBOOK, workbookId: w.id, revisionId: v.id },
+              title: v.title,
+              version: v.number,
+              key: packItemKey({ kind: K.WORKBOOK, workbookId: w.id, revisionId: v.id }),
+            })),
+          ),
         ...model.questionBank.flatMap((q) =>
           q.revisions
             .filter((r) => questionShareable(model, r.id, actor.userId))
@@ -238,6 +267,8 @@ export function useStudyPackWorkspace(
         () => actorFor(area),
         () => generation(area),
         rights,
+        workbookNow,
+        sources,
       ),
     guestRuntime: (id) =>
       assessmentRuntimeWorkspace(
@@ -245,6 +276,8 @@ export function useStudyPackWorkspace(
         () => guestActor(id),
         () => generation(CONTENT_AREAS.LEARNING),
         rights,
+        workbookNow,
+        sources,
       ),
     saveGuest: async (token, guestId, area) => {
       const access = activeShareRevision(rights(store.getModel()), token);
@@ -274,6 +307,8 @@ export function useStudyPackWorkspace(
           revisionId: a.revisionId,
           text: a.text,
           selectedOptionIds: [...a.selectedOptionIds],
+          ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
+          ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
         })),
       };
       if (actorFor(area).guest) {
@@ -294,5 +329,5 @@ export function useStudyPackWorkspace(
       return result;
     },
   };
-  return { api, rights };
+  return { api, rights, sync };
 }

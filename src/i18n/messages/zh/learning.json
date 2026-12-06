@@ -49,7 +49,9 @@
     "privacy": "数据选择",
     "previewSoon": "此预览暂不可用",
     "assessmentSessions": "测评场次",
-    "myClasses": "我的班级"
+    "myClasses": "我的班级",
+    "workbooks": "学习作业本",
+    "revisions": "反馈与修订"
   },
   "languages": {
     "english": "英语",
@@ -600,7 +602,9 @@
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
     "essay": "Essay",
-    "trueFalse": "判断题"
+    "trueFalse": "判断题",
+    "matching": "配对",
+    "ordering": "排序"
   },
   "questionDifficulties": {
     "easy": "Easy",

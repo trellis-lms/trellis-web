@@ -1,3 +1,4 @@
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import {
   Home,
   BookOpen,
@@ -18,6 +19,8 @@ export const LEARNER_PREVIEW_NAV: readonly NavGroup[] = [
       { key: "dashboard", icon: Home, href: R.home },
       { key: "myCourses", icon: BookOpen, href: R.courses, matchDescendants: true },
       { key: "practiceLibrary", icon: Library, href: R.library, matchDescendants: true },
+      { key: "workbooks", icon: BookOpen, href: WORKBOOK_ROUTES.learning },
+      { key: "revisions", icon: RotateCcw, href: WORKBOOK_ROUTES.revisions },
       { key: "practiceReview", icon: RotateCcw, href: R.review, matchDescendants: true },
       { key: "studyPlan", icon: Calendar, href: R.studyPlan },
       { key: "progress", icon: BarChart3, href: R.progress },

@@ -1,4 +1,5 @@
 "use client";
+import { StructuredQuestionEditor } from "./StructuredQuestionEditor";
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -368,6 +369,8 @@ export function QuestionAuthoringForm({
             )}
           </div>
         </fieldset>
+      ) : input.kind === QUESTION_KINDS.MATCHING || input.kind === QUESTION_KINDS.ORDERING ? (
+        <StructuredQuestionEditor value={input} onChange={change} />
       ) : input.kind === QUESTION_KINDS.SHORT_ANSWER ? (
         <TextArea
           label={t("acceptedAnswers")}

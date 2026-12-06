@@ -49,7 +49,9 @@
     "privacy": "Lựa chọn dữ liệu",
     "previewSoon": "Chưa khả dụng trong bản xem thử này",
     "assessmentSessions": "Phiên kiểm tra",
-    "myClasses": "Lớp của tôi"
+    "myClasses": "Lớp của tôi",
+    "workbooks": "Workbook",
+    "revisions": "Phản hồi và bài sửa"
   },
   "languages": {
     "english": "Tiếng Anh",
@@ -600,7 +602,9 @@
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
     "essay": "Essay",
-    "trueFalse": "Đúng / Sai"
+    "trueFalse": "Đúng / Sai",
+    "matching": "Ghép cặp",
+    "ordering": "Sắp xếp thứ tự"
   },
   "questionDifficulties": {
     "easy": "Easy",

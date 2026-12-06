@@ -1,3 +1,9 @@
+import type {
+  FeedbackTask,
+  RevisionInfo,
+  RevisionRequest,
+  TaskEvent,
+} from "@/entities/learning/revisions/revision.types";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { InstructorModel, InstructorError, InstructorPersona } from "../model/instructor.types";
 import type { GRADING_ACTIONS, GRADING_ERRORS, GRADING_DELEGATION_STATES } from "./grading.constants";
@@ -16,6 +22,7 @@ export type GradeEntry = {
   scores: Record<string, number>;
   feedback: string;
   reason: string;
+  tasks?: FeedbackTask[];
 };
 export type GradingSubmission = {
   id: string;
@@ -35,6 +42,9 @@ export type GradingSubmission = {
   response: string;
   attachments: { name: string; mimeType: string; sizeBytes: number }[];
   grades: GradeEntry[];
+  revisionInfo?: RevisionInfo;
+  revisionRequests?: RevisionRequest[];
+  taskEvents?: TaskEvent[];
 };
 export type SubmissionDelegation = {
   id: string;
@@ -52,6 +62,7 @@ export type GradingDraft = {
   scores: Record<string, string>;
   feedback: string;
   reason: string;
+  tasks?: FeedbackTask[];
 };
 export type GradingCommand = {
   kind: typeof GRADING_ACTIONS.RECORD;
