@@ -1,3 +1,5 @@
+import { classroomClass } from "@/entities/learning/classroom/classroom.access";
+import { CLASSROOM_LIMITS } from "@/entities/learning/classroom/classroom.constants";
 import { structuredResponseText } from "@/entities/learning/assessment/question.interactions";
 import { packQuestionIds } from "@/entities/learning/studyPacks/studyPack.sources";
 import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
@@ -68,6 +70,20 @@ export function canReadSession(
   session: AssessmentSession,
   userId?: string,
 ): boolean {
+  if (session.source.kind === SOURCE.CLASSROOM)
+    return (
+      session.source.ownerId === userId &&
+      Boolean(
+        classroomClass(model, session.classId ?? "", {
+          userId: userId ?? "",
+          name: "",
+          now: "",
+          available: true,
+          persona,
+          outcome: "success",
+        }),
+      )
+    );
   if (session.source.kind === SOURCE.WORKBOOK) {
     const source = deliverySnapshot(model, session);
     return (
@@ -102,6 +118,22 @@ export function eligibleSessionLearners(
     return session.participants.flatMap((p) =>
       p.userId ? [{ id: p.learnerId, studentId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
     );
+  if (session.source.kind === SOURCE.CLASSROOM) {
+    const source = session.source,
+      cohort = classroomClass(model, session.classId ?? "", {
+        userId: source.ownerId,
+        name: "",
+        now: "",
+        available: true,
+        persona,
+        outcome: "success",
+      });
+    return cohort
+      ? cohort.members
+          .filter((m) => m.id !== cohort.instructorId)
+          .map((m) => ({ id: `${cohort.id}:${m.id}`, studentId: m.id, name: m.name, cohortId: cohort.id }))
+      : [];
+  }
   if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
     return personalAudience(model, session);
   return model.managedLearners.filter(
@@ -402,25 +434,32 @@ export function sessionPreflight(
   if (
     !deliverySnapshot(model, session) ||
     (session.source.kind !== SOURCE.WORKBOOK &&
+      session.source.kind !== SOURCE.CLASSROOM &&
       !deliverySnapshot(model, session)?.questionRevisionIds.length) ||
     deliverySnapshot(model, session)?.questionRevisionIds.some((id) => {
       const q = resolveQuestionRevision(model, id);
       if (
         session.settings.mode === SESSION_MODES.EXAM &&
-        model.packShares.some(
-          (share) =>
-            !share.revoked &&
-            model.studyPacks.some(
-              (pack) =>
-                pack.id === share.packId &&
-                !pack.archived &&
-                pack.versions.some(
-                  (version) =>
-                    version.id === share.revisionId &&
-                    packQuestionIds(model, pack, version.id, false).includes(id),
-                ),
-            ),
-        )
+        (model.assessmentSessions.some(
+          (s) =>
+            s.source.kind === SOURCE.CLASSROOM &&
+            s.source.questionRevisionId === id &&
+            s.state !== S.CANCELLED,
+        ) ||
+          model.packShares.some(
+            (share) =>
+              !share.revoked &&
+              model.studyPacks.some(
+                (pack) =>
+                  pack.id === share.packId &&
+                  !pack.archived &&
+                  pack.versions.some(
+                    (version) =>
+                      version.id === share.revisionId &&
+                      packQuestionIds(model, pack, version.id, false).includes(id),
+                  ),
+              ),
+          ))
       )
         return true;
       if (!q || (session.source.kind === SOURCE.COURSE && q.question.courseSlug !== session.courseSlug))
@@ -438,6 +477,16 @@ export function sessionPreflight(
         sumScorePoints(rubric.criteria.map((item) => item.max)) !== scorePoints(units)
       );
     })
+  )
+    errors.push(CHECK.SOURCE);
+  if (
+    session.source.kind === SOURCE.CLASSROOM &&
+    (settings.mode !== SESSION_MODES.PRACTICE ||
+      !settings.opensAt ||
+      !settings.closesAt ||
+      Date.parse(settings.closesAt) - Date.parse(settings.opensAt) >
+        CLASSROOM_LIMITS.MINUTES * CLASSROOM_LIMITS.MINUTE_MS ||
+      eligibleSessionLearners(model, session, persona).length > CLASSROOM_LIMITS.PARTICIPANTS)
   )
     errors.push(CHECK.SOURCE);
   if (
@@ -536,7 +585,11 @@ export function sessionParticipantProfile(
   session: AssessmentSession,
   p: SessionParticipant,
 ) {
-  if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
+  if (
+    session.source.kind === SOURCE.STANDALONE ||
+    session.source.kind === SOURCE.WORKBOOK ||
+    session.source.kind === SOURCE.CLASSROOM
+  )
     return p.userId && p.cohortId
       ? { id: p.learnerId, studentId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
       : null;

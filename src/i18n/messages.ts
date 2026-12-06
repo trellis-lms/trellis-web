@@ -21,6 +21,7 @@ export const NAMESPACES = [
   "studyPacks",
   "personalPrep",
   "workbooks",
+  "classroom",
   "richText",
   "learnerTutor",
   "learnerVoice",

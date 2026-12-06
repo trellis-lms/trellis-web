@@ -1,4 +1,5 @@
 "use client";
+import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import dynamic from "next/dynamic";
 import { useState } from "react";
@@ -52,6 +53,13 @@ export function SessionWorkspace({
   );
   if (!session)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
+  if (session.source.kind === "classroom")
+    return (
+      <Button
+        label={t("back")}
+        href={CLASSROOM_ROUTES.teachingSession(session.source.parentSessionId ?? session.id)}
+      />
+    );
   const source = sessionSource(preview.model, session),
     manage = canManageSession(preview.persona),
     actions: SessionAction[] = [];

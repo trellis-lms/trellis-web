@@ -34,7 +34,10 @@ export function questionShareable(model: InstructorModel, revisionId: string, ow
   const entry = resolveQuestionRevision(model, revisionId);
   const bank = entry && model.questionBanks.find((b) => b.id === entry.question.bankId);
   if (!entry || !bank || bank.scope !== INSTRUCTOR_SCOPES.PERSONAL || bank.ownerId !== ownerId) return false;
-  return !model.assessmentSessions.some(
+  return !questionUsedInExam(model, revisionId);
+}
+export function questionUsedInExam(model: InstructorModel, revisionId: string): boolean {
+  return model.assessmentSessions.some(
     (s) =>
       s.settings.mode === SESSION_MODES.EXAM &&
       s.state !== SESSION_STATES.CANCELLED &&

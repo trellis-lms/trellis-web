@@ -36,6 +36,7 @@ export function SessionListPage() {
     }).length;
   const sessions = preview.model.assessmentSessions.filter(
     (s) =>
+      s.source.kind !== "classroom" &&
       canReadSession(preview.model, preview.persona, s, preview.userId) &&
       (!attentionOnly || attention(s) > 0) &&
       (course === ALL || s.courseSlug === course) &&

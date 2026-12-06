@@ -13,6 +13,43 @@ import { scorePoints, scoreUnits } from "./scoring";
 /** Both deliveries resolve immutable content; standalone never manufactures a course/version. */
 export function deliverySnapshot(model: InstructorModel, session: AssessmentSession) {
   if (session.assessmentId !== session.source.assessmentId) return null;
+  if (session.source.kind === SOURCE.CLASSROOM) {
+    const source = session.source,
+      payload = source.questionRevisionId
+        ? resolveQuestionRevision(model, source.questionRevisionId)?.revision.payload
+        : null;
+    const cohort = model.teachingCohorts.find(
+      (c) => c.id === session.classId && c.instructorId === source.ownerId && c.scope === source.scope,
+    );
+    const parent = source.parentSessionId
+      ? model.assessmentSessions.find(
+          (s) =>
+            s.id === source.parentSessionId &&
+            s.source.kind === SOURCE.CLASSROOM &&
+            s.source.ownerId === source.ownerId &&
+            s.classId === session.classId &&
+            Boolean(s.classroom),
+        )
+      : null;
+    if (
+      !cohort ||
+      !source.assessmentId ||
+      (source.parentSessionId
+        ? !parent || !source.roundId || !payload || payload.kind === QUESTION_KINDS.ESSAY
+        : Boolean(source.questionRevisionId || source.roundId))
+    )
+      return null;
+    return {
+      title: session.settings.name,
+      questionRevisionIds: source.questionRevisionId ? [source.questionRevisionId] : [],
+      pointUnits: source.questionRevisionId
+        ? { [source.questionRevisionId]: scoreUnits(payload?.points ?? 0) ?? 0 }
+        : {},
+      rubricIds: {},
+      ownerId: source.ownerId,
+      scope: source.scope,
+    };
+  }
   if (session.source.kind === SOURCE.WORKBOOK) return workbookSnapshot(model, session.source);
   if (session.source.kind === SOURCE.PERSONAL)
     return {

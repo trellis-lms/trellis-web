@@ -1,3 +1,4 @@
+import type { ClassroomSource } from "../classroom/classroom.types";
 import type { StudyPackAssessmentSource } from "../studyPacks/studyPack.types";
 import type { InstructorScope } from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
@@ -16,6 +17,7 @@ export type StandaloneAssessmentSource = {
 import type { PersonalPracticeSource } from "../personalization/examPrep.types";
 import type { WorkbookAssessmentSource } from "../workbooks/workbook.types";
 export type AssessmentSource =
+  | ClassroomSource
   | WorkbookAssessmentSource
   | PersonalPracticeSource
   | CourseAssessmentSource

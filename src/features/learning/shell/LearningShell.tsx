@@ -1,4 +1,5 @@
 "use client";
+import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
 
 import {
   Award,
@@ -112,6 +113,7 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
       { key: "assignments", icon: NotebookPen, href: STUDIO_ROUTES.studioAssignments },
       { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },
       { key: "workbooks", icon: NotebookPen, href: WORKBOOK_ROUTES.teaching },
+      { key: "classroom", icon: MessageSquare, href: CLASSROOM_ROUTES.teaching },
       { key: "certificates", icon: Award, href: STUDIO_ROUTES.studioCertificates },
       { key: "resources", icon: Folder, href: STUDIO_ROUTES.studioResources },
     ],

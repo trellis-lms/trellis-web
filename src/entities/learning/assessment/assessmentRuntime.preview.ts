@@ -1,3 +1,4 @@
+import { classroomRoundAllowed } from "../classroom/classroom.access";
 import type { WorkbookProgress } from "../workbooks/workbook.types";
 import { workbookReadable, validWorkbookProgress } from "../workbooks/workbook.sources";
 import { structuredAnswerCorrect, validStructuredResponse } from "./question.interactions";
@@ -58,6 +59,14 @@ export function canRuntimeParticipate(
   p: SessionParticipant,
   actor: RuntimeActor,
 ) {
+  if (session.source.kind === SOURCE.CLASSROOM)
+    return Boolean(
+      session.source.parentSessionId &&
+      session.source.roundId &&
+      !p.restricted &&
+      !p.invalidated &&
+      classroomRoundAllowed(model, session.source.parentSessionId, session.source.roundId, actor, session.id),
+    );
   if (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
     return (
       actor.available &&

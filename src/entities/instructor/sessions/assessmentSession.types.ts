@@ -1,3 +1,4 @@
+import type { ClassroomData } from "@/entities/learning/classroom/classroom.types";
 import type {
   SESSION_LATE_POLICIES,
   SESSION_ASSISTANCE,
@@ -64,6 +65,7 @@ export type SessionSourceRef =
   | { source: Extract<AssessmentSource, { kind: "course" }>; courseSlug: string; versionId: string }
   | { source: Exclude<AssessmentSource, { kind: "course" }>; courseSlug?: never; versionId?: never };
 export type AssessmentSession = SessionSourceRef & {
+  classroom?: ClassroomData;
   classId?: string;
   publishedAt?: string;
   membershipRevision?: number;

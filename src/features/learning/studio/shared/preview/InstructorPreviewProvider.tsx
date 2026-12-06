@@ -1,4 +1,6 @@
 "use client";
+import { ClassroomContext } from "@/features/learning/shared/classroom/ClassroomContext";
+import { useClassroomWorkspace } from "../workspaces/useClassroomWorkspace";
 import { WorkbookContext } from "@/features/learning/shared/workbooks/WorkbookContext";
 import { useWorkbookWorkspace } from "../workspaces/useWorkbookWorkspace";
 import { PersonalPrepContext } from "@/features/learning/shared/personalPrep/PersonalPrepContext";
@@ -115,6 +117,22 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     packs.sync,
   );
   const personalPrep = usePersonalPrepWorkspace(store, learner, packs.api, packs.rights);
+  const classroom = useClassroomWorkspace(
+    store,
+    (area) => {
+      const a = contentActor(area);
+      return {
+        ...a,
+        userId: a.userId ?? "",
+        name: a.displayName ?? "",
+        available: Boolean(user) && a.persona !== INSTRUCTOR_PERSONAS.NONE,
+        now: learner.getNow(),
+      };
+    },
+    () => learner.getGeneration() + learner.getClockGeneration(),
+    learner.getNow,
+    packs.rights,
+  );
   const runtime = useConnectedAssessmentWorkspace(
     store,
     () => {
@@ -257,9 +275,13 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     >
       <StudyPackContext.Provider value={packs.api}>
         <PersonalPrepContext.Provider value={personalPrep}>
-          <WorkbookContext.Provider value={workbooks}>
-            <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
-          </WorkbookContext.Provider>
+          <ClassroomContext.Provider value={classroom}>
+            <WorkbookContext.Provider value={workbooks}>
+              <AssessmentRuntimeContext.Provider value={runtime}>
+                {children}
+              </AssessmentRuntimeContext.Provider>
+            </WorkbookContext.Provider>
+          </ClassroomContext.Provider>
         </PersonalPrepContext.Provider>
       </StudyPackContext.Provider>
     </InstructorContext.Provider>

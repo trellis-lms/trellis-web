@@ -1,3 +1,4 @@
+import { classroomMember } from "../classroom/classroom.access";
 import type { PackSources } from "../studyPacks/studyPack.types";
 import { workbookView } from "../workbooks/workbook.selectors";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
@@ -18,8 +19,20 @@ export function learnerDeliveries(
 ) {
   if (!baseActor.available) return [];
   return model.assessmentSessions.flatMap((session) => {
+    if (session.source.kind === "classroom") {
+      const source = session.source;
+      const room = source.parentSessionId && classroomMember(model, source.parentSessionId, baseActor);
+      if (
+        !room ||
+        !room.data.joinedIds.includes(baseActor.userId) ||
+        !room.data.rounds.some((r) => r.id === source.roundId && r.sessionId === session.id)
+      )
+        return [];
+    }
     const actor =
-      session.source.kind === "workbook" && workbookNow ? { ...baseActor, now: workbookNow } : baseActor;
+      (session.source.kind === "workbook" || session.source.kind === "classroom") && workbookNow
+        ? { ...baseActor, now: workbookNow }
+        : baseActor;
     const p = runtimeParticipant(session, actor),
       snapshot = deliverySnapshot(model, session);
     if (!p || !snapshot || (!session.publishedAt && session.state === SESSION_STATES.DRAFT)) return [];
@@ -113,6 +126,7 @@ export function learnerDeliveries(
               )
             : undefined,
         personalPractice:
+          session.source.kind === "classroom" ||
           session.source.kind === "studyPack" ||
           session.source.kind === "personalPractice" ||
           (session.source.kind === "workbook" && Boolean(session.source.practiceOwnerId)),

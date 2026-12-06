@@ -41,8 +41,9 @@ export function assessmentRuntimeWorkspace(
       if (generation !== getGeneration()) return { ok: false, error: RUNTIME_ERRORS.CONFLICT };
       const model = prepare(store.getModel());
       const actor =
-        model.assessmentSessions.find((s) => s.id === command.sessionId)?.source.kind === "workbook" &&
-        workbookNow
+        ["workbook", "classroom"].includes(
+          model.assessmentSessions.find((s) => s.id === command.sessionId)?.source.kind ?? "",
+        ) && workbookNow
           ? { ...getActor(), now: workbookNow() }
           : getActor();
       const result = applyAssessmentRuntime(model, command, actor);
