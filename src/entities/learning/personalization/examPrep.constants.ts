@@ -21,6 +21,8 @@ export const PREP_TASK_STATES = {
   DONE: "done",
 } as const;
 export const PREP_PURPOSES = {
+  MASTERY: "mastery",
+  TIMED: "timed",
   TASK: "task",
   MOCK: "mock",
   RETRY: "retry",

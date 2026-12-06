@@ -1,3 +1,4 @@
+import type { PracticeModeRun } from "@/entities/learning/practiceModes/practiceMode.types";
 import type { ClassroomData } from "@/entities/learning/classroom/classroom.types";
 import type {
   SESSION_LATE_POLICIES,
@@ -66,6 +67,7 @@ export type SessionSourceRef =
   | { source: Exclude<AssessmentSource, { kind: "course" }>; courseSlug?: never; versionId?: never };
 export type AssessmentSession = SessionSourceRef & {
   classroom?: ClassroomData;
+  practiceGame?: PracticeModeRun;
   classId?: string;
   publishedAt?: string;
   membershipRevision?: number;

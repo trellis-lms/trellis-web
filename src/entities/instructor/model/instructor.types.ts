@@ -1,3 +1,7 @@
+import type {
+  PracticeGamePreferences,
+  PracticeMilestone,
+} from "@/entities/learning/practiceModes/practiceMode.types";
 import type { FeedbackTemplate } from "@/entities/learning/revisions/revision.types";
 import type {
   StudyPack,
@@ -66,6 +70,8 @@ export type InstructorCourse = {
 import type { QuestionFamily } from "../questions/questionFamily.types";
 import type { Workbook } from "@/entities/learning/workbooks/workbook.types";
 export type InstructorModel = {
+  practiceGamePreferences: Record<string, PracticeGamePreferences>;
+  practiceMilestones: PracticeMilestone[];
   feedbackTemplates: FeedbackTemplate[];
   workbooks: Workbook[];
   questionFamilies: QuestionFamily[];

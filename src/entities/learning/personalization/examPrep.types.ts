@@ -92,7 +92,7 @@ export type PersonalPracticeSource = {
   assessmentId: string;
   ownerId: string;
   origin: PrepSource;
-  goalId: string;
+  goalId?: string;
   questionRevisionIds: readonly string[];
   pointUnits: Readonly<Record<string, number>>;
   purpose: (typeof PREP_PURPOSES)[keyof typeof PREP_PURPOSES];

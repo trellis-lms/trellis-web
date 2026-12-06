@@ -1,6 +1,8 @@
 "use client";
 import { ClassroomContext } from "@/features/learning/shared/classroom/ClassroomContext";
+import { PracticeModeContext } from "@/features/learning/shared/practiceModes/PracticeModeContext";
 import { useClassroomWorkspace } from "../workspaces/useClassroomWorkspace";
+import { usePracticeModeWorkspace } from "../workspaces/usePracticeModeWorkspace";
 import { WorkbookContext } from "@/features/learning/shared/workbooks/WorkbookContext";
 import { useWorkbookWorkspace } from "../workspaces/useWorkbookWorkspace";
 import { PersonalPrepContext } from "@/features/learning/shared/personalPrep/PersonalPrepContext";
@@ -133,6 +135,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     learner.getNow,
     packs.rights,
   );
+  const practiceModes = usePracticeModeWorkspace(store, learner, packs.api, personalPrep, packs.rights);
   const runtime = useConnectedAssessmentWorkspace(
     store,
     () => {
@@ -276,11 +279,13 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       <StudyPackContext.Provider value={packs.api}>
         <PersonalPrepContext.Provider value={personalPrep}>
           <ClassroomContext.Provider value={classroom}>
-            <WorkbookContext.Provider value={workbooks}>
-              <AssessmentRuntimeContext.Provider value={runtime}>
-                {children}
-              </AssessmentRuntimeContext.Provider>
-            </WorkbookContext.Provider>
+            <PracticeModeContext.Provider value={practiceModes}>
+              <WorkbookContext.Provider value={workbooks}>
+                <AssessmentRuntimeContext.Provider value={runtime}>
+                  {children}
+                </AssessmentRuntimeContext.Provider>
+              </WorkbookContext.Provider>
+            </PracticeModeContext.Provider>
           </ClassroomContext.Provider>
         </PersonalPrepContext.Provider>
       </StudyPackContext.Provider>

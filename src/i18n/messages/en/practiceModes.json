@@ -1,0 +1,51 @@
+{
+  "title": "Practice modes",
+  "intro": "Practice independently, recover mistakes or choose an optional timer. Your academic grades stay separate.",
+  "mock": "Deterministic local preview. No AI service required; progress resets on reload.",
+  "packs": "Open study packs",
+  "source": "Question source",
+  "select": "Select",
+  "mode": "Practice mode",
+  "count": "Question count",
+  "minutes": "Time limit in minutes",
+  "available": "{count} eligible objective questions",
+  "shortage": "Choose fewer questions or another source. Recovery requires recorded mistakes.",
+  "start": "Start practice",
+  "saved": "Saved",
+  "alreadySaved": "Already recorded; no duplicate reward",
+  "preferences": "Optional milestones",
+  "preferencesNote": "Hidden by default. One award per milestone for this account, without streaks or missed-day penalties. Delayed recovery needs a correct independent check at least 24 hours after the mistake.",
+  "showMilestones": "Show learning milestones",
+  "enableXp": "Enable optional XP",
+  "xp": "Practice XP: {count}",
+  "awardXp": " · {count} XP",
+  "history": "Practice history",
+  "empty": "No practice runs yet.",
+  "open": "Open practice",
+  "close": "Close practice view",
+  "claim": "Record: {name}",
+  "modes": {
+    "mastery": "Mastery run",
+    "recovery": "Mistake recovery",
+    "timed": "Timed practice"
+  },
+  "descriptions": {
+    "mastery": "Answer without hints. Only a fully correct first independent run can earn the completion milestone.",
+    "recovery": "Revisit recorded mistakes. Immediate retries and delayed verification are tracked separately.",
+    "timed": "Optional 1–60 minute limit using the same answer evaluator. Time expiry never awards completion."
+  },
+  "milestones": {
+    "independentCompletion": "Independent completion",
+    "delayedRecovery": "Delayed mistake recovery"
+  },
+  "errors": {
+    "modeAccess": "Sign in with an available learner account.",
+    "modeStale": "This request changed. Try again.",
+    "modeSource": "The source is unavailable or its access was revoked.",
+    "modeCount": "Not enough eligible questions.",
+    "modeLimit": "The 30-run preview limit has been reached.",
+    "modeRequired": "Check the source, question count and optional time limit.",
+    "modeEvidence": "No eligible independent evidence for this milestone.",
+    "modePreferences": "Enable optional milestones first."
+  }
+}

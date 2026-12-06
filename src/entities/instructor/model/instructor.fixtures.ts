@@ -158,6 +158,8 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
     submissionDelegations: createSubmissionDelegations(),
     gradeSequence: 1,
     questionBank: createAuthoredQuestions(),
+    practiceGamePreferences: {},
+    practiceMilestones: [],
     feedbackTemplates: [],
     workbooks: [],
     questionFamilies: [],

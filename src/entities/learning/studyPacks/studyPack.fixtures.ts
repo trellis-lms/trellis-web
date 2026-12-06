@@ -101,6 +101,8 @@ export function addPublicStudyPack(model: InstructorModel): InstructorModel {
 export function emptyPackModel(model: InstructorModel): InstructorModel {
   return {
     ...model,
+    practiceGamePreferences: {},
+    practiceMilestones: [],
     feedbackTemplates: [],
     workbooks: [],
     questionFamilies: [],

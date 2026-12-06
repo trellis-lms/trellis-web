@@ -1,4 +1,5 @@
 import type classroom from "./messages/en/classroom.json";
+import type practiceModes from "./messages/en/practiceModes.json";
 import type workbooks from "./messages/en/workbooks.json";
 import type learnerPrivacy from "./messages/en/learnerPrivacy.json";
 import type learnerVoice from "./messages/en/learnerVoice.json";
@@ -45,6 +46,7 @@ export type AppMessages = {
   personalPrep: typeof personalPrep;
   workbooks: typeof workbooks;
   classroom: typeof classroom;
+  practiceModes: typeof practiceModes;
   importFirst: typeof importFirst;
   richText: typeof richText;
   learnerTutor: typeof learnerTutor;

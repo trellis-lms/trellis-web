@@ -22,6 +22,7 @@ export const NAMESPACES = [
   "personalPrep",
   "workbooks",
   "classroom",
+  "practiceModes",
   "richText",
   "learnerTutor",
   "learnerVoice",

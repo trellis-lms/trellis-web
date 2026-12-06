@@ -1,15 +1,7 @@
+import { startPersonalPractice } from "../assessment/personalPractice.preview";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
-import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
-import {
-  defaultSessionSettings,
-  sessionModePreset,
-} from "@/entities/instructor/sessions/assessmentSession.defaults";
-import { SESSION_MODES, SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { ASSESSMENT_SOURCE_KINDS } from "../assessment/assessmentDefinition.constants";
-import { applyAssessmentRuntime } from "../assessment/assessmentRuntime.preview";
-import { RUNTIME_ACTIONS } from "../assessment/assessmentRuntime.constants";
-import { scoreUnits } from "../assessment/scoring";
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { PACK_ITEM_KINDS as K } from "../studyPacks/studyPack.constants";
 import { PREP_ERRORS as E, PREP_IDS } from "./examPrep.constants";
@@ -28,56 +20,21 @@ export function createPrepPractice(
   if (!questionRevisionIds.length) return { ok: false as const, error: E.SOURCE };
   const sessionId = PREP_IDS.SESSION + id,
     assessmentId = sessionId + ":assessment";
-  const pointUnits = Object.fromEntries(
-    questionRevisionIds.map((revisionId) => {
-      const p = resolveQuestionRevision(model, revisionId)?.revision.payload;
-      return [revisionId, p?.kind === QUESTION_KINDS.ESSAY ? 0 : (scoreUnits(p?.points ?? 0) ?? 0)];
-    }),
-  );
-  const session: AssessmentSession = {
-    id: sessionId,
-    source: {
+  const result = startPersonalPractice(
+    model,
+    {
       kind: ASSESSMENT_SOURCE_KINDS.PERSONAL,
       assessmentId,
       ownerId: actor.userId,
       goalId: goal.id,
       origin: structuredClone(goal.source),
       questionRevisionIds,
-      pointUnits,
       purpose,
       referenceRevisionId,
     },
-    assessmentId,
-    revision: 1,
-    policyRevision: 1,
-    publishedAt: actor.now,
-    state: SESSION_STATES.OPEN,
-    settings: {
-      ...defaultSessionSettings(goal.subject),
-      ...sessionModePreset(SESSION_MODES.PRACTICE),
-      durationMinutes: duration,
-    },
-    participants: [
-      {
-        learnerId: actor.userId,
-        userId: actor.userId,
-        name: actor.name,
-        cohortId: "",
-        restricted: false,
-        invalidated: false,
-        started: false,
-        attemptId: null,
-        attemptIds: [],
-        alias: "",
-        aliasHistory: [],
-      },
-    ],
-    releases: [],
-    receipts: [],
-  };
-  const result = applyAssessmentRuntime(
-    { ...model, assessmentSessions: [...model.assessmentSessions, session] },
-    { kind: RUNTIME_ACTIONS.START, sessionId, expectedSessionRevision: 1 },
+    sessionId,
+    goal.subject,
+    duration,
     actor,
   );
   return result.ok

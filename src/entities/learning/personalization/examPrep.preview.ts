@@ -87,6 +87,7 @@ export function applyPrepCommand(models: PrepModels, command: PrepCommand, input
       ...content,
       assessmentSessions: content.assessmentSessions.filter((s) => !ids.has(s.id)),
       assessmentAttempts: content.assessmentAttempts.filter((a) => !attempts.has(a.id)),
+      practiceMilestones: content.practiceMilestones.filter((r) => r.ownerId !== actor.userId),
       packClaims: content.packClaims.filter((r) => r.ownerId !== actor.userId),
     };
     learning = {
