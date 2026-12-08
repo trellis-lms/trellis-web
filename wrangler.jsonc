@@ -1,0 +1,15 @@
+// Cloudflare Workers deployment through the OpenNext adapter: docs/deploy-cloudflare.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must equal the Worker's name in the Cloudflare dashboard, or the deploy creates a second one.
+  "name": "trellis-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-03",
+  // nodejs_compat: Next.js server code needs Node APIs.
+  // global_fetch_strictly_public: a fetch to this zone goes over the internet, not around the Worker.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Without this a deploy deletes variables set in the dashboard, such as TRELLIS_BACKEND_URL.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+}
