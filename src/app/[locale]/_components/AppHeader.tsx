@@ -2,6 +2,7 @@
 
 import { AdminNavigationLink } from "@/features/auth/forms/AdminNavigationLink";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
+import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
 import { GraduationCap, Menu, Search, X } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -117,6 +118,7 @@ export function AppHeader() {
             </Link>
           ))}
           <AdminNavigationLink className="self-start md:hidden" />
+          <RegisterMenuLink className="self-start sm:hidden" />
           <div className="mt-2 flex items-center gap-2 border-t border-border pt-3 sm:hidden">
             <LocaleSwitcher />
             <ThemeToggle />

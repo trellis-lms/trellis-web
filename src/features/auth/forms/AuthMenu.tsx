@@ -26,14 +26,31 @@ export function AuthMenu() {
   if (!tokens) {
     return (
       <div className="flex items-center gap-2">
+        {/* A phone row has no room for two labelled buttons: sign-in is an icon, register is in the menu. */}
         <Button
+          variant="secondary"
+          size="sm"
+          isIconOnly
+          className="sm:hidden"
+          icon={<Icon icon={LogIn} size="sm" />}
+          href={AUTH_ROUTES.login}
+          label={t("signIn")}
+        />
+        <Button
+          className="hidden sm:inline-flex"
           variant="secondary"
           size="sm"
           icon={<Icon icon={LogIn} size="sm" />}
           href={AUTH_ROUTES.login}
           label={t("signIn")}
         />
-        <Button variant="primary" size="sm" href={AUTH_ROUTES.register} label={tAuth("register.title")} />
+        <Button
+          variant="primary"
+          size="sm"
+          className="hidden sm:inline-flex"
+          href={AUTH_ROUTES.register}
+          label={tAuth("register.title")}
+        />
       </div>
     );
   }

@@ -126,7 +126,7 @@ export function CoursePlayerPage() {
         <span className="truncate text-fg">{course.title}</span>
       </nav>
 
-      <div className="grid gap-4 xl:grid-cols-[18rem_1fr_18rem]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[18rem_minmax(0,1fr)_18rem]">
         <aside className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
           <div className="flex gap-3">
             <CourseArtwork
@@ -230,7 +230,7 @@ export function CoursePlayerPage() {
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   aria-label={t("bookmark")}
@@ -259,7 +259,7 @@ export function CoursePlayerPage() {
             <div
               role="tablist"
               aria-label={t("outlineLabel")}
-              className="mt-5 flex gap-1 border-b border-border"
+              className="mt-5 flex gap-1 overflow-x-auto border-b border-border"
             >
               {Object.values(LESSON_TABS).map((value) => (
                 <button
