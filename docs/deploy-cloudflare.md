@@ -20,6 +20,10 @@ The dashboard preview command (`npx wrangler preview`) has not been verified wit
 | `TRELLIS_BACKEND_URL`      | runtime | Backend origin. Without it `/api/...` answers 503.         |
 | `NEXT_PUBLIC_MOCK_DOMAINS` | build   | `true` serves the in-browser mock backend, for demos only. |
 
+To review signed-in screens without signing in, also set the build variable
+`NEXT_PUBLIC_MOCK_AUTO_SIGN_IN=true` next to `NEXT_PUBLIC_MOCK_DOMAINS=true`. Every visitor is then
+the sample admin. Remove it after the review.
+
 ## Run the Worker locally
 
 ```bash

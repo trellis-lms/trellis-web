@@ -43,5 +43,15 @@
     "description": "Trellis 提供平台骨架：数据层、设计系统、国际化、认证和质量关卡。在此之上添加您的业务即可。",
     "ctaNotifications": "查看示例功能",
     "ctaSignIn": "登录"
+  },
+  "mockUser": {
+    "label": "示例账户",
+    "option": "{name} · {role}",
+    "guest": "未登录",
+    "roles": {
+      "admin": "管理员",
+      "staff": "员工",
+      "member": "成员"
+    }
   }
 }

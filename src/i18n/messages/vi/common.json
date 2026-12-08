@@ -43,5 +43,15 @@
     "description": "Trellis có sẵn bộ khung nền tảng: tầng dữ liệu, design system, đa ngôn ngữ, đăng nhập và các cổng kiểm tra chất lượng. Bạn chỉ cần thêm nghiệp vụ.",
     "ctaNotifications": "Xem tính năng mẫu",
     "ctaSignIn": "Đăng nhập"
+  },
+  "mockUser": {
+    "label": "Tài khoản mẫu",
+    "option": "{name} · {role}",
+    "guest": "Chưa đăng nhập",
+    "roles": {
+      "admin": "Quản trị",
+      "staff": "Nhân sự",
+      "member": "Thành viên"
+    }
   }
 }

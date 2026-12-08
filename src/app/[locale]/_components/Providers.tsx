@@ -22,6 +22,11 @@ const MaintenanceGate = dynamic(
   { ssr: false },
 );
 
+const MockUserSwitcher = dynamic(
+  () => import("./MockUserSwitcher").then((module) => module.MockUserSwitcher),
+  { ssr: false },
+);
+
 /**
  * Holds the tree back until the mock backend is installed; otherwise the first queries race it
  * and hit the network. Renders immediately when mocking is off (every non-dev environment).
@@ -54,6 +59,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <LinkProvider component={Link}>
         <QueryClientProvider client={getQueryClient()}>
           {mockReady ? MAINTENANCE_PREVIEW ? <MaintenanceGate>{children}</MaintenanceGate> : children : null}
+          {MAINTENANCE_PREVIEW && mockReady ? <MockUserSwitcher /> : null}
           <PageViewTracker />
         </QueryClientProvider>
       </LinkProvider>
