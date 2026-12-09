@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "libraryTitle": "Học từ video YouTube",
+    "studyTitle": "Học theo video"
+  },
+  "disabled": {
+    "title": "Chức năng học theo video chưa mở",
+    "description": "Chức năng này đang tắt. Hãy nhờ quản trị viên bật lên."
+  },
+  "notFound": {
+    "title": "Không tìm thấy video",
+    "description": "Video này không có trong thư viện mẫu. Hãy quay lại và dán link để tìm phụ đề."
+  },
+  "loading": "Đang tải màn hình học",
+  "focus": {
+    "library": "Video",
+    "brand": "Trellis",
+    "backToLibrary": "Về danh sách video"
+  },
+  "library": {
+    "eyebrow": "Học từ video thật",
+    "title": "Dán link YouTube và học từng câu",
+    "description": "Xem video kèm transcript bấm được, rồi nhại theo, chép chính tả và lưu từ ngay từ những câu bạn vừa nghe.",
+    "linkLabel": "Link YouTube",
+    "linkPlaceholder": "https://www.youtube.com/watch?v=...",
+    "start": "Bắt đầu học",
+    "formats": "Nhận link watch, youtu.be, Shorts, embed hoặc mã video 11 ký tự.",
+    "highlights": {
+      "transcript": "Transcript bấm được",
+      "shadowing": "Nhại theo và ghi âm",
+      "dictation": "Chép chính tả có chấm"
+    },
+    "preview": {
+      "shadowing": "Nhại theo {done}/{total}",
+      "saved": "Đã lưu “{word}”"
+    }
+  },
+  "errors": {
+    "empty": "Hãy dán link YouTube hoặc mã video trước.",
+    "invalid": "Đây không giống link hay mã video YouTube."
+  },
+  "pending": {
+    "fetching": "Đang lấy phụ đề..."
+  },
+  "ready": {
+    "title": "Đã có phụ đề",
+    "studyLanguage": "Ngôn ngữ muốn học",
+    "translationLanguage": "Hiện bản dịch bằng",
+    "noTranslation": "Không dịch",
+    "auto": "tự động",
+    "autoNote": "Phụ đề tự động có thể có lỗi.",
+    "open": "Mở màn hình học"
+  },
+  "recent": {
+    "title": "Video gần đây",
+    "progressLabel": "Số câu đã nhại",
+    "shadowed": "Đã nhại {done}/{total} câu",
+    "emptyTitle": "Chưa có video nào",
+    "emptyDescription": "Hãy dán link YouTube ở trên. Các video bạn học sẽ hiện ở đây.",
+    "count": "{count} video",
+    "percent": "{percent}%"
+  },
+  "modes": {
+    "title": "Ba cách luyện một câu",
+    "shadowing": {
+      "tag": "Nói",
+      "title": "Nhại theo (shadowing)",
+      "body": "Nghe một câu, nhại lại ngay sau đó, ghi âm giọng mình rồi so với bản gốc."
+    },
+    "dictation": {
+      "tag": "Nghe",
+      "title": "Chép chính tả",
+      "body": "Câu bị ẩn đi. Gõ lại những gì bạn nghe và xem từng từ đúng hay sai."
+    },
+    "words": {
+      "tag": "Từ vựng",
+      "title": "Từ trong ngữ cảnh",
+      "body": "Bấm vào một từ để lưu cùng câu và đúng thời điểm trong video, rồi ôn bằng thẻ ghi nhớ."
+    }
+  },
+  "languages": {
+    "en": "Tiếng Anh",
+    "es": "Tiếng Tây Ban Nha",
+    "vi": "Tiếng Việt",
+    "und": "Tệp tải lên"
+  },
+  "trackKinds": {
+    "manual": "Do người làm",
+    "generated": "Tự động tạo",
+    "translated": "Bản dịch"
+  },
+  "failed": {
+    "noCaptions": {
+      "title": "Video này không có phụ đề",
+      "description": "Chủ video chưa thêm phụ đề và YouTube cũng không tự tạo được."
+    },
+    "videoUnavailable": {
+      "title": "Video này không xem được",
+      "description": "Video có thể ở chế độ riêng tư, đã bị gỡ hoặc bị chặn ở khu vực của bạn."
+    },
+    "loginRequired": {
+      "title": "Video này cần tài khoản YouTube đã đăng nhập",
+      "description": "Video giới hạn độ tuổi hoặc chỉ dành cho hội viên, nên không lấy được phụ đề nếu chưa đăng nhập."
+    },
+    "upstreamBlocked": {
+      "title": "YouTube đang giới hạn yêu cầu",
+      "description": "Lần này chưa lấy được phụ đề. Hãy thử lại sau, hoặc chọn một cách bên dưới."
+    },
+    "upload": "Tải phụ đề lên (.vtt hoặc .srt)",
+    "watchOnly": "Xem với phụ đề YouTube",
+    "tryAnother": "Thử video khác",
+    "uploadHint": "Các tính năng học sẽ dùng phụ đề trong tệp của bạn. Tệp chỉ nằm trong tab trình duyệt này.",
+    "uploadError": {
+      "tooLarge": "Tệp quá lớn. Hãy chọn tệp phụ đề dưới 1 MB.",
+      "empty": "Không tìm thấy phụ đề trong tệp này. Hãy chọn tệp .vtt hoặc .srt."
+    }
+  },
+  "player": {
+    "label": "Trình phát video",
+    "noCaption": "Lúc này không có phụ đề."
+  },
+  "controls": {
+    "previous": "Câu trước",
+    "previousHint": "Câu trước (phím mũi tên trái)",
+    "next": "Câu sau",
+    "nextHint": "Câu sau (phím mũi tên phải)",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "loopSentence": "Lặp câu",
+    "speed": "Tốc độ phát",
+    "rate": "{rate, number}x",
+    "abGroup": "Lặp một đoạn",
+    "abLabel": "Lặp A-B",
+    "setA": "Đặt A",
+    "setB": "Đặt B",
+    "aAt": "A {time}",
+    "bAt": "B {time}",
+    "clearAb": "Xoá lặp A-B",
+    "subtitles": "Phụ đề",
+    "show": "Hiện",
+    "blur": "Làm mờ",
+    "hide": "Ẩn",
+    "bilingual": "Song ngữ",
+    "autoScroll": "Cuộn theo video",
+    "shortcuts": "Phím tắt: Space phát hoặc dừng, mũi tên trái và phải đổi câu, R lặp câu.",
+    "shortcutsShort": "Space · ← → · R"
+  },
+  "study": {
+    "credit": "{channel} · {license} · {attribution}",
+    "excerpt": "Đoạn mẫu {from} - {to}"
+  },
+  "watchOnly": {
+    "title": "Chế độ chỉ xem",
+    "description": "Bạn đang xem với phụ đề của chính YouTube. Transcript, nhại theo, chép chính tả và công cụ từ vựng cần phụ đề trong ứng dụng, nên được tắt cho video này."
+  },
+  "summary": {
+    "title": "Phiên học này",
+    "labels": {
+      "shadowed": "Đã nhại",
+      "dictation": "Chính tả",
+      "words": "Từ đã lưu",
+      "time": "Thời gian"
+    },
+    "shadowedValue": "{done}/{total}",
+    "none": "-",
+    "percent": "{percent}%"
+  },
+  "tabs": {
+    "transcript": "Transcript",
+    "shadowing": "Nhại theo",
+    "dictation": "Chép chính tả",
+    "cloze": "Điền từ",
+    "notes": "Ghi chú",
+    "words": "Từ vựng",
+    "practice": "Luyện tập"
+  },
+  "transcript": {
+    "label": "Transcript",
+    "seekTo": "Nhảy tới {time}",
+    "wordPopover": "Từ: {word}",
+    "emptyTitle": "Track này chưa có phụ đề",
+    "emptyDescription": "Hãy chọn ngôn ngữ khác, hoặc tải tệp phụ đề lên ở trang video."
+  },
+  "popover": {
+    "noDictionary": "Chưa có từ điển. Hãy tự ghi nghĩa để lưu cùng từ.",
+    "ownMeaning": "Nghĩa của bạn",
+    "ownMeaningPlaceholder": "Ở đây từ này nghĩa là gì?",
+    "save": "Lưu từ",
+    "saved": "Đã lưu",
+    "note": "Ghi chú tại đây",
+    "replay": "Phát lại câu này"
+  },
+  "shadowing": {
+    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
+    "progressLabel": "Tiến độ nhại theo",
+    "progress": "{done}/{total} câu",
+    "previous": "Câu trước",
+    "next": "Câu sau",
+    "stepsLabel": "Các bước nhại theo",
+    "steps": {
+      "listen": "Nghe",
+      "repeat": "Nhại",
+      "compare": "So sánh"
+    },
+    "listenHint": "Nghe kỹ nhịp điệu và trọng âm. Chọn số lần muốn nghe.",
+    "repeatsLabel": "Số lần lặp",
+    "fewer": "Giảm số lần lặp",
+    "more": "Tăng số lần lặp",
+    "repeats": "{count} lần",
+    "listen": "Phát câu này",
+    "listenOnce": "Nghe lại",
+    "repeatHint": "Nói câu ngay sau người nói. Bạn có thể ghi âm lại.",
+    "record": "Ghi âm",
+    "stop": "Dừng",
+    "recording": "Đang ghi {time}",
+    "recorded": "Đã ghi {seconds} giây",
+    "discard": "Xoá bản ghi",
+    "toCompare": "Sang bước so sánh",
+    "recorder": {
+      "denied": "Micro đang bị chặn cho trang này. Hãy cho phép trong cài đặt trình duyệt, hoặc tiếp tục mà không ghi âm.",
+      "noDevice": "Không tìm thấy micro. Hãy cắm micro, hoặc tiếp tục mà không ghi âm.",
+      "failed": "Không bắt đầu ghi được. Bạn vẫn có thể nghe và nhại mà không ghi âm.",
+      "unsupported": "Trình duyệt này không ghi âm được, nhưng bạn vẫn nghe và nhại như bình thường."
+    },
+    "hearOriginal": "Nghe bản gốc",
+    "hearMine": "Nghe bản của tôi",
+    "alternate": "Xen kẽ",
+    "noTake": "Hãy ghi âm ở bước 2 để so sánh. Bản ghi chỉ nằm trong tab này và không được tải lên.",
+    "rateLabel": "Tự đánh giá",
+    "rateTitle": "Bạn thấy thế nào?",
+    "ratings": {
+      "hard": "Khó",
+      "ok": "Ổn",
+      "good": "Tốt"
+    }
+  },
+  "dictation": {
+    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
+    "hint": "Câu bị ẩn. Phát bao nhiêu lần tuỳ ý, rồi gõ lại những gì bạn nghe.",
+    "play": "Phát câu này",
+    "answerLabel": "Những gì bạn nghe được",
+    "placeholder": "Gõ câu vào đây",
+    "accuracy": "Độ chính xác: {percent}%",
+    "states": {
+      "correct": "đúng",
+      "wrong": "sai",
+      "missing": "thiếu",
+      "extra": "thừa"
+    },
+    "legend": "Xanh là đúng, đỏ là sai hoặc thiếu, gạch ngang là từ thừa. Chữ hoa và dấu câu không tính.",
+    "check": "Kiểm tra",
+    "next": "Câu tiếp"
+  },
+  "cloze": {
+    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
+    "hint": "Điền các từ còn thiếu. Phát câu nếu cần gợi ý.",
+    "noBlanks": "Câu này không có từ nào đủ dài để ẩn. Hãy sang câu tiếp.",
+    "blankLabel": "Từ còn thiếu số {number}",
+    "score": "Đúng {correct}/{total}",
+    "play": "Phát câu này",
+    "check": "Kiểm tra",
+    "reveal": "Xem đáp án",
+    "next": "Câu tiếp"
+  },
+  "notes": {
+    "label": "Ghi chú",
+    "placeholder": "Viết điều cần nhớ tại thời điểm này",
+    "addAt": "Thêm ghi chú tại {time}",
+    "seekTo": "Nhảy tới {time}",
+    "remove": "Xoá ghi chú",
+    "emptyTitle": "Chưa có ghi chú",
+    "emptyDescription": "Ghi chú gắn với một thời điểm trong video và chỉ được giữ khi trang này còn mở."
+  },
+  "words": {
+    "emptyTitle": "Chưa lưu từ nào",
+    "emptyDescription": "Bấm vào một từ trong transcript rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian khi trang này còn mở.",
+    "count": "{count} từ",
+    "review": "Ôn tập",
+    "noMeaning": "Chưa ghi nghĩa",
+    "seekTo": "Nhảy tới {time}",
+    "remove": "Xoá từ",
+    "flashcardTitle": "Ôn các từ đã lưu",
+    "flashcardCount": "Thẻ {current}/{total}",
+    "showAnswer": "Xem đáp án",
+    "hideAnswer": "Xem lại từ",
+    "playOriginal": "Phát bản gốc",
+    "previousCard": "Thẻ trước",
+    "nextCard": "Thẻ sau"
+  },
+  "playerError": {
+    "retry": "Thử lại",
+    "openOnYoutube": "Mở trên YouTube",
+    "configurationHint": "Trình phát không xác nhận được trang nào đang nhúng nó. Đây là lỗi cấu hình, không phải lỗi của video.",
+    "notEmbeddable": {
+      "title": "Video này không nhúng được",
+      "description": "Chủ video không cho phát ngoài YouTube."
+    },
+    "unavailable": {
+      "title": "Video không còn xem được",
+      "description": "Video đã bị gỡ hoặc chuyển sang riêng tư."
+    },
+    "configuration": {
+      "title": "Trình phát không khởi động được",
+      "description": "YouTube từ chối khởi động trình phát nhúng cho trang này."
+    },
+    "scriptBlocked": {
+      "title": "Không tải được trình phát",
+      "description": "Tập lệnh trình phát YouTube chưa tải được. Hãy kiểm tra kết nối hoặc trình chặn nội dung rồi thử lại."
+    },
+    "other": {
+      "title": "Trình phát dừng vì lỗi",
+      "description": "Có lỗi khi phát video này."
+    }
+  },
+  "panel": {
+    "label": "Bảng học",
+    "study": "Học",
+    "translate": "Dịch"
+  }
+}

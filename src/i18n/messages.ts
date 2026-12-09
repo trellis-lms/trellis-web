@@ -35,6 +35,7 @@ export const NAMESPACES = [
   "learning",
   "home",
   "marketing",
+  "videoStudy",
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

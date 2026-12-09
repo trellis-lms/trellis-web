@@ -1,0 +1,257 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  DEFAULT_PLAYBACK_RATE,
+  LOOP_END_TOLERANCE_MS,
+  PLAYER_POLL_MS,
+  PLAYER_STATES,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  YOUTUBE_EMBED_PATH,
+  YOUTUBE_HOSTS,
+  YOUTUBE_IFRAME_API_URL,
+} from "@/shared/constants/youtube.constants";
+import type { YtNamespace, YtPlayer } from "./youtubePlayer.types";
+
+const MS_PER_SECOND = 1000;
+const IFRAME_ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+const IFRAME_REFERRER_POLICY = "strict-origin-when-cross-origin";
+const IFRAME_API_SCRIPT_ATTRIBUTE = "data-youtube-iframe-api";
+
+/** Loaded once per page: a second `<script>` would replace `window.YT` under a live player. */
+let apiPromise: Promise<YtNamespace> | undefined;
+
+function loadIframeApi(): Promise<YtNamespace> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  apiPromise ??= new Promise<YtNamespace>((resolve, reject) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      if (window.YT) resolve(window.YT);
+      else reject(new Error("YT missing after load"));
+    };
+    const script = document.createElement("script");
+    script.src = YOUTUBE_IFRAME_API_URL;
+    script.async = true;
+    script.setAttribute(IFRAME_API_SCRIPT_ATTRIBUTE, "true");
+    script.onerror = () => {
+      apiPromise = undefined;
+      reject(new Error("IFrame API blocked"));
+    };
+    document.head.appendChild(script);
+  });
+  return apiPromise;
+}
+
+/** Player error codes (IFrame API reference) grouped by what the learner can do about them. */
+export const PLAYER_ERROR_KINDS = {
+  /** 101/150: the owner disabled embedding. */
+  NOT_EMBEDDABLE: "notEmbeddable",
+  /** 100: removed or private. */
+  UNAVAILABLE: "unavailable",
+  /** 152/153: the embed could not verify the host page (referrer or configuration). */
+  CONFIGURATION: "configuration",
+  /** The API script itself did not load (offline or blocked). */
+  SCRIPT_BLOCKED: "scriptBlocked",
+  OTHER: "other",
+} as const;
+export type PlayerErrorKind = (typeof PLAYER_ERROR_KINDS)[keyof typeof PLAYER_ERROR_KINDS];
+
+const ERROR_CODE_KINDS: Record<number, PlayerErrorKind> = {
+  100: PLAYER_ERROR_KINDS.UNAVAILABLE,
+  101: PLAYER_ERROR_KINDS.NOT_EMBEDDABLE,
+  150: PLAYER_ERROR_KINDS.NOT_EMBEDDABLE,
+  152: PLAYER_ERROR_KINDS.CONFIGURATION,
+  153: PLAYER_ERROR_KINDS.CONFIGURATION,
+};
+
+function embedUrl(videoId: string): string {
+  const params = new URLSearchParams({
+    enablejsapi: "1",
+    origin: window.location.origin,
+    rel: "0",
+    cc_load_policy: "0",
+    playsinline: "1",
+  });
+  return `${YOUTUBE_HOSTS.frame}${YOUTUBE_EMBED_PATH}${encodeURIComponent(videoId)}?${params.toString()}`;
+}
+
+/** `plays` is how many times `startMs..endMs` plays before the video pauses; `Infinity` loops until cleared. */
+export type PlayerRange = { startMs: number; endMs: number; plays: number };
+
+export const LOOP_FOREVER = Number.POSITIVE_INFINITY;
+
+export type YouTubePlayerControls = {
+  play: () => void;
+  pause: () => void;
+  toggle: () => void;
+  seekToMs: (positionMs: number) => void;
+  setRate: (rate: number) => void;
+  /** Plays a range, `plays` times, then pauses (or loops until `clearRange`). */
+  playRange: (range: PlayerRange) => void;
+  clearRange: () => void;
+};
+
+export type YouTubePlayerState = {
+  isReady: boolean;
+  isPlaying: boolean;
+  positionMs: number;
+  /** Total time the video has been playing in this visit, for the session summary. */
+  watchedMs: number;
+  rate: number;
+  error: PlayerErrorKind | undefined;
+  range: PlayerRange | undefined;
+};
+
+/**
+ * Owns one YouTube player. The hook builds the `<iframe>` itself (privacy-enhanced host, referrer
+ * policy, no microphone in `allow`) and only then hands it to `YT.Player`, so the page controls
+ * the attributes. `getCurrentTime` is read every `PLAYER_POLL_MS` while playing and not at all
+ * while paused.
+ */
+export function useYouTubePlayer(
+  videoId: string | undefined,
+  /** Accessible name of the iframe, already translated. */
+  frameTitle: string,
+): {
+  /** Attach to the empty element the iframe is appended to. */
+  containerRef: (element: HTMLDivElement | null) => void;
+  state: YouTubePlayerState;
+  controls: YouTubePlayerControls;
+  getOption: (module: string, option: string) => unknown;
+} {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const playerRef = useRef<YtPlayer | undefined>(undefined);
+  const rangeRef = useRef<PlayerRange | undefined>(undefined);
+  const remainingPlaysRef = useRef(0);
+  const pollRef = useRef<number | undefined>(undefined);
+
+  const [isReady, setReady] = useState(false);
+  const [isPlaying, setPlaying] = useState(false);
+  const [positionMs, setPositionMs] = useState(0);
+  const [watchedMs, setWatchedMs] = useState(0);
+  const [rate, setRateState] = useState<number>(DEFAULT_PLAYBACK_RATE);
+  const [error, setError] = useState<PlayerErrorKind | undefined>(undefined);
+  const [range, setRangeState] = useState<PlayerRange | undefined>(undefined);
+
+  const stopPolling = useCallback(() => {
+    if (pollRef.current !== undefined) window.clearInterval(pollRef.current);
+    pollRef.current = undefined;
+  }, []);
+
+  useEffect(() => {
+    if (!container || !videoId) return undefined;
+    let isCancelled = false;
+    const iframe = document.createElement("iframe");
+    iframe.src = embedUrl(videoId);
+    iframe.title = frameTitle;
+    iframe.allow = IFRAME_ALLOW;
+    iframe.referrerPolicy = IFRAME_REFERRER_POLICY;
+    iframe.className = "absolute inset-0 size-full border-0";
+    container.appendChild(iframe);
+
+    const poll = (player: YtPlayer) => {
+      const position = Math.round(player.getCurrentTime() * MS_PER_SECOND);
+      setPositionMs(position);
+      setWatchedMs((total) => total + PLAYER_POLL_MS);
+      const active = rangeRef.current;
+      if (active && position >= active.endMs - LOOP_END_TOLERANCE_MS) {
+        remainingPlaysRef.current -= 1;
+        if (remainingPlaysRef.current > 0) {
+          player.seekTo(active.startMs / MS_PER_SECOND, true);
+        } else {
+          player.pauseVideo();
+          rangeRef.current = undefined;
+          setRangeState(undefined);
+        }
+      }
+    };
+
+    loadIframeApi()
+      .then((yt) => {
+        if (isCancelled) return;
+        playerRef.current = new yt.Player(iframe, {
+          events: {
+            onReady: (event) => {
+              if (!isCancelled) {
+                setReady(true);
+                setPositionMs(Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
+              }
+            },
+            onStateChange: (event) => {
+              const playing = event.data === PLAYER_STATES.PLAYING;
+              setPlaying(playing);
+              stopPolling();
+              if (playing) pollRef.current = window.setInterval(() => poll(event.target), PLAYER_POLL_MS);
+              else setPositionMs(Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
+            },
+            onError: (event) => setError(ERROR_CODE_KINDS[event.data] ?? PLAYER_ERROR_KINDS.OTHER),
+          },
+        });
+      })
+      .catch(() => {
+        if (!isCancelled) setError(PLAYER_ERROR_KINDS.SCRIPT_BLOCKED);
+      });
+
+    return () => {
+      isCancelled = true;
+      stopPolling();
+      playerRef.current?.destroy();
+      playerRef.current = undefined;
+      iframe.remove();
+      setReady(false);
+      setPlaying(false);
+    };
+  }, [container, videoId, frameTitle, stopPolling]);
+
+  const seekToMs = useCallback((target: number) => {
+    playerRef.current?.seekTo(Math.max(0, target) / MS_PER_SECOND, true);
+    setPositionMs(Math.max(0, target));
+  }, []);
+
+  const clearRange = useCallback(() => {
+    rangeRef.current = undefined;
+    setRangeState(undefined);
+  }, []);
+
+  const controls: YouTubePlayerControls = {
+    play: () => playerRef.current?.playVideo(),
+    pause: () => playerRef.current?.pauseVideo(),
+    toggle: () => {
+      const player = playerRef.current;
+      if (!player) return;
+      if (player.getPlayerState() === PLAYER_STATES.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    },
+    seekToMs,
+    setRate: (next) => {
+      playerRef.current?.setPlaybackRate(next);
+      setRateState(next);
+    },
+    playRange: (next) => {
+      rangeRef.current = next;
+      remainingPlaysRef.current = next.plays;
+      setRangeState(next);
+      seekToMs(next.startMs);
+      playerRef.current?.playVideo();
+    },
+    clearRange,
+  };
+
+  const getOption = useCallback((module: string, option: string): unknown => {
+    try {
+      return playerRef.current?.getOption?.(module, option);
+    } catch {
+      // `getOption` is undocumented and may throw or vanish; callers fall back to fixture tracks.
+      return undefined;
+    }
+  }, []);
+
+  return {
+    containerRef: setContainer,
+    state: { isReady, isPlaying, positionMs, watchedMs, rate, error, range },
+    controls,
+    getOption,
+  };
+}

@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "libraryTitle": "用 YouTube 视频学习",
+    "studyTitle": "视频学习"
+  },
+  "disabled": {
+    "title": "视频学习暂未开放",
+    "description": "该功能目前已关闭，请联系管理员开启。"
+  },
+  "notFound": {
+    "title": "找不到该视频",
+    "description": "示例库中没有这个视频。请返回并粘贴链接来查找字幕。"
+  },
+  "loading": "正在加载学习界面",
+  "focus": {
+    "library": "视频",
+    "brand": "Trellis",
+    "backToLibrary": "返回视频列表"
+  },
+  "library": {
+    "eyebrow": "用真实视频学习",
+    "title": "粘贴 YouTube 链接，逐句学习",
+    "description": "边看视频边点击字幕，然后跟读、听写，并从刚听到的句子里收集生词。",
+    "linkLabel": "YouTube 链接",
+    "linkPlaceholder": "https://www.youtube.com/watch?v=...",
+    "start": "开始学习",
+    "formats": "支持 watch 链接、youtu.be、Shorts、嵌入链接，或 11 位视频 ID。",
+    "highlights": {
+      "transcript": "可点击的字幕",
+      "shadowing": "跟读并录音",
+      "dictation": "听写即时批改"
+    },
+    "preview": {
+      "shadowing": "跟读 {done}/{total}",
+      "saved": "已收藏“{word}”"
+    }
+  },
+  "errors": {
+    "empty": "请先粘贴 YouTube 链接或视频 ID。",
+    "invalid": "这看起来不是 YouTube 视频链接或 ID。"
+  },
+  "pending": {
+    "fetching": "正在获取字幕..."
+  },
+  "ready": {
+    "title": "字幕已就绪",
+    "studyLanguage": "学习语言",
+    "translationLanguage": "翻译显示为",
+    "noTranslation": "不显示翻译",
+    "auto": "自动",
+    "autoNote": "自动生成的字幕可能有错误。",
+    "open": "打开学习界面"
+  },
+  "recent": {
+    "title": "最近的视频",
+    "progressLabel": "已跟读的句子",
+    "shadowed": "已跟读 {done}/{total} 句",
+    "emptyTitle": "还没有视频",
+    "emptyDescription": "请在上方粘贴 YouTube 链接，学过的视频会显示在这里。",
+    "count": "{count} 个视频",
+    "percent": "{percent}%"
+  },
+  "modes": {
+    "title": "三种练习一句话的方法",
+    "shadowing": {
+      "tag": "口语",
+      "title": "跟读",
+      "body": "听一句，马上跟着说，录下自己的声音，再与原声对比。"
+    },
+    "dictation": {
+      "tag": "听力",
+      "title": "听写",
+      "body": "句子被隐藏。写下你听到的内容，每个词都会标出对错。"
+    },
+    "words": {
+      "tag": "词汇",
+      "title": "语境中的生词",
+      "body": "点击任意单词，连同句子和视频中的准确时刻一起保存，再用闪卡复习。"
+    }
+  },
+  "languages": {
+    "en": "英语",
+    "es": "西班牙语",
+    "vi": "越南语",
+    "und": "上传的文件"
+  },
+  "trackKinds": {
+    "manual": "人工制作",
+    "generated": "自动生成",
+    "translated": "翻译"
+  },
+  "failed": {
+    "noCaptions": {
+      "title": "该视频没有字幕",
+      "description": "上传者没有添加字幕，YouTube 也无法自动生成。"
+    },
+    "videoUnavailable": {
+      "title": "该视频无法观看",
+      "description": "视频可能是私享、已被删除，或在你所在的地区被屏蔽。"
+    },
+    "loginRequired": {
+      "title": "该视频需要登录 YouTube 账号",
+      "description": "视频有年龄限制或仅限会员，未登录无法获取字幕。"
+    },
+    "upstreamBlocked": {
+      "title": "YouTube 暂时限制了请求",
+      "description": "这次没能获取字幕。请稍后再试，或选择下面的方式。"
+    },
+    "upload": "上传字幕（.vtt 或 .srt）",
+    "watchOnly": "用 YouTube 字幕观看",
+    "tryAnother": "换一个视频",
+    "uploadHint": "学习功能将使用你文件里的字幕。文件只保存在当前浏览器标签页中。",
+    "uploadError": {
+      "tooLarge": "文件太大。请选择小于 1 MB 的字幕文件。",
+      "empty": "文件中没有找到字幕。请选择 .vtt 或 .srt 文件。"
+    }
+  },
+  "player": {
+    "label": "视频播放器",
+    "noCaption": "此刻没有字幕。"
+  },
+  "controls": {
+    "previous": "上一句",
+    "previousHint": "上一句（左方向键）",
+    "next": "下一句",
+    "nextHint": "下一句（右方向键）",
+    "play": "播放",
+    "pause": "暂停",
+    "loopSentence": "循环本句",
+    "speed": "播放速度",
+    "rate": "{rate, number}x",
+    "abGroup": "循环一段",
+    "abLabel": "A-B 循环",
+    "setA": "设置 A",
+    "setB": "设置 B",
+    "aAt": "A {time}",
+    "bAt": "B {time}",
+    "clearAb": "清除 A-B 循环",
+    "subtitles": "字幕",
+    "show": "显示",
+    "blur": "模糊",
+    "hide": "隐藏",
+    "bilingual": "双语",
+    "autoScroll": "跟随视频",
+    "shortcuts": "快捷键：空格播放或暂停，左右方向键切换句子，R 循环本句。",
+    "shortcutsShort": "空格 · ← → · R"
+  },
+  "study": {
+    "credit": "{channel} · {license} · {attribution}",
+    "excerpt": "示例片段 {from} - {to}"
+  },
+  "watchOnly": {
+    "title": "仅观看模式",
+    "description": "你正在使用 YouTube 自带的字幕观看。字幕列表、跟读、听写和生词工具需要应用内的字幕，因此该视频已关闭这些功能。"
+  },
+  "summary": {
+    "title": "本次学习",
+    "labels": {
+      "shadowed": "已跟读",
+      "dictation": "听写正确率",
+      "words": "已存生词",
+      "time": "学习时间"
+    },
+    "shadowedValue": "{done}/{total}",
+    "none": "-",
+    "percent": "{percent}%"
+  },
+  "tabs": {
+    "transcript": "字幕",
+    "shadowing": "跟读",
+    "dictation": "听写",
+    "cloze": "填空",
+    "notes": "笔记",
+    "words": "生词",
+    "practice": "练习"
+  },
+  "transcript": {
+    "label": "字幕",
+    "seekTo": "跳到 {time}",
+    "wordPopover": "单词：{word}",
+    "emptyTitle": "这条字幕轨道是空的",
+    "emptyDescription": "请选择其他语言，或在视频页面上传字幕文件。"
+  },
+  "popover": {
+    "noDictionary": "暂无词典。请写下你自己的释义，与单词一起保存。",
+    "ownMeaning": "你的释义",
+    "ownMeaningPlaceholder": "这里是什么意思？",
+    "save": "保存单词",
+    "saved": "已保存",
+    "note": "在此记笔记",
+    "replay": "重播本句"
+  },
+  "shadowing": {
+    "noSentence": "请先在字幕中选择一句。",
+    "progressLabel": "跟读进度",
+    "progress": "{done}/{total} 句",
+    "previous": "上一句",
+    "next": "下一句",
+    "stepsLabel": "跟读步骤",
+    "steps": {
+      "listen": "听",
+      "repeat": "跟读",
+      "compare": "对比"
+    },
+    "listenHint": "仔细听节奏和重音。选择想听的次数。",
+    "repeatsLabel": "重复次数",
+    "fewer": "减少重复次数",
+    "more": "增加重复次数",
+    "repeats": "{count} 次",
+    "listen": "播放本句",
+    "listenOnce": "再听一遍",
+    "repeatHint": "紧跟说话人把这句话说出来，也可以录下自己的声音。",
+    "record": "录音",
+    "stop": "停止",
+    "recording": "正在录音 {time}",
+    "recorded": "已录 {seconds} 秒",
+    "discard": "删除录音",
+    "toCompare": "前往对比",
+    "recorder": {
+      "denied": "此页面的麦克风被禁用。请在浏览器设置中允许，或不录音继续。",
+      "noDevice": "没有找到麦克风。请连接麦克风，或不录音继续。",
+      "failed": "录音没有开始。不录音仍然可以听和跟读。",
+      "unsupported": "此浏览器无法录音，但仍可以听和跟读。"
+    },
+    "hearOriginal": "听原声",
+    "hearMine": "听我的录音",
+    "alternate": "交替播放",
+    "noTake": "请先在第 2 步录音再对比。录音只保存在此标签页，不会上传。",
+    "rateLabel": "自我评价",
+    "rateTitle": "感觉怎么样？",
+    "ratings": {
+      "hard": "难",
+      "ok": "还行",
+      "good": "好"
+    }
+  },
+  "dictation": {
+    "noSentence": "请先在字幕中选择一句。",
+    "hint": "句子已隐藏。可以随意重播，然后写下你听到的内容。",
+    "play": "播放本句",
+    "answerLabel": "你听到的内容",
+    "placeholder": "在这里输入句子",
+    "accuracy": "正确率：{percent}%",
+    "states": {
+      "correct": "正确",
+      "wrong": "错误",
+      "missing": "漏掉",
+      "extra": "多余"
+    },
+    "legend": "绿色为正确，红色为错误或漏掉，删除线为多余的词。大小写和标点不计。",
+    "check": "检查",
+    "next": "下一句"
+  },
+  "cloze": {
+    "noSentence": "请先在字幕中选择一句。",
+    "hint": "填写缺失的单词。需要提示时可以播放本句。",
+    "noBlanks": "这句话没有足够长的词可以隐藏，请看下一句。",
+    "blankLabel": "第 {number} 个缺失的词",
+    "score": "答对 {correct}/{total}",
+    "play": "播放本句",
+    "check": "检查",
+    "reveal": "显示答案",
+    "next": "下一句"
+  },
+  "notes": {
+    "label": "笔记",
+    "placeholder": "写下此刻想记住的内容",
+    "addAt": "在 {time} 添加笔记",
+    "seekTo": "跳到 {time}",
+    "remove": "删除笔记",
+    "emptyTitle": "还没有笔记",
+    "emptyDescription": "笔记与视频中的某个时刻绑定，仅在此页面打开期间保留。"
+  },
+  "words": {
+    "emptyTitle": "还没有保存的生词",
+    "emptyDescription": "点击字幕中的单词并选择保存。页面打开期间，它会连同句子和时间点一起保留。",
+    "count": "{count} 个单词",
+    "review": "复习",
+    "noMeaning": "未填写释义",
+    "seekTo": "跳到 {time}",
+    "remove": "移除单词",
+    "flashcardTitle": "复习已存生词",
+    "flashcardCount": "第 {current}/{total} 张",
+    "showAnswer": "显示答案",
+    "hideAnswer": "显示单词",
+    "playOriginal": "播放原声",
+    "previousCard": "上一张",
+    "nextCard": "下一张"
+  },
+  "playerError": {
+    "retry": "重试",
+    "openOnYoutube": "在 YouTube 打开",
+    "configurationHint": "播放器无法确认嵌入它的页面。这是配置问题，与你的视频无关。",
+    "notEmbeddable": {
+      "title": "该视频无法嵌入",
+      "description": "上传者不允许在 YouTube 之外播放。"
+    },
+    "unavailable": {
+      "title": "该视频已不可用",
+      "description": "视频已被删除或设为私享。"
+    },
+    "configuration": {
+      "title": "播放器无法启动",
+      "description": "YouTube 拒绝为此页面启动嵌入播放器。"
+    },
+    "scriptBlocked": {
+      "title": "播放器无法加载",
+      "description": "YouTube 播放器脚本没有加载。请检查网络或内容拦截器后重试。"
+    },
+    "other": {
+      "title": "播放器因错误而停止",
+      "description": "播放该视频时出现问题。"
+    }
+  },
+  "panel": {
+    "label": "学习面板",
+    "study": "学习",
+    "translate": "翻译"
+  }
+}
