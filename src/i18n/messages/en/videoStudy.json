@@ -162,7 +162,9 @@
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
-    "excerpt": "Sample excerpt {from} - {to}"
+    "excerpt": "Sample excerpt {from} - {to}",
+    "reload": "Reload transcript",
+    "reloading": "Loading the transcript…"
   },
   "watchOnly": {
     "title": "View-only mode",

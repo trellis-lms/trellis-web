@@ -162,7 +162,9 @@
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
-    "excerpt": "Đoạn mẫu {from} - {to}"
+    "excerpt": "Đoạn mẫu {from} - {to}",
+    "reload": "Tải lại transcript",
+    "reloading": "Đang tải transcript…"
   },
   "watchOnly": {
     "title": "Chế độ chỉ xem",

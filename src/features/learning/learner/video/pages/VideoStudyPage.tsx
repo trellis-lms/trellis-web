@@ -10,6 +10,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
+import { useRouter } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
 import { useFeatureFlag } from "@/shared/hooks/useFeatureFlag";
 import { useLatest } from "@/shared/hooks/useLatest";
@@ -74,6 +75,7 @@ import { useBrowserTranslation } from "../translation/useBrowserTranslation";
 import { readCapturedTranscript, type CapturedTranscript } from "../capture/capturedTranscripts";
 import { useTabTranscription } from "../capture/useTabTranscription";
 import { ClozePanel } from "../components/ClozePanel";
+import { ReloadTranscriptButton } from "../components/ReloadTranscriptButton";
 import { CurrentCaption } from "../components/CurrentCaption";
 import { DictationPanel } from "../components/DictationPanel";
 import { NotesPanel } from "../components/NotesPanel";
@@ -96,6 +98,7 @@ import {
   type PlayerRange,
 } from "../hooks/useYouTubePlayer";
 import { readUploadedCaptions } from "../shared/uploadedCaptions";
+import { rememberRecentVideo } from "../shared/recentVideos";
 import { clearRecordings, recordingKey } from "../shared/recordingCache";
 import { formatMs } from "../shared/video.format";
 
@@ -275,7 +278,8 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
   }
   return (
     <StudyScreen
-      key={attempt}
+      // A new transcript (reloaded from the backend) starts the screen over, like a retry does.
+      key={`${attempt}:${props.transcriptId ?? ""}`}
       {...props}
       video={video}
       captured={captured ?? undefined}
@@ -511,6 +515,44 @@ function StudyScreen({
     setSelectedWord({ segmentIndex, tokenIndex });
   }
 
+  const router = useRouter();
+  const openBackendTranscript = useCallback(
+    (id: string) => router.replace(VIDEO_STUDY_ROUTES.study(videoId, { transcript: id })),
+    [router, videoId],
+  );
+
+  // The library lists what this browser opened (localStorage, an external store), with progress.
+  const shadowedCount = Object.keys(session.attempts).length;
+  const recentTitle = video?.source.title || videoId;
+  const recentChannel = video?.source.channel ?? "";
+  const recentDuration = video?.source.durationSeconds ?? 0;
+  useEffect(() => {
+    if (isWatchOnly) return;
+    rememberRecentVideo({
+      videoId,
+      title: recentTitle,
+      channel: recentChannel,
+      durationSeconds: recentDuration,
+      transcriptId,
+      trackId: trackId || undefined,
+      language,
+      sentenceCount: segments.length,
+      shadowedCount,
+      openedAt: new Date().toISOString(),
+    });
+  }, [
+    isWatchOnly,
+    videoId,
+    recentTitle,
+    recentChannel,
+    recentDuration,
+    transcriptId,
+    trackId,
+    language,
+    segments.length,
+    shadowedCount,
+  ]);
+
   // Takes are cached only for this visit of this video (shared/recordingCache.ts); leaving deletes them.
   useEffect(() => () => clearRecordings(videoId), [videoId]);
 
@@ -675,7 +717,17 @@ function StudyScreen({
       <div className="flex flex-col overflow-clip rounded-card border border-border bg-surface lg:min-h-0 lg:flex-1">
         <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-5">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
+              {/* Samples, uploads and listening mode can be swapped for the video's whole transcript. */}
+              {transcriptId === undefined && !isWatchOnly && language !== CONTENT_LANGUAGES.UNKNOWN ? (
+                <ReloadTranscriptButton
+                  videoId={videoId}
+                  language={language}
+                  onReady={openBackendTranscript}
+                />
+              ) : null}
+            </div>
             {source?.channel ? (
               <ul className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-fg-muted">
                 <li className={META_CHIP_CLASSES}>{source.channel}</li>

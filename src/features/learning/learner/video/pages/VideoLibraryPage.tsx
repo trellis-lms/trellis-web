@@ -51,6 +51,8 @@ import {
 import { CaptionFailureState } from "../components/CaptionFailureState";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { RecentVideoTile } from "../components/RecentVideoTile";
+import { useRecentVideos } from "../hooks/useRecentVideos";
+import type { RecentVideoEntry } from "../shared/recentVideos";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
 import { VideoThumbnail } from "../components/VideoThumbnail";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
@@ -68,6 +70,23 @@ const PREVIEW_ACTIVE_OFFSET = 1;
 const PREVIEW_SHADOWED = 12;
 const PREVIEW_IMAGE_SIZES = "(min-width: 1024px) 36rem, 100vw";
 const WORD_SPLIT = /[^\p{L}\p{N}'’-]+/u;
+
+/** A sample video as a recent-video entry, so samples and opened videos share one tile. */
+function sampleEntry(video: TranscriptView, shadowedSegments: number): RecentVideoEntry {
+  const track = studyTracksOf(video)[0];
+  return {
+    videoId: video.source.videoId,
+    title: video.source.title,
+    channel: video.source.channel,
+    durationSeconds: video.source.durationSeconds,
+    transcriptId: undefined,
+    trackId: undefined,
+    language: track?.language ?? "",
+    sentenceCount: track ? (video.segmentsByTrack[track.id]?.length ?? 0) : 0,
+    shadowedCount: shadowedSegments,
+    openedAt: "",
+  };
+}
 
 /** Tracks a learner can study (not a translation of another track). */
 function studyTracksOf(video: TranscriptView): CaptionTrack[] {
@@ -90,6 +109,7 @@ export function VideoLibraryPage() {
   const [trackId, setTrackId] = useState("");
   const [translationId, setTranslationId] = useState(NO_TRANSLATION);
   const requestTranscript = useRequestVideoTranscript();
+  const recentVideos = useRecentVideos();
   const transcriptId = requestTranscript.data?.id;
   const transcript = useVideoTranscript(transcriptId);
   const response = transcript.data;
@@ -140,12 +160,20 @@ export function VideoLibraryPage() {
     setLink("");
   }
 
-  const recent = RECENT_VIDEOS.flatMap((entry) => {
+  const samples = RECENT_VIDEOS.flatMap((entry) => {
     const video = findVideoFixture(entry.videoId);
     return video ? [{ video, shadowedSegments: entry.shadowedSegments }] : [];
   });
+  // What this browser opened comes first; the samples fill in after it, once each.
+  const opened = new Set(recentVideos.map((entry) => entry.videoId));
+  const recent: RecentVideoEntry[] = [
+    ...recentVideos,
+    ...samples
+      .filter((sample) => !opened.has(sample.video.source.videoId))
+      .map(({ video, shadowedSegments }) => sampleEntry(video, shadowedSegments)),
+  ];
   const recentState = recent.length === 0 ? SCREEN_STATES.EMPTY : SCREEN_STATES.READY;
-  const preview = recent[0]?.video;
+  const preview = samples[0]?.video;
 
   return (
     <main className="flex flex-col gap-14 pb-16 lg:gap-20">
@@ -286,11 +314,7 @@ export function VideoLibraryPage() {
           ) : (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {recent.map((entry) => (
-                <RecentVideoTile
-                  key={entry.video.source.videoId}
-                  video={entry.video}
-                  shadowedSegments={entry.shadowedSegments}
-                />
+                <RecentVideoTile key={entry.videoId} entry={entry} />
               ))}
             </ul>
           )}

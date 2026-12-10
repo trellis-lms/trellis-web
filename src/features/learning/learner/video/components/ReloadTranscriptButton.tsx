@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { Icon } from "@astryxdesign/core/Icon";
+import { TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { failureCodeOf, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
+import {
+  useRequestVideoTranscript,
+  useVideoTranscript,
+} from "@/entities/learning/videoStudy/videoStudy.queries";
+import { RefreshCw } from "@/ui/icons/lucide";
+
+export type ReloadTranscriptButtonProps = {
+  videoId: string;
+  /** The study language: the transcript is requested in it. */
+  language: string;
+  /** The backend has a ready transcript; the page opens it in place of the current one. */
+  onReady: (transcriptId: string) => void;
+};
+
+/**
+ * Fetches the video's whole transcript from the backend (YouTube captions through the worker) for a
+ * video studied from a sample excerpt, an uploaded file or listening mode.
+ */
+export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTranscriptButtonProps) {
+  const t = useTranslations("videoStudy");
+  const request = useRequestVideoTranscript();
+  const transcriptId = request.data?.id;
+  const transcript = useVideoTranscript(transcriptId);
+  const status = transcript.data ? transcriptStatusOf(transcript.data) : undefined;
+  const isWorking = request.isPending || status === TRANSCRIPT_STATUSES.PENDING;
+
+  // Opening the ready transcript is a navigation: an external system, triggered once it is ready.
+  useEffect(() => {
+    if (transcriptId && status === TRANSCRIPT_STATUSES.READY) onReady(transcriptId);
+  }, [transcriptId, status, onReady]);
+
+  return (
+    <span className="flex flex-wrap items-center gap-2">
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={<Icon icon={RefreshCw} size="sm" />}
+        label={isWorking ? t("study.reloading") : t("study.reload")}
+        isLoading={isWorking}
+        onClick={() => request.mutate({ videoId, language })}
+      />
+      {transcript.data && status === TRANSCRIPT_STATUSES.FAILED ? (
+        <span role="alert" className="text-xs text-danger">
+          {t(`failed.${failureCodeOf(transcript.data)}.title`)}
+        </span>
+      ) : null}
+      {request.isError ? (
+        <span role="alert" className="text-xs text-danger">
+          {t("library.requestError")}
+        </span>
+      ) : null}
+    </span>
+  );
+}

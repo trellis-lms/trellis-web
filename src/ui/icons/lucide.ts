@@ -94,6 +94,7 @@ export {
   Play,
   PlayCircle,
   Plus,
+  RefreshCw,
   Repeat,
   Rocket,
   RotateCcw,

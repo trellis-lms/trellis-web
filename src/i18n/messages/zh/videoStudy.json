@@ -162,7 +162,9 @@
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
-    "excerpt": "示例片段 {from} - {to}"
+    "excerpt": "示例片段 {from} - {to}",
+    "reload": "重新加载文字稿",
+    "reloading": "正在加载文字稿…"
   },
   "watchOnly": {
     "title": "仅观看模式",
