@@ -1,11 +1,54 @@
 import { AUTH_API, AUTH_ERRORS } from "@/entities/auth/auth.constants";
-import type { LoginPayload } from "@/entities/auth/auth.types";
+import type { LoginPayload, RegisterPayload, ResetPasswordPayload } from "@/entities/auth/auth.types";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { SEED_USERS } from "./auth.seed";
 import { MOCK_TOKEN, guard, issueTokens, publicUser } from "./guard";
 import { json, noContent, problem, type MockRoute } from "./router";
 
+/**
+ * The recovery code the mock "emails": the mock sends no mail, so reset-password accepts this one
+ * and refuses any other, which lets both outcomes be tried.
+ */
+export const MOCK_RECOVERY_CODE = "123456";
+
 export const authRoutes: MockRoute[] = [
+  {
+    method: HTTP_METHODS.POST,
+    pattern: AUTH_API.REGISTER,
+    handler: async ({ request, path }) => {
+      const { email } = (await request.json()) as RegisterPayload;
+      if (SEED_USERS.some((user) => user.email === email.trim().toLowerCase())) {
+        return problem(path, HTTP_STATUS.CONFLICT, AUTH_ERRORS.USER_ALREADY_EXISTS, "User already exists.");
+      }
+      return noContent();
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: AUTH_API.VERIFY_EMAIL,
+    handler: async ({ request, path }) => {
+      const { token } = (await request.json()) as { token: string };
+      return token.trim()
+        ? noContent()
+        : problem(path, HTTP_STATUS.BAD_REQUEST, AUTH_ERRORS.ACTION_TOKEN_INVALID, "Token invalid.");
+    },
+  },
+  {
+    // Same answer whether or not the email has an account, as the backend does.
+    method: HTTP_METHODS.POST,
+    pattern: AUTH_API.FORGOT_PASSWORD,
+    handler: () => noContent(),
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: AUTH_API.RESET_PASSWORD,
+    handler: async ({ request, path }) => {
+      const { code } = (await request.json()) as ResetPasswordPayload;
+      return code.trim() === MOCK_RECOVERY_CODE
+        ? noContent()
+        : problem(path, HTTP_STATUS.BAD_REQUEST, AUTH_ERRORS.ACTION_TOKEN_INVALID, "Recovery code invalid.");
+    },
+  },
   {
     method: HTTP_METHODS.POST,
     pattern: AUTH_API.LOGIN,

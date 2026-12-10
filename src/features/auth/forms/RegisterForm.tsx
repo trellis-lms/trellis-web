@@ -6,6 +6,9 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { AuthConfirmation } from "../components/AuthConfirmation";
+import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
 
 export function RegisterForm() {
@@ -20,14 +23,24 @@ export function RegisterForm() {
     registration.mutate({ email: email.trim(), displayName: displayName.trim(), password });
   }
 
+  if (registration.isSuccess) {
+    return (
+      <AuthConfirmation
+        title={t("register.successTitle")}
+        description={t("register.success")}
+        action={<AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>}
+      />
+    );
+  }
+
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="flex flex-col gap-5">
       <TextInput
         label={t("fields.displayName")}
         value={displayName}
         onChange={setDisplayName}
         autoComplete="name"
-        isRequired
+        size="lg"
       />
       <TextInput
         label={t("login.email")}
@@ -35,7 +48,7 @@ export function RegisterForm() {
         onChange={setEmail}
         autoComplete="email"
         type="email"
-        isRequired
+        size="lg"
       />
       <TextInput
         label={t("login.password")}
@@ -43,19 +56,16 @@ export function RegisterForm() {
         onChange={setPassword}
         autoComplete="new-password"
         type="password"
-        isRequired
+        size="lg"
       />
+      <AuthActionResult error={registration.error} succeeded={false} successMessage="" />
       <Button
         type="submit"
         variant="primary"
+        size="lg"
         label={t("register.submit")}
         isLoading={registration.isPending}
-        isDisabled={registration.isSuccess}
-      />
-      <AuthActionResult
-        error={registration.error}
-        succeeded={registration.isSuccess}
-        successMessage={t("register.success")}
+        className="w-full"
       />
     </form>
   );

@@ -7,6 +7,8 @@ import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { setTokens } from "@/entities/auth/auth.session";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthActionResult } from "./AuthActionResult";
 
 export function ResetPasswordForm() {
@@ -19,22 +21,38 @@ export function ResetPasswordForm() {
     event.preventDefault();
     reset.mutate({ email: email.trim(), code: code.trim(), newPassword });
   }
+  if (reset.isSuccess) {
+    return (
+      <AuthConfirmation
+        title={t("reset.successTitle")}
+        description={t("reset.success")}
+        action={
+          <Button
+            variant="primary"
+            href={AUTH_ROUTES.login}
+            label={t("common.backToLogin")}
+            className="w-full"
+          />
+        }
+      />
+    );
+  }
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="flex flex-col gap-5">
       <TextInput
         label={t("login.email")}
         value={email}
         onChange={setEmail}
         autoComplete="email"
         type="email"
-        isRequired
+        size="lg"
       />
       <TextInput
         label={t("fields.code")}
         value={code}
         onChange={setCode}
         autoComplete="one-time-code"
-        isRequired
+        size="lg"
       />
       <TextInput
         label={t("fields.newPassword")}
@@ -42,16 +60,17 @@ export function ResetPasswordForm() {
         onChange={setNewPassword}
         autoComplete="new-password"
         type="password"
-        isRequired
+        size="lg"
       />
+      <AuthActionResult error={reset.error} succeeded={false} successMessage="" />
       <Button
         type="submit"
         variant="primary"
+        size="lg"
         label={t("reset.submit")}
         isLoading={reset.isPending}
-        isDisabled={reset.isSuccess}
+        className="w-full"
       />
-      <AuthActionResult error={reset.error} succeeded={reset.isSuccess} successMessage={t("reset.success")} />
     </form>
   );
 }
