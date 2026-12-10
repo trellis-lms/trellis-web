@@ -33,6 +33,8 @@ export type ShadowingPanelProps = {
   onPlayRange: (range: PlayerRange) => void;
   onMove: (delta: number) => void;
   onRate: (segmentIndex: number, rating: SelfRating, repeats: number) => void;
+  /** Key of this sentence's take in the visit's recording cache (`shared/recordingCache.ts`). */
+  recordingKey: string | undefined;
 };
 
 /**
@@ -48,11 +50,12 @@ export function ShadowingPanel({
   onPlayRange,
   onMove,
   onRate,
+  recordingKey,
 }: ShadowingPanelProps) {
   const t = useTranslations("videoStudy.shadowing");
   const [step, setStep] = useState<ShadowingStep>(SHADOWING_STEPS.LISTEN);
   const [repeats, setRepeats] = useState<number>(VIDEO_STUDY_LIMITS.MIN_REPEATS);
-  const recorder = useRecorder();
+  const recorder = useRecorder(recordingKey);
   const takeAudioRef = useRef<HTMLAudioElement | null>(null);
   const alternateTimerRef = useRef<number | undefined>(undefined);
 
@@ -229,7 +232,11 @@ export function ShadowingPanel({
                     size="sm"
                     variant={attempt?.rating === rating ? "primary" : "secondary"}
                     label={t(`ratings.${rating}`)}
-                    onClick={() => onRate(index, rating, repeats)}
+                    onClick={() => {
+                      onRate(index, rating, repeats);
+                      // Rating ends the attempt: the take is deleted, not kept (storage policy).
+                      recorder.finish();
+                    }}
                   />
                 ))}
               </div>

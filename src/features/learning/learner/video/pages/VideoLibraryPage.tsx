@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -11,18 +11,20 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { useFeatureFlag } from "@/shared/hooks/useFeatureFlag";
+import { getApiErrorMessage } from "@/shared/api/errors";
 import { fieldError } from "@/shared/lib/formStatus";
 import { VIDEO_STUDY_ROUTES, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
+import { TRACK_KINDS, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { RECENT_VIDEOS, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import {
-  TRACK_KINDS,
-  VIDEO_STUDY_LIMITS,
-  type FailureCode,
-} from "@/entities/learning/videoStudy/videoStudy.constants";
+  failureCodeOf,
+  toTranscriptView,
+  transcriptStatusOf,
+} from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
-  RECENT_VIDEOS,
-  failureForVideoId,
-  findVideoFixture,
-} from "@/entities/learning/videoStudy/videoStudy.fixtures";
+  useRequestVideoTranscript,
+  useVideoTranscript,
+} from "@/entities/learning/videoStudy/videoStudy.queries";
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import {
@@ -40,14 +42,19 @@ import { Container } from "@/ui/layout/Container";
 import { TintCard } from "@/ui/card/TintCard";
 import { cn } from "@/ui/lib/cn";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
+import {
+  CAPTURE_LANGUAGES,
+  CAPTURE_TRACK_ID,
+  isCaptureLanguage,
+  type CaptureLanguage,
+} from "../capture/capture.constants";
 import { CaptionFailureState } from "../components/CaptionFailureState";
+import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { RecentVideoTile } from "../components/RecentVideoTile";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
 import { VideoThumbnail } from "../components/VideoThumbnail";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { formatMs, thumbnailUrl } from "../shared/video.format";
-
-const PHASES = { IDLE: "idle", PENDING: "pending", READY: "ready", FAILED: "failed" } as const;
 
 const NO_TRANSLATION = "none";
 const INPUT_ERRORS = { EMPTY: "empty", INVALID: "invalid" } as const;
@@ -62,39 +69,41 @@ const PREVIEW_SHADOWED = 12;
 const PREVIEW_IMAGE_SIZES = "(min-width: 1024px) 36rem, 100vw";
 const WORD_SPLIT = /[^\p{L}\p{N}'’-]+/u;
 
-type Lookup =
-  | { phase: typeof PHASES.IDLE }
-  | { phase: typeof PHASES.PENDING; videoId: string }
-  | { phase: typeof PHASES.READY; videoId: string; video: TranscriptView }
-  | { phase: typeof PHASES.FAILED; videoId: string; code: FailureCode };
-
 /** Tracks a learner can study (not a translation of another track). */
 function studyTracksOf(video: TranscriptView): CaptionTrack[] {
   return video.tracks.filter((track) => track.kind !== TRACK_KINDS.TRANSLATED);
 }
 
 /**
- * The entry screen: paste a link, wait for captions (simulated here), pick the study and translation
- * languages, then open the study screen. Unknown videos fail with a code derived from their id so
- * every failed state can be reached; see `failureForVideoId`.
+ * The entry screen: paste a link and the spoken language, wait while the backend's worker fetches
+ * the captions (polling), pick the study and translation tracks, then open the study screen. With
+ * the mock backend, unknown videos fail with a code derived from their id (`failureForVideoId`).
  */
 export function VideoLibraryPage() {
   const t = useTranslations("videoStudy");
+  const tAll = useTranslations();
   const router = useRouter();
   const isEnabled = useFeatureFlag("videoStudy");
   const [link, setLink] = useState("");
   const [inputError, setInputError] = useState<string | undefined>(undefined);
-  const [lookup, setLookup] = useState<Lookup>({ phase: PHASES.IDLE });
+  const [language, setLanguage] = useState<CaptureLanguage>(CAPTURE_LANGUAGES[0]);
   const [trackId, setTrackId] = useState("");
   const [translationId, setTranslationId] = useState(NO_TRANSLATION);
-  const timerRef = useRef<number | undefined>(undefined);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
-    },
-    [],
+  const requestTranscript = useRequestVideoTranscript();
+  const transcriptId = requestTranscript.data?.id;
+  const transcript = useVideoTranscript(transcriptId);
+  const response = transcript.data;
+  const status = response ? transcriptStatusOf(response) : undefined;
+  const readyVideo = useMemo(
+    () => (response && status === TRANSCRIPT_STATUSES.READY ? toTranscriptView(response) : undefined),
+    [response, status],
   );
+  const videoId = response?.videoId ?? requestTranscript.variables?.videoId;
+  const isPending = requestTranscript.isPending || status === TRANSCRIPT_STATUSES.PENDING;
+  const failure = response && status === TRANSCRIPT_STATUSES.FAILED ? failureCodeOf(response) : undefined;
+  const apiError = requestTranscript.error ?? transcript.error;
+  const requestError = apiError ? getApiErrorMessage(apiError, tAll) : undefined;
+  const selectedTrackId = trackId || (readyVideo ? (studyTracksOf(readyVideo)[0]?.id ?? "") : "");
 
   if (!isEnabled) {
     return (
@@ -121,22 +130,13 @@ export function VideoLibraryPage() {
       return;
     }
     setInputError(undefined);
-    setLookup({ phase: PHASES.PENDING, videoId });
-    if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      const video = findVideoFixture(videoId);
-      if (!video) {
-        setLookup({ phase: PHASES.FAILED, videoId, code: failureForVideoId(videoId) });
-        return;
-      }
-      setTrackId(studyTracksOf(video)[0]?.id ?? "");
-      setTranslationId(NO_TRANSLATION);
-      setLookup({ phase: PHASES.READY, videoId, video });
-    }, VIDEO_STUDY_LIMITS.SIMULATED_FETCH_MS);
+    setTrackId("");
+    setTranslationId(NO_TRANSLATION);
+    requestTranscript.mutate({ videoId, language });
   }
 
   function reset() {
-    setLookup({ phase: PHASES.IDLE });
+    requestTranscript.reset();
     setLink("");
   }
 
@@ -145,7 +145,6 @@ export function VideoLibraryPage() {
     return video ? [{ video, shadowedSegments: entry.shadowedSegments }] : [];
   });
   const recentState = recent.length === 0 ? SCREEN_STATES.EMPTY : SCREEN_STATES.READY;
-  const isPending = lookup.phase === PHASES.PENDING;
   const preview = recent[0]?.video;
 
   return (
@@ -183,13 +182,24 @@ export function VideoLibraryPage() {
                   }}
                   placeholder={t("library.linkPlaceholder")}
                   startIcon={Link2}
-                  status={fieldError(inputError)}
+                  status={fieldError(inputError ?? requestError)}
                   isDisabled={isPending}
                   width="100%"
                   autoComplete="off"
                   hasSpellCheck={false}
                 />
               </div>
+              <Selector
+                label={t("library.languageLabel")}
+                isLabelHidden
+                size="lg"
+                value={language}
+                onChange={(value) => {
+                  if (isCaptureLanguage(value)) setLanguage(value);
+                }}
+                options={CAPTURE_LANGUAGES.map((code) => ({ value: code, label: t(`languages.${code}`) }))}
+                isDisabled={isPending}
+              />
               <Button
                 variant="primary"
                 size="lg"
@@ -215,26 +225,27 @@ export function VideoLibraryPage() {
         </section>
       </Container>
 
-      {lookup.phase === PHASES.IDLE ? null : (
+      {videoId === undefined || (!isPending && !failure && !readyVideo) ? null : (
         <Container>
-          {lookup.phase === PHASES.PENDING ? <VideoPendingSkeleton /> : null}
-          {lookup.phase === PHASES.FAILED ? (
+          {isPending ? <VideoPendingSkeleton /> : null}
+          {failure ? (
             <CaptionFailureState
-              code={lookup.code}
+              code={failure}
               onUploaded={(segments) => {
-                rememberUploadedCaptions(lookup.videoId, segments);
-                router.push(VIDEO_STUDY_ROUTES.study(lookup.videoId));
+                rememberUploadedCaptions(videoId, segments);
+                router.push(VIDEO_STUDY_ROUTES.study(videoId));
               }}
               onWatchOnly={() =>
-                router.push(VIDEO_STUDY_ROUTES.study(lookup.videoId, { view: VIDEO_STUDY_VIEWS.WATCH }))
+                router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }))
               }
+              onListen={() => router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }))}
               onRetry={reset}
             />
           ) : null}
-          {lookup.phase === PHASES.READY ? (
+          {readyVideo && transcriptId ? (
             <ReadyPanel
-              video={lookup.video}
-              trackId={trackId}
+              video={readyVideo}
+              trackId={selectedTrackId}
               translationId={translationId}
               onTrackChange={(value) => {
                 setTrackId(value);
@@ -244,8 +255,9 @@ export function VideoLibraryPage() {
               onReset={reset}
               onStart={() =>
                 router.push(
-                  VIDEO_STUDY_ROUTES.study(lookup.videoId, {
-                    track: trackId,
+                  VIDEO_STUDY_ROUTES.study(videoId, {
+                    transcript: transcriptId,
+                    track: selectedTrackId,
                     translation: translationId === NO_TRANSLATION ? undefined : translationId,
                   }),
                 )
@@ -437,6 +449,7 @@ function ReadyPanel({
   onReset,
 }: ReadyPanelProps) {
   const t = useTranslations("videoStudy");
+  const locale = useLocale();
   const studyTracks = studyTracksOf(video);
   const selected = studyTracks.find((track) => track.id === trackId);
   const translationOptions = [
@@ -444,6 +457,14 @@ function ReadyPanel({
     ...video.tracks
       .filter((track) => track.id !== trackId && track.kind !== TRACK_KINDS.GENERATED)
       .map((track) => ({ value: track.id, label: t(`languages.${track.language}`) })),
+    ...(selected
+      ? machineTranslationOptions(
+          selected.language,
+          locale,
+          { onDevice: t("translation.onDevice"), saved: t("translation.saved") },
+          video.storedTranslations,
+        )
+      : []),
   ];
 
   return (
@@ -462,7 +483,7 @@ function ReadyPanel({
             {video.source.title}
           </h2>
           <p className="text-sm text-fg-muted">
-            {video.source.channel} · {video.source.license.name}
+            {[video.source.channel, video.source.license.name].filter(Boolean).join(" · ")}
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">

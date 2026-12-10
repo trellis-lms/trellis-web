@@ -1,4 +1,8 @@
+"use client";
+
 import { useTranslations } from "next-intl";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Bookmark, Clock, Mic, PenLine } from "@/ui/icons/lucide";
 import { formatMs } from "../shared/video.format";
 
 export type SessionSummaryProps = {
@@ -10,7 +14,9 @@ export type SessionSummaryProps = {
   watchedMs: number;
 };
 
-/** The four numbers of this visit. They reset on reload because nothing is stored yet. */
+const ICONS = { shadowed: Mic, dictation: PenLine, words: Bookmark, time: Clock } as const;
+
+/** The four numbers of this visit, as compact chips. They reset on reload because nothing is stored yet. */
 export function SessionSummary({
   shadowed,
   total,
@@ -30,15 +36,18 @@ export function SessionSummary({
   ] as const;
 
   return (
-    <dl
-      aria-label={t("title")}
-      className="grid w-full grid-cols-4 gap-3 divide-border sm:flex sm:w-auto sm:items-center sm:gap-x-5 sm:divide-x [&>div]:sm:pl-5 [&>div:first-child]:sm:pl-0"
-    >
+    <dl aria-label={t("title")} className="flex flex-wrap items-center gap-2">
       {items.map((item) => (
-        // `dt` must come first in the markup; the value is shown on top.
-        <div key={item.key} className="flex min-w-0 flex-col-reverse">
-          <dt className="truncate text-xs text-fg-subtle">{t(`labels.${item.key}`)}</dt>
-          <dd className="text-base font-semibold text-fg tabular-nums">{item.value}</dd>
+        <div
+          key={item.key}
+          className="flex items-center gap-2 rounded-control bg-surface-sunken py-1.5 pr-3 pl-2.5"
+        >
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-surface text-fg-muted">
+            <Icon icon={ICONS[item.key]} size="xsm" />
+          </span>
+          {/* `dt` comes first in the markup for assistive tech; the value is shown before it. */}
+          <dt className="order-last text-xs whitespace-nowrap text-fg-muted">{t(`labels.${item.key}`)}</dt>
+          <dd className="text-sm font-semibold whitespace-nowrap text-fg tabular-nums">{item.value}</dd>
         </div>
       ))}
     </dl>

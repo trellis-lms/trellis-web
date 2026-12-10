@@ -331,9 +331,7 @@
     }
   },
   "panel": {
-    "label": "Bảng học",
-    "study": "Học",
-    "translate": "Dịch"
+    "label": "Bảng học"
   },
   "capture": {
     "label": "Chế độ nghe",

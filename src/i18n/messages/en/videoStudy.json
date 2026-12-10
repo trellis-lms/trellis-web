@@ -331,9 +331,7 @@
     }
   },
   "panel": {
-    "label": "Study panel",
-    "study": "Study",
-    "translate": "Translate"
+    "label": "Study panel"
   },
   "capture": {
     "label": "Listening mode",

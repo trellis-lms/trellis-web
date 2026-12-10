@@ -2,6 +2,7 @@
 
 import { memo, useMemo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Icon } from "@astryxdesign/core/Icon";
 import { Popover } from "@astryxdesign/core/Popover";
 import {
   SUBTITLE_VISIBILITY,
@@ -13,6 +14,7 @@ import {
   wordTimings,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import { BookmarkCheck, BookmarkPlus } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { formatMs } from "../shared/video.format";
 
@@ -68,6 +70,9 @@ export type TranscriptRowProps = {
   onSeek: (index: number) => void;
   onWord: (index: number, tokenIndex: number, word: string) => void;
   onPopoverClose: () => void;
+  /** Whether the sentence is saved for practice; the save button shows on hover unless it is. */
+  isSaved: boolean;
+  onToggleSave: (index: number) => void;
 };
 
 /**
@@ -89,6 +94,8 @@ export const TranscriptRow = memo(function TranscriptRow({
   onSeek,
   onWord,
   onPopoverClose,
+  isSaved,
+  onToggleSave,
 }: TranscriptRowProps) {
   const t = useTranslations("videoStudy.transcript");
   const tokens = useMemo(() => tokenizeText(segment.text, language), [segment.text, language]);
@@ -106,7 +113,7 @@ export const TranscriptRow = memo(function TranscriptRow({
       data-segment-index={index}
       aria-current={isActive ? "true" : undefined}
       className={cn(
-        "grid grid-cols-[3rem_minmax(0,1fr)] gap-3 rounded-card px-3 py-3 transition-colors duration-fast ease-standard",
+        "group grid grid-cols-[3rem_minmax(0,1fr)_auto] gap-3 rounded-card px-3 py-3 transition-colors duration-fast ease-standard",
         isActive ? "bg-info-subtle" : "hover:bg-surface-hover",
       )}
     >
@@ -173,6 +180,19 @@ export const TranscriptRow = memo(function TranscriptRow({
           <p className="mt-0.5 text-sm leading-6 text-fg-muted">{translation.text}</p>
         ) : null}
       </div>
+      <button
+        type="button"
+        onClick={() => onToggleSave(index)}
+        aria-pressed={isSaved}
+        aria-label={isSaved ? t("unsaveSentence") : t("saveSentence")}
+        title={isSaved ? t("unsaveSentence") : t("saveSentence")}
+        className={cn(
+          "grid size-7 place-items-center self-start rounded-control transition-opacity duration-fast ease-standard hover:bg-surface-sunken focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring",
+          isSaved ? "text-fg-brand" : "text-fg-subtle opacity-0 group-hover:opacity-100",
+        )}
+      >
+        <Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />
+      </button>
     </li>
   );
 });

@@ -37,6 +37,11 @@ export type TranscriptPanelProps = {
   onSeek: (index: number) => void;
   onWord: (index: number, tokenIndex: number, word: string) => void;
   onPopoverClose: () => void;
+  /** List items after the last sentence, such as listening mode's live rows. */
+  footer?: ReactNode;
+  /** Start times of the sentences saved for practice. */
+  savedStartMs: ReadonlySet<number>;
+  onToggleSave: (index: number) => void;
 };
 
 /** The scrolling list of sentences. Scrolls inside itself, never the page, to keep the active line in view. */
@@ -55,6 +60,9 @@ export function TranscriptPanel({
   onSeek,
   onWord,
   onPopoverClose,
+  footer,
+  savedStartMs,
+  onToggleSave,
 }: TranscriptPanelProps) {
   const t = useTranslations("videoStudy.transcript");
   const containerRef = useRef<HTMLUListElement>(null);
@@ -121,12 +129,15 @@ export function TranscriptPanel({
             onSeek={onSeek}
             onWord={onWord}
             onPopoverClose={onPopoverClose}
+            isSaved={savedStartMs.has(segment.startMs)}
+            onToggleSave={onToggleSave}
           />
         );
       })}
       {to < segments.length ? (
         <li aria-hidden style={{ height: (segments.length - to) * ROW_HEIGHT_ESTIMATE_PX }} />
       ) : null}
+      {footer}
     </ul>
   );
 }

@@ -331,9 +331,7 @@
     }
   },
   "panel": {
-    "label": "学习面板",
-    "study": "学习",
-    "translate": "翻译"
+    "label": "学习面板"
   },
   "capture": {
     "label": "聆听模式",

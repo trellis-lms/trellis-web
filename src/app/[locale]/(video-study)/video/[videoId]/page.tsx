@@ -36,6 +36,7 @@ export default async function VideoStudyRoute({ params, searchParams }: PageProp
     <VideoFocusShell isWorkspace>
       <VideoStudyPage
         videoId={decodeURIComponent(videoId)}
+        transcriptId={firstValue(query[VIDEO_STUDY_QUERY.TRANSCRIPT])}
         initialTrackId={firstValue(query[VIDEO_STUDY_QUERY.TRACK])}
         initialTranslationId={firstValue(query[VIDEO_STUDY_QUERY.TRANSLATION])}
         view={view}
