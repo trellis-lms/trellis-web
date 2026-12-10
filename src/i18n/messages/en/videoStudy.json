@@ -33,7 +33,9 @@
     "preview": {
       "shadowing": "Shadowing {done}/{total}",
       "saved": "Saved “{word}”"
-    }
+    },
+    "languageLabel": "Language spoken in the video",
+    "requestError": "The captions could not be requested. Try again in a moment."
   },
   "errors": {
     "empty": "Paste a YouTube link or video id first.",
@@ -82,12 +84,16 @@
     "en": "English",
     "es": "Spanish",
     "vi": "Vietnamese",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "ko": "Korean",
     "und": "Uploaded file"
   },
   "trackKinds": {
     "manual": "Made by a person",
     "generated": "Auto-generated",
-    "translated": "Translation"
+    "translated": "Translation",
+    "captured": "Transcribed while watching"
   },
   "failed": {
     "noCaptions": {
@@ -113,6 +119,15 @@
     "uploadError": {
       "tooLarge": "This file is too large. Choose a caption file under 1 MB.",
       "empty": "No captions were found in this file. Choose a .vtt or .srt file."
+    },
+    "listen": "Transcribe while watching",
+    "languageUnavailable": {
+      "title": "No captions in this language",
+      "description": "The video has captions, but not in the language you chose. Pick another language, or transcribe it while it plays."
+    },
+    "upstreamError": {
+      "title": "Captions could not be fetched",
+      "description": "Something went wrong while fetching the captions. Try again, or use one of the options below."
     }
   },
   "player": {
@@ -172,14 +187,17 @@
     "cloze": "Fill in",
     "notes": "Notes",
     "words": "Words",
-    "practice": "Practice"
+    "practice": "Practice",
+    "saved": "Saved"
   },
   "transcript": {
     "label": "Transcript",
     "seekTo": "Jump to {time}",
     "wordPopover": "Word: {word}",
     "emptyTitle": "No captions in this track",
-    "emptyDescription": "Choose another language, or upload a caption file from the video page."
+    "emptyDescription": "Choose another language, or upload a caption file from the video page.",
+    "saveSentence": "Save sentence",
+    "unsaveSentence": "Saved"
   },
   "popover": {
     "noDictionary": "No dictionary yet. Write your own meaning to save with the word.",
@@ -248,7 +266,7 @@
       "extra": "extra"
     },
     "legend": "Green is correct, red is wrong or missing, struck through is an extra word. Capitals and punctuation are ignored.",
-    "check": "Check",
+    "check": "Answer",
     "next": "Next sentence"
   },
   "cloze": {
@@ -258,7 +276,7 @@
     "blankLabel": "Missing word {number}",
     "score": "{correct} of {total} correct",
     "play": "Play sentence",
-    "check": "Check",
+    "check": "Answer",
     "reveal": "Show answers",
     "next": "Next sentence"
   },
@@ -316,5 +334,59 @@
     "label": "Study panel",
     "study": "Study",
     "translate": "Translate"
+  },
+  "capture": {
+    "label": "Listening mode",
+    "title": "Transcribe this video while it plays",
+    "description": "The page listens to this tab's sound as the video plays and Whisper, running on your device, writes the transcript. The audio never leaves your browser. The first time, the speech model (up to about 200 MB) is downloaded once.",
+    "language": "Spoken language",
+    "start": "Start listening",
+    "resume": "Listen to more",
+    "stop": "Stop",
+    "clear": "Delete transcript",
+    "loadingModel": "Getting the speech model ready...",
+    "modelProgress": "Speech model download",
+    "megabytes": "{loaded} / {total} MB",
+    "playHint": "Only what plays is transcribed. Seek back and play a part again to rewrite it. The transcript is saved in this browser.",
+    "shareHint": "When the browser asks, choose this tab and keep \"Also share tab audio\" on.",
+    "unsupportedTitle": "Listening mode is not available here",
+    "errors": {
+      "unsupported": "This browser cannot record a tab's sound. Use Chrome or Edge on a computer.",
+      "denied": "Sharing was cancelled, so nothing was recorded. Start again and choose this tab.",
+      "noAudio": "The share had no sound. Choose this tab and turn on \"Also share tab audio\".",
+      "model": "The speech model could not be loaded. Check the connection and try again."
+    },
+    "writing": "Writing {from}–{to}",
+    "hearing": "Hearing… {seconds} s",
+    "listeningIdle": "Listening. Play the video and sentences appear below.",
+    "listeningBusy": "{count, plural, one {Writing # part…} other {Writing # parts…}}",
+    "listeningSilent": "No sound yet. Play the video, or check that tab audio is shared."
+  },
+  "translation": {
+    "onDevice": "Translated on this device",
+    "status": {
+      "downloading": "Downloading the language pack",
+      "translating": "Translating {done}/{total} sentences",
+      "unsupported": "This browser cannot translate. Use Chrome 138 or later on a computer.",
+      "unavailable": "This browser cannot translate this language pair.",
+      "failed": "Translation failed. Choose the language again to retry.",
+      "needsDownload": "Chrome needs to download this language pack once (it stays on this device)."
+    },
+    "download": "Download",
+    "saved": "Saved by an earlier learner"
+  },
+  "saved": {
+    "lessonLabel": "Lesson from your saved sentences",
+    "progress": "Lesson progress",
+    "position": "{current}/{total}",
+    "previous": "Previous sentence",
+    "next": "Next sentence",
+    "noExercise": "None of your saved sentences has a word long enough to hide. Save a longer sentence.",
+    "listLabel": "Saved sentences",
+    "listTitle": "{count, plural, one {# saved sentence} other {# saved sentences}}",
+    "seekTo": "Jump to {time}",
+    "remove": "Remove from saved",
+    "emptyTitle": "No saved sentences yet",
+    "emptyDescription": "Save a sentence from the transcript (the bookmark on each line) or while practising. Saved sentences become a fill-in-the-blank lesson here."
   }
 }

@@ -57,6 +57,8 @@ export type TranscriptView = {
   segmentsByTrack: Record<string, TranscriptSegment[]>;
   /** Lower-case word -> meaning in each UI language. A tiny hand-written list: there is no dictionary yet. */
   glossary: Record<string, GlossaryEntry>;
+  /** Languages with a saved machine translation on the backend; empty for samples and local transcripts. */
+  storedTranslations?: readonly string[];
 };
 
 export type VideoFailure = { videoId: string; status: "failed"; failureCode: FailureCode };

@@ -1,0 +1,198 @@
+import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
+import { YOUTUBE_VIDEO_ID_PATTERN } from "@/shared/constants/youtube.constants";
+import { randomId } from "@/shared/lib/id";
+import {
+  VIDEO_TRANSCRIPT_PATH,
+  VIDEO_TRANSCRIPTS_PATH,
+  type BackendFailureCode,
+  type RequestTranscriptBody,
+  type PracticeAnswerResponse,
+  type SaveTranslationBody,
+  type TranscriptResponse,
+  type TranslationResponse,
+  VIDEO_PRACTICE_ANSWERS_PATH,
+  VIDEO_TRANSLATION_PATH,
+} from "@/entities/learning/videoStudy/videoStudy.api";
+import {
+  BACKEND_TRACK_KINDS,
+  BACKEND_TRANSCRIPT_STATUSES,
+  FAILURE_CODES,
+  TRACK_KINDS,
+  VIDEO_STUDY_LIMITS,
+  type FailureCode,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { failureForVideoId, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
+import { json, problem, type MockRoute } from "./router";
+
+const VALIDATION_FAILED = "VALIDATION_FAILED";
+const NOT_FOUND = "VIDEO_TRANSCRIPT_NOT_FOUND";
+const TRANSLATION_NOT_FOUND = "VIDEO_TRANSLATION_NOT_FOUND";
+const ID_PREFIX = "mock-transcript-";
+
+const BACKEND_FAILURES: Record<FailureCode, BackendFailureCode> = {
+  [FAILURE_CODES.NO_CAPTIONS]: "NO_CAPTIONS",
+  [FAILURE_CODES.VIDEO_UNAVAILABLE]: "VIDEO_UNAVAILABLE",
+  [FAILURE_CODES.LOGIN_REQUIRED]: "LOGIN_REQUIRED",
+  [FAILURE_CODES.LANGUAGE_UNAVAILABLE]: "LANGUAGE_UNAVAILABLE",
+  [FAILURE_CODES.UPSTREAM_BLOCKED]: "UPSTREAM_BLOCKED",
+  [FAILURE_CODES.UPSTREAM_ERROR]: "UPSTREAM_ERROR",
+};
+
+type Requested = { id: string; body: RequestTranscriptBody; requestedAt: number };
+
+/** Saved translations of this page load: transcript id -> language -> translation. */
+const translations = new Map<string, Map<string, TranslationResponse>>();
+
+function isSaveBody(value: unknown): value is SaveTranslationBody {
+  return typeof value === "object" && value !== null && Array.isArray(Reflect.get(value, "segments"));
+}
+
+/** Requests of this page load, keyed like the backend's unique request key. */
+const requests = new Map<string, Requested>();
+const requestKey = (body: RequestTranscriptBody) =>
+  `${body.videoId}|${body.language}|${body.translateTo ?? ""}`;
+
+function isRequestBody(value: unknown): value is RequestTranscriptBody {
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    typeof Reflect.get(value, "videoId") === "string" && typeof Reflect.get(value, "language") === "string"
+  );
+}
+
+/** What the worker would have answered by now: pending for a moment, then the fixture or a failure. */
+function viewOf(requested: Requested): TranscriptResponse {
+  const { id, body } = requested;
+  const base = {
+    id,
+    videoId: body.videoId,
+    language: body.language,
+    translateTo: body.translateTo,
+    requestedAt: new Date(requested.requestedAt).toISOString(),
+    segments: [],
+    translation: [],
+    availableTranslations: [...(translations.get(id)?.keys() ?? [])].sort(),
+  };
+  if (Date.now() - requested.requestedAt < VIDEO_STUDY_LIMITS.SIMULATED_FETCH_MS) {
+    return { ...base, status: BACKEND_TRANSCRIPT_STATUSES.PENDING };
+  }
+  const completedAt = new Date().toISOString();
+  const fixture = findVideoFixture(body.videoId);
+  if (!fixture) {
+    return {
+      ...base,
+      status: BACKEND_TRANSCRIPT_STATUSES.FAILED,
+      failureCode: BACKEND_FAILURES[failureForVideoId(body.videoId)],
+      completedAt,
+    };
+  }
+  const track =
+    fixture.tracks.find(
+      (candidate) => candidate.language === body.language && candidate.kind === TRACK_KINDS.MANUAL,
+    ) ??
+    fixture.tracks.find(
+      (candidate) => candidate.language === body.language && candidate.kind === TRACK_KINDS.GENERATED,
+    );
+  if (!track) {
+    return {
+      ...base,
+      status: BACKEND_TRANSCRIPT_STATUSES.FAILED,
+      failureCode: "LANGUAGE_UNAVAILABLE",
+      completedAt,
+    };
+  }
+  const translation = body.translateTo
+    ? fixture.tracks.find((candidate) => candidate.language === body.translateTo && candidate.id !== track.id)
+    : undefined;
+  return {
+    ...base,
+    status: BACKEND_TRANSCRIPT_STATUSES.READY,
+    completedAt,
+    video: { title: fixture.source.title, channelName: fixture.source.channel },
+    track: {
+      kind: track.kind === TRACK_KINDS.GENERATED ? BACKEND_TRACK_KINDS.GENERATED : BACKEND_TRACK_KINDS.MANUAL,
+      sourceLanguage: track.language,
+    },
+    segments: fixture.segmentsByTrack[track.id] ?? [],
+    translation: translation ? (fixture.segmentsByTrack[translation.id] ?? []) : [],
+  };
+}
+
+export const videoRoutes: MockRoute[] = [
+  {
+    method: HTTP_METHODS.POST,
+    pattern: VIDEO_TRANSCRIPTS_PATH,
+    handler: async ({ request, path }) => {
+      const body: unknown = await request.json();
+      if (!isRequestBody(body) || !YOUTUBE_VIDEO_ID_PATTERN.test(body.videoId)) {
+        return problem(
+          path,
+          HTTP_STATUS.BAD_REQUEST,
+          VALIDATION_FAILED,
+          "videoId must be a YouTube video id",
+        );
+      }
+      const key = requestKey(body);
+      const existing = requests.get(key);
+      if (existing) return json(viewOf(existing));
+      const created: Requested = { id: randomId(ID_PREFIX), body, requestedAt: Date.now() };
+      requests.set(key, created);
+      return json(viewOf(created), HTTP_STATUS.ACCEPTED);
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: VIDEO_TRANSCRIPT_PATH,
+    handler: ({ params, path }) => {
+      const found = [...requests.values()].find((candidate) => candidate.id === params.id);
+      return found
+        ? json(viewOf(found))
+        : problem(path, HTTP_STATUS.NOT_FOUND, NOT_FOUND, "No such transcript");
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: VIDEO_TRANSLATION_PATH,
+    handler: ({ params, path }) => {
+      const found = translations.get(params.id ?? "")?.get(params.language ?? "");
+      return found
+        ? json(found)
+        : problem(path, HTTP_STATUS.NOT_FOUND, TRANSLATION_NOT_FOUND, "No such translation");
+    },
+  },
+  {
+    method: HTTP_METHODS.PUT,
+    pattern: VIDEO_TRANSLATION_PATH,
+    handler: async ({ params, request, path }) => {
+      const body: unknown = await request.json();
+      const id = params.id ?? "";
+      const language = params.language ?? "";
+      if (!isSaveBody(body)) {
+        return problem(path, HTTP_STATUS.BAD_REQUEST, VALIDATION_FAILED, "segments are required");
+      }
+      const byLanguage = translations.get(id) ?? new Map<string, TranslationResponse>();
+      // As on the backend, the first translation saved for a language is kept.
+      const saved = byLanguage.get(language) ?? {
+        transcriptId: id,
+        targetLanguage: language,
+        engine: body.engine,
+        segments: body.segments,
+        createdAt: new Date().toISOString(),
+      };
+      byLanguage.set(language, saved);
+      translations.set(id, byLanguage);
+      return json(saved);
+    },
+  },
+  {
+    // Accepts and forgets: the mock keeps no learner history.
+    method: HTTP_METHODS.POST,
+    pattern: VIDEO_PRACTICE_ANSWERS_PATH,
+    handler: () => {
+      const recorded: PracticeAnswerResponse = {
+        id: randomId(ID_PREFIX),
+        answeredAt: new Date().toISOString(),
+      };
+      return json(recorded, HTTP_STATUS.CREATED);
+    },
+  },
+];

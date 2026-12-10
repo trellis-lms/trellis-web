@@ -1,4 +1,4 @@
-import { VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
+import { CJK_LANGUAGES, VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
 import { tokenizeText } from "./videoStudy.selectors";
 import type { ClozePart } from "./videoStudy.types";
 
@@ -37,17 +37,22 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
  * through the sentence, at most `MAX_BLANKS`. A fixed rule, so the same sentence always hides the
  * same words.
  */
-export function buildCloze(text: string, language: string): ClozePart[] {
+export function buildCloze(
+  text: string,
+  language: string,
+  maxBlanks: number = VIDEO_STUDY_LIMITS.MAX_BLANKS,
+): ClozePart[] {
   const tokens = tokenizeText(text, language);
+  const minLength = CJK_LANGUAGES.includes(language.split("-")[0] ?? language)
+    ? VIDEO_STUDY_LIMITS.MIN_BLANK_LENGTH_CJK
+    : VIDEO_STUDY_LIMITS.MIN_BLANK_LENGTH;
   const candidates = tokens
     .map((token, index) => ({ token, index }))
     .filter(
       ({ token }) =>
-        token.isWord &&
-        token.text.length >= VIDEO_STUDY_LIMITS.MIN_BLANK_LENGTH &&
-        !STOP_WORDS.has(token.text.toLocaleLowerCase()),
+        token.isWord && token.text.length >= minLength && !STOP_WORDS.has(token.text.toLocaleLowerCase()),
     );
-  const count = Math.min(VIDEO_STUDY_LIMITS.MAX_BLANKS, candidates.length);
+  const count = Math.min(maxBlanks, candidates.length);
   const chosen = new Set<number>();
   for (let slot = 0; slot < count; slot += 1) {
     const pick = candidates[Math.floor(((slot + 0.5) * candidates.length) / count)];

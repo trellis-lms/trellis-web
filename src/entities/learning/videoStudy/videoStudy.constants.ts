@@ -5,6 +5,8 @@ export const STUDY_MODES = {
   SHADOWING: "shadowing",
   DICTATION: "dictation",
   CLOZE: "cloze",
+  /** The learner's own lesson, built from the sentences they saved. */
+  SAVED: "saved",
   NOTES: "notes",
   WORDS: "words",
 } as const;
@@ -14,6 +16,8 @@ export const TRACK_KINDS = {
   MANUAL: "manual",
   GENERATED: "generated",
   TRANSLATED: "translated",
+  /** Written in this browser by Whisper while the learner played the video (listening mode). */
+  CAPTURED: "captured",
 } as const;
 export type TrackKind = (typeof TRACK_KINDS)[keyof typeof TRACK_KINDS];
 
@@ -24,23 +28,61 @@ export const TRANSCRIPT_STATUSES = {
 } as const;
 export type TranscriptStatus = (typeof TRANSCRIPT_STATUSES)[keyof typeof TRANSCRIPT_STATUSES];
 
-/** Mirrors the failure codes the backend contract plans (E1), in camelCase for i18n. */
+/** The backend's failure codes (`TranscriptView.failureCode`), in camelCase for i18n. */
 export const FAILURE_CODES = {
   NO_CAPTIONS: "noCaptions",
   VIDEO_UNAVAILABLE: "videoUnavailable",
   LOGIN_REQUIRED: "loginRequired",
+  LANGUAGE_UNAVAILABLE: "languageUnavailable",
   UPSTREAM_BLOCKED: "upstreamBlocked",
+  UPSTREAM_ERROR: "upstreamError",
 } as const;
 export type FailureCode = (typeof FAILURE_CODES)[keyof typeof FAILURE_CODES];
+
+/** Wire values of `TranscriptView.status`. */
+export const BACKEND_TRANSCRIPT_STATUSES = {
+  PENDING: "PENDING",
+  READY: "READY",
+  FAILED: "FAILED",
+} as const;
+
+/** Wire values of `Track.kind`. */
+export const BACKEND_TRACK_KINDS = { MANUAL: "MANUAL", GENERATED: "GENERATED" } as const;
+
+/** Wire values of `RecordPracticeAnswerRequest.kind`. */
+export const PRACTICE_EXERCISE_KINDS = {
+  FILL_BLANK: "FILL_BLANK",
+  DICTATION: "DICTATION",
+  SHADOWING: "SHADOWING",
+} as const;
+
+/** Wire values of `TranslationView.engine`. */
+export const TRANSLATION_ENGINES = { BROWSER_ON_DEVICE: "BROWSER_ON_DEVICE" } as const;
+
+/** How often a pending transcript is asked for again; the worker usually answers within seconds. */
+export const TRANSCRIPT_POLL_MS = 1500;
+
+/** Suffix of the track id of auto-generated captions (`en-auto`), so both kinds can coexist. */
+export const GENERATED_TRACK_SUFFIX = "-auto";
 
 export const CONTENT_LANGUAGES = {
   EN: "en",
   ES: "es",
   VI: "vi",
+  ZH: "zh",
+  JA: "ja",
+  KO: "ko",
   /** An uploaded caption file does not say which language it is in. */
   UNKNOWN: "und",
 } as const;
 export type ContentLanguage = (typeof CONTENT_LANGUAGES)[keyof typeof CONTENT_LANGUAGES];
+
+/** Languages written without spaces, whose words are short: blanks use a shorter minimum length. */
+export const CJK_LANGUAGES: readonly string[] = [
+  CONTENT_LANGUAGES.ZH,
+  CONTENT_LANGUAGES.JA,
+  CONTENT_LANGUAGES.KO,
+];
 
 export const SUBTITLE_VISIBILITY = {
   SHOWN: "shown",
@@ -82,6 +124,8 @@ export const VIDEO_STUDY_LIMITS = {
   MAX_BLANKS: 3,
   /** Only words at least this long are candidates for a blank. */
   MIN_BLANK_LENGTH: 4,
+  /** The same rule for Chinese, Japanese and Korean, whose words are one to three characters. */
+  MIN_BLANK_LENGTH_CJK: 2,
   /** Largest `.vtt`/`.srt` the browser parses, so a wrong file cannot freeze the tab. */
   MAX_UPLOAD_BYTES: 1_000_000,
   /** Simulated time to fetch captions in the mock (the real call is asynchronous). */

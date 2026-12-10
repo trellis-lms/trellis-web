@@ -12,14 +12,34 @@ import {
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { parseCaptionFile } from "@/entities/learning/videoStudy/videoStudy.vtt";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
-import { ExternalLink, FileText, Lock, ShieldOff, Upload, VideoOff } from "@/ui/icons/lucide";
+import {
+  CircleAlert,
+  Ear,
+  ExternalLink,
+  FileText,
+  Languages,
+  Lock,
+  ShieldOff,
+  Upload,
+  VideoOff,
+} from "@/ui/icons/lucide";
 
 const FAILURE_ICONS = {
   [FAILURE_CODES.NO_CAPTIONS]: FileText,
   [FAILURE_CODES.VIDEO_UNAVAILABLE]: VideoOff,
   [FAILURE_CODES.LOGIN_REQUIRED]: Lock,
   [FAILURE_CODES.UPSTREAM_BLOCKED]: ShieldOff,
+  [FAILURE_CODES.LANGUAGE_UNAVAILABLE]: Languages,
+  [FAILURE_CODES.UPSTREAM_ERROR]: CircleAlert,
 } as const;
+
+/** Listening needs a video the embedded player can play; these failures only lack captions. */
+const LISTENABLE_FAILURES: readonly FailureCode[] = [
+  FAILURE_CODES.NO_CAPTIONS,
+  FAILURE_CODES.UPSTREAM_BLOCKED,
+  FAILURE_CODES.LANGUAGE_UNAVAILABLE,
+  FAILURE_CODES.UPSTREAM_ERROR,
+];
 
 const ACCEPTED_FILES = ".vtt,.srt,text/vtt";
 const UPLOAD_ERRORS = { TOO_LARGE: "tooLarge", EMPTY: "empty" } as const;
@@ -29,11 +49,19 @@ export type CaptionFailureStateProps = {
   code: FailureCode;
   onUploaded: (segments: TranscriptSegment[]) => void;
   onWatchOnly: () => void;
+  /** Opens the video in listening mode, which writes the transcript while it plays; no button without it. */
+  onListen?: () => void;
   onRetry: () => void;
 };
 
 /** One failed-captions screen per cause, each with the two ways forward the plan promises. */
-export function CaptionFailureState({ code, onUploaded, onWatchOnly, onRetry }: CaptionFailureStateProps) {
+export function CaptionFailureState({
+  code,
+  onUploaded,
+  onWatchOnly,
+  onListen,
+  onRetry,
+}: CaptionFailureStateProps) {
   const t = useTranslations("videoStudy.failed");
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploadError, setUploadError] = useState<UploadError | undefined>(undefined);
@@ -62,8 +90,16 @@ export function CaptionFailureState({ code, onUploaded, onWatchOnly, onRetry }: 
         description={t(`${code}.description`)}
         actions={
           <div className="flex flex-wrap justify-center gap-2">
+            {onListen && LISTENABLE_FAILURES.includes(code) ? (
+              <Button
+                variant="primary"
+                icon={<Icon icon={Ear} size="sm" />}
+                label={t("listen")}
+                onClick={onListen}
+              />
+            ) : null}
             <Button
-              variant="primary"
+              variant={onListen && LISTENABLE_FAILURES.includes(code) ? "secondary" : "primary"}
               icon={<Icon icon={Upload} size="sm" />}
               label={t("upload")}
               onClick={() => inputRef.current?.click()}

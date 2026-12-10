@@ -33,7 +33,9 @@
     "preview": {
       "shadowing": "Nhại theo {done}/{total}",
       "saved": "Đã lưu “{word}”"
-    }
+    },
+    "languageLabel": "Ngôn ngữ nói trong video",
+    "requestError": "Chưa gửi được yêu cầu lấy phụ đề. Hãy thử lại sau giây lát."
   },
   "errors": {
     "empty": "Hãy dán link YouTube hoặc mã video trước.",
@@ -82,12 +84,16 @@
     "en": "Tiếng Anh",
     "es": "Tiếng Tây Ban Nha",
     "vi": "Tiếng Việt",
+    "zh": "Tiếng Trung",
+    "ja": "Tiếng Nhật",
+    "ko": "Tiếng Hàn",
     "und": "Tệp tải lên"
   },
   "trackKinds": {
     "manual": "Do người làm",
     "generated": "Tự động tạo",
-    "translated": "Bản dịch"
+    "translated": "Bản dịch",
+    "captured": "Chép lời khi xem"
   },
   "failed": {
     "noCaptions": {
@@ -113,6 +119,15 @@
     "uploadError": {
       "tooLarge": "Tệp quá lớn. Hãy chọn tệp phụ đề dưới 1 MB.",
       "empty": "Không tìm thấy phụ đề trong tệp này. Hãy chọn tệp .vtt hoặc .srt."
+    },
+    "listen": "Chép lời khi xem",
+    "languageUnavailable": {
+      "title": "Không có phụ đề cho ngôn ngữ này",
+      "description": "Video có phụ đề nhưng không có ngôn ngữ bạn chọn. Hãy chọn ngôn ngữ khác, hoặc chép lời trong lúc xem."
+    },
+    "upstreamError": {
+      "title": "Chưa lấy được phụ đề",
+      "description": "Có lỗi khi lấy phụ đề. Hãy thử lại, hoặc chọn một cách bên dưới."
     }
   },
   "player": {
@@ -172,14 +187,17 @@
     "cloze": "Điền từ",
     "notes": "Ghi chú",
     "words": "Từ vựng",
-    "practice": "Luyện tập"
+    "practice": "Luyện tập",
+    "saved": "Câu đã lưu"
   },
   "transcript": {
     "label": "Transcript",
     "seekTo": "Nhảy tới {time}",
     "wordPopover": "Từ: {word}",
     "emptyTitle": "Track này chưa có phụ đề",
-    "emptyDescription": "Hãy chọn ngôn ngữ khác, hoặc tải tệp phụ đề lên ở trang video."
+    "emptyDescription": "Hãy chọn ngôn ngữ khác, hoặc tải tệp phụ đề lên ở trang video.",
+    "saveSentence": "Lưu câu",
+    "unsaveSentence": "Đã lưu"
   },
   "popover": {
     "noDictionary": "Chưa có từ điển. Hãy tự ghi nghĩa để lưu cùng từ.",
@@ -248,7 +266,7 @@
       "extra": "thừa"
     },
     "legend": "Xanh là đúng, đỏ là sai hoặc thiếu, gạch ngang là từ thừa. Chữ hoa và dấu câu không tính.",
-    "check": "Kiểm tra",
+    "check": "Trả lời",
     "next": "Câu tiếp"
   },
   "cloze": {
@@ -258,7 +276,7 @@
     "blankLabel": "Từ còn thiếu số {number}",
     "score": "Đúng {correct}/{total}",
     "play": "Phát câu này",
-    "check": "Kiểm tra",
+    "check": "Trả lời",
     "reveal": "Xem đáp án",
     "next": "Câu tiếp"
   },
@@ -316,5 +334,59 @@
     "label": "Bảng học",
     "study": "Học",
     "translate": "Dịch"
+  },
+  "capture": {
+    "label": "Chế độ nghe",
+    "title": "Chép lời video trong lúc phát",
+    "description": "Trang nghe âm thanh của tab này khi video phát, và Whisper chạy ngay trên máy bạn sẽ chép lại lời. Âm thanh không rời khỏi trình duyệt. Lần đầu dùng, trình duyệt tải mô hình nhận dạng giọng nói (tối đa khoảng 200 MB) một lần.",
+    "language": "Ngôn ngữ nói trong video",
+    "start": "Bắt đầu nghe",
+    "resume": "Nghe tiếp",
+    "stop": "Dừng",
+    "clear": "Xoá bản chép lời",
+    "loadingModel": "Đang chuẩn bị mô hình nhận dạng giọng nói...",
+    "modelProgress": "Tải mô hình nhận dạng giọng nói",
+    "megabytes": "{loaded} / {total} MB",
+    "playHint": "Chỉ phần được phát mới được chép. Tua lại và phát lại một đoạn để chép lại đoạn đó. Bản chép lời được lưu trong trình duyệt này.",
+    "shareHint": "Khi trình duyệt hỏi, chọn tab này và giữ bật \"Chia sẻ cả âm thanh của thẻ\".",
+    "unsupportedTitle": "Chưa dùng được chế độ nghe ở đây",
+    "errors": {
+      "unsupported": "Trình duyệt này không ghi được âm thanh của tab. Hãy dùng Chrome hoặc Edge trên máy tính.",
+      "denied": "Đã huỷ chia sẻ nên chưa ghi được gì. Hãy bắt đầu lại và chọn tab này.",
+      "noAudio": "Phần chia sẻ không có âm thanh. Hãy chọn tab này và bật \"Chia sẻ cả âm thanh của thẻ\".",
+      "model": "Không tải được mô hình nhận dạng giọng nói. Kiểm tra kết nối rồi thử lại."
+    },
+    "writing": "Đang chép {from}–{to}",
+    "hearing": "Đang nghe… {seconds} giây",
+    "listeningIdle": "Đang nghe. Phát video, câu sẽ hiện bên dưới.",
+    "listeningBusy": "{count, plural, other {Đang chép # đoạn…}}",
+    "listeningSilent": "Chưa nghe thấy âm thanh. Hãy phát video, hoặc kiểm tra đã chia sẻ âm thanh của thẻ chưa."
+  },
+  "translation": {
+    "onDevice": "Dịch ngay trên máy",
+    "status": {
+      "downloading": "Đang tải gói ngôn ngữ",
+      "translating": "Đang dịch {done}/{total} câu",
+      "unsupported": "Trình duyệt này không dịch được. Hãy dùng Chrome 138 trở lên trên máy tính.",
+      "unavailable": "Trình duyệt chưa dịch được cặp ngôn ngữ này.",
+      "failed": "Dịch không thành công. Chọn lại ngôn ngữ để thử lại.",
+      "needsDownload": "Chrome cần tải gói ngôn ngữ này một lần (gói được giữ lại trên máy)."
+    },
+    "download": "Tải gói dịch",
+    "saved": "Đã có bản dịch lưu sẵn"
+  },
+  "saved": {
+    "lessonLabel": "Bài học từ các câu bạn đã lưu",
+    "progress": "Tiến độ bài học",
+    "position": "{current}/{total}",
+    "previous": "Câu trước",
+    "next": "Câu sau",
+    "noExercise": "Các câu đã lưu chưa có từ đủ dài để ẩn. Hãy lưu một câu dài hơn.",
+    "listLabel": "Câu đã lưu",
+    "listTitle": "{count, plural, other {# câu đã lưu}}",
+    "seekTo": "Tua đến {time}",
+    "remove": "Bỏ lưu",
+    "emptyTitle": "Chưa có câu nào được lưu",
+    "emptyDescription": "Lưu câu từ transcript (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây."
   }
 }

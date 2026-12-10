@@ -33,7 +33,9 @@
     "preview": {
       "shadowing": "跟读 {done}/{total}",
       "saved": "已收藏“{word}”"
-    }
+    },
+    "languageLabel": "视频中的语言",
+    "requestError": "未能请求字幕。请稍后再试。"
   },
   "errors": {
     "empty": "请先粘贴 YouTube 链接或视频 ID。",
@@ -82,12 +84,16 @@
     "en": "英语",
     "es": "西班牙语",
     "vi": "越南语",
+    "zh": "中文",
+    "ja": "日语",
+    "ko": "韩语",
     "und": "上传的文件"
   },
   "trackKinds": {
     "manual": "人工制作",
     "generated": "自动生成",
-    "translated": "翻译"
+    "translated": "翻译",
+    "captured": "边看边转写"
   },
   "failed": {
     "noCaptions": {
@@ -113,6 +119,15 @@
     "uploadError": {
       "tooLarge": "文件太大。请选择小于 1 MB 的字幕文件。",
       "empty": "文件中没有找到字幕。请选择 .vtt 或 .srt 文件。"
+    },
+    "listen": "边看边转写",
+    "languageUnavailable": {
+      "title": "没有这种语言的字幕",
+      "description": "该视频有字幕，但没有你选择的语言。请选择其他语言，或在播放时转写。"
+    },
+    "upstreamError": {
+      "title": "未能获取字幕",
+      "description": "获取字幕时出错。请重试，或选择下面的方式。"
     }
   },
   "player": {
@@ -172,14 +187,17 @@
     "cloze": "填空",
     "notes": "笔记",
     "words": "生词",
-    "practice": "练习"
+    "practice": "练习",
+    "saved": "已保存"
   },
   "transcript": {
     "label": "字幕",
     "seekTo": "跳到 {time}",
     "wordPopover": "单词：{word}",
     "emptyTitle": "这条字幕轨道是空的",
-    "emptyDescription": "请选择其他语言，或在视频页面上传字幕文件。"
+    "emptyDescription": "请选择其他语言，或在视频页面上传字幕文件。",
+    "saveSentence": "保存句子",
+    "unsaveSentence": "已保存"
   },
   "popover": {
     "noDictionary": "暂无词典。请写下你自己的释义，与单词一起保存。",
@@ -248,7 +266,7 @@
       "extra": "多余"
     },
     "legend": "绿色为正确，红色为错误或漏掉，删除线为多余的词。大小写和标点不计。",
-    "check": "检查",
+    "check": "回答",
     "next": "下一句"
   },
   "cloze": {
@@ -258,7 +276,7 @@
     "blankLabel": "第 {number} 个缺失的词",
     "score": "答对 {correct}/{total}",
     "play": "播放本句",
-    "check": "检查",
+    "check": "回答",
     "reveal": "显示答案",
     "next": "下一句"
   },
@@ -316,5 +334,59 @@
     "label": "学习面板",
     "study": "学习",
     "translate": "翻译"
+  },
+  "capture": {
+    "label": "聆听模式",
+    "title": "在播放时转写这个视频",
+    "description": "视频播放时，页面会聆听此标签页的声音，并由在你设备上运行的 Whisper 写出文字稿。音频不会离开你的浏览器。首次使用时会下载一次语音模型（最多约 200 MB）。",
+    "language": "视频中的语言",
+    "start": "开始聆听",
+    "resume": "继续聆听",
+    "stop": "停止",
+    "clear": "删除文字稿",
+    "loadingModel": "正在准备语音模型……",
+    "modelProgress": "语音模型下载",
+    "megabytes": "{loaded} / {total} MB",
+    "playHint": "只有播放过的部分才会被转写。倒回去重新播放某一段即可重新转写。文字稿保存在此浏览器中。",
+    "shareHint": "浏览器询问时，请选择此标签页，并保持开启“同时分享标签页音频”。",
+    "unsupportedTitle": "此处无法使用聆听模式",
+    "errors": {
+      "unsupported": "此浏览器无法录制标签页的声音。请在电脑上使用 Chrome 或 Edge。",
+      "denied": "已取消分享，因此没有录到任何内容。请重新开始并选择此标签页。",
+      "noAudio": "分享内容没有声音。请选择此标签页并开启“同时分享标签页音频”。",
+      "model": "无法加载语音模型。请检查网络连接后重试。"
+    },
+    "writing": "正在转写 {from}–{to}",
+    "hearing": "正在聆听…{seconds} 秒",
+    "listeningIdle": "正在聆听。播放视频后句子会显示在下方。",
+    "listeningBusy": "{count, plural, other {正在转写 # 段…}}",
+    "listeningSilent": "还没有听到声音。请播放视频，或确认已分享标签页音频。"
+  },
+  "translation": {
+    "onDevice": "在本设备上翻译",
+    "status": {
+      "downloading": "正在下载语言包",
+      "translating": "正在翻译 {done}/{total} 句",
+      "unsupported": "此浏览器无法翻译。请在电脑上使用 Chrome 138 或更高版本。",
+      "unavailable": "此浏览器无法翻译这对语言。",
+      "failed": "翻译失败。请重新选择语言以重试。",
+      "needsDownload": "Chrome 需要下载一次此语言包（之后保留在本设备上）。"
+    },
+    "download": "下载语言包",
+    "saved": "已有保存的译文"
+  },
+  "saved": {
+    "lessonLabel": "由你保存的句子组成的课程",
+    "progress": "课程进度",
+    "position": "{current}/{total}",
+    "previous": "上一句",
+    "next": "下一句",
+    "noExercise": "已保存的句子中没有足够长的词可以挖空。请保存更长的句子。",
+    "listLabel": "已保存的句子",
+    "listTitle": "{count, plural, other {已保存 # 句}}",
+    "seekTo": "跳到 {time}",
+    "remove": "取消保存",
+    "emptyTitle": "还没有保存句子",
+    "emptyDescription": "在文字稿中（每行的书签）或练习时保存句子。保存的句子会在这里变成填空练习。"
   }
 }
