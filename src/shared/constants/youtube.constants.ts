@@ -26,5 +26,9 @@ export const VIDEO_STUDY_PATH_SEGMENT = "video";
  * configuration error (152/153), so these routes send the origin only.
  */
 export const VIDEO_STUDY_REFERRER_POLICY = "strict-origin-when-cross-origin";
-/** Microphone for this origin only (the shadowing recorder); the YouTube iframe is never granted it. */
-export const VIDEO_STUDY_PERMISSIONS_POLICY = "camera=(), microphone=(self), geolocation=()";
+/**
+ * Microphone (the shadowing recorder) and tab sharing (listening mode) for this origin only; the
+ * YouTube iframe is never granted either.
+ */
+export const VIDEO_STUDY_PERMISSIONS_POLICY =
+  "camera=(), microphone=(self), display-capture=(self), geolocation=()";

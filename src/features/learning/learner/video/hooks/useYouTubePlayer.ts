@@ -82,6 +82,9 @@ export type PlayerRange = { startMs: number; endMs: number; plays: number };
 
 export const LOOP_FOREVER = Number.POSITIVE_INFINITY;
 
+/** Where a playing video is right now, read from the player rather than the polled state. */
+export type PlaybackSample = { positionMs: number; rate: number };
+
 export type YouTubePlayerControls = {
   play: () => void;
   pause: () => void;
@@ -120,6 +123,8 @@ export function useYouTubePlayer(
   state: YouTubePlayerState;
   controls: YouTubePlayerControls;
   getOption: (module: string, option: string) => unknown;
+  /** `undefined` unless the video is playing; cheap enough to call for every audio frame. */
+  samplePlayback: () => PlaybackSample | undefined;
 } {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const playerRef = useRef<YtPlayer | undefined>(undefined);
@@ -248,10 +253,17 @@ export function useYouTubePlayer(
     }
   }, []);
 
+  const samplePlayback = useCallback((): PlaybackSample | undefined => {
+    const player = playerRef.current;
+    if (!player || player.getPlayerState() !== PLAYER_STATES.PLAYING) return undefined;
+    return { positionMs: player.getCurrentTime() * MS_PER_SECOND, rate: player.getPlaybackRate() };
+  }, []);
+
   return {
     containerRef: setContainer,
     state: { isReady, isPlaying, positionMs, watchedMs, rate, error, range },
     controls,
     getOption,
+    samplePlayback,
   };
 }

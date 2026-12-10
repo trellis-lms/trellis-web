@@ -9,6 +9,7 @@ export type YtPlayer = {
   getDuration: () => number;
   getPlayerState: () => number;
   setPlaybackRate: (rate: number) => void;
+  getPlaybackRate: () => number;
   /** Not in the official reference; used only to read the caption track list, and optional by design. */
   getOption?: (module: string, option: string) => unknown;
   destroy: () => void;

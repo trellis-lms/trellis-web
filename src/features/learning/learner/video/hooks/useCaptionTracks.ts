@@ -47,7 +47,9 @@ export function useCaptionTracks(
     if (fromPlayer.length === 0) return { tracks: [...fixtureTracks], origin: TRACK_ORIGINS.FIXTURE };
     const confirmed = fixtureTracks.filter(
       (track) =>
+        // Neither comes from YouTube, so the player's list cannot confirm them.
         track.kind === TRACK_KINDS.TRANSLATED ||
+        track.kind === TRACK_KINDS.CAPTURED ||
         fromPlayer.some(
           (candidate) =>
             candidate.languageCode.startsWith(track.language) &&
