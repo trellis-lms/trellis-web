@@ -27,7 +27,8 @@ export type DictationPanelProps = {
   language: string;
   hasNext: boolean;
   onPlayRange: (range: PlayerRange) => void;
-  onChecked: (accuracy: number) => void;
+  /** Called on "Answer" with the score and what was typed; the page records it. */
+  onChecked: (accuracy: number, typed: string) => void;
   onNext: () => void;
 };
 
@@ -50,7 +51,7 @@ export function DictationPanel({
     if (!segment) return;
     const next = compareDictation(typed, segment.text, language);
     setResult(next);
-    onChecked(next.accuracy);
+    onChecked(next.accuracy, typed);
   }
 
   return (

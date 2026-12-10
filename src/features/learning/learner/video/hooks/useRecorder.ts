@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { deleteRecording, getRecording, putRecording } from "../shared/recordingCache";
 
 export const RECORDER_STATUSES = {
   IDLE: "idle",
@@ -26,11 +27,15 @@ const detectSupport = () =>
 
 /**
  * Records the learner's voice with `MediaRecorder`. The microphone is requested only when `start`
- * is called, every track is stopped as soon as recording ends (so the browser's indicator goes
- * off), and the take stays an in-memory blob URL that is revoked when discarded or on unmount.
- * Nothing is written to storage.
+ * is called, and every track is stopped as soon as recording ends (so the browser's indicator goes
+ * off). Nothing is uploaded.
+ *
+ * With `cacheKey`, the take goes to the visit's recording cache (`shared/recordingCache.ts`, which
+ * documents the storage policy and the future R2 flag), so coming back to the sentence finds it;
+ * `finish` deletes it once the learner is done. Without a key the take is a blob URL revoked when
+ * discarded or on unmount.
  */
-export function useRecorder(): {
+export function useRecorder(cacheKey?: string): {
   isSupported: boolean;
   status: RecorderStatus;
   elapsedMs: number;
@@ -38,11 +43,17 @@ export function useRecorder(): {
   start: () => Promise<void>;
   stop: () => void;
   discard: () => void;
+  /** The learner is done with this take: it is deleted (cache or blob URL) and no longer playable. */
+  finish: () => void;
 } {
   const isSupported = useSyncExternalStore(noSubscription, detectSupport, () => false);
   const [status, setStatus] = useState<RecorderStatus>(RECORDER_STATUSES.IDLE);
   const [elapsedMs, setElapsedMs] = useState(0);
-  const [take, setTake] = useState<RecordedTake | undefined>(undefined);
+  // A pure read: the cache owns the URL, so restoring the take creates nothing that needs cleanup.
+  const [take, setTake] = useState<RecordedTake | undefined>(() => {
+    const cached = cacheKey ? getRecording(cacheKey) : undefined;
+    return cached ? { url: cached.url, durationMs: cached.durationMs } : undefined;
+  });
   const recorderRef = useRef<MediaRecorder | undefined>(undefined);
   const streamRef = useRef<MediaStream | undefined>(undefined);
   const chunksRef = useRef<Blob[]>([]);
@@ -99,9 +110,13 @@ export function useRecorder(): {
         const durationMs = Date.now() - startedAtRef.current;
         releaseStream();
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType });
-        const url = URL.createObjectURL(blob);
-        takeUrlRef.current = url;
-        setTake({ url, durationMs });
+        if (cacheKey) {
+          setTake({ url: putRecording(cacheKey, blob, durationMs).url, durationMs });
+        } else {
+          const url = URL.createObjectURL(blob);
+          takeUrlRef.current = url;
+          setTake({ url, durationMs });
+        }
         setStatus(RECORDER_STATUSES.IDLE);
       };
       recorderRef.current = recorder;
@@ -120,7 +135,7 @@ export function useRecorder(): {
       else if (NO_DEVICE_ERRORS.includes(name)) setStatus(RECORDER_STATUSES.NO_DEVICE);
       else setStatus(RECORDER_STATUSES.FAILED);
     }
-  }, [isSupported, releaseStream, revokeTake]);
+  }, [cacheKey, isSupported, releaseStream, revokeTake]);
 
   const stop = useCallback(() => {
     const recorder = recorderRef.current;
@@ -129,9 +144,16 @@ export function useRecorder(): {
 
   const discard = useCallback(() => {
     revokeTake();
+    if (cacheKey) deleteRecording(cacheKey);
     setTake(undefined);
     setStatus(RECORDER_STATUSES.IDLE);
-  }, [revokeTake]);
+  }, [cacheKey, revokeTake]);
 
-  return { isSupported, status, elapsedMs, take, start, stop, discard };
+  const finish = useCallback(() => {
+    revokeTake();
+    if (cacheKey) deleteRecording(cacheKey);
+    setTake(undefined);
+  }, [cacheKey, revokeTake]);
+
+  return { isSupported, status, elapsedMs, take, start, stop, discard, finish };
 }

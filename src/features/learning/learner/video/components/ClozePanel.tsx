@@ -21,12 +21,27 @@ export type ClozePanelProps = {
   hasNext: boolean;
   onPlayRange: (range: PlayerRange) => void;
   onNext: () => void;
+  /** How many words to hide; the drill hides up to three, a saved-sentence lesson one. */
+  maxBlanks?: number;
+  /** Called on every "Answer" press with what was typed; the page records it. */
+  onAnswered?: (answer: { answers: string[]; correctCount: number; totalCount: number }) => void;
 };
 
 /** Fill in the hidden words. Which words hide is fixed by rule (`buildCloze`), so a sentence always reads the same. */
-export function ClozePanel({ segment, language, hasNext, onPlayRange, onNext }: ClozePanelProps) {
+export function ClozePanel({
+  segment,
+  language,
+  hasNext,
+  onPlayRange,
+  onNext,
+  maxBlanks,
+  onAnswered,
+}: ClozePanelProps) {
   const t = useTranslations("videoStudy.cloze");
-  const parts = useMemo(() => (segment ? buildCloze(segment.text, language) : []), [segment, language]);
+  const parts = useMemo(
+    () => (segment ? buildCloze(segment.text, language, maxBlanks) : []),
+    [segment, language, maxBlanks],
+  );
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [isChecked, setChecked] = useState(false);
   const [isRevealed, setRevealed] = useState(false);
@@ -36,6 +51,16 @@ export function ClozePanel({ segment, language, hasNext, onPlayRange, onNext }: 
   const correct = blanks.filter((blank) =>
     isClozeAnswerCorrect(answers[blank.slot] ?? "", blank.answer),
   ).length;
+  const hasAnswer = blanks.some((blank) => (answers[blank.slot] ?? "").trim().length > 0);
+
+  function answer() {
+    setChecked(true);
+    onAnswered?.({
+      answers: blanks.map((blank) => answers[blank.slot] ?? ""),
+      correctCount: correct,
+      totalCount: blanks.length,
+    });
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -90,8 +115,9 @@ export function ClozePanel({ segment, language, hasNext, onPlayRange, onNext }: 
         <Button
           variant="primary"
           label={t("check")}
-          isDisabled={blanks.length === 0}
-          onClick={() => setChecked(true)}
+          // Nothing typed is not an answer: it is neither checked nor recorded.
+          isDisabled={blanks.length === 0 || !hasAnswer || isRevealed}
+          onClick={answer}
         />
         <Button
           variant="secondary"
