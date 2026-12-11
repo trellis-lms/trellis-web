@@ -37,7 +37,9 @@ import {
 import { buildStressSegments, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { toTranscriptView, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
+  useRetryServerTranslation,
   useSaveTranslation,
+  useServerTranslation,
   useStoredTranslation,
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
@@ -70,6 +72,8 @@ import { CapturePanel } from "../capture/CapturePanel";
 import { LiveRows } from "../capture/LiveFeedback";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { machineTranslationTarget } from "../translation/translation.constants";
+import { isBrowserTranslationSupported } from "../translation/browserTranslator";
+import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
 import { useBrowserTranslation } from "../translation/useBrowserTranslation";
 import { readCapturedTranscript, type CapturedTranscript } from "../capture/capturedTranscripts";
@@ -378,11 +382,18 @@ function StudyScreen({
   const storedTargets = video?.storedTranslations ?? [];
   const isStored = machineTarget !== undefined && !isCaptureTrack && storedTargets.includes(machineTarget);
   const stored = useStoredTranslation(transcriptId, machineTarget, isStored);
+  // Browsers without an on-device translator (Safari, every iOS browser, Firefox) ask the server,
+  // which translates a backend transcript once for every learner.
+  const canTranslateOnServer = transcriptId !== undefined && !isCaptureTrack;
+  const isOnServer =
+    machineTarget !== undefined && !isStored && canTranslateOnServer && !isBrowserTranslationSupported();
+  const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
+  const retryServer = useRetryServerTranslation();
   const saveTranslation = useSaveTranslation();
   const machine = useBrowserTranslation(
     segments,
     language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
-    isStored ? undefined : machineTarget,
+    isStored || isOnServer ? undefined : machineTarget,
     (translated) => {
       // Only a backend transcript can be shared; listening mode's transcript stays in this browser.
       if (!transcriptId || !machineTarget || isCaptureTrack) return;
@@ -668,8 +679,9 @@ function StudyScreen({
     ...machineTranslationOptions(
       language,
       locale,
-      { onDevice: t("translation.onDevice"), saved: t("translation.saved") },
+      { onDevice: t("translation.onDevice"), saved: t("translation.saved"), server: t("translation.server") },
       isCaptureTrack ? [] : storedTargets,
+      canTranslateOnServer,
     ),
   ];
 
@@ -825,8 +837,17 @@ function StudyScreen({
             >
               <div className="flex flex-col gap-3 border-b border-border px-4 pt-3">
                 {languageSelectors}
-                {machineTarget !== undefined ? (
-                  isStored ? null : (
+                {machineTarget !== undefined && !isStored ? (
+                  isOnServer ? (
+                    <ServerTranslationStatus
+                      request={server.data}
+                      isError={server.isError || retryServer.isError}
+                      isRetrying={retryServer.isPending}
+                      onRetry={() => {
+                        if (transcriptId) retryServer.mutate({ id: transcriptId, language: machineTarget });
+                      }}
+                    />
+                  ) : (
                     <TranslationStatusLine translation={machine} total={segments.length} />
                   )
                 ) : null}

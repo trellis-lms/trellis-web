@@ -373,7 +373,18 @@
       "needsDownload": "Chrome cần tải gói ngôn ngữ này một lần (gói được giữ lại trên máy)."
     },
     "download": "Tải gói dịch",
-    "saved": "Đã có bản dịch lưu sẵn"
+    "saved": "Đã có bản dịch lưu sẵn",
+    "server": "Dịch trên máy chủ",
+    "serverStatus": {
+      "pending": "Máy chủ đang dịch transcript, chỉ mất ít phút…",
+      "requestError": "Không gửi được yêu cầu dịch. Hãy thử lại.",
+      "retry": "Thử lại",
+      "failed": {
+        "NOT_CONFIGURED": "Máy chủ chưa được cấu hình để dịch. Hãy thử lại sau.",
+        "OUTPUT_INVALID": "Máy chủ chưa dịch được video này. Hãy thử lại sau.",
+        "UPSTREAM_ERROR": "Dịch vụ dịch đang lỗi. Hãy thử lại sau ít phút."
+      }
+    }
   },
   "saved": {
     "lessonLabel": "Bài học từ các câu bạn đã lưu",

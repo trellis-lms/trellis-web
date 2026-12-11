@@ -485,8 +485,14 @@ function ReadyPanel({
       ? machineTranslationOptions(
           selected.language,
           locale,
-          { onDevice: t("translation.onDevice"), saved: t("translation.saved") },
+          {
+            onDevice: t("translation.onDevice"),
+            saved: t("translation.saved"),
+            server: t("translation.server"),
+          },
           video.storedTranslations,
+          // The library studies backend transcripts, which the server can translate.
+          true,
         )
       : []),
   ];

@@ -5,24 +5,32 @@ import { MACHINE_TRANSLATION_TARGETS, machineTranslationId } from "./translation
 export type MachineTranslationOption = { value: string; label: string; description: string };
 
 /**
- * The on-device translation choices for a study language, for any translation selector. Empty
- * when the browser has no Translator API or the language is unknown. Render only on the client:
+ * The machine translation choices for a study language, for any translation selector: on the device
+ * where the browser has a Translator API (Chrome desktop), on the server elsewhere for a backend
+ * transcript, and every saved one. Empty when the language is unknown. Render only on the client:
  * the server never has the API, so an SSR render would disagree with the browser's.
  */
 export function machineTranslationOptions(
   source: string,
   locale: string,
-  descriptions: { onDevice: string; saved: string },
+  descriptions: { onDevice: string; saved: string; server: string },
   /** Languages saved on the backend: offered in every browser, translator or not. */
   storedTargets: readonly string[] = [],
+  /** The transcript is the backend's, so the server can translate it when the browser cannot. */
+  canTranslateOnServer = false,
 ): MachineTranslationOption[] {
   if (source === CONTENT_LANGUAGES.UNKNOWN) return [];
-  const onDevice: readonly string[] = isBrowserTranslationSupported() ? MACHINE_TRANSLATION_TARGETS : [];
-  const targets = [...new Set([...storedTargets, ...onDevice])].filter((target) => target !== source);
+  const onDevice = isBrowserTranslationSupported();
+  const translatable: readonly string[] = onDevice || canTranslateOnServer ? MACHINE_TRANSLATION_TARGETS : [];
+  const targets = [...new Set([...storedTargets, ...translatable])].filter((target) => target !== source);
   const names = new Intl.DisplayNames([locale], { type: "language" });
   return targets.map((target) => ({
     value: machineTranslationId(target),
     label: names.of(target) ?? target,
-    description: storedTargets.includes(target) ? descriptions.saved : descriptions.onDevice,
+    description: storedTargets.includes(target)
+      ? descriptions.saved
+      : onDevice
+        ? descriptions.onDevice
+        : descriptions.server,
   }));
 }

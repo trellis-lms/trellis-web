@@ -373,7 +373,18 @@
       "needsDownload": "Chrome needs to download this language pack once (it stays on this device)."
     },
     "download": "Download",
-    "saved": "Saved by an earlier learner"
+    "saved": "Saved by an earlier learner",
+    "server": "Translated on the server",
+    "serverStatus": {
+      "pending": "The server is translating the transcript; this takes a minute or so…",
+      "requestError": "The translation request could not be sent. Try again.",
+      "retry": "Try again",
+      "failed": {
+        "NOT_CONFIGURED": "The server is not set up to translate yet. Try again later.",
+        "OUTPUT_INVALID": "The server could not translate this video. Try again later.",
+        "UPSTREAM_ERROR": "The translation service is failing. Try again in a few minutes."
+      }
+    }
   },
   "saved": {
     "lessonLabel": "Lesson from your saved sentences",

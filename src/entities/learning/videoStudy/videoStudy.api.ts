@@ -5,6 +5,8 @@ export type TranscriptResponse = components["schemas"]["TranscriptView"];
 export type RequestTranscriptBody = components["schemas"]["RequestTranscriptRequest"];
 export type TranslationResponse = components["schemas"]["TranslationView"];
 export type SaveTranslationBody = components["schemas"]["SaveTranslationRequest"];
+export type RequestTranslationBody = components["schemas"]["RequestTranslationRequest"];
+export type TranslationRequestResponse = components["schemas"]["TranslationRequestView"];
 export type PracticeAnswerBody = components["schemas"]["RecordPracticeAnswerRequest"];
 export type PracticeAnswerResponse = components["schemas"]["PracticeAnswerView"];
 export type BackendFailureCode = NonNullable<TranscriptResponse["failureCode"]>;
@@ -12,6 +14,8 @@ export type BackendFailureCode = NonNullable<TranscriptResponse["failureCode"]>;
 export const VIDEO_TRANSCRIPTS_PATH = "/api/video-transcripts";
 export const VIDEO_TRANSCRIPT_PATH = `${VIDEO_TRANSCRIPTS_PATH}/:id`;
 export const VIDEO_TRANSLATION_PATH = `${VIDEO_TRANSCRIPT_PATH}/translations/:language`;
+export const VIDEO_TRANSLATION_REQUESTS_PATH = `${VIDEO_TRANSCRIPT_PATH}/translation-requests`;
+export const VIDEO_TRANSLATION_REQUEST_PATH = `${VIDEO_TRANSLATION_REQUESTS_PATH}/:language`;
 
 export const VIDEO_PRACTICE_ANSWERS_PATH = "/api/video-practice/answers";
 
@@ -32,4 +36,10 @@ export const videoTranscriptApi = {
   /** Stores this browser's translation; the first one saved for a language wins and comes back. */
   saveTranslation: (id: string, language: string, body: SaveTranslationBody) =>
     put<TranslationResponse>(VIDEO_TRANSLATION_PATH, body, { pathParams: { id, language } }),
+  /** Asks the server to translate (browsers without a translator); 202 while the worker works. */
+  requestTranslation: (id: string, body: RequestTranslationBody) =>
+    post<TranslationRequestResponse>(VIDEO_TRANSLATION_REQUESTS_PATH, body, { pathParams: { id } }),
+  /** Where a server translation stands; 404 when none was asked for the language. */
+  translationRequest: (id: string, language: string, signal?: AbortSignal) =>
+    get<TranslationRequestResponse>(VIDEO_TRANSLATION_REQUEST_PATH, { pathParams: { id, language }, signal }),
 };

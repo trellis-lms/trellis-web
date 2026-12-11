@@ -373,7 +373,18 @@
       "needsDownload": "Chrome 需要下载一次此语言包（之后保留在本设备上）。"
     },
     "download": "下载语言包",
-    "saved": "已有保存的译文"
+    "saved": "已有保存的译文",
+    "server": "由服务器翻译",
+    "serverStatus": {
+      "pending": "服务器正在翻译字幕，大约需要一分钟…",
+      "requestError": "无法发送翻译请求。请重试。",
+      "retry": "重试",
+      "failed": {
+        "NOT_CONFIGURED": "服务器尚未配置翻译。请稍后再试。",
+        "OUTPUT_INVALID": "服务器暂时无法翻译此视频。请稍后再试。",
+        "UPSTREAM_ERROR": "翻译服务出错。请几分钟后再试。"
+      }
+    }
   },
   "saved": {
     "lessonLabel": "由你保存的句子组成的课程",

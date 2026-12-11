@@ -1,7 +1,9 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BACKEND_TRANSCRIPT_STATUSES, TRANSCRIPT_POLL_MS } from "./videoStudy.constants";
+import { ApiError } from "@/shared/api/apiError";
+import { HTTP_STATUS } from "@/shared/constants/http";
+import { BACKEND_TRANSCRIPT_STATUSES, TRANSCRIPT_POLL_MS, TRANSLATION_POLL_MS } from "./videoStudy.constants";
 import {
   videoPracticeApi,
   videoTranscriptApi,
@@ -9,6 +11,7 @@ import {
   type RequestTranscriptBody,
   type SaveTranslationBody,
   type TranscriptResponse,
+  type TranslationRequestResponse,
   type TranslationResponse,
 } from "./videoStudy.api";
 
@@ -17,7 +20,58 @@ export const videoTranscriptKeys = {
   detail: (id: string) => [...videoTranscriptKeys.all, "detail", id] as const,
   translation: (id: string, language: string) =>
     [...videoTranscriptKeys.detail(id), "translation", language] as const,
+  translationRequest: (id: string, language: string) =>
+    [...videoTranscriptKeys.detail(id), "translationRequest", language] as const,
 };
+
+/**
+ * A server translation of a ready transcript, for browsers without an on-device translator. Reads
+ * where it stands and asks for it the first time (404): reads poll, while asking is rate limited,
+ * so the request is sent once. Polls while the worker translates.
+ */
+export function useServerTranslation(id: string | undefined, language: string | undefined, enabled: boolean) {
+  const queryClient = useQueryClient();
+  return useQuery({
+    queryKey: videoTranscriptKeys.translationRequest(id ?? "", language ?? ""),
+    queryFn: async ({ signal }): Promise<TranslationRequestResponse> => {
+      const transcriptId = id ?? "";
+      const target = language ?? "";
+      let view: TranslationRequestResponse;
+      try {
+        view = await videoTranscriptApi.translationRequest(transcriptId, target, signal);
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.status !== HTTP_STATUS.NOT_FOUND) throw error;
+        view = await videoTranscriptApi.requestTranslation(transcriptId, { targetLanguage: target });
+      }
+      if (view.status === BACKEND_TRANSCRIPT_STATUSES.READY) {
+        // The transcript now lists the language as saved, so the stored translation is read.
+        await queryClient.invalidateQueries({
+          queryKey: videoTranscriptKeys.detail(transcriptId),
+          exact: true,
+        });
+      }
+      return view;
+    },
+    enabled: enabled && id !== undefined && language !== undefined,
+    refetchInterval: (query) =>
+      query.state.data?.status === BACKEND_TRANSCRIPT_STATUSES.PENDING ? TRANSLATION_POLL_MS : false,
+  });
+}
+
+/** Asks again after a failure; the backend queues a new attempt once its retry delay has passed. */
+export function useRetryServerTranslation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { id: string; language: string }) =>
+      videoTranscriptApi.requestTranslation(input.id, { targetLanguage: input.language }),
+    onSuccess: (view: TranslationRequestResponse) => {
+      queryClient.setQueryData(
+        videoTranscriptKeys.translationRequest(view.transcriptId, view.targetLanguage),
+        view,
+      );
+    },
+  });
+}
 
 /** A saved translation, fetched only when the transcript lists one for `language`. */
 export function useStoredTranslation(

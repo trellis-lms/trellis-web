@@ -9,15 +9,19 @@ import {
   type PracticeAnswerResponse,
   type SaveTranslationBody,
   type TranscriptResponse,
+  type TranslationRequestResponse,
   type TranslationResponse,
   VIDEO_PRACTICE_ANSWERS_PATH,
   VIDEO_TRANSLATION_PATH,
+  VIDEO_TRANSLATION_REQUEST_PATH,
+  VIDEO_TRANSLATION_REQUESTS_PATH,
 } from "@/entities/learning/videoStudy/videoStudy.api";
 import {
   BACKEND_TRACK_KINDS,
   BACKEND_TRANSCRIPT_STATUSES,
   FAILURE_CODES,
   TRACK_KINDS,
+  TRANSLATION_ENGINES,
   VIDEO_STUDY_LIMITS,
   type FailureCode,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
@@ -27,6 +31,7 @@ import { json, problem, type MockRoute } from "./router";
 const VALIDATION_FAILED = "VALIDATION_FAILED";
 const NOT_FOUND = "VIDEO_TRANSCRIPT_NOT_FOUND";
 const TRANSLATION_NOT_FOUND = "VIDEO_TRANSLATION_NOT_FOUND";
+const TRANSLATION_REQUEST_NOT_FOUND = "VIDEO_TRANSLATION_REQUEST_NOT_FOUND";
 const ID_PREFIX = "mock-transcript-";
 
 const BACKEND_FAILURES: Record<FailureCode, BackendFailureCode> = {
@@ -60,6 +65,10 @@ function isRequestBody(value: unknown): value is RequestTranscriptBody {
 }
 
 /** What the worker would have answered by now: pending for a moment, then the fixture or a failure. */
+function readyRequest(transcriptId: string, targetLanguage: string): TranslationRequestResponse {
+  return { transcriptId, targetLanguage, status: BACKEND_TRANSCRIPT_STATUSES.READY };
+}
+
 function viewOf(requested: Requested): TranscriptResponse {
   const { id, body } = requested;
   const base = {
@@ -182,6 +191,45 @@ export const videoRoutes: MockRoute[] = [
       translations.set(id, byLanguage);
       return json(saved);
     },
+  },
+  {
+    // The mock "server" answers at once with the source text marked by the target language, so the
+    // bilingual view can be tried without a translation provider.
+    method: HTTP_METHODS.POST,
+    pattern: VIDEO_TRANSLATION_REQUESTS_PATH,
+    handler: async ({ params, request, path }) => {
+      const body: unknown = await request.json();
+      const id = params.id ?? "";
+      const found = [...requests.values()].find((candidate) => candidate.id === id);
+      const language =
+        typeof body === "object" && body !== null ? Reflect.get(body, "targetLanguage") : undefined;
+      if (!found || typeof language !== "string") {
+        return problem(path, HTTP_STATUS.NOT_FOUND, NOT_FOUND, "No such transcript");
+      }
+      const byLanguage = translations.get(id) ?? new Map<string, TranslationResponse>();
+      if (!byLanguage.has(language)) {
+        byLanguage.set(language, {
+          transcriptId: id,
+          targetLanguage: language,
+          engine: TRANSLATION_ENGINES.SERVER_MACHINE,
+          segments: viewOf(found).segments.map((segment) => ({
+            ...segment,
+            text: `[${language}] ${segment.text}`,
+          })),
+          createdAt: new Date().toISOString(),
+        });
+        translations.set(id, byLanguage);
+      }
+      return json(readyRequest(id, language));
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: VIDEO_TRANSLATION_REQUEST_PATH,
+    handler: ({ params, path }) =>
+      translations.get(params.id ?? "")?.has(params.language ?? "")
+        ? json(readyRequest(params.id ?? "", params.language ?? ""))
+        : problem(path, HTTP_STATUS.NOT_FOUND, TRANSLATION_REQUEST_NOT_FOUND, "No such translation request"),
   },
   {
     // Accepts and forgets: the mock keeps no learner history.

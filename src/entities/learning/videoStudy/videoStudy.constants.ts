@@ -57,7 +57,20 @@ export const PRACTICE_EXERCISE_KINDS = {
 } as const;
 
 /** Wire values of `TranslationView.engine`. */
-export const TRANSLATION_ENGINES = { BROWSER_ON_DEVICE: "BROWSER_ON_DEVICE" } as const;
+export const TRANSLATION_ENGINES = {
+  BROWSER_ON_DEVICE: "BROWSER_ON_DEVICE",
+  SERVER_MACHINE: "SERVER_MACHINE",
+} as const;
+
+/** Wire values of `TranslationRequestView.failureCode`; every one can be asked again later. */
+export const TRANSLATION_FAILURE_CODES = {
+  NOT_CONFIGURED: "NOT_CONFIGURED",
+  OUTPUT_INVALID: "OUTPUT_INVALID",
+  UPSTREAM_ERROR: "UPSTREAM_ERROR",
+} as const;
+
+/** How often a pending server translation is asked for; a 10-minute video takes tens of seconds. */
+export const TRANSLATION_POLL_MS = 3000;
 
 /** How often a pending transcript is asked for again; the worker usually answers within seconds. */
 export const TRANSCRIPT_POLL_MS = 1500;
