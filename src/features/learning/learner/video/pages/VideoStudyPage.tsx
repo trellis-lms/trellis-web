@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -387,6 +387,8 @@ function StudyScreen({
   // which translates a backend transcript once for every learner.
   const canTranslateOnServer = transcriptId !== undefined && !isCaptureTrack;
   const capabilities = useStudyCapabilities();
+  // The player pinned over the page on smaller screens; the transcript scrolls its lines below it.
+  const stageRef = useRef<HTMLDivElement>(null);
   const isOnServer =
     machineTarget !== undefined &&
     !isStored &&
@@ -772,7 +774,10 @@ function StudyScreen({
 
         <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_28rem]">
           <div className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:border-r lg:border-border">
-            <div className="sticky top-0 z-sticky bg-surface lg:static lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+            <div
+              ref={stageRef}
+              className="sticky top-0 z-sticky bg-surface lg:static lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+            >
               <PlayerFrame
                 containerRef={player.containerRef}
                 isReady={playback.isReady}
@@ -966,6 +971,7 @@ function StudyScreen({
                     onPopoverClose={() => setSelectedWord(undefined)}
                     savedStartMs={savedStartMs}
                     onToggleSave={toggleSavedSentence}
+                    pinnedTopRef={stageRef}
                     footer={
                       isCaptureTrack ? (
                         <LiveRows pending={transcription.pendingSpans} live={transcription.live} />
