@@ -1,0 +1,31 @@
+/** Query parameters of the study route, shared by the link builder and the page that reads them. */
+export const VIDEO_STUDY_QUERY = {
+  TRACK: "track",
+  TRANSLATION: "translation",
+  VIEW: "view",
+  /** Backend transcript id; absent for the samples, uploads and listening mode. */
+  TRANSCRIPT: "transcript",
+  /** Development only: study a synthetic transcript of this many sentences. */
+  STRESS: "stress",
+} as const;
+
+/** `watch` is the view-only mode: the player with YouTube's own captions, no study features. */
+export const VIDEO_STUDY_VIEWS = { WATCH: "watch" } as const;
+export type VideoStudyView = (typeof VIDEO_STUDY_VIEWS)[keyof typeof VIDEO_STUDY_VIEWS];
+
+/** Public focus-mode routes for studying a YouTube video; they move under /learn once sign-in exists. */
+export const VIDEO_STUDY_ROUTES = {
+  library: "/video",
+  study: (
+    videoId: string,
+    query?: { track?: string; translation?: string; view?: VideoStudyView; transcript?: string },
+  ) => {
+    const params = new URLSearchParams();
+    if (query?.transcript) params.set(VIDEO_STUDY_QUERY.TRANSCRIPT, query.transcript);
+    if (query?.track) params.set(VIDEO_STUDY_QUERY.TRACK, query.track);
+    if (query?.translation) params.set(VIDEO_STUDY_QUERY.TRANSLATION, query.translation);
+    if (query?.view) params.set(VIDEO_STUDY_QUERY.VIEW, query.view);
+    const suffix = params.size > 0 ? `?${params.toString()}` : "";
+    return `/video/${encodeURIComponent(videoId)}${suffix}`;
+  },
+} as const;

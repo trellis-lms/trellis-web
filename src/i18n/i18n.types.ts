@@ -24,6 +24,7 @@ import type messaging from "./messages/en/messaging.json";
 import type auth from "./messages/en/auth.json";
 import type learning from "./messages/en/learning.json";
 import type marketing from "./messages/en/marketing.json";
+import type videoStudy from "./messages/en/videoStudy.json";
 import type common from "./messages/en/common.json";
 import type home from "./messages/en/home.json";
 import type errors from "./messages/en/errors.json";
@@ -61,6 +62,7 @@ export type AppMessages = {
   learning: typeof learning;
   home: typeof home;
   marketing: typeof marketing;
+  videoStudy: typeof videoStudy;
 };
 
 /** Any full message key, `namespace.path.to.key`. Used where a key is chosen as data (error maps). */

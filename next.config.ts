@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { LOCALES } from "./src/i18n/routing";
+import {
+  VIDEO_STUDY_PATH_SEGMENT,
+  VIDEO_STUDY_PERMISSIONS_POLICY,
+  VIDEO_STUDY_REFERRER_POLICY,
+  YOUTUBE_HOSTS,
+} from "./src/shared/constants/youtube.constants";
+import { SPEECH_MODEL_HOSTS, STATIC_SCRIPTS_PATH } from "./src/shared/constants/speechModel.constants";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -10,22 +18,78 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const STANDALONE = "standalone";
 const output = process.env.TRELLIS_NEXT_OUTPUT === STANDALONE ? STANDALONE : undefined;
 
+/**
+ * Comma-separated hostnames (no scheme, no port) that may load dev assets and HMR from this dev
+ * server, e.g. the Mac's LAN IP when a phone opens the app. Next blocks every other host in dev, and
+ * the address changes per network, so it is read from the environment instead of being committed.
+ */
+const DEV_ORIGINS_ENV = "TRELLIS_DEV_ALLOWED_ORIGINS";
+const allowedDevOrigins = (process.env[DEV_ORIGINS_ENV] ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter((origin) => origin.length > 0);
+
 const isProduction = process.env.NODE_ENV === "production";
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (isProduction ? "" : " 'unsafe-eval'"),
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'" + (isProduction ? "" : " ws:"),
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+const GLOBAL_PERMISSIONS_POLICY = "camera=(), microphone=(), display-capture=(), geolocation=()";
+const GLOBAL_REFERRER_POLICY = "no-referrer";
+
+/** Directive name -> sources, so a route can extend one directive without copying the string. */
+const globalPolicy: Record<string, string[]> = {
+  "default-src": ["'self'"],
+  "script-src": ["'self'", "'unsafe-inline'", ...(isProduction ? [] : ["'unsafe-eval'"])],
+  "style-src": ["'self'", "'unsafe-inline'"],
+  "img-src": ["'self'", "data:", "blob:"],
+  "font-src": ["'self'"],
+  "connect-src": ["'self'", ...(isProduction ? [] : ["ws:"])],
+  "object-src": ["'none'"],
+  "base-uri": ["'self'"],
+  "form-action": ["'self'"],
+  "frame-ancestors": ["'none'"],
+};
+
+function serializePolicy(policy: Record<string, string[]>): string {
+  return Object.entries(policy)
+    .map(([directive, sources]) => [directive, ...sources].join(" "))
+    .join("; ");
+}
+
+/** Only the video-study routes may load the YouTube player; every other route keeps the global policy. */
+const videoStudyPolicy: Record<string, string[]> = {
+  ...globalPolicy,
+  "script-src": [...(globalPolicy["script-src"] ?? []), YOUTUBE_HOSTS.script],
+  "frame-src": [YOUTUBE_HOSTS.frame],
+  // The shadowing recorder plays the learner's own take from an in-memory blob URL.
+  "media-src": ["'self'", "blob:"],
+  "img-src": [...(globalPolicy["img-src"] ?? []), YOUTUBE_HOSTS.image],
+};
+
+/**
+ * A dedicated worker is governed by the policy sent with its own script, not the page's, so the
+ * bundled scripts carry this one. It only matters to the video study's speech worker: Transformers.js
+ * fetches the model and ONNX Runtime, imports the runtime's glue from a blob URL, and compiles
+ * WebAssembly. For an ordinary `<script>`, a policy on the script's response has no effect.
+ */
+const speechWorkerPolicy: Record<string, string[]> = {
+  "default-src": ["'self'"],
+  "script-src": ["'self'", "blob:", "'wasm-unsafe-eval'", SPEECH_MODEL_HOSTS.runtime],
+  "connect-src": [
+    "'self'",
+    "blob:",
+    "data:",
+    SPEECH_MODEL_HOSTS.hub,
+    SPEECH_MODEL_HOSTS.hubStorage,
+    SPEECH_MODEL_HOSTS.hubCdn,
+    SPEECH_MODEL_HOSTS.runtime,
+  ],
+  "object-src": ["'none'"],
+  "base-uri": ["'none'"],
+};
+
+const contentSecurityPolicy = serializePolicy(globalPolicy);
 
 const nextConfig: NextConfig = {
   output,
+  allowedDevOrigins,
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: {},
@@ -60,13 +124,27 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "no-referrer" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Referrer-Policy", value: GLOBAL_REFERRER_POLICY },
+          { key: "Permissions-Policy", value: GLOBAL_PERMISSIONS_POLICY },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           ...(isProduction
             ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]
             : []),
         ],
+      },
+      {
+        // A later rule that sets the same keys wins for the paths it matches (Next.js headers docs),
+        // so the rest of the site keeps the global policy above.
+        source: `/:locale(${LOCALES.join("|")})/${VIDEO_STUDY_PATH_SEGMENT}/:path*`,
+        headers: [
+          { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },
+          { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },
+          { key: "Permissions-Policy", value: VIDEO_STUDY_PERMISSIONS_POLICY },
+        ],
+      },
+      {
+        source: `${STATIC_SCRIPTS_PATH}/:path*`,
+        headers: [{ key: "Content-Security-Policy", value: serializePolicy(speechWorkerPolicy) }],
       },
     ];
   },

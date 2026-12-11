@@ -1,0 +1,144 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { BookmarkPlus, ChevronLeft, ChevronRight, Trash2 } from "@/ui/icons/lucide";
+import { ClozePanel } from "../components/ClozePanel";
+import type { PlayerRange } from "../hooks/useYouTubePlayer";
+import { formatMs } from "../shared/video.format";
+import type { SavedSentence } from "./savedSentences";
+import { LESSON_BLANKS_PER_SENTENCE, buildSentenceLesson } from "./sentenceLesson";
+
+export type SavedSentencesPanelProps = {
+  videoId: string;
+  sentences: readonly SavedSentence[];
+  onPlayRange: (range: PlayerRange) => void;
+  onSeek: (startMs: number) => void;
+  onRemove: (id: string) => void;
+  onAnswered: (
+    sentence: SavedSentence,
+    answer: { answers: string[]; correctCount: number; totalCount: number },
+  ) => void;
+};
+
+/**
+ * The learner's own lesson: every saved sentence of this video becomes a fill-in-the-blank exercise
+ * (one hidden word, the sentence's audio from the video), followed by the list of saved sentences.
+ */
+export function SavedSentencesPanel({
+  videoId,
+  sentences,
+  onPlayRange,
+  onSeek,
+  onRemove,
+  onAnswered,
+}: SavedSentencesPanelProps) {
+  const t = useTranslations("videoStudy.saved");
+  const lesson = useMemo(() => buildSentenceLesson(videoId, sentences), [videoId, sentences]);
+  const [position, setPosition] = useState(0);
+  const total = lesson.exercises.length;
+  const current = Math.min(position, Math.max(total - 1, 0));
+  const exercise = lesson.exercises[current];
+
+  if (sentences.length === 0) {
+    return (
+      <EmptyState
+        isCompact
+        icon={<Icon icon={BookmarkPlus} size="lg" />}
+        title={t("emptyTitle")}
+        description={t("emptyDescription")}
+      />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {exercise ? (
+        <section aria-label={t("lessonLabel")} className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <ProgressBar label={t("progress")} isLabelHidden value={current + 1} max={total} />
+            <span className="shrink-0 text-xs text-fg-muted tabular-nums">
+              {t("position", { current: current + 1, total })}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <IconButton
+              label={t("previous")}
+              icon={<Icon icon={ChevronLeft} size="sm" />}
+              variant="ghost"
+              size="sm"
+              isDisabled={current === 0}
+              onClick={() => setPosition(current - 1)}
+            />
+            <span className="font-mono text-xs text-fg-subtle">
+              {formatMs(exercise.sentence.startMs)} - {formatMs(exercise.sentence.endMs)}
+            </span>
+            <IconButton
+              label={t("next")}
+              icon={<Icon icon={ChevronRight} size="sm" />}
+              variant="ghost"
+              size="sm"
+              isDisabled={current >= total - 1}
+              onClick={() => setPosition(current + 1)}
+            />
+          </div>
+          {exercise.sentence.translation ? (
+            <p className="rounded-card bg-surface-sunken px-3 py-2 text-sm text-fg-muted">
+              {exercise.sentence.translation}
+            </p>
+          ) : null}
+          <ClozePanel
+            key={exercise.id}
+            segment={exercise.sentence}
+            language={exercise.sentence.language}
+            maxBlanks={LESSON_BLANKS_PER_SENTENCE}
+            hasNext={current < total - 1}
+            onPlayRange={onPlayRange}
+            onNext={() => setPosition(current + 1)}
+            onAnswered={(answer) => onAnswered(exercise.sentence, answer)}
+          />
+        </section>
+      ) : (
+        <p className="text-sm text-fg-muted">{t("noExercise")}</p>
+      )}
+
+      <section aria-label={t("listLabel")} className="flex flex-col gap-2">
+        <h3 className="text-sm font-semibold text-fg">{t("listTitle", { count: sentences.length })}</h3>
+        <ul className="flex flex-col gap-1">
+          {sentences.map((sentence) => (
+            <li
+              key={sentence.id}
+              className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-start gap-2 rounded-card px-2 py-2 hover:bg-surface-hover"
+            >
+              <button
+                type="button"
+                onClick={() => onSeek(sentence.startMs)}
+                aria-label={t("seekTo", { time: formatMs(sentence.startMs) })}
+                className="rounded-control py-0.5 text-left font-mono text-xs text-fg-subtle hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                {formatMs(sentence.startMs)}
+              </button>
+              <span className="min-w-0 text-sm text-fg">
+                {sentence.text}
+                {sentence.translation ? (
+                  <span className="block text-xs text-fg-muted">{sentence.translation}</span>
+                ) : null}
+              </span>
+              <IconButton
+                label={t("remove")}
+                icon={<Icon icon={Trash2} size="sm" />}
+                variant="ghost"
+                size="sm"
+                onClick={() => onRemove(sentence.id)}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
