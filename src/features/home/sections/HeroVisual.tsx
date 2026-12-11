@@ -84,15 +84,16 @@ const HERO_STICKERS = [
 /** Learning symbols frame the headline without the visual weight of extra photos. */
 export function HeroVisual() {
   return (
-    <ul aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+    <ul aria-hidden className="pointer-events-none absolute inset-0">
       {HERO_ICONS.map(({ icon, tile, position, rotation, motion, delay }) => (
         <li
           key={position}
-          className={cn("absolute grid size-24 place-items-center", position, motion, delay)}
+          className={cn("absolute grid size-16 place-items-center xl:size-24", position, motion, delay)}
         >
           <span
             className={cn(
-              "grid size-24 place-items-center rounded-dialog border border-border text-fg-brand",
+              "grid size-16 animate-pop-in place-items-center rounded-dialog border border-border text-fg-brand xl:size-24",
+              delay,
               tile,
               rotation,
             )}
@@ -104,11 +105,12 @@ export function HeroVisual() {
       {HERO_STICKERS.map(({ icon, tile, position, rotation, motion, delay }) => (
         <li
           key={position}
-          className={cn("absolute grid size-14 place-items-center", position, motion, delay)}
+          className={cn("absolute hidden size-14 place-items-center xl:grid", position, motion, delay)}
         >
           <span
             className={cn(
-              "grid size-14 place-items-center rounded-full border border-border text-fg-brand",
+              "grid size-14 animate-pop-in place-items-center rounded-full border border-border text-fg-brand",
+              delay,
               tile,
               rotation,
             )}

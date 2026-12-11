@@ -7,6 +7,45 @@
   "dashboard": {
     "title": "Administration overview",
     "emptyTitle": "No overview information yet",
-    "emptyDescription": "Open an available section from the menu to continue. Contact your administrator if a section you need is missing."
+    "emptyDescription": "Open an available section from the menu to continue. Contact your administrator if a section you need is missing.",
+    "welcome": "Hello, {name}",
+    "intro": "Pick an area to manage. These areas run on sample data.",
+    "sections": "Management areas",
+    "latest": "Latest notifications",
+    "open": "Open",
+    "areas": {
+      "users": {
+        "title": "Users",
+        "body": "Accounts, invitations and status"
+      },
+      "roles": {
+        "title": "Roles",
+        "body": "Roles and the permissions they hold"
+      },
+      "courses": {
+        "title": "Courses",
+        "body": "Catalogue ownership and publication"
+      },
+      "questions": {
+        "title": "Question bank",
+        "body": "Review and approve questions"
+      },
+      "ai": {
+        "title": "AI",
+        "body": "Providers, budgets and runs"
+      },
+      "operations": {
+        "title": "Operations",
+        "body": "Health, jobs and events"
+      },
+      "audit": {
+        "title": "Audit log",
+        "body": "Who changed what"
+      },
+      "settings": {
+        "title": "Settings",
+        "body": "Feature flags and maintenance"
+      }
+    }
   }
 }

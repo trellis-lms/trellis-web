@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import { ArrowRight } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
 import { useTranslations } from "next-intl";
 import { MARKETING_STATS } from "@/entities/marketing/marketing.fixtures";
 import { MARKETING_ROUTES } from "@/shared/constants/routes/marketing.routes";
@@ -24,16 +26,22 @@ export function HomeHero() {
         <article className="relative isolate overflow-hidden rounded-dialog border border-border bg-surface-warm px-5 py-14 text-center md:px-10 md:py-16 xl:py-20">
           <HeroVisual />
           <VStack gap={0} hAlign="center" className="relative z-dropdown mx-auto max-w-3xl">
-            <Text type="label" color="accent">
+            <Text type="label" color="accent" className="animate-rise">
               {t("badge")}
             </Text>
             <Heading level={1} type="display-1" weight="bold" textWrap="balance" className="mt-3 text-fg">
-              {t("title")}
+              <RisingWords text={t("title")} />
             </Heading>
-            <Text as="p" type="body" size="lg" color="secondary" className="mt-5 max-w-2xl leading-relaxed">
+            <Text
+              as="p"
+              type="body"
+              size="lg"
+              color="secondary"
+              className="mt-5 max-w-2xl animate-rise leading-relaxed stagger-2"
+            >
               {t("subtitle")}
             </Text>
-            <HStack gap={3} wrap="wrap" hAlign="center" className="mt-8">
+            <HStack gap={3} wrap="wrap" hAlign="center" className="mt-8 animate-rise stagger-3">
               <Button
                 variant="primary"
                 size="lg"
@@ -56,6 +64,33 @@ export function HomeHero() {
       </Container>
     </section>
   );
+}
+
+/** One class per position: Tailwind only generates class names it can read in the source. */
+const WORD_DELAYS = [
+  "stagger-1",
+  "stagger-2",
+  "stagger-3",
+  "stagger-4",
+  "stagger-5",
+  "stagger-6",
+  "stagger-7",
+  "stagger-8",
+  "stagger-9",
+  "stagger-10",
+  "stagger-11",
+  "stagger-12",
+];
+
+/** The headline arrives word by word. Text without spaces, as in Chinese, arrives as one piece. */
+function RisingWords({ text }: { text: string }) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={`${index}-${word}`}>
+      <span className={cn("inline-block animate-pop-in", WORD_DELAYS[index] ?? WORD_DELAYS.at(-1))}>
+        {word}
+      </span>{" "}
+    </Fragment>
+  ));
 }
 
 /** Keep the catalogue figures, but make them a quiet footer to the centered hero copy. */

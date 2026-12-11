@@ -43,5 +43,15 @@
     "description": "Trellis ships the platform skeleton: data layer, design system, i18n, auth and quality gates. Add your domain on top.",
     "ctaNotifications": "See the sample feature",
     "ctaSignIn": "Sign in"
+  },
+  "mockUser": {
+    "label": "Sample account",
+    "option": "{name} · {role}",
+    "guest": "Signed out",
+    "roles": {
+      "admin": "Admin",
+      "staff": "Staff",
+      "member": "Member"
+    }
   }
 }

@@ -37,16 +37,19 @@ export function SearchResultsPage() {
     <div className="flex flex-col gap-4">
       <PageHeading title={t("title")} description={t("description")} />
 
-      <TextInput
-        label={t("title")}
-        isLabelHidden
-        type="search"
-        startIcon={Search}
-        value={query}
-        onChange={setQuery}
-        placeholder={t("placeholder")}
-        width="36rem"
-      />
+      {/* A fixed input width overflows a phone: the wrapper caps it instead. */}
+      <div className="max-w-xl">
+        <TextInput
+          label={t("title")}
+          isLabelHidden
+          type="search"
+          startIcon={Search}
+          value={query}
+          onChange={setQuery}
+          placeholder={t("placeholder")}
+          width="100%"
+        />
+      </div>
 
       {hits.length === 0 ? (
         <EmptyState

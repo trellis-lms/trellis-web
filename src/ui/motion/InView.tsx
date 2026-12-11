@@ -17,6 +17,8 @@ type InViewState = (typeof IN_VIEW_STATES)[keyof typeof IN_VIEW_STATES];
  */
 export const IN_VIEW_RISE =
   "group-data-[state=armed]/view:opacity-0 group-data-[state=visible]/view:animate-rise";
+export const IN_VIEW_POP =
+  "group-data-[state=armed]/view:opacity-0 group-data-[state=visible]/view:animate-pop-in";
 export const IN_VIEW_GROW_Y =
   "origin-bottom group-data-[state=armed]/view:scale-y-0 group-data-[state=visible]/view:animate-grow-y";
 export const IN_VIEW_GROW_X =
