@@ -1,41 +1,61 @@
 "use client";
 
-import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
-import { Link } from "@/i18n/navigation";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthActionResult } from "./AuthActionResult";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
   const [email, setEmail] = useState("");
   const recovery = useMutation({ mutationFn: authApi.forgotPassword });
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     recovery.mutate(email.trim());
   }
+
+  if (recovery.isSuccess) {
+    return (
+      <AuthConfirmation
+        title={t("forgot.successTitle")}
+        description={t("forgot.success")}
+        action={
+          <Button
+            variant="primary"
+            href={AUTH_ROUTES.resetPassword}
+            label={t("forgot.enterCode")}
+            className="w-full"
+          />
+        }
+      />
+    );
+  }
+
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="flex flex-col gap-5">
       <TextInput
         label={t("login.email")}
         value={email}
         onChange={setEmail}
         autoComplete="email"
         type="email"
-        isRequired
+        size="lg"
       />
-      <Button type="submit" variant="primary" label={t("forgot.submit")} isLoading={recovery.isPending} />
-      <AuthActionResult
-        error={recovery.error}
-        succeeded={recovery.isSuccess}
-        successMessage={t("forgot.success")}
+      <AuthActionResult error={recovery.error} succeeded={false} successMessage="" />
+      <Button
+        type="submit"
+        variant="primary"
+        size="lg"
+        label={t("forgot.submit")}
+        isLoading={recovery.isPending}
+        className="w-full"
       />
-      <Link href={AUTH_ROUTES.resetPassword}>{t("reset.title")}</Link>
     </form>
   );
 }
