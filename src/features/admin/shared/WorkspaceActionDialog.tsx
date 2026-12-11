@@ -20,8 +20,8 @@ import {
 } from "@/entities/notification/notification.constants";
 import { PREVIEW_DELAY_MS } from "@/entities/identityAdmin/identityAdmin.constants";
 import { ADMIN_SCOPES } from "@/entities/identityAdmin/identityAdmin.fixtures";
-import { useAdminPreview } from "./AdminPreviewProvider";
-import { useAdminWorkspace } from "./AdminWorkspaceProvider";
+import { useAdminPreview } from "./providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "./providers/AdminWorkspaceProvider";
 
 const DIALOG_WIDTH = "36rem";
 

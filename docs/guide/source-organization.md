@@ -1,0 +1,49 @@
+# Source organization
+
+Use capability folders when a domain grows beyond one responsibility. Keep the files needed to
+understand one workflow next to each other. Small, cohesive entities can keep their existing file
+family at the root; grouping is about ownership, not an arbitrary maximum number of files.
+
+## Current map
+
+| Area                                   | Responsibility folders                                                                                                                                                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/entities/instructor/`             | `model/`, `courses/`, `questions/`, `assessmentReview/`, `sessions/`, `grading/`, `groups/`, `learners/`, `materials/`, `integrations/`                                                                                                          |
+| `src/entities/learning/`               | `assessment/`, `courses/`, `library/`, `preview/`, `progress/`, `personalization/`, `tutor/`, `pronunciation/`, `privacy/`, `search/`, `studio/`, `teaching/`; common `learning.constants.ts` stays at the root                                  |
+| `src/features/learning/studio/`        | Course editing in `course/`; lesson editing in `lessons/`; editions in `versions/`; publication in `publishing/`; question bank in `questions/`; assessment building in `assessments/`; delivery operations in their existing capability folders |
+| `src/features/learning/studio/shared/` | Preview context/provider/model composition in `preview/`; draft/selection workspace hooks in `workspaces/`; the shared rich-field adapter stays at the root                                                                                      |
+| `src/features/learning/learner/`       | `home/`, `courses/`, `progress/`, `personal/`, `resources/`, `search/`, `library/`, `review/`, `tutor/`, `pronunciation/`, `privacy/`, `shared/`                                                                                                 |
+| `src/features/admin/shared/`           | Context providers in `providers/`; access commands/dialog/table in `access/`; shared preview presentation in `preview/`; collection/workspace dialog remain common root components                                                               |
+
+For example, `entities/instructor/sessions/assessmentSession.types.ts` sits beside its constants,
+fixtures, selectors and local transitions. Do not create domain-wide `types/` or `fixtures/` folders
+that force every workflow across multiple unrelated directories. Shared composition types can
+reference the capability types they assemble without moving those types into a catch-all folder.
+
+## Adding files
+
+1. Find the existing capability by responsibility, then choose the owning file family.
+2. Add a capability folder when the responsibility is distinct; avoid empty scaffolding and
+   technical layers that simply duplicate the app's `features/entities/shared/ui` boundaries.
+3. Keep imports explicit. Type-only and lazy imports use the full owning path too.
+4. Keep `shared/` for reuse across capabilities. Put capability-specific helpers in that capability.
+5. Register a newly organized multi-capability root in the `local/source-organization` options in
+   `eslint.config.mjs`. Allow a root file only when it is intentionally common to the whole area.
+
+The lint rule checks placement rather than guessing where a file belongs. It rejects new direct
+children of registered roots, including forwarding `index.ts` files. Its tooling tests cover
+capability placement, explicit root vocabulary, neighboring domains and the original flat layout.
+Do not silence it or expand the allow-list to place another business capability at the root.
+
+## Moving an existing family
+
+- Inventory callers, relative imports, dynamic imports, import types and tooling references.
+- Move the owning files together. Update imports to the actual new file; do not leave forwarding
+  modules or introduce aliases that keep the old layout alive.
+- Preserve component exports, client directives, code-splitting boundaries and application routes.
+  Feature folders are source organization; `app/` continues to own URLs.
+- Update current rules, guides and task impact indexes. Historical verification documents describe
+  the source at their referenced commits; use this guide to locate the current implementation.
+- Verify module resolution, source equivalence aside from import paths, lint, existing tooling
+  tests, contracts, formatting, typecheck and production build/bundle budget. Exercise representative
+  lazy screens in the browser after a clean reload. No new feature suite is implied by a move.

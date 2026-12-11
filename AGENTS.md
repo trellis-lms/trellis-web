@@ -110,7 +110,31 @@ src/
 ```
 
 A feature is never a flat folder of files. Group them by role, one level deep, and import by the
-full path (`@/features/learning/studio/CourseStudioPage`): there are no barrels.
+full path (`@/features/learning/studio/course/CourseStudioPage`): there are no barrels.
+
+### Growing a feature or entity
+
+- Group by the responsibility a maintainer is looking for, before adding another capability to
+  a directory. Keep one capability's types, constants, fixtures, selectors and transitions together;
+  do not create domain-wide `types/`, `fixtures/` or `utils/` dumping grounds.
+- A small entity with one capability can keep its `<d>.*` files together. A multi-capability entity
+  uses explicit subfolders, for example `entities/instructor/{model,courses,questions,grading,sessions}`
+  and `entities/learning/{assessment,courses,library,preview,progress}`. `model/` owns only the
+  composition model and shared vocabulary, not unrelated behavior.
+- Keep feature folders focused too: Studio has `course/`, `lessons/`, `versions/`, `publishing/`,
+  `questions/`, `assessments/` and `sessions/`. Preview composition and workspace hooks live in
+  `studio/shared/preview/` and `studio/shared/workspaces/`; `shared/` is not a default destination.
+- Use the existing capability folder when it fits. Add another level only for an actual distinct
+  responsibility; do not create empty folders or move a small cohesive module just to hit a file count.
+- Import the owning file directly, including dynamic and type-only imports. When moving files,
+  update all callers, relative imports, tooling paths and current documentation. Do not leave
+  forwarding files, compatibility barrels or TypeScript path aliases for the old layout.
+- `local/source-organization` rejects new root files in the organized areas listed in
+  `eslint.config.mjs`. Root exceptions are explicit shared vocabulary/components, not a way to
+  bypass capability ownership. Register a new multi-capability root when applying this convention
+  elsewhere. Review structure again when a folder starts mixing responsibilities.
+
+See [source organization](docs/guide/source-organization.md) for the current map and move checks.
 
 | Group                         | Holds                                                                             | Example                                           |
 | ----------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -418,16 +442,17 @@ One shared recipe for public pages, with the homepage's Astryx-inspired showcase
 
 ## Lint rules
 
-| Rule                                 | Enforces                                                                                        |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `local/no-hardcoded-colors`          | no hex/rgb/hsl, no `bg-[#...]` / `bg-[var(...)]`, no palette classes; message lists the tokens  |
-| `local/ui-boundary`                  | `src/ui` imports nothing from app, features, entities, shared/api, mocks                        |
-| `local/no-raw-fetch`                 | `fetch` only in `src/shared/api/http.ts`                                                        |
-| `i18next/no-literal-string`          | no literal copy in JSX                                                                          |
-| `@typescript-eslint/no-explicit-any` | no `any`                                                                                        |
-| `consistent-type-definitions`        | `type`, not `interface` (except module augmentation)                                            |
-| `no-restricted-imports`              | no barrels, no `next/link`, no axios, no `lucide-react` value imports (use `@/ui/icons/lucide`) |
-| `react-hooks` (v7)                   | rules of hooks + React Compiler checks                                                          |
+| Rule                                 | Enforces                                                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `local/no-hardcoded-colors`          | no hex/rgb/hsl, no `bg-[#...]` / `bg-[var(...)]`, no palette classes; message lists the tokens     |
+| `local/ui-boundary`                  | `src/ui` imports nothing from app, features, entities, shared/api, mocks                           |
+| `local/source-organization`          | organized multi-capability roots contain capability subfolders and explicitly allowed shared files |
+| `local/no-raw-fetch`                 | `fetch` only in `src/shared/api/http.ts`                                                           |
+| `i18next/no-literal-string`          | no literal copy in JSX                                                                             |
+| `@typescript-eslint/no-explicit-any` | no `any`                                                                                           |
+| `consistent-type-definitions`        | `type`, not `interface` (except module augmentation)                                               |
+| `no-restricted-imports`              | no barrels, no `next/link`, no axios, no `lucide-react` value imports (use `@/ui/icons/lucide`)    |
+| `react-hooks` (v7)                   | rules of hooks + React Compiler checks                                                             |
 
 Local rules live in `eslint-rules/`, each with a RuleTester test in `eslint-rules/__tests__/`.
 

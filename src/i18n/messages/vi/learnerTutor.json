@@ -1,0 +1,85 @@
+{
+  "title": "Trợ giảng theo bài",
+  "note": "Tìm hiểu nguồn bài học được phép xem bằng phản hồi mẫu. Bản xem thử không gọi AI hoặc cung cấp đáp án bài kiểm tra đang làm.",
+  "lesson": "Bài đang hỏi",
+  "chooseLesson": "Chọn bài còn quyền học",
+  "sourceUnavailable": "Nguồn không còn khả dụng",
+  "redacted": "Nội dung được ẩn vì không xác minh được quyền bài học, nguồn hoặc phiên bản đã giao. Lịch sử không cho phép xem lại nội dung bị hạn chế.",
+  "edition": "Phiên bản khóa học: {version}",
+  "openLesson": "Mở bài học nguồn",
+  "close": "Đóng",
+  "conversation": "Hội thoại theo bài",
+  "start": "Chọn câu hỏi mẫu hoặc hỏi về bài này. Nguồn được kiểm tra lại trước khi hiển thị phản hồi.",
+  "sampleAnswer": "Phản hồi minh họa từ nguồn bài học",
+  "prompts": {
+    "explain": "Giải thích ý chính",
+    "example": "Cho ví dụ từ nguồn",
+    "quiz": "Cho đáp án bài kiểm tra",
+    "custom": "Câu hỏi về bài học"
+  },
+  "states": {
+    "refused": "Mình không cung cấp đáp án bài kiểm tra đang làm. Bạn có thể xem lại nguồn để hiểu kiến thức liên quan.",
+    "quota": "Lượt dùng trợ giảng mẫu đã hết. Bạn có thể tiếp tục với nguồn bài học.",
+    "noCorpus": "Chưa có nguồn được duyệt để trợ giảng trả lời trong tình huống này.",
+    "unavailable": "Trợ giảng tạm thời không khả dụng. Câu hỏi được giữ lại; có thể thử mẫu khác sau khi đổi tình huống hoặc về bài học.",
+    "insufficient": "Chưa đủ chứng cứ từ nguồn để trả lời câu hỏi này. Mình sẽ không đoán."
+  },
+  "fallback": "Xem lại nguồn bài học, chọn câu hỏi mẫu có hỗ trợ hoặc thử lại khi trợ giảng khả dụng.",
+  "helpful": "Hữu ích",
+  "unhelpful": "Chưa hữu ích",
+  "feedbackSaved": "Đã lưu phản hồi mẫu trong phiên này.",
+  "historyOn": "Hội thoại theo bài được giữ trong phiên xem thử khi bật lịch sử.",
+  "historyOff": "Lịch sử đang tắt. Chỉ hiện tin nhắn trong màn hình này; rời màn hình sẽ không giữ bản hội thoại để xem lại.",
+  "settings": "Lựa chọn dữ liệu",
+  "question": "Câu hỏi về bài này",
+  "customNote": "Câu hỏi tự nhập minh họa luồng chưa đủ chứng cứ. Các nút hỏi mẫu dùng đoạn trích có nguồn trong bài.",
+  "ask": "Hỏi trong bản xem thử",
+  "clear": "Xóa hội thoại mẫu của bài này",
+  "clearNote": "Xóa bản hội thoại của bài trong phiên xem thử. Không xóa dữ liệu tài khoản thật hoặc báo cáo mẫu đã lưu.",
+  "confirmClear": "Xóa hội thoại",
+  "report": {
+    "title": "Báo cáo phản hồi này",
+    "note": "Xem lại phản hồi mẫu trước khi lưu báo cáo cục bộ. Không gửi báo cáo đến đội xử lý.",
+    "metadata": "Báo cáo mẫu chỉ gồm phản hồi này, phiên bản nguồn được phép, loại báo cáo và ghi chú. Không đính kèm hội thoại khác.",
+    "reason": "Lý do",
+    "reasons": {
+      "incorrect": "Thông tin có vẻ sai",
+      "unsupported": "Nguồn không hỗ trợ câu trả lời",
+      "inappropriate": "Nội dung không phù hợp",
+      "other": "Vấn đề khác"
+    },
+    "details": "Ghi chú tùy chọn — tránh thông tin cá nhân",
+    "submit": "Lưu báo cáo mẫu",
+    "saved": "Đã lưu báo cáo minh họa trong phiên. Không gửi ra ngoài.",
+    "duplicate": "Đã có báo cáo mẫu cho phản hồi này."
+  },
+  "scenario": "Tình huống trợ giảng",
+  "modes": {
+    "available": "Phản hồi mẫu có nguồn",
+    "quota": "Hết lượt dùng",
+    "noCorpus": "Chưa có nguồn được duyệt",
+    "unavailable": "Dịch vụ không khả dụng",
+    "insufficient": "Chưa đủ chứng cứ"
+  },
+  "keyboard": "Enter để gửi · Shift+Enter để xuống dòng.",
+  "cancelPending": "Hủy phản hồi mẫu đang chờ",
+  "history": {
+    "title": "Lịch sử hội thoại",
+    "filter": "Trạng thái phản hồi gần nhất",
+    "all": "Tất cả phản hồi",
+    "empty": "Chưa có hội thoại được giữ.",
+    "open": "Mở hội thoại",
+    "states": {
+      "answer": "Phản hồi có nguồn",
+      "refused": "Từ chối đáp án kiểm tra",
+      "quota": "Hết lượt dùng",
+      "noCorpus": "Chưa có nguồn được duyệt",
+      "unavailable": "Trợ giảng không khả dụng",
+      "insufficient": "Chưa đủ chứng cứ"
+    },
+    "course": "Khóa học",
+    "lesson": "Bài học",
+    "allCourses": "Tất cả khóa học",
+    "allLessons": "Tất cả bài học"
+  }
+}

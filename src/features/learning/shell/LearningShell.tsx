@@ -1,4 +1,5 @@
 "use client";
+import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
 
 import {
   Award,
@@ -29,17 +30,23 @@ import { useState, type ReactNode } from "react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { SHELL_ROLES, type ShellRole } from "@/entities/learning/learning.constants";
-import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
+import { useOptionalInstructorPreview } from "../studio/shared/preview/InstructorPreviewContext";
+import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
+import { LearningAreaLinks } from "./LearningModeLinks";
+import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio/studio.fixtures";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Button } from "@astryxdesign/core/Button";
 import dynamic from "next/dynamic";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
+
+const LearningAccountMenu = dynamic(() =>
+  import("./LearningAccountMenu").then((module) => module.LearningAccountMenu),
+);
 
 const LearningMobileNav = dynamic(() =>
   import("./LearningMobileNav").then((module) => module.LearningMobileNav),
@@ -101,9 +108,12 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
     titleKey: "instructorToolsLabel",
     items: [
       { key: "courseStudio", icon: Pencil, href: STUDIO_ROUTES.studioCourse(STUDIO_COURSE.slug) },
+      { key: "assessmentSessions", icon: ClipboardCheck, href: STUDIO_ROUTES.studioSessions },
       { key: "assessments", icon: ClipboardCheck, href: STUDIO_ROUTES.studioAssessment(ASSESSMENT_DRAFT.id) },
       { key: "assignments", icon: NotebookPen, href: STUDIO_ROUTES.studioAssignments },
       { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },
+      { key: "workbooks", icon: NotebookPen, href: WORKBOOK_ROUTES.teaching },
+      { key: "classroom", icon: MessageSquare, href: CLASSROOM_ROUTES.teaching },
       { key: "certificates", icon: Award, href: STUDIO_ROUTES.studioCertificates },
       { key: "resources", icon: Folder, href: STUDIO_ROUTES.studioResources },
     ],
@@ -134,6 +144,7 @@ export function LearningShell({
   instructorPreview = false,
   navigation,
 }: LearningShellProps) {
+  const preview = useOptionalInstructorPreview();
   const groups =
     navigation ??
     (role === SHELL_ROLES.INSTRUCTOR
@@ -158,6 +169,27 @@ export function LearningShell({
           }))
         : INSTRUCTOR_NAV
       : LEARNER_NAV);
+  const initialCourse = preview?.model.courses.find(preview.canRead);
+  const visibleGroups =
+    preview?.context === TEACHING_CONTEXTS.PERSONAL && role === SHELL_ROLES.INSTRUCTOR
+      ? groups.map((group) => ({
+          ...group,
+          items: group.items
+            .filter((item) => item.key !== "dashboard")
+            .map((item) =>
+              item.key === "cohorts"
+                ? { ...item, key: "myClasses" as const }
+                : item.key === "courseStudio"
+                  ? {
+                      ...item,
+                      href: initialCourse
+                        ? STUDIO_ROUTES.studioCourse(initialCourse.course.slug)
+                        : STUDIO_ROUTES.studioNewCourse,
+                    }
+                  : item,
+            ),
+        }))
+      : groups;
   // Layout state, so it survives navigation inside the area without a store or storage.
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Below `xl` there is no sidebar, so the same nav opens from a menu button in the top bar.
@@ -167,7 +199,7 @@ export function LearningShell({
   return (
     <div className="flex flex-1 gap-3 bg-canvas p-3">
       <Sidebar
-        groups={groups}
+        groups={visibleGroups}
         role={role}
         isCollapsed={isCollapsed}
         onToggle={() => setIsCollapsed((collapsed) => !collapsed)}
@@ -184,7 +216,8 @@ export function LearningShell({
         {hasOpenedMenu ? (
           <LearningMobileNav
             id={MOBILE_NAV_ID}
-            groups={groups}
+            groups={visibleGroups}
+            role={role}
             isOpen={isMenuOpen}
             onOpenChange={setIsMenuOpen}
             onNavigate={() => setIsMenuOpen(false)}
@@ -363,19 +396,9 @@ function TopBar({
   onToggleMenu: () => void;
 }) {
   const t = useTranslations("learning.shell");
-  const tAccount = useTranslations("common.nav");
-  const me = useAuthenticatedUser();
-  const displayName = me?.displayName ?? tAccount("account");
-  const initials = displayName
-    .trim()
-    .split(/\s+/u)
-    .map((part) => part.charAt(0))
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
   return (
     <div className="flex items-center justify-end gap-2 px-4 py-4 md:px-6">
-      <AreaSwitcher role={role} />
+      <LearningAreaLinks role={role} />
       <LocaleSwitcher isCompact />
       <ThemeToggle />
       <button
@@ -385,21 +408,7 @@ function TopBar({
       >
         <Icon icon={Bell} size="sm" />
       </button>
-      <Link
-        href={AUTH_ROUTES.account}
-        aria-label={tAccount("account")}
-        className="flex items-center gap-2 text-left"
-      >
-        <span className="grid size-10 place-items-center rounded-full bg-surface-sunken text-sm font-medium text-fg">
-          {initials}
-        </span>
-        <span className="hidden flex-col leading-tight sm:flex">
-          <span className="text-sm font-semibold text-fg">{displayName}</span>
-          <span className="text-xs text-fg-subtle">
-            {role === SHELL_ROLES.INSTRUCTOR ? t("roleInstructor") : t("roleLearner")}
-          </span>
-        </span>
-      </Link>
+      <LearningAccountMenu role={role} />
       <div className="shrink-0 xl:hidden">
         <Button
           variant="ghost"
@@ -413,35 +422,5 @@ function TopBar({
         />
       </div>
     </div>
-  );
-}
-
-/**
- * One account holds both hats (decision Q3), so the areas are a switch rather than two logins.
- * It is a pair of links, not a toggle: each area is a URL someone can share.
- */
-function AreaSwitcher({ role }: { role: ShellRole }) {
-  const t = useTranslations("learning.roleSwitch");
-  const isStudio = role === SHELL_ROLES.INSTRUCTOR;
-  return (
-    <div aria-label={t("label")} className="mr-1 hidden rounded-control border border-border p-0.5 sm:flex">
-      <AreaLink href={LEARNING_ROUTES.learn} isActive={!isStudio} label={t("learn")} />
-      <AreaLink href={STUDIO_ROUTES.studio} isActive={isStudio} label={t("studio")} />
-    </div>
-  );
-}
-
-function AreaLink({ href, isActive, label }: { href: string; isActive: boolean; label: string }) {
-  return (
-    <Link
-      href={href}
-      aria-current={isActive ? "page" : undefined}
-      className={cn(
-        "rounded-control px-2.5 py-1 text-xs",
-        isActive ? "bg-info-subtle font-medium text-fg-brand" : "text-fg-muted hover:text-fg",
-      )}
-    >
-      {label}
-    </Link>
   );
 }

@@ -1,5 +1,5 @@
 import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
-import { InstructorPreviewEnvironment } from "@/features/learning/studio/shared/InstructorPreviewEnvironment";
+import { InstructorPreviewEnvironment } from "@/features/learning/studio/shared/preview/InstructorPreviewEnvironment";
 import { getLearningComponentMessages } from "@/features/learning/shared/LearningInternationalization";
 import type { ReactNode } from "react";
 import { SHELL_ROLES } from "@/entities/learning/learning.constants";

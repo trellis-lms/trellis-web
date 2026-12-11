@@ -8,8 +8,8 @@ import { ADMIN_ROLES } from "@/entities/identityAdmin/identityAdmin.fixtures";
 import { activeGrant, visibleScope, visibleUser } from "@/entities/identityAdmin/identityAdmin.preview";
 import type { AdminRole } from "@/entities/identityAdmin/identityAdmin.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 
 export function AdminRolesPage() {
   const t = useTranslations("adminAccess");

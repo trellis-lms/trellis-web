@@ -1,0 +1,51 @@
+{
+  "title": "练习模式",
+  "intro": "独立练习、纠正错误或选择可选计时；与学业成绩分开。",
+  "mock": "确定性的本地预览，无需AI服务；刷新页面后进度重置。",
+  "packs": "打开学习包",
+  "source": "题目来源",
+  "select": "选择",
+  "mode": "练习模式",
+  "count": "题目数量",
+  "minutes": "限时（分钟）",
+  "available": "{count} 道符合条件的客观题",
+  "shortage": "请减少题数或更换来源。纠错模式需要已记录的错题。",
+  "start": "开始练习",
+  "saved": "已保存",
+  "alreadySaved": "已记录，不重复奖励",
+  "preferences": "可选里程碑",
+  "preferencesNote": "默认隐藏。每个账户每种里程碑仅奖励一次，不设连续天数或缺勤惩罚。延迟纠错需在出错至少24小时后独立答对。",
+  "showMilestones": "显示学习里程碑",
+  "enableXp": "启用可选经验值",
+  "xp": "练习经验值：{count}",
+  "awardXp": " · {count} 经验值",
+  "history": "练习记录",
+  "empty": "尚无练习记录。",
+  "open": "打开练习",
+  "close": "关闭练习视图",
+  "claim": "记录：{name}",
+  "modes": {
+    "mastery": "掌握练习",
+    "recovery": "错题恢复",
+    "timed": "限时练习"
+  },
+  "descriptions": {
+    "mastery": "无提示作答。只有首次独立练习全部正确才可获得完成里程碑。",
+    "recovery": "重练已记录的错题；即时重试与延迟验证分别记录。",
+    "timed": "可选1至60分钟限时，使用同一作答评估器。超时不会获得完成奖励。"
+  },
+  "milestones": {
+    "independentCompletion": "独立完成",
+    "delayedRecovery": "延迟错题恢复"
+  },
+  "errors": {
+    "modeAccess": "请使用可用的学习账户登录。",
+    "modeStale": "请求已更改，请重试。",
+    "modeSource": "来源不可用或权限已撤销。",
+    "modeCount": "符合条件的题目不足。",
+    "modeLimit": "已达到预览版30次练习限制。",
+    "modeRequired": "请检查来源、题数和可选时限。",
+    "modeEvidence": "没有符合此里程碑要求的独立证据。",
+    "modePreferences": "请先启用可选里程碑。"
+  }
+}

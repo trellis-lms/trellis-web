@@ -6,8 +6,10 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
 import { useLogin } from "@/entities/auth/auth.queries";
-import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
+import { CircleAlert } from "@/ui/icons/lucide";
+import { Icon } from "@astryxdesign/core/Icon";
+import { AuthLink } from "../components/AuthLink";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { EventType, track } from "@/shared/lib/analytics";
@@ -55,7 +57,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <TextInput
         label={t("email")}
         type="email"
@@ -66,24 +68,38 @@ export function LoginForm() {
         status={fieldError(emailError)}
         statusVariant="detached"
       />
-      <TextInput
-        label={t("password")}
-        type="password"
-        autoComplete={PASSWORD_AUTOCOMPLETE}
-        size="lg"
-        value={password}
-        onChange={setPassword}
-        status={fieldError(passwordError)}
-        statusVariant="detached"
-      />
+      <div className="flex flex-col gap-2">
+        <TextInput
+          label={t("password")}
+          type="password"
+          autoComplete={PASSWORD_AUTOCOMPLETE}
+          size="lg"
+          value={password}
+          onChange={setPassword}
+          status={fieldError(passwordError)}
+          statusVariant="detached"
+        />
+        <AuthLink href={AUTH_ROUTES.forgotPassword} className="self-end text-sm">
+          {t("forgotLink")}
+        </AuthLink>
+      </div>
       {submitError ? (
-        <p role="alert" className="rounded-control bg-danger-subtle px-3 py-2 text-sm text-danger">
+        <p
+          role="alert"
+          className="flex items-start gap-2 rounded-control bg-danger-subtle px-3 py-2.5 text-sm text-danger"
+        >
+          <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
           {submitError}
         </p>
       ) : null}
-      <Button variant="primary" type="submit" size="lg" isLoading={login.isPending} label={t("submit")} />
-      <Link href={AUTH_ROUTES.register}>{tAll("auth.register.title")}</Link>
-      <Link href={AUTH_ROUTES.forgotPassword}>{tAll("auth.forgot.title")}</Link>
+      <Button
+        variant="primary"
+        type="submit"
+        size="lg"
+        isLoading={login.isPending}
+        label={t("submit")}
+        className="w-full"
+      />
     </form>
   );
 }

@@ -27,8 +27,8 @@ import type { AdminAnnouncement } from "@/entities/adminWorkspace/adminWorkspace
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { cn } from "@/ui/lib/cn";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 
 const STATUS_VARIANTS: Record<NotificationStatus, BadgeVariant> = {
   DRAFT: "neutral",

@@ -1,7 +1,7 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import type { GradingSubmission } from "@/entities/instructor/grading.types";
-import { gradeTotal } from "@/entities/instructor/grading.preview";
+import type { GradingSubmission } from "@/entities/instructor/grading/grading.types";
+import { gradeTotal } from "@/entities/instructor/grading/grading.preview";
 import { formatDateTime } from "@/shared/lib/format";
 export function GradingHistory({
   submission,

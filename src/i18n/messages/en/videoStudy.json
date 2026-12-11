@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "libraryTitle": "Study from a YouTube video",
+    "studyTitle": "Study a video"
+  },
+  "disabled": {
+    "title": "Video study is not available",
+    "description": "This feature is switched off for now. Ask an administrator to turn it on."
+  },
+  "notFound": {
+    "title": "Video not found",
+    "description": "This video is not in the sample library. Go back and paste its link to look for captions."
+  },
+  "loading": "Loading the study screen",
+  "focus": {
+    "library": "Videos",
+    "brand": "Trellis",
+    "backToLibrary": "Back to videos"
+  },
+  "library": {
+    "eyebrow": "Learn from real videos",
+    "title": "Paste a YouTube link and study it line by line",
+    "description": "Watch with a clickable transcript, then shadow, dictate and collect words from the exact sentences you heard.",
+    "linkLabel": "YouTube link",
+    "linkPlaceholder": "https://www.youtube.com/watch?v=...",
+    "start": "Start studying",
+    "formats": "Accepts watch links, youtu.be links, Shorts, embed links or the 11-character video id.",
+    "highlights": {
+      "transcript": "Clickable transcript",
+      "shadowing": "Shadow and record",
+      "dictation": "Dictation with feedback"
+    },
+    "preview": {
+      "shadowing": "Shadowing {done}/{total}",
+      "saved": "Saved “{word}”"
+    },
+    "languageLabel": "Language spoken in the video",
+    "requestError": "The captions could not be requested. Try again in a moment."
+  },
+  "errors": {
+    "empty": "Paste a YouTube link or video id first.",
+    "invalid": "This does not look like a YouTube video link or id."
+  },
+  "pending": {
+    "fetching": "Getting captions..."
+  },
+  "ready": {
+    "title": "Captions are ready",
+    "studyLanguage": "Language to study",
+    "translationLanguage": "Show translation in",
+    "noTranslation": "No translation",
+    "auto": "auto",
+    "autoNote": "Auto-generated captions can contain mistakes.",
+    "open": "Open study screen"
+  },
+  "recent": {
+    "title": "Recent videos",
+    "progressLabel": "Sentences shadowed",
+    "shadowed": "{done} of {total} sentences shadowed",
+    "emptyTitle": "No videos yet",
+    "emptyDescription": "Paste a YouTube link above. The videos you study will be listed here.",
+    "count": "{count, plural, one {# video} other {# videos}}",
+    "percent": "{percent}%"
+  },
+  "modes": {
+    "title": "Three ways to practise a sentence",
+    "shadowing": {
+      "tag": "Speaking",
+      "title": "Shadowing",
+      "body": "Listen to a sentence, repeat it right after, record yourself and compare it with the original."
+    },
+    "dictation": {
+      "tag": "Listening",
+      "title": "Dictation",
+      "body": "The sentence is hidden. Type what you hear and see every word marked right or wrong."
+    },
+    "words": {
+      "tag": "Vocabulary",
+      "title": "Words in context",
+      "body": "Click any word to save it with the sentence and the exact moment in the video, then review it as a flashcard."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "es": "Spanish",
+    "vi": "Vietnamese",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "und": "Uploaded file"
+  },
+  "trackKinds": {
+    "manual": "Made by a person",
+    "generated": "Auto-generated",
+    "translated": "Translation",
+    "captured": "Transcribed while watching"
+  },
+  "failed": {
+    "noCaptions": {
+      "title": "This video has no captions",
+      "description": "The owner has not added captions and YouTube could not generate any."
+    },
+    "videoUnavailable": {
+      "title": "This video is not available",
+      "description": "It may be private, removed or blocked in your region."
+    },
+    "loginRequired": {
+      "title": "This video needs a signed-in YouTube account",
+      "description": "It is age-restricted or limited to members, so captions cannot be fetched without signing in."
+    },
+    "upstreamBlocked": {
+      "title": "YouTube is limiting requests right now",
+      "description": "Captions could not be fetched this time. Try again later, or use one of the options below.",
+      "useComputer": "We couldn't get the transcript on this device. Please use a PC or laptop for this feature."
+    },
+    "upload": "Upload captions (.vtt or .srt)",
+    "watchOnly": "Watch with YouTube captions",
+    "tryAnother": "Try another video",
+    "uploadHint": "Study features then use the captions in your file. The file stays in this browser tab.",
+    "uploadError": {
+      "tooLarge": "This file is too large. Choose a caption file under 1 MB.",
+      "empty": "No captions were found in this file. Choose a .vtt or .srt file."
+    },
+    "listen": "Transcribe while watching",
+    "languageUnavailable": {
+      "title": "No captions in this language",
+      "description": "The video has captions, but not in the language you chose. Pick another language, or transcribe it while it plays."
+    },
+    "upstreamError": {
+      "title": "Captions could not be fetched",
+      "description": "Something went wrong while fetching the captions. Try again, or use one of the options below."
+    }
+  },
+  "player": {
+    "label": "Video player",
+    "noCaption": "No caption at this moment."
+  },
+  "controls": {
+    "previous": "Previous sentence",
+    "previousHint": "Previous sentence (Left arrow)",
+    "next": "Next sentence",
+    "nextHint": "Next sentence (Right arrow)",
+    "play": "Play",
+    "pause": "Pause",
+    "loopSentence": "Loop sentence",
+    "speed": "Playback speed",
+    "rate": "{rate, number}x",
+    "abGroup": "Loop a section",
+    "abLabel": "A-B loop",
+    "setA": "Set A",
+    "setB": "Set B",
+    "aAt": "A {time}",
+    "bAt": "B {time}",
+    "clearAb": "Clear A-B loop",
+    "subtitles": "Subtitles",
+    "show": "Show",
+    "blur": "Blur",
+    "hide": "Hide",
+    "bilingual": "Bilingual",
+    "autoScroll": "Follow video",
+    "shortcuts": "Shortcuts: Space play or pause, Left and Right arrows change sentence, R loops the sentence.",
+    "shortcutsShort": "Space · ← → · R"
+  },
+  "study": {
+    "credit": "{channel} · {license} · {attribution}",
+    "excerpt": "Sample excerpt {from} - {to}",
+    "reload": "Reload transcript",
+    "reloading": "Loading the transcript…"
+  },
+  "watchOnly": {
+    "title": "View-only mode",
+    "description": "You are watching with YouTube's own captions. The transcript, shadowing, dictation and word tools need captions in this app, so they are off for this video."
+  },
+  "summary": {
+    "title": "This session",
+    "labels": {
+      "shadowed": "Shadowed",
+      "dictation": "Dictation",
+      "words": "Saved words",
+      "time": "Time"
+    },
+    "shadowedValue": "{done}/{total}",
+    "none": "-",
+    "percent": "{percent}%"
+  },
+  "tabs": {
+    "transcript": "Transcript",
+    "shadowing": "Shadowing",
+    "dictation": "Dictation",
+    "cloze": "Fill in",
+    "notes": "Notes",
+    "words": "Words",
+    "practice": "Practice",
+    "saved": "Saved"
+  },
+  "transcript": {
+    "label": "Transcript",
+    "seekTo": "Jump to {time}",
+    "wordPopover": "Word: {word}",
+    "emptyTitle": "No captions in this track",
+    "emptyDescription": "Choose another language, or upload a caption file from the video page.",
+    "saveSentence": "Save sentence",
+    "unsaveSentence": "Saved"
+  },
+  "popover": {
+    "noDictionary": "No dictionary yet. Write your own meaning to save with the word.",
+    "ownMeaning": "Your meaning",
+    "ownMeaningPlaceholder": "What does it mean here?",
+    "save": "Save word",
+    "saved": "Saved",
+    "note": "Note here",
+    "replay": "Replay sentence"
+  },
+  "shadowing": {
+    "noSentence": "Choose a sentence in the transcript to start.",
+    "progressLabel": "Shadowing progress",
+    "progress": "{done}/{total} sentences",
+    "previous": "Previous sentence",
+    "next": "Next sentence",
+    "stepsLabel": "Shadowing steps",
+    "steps": {
+      "listen": "Listen",
+      "repeat": "Repeat",
+      "compare": "Compare"
+    },
+    "listenHint": "Listen closely to the rhythm and stress. Choose how many times to hear it.",
+    "repeatsLabel": "Number of repeats",
+    "fewer": "Fewer repeats",
+    "more": "More repeats",
+    "repeats": "{count, plural, one {# time} other {# times}}",
+    "listen": "Play sentence",
+    "listenOnce": "Hear it again",
+    "repeatHint": "Say the sentence right after the speaker. Record yourself if you like.",
+    "record": "Record",
+    "stop": "Stop",
+    "recording": "Recording {time}",
+    "recorded": "Recorded {seconds} s",
+    "discard": "Delete recording",
+    "toCompare": "Go to compare",
+    "recorder": {
+      "denied": "The microphone is blocked for this page. Allow it in the browser settings, or continue without recording.",
+      "noDevice": "No microphone was found. Connect one, or continue without recording.",
+      "failed": "Recording did not start. You can still listen and repeat without it.",
+      "unsupported": "This browser cannot record audio, so listening and repeating are still available."
+    },
+    "hearOriginal": "Hear original",
+    "hearMine": "Hear mine",
+    "alternate": "Alternate",
+    "noTake": "Record yourself in step 2 to compare. Your recording stays in this tab and is never uploaded.",
+    "rateLabel": "Self rating",
+    "rateTitle": "How did it go?",
+    "ratings": {
+      "hard": "Hard",
+      "ok": "OK",
+      "good": "Good"
+    }
+  },
+  "dictation": {
+    "noSentence": "Choose a sentence in the transcript to start.",
+    "hint": "The sentence is hidden. Play it as often as you need, then type what you hear.",
+    "play": "Play sentence",
+    "answerLabel": "What you heard",
+    "placeholder": "Type the sentence here",
+    "accuracy": "Accuracy: {percent}%",
+    "states": {
+      "correct": "correct",
+      "wrong": "wrong",
+      "missing": "missing",
+      "extra": "extra"
+    },
+    "legend": "Green is correct, red is wrong or missing, struck through is an extra word. Capitals and punctuation are ignored.",
+    "check": "Answer",
+    "next": "Next sentence"
+  },
+  "cloze": {
+    "noSentence": "Choose a sentence in the transcript to start.",
+    "hint": "Fill in the missing words. Play the sentence if you need help.",
+    "noBlanks": "This sentence has no word long enough to hide. Go to the next one.",
+    "blankLabel": "Missing word {number}",
+    "score": "{correct} of {total} correct",
+    "play": "Play sentence",
+    "check": "Answer",
+    "reveal": "Show answers",
+    "next": "Next sentence"
+  },
+  "notes": {
+    "label": "Note",
+    "placeholder": "Write something to remember at this moment",
+    "addAt": "Add note at {time}",
+    "seekTo": "Jump to {time}",
+    "remove": "Delete note",
+    "emptyTitle": "No notes yet",
+    "emptyDescription": "Notes are tied to a moment in the video and kept only while this page is open."
+  },
+  "words": {
+    "emptyTitle": "No saved words yet",
+    "emptyDescription": "Click a word in the transcript and choose Save word. It is kept with its sentence and timestamp while this page is open.",
+    "count": "{count, plural, one {# word} other {# words}}",
+    "review": "Review",
+    "noMeaning": "No meaning written",
+    "seekTo": "Jump to {time}",
+    "remove": "Remove word",
+    "flashcardTitle": "Review saved words",
+    "flashcardCount": "Card {current} of {total}",
+    "showAnswer": "Show answer",
+    "hideAnswer": "Show word",
+    "playOriginal": "Play original",
+    "previousCard": "Previous card",
+    "nextCard": "Next card"
+  },
+  "playerError": {
+    "retry": "Try again",
+    "openOnYoutube": "Open on YouTube",
+    "configurationHint": "The player could not confirm which page embeds it. This is a configuration problem, not a problem with your video.",
+    "notEmbeddable": {
+      "title": "This video cannot be embedded",
+      "description": "The owner does not allow playing it outside YouTube."
+    },
+    "unavailable": {
+      "title": "This video is unavailable",
+      "description": "It was removed or made private."
+    },
+    "configuration": {
+      "title": "The player could not start",
+      "description": "YouTube refused to start the embedded player for this page."
+    },
+    "scriptBlocked": {
+      "title": "The player could not load",
+      "description": "The YouTube player script did not load. Check your connection or any content blocker, then try again."
+    },
+    "other": {
+      "title": "The player stopped with an error",
+      "description": "Something went wrong while playing this video."
+    }
+  },
+  "panel": {
+    "label": "Study panel"
+  },
+  "capture": {
+    "label": "Listening mode",
+    "title": "Transcribe this video while it plays",
+    "description": "The page listens to this tab's sound as the video plays and Whisper, running on your device, writes the transcript. The audio never leaves your browser. The first time, the speech model (up to about 200 MB) is downloaded once.",
+    "language": "Spoken language",
+    "start": "Start listening",
+    "resume": "Listen to more",
+    "stop": "Stop",
+    "clear": "Delete transcript",
+    "loadingModel": "Getting the speech model ready...",
+    "modelProgress": "Speech model download",
+    "megabytes": "{loaded} / {total} MB",
+    "playHint": "Only what plays is transcribed. Seek back and play a part again to rewrite it. The transcript is saved in this browser.",
+    "shareHint": "When the browser asks, choose this tab and keep \"Also share tab audio\" on.",
+    "unsupportedTitle": "Listening mode is not available here",
+    "errors": {
+      "unsupported": "This browser cannot record a tab's sound. Use Chrome or Edge on a computer.",
+      "denied": "Sharing was cancelled, so nothing was recorded. Start again and choose this tab.",
+      "noAudio": "The share had no sound. Choose this tab and turn on \"Also share tab audio\".",
+      "model": "The speech model could not be loaded. Check the connection and try again."
+    },
+    "writing": "Writing {from}–{to}",
+    "hearing": "Hearing… {seconds} s",
+    "listeningIdle": "Listening. Play the video and sentences appear below.",
+    "listeningBusy": "{count, plural, one {Writing # part…} other {Writing # parts…}}",
+    "listeningSilent": "No sound yet. Play the video, or check that tab audio is shared."
+  },
+  "translation": {
+    "onDevice": "Translated on this device",
+    "status": {
+      "downloading": "Downloading the language pack",
+      "translating": "Translating {done}/{total} sentences",
+      "unsupported": "This browser cannot translate. Use Chrome 138 or later on a computer.",
+      "unavailable": "This browser cannot translate this language pair.",
+      "failed": "Translation failed. Choose the language again to retry.",
+      "needsDownload": "Chrome needs to download this language pack once (it stays on this device)."
+    },
+    "download": "Download",
+    "saved": "Saved by an earlier learner",
+    "server": "Translated on the server",
+    "serverStatus": {
+      "pending": "The server is translating the transcript; this takes a minute or so…",
+      "requestError": "The translation request could not be sent. Try again.",
+      "retry": "Try again",
+      "failed": {
+        "NOT_CONFIGURED": "The server is not set up to translate yet. Try again later.",
+        "OUTPUT_INVALID": "The server could not translate this video. Try again later.",
+        "UPSTREAM_ERROR": "The translation service is failing. Try again in a few minutes."
+      }
+    }
+  },
+  "saved": {
+    "lessonLabel": "Lesson from your saved sentences",
+    "progress": "Lesson progress",
+    "position": "{current}/{total}",
+    "previous": "Previous sentence",
+    "next": "Next sentence",
+    "noExercise": "None of your saved sentences has a word long enough to hide. Save a longer sentence.",
+    "listLabel": "Saved sentences",
+    "listTitle": "{count, plural, one {# saved sentence} other {# saved sentences}}",
+    "seekTo": "Jump to {time}",
+    "remove": "Remove from saved",
+    "emptyTitle": "No saved sentences yet",
+    "emptyDescription": "Save a sentence from the transcript (the bookmark on each line) or while practising. Saved sentences become a fill-in-the-blank lesson here."
+  }
+}

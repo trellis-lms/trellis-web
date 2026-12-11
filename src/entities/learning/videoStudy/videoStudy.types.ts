@@ -1,0 +1,91 @@
+import type { Locale } from "@/i18n/routing";
+import type {
+  ContentLanguage,
+  DictationTokenState,
+  FailureCode,
+  SelfRating,
+  TrackKind,
+  TranscriptStatus,
+} from "./videoStudy.constants";
+
+export type VideoLicense = {
+  /** Short name shown next to the credit, for example `CC BY 3.0`. */
+  name: string;
+  /** Where the licence for this exact work is stated. */
+  evidenceUrl: string;
+  /** Credit line the licence requires. */
+  attribution: string;
+};
+
+export type VideoSource = {
+  /** The 11-character YouTube id. */
+  videoId: string;
+  title: string;
+  channel: string;
+  durationSeconds: number;
+  /** Length of the transcript excerpt held in the fixture, which is shorter than the video. */
+  excerptStartMs: number;
+  excerptEndMs: number;
+  license: VideoLicense;
+  sourceUrl: string;
+};
+
+export type CaptionTrack = {
+  /** Stable key such as `en` or `en-auto`; the URL carries it. */
+  id: string;
+  language: ContentLanguage;
+  kind: TrackKind;
+};
+
+export type TimedWord = { text: string; startMs: number; endMs: number };
+
+export type TranscriptSegment = {
+  startMs: number;
+  endMs: number;
+  text: string;
+  /** Present when the track has word timings; otherwise the selectors estimate them. */
+  words?: TimedWord[];
+};
+
+export type GlossaryEntry = Record<Locale, string>;
+
+/** What the mock backend would return for one video: the tracks and one segment list per track. */
+export type TranscriptView = {
+  status: TranscriptStatus;
+  source: VideoSource;
+  tracks: CaptionTrack[];
+  segmentsByTrack: Record<string, TranscriptSegment[]>;
+  /** Lower-case word -> meaning in each UI language. A tiny hand-written list: there is no dictionary yet. */
+  glossary: Record<string, GlossaryEntry>;
+  /** Languages with a saved machine translation on the backend; empty for samples and local transcripts. */
+  storedTranslations?: readonly string[];
+};
+
+export type VideoFailure = { videoId: string; status: "failed"; failureCode: FailureCode };
+
+export type StudyNote = {
+  id: string;
+  atMs: number;
+  text: string;
+};
+
+export type SavedWord = {
+  id: string;
+  word: string;
+  /** The learner's own meaning, or the glossary one when the fixture had it. */
+  meaning: string;
+  sentence: string;
+  startMs: number;
+  endMs: number;
+};
+
+export type ShadowingAttempt = {
+  segmentIndex: number;
+  rating: SelfRating;
+  repeats: number;
+};
+
+export type DictationToken = { text: string; state: DictationTokenState };
+export type DictationResult = { tokens: DictationToken[]; accuracy: number };
+
+export type ClozePart = { kind: "text"; text: string } | { kind: "blank"; answer: string; slot: number };

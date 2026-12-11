@@ -16,7 +16,18 @@ export const NAMESPACES = [
   "adminContent",
   "messaging",
   "instructor",
+  "teaching",
+  "importFirst",
+  "studyPacks",
+  "personalPrep",
+  "workbooks",
+  "classroom",
+  "practiceModes",
   "richText",
+  "learnerTutor",
+  "learnerVoice",
+  "learnerPrivacy",
+  "learnerJourney",
   "learnerPractice",
   "learnerLibrary",
   "learnerReview",
@@ -24,6 +35,7 @@ export const NAMESPACES = [
   "learning",
   "home",
   "marketing",
+  "videoStudy",
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

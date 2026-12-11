@@ -8,9 +8,9 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canReadTeachingCohort, assignmentDueAt } from "@/entities/instructor/teachingGroups.preview";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
+import { canReadTeachingCohort, assignmentDueAt } from "@/entities/instructor/groups/teachingGroups.preview";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES, INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import {
   TEACHING_ACTIONS,
   TEACHING_ERRORS,
@@ -19,12 +19,12 @@ import {
   TEACHING_ZONE,
   TEACHING_IANA_ZONE,
   NEW_ASSIGNMENT_KEY,
-} from "@/entities/instructor/teachingGroups.constants";
-import { COURSE_VERSION_STATES } from "@/entities/instructor/courseVersion.constants";
-import type { AssignmentInput } from "@/entities/instructor/teachingGroups.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
+} from "@/entities/instructor/groups/teachingGroups.constants";
+import { COURSE_VERSION_STATES } from "@/entities/instructor/courses/courseVersion.constants";
+import type { AssignmentInput } from "@/entities/instructor/groups/teachingGroups.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function CourseAssignmentDialog({
   assignmentKey,
   onClose,

@@ -7,12 +7,12 @@ import {
   MATERIAL_ACTIONS,
   MATERIAL_SAMPLE_IDS,
   MATERIAL_ACCESS_PATHS,
-} from "@/entities/instructor/material.constants";
-import { lessonWithdrawn, canReadDocument } from "@/entities/instructor/material.selectors";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/instructor.constants";
+} from "@/entities/instructor/materials/material.constants";
+import { lessonWithdrawn, canReadDocument } from "@/entities/instructor/materials/material.selectors";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const ActionDialog = dynamic(() =>
   import("./MaterialActionDialog").then((module) => module.MaterialActionDialog),
 );

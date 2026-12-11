@@ -10,7 +10,8 @@
   "kinds": {
     "vocabulary": "Từ vựng",
     "grammar": "Ngữ pháp",
-    "lesson": "Bài học đã lưu"
+    "lesson": "Bài học đã lưu",
+    "concept": "Ôn nhớ cá nhân"
   },
   "dueFilters": {
     "all": "Mọi lịch ôn",

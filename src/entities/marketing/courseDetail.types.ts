@@ -1,4 +1,4 @@
-import type { CourseEdition } from "@/entities/learning/course.types";
+import type { CourseEdition } from "@/entities/learning/courses/course.types";
 import type { EnrolmentState } from "@/entities/learning/learning.constants";
 import type { CatalogCourse } from "./marketing.types";
 

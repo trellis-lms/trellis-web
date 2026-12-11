@@ -660,9 +660,9 @@
     "noticeTitle": "通知标题",
     "message": "访客通知",
     "limits": "标题最多 {title} 字符，通知最多 {message} 字符。",
-    "impact": "访客、学员和教师将看到维护页面。示例管理员仍可访问，登录页保持可用以便管理员返回。",
+    "impact": "访客、学员及教师将看到维护页面。管理员直接输入管理区域网址登录。",
     "readOnly": "只有具备配置权限的示例管理员可以应用更改。",
-    "save": "检查更改",
+    "save": "保存更改",
     "openSite": "打开网站",
     "loadCurrent": "加载当前设置",
     "saved": "维护设置已保存。",
@@ -693,6 +693,11 @@
       "updated": "管理员更新通知"
     },
     "access": "访问",
-    "scopeNote": "预览范围"
+    "scopeNote": "预览范围",
+    "recoveryHint": "平台正在维护。仅管理员账户可访问，学员和教师账户仍会看到维护通知。",
+    "backToNotice": "返回维护通知",
+    "verifying": "正在验证访问权限…",
+    "unavailable": "无法验证配置 · 暂停访问",
+    "toggleHint": "更改仅在保存后生效。"
   }
 }

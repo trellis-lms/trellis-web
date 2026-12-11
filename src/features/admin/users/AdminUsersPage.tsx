@@ -22,12 +22,12 @@ import { activeGrant, visibleUser } from "@/entities/identityAdmin/identityAdmin
 import type { AdminUser, PreviewCommand } from "@/entities/identityAdmin/identityAdmin.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDate, formatNumber } from "@/shared/lib/format";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { AdminStatus } from "../shared/AdminStatus";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { AccessActionDialog } from "../shared/AccessActionDialog";
-import { previewCommand } from "../shared/adminPreview.commands";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { AdminStatus } from "../shared/preview/AdminStatus";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { AccessActionDialog } from "../shared/access/AccessActionDialog";
+import { previewCommand } from "../shared/access/adminPreview.commands";
 
 export function AdminUsersPage() {
   const t = useTranslations("adminAccess");
