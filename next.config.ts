@@ -18,6 +18,17 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const STANDALONE = "standalone";
 const output = process.env.TRELLIS_NEXT_OUTPUT === STANDALONE ? STANDALONE : undefined;
 
+/**
+ * Comma-separated hostnames (no scheme, no port) that may load dev assets and HMR from this dev
+ * server, e.g. the Mac's LAN IP when a phone opens the app. Next blocks every other host in dev, and
+ * the address changes per network, so it is read from the environment instead of being committed.
+ */
+const DEV_ORIGINS_ENV = "TRELLIS_DEV_ALLOWED_ORIGINS";
+const allowedDevOrigins = (process.env[DEV_ORIGINS_ENV] ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter((origin) => origin.length > 0);
+
 const isProduction = process.env.NODE_ENV === "production";
 const GLOBAL_PERMISSIONS_POLICY = "camera=(), microphone=(), display-capture=(), geolocation=()";
 const GLOBAL_REFERRER_POLICY = "no-referrer";
@@ -78,6 +89,7 @@ const contentSecurityPolicy = serializePolicy(globalPolicy);
 
 const nextConfig: NextConfig = {
   output,
+  allowedDevOrigins,
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: {},
