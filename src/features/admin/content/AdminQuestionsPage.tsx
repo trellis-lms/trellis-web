@@ -16,11 +16,11 @@ import type { ContentCommand, ContentQuestion } from "@/entities/adminContent/ad
 import { questionQualityFlags } from "@/entities/adminContent/adminContent.preview";
 import { formatNumber } from "@/shared/lib/format";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { useAdminContent } from "../shared/AdminContentProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { ContentActionDialog } from "./ContentActionDialog";
 import { ContentNavigation } from "./ContentNavigation";
 import { ContentStatus } from "./ContentStatus";

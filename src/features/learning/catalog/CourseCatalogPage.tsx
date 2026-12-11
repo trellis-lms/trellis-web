@@ -18,8 +18,8 @@ import {
   CATALOG_FILTERS,
   CATALOG_TOTAL_COURSES,
   INITIAL_CATALOG_QUERY,
-} from "@/entities/learning/course.fixtures";
-import { type CourseSummary } from "@/entities/learning/course.types";
+} from "@/entities/learning/courses/course.fixtures";
+import { type CourseSummary } from "@/entities/learning/courses/course.types";
 import {
   CATALOG_LANGUAGE_FILTER_ALL,
   CATALOG_SORTS,

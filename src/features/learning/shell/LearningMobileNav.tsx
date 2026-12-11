@@ -8,17 +8,21 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/ui/lib/cn";
 import type { NavGroup } from "./LearningShell";
+import type { ShellRole } from "@/entities/learning/learning.constants";
+import { LearningAreaLinks } from "./LearningModeLinks";
 const COMPONENT_MESSAGES = { vi: vietnamese, zh: chinese };
 const MOBILE_NAV_ITEM_CLASSES =
   "flex shrink-0 items-center gap-3 rounded-control px-3 py-2.5 text-sm whitespace-nowrap";
 export function LearningMobileNav({
   groups,
+  role,
   id,
   isOpen,
   onOpenChange,
   onNavigate,
 }: {
   groups: readonly NavGroup[];
+  role: ShellRole;
   id: string;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
@@ -38,6 +42,7 @@ export function LearningMobileNav({
         header={t("navLabel")}
         side="end"
       >
+        <LearningAreaLinks role={role} mobile />
         <nav aria-label={t("navLabel")}>
           <ul className="grid gap-1">
             {groups

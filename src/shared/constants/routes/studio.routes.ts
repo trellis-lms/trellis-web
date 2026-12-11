@@ -1,6 +1,10 @@
 /** The instructor area under /studio (LMS mock). */
 export const STUDIO_ROUTES = {
   studio: "/studio",
+  studioSessions: "/studio/assessment-sessions",
+  studioNewSession: "/studio/assessment-sessions/new",
+  studioSession: (id: string, section = "overview") =>
+    `/studio/assessment-sessions/${encodeURIComponent(id)}${section === "overview" ? "" : `/${encodeURIComponent(section)}`}`,
   studioNewCourse: "/studio/courses/new",
   studioQuestionImport: "/studio/question-bank/import",
   studioQuestionBank: "/studio/question-bank",

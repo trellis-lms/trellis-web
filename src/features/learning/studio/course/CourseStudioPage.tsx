@@ -1,8 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { STUDIO_COURSE } from "@/entities/learning/studio.fixtures";
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
+import { STUDIO_COURSE } from "@/entities/learning/studio/studio.fixtures";
+import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 const InstructorCourseWorkspace = dynamic(
   () => import("./InstructorCourseWorkspace").then((module) => module.InstructorCourseWorkspace),

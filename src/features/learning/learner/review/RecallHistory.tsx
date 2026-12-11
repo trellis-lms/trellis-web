@@ -1,6 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { LEARNER_IDENTITIES } from "@/entities/learning/learnerPreview.constants";
+import { LEARNER_IDENTITIES } from "@/entities/learning/preview/learnerPreview.constants";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 export function RecallHistory() {

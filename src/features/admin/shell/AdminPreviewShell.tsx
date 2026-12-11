@@ -29,8 +29,8 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { CAPABILITIES, PERSONAS } from "@/entities/identityAdmin/identityAdmin.constants";
 import { IconTile } from "@/ui/primitives/IconTile";
 import { cn } from "@/ui/lib/cn";
-import { PreviewScenarioPanel } from "../shared/PreviewScenarioPanel";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { PreviewScenarioPanel } from "../shared/preview/PreviewScenarioPanel";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 
 const NAV = [
   {

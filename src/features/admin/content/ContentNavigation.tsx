@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { CONTENT_VIEWS } from "@/entities/adminContent/adminContent.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { cn } from "@/ui/lib/cn";
 export function ContentNavigation({
   active,

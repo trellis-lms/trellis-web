@@ -37,6 +37,18 @@ const nextConfig: NextConfig = {
       typeof config.optimization.splitChunks === "object"
     ) {
       config.optimization.splitChunks.minSize = 10_000;
+      // The client icon adapter is also passed across RSC boundaries. Keep its
+      // references in one chunk instead of tying them to unrelated route chunks.
+      config.optimization.splitChunks.cacheGroups = {
+        ...config.optimization.splitChunks.cacheGroups,
+        trellisIcons: {
+          test: /[\\/](?:lucide-react[\\/]|src[\\/]ui[\\/]icons[\\/])/,
+          name: "trellis-icons",
+          chunks: "all",
+          enforce: true,
+          priority: 40,
+        },
+      };
     }
     return config;
   },

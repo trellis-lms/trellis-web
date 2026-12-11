@@ -224,3 +224,13 @@ applicable automated regression suites through their owning tasks.
 - Offline formats, page ownership, confidence requirements, matching review and atomicity.
 - Shared-computer/access-code/identity/focus-loss behavior; unsupported app-only capability stays deferred.
 - Ranking audience/privacy and archival/restore/retention. No irreversible deletion is approved.
+
+## Completion amendment — 2026-12-05
+
+The owner confirmed mock-only scope, closed Student L0–L1 and prioritized Instructor completion.
+AO-0–AO-5 now have their mock implementations in the [current record](implementation-assessment-operations.md).
+The source gap table above is historical context. Chosen sample policies are documented there;
+advanced reference-product capabilities remain deferred rather than becoming mandatory scope.
+Settings includes independent disclosure rules before creation, audience search/select-visible and
+configuration preview. Mode/source changes require explicit review. Archival blocks unfinished grading
+and eligible results awaiting release. Full Student delivery and L2–L5 stay in their owning later phase.

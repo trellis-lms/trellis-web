@@ -1,4 +1,7 @@
 "use client";
+import { PersonalRecallLibrary } from "../../shared/personalPrep/PersonalRecallLibrary";
+import dynamic from "next/dynamic";
+import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -7,18 +10,24 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { IconTile } from "@/ui/primitives/IconTile";
 import { Library, ArrowRight } from "@/ui/icons/lucide";
-import { LEARNER_IDENTITIES, LEARNER_NOW } from "@/entities/learning/learnerPreview.constants";
+import { LEARNER_IDENTITIES } from "@/entities/learning/preview/learnerPreview.constants";
 import {
   LIBRARY_DUE_FILTERS as D,
   LIBRARY_FILTER_ALL as ALL,
-} from "@/entities/learning/practiceLibrary.constants";
-import { SAVED_KINDS } from "@/entities/learning/library.types";
+} from "@/entities/learning/library/practiceLibrary.constants";
+import { SAVED_KINDS } from "@/entities/learning/library/library.types";
 import { COURSE_LANGUAGES } from "@/entities/learning/learning.constants";
-import { learnerCanReadSource } from "@/entities/learning/learnerPreview.selectors";
+import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
+const PersonalContent = dynamic(() =>
+  import("../../shared/content/PersonalContentLibrary").then((module) => module.PersonalContentLibrary),
+);
 export function LearnerLibrary() {
+  const tPacks = useTranslations("studyPacks");
+  const tFoundation = useTranslations("importFirst.foundation");
+  const [content, setContent] = useState(false);
   const t = useTranslations("learnerLibrary"),
     tLearning = useTranslations("learning"),
     locale = useLocale(),
@@ -29,7 +38,7 @@ export function LearnerLibrary() {
     [due, setDue] = useState<string>(ALL),
     [course, setCourse] = useState<string>(ALL);
   const owned = preview.model.library.filter(
-    (item) => item.ownerId === LEARNER_IDENTITIES[preview.persona].id,
+    (item) => !item.personal && item.ownerId === LEARNER_IDENTITIES[preview.persona].id,
   );
   const query = search.trim().toLocaleLowerCase();
   const items = owned.filter(
@@ -38,10 +47,14 @@ export function LearnerLibrary() {
       (kind === ALL || item.kind === kind) &&
       (language === ALL || item.language === language) &&
       (course === ALL || item.sourceCourse === course) &&
-      (due === D.ALL || (due === D.DUE ? item.dueAt <= LEARNER_NOW : item.dueAt > LEARNER_NOW)),
+      (due === D.ALL || (due === D.DUE ? item.dueAt <= preview.getNow() : item.dueAt > preview.getNow())),
   );
+  if (content) return <PersonalContent onBack={() => setContent(false)} />;
   return (
     <div className="flex min-w-0 flex-col gap-5">
+      <Button variant="secondary" size="sm" label={tPacks("title")} href={STUDY_PACK_ROUTES.learning} />
+      <Button variant="secondary" size="sm" label={tFoundation("myBanks")} onClick={() => setContent(true)} />
+      <PersonalRecallLibrary />
       <header className="flex items-start gap-3 rounded-card border border-border bg-info-subtle p-5">
         <IconTile icon={Library} className="bg-surface" />
         <div className="min-w-0">
@@ -79,7 +92,9 @@ export function LearnerLibrary() {
           onChange={setCourse}
           options={[
             { value: ALL, label: t("all") },
-            ...Array.from(new Set(owned.map((item) => item.sourceCourse))).map((value) => ({
+            ...Array.from(
+              new Set(owned.map((item) => item.sourceCourse).filter((v): v is string => Boolean(v))),
+            ).map((value) => ({
               value,
               label: value,
             })),

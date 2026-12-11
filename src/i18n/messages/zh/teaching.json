@@ -1,0 +1,131 @@
+{
+  "account": "账户",
+  "accountMenu": "打开账户菜单",
+  "learn": "学习模式",
+  "teach": "教学模式",
+  "switchMode": "切换学习或教学模式",
+  "currentMode": "当前模式",
+  "context": "教学空间",
+  "activeContext": "空间：{context}",
+  "contexts": {
+    "personal": "个人教学",
+    "examples": "机构示例 · 开发场景",
+    "learning": "我的学习空间"
+  },
+  "settings": "账户设置",
+  "signOut": "退出登录",
+  "sessionOnly": "模拟空间：在当前登录会话内切换页面时保留已保存的数据。刷新页面或退出登录将清除演示数据。",
+  "unsaved": {
+    "title": "离开未保存的内容？",
+    "description": "此表单有未保存的更改。请留下保存，或放弃此表单后继续。之前保存的数据仍保留在模拟空间中。",
+    "stay": "继续编辑",
+    "leave": "放弃并继续"
+  },
+  "welcome": {
+    "title": "{name}，这是你的教学空间",
+    "description": "使用学习时的同一账户进行私人教学。从班级或题目开始，无需先建课程、付费订阅或管理员批准。",
+    "class": {
+      "title": "创建第一个班级",
+      "description": "邀请学生，集中管理作业和学习进度。",
+      "action": "我的班级"
+    },
+    "bank": {
+      "title": "建立题库",
+      "description": "按学科整理可重复使用的题目。",
+      "action": "题库"
+    },
+    "homework": {
+      "title": "准备作业",
+      "description": "选择题目并设置学生查看反馈的时间。",
+      "action": "作业"
+    },
+    "import": {
+      "title": "使用已有题目",
+      "description": "保存前检查示例导入和答案。",
+      "action": "导入题目"
+    }
+  },
+  "classes": {
+    "title": "我的班级",
+    "create": "创建私人班级",
+    "edit": "编辑班级",
+    "save": "保存班级",
+    "name": "班级名称",
+    "description": "说明",
+    "optionalCourse": "关联课程（可选）",
+    "withoutCourse": "独立班级 · 无需课程",
+    "noCourseRequired": "私人班级属于你的个人教学空间。无需建立机构或发布课程即可开始教学。",
+    "cancel": "取消",
+    "details": "班级详情",
+    "active": "进行中",
+    "archived": "已归档",
+    "archive": "归档班级",
+    "archiveNote": "此班级现在只读。邀请已撤销，学习结果仍保留。",
+    "personal": "个人班级",
+    "invitations": "学生邀请",
+    "invite": "创建邀请码",
+    "inviteNote": "模拟邀请码仅适用于本班级，按所示日期到期且只能使用一次。请分享给另一名符合条件的模拟学生；邀请码不会授予教学权限。",
+    "noInvitations": "暂无邀请。创建邀请码邀请第一名学生。",
+    "invitationStates": {
+      "pending": "待接受",
+      "accepted": "已接受",
+      "expired": "已过期",
+      "revoked": "已撤销"
+    },
+    "expires": "到期时间：{date}",
+    "copyCode": "复制邀请码",
+    "copied": "已复制",
+    "revoke": "撤销邀请",
+    "members": "学生（{count}）",
+    "noMembers": "暂无学生加入。接受邀请的学生将显示在此处。",
+    "remove": "移出班级",
+    "formerMembers": "曾加入的学生",
+    "retainedHistory": "移出学生或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
+    "confirm": "确认",
+    "clock": "邀请日期 · 示例场景",
+    "clockInitial": "初始示例日期",
+    "clockLater": "较晚示例日期 · 邀请已过期",
+    "descriptionIntro": "创建并管理你的私人班级、邀请和学生。",
+    "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。"
+  },
+  "enrollment": {
+    "title": "加入私人班级",
+    "description": "输入导师分享的邀请码。加入仅授予学生访问权限；班级所有者不能以学生身份加入自己的班级。",
+    "code": "邀请码",
+    "join": "加入班级",
+    "joined": "你已加入班级，导师现在可以看到你的成员身份。",
+    "teacher": "导师：{name}",
+    "archived": "班级已归档，现有学习历史仍保留。"
+  },
+  "emptyCourses": {
+    "title": "暂无课程",
+    "description": "需要系统课程时再创建课程。你现在即可创建私人班级，无需先建课程。"
+  },
+  "mockNotice": "个人教学模拟 · 在当前登录会话中切换学习和教学时保留已保存的数据。",
+  "banks": {
+    "title": "你的题库",
+    "description": "为任何学科创建可重复使用的题目。题库无需关联课程。",
+    "create": "创建题库",
+    "name": "题库名称",
+    "subject": "学科",
+    "subjectNote": "输入自己的学科名称，例如数学、物理或操作系统。这些仅为示例，并非固定目录。",
+    "cancel": "取消",
+    "questions": "{count} 道题目",
+    "empty": "创建你的第一个题库",
+    "bank": "题库",
+    "withoutCourse": "不关联课程",
+    "topic": "主题（可选）",
+    "objective": "学习目标（可选）",
+    "noLanguage": "不适用语言学科",
+    "noLanguageSkill": "不适用语言技能",
+    "subjectFilter": "按学科筛选",
+    "topicFilter": "按主题筛选",
+    "allDifficulties": "所有难度",
+    "subjectRequired": "请输入学科或选择语言。",
+    "courseDescription": "为任何学科创建私人课程。语言等级为可选项，仅适用于语言学习。",
+    "courseTitlePlaceholder": "例如：代数基础",
+    "languageStudy": "语言学科（可选）",
+    "emptyQuestions": "此题库暂无题目",
+    "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
+  }
+}

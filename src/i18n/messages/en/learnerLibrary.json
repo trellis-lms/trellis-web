@@ -10,7 +10,8 @@
   "kinds": {
     "vocabulary": "Vocabulary",
     "grammar": "Grammar",
-    "lesson": "Lesson bookmark"
+    "lesson": "Lesson bookmark",
+    "concept": "Personal recall"
   },
   "dueFilters": {
     "all": "Any review date",

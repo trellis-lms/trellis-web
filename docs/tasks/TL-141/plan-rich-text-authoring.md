@@ -145,3 +145,10 @@ it does not imply those phases have been implemented or canceled.
 
 Owner amendment: image editing includes replacement, alt text, removal, alignment and size presets.
 The implementation checkpoint selects Tiptap with validated JSON source mode; raw HTML is not supported.
+
+## Current implementation status (2026-12-04)
+
+RE-0–RE-3 UI capabilities now use the shared Tiptap/validated JSON implementation and approved image
+subset. Course creation and all described read-only adapters are implemented. The implementation
+record supersedes the earlier gap list; hardware IME compatibility, private media, real persistence
+and multilingual document variants remain explicitly outside this mock delivery.

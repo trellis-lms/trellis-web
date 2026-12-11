@@ -5,18 +5,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canReadTeachingCohort, assignmentDueAt } from "@/entities/instructor/teachingGroups.preview";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
+import { canReadTeachingCohort, assignmentDueAt } from "@/entities/instructor/groups/teachingGroups.preview";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
 import {
   NEW_ASSIGNMENT_KEY,
   TEACHING_ZONE,
   TEACHING_IANA_ZONE,
   TEACHING_ASSIGNMENT_STATES,
-} from "@/entities/instructor/teachingGroups.constants";
+} from "@/entities/instructor/groups/teachingGroups.constants";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const AssignmentDialog = dynamic(() =>
   import("./CourseAssignmentDialog").then((module) => module.CourseAssignmentDialog),
 );

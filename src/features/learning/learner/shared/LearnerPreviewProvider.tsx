@@ -1,6 +1,7 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
-import { createLearnerPreviewModel } from "@/entities/learning/learnerPreview.fixtures";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPersonalPrepClock } from "../../shared/personalPrep/personalPrepClock";
+import { createLearnerPreviewModel } from "@/entities/learning/preview/learnerPreview.fixtures";
 import {
   LEARNER_PERSONAS,
   LEARNER_ACCESS,
@@ -8,14 +9,34 @@ import {
   LEARNER_ERRORS,
   LEARNER_SOURCE_STATES,
   LEARNER_IDENTITIES,
-} from "@/entities/learning/learnerPreview.constants";
-import { learnerCanOpenLesson } from "@/entities/learning/learnerPreview.selectors";
-import type { LearnerPersona, LearnerAccess, LearnerOutcome } from "@/entities/learning/learnerPreview.types";
+} from "@/entities/learning/preview/learnerPreview.constants";
+import { learnerCanOpenLesson } from "@/entities/learning/preview/learnerPreview.selectors";
+import type {
+  LearnerPersona,
+  LearnerAccess,
+  LearnerOutcome,
+} from "@/entities/learning/preview/learnerPreview.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
-import { applyRecallCommand } from "@/entities/learning/flashcard.preview";
-import { applyLibraryCommand } from "@/entities/learning/practiceLibrary.preview";
+import { applyRecallCommand } from "@/entities/learning/library/flashcard.preview";
+import { applyLibraryCommand } from "@/entities/learning/library/practiceLibrary.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
+import { applyLearnerWorkflow } from "@/entities/learning/preview/learnerWorkflow.preview";
+import { PERSONALIZATION_MODES } from "@/entities/learning/personalization/personalization.constants";
+import { TUTOR_MODES } from "@/entities/learning/tutor/tutor.constants";
+import { PRONUNCIATION_MODES } from "@/entities/learning/pronunciation/pronunciation.constants";
+import type { PersonalizationMode } from "@/entities/learning/personalization/personalization.types";
+import type { TutorMode } from "@/entities/learning/tutor/tutor.types";
+import type { PronunciationMode } from "@/entities/learning/pronunciation/pronunciation.types";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
+  const [clock] = useState(createPersonalPrepClock);
+  useSyncExternalStore(clock.subscribe, clock.snapshot, clock.serverSnapshot);
+  const [personalizationMode, setPersonalizationMode] = useState<PersonalizationMode>(
+    PERSONALIZATION_MODES.AVAILABLE,
+  );
+  const [tutorMode, setTutorMode] = useState<TutorMode>(TUTOR_MODES.AVAILABLE);
+  const [pronunciationMode, setPronunciationMode] = useState<PronunciationMode>(
+    PRONUNCIATION_MODES.AVAILABLE,
+  );
   const [model, setModel] = useState(createLearnerPreviewModel),
     [persona, setPersonaState] = useState<LearnerPersona>(LEARNER_PERSONAS.MAIN),
     [access, setAccessState] = useState<LearnerAccess>(LEARNER_ACCESS.AVAILABLE),
@@ -42,6 +63,22 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   return (
     <LearnerPreviewContext.Provider
       value={{
+        commitPersonal: (next, revision, expected) => {
+          if (revision !== current.current.revision || expected !== epoch.current) return false;
+          updateModel(next);
+          return true;
+        },
+        getNow: clock.getNow,
+        clockOverride: clock.getOverride(),
+        getClockGeneration: clock.snapshot,
+        setClock: (value) => {
+          clock.set(value);
+          invalidate();
+        },
+        getModel: () => current.current,
+        getPersona: () => actor.current,
+        getAccess: () => currentAccess.current,
+        getGeneration: () => epoch.current,
         model,
         persona,
         access,
@@ -49,13 +86,36 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         screen,
         generation,
         selectedLessons,
+        personalizationMode,
+        setPersonalizationMode,
+        tutorMode,
+        setTutorMode,
+        pronunciationMode,
+        setPronunciationMode,
+        runWorkflow: (command, expectedGeneration) => {
+          if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
+          const result = applyLearnerWorkflow(current.current, command, {
+            persona: actor.current,
+            access: currentAccess.current,
+            outcome: nextOutcome.current,
+            now: clock.getNow(),
+          });
+          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
+          setOutcome(LEARNER_OUTCOMES.SUCCESS);
+          if (result.result.ok) updateModel(result.model);
+          return result.result;
+        },
         setOutcome: (value) => {
           nextOutcome.current = value;
           setOutcome(value);
         },
         runReview: (command, expectedGeneration) => {
           if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
-          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current);
+          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current, {
+            ownerId: LEARNER_IDENTITIES[actor.current].id,
+            now: clock.getNow(),
+            available: currentAccess.current === LEARNER_ACCESS.AVAILABLE,
+          });
           nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
           setOutcome(LEARNER_OUTCOMES.SUCCESS);
           if (result.result.ok) updateModel(result.model);
@@ -104,6 +164,9 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
           invalidate();
         },
         reset: () => {
+          setPersonalizationMode(PERSONALIZATION_MODES.AVAILABLE);
+          setTutorMode(TUTOR_MODES.AVAILABLE);
+          setPronunciationMode(PRONUNCIATION_MODES.AVAILABLE);
           updateModel(createLearnerPreviewModel());
           currentAccess.current = LEARNER_ACCESS.AVAILABLE;
           nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;

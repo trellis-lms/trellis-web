@@ -11,8 +11,13 @@ import {
 } from "./maintenance.constants";
 export type MaintenanceConfig = { enabled: boolean; title: string; message: string };
 export type MaintenanceEntry = { action: (typeof A)[keyof typeof A]; at: string; revision: number };
-export type MaintenanceSnapshot = MaintenanceConfig & { revision: number; history: MaintenanceEntry[] };
+export type MaintenanceSnapshot = MaintenanceConfig & {
+  revision: number;
+  history: MaintenanceEntry[];
+  unavailable?: boolean;
+};
 const EMPTY: MaintenanceSnapshot = { enabled: false, title: "", message: "", revision: 0, history: [] };
+const UNAVAILABLE: MaintenanceSnapshot = { ...EMPTY, enabled: true, unavailable: true };
 const listeners = new Set<() => void>();
 let snapshot: MaintenanceSnapshot | null = null;
 export function isMaintenanceAdmin(user?: AuthUser): boolean {
@@ -48,7 +53,7 @@ function read(): MaintenanceSnapshot {
   const raw = window.localStorage.getItem(MAINTENANCE_STORAGE_KEY);
   if (!raw) return EMPTY;
   const parsed: unknown = JSON.parse(raw);
-  return valid(parsed) ? parsed : EMPTY;
+  return valid(parsed) ? { ...parsed, unavailable: false } : UNAVAILABLE;
 }
 function emit(next: MaintenanceSnapshot) {
   snapshot = next;
@@ -58,7 +63,7 @@ export function refreshMaintenancePreview() {
   try {
     emit(read());
   } catch {
-    emit(snapshot ?? EMPTY);
+    emit(UNAVAILABLE);
   }
 }
 function subscribe(listener: () => void) {
@@ -68,9 +73,13 @@ function subscribe(listener: () => void) {
     if (event.key === MAINTENANCE_STORAGE_KEY || event.key === null) refreshMaintenancePreview();
   };
   window.addEventListener("storage", storage);
+  window.addEventListener("focus", refreshMaintenancePreview);
+  window.addEventListener("pageshow", refreshMaintenancePreview);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", storage);
+    window.removeEventListener("focus", refreshMaintenancePreview);
+    window.removeEventListener("pageshow", refreshMaintenancePreview);
   };
 }
 /** Browser-local mock only; a runtime service must replace both persistence and access checks. */

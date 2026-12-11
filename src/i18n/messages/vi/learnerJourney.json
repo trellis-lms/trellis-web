@@ -1,0 +1,86 @@
+{
+  "minutes": "{count} phút",
+  "save": "Lưu lựa chọn",
+  "cancel": "Hủy thay đổi",
+  "remove": "Bỏ khỏi kế hoạch",
+  "openLesson": "Mở bài học",
+  "unavailable": "Nội dung học không khả dụng",
+  "unavailableNote": "Kiểm tra quyền học hoặc chọn bài khác được phép xem.",
+  "officialNote": "Ước lượng và gợi ý luyện tập không thay đổi điểm, tiến độ hoàn thành hay quyền truy cập chính thức. Quyết định của giảng viên vẫn là căn cứ.",
+  "recommendations": {
+    "title": "Bước học tiếp theo",
+    "empty": "Chưa có bài phù hợp",
+    "emptyNote": "Kiểm tra nội dung được giao hoặc chọn khóa còn quyền học. Bài chưa xuất bản hoặc bị thu hồi sẽ không được gợi ý.",
+    "why": "Vì sao có gợi ý này?",
+    "reasons": {
+      "resume": "Tiếp tục bài đang học trong phiên bản khóa học đã được giao.",
+      "next": "Bài đã xuất bản này thuộc trình tự khóa học và đáp ứng điều kiện học trước.",
+      "review": "Ôn lại bài đã hoàn thành để luyện tập thêm."
+    },
+    "fallback": {
+      "consentOff": "Gợi ý theo thứ tự bài học vì cá nhân hóa đang tắt.",
+      "unavailable": "Gợi ý cá nhân hóa chưa khả dụng; dùng thứ tự bài còn quyền học.",
+      "insufficient": "Chưa đủ chứng cứ để cá nhân hóa; dùng thứ tự bài còn quyền học."
+    },
+    "personalized": "Gợi ý mẫu ưu tiên bài phù hợp với thời gian luyện mỗi ngày.",
+    "confidence": "Đây là quy tắc mẫu để tham khảo, không dự đoán năng lực hay bắt buộc học.",
+    "asOf": "Thông tin mẫu tại {date}",
+    "version": "Phiên bản quy tắc: {version}"
+  },
+  "plan": {
+    "title": "Kế hoạch học",
+    "note": "Tự lên kế hoạch luyện tập, tách biệt với gợi ý. Thay đổi chỉ giữ trong phiên xem thử.",
+    "preferences": "Mục tiêu luyện tập",
+    "goal": "Trọng tâm học",
+    "goals": {
+      "balanced": "Luyện tập cân bằng",
+      "conversation": "Giao tiếp",
+      "reading": "Đọc hiểu"
+    },
+    "dailyMinutes": "Thời gian luyện mỗi ngày",
+    "mySchedule": "Các buổi đã lên kế hoạch",
+    "scheduleNote": "Đây là kế hoạch cá nhân, không phải hạn giảng viên giao. Không gửi nhắc nhở.",
+    "lesson": "Bài được phép học",
+    "day": "Thời điểm",
+    "duration": "Thời gian dự kiến",
+    "days": {
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "weekend": "Cuối tuần"
+    },
+    "session": "{day} · {minutes} phút",
+    "add": "Thêm buổi luyện",
+    "empty": "Chưa có buổi học. Chọn bài và thời gian bạn muốn luyện.",
+    "removeTitle": "Bỏ buổi luyện này?",
+    "removeNote": "Chỉ bỏ buổi trong kế hoạch. Bài được giao, kết quả và quyền học vẫn giữ nguyên."
+  },
+  "evidence": {
+    "title": "Tiến độ và chứng cứ luyện tập",
+    "note": "Tiến độ hoàn thành, kết quả đã công bố và ước lượng luyện tập là các thông tin riêng.",
+    "completion": "Tiến độ khóa học",
+    "completionValue": "Đã hoàn thành {value}% phiên bản được giao",
+    "official": "Kết quả đã công bố",
+    "releaseNote": "Chỉ hiện kết quả mẫu đã công bố. Điểm nháp, đáp án ẩn và điều chỉnh riêng của giảng viên không được hiển thị.",
+    "score": "{score} / {max}",
+    "skills": "Chứng cứ theo kỹ năng",
+    "states": {
+      "estimate": "Ước lượng mẫu có độ bất định",
+      "stale": "Chứng cứ đã cũ — nên luyện lại",
+      "insufficient": "Chưa đủ chứng cứ để ước lượng"
+    },
+    "range": "Khoảng ước lượng minh họa: {low}–{high}%",
+    "count": "{count} ghi nhận mẫu · cập nhật {date}",
+    "details": "Xem chứng cứ",
+    "noData": "Chưa có chứng cứ; điều này không có nghĩa là điểm 0.",
+    "practice": "Luyện kỹ năng này",
+    "back": "Về tiến độ"
+  },
+  "scenario": {
+    "label": "Tình huống cá nhân hóa",
+    "modes": {
+      "available": "Có cá nhân hóa mẫu",
+      "unavailable": "Model không khả dụng — dùng thứ tự bài",
+      "insufficient": "Chưa đủ chứng cứ — dùng thứ tự bài"
+    }
+  }
+}

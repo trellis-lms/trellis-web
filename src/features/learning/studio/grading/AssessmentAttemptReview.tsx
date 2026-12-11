@@ -3,15 +3,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canReadReviewAttempt, attemptScore } from "@/entities/instructor/assessmentReview.preview";
-import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading.preview";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/instructor.constants";
-import { resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
+import {
+  canReadReviewAttempt,
+  attemptScore,
+} from "@/entities/instructor/assessmentReview/assessmentReview.preview";
+import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading/grading.preview";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
+import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
-import { QuestionPayloadView } from "../questions/QuestionPayloadView";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const t = useTranslations("instructor.assessments"),
     tRoot = useTranslations("instructor"),
@@ -35,7 +38,9 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
                   <Avatar name={item.studentName} size="md" />
                   <div>
                     <h2 className="font-semibold">{item.studentName}</h2>
-                    <p className="mt-1 text-xs text-fg-muted">{formatDateTime(item.submittedAt, locale)}</p>
+                    <p className="mt-1 text-xs text-fg-muted">
+                      {formatDateTime(item.submittedAt ?? "", locale)}
+                    </p>
                     <p className="mt-2 text-sm text-fg-brand">
                       {t(result.pending ? "pendingTotal" : "completedTotal", {
                         score: result.score,
@@ -76,7 +81,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         <p className="mt-2 text-sm">{assessment?.title}</p>
         <p className="mt-1 text-xs text-fg-muted">
           {t("pinnedVersion", { number: version?.number ?? 1 })} ·{" "}
-          {formatDateTime(attempt.submittedAt, locale)}
+          {formatDateTime(attempt.submittedAt ?? "", locale)}
         </p>
         <p className="mt-4 text-lg font-semibold">
           {t(result.pending ? "pendingTotal" : "completedTotal", {
@@ -93,7 +98,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
           const manual = preview.model.gradingSubmissions.find(
             (item) =>
               item.id === answer.manualSubmissionId &&
-              canReadSubmission(preview.model, preview.persona, item),
+              canReadSubmission(preview.model, preview.persona, item, preview.userId),
           );
           const grade = manual?.grades.at(-1);
           const points = manual ? (grade ? gradeTotal(grade) : null) : answer.points;

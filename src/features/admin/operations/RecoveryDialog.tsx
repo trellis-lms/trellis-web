@@ -15,8 +15,8 @@ import { PREVIEW_DELAY_MS } from "@/entities/identityAdmin/identityAdmin.constan
 import { RECOVERY_KINDS, OPERATIONS_ERRORS } from "@/entities/adminOperations/adminOperations.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { Link } from "@/i18n/navigation";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
 
 const DIALOG_WIDTH = "36rem";
 

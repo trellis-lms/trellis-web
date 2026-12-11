@@ -8,8 +8,8 @@ import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.rou
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { AI_VIEWS, AI_ACTIONS } from "@/entities/adminAi/adminAi.constants";
 import type { AiCommand } from "@/entities/adminAi/adminAi.types";
-import { useAdminAi } from "../shared/AdminAiProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { AiActionDialog } from "./AiActionDialog";
 import { cn } from "@/ui/lib/cn";
 const ITEMS = [

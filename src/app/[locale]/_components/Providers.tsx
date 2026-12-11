@@ -17,6 +17,9 @@ import { PageViewTracker } from "./PageViewTracker";
 
 const MOCKING = mockedDomains().size > 0;
 const MAINTENANCE_PREVIEW = mockedDomains().has(MOCK_DOMAIN.AUTH);
+const MockWorkspaceBoundary = dynamic(() =>
+  import("@/features/learning/shared/MockWorkspaceBoundary").then((m) => m.MockWorkspaceBoundary),
+);
 const MaintenanceGate = dynamic(
   () => import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
   { ssr: false },
@@ -53,8 +56,19 @@ export function Providers({ children }: { children: ReactNode }) {
       {/* Every Astryx Button or Link with an `href` goes through next-intl's Link, so it keeps the locale prefix. */}
       <LinkProvider component={Link}>
         <QueryClientProvider client={getQueryClient()}>
-          {mockReady ? MAINTENANCE_PREVIEW ? <MaintenanceGate>{children}</MaintenanceGate> : children : null}
-          <PageViewTracker />
+          {mockReady ? (
+            MAINTENANCE_PREVIEW ? (
+              <MaintenanceGate>
+                <MockWorkspaceBoundary>{children}</MockWorkspaceBoundary>
+                <PageViewTracker />
+              </MaintenanceGate>
+            ) : (
+              <>
+                {children}
+                <PageViewTracker />
+              </>
+            )
+          ) : null}
         </QueryClientProvider>
       </LinkProvider>
     </Theme>

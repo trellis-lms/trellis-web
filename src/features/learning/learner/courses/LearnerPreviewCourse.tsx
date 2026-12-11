@@ -6,9 +6,10 @@ import {
   learnerCanOpenCourse,
   learnerCanOpenLesson,
   learnerCanReadSource,
-} from "@/entities/learning/learnerPreview.selectors";
+} from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { LessonSaveItems } from "../library/LessonSaveItems";
+import { PRONUNCIATION_PROMPTS } from "@/entities/learning/pronunciation/pronunciation.fixtures";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 export function LearnerPreviewCourse({
   courseSlug,
@@ -35,6 +36,9 @@ export function LearnerPreviewCourse({
       learnerCanReadSource(preview.model, preview.persona, preview.access, item),
   );
   const canRead = sources.length === lesson.sourceIds.length;
+  const voicePrompt = PRONUNCIATION_PROMPTS.find(
+    (item) => item.courseSlug === course.slug && item.lessonId === lesson.id,
+  );
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <Button size="sm" variant="ghost" label={t("backHome")} href={R.home} />
@@ -82,6 +86,14 @@ export function LearnerPreviewCourse({
             <p className="mt-4 rounded-control bg-warning-subtle p-3 text-sm">{t("sourceUnavailable")}</p>
           )}
           {canRead ? <LessonSaveItems sourceIds={lesson.sourceIds} /> : null}
+          {canRead ? (
+            <section className="mt-5 flex flex-wrap gap-2">
+              <Button size="sm" label={t("askTutor")} href={R.tutorLesson(course.slug, lesson.id)} />
+              {voicePrompt ? (
+                <Button size="sm" label={t("practiceVoice")} href={R.pronunciationPrompt(voicePrompt.id)} />
+              ) : null}
+            </section>
+          ) : null}
           <details className="mt-6 border-t border-border pt-4">
             <summary className="cursor-pointer text-sm font-medium">{t("sources")}</summary>
             <ul className="mt-3 space-y-3">

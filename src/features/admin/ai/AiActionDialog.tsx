@@ -20,7 +20,7 @@ import type { AiCommand, AiCredentialRef, AiError, AiModelId } from "@/entities/
 import { PREVIEW_DELAY_MS } from "@/entities/identityAdmin/identityAdmin.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { Link } from "@/i18n/navigation";
-import { useAdminAi } from "../shared/AdminAiProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
 import { parseAiCost } from "./adminAi.format";
 
 const DIALOG_WIDTH = "40rem";

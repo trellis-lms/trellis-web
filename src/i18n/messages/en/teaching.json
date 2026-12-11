@@ -1,0 +1,131 @@
+{
+  "account": "Account",
+  "accountMenu": "Open account menu",
+  "learn": "Learning mode",
+  "teach": "Teaching mode",
+  "switchMode": "Switch learning or teaching mode",
+  "currentMode": "Current mode",
+  "context": "Teaching context",
+  "activeContext": "Context: {context}",
+  "contexts": {
+    "personal": "Personal teaching",
+    "examples": "Institutional examples · developer scenario",
+    "learning": "My learning"
+  },
+  "settings": "Account settings",
+  "signOut": "Sign out",
+  "sessionOnly": "Mock workspace: committed changes are kept while you navigate in this signed-in session. Reloading or signing out clears this demo.",
+  "unsaved": {
+    "title": "Leave unsaved work?",
+    "description": "This form has unsaved changes. Stay to save them, or discard this form before continuing. Previously saved changes remain in your mock workspace.",
+    "stay": "Keep editing",
+    "leave": "Discard and continue"
+  },
+  "welcome": {
+    "title": "Your teaching space, {name}",
+    "description": "Teach privately using the same account you use to learn. Start with a class or your questions; a course, subscription or administrator approval is not required.",
+    "class": {
+      "title": "Create your first class",
+      "description": "Invite your learners and keep homework and progress together.",
+      "action": "My classes"
+    },
+    "bank": {
+      "title": "Build a question bank",
+      "description": "Organize reusable questions for your subject.",
+      "action": "Question bank"
+    },
+    "homework": {
+      "title": "Prepare an assignment",
+      "description": "Choose questions and decide when learners can see feedback.",
+      "action": "Assignments"
+    },
+    "import": {
+      "title": "Bring your existing questions",
+      "description": "Review sample imports and answer keys before saving.",
+      "action": "Import questions"
+    }
+  },
+  "classes": {
+    "title": "My classes",
+    "create": "Create a private class",
+    "edit": "Edit class",
+    "save": "Save class",
+    "name": "Class name",
+    "description": "Description",
+    "optionalCourse": "Link a course (optional)",
+    "withoutCourse": "Independent class · no course required",
+    "noCourseRequired": "Your private classes belong to your personal teaching space. Start teaching without creating an organization or publishing a course.",
+    "cancel": "Cancel",
+    "details": "Class details",
+    "active": "Active",
+    "archived": "Archived",
+    "archive": "Archive class",
+    "archiveNote": "This class is read-only. Invitations are revoked; learning results remain available.",
+    "personal": "Personal class",
+    "invitations": "Learner invitations",
+    "invite": "Create invitation code",
+    "inviteNote": "Mock invitation codes are scoped to this class, expire on the date shown and can be used once. Share a code with another eligible mock learner; it does not grant teaching access.",
+    "noInvitations": "No invitations yet. Create a code to invite your first learner.",
+    "invitationStates": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "expired": "Expired",
+      "revoked": "Revoked"
+    },
+    "expires": "Expires {date}",
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "revoke": "Revoke invitation",
+    "members": "Learners ({count})",
+    "noMembers": "No learners have joined yet. Accepted invitations will appear here.",
+    "remove": "Remove learner",
+    "formerMembers": "Former learners",
+    "retainedHistory": "Removing a learner or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
+    "confirm": "Confirm",
+    "clock": "Invitation date · sample scenario",
+    "clockInitial": "Original sample date",
+    "clockLater": "Later sample date · invitations expire",
+    "descriptionIntro": "Create and manage your private classes, invitations and learners.",
+    "copyUnavailable": "Clipboard access is unavailable. Select and copy the displayed code instead."
+  },
+  "enrollment": {
+    "title": "Join a private class",
+    "description": "Use the invitation code shared by your tutor. Joining gives learner access only; class owners cannot join their own class as a learner.",
+    "code": "Invitation code",
+    "join": "Join class",
+    "joined": "You joined the class. Your tutor now sees your membership.",
+    "teacher": "Tutor: {name}",
+    "archived": "This class is archived. Existing learning history is retained."
+  },
+  "emptyCourses": {
+    "title": "No courses yet",
+    "description": "Create a course for structured lessons when you need one. You can already create private classes without a course."
+  },
+  "mockNotice": "Personal teaching mock · saved data stays across Learning and Teaching in this signed-in session.",
+  "banks": {
+    "title": "Your question banks",
+    "description": "Create reusable questions for any subject. A bank does not need a course.",
+    "create": "Create question bank",
+    "name": "Bank name",
+    "subject": "Subject",
+    "subjectNote": "Use your own subject name, such as Mathematics, Physics or Operating Systems. These are examples, not a fixed catalogue.",
+    "cancel": "Cancel",
+    "questions": "{count} questions",
+    "empty": "Create your first question bank",
+    "bank": "Question bank",
+    "withoutCourse": "No course association",
+    "topic": "Topic (optional)",
+    "objective": "Learning objective (optional)",
+    "noLanguage": "Not language-specific",
+    "noLanguageSkill": "No language skill",
+    "subjectFilter": "Filter by subject",
+    "topicFilter": "Filter by topic",
+    "allDifficulties": "All difficulties",
+    "subjectRequired": "Enter a subject or choose a language.",
+    "courseDescription": "Create a private course for any subject. Language levels are optional and apply only to language study.",
+    "courseTitlePlaceholder": "For example: Algebra foundations",
+    "languageStudy": "Language subject (optional)",
+    "emptyQuestions": "No questions in this bank yet",
+    "emptyQuestionsNote": "Create a question in your bank. You can add a course association later."
+  }
+}

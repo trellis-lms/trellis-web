@@ -1,0 +1,86 @@
+{
+  "minutes": "{count} 分钟",
+  "save": "保存偏好",
+  "cancel": "取消更改",
+  "remove": "从计划移除",
+  "openLesson": "打开课程",
+  "unavailable": "学习内容不可用",
+  "unavailableNote": "请检查学习权限或选择其他有权访问的课程。",
+  "officialNote": "练习估计和建议不会更改正式成绩、完成状态或访问权限。以教师的决定为准。",
+  "recommendations": {
+    "title": "下一步学习",
+    "empty": "暂无符合条件的课程",
+    "emptyNote": "请检查学习任务或选择可访问的课程。未发布或已撤回的内容不会被推荐。",
+    "why": "为什么推荐？",
+    "reasons": {
+      "resume": "继续学习已分配课程版本中正在进行的课时。",
+      "next": "该课时已发布，符合课程顺序且已满足先修条件。",
+      "review": "可选择复习已完成的课时。"
+    },
+    "fallback": {
+      "consentOff": "个性化已关闭，建议按课程顺序排列。",
+      "unavailable": "个性化建议不可用，改用可访问课程的顺序。",
+      "insufficient": "个性化证据不足，改用可访问课程的顺序。"
+    },
+    "personalized": "示例建议优先考虑适合每日练习时长的课时。",
+    "confidence": "这是可供参考的示例规则，不是能力预测或学习要求。",
+    "asOf": "示例信息截至 {date}",
+    "version": "规则版本：{version}"
+  },
+  "plan": {
+    "title": "学习计划",
+    "note": "自主安排练习，与系统建议分开。更改仅保留在本次预览中。",
+    "preferences": "练习目标",
+    "goal": "学习重点",
+    "goals": {
+      "balanced": "均衡练习",
+      "conversation": "会话",
+      "reading": "阅读"
+    },
+    "dailyMinutes": "每日练习时长",
+    "mySchedule": "已安排的练习",
+    "scheduleNote": "这是个人计划，并非教师规定的截止日期。不会发送提醒。",
+    "lesson": "可访问的课时",
+    "day": "时间",
+    "duration": "预留时长",
+    "days": {
+      "today": "今天",
+      "tomorrow": "明天",
+      "weekend": "周末"
+    },
+    "session": "{day} · {minutes} 分钟",
+    "add": "添加练习",
+    "empty": "暂无安排。请选择课时并预留练习时间。",
+    "removeTitle": "移除这次练习？",
+    "removeNote": "仅移除此计划。学习任务、成绩和访问权限保持不变。"
+  },
+  "evidence": {
+    "title": "进度与练习证据",
+    "note": "课程完成情况、已公布成绩和练习估计分别记录。",
+    "completion": "课程完成情况",
+    "completionValue": "已完成所分配版本的 {value}%",
+    "official": "已公布成绩",
+    "releaseNote": "此处仅显示已公布的示例成绩。不显示草稿评分、隐藏答案或仅教师可见的修改。",
+    "score": "{score} / {max}",
+    "skills": "按技能查看练习证据",
+    "states": {
+      "estimate": "存在不确定性的示例估计",
+      "stale": "证据较旧，请再次练习",
+      "insufficient": "证据不足，无法估计"
+    },
+    "range": "示例估计范围：{low}–{high}%",
+    "count": "{count} 条示例记录 · 更新于 {date}",
+    "details": "查看证据",
+    "noData": "暂无证据，这不表示得分为零。",
+    "practice": "练习此技能",
+    "back": "返回进度"
+  },
+  "scenario": {
+    "label": "个性化情境",
+    "modes": {
+      "available": "示例个性化可用",
+      "unavailable": "模型不可用，使用基础顺序",
+      "insufficient": "证据不足，使用基础顺序"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
-import { LEARNER_ACTION_DELAY } from "@/entities/learning/learnerPreview.constants";
-import type { LibraryCommand, LibraryResult } from "@/entities/learning/practiceLibrary.types";
-import type { LearnerError } from "@/entities/learning/learnerPreview.types";
+import { LEARNER_ACTION_DELAY } from "@/entities/learning/preview/learnerPreview.constants";
+import type { LibraryCommand, LibraryResult } from "@/entities/learning/library/practiceLibrary.types";
+import type { LearnerError } from "@/entities/learning/preview/learnerPreview.types";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 export function useLibraryAction() {
   const preview = useLearnerPreview();

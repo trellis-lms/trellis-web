@@ -12,13 +12,13 @@ import {
   LEARNER_STATES as S,
   LEARNER_ACTIONS as A,
   MANAGEMENT_FILTER_ALL as ALL,
-} from "@/entities/instructor/learnerManagement.constants";
-import { canReadManagedLearner } from "@/entities/instructor/learnerManagement.preview";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
+} from "@/entities/instructor/learners/learnerManagement.constants";
+import { canReadManagedLearner } from "@/entities/instructor/learners/learnerManagement.preview";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import type { LearnerAction, ManagedLearner } from "@/entities/instructor/learnerManagement.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import type { LearnerAction, ManagedLearner } from "@/entities/instructor/learners/learnerManagement.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const ActionDialog = dynamic(() =>
   import("./LearnerActionDialog").then((module) => module.LearnerActionDialog),
 );

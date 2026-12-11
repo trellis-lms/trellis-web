@@ -21,7 +21,7 @@ import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 
-import type { CourseEdition } from "@/entities/learning/course.types";
+import type { CourseEdition } from "@/entities/learning/courses/course.types";
 import { ENROLMENT_STATES, type EnrolmentPolicy } from "@/entities/learning/learning.constants";
 import type { CourseLandingDetail } from "@/entities/marketing/courseDetail.types";
 import { BESTSELLER_TONE } from "@/features/marketing/shared/marketing.tones";

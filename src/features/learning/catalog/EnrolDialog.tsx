@@ -3,7 +3,7 @@
 import { ArrowRight, CircleCheck, Info } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { type CourseEdition } from "@/entities/learning/course.types";
+import { type CourseEdition } from "@/entities/learning/courses/course.types";
 import { ENROLMENT_RESULTS, type EnrolmentResult } from "@/entities/learning/learning.constants";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Button } from "@astryxdesign/core/Button";

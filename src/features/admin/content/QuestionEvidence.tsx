@@ -7,9 +7,9 @@ import { QUESTION_STATES } from "@/entities/adminContent/adminContent.constants"
 import type { ContentQuestion } from "@/entities/adminContent/adminContent.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatNumber } from "@/shared/lib/format";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminContent } from "../shared/AdminContentProvider";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
 import { ContentStatus } from "./ContentStatus";
 
 export function QuestionEvidence({ question }: { question: ContentQuestion }) {
