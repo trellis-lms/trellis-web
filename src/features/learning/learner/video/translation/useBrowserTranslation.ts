@@ -3,17 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLatest } from "@/shared/hooks/useLatest";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
-import {
-  createTranslator,
-  isBrowserTranslationSupported,
-  translatorAvailability,
-  type BrowserTranslator,
-} from "./browserTranslator";
+import { createTranslator, translatorAvailability, type BrowserTranslator } from "./browserTranslator";
 import {
   TRANSLATION_BATCH_SIZE,
   TRANSLATION_STATUSES,
   type TranslationStatus,
 } from "./translation.constants";
+import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 
 /** Translations already made in this page load, so switching languages back and forth is instant. */
 const translated = new Map<string, string>();
@@ -48,6 +45,7 @@ export function useBrowserTranslation(
   onComplete?: (translated: readonly TranscriptSegment[]) => void,
 ): BrowserTranslation {
   const onCompleteRef = useLatest(onComplete);
+  const onDevice = useStudyCapabilities().translation === TRANSLATION_SOURCES.ON_DEVICE;
   const [status, setStatus] = useState<TranslationStatus>(TRANSLATION_STATUSES.IDLE);
   const [progress, setProgress] = useState(0);
   // Bumped after each batch so the render below reads the shared cache again.
@@ -69,7 +67,7 @@ export function useBrowserTranslation(
   // The Translator API is an external system: create, translate and release it here.
   useEffect(() => {
     if (!target || !source) return undefined;
-    if (!isBrowserTranslationSupported()) return undefined;
+    if (!onDevice) return undefined;
     const abort = new AbortController();
     const pair = pairKey(source, target);
     const missing = [...new Set(segments.map((segment) => segment.text))].filter(
@@ -130,11 +128,11 @@ export function useBrowserTranslation(
     });
     return () => abort.abort();
     // `revision` restarts the run after `download` created the translator.
-  }, [segments, source, target, revision, onCompleteRef]);
+  }, [segments, source, target, revision, onCompleteRef, onDevice]);
 
   if (!target || !source)
     return { status: TRANSLATION_STATUSES.IDLE, progress: 0, segments: undefined, done: 0, download };
-  if (!isBrowserTranslationSupported()) {
+  if (!onDevice) {
     return { status: TRANSLATION_STATUSES.UNSUPPORTED, progress: 0, segments: undefined, done: 0, download };
   }
   const pair = pairKey(source, target);

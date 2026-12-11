@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { deleteRecording, getRecording, putRecording } from "../shared/recordingCache";
+import { useStudyCapabilities } from "./useStudyCapabilities";
 
 export const RECORDER_STATUSES = {
   IDLE: "idle",
@@ -20,10 +21,6 @@ export type RecordedTake = { url: string; durationMs: number };
 const RECORDER_TICK_MS = 200;
 const PERMISSION_DENIED_ERRORS = ["NotAllowedError", "SecurityError"];
 const NO_DEVICE_ERRORS = ["NotFoundError", "OverconstrainedError"];
-
-const noSubscription = () => () => {};
-const detectSupport = () =>
-  typeof MediaRecorder !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function";
 
 /**
  * Records the learner's voice with `MediaRecorder`. The microphone is requested only when `start`
@@ -46,7 +43,7 @@ export function useRecorder(cacheKey?: string): {
   /** The learner is done with this take: it is deleted (cache or blob URL) and no longer playable. */
   finish: () => void;
 } {
-  const isSupported = useSyncExternalStore(noSubscription, detectSupport, () => false);
+  const isSupported = useStudyCapabilities().canRecordVoice;
   const [status, setStatus] = useState<RecorderStatus>(RECORDER_STATUSES.IDLE);
   const [elapsedMs, setElapsedMs] = useState(0);
   // A pure read: the cache owns the URL, so restoring the take creates nothing that needs cleanup.

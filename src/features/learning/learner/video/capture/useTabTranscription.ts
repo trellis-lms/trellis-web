@@ -22,7 +22,9 @@ import {
 } from "./capturedTranscripts";
 import { rms } from "./pcm";
 import { PhraseChunker, type AudioChunk } from "./phraseChunker";
-import { TabAudioError, isTabAudioSupported, readMonoFrames, requestTabAudio } from "./tabAudio";
+import { TabAudioError, readMonoFrames, requestTabAudio } from "./tabAudio";
+import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
+import { LISTENING_SOURCES } from "../shared/studyCapabilities";
 import { mergeSegments, toSegments } from "./transcriptMerge";
 
 const WEBGPU: AsrDevice = "webgpu";
@@ -89,7 +91,7 @@ export function useTabTranscription(options: {
   const [live, setLive] = useState<LiveListening>(IDLE_LIVE);
   const [segments, setSegments] = useState<readonly TranscriptSegment[]>(initial?.segments ?? []);
   const [language, setLanguageState] = useState<CaptureLanguage>(initial?.language ?? CAPTURE_LANGUAGES[0]);
-  const [isSupported] = useState(isTabAudioSupported);
+  const isSupported = useStudyCapabilities().listening === LISTENING_SOURCES.TAB_AUDIO;
 
   const workerRef = useRef<Worker | undefined>(undefined);
   const deviceRef = useRef<AsrDevice>(WASM);

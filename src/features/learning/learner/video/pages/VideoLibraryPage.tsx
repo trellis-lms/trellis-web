@@ -52,6 +52,8 @@ import { CaptionFailureState } from "../components/CaptionFailureState";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { RecentVideoTile } from "../components/RecentVideoTile";
 import { useRecentVideos } from "../hooks/useRecentVideos";
+import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
+import { LISTENING_SOURCES } from "../shared/studyCapabilities";
 import type { RecentVideoEntry } from "../shared/recentVideos";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
 import { VideoThumbnail } from "../components/VideoThumbnail";
@@ -102,6 +104,8 @@ export function VideoLibraryPage() {
   const t = useTranslations("videoStudy");
   const tAll = useTranslations();
   const router = useRouter();
+  const capabilities = useStudyCapabilities();
+  const canListen = capabilities.listening === LISTENING_SOURCES.TAB_AUDIO;
   const isEnabled = useFeatureFlag("videoStudy");
   const [link, setLink] = useState("");
   const [inputError, setInputError] = useState<string | undefined>(undefined);
@@ -266,7 +270,12 @@ export function VideoLibraryPage() {
               onWatchOnly={() =>
                 router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }))
               }
-              onListen={() => router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }))}
+              // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
+              onListen={
+                canListen
+                  ? () => router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }))
+                  : undefined
+              }
               onRetry={reset}
             />
           ) : null}
@@ -474,6 +483,7 @@ function ReadyPanel({
 }: ReadyPanelProps) {
   const t = useTranslations("videoStudy");
   const locale = useLocale();
+  const capabilities = useStudyCapabilities();
   const studyTracks = studyTracksOf(video);
   const selected = studyTracks.find((track) => track.id === trackId);
   const translationOptions = [
@@ -490,7 +500,8 @@ function ReadyPanel({
             saved: t("translation.saved"),
             server: t("translation.server"),
           },
-          video.storedTranslations,
+          video.storedTranslations ?? [],
+          capabilities.translation,
           // The library studies backend transcripts, which the server can translate.
           true,
         )

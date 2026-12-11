@@ -72,7 +72,8 @@ import { CapturePanel } from "../capture/CapturePanel";
 import { LiveRows } from "../capture/LiveFeedback";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { machineTranslationTarget } from "../translation/translation.constants";
-import { isBrowserTranslationSupported } from "../translation/browserTranslator";
+import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
 import { useBrowserTranslation } from "../translation/useBrowserTranslation";
@@ -385,8 +386,13 @@ function StudyScreen({
   // Browsers without an on-device translator (Safari, every iOS browser, Firefox) ask the server,
   // which translates a backend transcript once for every learner.
   const canTranslateOnServer = transcriptId !== undefined && !isCaptureTrack;
+  const capabilities = useStudyCapabilities();
   const isOnServer =
-    machineTarget !== undefined && !isStored && canTranslateOnServer && !isBrowserTranslationSupported();
+    machineTarget !== undefined &&
+    !isStored &&
+    canTranslateOnServer &&
+    capabilities.isDetected &&
+    capabilities.translation === TRANSLATION_SOURCES.SERVER;
   const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
   const retryServer = useRetryServerTranslation();
   const saveTranslation = useSaveTranslation();
@@ -681,6 +687,7 @@ function StudyScreen({
       locale,
       { onDevice: t("translation.onDevice"), saved: t("translation.saved"), server: t("translation.server") },
       isCaptureTrack ? [] : storedTargets,
+      capabilities.translation,
       canTranslateOnServer,
     ),
   ];
