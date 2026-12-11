@@ -12,4 +12,7 @@
   // Without this a deploy deletes variables set in the dashboard, such as TRELLIS_BACKEND_URL.
   "keep_vars": true,
   "observability": { "enabled": true },
+  // Pull-request builds run `npx wrangler preview`, which refuses a configuration without this block.
+  // Empty on purpose: assets, compatibility and bindings above apply to previews as well.
+  "previews": {},
 }

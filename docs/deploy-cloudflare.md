@@ -5,13 +5,23 @@ The app runs on Workers through [OpenNext](https://opennext.js.org/cloudflare). 
 
 ## Cloudflare build settings
 
+Production builds (the production branch):
+
 | Setting        | Value               |
 | -------------- | ------------------- |
 | Build command  | `npm run cf:build`  |
 | Deploy command | `npm run cf:deploy` |
 
-Both commands must change together: the deploy step needs the `.open-next/` output of `cf:build`.
-The dashboard preview command (`npx wrangler preview`) has not been verified with this setup.
+Preview builds (every other branch and pull request, "Previews" tab of the build settings):
+
+| Setting         | Value                  |
+| --------------- | ---------------------- |
+| Build command   | `npm run cf:build`     |
+| Preview command | `npx wrangler preview` |
+
+The deploy and preview steps both need the `.open-next/` output of `cf:build`; a plain
+`npm run build` leaves nothing for them to upload. `wrangler preview` also needs the `previews`
+block in `wrangler.jsonc`.
 
 ## Variables
 
