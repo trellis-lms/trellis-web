@@ -110,7 +110,8 @@
     },
     "upstreamBlocked": {
       "title": "YouTube is limiting requests right now",
-      "description": "Captions could not be fetched this time. Try again later, or use one of the options below."
+      "description": "Captions could not be fetched this time. Try again later, or use one of the options below.",
+      "useComputer": "We couldn't get the transcript on this device. Please use a PC or laptop for this feature."
     },
     "upload": "Upload captions (.vtt or .srt)",
     "watchOnly": "Watch with YouTube captions",

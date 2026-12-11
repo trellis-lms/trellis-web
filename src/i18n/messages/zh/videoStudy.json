@@ -110,7 +110,8 @@
     },
     "upstreamBlocked": {
       "title": "YouTube 暂时限制了请求",
-      "description": "这次没能获取字幕。请稍后再试，或选择下面的方式。"
+      "description": "这次没能获取字幕。请稍后再试，或选择下面的方式。",
+      "useComputer": "无法在此设备上获取字幕。请使用电脑（PC 或笔记本）使用此功能。"
     },
     "upload": "上传字幕（.vtt 或 .srt）",
     "watchOnly": "用 YouTube 字幕观看",

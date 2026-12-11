@@ -52,6 +52,11 @@ export type CaptionFailureStateProps = {
   /** Opens the video in listening mode, which writes the transcript while it plays; no button without it. */
   onListen?: () => void;
   onRetry: () => void;
+  /**
+   * This browser cannot listen and the hosted service already had its try, so a blocked YouTube
+   * leaves a computer (listening mode) as the way to a transcript.
+   */
+  needsComputer?: boolean;
 };
 
 /** One failed-captions screen per cause, each with the two ways forward the plan promises. */
@@ -61,6 +66,7 @@ export function CaptionFailureState({
   onWatchOnly,
   onListen,
   onRetry,
+  needsComputer = false,
 }: CaptionFailureStateProps) {
   const t = useTranslations("videoStudy.failed");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -87,7 +93,11 @@ export function CaptionFailureState({
         headingLevel={2}
         icon={<Icon icon={FAILURE_ICONS[code]} size="lg" />}
         title={t(`${code}.title`)}
-        description={t(`${code}.description`)}
+        description={
+          needsComputer && code === FAILURE_CODES.UPSTREAM_BLOCKED
+            ? t("upstreamBlocked.useComputer")
+            : t(`${code}.description`)
+        }
         actions={
           <div className="flex flex-wrap justify-center gap-2">
             {onListen && LISTENABLE_FAILURES.includes(code) ? (

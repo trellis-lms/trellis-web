@@ -110,7 +110,8 @@
     },
     "upstreamBlocked": {
       "title": "YouTube đang giới hạn yêu cầu",
-      "description": "Lần này chưa lấy được phụ đề. Hãy thử lại sau, hoặc chọn một cách bên dưới."
+      "description": "Lần này chưa lấy được phụ đề. Hãy thử lại sau, hoặc chọn một cách bên dưới.",
+      "useComputer": "Không lấy được transcript trên thiết bị này. Vui lòng dùng PC/Laptop cho chức năng này."
     },
     "upload": "Tải phụ đề lên (.vtt hoặc .srt)",
     "watchOnly": "Xem với phụ đề YouTube",

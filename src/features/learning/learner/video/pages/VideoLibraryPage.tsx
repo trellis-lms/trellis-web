@@ -53,7 +53,7 @@ import { machineTranslationOptions } from "../translation/machineTranslationOpti
 import { RecentVideoTile } from "../components/RecentVideoTile";
 import { useRecentVideos } from "../hooks/useRecentVideos";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
-import { LISTENING_SOURCES } from "../shared/studyCapabilities";
+import { LISTENING_SOURCES, needsHostedCaptions } from "../shared/studyCapabilities";
 import type { RecentVideoEntry } from "../shared/recentVideos";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
 import { VideoThumbnail } from "../components/VideoThumbnail";
@@ -106,6 +106,7 @@ export function VideoLibraryPage() {
   const router = useRouter();
   const capabilities = useStudyCapabilities();
   const canListen = capabilities.listening === LISTENING_SOURCES.TAB_AUDIO;
+  const needsComputer = needsHostedCaptions(capabilities);
   const isEnabled = useFeatureFlag("videoStudy");
   const [link, setLink] = useState("");
   const [inputError, setInputError] = useState<string | undefined>(undefined);
@@ -156,7 +157,7 @@ export function VideoLibraryPage() {
     setInputError(undefined);
     setTrackId("");
     setTranslationId(NO_TRANSLATION);
-    requestTranscript.mutate({ videoId, language });
+    requestTranscript.mutate({ videoId, language, preferHostedCaptions: needsComputer });
   }
 
   function reset() {
@@ -262,6 +263,7 @@ export function VideoLibraryPage() {
           {isPending ? <VideoPendingSkeleton /> : null}
           {failure ? (
             <CaptionFailureState
+              needsComputer={needsComputer}
               code={failure}
               onUploaded={(segments) => {
                 rememberUploadedCaptions(videoId, segments);

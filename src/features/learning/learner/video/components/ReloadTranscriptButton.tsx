@@ -4,13 +4,15 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { FAILURE_CODES, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { failureCodeOf, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
   useRequestVideoTranscript,
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import { RefreshCw } from "@/ui/icons/lucide";
+import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
+import { needsHostedCaptions } from "../shared/studyCapabilities";
 
 export type ReloadTranscriptButtonProps = {
   videoId: string;
@@ -28,6 +30,7 @@ export type ReloadTranscriptButtonProps = {
 export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTranscriptButtonProps) {
   const t = useTranslations("videoStudy");
   const request = useRequestVideoTranscript();
+  const needsComputer = needsHostedCaptions(useStudyCapabilities());
   const transcriptId = request.data?.id;
   const transcript = useVideoTranscript(transcriptId);
   const status = transcript.data ? transcriptStatusOf(transcript.data) : undefined;
@@ -46,11 +49,13 @@ export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTra
         icon={<Icon icon={RefreshCw} size="sm" />}
         label={isWorking ? t("study.reloading") : t("study.reload")}
         isLoading={isWorking}
-        onClick={() => request.mutate({ videoId, language })}
+        onClick={() => request.mutate({ videoId, language, preferHostedCaptions: needsComputer })}
       />
       {transcript.data && status === TRANSCRIPT_STATUSES.FAILED ? (
         <span role="alert" className="text-xs text-danger">
-          {t(`failed.${failureCodeOf(transcript.data)}.title`)}
+          {needsComputer && failureCodeOf(transcript.data) === FAILURE_CODES.UPSTREAM_BLOCKED
+            ? t("failed.upstreamBlocked.useComputer")
+            : t(`failed.${failureCodeOf(transcript.data)}.title`)}
         </span>
       ) : null}
       {request.isError ? (
