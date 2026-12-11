@@ -21,8 +21,9 @@ export type ReloadTranscriptButtonProps = {
 };
 
 /**
- * Fetches the video's whole transcript from the backend (YouTube captions through the worker) for a
- * video studied from a sample excerpt, an uploaded file or listening mode.
+ * Fetches the video's whole transcript from the backend (YouTube captions through the worker): it
+ * replaces a sample excerpt, an uploaded file or listening mode, refreshes a backend transcript, and
+ * asks again for one that failed (the backend re-queues it once its retry delay has passed).
  */
 export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTranscriptButtonProps) {
   const t = useTranslations("videoStudy");

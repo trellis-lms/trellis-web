@@ -719,14 +719,6 @@ function StudyScreen({
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
               <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
-              {/* Samples, uploads and listening mode can be swapped for the video's whole transcript. */}
-              {transcriptId === undefined && !isWatchOnly && language !== CONTENT_LANGUAGES.UNKNOWN ? (
-                <ReloadTranscriptButton
-                  videoId={videoId}
-                  language={language}
-                  onReady={openBackendTranscript}
-                />
-              ) : null}
             </div>
             {source?.channel ? (
               <ul className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-fg-muted">
@@ -802,6 +794,15 @@ function StudyScreen({
                 onVisibility={setVisibility}
                 onBilingual={setBilingual}
                 onAutoScroll={setAutoScroll}
+                transcriptAction={
+                  language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
+                    <ReloadTranscriptButton
+                      videoId={videoId}
+                      language={language}
+                      onReady={openBackendTranscript}
+                    />
+                  )
+                }
               />
             )}
           </div>

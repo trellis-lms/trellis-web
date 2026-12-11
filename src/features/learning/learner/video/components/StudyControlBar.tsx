@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -42,6 +43,8 @@ export type StudyControlBarProps = {
   onVisibility: (value: SubtitleVisibility) => void;
   onBilingual: (value: boolean) => void;
   onAutoScroll: (value: boolean) => void;
+  /** A transcript action (reload) shown with the subtitle settings, on every screen size. */
+  transcriptAction?: ReactNode;
 };
 
 /** Transport and study controls under the player. Every control has a text or aria label. */
@@ -144,6 +147,7 @@ export function StudyControlBar(props: StudyControlBarProps) {
           isDisabled={!props.hasTranslation}
         />
         <Switch label={t("autoScroll")} value={props.autoScroll} onChange={props.onAutoScroll} />
+        {props.transcriptAction}
         <p className="hidden items-center gap-1.5 text-xs text-fg-subtle sm:flex xl:ml-auto">
           <Icon icon={Keyboard} size="xsm" />
           {t("shortcutsShort")}
