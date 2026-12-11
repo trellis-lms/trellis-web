@@ -10,7 +10,8 @@
   "kinds": {
     "vocabulary": "词汇",
     "grammar": "语法",
-    "lesson": "已保存的课时"
+    "lesson": "已保存的课时",
+    "concept": "个人记忆"
   },
   "dueFilters": {
     "all": "所有复习日期",

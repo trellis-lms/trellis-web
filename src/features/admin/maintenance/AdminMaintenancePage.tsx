@@ -2,7 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
-import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Switch } from "@astryxdesign/core/Switch";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
@@ -14,8 +14,8 @@ import {
 } from "@/entities/maintenance/maintenance.preview";
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { formatDateTime } from "@/shared/lib/format";
@@ -45,8 +45,9 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
     [message, setMessage] = useState(initial.message),
     [revision, setRevision] = useState(initial.revision);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [confirm, setConfirm] = useState(false),
-    [error, setError] = useState<(typeof MAINTENANCE_ERRORS)[keyof typeof MAINTENANCE_ERRORS] | null>(null),
+  const [error, setError] = useState<(typeof MAINTENANCE_ERRORS)[keyof typeof MAINTENANCE_ERRORS] | null>(
+      null,
+    ),
     [saved, setSaved] = useState(false);
   const writable = can(CAPABILITIES.SETTINGS_WRITE) && isMaintenanceAdmin(user);
   const dirty = enabled !== current.enabled || title !== current.title || message !== current.message;
@@ -57,7 +58,6 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
   function apply() {
     if (!writable) return;
     const result = saveMaintenancePreview({ enabled, title, message }, revision, user);
-    setConfirm(false);
     if (!result.ok) {
       setError(result.error);
       setSaved(false);
@@ -78,15 +78,16 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
             role="status"
             className="rounded-control bg-surface-sunken px-2 py-1 text-xs font-medium text-fg-brand"
           >
-            {t(current.enabled ? "active" : "inactive")}
+            {t(current.unavailable ? "unavailable" : current.enabled ? "active" : "inactive")}
           </p>
         </header>
         <div className="grid gap-2 border-b border-border p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">
           <p className="text-sm font-medium">{t("access")}</p>
           <div className="min-w-0 space-y-2">
-            <CheckboxInput
+            <Switch
               size="sm"
               label={t("enable")}
+              description={t("toggleHint")}
               value={enabled}
               onChange={(value) => {
                 setEnabled(value);
@@ -151,7 +152,7 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
               size="sm"
               label={t("save")}
               isDisabled={!writable || !dirty || invalid || revision !== current.revision}
-              onClick={() => setConfirm(true)}
+              onClick={apply}
             />
           </div>
         </footer>
@@ -204,23 +205,6 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
         <DialogHeader title={t("preview")} onOpenChange={setPreviewOpen} />
         <div className="p-5">
           <MaintenanceNotice config={{ enabled, title, message }} />
-        </div>
-      </Dialog>
-      <Dialog isOpen={confirm} purpose="form" onOpenChange={setConfirm}>
-        <DialogHeader title={t("confirmTitle")} />
-        <div className="space-y-4 p-5">
-          <p className="text-sm">{t(enabled ? "confirmEnable" : "confirmDisable")}</p>
-          <p className="text-sm break-words whitespace-pre-wrap text-fg-muted">
-            {message || t("defaultMessage")}
-          </p>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" label={t("cancel")} onClick={() => setConfirm(false)} />
-            <Button
-              label={t("confirm")}
-              isDisabled={!writable || invalid || revision !== current.revision}
-              onClick={apply}
-            />
-          </div>
         </div>
       </Dialog>
     </div>

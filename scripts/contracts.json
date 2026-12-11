@@ -4,6 +4,6 @@
   "version": "0.1.0",
   "published": false,
   "generatedDirs": ["src/shared/api/generated"],
-  "schemaRepository": "tama-nguyen/trellis-backend",
-  "schemaRevision": "0b8f1015a2d6651ff07966f4f675f05aaa622adb"
+  "schemaRepository": "trellis-lms/trellis-backend",
+  "schemaRevision": "6bca3bac59daaa9677826fc62e756306495ee38b"
 }

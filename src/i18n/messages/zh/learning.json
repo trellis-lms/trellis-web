@@ -47,7 +47,13 @@
     "aiTutor": "AI Tutor",
     "pronunciation": "发音练习",
     "privacy": "数据选择",
-    "previewSoon": "此预览暂不可用"
+    "previewSoon": "此预览暂不可用",
+    "assessmentSessions": "测评场次",
+    "myClasses": "我的班级",
+    "workbooks": "学习作业本",
+    "revisions": "反馈与修订",
+    "classroom": "课堂",
+    "practiceModes": "练习模式"
   },
   "languages": {
     "english": "英语",
@@ -288,20 +294,20 @@
       "emptyDescription": "请管理员检查您的教学分配。"
     },
     "draft": {
-      "title": "New course",
-      "description": "A draft is private. Choose a level framework now, because the two scales do not convert into each other.",
-      "titleLabel": "Course title",
-      "titlePlaceholder": "For example: Chinese II — Daily Life",
-      "languageLabel": "Language",
-      "frameworkLabel": "Level framework",
-      "frameworkNote": "CEFR and the Chinese curriculum are separate scales. A course declares one, and levels never map across.",
-      "levelLabel": "Level",
-      "summaryLabel": "Summary",
-      "summaryPlaceholder": "One or two sentences a learner reads before enrolling.",
-      "create": "Create draft",
-      "cancel": "Cancel",
-      "titleRequired": "Give the course a title.",
-      "levelRequired": "Choose a level on the selected framework."
+      "title": "创建课程",
+      "description": "创建私有草稿并选择课程的等级框架。",
+      "titleLabel": "课程名称",
+      "titlePlaceholder": "例如：中文 II — 日常生活",
+      "languageLabel": "语言",
+      "frameworkLabel": "等级框架",
+      "frameworkNote": "CEFR 与 HSK 是独立的量表。等级依据所选框架，不会自动换算。",
+      "levelLabel": "等级",
+      "summaryLabel": "课程简介",
+      "summaryPlaceholder": "供学员报名前阅读的信息。",
+      "create": "创建草稿",
+      "cancel": "取消",
+      "titleRequired": "请输入课程名称。",
+      "levelRequired": "请在所选框架中选择等级。"
     },
     "detailsTab": {
       "title": "Course details",
@@ -591,14 +597,16 @@
   },
   "levelFrameworks": {
     "cefr": "CEFR",
-    "chineseCurriculum": "Chinese curriculum (HSK)"
+    "chineseCurriculum": "HSK 框架"
   },
   "questionKinds": {
     "singleChoice": "Single answer",
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
     "essay": "Essay",
-    "trueFalse": "判断题"
+    "trueFalse": "判断题",
+    "matching": "配对",
+    "ordering": "排序"
   },
   "questionDifficulties": {
     "easy": "Easy",

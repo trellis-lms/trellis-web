@@ -1,4 +1,5 @@
 "use client";
+import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import {
@@ -20,14 +21,14 @@ import {
   ATTEMPT_STATES,
   type AttemptEntry,
   type AttemptState,
-} from "@/entities/learning/assessment.constants";
+} from "@/entities/learning/assessment/assessment.constants";
 import {
   ATTEMPT_HISTORY,
   EXPIRED_ATTEMPT,
   PROPOSED_ASSESSMENT_POLICY,
   SAMPLE_ASSESSMENT,
-} from "@/entities/learning/assessment.fixtures";
-import { type AttemptHistoryRow } from "@/entities/learning/assessment.types";
+} from "@/entities/learning/assessment/assessment.fixtures";
+import { type AttemptHistoryRow } from "@/entities/learning/assessment/assessment.types";
 import { Link } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ASSESSMENT_ROUTES } from "@/shared/constants/routes/assessment.routes";
@@ -46,6 +47,7 @@ const HISTORY: readonly AttemptHistoryRow[] = [EXPIRED_ATTEMPT, ...ATTEMPT_HISTO
  * stops the learner here rather than on submit.
  */
 export function AssessmentStartPage() {
+  const tRich = useTranslations("richText");
   const t = useTranslations("learning.attemptStart");
   const tRules = useTranslations("learning.gradingRules");
   const tReveal = useTranslations("learning.revealPolicies");
@@ -76,6 +78,15 @@ export function AssessmentStartPage() {
       <h1 className="mt-2 text-3xl font-semibold text-fg">{SAMPLE_ASSESSMENT.title}</h1>
       <p className="mt-2 text-sm text-fg-muted">{t("title")}</p>
 
+      {SAMPLE_ASSESSMENT.instructions ? (
+        <section className="mt-5 rounded-card border border-border bg-surface p-4">
+          <RichTextRenderer
+            value={SAMPLE_ASSESSMENT.instructions}
+            unavailableLabel={tRich("unavailableAsset")}
+            tableLabel={tRich("table")}
+          />
+        </section>
+      ) : null}
       <div className="mt-6 grid gap-4 md:grid-cols-[1fr_18rem]">
         <section className="rounded-card border border-border bg-surface p-5">
           <h2 className="text-base font-semibold text-fg">{t("rulesTitle")}</h2>

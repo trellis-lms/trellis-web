@@ -660,9 +660,9 @@
     "noticeTitle": "Tiêu đề thông báo",
     "message": "Thông báo cho người truy cập",
     "limits": "Tiêu đề tối đa {title} ký tự. Thông báo tối đa {message} ký tự.",
-    "impact": "Khách, học viên và giảng viên sẽ thấy trang bảo trì. Tài khoản Admin mẫu vẫn truy cập được; trang đăng nhập được giữ để Admin có thể quay lại.",
+    "impact": "Khách, học viên và giảng viên sẽ thấy trang bảo trì. Admin tự nhập URL khu vực quản trị để đăng nhập.",
     "readOnly": "Chỉ tài khoản Admin mẫu có quyền cấu hình mới được áp dụng thay đổi.",
-    "save": "Kiểm tra thay đổi",
+    "save": "Lưu thay đổi",
     "openSite": "Mở website",
     "loadCurrent": "Tải cấu hình hiện tại",
     "saved": "Đã lưu cấu hình bảo trì.",
@@ -693,6 +693,11 @@
       "updated": "Admin cập nhật thông báo"
     },
     "access": "Quyền truy cập",
-    "scopeNote": "Phạm vi bản xem thử"
+    "scopeNote": "Phạm vi bản xem thử",
+    "recoveryHint": "Hệ thống đang bảo trì. Chỉ tài khoản quản trị được truy cập; tài khoản học viên và giảng viên vẫn sẽ thấy thông báo bảo trì.",
+    "backToNotice": "Về thông báo bảo trì",
+    "verifying": "Đang xác minh quyền truy cập…",
+    "unavailable": "Chưa xác minh được cấu hình · tạm chặn truy cập",
+    "toggleHint": "Thay đổi chỉ có hiệu lực sau khi lưu."
   }
 }

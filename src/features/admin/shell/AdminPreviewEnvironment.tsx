@@ -1,12 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { AdminPreviewProvider, useAdminPreview } from "../shared/AdminPreviewProvider";
-import { AdminWorkspaceProvider } from "../shared/AdminWorkspaceProvider";
-import { AdminOperationsProvider } from "../shared/AdminOperationsProvider";
-import { AdminContentProvider } from "../shared/AdminContentProvider";
-import { AdminAiProvider } from "../shared/AdminAiProvider";
-import { AdminPreviewInternationalization } from "../shared/AdminPreviewInternationalization";
+import { AdminPreviewProvider, useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { AdminWorkspaceProvider } from "../shared/providers/AdminWorkspaceProvider";
+import { AdminOperationsProvider } from "../shared/providers/AdminOperationsProvider";
+import { AdminContentProvider } from "../shared/providers/AdminContentProvider";
+import { AdminAiProvider } from "../shared/providers/AdminAiProvider";
+import { AdminPreviewInternationalization } from "../shared/preview/AdminPreviewInternationalization";
 import { AdminPreviewShell } from "./AdminPreviewShell";
 
 export function AdminPreviewEnvironment({

@@ -60,7 +60,7 @@ if (typeof window !== "undefined") {
   snapshot = { tokens: readStorage(), hydrated: true };
   // Another tab signing in or out rewrites the same key.
   window.addEventListener("storage", (event) => {
-    if (event.key === STORAGE_KEY) {
+    if (event.key === STORAGE_KEY || event.key === null) {
       getQueryClient().removeQueries();
       emit({ tokens: readStorage(), hydrated: true });
     }

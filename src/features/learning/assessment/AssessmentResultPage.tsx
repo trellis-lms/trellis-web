@@ -20,13 +20,17 @@ import {
   ATTEMPT_STATES,
   type AnswerOutcome,
   REVEAL_POLICIES,
-} from "@/entities/learning/assessment.constants";
-import { ATTEMPT_HISTORY, ATTEMPT_RESULT, EXPIRED_ATTEMPT } from "@/entities/learning/assessment.fixtures";
+} from "@/entities/learning/assessment/assessment.constants";
+import {
+  ATTEMPT_HISTORY,
+  ATTEMPT_RESULT,
+  EXPIRED_ATTEMPT,
+} from "@/entities/learning/assessment/assessment.fixtures";
 import {
   type AttemptHistoryRow,
   type AttemptResult,
   type QuestionResult,
-} from "@/entities/learning/assessment.types";
+} from "@/entities/learning/assessment/assessment.types";
 import { Link } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ASSESSMENT_ROUTES } from "@/shared/constants/routes/assessment.routes";

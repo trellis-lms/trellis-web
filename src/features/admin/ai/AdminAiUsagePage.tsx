@@ -11,9 +11,9 @@ import { CAPABILITIES, FILTER_ALL } from "@/entities/identityAdmin/identityAdmin
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminAi } from "../shared/AdminAiProvider";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
 import { AiNavigation } from "./AiNavigation";
 import { AiStatus } from "./AiStatus";
 import { formatAiCost } from "./adminAi.format";

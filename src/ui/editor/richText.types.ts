@@ -62,6 +62,7 @@ export const RICH_LABEL_KEYS = [
 ] as const;
 export type RichLabels = Record<(typeof RICH_LABEL_KEYS)[number], string>;
 export type RichTextEditorProps = {
+  size?: "sm" | "md";
   id: string;
   label: string;
   value: RichDocument;

@@ -47,7 +47,13 @@
     "aiTutor": "AI Tutor",
     "pronunciation": "Pronunciation",
     "privacy": "Data choices",
-    "previewSoon": "Not available in this preview yet"
+    "previewSoon": "Not available in this preview yet",
+    "assessmentSessions": "Assessment sessions",
+    "myClasses": "My classes",
+    "workbooks": "Workbooks",
+    "revisions": "Feedback and revisions",
+    "classroom": "Classroom",
+    "practiceModes": "Practice modes"
   },
   "languages": {
     "english": "English",
@@ -598,7 +604,9 @@
     "multiChoice": "Multiple answers",
     "shortAnswer": "Short answer",
     "essay": "Essay",
-    "trueFalse": "True / false"
+    "trueFalse": "True / false",
+    "matching": "Matching",
+    "ordering": "Ordering"
   },
   "questionDifficulties": {
     "easy": "Easy",

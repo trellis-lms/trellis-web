@@ -1,0 +1,51 @@
+{
+  "title": "Chế độ luyện tập",
+  "intro": "Luyện tập độc lập, sửa lỗi sai hoặc tự chọn giới hạn thời gian. Điểm học tập được giữ riêng.",
+  "mock": "Bản xem thử cục bộ, xử lý xác định. Không cần dịch vụ AI; tiến độ mất khi tải lại.",
+  "packs": "Mở bộ học liệu",
+  "source": "Nguồn câu hỏi",
+  "select": "Chọn",
+  "mode": "Chế độ luyện tập",
+  "count": "Số câu hỏi",
+  "minutes": "Giới hạn thời gian (phút)",
+  "available": "{count} câu hỏi khách quan đủ điều kiện",
+  "shortage": "Chọn ít câu hơn hoặc nguồn khác. Chế độ sửa lỗi cần có lỗi sai đã ghi nhận.",
+  "start": "Bắt đầu luyện tập",
+  "saved": "Đã lưu",
+  "alreadySaved": "Đã ghi nhận; không cộng thưởng trùng",
+  "preferences": "Cột mốc tùy chọn",
+  "preferencesNote": "Mặc định ẩn. Mỗi tài khoản chỉ nhận một lần cho mỗi cột mốc, không có chuỗi ngày hay phạt bỏ ngày. Phục hồi cần lần kiểm tra độc lập đúng sau ít nhất 24 giờ từ lỗi sai.",
+  "showMilestones": "Hiện cột mốc học tập",
+  "enableXp": "Bật XP tùy chọn",
+  "xp": "XP luyện tập: {count}",
+  "awardXp": " · {count} XP",
+  "history": "Lịch sử luyện tập",
+  "empty": "Chưa có lượt luyện tập.",
+  "open": "Mở lượt luyện tập",
+  "close": "Đóng màn luyện tập",
+  "claim": "Ghi nhận: {name}",
+  "modes": {
+    "mastery": "Lượt luyện thành thạo",
+    "recovery": "Phục hồi lỗi sai",
+    "timed": "Luyện tập có thời gian"
+  },
+  "descriptions": {
+    "mastery": "Trả lời không gợi ý. Chỉ lượt độc lập đầu tiên đúng hoàn toàn mới đủ điều kiện nhận cột mốc hoàn thành.",
+    "recovery": "Ôn lại lỗi sai đã ghi nhận. Luyện lại ngay và kiểm tra sau thời gian chờ được phân biệt.",
+    "timed": "Tự chọn giới hạn 1–60 phút, dùng chung bộ chấm câu trả lời. Hết giờ không được thưởng hoàn thành."
+  },
+  "milestones": {
+    "independentCompletion": "Hoàn thành độc lập",
+    "delayedRecovery": "Phục hồi lỗi sau thời gian chờ"
+  },
+  "errors": {
+    "modeAccess": "Đăng nhập bằng tài khoản học sinh có quyền truy cập.",
+    "modeStale": "Yêu cầu đã thay đổi. Hãy thử lại.",
+    "modeSource": "Nguồn không khả dụng hoặc đã bị thu hồi quyền.",
+    "modeCount": "Không đủ câu hỏi phù hợp.",
+    "modeLimit": "Đã đạt giới hạn 30 lượt của bản xem thử.",
+    "modeRequired": "Kiểm tra nguồn, số câu và thời lượng tùy chọn.",
+    "modeEvidence": "Chưa có bằng chứng độc lập phù hợp cho cột mốc này.",
+    "modePreferences": "Hãy bật cột mốc tùy chọn trước."
+  }
+}

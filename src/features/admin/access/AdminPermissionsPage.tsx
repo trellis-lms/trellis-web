@@ -8,7 +8,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { CAPABILITIES, ROW_ID_KEY } from "@/entities/identityAdmin/identityAdmin.constants";
 import { ADMIN_ROLES } from "@/entities/identityAdmin/identityAdmin.fixtures";
 import type { Capability } from "@/entities/identityAdmin/identityAdmin.types";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 
 type CapabilityRow = { id: Capability };
 

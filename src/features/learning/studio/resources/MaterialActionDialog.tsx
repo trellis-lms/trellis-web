@@ -6,12 +6,12 @@ import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import { MATERIAL_ACTIONS as A } from "@/entities/instructor/material.constants";
-import { MATERIAL_SAMPLES } from "@/entities/instructor/material.fixtures";
-import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
-import type { MaterialCommand } from "@/entities/instructor/material.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { MATERIAL_ACTIONS as A } from "@/entities/instructor/materials/material.constants";
+import { MATERIAL_SAMPLES } from "@/entities/instructor/materials/material.fixtures";
+import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
+import type { MaterialCommand } from "@/entities/instructor/materials/material.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function MaterialActionDialog({
   command,
   onClose,

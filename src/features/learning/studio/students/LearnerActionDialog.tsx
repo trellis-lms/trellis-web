@@ -7,16 +7,16 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Selector } from "@astryxdesign/core/Selector";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import { LEARNER_ACTIONS as A } from "@/entities/instructor/learnerManagement.constants";
-import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
-import { canReadTeachingCohort } from "@/entities/instructor/teachingGroups.preview";
+import { LEARNER_ACTIONS as A } from "@/entities/instructor/learners/learnerManagement.constants";
+import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
+import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
 import type {
   ManagedLearner,
   LearnerAction,
   LearnerInput,
-} from "@/entities/instructor/learnerManagement.types";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+} from "@/entities/instructor/learners/learnerManagement.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function LearnerActionDialog({
   kind,
   row,

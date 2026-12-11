@@ -6,6 +6,7 @@ import { json, type MockRoute } from "./router";
 const MOCK_APP_CONFIG: AppConfig = {
   featureFlags: {
     notificationSearch: true,
+    videoStudy: true,
   },
 };
 

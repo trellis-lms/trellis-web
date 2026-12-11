@@ -30,7 +30,7 @@ const MENU_BUTTON = { variant: "ghost", size: "sm" } as const;
 const LINK_OPTIONS = { target: "_blank", rel: "noopener noreferrer nofollow" };
 const NO_ASSETS: readonly RichAsset[] = [];
 const EDITOR_CLASSES =
-  "prose prose-tokens min-w-0 max-w-none break-words [&_.tiptap]:min-h-48 [&_.tiptap]:p-4 [&_.tiptap]:outline-none [&_img]:h-auto [&_img]:max-w-full [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:table-fixed [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2";
+  "prose prose-tokens min-w-0 max-w-none break-words [&_.tiptap]:p-4 [&_.tiptap]:outline-none [&_img]:h-auto [&_img]:max-w-full [&_pre]:overflow-x-auto [&_table]:w-full [&_table]:table-fixed [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2";
 export function RichTextEditorImpl({
   id,
   label,
@@ -41,6 +41,7 @@ export function RichTextEditorImpl({
   isReadOnly = false,
   isDisabled = false,
   className,
+  size = "md",
 }: RichTextEditorProps) {
   const [preview, setPreview] = useState(false),
     [expanded, setExpanded] = useState(false),
@@ -407,7 +408,7 @@ export function RichTextEditorImpl({
         </div>
       ) : null}
       {preview ? (
-        <div className="min-h-48 p-4">
+        <div className={cn("p-4", size === "sm" ? "min-h-32" : "min-h-48")}>
           {value.content.every((node) => node.type === N.PARAGRAPH && !node.content?.length) ? (
             <p className="text-sm text-fg-muted">{labels.empty}</p>
           ) : (
@@ -416,12 +417,22 @@ export function RichTextEditorImpl({
               assets={assets}
               unavailableLabel={labels.unavailableAsset}
               tableLabel={labels.table}
-              className="min-h-48"
+              className={size === "sm" ? "min-h-32" : "min-h-48"}
             />
           )}
         </div>
       ) : (
-        <EditorContent editor={editor} className={cn(EDITOR_CLASSES, expanded && "[&_.tiptap]:min-h-96")} />
+        <EditorContent
+          editor={editor}
+          className={cn(
+            EDITOR_CLASSES,
+            expanded
+              ? "[&_.tiptap]:min-h-96"
+              : size === "sm"
+                ? "[&_.tiptap]:min-h-32"
+                : "[&_.tiptap]:min-h-48",
+          )}
+        />
       )}
     </section>
   );

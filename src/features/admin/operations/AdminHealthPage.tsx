@@ -15,11 +15,11 @@ import type { WorkerHealth } from "@/entities/adminOperations/adminOperations.ty
 import { Link } from "@/i18n/navigation";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { WorkspaceScopeFilter } from "../shared/AdminCollection";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { OperationsNavigation } from "./OperationsNavigation";
 import { OperationStatus } from "./OperationStatus";
 

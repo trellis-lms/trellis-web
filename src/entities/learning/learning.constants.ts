@@ -78,18 +78,7 @@ export const COURSE_ART = {
 } as const;
 export type CourseArt = (typeof COURSE_ART)[keyof typeof COURSE_ART];
 
-/**
- * The three roles this product has.
- *
- * `learner` is the only one scoped to its own records — own enrolments, own attempts, own notes.
- * Every other role reads across people, and that is what makes it a role rather than a permission.
- * A teaching assistant is an instructor with a narrower scope, so it is a permission, not a role.
- * Operations work (projection rebuild, DLQ replay, trace) is not product UI and has no role here.
- *
- * It lives in this module, not beside the shell component: the shell is a `"use client"` module,
- * and a server component importing a value from one gets a client-reference proxy, so
- * `SHELL_ROLES.INSTRUCTOR` would read as undefined in a route.
- */
+/** Presentation contexts only. One authenticated identity can learn and teach; resource authority is separate. */
 export const SHELL_ROLES = {
   LEARNER: "learner",
   INSTRUCTOR: "instructor",

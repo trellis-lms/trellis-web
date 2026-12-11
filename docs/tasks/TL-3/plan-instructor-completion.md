@@ -32,13 +32,17 @@ The original checkpoints above have passed in the mock implementation; they did 
 rich text editor or a delivery/session workspace. This additive amendment supersedes only the
 assumption that no further Instructor UI was planned:
 
-| Checkpoint                               | Current owning plan/tickets                                              | Status and dependencies                                                                                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I10 — Shared rich text authoring         | [TL-141 / RE-0–RE-3](../TL-141/plan-rich-text-authoring.md)              | Implementation checkpoint; existing-course/lesson/assessment instructions, Visual/preview, image edit/alignment, tables/links, validated JSON source; [remaining acceptance](../TL-141/implementation-rich-text-authoring.md) |
-| I11 — Assessment delivery and operations | [TL-140 / AO-0–AO-5](../TL-140/plan-instructor-assessment-operations.md) | Planned; TL-142–146 cover settings/audience, participants/sharing, release/corrections, offline reconciliation and insights/activity/archive; reuse TL-27–32, consume TL-141 instead of duplicating editor                    |
+| Checkpoint                               | Current owning plan/tickets                                              | Status and dependencies                                                                                                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| I10 — Shared rich text authoring         | [TL-141 / RE-0–RE-3](../TL-141/plan-rich-text-authoring.md)              | Mock delivered; existing-course/lesson/assessment instructions, Visual/preview, image edit/alignment, tables/links, validated JSON source; [remaining acceptance](../TL-141/implementation-rich-text-authoring.md) |
+| I11 — Assessment delivery and operations | [TL-140 / AO-0–AO-5](../TL-140/plan-instructor-assessment-operations.md) | Mock delivered; TL-142–146 cover settings/audience, participants/sharing, release/corrections, offline reconciliation and insights/activity/archive; reuse TL-27–32, consume TL-141 instead of duplicating editor  |
 
 These are feature additions inside existing contexts, not new backend modules or a second grading
 engine. I9 remains the activity work folded into I7. The linked plans own the new detailed scope,
 open product policies and phase gates. No point/VIP/payment UI, real proctoring/OCR, raw unsafe HTML,
 historical-grade deletion or unapproved app-only capability is included. Learner L2–L5 and deferred
 Admin P6 are unchanged. This change updates plans/Jira only, not application source.
+
+2026-12-05 owner priority: Student L0–L1 closed; complete Instructor before Student L2–L5.
+I11 scope, chosen presets and verification are recorded in the
+[operations implementation](../TL-140/implementation-assessment-operations.md).

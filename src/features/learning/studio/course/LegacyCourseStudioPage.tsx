@@ -31,9 +31,9 @@ import {
   type LessonEditorTab,
   STUDIO_TABS,
   type StudioTab,
-} from "@/entities/learning/studio.constants";
-import { STUDIO_COURSE, STUDIO_MODULE_LESSON_COUNTS } from "@/entities/learning/studio.fixtures";
-import { type StudioLesson, type StudioModule } from "@/entities/learning/studio.types";
+} from "@/entities/learning/studio/studio.constants";
+import { STUDIO_COURSE, STUDIO_MODULE_LESSON_COUNTS } from "@/entities/learning/studio/studio.fixtures";
+import { type StudioLesson, type StudioModule } from "@/entities/learning/studio/studio.types";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { cn } from "@/ui/lib/cn";

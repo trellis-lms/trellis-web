@@ -72,5 +72,8 @@
     "failure": "预览操作失败，已保留草稿。",
     "duplicate": "此项目已保存。",
     "consent": "请先核对所需的数据选择。"
-  }
+  },
+  "savedLocal": "已保存在本次预览中。",
+  "askTutor": "向课程助教提问",
+  "practiceVoice": "练习发音"
 }

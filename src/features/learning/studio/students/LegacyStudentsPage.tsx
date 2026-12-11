@@ -3,8 +3,8 @@
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { MessageSquare, TriangleAlert, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { STUDENTS } from "@/entities/learning/teaching.fixtures";
-import type { StudentRow } from "@/entities/learning/teaching.types";
+import { STUDENTS } from "@/entities/learning/teaching/teaching.fixtures";
+import type { StudentRow } from "@/entities/learning/teaching/teaching.types";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";

@@ -18,12 +18,12 @@ import { recoveryCapability } from "@/entities/adminOperations/adminOperations.p
 import { CAPABILITIES, FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
 import { OperationsNavigation } from "./OperationsNavigation";
 import { OperationStatus } from "./OperationStatus";
 import { RecoveryDialog } from "./RecoveryDialog";

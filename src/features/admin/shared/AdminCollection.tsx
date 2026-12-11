@@ -11,9 +11,9 @@ import { FILTER_ALL, PREVIEW_PAGE_SIZE, ROW_ID_KEY } from "@/entities/identityAd
 import { ADMIN_SCOPES } from "@/entities/identityAdmin/identityAdmin.fixtures";
 import { visibleScope } from "@/entities/identityAdmin/identityAdmin.preview";
 import type { Capability } from "@/entities/identityAdmin/identityAdmin.types";
-import { AdminPreviewScreen } from "./AdminPreviewScreen";
-import { useAdminPreview } from "./AdminPreviewProvider";
-import { useAdminWorkspace } from "./AdminWorkspaceProvider";
+import { AdminPreviewScreen } from "./preview/AdminPreviewScreen";
+import { useAdminPreview } from "./providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "./providers/AdminWorkspaceProvider";
 
 export function WorkspaceScopeFilter() {
   const t = useTranslations("adminAccess");

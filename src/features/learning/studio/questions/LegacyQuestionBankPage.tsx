@@ -3,8 +3,8 @@
 import { Lock, Pencil, Plus, Search } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { QUESTION_BANK } from "@/entities/learning/studio.fixtures";
-import type { Question } from "@/entities/learning/studio.types";
+import { QUESTION_BANK } from "@/entities/learning/studio/studio.fixtures";
+import type { Question } from "@/entities/learning/studio/studio.types";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";

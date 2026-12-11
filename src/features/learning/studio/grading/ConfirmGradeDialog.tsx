@@ -5,12 +5,16 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { canGradeSubmission, gradingContext, gradeTotal } from "@/entities/instructor/grading.preview";
-import { gradingDraftTotal } from "@/entities/instructor/grading.validation";
-import { GRADING_ACTIONS } from "@/entities/instructor/grading.constants";
-import { INSTRUCTOR_ERRORS, INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/instructor.constants";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import {
+  canGradeSubmission,
+  gradingContext,
+  gradeTotal,
+} from "@/entities/instructor/grading/grading.preview";
+import { gradingDraftTotal } from "@/entities/instructor/grading/grading.validation";
+import { GRADING_ACTIONS } from "@/entities/instructor/grading/grading.constants";
+import { INSTRUCTOR_ERRORS, INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/model/instructor.constants";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { GradingHistory } from "./GradingHistory";
 export function ConfirmGradeDialog({
   submissionId,
@@ -30,7 +34,8 @@ export function ConfirmGradeDialog({
   const busy = useRef(false);
   const [error, setError] = useState<InstructorError | null>(null);
   const submission = preview.model.gradingSubmissions.find(
-    (item) => item.id === submissionId && canGradeSubmission(preview.model, preview.persona, item),
+    (item) =>
+      item.id === submissionId && canGradeSubmission(preview.model, preview.persona, item, preview.userId),
   );
   const context = submission ? gradingContext(preview.model, submission) : null;
   const draft = submission ? preview.gradingDraftFor(submission) : null;
@@ -87,7 +92,7 @@ export function ConfirmGradeDialog({
           <>
             <p className="text-base font-semibold">{submission.studentName}</p>
             <p className="text-sm text-fg-muted">
-              {context.assessment.title} · {context.course.course.title}
+              {context.assessment.title} · {context.title}
             </p>
             <dl className="grid gap-3 rounded-control bg-info-subtle p-4 sm:grid-cols-2">
               <div>
@@ -101,10 +106,15 @@ export function ConfirmGradeDialog({
                 <dd className="mt-1 text-lg font-semibold">
                   {total === null
                     ? t("incompleteScores")
-                    : t("score", { score: total, max: context.revision.payload.points })}
+                    : t("score", { score: total, max: context.maximum })}
                 </dd>
               </div>
             </dl>
+            <ul className="list-inside list-disc">
+              {draft.tasks?.map((task) => (
+                <li key={task.id}>{task.text}</li>
+              ))}
+            </ul>
             <p className="text-xs leading-relaxed text-fg-muted">{t("confirmationImpact")}</p>
             <div className="rounded-control border border-border p-3">
               <h3 className="text-sm font-semibold">{t("reason")}</h3>

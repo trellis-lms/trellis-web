@@ -5,11 +5,11 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Button } from "@astryxdesign/core/Button";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/instructor.constants";
-import { MANAGEMENT_FILTER_ALL as ALL } from "@/entities/instructor/learnerManagement.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { MANAGEMENT_FILTER_ALL as ALL } from "@/entities/instructor/learners/learnerManagement.constants";
 import { formatDateTime } from "@/shared/lib/format";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function InstructorActivityPage() {
   const t = useTranslations("instructor.activity"),
     tRoot = useTranslations("instructor"),

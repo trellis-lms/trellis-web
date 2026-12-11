@@ -3,10 +3,12 @@ import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
 import { notificationRoutes } from "./notification.handlers";
 import type { MockRoute } from "./router";
+import { videoRoutes } from "./video.handlers";
 
 /** Mock routes per domain; `NEXT_PUBLIC_MOCK_DOMAINS` picks which groups are installed. */
 export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.AUTH]: authRoutes,
   [MOCK_DOMAIN.NOTIFICATION]: notificationRoutes,
   [MOCK_DOMAIN.CONFIG]: configRoutes,
+  [MOCK_DOMAIN.VIDEO]: videoRoutes,
 };

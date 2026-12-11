@@ -2,8 +2,8 @@
 
 import { BarChart3, EyeOff } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { ANALYTICS_AS_OF, SKILL_GAPS } from "@/entities/learning/teaching.fixtures";
-import type { SkillGapRow } from "@/entities/learning/teaching.types";
+import { ANALYTICS_AS_OF, SKILL_GAPS } from "@/entities/learning/teaching/teaching.fixtures";
+import type { SkillGapRow } from "@/entities/learning/teaching/teaching.types";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";

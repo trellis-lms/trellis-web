@@ -13,16 +13,16 @@ import {
 } from "@/entities/adminWorkspace/adminWorkspace.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { WorkspaceScopeFilter } from "../shared/AdminCollection";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
 import { EVENT_STATES, JOB_STATES } from "@/entities/adminOperations/adminOperations.constants";
-import { useAdminContent } from "../shared/AdminContentProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
 import { QUESTION_STATES } from "@/entities/adminContent/adminContent.constants";
 import { datasetRightsApproved } from "@/entities/adminContent/adminContent.preview";
-import { useAdminAi } from "../shared/AdminAiProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
 import { AI_RUN_STATES } from "@/entities/adminAi/adminAi.constants";
 import { formatAiCost } from "../ai/adminAi.format";
 

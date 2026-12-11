@@ -1,5 +1,5 @@
 import { ENROLMENT_POLICIES, ENROLMENT_STATES } from "@/entities/learning/learning.constants";
-import type { CourseEdition } from "@/entities/learning/course.types";
+import type { CourseEdition } from "@/entities/learning/courses/course.types";
 import { CATALOG_COURSES } from "./marketing.fixtures";
 import type { CourseInstructor, CourseLandingDetail, CourseLandingSpec } from "./courseDetail.types";
 
