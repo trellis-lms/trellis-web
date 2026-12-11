@@ -13,8 +13,8 @@ import type {
   DatasetLicense,
 } from "@/entities/adminContent/adminContent.types";
 import { CAPABILITIES, PREVIEW_DELAY_MS } from "@/entities/identityAdmin/identityAdmin.constants";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminContent } from "../shared/AdminContentProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
 const DIALOG_WIDTH = "40rem";
 export function ContentActionDialog({ initial, onClose }: { initial: ContentCommand; onClose: () => void }) {
   const t = useTranslations("adminContent");

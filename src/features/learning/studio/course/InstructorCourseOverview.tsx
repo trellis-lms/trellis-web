@@ -4,10 +4,10 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import { richTextFromPlain } from "@/ui/editor/richText.document";
-import { authoringAssets } from "@/entities/instructor/authoringDocument.preview";
-import type { InstructorCourse, InstructorError } from "@/entities/instructor/instructor.types";
-import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import { authoringAssets } from "@/entities/instructor/courses/authoringDocument.preview";
+import type { InstructorCourse, InstructorError } from "@/entities/instructor/model/instructor.types";
+import { INSTRUCTOR_ACTION_DELAY, INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { InstructorRichTextField } from "../shared/InstructorRichTextField";
 import type { RichDocument } from "@/ui/editor/richText.types";
 export function InstructorCourseOverview({

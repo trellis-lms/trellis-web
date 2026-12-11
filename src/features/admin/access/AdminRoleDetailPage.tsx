@@ -10,11 +10,11 @@ import { ADMIN_ROLES } from "@/entities/identityAdmin/identityAdmin.fixtures";
 import { visibleScope, visibleUser } from "@/entities/identityAdmin/identityAdmin.preview";
 import type { PreviewCommand } from "@/entities/identityAdmin/identityAdmin.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { GrantTable } from "../shared/GrantTable";
-import { AccessActionDialog } from "../shared/AccessActionDialog";
-import { previewCommand } from "../shared/adminPreview.commands";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { GrantTable } from "../shared/access/GrantTable";
+import { AccessActionDialog } from "../shared/access/AccessActionDialog";
+import { previewCommand } from "../shared/access/adminPreview.commands";
 
 export function AdminRoleDetailPage({ roleId }: { roleId: string }) {
   const t = useTranslations("adminAccess");

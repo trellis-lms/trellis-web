@@ -18,13 +18,13 @@ import { activeGrant, visibleScope, visibleUser } from "@/entities/identityAdmin
 import type { AdminSession, PreviewCommand } from "@/entities/identityAdmin/identityAdmin.types";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { AdminStatus } from "../shared/AdminStatus";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { AccessActionDialog } from "../shared/AccessActionDialog";
-import { GrantTable } from "../shared/GrantTable";
-import { previewCommand } from "../shared/adminPreview.commands";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { AdminStatus } from "../shared/preview/AdminStatus";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { AccessActionDialog } from "../shared/access/AccessActionDialog";
+import { GrantTable } from "../shared/access/GrantTable";
+import { previewCommand } from "../shared/access/adminPreview.commands";
 
 type UserTab = (typeof USER_TABS)[keyof typeof USER_TABS];
 

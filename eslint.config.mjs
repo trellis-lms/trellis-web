@@ -9,6 +9,7 @@ import tseslint from "typescript-eslint";
 import noHardcodedColors from "./eslint-rules/no-hardcoded-colors.mjs";
 import noRawFetch from "./eslint-rules/no-raw-fetch.mjs";
 import uiBoundary from "./eslint-rules/ui-boundary.mjs";
+import sourceOrganization from "./eslint-rules/source-organization.mjs";
 
 /**
  * Colour token names, read from the @theme block in globals.css so the lint message and the
@@ -39,6 +40,7 @@ const local = {
     "no-hardcoded-colors": noHardcodedColors,
     "no-raw-fetch": noRawFetch,
     "ui-boundary": uiBoundary,
+    "source-organization": sourceOrganization,
   },
 };
 
@@ -124,6 +126,21 @@ export default tseslint.config(
         { allow: ["src/shared/api/http.ts", "src/app/api/[...path]/route.ts"] },
       ],
       "local/ui-boundary": "error",
+      "local/source-organization": [
+        "error",
+        {
+          roots: [
+            { path: "src/entities/instructor" },
+            { path: "src/entities/learning", allow: ["learning.constants.ts"] },
+            { path: "src/features/learning/learner" },
+            { path: "src/features/learning/studio/shared", allow: ["InstructorRichTextField.tsx"] },
+            {
+              path: "src/features/admin/shared",
+              allow: ["AdminCollection.tsx", "WorkspaceActionDialog.tsx"],
+            },
+          ],
+        },
+      ],
     },
   },
   {

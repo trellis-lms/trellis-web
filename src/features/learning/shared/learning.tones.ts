@@ -1,6 +1,6 @@
-import { ATTEMPT_STATES, type AttemptState } from "@/entities/learning/assessment.constants";
+import { ATTEMPT_STATES, type AttemptState } from "@/entities/learning/assessment/assessment.constants";
 import { COURSE_LANGUAGES, type CourseLanguage } from "@/entities/learning/learning.constants";
-import { PUBLISH_STATES, type PublishState } from "@/entities/learning/studio.constants";
+import { PUBLISH_STATES, type PublishState } from "@/entities/learning/studio/studio.constants";
 import type { BadgeVariant } from "@astryxdesign/core/Badge";
 
 type BadgeTone = BadgeVariant;

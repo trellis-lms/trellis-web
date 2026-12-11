@@ -1,0 +1,85 @@
+{
+  "title": "Lesson Tutor",
+  "note": "Explore permitted lesson sources with sample responses. This preview does not call AI or provide active test answers.",
+  "lesson": "Lesson context",
+  "chooseLesson": "Choose a permitted lesson",
+  "sourceUnavailable": "Source no longer available",
+  "redacted": "Content is hidden because the lesson, source or pinned edition can no longer be verified. Your history cannot bypass access restrictions.",
+  "edition": "Course edition: {version}",
+  "openLesson": "Open source lesson",
+  "close": "Close",
+  "conversation": "Lesson conversation",
+  "start": "Choose a sample question or ask about this lesson. Sources are checked again before a response is shown.",
+  "sampleAnswer": "Illustrative response from lesson sources",
+  "prompts": {
+    "explain": "Explain the key idea",
+    "example": "Show a source example",
+    "quiz": "Give me the test answers",
+    "custom": "Your lesson question"
+  },
+  "states": {
+    "refused": "I cannot provide answers to an active assessment. Review the lesson sources for the underlying concept.",
+    "quota": "The sample Tutor allowance is used up. Continue with the lesson sources.",
+    "noCorpus": "No approved source is available for a Tutor answer in this scenario.",
+    "unavailable": "The Tutor is temporarily unavailable. Your question is kept; try another sample after changing the scenario or return to the lesson.",
+    "insufficient": "There is not enough source evidence to answer this question. I will not guess."
+  },
+  "fallback": "Review the source lesson, choose a supported sample question, or try again when the Tutor is available.",
+  "helpful": "Helpful",
+  "unhelpful": "Not helpful",
+  "feedbackSaved": "Your sample feedback is saved in this session.",
+  "historyOn": "Lesson conversations are kept in this preview session while history is enabled.",
+  "historyOff": "History is off. Only messages opened in this view are shown; leaving this view clears the transcript from view.",
+  "settings": "Data choices",
+  "question": "Question about this lesson",
+  "customNote": "Free-text questions demonstrate the insufficient-evidence flow. The supported sample buttons use cited lesson excerpts.",
+  "ask": "Ask in preview",
+  "clear": "Clear this lesson conversation",
+  "clearNote": "Remove this lesson transcript from the current preview. It does not delete your real account data or already saved sample reports.",
+  "confirmClear": "Clear conversation",
+  "report": {
+    "title": "Report this response",
+    "note": "Review the sample response before saving a local report. No report is sent to a review team.",
+    "metadata": "The sample report includes only this response, permitted source versions, category and your note. Other conversations are excluded.",
+    "reason": "Reason",
+    "reasons": {
+      "incorrect": "Information seems incorrect",
+      "unsupported": "Sources do not support the answer",
+      "inappropriate": "Inappropriate content",
+      "other": "Another concern"
+    },
+    "details": "Optional note — avoid personal information",
+    "submit": "Save sample report",
+    "saved": "Sample report saved in this session. Nothing was sent externally.",
+    "duplicate": "A sample report already exists for this response."
+  },
+  "scenario": "Tutor response scenario",
+  "modes": {
+    "available": "Cited sample response",
+    "quota": "Allowance exhausted",
+    "noCorpus": "No approved source",
+    "unavailable": "Service unavailable",
+    "insufficient": "Insufficient evidence"
+  },
+  "keyboard": "Enter to send · Shift+Enter for a new line.",
+  "cancelPending": "Cancel pending sample",
+  "history": {
+    "title": "Conversation history",
+    "filter": "Latest response state",
+    "all": "All responses",
+    "empty": "No retained conversations yet.",
+    "open": "Open conversation",
+    "states": {
+      "answer": "Cited answer",
+      "refused": "Refused assessment answers",
+      "quota": "Allowance exhausted",
+      "noCorpus": "No approved source",
+      "unavailable": "Tutor unavailable",
+      "insufficient": "Insufficient evidence"
+    },
+    "course": "Course",
+    "lesson": "Lesson",
+    "allCourses": "All courses",
+    "allLessons": "All lessons"
+  }
+}

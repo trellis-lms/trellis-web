@@ -45,7 +45,12 @@ never string concatenation.
 
 ## 2. Model the entity first
 
-`src/entities/<domain>/`, three files, no API layer:
+Choose the owning capability folder before creating a file. For a small single-capability entity,
+use `src/entities/<domain>/`; for a growing domain use `src/entities/<domain>/<capability>/`,
+for example `instructor/sessions/` or `learning/library/`. Keep the related file family together;
+do not flatten a new capability into the domain root or scatter it into global types/fixtures folders.
+Follow [source organization](../../docs/guide/source-organization.md) and register newly organized
+multi-capability roots in `local/source-organization`. Use three files, no API layer:
 
 | File               | Holds                                                                     |
 | ------------------ | ------------------------------------------------------------------------- |

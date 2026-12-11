@@ -13,9 +13,9 @@ import {
 } from "@/entities/adminWorkspace/adminWorkspace.constants";
 import type { PlatformSetting, WorkspaceCommand } from "@/entities/adminWorkspace/adminWorkspace.types";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { WorkspaceActionDialog } from "../shared/WorkspaceActionDialog";
 
 const HISTORY_WIDTH = "40rem";

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
-import { AssessmentResponsePreview } from "@/features/learning/studio/questions/AssessmentResponsePreview";
+import { AssessmentResponsePreview } from "@/features/learning/studio/assessments/AssessmentResponsePreview";
 export const generateMetadata = createLocalizedMetadata("instructor.assessments.preview");
 export default async function Page({
   params,

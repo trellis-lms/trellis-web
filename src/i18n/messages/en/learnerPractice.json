@@ -72,5 +72,8 @@
     "failure": "The preview action failed. Your draft is kept.",
     "duplicate": "This item is already saved.",
     "consent": "Review the required data choice first."
-  }
+  },
+  "savedLocal": "Saved in this preview session.",
+  "askTutor": "Ask lesson Tutor",
+  "practiceVoice": "Practice pronunciation"
 }

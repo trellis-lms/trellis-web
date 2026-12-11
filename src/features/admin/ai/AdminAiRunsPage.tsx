@@ -22,12 +22,12 @@ import { CAPABILITIES, FILTER_ALL } from "@/entities/identityAdmin/identityAdmin
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminContent } from "../shared/AdminContentProvider";
-import { useAdminAi } from "../shared/AdminAiProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
+import { useAdminAi } from "../shared/providers/AdminAiProvider";
 import { AiActionDialog } from "./AiActionDialog";
 import { AiNavigation } from "./AiNavigation";
 import { AiStatus } from "./AiStatus";

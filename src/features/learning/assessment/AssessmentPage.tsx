@@ -1,15 +1,16 @@
 "use client";
+import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 
 import { ArrowLeft, ArrowRight, CircleCheck, Clock, Flag, GraduationCap } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ANSWER_LETTERS, QUESTION_STATES } from "@/entities/learning/assessment.constants";
+import { ANSWER_LETTERS, QUESTION_STATES } from "@/entities/learning/assessment/assessment.constants";
 import {
   SAMPLE_ASSESSMENT,
   SAMPLE_ASSESSMENT_OPEN_QUESTION_ID,
-} from "@/entities/learning/assessment.fixtures";
-import { type AssessmentQuestion } from "@/entities/learning/assessment.types";
-import { SAMPLE_LEARNER } from "@/entities/learning/progress.fixtures";
+} from "@/entities/learning/assessment/assessment.fixtures";
+import { type AssessmentQuestion } from "@/entities/learning/assessment/assessment.types";
+import { SAMPLE_LEARNER } from "@/entities/learning/progress/progress.fixtures";
 import { Link } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ASSESSMENT_ROUTES } from "@/shared/constants/routes/assessment.routes";
@@ -24,6 +25,7 @@ import { formatClock } from "../shared/learning.format";
 const SHORTCUT_KEYS = { CHOOSE: "1–4", NEXT: "→", FLAG: "F" } as const;
 
 export function AssessmentPage() {
+  const tRich = useTranslations("richText");
   const t = useTranslations("learning.assessment");
   const assessment = SAMPLE_ASSESSMENT;
   const [currentId, setCurrentId] = useState(SAMPLE_ASSESSMENT_OPEN_QUESTION_ID);
@@ -86,6 +88,16 @@ export function AssessmentPage() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-6">
+        {SAMPLE_ASSESSMENT.instructions ? (
+          <section className="mb-4 rounded-control border border-border bg-surface p-3">
+            <RichTextRenderer
+              value={SAMPLE_ASSESSMENT.instructions}
+              unavailableLabel={tRich("unavailableAsset")}
+              tableLabel={tRich("table")}
+            />
+          </section>
+        ) : null}
+
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-semibold tracking-wide text-fg-brand uppercase">

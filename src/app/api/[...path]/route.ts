@@ -33,6 +33,9 @@ const REQUEST_HEADERS_DROPPED = [
   "transfer-encoding",
   "upgrade",
   "content-length",
+  // The browser's origin is this web host (any LAN address); forwarded, the backend's CORS
+  // allow-list would reject it with 403 "Invalid CORS request" although this hop is server-to-server.
+  "origin",
   HTTP_HEADERS.INTERNAL_KEY.toLowerCase(),
   HTTP_HEADERS.USER_ID.toLowerCase(),
 ];

@@ -15,8 +15,8 @@ import type {
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatNumber } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 
 export function AdminGovernanceList({ view }: { view: WorkspaceView }) {
   const t = useTranslations("adminAccess");

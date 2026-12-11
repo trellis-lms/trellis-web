@@ -7,7 +7,7 @@ import {
   learnerOwnsCourse,
   learnerCanOpenCourse,
   learnerCanOpenLesson,
-} from "@/entities/learning/learnerPreview.selectors";
+} from "@/entities/learning/preview/learnerPreview.selectors";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { useLearnerPreview } from "./LearnerPreviewContext";

@@ -11,14 +11,14 @@ import {
   MATERIAL_STATES as S,
   MATERIAL_SAMPLE_IDS,
   MATERIAL_FILTER_ALL,
-} from "@/entities/instructor/material.constants";
-import { canReadDocument, documentEligible } from "@/entities/instructor/material.selectors";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/instructor.constants";
+} from "@/entities/instructor/materials/material.constants";
+import { canReadDocument, documentEligible } from "@/entities/instructor/materials/material.selectors";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import type { MaterialCommand } from "@/entities/instructor/material.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+import type { MaterialCommand } from "@/entities/instructor/materials/material.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 const ActionDialog = dynamic(() =>
   import("./MaterialActionDialog").then((module) => module.MaterialActionDialog),
 );

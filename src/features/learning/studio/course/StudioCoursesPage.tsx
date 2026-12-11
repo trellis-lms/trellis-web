@@ -1,11 +1,11 @@
 "use client";
 
-import { useOptionalInstructorPreview } from "../shared/InstructorPreviewContext";
+import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { ChevronRight, Layers, Plus, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { STUDIO_COURSES } from "@/entities/learning/studio.fixtures";
-import type { StudioCourseRow } from "@/entities/learning/studio.types";
+import { STUDIO_COURSES } from "@/entities/learning/studio/studio.fixtures";
+import type { StudioCourseRow } from "@/entities/learning/studio/studio.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -14,18 +14,22 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { SHORT_DATE } from "../../shared/learning.format";
 import { LANGUAGE_TONES, PUBLISH_TONES } from "../../shared/learning.tones";
+import { PersonalTeachingWelcome } from "./PersonalTeachingWelcome";
+import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 
 /** M10 — what an instructor owns. The entry point the studio never had. */
 export function StudioCoursesPage() {
   const t = useTranslations("learning.studio.home");
-  const tPreview = useTranslations("instructor");
+  const tTeaching = useTranslations("teaching");
   const preview = useOptionalInstructorPreview();
   const courses = preview
     ? preview.model.courses.filter(preview.canRead).map((item) => item.row)
     : STUDIO_COURSES;
+  const personal = preview?.context === TEACHING_CONTEXTS.PERSONAL;
 
   return (
     <div className="flex flex-col gap-4">
+      {preview?.context === TEACHING_CONTEXTS.PERSONAL ? <PersonalTeachingWelcome /> : null}
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-fg">{t("title")}</h1>
@@ -34,9 +38,8 @@ export function StudioCoursesPage() {
         <Button
           variant="primary"
           icon={<Icon icon={Plus} size="sm" />}
-          href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
-          isDisabled={Boolean(preview)}
-          tooltip={preview ? tPreview("sampleOnlyDescription") : undefined}
+          href={STUDIO_ROUTES.studioNewCourse}
+          isDisabled={preview ? !preview.canEdit : false}
           label={t("newCourse")}
         />
       </header>
@@ -44,13 +47,13 @@ export function StudioCoursesPage() {
       {courses.length === 0 ? (
         <EmptyState
           icon={<Icon icon={Layers} size="lg" />}
-          title={t("emptyTitle")}
-          description={t("emptyDescription")}
+          title={personal ? tTeaching("emptyCourses.title") : t("emptyTitle")}
+          description={personal ? tTeaching("emptyCourses.description") : t("emptyDescription")}
           actions={
             <Button
               variant="primary"
-              href={preview ? undefined : STUDIO_ROUTES.studioNewCourse}
-              isDisabled={Boolean(preview)}
+              href={STUDIO_ROUTES.studioNewCourse}
+              isDisabled={preview ? !preview.canEdit : false}
               label={t("newCourse")}
             />
           }
@@ -81,7 +84,10 @@ function CourseRow({ course }: { course: StudioCourseRow }) {
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-sm font-semibold text-fg">{course.title}</h2>
           <Badge variant={PUBLISH_TONES[course.publishState]} label={tStates(course.publishState)} />
-          <Badge variant={LANGUAGE_TONES[course.language]} label={tLanguages(course.language)} />
+          {course.language ? (
+            <Badge variant={LANGUAGE_TONES[course.language]} label={tLanguages(course.language)} />
+          ) : null}
+          {course.subject ? <Badge label={course.subject} /> : null}
         </div>
         <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-fg-muted">
           <span>{t("versions", { count: course.versionCount })}</span>

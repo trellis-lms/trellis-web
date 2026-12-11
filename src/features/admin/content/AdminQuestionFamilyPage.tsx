@@ -11,10 +11,10 @@ import {
   CONTENT_VIEWS,
 } from "@/entities/adminContent/adminContent.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminContent } from "../shared/AdminContentProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminContent } from "../shared/providers/AdminContentProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { ContentNavigation } from "./ContentNavigation";
 import { ContentStatus } from "./ContentStatus";
 import { QuestionEvidence } from "./QuestionEvidence";

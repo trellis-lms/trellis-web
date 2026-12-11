@@ -2,7 +2,7 @@
 
 2026-12-04. Owner authorized implementation and requested a commit before the usage window expires.
 This checkpoint adds existing-course overview, lesson description and assessment instruction adapters.
-I11/TL-140 assessment delivery and operations has not started.
+That was the original checkpoint; the current I11 mock is recorded under TL-140.
 
 ## Decisions
 
@@ -52,21 +52,36 @@ Observed in the Vietnamese Instructor preview:
 
 No new feature tests were added (T5). Mechanical verification is recorded in the task index.
 
-## Remaining acceptance
+## Completion amendment — I10 mock adapters
 
-This is a reviewable implementation checkpoint, not full RE-0–RE-3 or runtime DoD. Course creation and
-legacy Studio details remain on their existing guarded/plain-text flow. Learner delivery of rich assessment
-instructions, multilingual document variants, full IME/keyboard focus matrix, all failure/conflict/persona
-scenarios and all-consumer rendering review remain follow-up work. Undo history survives expanded mode;
-switching a lesson remounts its editor and restores document content, not the engine undo stack. No real
-persistence, file upload, security enforcement, grading release or assessment operations is implemented here.
+The completion change adds rich descriptions to course creation with a typed, scope-checked local
+transition. Failure retains the form and successful creation opens its actual new draft. The legacy
+read-only details adapter uses the same editor/renderer without inventing a runtime save contract.
+Published course/version views continue to read snapshot content rather than mutable drafts.
+Assessment rehearsal and the independent learner sample start/attempt views now consume the lightweight
+renderer; neither learner adapter imports Instructor fixtures or the editor engine.
 
-## Mechanical checks
+Course creation uses Astryx FormLayout, compact fields, related metadata in a three-column desktop
+row and a single mobile column. Its small editor grows with content; expanded mode remains available.
+Duplicated helper banners and the nested narrow-page padding were removed. Vietnamese and Chinese
+creation copy is translated. Browser-observed: creating a draft containing Vietnamese and Chinese
+text opened the new course with the exact document restored; the compact layout was inspected in
+light and dark at desktop and 375px (document width 375px, no horizontal page overflow). A delivery
+created with mixed-language rich instructions rendered those instructions after confirmation.
 
-Contracts, TypeScript, zero-warning ESLint, Prettier, all 76 tooling tests, locale parity and production
-build passed. Astryx doctor: 0 failures (one source-purity warning for native editor/rendering markup).
-The first bundle check found two routes above the unchanged hard threshold. A fresh source-baseline
-comparison also reproduced an existing progress-route excess. Client Webpack shared-chunk minimum
-size is now 10 KB so route-specific controls can remain in smaller chunks; the standard Turbopack
-configuration stays explicit for development. The resulting workspace budget check has no hard failures;
-soft warnings remain. No budget limits were raised. No learner feature/layout change was retained.
+RE-0–RE-3 UI capabilities are implemented for the selected JSON format and approved-media subset.
+Authored content has one language per document; UI locale does not create translations or variants.
+Undo survives expanded mode; switching lessons restores documents, not the engine undo stack.
+Hardware IME/browser compatibility beyond the observed CJK text entry, exhaustive assistive-technology
+coverage, runtime persistence/private assets and backend integration remain integration verification,
+not implemented services or Jira Done. Learner L2–L5 are not completed by adding this read-only adapter.
+
+## Mechanical verification — current record
+
+The final Instructor gate record is maintained in [TL-140](../TL-140/README.md).
+Earlier claims of a clean budget with only a 10 KB shared-chunk minimum are superseded: the
+completion build reproduced four hard failures. Isolating the RSC client icon adapter and Lucide
+in one named shared chunk resolved them without raising budgets (2 within budget, 38 warnings,
+0 hard failures, 72 routes without recorded budgets in that measured build). The final complete
+source tree is checked again before commit. Source-purity warnings and runtime integration/IME
+verification limits remain explicitly separate from successful mechanical checks.

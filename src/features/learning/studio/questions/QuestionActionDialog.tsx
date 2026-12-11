@@ -6,12 +6,15 @@ import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { QUESTION_ACTIONS } from "@/entities/instructor/questionAuthoring.constants";
-import { INSTRUCTOR_ERRORS } from "@/entities/instructor/instructor.constants";
-import { canReadQuestion, resolveQuestionRevision } from "@/entities/instructor/questionAuthoring.selectors";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
-import { QuestionPayloadView } from "./QuestionPayloadView";
+import { QUESTION_ACTIONS } from "@/entities/instructor/questions/questionAuthoring.constants";
+import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
+import {
+  canReadQuestion,
+  resolveQuestionRevision,
+} from "@/entities/instructor/questions/questionAuthoring.selectors";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 export type QuestionDialogTarget =
   | { kind: typeof QUESTION_ACTIONS.REVISE; questionId: string; revisionId: string }
   | {
@@ -60,7 +63,9 @@ export function QuestionActionDialog({
     target.kind === QUESTION_ACTIONS.PIN ? target.toRevisionId : target.revisionId,
   );
   const question =
-    entry && canReadQuestion(preview.model, preview.persona, entry.question) ? entry.question : undefined;
+    entry && canReadQuestion(preview.model, preview.persona, entry.question, preview.userId)
+      ? entry.question
+      : undefined;
   const currentRevision = target.kind === QUESTION_ACTIONS.REVISE ? question?.revision : course?.revision;
   const [expected, setExpected] = useState(currentRevision ?? 0);
   const [summary, setSummary] = useState("");

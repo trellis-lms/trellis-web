@@ -79,6 +79,15 @@ If a resource the caller may not see is surfaced as 403, then:
 
 ## Layering
 
+If another capability is added directly to a multi-capability entity/feature root, or a shared
+folder mixes unrelated workspace hooks, providers and business behavior, then:
+
+- Flag it: place the family in its owning capability folder. Keep related types, constants,
+  fixtures and transitions together. Update all imports and current paths; no root forwarding
+  files, barrels or old-layout aliases. `local/source-organization` guards registered roots.
+- Title: "Capability organization"
+- Severity: medium.
+
 If `src/ui/` imports from `app`, `features`, `entities`, `shared/api` or `mocks`, then:
 
 - Blocking: `ui/` knows nothing about the app. Lint: `local/ui-boundary`.

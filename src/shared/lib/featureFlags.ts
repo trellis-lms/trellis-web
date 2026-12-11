@@ -11,11 +11,15 @@ import { get } from "@/shared/api/http";
 export type FeatureFlags = {
   /** Sample: search box on the notification list. */
   notificationSearch: boolean;
+  /** YouTube transcript study (/video). Mock-only until the backend contract lands. */
+  videoStudy: boolean;
 };
 export type FeatureFlagKey = keyof FeatureFlags;
 
 export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   notificationSearch: false,
+  // On outside production so the mock is reachable without a config round trip; off in a real build.
+  videoStudy: process.env.NODE_ENV !== "production",
 };
 
 export const APP_CONFIG_PATH = "/api/app-config";

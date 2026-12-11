@@ -13,5 +13,11 @@ export default async function QuestionRoute({ params }: Props) {
   const { locale, questionId } = await params;
   setRequestLocale(locale);
   if (!mockedDomains().has(MOCK_DOMAIN.AUTH)) notFound();
-  return <InstructorQuestionDetail questionId={questionId} />;
+  let decodedId: string;
+  try {
+    decodedId = decodeURIComponent(questionId);
+  } catch {
+    notFound();
+  }
+  return <InstructorQuestionDetail questionId={decodedId} />;
 }

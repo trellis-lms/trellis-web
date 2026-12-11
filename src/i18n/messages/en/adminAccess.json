@@ -660,9 +660,9 @@
     "noticeTitle": "Notice title",
     "message": "Message for visitors",
     "limits": "Title: up to {title} characters. Message: up to {message} characters.",
-    "impact": "Visitors, learners and instructors will see the maintenance page. The sample Admin account keeps access; sign-in remains available so an Admin can return.",
+    "impact": "Visitors, learners and instructors see the maintenance notice. Admins sign in by entering the admin URL directly.",
     "readOnly": "Only the sample Admin with configuration permission can apply changes.",
-    "save": "Review changes",
+    "save": "Save changes",
     "openSite": "Open website",
     "loadCurrent": "Load current settings",
     "saved": "Maintenance settings saved.",
@@ -693,6 +693,11 @@
       "updated": "Admin updated the notice"
     },
     "access": "Access",
-    "scopeNote": "Preview scope"
+    "scopeNote": "Preview scope",
+    "recoveryHint": "The platform is under maintenance. Only the Admin account can enter; learner and instructor accounts still receive the maintenance notice.",
+    "backToNotice": "Back to maintenance notice",
+    "verifying": "Verifying access…",
+    "unavailable": "Configuration unavailable · access temporarily blocked",
+    "toggleHint": "Changes apply only after saving."
   }
 }

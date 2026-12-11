@@ -35,6 +35,7 @@
     "@astryxdesign/cli": "^0.7.16",
     "@astryxdesign/core": "^0.7.16",
     "@astryxdesign/theme-neutral": "^0.7.16",
+    "@huggingface/transformers": "4.3.2",
     "@radix-ui/react-dialog": "^1.3.1",
     "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-select": "^2.4.1",
@@ -51,6 +52,7 @@
     "lucide-react": "^1.72.0",
     "next": "16.4.6",
     "next-intl": "4.15.1",
+    "qrcode-generator": "2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.0"
@@ -85,7 +87,9 @@
     "@parcel/watcher": false,
     "@swc/core": false,
     "esbuild": false,
-    "fsevents": false
+    "fsevents": false,
+    "onnxruntime-node": false,
+    "protobufjs": false
   },
   "overrides": {
     "graphql": "16.14.2",

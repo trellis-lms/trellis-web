@@ -9,14 +9,14 @@ import {
   APPROVED_TOOLS,
   INTEGRATION_ACTIONS,
   IMPORT_SAMPLES,
-} from "@/entities/instructor/integration.constants";
+} from "@/entities/instructor/integrations/integration.constants";
 import {
   INSTRUCTOR_CAPABILITIES as C,
   INSTRUCTOR_ACTION_DELAY,
-} from "@/entities/instructor/instructor.constants";
-import { instructorCan } from "@/entities/instructor/instructor.preview";
-import type { InstructorError } from "@/entities/instructor/instructor.types";
-import { useInstructorPreview } from "../shared/InstructorPreviewContext";
+} from "@/entities/instructor/model/instructor.constants";
+import { instructorCan } from "@/entities/instructor/model/instructor.preview";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 export function LessonToolPanel({
   courseSlug,
   lessonId,

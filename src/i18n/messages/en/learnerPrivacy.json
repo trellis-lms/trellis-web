@@ -1,0 +1,84 @@
+{
+  "settingsTitle": "Learning settings",
+  "settingsNote": "Your practice choices apply only to this preview. Your real account and instructor assignments stay unchanged.",
+  "unavailable": "This personal record is unavailable",
+  "unavailableNote": "Choose your own sample learner. Other learners’ requests cannot be opened.",
+  "choices": {
+    "title": "Your data choices",
+    "note": "Choices start off and are independent. Turning one off does not change your course access or grades.",
+    "personalization": {
+      "label": "Personalized sample suggestions",
+      "note": "Use your sample goal and practice time to order eligible lessons. When off, follow accessible course order."
+    },
+    "voice": {
+      "label": "Voice-practice data choice in preview",
+      "note": "Audio may contain personal information in a future real service. This preview never records or uploads audio. Retention and provider policies are not yet set."
+    },
+    "tutorHistory": {
+      "label": "Keep sample Tutor history",
+      "note": "Keep new conversations for this session only. Turning off hides retained history and stops saving new history. Reload clears preview data."
+    },
+    "details": "Sample choice record",
+    "updated": "Updated {date} · sample policy {version}. This is not an approved production privacy policy."
+  },
+  "requests": {
+    "title": "Personal data requests",
+    "note": "Explore export and deletion requests using samples. Nothing is sent, exported or deleted in your real account.",
+    "open": "Review requests and privacy",
+    "view": "View request",
+    "history": "Your sample requests",
+    "empty": "No sample requests yet.",
+    "formNote": "Choose your own practice records. Do not enter passwords, identity documents or information about anyone else.",
+    "submit": "Save sample request",
+    "saved": "Sample request saved. Identity verification is still required; no real request was sent.",
+    "duplicate": "A matching open sample request already exists. Review that request instead of creating a duplicate."
+  },
+  "backSettings": "Back to settings",
+  "back": "Back to requests",
+  "kinds": {
+    "export": "Request data export",
+    "delete": "Request data deletion"
+  },
+  "scopes": {
+    "practice": "Library and practice history",
+    "tutor": "Tutor conversations and reports",
+    "voice": "Pronunciation practice samples",
+    "all": "All eligible personal learning data"
+  },
+  "scope": "Personal data scope",
+  "note": "Optional note",
+  "confirmation": "I understand this creates only a sample request and does not export or delete real records.",
+  "cancel": "Cancel",
+  "policy": "Identity verification, eligible scope, retention exceptions and fulfillment policy need approval before a real service is enabled. No completion date is promised.",
+  "retention": "Assessment records may need to remain while a review is open. Instructor decisions, grade corrections and audit history are not erased by this sample.",
+  "timeline": "Sample request timeline",
+  "states": {
+    "requested": "Requested",
+    "verificationNeeded": "Identity verification needed",
+    "processing": "Processing sample",
+    "retentionHold": "Retention review",
+    "completed": "Completed sample",
+    "rejected": "Sample request declined",
+    "policyUnavailable": "Policy not available",
+    "inReview": "Under review",
+    "failed": "Sample processing failed"
+  },
+  "stateNotes": {
+    "requested": "The sample request exists. It has not been sent to an operator.",
+    "verificationNeeded": "A real request would require approved identity verification. Do not submit identity documents in this preview.",
+    "processing": "This read-only timeline illustrates processing after verification; no real processing is running.",
+    "retentionHold": "Some assessment records remain under review. No deletion has occurred.",
+    "completed": "A completed example only. No file was generated, downloaded or deleted.",
+    "rejected": "This sample did not pass identity or eligibility review. A real appeal process is not configured.",
+    "policyUnavailable": "A real request cannot proceed until the required privacy policy is approved.",
+    "inReview": "A read-only example of eligibility review. No operator is reviewing this preview.",
+    "failed": "This example could not be fulfilled. You can create a new sample request; no records were exported or deleted."
+  },
+  "display": {
+    "title": "Language and time display",
+    "language": "Language: {value}",
+    "timeZone": "Device timezone: {value}",
+    "device": "local device setting",
+    "note": "Use the header controls for language and theme. Dates use your device timezone."
+  }
+}

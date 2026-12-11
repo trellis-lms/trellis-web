@@ -14,12 +14,12 @@ import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { Link } from "@/i18n/navigation";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { AdminPreviewScreen } from "../shared/AdminPreviewScreen";
+import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { WorkspaceScopeFilter } from "../shared/AdminCollection";
-import { AdminTechnicalDetails } from "../shared/AdminTechnicalDetails";
-import { useAdminPreview } from "../shared/AdminPreviewProvider";
-import { useAdminWorkspace } from "../shared/AdminWorkspaceProvider";
-import { useAdminOperations } from "../shared/AdminOperationsProvider";
+import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
+import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { useAdminOperations } from "../shared/providers/AdminOperationsProvider";
 import { OperationsNavigation } from "./OperationsNavigation";
 import { RecoveryDialog } from "./RecoveryDialog";
 
