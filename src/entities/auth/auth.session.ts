@@ -26,6 +26,28 @@ type SessionSnapshot = {
 const SERVER_SNAPSHOT: SessionSnapshot = { tokens: null, hydrated: false };
 let snapshot: SessionSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
+const signOutCleanups = new Set<() => void>();
+
+/**
+ * Registers a cleanup to run when the session ends (explicit sign-out or cross-tab sign-out).
+ * Lets feature modules wipe browser-local data without creating an `entities -> features` import.
+ */
+export function registerSignOutCleanup(cleanup: () => void): () => void {
+  signOutCleanups.add(cleanup);
+  return () => {
+    signOutCleanups.delete(cleanup);
+  };
+}
+
+function runSignOutCleanups(): void {
+  for (const cleanup of signOutCleanups) {
+    try {
+      cleanup();
+    } catch {
+      // A failing feature cleanup must not block sign-out or other cleanups.
+    }
+  }
+}
 
 function emit(next: SessionSnapshot): void {
   snapshot = next;
@@ -48,7 +70,10 @@ export function setTokens(tokens: AuthTokens | null): void {
   } catch {
     // Storage blocked: the session lasts until the tab closes.
   }
-  if (tokens === null) getQueryClient().removeQueries();
+  if (tokens === null) {
+    getQueryClient().removeQueries();
+    runSignOutCleanups();
+  }
   emit({ tokens, hydrated: true });
 }
 
@@ -61,8 +86,10 @@ if (typeof window !== "undefined") {
   // Another tab signing in or out rewrites the same key.
   window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY || event.key === null) {
+      const nextTokens = readStorage();
       getQueryClient().removeQueries();
-      emit({ tokens: readStorage(), hydrated: true });
+      if (nextTokens === null) runSignOutCleanups();
+      emit({ tokens: nextTokens, hydrated: true });
     }
   });
 }
