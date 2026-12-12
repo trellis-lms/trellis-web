@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import {
   DEFAULT_FEATURE_FLAGS,
-  fetchFeatureFlags,
+  fetchAppConfig,
   featureFlagKeys,
   readCachedFlags,
   type FeatureFlagKey,
@@ -26,9 +26,9 @@ const serverFlags = () => DEFAULT_FEATURE_FLAGS;
 export function useFeatureFlag<K extends FeatureFlagKey>(key: K): FeatureFlags[K] {
   const { data } = useQuery({
     queryKey: featureFlagKeys.all,
-    queryFn: ({ signal }) => fetchFeatureFlags(signal),
+    queryFn: ({ signal }) => fetchAppConfig(signal),
     staleTime: FLAGS_STALE_TIME_MS,
   });
   const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);
-  return (data ?? cached)[key];
+  return (data?.featureFlags ?? cached)[key];
 }

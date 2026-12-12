@@ -7,13 +7,27 @@ import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { useAuthMethods } from "@/shared/hooks/useAuthMethods";
 import { AuthConfirmation } from "../components/AuthConfirmation";
+import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
+  const authMethods = useAuthMethods();
   const [email, setEmail] = useState("");
   const recovery = useMutation({ mutationFn: authApi.forgotPassword });
+
+  if (!authMethods.password) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p role="status" className="rounded-control bg-info-subtle px-3 py-2.5 text-sm text-fg-brand">
+          {t("login.passwordDisabledNotice")}
+        </p>
+        <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
+      </div>
+    );
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -8,15 +8,29 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { setTokens } from "@/entities/auth/auth.session";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { useAuthMethods } from "@/shared/hooks/useAuthMethods";
 import { AuthConfirmation } from "../components/AuthConfirmation";
+import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
 
 export function ResetPasswordForm() {
   const t = useTranslations("auth");
+  const authMethods = useAuthMethods();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const reset = useMutation({ mutationFn: authApi.resetPassword, onSuccess: () => setTokens(null) });
+
+  if (!authMethods.password) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p role="status" className="rounded-control bg-info-subtle px-3 py-2.5 text-sm text-fg-brand">
+          {t("login.passwordDisabledNotice")}
+        </p>
+        <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
+      </div>
+    );
+  }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     reset.mutate({ email: email.trim(), code: code.trim(), newPassword });
