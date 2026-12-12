@@ -9,6 +9,8 @@ export type RequestTranslationBody = components["schemas"]["RequestTranslationRe
 export type TranslationRequestResponse = components["schemas"]["TranslationRequestView"];
 export type PracticeAnswerBody = components["schemas"]["RecordPracticeAnswerRequest"];
 export type PracticeAnswerResponse = components["schemas"]["PracticeAnswerView"];
+export type VideoLearnerResponse = components["schemas"]["VideoLearnerView"];
+export type UpdateVideoLearnerSettingsBody = components["schemas"]["UpdateVideoLearnerSettingsRequest"];
 export type BackendFailureCode = NonNullable<TranscriptResponse["failureCode"]>;
 
 export const VIDEO_TRANSCRIPTS_PATH = "/api/video-transcripts";
@@ -18,13 +20,22 @@ export const VIDEO_TRANSLATION_REQUESTS_PATH = `${VIDEO_TRANSCRIPT_PATH}/transla
 export const VIDEO_TRANSLATION_REQUEST_PATH = `${VIDEO_TRANSLATION_REQUESTS_PATH}/:language`;
 
 export const VIDEO_PRACTICE_ANSWERS_PATH = "/api/video-practice/answers";
+export const VIDEO_STUDY_ME_PATH = "/api/video-study/me";
+export const VIDEO_STUDY_ME_SETTINGS_PATH = `${VIDEO_STUDY_ME_PATH}/settings`;
+
+/** Signed-in video learner profile and spaced-repetition preferences. */
+export const videoStudyMeApi = {
+  me: (signal?: AbortSignal) => get<VideoLearnerResponse>(VIDEO_STUDY_ME_PATH, { signal }),
+  updateSettings: (body: UpdateVideoLearnerSettingsBody) =>
+    put<VideoLearnerResponse>(VIDEO_STUDY_ME_SETTINGS_PATH, body),
+};
 
 /** Answered practice exercises, kept for the learner's progress and lessons. */
 export const videoPracticeApi = {
   recordAnswer: (body: PracticeAnswerBody) => post<PracticeAnswerResponse>(VIDEO_PRACTICE_ANSWERS_PATH, body),
 };
 
-/** The backend's transcript endpoints: public until sign-in exists (plan TL-7, B4). */
+/** The backend's transcript endpoints: authenticated learners with `video-study:use` (plan TL-7). */
 export const videoTranscriptApi = {
   /** Answers 202 with a pending transcript, or 200 with one already known for the same request. */
   request: (body: RequestTranscriptBody) => post<TranscriptResponse>(VIDEO_TRANSCRIPTS_PATH, body),
