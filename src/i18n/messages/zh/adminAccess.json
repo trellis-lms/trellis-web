@@ -300,7 +300,8 @@
     "conflict": "信息在保存前已变更。请关闭表单，检查最新值后重试。",
     "invalidSetting": "请输入所示范围内的有效值。尚未保存任何变更。",
     "locked": "当前阶段无法编辑此项目。请先检查状态。",
-    "enrollmentPolicy": "仅在学员账户有效且课程已发布时才能恢复课程访问。"
+    "enrollmentPolicy": "仅在学员账户有效且课程已发布时才能恢复课程访问。",
+    "lastAuthMethod": "请至少保持一种登录方式处于启用状态，以免用户和管理员无法登录。"
   },
   "states": {
     "forbidden": "您无权查看此页面",
@@ -311,6 +312,15 @@
     "errorDescription": "暂时无法显示信息。请重试；若问题持续，请联系支持团队。",
     "notFound": "未找到记录",
     "notFoundDescription": "此项目不可用或不在您的管理范围内。请返回列表并检查所选范围。"
+  },
+  "authMethods": {
+    "title": "登录方式",
+    "description": "用户可使用的登录方式。由服务器强制执行，而不仅仅是在界面上隐藏。",
+    "googleNotConfigured": "在后端配置 Google 身份提供商之前，无法启用 Google 登录。",
+    "reason": "变更原因",
+    "save": "保存登录方式",
+    "history": "变更历史",
+    "historyEntry": "版本 {revision}：密码{password}，Google {google}"
   },
   "workspace": {
     "allScopes": "全部授权范围",
@@ -442,12 +452,16 @@
   "settingLabels": {
     "uploadLimitMiB": "上传限制（MiB）",
     "inactivityMinutes": "无操作后退出登录（分钟）",
-    "notificationSearch": "公告搜索"
+    "notificationSearch": "公告搜索",
+    "authPasswordLogin": "邮箱与密码登录",
+    "authGoogleLogin": "Google 登录"
   },
   "settingDescriptions": {
     "uploadLimitMiB": "用户可上传的最大文件大小。此演示不更改实际上传限制。",
     "inactivityMinutes": "无操作后需要重新登录的时间。此演示不更改真实登录会话。",
-    "notificationSearch": "控制公告搜索是否可用。此演示不更改实际功能。"
+    "notificationSearch": "控制公告搜索是否可用。此演示不更改实际功能。",
+    "authPasswordLogin": "允许使用邮箱和密码登录。关闭后普通用户的自助注册与重置密码也将停用；请先确保已启用 Google 登录。",
+    "authGoogleLogin": "允许通过 Keycloak OIDC 使用 Google 登录。需要后端已配置 Google 身份提供商。"
   },
   "overview": {
     "title": "平台总览",

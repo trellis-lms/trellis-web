@@ -300,7 +300,8 @@
     "conflict": "This information changed before you saved. Close this form, review the latest values and try again.",
     "invalidSetting": "Enter a supported value within the shown range. Nothing was saved.",
     "locked": "This item cannot be edited at its current stage. Review its status before continuing.",
-    "enrollmentPolicy": "Course access can be restored only when the learner's account is active and the course is published."
+    "enrollmentPolicy": "Course access can be restored only when the learner's account is active and the course is published.",
+    "lastAuthMethod": "Keep at least one sign-in method enabled so users and administrators are not locked out."
   },
   "states": {
     "forbidden": "You do not have access to this page",
@@ -311,6 +312,15 @@
     "errorDescription": "We could not display this information. Try again; if the problem continues, contact your support team.",
     "notFound": "Record not found",
     "notFoundDescription": "This item is unavailable or outside your management area. Return to the list and check the selected area."
+  },
+  "authMethods": {
+    "title": "Sign-in methods",
+    "description": "Which methods people can use to sign in. The server enforces these; they are not only hidden in the UI.",
+    "googleNotConfigured": "Google sign-in cannot be enabled until the Google identity provider is configured on the backend.",
+    "reason": "Reason for the change",
+    "save": "Save sign-in methods",
+    "history": "Change history",
+    "historyEntry": "Revision {revision}: password {password}, Google {google}"
   },
   "workspace": {
     "allScopes": "All permitted scopes",
@@ -442,12 +452,16 @@
   "settingLabels": {
     "uploadLimitMiB": "Upload limit (MiB)",
     "inactivityMinutes": "Sign out after inactivity (minutes)",
-    "notificationSearch": "Notification search"
+    "notificationSearch": "Notification search",
+    "authPasswordLogin": "Email & password sign-in",
+    "authGoogleLogin": "Google sign-in"
   },
   "settingDescriptions": {
     "uploadLimitMiB": "Maximum file size a user may upload. This demonstration does not change real upload limits.",
     "inactivityMinutes": "Time without activity before a sign-in should end. This demonstration does not change real sign-in sessions.",
-    "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration."
+    "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration.",
+    "authPasswordLogin": "Allows signing in with email and password. Turning this off also disables self-registration and password reset for regular users; ensure Google sign-in is enabled first.",
+    "authGoogleLogin": "Allows signing in with Google via Keycloak OIDC. Requires Google identity provider configuration on the backend."
   },
   "overview": {
     "title": "Platform overview",

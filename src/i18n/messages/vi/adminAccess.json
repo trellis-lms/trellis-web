@@ -300,7 +300,8 @@
     "conflict": "Thông tin đã thay đổi trước khi bạn lưu. Hãy đóng biểu mẫu, kiểm tra giá trị mới nhất rồi thử lại.",
     "invalidSetting": "Nhập giá trị hợp lệ trong khoảng cho phép. Chưa có thay đổi nào được lưu.",
     "locked": "Không thể chỉnh sửa ở trạng thái hiện tại. Hãy kiểm tra trạng thái trước khi tiếp tục.",
-    "enrollmentPolicy": "Khôi phục cần tài khoản đang hoạt động, khóa học đã xuất bản và quyền học đang bị đình chỉ."
+    "enrollmentPolicy": "Khôi phục cần tài khoản đang hoạt động, khóa học đã xuất bản và quyền học đang bị đình chỉ.",
+    "lastAuthMethod": "Phải giữ bật ít nhất một phương thức đăng nhập để tránh khóa người dùng và quản trị viên."
   },
   "states": {
     "forbidden": "Bạn chưa có quyền xem trang này",
@@ -311,6 +312,15 @@
     "errorDescription": "Chưa hiển thị được thông tin. Hãy thử lại; nếu vẫn gặp lỗi, liên hệ bộ phận hỗ trợ.",
     "notFound": "Không tìm thấy bản ghi",
     "notFoundDescription": "Không tìm thấy thông tin trong phạm vi bạn quản lý. Hãy quay lại danh sách và kiểm tra phạm vi đã chọn."
+  },
+  "authMethods": {
+    "title": "Phương thức đăng nhập",
+    "description": "Những cách người dùng có thể đăng nhập. Máy chủ thực thi các cài đặt này, không chỉ ẩn trên giao diện.",
+    "googleNotConfigured": "Chưa thể bật đăng nhập Google cho đến khi nhà cung cấp danh tính Google được cấu hình trên backend.",
+    "reason": "Lý do thay đổi",
+    "save": "Lưu phương thức đăng nhập",
+    "history": "Lịch sử thay đổi",
+    "historyEntry": "Phiên bản {revision}: mật khẩu {password}, Google {google}"
   },
   "workspace": {
     "allScopes": "Tất cả phạm vi được phép",
@@ -442,12 +452,16 @@
   "settingLabels": {
     "uploadLimitMiB": "Giới hạn tải lên (MiB)",
     "inactivityMinutes": "Thời gian không hoạt động (phút)",
-    "notificationSearch": "Tìm kiếm thông báo"
+    "notificationSearch": "Tìm kiếm thông báo",
+    "authPasswordLogin": "Đăng nhập bằng email & mật khẩu",
+    "authGoogleLogin": "Đăng nhập bằng Google"
   },
   "settingDescriptions": {
     "uploadLimitMiB": "Kích thước tệp tối đa người dùng có thể tải lên. Bản minh họa không đổi giới hạn tải lên thật.",
     "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi phiên đăng nhập thật.",
-    "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa."
+    "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa.",
+    "authPasswordLogin": "Cho phép đăng nhập bằng email và mật khẩu. Khi tắt, người dùng thường cũng không thể đăng ký hoặc đặt lại mật khẩu; hãy đảm bảo đăng nhập Google đã được bật.",
+    "authGoogleLogin": "Cho phép đăng nhập bằng Google qua Keycloak OIDC. Yêu cầu cấu hình nhà cung cấp Google trên backend."
   },
   "overview": {
     "title": "Tổng quan nền tảng",
