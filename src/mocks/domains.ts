@@ -16,6 +16,14 @@ const MOCK_NONE = "false";
 const LIST_SEPARATOR = ",";
 
 /**
+ * Temporary, for reviewing a demo deployment: signs every visitor in as the sample admin. Only
+ * with the auth mock, so it can never skip sign-in against a real backend.
+ */
+export function mockAutoSignIn(raw = process.env.NEXT_PUBLIC_MOCK_AUTO_SIGN_IN): boolean {
+  return raw?.trim() === MOCK_ALL && mockedDomains().has(MOCK_DOMAIN.AUTH);
+}
+
+/**
  * Parses `NEXT_PUBLIC_MOCK_DOMAINS`:
  *
  *   true                 every domain

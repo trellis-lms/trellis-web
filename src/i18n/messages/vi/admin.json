@@ -7,6 +7,45 @@
   "dashboard": {
     "title": "Tổng quan quản trị",
     "emptyTitle": "Chưa có thông tin tổng quan",
-    "emptyDescription": "Mở chức năng đang có trong menu để tiếp tục. Liên hệ người quản trị nếu thiếu chức năng bạn cần."
+    "emptyDescription": "Mở chức năng đang có trong menu để tiếp tục. Liên hệ người quản trị nếu thiếu chức năng bạn cần.",
+    "welcome": "Xin chào, {name}",
+    "intro": "Chọn khu vực cần quản lý. Các khu vực này dùng dữ liệu mẫu.",
+    "sections": "Khu vực quản lý",
+    "latest": "Thông báo mới nhất",
+    "open": "Mở",
+    "areas": {
+      "users": {
+        "title": "Người dùng",
+        "body": "Tài khoản, lời mời và trạng thái"
+      },
+      "roles": {
+        "title": "Vai trò",
+        "body": "Vai trò và quyền đi kèm"
+      },
+      "courses": {
+        "title": "Khóa học",
+        "body": "Quyền phụ trách và xuất bản"
+      },
+      "questions": {
+        "title": "Ngân hàng câu hỏi",
+        "body": "Rà soát và duyệt câu hỏi"
+      },
+      "ai": {
+        "title": "AI",
+        "body": "Nhà cung cấp, ngân sách và lượt chạy"
+      },
+      "operations": {
+        "title": "Vận hành",
+        "body": "Sức khỏe hệ thống, tác vụ và sự kiện"
+      },
+      "audit": {
+        "title": "Nhật ký kiểm toán",
+        "body": "Ai đã thay đổi gì"
+      },
+      "settings": {
+        "title": "Cài đặt",
+        "body": "Cờ tính năng và bảo trì"
+      }
+    }
   }
 }

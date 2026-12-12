@@ -7,6 +7,45 @@
   "dashboard": {
     "title": "管理概况",
     "emptyTitle": "暂无概况信息",
-    "emptyDescription": "请从菜单打开可用功能。如缺少所需功能，请联系管理员。"
+    "emptyDescription": "请从菜单打开可用功能。如缺少所需功能，请联系管理员。",
+    "welcome": "你好，{name}",
+    "intro": "请选择要管理的区域。这些区域使用示例数据。",
+    "sections": "管理区域",
+    "latest": "最新通知",
+    "open": "打开",
+    "areas": {
+      "users": {
+        "title": "用户",
+        "body": "账户、邀请与状态"
+      },
+      "roles": {
+        "title": "角色",
+        "body": "角色及其权限"
+      },
+      "courses": {
+        "title": "课程",
+        "body": "课程归属与发布"
+      },
+      "questions": {
+        "title": "题库",
+        "body": "审核并批准题目"
+      },
+      "ai": {
+        "title": "AI",
+        "body": "服务商、预算与运行记录"
+      },
+      "operations": {
+        "title": "运维",
+        "body": "健康状态、任务与事件"
+      },
+      "audit": {
+        "title": "审计日志",
+        "body": "谁修改了什么"
+      },
+      "settings": {
+        "title": "设置",
+        "body": "功能开关与维护"
+      }
+    }
   }
 }

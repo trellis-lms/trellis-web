@@ -1,0 +1,4 @@
+# Cloudflare serves these files without running the Worker, so next.config.ts headers do not apply.
+# Their names contain a content hash, which makes long caching safe.
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
