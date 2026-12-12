@@ -5,8 +5,8 @@ const VIDEO_STUDY_STORAGE_PREFIX = "trellis.videoStudy.";
 const LEGACY_LEARNER_KEY_STORAGE_KEY = "trellis.videoStudy.learnerKey";
 
 /**
- * Removes all browser-local video study data (localStorage entries and IndexedDB) when a user
- * signs out so the next person on the same browser does not see the previous learner's history.
+ * Removes all browser-local video study data (localStorage entries and IndexedDB) on sign-out or
+ * when another account signs in, so one learner never sees another's history.
  */
 export function clearVideoStudyLocalData(): void {
   if (typeof window !== "undefined") {

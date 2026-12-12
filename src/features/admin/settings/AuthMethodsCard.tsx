@@ -77,7 +77,8 @@ function AuthMethodsForm({ settings, canWrite }: { settings: AuthMethodSettings;
         label={t("settingLabels.authPasswordLogin")}
         value={password}
         onChange={setPassword}
-        isDisabled={!canWrite || update.isPending}
+        // The server refuses to turn passwords off; the switch only ever turns them back on.
+        isDisabled={!canWrite || update.isPending || password}
       />
       <p className="text-xs text-fg-muted">{t("settingDescriptions.authPasswordLogin")}</p>
       <Switch

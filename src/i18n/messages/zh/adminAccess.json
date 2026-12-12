@@ -460,7 +460,7 @@
     "uploadLimitMiB": "用户可上传的最大文件大小。此演示不更改实际上传限制。",
     "inactivityMinutes": "无操作后需要重新登录的时间。此演示不更改真实登录会话。",
     "notificationSearch": "控制公告搜索是否可用。此演示不更改实际功能。",
-    "authPasswordLogin": "允许使用邮箱和密码登录。关闭后普通用户的自助注册与重置密码也将停用；请先确保已启用 Google 登录。",
+    "authPasswordLogin": "允许使用邮箱和密码登录。在 Google 登录功能完成之前无法关闭。",
     "authGoogleLogin": "允许通过 Keycloak OIDC 使用 Google 登录。需要后端已配置 Google 身份提供商。"
   },
   "overview": {

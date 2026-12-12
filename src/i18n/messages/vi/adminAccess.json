@@ -460,7 +460,7 @@
     "uploadLimitMiB": "Kích thước tệp tối đa người dùng có thể tải lên. Bản minh họa không đổi giới hạn tải lên thật.",
     "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi phiên đăng nhập thật.",
     "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa.",
-    "authPasswordLogin": "Cho phép đăng nhập bằng email và mật khẩu. Khi tắt, người dùng thường cũng không thể đăng ký hoặc đặt lại mật khẩu; hãy đảm bảo đăng nhập Google đã được bật.",
+    "authPasswordLogin": "Cho phép đăng nhập bằng email và mật khẩu. Chưa thể tắt cho tới khi đăng nhập Google hoàn thiện.",
     "authGoogleLogin": "Cho phép đăng nhập bằng Google qua Keycloak OIDC. Yêu cầu cấu hình nhà cung cấp Google trên backend."
   },
   "overview": {

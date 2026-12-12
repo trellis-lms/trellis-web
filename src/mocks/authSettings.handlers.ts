@@ -86,6 +86,15 @@ export const authSettingsRoutes: MockRoute[] = [
           PROBLEM_TYPES.VALIDATION,
         );
       }
+      if (!body.password) {
+        return problem(
+          path,
+          HTTP_STATUS.UNPROCESSABLE_ENTITY,
+          AUTH_SETTINGS_ERRORS.PASSWORD_REQUIRED,
+          "Password sign-in cannot be turned off yet",
+          PROBLEM_TYPES.VALIDATION,
+        );
+      }
       if (body.google && !MOCK_GOOGLE_CONFIGURED) {
         return problem(
           path,

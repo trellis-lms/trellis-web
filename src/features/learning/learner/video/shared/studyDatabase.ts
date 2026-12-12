@@ -36,7 +36,15 @@ function open(): Promise<IDBDatabase> {
         }
       }
     };
-    opening.onsuccess = () => resolve(opening.result);
+    opening.onsuccess = () => {
+      const connection = opening.result;
+      // Another tab is deleting the database; an open connection here would hold that back.
+      connection.onversionchange = () => {
+        connection.close();
+        database = undefined;
+      };
+      resolve(connection);
+    };
     opening.onerror = () => {
       database = undefined;
       reject(opening.error ?? new Error("IndexedDB open failed"));
