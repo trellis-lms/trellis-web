@@ -36,7 +36,12 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 
   const state = !hydrated || signedOut ? SCREEN_STATES.LOADING : screenStateOf(me);
   if (state === SCREEN_STATES.READY)
-    return <AuthenticatedUserProvider user={me.data}>{children}</AuthenticatedUserProvider>;
+    // Keyed by account, so screen state of one user is never carried over to the next.
+    return (
+      <AuthenticatedUserProvider key={me.data?.id} user={me.data}>
+        {children}
+      </AuthenticatedUserProvider>
+    );
 
   return (
     <PageShell

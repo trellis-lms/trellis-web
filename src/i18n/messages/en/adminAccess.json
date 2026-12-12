@@ -460,7 +460,7 @@
     "uploadLimitMiB": "Maximum file size a user may upload. This demonstration does not change real upload limits.",
     "inactivityMinutes": "Time without activity before a sign-in should end. This demonstration does not change real sign-in sessions.",
     "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration.",
-    "authPasswordLogin": "Allows signing in with email and password. Turning this off also disables self-registration and password reset for regular users; ensure Google sign-in is enabled first.",
+    "authPasswordLogin": "Allows signing in with email and password. It cannot be turned off until Google sign-in is finished.",
     "authGoogleLogin": "Allows signing in with Google via Keycloak OIDC. Requires Google identity provider configuration on the backend."
   },
   "overview": {

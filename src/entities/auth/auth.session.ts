@@ -26,26 +26,50 @@ type SessionSnapshot = {
 const SERVER_SNAPSHOT: SessionSnapshot = { tokens: null, hydrated: false };
 let snapshot: SessionSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
-const signOutCleanups = new Set<() => void>();
+const localDataCleanups = new Set<() => void>();
+/** Id of the account the browser-local data belongs to. */
+const LOCAL_DATA_OWNER_KEY = "trellis.localDataOwner";
 
 /**
- * Registers a cleanup to run when the session ends (explicit sign-out or cross-tab sign-out).
- * Lets feature modules wipe browser-local data without creating an `entities -> features` import.
+ * Registers a cleanup for data a feature keeps in this browser. It runs on an explicit sign-out and
+ * when another account signs in, not when a session merely expires: some of that data has no copy
+ * on the server. Lets features take part without an `entities -> features` import.
  */
-export function registerSignOutCleanup(cleanup: () => void): () => void {
-  signOutCleanups.add(cleanup);
+export function registerLocalDataCleanup(cleanup: () => void): () => void {
+  localDataCleanups.add(cleanup);
   return () => {
-    signOutCleanups.delete(cleanup);
+    localDataCleanups.delete(cleanup);
   };
 }
 
-function runSignOutCleanups(): void {
-  for (const cleanup of signOutCleanups) {
+function runLocalDataCleanups(): void {
+  for (const cleanup of localDataCleanups) {
     try {
       cleanup();
     } catch {
       // A failing feature cleanup must not block sign-out or other cleanups.
     }
+  }
+}
+
+/** The user asked to leave: the next person on this browser must not find their data. */
+export function forgetLocalData(): void {
+  runLocalDataCleanups();
+  try {
+    window.localStorage.removeItem(LOCAL_DATA_OWNER_KEY);
+  } catch {
+    // Storage blocked: nothing was recorded.
+  }
+}
+
+/** Call once the signed-in account is known, before its screens read any local data. */
+export function claimLocalData(userId: string): void {
+  try {
+    const owner = window.localStorage.getItem(LOCAL_DATA_OWNER_KEY);
+    if (owner !== null && owner !== userId) runLocalDataCleanups();
+    window.localStorage.setItem(LOCAL_DATA_OWNER_KEY, userId);
+  } catch {
+    // Storage blocked: ownership cannot be tracked, and the session ends with the tab.
   }
 }
 
@@ -70,10 +94,7 @@ export function setTokens(tokens: AuthTokens | null): void {
   } catch {
     // Storage blocked: the session lasts until the tab closes.
   }
-  if (tokens === null) {
-    getQueryClient().removeQueries();
-    runSignOutCleanups();
-  }
+  if (tokens === null) getQueryClient().removeQueries();
   emit({ tokens, hydrated: true });
 }
 
@@ -86,10 +107,8 @@ if (typeof window !== "undefined") {
   // Another tab signing in or out rewrites the same key.
   window.addEventListener("storage", (event) => {
     if (event.key === STORAGE_KEY || event.key === null) {
-      const nextTokens = readStorage();
       getQueryClient().removeQueries();
-      if (nextTokens === null) runSignOutCleanups();
-      emit({ tokens: nextTokens, hydrated: true });
+      emit({ tokens: readStorage(), hydrated: true });
     }
   });
 }
