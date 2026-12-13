@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { ApiError } from "@/shared/api/apiError";
-import { featureFlagKeys } from "@/shared/lib/featureFlags";
+import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
 import { claimLocalData, forgetLocalData, getTokens, setTokens, useSession } from "./auth.session";
@@ -39,7 +39,7 @@ export function useLogin() {
     // The screen offered a method the server no longer allows: read the settings again.
     onError: async (error) => {
       if (error instanceof ApiError && error.code === AUTH_ERRORS.AUTH_METHOD_DISABLED) {
-        await queryClient.invalidateQueries({ queryKey: featureFlagKeys.all });
+        await queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
       }
     },
     onSuccess: async (tokens) => {

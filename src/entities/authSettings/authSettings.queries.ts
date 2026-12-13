@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { featureFlagKeys } from "@/shared/lib/featureFlags";
+import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authSettingsApi, type AuthMethodSettingsUpdate } from "./authSettings.api";
 
 export const authSettingsKeys = {
@@ -23,7 +23,7 @@ export function useUpdateAuthMethodSettings() {
     onSuccess: (settings) => {
       queryClient.setQueryData(authSettingsKeys.all, settings);
       // The public app config carries the same toggles, so the login screen must refetch it.
-      void queryClient.invalidateQueries({ queryKey: featureFlagKeys.all });
+      void queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
     },
   });
 }

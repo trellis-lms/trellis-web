@@ -12,7 +12,7 @@ import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/Segme
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { useRouter } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
-import { useFeatureFlag } from "@/shared/hooks/useFeatureFlag";
+import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { useLatest } from "@/shared/hooks/useLatest";
 import {
   VIDEO_STUDY_ROUTES,

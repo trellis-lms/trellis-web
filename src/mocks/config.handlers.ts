@@ -1,5 +1,6 @@
 import { HTTP_METHODS } from "@/shared/constants/http";
-import { APP_CONFIG_PATH, type AppConfig } from "@/shared/lib/featureFlags";
+import { APP_CONFIG_PATH } from "@/entities/appConfig/appConfig.constants";
+import type { AppConfig } from "@/entities/appConfig/appConfig.types";
 import { json, type MockRoute } from "./router";
 
 /** Flip these to try both branches of a flag or auth method locally. */

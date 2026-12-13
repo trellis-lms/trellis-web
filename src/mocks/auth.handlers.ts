@@ -12,7 +12,7 @@ import { json, noContent, problem, type MockRoute } from "./router";
  */
 export const MOCK_RECOVERY_CODE = "123456";
 
-const passwordDisabled = () => MOCK_APP_CONFIG.authMethods?.password === false;
+const passwordDisabled = () => !MOCK_APP_CONFIG.authMethods.password;
 const methodDisabled = (path: string) =>
   problem(path, HTTP_STATUS.FORBIDDEN, AUTH_ERRORS.AUTH_METHOD_DISABLED, "This sign-in method is disabled.");
 

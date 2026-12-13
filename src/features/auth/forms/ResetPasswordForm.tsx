@@ -8,7 +8,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { setTokens } from "@/entities/auth/auth.session";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { useAuthMethods } from "@/shared/hooks/useAuthMethods";
+import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
