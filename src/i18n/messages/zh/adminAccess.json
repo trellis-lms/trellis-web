@@ -301,7 +301,9 @@
     "invalidSetting": "请输入所示范围内的有效值。尚未保存任何变更。",
     "locked": "当前阶段无法编辑此项目。请先检查状态。",
     "enrollmentPolicy": "仅在学员账户有效且课程已发布时才能恢复课程访问。",
-    "lastAuthMethod": "请至少保持一种登录方式处于启用状态，以免用户和管理员无法登录。"
+    "lastAuthMethod": "请至少保持一种登录方式处于启用状态，以免用户和管理员无法登录。",
+    "passwordRequired": "必须保持密码登录处于启用状态。",
+    "providerNotConfigured": "请先配置 Google 身份提供方，再启用 Google 登录。"
   },
   "states": {
     "forbidden": "您无权查看此页面",
