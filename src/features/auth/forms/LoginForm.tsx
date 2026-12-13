@@ -59,7 +59,7 @@ export function LoginForm() {
     );
   };
 
-  if (!authMethods.password && !authMethods.google) {
+  if (!authMethods.password) {
     return (
       <p
         role="alert"
@@ -73,58 +73,56 @@ export function LoginForm() {
 
   return (
     <div className="flex flex-col gap-5">
-      {authMethods.password ? (
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+        <TextInput
+          label={t("email")}
+          type="email"
+          autoComplete={EMAIL_AUTOCOMPLETE}
+          size="lg"
+          value={email}
+          onChange={setEmail}
+          status={fieldError(emailError)}
+          statusVariant="detached"
+        />
+        <div className="flex flex-col gap-2">
           <TextInput
-            label={t("email")}
-            type="email"
-            autoComplete={EMAIL_AUTOCOMPLETE}
+            label={t("password")}
+            type="password"
+            autoComplete={PASSWORD_AUTOCOMPLETE}
             size="lg"
-            value={email}
-            onChange={setEmail}
-            status={fieldError(emailError)}
+            value={password}
+            onChange={setPassword}
+            status={fieldError(passwordError)}
             statusVariant="detached"
           />
-          <div className="flex flex-col gap-2">
-            <TextInput
-              label={t("password")}
-              type="password"
-              autoComplete={PASSWORD_AUTOCOMPLETE}
-              size="lg"
-              value={password}
-              onChange={setPassword}
-              status={fieldError(passwordError)}
-              statusVariant="detached"
-            />
-            <AuthLink href={AUTH_ROUTES.forgotPassword} className="self-end text-sm">
-              {t("forgotLink")}
-            </AuthLink>
-          </div>
-          {submitError ? (
-            <p
-              role="alert"
-              className="flex items-start gap-2 rounded-control bg-danger-subtle px-3 py-2.5 text-sm text-danger"
-            >
-              <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
-              {submitError}
-            </p>
-          ) : null}
-          <Button
-            variant="primary"
-            type="submit"
-            size="lg"
-            isLoading={login.isPending}
-            label={t("submit")}
-            className="w-full"
-          />
-        </form>
-      ) : null}
+          <AuthLink href={AUTH_ROUTES.forgotPassword} className="self-end text-sm">
+            {t("forgotLink")}
+          </AuthLink>
+        </div>
+        {submitError ? (
+          <p
+            role="alert"
+            className="flex items-start gap-2 rounded-control bg-danger-subtle px-3 py-2.5 text-sm text-danger"
+          >
+            <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
+            {submitError}
+          </p>
+        ) : null}
+        <Button
+          variant="primary"
+          type="submit"
+          size="lg"
+          isLoading={login.isPending}
+          label={t("submit")}
+          className="w-full"
+        />
+      </form>
 
       {authMethods.google ? (
         <div className="flex flex-col gap-3">
           {/* Google sign-in goes through Keycloak OIDC (`kc_idp_hint=google`, TL-13); callback wiring is pending. */}
           <Button
-            variant={authMethods.password ? "secondary" : "primary"}
+            variant="secondary"
             type="button"
             size="lg"
             label={t("continueWithGoogle")}
@@ -139,11 +137,9 @@ export function LoginForm() {
         </div>
       ) : null}
 
-      {authMethods.password ? (
-        <p className="pt-3 text-center text-sm text-fg-muted">
-          {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
-        </p>
-      ) : null}
+      <p className="pt-3 text-center text-sm text-fg-muted">
+        {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
+      </p>
     </div>
   );
 }
