@@ -8,7 +8,7 @@ const LEGACY_LEARNER_KEY_STORAGE_KEY = "trellis.videoStudy.learnerKey";
  * Removes all browser-local video study data (localStorage entries and IndexedDB) on sign-out or
  * when another account signs in, so one learner never sees another's history.
  */
-export function clearVideoStudyLocalData(): void {
+export function clearVideoStudyLocalData(): Promise<void> {
   if (typeof window !== "undefined") {
     try {
       const keysToRemove = new Set<string>([RECENT_VIDEOS_STORAGE_KEY, LEGACY_LEARNER_KEY_STORAGE_KEY]);
@@ -26,5 +26,5 @@ export function clearVideoStudyLocalData(): void {
       // Storage blocked: nothing to clear in localStorage.
     }
   }
-  void deleteStudyDatabase();
+  return deleteStudyDatabase();
 }

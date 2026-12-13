@@ -3,7 +3,7 @@
 import { LinkProvider } from "@astryxdesign/core/Link";
 import { Theme } from "@astryxdesign/core/theme";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 // Side-effect import: registers the auth adapter with the HTTP client before the first request.
 import { registerLocalDataCleanup } from "@/entities/auth/auth.session";
 import { clearVideoStudyLocalData } from "@/features/learning/learner/video/shared/clearVideoStudyLocalData";
@@ -57,7 +57,7 @@ function useMockBackendReady(): boolean {
 export function Providers({ children }: { children: ReactNode }) {
   const mockReady = useMockBackendReady();
   const mode = useThemeMode();
-  useEffect(() => registerLocalDataCleanup(clearVideoStudyLocalData), []);
+  useLayoutEffect(() => registerLocalDataCleanup(clearVideoStudyLocalData), []);
   return (
     <Theme theme={trellisTheme} mode={mode}>
       {/* Every Astryx Button or Link with an `href` goes through next-intl's Link, so it keeps the locale prefix. */}
