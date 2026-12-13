@@ -9,7 +9,10 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { AUTH_ERROR_MESSAGES, PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
 import type { AuthMethodSettings } from "@/entities/authSettings/authSettings.api";
-import { AUTH_METHOD_REASON_MAX_LENGTH } from "@/entities/authSettings/authSettings.constants";
+import {
+  AUTH_METHOD_REASON_MAX_LENGTH,
+  AUTH_SETTINGS_ERROR_MESSAGES,
+} from "@/entities/authSettings/authSettings.constants";
 import {
   useAuthMethodSettings,
   useUpdateAuthMethodSettings,
@@ -41,7 +44,10 @@ function ErrorLine({ error }: { error: unknown }) {
   const t = useTranslations();
   return (
     <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
-      {getApiErrorMessage(error, t, { codeMessages: AUTH_ERROR_MESSAGES })}
+      {getApiErrorMessage(error, t, {
+        codeMessages: { ...AUTH_ERROR_MESSAGES, ...AUTH_SETTINGS_ERROR_MESSAGES },
+        validationMessages: AUTH_SETTINGS_ERROR_MESSAGES,
+      })}
     </p>
   );
 }

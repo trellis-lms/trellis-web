@@ -301,7 +301,9 @@
     "invalidSetting": "Nhập giá trị hợp lệ trong khoảng cho phép. Chưa có thay đổi nào được lưu.",
     "locked": "Không thể chỉnh sửa ở trạng thái hiện tại. Hãy kiểm tra trạng thái trước khi tiếp tục.",
     "enrollmentPolicy": "Khôi phục cần tài khoản đang hoạt động, khóa học đã xuất bản và quyền học đang bị đình chỉ.",
-    "lastAuthMethod": "Phải giữ bật ít nhất một phương thức đăng nhập để tránh khóa người dùng và quản trị viên."
+    "lastAuthMethod": "Phải giữ bật ít nhất một phương thức đăng nhập để tránh khóa người dùng và quản trị viên.",
+    "passwordRequired": "Phải giữ bật phương thức đăng nhập bằng mật khẩu.",
+    "providerNotConfigured": "Hãy cấu hình nhà cung cấp Google trước khi bật đăng nhập bằng Google."
   },
   "states": {
     "forbidden": "Bạn chưa có quyền xem trang này",
