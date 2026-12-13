@@ -96,7 +96,7 @@ if (contracts.published) {
   console.log(
     `API contracts OK: using the committed client for ${contracts.package}@${contracts.version}, ` +
       `which trellis-backend has not published yet.\n` +
-      `  UI operation types are checked separately. For REST package migration see ` +
+      `  REST and GraphQL snapshots are checked against backend revision ${contracts.schemaRevision}. For REST package migration see ` +
       `scripts/check-contracts.mjs.`,
   );
 }
