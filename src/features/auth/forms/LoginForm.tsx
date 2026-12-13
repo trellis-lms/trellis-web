@@ -12,7 +12,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { AuthLink } from "../components/AuthLink";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
-import { useAuthMethods } from "@/shared/hooks/useAuthMethods";
+import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
 import { safeRedirectPath } from "@/shared/lib/url";
 import { Button } from "@astryxdesign/core/Button";

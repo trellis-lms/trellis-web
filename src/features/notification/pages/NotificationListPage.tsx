@@ -12,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
-import { useFeatureFlag } from "@/shared/hooks/useFeatureFlag";
+import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
 import { formatDate } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";

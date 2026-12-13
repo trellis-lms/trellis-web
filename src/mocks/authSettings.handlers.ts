@@ -30,10 +30,7 @@ const history: AuthMethodSettings["history"] = [
 
 function view(): AuthMethodSettings {
   return {
-    authMethods: {
-      password: MOCK_APP_CONFIG.authMethods?.password ?? true,
-      google: MOCK_APP_CONFIG.authMethods?.google ?? false,
-    },
+    authMethods: MOCK_APP_CONFIG.authMethods,
     googleConfigured: MOCK_GOOGLE_CONFIGURED,
     history: [...history].reverse(),
     revision,
