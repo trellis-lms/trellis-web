@@ -6,7 +6,7 @@ import { ApiError } from "@/shared/api/apiError";
 import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
-import { claimLocalData, forgetLocalData, getTokens, setTokens, useSession } from "./auth.session";
+import { forgetLocalData, getTokens, setTokens, useSession } from "./auth.session";
 import type { LoginPayload } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
@@ -22,11 +22,7 @@ export function useMe() {
   const { tokens, hydrated } = useSession();
   return useQuery({
     queryKey: authKeys.me(),
-    queryFn: async ({ signal }) => {
-      const user = await authApi.me(signal);
-      claimLocalData(user.id);
-      return user;
-    },
+    queryFn: ({ signal }) => authApi.me(signal),
     enabled: hydrated && tokens !== null,
     staleTime: ME_STALE_TIME_MS,
   });

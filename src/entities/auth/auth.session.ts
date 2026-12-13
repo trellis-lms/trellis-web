@@ -26,7 +26,8 @@ type SessionSnapshot = {
 const SERVER_SNAPSHOT: SessionSnapshot = { tokens: null, hydrated: false };
 let snapshot: SessionSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
-const localDataCleanups = new Set<() => void>();
+const localDataCleanups = new Set<() => void | Promise<void>>();
+let pendingCleanup = Promise.resolve();
 /** Id of the account the browser-local data belongs to. */
 const LOCAL_DATA_OWNER_KEY = "trellis.localDataOwner";
 
@@ -35,7 +36,7 @@ const LOCAL_DATA_OWNER_KEY = "trellis.localDataOwner";
  * when another account signs in, not when a session merely expires: some of that data has no copy
  * on the server. Lets features take part without an `entities -> features` import.
  */
-export function registerLocalDataCleanup(cleanup: () => void): () => void {
+export function registerLocalDataCleanup(cleanup: () => void | Promise<void>): () => void {
   localDataCleanups.add(cleanup);
   return () => {
     localDataCleanups.delete(cleanup);
@@ -43,13 +44,9 @@ export function registerLocalDataCleanup(cleanup: () => void): () => void {
 }
 
 function runLocalDataCleanups(): void {
-  for (const cleanup of localDataCleanups) {
-    try {
-      cleanup();
-    } catch {
-      // A failing feature cleanup must not block sign-out or other cleanups.
-    }
-  }
+  const cleanups = Array.from(localDataCleanups, async (cleanup) => cleanup());
+  // Strict Mode can claim the same owner again while its IndexedDB deletion is still pending.
+  pendingCleanup = Promise.allSettled([pendingCleanup, ...cleanups]).then(() => undefined);
 }
 
 /** The user asked to leave: the next person on this browser must not find their data. */
@@ -63,14 +60,16 @@ export function forgetLocalData(): void {
 }
 
 /** Call once the signed-in account is known, before its screens read any local data. */
-export function claimLocalData(userId: string): void {
+export function claimLocalData(userId: string): Promise<void> {
   try {
     const owner = window.localStorage.getItem(LOCAL_DATA_OWNER_KEY);
-    if (owner !== null && owner !== userId) runLocalDataCleanups();
+    if (owner === userId) return pendingCleanup;
+    if (owner !== null) runLocalDataCleanups();
     window.localStorage.setItem(LOCAL_DATA_OWNER_KEY, userId);
   } catch {
     // Storage blocked: ownership cannot be tracked, and the session ends with the tab.
   }
+  return pendingCleanup;
 }
 
 function emit(next: SessionSnapshot): void {
