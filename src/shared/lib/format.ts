@@ -1,4 +1,6 @@
 import { INTL_LOCALES, type Locale } from "@/i18n/routing";
+import { APP_TIME_ZONE } from "@/shared/constants/time";
+import { isDateOnly, parseAppWallClock } from "./wallClock";
 import type { IsoDateTime } from "@/shared/types/api.types";
 
 /**
@@ -27,25 +29,31 @@ const RELATIVE_UNITS: readonly { unit: Intl.RelativeTimeFormatUnit; seconds: num
 
 const intlLocale = (locale: Locale): string => INTL_LOCALES[locale];
 
-export function formatDate(iso: IsoDateTime, locale: Locale, style: DateStyle = DATE_STYLES.MEDIUM): string {
-  return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: style }).format(new Date(iso));
+export function formatDate(
+  iso: IsoDateTime,
+  locale: Locale,
+  style: DateStyle | Intl.DateTimeFormatOptions = DATE_STYLES.MEDIUM,
+  timeZone: string = APP_TIME_ZONE,
+): string {
+  const options = typeof style === "string" ? { dateStyle: style } : style;
+  const instant = parseAppWallClock(iso) ?? iso;
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    ...options,
+    timeZone: isDateOnly(iso) ? "UTC" : timeZone,
+  }).format(new Date(instant));
 }
 
 export function formatDateTime(
   iso: IsoDateTime,
   locale: Locale,
   style: DateStyle = DATE_STYLES.MEDIUM,
-  timeZone?: string,
+  timeZone: string = APP_TIME_ZONE,
 ): string {
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    dateStyle: style,
-    timeZone,
-    timeStyle: DATE_STYLES.SHORT,
-  }).format(new Date(iso));
+  return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.SHORT }, timeZone);
 }
 
-export function formatTime(iso: IsoDateTime, locale: Locale): string {
-  return new Intl.DateTimeFormat(intlLocale(locale), { timeStyle: DATE_STYLES.SHORT }).format(new Date(iso));
+export function formatTime(iso: IsoDateTime, locale: Locale, timeZone: string = APP_TIME_ZONE): string {
+  return formatDate(iso, locale, { timeStyle: DATE_STYLES.SHORT }, timeZone);
 }
 
 /** "3 days ago", "in 2 hours". `now` is injectable so callers rendering on the server stay deterministic. */

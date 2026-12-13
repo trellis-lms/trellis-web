@@ -10,7 +10,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
-import { useFeatureFlag } from "@/shared/hooks/useFeatureFlag";
+import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { fieldError } from "@/shared/lib/formStatus";
 import { VIDEO_STUDY_ROUTES, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";

@@ -9,8 +9,8 @@ import {
 import { ASR_MODEL_ID, isCaptureLanguage, type CaptureLanguage } from "./capture.constants";
 
 /**
- * Transcripts made by listening, kept in this browser only (IndexedDB): the owner chose not to
- * send them to the backend, so another learner of the same video makes their own.
+ * Transcripts made by listening: private per learner, stored in IndexedDB until Phase 2 moves
+ * them to per-learner backend storage (plan TL-7, Q4). Never shared across learners.
  */
 export type CapturedTranscript = {
   videoId: string;

@@ -19,7 +19,7 @@ export const SEED_USERS: readonly SeedUser[] = [
     email: "member@example.test",
     password: "member-pass",
     displayName: "Minh Anh",
-    permissions: [PERMISSIONS.NOTIFICATION_READ],
+    permissions: [PERMISSIONS.NOTIFICATION_READ, PERMISSIONS.VIDEO_STUDY_USE],
   },
   {
     id: ACCOUNT_PREVIEW_USER_IDS.STAFF,
@@ -37,6 +37,9 @@ export const SEED_USERS: readonly SeedUser[] = [
       PERMISSIONS.NOTIFICATION_READ,
       PERMISSIONS.NOTIFICATION_READ_STAFF,
       PERMISSIONS.NOTIFICATION_MANAGE,
+      PERMISSIONS.VIDEO_STUDY_USE,
+      PERMISSIONS.SETTINGS_READ,
+      PERMISSIONS.SETTINGS_WRITE,
     ],
   },
 ];

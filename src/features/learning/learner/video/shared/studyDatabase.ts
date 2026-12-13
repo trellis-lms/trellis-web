@@ -36,7 +36,15 @@ function open(): Promise<IDBDatabase> {
         }
       }
     };
-    opening.onsuccess = () => resolve(opening.result);
+    opening.onsuccess = () => {
+      const connection = opening.result;
+      // Another tab is deleting the database; an open connection here would hold that back.
+      connection.onversionchange = () => {
+        connection.close();
+        database = undefined;
+      };
+      resolve(connection);
+    };
     opening.onerror = () => {
       database = undefined;
       reject(opening.error ?? new Error("IndexedDB open failed"));
@@ -71,4 +79,28 @@ export async function writeRecord(store: StudyStore, record: object): Promise<vo
 
 export async function deleteRecord(store: StudyStore, key: string): Promise<void> {
   await request((await storeOf(store, READ_WRITE)).delete(key));
+}
+
+/** Closes any open handle and deletes the database so a signed-out browser keeps no study data. */
+export async function deleteStudyDatabase(): Promise<void> {
+  if (!isStudyDatabaseAvailable()) return;
+  const current = database;
+  database = undefined;
+  if (current) {
+    try {
+      (await current).close();
+    } catch {
+      // Opening failed or handle is already closed; still proceed with deletion.
+    }
+  }
+  await new Promise<void>((resolve) => {
+    try {
+      const deletion = indexedDB.deleteDatabase(STUDY_DATABASE.NAME);
+      deletion.onsuccess = () => resolve();
+      deletion.onerror = () => resolve();
+      deletion.onblocked = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
 }

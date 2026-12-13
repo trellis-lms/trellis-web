@@ -26,7 +26,8 @@ contracts, TypeScript, ESLint, Prettier and locale parity, runs Vitest with cove
 production build and bundle budget. The Docker build also verifies standalone packaging. Unit test
 reports and coverage are artifacts.
 
-Contract inputs are fetched from GitHub at `scripts/contracts.json.schemaRevision`. The backend
+CI fetches the Git commit pinned by `schemaRevision` in `scripts/contracts.json`.
+Both `contracts:generate` and `contracts:check` read the REST snapshot and GraphQL schema from that commit using `git show`. Locally they use the sibling `trellis-backend` checkout or `TRELLIS_BACKEND_DIR`. The active backend branch and uncommitted schema edits do not affect the result. If the commit is missing, fetch it into that checkout and retry. The backend
 compiler's own `packageManager` selects pnpm. `TRELLIS_CONTRACTS_REPOSITORY` can override the
 backend repository; `TRELLIS_BACKEND_DIR` selects the temporary input directory. CI fetches public
 inputs without a token. Private-repository access requires a separately reviewed credential setup.

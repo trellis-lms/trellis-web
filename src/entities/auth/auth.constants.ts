@@ -22,6 +22,8 @@ export const AUTH_ERRORS = {
   USER_DISABLED: "USER_DISABLED",
   USER_ALREADY_EXISTS: "USER_ALREADY_EXISTS",
   ACTION_TOKEN_INVALID: "ACTION_TOKEN_INVALID",
+  AUTH_METHOD_DISABLED: "AUTH_METHOD_DISABLED",
+  AUTH_SETTINGS_CONFLICT: "AUTH_SETTINGS_CONFLICT",
 } as const;
 export type AuthErrorCode = (typeof AUTH_ERRORS)[keyof typeof AUTH_ERRORS];
 
@@ -41,6 +43,8 @@ export const AUTH_ERROR_MESSAGES: ErrorMessageMap = {
   [AUTH_ERRORS.USER_ALREADY_EXISTS]: "auth.errors.userAlreadyExists",
   [AUTH_ERRORS.ACTION_TOKEN_INVALID]: "auth.errors.actionTokenInvalid",
   [AUTH_ERRORS.REFRESH_TOKEN_INVALID]: "auth.errors.sessionExpired",
+  [AUTH_ERRORS.AUTH_METHOD_DISABLED]: "auth.errors.authMethodDisabled",
+  [AUTH_ERRORS.AUTH_SETTINGS_CONFLICT]: "auth.errors.authSettingsConflict",
 };
 
 /**
@@ -52,5 +56,8 @@ export const PERMISSIONS = {
   NOTIFICATION_READ: "notification:read",
   NOTIFICATION_READ_STAFF: "notification:read-staff",
   NOTIFICATION_MANAGE: "notification:manage",
+  VIDEO_STUDY_USE: "video-study:use",
+  SETTINGS_READ: "settings:read",
+  SETTINGS_WRITE: "settings:write",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

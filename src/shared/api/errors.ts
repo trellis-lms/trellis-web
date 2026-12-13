@@ -40,6 +40,8 @@ type Translate = (key: MessageKey, values?: Record<string, string | number>) => 
 
 export type ApiErrorMessageOptions = {
   codeMessages?: ErrorMessageMap;
+  /** Localize known validation codes ahead of the server-provided detail. */
+  validationMessages?: ErrorMessageMap;
   /** Used when nothing more specific matches. Defaults to `errors.generic`. */
   fallback?: MessageKey;
 };
@@ -53,8 +55,9 @@ export function getApiErrorMessage(
   if (!(error instanceof ApiError)) return fallback;
 
   if (isValidationError(error)) {
-    // The validator's own text is more specific than anything mapped here, so it wins.
-    return error.body?.detail?.trim() || t("errors.validation");
+    // Use the validator's detail for codes without an explicit translation.
+    const message = options.validationMessages?.[error.code];
+    return message ? t(message) : error.body?.detail?.trim() || t("errors.validation");
   }
   const byCode = options.codeMessages?.[error.code];
   if (byCode) return t(byCode);

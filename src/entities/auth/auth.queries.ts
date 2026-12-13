@@ -2,9 +2,11 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
+import { ApiError } from "@/shared/api/apiError";
+import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authApi } from "./auth.api";
-import type { Permission } from "./auth.constants";
-import { getTokens, setTokens, useSession } from "./auth.session";
+import { AUTH_ERRORS, type Permission } from "./auth.constants";
+import { forgetLocalData, getTokens, setTokens, useSession } from "./auth.session";
 import type { LoginPayload } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
@@ -30,6 +32,12 @@ export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: LoginPayload) => authApi.login(payload),
+    // The screen offered a method the server no longer allows: read the settings again.
+    onError: async (error) => {
+      if (error instanceof ApiError && error.code === AUTH_ERRORS.AUTH_METHOD_DISABLED) {
+        await queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
+      }
+    },
     onSuccess: async (tokens) => {
       await queryClient.cancelQueries();
       queryClient.removeQueries();
@@ -49,6 +57,7 @@ export function useLogout() {
     // Sign out locally even if the server call fails: the user asked to leave.
     onSettled: () => {
       setTokens(null);
+      forgetLocalData();
       queryClient.removeQueries();
     },
   });

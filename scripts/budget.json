@@ -4,8 +4,6 @@
   "slackRatio": 0.005,
   "hardRatio": 0.1,
   "routes": {
-    "/_global-error/page": 138979,
-    "/_not-found/page": 138979,
     "/[locale]/(auth)/forgot-password/page": 398445,
     "/[locale]/(auth)/login/page": 399888,
     "/[locale]/(auth)/register/page": 400024,
@@ -74,6 +72,8 @@
     "/[locale]/(protected)/(learner-preview)/learner-preview/workbooks/page": 493247,
     "/[locale]/(protected)/(site)/account/page": 402055,
     "/[locale]/(protected)/(site)/admin/page": 397009,
+    "/[locale]/(protected)/(video-study)/video/[videoId]/page": 541357,
+    "/[locale]/(protected)/(video-study)/video/page": 427343,
     "/[locale]/(protected)/assessments/[assessmentId]/attempts/[attemptId]/page": 422311,
     "/[locale]/(protected)/assessments/[assessmentId]/page": 416694,
     "/[locale]/(protected)/assessments/[assessmentId]/start/page": 422411,
@@ -135,7 +135,7 @@
     "/[locale]/(site)/pricing/page": 391385,
     "/[locale]/(site)/resources/page": 391394,
     "/[locale]/(study-share)/study-packs/shared/[token]/page": 417126,
-    "/[locale]/(video-study)/video/[videoId]/page": 541506,
-    "/[locale]/(video-study)/video/page": 427516
+    "/_global-error/page": 138979,
+    "/_not-found/page": 138979
   }
 }

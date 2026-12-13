@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { formatDateTime } from "@/shared/lib/format";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Link } from "@/i18n/navigation";
@@ -18,6 +19,7 @@ function knownLanguage(code: string): ContentLanguage | undefined {
 /** One recent video: thumbnail, title, channel, study language and how many sentences were shadowed. */
 export function RecentVideoTile({ entry }: RecentVideoTileProps) {
   const t = useTranslations("videoStudy");
+  const locale = useLocale();
   const language = knownLanguage(entry.language);
   const progress =
     entry.sentenceCount > 0 ? Math.round((entry.shadowedCount / entry.sentenceCount) * PERCENT) : 0;
@@ -43,6 +45,11 @@ export function RecentVideoTile({ entry }: RecentVideoTileProps) {
                 <Badge variant="neutral" label={t(`languages.${language}`)} />
               ) : null}
             </p>
+            {Number.isFinite(Date.parse(entry.openedAt)) ? (
+              <time dateTime={entry.openedAt} className="text-xs text-fg-subtle">
+                {t("recent.openedAt", { date: formatDateTime(entry.openedAt, locale) })}
+              </time>
+            ) : null}
           </div>
           <div className="mt-auto flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2 text-xs">

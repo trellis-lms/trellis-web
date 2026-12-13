@@ -41,7 +41,7 @@ export function PersonalToday() {
         <ul className="space-y-2">
           {goals.slice(0, 3).map((g) => (
             <li key={g.id} className="text-sm break-words">
-              {g.subject} · {formatDateTime(g.examAt, locale)} · {g.timezone}
+              {g.subject} · {formatDateTime(g.examAt, locale, undefined, g.timezone)} · {g.timezone}
             </li>
           ))}
         </ul>

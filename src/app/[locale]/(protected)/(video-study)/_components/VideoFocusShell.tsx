@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { cn } from "@/ui/lib/cn";
+import { LearnerTimeZoneSync } from "@/features/learning/learner/video/shared/LearnerTimeZoneSync";
 import { VideoFocusHeader } from "./VideoFocusHeader";
 
 /**
- * Focus mode, outside `(site)` and `(protected)`: no marketing header or footer, because the screen
- * is the video. It is public while there is no sign-in; the routes move under /learn afterwards.
+ * Focus mode inside `(protected)`: no marketing header or footer, because the screen is the video.
+ * Routes keep the `/video` URLs so the CSP header in `next.config.ts` (`VIDEO_STUDY_PATH_SEGMENT`)
+ * continues to match them.
  *
  * Each page renders this itself instead of a `(video-study)/layout.tsx`: the bundle budget counts
  * every layout's client chunk under `[locale]` towards every route, so a new layout grew all of them.
@@ -25,7 +29,12 @@ export function VideoFocusShell({
       )}
     >
       <VideoFocusHeader isWide={isWorkspace} />
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <RequirePermission permission={PERMISSIONS.VIDEO_STUDY_USE}>
+          <LearnerTimeZoneSync />
+          {children}
+        </RequirePermission>
+      </div>
     </div>
   );
 }
