@@ -301,6 +301,8 @@ real backend lands: refresh token in an httpOnly cookie, and move the `(protecte
   type-checked keys (`i18n/i18n.types.ts`).
 - Placeholders are ICU: `{name}`, plurals `{count, plural, one {...} other {...}}`. Never build sentences
   by concatenation.
+- Dates and times are shown in `APP_TIME_ZONE` (`Asia/Ho_Chi_Minh`) through `shared/lib/format.ts`; never rely on the device zone.
+- Date-times sent to the backend always carry an offset: use `toApiDateTime`.
 - Dates and numbers through `shared/lib/format.ts` with the current locale; never hardcode a locale.
 - Link with `Link` / `useRouter` from `@/i18n/navigation` (keeps the locale prefix); `next/link` is
   banned by lint.

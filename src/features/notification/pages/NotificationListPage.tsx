@@ -14,7 +14,7 @@ import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.rout
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
-import { formatDate } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -123,7 +123,7 @@ export function NotificationListPage() {
                     <NotificationSeverityBadge severity={notification.severity} />
                     {notification.publishedAt ? (
                       <time dateTime={notification.publishedAt}>
-                        {formatDate(notification.publishedAt, locale)}
+                        {formatDateTime(notification.publishedAt, locale)}
                       </time>
                     ) : null}
                   </span>

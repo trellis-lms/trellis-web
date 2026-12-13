@@ -54,6 +54,7 @@
     "open": "Mở màn hình học"
   },
   "recent": {
+    "openedAt": "Mở lần cuối lúc {date}",
     "title": "Video gần đây",
     "progressLabel": "Số câu đã nhại",
     "shadowed": "Đã nhại {done}/{total} câu",

@@ -2,7 +2,8 @@
 
 import { Icon } from "@astryxdesign/core/Icon";
 import { NotebookPen } from "@/ui/icons/lucide";
-import { useFormatter, useTranslations } from "next-intl";
+import { useDateLabel } from "../../hooks/useDateLabel";
+import { useTranslations } from "next-intl";
 import { ASSIGNMENTS } from "@/entities/learning/teaching/teaching.fixtures";
 import type { AssignmentRow } from "@/entities/learning/teaching/teaching.types";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -41,7 +42,7 @@ export function AssignmentsPage() {
 
 function AssignmentCard({ row }: { row: AssignmentRow }) {
   const t = useTranslations("learning.assignmentsPage");
-  const format = useFormatter();
+  const dateLabel = useDateLabel();
   const due = new Date(row.dueAt);
   const isClosed = due < TODAY;
   const percent = row.cohortSize === 0 ? 0 : (row.submitted / row.cohortSize) * 100;
@@ -60,8 +61,8 @@ function AssignmentCard({ row }: { row: AssignmentRow }) {
       </div>
       <span className="text-xs text-fg-subtle">
         {isClosed
-          ? t("overdue", { date: format.dateTime(due, SHORT_DATE) })
-          : t("due", { date: format.dateTime(due, SHORT_DATE) })}
+          ? t("overdue", { date: dateLabel(row.dueAt, SHORT_DATE) })
+          : t("due", { date: dateLabel(row.dueAt, SHORT_DATE) })}
       </span>
     </article>
   );

@@ -11,7 +11,6 @@ import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.
 import {
   NEW_ASSIGNMENT_KEY,
   TEACHING_ZONE,
-  TEACHING_IANA_ZONE,
   TEACHING_ASSIGNMENT_STATES,
 } from "@/entities/instructor/groups/teachingGroups.constants";
 import { formatDateTime } from "@/shared/lib/format";
@@ -70,12 +69,7 @@ export function CourseAssignmentsPage() {
                 </p>
                 <p className="mt-2 text-xs text-fg-muted">
                   {t("dueValue", {
-                    date: formatDateTime(
-                      assignmentDueAt(item.dueLocal) ?? item.at,
-                      locale,
-                      undefined,
-                      TEACHING_IANA_ZONE,
-                    ),
+                    date: formatDateTime(assignmentDueAt(item.dueLocal) ?? item.at, locale),
                     zone: TEACHING_ZONE,
                   })}
                 </p>

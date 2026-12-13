@@ -54,6 +54,7 @@
     "open": "Open study screen"
   },
   "recent": {
+    "openedAt": "Last opened {date}",
     "title": "Recent videos",
     "progressLabel": "Sentences shadowed",
     "shadowed": "{done} of {total} sentences shadowed",
