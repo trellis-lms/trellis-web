@@ -2,10 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AuthenticatedUserProvider } from "../shared/AuthenticatedUserContext";
 import { useMe } from "@/entities/auth/auth.queries";
-import { useSession } from "@/entities/auth/auth.session";
+import type { AuthUser } from "@/entities/auth/auth.types";
+import { claimLocalData, useSession } from "@/entities/auth/auth.session";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
@@ -35,8 +36,13 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }, [signedOut, router, returnTo]);
 
   const state = !hydrated || signedOut ? SCREEN_STATES.LOADING : screenStateOf(me);
-  if (state === SCREEN_STATES.READY)
-    return <AuthenticatedUserProvider user={me.data}>{children}</AuthenticatedUserProvider>;
+  if (state === SCREEN_STATES.READY && me.data)
+    // Keyed by account, so screen state of one user is never carried over to the next.
+    return (
+      <AccountBoundary key={me.data.id} user={me.data}>
+        {children}
+      </AccountBoundary>
+    );
 
   return (
     <PageShell
@@ -51,5 +57,24 @@ export function RequireAuth({ children }: { children: ReactNode }) {
         />
       }
     />
+  );
+}
+
+function AccountBoundary({ user, children }: { user: AuthUser; children: ReactNode }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void claimLocalData(user.id).then(() => {
+      if (active) setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user.id]);
+
+  return ready ? (
+    <AuthenticatedUserProvider user={user}>{children}</AuthenticatedUserProvider>
+  ) : (
+    <Skeleton className="h-40 w-full rounded-card" />
   );
 }

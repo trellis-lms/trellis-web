@@ -94,6 +94,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {},
   webpack(config, { isServer }) {
+    // Transformers.js loads ONNX Runtime from SPEECH_MODEL_HOSTS.runtime, so the copy webpack would
+    // emit is never requested, and at over 25 MiB it makes Cloudflare Workers reject the upload.
+    config.module?.rules?.push({
+      test: /ort-wasm-[\w.-]+\.wasm$/,
+      type: "asset/resource",
+      generator: { emit: false },
+    });
     // Keep route-specific controls out of larger shared chunks as authoring features grow.
     if (
       !isServer &&

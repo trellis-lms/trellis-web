@@ -1,3 +1,4 @@
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { YOUTUBE_VIDEO_ID_PATTERN } from "@/shared/constants/youtube.constants";
 import { randomId } from "@/shared/lib/id";
@@ -11,7 +12,11 @@ import {
   type TranscriptResponse,
   type TranslationRequestResponse,
   type TranslationResponse,
+  type UpdateVideoLearnerSettingsBody,
+  type VideoLearnerResponse,
   VIDEO_PRACTICE_ANSWERS_PATH,
+  VIDEO_STUDY_ME_PATH,
+  VIDEO_STUDY_ME_SETTINGS_PATH,
   VIDEO_TRANSLATION_PATH,
   VIDEO_TRANSLATION_REQUEST_PATH,
   VIDEO_TRANSLATION_REQUESTS_PATH,
@@ -22,10 +27,12 @@ import {
   FAILURE_CODES,
   TRACK_KINDS,
   TRANSLATION_ENGINES,
+  VIDEO_LEARNER_DEFAULTS,
   VIDEO_STUDY_LIMITS,
   type FailureCode,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { failureForVideoId, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
+import { guard } from "./guard";
 import { json, problem, type MockRoute } from "./router";
 
 const VALIDATION_FAILED = "VALIDATION_FAILED";
@@ -47,6 +54,41 @@ type Requested = { id: string; body: RequestTranscriptBody; requestedAt: number 
 
 /** Saved translations of this page load: transcript id -> language -> translation. */
 const translations = new Map<string, Map<string, TranslationResponse>>();
+
+/** In-memory video learner profiles keyed by signed-in user id. */
+const learners = new Map<string, VideoLearnerResponse>();
+
+function resolveLearner(userId: string): VideoLearnerResponse {
+  const existing = learners.get(userId);
+  if (existing) return existing;
+  const created: VideoLearnerResponse = {
+    learnerId: userId,
+    timeZone: VIDEO_LEARNER_DEFAULTS.TIME_ZONE,
+    dailyNewLimit: VIDEO_LEARNER_DEFAULTS.DAILY_NEW_LIMIT,
+    dailyReviewLimit: VIDEO_LEARNER_DEFAULTS.DAILY_REVIEW_LIMIT,
+  };
+  learners.set(userId, created);
+  return created;
+}
+
+function isLearnerSettingsBody(value: unknown): value is UpdateVideoLearnerSettingsBody {
+  if (typeof value !== "object" || value === null) return false;
+  const timeZone = Reflect.get(value, "timeZone");
+  const dailyNewLimit = Reflect.get(value, "dailyNewLimit");
+  const dailyReviewLimit = Reflect.get(value, "dailyReviewLimit");
+  return (
+    typeof timeZone === "string" &&
+    timeZone.trim().length > 0 &&
+    typeof dailyNewLimit === "number" &&
+    Number.isInteger(dailyNewLimit) &&
+    dailyNewLimit >= 0 &&
+    dailyNewLimit <= VIDEO_LEARNER_DEFAULTS.MAX_DAILY_NEW_LIMIT &&
+    typeof dailyReviewLimit === "number" &&
+    Number.isInteger(dailyReviewLimit) &&
+    dailyReviewLimit >= 0 &&
+    dailyReviewLimit <= VIDEO_LEARNER_DEFAULTS.MAX_DAILY_REVIEW_LIMIT
+  );
+}
 
 function isSaveBody(value: unknown): value is SaveTranslationBody {
   return typeof value === "object" && value !== null && Array.isArray(Reflect.get(value, "segments"));
@@ -131,6 +173,8 @@ export const videoRoutes: MockRoute[] = [
     method: HTTP_METHODS.POST,
     pattern: VIDEO_TRANSCRIPTS_PATH,
     handler: async ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const body: unknown = await request.json();
       if (!isRequestBody(body) || !YOUTUBE_VIDEO_ID_PATTERN.test(body.videoId)) {
         return problem(
@@ -151,7 +195,9 @@ export const videoRoutes: MockRoute[] = [
   {
     method: HTTP_METHODS.GET,
     pattern: VIDEO_TRANSCRIPT_PATH,
-    handler: ({ params, path }) => {
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const found = [...requests.values()].find((candidate) => candidate.id === params.id);
       return found
         ? json(viewOf(found))
@@ -161,7 +207,9 @@ export const videoRoutes: MockRoute[] = [
   {
     method: HTTP_METHODS.GET,
     pattern: VIDEO_TRANSLATION_PATH,
-    handler: ({ params, path }) => {
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const found = translations.get(params.id ?? "")?.get(params.language ?? "");
       return found
         ? json(found)
@@ -172,6 +220,8 @@ export const videoRoutes: MockRoute[] = [
     method: HTTP_METHODS.PUT,
     pattern: VIDEO_TRANSLATION_PATH,
     handler: async ({ params, request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const body: unknown = await request.json();
       const id = params.id ?? "";
       const language = params.language ?? "";
@@ -198,6 +248,8 @@ export const videoRoutes: MockRoute[] = [
     method: HTTP_METHODS.POST,
     pattern: VIDEO_TRANSLATION_REQUESTS_PATH,
     handler: async ({ params, request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const body: unknown = await request.json();
       const id = params.id ?? "";
       const found = [...requests.values()].find((candidate) => candidate.id === id);
@@ -226,21 +278,55 @@ export const videoRoutes: MockRoute[] = [
   {
     method: HTTP_METHODS.GET,
     pattern: VIDEO_TRANSLATION_REQUEST_PATH,
-    handler: ({ params, path }) =>
-      translations.get(params.id ?? "")?.has(params.language ?? "")
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
+      return translations.get(params.id ?? "")?.has(params.language ?? "")
         ? json(readyRequest(params.id ?? "", params.language ?? ""))
-        : problem(path, HTTP_STATUS.NOT_FOUND, TRANSLATION_REQUEST_NOT_FOUND, "No such translation request"),
+        : problem(path, HTTP_STATUS.NOT_FOUND, TRANSLATION_REQUEST_NOT_FOUND, "No such translation request");
+    },
   },
   {
     // Accepts and forgets: the mock keeps no learner history.
     method: HTTP_METHODS.POST,
     pattern: VIDEO_PRACTICE_ANSWERS_PATH,
-    handler: () => {
+    handler: ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
       const recorded: PracticeAnswerResponse = {
         id: randomId(ID_PREFIX),
         answeredAt: new Date().toISOString(),
       };
       return json(recorded, HTTP_STATUS.CREATED);
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: VIDEO_STUDY_ME_PATH,
+    handler: ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
+      return json(resolveLearner(auth.user.id));
+    },
+  },
+  {
+    method: HTTP_METHODS.PUT,
+    pattern: VIDEO_STUDY_ME_SETTINGS_PATH,
+    handler: async ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
+      const body: unknown = await request.json();
+      if (!isLearnerSettingsBody(body)) {
+        return problem(path, HTTP_STATUS.BAD_REQUEST, VALIDATION_FAILED, "Invalid video learner settings");
+      }
+      const next: VideoLearnerResponse = {
+        ...resolveLearner(auth.user.id),
+        timeZone: body.timeZone.trim(),
+        dailyNewLimit: body.dailyNewLimit,
+        dailyReviewLimit: body.dailyReviewLimit,
+      };
+      learners.set(auth.user.id, next);
+      return json(next);
     },
   },
 ];

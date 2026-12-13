@@ -5,8 +5,6 @@ import { videoPracticeApi, type PracticeAnswerBody } from "@/entities/learning/v
 import { useRecordPracticeAnswer } from "@/entities/learning/videoStudy/videoStudy.queries";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
-import { learnerKey } from "./learnerKey";
-import { MOCK_PRACTICE_USER_ID } from "./mockLearner";
 
 /**
  * Answers are sent this long after the last "Answer" press. A learner who presses twice, or
@@ -59,8 +57,6 @@ export function usePracticeAnswers(context: {
       if (!answer.answers.some((entry) => entry.trim().length > 0)) return;
       const key = `${answer.kind}:${answer.segment.startMs}`;
       pendingRef.current.set(key, {
-        userId: MOCK_PRACTICE_USER_ID,
-        learnerKey: learnerKey(),
         videoId: context.videoId,
         transcriptId: context.transcriptId,
         language: context.language,

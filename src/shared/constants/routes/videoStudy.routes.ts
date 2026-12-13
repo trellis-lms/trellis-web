@@ -13,7 +13,7 @@ export const VIDEO_STUDY_QUERY = {
 export const VIDEO_STUDY_VIEWS = { WATCH: "watch" } as const;
 export type VideoStudyView = (typeof VIDEO_STUDY_VIEWS)[keyof typeof VIDEO_STUDY_VIEWS];
 
-/** Public focus-mode routes for studying a YouTube video; they move under /learn once sign-in exists. */
+/** Focus-mode routes for studying a YouTube video; behind `(protected)`, keeping `/video` for CSP. */
 export const VIDEO_STUDY_ROUTES = {
   library: "/video",
   study: (

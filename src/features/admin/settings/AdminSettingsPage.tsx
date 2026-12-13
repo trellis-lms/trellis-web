@@ -16,6 +16,7 @@ import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
+import { AuthMethodsCard } from "./AuthMethodsCard";
 import { WorkspaceActionDialog } from "../shared/WorkspaceActionDialog";
 
 const HISTORY_WIDTH = "40rem";
@@ -122,6 +123,7 @@ export function AdminSettingsPage({ flags = false }: { flags?: boolean }) {
           <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">
             {t("workspace.settingsNote")}
           </p>
+          {flags ? null : <AuthMethodsCard />}
           <div className="rounded-control border border-border bg-surface">
             <Table
               data={model.settings.filter((row) => row.isFlag === flags)}

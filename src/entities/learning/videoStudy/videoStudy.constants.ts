@@ -129,6 +129,15 @@ export type DictationTokenState = (typeof DICTATION_TOKEN_STATES)[keyof typeof D
 export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25] as const;
 export const DEFAULT_PLAYBACK_RATE = 1;
 
+/** Default learner profile settings matching `VideoLearner` on the backend. */
+export const VIDEO_LEARNER_DEFAULTS = {
+  TIME_ZONE: "UTC",
+  DAILY_NEW_LIMIT: 20,
+  DAILY_REVIEW_LIMIT: 200,
+  MAX_DAILY_NEW_LIMIT: 500,
+  MAX_DAILY_REVIEW_LIMIT: 2000,
+} as const;
+
 export const VIDEO_STUDY_LIMITS = {
   /** Shadowing repeat counter range. */
   MIN_REPEATS: 1,

@@ -1,5 +1,3 @@
-import { get } from "@/shared/api/http";
-
 /**
  * Feature flags the server sends in `GET /api/app-config`. Typed, so a misspelt flag is a
  * compile error (DataHub's hook takes a plain string).
@@ -22,25 +20,7 @@ export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   videoStudy: process.env.NODE_ENV !== "production",
 };
 
-export const APP_CONFIG_PATH = "/api/app-config";
-
-/** localStorage key for the last flags seen, so the next load does not flash the defaults. */
 export const FEATURE_FLAGS_STORAGE_KEY = "trellis.featureFlags";
-
-export type AppConfig = {
-  featureFlags: Partial<FeatureFlags>;
-};
-
-export const featureFlagKeys = {
-  all: ["featureFlags"] as const,
-};
-
-export async function fetchFeatureFlags(signal?: AbortSignal): Promise<FeatureFlags> {
-  const config = await get<AppConfig>(APP_CONFIG_PATH, { signal, anonymous: true });
-  const flags = { ...DEFAULT_FEATURE_FLAGS, ...config.featureFlags };
-  writeCachedFlags(flags);
-  return flags;
-}
 
 let cachedRaw: string | null = null;
 let cachedFlags: FeatureFlags = DEFAULT_FEATURE_FLAGS;
@@ -63,7 +43,7 @@ export function readCachedFlags(): FeatureFlags {
   return cachedFlags;
 }
 
-function writeCachedFlags(flags: FeatureFlags): void {
+export function writeCachedFlags(flags: FeatureFlags): void {
   try {
     window.localStorage.setItem(FEATURE_FLAGS_STORAGE_KEY, JSON.stringify(flags));
   } catch {

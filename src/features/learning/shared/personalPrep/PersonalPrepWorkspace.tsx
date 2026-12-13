@@ -101,7 +101,7 @@ export function PersonalPrepWorkspace() {
           <header className="space-y-2">
             <h2 className="text-xl font-semibold">{goal.subject}</h2>
             <p className="text-sm">
-              {formatDateTime(goal.examAt, locale)} · {goal.timezone}
+              {formatDateTime(goal.examAt, locale, undefined, goal.timezone)} · {goal.timezone}
             </p>
             <p className="text-xs text-fg-muted">
               {t("goalAssumptions", {

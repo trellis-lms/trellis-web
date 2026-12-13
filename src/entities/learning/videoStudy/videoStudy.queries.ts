@@ -6,6 +6,7 @@ import { HTTP_STATUS } from "@/shared/constants/http";
 import { BACKEND_TRANSCRIPT_STATUSES, TRANSCRIPT_POLL_MS, TRANSLATION_POLL_MS } from "./videoStudy.constants";
 import {
   videoPracticeApi,
+  videoStudyMeApi,
   videoTranscriptApi,
   type PracticeAnswerBody,
   type RequestTranscriptBody,
@@ -13,6 +14,7 @@ import {
   type TranscriptResponse,
   type TranslationRequestResponse,
   type TranslationResponse,
+  type UpdateVideoLearnerSettingsBody,
 } from "./videoStudy.api";
 
 export const videoTranscriptKeys = {
@@ -131,4 +133,23 @@ export function useRequestVideoTranscript() {
 /** Fire-and-forget: nothing on screen reads a recorded answer back yet. */
 export function useRecordPracticeAnswer() {
   return useMutation({ mutationFn: (body: PracticeAnswerBody) => videoPracticeApi.recordAnswer(body) });
+}
+
+export const videoLearnerKeys = {
+  me: ["videoLearner", "me"] as const,
+};
+
+export function useVideoLearner() {
+  return useQuery({
+    queryKey: videoLearnerKeys.me,
+    queryFn: ({ signal }) => videoStudyMeApi.me(signal),
+  });
+}
+
+export function useUpdateVideoLearnerSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: UpdateVideoLearnerSettingsBody) => videoStudyMeApi.updateSettings(body),
+    onSuccess: (learner) => queryClient.setQueryData(videoLearnerKeys.me, learner),
+  });
 }
