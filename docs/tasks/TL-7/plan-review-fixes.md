@@ -89,3 +89,19 @@ Settings với mock (`npm run dev`).
 | Trường nguồn múi giờ cho W6                                                                                                | trellis-backend | TL-7 Pha 2                                                                       |
 | Làm mới `contracts-snapshot/` (event `identity.session.replaced`) và `trellis_sdk/generated`                               | trellis-ai      | TL-163 Pha 4, chạy `scripts/update-contracts-snapshot.sh` sau khi backend export |
 | Chặn token Google ở backend khi công tắc tắt                                                                               | trellis-backend | TL-7, đang ghi là lỗ hổng mở                                                     |
+
+## Chuẩn hoá thời gian
+
+Phần A áp dụng ở web. Ngày giờ từ API và event giữ nguyên dạng instant ISO 8601 có `Z`. Web hiển thị instant theo `Asia/Ho_Chi_Minh` và ngôn ngữ giao diện. Ngày lịch `YYYY-MM-DD` được định dạng ở UTC để giữ nguyên ngày trong mọi múi giờ.
+
+`toApiDateTime` chuyển `Date` thành UTC có `Z`, hoặc chuyển giờ nhập từ form thành chuỗi có giây và offset `+07:00`. Contract hiện có `RoleGrantRequest.expiresAt`. Luồng cấp quyền đang dùng preview nên chưa có request thật cần chuyển đổi.
+
+Preview luyện thi giữ múi giờ của kỳ thi để tính ngày và xử lý DST (`examPrep.time.ts`, `examPrep.preview.ts`). Giờ kỳ thi hiển thị cạnh tên múi giờ được định dạng theo đúng nhãn đó. Preview cấu hình phiên thi hiển thị lịch UTC đã ghi trên form. Việc đọc múi giờ thiết bị cho tuỳ chọn học viên và đồng bộ hồ sơ (W6) độc lập với định dạng hiển thị.
+
+Kiểm tra phần A ngày 2026-12-13: typecheck, lint, format, i18n (4.475 key), 87 test và production build đều qua. Bundle budget có 19 cảnh báo và 0 lỗi. Dev server và Chromium đều dùng `America/New_York`; giao diện tiếng Anh với mock cho kết quả:
+
+| Màn hình               | Instant                    | Giờ hiển thị       |
+| ---------------------- | -------------------------- | ------------------ |
+| Danh sách notification | `2026-11-01T09:00:00.000Z` | 1 Nov 2026, 16:00  |
+| Lịch sử Admin Settings | `2026-12-13T05:08:44.683Z` | 13 Dec 2026, 12:08 |
+| Video mở gần đây       | `2026-12-12T18:30:00Z`     | 13 Dec 2026, 01:30 |

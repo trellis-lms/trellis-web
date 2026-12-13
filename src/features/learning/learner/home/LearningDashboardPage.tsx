@@ -15,7 +15,9 @@ import {
   Trophy,
 } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { SHORT_DATE } from "../../shared/learning.format";
+import { useDateLabel } from "../../hooks/useDateLabel";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   CATALOG_COURSES,
@@ -335,10 +337,10 @@ function AchievementsCard({ achievements }: { achievements: readonly Achievement
 
 function WeeklyProgressCard() {
   const t = useTranslations("learning.dashboard");
-  const format = useFormatter();
+  const dateLabel = useDateLabel();
   const dateRange = {
-    from: format.dateTime(new Date(WEEKLY_PROGRESS.fromDate), { day: "numeric", month: "short" }),
-    to: format.dateTime(new Date(WEEKLY_PROGRESS.toDate), { day: "numeric", month: "short" }),
+    from: dateLabel(WEEKLY_PROGRESS.fromDate, SHORT_DATE),
+    to: dateLabel(WEEKLY_PROGRESS.toDate, SHORT_DATE),
   };
 
   return (

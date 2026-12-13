@@ -20,7 +20,6 @@ export const TEACHING_DEFAULT_DUE = "2026-12-20 17:00";
 export const TEACHING_FOUNDATIONS_ID = "cohort-foundations";
 export const TEACHING_REMOVED_MEMBER_ID = "1005";
 
-export const TEACHING_IANA_ZONE = "Asia/Ho_Chi_Minh";
 export const PERSONAL_CLASS_ACTIONS = {
   CREATE: "create",
   EDIT: "edit",

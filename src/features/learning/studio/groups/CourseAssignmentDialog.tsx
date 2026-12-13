@@ -17,7 +17,6 @@ import {
   TEACHING_ASSIGNMENT_STATES,
   TEACHING_DEFAULT_DUE,
   TEACHING_ZONE,
-  TEACHING_IANA_ZONE,
   NEW_ASSIGNMENT_KEY,
 } from "@/entities/instructor/groups/teachingGroups.constants";
 import { COURSE_VERSION_STATES } from "@/entities/instructor/courses/courseVersion.constants";
@@ -170,7 +169,7 @@ export function CourseAssignmentDialog({
             {due ? (
               <p className="text-xs text-fg-muted">
                 {t("dueValue", {
-                  date: formatDateTime(due, locale, undefined, TEACHING_IANA_ZONE),
+                  date: formatDateTime(due, locale),
                   zone: TEACHING_ZONE,
                 })}
               </p>

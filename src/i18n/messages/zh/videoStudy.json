@@ -54,6 +54,7 @@
     "open": "打开学习界面"
   },
   "recent": {
+    "openedAt": "上次打开时间：{date}",
     "title": "最近的视频",
     "progressLabel": "已跟读的句子",
     "shadowed": "已跟读 {done}/{total} 句",
