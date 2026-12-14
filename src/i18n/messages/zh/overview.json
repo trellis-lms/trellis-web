@@ -1,0 +1,64 @@
+{
+  "title": "我的概览",
+  "greeting": "你好，{name}",
+  "statusLine": "今天有 {total} 项待办：{due} 份作业待提交，{grading} 份作业待评分。",
+  "today": "今日待办",
+  "areas": {
+    "learning": "学习",
+    "teaching": "教学"
+  },
+  "kinds": {
+    "assignment": "待交作业",
+    "grading": "等待评分",
+    "session": "今日课堂",
+    "preflight": "发布前需要检查"
+  },
+  "allLearning": "查看所有学习任务",
+  "allTeaching": "查看所有教学任务",
+  "openLearning": "进入学习",
+  "openTeaching": "进入教学",
+  "learningCounts": "{courses} 门课程 · {classes} 个班级 · {due} 份待交作业",
+  "teachingCounts": "{classes} 个班级 · {students} 名活跃学生 · {grading} 份待评分作业",
+  "weeklyProgress": "本周已完成 {completed}/{target} 节课",
+  "courseProgress": "课程进度",
+  "joinClass": "加入班级",
+  "createCourse": "创建课程",
+  "createClass": "创建班级",
+  "createTest": "创建测验",
+  "preview": "以学生身份预览",
+  "previewPending": "预览流程连接后即可使用课程预览。",
+  "roles": "我的角色",
+  "filterRoles": "按角色筛选",
+  "relationships": {
+    "all": "全部",
+    "owner": "所有者",
+    "instructor": "教师",
+    "student": "学生",
+    "organization": "组织成员"
+  },
+  "status": {
+    "draft": "草稿",
+    "published": "已发布",
+    "archived": "已归档",
+    "active": "进行中"
+  },
+  "lastActivity": "最近活动：{date}",
+  "loadMore": "加载更多",
+  "retry": "重试",
+  "states": {
+    "error": "无法加载此部分，请重试。",
+    "notFound": "此信息不可用，或你已没有访问权限。"
+  },
+  "emptyAgenda": "所有任务都已完成，下一项任务将在此显示。",
+  "emptyRoles": "此角色下暂无课程或班级。",
+  "emptyLearning": "通过邀请码加入班级，或探索第一门课程。",
+  "emptyTeaching": "创建第一门课程、班级或测验。你现在就可以开始教学。",
+  "browse": "浏览课程目录",
+  "welcome": "一个账号，两种成长方式",
+  "welcomeDescription": "学习新知识或分享你的所学。学习和教学活动将在此汇总。",
+  "admin": "管理",
+  "adminDescription": "打开管理门户以管理平台。",
+  "openAdmin": "进入管理",
+  "mockNotice": "用于评审的概览示例数据。各区域工作区仍使用各自的数据。",
+  "unavailable": "概览暂不可用。你仍然可以进入学习和教学区域。"
+}

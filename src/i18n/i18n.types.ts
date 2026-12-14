@@ -1,3 +1,4 @@
+import type overview from "./messages/en/overview.json";
 import type classroom from "./messages/en/classroom.json";
 import type practiceModes from "./messages/en/practiceModes.json";
 import type workbooks from "./messages/en/workbooks.json";
@@ -61,6 +62,7 @@ export type AppMessages = {
   notification: typeof notification;
   learning: typeof learning;
   home: typeof home;
+  overview: typeof overview;
   marketing: typeof marketing;
   videoStudy: typeof videoStudy;
 };

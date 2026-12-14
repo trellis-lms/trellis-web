@@ -1,6 +1,7 @@
 /** The instructor area under /studio (LMS mock). */
 export const STUDIO_ROUTES = {
   studio: "/studio",
+  studioHome: "/studio/home",
   studioSessions: "/studio/assessment-sessions",
   studioNewSession: "/studio/assessment-sessions/new",
   studioSession: (id: string, section = "overview") =>

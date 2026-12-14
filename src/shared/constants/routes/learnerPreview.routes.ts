@@ -1,6 +1,8 @@
 export const LEARNER_PREVIEW_ROUTES = {
   courses: "/learner-preview/courses",
   home: "/learner-preview",
+  classes: "/learner-preview/classes",
+  assignments: "/learner-preview/assignments",
   course: (slug: string) => `/learner-preview/courses/${encodeURIComponent(slug)}`,
   lesson: (slug: string, id: string) =>
     `/learner-preview/courses/${encodeURIComponent(slug)}?lesson=${encodeURIComponent(id)}`,
