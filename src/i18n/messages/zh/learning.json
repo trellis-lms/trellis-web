@@ -17,11 +17,16 @@
     "promoAction": "浏览课程目录",
     "studioPromoTitle": "打造更好的课程",
     "studioPromoDescription": "用 Trellis LMS 创建、整理并发布学习内容。",
-    "studioPromoAction": "查看指南",
-    "menu": "菜单"
+    "studioPromoAction": "创建课程",
+    "menu": "菜单",
+    "selfStudyLabel": "自主学习",
+    "teachingManagementLabel": "教学管理",
+    "contentToolsLabel": "内容与工具",
+    "reportsLabel": "报告",
+    "organizationLabel": "组织"
   },
   "nav": {
-    "dashboard": "概览",
+    "dashboard": "首页",
     "myCourses": "我的课程",
     "catalog": "课程目录",
     "progress": "学习进度",
@@ -53,7 +58,9 @@
     "workbooks": "学习作业本",
     "revisions": "反馈与修订",
     "classroom": "课堂",
-    "practiceModes": "练习模式"
+    "practiceModes": "练习模式",
+    "assignmentsAndTests": "作业与测验",
+    "studyPacks": "学习资料包"
   },
   "languages": {
     "english": "英语",
