@@ -1,3 +1,4 @@
+import { overviewRoutes } from "./overview.handlers";
 import { authRoutes } from "./auth.handlers";
 import { authSettingsRoutes } from "./authSettings.handlers";
 import { configRoutes } from "./config.handlers";
@@ -12,4 +13,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.NOTIFICATION]: notificationRoutes,
   [MOCK_DOMAIN.CONFIG]: configRoutes,
   [MOCK_DOMAIN.VIDEO]: videoRoutes,
+  [MOCK_DOMAIN.OVERVIEW]: overviewRoutes,
 };

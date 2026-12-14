@@ -1,5 +1,8 @@
 "use client";
 
+import { useMe } from "@/entities/auth/auth.queries";
+import { isOverviewAvailable } from "@/entities/overview/overview.utils";
+import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
 import { AdminNavigationLink } from "@/features/auth/forms/AdminNavigationLink";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
 import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
@@ -36,14 +39,16 @@ const NAV: readonly NavEntry[] = [
 
 export function AppHeader() {
   const t = useTranslations("home.nav");
+  const me = useMe();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-sticky scroll-raise border-b border-border bg-surface">
       <Container className="flex h-16 items-center gap-3 lg:gap-4">
-        {/* The logo always returns to the landing page, from every screen that shows this header. */}
-
-        <Link href={SITE_ROUTES.home} className="flex shrink-0 items-center gap-2">
+        <Link
+          href={me.data && isOverviewAvailable() ? OVERVIEW_ROUTES.home : SITE_ROUTES.home}
+          className="flex shrink-0 items-center gap-2"
+        >
           <span className="grid size-8 place-items-center rounded-control bg-info-subtle text-fg-brand">
             <Icon icon={GraduationCap} size="md" />
           </span>
