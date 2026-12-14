@@ -8,7 +8,7 @@ import {
   type CourseDetail,
   type CourseInProgress,
   type CoursePublicDetail,
-  type CourseSummary,
+  type CourseListItem,
   type MyCourseRow,
 } from "./course.types";
 import {
@@ -28,7 +28,7 @@ import {
 const MINUTES_PER_HOUR = 60;
 const SECONDS_PER_MINUTE = 60;
 
-export const CATALOG_COURSES: readonly CourseSummary[] = [
+export const CATALOG_COURSES: readonly CourseListItem[] = [
   {
     slug: "english-everyday-communication",
     title: "English for Everyday Communication",

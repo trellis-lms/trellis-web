@@ -10,7 +10,7 @@ import { NotificationDetailDocument } from "@/entities/notification/notification
 import type {
   NotificationDetail,
   NotificationPage,
-  NotificationSummary,
+  NotificationListItem,
 } from "@/entities/notification/notification.types";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
@@ -47,7 +47,7 @@ function visibleTo(notification: StoredNotification, user: SeedUser): boolean {
   );
 }
 
-const toSummary = (notification: StoredNotification): NotificationSummary => ({
+const toListItem = (notification: StoredNotification): NotificationListItem => ({
   code: notification.code,
   title: notification.title,
   severity: notification.severity,
@@ -120,7 +120,7 @@ export const notificationRoutes: MockRoute[] = [
       const first = firstParam(query);
       const hasNext = offset + first < matches.length;
       const page: NotificationPage = {
-        items: matches.slice(offset, offset + first).map(toSummary),
+        items: matches.slice(offset, offset + first).map(toListItem),
         hasNext,
         ...(hasNext ? { nextCursor: encodeCursor(offset + first) } : {}),
       };
