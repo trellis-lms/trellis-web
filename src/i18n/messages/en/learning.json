@@ -17,11 +17,16 @@
     "promoAction": "Browse Catalog",
     "studioPromoTitle": "Create Better Courses",
     "studioPromoDescription": "Build, organise, and publish learning experiences with Trellis LMS.",
-    "studioPromoAction": "View Guides",
-    "menu": "Menu"
+    "studioPromoAction": "Create a course",
+    "menu": "Menu",
+    "selfStudyLabel": "Self-study",
+    "teachingManagementLabel": "Teaching management",
+    "contentToolsLabel": "Content & tools",
+    "reportsLabel": "Reports",
+    "organizationLabel": "Organization"
   },
   "nav": {
-    "dashboard": "Dashboard",
+    "dashboard": "Home",
     "myCourses": "My Courses",
     "catalog": "Catalog",
     "progress": "Progress",
@@ -53,7 +58,9 @@
     "workbooks": "Workbooks",
     "revisions": "Feedback and revisions",
     "classroom": "Classroom",
-    "practiceModes": "Practice modes"
+    "practiceModes": "Practice modes",
+    "assignmentsAndTests": "Assignments & tests",
+    "studyPacks": "Study packs"
   },
   "languages": {
     "english": "English",

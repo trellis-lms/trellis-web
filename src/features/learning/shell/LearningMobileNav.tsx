@@ -44,46 +44,53 @@ export function LearningMobileNav({
       >
         <LearningAreaLinks role={role} mobile />
         <nav aria-label={t("navLabel")}>
-          <ul className="grid gap-1">
-            {groups
-              .flatMap((group) => group.items)
-              .map((item) => (
-                <li key={item.key}>
-                  {item.isDisabled ? (
-                    <span
-                      role="link"
-                      aria-disabled="true"
-                      title={tNav("previewSoon")}
-                      className={cn(MOBILE_NAV_ITEM_CLASSES, "text-fg-subtle")}
-                    >
-                      <Icon icon={item.icon} size="sm" />
-                      {tNav(item.key)}
-                    </span>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      aria-current={
-                        pathname === item.href ||
-                        (item.matchDescendants && pathname.startsWith(`${item.href}/`))
-                          ? "page"
-                          : undefined
-                      }
-                      className={cn(
-                        MOBILE_NAV_ITEM_CLASSES,
-                        "w-full text-fg-muted hover:bg-surface-hover hover:text-fg",
-                        (pathname === item.href ||
-                          (item.matchDescendants && pathname.startsWith(`${item.href}/`))) &&
-                          "bg-info-subtle font-medium text-fg-brand",
-                      )}
-                    >
-                      <Icon icon={item.icon} size="sm" />
-                      {tNav(item.key)}
-                    </Link>
-                  )}
-                </li>
-              ))}
-          </ul>
+          {groups.map((group, index) => (
+            <section key={group.titleKey ?? index} className="mb-4">
+              {group.titleKey ? (
+                <h2 className="mb-2 border-t border-border px-3 pt-4 text-xs text-fg-subtle">
+                  {t(group.titleKey)}
+                </h2>
+              ) : null}
+              <ul className="grid gap-1">
+                {group.items.map((item) => (
+                  <li key={item.key}>
+                    {item.isDisabled ? (
+                      <span
+                        role="link"
+                        aria-disabled="true"
+                        title={tNav("previewSoon")}
+                        className={cn(MOBILE_NAV_ITEM_CLASSES, "text-fg-subtle")}
+                      >
+                        <Icon icon={item.icon} size="sm" />
+                        {tNav(item.key)}
+                      </span>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={
+                          pathname === item.href ||
+                          (item.matchDescendants && pathname.startsWith(`${item.href}/`))
+                            ? "page"
+                            : undefined
+                        }
+                        className={cn(
+                          MOBILE_NAV_ITEM_CLASSES,
+                          "w-full text-fg-muted hover:bg-surface-hover hover:text-fg",
+                          (pathname === item.href ||
+                            (item.matchDescendants && pathname.startsWith(`${item.href}/`))) &&
+                            "bg-info-subtle font-medium text-fg-brand",
+                        )}
+                      >
+                        <Icon icon={item.icon} size="sm" />
+                        {tNav(item.key)}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </nav>
       </MobileNavPanel>
     </InternationalizationProvider>

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
-import { BookOpen, GraduationCap, LogOut, CircleUserRound } from "@/ui/icons/lucide";
+import { BookOpen, GraduationCap, LogOut, CircleUserRound, Home } from "@/ui/icons/lucide";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { useLogout } from "@/entities/auth/auth.queries";
 import { SHELL_ROLES, type ShellRole } from "@/entities/learning/learning.constants";
@@ -12,6 +12,8 @@ import { useRouter } from "@/i18n/navigation";
 import { useOptionalInstructorPreview } from "../studio/shared/preview/InstructorPreviewContext";
 import { useWorkspaceNavigation } from "../shared/WorkspaceNavigationContext";
 import { learningDestination } from "./learningMode.navigation";
+import { isOverviewAvailable } from "@/entities/overview/overview.utils";
+import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
 const MENU_ALIGNMENT = "end";
 const MENU_DIVIDER = { type: "divider" } as const;
 
@@ -62,6 +64,9 @@ export function LearningAccountMenu({ role }: { role: ShellRole }) {
         </div>
       }
       items={[
+        ...(isOverviewAvailable()
+          ? [{ label: t("overview"), icon: Home, onClick: () => navigate(OVERVIEW_ROUTES.home) }]
+          : []),
         {
           label: t("learn"),
           icon: BookOpen,
@@ -71,7 +76,7 @@ export function LearningAccountMenu({ role }: { role: ShellRole }) {
         {
           label: t("teach"),
           icon: GraduationCap,
-          onClick: () => navigate(STUDIO_ROUTES.studio),
+          onClick: () => navigate(STUDIO_ROUTES.studioHome),
           description: role === SHELL_ROLES.INSTRUCTOR ? t("currentMode") : undefined,
         },
         MENU_DIVIDER,

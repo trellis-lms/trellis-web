@@ -42,6 +42,7 @@ function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
+    pathname === STUDIO_ROUTES.studioHome ||
     pathname === STUDIO_ROUTES.studioSessions ||
     pathname === STUDIO_ROUTES.studioNewSession ||
     pathname.startsWith(`${STUDIO_ROUTES.studioSessions}/`) ||

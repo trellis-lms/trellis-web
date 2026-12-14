@@ -17,11 +17,16 @@
     "promoAction": "Xem danh mục",
     "studioPromoTitle": "Xây khoá học tốt hơn",
     "studioPromoDescription": "Soạn, sắp xếp và xuất bản nội dung học tập với Trellis LMS.",
-    "studioPromoAction": "Xem hướng dẫn",
-    "menu": "Menu"
+    "studioPromoAction": "Tạo khoá học",
+    "menu": "Menu",
+    "selfStudyLabel": "Tự học",
+    "teachingManagementLabel": "Quản lý học tập",
+    "contentToolsLabel": "Nội dung & công cụ",
+    "reportsLabel": "Báo cáo",
+    "organizationLabel": "Tổ chức"
   },
   "nav": {
-    "dashboard": "Tổng quan",
+    "dashboard": "Trang chủ",
     "myCourses": "Khoá học của tôi",
     "catalog": "Danh mục",
     "progress": "Tiến độ",
@@ -53,7 +58,9 @@
     "workbooks": "Workbook",
     "revisions": "Phản hồi và bài sửa",
     "classroom": "Phiên lớp",
-    "practiceModes": "Chế độ luyện tập"
+    "practiceModes": "Chế độ luyện tập",
+    "assignmentsAndTests": "Bài tập & kiểm tra",
+    "studyPacks": "Bộ tài liệu tự học"
   },
   "languages": {
     "english": "Tiếng Anh",

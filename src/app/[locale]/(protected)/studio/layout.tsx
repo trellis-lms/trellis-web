@@ -14,9 +14,5 @@ export default async function StudioLayout({ children }: { children: ReactNode }
   ) : (
     children
   );
-  return (
-    <LearningShell role={SHELL_ROLES.INSTRUCTOR} instructorPreview={mockedDomains().has(MOCK_DOMAIN.AUTH)}>
-      {content}
-    </LearningShell>
-  );
+  return <LearningShell role={SHELL_ROLES.INSTRUCTOR}>{content}</LearningShell>;
 }

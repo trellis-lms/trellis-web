@@ -127,5 +127,22 @@
     "languageStudy": "语言学科（可选）",
     "emptyQuestions": "此题库暂无题目",
     "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
+  },
+  "overview": "我的概览",
+  "home": {
+    "title": "教学首页",
+    "description": "在此查看您的课程、待批改作业和课堂安排。",
+    "create": {
+      "course": "创建课程",
+      "class": "创建班级",
+      "test": "创建测验"
+    },
+    "emptyTitle": "开始您的教学之旅",
+    "emptyDescription": "创建第一个课程、班级或测验，无需管理员审批。",
+    "courses": "我的课程",
+    "grading": "待批改",
+    "sessions": "今日课堂",
+    "today": "今天",
+    "noSessions": "今天没有安排课堂。"
   }
 }
