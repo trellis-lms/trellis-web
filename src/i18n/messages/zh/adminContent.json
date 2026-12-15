@@ -15,7 +15,7 @@
   },
   "impacts": {
     "approveQuestions": "验证答案和来源后，一次性批准列出的所有草稿。不会发布课程、修改成绩或替换已用于作答的版本。",
-    "rejectQuestions": "拒绝列出的草稿并记录原因。已批准题目及学习者作答仍保留在历史中。",
+    "rejectQuestions": "拒绝列出的草稿并记录原因。已批准题目及学员作答仍保留在历史中。",
     "approveRights": "登记此来源经审核的许可和证据。批准使用权不代表文档处理、搜索更新或生成题目审核已完成。",
     "revokeRights": "在预览中立即阻止新 AI 工作及结果显示使用此来源，即使搜索仍有旧副本。相关题目和产物需复核，历史记录会保留。"
   },
@@ -26,7 +26,7 @@
   "selectedQuestions": "已选 {count} 个草稿",
   "selectQuestion": "选择草稿",
   "questionRevision": "题目版本 {version}",
-  "pinnedNote": "此已批准版本已用于学习者作答，只能查看。如需修改，请通过编写流程创建独立版本。",
+  "pinnedNote": "此已批准版本已用于学员作答，只能查看。如需修改，请通过编写流程创建独立版本。",
   "sourceBlocked": "此资料暂不可使用。请负责人检查使用许可并完成文档处理后再审核内容。",
   "sourceReadyNote": "经审核的使用权允许在所属组织内使用此来源。AI 工作仍需检查范围、登记版本和预算。",
   "reviewAnswer": "查看答案和说明",
@@ -34,7 +34,7 @@
   "missingAnswer": "未登记有效答案",
   "verifyAnswer": "我已验证 {title} 的答案和来源",
   "answersRestricted": "答案需要独立的审核权限，此视图不显示答案。",
-  "objective": "学习者练习内容",
+  "objective": "学员练习内容",
   "difficultyEstimate": "预估难度",
   "qualityEstimate": "预估质量",
   "estimateScore": "{score} / 100 · 估计值",
@@ -45,7 +45,7 @@
   "flags": {
     "answer": "缺少答案或答案与选项不符。",
     "duplicate": "此题目与组内另一题重复。",
-    "ambiguous": "学习者可能对题目产生不同理解。",
+    "ambiguous": "学员可能对题目产生不同理解。",
     "distractor": "部分答案选项需要修改。"
   },
   "generationHistory": "相关 AI 工作",

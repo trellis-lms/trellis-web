@@ -36,7 +36,7 @@
   "runtime": {
     "personalClass": "Lớp cá nhân",
     "chooseClass": "Chọn lớp",
-    "classRequired": "Chọn lớp đang hoạt động có thành viên. Hãy tạo lớp và mời người học trước.",
+    "classRequired": "Chọn lớp đang hoạt động có thành viên. Hãy tạo lớp và mời học viên trước.",
     "dueAt": "Hạn nộp (UTC, tùy chọn)",
     "latePolicy": "Nộp muộn",
     "reject": "Từ chối sau hạn nộp",
