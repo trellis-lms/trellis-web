@@ -19,7 +19,7 @@ export const AI_MODELS = [
   { id: AI_MODEL_IDS.COMPACT, name: "Core Compact" },
 ] as const;
 export const AI_DRAFT_OUTPUT =
-  "Draft reading question: What does the library notice ask students to do? Review the source and answer before using this draft.";
+  "Draft reading question: What does the library notice ask learners to do? Review the source and answer before using this draft.";
 
 export function createAiModel(): AiModel {
   const common = {

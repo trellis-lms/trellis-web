@@ -491,7 +491,7 @@
     "confirmTitle": "Xác nhận bản ghi điểm này?",
     "currentScore": "Điểm đang ghi nhận",
     "newScore": "Điểm đề xuất",
-    "confirmationImpact": "Thêm điểm vào lịch sử của bài nộp và rubric đã chốt. Học sinh chỉ thấy phản hồi khi được công bố theo quyền phù hợp.",
+    "confirmationImpact": "Thêm điểm vào lịch sử của bài nộp và rubric đã chốt. Học viên chỉ thấy phản hồi khi được công bố theo quyền phù hợp.",
     "reviewLatest": "Tôi đã kiểm tra lịch sử điểm mới nhất và muốn thử lại với đề xuất này.",
     "confirm": "Tôi đã kiểm tra học viên, bài kiểm tra, các tiêu chí và thay đổi điểm.",
     "confirmRecord": "Ghi điểm trong mô phỏng",
@@ -884,7 +884,7 @@
     "policyNote": "Quy tắc mẫu: chuyển trạng thái bằng thao tác rõ ràng; chặn đóng, hủy và lưu trữ khi đang có lượt làm. Không xếp hạng, giám sát hay xóa vĩnh viễn tự động.",
     "simulateComplete": "Kịch bản: hoàn tất lượt làm mẫu",
     "resetSelection": "Bỏ chọn",
-    "eligibilityNote": "Người học đang hoạt động trong lớp đã chọn hoặc phiên bản khóa học đã công bố có thể tham gia. Danh sách được chốt khi công bố; thành viên đã xóa không được mở lượt mới.",
+    "eligibilityNote": "Học viên đang hoạt động trong lớp đã chọn hoặc phiên bản khóa học đã công bố có thể tham gia. Danh sách được chốt khi công bố; thành viên đã xóa không được mở lượt mới.",
     "states": {
       "draft": "Bản nháp",
       "scheduled": "Đã lên lịch",
