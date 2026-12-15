@@ -14,8 +14,8 @@ export function addSessionSamples(model: InstructorModel): InstructorModel {
     versionId,
     assessmentId: GRADING_MANUAL_ASSESSMENT_ID,
     cohortId: "cohort-foundations",
-    studentId: "1002",
-    studentName: "Minh Anh",
+    learnerUserId: "1002",
+    learnerName: "Minh Anh",
     submittedAt: "2026-12-02T08:00:00Z",
     answers: [
       {
@@ -31,14 +31,14 @@ export function addSessionSamples(model: InstructorModel): InstructorModel {
     .filter((l) => l.courseSlug === courseSlug && l.state === "active" && l.versionId === versionId)
     .map((l) => ({
       learnerId: l.id,
-      userId: l.studentId,
+      userId: l.learnerUserId,
       name: l.name,
       cohortId: l.cohortId,
-      attemptIds: l.studentId === "1002" ? [attempt.id] : [],
+      attemptIds: l.learnerUserId === "1002" ? [attempt.id] : [],
       restricted: false,
       invalidated: false,
-      started: l.studentId === "1002",
-      attemptId: l.studentId === "1002" ? attempt.id : null,
+      started: l.learnerUserId === "1002",
+      attemptId: l.learnerUserId === "1002" ? attempt.id : null,
       alias: "",
       aliasHistory: [],
     }));

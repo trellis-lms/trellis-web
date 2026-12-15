@@ -26,7 +26,7 @@
     "description": "使用学习时的同一账户进行私人教学。从班级或题目开始，无需先建课程、付费订阅或管理员批准。",
     "class": {
       "title": "创建第一个班级",
-      "description": "邀请学生，集中管理作业和学习进度。",
+      "description": "邀请学员，集中管理作业和学习进度。",
       "action": "我的班级"
     },
     "bank": {
@@ -36,7 +36,7 @@
     },
     "homework": {
       "title": "准备作业",
-      "description": "选择题目并设置学生查看反馈的时间。",
+      "description": "选择题目并设置学员查看反馈的时间。",
       "action": "作业"
     },
     "import": {
@@ -62,10 +62,10 @@
     "archive": "归档班级",
     "archiveNote": "此班级现在只读。邀请已撤销，学习结果仍保留。",
     "personal": "个人班级",
-    "invitations": "学生邀请",
+    "invitations": "学员邀请",
     "invite": "创建邀请码",
-    "inviteNote": "模拟邀请码仅适用于本班级，按所示日期到期且只能使用一次。请分享给另一名符合条件的模拟学生；邀请码不会授予教学权限。",
-    "noInvitations": "暂无邀请。创建邀请码邀请第一名学生。",
+    "inviteNote": "模拟邀请码仅适用于本班级，按所示日期到期且只能使用一次。请分享给另一名符合条件的模拟学员；邀请码不会授予教学权限。",
+    "noInvitations": "暂无邀请。创建邀请码邀请第一名学员。",
     "invitationStates": {
       "pending": "待接受",
       "accepted": "已接受",
@@ -76,21 +76,21 @@
     "copyCode": "复制邀请码",
     "copied": "已复制",
     "revoke": "撤销邀请",
-    "members": "学生（{count}）",
-    "noMembers": "暂无学生加入。接受邀请的学生将显示在此处。",
+    "members": "学员（{count}）",
+    "noMembers": "暂无学员加入。接受邀请的学员将显示在此处。",
     "remove": "移出班级",
-    "formerMembers": "曾加入的学生",
-    "retainedHistory": "移出学生或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
+    "formerMembers": "曾加入的学员",
+    "retainedHistory": "移出学员或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
     "confirm": "确认",
     "clock": "邀请日期 · 示例场景",
     "clockInitial": "初始示例日期",
     "clockLater": "较晚示例日期 · 邀请已过期",
-    "descriptionIntro": "创建并管理你的私人班级、邀请和学生。",
+    "descriptionIntro": "创建并管理你的私人班级、邀请和学员。",
     "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。"
   },
   "enrollment": {
     "title": "加入私人班级",
-    "description": "输入导师分享的邀请码。加入仅授予学生访问权限；班级所有者不能以学生身份加入自己的班级。",
+    "description": "输入导师分享的邀请码。加入仅授予学员访问权限；班级所有者不能以学员身份加入自己的班级。",
     "code": "邀请码",
     "join": "加入班级",
     "joined": "你已加入班级，导师现在可以看到你的成员身份。",
@@ -127,5 +127,22 @@
     "languageStudy": "语言学科（可选）",
     "emptyQuestions": "此题库暂无题目",
     "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
+  },
+  "overview": "我的概览",
+  "home": {
+    "title": "教学首页",
+    "description": "在此查看您的课程、待批改作业和课堂安排。",
+    "create": {
+      "course": "创建课程",
+      "class": "创建班级",
+      "test": "创建测验"
+    },
+    "emptyTitle": "开始您的教学之旅",
+    "emptyDescription": "创建第一个课程、班级或测验，无需管理员审批。",
+    "courses": "我的课程",
+    "grading": "待批改",
+    "sessions": "今日课堂",
+    "today": "今天",
+    "noSessions": "今天没有安排课堂。"
   }
 }

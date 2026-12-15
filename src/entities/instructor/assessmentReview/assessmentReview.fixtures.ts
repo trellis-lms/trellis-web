@@ -136,8 +136,8 @@ export function addAssessmentSamples(model: InstructorModel): InstructorModel {
         courseSlug: INSTRUCTOR_COURSE_IDS.CHINESE,
         cohortId: "cohort-foundations",
         versionId: `${INSTRUCTOR_COURSE_IDS.CHINESE}:v1`,
-        studentId: "1002",
-        studentName: "Minh Anh",
+        learnerUserId: "1002",
+        learnerName: "Minh Anh",
         assessmentId: ASSESSMENT_REVIEW_ID,
         submittedAt: "2026-12-02T08:00:00Z",
         answers: [

@@ -8,7 +8,7 @@ export type RuntimeActor = {
   name: string;
   now: string;
   available: boolean;
-  institutionalStudentId?: string;
+  institutionalLearnerId?: string;
 };
 import type { StructuredResponse } from "./question.interactions";
 import type { WorkbookProgress } from "../workbooks/workbook.types";

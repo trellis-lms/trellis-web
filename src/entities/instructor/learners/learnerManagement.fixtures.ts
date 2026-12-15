@@ -13,7 +13,7 @@ export function createManagedLearners(
     for (const [index, member] of cohort.members.entries())
       rows.push({
         id: `learner-${cohort.id}-${member.id}`,
-        studentId: member.id,
+        learnerUserId: member.id,
         name: member.name,
         email: `learner${member.id}@example.test`,
         courseSlug: course.course.slug,
@@ -33,7 +33,7 @@ export function createManagedLearners(
   if (course && cohort) {
     rows.push({
       id: "learner-request-1",
-      studentId: "1010",
+      learnerUserId: "1010",
       name: "Avery Chen",
       email: "avery@example.test",
       courseSlug: course.course.slug,
@@ -49,7 +49,7 @@ export function createManagedLearners(
     });
     rows.push({
       id: "learner-invite-1",
-      studentId: "1011",
+      learnerUserId: "1011",
       name: "Morgan Lee",
       email: "morgan@example.test",
       courseSlug: course.course.slug,

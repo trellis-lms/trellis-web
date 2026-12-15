@@ -10,7 +10,7 @@ export type LearnerAction = (typeof LEARNER_ACTIONS)[keyof typeof LEARNER_ACTION
 export type ManagementError = (typeof MANAGEMENT_ERRORS)[keyof typeof MANAGEMENT_ERRORS];
 export type ManagedLearner = {
   id: string;
-  studentId: string;
+  learnerUserId: string;
   name: string;
   email: string;
   courseSlug: string;

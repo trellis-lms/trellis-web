@@ -48,7 +48,7 @@ A hand edit to one of them **is** a finding ("Generated file edited by hand").
    it calls, a `<d>.api.ts` change against `shared/api/http.ts`.
 3. `standards/typescript.md` — the rule list. Keep it open; cite rule titles in findings.
 4. Only when the change adds an entity, feature, locale, message namespace, feature flag or e2e
-   test: the matching entry of "How to add..." in `../../AGENTS.md`, which lists the edit points a
+   test: the matching entry of "How to add..." in `../../docs/guide/how-to-add.md`, which lists the edit points a
    change of that kind must touch. A missing edit point is a finding.
 
 ---

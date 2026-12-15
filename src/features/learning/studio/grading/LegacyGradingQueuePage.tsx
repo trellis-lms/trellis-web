@@ -55,7 +55,7 @@ function SubmissionCard({ row }: { row: SubmissionRow }) {
     <article className="flex flex-wrap items-start gap-4 rounded-card border border-border bg-surface p-4">
       <div className="min-w-0 flex-1 basis-64">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-sm font-semibold text-fg">{row.studentName}</h2>
+          <h2 className="text-sm font-semibold text-fg">{row.learnerName}</h2>
           <Badge variant={submissionTone(isWaiting)} label={tStates(row.state)} />
         </div>
         <p className="mt-0.5 text-xs text-fg-muted">{row.assessmentTitle}</p>

@@ -33,7 +33,7 @@ export function CertificatesPage() {
                   <Icon icon={Award} size="md" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-sm font-semibold text-fg">{row.studentName}</h2>
+                  <h2 className="text-sm font-semibold text-fg">{row.learnerName}</h2>
                   <p className="text-xs text-fg-muted">{row.courseTitle}</p>
                   <p className="mt-1 text-xs text-fg-subtle">
                     {t("issuedOn", { date: dateLabel(row.issuedAt, SHORT_DATE) })}

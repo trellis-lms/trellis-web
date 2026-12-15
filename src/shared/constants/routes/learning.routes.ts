@@ -1,6 +1,8 @@
 /** Course discovery and the learner area under /learn (LMS mock). */
 export const LEARNING_ROUTES = {
   learn: "/learn",
+  myClasses: "/learn/classes",
+  assignments: "/learn/assignments",
   catalog: "/learn/catalog",
   learnCourse: (courseSlug: string) => `/learn/courses/${encodeURIComponent(courseSlug)}`,
   myCourses: "/learn/courses",

@@ -39,7 +39,7 @@
     "delayedRecovery": "Phục hồi lỗi sau thời gian chờ"
   },
   "errors": {
-    "modeAccess": "Đăng nhập bằng tài khoản học sinh có quyền truy cập.",
+    "modeAccess": "Đăng nhập bằng tài khoản học viên có quyền truy cập.",
     "modeStale": "Yêu cầu đã thay đổi. Hãy thử lại.",
     "modeSource": "Nguồn không khả dụng hoặc đã bị thu hồi quyền.",
     "modeCount": "Không đủ câu hỏi phù hợp.",

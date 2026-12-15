@@ -23,7 +23,8 @@ export function applyRevision(
   if (!actor.available || !submission || !Number.isFinite(Date.parse(actor.now))) return fail(E.ACCESS);
   const instructor = canGradeSubmission(model, actor.instructor.persona, submission, actor.userId);
   const learner =
-    (submission.studentId === actor.userId || submission.studentId === actor.institutionalStudentId) &&
+    (submission.learnerUserId === actor.userId ||
+      submission.learnerUserId === actor.institutionalLearnerId) &&
     submission.actorId === actor.userId;
   if (!instructor && !learner) return fail(E.ACCESS);
   if (submission.revision !== command.expectedRevision) return fail(E.STALE);

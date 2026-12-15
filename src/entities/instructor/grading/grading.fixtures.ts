@@ -77,8 +77,8 @@ export function createGradingSubmissions(): GradingSubmission[] {
     {
       id: "sub-1",
       revision: 1,
-      studentId: "1002",
-      studentName: "Minh Anh",
+      learnerUserId: "1002",
+      learnerName: "Minh Anh",
       cohortId: "cohort-foundations",
       courseSlug: chinese,
       courseVersionId: `${chinese}:v1`,
@@ -93,8 +93,8 @@ export function createGradingSubmissions(): GradingSubmission[] {
     {
       id: "sub-2",
       revision: 1,
-      studentId: "1004",
-      studentName: "Jamie Park",
+      learnerUserId: "1004",
+      learnerName: "Jamie Park",
       cohortId: "cohort-foundations",
       courseSlug: chinese,
       courseVersionId: `${chinese}:v1`,
@@ -119,8 +119,8 @@ export function createGradingSubmissions(): GradingSubmission[] {
     {
       id: "sub-3",
       revision: 1,
-      studentId: "1007",
-      studentName: "Taylor Reed",
+      learnerUserId: "1007",
+      learnerName: "Taylor Reed",
       cohortId: "cohort-lab",
       courseSlug: research,
       courseVersionId: `${research}:v1`,

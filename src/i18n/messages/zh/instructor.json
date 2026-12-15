@@ -491,7 +491,7 @@
     "confirmTitle": "确认此评分记录？",
     "currentScore": "当前记录分数",
     "newScore": "建议分数",
-    "confirmationImpact": "为固定的提交版本与量表追加评分。学生仅在获授权且符合策略的公布后看到反馈。",
+    "confirmationImpact": "为固定的提交版本与量表追加评分。学员仅在获授权且符合策略的公布后看到反馈。",
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
     "confirmRecord": "在预览中记录分数",
@@ -884,7 +884,7 @@
     "policyNote": "示例规则：显式切换状态；存在进行中的作答时，禁止关闭、取消或归档。不自动排名、监控或永久删除。",
     "simulateComplete": "场景：完成示例作答",
     "resetSelection": "清除选择",
-    "eligibilityNote": "所选班级或已发布课程版本中的有效学习者可参与。发布时固定参与者快照；移除成员后无法开始新作答。",
+    "eligibilityNote": "所选班级或已发布课程版本中的有效学员可参与。发布时固定参与者快照；移除成员后无法开始新作答。",
     "states": {
       "draft": "草稿",
       "scheduled": "已安排",

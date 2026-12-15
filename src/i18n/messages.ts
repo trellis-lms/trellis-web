@@ -34,6 +34,7 @@ export const NAMESPACES = [
   "notification",
   "learning",
   "home",
+  "overview",
   "marketing",
   "videoStudy",
 ] as const;

@@ -4,7 +4,7 @@ import { useOptionalInstructorPreview } from "../shared/preview/InstructorPrevie
 const Preview = dynamic(() =>
   import("./InstructorLearnersPage").then((module) => module.InstructorLearnersPage),
 );
-const Legacy = dynamic(() => import("./LegacyStudentsPage").then((module) => module.LegacyStudentsPage));
-export function StudentsPage() {
+const Legacy = dynamic(() => import("./LegacyLearnersPage").then((module) => module.LegacyLearnersPage));
+export function LearnersPage() {
   return useOptionalInstructorPreview() ? <Preview /> : <Legacy />;
 }

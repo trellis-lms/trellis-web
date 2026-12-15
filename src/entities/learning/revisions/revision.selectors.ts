@@ -19,14 +19,14 @@ export function revisionRoot(
     if (
       !parent ||
       !request ||
-      parent.studentId !== current.studentId ||
+      parent.learnerUserId !== current.learnerUserId ||
       parent.sessionId !== current.sessionId ||
       parent.cohortId !== current.cohortId ||
       parent.rubricId !== current.rubricId ||
       parent.assessmentId !== current.assessmentId ||
       parent.questionRevisionId !== current.questionRevisionId ||
       JSON.stringify(parent.source) !== JSON.stringify(current.source) ||
-      info.authorId !== (current.actorId ?? current.studentId) ||
+      info.authorId !== (current.actorId ?? current.learnerUserId) ||
       parent.actorId !== current.actorId ||
       info.number !== (parent.revisionInfo?.number ?? 1) + 1 ||
       info.rootId !== (parent.revisionInfo?.rootId ?? parent.id)
@@ -53,7 +53,7 @@ export function releasedGrade(model: InstructorModel, submissionId: string) {
   const submission = model.gradingSubmissions.find((s) => s.id === submissionId);
   if (!submission) return null;
   const session = model.assessmentSessions.find((s) => s.id === submission.sessionId);
-  const participant = session?.participants.find((p) => p.userId === submission.studentId);
+  const participant = session?.participants.find((p) => p.userId === submission.learnerUserId);
   if (
     !session ||
     !participant ||

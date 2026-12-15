@@ -127,5 +127,22 @@
     "languageStudy": "Môn ngôn ngữ (không bắt buộc)",
     "emptyQuestions": "Ngân hàng chưa có câu hỏi",
     "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn. Bạn có thể liên kết khóa học sau."
+  },
+  "overview": "Tổng quan",
+  "home": {
+    "title": "Trang chủ giảng dạy",
+    "description": "Các khóa học, bài chờ chấm và phiên học của bạn.",
+    "create": {
+      "course": "Tạo khóa học",
+      "class": "Tạo lớp học",
+      "test": "Tạo bài kiểm tra"
+    },
+    "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
+    "emptyDescription": "Tạo khóa học, lớp hoặc bài kiểm tra đầu tiên. Không cần quản trị viên phê duyệt.",
+    "courses": "Khóa học của tôi",
+    "grading": "Bài chờ chấm",
+    "sessions": "Phiên học hôm nay",
+    "today": "Hôm nay",
+    "noSessions": "Hôm nay chưa có phiên học theo lịch."
   }
 }

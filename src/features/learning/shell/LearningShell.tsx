@@ -1,5 +1,10 @@
 "use client";
+import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
+import { LEARNER_PREVIEW_NAV } from "../learner/shared/learnerPreview.navigation";
+import { isOverviewAvailable } from "@/entities/overview/overview.utils";
 import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
+import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
+import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
 
 import {
   Award,
@@ -30,12 +35,8 @@ import { useState, type ReactNode } from "react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { SHELL_ROLES, type ShellRole } from "@/entities/learning/learning.constants";
-import { useOptionalInstructorPreview } from "../studio/shared/preview/InstructorPreviewContext";
-import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 import { LearningAreaLinks } from "./LearningModeLinks";
-import { ASSESSMENT_DRAFT, STUDIO_COURSE } from "@/entities/learning/studio/studio.fixtures";
 import { Link, usePathname } from "@/i18n/navigation";
-import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -65,7 +66,15 @@ export type NavItem = {
 
 export type NavGroup = {
   /** `null` for the first group, which carries no heading. */
-  titleKey: "toolsLabel" | "instructorToolsLabel" | null;
+  titleKey:
+    | "toolsLabel"
+    | "instructorToolsLabel"
+    | "selfStudyLabel"
+    | "teachingManagementLabel"
+    | "contentToolsLabel"
+    | "reportsLabel"
+    | "organizationLabel"
+    | null;
   items: readonly NavItem[];
 };
 
@@ -75,15 +84,17 @@ const LEARNER_NAV: readonly NavGroup[] = [
     items: [
       { key: "dashboard", icon: Home, href: LEARNING_ROUTES.learn },
       { key: "myCourses", icon: BookOpen, href: LEARNING_ROUTES.myCourses },
+      { key: "myClasses", icon: Users, href: LEARNING_ROUTES.myClasses },
+      { key: "assignmentsAndTests", icon: ClipboardCheck, href: LEARNING_ROUTES.assignments },
       { key: "catalog", icon: LayoutGrid, href: LEARNING_ROUTES.catalog },
-      { key: "progress", icon: BarChart3, href: LEARNING_ROUTES.learnProgress },
-      { key: "achievements", icon: Award, href: LEARNING_ROUTES.learnAchievements },
       { key: "messages", icon: MessageSquare, href: LEARNING_ROUTES.learnMessages, hasDot: true },
     ],
   },
   {
-    titleKey: "toolsLabel",
+    titleKey: "selfStudyLabel",
     items: [
+      { key: "progress", icon: BarChart3, href: LEARNING_ROUTES.learnProgress },
+      { key: "achievements", icon: Award, href: LEARNING_ROUTES.learnAchievements },
       { key: "notes", icon: FileText, href: LEARNING_ROUTES.learnNotes },
       { key: "bookmarks", icon: Bookmark, href: LEARNING_ROUTES.learnBookmarks },
       { key: "studyPlan", icon: Calendar, href: LEARNING_ROUTES.learnStudyPlan },
@@ -95,27 +106,37 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
   {
     titleKey: null,
     items: [
-      { key: "dashboard", icon: Home, href: LEARNING_ROUTES.learn },
-      { key: "myCourses", icon: BookOpen, href: STUDIO_ROUTES.studio },
-      { key: "catalog", icon: LayoutGrid, href: LEARNING_ROUTES.catalog },
-      { key: "students", icon: Users, href: STUDIO_ROUTES.studioStudents },
-      { key: "grading", icon: ClipboardCheck, href: STUDIO_ROUTES.studioGrading },
-      { key: "analytics", icon: BarChart3, href: STUDIO_ROUTES.studioAnalytics },
+      { key: "dashboard", icon: Home, href: STUDIO_ROUTES.studioHome },
       { key: "messages", icon: MessageSquare, href: LEARNING_ROUTES.learnMessages, hasDot: true },
     ],
   },
   {
-    titleKey: "instructorToolsLabel",
+    titleKey: "teachingManagementLabel",
     items: [
-      { key: "courseStudio", icon: Pencil, href: STUDIO_ROUTES.studioCourse(STUDIO_COURSE.slug) },
-      { key: "assessmentSessions", icon: ClipboardCheck, href: STUDIO_ROUTES.studioSessions },
-      { key: "assessments", icon: ClipboardCheck, href: STUDIO_ROUTES.studioAssessment(ASSESSMENT_DRAFT.id) },
+      { key: "myClasses", icon: Users, href: STUDIO_ROUTES.studioCohorts },
       { key: "assignments", icon: NotebookPen, href: STUDIO_ROUTES.studioAssignments },
-      { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },
-      { key: "workbooks", icon: NotebookPen, href: WORKBOOK_ROUTES.teaching },
+      { key: "assessments", icon: ClipboardCheck, href: STUDIO_ROUTES.studioAssessments },
+      { key: "assessmentSessions", icon: Calendar, href: STUDIO_ROUTES.studioSessions },
       { key: "classroom", icon: MessageSquare, href: CLASSROOM_ROUTES.teaching },
-      { key: "certificates", icon: Award, href: STUDIO_ROUTES.studioCertificates },
+      { key: "grading", icon: ClipboardCheck, href: STUDIO_ROUTES.studioGrading },
+      { key: "learners", icon: Users, href: STUDIO_ROUTES.studioLearners },
+    ],
+  },
+  {
+    titleKey: "contentToolsLabel",
+    items: [
+      { key: "myCourses", icon: BookOpen, href: STUDIO_ROUTES.studio },
+      { key: "questionBank", icon: Library, href: STUDIO_ROUTES.studioQuestionBank },
       { key: "resources", icon: Folder, href: STUDIO_ROUTES.studioResources },
+      { key: "workbooks", icon: NotebookPen, href: WORKBOOK_ROUTES.teaching },
+    ],
+  },
+  {
+    titleKey: "reportsLabel",
+    items: [
+      { key: "analytics", icon: BarChart3, href: STUDIO_ROUTES.studioAnalytics },
+      { key: "certificates", icon: Award, href: STUDIO_ROUTES.studioCertificates },
+      { key: "activity", icon: FileText, href: STUDIO_ROUTES.studioActivity },
     ],
   },
 ];
@@ -128,7 +149,6 @@ const NAV_ITEM_CLASSES =
 
 export type LearningShellProps = {
   navigation?: readonly NavGroup[];
-  instructorPreview?: boolean;
   role?: ShellRole;
   children: ReactNode;
 };
@@ -138,58 +158,14 @@ export type LearningShellProps = {
  * included — is one rounded white panel. The header is a row inside that panel, not a bar of its
  * own, so the page starts at the same left edge as its own content.
  */
-export function LearningShell({
-  role = SHELL_ROLES.LEARNER,
-  children,
-  instructorPreview = false,
-  navigation,
-}: LearningShellProps) {
-  const preview = useOptionalInstructorPreview();
-  const groups =
+export function LearningShell({ role = SHELL_ROLES.LEARNER, children, navigation }: LearningShellProps) {
+  const visibleGroups =
     navigation ??
     (role === SHELL_ROLES.INSTRUCTOR
-      ? instructorPreview
-        ? INSTRUCTOR_NAV.map((group, index) => ({
-            ...group,
-            items: [
-              ...group.items.map((item) =>
-                item.key === "assignments"
-                  ? { ...item, key: "courseAssignments" as const }
-                  : item.key === "assessments"
-                    ? { ...item, href: STUDIO_ROUTES.studioAssessments }
-                    : item,
-              ),
-              ...(index === 0
-                ? [
-                    { key: "cohorts" as const, icon: Users, href: STUDIO_ROUTES.studioCohorts },
-                    { key: "activity" as const, icon: FileText, href: STUDIO_ROUTES.studioActivity },
-                  ]
-                : []),
-            ],
-          }))
-        : INSTRUCTOR_NAV
-      : LEARNER_NAV);
-  const initialCourse = preview?.model.courses.find(preview.canRead);
-  const visibleGroups =
-    preview?.context === TEACHING_CONTEXTS.PERSONAL && role === SHELL_ROLES.INSTRUCTOR
-      ? groups.map((group) => ({
-          ...group,
-          items: group.items
-            .filter((item) => item.key !== "dashboard")
-            .map((item) =>
-              item.key === "cohorts"
-                ? { ...item, key: "myClasses" as const }
-                : item.key === "courseStudio"
-                  ? {
-                      ...item,
-                      href: initialCourse
-                        ? STUDIO_ROUTES.studioCourse(initialCourse.course.slug)
-                        : STUDIO_ROUTES.studioNewCourse,
-                    }
-                  : item,
-            ),
-        }))
-      : groups;
+      ? INSTRUCTOR_NAV
+      : mockedDomains().has(MOCK_DOMAIN.AUTH)
+        ? LEARNER_PREVIEW_NAV
+        : LEARNER_NAV);
   // Layout state, so it survives navigation inside the area without a store or storage.
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Below `xl` there is no sidebar, so the same nav opens from a menu button in the top bar.
@@ -250,7 +226,10 @@ function Sidebar({
       )}
     >
       <div className={cn("flex items-center gap-2.5 px-1 py-1", isCollapsed && "flex-col gap-2")}>
-        <Link href={SITE_ROUTES.home} className="flex min-w-0 items-center gap-2.5">
+        <Link
+          href={isOverviewAvailable() ? OVERVIEW_ROUTES.home : SITE_ROUTES.home}
+          className="flex min-w-0 items-center gap-2.5"
+        >
           <span className="grid size-9 shrink-0 place-items-center rounded-control bg-info-subtle text-fg-brand">
             <Icon icon={GraduationCap} size="md" />
           </span>
@@ -379,7 +358,7 @@ function PromoCard({ role }: { role: ShellRole }) {
         variant="primary"
         size="sm"
         className="mt-1 w-full bg-fg text-canvas hover:bg-fg-muted"
-        href={LEARNING_ROUTES.catalog}
+        href={isInstructor ? STUDIO_ROUTES.studioNewCourse : LEARNING_ROUTES.catalog}
         label={isInstructor ? t("studioPromoAction") : t("promoAction")}
       />
     </div>

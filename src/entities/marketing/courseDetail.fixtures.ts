@@ -213,7 +213,7 @@ const SPECS: Readonly<Record<string, CourseLandingSpec>> = {
     ],
     requirements: ["English at around B2 level", "A short piece of your own writing to work on"],
     audience: [
-      "University students writing essays in English",
+      "University learners writing essays in English",
       "Researchers preparing a first paper",
       "Exam candidates working on written tasks",
     ],
@@ -266,7 +266,7 @@ const SPECS: Readonly<Record<string, CourseLandingSpec>> = {
     requirements: ["Around HSK 3 level Chinese", "Familiarity with simplified characters"],
     audience: [
       "Professionals working with Chinese-speaking partners",
-      "Students heading for an internship in China",
+      "Learners heading for an internship in China",
       "Learners who finished an intermediate course",
     ],
   },
@@ -357,7 +357,7 @@ const SPECS: Readonly<Record<string, CourseLandingSpec>> = {
     audience: [
       "Anyone who reads reports or dashboards at work",
       "Journalists and communicators",
-      "Students starting a data course",
+      "Learners starting a data course",
     ],
   },
   "research-methods": {
@@ -426,9 +426,9 @@ const SPECS: Readonly<Record<string, CourseLandingSpec>> = {
     ],
     requirements: ["Undergraduate-level reading in English", "A topic you would like to investigate"],
     audience: [
-      "Postgraduate students starting a thesis",
+      "Postgraduate learners starting a thesis",
       "Professionals running internal research",
-      "Educators supervising student projects",
+      "Educators supervising learner projects",
     ],
   },
   "chinese-reading-lab": {
@@ -484,7 +484,7 @@ const SPECS: Readonly<Record<string, CourseLandingSpec>> = {
     requirements: ["Around HSK 2 to HSK 3 level", "About 20 minutes of reading per day"],
     audience: [
       "Learners who can speak but read slowly",
-      "Students preparing for HSK reading sections",
+      "Learners preparing for HSK reading sections",
       "Self-learners who want graded reading practice",
     ],
   },

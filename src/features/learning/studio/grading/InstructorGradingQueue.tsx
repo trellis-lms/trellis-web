@@ -62,7 +62,7 @@ export function InstructorGradingQueue() {
         (state === GRADING_FILTERS.GRADED && item.grades.length > 0) ||
         (state === GRADING_FILTERS.DELEGATED &&
           Boolean(activeSubmissionDelegation(preview.model, preview.persona, item)))) &&
-      `${item.studentName} ${context?.assessment.title} ${context?.title}`
+      `${item.learnerName} ${context?.assessment.title} ${context?.title}`
         .toLowerCase()
         .includes(search.toLowerCase())
     );
@@ -133,9 +133,9 @@ export function InstructorGradingQueue() {
             return (
               <li key={submission.id} className="min-w-0 rounded-card border border-border bg-surface p-4">
                 <div className="flex items-center gap-3">
-                  <Avatar name={submission.studentName} size="md" />
+                  <Avatar name={submission.learnerName} size="md" />
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-base font-semibold">{submission.studentName}</h2>
+                    <h2 className="text-base font-semibold">{submission.learnerName}</h2>
                     <p className="mt-1 text-xs text-fg-muted">{context?.cohort.name}</p>
                   </div>
                   <Badge

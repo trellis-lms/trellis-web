@@ -17,11 +17,16 @@
     "promoAction": "浏览课程目录",
     "studioPromoTitle": "打造更好的课程",
     "studioPromoDescription": "用 Trellis LMS 创建、整理并发布学习内容。",
-    "studioPromoAction": "查看指南",
-    "menu": "菜单"
+    "studioPromoAction": "创建课程",
+    "menu": "菜单",
+    "selfStudyLabel": "自主学习",
+    "teachingManagementLabel": "教学管理",
+    "contentToolsLabel": "内容与工具",
+    "reportsLabel": "报告",
+    "organizationLabel": "组织"
   },
   "nav": {
-    "dashboard": "概览",
+    "dashboard": "首页",
     "myCourses": "我的课程",
     "catalog": "课程目录",
     "progress": "学习进度",
@@ -30,7 +35,7 @@
     "notes": "笔记",
     "bookmarks": "收藏",
     "studyPlan": "学习计划",
-    "students": "学员",
+    "learners": "学员",
     "grading": "批改",
     "analytics": "数据分析",
     "courseStudio": "课程工作台",
@@ -53,7 +58,9 @@
     "workbooks": "学习作业本",
     "revisions": "反馈与修订",
     "classroom": "课堂",
-    "practiceModes": "练习模式"
+    "practiceModes": "练习模式",
+    "assignmentsAndTests": "作业与测验",
+    "studyPacks": "学习资料包"
   },
   "languages": {
     "english": "英语",
@@ -125,7 +132,7 @@
     "achievementsTitle": "成就",
     "achievementsViewAll": "查看全部",
     "achievements": {
-      "consistentLearner": "坚持学习者",
+      "consistentLearner": "持续学习的学员",
       "dayStreak": "连续 7 天",
       "lessonMaster": "课时达人"
     },
@@ -287,7 +294,7 @@
       "description": "分配到您教学工作区的课程。",
       "newCourse": "新建课程",
       "versions": "{count, plural, =0 {尚未发布} other {# 个版本}}",
-      "learners": "{count, plural, =0 {暂无学习者} other {# 名学习者}}",
+      "learners": "{count, plural, =0 {暂无学员} other {# 名学员}}",
       "updated": "更新于 {date}",
       "open": "打开课程",
       "emptyTitle": "尚未分配课程",
@@ -734,16 +741,16 @@
     "emptyDescription": "Try fewer words, or search for a course name.",
     "authorityNote": "The index can trail a publish by a moment; the course itself is the authority."
   },
-  "studentsPage": {
-    "title": "Students",
-    "description": "Everyone enrolled in a course you teach.",
-    "progress": "Progress",
-    "lastActive": "Last active {date}",
-    "atRisk": "Needs attention",
-    "atRiskNote": "Flagged by a rule for you to look at. It is not a decision about the learner.",
-    "message": "Message",
-    "emptyTitle": "No students yet",
-    "emptyDescription": "Learners appear here once they enrol."
+  "learnersPage": {
+    "title": "学员",
+    "description": "所有已加入你所授课程的学员。",
+    "progress": "进度",
+    "lastActive": "最近活跃：{date}",
+    "atRisk": "需要关注",
+    "atRiskNote": "由规则标记，供你查看，并非对学员的判定。",
+    "message": "发消息",
+    "emptyTitle": "暂无学员",
+    "emptyDescription": "学员报名后会显示在这里。"
   },
   "gradingPage": {
     "title": "Grading",

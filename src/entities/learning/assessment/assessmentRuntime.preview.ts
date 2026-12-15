@@ -30,7 +30,7 @@ import {
 import type { RuntimeActor, RuntimeCommand, RuntimeResponse, RuntimeResult } from "./assessmentRuntime.types";
 
 export function runtimeParticipant(session: AssessmentSession, actor: RuntimeActor) {
-  const id = session.source.kind === SOURCE.COURSE ? actor.institutionalStudentId : actor.userId;
+  const id = session.source.kind === SOURCE.COURSE ? actor.institutionalLearnerId : actor.userId;
   return session.participants.find((p) => p.userId === id || (!p.userId && p.learnerId === id));
 }
 export function runtimeOwnsAttempt(attempt: ReviewAttempt, session: AssessmentSession, actor: RuntimeActor) {
@@ -47,7 +47,7 @@ export function runtimeOwnsAttempt(attempt: ReviewAttempt, session: AssessmentSe
     Boolean(
       participant && (participant.attemptId === attempt.id || participant.attemptIds?.includes(attempt.id)),
     ) &&
-    attempt.studentId === actor.institutionalStudentId &&
+    attempt.learnerUserId === actor.institutionalLearnerId &&
     attempt.courseSlug === session.source.courseSlug &&
     attempt.versionId === session.source.versionId &&
     attempt.assessmentId === session.assessmentId
@@ -232,8 +232,8 @@ export function applyAssessmentRuntime(
         : {}),
       assessmentId: session.assessmentId,
       cohortId: p.cohortId ?? model.managedLearners.find((l) => l.id === p.learnerId)?.cohortId ?? "",
-      studentId: p.userId ?? actor.institutionalStudentId ?? actor.userId,
-      studentName: p.name ?? actor.name,
+      learnerUserId: p.userId ?? actor.institutionalLearnerId ?? actor.userId,
+      learnerName: p.name ?? actor.name,
       startedAt: actor.now,
       expiresAt,
       submittedAt: null,
@@ -372,8 +372,8 @@ export function applyAssessmentRuntime(
         ...(session.source.kind === SOURCE.COURSE
           ? { courseSlug: session.source.courseSlug, courseVersionId: session.source.versionId }
           : {}),
-        studentId: attempt.studentId,
-        studentName: attempt.studentName,
+        learnerUserId: attempt.learnerUserId,
+        learnerName: attempt.learnerName,
         cohortId: attempt.cohortId,
         assessmentId: session.assessmentId,
         questionRevisionId: response.revisionId,

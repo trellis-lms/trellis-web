@@ -90,7 +90,7 @@ export function ConfirmGradeDialog({
           <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />
         ) : (
           <>
-            <p className="text-base font-semibold">{submission.studentName}</p>
+            <p className="text-base font-semibold">{submission.learnerName}</p>
             <p className="text-sm text-fg-muted">
               {context.assessment.title} · {context.title}
             </p>
