@@ -20,6 +20,24 @@ fixtures, selectors and local transitions. Do not create domain-wide `types/` or
 that force every workflow across multiple unrelated directories. Shared composition types can
 reference the capability types they assemble without moving those types into a catch-all folder.
 
+## Feature groups
+
+| Group                         | Holds                                                                             | Example                                           |
+| ----------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `pages/`                      | the screens a route renders (a feature with one screen per audience)              | `notification/pages/NotificationListPage`         |
+| `sections/`                   | the bands a page is assembled from                                                | `home/sections/FeatureCards`                      |
+| `components/`                 | small pieces used inside the feature                                              | `notification/components/...Badge`                |
+| `hooks/`                      | `use*` hooks shared by several screens (a hook one screen uses stays in its file) | `learning/hooks/useDateLabel`, `useDurationLabel` |
+| `shared/`                     | helpers, constants and pieces the feature's other groups (or features) use        | `learning/shared/learning.tones`                  |
+| `forms/`, `guards/`, `cards/` | named for what they are, when `components/` would be vague                        | `auth/guards/RequireAuth`                         |
+
+`features/learning` is large, so it groups by who uses the screen: `shell/` (navigation frame),
+`catalog/` (public discovery and enrolment), `learner/` (the signed-in learner's screens),
+`assessment/` (taking a test), `studio/` (the instructor's screens), `hooks/`, `shared/`. A feature may
+import another feature's `shared/` or `hooks/` (marketing uses `learning/shared/CourseThumbnail`
+and `learning/hooks/useDurationLabel`); it never
+reaches into another feature's `pages/` or `studio/`.
+
 ## Adding files
 
 1. Find the existing capability by responsibility, then choose the owning file family.

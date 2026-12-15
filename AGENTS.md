@@ -136,21 +136,12 @@ full path (`@/features/learning/studio/course/CourseStudioPage`): there are no b
 
 See [source organization](docs/guide/source-organization.md) for the current map and move checks.
 
-| Group                         | Holds                                                                             | Example                                           |
-| ----------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `pages/`                      | the screens a route renders (a feature with one screen per audience)              | `notification/pages/NotificationListPage`         |
-| `sections/`                   | the bands a page is assembled from                                                | `home/sections/FeatureCards`                      |
-| `components/`                 | small pieces used inside the feature                                              | `notification/components/...Badge`                |
-| `hooks/`                      | `use*` hooks shared by several screens (a hook one screen uses stays in its file) | `learning/hooks/useDateLabel`, `useDurationLabel` |
-| `shared/`                     | helpers, constants and pieces the feature's other groups (or features) use        | `learning/shared/learning.tones`                  |
-| `forms/`, `guards/`, `cards/` | named for what they are, when `components/` would be vague                        | `auth/guards/RequireAuth`                         |
-
-`features/learning` is large, so it groups by who uses the screen: `shell/` (navigation frame),
-`catalog/` (public discovery and enrolment), `learner/` (the signed-in learner's screens),
-`assessment/` (taking a test), `studio/` (the instructor's screens), `hooks/`, `shared/`. A feature may
+Feature groups are `pages/`, `sections/`, `components/`, `hooks/`, `shared/`, or a name for what
+the files are (`forms/`, `guards/`, `cards/`). `features/learning` groups by who uses the screen:
+`shell/`, `catalog/`, `learner/`, `assessment/`, `studio/`, `hooks/`, `shared/`. A feature may
 import another feature's `shared/` or `hooks/` (marketing uses `learning/shared/CourseThumbnail`
-and `learning/hooks/useDurationLabel`); it never
-reaches into another feature's `pages/` or `studio/`.
+and `learning/hooks/useDurationLabel`); it never reaches into another feature's `pages/` or
+`studio/`. What each group holds: [source organization](docs/guide/source-organization.md#feature-groups).
 
 `app -> features -> entities -> shared -> ui`. Never the other way. `ui/` may not import `app`,
 `features`, `entities`, `shared/api` or `mocks` (lint: `local/ui-boundary`).
@@ -184,49 +175,25 @@ component -> entity hook (<d>.queries.ts) -> entity api (<d>.api.ts)
 
 ## API contracts (decision T22)
 
-**Web generates UI operation types.** `contracts/` belongs to `trellis-backend`, because the
-backend produces the OpenAPI document and the GraphQL schema. Its pipeline runs the generators and
-builds one npm package as an artifact; registry publication is deferred. This repo will install it at
-a pinned, exact version and never copies a schema.
+`contracts/` belongs to `trellis-backend`. This repo generates the UI operation types. This repo
+will install it at a pinned, exact version and never copies a schema: `@trellis/contracts`, no `^`.
+The version this app is written against is in `scripts/contracts.json`, checked by
+`npm run contracts:check`. Future registry credentials stay in the environment.
 
-| Thing                               | Where it comes from                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------ |
-| Package                             | `@trellis/contracts` (OpenAPI client and GraphQL schema)                             |
-| Registry                            | Deferred until backend package publication; current CI uses committed snapshots      |
-| Version this app is written against | `scripts/contracts.json`, checked by `npm run contracts:check`                       |
-| Credentials                         | No registry credential needed in current build CI; future tokens stay in environment |
-
-The package name and version scheme are this repo's assumption until the backend publishes its
-first version; reconcile with `trellis-backend` before relying on them. Version scheme: plain
-semver, pinned exactly (`"@trellis/contracts": "0.1.0"`, no `^`), bumped when the backend releases
-a contract change.
-
-**Until the package exists**, the last generated output stays committed under
-`src/shared/api/generated/` (orval, mutator `shared/api/apiRequest.ts`) and
-`src/shared/graphql/generated/` (@graphql-codegen client-preset, `documentMode: string`) so the repo
-builds on its own. With the backend checkout alongside web and its pinned codegen tools installed,
-`npm run contracts:generate` generates the web operation types. `npm run contracts:check`
-validates documents against the exported schema and compares the generated output.
-
-**What flips when the package is published** (the full list is at the top of
-`scripts/check-contracts.mjs`): add the dependency, delete the REST snapshot directory, repoint the
-REST imports at `@trellis/contracts`, set `"published": true` in `scripts/contracts.json`, and drop the
-REST snapshot directory from `.prettierignore` and `eslint.config.mjs`. From then on
-`npm run contracts:check` compares the pin, the installed package and `scripts/contracts.json`.
+**Until the package exists**, generated output stays committed under `src/shared/api/generated/` and
+`src/shared/graphql/generated/`; `npm run contracts:generate` (backend checkout alongside) rebuilds it.
 
 - **Never edit generated files**, in either state. They are excluded from ESLint and Prettier.
-- A `graphql(...)` document in an entity (`entities/notification/notification.graphql.ts`) is an input to the
-  web generator. Keep UI operation generation in web when switching to the published schema.
-- Generated REST functions call `apiRequest` -> `http.ts`, so the token, refresh, `ApiError` and the
-  BFF path apply unchanged; pass React Query's signal as the last argument (`{ signal }`).
-- GraphQL documents are plain strings (no graphql-js in the bundle) run by
-  `shared/graphql/executeGraphql.ts`, which turns `errors[0].extensions` into an `ApiError`
-  (`extensions.code` -> HTTP-like status, so NOT_FOUND hits the 404 screen; `extensions.errorCode`
-  -> `ApiError.code`, the same code REST returns).
-- Entities re-export the generated shapes under domain names (`NotificationSummary`, `NotificationDetail`) and take
-  enum values from the generated `as const` objects (`NOTIFICATION_AUDIENCES = NotificationSummaryAudience`), so
-  a contract change breaks the build instead of drifting. Mocks build their responses from the same
+- A `graphql(...)` document in an entity is an input to the web generator. Keep UI operation
+  generation in web when switching to the published schema.
+- Generated REST functions go through `apiRequest` -> `http.ts`; pass React Query's signal as the
+  last argument (`{ signal }`).
+- Entities re-export the generated shapes under domain names and take enum values from the generated
+  `as const` objects, so a contract change breaks the build instead of drifting. Mocks use the same
   types.
+
+Before changing contract wiring or publishing the package, read
+[API contracts](docs/guide/how-to-add.md#api-contracts-decision-t22).
 
 ## Backend access and deployment
 
@@ -315,124 +282,59 @@ values; `local/no-hardcoded-colors` rejects hex/rgb, palette classes, arbitrary 
 arbitrary or raw values that bypass the scales below (`z-[999]`, `z-50`, `duration-[350ms]`,
 `duration-300`, `ease-[...]`, `animate-[...]`, `font-['Arial']`), naming the token to use.
 
-| Family      | Tokens (utility)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Notes                                                                                                                                                                                                                                                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colour      | `canvas`, `surface`, `surface-raised/-warm/-hover/-sunken`, `fg`, `fg-muted/-subtle/-brand`, `brand`, `brand-hover`, `on-brand`, `danger(-subtle)`, `on-danger`, `success(-subtle)`, `warning(-subtle)`, `info(-subtle)`, `border`, `border-strong`, `ring`, `overlay`, `on-overlay` (text over photos and scrims) (`bg-*`, `text-*`, `border-*`...)                                                                                                                                                                                                                     | values in `tokens.css`; the default palette is removed                                                                                                                                                                                                                                                                                                |
-| Font        | `font-sans` (Inter -> system), `font-cjk` (Noto Sans SC -> PingFang SC, Hiragino Sans GB, Microsoft YaHei -> system), `font-mono` (JetBrains Mono -> system mono)                                                                                                                                                                                                                                                                                                                                                                                                        | next/font self-hosts the files at build (no runtime Google request). Body uses `font-sans`; `:lang(zh)` (zh pages and `lang="zh"` snippets on vi/en pages) uses `font-cjk`. Noto Sans SC is loaded only on zh pages (`ZhFontLoader`, a client `next/dynamic`), so /vi and /en never reference its files; snippets there fall back to system CJK fonts |
-| Typography  | `<Prose>` (`ui/primitives/Prose.tsx`) = `prose prose-tokens max-w-none`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | @tailwindcss/typography; `prose-tokens` maps every `--tw-prose-*` to colour tokens, so it follows dark mode without `prose-invert`                                                                                                                                                                                                                    |
-| Motion      | `duration-fast` 120ms, `duration-normal` 200ms, `duration-slow` 320ms; `ease-standard`, `ease-emphasized` (enter), `ease-exit`; `animate-fade-in` (overlays), `animate-scale-in` (Dialog), `animate-slide-in` (Toast, menus); page motion: `animate-rise` + `stagger-<n>` (hero entrance), `reveal` (on scroll), `animate-float` (floating cards), `animate-drift-*` (closed sticker paths), `animate-grow-x`/`-y` (meters, bars), `animate-ring-fill`, `animate-marquee`, `animate-caret`, `scroll-raise` (sticky chrome); helpers `animation-paused`, `scrollbar-none` | `prefers-reduced-motion: reduce` removes animations, transitions and delays globally. `reveal` and `scroll-raise` are CSS scroll-driven: without support or with reduced motion the content simply shows. Put `reveal` on a wrapper, never on an element that also moves on hover (both own `translate`)                                              |
-| Z-index     | `z-base` 0, `z-dropdown` 10, `z-sticky` 20, `z-overlay` 40, `z-dialog` 50, `z-toast` 60, `z-tooltip` 70                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | low to high; a Select inside a Dialog passes `contentClassName="z-dialog"`                                                                                                                                                                                                                                                                            |
-| Breakpoints | `sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem, `2xl` 96rem                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Tailwind's defaults, declared in `@theme` so they are owned here. Design for 375px first                                                                                                                                                                                                                                                              |
-| Radius      | `rounded-control` 0.5rem, `rounded-card` 1rem, `rounded-dialog` 1.5rem (also the `TintCard`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Large and soft, as in the reference cards. `rounded-full` only for things that are circles (avatars, a play button, a dot) and the pill buttons inside the closing banner                                                                                                                                                                             |
-| Shadow      | none: `shadow-raised` and `shadow-float` are `none`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | The look is solid colour blocks, borders and large radii; no component adds a shadow                                                                                                                                                                                                                                                                  |
+- `rounded-full` only for things that are circles and the pill buttons inside the closing banner.
+- No component adds a shadow (`shadow-raised` and `shadow-float` are `none`).
+- Put `reveal` on a wrapper, never on an element that also moves on hover (both own `translate`).
+- Design for 375px first.
+- Noto Sans SC is loaded only on zh pages (`ZhFontLoader`, a client `next/dynamic`), so /vi and /en
+  never reference its files; snippets there fall back to system CJK fonts.
+
+Token names, values and behaviour: [design tokens](docs/guide/design-tokens.md) (read before styling).
 
 Adding a token: put the value in `tokens.css` (colours) or the `@theme` block (others), add a
 `@utility` in `globals.css` when Tailwind has no theme namespace for it (z-index, duration), and
-document it here. The lint rule reads the token names from `globals.css`.
+document it in [design tokens](docs/guide/design-tokens.md). The lint rule reads the token names from
+`globals.css`.
 
 ## Astryx and ui/
 
-Controls come from **Astryx** (`@astryxdesign/core`, MIT, 0.7, built on React 19 and StyleX); `src/ui/`
-holds only what Astryx does not have (page layout, our cards, motion, the progress ring). Do not
-write a button, input, dialog or toast by hand: use the Astryx one.
-
-| Need                     | Use                                                | Notes                                                                                                                                                                                                                                                      |
-| ------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Button, link button      | `Button` from `@astryxdesign/core/Button`          | `label` is required and is the text (a string, through `t()`); `variant` `primary｜secondary｜ghost｜destructive` (default is `secondary`, so say `primary`); `isDisabled`, `isLoading`, `isIconOnly`, `icon`, `endContent`; with `href` it renders a link |
-| Status label             | `Badge`                                            | `variant` `neutral｜info｜success｜warning｜error` plus colours (`blue`, `red`...); `label` is the text; no `size`                                                                                                                                         |
-| Icon                     | `Icon` from `@astryxdesign/core/Icon`              | `size` `xsm｜sm｜md｜lg` = 12/16/20/24px; `label` (not `aria-label`) names a meaningful icon                                                                                                                                                               |
-| Text, long text, choice  | `TextInput`, `TextArea`, `Selector`                | controlled (`value`, `onChange(value)`), `label` required (`isLabelHidden` to hide it), errors through `status={fieldError(message)}`                                                                                                                      |
-| Dialog                   | `Dialog` + `DialogHeader`                          | `isOpen`, `onOpenChange`, `purpose="form"`; body and footer are your own markup                                                                                                                                                                            |
-| Toast                    | `useToast()`                                       | `showToast({ body, type: "error" })`; no provider needed                                                                                                                                                                                                   |
-| Empty, loading, progress | `EmptyState`, `Skeleton`, `Spinner`, `ProgressBar` | `ProgressBar` needs `label`; we pass `isLabelHidden`                                                                                                                                                                                                       |
-| Failed screen            | `ui/feedback/ErrorState`                           | a thin wrapper over `EmptyState`                                                                                                                                                                                                                           |
+Controls come from **Astryx** (`@astryxdesign/core`); `src/ui/` holds only what Astryx does not have.
+Do not write a button, input, dialog or toast by hand: use the Astryx one. **Before building or
+changing a screen, read [Astryx, ui/ and page composition](docs/guide/astryx-ui.md)** (component map,
+wiring, public page recipe), and read a component's props (`npm exec -- astryx component <Name>`)
+before using it. The managed block at the end of this file has the CLI workflow; it overrides nothing
+above: where it says "no `<div>`" or "Badge = counts only", this repo's page recipes and rules win.
 
 Wiring (do not undo it):
 
-- **Cascade layers.** `globals.css` declares `@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;`
-  first, and `app/[locale]/layout.tsx` imports it before anything else. Tailwind utilities sit above
-  the Astryx layers, so `className="w-full"` on an Astryx component wins. Never import a stylesheet
-  above it, and never add an unlayered reset: it would beat every Astryx style.
-- **Theme.** `Providers` wraps the app in `<Theme theme={trellisTheme} mode={useThemeMode()}>`.
-  `trellisTheme` extends `neutral` with this project's tokens as `var()`s (font, accent, surfaces,
-  radii), so Astryx and Tailwind switch light/dark together through the `.dark` class. Its editable
-  source is `src/styles/trellisTheme.ts`; `npm exec -- astryx theme build src/styles/trellisTheme.ts`
-  generates `trellis.js` and `trellis.css` for SSR-safe first paint. Both app entry points are wired
-  in `Providers.tsx` and `globals.css`. Rebuild after changing the source; never hand-edit generated
-  theme files. Change tokens in the source or `tokens.css`; never override Astryx tokens on `:root`.
-- **Links.** `<LinkProvider component={Link}>` makes every `href` on an Astryx component go through
-  next-intl's `Link`. Do not pass `as={Link}`: a Server Component cannot hand a component to a
-  Client Component.
-- **Icons.** Astryx components are Client Components, and a Server Component cannot pass them a
-  plain function (`icon={ArrowRight}` from `lucide-react` fails at runtime). Import icons from
-  `@/ui/icons/lucide`, a `"use client"` re-export, and add a name there when you need a new one
-  (lint blocks `lucide-react` elsewhere; `import type` is fine).
-- **Headings.** The Astryx theme styles `h1-h6`; `globals.css` makes them inherit again so pages keep
-  the site's type. Astryx components that render a heading inherit from their container.
-- **Motion tokens.** Ours are `--motion-fast|normal|slow` because Astryx also defines
-  `--duration-fast` and `--duration-slow`; the `duration-*` utilities keep their names.
-- **StyleX.** There is no StyleX compiler in the build, so do not use `xstyle`. Style an Astryx
-  component with props first, then `className` with token-backed Tailwind utilities.
-- **i18n lint.** Variant-like Astryx props (`statusVariant`, `startIcon`, `width`, `purpose`, `variant`,
-  `size`...) are allow-listed as non-copy; `label`, `title`, `description`, `placeholder` are copy and
-  must come from `t()`.
+- **Cascade layers:** Never import a stylesheet above it (`globals.css`), and never add an unlayered
+  reset: it would beat every Astryx style.
+- **Theme:** source is `src/styles/trellisTheme.ts`. Rebuild after changing the source; never
+  hand-edit generated theme files. Change tokens in the source or `tokens.css`; never override Astryx
+  tokens on `:root`.
+- **Links:** Do not pass `as={Link}`: a Server Component cannot hand a component to a Client
+  Component. `LinkProvider` already routes every `href` through next-intl.
+- **Icons:** import from `@/ui/icons/lucide` (a Server Component cannot pass a plain function to a
+  Client Component).
+- **StyleX:** There is no StyleX compiler in the build, so do not use `xstyle`.
+- **i18n lint:** Variant-like Astryx props (`statusVariant`, `startIcon`, `width`, `purpose`,
+  `variant`, `size`...) are allow-listed as non-copy; `label`, `title`, `description`, `placeholder`
+  are copy and must come from `t()`.
 
-Agents: `npm exec -- astryx component <Name>` prints a component's import and props, `astryx docs
-<topic>` the guides, `astryx search "<query>"` finds anything. Read the props before using one; the
-managed block at the end of this file has the CLI workflow (it overrides nothing above: where it says
-"no `<div>`" or "Badge = counts only", this repo's page recipes and rules below win).
+`src/ui/` and public pages:
 
-### `src/ui/` (what is ours)
-
-- Grouped by what a component is, one level deep, imported by the full path
-  (`@/ui/layout/PageHero`): `primitives/` (IconTile, Prose), `feedback/` (ErrorState,
-  ProgressRing), `layout/` (Container, PageShell, Section, SectionHeader, PageHero, CallToAction),
-  `card/` (Card, TintCard), `motion/` (InView, TypedText), `icons/` (`lucide.ts`), `lib/` (`cn`).
-  Add a group only when three or more components would share it.
 - Components take **already-translated** text via props; `ui/` never calls `useTranslations`.
-- API conventions: a `XxxPropsDefaults` type + `xxxDefaults` object; `className` on the root element
-  merged with `cn()`; variants via `cva`.
-- Colours only through semantic tokens (`bg-surface`, `text-fg-muted`, `border-border`).
-  Raw values live only in `src/styles/tokens.css`. Tailwind's default palette is removed from the theme.
-- Page columns use `Container` (`PageShell` does this), so header, sections and footer share one
-  left edge. Check phone width (375px) for every layout: `document.documentElement.scrollWidth`
-  must stay 375.
-
-### Page composition (public pages)
-
-One shared recipe for public pages, with the homepage's Astryx-inspired showcase as the explicit variant:
-
-| Band          | Component                                                            | Colour                                                                                       |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Header/footer | `AppHeader` / `AppFooter`                                            | `bg-surface`, the same for both                                                              |
-| Hero          | `ui/layout/PageHero`; home: `features/home/sections/HomeHero`        | `bg-info-subtle`; home uses a centered `surface-warm` panel with corner artwork              |
-| Sections      | `ui/layout/Section` + `SectionHeader`                                | `variant` `canvas`, then `surface`, alternating; never two alike in a row                    |
-| Closing       | `ui/layout/CallToAction`; home: `features/home/sections/HomeClosing` | `bg-brand` for public pages; home uses a warm neutral panel; once per page, above the footer |
-
-- One card: `ui/card/Card` (`cardVariants` for a card that is a link), `isInteractive` for the hover
-  lift. Icons beside a heading sit in `ui/primitives/IconTile`. Figures are type (value over label), not tiles.
-- Courses in a grid are the one exception to the card: a frameless video-style tile
-  (`features/learning/shared/CourseThumbnail` + `features/marketing/cards/CourseCard`): photo under a corner scrim, the fixture's
-  `thumbnailHook` in heavy type, the length as a clock, a play button on hover, then the teacher's
-  avatar beside the title. Text over a photo uses `text-on-overlay`, never `text-on-brand`.
-- Type scale: hero `h1` `text-4xl md:text-5xl font-bold`, section `h2` `text-2xl md:text-3xl`, card
-  `h3` `text-base`/`text-lg`. No arbitrary sizes (`text-[30px]`) and no letter-spacing hacks.
-- **Flat only: no gradients, glows, glass or shadows.** Backgrounds are solid tokens (`bg-surface`,
-  `bg-canvas`, `bg-info-subtle`, `bg-brand`, the pastel `bg-tint-amber|mint|rose`); depth comes from
-  colour blocks, borders and large radii. Bar and ring fills use a solid colour or the same colour
-  at lower opacity (`bg-brand/30`).
-- Showcase cards are `ui/card/TintCard`: a photo or header on top, a solid pastel body, a large title,
-  plain `text-fg` copy and an arrow link. Pass `variant` (`amber|mint|rose|sky`); wrap it in a
-  `Link` with `tintCardVariants` when the whole card navigates.
+- Add a `ui/` group only when three or more components would share it.
+- Colours only through semantic tokens; page columns use `Container`; check every layout at 375px
+  (`document.documentElement.scrollWidth` must stay 375).
+- Flat only: no gradients, glows, glass or shadows. One closing band per page. Sections use `variant`
+  `canvas`, then `surface`, alternating; never two alike in a row.
+- Text over a photo uses `text-on-overlay`, never `text-on-brand`. No arbitrary type sizes and no
+  letter-spacing hacks.
 - Time-based motion that must wait until a block is seen (a chat that types, bars that rise) goes
-  through `ui/motion/InView` (arms on mount, `visible` on first sight) with the `IN_VIEW_*` classes, and
-  `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Content is only hidden after the
-  browser has mounted the observer, so with no JavaScript everything shows. Never pass a function
-  as a child of `InView`: it is a client component and its parent may be a server one.
-- Motion: the hero's parts `animate-rise` with `stagger-1..4` (built into `PageHero`); grid items
-  below get `reveal` on their `li`; arrows in buttons nudge with `group-hover:translate-x-0.5`.
-- `ui/` variant props are `variant` and `size` (allow-listed by the i18n lint rule); a literal
-  `tone=` or `padding=` in JSX fails `i18next/no-literal-string`.
+  through `ui/motion/InView` (arms on mount, `visible` on first sight) with the `IN_VIEW_*` classes,
+  and `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Never pass a
+  function as a child of `InView`: it is a client component and its parent may be a server one.
 
 ## File naming
 
@@ -444,36 +346,10 @@ One shared recipe for public pages, with the homepage's Astryx-inspired showcase
 
 ## Lint rules
 
-| Rule                                 | Enforces                                                                                           |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `local/no-hardcoded-colors`          | no hex/rgb/hsl, no `bg-[#...]` / `bg-[var(...)]`, no palette classes; message lists the tokens     |
-| `local/ui-boundary`                  | `src/ui` imports nothing from app, features, entities, shared/api, mocks                           |
-| `local/source-organization`          | organized multi-capability roots contain capability subfolders and explicitly allowed shared files |
-| `local/no-raw-fetch`                 | `fetch` only in `src/shared/api/http.ts`                                                           |
-| `i18next/no-literal-string`          | no literal copy in JSX                                                                             |
-| `@typescript-eslint/no-explicit-any` | no `any`                                                                                           |
-| `consistent-type-definitions`        | `type`, not `interface` (except module augmentation)                                               |
-| `no-restricted-imports`              | no barrels, no `next/link`, no axios, no `lucide-react` value imports (use `@/ui/icons/lucide`)    |
-| `react-hooks` (v7)                   | rules of hooks + React Compiler checks                                                             |
-
-Local rules live in `eslint-rules/`, each with a RuleTester test in `eslint-rules/__tests__/`.
-
-### Adopting a new rule gradually (git baseline)
-
-`eslint-rules/git-baseline.mjs` (adapted from DataHub's `no-antd-imports`) lets a rule exempt files that
-already broke it on the target branch, so a rule can land without fixing the whole codebase at once.
-A rule opts in by accepting a `baseline` option (`no-raw-fetch` and `no-hardcoded-colors` do):
-
-```js
-"local/no-raw-fetch": ["error", {
-  allow: ["src/shared/api/http.ts"],
-  baseline: { grep: "fetch\\(", pathspec: "src" },   // git grep -E pattern
-}],
-```
-
-Files matching `grep` on the baseline ref (`$TRELLIS_LINT_BASELINE_REF`, default `origin/HEAD`) are
-exempt, renamed ones included; new files are not. If git cannot answer it fails open, so CI must set
-the ref explicitly. Remove the `baseline` option once the last exempt file is fixed.
+Local rules live in `eslint-rules/`, each with a RuleTester test in `eslint-rules/__tests__/`. A new
+rule can exempt already-broken files through a git baseline. If git cannot answer it fails open, so
+CI must set the ref explicitly (`TRELLIS_LINT_BASELINE_REF`). The rule table and baseline usage:
+[lint rules](docs/guide/how-to-add.md#lint-rules).
 
 ## Bundle budget
 
@@ -483,31 +359,10 @@ raise budgets; record intended growth with `npm run budget:check -- --update` in
 
 ## How to add...
 
-**An entity** `entities/<d>/`: `<d>.types.ts`, `<d>.constants.ts` (API paths, `<D>_ERRORS`, enums as
-`as const` objects, `<D>_ERROR_MESSAGES`), `<d>.api.ts`, `<d>.queries.ts` (key factory + hooks). Add mock
-handlers in `mocks/<d>.handlers.ts`, a seed in `mocks/<d>.seed.ts`, a domain in `mocks/domains.ts` and
-its group in `mocks/routes.ts`.
-
-**A feature** `features/<f>/<group>/`: components that call entity hooks; derive the screen state
-with `screenStateOf`; add a route `app/[locale]/<path>/page.tsx` that only renders the feature; add
-the path to the feature's `shared/constants/routes/<domain>.routes.ts` (one `<DOMAIN>_ROUTES` object
-per file, no combined object or barrel; a new domain gets a new file); add a message namespace if
-needed (all three locales); add analytics events to `shared/lib/analytics.ts` if the feature needs
-them.
-
-**A locale**: add it to `LOCALES` and `INTL_LOCALES` in `i18n/routing.ts`, create
-`messages/<locale>/` with every namespace, add its name to `common.locale` in every locale, run
-`npm run i18n:check`.
-
-**A message namespace**: add it to `NAMESPACES` in `i18n/messages.ts` and to `AppMessages` in
-`i18n/i18n.types.ts`, create the JSON in every locale.
-
-**A feature flag**: add the key and its safe default to `FeatureFlags` / `DEFAULT_FEATURE_FLAGS` in
-`shared/lib/featureFlags.ts`; read it with `useFeatureFlag("key")`. Check the flag-off branch.
-
-**An e2e test**: `e2e/tests/<area>/<name>.spec.ts`, import `test` from `e2e/fixtures/base-test.ts`, use a
-page object extending `BasePage`, tag with `TestTag.P0` if it guards the critical path, choose the user
-with `test.use({ user: USER_KEYS.ADMIN })`.
+Read [how to add](docs/guide/how-to-add.md) before adding an entity, feature, locale, message
+namespace, feature flag or e2e test. Rules that always apply: a route page only renders its feature;
+route constants are one `<DOMAIN>_ROUTES` object per file in `shared/constants/routes/`, with no
+combined object or barrel; a message namespace exists in all three locales.
 
 <!-- ASTRYX:START -->
 
