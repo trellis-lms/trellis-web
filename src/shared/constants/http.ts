@@ -33,14 +33,17 @@ export const HTTP_STATUS = {
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
+  UNSUPPORTED_MEDIA_TYPE: 415,
   UNPROCESSABLE_ENTITY: 422,
   TOO_MANY_REQUESTS: 429,
   INTERNAL_SERVER_ERROR: 500,
+  BAD_GATEWAY: 502,
   SERVICE_UNAVAILABLE: 503,
 } as const;
 
 export const HTTP_METHODS = {
   GET: "GET",
+  HEAD: "HEAD",
   POST: "POST",
   PUT: "PUT",
   PATCH: "PATCH",
@@ -55,3 +58,17 @@ export type HttpMethod = (typeof HTTP_METHODS)[keyof typeof HTTP_METHODS];
 export const PROBLEM_TYPES = {
   VALIDATION: "urn:trellis:problem:validation",
 } as const;
+
+/** Request headers the BFF reads to tell where a write came from and whether the hop is https. */
+export const FETCH_HEADERS = {
+  ORIGIN: "Origin",
+  SEC_FETCH_SITE: "Sec-Fetch-Site",
+  HOST: "Host",
+  FORWARDED_HOST: "X-Forwarded-Host",
+  FORWARDED_PROTO: "X-Forwarded-Proto",
+  COOKIE: "Cookie",
+  SET_COOKIE: "Set-Cookie",
+} as const;
+
+export const HTTP_PROTOCOL = "http";
+export const HTTPS_PROTOCOL = "https";

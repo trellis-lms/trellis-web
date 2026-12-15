@@ -68,6 +68,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
+Against a real backend the session cookie needs a key: `npm run dev` gets a dev-only one from
+`.env.development`; every other environment sets `TRELLIS_SESSION_SECRET` (see `.env.example`).
+
 `TRELLIS_BACKEND_URL` is read at runtime on the server only, never inlined into the bundle, so one
 built image can serve every environment.
 
@@ -93,7 +96,8 @@ npm run contracts:check && npm run typecheck && npm run lint && npm run format:c
 
 ```bash
 docker build -t trellis/web:local .
-docker run --rm -p 3000:3000 -e TRELLIS_BACKEND_URL=http://host.docker.internal:8080 trellis/web:local
+docker run --rm -p 3000:3000 -e TRELLIS_BACKEND_URL=http://host.docker.internal:8080 \
+  -e TRELLIS_SESSION_SECRET="$(openssl rand -base64 32)" trellis/web:local
 ```
 
 Next.js standalone output run by plain Node as an unprivileged user. `GET /api/health` is the

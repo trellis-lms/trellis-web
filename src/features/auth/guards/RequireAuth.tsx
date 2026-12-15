@@ -16,19 +16,20 @@ import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 /**
- * Client-side gate for signed-in areas. UX only: the backend authorizes every request. With a
- * cookie-based session this check should move to middleware so the page never renders.
+ * Client-side gate for signed-in areas. UX only: `src/proxy.ts` already redirects a request with
+ * no valid session cookie before anything renders, and the backend authorizes every request. This
+ * covers a session that ends while the page is open.
  */
 export function RequireAuth({ children }: { children: ReactNode }) {
   const t = useTranslations();
-  const { tokens, hydrated } = useSession();
+  const { signedIn, hydrated } = useSession();
   const me = useMe();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = searchParams.toString();
   const returnTo = query ? `${pathname}?${query}` : pathname;
-  const signedOut = hydrated && tokens === null;
+  const signedOut = hydrated && !signedIn;
 
   // Navigation is an external system: this is a legitimate effect, not derived state.
   useEffect(() => {

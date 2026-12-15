@@ -8,8 +8,9 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it("strips internal delegation headers at the browser proxy boundary", async () => {
+it("strips internal delegation headers and caller credentials at the browser proxy boundary", async () => {
   vi.stubEnv("TRELLIS_BACKEND_URL", "http://backend.example.test");
+  vi.stubEnv("TRELLIS_SESSION_SECRET", btoa("0".repeat(32)));
   const fetch = vi.fn().mockResolvedValue(
     Response.json(
       { enabled: true },
@@ -33,7 +34,8 @@ it("strips internal delegation headers at the browser proxy boundary", async () 
   const forwarded = new Headers(options.headers);
   expect(forwarded.has(HTTP_HEADERS.INTERNAL_KEY)).toBe(false);
   expect(forwarded.has(HTTP_HEADERS.USER_ID)).toBe(false);
-  expect(forwarded.get("Authorization")).toBe("Bearer user-token");
+  // Only the session cookie may authenticate a call; a header the browser sets is not trusted.
+  expect(forwarded.has("Authorization")).toBe(false);
   expect(response.headers.has(HTTP_HEADERS.INTERNAL_KEY)).toBe(false);
   expect(response.headers.has(HTTP_HEADERS.USER_ID)).toBe(false);
   expect(response.headers.get("Cache-Control")).toBe("no-store");
