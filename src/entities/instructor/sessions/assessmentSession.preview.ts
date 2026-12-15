@@ -54,7 +54,7 @@ export function applySessionCommand(
       return { ok: false, error: SE.PREFLIGHT };
     session.participants = audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
       learnerId: l.id,
-      userId: l.studentId,
+      userId: l.learnerUserId,
       name: l.name,
       cohortId: l.cohortId,
       attemptIds: [],
@@ -145,7 +145,7 @@ export function applySessionCommand(
         (l) =>
           session.participants.find((p) => p.learnerId === l.id) ?? {
             learnerId: l.id,
-            userId: l.studentId,
+            userId: l.learnerUserId,
             name: l.name,
             cohortId: l.cohortId,
             attemptIds: [],
@@ -178,7 +178,7 @@ export function applySessionCommand(
           ? session.participants
           : audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
               learnerId: l.id,
-              userId: l.studentId,
+              userId: l.learnerUserId,
               name: l.name,
               cohortId: l.cohortId,
               restricted: false,

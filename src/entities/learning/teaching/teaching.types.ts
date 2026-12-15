@@ -1,7 +1,7 @@
 /** What an instructor looks at across their learners. */
 import type { CourseLanguage } from "../learning.constants";
 
-export type StudentRow = {
+export type LearnerRow = {
   id: string;
   name: string;
   initials: string;
@@ -17,7 +17,7 @@ export type SubmissionState = (typeof SUBMISSION_STATES)[keyof typeof SUBMISSION
 
 export type SubmissionRow = {
   id: string;
-  studentName: string;
+  learnerName: string;
   assessmentTitle: string;
   questionPrompt: string;
   submittedAt: string;
@@ -46,7 +46,7 @@ export type AssignmentRow = {
 
 export type CertificateRow = {
   id: string;
-  studentName: string;
+  learnerName: string;
   courseTitle: string;
   issuedAt: string;
   serial: string;

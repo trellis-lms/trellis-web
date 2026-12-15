@@ -76,13 +76,13 @@ Page layout, then sections, then the small pieces. Controls come from Astryx —
 `npm exec -- astryx component <Name>` before using one (`Button`, `Badge`, `TextInput`, `Selector`,
 `EmptyState`, `ProgressBar`, `Dialog`...). Reach for `ui/` only for what Astryx does not have, and
 add a component there only when it is genuinely app-agnostic (the layout bands, `TintCard`,
-`ProgressRing`), following the `ui/` conventions in `AGENTS.md` — `XxxPropsDefaults`, `className`
+`ProgressRing`), following the `ui/` conventions in `docs/guide/astryx-ui.md` — `XxxPropsDefaults`, `className`
 on the root, no `useTranslations` inside `ui/`. Icons come from `@/ui/icons/lucide`, never from
 `lucide-react` directly.
 
 Colour, spacing, radius, motion and z-index come from tokens only. If a screenshot shows a colour
 the tokens do not have, use the nearest semantic token rather than adding a value — adding a token
-is a separate, deliberate change to `tokens.css` plus `globals.css` plus `AGENTS.md`.
+is a separate, deliberate change to `tokens.css` plus `globals.css` plus `docs/guide/design-tokens.md`.
 
 ## 5. Routes last
 

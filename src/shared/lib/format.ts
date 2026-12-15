@@ -27,6 +27,9 @@ const RELATIVE_UNITS: readonly { unit: Intl.RelativeTimeFormatUnit; seconds: num
   { unit: "second", seconds: 1 },
 ];
 
+// en-CA prints year-month-day, which sorts and compares as plain text.
+const DAY_KEY_LOCALE = "en-CA";
+
 const intlLocale = (locale: Locale): string => INTL_LOCALES[locale];
 
 export function formatDate(
@@ -50,6 +53,19 @@ export function formatDateTime(
   timeZone: string = APP_TIME_ZONE,
 ): string {
   return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.SHORT }, timeZone);
+}
+
+/**
+ * `YYYY-MM-DD` of an instant in the app zone, for grouping or comparing "same day" regardless of
+ * the device zone. Not for display; use `formatDate`.
+ */
+export function dayKey(iso: IsoDateTime, timeZone: string = APP_TIME_ZONE): string {
+  return new Intl.DateTimeFormat(DAY_KEY_LOCALE, {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(iso));
 }
 
 export function formatTime(iso: IsoDateTime, locale: Locale, timeZone: string = APP_TIME_ZONE): string {

@@ -17,11 +17,16 @@
     "promoAction": "Xem danh mục",
     "studioPromoTitle": "Xây khoá học tốt hơn",
     "studioPromoDescription": "Soạn, sắp xếp và xuất bản nội dung học tập với Trellis LMS.",
-    "studioPromoAction": "Xem hướng dẫn",
-    "menu": "Menu"
+    "studioPromoAction": "Tạo khoá học",
+    "menu": "Menu",
+    "selfStudyLabel": "Tự học",
+    "teachingManagementLabel": "Quản lý học tập",
+    "contentToolsLabel": "Nội dung & công cụ",
+    "reportsLabel": "Báo cáo",
+    "organizationLabel": "Tổ chức"
   },
   "nav": {
-    "dashboard": "Tổng quan",
+    "dashboard": "Trang chủ",
     "myCourses": "Khoá học của tôi",
     "catalog": "Danh mục",
     "progress": "Tiến độ",
@@ -30,7 +35,7 @@
     "notes": "Ghi chú",
     "bookmarks": "Đã lưu",
     "studyPlan": "Kế hoạch học",
-    "students": "Học viên",
+    "learners": "Học viên",
     "grading": "Chấm bài",
     "analytics": "Phân tích",
     "courseStudio": "Course Studio",
@@ -53,7 +58,9 @@
     "workbooks": "Workbook",
     "revisions": "Phản hồi và bài sửa",
     "classroom": "Phiên lớp",
-    "practiceModes": "Chế độ luyện tập"
+    "practiceModes": "Chế độ luyện tập",
+    "assignmentsAndTests": "Bài tập & kiểm tra",
+    "studyPacks": "Bộ tài liệu tự học"
   },
   "languages": {
     "english": "Tiếng Anh",
@@ -734,16 +741,16 @@
     "emptyDescription": "Try fewer words, or search for a course name.",
     "authorityNote": "The index can trail a publish by a moment; the course itself is the authority."
   },
-  "studentsPage": {
-    "title": "Students",
-    "description": "Everyone enrolled in a course you teach.",
-    "progress": "Progress",
-    "lastActive": "Last active {date}",
-    "atRisk": "Needs attention",
-    "atRiskNote": "Flagged by a rule for you to look at. It is not a decision about the learner.",
-    "message": "Message",
-    "emptyTitle": "No students yet",
-    "emptyDescription": "Learners appear here once they enrol."
+  "learnersPage": {
+    "title": "Học viên",
+    "description": "Tất cả học viên đã ghi danh vào khóa học bạn giảng dạy.",
+    "progress": "Tiến độ",
+    "lastActive": "Hoạt động gần nhất {date}",
+    "atRisk": "Cần chú ý",
+    "atRiskNote": "Được đánh dấu theo quy tắc để bạn xem xét. Đây không phải là quyết định về học viên.",
+    "message": "Nhắn tin",
+    "emptyTitle": "Chưa có học viên",
+    "emptyDescription": "Học viên sẽ xuất hiện ở đây sau khi ghi danh."
   },
   "gradingPage": {
     "title": "Grading",

@@ -133,7 +133,7 @@ export function personalAudience(model: InstructorModel, session: AssessmentSess
         .filter((m) => m.id !== cohort.instructorId)
         .map((m) => ({
           id: `${cohort.id}:${m.id}`,
-          studentId: m.id,
+          learnerUserId: m.id,
           name: m.name,
           cohortId: cohort.id,
         }))

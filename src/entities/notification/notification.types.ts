@@ -4,7 +4,7 @@ import type { NotificationDetailQuery } from "@/shared/graphql/generated/graphql
 import type { NotificationAudience } from "./notification.constants";
 
 /** A list row, exactly as the REST contract defines it (generated from contracts/openapi). */
-export type NotificationSummary = NotificationSummaryDto;
+export type NotificationListItem = NotificationSummaryDto;
 
 /** One keyset page of the list. */
 export type NotificationPage = NotificationPageDto;

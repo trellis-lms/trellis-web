@@ -16,7 +16,7 @@ import {
   type LessonState,
 } from "../learning.constants";
 
-export type CourseSummary = {
+export type CourseListItem = {
   slug: string;
   title: string;
   description: string;

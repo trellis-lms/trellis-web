@@ -34,7 +34,7 @@
   "missingAnswer": "Chưa có đáp án hợp lệ",
   "verifyAnswer": "Tôi đã xác minh đáp án và nguồn của {title}",
   "answersRestricted": "Đáp án cần quyền duyệt riêng và không hiển thị trong chế độ này.",
-  "objective": "Nội dung người học luyện tập",
+  "objective": "Nội dung học viên luyện tập",
   "difficultyEstimate": "Độ khó ước tính",
   "qualityEstimate": "Chất lượng ước tính",
   "estimateScore": "{score} / 100 · ước tính",
@@ -45,7 +45,7 @@
   "flags": {
     "answer": "Thiếu đáp án hoặc đáp án không khớp các lựa chọn.",
     "duplicate": "Câu hỏi này trùng với một câu khác trong nhóm.",
-    "ambiguous": "Người học có thể hiểu câu hỏi theo nhiều cách.",
+    "ambiguous": "Học viên có thể hiểu câu hỏi theo nhiều cách.",
     "distractor": "Một số lựa chọn trả lời cần chỉnh sửa."
   },
   "generationHistory": "Tác vụ AI liên quan",

@@ -18,7 +18,7 @@ import type {
 } from "../model/instructor.types";
 export const OFFLINE_SAMPLE = {
   pageId: "offline-writing-page-1",
-  studentId: "1004",
+  learnerUserId: "1004",
   submissionId: "sub-2",
   versionId: `${INSTRUCTOR_COURSE_IDS.CHINESE}:v1`,
   assessmentId: GRADING_MANUAL_ASSESSMENT_ID,
@@ -45,7 +45,7 @@ export function offlineMappingStatus(
   )
     return M.VERSION;
   const matches = audienceLearners(model, session, session.settings, persona).filter(
-    (l) => l.id === learnerId && l.studentId === OFFLINE_SAMPLE.studentId,
+    (l) => l.id === learnerId && l.learnerUserId === OFFLINE_SAMPLE.learnerUserId,
   );
   if (!matches.length) return M.UNMATCHED;
   if (matches.length !== 1) return M.AMBIGUOUS;
@@ -62,7 +62,7 @@ export function offlineMappingStatus(
   const sub = model.gradingSubmissions.find(
     (s) =>
       s.id === OFFLINE_SAMPLE.submissionId &&
-      s.studentId === learner?.studentId &&
+      s.learnerUserId === learner?.learnerUserId &&
       s.cohortId === learner.cohortId &&
       s.courseSlug === session.courseSlug &&
       s.courseVersionId === session.versionId &&
@@ -112,8 +112,8 @@ export function applySessionOffline(
         courseSlug: session.source.courseSlug,
         versionId: session.source.versionId,
         assessmentId: session.assessmentId,
-        studentId: learner.studentId,
-        studentName: learner.name,
+        learnerUserId: learner.learnerUserId,
+        learnerName: learner.name,
         cohortId: learner.cohortId,
         submittedAt: sub.submittedAt,
         answers: [

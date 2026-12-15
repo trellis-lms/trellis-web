@@ -3,7 +3,7 @@ import type {
   NotificationAudience,
   NotificationSeverity,
 } from "@/entities/notification/notification.constants";
-import type { NotificationSummary } from "@/entities/notification/notification.types";
+import type { NotificationListItem } from "@/entities/notification/notification.types";
 import type {
   ENROLLMENT_STATES,
   PRIVACY_STATES,
@@ -72,7 +72,7 @@ export type PlatformSetting = {
   revision: number;
   isFlag: boolean;
 };
-export type AdminAnnouncement = Pick<NotificationSummary, keyof NotificationSummary> & {
+export type AdminAnnouncement = Pick<NotificationListItem, keyof NotificationListItem> & {
   id: string;
   body: string;
   scope: ScopeId;

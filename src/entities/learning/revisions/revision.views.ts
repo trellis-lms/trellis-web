@@ -7,13 +7,13 @@ export function learnerRevisionViews(model: InstructorModel, actor: RuntimeActor
   if (!actor.available) return [];
   return model.gradingSubmissions.flatMap((s) => {
     if (
-      (s.studentId !== actor.userId && s.studentId !== actor.institutionalStudentId) ||
+      (s.learnerUserId !== actor.userId && s.learnerUserId !== actor.institutionalLearnerId) ||
       s.actorId !== actor.userId ||
       !revisionRoot(model, s)
     )
       return [];
     const session = model.assessmentSessions.find((v) => v.id === s.sessionId),
-      participant = session?.participants.find((p) => p.userId === s.studentId);
+      participant = session?.participants.find((p) => p.userId === s.learnerUserId);
     if (
       !session ||
       !participant ||

@@ -127,5 +127,22 @@
     "languageStudy": "Language subject (optional)",
     "emptyQuestions": "No questions in this bank yet",
     "emptyQuestionsNote": "Create a question in your bank. You can add a course association later."
+  },
+  "overview": "My overview",
+  "home": {
+    "title": "Teaching home",
+    "description": "Your courses, grading queue and sessions in one place.",
+    "create": {
+      "course": "Create a course",
+      "class": "Create a class",
+      "test": "Create a test"
+    },
+    "emptyTitle": "Start teaching your way",
+    "emptyDescription": "Create your first course, class or test. No administrator approval is needed.",
+    "courses": "My courses",
+    "grading": "Waiting for grading",
+    "sessions": "Today’s sessions",
+    "today": "Today",
+    "noSessions": "No sessions scheduled today."
   }
 }

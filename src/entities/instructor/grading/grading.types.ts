@@ -27,8 +27,8 @@ export type GradeEntry = {
 export type GradingSubmission = {
   id: string;
   revision: number;
-  studentId: string;
-  studentName: string;
+  learnerUserId: string;
+  learnerName: string;
   cohortId: string;
   source?: AssessmentSource;
   sessionId?: string;

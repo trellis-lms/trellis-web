@@ -36,7 +36,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
     cohort = preview.model.teachingCohorts.find((item) => item.id === row.cohortId);
   const submissions = preview.model.gradingSubmissions.filter(
     (item) =>
-      item.studentId === row.studentId &&
+      item.learnerUserId === row.learnerUserId &&
       item.courseSlug === row.courseSlug &&
       canReadSubmission(preview.model, preview.persona, item, preview.userId),
   );
@@ -52,7 +52,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
             : [];
   return (
     <div className="mx-auto flex w-full max-w-5xl min-w-0 flex-col gap-5">
-      <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioStudents} />
+      <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioLearners} />
       <header className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-4 rounded-card border border-border bg-surface p-5 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
         <Avatar name={row.name} size="lg" />
         <div className="min-w-0">

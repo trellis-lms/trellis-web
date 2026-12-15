@@ -35,9 +35,9 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
             return (
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <Avatar name={item.studentName} size="md" />
+                  <Avatar name={item.learnerName} size="md" />
                   <div>
-                    <h2 className="font-semibold">{item.studentName}</h2>
+                    <h2 className="font-semibold">{item.learnerName}</h2>
                     <p className="mt-1 text-xs text-fg-muted">
                       {formatDateTime(item.submittedAt ?? "", locale)}
                     </p>
@@ -77,7 +77,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         href={STUDIO_ROUTES.studioAttemptReviews}
       />
       <header className="rounded-card border border-border bg-info-subtle p-5">
-        <h1 className="text-2xl font-semibold">{attempt.studentName}</h1>
+        <h1 className="text-2xl font-semibold">{attempt.learnerName}</h1>
         <p className="mt-2 text-sm">{assessment?.title}</p>
         <p className="mt-1 text-xs text-fg-muted">
           {t("pinnedVersion", { number: version?.number ?? 1 })} ·{" "}

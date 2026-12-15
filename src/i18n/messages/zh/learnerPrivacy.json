@@ -2,7 +2,7 @@
   "settingsTitle": "学习设置",
   "settingsNote": "练习偏好仅应用于此预览，真实账户和教师任务保持不变。",
   "unavailable": "此个人记录不可用",
-  "unavailableNote": "请选择自己的示例学习者，不能查看他人的请求。",
+  "unavailableNote": "请选择自己的示例学员，不能查看他人的请求。",
   "choices": {
     "title": "数据偏好",
     "note": "各选项默认关闭且彼此独立。关闭选项不会更改课程权限或成绩。",

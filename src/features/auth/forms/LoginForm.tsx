@@ -1,5 +1,7 @@
 "use client";
 
+import { isOverviewAvailable } from "@/entities/overview/overview.utils";
+import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
 import { fieldError } from "@/shared/lib/formStatus";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -53,7 +55,10 @@ export function LoginForm() {
       {
         onSuccess: () => {
           track({ type: EventType.LoginSucceeded });
-          router.replace(safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ?? AUTH_ROUTES.account);
+          router.replace(
+            safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ??
+              (isOverviewAvailable() ? OVERVIEW_ROUTES.home : AUTH_ROUTES.account),
+          );
         },
       },
     );

@@ -19,7 +19,7 @@ export function LearningAreaLinks({ role, mobile = false }: { role: ShellRole; m
     >
       {[
         { href: learningDestination(), label: t("learn"), active: role === SHELL_ROLES.LEARNER },
-        { href: STUDIO_ROUTES.studio, label: t("teach"), active: role === SHELL_ROLES.INSTRUCTOR },
+        { href: STUDIO_ROUTES.studioHome, label: t("teach"), active: role === SHELL_ROLES.INSTRUCTOR },
       ].map((item) => (
         <Link
           key={item.href}

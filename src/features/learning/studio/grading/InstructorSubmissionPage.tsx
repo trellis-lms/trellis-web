@@ -42,9 +42,9 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
       <header>
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioGrading} />
         <div className="mt-4 flex items-center gap-3">
-          <Avatar name={submission.studentName} size="lg" />
+          <Avatar name={submission.learnerName} size="lg" />
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold">{t("detailTitle", { name: submission.studentName })}</h1>
+            <h1 className="text-2xl font-semibold">{t("detailTitle", { name: submission.learnerName })}</h1>
             <p className="mt-1 text-sm text-fg-muted">{context.assessment.title}</p>
           </div>
         </div>

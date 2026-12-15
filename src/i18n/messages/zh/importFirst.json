@@ -36,7 +36,7 @@
   "runtime": {
     "personalClass": "个人班级",
     "chooseClass": "选择班级",
-    "classRequired": "请选择有成员的有效班级。请先创建班级并邀请学习者。",
+    "classRequired": "请选择有成员的有效班级。请先创建班级并邀请学员。",
     "dueAt": "提交截止时间（UTC，可选）",
     "latePolicy": "迟交政策",
     "reject": "截止后拒绝",

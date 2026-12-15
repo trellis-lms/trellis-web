@@ -19,7 +19,7 @@ import {
   CATALOG_TOTAL_COURSES,
   INITIAL_CATALOG_QUERY,
 } from "@/entities/learning/courses/course.fixtures";
-import { type CourseSummary } from "@/entities/learning/courses/course.types";
+import { type CourseListItem } from "@/entities/learning/courses/course.types";
 import {
   CATALOG_LANGUAGE_FILTER_ALL,
   CATALOG_SORTS,
@@ -354,7 +354,7 @@ function ViewButton({
   );
 }
 
-function CourseCard({ course, isRow }: { course: CourseSummary; isRow: boolean }) {
+function CourseCard({ course, isRow }: { course: CourseListItem; isRow: boolean }) {
   const t = useTranslations("learning.catalog");
   const tLanguages = useTranslations("learning.languages");
   const tLevels = useTranslations("learning.levels");

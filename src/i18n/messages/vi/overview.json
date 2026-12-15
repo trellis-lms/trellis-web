@@ -1,0 +1,64 @@
+{
+  "title": "Tổng quan",
+  "greeting": "Xin chào, {name}",
+  "statusLine": "{total} việc cần làm hôm nay: {due} bài cần nộp, {grading} bài chờ chấm.",
+  "today": "Cần làm hôm nay",
+  "areas": {
+    "learning": "Học tập",
+    "teaching": "Giảng dạy"
+  },
+  "kinds": {
+    "assignment": "Bài cần nộp",
+    "grading": "Chờ chấm bài",
+    "session": "Buổi học hôm nay",
+    "preflight": "Cần kiểm tra trước xuất bản"
+  },
+  "allLearning": "Xem việc học cần làm",
+  "allTeaching": "Xem việc dạy cần làm",
+  "openLearning": "Vào Học tập",
+  "openTeaching": "Vào Giảng dạy",
+  "learningCounts": "{courses} khóa học · {classes} lớp · {due} bài cần nộp",
+  "teachingCounts": "{classes} lớp · {learners} học viên đang học · {grading} bài chờ chấm",
+  "weeklyProgress": "Tuần này: đã hoàn thành {completed}/{target} bài học",
+  "courseProgress": "Tiến độ khóa học",
+  "joinClass": "Tham gia lớp",
+  "createCourse": "Tạo khóa học",
+  "createClass": "Tạo lớp",
+  "createTest": "Tạo bài kiểm tra",
+  "preview": "Xem thử như học viên",
+  "previewPending": "Tính năng xem thử khóa học sẽ có khi luồng xem thử được kết nối.",
+  "roles": "Vai trò của tôi",
+  "filterRoles": "Lọc theo vai trò",
+  "relationships": {
+    "all": "Tất cả",
+    "owner": "Chủ sở hữu",
+    "instructor": "Giảng viên",
+    "learner": "Học viên",
+    "organization": "Thành viên tổ chức"
+  },
+  "status": {
+    "draft": "Bản nháp",
+    "published": "Đã xuất bản",
+    "archived": "Đã lưu trữ",
+    "active": "Đang hoạt động"
+  },
+  "lastActivity": "Hoạt động gần nhất: {date}",
+  "loadMore": "Xem thêm",
+  "retry": "Thử lại",
+  "states": {
+    "error": "Không tải được mục này. Vui lòng thử lại.",
+    "notFound": "Thông tin không tồn tại hoặc bạn không còn quyền truy cập."
+  },
+  "emptyAgenda": "Bạn đã hoàn tất mọi việc. Việc tiếp theo sẽ xuất hiện tại đây.",
+  "emptyRoles": "Chưa có khóa học hoặc lớp nào thuộc vai trò này.",
+  "emptyLearning": "Tham gia lớp bằng mã mời hoặc khám phá khóa học đầu tiên.",
+  "emptyTeaching": "Tạo khóa học, lớp hoặc bài kiểm tra đầu tiên. Bạn có thể bắt đầu dạy ngay.",
+  "browse": "Khám phá khóa học",
+  "welcome": "Một tài khoản, hai cách phát triển",
+  "welcomeDescription": "Học điều mới hoặc chia sẻ kiến thức của bạn. Việc học và việc dạy sẽ được tổng hợp tại đây.",
+  "admin": "Quản trị",
+  "adminDescription": "Mở cổng quản trị để quản lý nền tảng.",
+  "openAdmin": "Vào Quản trị",
+  "mockNotice": "Dữ liệu tổng quan mẫu để duyệt giao diện. Mỗi khu vực vẫn có dữ liệu riêng.",
+  "unavailable": "Tổng quan chưa khả dụng. Bạn vẫn có thể vào khu vực Học tập và Giảng dạy."
+}
