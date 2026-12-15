@@ -668,7 +668,6 @@
   "maintenance": {
     "title": "Chế độ bảo trì",
     "description": "Tạm dừng truy cập và thông báo rõ tình hình cho học viên, giảng viên.",
-    "mockNotice": "Bản xem thử trên trình duyệt: cấu hình chỉ áp dụng cho các tab cùng trình duyệt và địa chỉ. Không chặn backend hoặc thiết bị khác.",
     "controls": "Truy cập và thông báo",
     "active": "Đang bật bảo trì",
     "inactive": "Hệ thống đang mở",
@@ -677,14 +676,12 @@
     "message": "Thông báo cho người truy cập",
     "limits": "Tiêu đề tối đa {title} ký tự. Thông báo tối đa {message} ký tự.",
     "impact": "Khách, học viên và giảng viên sẽ thấy trang bảo trì. Admin tự nhập URL khu vực quản trị để đăng nhập.",
-    "readOnly": "Chỉ tài khoản Admin mẫu có quyền cấu hình mới được áp dụng thay đổi.",
+    "readOnly": "Chỉ tài khoản có quyền bảo trì mới được áp dụng thay đổi.",
     "save": "Lưu thay đổi",
     "openSite": "Mở website",
     "loadCurrent": "Tải cấu hình hiện tại",
     "saved": "Đã lưu cấu hình bảo trì.",
     "preview": "Xem trước",
-    "history": "Thay đổi gần đây trên trình duyệt",
-    "noHistory": "Chưa có thay đổi bảo trì.",
     "confirmTitle": "Áp dụng cấu hình bảo trì?",
     "confirmEnable": "Người truy cập không phải Admin sẽ thấy thông báo bên dưới. Admin vẫn giữ quyền truy cập.",
     "confirmDisable": "Mở lại website cho mọi người trên trình duyệt này.",
@@ -701,15 +698,9 @@
       "forbidden": "Bạn không có quyền thay đổi cấu hình này.",
       "conflict": "Cấu hình đã đổi ở tab khác. Tải phiên bản hiện tại trước khi lưu.",
       "required": "Nhập thông báo và kiểm tra giới hạn ký tự.",
-      "storage": "Trình duyệt chưa lưu được thay đổi. Nội dung đã nhập vẫn được giữ; vui lòng thử lại."
-    },
-    "actions": {
-      "enabled": "Admin bật bảo trì",
-      "disabled": "Admin mở lại truy cập",
-      "updated": "Admin cập nhật thông báo"
+      "failed": "Chưa lưu được thay đổi. Nội dung đã nhập vẫn được giữ; vui lòng thử lại."
     },
     "access": "Quyền truy cập",
-    "scopeNote": "Phạm vi bản xem thử",
     "recoveryHint": "Hệ thống đang bảo trì. Chỉ tài khoản quản trị được truy cập; tài khoản học viên và giảng viên vẫn sẽ thấy thông báo bảo trì.",
     "backToNotice": "Về thông báo bảo trì",
     "verifying": "Đang xác minh quyền truy cập…",
