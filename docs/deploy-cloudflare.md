@@ -32,12 +32,20 @@ block in `wrangler.jsonc`.
 | `TRELLIS_SESSION_SECRET_PREVIOUS`  | runtime | Optional. The key before a rotation, accepted for decryption only.                                   |
 | `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` | runtime | Optional. Backend access-token lifetime in seconds (default 900).                                    |
 | `TRELLIS_PUBLIC_ORIGIN`            | runtime | Optional. Public origin of the app for the write-origin check; otherwise forwarded headers are used. |
+| `TRELLIS_CLIENT_IP_HEADER`         | runtime | Header that carries the real client address: `cf-connecting-ip` on Workers.                          |
 | `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                           |
 
 `TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then
 `wrangler secret put TRELLIS_SESSION_SECRET`), never a `vars` entry. To rotate it, put the new key in
 `TRELLIS_SESSION_SECRET`, move the old one to `TRELLIS_SESSION_SECRET_PREVIOUS`, and remove that after
 the 30-day refresh window.
+
+Set `TRELLIS_CLIENT_IP_HEADER=cf-connecting-ip` on Workers: Cloudflare sets that header and a client
+cannot spoof it. The proxy drops every client-supplied address header (`X-Forwarded-For`,
+`X-Real-IP`, `Forwarded`, `CF-Connecting-IP`, `True-Client-IP`) and sends the backend one
+`X-Forwarded-For` with that address, only when it parses as an IP. The backend must list the
+Worker's egress ranges in `TRELLIS_RATE_LIMIT_TRUSTED_PROXIES` (see `docs/guide/rate-limiting.md`
+in trellis-backend), or it ignores the header and rate-limits the Worker as one client.
 
 To review signed-in screens without signing in, also set the build variable
 `NEXT_PUBLIC_MOCK_AUTO_SIGN_IN=true` next to `NEXT_PUBLIC_MOCK_DOMAINS=true`. Every visitor is then

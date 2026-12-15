@@ -1,7 +1,9 @@
 import type { NextRequest } from "next/server";
-import { backendOrigin, sessionSecrets } from "@/shared/api/backend";
+import { isIP } from "node:net";
+import { backendOrigin, sessionSecrets, trustedClientIpHeader } from "@/shared/api/backend";
 import {
   BEARER_PREFIX,
+  CLIENT_ADDRESS_HEADERS,
   FETCH_HEADERS,
   HTTP_HEADERS,
   HTTP_METHODS,
@@ -34,7 +36,9 @@ export const PROXY_ERRORS = {
  * `origin`, because the browser's origin is this web host and the backend's CORS allow-list would
  * reject it although this hop is server-to-server; the internal-key and user-id headers, which only
  * trusted services may set; and the credentials: the BFF alone decides who the caller is, so a
- * client-supplied `Authorization` is dropped and no cookie (the session one included) is forwarded.
+ * client-supplied `Authorization` is dropped and no cookie (the session one included) is forwarded;
+ * and every client-supplied client-address header, which is spoofable: the backend keys its per-client
+ * quotas on the address it derives from them (the trusted one is set again in `callBackend`).
  */
 const REQUEST_HEADERS_DROPPED = [
   "host",
@@ -48,6 +52,7 @@ const REQUEST_HEADERS_DROPPED = [
   HTTP_HEADERS.USER_ID,
   HTTP_HEADERS.AUTHORIZATION,
   FETCH_HEADERS.COOKIE,
+  ...CLIENT_ADDRESS_HEADERS,
 ].map((name) => name.toLowerCase());
 
 /** `content-encoding` goes because Node's fetch has already decompressed the body. */
@@ -62,6 +67,17 @@ const RESPONSE_HEADERS_DROPPED = [
   // The backend never sets a cookie on the browser's behalf: the session cookie is the BFF's own.
   FETCH_HEADERS.SET_COOKIE,
 ].map((name) => name.toLowerCase());
+
+/**
+ * The client address to tell the backend, taken only from the platform-set header named by
+ * TRELLIS_CLIENT_IP_HEADER and only when it is a single valid IP. Anything else sends none, so a
+ * client can neither pick its own quota bucket nor share one with everybody behind a proxy.
+ */
+function trustedClientAddress(request: NextRequest): string | undefined {
+  const name = trustedClientIpHeader();
+  const value = name ? request.headers.get(name)?.trim() : undefined;
+  return value && isIP(value) !== 0 ? value : undefined;
+}
 
 export function problem(status: number, code: string, detail: string, instance: string): Response {
   const body: ApiErrorBody = { status, code, detail, instance };
@@ -185,7 +201,9 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
   if (call.search) target.search = call.search;
 
   const headers = new Headers(request.headers);
+  const clientAddress = trustedClientAddress(request);
   for (const name of REQUEST_HEADERS_DROPPED) headers.delete(name);
+  if (clientAddress) headers.set(HTTP_HEADERS.FORWARDED_FOR, clientAddress);
   if (call.accessToken) headers.set(HTTP_HEADERS.AUTHORIZATION, `${BEARER_PREFIX}${call.accessToken}`);
   const hasBody = call.body !== undefined && call.body !== null;
   if (!hasBody) headers.delete(HTTP_HEADERS.CONTENT_TYPE);
