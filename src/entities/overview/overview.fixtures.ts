@@ -9,7 +9,7 @@ const FIXTURE_DATE = "2026-12-14T02:00:00+07:00";
 export const EMPTY_OVERVIEW: Overview = {
   date: FIXTURE_DATE,
   learning: { courseCount: 0, classes: 0, due: 0, weeklyCompleted: 0, weeklyTarget: 0 },
-  teaching: { draft: 0, published: 0, archived: 0, classes: 0, students: 0, grading: 0 },
+  teaching: { draft: 0, published: 0, archived: 0, classes: 0, learners: 0, grading: 0 },
   agenda: [],
 };
 const DUAL_OVERVIEW: Overview = {
@@ -31,7 +31,7 @@ const DUAL_OVERVIEW: Overview = {
     published: 1,
     archived: 0,
     classes: 2,
-    students: 24,
+    learners: 24,
     grading: 1,
     recentCourse: { title: "Chinese for Beginners", href: STUDIO_ROUTES.studio },
   },
@@ -90,7 +90,7 @@ const DUAL_RELATIONSHIPS: OverviewRelationship[] = [
   {
     id: "r3",
     title: "English for Everyday Communication",
-    relationship: "student",
+    relationship: "learner",
     status: "active",
     lastActivity: FIXTURE_DATE,
     href: LEARNING_ROUTES.learnCourse("english-everyday-communication"),

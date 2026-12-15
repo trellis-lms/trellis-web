@@ -60,7 +60,7 @@ function Workspace({ children }: { children: ReactNode }) {
         (item) => pathname === STUDIO_ROUTES.studioAssessmentPreview(item.id),
       ),
     ) ||
-    pathname === STUDIO_ROUTES.studioStudents ||
+    pathname === STUDIO_ROUTES.studioLearners ||
     pathname === STUDIO_ROUTES.studioActivity ||
     preview.model.managedLearners.some((item) => pathname === STUDIO_ROUTES.studioLearner(item.id)) ||
     pathname === STUDIO_ROUTES.studioGrading ||

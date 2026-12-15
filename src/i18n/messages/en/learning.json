@@ -35,7 +35,7 @@
     "notes": "Notes",
     "bookmarks": "Bookmarks",
     "studyPlan": "Study Plan",
-    "students": "Students",
+    "learners": "Learners",
     "grading": "Grading",
     "analytics": "Analytics",
     "courseStudio": "Course Studio",
@@ -278,7 +278,7 @@
     "removeMedia": "Remove media",
     "visibilityTitle": "Visibility",
     "visibility": {
-      "visible": "Visible to students",
+      "visible": "Visible to learners",
       "hidden": "Hidden"
     },
     "prerequisitesTitle": "Prerequisites",
@@ -741,15 +741,15 @@
     "emptyDescription": "Try fewer words, or search for a course name.",
     "authorityNote": "The index can trail a publish by a moment; the course itself is the authority."
   },
-  "studentsPage": {
-    "title": "Students",
+  "learnersPage": {
+    "title": "Learners",
     "description": "Everyone enrolled in a course you teach.",
     "progress": "Progress",
     "lastActive": "Last active {date}",
     "atRisk": "Needs attention",
     "atRiskNote": "Flagged by a rule for you to look at. It is not a decision about the learner.",
     "message": "Message",
-    "emptyTitle": "No students yet",
+    "emptyTitle": "No learners yet",
     "emptyDescription": "Learners appear here once they enrol."
   },
   "gradingPage": {

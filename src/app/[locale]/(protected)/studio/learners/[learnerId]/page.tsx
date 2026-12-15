@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
-import { InstructorLearnerDetail } from "@/features/learning/studio/students/InstructorLearnerDetail";
+import { InstructorLearnerDetail } from "@/features/learning/studio/learners/InstructorLearnerDetail";
 export const generateMetadata = createLocalizedMetadata("instructor.management.title");
 export default async function Page({ params }: { params: Promise<{ locale: Locale; learnerId: string }> }) {
   const values = await params;

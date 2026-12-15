@@ -119,7 +119,7 @@ const INSTRUCTOR_NAV: readonly NavGroup[] = [
       { key: "assessmentSessions", icon: Calendar, href: STUDIO_ROUTES.studioSessions },
       { key: "classroom", icon: MessageSquare, href: CLASSROOM_ROUTES.teaching },
       { key: "grading", icon: ClipboardCheck, href: STUDIO_ROUTES.studioGrading },
-      { key: "students", icon: Users, href: STUDIO_ROUTES.studioStudents },
+      { key: "learners", icon: Users, href: STUDIO_ROUTES.studioLearners },
     ],
   },
   {

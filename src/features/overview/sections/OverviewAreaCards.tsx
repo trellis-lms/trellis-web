@@ -47,7 +47,7 @@ export function TeachingOverview({ data }: { data: Overview["teaching"] }) {
         ))}
       </dl>
       <p className="text-sm text-fg-muted">
-        {t("teachingCounts", { classes: data.classes, students: data.students, grading: data.grading })}
+        {t("teachingCounts", { classes: data.classes, learners: data.learners, grading: data.grading })}
       </p>
       {data.recentCourse ? (
         <div className="space-y-2">
