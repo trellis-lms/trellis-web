@@ -11,7 +11,20 @@ export const HTTP_HEADERS = {
   CONTENT_LENGTH: "Content-Length",
   ACCEPT_LANGUAGE: "Accept-Language",
   IDEMPOTENCY_KEY: "Idempotency-Key",
+  FORWARDED_FOR: "X-Forwarded-For",
 } as const;
+
+/**
+ * Headers by which a client or an intermediary claims a client address. The proxy never forwards
+ * any of them as received: the backend's per-client quotas key on the address it derives from them.
+ */
+export const CLIENT_ADDRESS_HEADERS = [
+  "x-forwarded-for",
+  "x-real-ip",
+  "forwarded",
+  "cf-connecting-ip",
+  "true-client-ip",
+] as const;
 
 export const MEDIA_TYPES = {
   JSON: "application/json",

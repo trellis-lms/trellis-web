@@ -64,3 +64,16 @@ export function accessTokenTtlSeconds(): number {
   const raw = Number(process.env[ACCESS_TOKEN_TTL_ENV]);
   return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_ACCESS_TOKEN_TTL_SECONDS;
 }
+
+/**
+ * Name of the request header that the hosting platform sets with the real client address and that
+ * a client cannot spoof (for example `cf-connecting-ip` on Cloudflare Workers). Unset means the
+ * proxy forwards no client address, so the backend sees the proxy's own address.
+ */
+export const CLIENT_IP_HEADER_ENV = "TRELLIS_CLIENT_IP_HEADER";
+
+/** Lower-cased trusted client-address header name, or undefined when not configured. */
+export function trustedClientIpHeader(): string | undefined {
+  const raw = process.env[CLIENT_IP_HEADER_ENV]?.trim().toLowerCase();
+  return raw ? raw : undefined;
+}
