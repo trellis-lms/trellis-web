@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { BACKEND_ORIGIN, REAL_BACKEND } from "./e2e/data/real-backend";
 
 /** Port for the e2e dev server; distinct from the default 3000 so it can run beside `npm run dev`. */
 const E2E_PORT = Number(process.env.E2E_PORT ?? 3100);
@@ -6,7 +7,12 @@ const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${E2E_PORT}`;
 
 export default defineConfig({
   testDir: "./e2e/tests",
-  fullyParallel: true,
+  // TRELLIS_E2E_REAL_BACKEND=1 runs only the native session specs against a real backend (TL-115):
+  // `TRELLIS_BACKEND_URL` names it and the dev server starts with the mock backend off. Without it,
+  // everything runs on the in-browser mock backend and those specs skip.
+  testMatch: REAL_BACKEND ? "**/auth/native-lifecycle.spec.ts" : "**/*.spec.ts",
+  fullyParallel: !REAL_BACKEND,
+  workers: REAL_BACKEND ? 1 : undefined,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
@@ -22,7 +28,9 @@ export default defineConfig({
         command: `npm run dev -- --port ${E2E_PORT}`,
         url: `${BASE_URL}/vi`,
         reuseExistingServer: !process.env.CI,
-        env: { NEXT_PUBLIC_MOCK_DOMAINS: "true" },
+        env: REAL_BACKEND
+          ? { NEXT_PUBLIC_MOCK_DOMAINS: "false", TRELLIS_BACKEND_URL: BACKEND_ORIGIN }
+          : { NEXT_PUBLIC_MOCK_DOMAINS: "true" },
         timeout: 120_000,
       },
 });

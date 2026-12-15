@@ -1,0 +1,21 @@
+# Isolated Postgres for the real-backend e2e run (TL-115). Own project, port and volume, so it never
+# touches the backend repo's local stack. Dev defaults only; binds to 127.0.0.1.
+#   docker compose -p tl115-e2e -f e2e/real-backend/compose.yaml up -d --wait
+#   docker compose -p tl115-e2e -f e2e/real-backend/compose.yaml down -v
+name: tl115-e2e
+services:
+  postgres:
+    # Same image and digest as the backend repo's build-logic/docker/compose.yml.
+    image: postgres:17.12-alpine3.24@sha256:34261f594522cf41dfcb76aefd42b9d201098b0e6b23c9c68733f169e4218b6f
+    environment:
+      POSTGRES_DB: trellis
+      POSTGRES_USER: trellis
+      POSTGRES_PASSWORD: trellis
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [tl115pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trellis -d trellis"]
+      interval: 2s
+      retries: 30
+volumes:
+  tl115pgdata:
