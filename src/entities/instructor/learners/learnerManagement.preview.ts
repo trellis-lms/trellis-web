@@ -113,7 +113,7 @@ export function applyLearnerCommand(
   const created: ManagedLearner | undefined = input
     ? {
         id: `learner-invite-${model.activitySequence}`,
-        studentId: `invited-${model.activitySequence}`,
+        learnerUserId: `invited-${model.activitySequence}`,
         name: input.name.trim(),
         email: input.email.trim().toLowerCase(),
         courseSlug: input.courseSlug,
@@ -148,12 +148,12 @@ export function applyLearnerCommand(
     teachingCohorts:
       command.kind === A.APPROVE && row
         ? model.teachingCohorts.map((item) =>
-            item !== cohort || item.members.some((member) => member.id === row.studentId)
+            item !== cohort || item.members.some((member) => member.id === row.learnerUserId)
               ? item
               : {
                   ...item,
                   revision: item.revision + 1,
-                  members: [...item.members, { id: row.studentId, name: row.name }],
+                  members: [...item.members, { id: row.learnerUserId, name: row.name }],
                 },
           )
         : model.teachingCohorts,
@@ -195,7 +195,7 @@ export function recordModelActivity(
   );
   if (grade) {
     action = K.GRADE;
-    target = grade.studentName;
+    target = grade.learnerName;
     courseSlug = grade.courseSlug ?? "";
     reason = grade.grades.at(-1)?.reason ?? "";
   } else if (question) {

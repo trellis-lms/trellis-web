@@ -116,7 +116,7 @@ export function eligibleSessionLearners(
     (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
   )
     return session.participants.flatMap((p) =>
-      p.userId ? [{ id: p.learnerId, studentId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
+      p.userId ? [{ id: p.learnerId, learnerUserId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
     );
   if (session.source.kind === SOURCE.CLASSROOM) {
     const source = session.source,
@@ -131,7 +131,7 @@ export function eligibleSessionLearners(
     return cohort
       ? cohort.members
           .filter((m) => m.id !== cohort.instructorId)
-          .map((m) => ({ id: `${cohort.id}:${m.id}`, studentId: m.id, name: m.name, cohortId: cohort.id }))
+          .map((m) => ({ id: `${cohort.id}:${m.id}`, learnerUserId: m.id, name: m.name, cohortId: cohort.id }))
       : [];
   }
   if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
@@ -144,7 +144,7 @@ export function eligibleSessionLearners(
       model.teachingCohorts.some(
         (c) =>
           c.id === l.cohortId &&
-          c.members.some((m) => m.id === l.studentId) &&
+          c.members.some((m) => m.id === l.learnerUserId) &&
           canReadTeachingCohort(persona, c),
       ),
   );
@@ -173,7 +173,7 @@ export function participantAttempt(
   const learner =
     session.source.kind !== SOURCE.COURSE
       ? p.userId
-        ? { studentId: p.userId, cohortId: p.cohortId }
+        ? { learnerUserId: p.userId, cohortId: p.cohortId }
         : null
       : model.managedLearners.find(
           (l) =>
@@ -183,7 +183,7 @@ export function participantAttempt(
   const attempt = model.assessmentAttempts.find(
     (a) =>
       a.id === p.attemptId &&
-      a.studentId === learner?.studentId &&
+      a.learnerUserId === learner?.learnerUserId &&
       a.cohortId === learner?.cohortId &&
       a.assessmentId === session.assessmentId &&
       (session.source.kind !== SOURCE.COURSE
@@ -206,7 +206,7 @@ export function participantAttempt(
         model.gradingSubmissions.some(
           (sub) =>
             sub.id === a.manualSubmissionId &&
-            sub.studentId === attempt.studentId &&
+            sub.learnerUserId === attempt.learnerUserId &&
             sub.cohortId === attempt.cohortId &&
             sub.assessmentId === session.assessmentId &&
             sub.questionRevisionId === a.revisionId &&
@@ -591,7 +591,7 @@ export function sessionParticipantProfile(
     session.source.kind === SOURCE.CLASSROOM
   )
     return p.userId && p.cohortId
-      ? { id: p.learnerId, studentId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
+      ? { id: p.learnerId, learnerUserId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
       : null;
   return (
     model.managedLearners.find(

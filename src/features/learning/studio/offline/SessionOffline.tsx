@@ -82,7 +82,7 @@ export function SessionOffline({ session }: { session: AssessmentSession }) {
         <section className="space-y-2 rounded-control bg-canvas p-3">
           <h2 className="text-sm font-semibold">{t("sampleResponse")}</h2>
           <p className="text-xs text-fg-muted">
-            {template.studentName} · {t("source")}
+            {template.learnerName} · {t("source")}
           </p>
           <p className="text-sm whitespace-pre-wrap">{template.response}</p>
         </section>

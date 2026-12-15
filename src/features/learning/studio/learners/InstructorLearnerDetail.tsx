@@ -36,7 +36,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
     cohort = preview.model.teachingCohorts.find((item) => item.id === row.cohortId);
   const submissions = preview.model.gradingSubmissions.filter(
     (item) =>
-      item.studentId === row.studentId &&
+      item.learnerUserId === row.learnerUserId &&
       item.courseSlug === row.courseSlug &&
       canReadSubmission(preview.model, preview.persona, item, preview.userId),
   );
