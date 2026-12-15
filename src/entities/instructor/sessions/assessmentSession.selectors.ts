@@ -131,7 +131,12 @@ export function eligibleSessionLearners(
     return cohort
       ? cohort.members
           .filter((m) => m.id !== cohort.instructorId)
-          .map((m) => ({ id: `${cohort.id}:${m.id}`, learnerUserId: m.id, name: m.name, cohortId: cohort.id }))
+          .map((m) => ({
+            id: `${cohort.id}:${m.id}`,
+            learnerUserId: m.id,
+            name: m.name,
+            cohortId: cohort.id,
+          }))
       : [];
   }
   if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
