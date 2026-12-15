@@ -1,17 +1,22 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { authApi } from "../auth.api";
 import { AUTH_API } from "../auth.constants";
-import { configureAuth, get } from "@/shared/api/http";
+import { configureAuth, get, type AuthAdapter } from "@/shared/api/http";
 import { ApiError } from "@/shared/api/apiError";
+
+const adapter = (overrides: Partial<AuthAdapter> = {}): AuthAdapter => ({
+  isSignedIn: () => false,
+  accessExpiresAt: () => null,
+  isRefreshable: () => false,
+  endsSession: () => false,
+  refresh: async () => {},
+  onSessionEnd: () => {},
+  ...overrides,
+});
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  configureAuth({
-    getToken: () => null,
-    isRefreshable: () => false,
-    refresh: async () => "",
-    onSessionEnd: () => {},
-  });
+  configureAuth(adapter());
 });
 
 it("sends the email code and new password to reset without a bearer", async () => {
@@ -33,19 +38,21 @@ it("sends the email code and new password to reset without a bearer", async () =
 });
 
 it("shares one refresh between concurrent native unauthorized reads", async () => {
-  const refresh = vi.fn(async () => "fresh-access");
-  configureAuth({
-    getToken: () => "expired-access",
-    isRefreshable: (code) => code === "UNAUTHENTICATED",
-    refresh,
-    onSessionEnd: vi.fn(),
+  let refreshed = false;
+  const refresh = vi.fn(async () => {
+    refreshed = true;
   });
-  const fetch = vi.fn(async (_url: string, options: RequestInit) => {
-    const headers = options.headers as Record<string, string>;
-    return headers.Authorization === "Bearer fresh-access"
-      ? Response.json({ id: "user" })
-      : Response.json({ code: "UNAUTHENTICATED" }, { status: 401 });
-  });
+  configureAuth(
+    adapter({
+      isSignedIn: () => true,
+      accessExpiresAt: () => 1,
+      isRefreshable: (code) => code === "UNAUTHENTICATED",
+      refresh,
+    }),
+  );
+  const fetch = vi.fn(async () =>
+    refreshed ? Response.json({ id: "user" }) : Response.json({ code: "UNAUTHENTICATED" }, { status: 401 }),
+  );
   vi.stubGlobal("fetch", fetch);
 
   const results = await Promise.all([get("/api/auth/me"), get("/api/auth/me")]);
@@ -54,16 +61,54 @@ it("shares one refresh between concurrent native unauthorized reads", async () =
   expect(results).toEqual([{ id: "user" }, { id: "user" }]);
 });
 
+it("does not rotate again when another tab already refreshed while this one waited for the lock", async () => {
+  let expiry = 1;
+  const refresh = vi.fn(async () => {});
+  configureAuth(
+    adapter({
+      isSignedIn: () => true,
+      accessExpiresAt: () => expiry,
+      isRefreshable: () => true,
+      refresh,
+    }),
+  );
+  // The lock is granted only after the other tab has stored its new expiry.
+  vi.stubGlobal("navigator", {
+    locks: {
+      request: async (_name: string, work: () => Promise<void>) => {
+        expiry = 2;
+        return work();
+      },
+    },
+  });
+  let calls = 0;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () =>
+      calls++ === 0
+        ? Response.json({ code: "UNAUTHENTICATED" }, { status: 401 })
+        : Response.json({ id: "user" }),
+    ),
+  );
+
+  await expect(get("/api/auth/me")).resolves.toEqual({ id: "user" });
+
+  expect(refresh).not.toHaveBeenCalled();
+});
+
 it("retains the session when refresh fails because the backend is unavailable", async () => {
   const onSessionEnd = vi.fn();
-  configureAuth({
-    getToken: () => "expired-access",
-    isRefreshable: () => true,
-    refresh: async () => {
-      throw new ApiError("Unavailable", 503);
-    },
-    onSessionEnd,
-  });
+  configureAuth(
+    adapter({
+      isSignedIn: () => true,
+      accessExpiresAt: () => 1,
+      isRefreshable: () => true,
+      refresh: async () => {
+        throw new ApiError("Unavailable", 503);
+      },
+      onSessionEnd,
+    }),
+  );
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue(Response.json({ code: "UNAUTHENTICATED" }, { status: 401 })),
@@ -78,14 +123,17 @@ it.each([401, 403])(
   "ends the session when refresh definitively rejects credentials with %i",
   async (status) => {
     const onSessionEnd = vi.fn();
-    configureAuth({
-      getToken: () => "expired-access",
-      isRefreshable: () => true,
-      refresh: async () => {
-        throw new ApiError("Rejected", status);
-      },
-      onSessionEnd,
-    });
+    configureAuth(
+      adapter({
+        isSignedIn: () => true,
+        accessExpiresAt: () => 1,
+        isRefreshable: () => true,
+        refresh: async () => {
+          throw new ApiError("Rejected", status);
+        },
+        onSessionEnd,
+      }),
+    );
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(Response.json({ code: "UNAUTHENTICATED" }, { status: 401 })),

@@ -22,7 +22,7 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
   if (!state || !session.hydrated) return null;
   if (!state.enabled) return children;
   const verifiedAdmin = Boolean(
-    session.tokens && me.isSuccess && !me.isError && !me.isFetching && isMaintenanceAdmin(me.data),
+    session.signedIn && me.isSuccess && !me.isError && !me.isFetching && isMaintenanceAdmin(me.data),
   );
   if (verifiedAdmin) return children;
   if (
@@ -33,7 +33,7 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
     path.startsWith(`${ADMIN_PREVIEW_ROUTES.root}/`)
   )
     return <MaintenanceAdminLogin />;
-  if (session.tokens && (me.isPending || me.isFetching))
+  if (session.signedIn && (me.isPending || me.isFetching))
     return (
       <main className="flex min-h-dvh items-center justify-center bg-canvas p-4">
         <p role="status" className="text-sm text-fg-muted">

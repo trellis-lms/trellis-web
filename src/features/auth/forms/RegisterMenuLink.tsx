@@ -8,8 +8,8 @@ import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 /** The register action of the phone menu, where the header row has no room for it. */
 export function RegisterMenuLink({ className }: { className?: string }) {
   const t = useTranslations("auth");
-  const { tokens, hydrated } = useSession();
-  if (!hydrated || tokens) return null;
+  const { signedIn, hydrated } = useSession();
+  if (!hydrated || signedIn) return null;
   return (
     <Button
       variant="primary"

@@ -4,9 +4,9 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { useTranslations } from "next-intl";
 import { ACCOUNT_PREVIEW_USER_IDS } from "@/entities/auth/account.constants";
 import { useMe } from "@/entities/auth/auth.queries";
-import { setTokens, useSession } from "@/entities/auth/auth.session";
+import { useSession } from "@/entities/auth/auth.session";
 import { SEED_USERS } from "@/mocks/auth.seed";
-import { issueTokens } from "@/mocks/guard";
+import { switchMockUser } from "@/mocks/mockSession";
 import { getQueryClient } from "@/shared/api/queryClient";
 
 const GUEST = "guest";
@@ -14,14 +14,14 @@ const GUEST = "guest";
 /** Mock builds only: switches between the sample accounts so each permission set can be reviewed. */
 export function MockUserSwitcher() {
   const t = useTranslations("common.mockUser");
-  const { tokens, hydrated } = useSession();
+  const { signedIn, hydrated } = useSession();
   const me = useMe();
   if (!hydrated) return null;
 
   const onChange = (id: string) => {
     const user = SEED_USERS.find((candidate) => candidate.id === id);
     // Swapped in one step: signing out first would make the route guard redirect to sign-in.
-    setTokens(user ? issueTokens(user) : null);
+    switchMockUser(user);
     if (user) void getQueryClient().resetQueries();
   };
 
@@ -40,7 +40,7 @@ export function MockUserSwitcher() {
         isLabelHidden
         size="sm"
         options={options}
-        value={tokens ? (me.data?.id ?? "") : GUEST}
+        value={signedIn ? (me.data?.id ?? "") : GUEST}
         onChange={onChange}
       />
     </aside>

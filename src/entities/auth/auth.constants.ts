@@ -18,6 +18,9 @@ export const AUTH_ERRORS = {
   INVALID_CREDENTIALS: "INVALID_CREDENTIALS",
   TOKEN_EXPIRED: "TOKEN_EXPIRED",
   REFRESH_TOKEN_INVALID: "REFRESH_TOKEN_INVALID",
+  /** A sibling tab rotated the refresh token a moment ago; the session itself is alive. */
+  REFRESH_TOKEN_SUPERSEDED: "REFRESH_TOKEN_SUPERSEDED",
+  SESSION_REPLACED: "SESSION_REPLACED",
   EMAIL_NOT_VERIFIED: "EMAIL_NOT_VERIFIED",
   USER_DISABLED: "USER_DISABLED",
   USER_ALREADY_EXISTS: "USER_ALREADY_EXISTS",
@@ -28,12 +31,19 @@ export const AUTH_ERRORS = {
 export type AuthErrorCode = (typeof AUTH_ERRORS)[keyof typeof AUTH_ERRORS];
 
 /**
- * A 401 with one of these means "the access token is stale, refresh and retry". Any other
- * 401 (bad credentials, revoked refresh token) ends the attempt.
+ * A 401 with one of these means "the access token is stale, refresh and retry". The backend
+ * answers an expired access token with UNAUTHENTICATED, like a missing one. Any other 401
+ * (bad credentials, revoked refresh token) ends the attempt.
  */
 export const REFRESHABLE_AUTH_CODES: readonly string[] = [
   AUTH_ERRORS.TOKEN_EXPIRED,
   AUTH_ERRORS.UNAUTHENTICATED,
+];
+
+/** A 401 with one of these means the session itself is over; refreshing cannot bring it back. */
+export const SESSION_ENDING_AUTH_CODES: readonly string[] = [
+  AUTH_ERRORS.REFRESH_TOKEN_INVALID,
+  AUTH_ERRORS.SESSION_REPLACED,
 ];
 
 export const AUTH_ERROR_MESSAGES: ErrorMessageMap = {

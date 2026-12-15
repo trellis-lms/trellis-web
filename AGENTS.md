@@ -153,14 +153,16 @@ component -> entity hook (<d>.queries.ts) -> entity api (<d>.api.ts)
           -> generated client (shared/api/generated, shared/graphql/executeGraphql) -> http (shared/api/http.ts)
 ```
 
-- `http.ts` is the only caller of `fetch` (lint: `local/no-raw-fetch`). It adds the bearer token, runs
-  a single-flight refresh on a stale-token 401, sends `FormData` untouched, and throws `ApiError`.
+- `http.ts` is the only caller of `fetch` in client code (lint: `local/no-raw-fetch`; the server side is
+  `shared/api/bff.server.ts`). It holds no token: the BFF adds the bearer header from the session
+  cookie. It runs the browser-led refresh (below), sends `FormData` untouched, and throws `ApiError`.
   Build URLs with `pathParams` / `params`, never by concatenation.
 - `<d>.api.ts`: thin typed wrappers, no caching, no UI. Pass React Query's `signal` through.
 - `<d>.queries.ts`: a **query-key factory** (`notificationKeys.all / list(params) / detail(id)`) and the hooks.
   Never inline a key; invalidate through the factory (`notificationKeys.all` clears the domain).
-- Server state is never copied into `useState` or a store. Tokens are the one client-held auth state
-  (`entities/auth/auth.session.ts`); the user comes from `useMe()`.
+- Server state is never copied into `useState` or a store. The browser holds **no token**: the only
+  client-held auth state is "signed in" plus the access token's expected expiry
+  (`entities/auth/auth.session.ts`, a hint, nothing secret); the user comes from `useMe()`.
 - Errors: `getApiErrorMessage(error, t, { codeMessages })` for inline/page errors,
   `useApiErrorHandler()` for toasts. The server's text is shown **only** for a validation problem
   (`type` = `PROBLEM_TYPES.VALIDATION`); everything else maps code -> status -> generic message.
@@ -200,8 +202,16 @@ Before changing contract wiring or publishing the package, read
 - **No backend URL is baked into the build.** The server reads `TRELLIS_BACKEND_URL` at runtime
   (`shared/api/backend.ts`); never add a `NEXT_PUBLIC_` backend URL, it would tie the image to one
   environment.
+- **Session secret:** `TRELLIS_SESSION_SECRET` (base64, 32 bytes) seals the session cookie, read only in
+  `shared/api/backend.ts`, never `NEXT_PUBLIC_`. Missing: every `/api` call answers 503
+  `WEB_SESSION_NOT_CONFIGURED`. `TRELLIS_SESSION_SECRET_PREVIOUS` (optional) is accepted for
+  decryption during a rotation; `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` (optional, default 900) must match
+  the backend's access-token lifetime. `TRELLIS_PUBLIC_ORIGIN` (optional, e.g. `https://app.example.test`) is the
+  app origin for the write CSRF check; unset, `X-Forwarded-Proto/Host` are used. `.env.development` carries a dev-only key; see `.env.example`.
 - **Browser:** calls same-origin `/api/...`. `app/api/[...path]/route.ts` proxies it to the backend
-  (BFF), so there is no CORS and no backend origin in the bundle. Missing config answers 503
+  (BFF), so there is no CORS and no backend origin in the bundle. It decrypts the session cookie and
+  adds `Authorization: Bearer`; a client `Authorization`, every cookie, and a backend `Set-Cookie`
+  never cross it. `Trellis-Preview` and other headers pass through. Missing config answers 503
   `WEB_PROXY_NOT_CONFIGURED`, an unreachable backend 502 `WEB_PROXY_UNREACHABLE` (SCREAMING_SNAKE
   like the backend's `ErrorCode`s).
 - **Server (Server Components, route handlers):** `http.ts` prefixes requests with the backend origin.
@@ -233,7 +243,8 @@ set `run_tests=false`. No images/packages are published or deployed. Tool versio
 `NEXT_PUBLIC_MOCK_DOMAINS` = `true` | `false` | comma list (`auth,notification,config`), read only in
 `mocks/domains.ts`. Handlers answer with the backend's contract, typed with the generated types:
 `problem(path, status, CODE, detail)`, `pageOf(items, page, size, view)` for offset pages, cursor
-pages built like `notification.handlers.ts`, and `guard(request, path, permission?)` for auth. A resource
+pages built like `notification.handlers.ts`, and `guard(request, path, permission?)` for auth (it reads the
+mock session stand-in, not a header; see [mock mode and the session](docs/guide/mock-session.md)). A resource
 the caller may not see (another user's, or a STAFF notice for a non-staff reader) answers **404, not
 403**. The notice domain also mocks `POST /api/graphql` for its composed detail document. Mocks use the same
 constants as the app, never bare literals. Sample accounts: `mocks/auth.seed.ts` (the member has
@@ -255,9 +266,29 @@ constants as the app, never bare literals. Sample accounts: `mocks/auth.seed.ts`
 
 ## Auth
 
-Tokens are kept in localStorage by `auth.session.ts`, which is acceptable for the mock only. When the
-real backend lands: refresh token in an httpOnly cookie, and move the `(protected)` check into
-`middleware.ts` so the page never renders for a signed-out user. `RequireAuth` stays as UX.
+The BFF holds the session (TL-114; record in `docs/tasks/TL-114/`). Browser JavaScript never sees an
+access or refresh token.
+
+- **Cookie:** `__Host-trellis-session` over https (`trellis-session` over plain-http dev), `HttpOnly;
+Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshToken}` sealed with
+  AES-256-GCM (WebCrypto, so Node and Workers alike). The name is chosen only in
+  `shared/session/session.server.ts`; crypto is `session.crypto.ts` (pure, tested).
+- **Routes** under `app/api/auth/`: `login` (backend login + `me`, answers the user view and
+  `accessExpiresAt`, sets the cookie), `refresh` (rotates, answers `accessExpiresAt`), `logout`
+  (revokes on the backend, always clears the cookie), `reset-password` (clears the cookie on
+  success). Everything else under `/api` goes through the catch-all proxy.
+- **Refresh is led by the browser**, never the proxy: the backend revokes a session when a refresh
+  token is reused, and instances cannot share a lock. `http.ts` refreshes shortly before
+  `accessExpiresAt` and on a 401 `UNAUTHENTICATED`, under `navigator.locks` (single-flight in a tab,
+  serialized across tabs; the expiry is re-read after the lock so a waiting tab does not rotate
+  again), then replays the request once. A 401 `REFRESH_TOKEN_INVALID` / `SESSION_REPLACED`, or a
+  failed refresh, ends the session; `REFRESH_TOKEN_SUPERSEDED` (a sibling just rotated) does not.
+- **CSRF:** every unsafe `/api/**` method needs `Origin` equal to the app origin (or
+  `Sec-Fetch-Site: same-origin`), else 403; auth routes also need `Content-Type: application/json`.
+- **Gating:** `src/proxy.ts` redirects `(protected)` routes to sign-in when the cookie is absent or
+  does not open. Add a new top-level protected folder to `PROTECTED_SEGMENTS`
+  (`shared/session/session.constants.ts`). `RequireAuth` stays as UX; the backend authorizes.
+- **Mock mode:** see [mock mode and the session](docs/guide/mock-session.md).
 
 ## i18n
 
