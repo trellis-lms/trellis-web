@@ -6,8 +6,8 @@ import { ApiError } from "@/shared/api/apiError";
 import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
-import { forgetLocalData, getTokens, setTokens, useSession } from "./auth.session";
-import type { LoginPayload } from "./auth.types";
+import { endSession, forgetLocalData, startSession, useSession } from "./auth.session";
+import type { LoginPayload, SessionView } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
 export const authKeys = {
@@ -19,11 +19,11 @@ export const authKeys = {
 const ME_STALE_TIME_MS = 5 * 60_000;
 
 export function useMe() {
-  const { tokens, hydrated } = useSession();
+  const { signedIn, hydrated } = useSession();
   return useQuery({
     queryKey: authKeys.me(),
     queryFn: ({ signal }) => authApi.me(signal),
-    enabled: hydrated && tokens !== null,
+    enabled: hydrated && signedIn,
     staleTime: ME_STALE_TIME_MS,
   });
 }
@@ -38,11 +38,12 @@ export function useLogin() {
         await queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
       }
     },
-    onSuccess: async (tokens) => {
+    onSuccess: async ({ user, accessExpiresAt }: SessionView) => {
       await queryClient.cancelQueries();
       queryClient.removeQueries();
-      setTokens(tokens);
-      await queryClient.invalidateQueries({ queryKey: authKeys.all });
+      // The login answer already carries the user, so `useMe()` starts with it instead of asking again.
+      queryClient.setQueryData(authKeys.me(), user);
+      startSession(accessExpiresAt);
     },
   });
 }
@@ -50,13 +51,11 @@ export function useLogin() {
 export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
-      const refreshToken = getTokens()?.refreshToken;
-      if (refreshToken) await authApi.logout(refreshToken);
-    },
+    // The BFF revokes the session on the backend and expires the cookie, even if the backend fails.
+    mutationFn: () => authApi.logout(),
     // Sign out locally even if the server call fails: the user asked to leave.
     onSettled: () => {
-      setTokens(null);
+      endSession();
       forgetLocalData();
       queryClient.removeQueries();
     },

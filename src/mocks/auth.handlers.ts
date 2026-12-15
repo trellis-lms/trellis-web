@@ -1,9 +1,17 @@
 import { AUTH_API, AUTH_ERRORS } from "@/entities/auth/auth.constants";
-import type { LoginPayload, RegisterPayload, ResetPasswordPayload } from "@/entities/auth/auth.types";
+import type {
+  LoginPayload,
+  RefreshView,
+  RegisterPayload,
+  ResetPasswordPayload,
+  SessionView,
+} from "@/entities/auth/auth.types";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
+import { SESSION_ERRORS } from "@/shared/session/session.constants";
 import { SEED_USERS } from "./auth.seed";
 import { MOCK_APP_CONFIG } from "./config.handlers";
-import { MOCK_TOKEN, guard, issueTokens, publicUser } from "./guard";
+import { guard, publicUser } from "./guard";
+import { clearMockSession, readMockSession, writeMockSession } from "./mockSession";
 import { json, noContent, problem, type MockRoute } from "./router";
 
 /**
@@ -54,9 +62,17 @@ export const authRoutes: MockRoute[] = [
     handler: async ({ request, path }) => {
       if (passwordDisabled()) return methodDisabled(path);
       const { code } = (await request.json()) as ResetPasswordPayload;
-      return code.trim() === MOCK_RECOVERY_CODE
-        ? noContent()
-        : problem(path, HTTP_STATUS.BAD_REQUEST, AUTH_ERRORS.ACTION_TOKEN_INVALID, "Recovery code invalid.");
+      if (code.trim() !== MOCK_RECOVERY_CODE) {
+        return problem(
+          path,
+          HTTP_STATUS.BAD_REQUEST,
+          AUTH_ERRORS.ACTION_TOKEN_INVALID,
+          "Recovery code invalid.",
+        );
+      }
+      // The real route drops the cookie too: a reset ends the account's sessions.
+      clearMockSession();
+      return noContent();
     },
   },
   {
@@ -77,33 +93,35 @@ export const authRoutes: MockRoute[] = [
           "Invalid credentials.",
         );
       }
-      return json(issueTokens(user));
+      const view: SessionView = {
+        user: publicUser(user),
+        accessExpiresAt: writeMockSession(user.id),
+        previousSessionReplaced: false,
+      };
+      return json(view);
     },
   },
   {
     method: HTTP_METHODS.POST,
     pattern: AUTH_API.REFRESH,
-    handler: async ({ request, path }) => {
-      const { refreshToken } = (await request.json()) as { refreshToken: string };
-      const userId = refreshToken.startsWith(MOCK_TOKEN.REFRESH_PREFIX)
-        ? refreshToken.slice(MOCK_TOKEN.REFRESH_PREFIX.length)
-        : undefined;
-      const user = SEED_USERS.find((candidate) => candidate.id === userId);
+    handler: ({ path }) => {
+      const session = readMockSession();
+      const user = SEED_USERS.find((candidate) => candidate.id === session?.userId);
       if (!user) {
-        return problem(
-          path,
-          HTTP_STATUS.UNAUTHORIZED,
-          AUTH_ERRORS.REFRESH_TOKEN_INVALID,
-          "Refresh token invalid.",
-        );
+        clearMockSession();
+        return problem(path, HTTP_STATUS.UNAUTHORIZED, SESSION_ERRORS.NO_SESSION, "No session.");
       }
-      return json(issueTokens(user));
+      const view: RefreshView = { accessExpiresAt: writeMockSession(user.id) };
+      return json(view);
     },
   },
   {
     method: HTTP_METHODS.POST,
     pattern: AUTH_API.LOGOUT,
-    handler: () => noContent(),
+    handler: () => {
+      clearMockSession();
+      return noContent();
+    },
   },
   {
     method: HTTP_METHODS.GET,
