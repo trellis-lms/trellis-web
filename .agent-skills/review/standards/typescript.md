@@ -170,7 +170,7 @@ outside `src/styles/tokens.css`, then:
 
 If a new token is added without the value in `tokens.css` (colours) or the `@theme` block
 (everything else), a `@utility` in `globals.css` where Tailwind has no namespace, and a row in the
-repo-root `AGENTS.md` "Design tokens" table, then:
+`docs/guide/design-tokens.md` table, then:
 
 - Flag it: the lint rule reads the token names from `globals.css`, so a half-added token is
   invisible to it.
@@ -181,7 +181,7 @@ If a layout was not checked at 375px, or a page column is not `Container` / `Pag
 - Flag it: phone width first.
 - Title: "Layout not checked at phone width"
 
-If a public page skips the page composition in `AGENTS.md` ("Page composition") — its own hero
+If a public page skips the page composition in `docs/guide/astryx-ui.md` ("Page composition") — its own hero
 markup instead of `PageHero`, two neighbouring sections in the same tone, a second card style, an
 arbitrary text size (`text-[30px]`), `rounded-full` on a box, or a `reveal`/`animate-*` that leaves
 content hidden without motion support — then:
