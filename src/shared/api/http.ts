@@ -1,7 +1,6 @@
 import { ApiError, NETWORK_ERROR_STATUS } from "@/shared/api/apiError";
 import { backendOrigin } from "@/shared/api/backend";
 import {
-  BEARER_PREFIX,
   HTTP_HEADERS,
   HTTP_METHODS,
   HTTP_STATUS,
@@ -13,9 +12,16 @@ import type { ApiErrorBody } from "@/shared/types/api.types";
 
 /**
  * The HTTP client: the only module allowed to call `fetch` (lint rule local/no-raw-fetch).
- * It attaches the bearer token, runs a single-flight refresh on a stale-token 401, parses
+ * It holds no token: the BFF keeps them in an httpOnly cookie and adds the bearer header itself.
+ * What this file owns is the refresh, run from the browser (see `refreshSession`), then it parses
  * the body and throws `ApiError`. Entities wrap it in typed functions (`<domain>.api.ts`).
  */
+
+/** Named cross-tab lock: every tab of the origin queues on it before rotating the refresh token. */
+const REFRESH_LOCK_NAME = "trellis-session-refresh";
+
+/** The BFF's expiry is an estimate (the backend sends none), so leave room for clock skew. */
+const REFRESH_EARLY_MS = 60_000;
 
 /**
  * In the browser, requests stay same-origin (`/api/...`) and reach the backend through the proxy
@@ -32,13 +38,20 @@ function baseUrl(): string {
  * is a copy nothing checks against the real backend.
  */
 export type AuthAdapter = {
-  /** Current access token, or null when signed out. */
-  getToken: () => string | null;
+  /** Whether this browser believes it is signed in; a signed-out call is never refreshed. */
+  isSignedIn: () => boolean;
+  /** Epoch ms the BFF expects the access token to lapse, or null when signed out. */
+  accessExpiresAt: () => number | null;
   /** Whether a 401 with this error code means "token is stale" rather than "you may not". */
   isRefreshable: (code: string) => boolean;
-  /** Rotate the token pair and return the new access token; throw if impossible. */
-  refresh: () => Promise<string>;
-  /** Called once when a refresh fails for good: drop the session and send the user to sign in. */
+  /** Whether a 401 with this error code means the session is over and refreshing cannot help. */
+  endsSession: (code: string) => boolean;
+  /**
+   * Ask the BFF to rotate the token pair; it stores the result in the cookie. Throws when the
+   * session cannot continue, and returns normally when a sibling window already rotated it.
+   */
+  refresh: () => Promise<void>;
+  /** Called once when the session is over for good: drop local state and send the user to sign in. */
   onSessionEnd: () => void;
 };
 
@@ -56,7 +69,7 @@ export type RequestOptions = {
   params?: QueryParams;
   /** Pass React Query's `signal` so a cancelled query aborts in flight. */
   signal?: AbortSignal;
-  /** Skip the Authorization header and the refresh: login, register, refresh itself. */
+  /** Skip the refresh: login, register, refresh itself. */
   anonymous?: boolean;
   headers?: Record<string, string>;
   /** Next.js fetch extensions; only meaningful when called from a Server Component. */
@@ -109,11 +122,10 @@ const isFormData = (body: unknown): body is FormData =>
  * `JSON.stringify`, which turns it into `{}`) breaks the upload. A `FormData` can be sent
  * twice, so the refresh replay below works for uploads as well.
  */
-async function send(req: FullRequest, token: string | null): Promise<Response> {
+async function send(req: FullRequest): Promise<Response> {
   const form = isFormData(req.body);
   const headers: Record<string, string> = {
     ...(req.body === undefined || form ? {} : { [HTTP_HEADERS.CONTENT_TYPE]: MEDIA_TYPES.JSON }),
-    ...(token ? { [HTTP_HEADERS.AUTHORIZATION]: `${BEARER_PREFIX}${token}` } : {}),
     ...req.headers,
   };
   let body: BodyInit | undefined;
@@ -135,43 +147,71 @@ async function send(req: FullRequest, token: string | null): Promise<Response> {
   }
 }
 
-let refreshInFlight: Promise<string> | null = null;
+let refreshInFlight: Promise<void> | null = null;
 
-/** Concurrent 401s await the same refresh, then replay with the token it returns. */
-function refreshOnce(adapter: AuthAdapter): Promise<string> {
-  refreshInFlight ??= adapter.refresh().finally(() => {
+/**
+ * Runs `work` alone across every tab of this browser. The backend treats a reused refresh token as
+ * replay and revokes the session, and the BFF cannot lock across instances or isolates, so the
+ * browser is the one place that can serialize refreshes. Without Web Locks (old browsers, insecure
+ * contexts) only the in-tab single flight below remains.
+ */
+function withRefreshLock(work: () => Promise<void>): Promise<void> {
+  if (typeof navigator === "undefined" || !navigator.locks) return work();
+  return navigator.locks.request(REFRESH_LOCK_NAME, work);
+}
+
+/**
+ * Rotates the session once, however many requests ask at the same time. `staleExpiry` is the
+ * expiry the caller saw when it decided to refresh: if it differs once the lock is ours, another
+ * tab already refreshed while this one waited, so refreshing again would only burn a token.
+ */
+function refreshSession(adapter: AuthAdapter, staleExpiry: number | null): Promise<void> {
+  refreshInFlight ??= withRefreshLock(async () => {
+    const current = adapter.accessExpiresAt();
+    if (current !== null && current !== staleExpiry) return;
+    try {
+      await adapter.refresh();
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error;
+      if (error.status === HTTP_STATUS.UNAUTHORIZED || error.status === HTTP_STATUS.FORBIDDEN) {
+        adapter.onSessionEnd();
+      }
+      throw error;
+    }
+  }).finally(() => {
     refreshInFlight = null;
   });
   return refreshInFlight;
 }
 
 export async function request<T>(req: FullRequest): Promise<T> {
-  const adapter = req.anonymous || !auth?.getToken() ? null : auth;
-  let response = await send(req, adapter?.getToken() ?? null);
+  const adapter = req.anonymous || !auth?.isSignedIn() ? null : auth;
+  const expiryAtSend = adapter?.accessExpiresAt() ?? null;
+  // Refresh a little early, so a request rarely has to fail with a 401 first.
+  if (adapter && expiryAtSend !== null && expiryAtSend - Date.now() <= REFRESH_EARLY_MS) {
+    await refreshSession(adapter, expiryAtSend);
+  }
+
+  let response = await send(req);
   if (response.ok) return (await parseBody(response)) as T;
 
   const body = await parseBody(response);
   const code = asErrorBody(body)?.code ?? "";
+  if (adapter && response.status === HTTP_STATUS.UNAUTHORIZED && adapter.endsSession(code)) {
+    adapter.onSessionEnd();
+  }
   if (!adapter || response.status !== HTTP_STATUS.UNAUTHORIZED || !adapter.isRefreshable(code)) {
     throw toApiError(response, body);
   }
 
-  let freshToken: string;
-  try {
-    freshToken = await refreshOnce(adapter);
-  } catch (error) {
-    if (
-      error instanceof ApiError &&
-      (error.status === HTTP_STATUS.UNAUTHORIZED || error.status === HTTP_STATUS.FORBIDDEN)
-    ) {
-      adapter.onSessionEnd();
-    }
-    throw error;
-  }
+  await refreshSession(adapter, expiryAtSend);
+  response = await send(req);
+  if (response.ok) return (await parseBody(response)) as T;
 
-  response = await send(req, freshToken);
-  if (!response.ok) throw toApiError(response, await parseBody(response));
-  return (await parseBody(response)) as T;
+  // Still refused with a fresh token: this session is over, not merely stale.
+  const retryBody = await parseBody(response);
+  if (response.status === HTTP_STATUS.UNAUTHORIZED) adapter.onSessionEnd();
+  throw toApiError(response, retryBody);
 }
 
 export const get = <T>(url: string, opts: RequestOptions = {}): Promise<T> =>

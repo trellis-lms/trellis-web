@@ -50,18 +50,19 @@ export function LoginForm() {
       setShowFieldErrors(true);
       return;
     }
-    login.mutate(
-      { email: email.trim(), password },
-      {
-        onSuccess: () => {
-          track({ type: EventType.LoginSucceeded });
-          router.replace(
-            safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ??
-              (isOverviewAvailable() ? OVERVIEW_ROUTES.home : AUTH_ROUTES.account),
-          );
-        },
-      },
-    );
+    // `mutateAsync`, not `mutate` callbacks: the answer already carries the user, so the mock
+    // workspace wraps this page the instant the session starts, remounting the form, and a
+    // callback of the unmounted observer would never run. The error shows through `login.error`.
+    login
+      .mutateAsync({ email: email.trim(), password })
+      .then(() => {
+        track({ type: EventType.LoginSucceeded });
+        router.replace(
+          safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ??
+            (isOverviewAvailable() ? OVERVIEW_ROUTES.home : AUTH_ROUTES.account),
+        );
+      })
+      .catch(() => undefined);
   };
 
   if (!authMethods.password) {

@@ -25,10 +25,19 @@ block in `wrangler.jsonc`.
 
 ## Variables
 
-| Variable                   | When    | Meaning                                                    |
-| -------------------------- | ------- | ---------------------------------------------------------- |
-| `TRELLIS_BACKEND_URL`      | runtime | Backend origin. Without it `/api/...` answers 503.         |
-| `NEXT_PUBLIC_MOCK_DOMAINS` | build   | `true` serves the in-browser mock backend, for demos only. |
+| Variable                           | When    | Meaning                                                                                              |
+| ---------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| `TRELLIS_BACKEND_URL`              | runtime | Backend origin. Without it `/api/...` answers 503.                                                   |
+| `TRELLIS_SESSION_SECRET`           | runtime | Secret (base64, 32 bytes) sealing the session cookie. Without it `/api/...` answers 503.             |
+| `TRELLIS_SESSION_SECRET_PREVIOUS`  | runtime | Optional. The key before a rotation, accepted for decryption only.                                   |
+| `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` | runtime | Optional. Backend access-token lifetime in seconds (default 900).                                    |
+| `TRELLIS_PUBLIC_ORIGIN`            | runtime | Optional. Public origin of the app for the write-origin check; otherwise forwarded headers are used. |
+| `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                           |
+
+`TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then
+`wrangler secret put TRELLIS_SESSION_SECRET`), never a `vars` entry. To rotate it, put the new key in
+`TRELLIS_SESSION_SECRET`, move the old one to `TRELLIS_SESSION_SECRET_PREVIOUS`, and remove that after
+the 30-day refresh window.
 
 To review signed-in screens without signing in, also set the build variable
 `NEXT_PUBLIC_MOCK_AUTO_SIGN_IN=true` next to `NEXT_PUBLIC_MOCK_DOMAINS=true`. Every visitor is then

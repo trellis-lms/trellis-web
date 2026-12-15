@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
-import { setTokens } from "@/entities/auth/auth.session";
+import { endSession } from "@/entities/auth/auth.session";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
@@ -19,7 +19,7 @@ export function ResetPasswordForm() {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const reset = useMutation({ mutationFn: authApi.resetPassword, onSuccess: () => setTokens(null) });
+  const reset = useMutation({ mutationFn: authApi.resetPassword, onSuccess: endSession });
 
   if (!authMethods.password) {
     return (

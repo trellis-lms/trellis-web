@@ -22,10 +22,11 @@ export function MaintenanceAdminLogin() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!email.trim() || !password || login.isPending) return;
-    login.mutate(
-      { email: email.trim(), password },
-      { onSuccess: () => router.replace(ADMIN_PREVIEW_ROUTES.maintenance) },
-    );
+    // `mutateAsync`: starting the session swaps this page out, and a `mutate` callback would be lost.
+    login
+      .mutateAsync({ email: email.trim(), password })
+      .then(() => router.replace(ADMIN_PREVIEW_ROUTES.maintenance))
+      .catch(() => undefined);
   }
   return (
     <main className="flex min-h-dvh items-center justify-center bg-canvas px-4 py-8">

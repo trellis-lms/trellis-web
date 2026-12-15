@@ -1,6 +1,13 @@
 import { get, post } from "@/shared/api/http";
 import { AUTH_API } from "./auth.constants";
-import type { AuthTokens, AuthUser, LoginPayload, RegisterPayload, ResetPasswordPayload } from "./auth.types";
+import type {
+  AuthUser,
+  LoginPayload,
+  RefreshView,
+  RegisterPayload,
+  ResetPasswordPayload,
+  SessionView,
+} from "./auth.types";
 
 /** Thin typed wrappers over `http`. No caching, no UI. */
 export const authApi = {
@@ -10,9 +17,10 @@ export const authApi = {
     post<undefined>(AUTH_API.FORGOT_PASSWORD, { email }, { anonymous: true }),
   resetPassword: (payload: ResetPasswordPayload) =>
     post<undefined>(AUTH_API.RESET_PASSWORD, payload, { anonymous: true }),
-  login: (payload: LoginPayload) => post<AuthTokens>(AUTH_API.LOGIN, payload, { anonymous: true }),
-  refresh: (refreshToken: string) =>
-    post<AuthTokens>(AUTH_API.REFRESH, { refreshToken }, { anonymous: true }),
-  logout: (refreshToken: string) => post<undefined>(AUTH_API.LOGOUT, { refreshToken }, { anonymous: true }),
+  login: (payload: LoginPayload) => post<SessionView>(AUTH_API.LOGIN, payload, { anonymous: true }),
+  // `/api/auth/{refresh,logout}` are the BFF's own routes: the refresh token is in the cookie, so
+  // the body is empty (but JSON, which those routes require).
+  refresh: () => post<RefreshView>(AUTH_API.REFRESH, {}, { anonymous: true }),
+  logout: () => post<undefined>(AUTH_API.LOGOUT, {}, { anonymous: true }),
   me: (signal?: AbortSignal) => get<AuthUser>(AUTH_API.ME, { signal }),
 };

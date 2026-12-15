@@ -11,7 +11,7 @@ export function MockWorkspaceBoundary({ children }: { children: ReactNode }) {
   const me = useMe(),
     session = useSession(),
     pathname = usePathname();
-  const user = session.tokens ? me.data : undefined;
+  const user = session.signedIn ? me.data : undefined;
   if (!user && !pathname.startsWith(STUDY_PACK_ROUTES.sharedRoot)) return children;
   return (
     <AuthenticatedUserProvider user={user}>

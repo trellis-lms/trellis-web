@@ -124,8 +124,9 @@ export default tseslint.config(
       "local/no-hardcoded-colors": ["error", { tokens: COLOR_TOKENS, designTokens: DESIGN_TOKENS }],
       "local/no-raw-fetch": [
         "error",
-        // http.ts is the client; the proxy route forwards browser requests to the backend.
-        { allow: ["src/shared/api/http.ts", "src/app/api/[...path]/route.ts"] },
+        // http.ts is the client; bff.server.ts is the one server-side caller of the backend (the
+        // proxy route and the auth routes both go through it).
+        { allow: ["src/shared/api/http.ts", "src/shared/api/bff.server.ts"] },
       ],
       "local/ui-boundary": "error",
       "local/source-organization": [

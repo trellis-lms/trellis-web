@@ -17,13 +17,13 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 export function AuthMenu() {
   const t = useTranslations("common.nav");
   const tAuth = useTranslations("auth");
-  const { tokens, hydrated } = useSession();
+  const { signedIn, hydrated } = useSession();
   const me = useMe();
   const logout = useLogout();
   const router = useRouter();
 
   if (!hydrated) return <Skeleton className="h-8 w-24" />;
-  if (!tokens) {
+  if (!signedIn) {
     return (
       <div className="flex items-center gap-2">
         {/* A phone row has no room for two labelled buttons: sign-in is an icon, register is in the menu. */}

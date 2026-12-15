@@ -1,29 +1,30 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { ApiError } from "@/shared/api/apiError";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { configureAuth } from "@/shared/api/http";
 import { authApi } from "./auth.api";
-import { REFRESHABLE_AUTH_CODES } from "./auth.constants";
-import type { AuthTokens } from "./auth.types";
+import { AUTH_ERRORS, REFRESHABLE_AUTH_CODES, SESSION_ENDING_AUTH_CODES } from "./auth.constants";
 
 /**
- * The token half of auth state, and the only module that knows tokens are persisted, and where.
- * The user half is server state and lives in the React Query cache (`authKeys.me()`).
- *
- * Tokens in localStorage are readable by any script on the page. That is acceptable for the
- * template's mock backend only; with a real backend move the refresh token to an httpOnly
- * cookie (see AGENTS.md "Auth").
+ * The browser's view of the session. It holds no token: the BFF keeps them in an httpOnly cookie
+ * that scripts cannot read, so all this module knows is that the browser is signed in and when
+ * the access token is expected to lapse (a hint that times the early refresh, nothing secret).
+ * The hint lives in localStorage so a reload and the other tabs see it. The user is server state
+ * in the React Query cache (`authKeys.me()`).
  */
 const STORAGE_KEY = "trellis.session";
 
 type SessionSnapshot = {
-  tokens: AuthTokens | null;
+  signedIn: boolean;
+  /** Epoch ms the access token is expected to lapse; null when signed out. */
+  accessExpiresAt: number | null;
   /** False until storage has been read in the browser, so guards do not redirect too early. */
   hydrated: boolean;
 };
 
-const SERVER_SNAPSHOT: SessionSnapshot = { tokens: null, hydrated: false };
+const SERVER_SNAPSHOT: SessionSnapshot = { signedIn: false, accessExpiresAt: null, hydrated: false };
 let snapshot: SessionSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
 const localDataCleanups = new Set<() => void | Promise<void>>();
@@ -77,38 +78,53 @@ function emit(next: SessionSnapshot): void {
   for (const listener of listeners) listener();
 }
 
-function readStorage(): AuthTokens | null {
+function readStorage(): SessionSnapshot {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as AuthTokens) : null;
+    const stored: unknown = raw ? JSON.parse(raw) : null;
+    const expiresAt =
+      typeof stored === "object" && stored !== null
+        ? (stored as { accessExpiresAt?: unknown }).accessExpiresAt
+        : null;
+    if (typeof expiresAt === "number") return { signedIn: true, accessExpiresAt: expiresAt, hydrated: true };
+    // An older build kept the token pair under this key. Drop it rather than leave it readable.
+    if (raw) window.localStorage.removeItem(STORAGE_KEY);
+    return { signedIn: false, accessExpiresAt: null, hydrated: true };
   } catch {
-    return null;
+    return { signedIn: false, accessExpiresAt: null, hydrated: true };
   }
 }
 
-export function setTokens(tokens: AuthTokens | null): void {
+/** The BFF has set the session cookie (sign-in) or rotated it (refresh): note the new expiry. */
+export function startSession(accessExpiresAt: string): void {
+  const expiresAt = Date.parse(accessExpiresAt);
   try {
-    if (tokens) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
-    else window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ accessExpiresAt: expiresAt }));
   } catch {
-    // Storage blocked: the session lasts until the tab closes.
+    // Storage blocked: the hint lasts until the tab closes, and the cookie still holds the session.
   }
-  if (tokens === null) getQueryClient().removeQueries();
-  emit({ tokens, hydrated: true });
+  emit({ signedIn: true, accessExpiresAt: expiresAt, hydrated: true });
 }
 
-export function getTokens(): AuthTokens | null {
-  return snapshot.tokens;
+/** The session is over (sign-out, revoked, expired): forget it and every cached server answer. */
+export function endSession(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Storage blocked: nothing was recorded.
+  }
+  getQueryClient().removeQueries();
+  emit({ signedIn: false, accessExpiresAt: null, hydrated: true });
 }
 
 if (typeof window !== "undefined") {
-  snapshot = { tokens: readStorage(), hydrated: true };
-  // Another tab signing in or out rewrites the same key.
+  snapshot = readStorage();
+  // Another tab signing in, refreshing or out rewrites the same key.
   window.addEventListener("storage", (event) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
-      getQueryClient().removeQueries();
-      emit({ tokens: readStorage(), hydrated: true });
-    }
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    const next = readStorage();
+    if (!next.signedIn) getQueryClient().removeQueries();
+    emit(next);
   });
 }
 
@@ -127,16 +143,21 @@ export function useSession(): SessionSnapshot {
 }
 
 configureAuth({
-  getToken: () => snapshot.tokens?.accessToken ?? null,
+  isSignedIn: () => snapshot.signedIn,
+  accessExpiresAt: () => snapshot.accessExpiresAt,
   isRefreshable: (code) => REFRESHABLE_AUTH_CODES.includes(code),
+  endsSession: (code) => SESSION_ENDING_AUTH_CODES.includes(code),
   refresh: async () => {
-    const refreshToken = snapshot.tokens?.refreshToken;
-    if (!refreshToken) throw new Error("No refresh token");
-    const tokens = await authApi.refresh(refreshToken);
-    setTokens(tokens);
-    return tokens.accessToken;
+    try {
+      startSession((await authApi.refresh()).accessExpiresAt);
+    } catch (error) {
+      // A sibling window rotated the token a moment ago and its cookie is the newer one: the
+      // session is alive, so the caller replays its request with that cookie.
+      if (error instanceof ApiError && error.code === AUTH_ERRORS.REFRESH_TOKEN_SUPERSEDED) return;
+      throw error;
+    }
   },
-  // Clearing the tokens is enough: RequireAuth sees the session end and sends the user to the
-  // login page with a redirect back, and public pages simply render signed out.
-  onSessionEnd: () => setTokens(null),
+  // Clearing the session is enough: RequireAuth sees it end and sends the user to the login page
+  // with a redirect back, and public pages simply render signed out.
+  onSessionEnd: endSession,
 });
