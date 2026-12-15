@@ -3,8 +3,8 @@
 import { useDateLabel } from "@/features/learning/hooks/useDateLabel";
 import { MessageSquare, TriangleAlert, Users } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { STUDENTS } from "@/entities/learning/teaching/teaching.fixtures";
-import type { StudentRow } from "@/entities/learning/teaching/teaching.types";
+import { LEARNERS } from "@/entities/learning/teaching/teaching.fixtures";
+import type { LearnerRow } from "@/entities/learning/teaching/teaching.types";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -14,15 +14,15 @@ import { SHORT_DATE } from "../../shared/learning.format";
 import { AT_RISK_TONE } from "../../shared/learning.tones";
 import { PageHeading } from "../../shell/PageHeading";
 
-export function LegacyStudentsPage() {
-  const t = useTranslations("learning.studentsPage");
-  const students = STUDENTS;
+export function LegacyLearnersPage() {
+  const t = useTranslations("learning.learnersPage");
+  const learners = LEARNERS;
 
   return (
     <div className="flex flex-col gap-4">
       <PageHeading title={t("title")} description={t("description")} />
 
-      {students.length === 0 ? (
+      {learners.length === 0 ? (
         <EmptyState
           icon={<Icon icon={Users} size="lg" />}
           title={t("emptyTitle")}
@@ -31,9 +31,9 @@ export function LegacyStudentsPage() {
       ) : (
         <>
           <ul className="flex flex-col gap-3">
-            {students.map((student) => (
-              <li key={student.id}>
-                <StudentCard student={student} />
+            {learners.map((learner) => (
+              <li key={learner.id}>
+                <LearnerCard learner={learner} />
               </li>
             ))}
           </ul>
@@ -45,18 +45,18 @@ export function LegacyStudentsPage() {
   );
 }
 
-function StudentCard({ student }: { student: StudentRow }) {
-  const t = useTranslations("learning.studentsPage");
+function LearnerCard({ learner }: { learner: LearnerRow }) {
+  const t = useTranslations("learning.learnersPage");
   const dateLabel = useDateLabel();
   return (
     <article className="flex flex-wrap items-center gap-4 rounded-card border border-border bg-surface p-4">
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-sunken text-sm font-medium text-fg">
-        {student.initials}
+        {learner.initials}
       </span>
       <div className="min-w-0 flex-1 basis-64">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-sm font-semibold text-fg">{student.name}</h2>
-          {student.isAtRisk ? (
+          <h2 className="text-sm font-semibold text-fg">{learner.name}</h2>
+          {learner.isAtRisk ? (
             <Badge
               variant={AT_RISK_TONE}
               icon={<Icon icon={TriangleAlert} size="xsm" />}
@@ -64,15 +64,15 @@ function StudentCard({ student }: { student: StudentRow }) {
             />
           ) : null}
         </div>
-        <p className="mt-0.5 text-xs text-fg-muted">{student.courseTitle}</p>
+        <p className="mt-0.5 text-xs text-fg-muted">{learner.courseTitle}</p>
         <div className="mt-2 flex items-center gap-2">
-          <ProgressBar isLabelHidden value={student.percentComplete} label={t("progress")} />
-          <span className="shrink-0 text-xs text-fg-muted">{student.percentComplete}%</span>
+          <ProgressBar isLabelHidden value={learner.percentComplete} label={t("progress")} />
+          <span className="shrink-0 text-xs text-fg-muted">{learner.percentComplete}%</span>
         </div>
       </div>
       <div className="flex flex-col items-end gap-2">
         <span className="text-xs text-fg-subtle">
-          {t("lastActive", { date: dateLabel(student.lastActivityAt, SHORT_DATE) })}
+          {t("lastActive", { date: dateLabel(learner.lastActivityAt, SHORT_DATE) })}
         </span>
         <Button
           variant="secondary"

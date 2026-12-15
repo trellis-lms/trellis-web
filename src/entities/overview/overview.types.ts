@@ -41,7 +41,7 @@ export type Overview = {
     published: number;
     archived: number;
     classes: number;
-    students: number;
+    learners: number;
     grading: number;
     recentCourse?: { title: string; href: string };
   };

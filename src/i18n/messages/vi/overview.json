@@ -18,7 +18,7 @@
   "openLearning": "Vào Học tập",
   "openTeaching": "Vào Giảng dạy",
   "learningCounts": "{courses} khóa học · {classes} lớp · {due} bài cần nộp",
-  "teachingCounts": "{classes} lớp · {students} học viên đang học · {grading} bài chờ chấm",
+  "teachingCounts": "{classes} lớp · {learners} học viên đang học · {grading} bài chờ chấm",
   "weeklyProgress": "Tuần này: đã hoàn thành {completed}/{target} bài học",
   "courseProgress": "Tiến độ khóa học",
   "joinClass": "Tham gia lớp",
@@ -33,7 +33,7 @@
     "all": "Tất cả",
     "owner": "Chủ sở hữu",
     "instructor": "Giảng viên",
-    "student": "Học viên",
+    "learner": "Học viên",
     "organization": "Thành viên tổ chức"
   },
   "status": {

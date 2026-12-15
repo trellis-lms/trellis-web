@@ -6,7 +6,7 @@ export const OVERVIEW_RELATIONSHIPS = {
   ALL: "all",
   OWNER: "owner",
   INSTRUCTOR: "instructor",
-  STUDENT: "student",
+  LEARNER: "learner",
   ORGANIZATION: "organization",
 } as const;
 export const OVERVIEW_STATES = {

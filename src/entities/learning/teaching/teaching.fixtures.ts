@@ -7,11 +7,11 @@ import {
   type AssignmentRow,
   type CertificateRow,
   type SkillGapRow,
-  type StudentRow,
+  type LearnerRow,
   type SubmissionRow,
 } from "./teaching.types";
 
-export const STUDENTS: readonly StudentRow[] = [
+export const LEARNERS: readonly LearnerRow[] = [
   {
     id: "s-1",
     name: "Minh Pham",
@@ -53,7 +53,7 @@ export const STUDENTS: readonly StudentRow[] = [
 export const SUBMISSIONS: readonly SubmissionRow[] = [
   {
     id: "sub-1",
-    studentName: "Minh Pham",
+    learnerName: "Minh Pham",
     assessmentTitle: "Unit 4 — Language in everyday life",
     questionPrompt: "Write one sentence about your daily routine.",
     submittedAt: "2026-01-26T13:38:00Z",
@@ -62,7 +62,7 @@ export const SUBMISSIONS: readonly SubmissionRow[] = [
   },
   {
     id: "sub-2",
-    studentName: "Dana Okafor",
+    learnerName: "Dana Okafor",
     assessmentTitle: "Unit 4 — Language in everyday life",
     questionPrompt: "Write one sentence about your daily routine.",
     submittedAt: "2026-01-26T15:10:00Z",
@@ -71,7 +71,7 @@ export const SUBMISSIONS: readonly SubmissionRow[] = [
   },
   {
     id: "sub-3",
-    studentName: "Aiko Tanaka",
+    learnerName: "Aiko Tanaka",
     assessmentTitle: "Unit 3 — Meetings",
     questionPrompt: "Summarise the meeting in three sentences.",
     submittedAt: "2026-01-22T09:00:00Z",
@@ -121,14 +121,14 @@ export const ASSIGNMENTS: readonly AssignmentRow[] = [
 export const CERTIFICATES: readonly CertificateRow[] = [
   {
     id: "c-1",
-    studentName: "Aiko Tanaka",
+    learnerName: "Aiko Tanaka",
     courseTitle: "Business Chinese",
     issuedAt: "2026-01-20T10:00:00Z",
     serial: "TRL-BC-000412",
   },
   {
     id: "c-2",
-    studentName: "Minh Pham",
+    learnerName: "Minh Pham",
     courseTitle: "Chinese for Beginners",
     issuedAt: "2026-01-12T10:00:00Z",
     serial: "TRL-CB-000287",
