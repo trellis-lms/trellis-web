@@ -48,7 +48,7 @@ export function usePersonalPrepWorkspace(
     return {
       ...actor,
       now: getNow(),
-      institutionalStudentId: INSTITUTIONAL_LEARNER_IDS[actor.userId] ?? actor.userId,
+      institutionalLearnerId: INSTITUTIONAL_LEARNER_IDS[actor.userId] ?? actor.userId,
       personalization: learner.getModel().preferences[id]?.personalization ?? false,
     };
   };

@@ -48,7 +48,7 @@ function rootGradingContext(model: InstructorModel, submission: GradingSubmissio
     );
     const pinned = session?.participants.some(
       (p) =>
-        p.userId === submission.studentId &&
+        p.userId === submission.learnerUserId &&
         (p.attemptIds ?? [p.attemptId]).some((id) =>
           model.assessmentAttempts.some(
             (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === root.id),
@@ -90,7 +90,7 @@ function rootGradingContext(model: InstructorModel, submission: GradingSubmissio
     (item) =>
       item.id === submission.cohortId &&
       item.scope === course?.scope &&
-      item.members.some((member) => member.id === submission.studentId),
+      item.members.some((member) => member.id === submission.learnerUserId),
   );
   const question = model.questionBank.find(
     (item) =>
@@ -167,7 +167,7 @@ export function canReadSubmission(
     return Boolean(
       context &&
       context.ownerId === userId &&
-      userId !== submission.studentId &&
+      userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
       (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
     );
@@ -190,7 +190,7 @@ export function canReadGradingKey(
     return Boolean(
       context &&
       context.ownerId === userId &&
-      userId !== submission.studentId &&
+      userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
       (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
     );
@@ -213,7 +213,7 @@ export function canGradeSubmission(
     return Boolean(
       context &&
       context.ownerId === userId &&
-      userId !== submission.studentId &&
+      userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
       (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
     );

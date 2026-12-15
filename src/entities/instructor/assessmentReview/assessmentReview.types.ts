@@ -34,8 +34,8 @@ export type ReviewAttempt = {
   courseSlug?: string;
   cohortId: string;
   versionId?: string;
-  studentId: string;
-  studentName: string;
+  learnerUserId: string;
+  learnerName: string;
   assessmentId: string;
   submittedAt: string | null;
   answers: {

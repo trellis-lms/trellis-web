@@ -33,7 +33,7 @@ export function applySessionResults(
           p.invalidated ||
           (!participantResult(model, session, p) &&
             !model.assessmentAttempts.some(
-              (a) => a.id === p.attemptId && a.sessionId === session.id && a.studentId === p.userId,
+              (a) => a.id === p.attemptId && a.sessionId === session.id && a.learnerUserId === p.userId,
             )),
       )
     )

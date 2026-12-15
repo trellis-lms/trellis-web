@@ -98,7 +98,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         guest: !user,
         now: learner.getNow(),
         libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
-        institutionalStudentId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+        institutionalLearnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
       };
     },
     () => ({
@@ -148,7 +148,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           Boolean(user) &&
           learner.getPersona() !== LEARNER_PERSONAS.NONE &&
           learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
-        institutionalStudentId:
+        institutionalLearnerId:
           learner.getPersona() === LEARNER_PERSONAS.MAIN
             ? INSTITUTIONAL_LEARNER_IDS[identity.id]
             : identity.id,

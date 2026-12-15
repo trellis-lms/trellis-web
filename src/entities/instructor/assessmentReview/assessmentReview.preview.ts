@@ -51,7 +51,7 @@ export function canReadReviewAttempt(
         model.gradingSubmissions.some(
           (sub) =>
             sub.id === answer.manualSubmissionId &&
-            sub.studentId === attempt.studentId &&
+            sub.learnerUserId === attempt.learnerUserId &&
             sub.courseSlug === attempt.courseSlug &&
             sub.courseVersionId === attempt.versionId &&
             canReadSubmission(model, persona, sub),
