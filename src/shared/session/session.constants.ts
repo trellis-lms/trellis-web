@@ -58,6 +58,7 @@ export const PROTECTED_SEGMENTS: readonly string[] = [
   "home",
   "learn",
   "learner-preview",
+  "preview",
   "search",
   "studio",
   "video",

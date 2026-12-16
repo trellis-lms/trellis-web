@@ -13,6 +13,8 @@ export const HTTP_HEADERS = {
   ACCEPT_LANGUAGE: "Accept-Language",
   IDEMPOTENCY_KEY: "Idempotency-Key",
   FORWARDED_FOR: "X-Forwarded-For",
+  /** Names the preview lens a request runs under; sent only by calls made inside a preview. */
+  PREVIEW: "Trellis-Preview",
 } as const;
 
 /**
@@ -47,6 +49,7 @@ export const HTTP_STATUS = {
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
+  GONE: 410,
   UNSUPPORTED_MEDIA_TYPE: 415,
   UNPROCESSABLE_ENTITY: 422,
   TOO_MANY_REQUESTS: 429,

@@ -32,6 +32,7 @@ import {
   STUDIO_TABS,
   type StudioTab,
 } from "@/entities/learning/studio/studio.constants";
+import { StartPreviewAction } from "@/features/preview/shared/StartPreviewAction";
 import { STUDIO_COURSE, STUDIO_MODULE_LESSON_COUNTS } from "@/entities/learning/studio/studio.fixtures";
 import { type StudioLesson, type StudioModule } from "@/entities/learning/studio/studio.types";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -97,6 +98,7 @@ export function LegacyCourseStudioPage() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" icon={<Icon icon={Eye} size="sm" />} label={t("preview")} />
+            <StartPreviewAction courseCode={course.slug} />
             <Button variant="secondary" label={t("saveDraft")} />
             <Button
               variant="primary"
