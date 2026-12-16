@@ -69,5 +69,6 @@ export const PERMISSIONS = {
   VIDEO_STUDY_USE: "video-study:use",
   SETTINGS_READ: "settings:read",
   SETTINGS_WRITE: "settings:write",
+  MAINTENANCE_MANAGE: "platform.maintenance:manage",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

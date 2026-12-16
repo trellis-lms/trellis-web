@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { readMaintenanceOnServer } from "@/entities/maintenance/maintenance.server";
 import { INTL_LOCALES, LOCALES, routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/ui/lib/cn";
 import { THEME_INIT_SCRIPT } from "@/shared/lib/theme";
@@ -42,6 +43,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const maintenance = await readMaintenanceOnServer();
 
   return (
     // The inline theme script changes <html class> before hydration, which React would flag.
@@ -55,7 +57,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-fg">
         <NextIntlClientProvider>
-          <Providers>
+          <Providers maintenance={maintenance}>
             {locale === CJK_LOCALE ? (
               <ZhFontLoader>
                 <AppShell>{children}</AppShell>

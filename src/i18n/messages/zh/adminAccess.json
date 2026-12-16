@@ -668,7 +668,6 @@
   "maintenance": {
     "title": "维护模式",
     "description": "暂时暂停访问，并向学员和教师说明当前情况。",
-    "mockNotice": "浏览器预览：设置仅适用于当前浏览器同一地址的标签页，不会阻止后端或其他设备访问。",
     "controls": "访问和通知",
     "active": "维护已开启",
     "inactive": "平台正常开放",
@@ -677,14 +676,12 @@
     "message": "访客通知",
     "limits": "标题最多 {title} 字符，通知最多 {message} 字符。",
     "impact": "访客、学员及教师将看到维护页面。管理员直接输入管理区域网址登录。",
-    "readOnly": "只有具备配置权限的示例管理员可以应用更改。",
+    "readOnly": "只有具备维护权限的账户可以应用更改。",
     "save": "保存更改",
     "openSite": "打开网站",
     "loadCurrent": "加载当前设置",
     "saved": "维护设置已保存。",
     "preview": "预览",
-    "history": "此浏览器的最近更改",
-    "noHistory": "暂无维护更改。",
     "confirmTitle": "应用维护设置？",
     "confirmEnable": "非管理员访客将看到以下通知。管理员仍可访问。",
     "confirmDisable": "恢复此浏览器中所有用户的网站访问。",
@@ -701,15 +698,9 @@
       "forbidden": "您无权更改此设置。",
       "conflict": "其他标签页已更新设置，请先加载当前版本。",
       "required": "请输入通知并检查字符限制。",
-      "storage": "浏览器无法保存更改。输入内容已保留，请重试。"
-    },
-    "actions": {
-      "enabled": "管理员开启维护",
-      "disabled": "管理员恢复访问",
-      "updated": "管理员更新通知"
+      "failed": "无法保存更改。输入内容已保留，请重试。"
     },
     "access": "访问",
-    "scopeNote": "预览范围",
     "recoveryHint": "平台正在维护。仅管理员账户可访问，学员和教师账户仍会看到维护通知。",
     "backToNotice": "返回维护通知",
     "verifying": "正在验证访问权限…",

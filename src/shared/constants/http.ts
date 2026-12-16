@@ -9,6 +9,7 @@ export const HTTP_HEADERS = {
   AUTHORIZATION: "Authorization",
   CONTENT_TYPE: "Content-Type",
   CONTENT_LENGTH: "Content-Length",
+  RETRY_AFTER: "Retry-After",
   ACCEPT_LANGUAGE: "Accept-Language",
   IDEMPOTENCY_KEY: "Idempotency-Key",
   FORWARDED_FOR: "X-Forwarded-For",
@@ -70,6 +71,11 @@ export type HttpMethod = (typeof HTTP_METHODS)[keyof typeof HTTP_METHODS];
  */
 export const PROBLEM_TYPES = {
   VALIDATION: "urn:trellis:problem:validation",
+} as const;
+
+/** Error codes of the platform edge that every screen must know, whichever entity made the call. */
+export const PLATFORM_ERROR_CODES = {
+  MAINTENANCE_MODE: "MAINTENANCE_MODE",
 } as const;
 
 /** Request headers the BFF reads to tell where a write came from and whether the hop is https. */
