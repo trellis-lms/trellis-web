@@ -1,6 +1,7 @@
 import { BookOpen, Globe, Sparkles, Trophy } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
+import { VideoFirstButton } from "../components/VideoFirstButton";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { Container } from "@/ui/layout/Container";
@@ -70,12 +71,12 @@ export function HomeClosing() {
             </Text>
             <ul className="mt-8 flex flex-wrap justify-center gap-3 [&_a]:rounded-full [&_button]:rounded-full">
               <li>
-                <Button
+                <VideoFirstButton
                   variant="primary"
                   size="lg"
                   className="bg-fg text-canvas hover:bg-fg-muted"
-                  href={AUTH_ROUTES.login}
-                  label={t("cta")}
+                  video={{ href: VIDEO_STUDY_ROUTES.library, label: t("cta") }}
+                  fallback={{ href: AUTH_ROUTES.register, label: t("ctaRegister") }}
                 />
               </li>
             </ul>

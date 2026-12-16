@@ -1,16 +1,19 @@
 {
   "meta": {
-    "title": "A modern learning platform"
+    "title": "用你喜欢的视频学语言"
   },
   "nav": {
     "brandName": "Trellis LMS",
+    "videoStudy": "视频学习",
+    "myClasses": "我的班级",
+    "studyPacks": "复习包",
+    "practice": "练习",
+    "examPrep": "备考",
+    "forEducators": "教师专区",
     "courses": "课程",
-    "educators": "教师专区",
-    "pricing": "价格",
-    "resources": "资源",
-    "searchPlaceholder": "搜索课程、主题或技能…",
+    "searchPlaceholder": "搜索课程内容、视频或已保存的单词…",
     "searchShortcut": "⌘K",
-    "searchLabel": "搜索课程",
+    "searchLabel": "搜索课程内容、视频和已保存的单词",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "主导航",
@@ -18,24 +21,57 @@
     "closeMenu": "关闭菜单"
   },
   "hero": {
-    "badge": "Trellis LMS",
-    "title": "A modern learning platform for language and beyond",
-    "subtitle": "Create, learn, and grow with interactive courses, AI-powered practice, and measurable progress — all in one place.",
-    "ctaPrimary": "Start learning",
-    "ctaSecondary": "Explore courses",
+    "badge": "Trellis",
+    "title": "用你喜欢的视频学语言",
+    "subtitle": "粘贴一个 YouTube 链接，逐句学习、练习听写、收藏生词、参加模拟考试，并在合适的时候复习，一站完成。",
     "progressTitle": "Your progress",
     "progressCaption": "Course completed",
     "tutorTitle": "AI Tutor",
     "tutorBody": "Practice conversation, get feedback, and improve.",
     "playLabel": "Watch the introduction",
     "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video"
+    "videoAlt": "A still from the lesson video",
+    "ctaVideo": "从一个视频开始学",
+    "ctaLearn": "进入我的班级",
+    "ctaRegister": "免费创建账户",
+    "points": {
+      "languages": "{count} 种语言",
+      "bilingual": "双语字幕",
+      "noInstall": "无需安装"
+    }
   },
-  "stats": {
-    "learners": "Learners",
-    "courses": "Courses",
-    "educators": "Educators",
-    "rating": "Learner rating"
+  "journey": {
+    "eyebrow": "在 Trellis 上怎么学",
+    "title": "从一个视频到第一次考试",
+    "subtitle": "四个步骤环环相扣，每一步都用上前一步学到的内容。",
+    "stepLabel": "第 {number} 步",
+    "comingSoon": "即将推出",
+    "steps": {
+      "content": {
+        "title": "选择内容",
+        "body": "粘贴你喜欢的 YouTube 链接，或打开老师在班级里布置的课程。Trellis 会逐句生成双语字幕稿。"
+      },
+      "practice": {
+        "title": "练习",
+        "body": "逐句听写，每个词即时批改。收藏生词连同原句，用闪卡复习。"
+      },
+      "exam": {
+        "title": "出题与考试",
+        "body": "设定目标和考试日期，Trellis 把任务分到每一天。从题库生成模拟试卷，限时作答并查看结果。"
+      },
+      "reward": {
+        "title": "有奖励的复习",
+        "body": "想要时才获得 XP 和里程碑：没有连续打卡，没有排行榜。错题在至少 24 小时后再次答对，才算真正改正。"
+      }
+    },
+    "art": {
+      "captionsReady": "字幕稿已就绪",
+      "wordSaved": "已收藏 “passion”",
+      "mockExam": "模拟考试 · 第 7/20 题",
+      "timeLeft": "18:42",
+      "milestone": "里程碑：已改正 7/10 道错题",
+      "xp": "+{count} XP"
+    }
   },
   "features": {
     "title": "一门课程所需的一切，都在同一处",
@@ -58,19 +94,70 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "从真实视频学习",
+    "title": "粘贴 YouTube 链接，逐句学习",
+    "description": "观看带可点击字幕的视频，听写你听到的内容，并直接从刚听到的句子中保存生词。",
+    "cta": "用一个视频试试",
+    "languages": "支持英语、西班牙语、越南语、中文、日语、韩语、俄语、法语、德语、葡萄牙语和意大利语视频。",
+    "modes": {
+      "dictation": {
+        "title": "听写",
+        "body": "把听到的内容打出来，每个词的对错一目了然。"
+      },
+      "words": {
+        "title": "语境生词",
+        "body": "把生词和它所在的句子一起收藏。"
+      }
+    },
+    "mock": {
+      "open": "用这个视频学习",
+      "credit": "视频：{channel} · {license}",
+      "translationLanguage": "中文",
+      "meaning": "温柔的",
+      "saved": "已收藏“{word}”",
+      "line1": "你爱她。",
+      "line2": "她是你的热爱！",
+      "line3": "对她要温柔。",
+      "line4": "要诚实！呃……要温柔。",
+      "line5": "提醒她什么是爱。"
+    },
+    "library": "浏览视频库"
+  },
+  "educators": {
+    "eyebrow": "面向教师",
+    "title": "把视频和练习布置给整个班级",
+    "description": "同样的工具交到老师手里：选择内容、编写题目，并跟进每一位学员。",
+    "cta": "打开 Studio",
+    "points": {
+      "assign": {
+        "title": "用视频布置作业",
+        "body": "选择视频和要练习的句子，设定截止日期后布置给班级。"
+      },
+      "exams": {
+        "title": "试卷与题库",
+        "body": "编写或导入题目，组成测验，再批改并给出反馈。"
+      },
+      "classes": {
+        "title": "班级与进度",
+        "body": "看看谁完成了、谁需要帮助，以及全班常错的题目。"
+      }
+    }
+  },
   "closing": {
-    "title": "准备好开启你的学习之旅了吗？",
-    "description": "探索实用课程，借助 AI 练习并追踪进步——一切尽在一个平台。",
-    "cta": "创建免费账户"
+    "title": "从你想看的视频开始",
+    "description": "一个链接就能学会第一句。无需安装，无需绑卡。",
+    "cta": "从一个视频开始学",
+    "ctaRegister": "免费创建账户"
   },
   "footer": {
-    "tagline": "面向语言及更多领域的现代学习平台。创建课程、开班授课并跟踪学习进度。",
+    "tagline": "学习工具：视频学习、练习、复习并跟踪进度。",
     "learnTitle": "学习",
     "teachTitle": "教学",
     "aboutTitle": "Trellis",
     "links": {
-      "catalog": "课程目录",
-      "myCourses": "我的课程",
+      "videoStudy": "视频学习",
+      "myClasses": "我的班级",
       "progress": "我的进度",
       "studio": "工作台",
       "questionBank": "题库",

@@ -12,4 +12,5 @@ export const AreaTag = {
   SHELL: "@area:shell",
   AUTH: "@area:auth",
   NOTIFICATION: "@area:notification",
+  ADMIN: "@area:admin",
 } as const;

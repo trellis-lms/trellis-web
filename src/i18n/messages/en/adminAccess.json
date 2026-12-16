@@ -706,5 +706,160 @@
     "verifying": "Verifying access…",
     "unavailable": "Configuration unavailable · access temporarily blocked",
     "toggleHint": "Changes apply only after saving."
+  },
+  "userDirectory": {
+    "list": {
+      "title": "Users",
+      "description": "Search accounts, check their status and manage sign-in sessions.",
+      "search": "Find a user",
+      "searchHint": "Search by name or email",
+      "status": "Status",
+      "type": "Account type",
+      "allStatuses": "All statuses",
+      "allTypes": "All types",
+      "emptyTitle": "No accounts yet",
+      "emptyDescription": "Accounts appear here once people register.",
+      "emptySearchTitle": "No matching accounts",
+      "emptySearchDescription": "Try another search or clear the filters.",
+      "clear": "Clear filters",
+      "errorTitle": "Unable to load users",
+      "loadMore": "Load more users",
+      "endOfList": "That is every account that matches.",
+      "count": "{count, plural, one {# user shown} other {# users shown}}",
+      "created": "Created {date}"
+    },
+    "status": {
+      "PENDING_VERIFICATION": "Pending verification",
+      "ACTIVE": "Active",
+      "DISABLED": "Suspended"
+    },
+    "type": {
+      "USER": "Person",
+      "SERVICE": "Service account"
+    },
+    "detail": {
+      "title": "User detail",
+      "back": "Back to users",
+      "sections": "User detail sections",
+      "tabs": {
+        "overview": "Overview",
+        "access": "Access",
+        "sessions": "Sessions"
+      },
+      "profile": "Account profile",
+      "email": "Email address",
+      "noEmail": "No email address",
+      "emailVerified": "Email verified",
+      "notVerified": "Not verified yet",
+      "created": "Created",
+      "updated": "Last changed",
+      "lastSignIn": "Last sign-in",
+      "never": "Never signed in",
+      "identifier": "Account #{id}",
+      "security": "Security overview",
+      "activeSessions": "{count, plural, one {# active session} other {# active sessions}}",
+      "roleSummary": "{count, plural, one {# role assigned} other {# roles assigned}}",
+      "suspendedNote": "This account is suspended. The person cannot sign in until it is restored.",
+      "noSecrets": "Credentials and raw session tokens are never displayed.",
+      "errorTitle": "Unable to load this account",
+      "notFoundTitle": "Account not found",
+      "notFoundDescription": "This account does not exist or you may not see it. Go back to the list and search again."
+    },
+    "sessions": {
+      "title": "Sessions",
+      "description": "Each sign-in of this account. Ending a session signs that device out on its next request.",
+      "emptyTitle": "No sessions",
+      "emptyDescription": "This account has not signed in yet.",
+      "errorTitle": "Unable to load sessions",
+      "loadMore": "Load more sessions",
+      "endOfList": "That is every session.",
+      "active": "Active",
+      "ended": "Ended",
+      "startedAt": "Signed in {date}",
+      "endedAt": "Ended {date}",
+      "unknownDevice": "Unknown device",
+      "address": "Address {ip}"
+    },
+    "endReason": {
+      "LOGOUT": "Signed out",
+      "REPLACED": "Replaced by a newer sign-in",
+      "PASSWORD_RESET": "Password was reset",
+      "REPLAY": "Closed after token reuse",
+      "ADMIN_REVOKED": "Ended by an administrator",
+      "ACCOUNT_DISABLED": "Account was suspended",
+      "EXPIRED": "Expired"
+    },
+    "roles": {
+      "title": "Roles",
+      "description": "What this account may do, and where.",
+      "emptyTitle": "No roles assigned",
+      "emptyDescription": "This account has no roles yet.",
+      "errorTitle": "Unable to load roles",
+      "loadMore": "Load more roles",
+      "globalScope": "Everywhere",
+      "scope": "Applies to {scope}",
+      "grantedAt": "Assigned {date}",
+      "expiresAt": "Access ends {date}",
+      "readOnly": "You can see the roles of this account but not change them.",
+      "names": {
+        "platform-admin": "Platform administrator",
+        "instructor": "Instructor",
+        "learner": "Learner",
+        "staff": "Staff",
+        "notification-reader": "Notification reader",
+        "notification-admin": "Notification administrator"
+      },
+      "pickRole": "Role",
+      "noRolesLeft": "This account already holds every role you can assign.",
+      "grantHint": "The role applies everywhere on the platform and is recorded in the audit log."
+    },
+    "actions": {
+      "suspend": "Suspend account",
+      "restore": "Restore account",
+      "revokeSessions": "Sign out everywhere",
+      "revokeSession": "End session",
+      "grant": "Assign role",
+      "revokeGrant": "Remove role",
+      "cancel": "Cancel",
+      "confirmGrant": "Assign role",
+      "confirmRevokeGrant": "Remove role"
+    },
+    "dialog": {
+      "reason": "Reason",
+      "reasonHint": "Recorded with the action so other administrators can see why. Up to {max} characters.",
+      "reasonRequired": "Write a reason before you continue.",
+      "reasonTooLong": "Keep the reason within {max} characters.",
+      "target": "{name} ({email})",
+      "targetNoEmail": "{name}",
+      "suspendTitle": "Suspend this account?",
+      "suspendImpact": "The person is signed out everywhere and cannot sign in until you restore the account.",
+      "restoreTitle": "Restore this account?",
+      "restoreImpact": "The person can sign in again. Their previous sessions stay ended.",
+      "revokeSessionsTitle": "Sign out everywhere?",
+      "revokeSessionsImpact": "Every active session of this account ends. The person can sign in again.",
+      "revokeSessionTitle": "End this session?",
+      "revokeSessionImpact": "That device is signed out on its next request.",
+      "grantTitle": "Assign a role",
+      "revokeGrantTitle": "Remove this role?",
+      "revokeGrantImpact": "The account loses what {role} allows as soon as it next asks the server."
+    },
+    "notice": {
+      "suspend": "The account is suspended.",
+      "restore": "The account is restored.",
+      "revokeSessions": "All sessions of this account are ended.",
+      "revokeSession": "The session is ended.",
+      "grant": "The role is assigned.",
+      "revokeGrant": "The role is removed."
+    },
+    "errors": {
+      "lastAdmin": "This is the last account that can manage users, so it cannot be suspended or lose that role.",
+      "selfSuspend": "You cannot suspend your own account.",
+      "alreadyDisabled": "This account is already suspended.",
+      "notDisabled": "This account is not suspended.",
+      "grantNotFound": "That role assignment no longer exists.",
+      "notFound": "That account no longer exists.",
+      "invalidSubject": "This account cannot hold that role.",
+      "failed": "Could not complete the action. Your input is kept; try again."
+    }
   }
 }

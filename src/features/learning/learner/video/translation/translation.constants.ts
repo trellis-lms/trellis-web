@@ -18,6 +18,7 @@ export const MACHINE_TRANSLATION_TARGETS = [
   "de",
   "pt",
   "ru",
+  "it",
   "id",
   "th",
 ] as const;

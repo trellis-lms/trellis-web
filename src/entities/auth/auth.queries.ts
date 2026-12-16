@@ -66,12 +66,20 @@ export function useLogout() {
  * `can(permission)` for the signed-in user. UI gating only: hiding a button is never
  * authorization; the backend checks every request.
  */
-export function useCan(): { can: (permission: Permission) => boolean; isPending: boolean } {
+export function useCan(): {
+  can: (permission: Permission) => boolean;
+  canAny: (permissions: readonly Permission[]) => boolean;
+  isPending: boolean;
+} {
   const me = useMe();
   const permissions = me.data?.permissions;
   const can = useCallback(
     (permission: Permission) => permissions?.includes(permission) ?? false,
     [permissions],
   );
-  return { can, isPending: me.isPending };
+  const canAny = useCallback(
+    (wanted: readonly Permission[]) => wanted.some((permission) => can(permission)),
+    [can],
+  );
+  return { can, canAny, isPending: me.isPending };
 }

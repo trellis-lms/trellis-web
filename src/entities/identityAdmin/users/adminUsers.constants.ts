@@ -1,0 +1,74 @@
+import type { ErrorMessageMap } from "@/shared/api/errors";
+import type { AdminUserStatus, AdminUserType, SessionEndReason } from "./adminUsers.types";
+
+export const ADMIN_USERS_API = {
+  LIST: "/api/admin/users",
+  DETAIL: "/api/admin/users/:userId",
+  SESSIONS: "/api/admin/users/:userId/sessions",
+  SUSPEND: "/api/admin/users/:userId/suspend",
+  RESTORE: "/api/admin/users/:userId/restore",
+  REVOKE_SESSIONS: "/api/admin/users/:userId/sessions/revoke",
+  REVOKE_SESSION: "/api/admin/users/:userId/sessions/:sessionId/revoke",
+} as const;
+
+/** Query-string names of the directory; the URL of the screen uses the same ones. */
+export const ADMIN_USER_QUERY = {
+  SEARCH: "q",
+  STATUS: "status",
+  TYPE: "type",
+} as const;
+
+/** Values come from the contract: a changed enum breaks the build here instead of drifting. */
+export const ADMIN_USER_STATUSES = {
+  PENDING_VERIFICATION: "PENDING_VERIFICATION",
+  ACTIVE: "ACTIVE",
+  DISABLED: "DISABLED",
+} as const satisfies Record<AdminUserStatus, AdminUserStatus>;
+
+export const ADMIN_USER_TYPES = {
+  USER: "USER",
+  SERVICE: "SERVICE",
+} as const satisfies Record<AdminUserType, AdminUserType>;
+
+export const SESSION_END_REASONS = {
+  LOGOUT: "LOGOUT",
+  REPLACED: "REPLACED",
+  PASSWORD_RESET: "PASSWORD_RESET",
+  REPLAY: "REPLAY",
+  ADMIN_REVOKED: "ADMIN_REVOKED",
+  ACCOUNT_DISABLED: "ACCOUNT_DISABLED",
+  EXPIRED: "EXPIRED",
+} as const satisfies Record<SessionEndReason, SessionEndReason>;
+
+export const ADMIN_USER_PAGE_SIZE = 20;
+export const ADMIN_USER_SESSION_PAGE_SIZE = 10;
+/** Matches `user_admin_action.reason VARCHAR(500)` on the backend (`UserAdminLimits`). */
+export const ADMIN_USER_REASON_MAX_LENGTH = 500;
+/** How long typing in the search box waits before the directory is queried again. */
+export const ADMIN_USER_SEARCH_DEBOUNCE_MS = 400;
+
+/** Backend `IdentityErrorCode` values of the user lifecycle (all 409). */
+export const ADMIN_USER_ERRORS = {
+  LAST_ADMIN_ACCOUNT: "LAST_ADMIN_ACCOUNT",
+  SELF_SUSPEND: "SELF_SUSPEND",
+  USER_ALREADY_DISABLED: "USER_ALREADY_DISABLED",
+  USER_NOT_DISABLED: "USER_NOT_DISABLED",
+} as const;
+
+export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
+  [ADMIN_USER_ERRORS.LAST_ADMIN_ACCOUNT]: "adminAccess.userDirectory.errors.lastAdmin",
+  [ADMIN_USER_ERRORS.SELF_SUSPEND]: "adminAccess.userDirectory.errors.selfSuspend",
+  [ADMIN_USER_ERRORS.USER_ALREADY_DISABLED]: "adminAccess.userDirectory.errors.alreadyDisabled",
+  [ADMIN_USER_ERRORS.USER_NOT_DISABLED]: "adminAccess.userDirectory.errors.notDisabled",
+};
+
+/** The "no filter" choice of the status and type selectors; never sent to the backend. */
+export const ADMIN_USER_FILTER_ALL = "all";
+
+/** What an administrator can do to one account; each has its own endpoint and its own copy. */
+export const USER_ACTIONS = {
+  SUSPEND: "suspend",
+  RESTORE: "restore",
+  REVOKE_SESSIONS: "revokeSessions",
+  REVOKE_SESSION: "revokeSession",
+} as const;

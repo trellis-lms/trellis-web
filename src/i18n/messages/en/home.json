@@ -1,16 +1,19 @@
 {
   "meta": {
-    "title": "A modern learning platform"
+    "title": "Learn languages from videos you love"
   },
   "nav": {
     "brandName": "Trellis LMS",
+    "videoStudy": "Learn from video",
+    "myClasses": "My classes",
+    "studyPacks": "Study packs",
+    "practice": "Practice",
+    "examPrep": "Exam prep",
+    "forEducators": "For educators",
     "courses": "Courses",
-    "educators": "For Educators",
-    "pricing": "Pricing",
-    "resources": "Resources",
-    "searchPlaceholder": "Search courses, topics, or skills…",
+    "searchPlaceholder": "Search lessons, videos, or saved words…",
     "searchShortcut": "⌘K",
-    "searchLabel": "Search courses",
+    "searchLabel": "Search lessons, videos, and saved words",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "Main",
@@ -18,24 +21,57 @@
     "closeMenu": "Close menu"
   },
   "hero": {
-    "badge": "Trellis LMS",
-    "title": "A modern learning platform for language and beyond",
-    "subtitle": "Create, learn, and grow with interactive courses, AI-powered practice, and measurable progress — all in one place.",
-    "ctaPrimary": "Start learning",
-    "ctaSecondary": "Explore courses",
+    "badge": "Trellis",
+    "title": "Learn languages from the videos you love",
+    "subtitle": "Paste a YouTube link to study it line by line, practise dictation, save words, take mock exams and review at the right time, all in one place.",
     "progressTitle": "Your progress",
     "progressCaption": "Course completed",
     "tutorTitle": "AI Tutor",
     "tutorBody": "Practice conversation, get feedback, and improve.",
     "playLabel": "Watch the introduction",
     "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video"
+    "videoAlt": "A still from the lesson video",
+    "ctaVideo": "Learn from a video",
+    "ctaLearn": "Go to my classes",
+    "ctaRegister": "Create a free account",
+    "points": {
+      "languages": "{count} languages",
+      "bilingual": "Bilingual subtitles",
+      "noInstall": "Nothing to install"
+    }
   },
-  "stats": {
-    "learners": "Learners",
-    "courses": "Courses",
-    "educators": "Educators",
-    "rating": "Learner rating"
+  "journey": {
+    "eyebrow": "How learning works on Trellis",
+    "title": "From one video to your first exam",
+    "subtitle": "Four steps in a row, each one reusing what you learned in the step before.",
+    "stepLabel": "Step {number}",
+    "comingSoon": "Coming soon",
+    "steps": {
+      "content": {
+        "title": "Pick your content",
+        "body": "Paste a YouTube link you like, or open a lesson your teacher assigned. Trellis builds a bilingual transcript, line by line."
+      },
+      "practice": {
+        "title": "Practise",
+        "body": "Hear each line and write it down, checked word by word. Save new words with their sentence and review them as flashcards."
+      },
+      "exam": {
+        "title": "Build and take exams",
+        "body": "Set a goal and an exam date, and Trellis spreads the work across your days. Build a mock exam from the question bank, take it timed and see your results."
+      },
+      "reward": {
+        "title": "Practice that rewards you",
+        "body": "Earn XP and milestones when you want them: no streaks, no leaderboards. A mistake counts as fixed once you get it right again at least 24 hours later."
+      }
+    },
+    "art": {
+      "captionsReady": "Transcript ready",
+      "wordSaved": "Saved “passion”",
+      "mockExam": "Mock exam · question 7/20",
+      "timeLeft": "18:42",
+      "milestone": "Milestone: 7 of 10 mistakes fixed",
+      "xp": "+{count} XP"
+    }
   },
   "features": {
     "title": "Everything a course needs, in one place",
@@ -58,19 +94,70 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "Learn from real videos",
+    "title": "Paste a YouTube link, study it line by line",
+    "description": "Watch with a clickable transcript, write down what you hear and save new words from the very sentence you just heard.",
+    "cta": "Try it with a video",
+    "languages": "Works with videos in English, Spanish, Vietnamese, Chinese, Japanese, Korean, Russian, French, German, Portuguese and Italian.",
+    "modes": {
+      "dictation": {
+        "title": "Dictation",
+        "body": "Type what you hear and see every word marked right or wrong."
+      },
+      "words": {
+        "title": "Words in context",
+        "body": "Save a word together with the sentence it came from."
+      }
+    },
+    "mock": {
+      "open": "Study this video",
+      "credit": "Video: {channel} · {license}",
+      "translationLanguage": "Vietnamese",
+      "meaning": "gentle and caring",
+      "saved": "Saved “{word}”",
+      "line1": "Bạn yêu cô ấy.",
+      "line2": "Cô ấy là đam mê của bạn!",
+      "line3": "Hãy dịu dàng với cô ấy.",
+      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
+      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+    },
+    "library": "Browse the video library"
+  },
+  "educators": {
+    "eyebrow": "For teachers",
+    "title": "Hand videos and practice to a whole class",
+    "description": "The same tools, in a teacher’s hands: pick the content, write the questions and follow every learner.",
+    "cta": "Open Studio",
+    "points": {
+      "assign": {
+        "title": "Assign from a video",
+        "body": "Choose a video and the lines to practise, and assign them with a due date."
+      },
+      "exams": {
+        "title": "Exams and a question bank",
+        "body": "Write or import questions, build them into tests, then grade and give feedback."
+      },
+      "classes": {
+        "title": "Classes and progress",
+        "body": "See who has done the work, who needs help and which questions the class keeps missing."
+      }
+    }
+  },
   "closing": {
-    "title": "Ready to start your learning journey?",
-    "description": "Explore practical courses, practice with AI guidance, and track your progress — all in one place.",
-    "cta": "Create a free account"
+    "title": "Start with the video you want to watch",
+    "description": "One link is enough to learn your first line. Nothing to install, no card needed.",
+    "cta": "Learn from a video",
+    "ctaRegister": "Create a free account"
   },
   "footer": {
-    "tagline": "A modern learning platform for language and beyond. Build a course, run a cohort, and see the progress.",
+    "tagline": "Learning tools: study from video, practise, review and track your progress.",
     "learnTitle": "Learn",
     "teachTitle": "Teach",
     "aboutTitle": "Trellis",
     "links": {
-      "catalog": "Course catalogue",
-      "myCourses": "My courses",
+      "videoStudy": "Learn from video",
+      "myClasses": "My classes",
       "progress": "My progress",
       "studio": "Studio",
       "questionBank": "Question bank",

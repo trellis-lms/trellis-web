@@ -1,16 +1,19 @@
 {
   "meta": {
-    "title": "A modern learning platform"
+    "title": "Học ngôn ngữ từ video bạn thích"
   },
   "nav": {
     "brandName": "Trellis LMS",
+    "videoStudy": "Học từ video",
+    "myClasses": "Lớp học của tôi",
+    "studyPacks": "Bộ ôn tập",
+    "practice": "Luyện tập",
+    "examPrep": "Ôn thi",
+    "forEducators": "Cho giảng viên",
     "courses": "Khóa học",
-    "educators": "Dành cho giảng viên",
-    "pricing": "Bảng giá",
-    "resources": "Tài nguyên",
-    "searchPlaceholder": "Tìm khóa học, chủ đề hoặc kỹ năng…",
+    "searchPlaceholder": "Tìm bài học, video hoặc từ đã lưu…",
     "searchShortcut": "⌘K",
-    "searchLabel": "Tìm khóa học",
+    "searchLabel": "Tìm bài học, video và từ đã lưu",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "Điều hướng chính",
@@ -18,24 +21,57 @@
     "closeMenu": "Đóng menu"
   },
   "hero": {
-    "badge": "Trellis LMS",
-    "title": "A modern learning platform for language and beyond",
-    "subtitle": "Create, learn, and grow with interactive courses, AI-powered practice, and measurable progress — all in one place.",
-    "ctaPrimary": "Start learning",
-    "ctaSecondary": "Explore courses",
+    "badge": "Trellis",
+    "title": "Học ngôn ngữ từ chính video bạn thích",
+    "subtitle": "Dán một link YouTube để học từng câu, luyện chép chính tả, lưu từ, làm đề thi thử và ôn lại đúng lúc, tất cả trong một chỗ.",
     "progressTitle": "Your progress",
     "progressCaption": "Course completed",
     "tutorTitle": "AI Tutor",
     "tutorBody": "Practice conversation, get feedback, and improve.",
     "playLabel": "Watch the introduction",
     "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video"
+    "videoAlt": "A still from the lesson video",
+    "ctaVideo": "Học từ một video",
+    "ctaLearn": "Vào lớp học",
+    "ctaRegister": "Tạo tài khoản miễn phí",
+    "points": {
+      "languages": "{count} ngôn ngữ",
+      "bilingual": "Phụ đề song ngữ",
+      "noInstall": "Không cần cài đặt"
+    }
   },
-  "stats": {
-    "learners": "Learners",
-    "courses": "Courses",
-    "educators": "Educators",
-    "rating": "Learner rating"
+  "journey": {
+    "eyebrow": "Cách học với Trellis",
+    "title": "Từ một video đến bài thi đầu tiên",
+    "subtitle": "Bốn bước nối tiếp nhau, mỗi bước dùng lại những gì bạn đã học ở bước trước.",
+    "stepLabel": "Bước {number}",
+    "comingSoon": "Sắp ra mắt",
+    "steps": {
+      "content": {
+        "title": "Chọn nội dung",
+        "body": "Dán link YouTube bạn thích, hoặc mở bài giảng viên đã giao trong lớp. Trellis dựng transcript song ngữ từng câu."
+      },
+      "practice": {
+        "title": "Luyện tập",
+        "body": "Nghe từng câu rồi chép lại, chấm ngay từng từ. Lưu từ mới kèm câu gốc để ôn bằng flashcard."
+      },
+      "exam": {
+        "title": "Tạo đề và làm bài thi",
+        "body": "Đặt mục tiêu và ngày thi, Trellis chia lượng bài mỗi ngày. Tạo đề thi thử từ ngân hàng câu hỏi, làm bài có giờ và xem kết quả."
+      },
+      "reward": {
+        "title": "Ôn luyện có thưởng",
+        "body": "Nhận XP và cột mốc khi bạn muốn, không chuỗi ngày, không bảng xếp hạng. Câu sai được tính là đã sửa khi làm đúng lại sau ít nhất 24 giờ."
+      }
+    },
+    "art": {
+      "captionsReady": "Transcript đã sẵn sàng",
+      "wordSaved": "Đã lưu “passion”",
+      "mockExam": "Đề thi thử · câu 7/20",
+      "timeLeft": "18:42",
+      "milestone": "Cột mốc 7/10 câu đã sửa",
+      "xp": "+{count} XP"
+    }
   },
   "features": {
     "title": "Mọi thứ một khoá học cần, trong cùng một chỗ",
@@ -58,19 +94,70 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "Học từ video thật",
+    "title": "Dán link YouTube, học từng câu một",
+    "description": "Xem video với transcript bấm được, chép chính tả những gì nghe được và lưu từ mới ngay từ chính câu bạn vừa nghe.",
+    "cta": "Thử với một video",
+    "languages": "Dùng được với video tiếng Anh, Tây Ban Nha, Việt, Trung, Nhật, Hàn, Nga, Pháp, Đức, Bồ Đào Nha và Ý.",
+    "modes": {
+      "dictation": {
+        "title": "Chép chính tả",
+        "body": "Gõ lại những gì bạn nghe và xem từng từ đúng hay sai."
+      },
+      "words": {
+        "title": "Từ trong ngữ cảnh",
+        "body": "Lưu từ mới cùng câu chứa nó để nhớ lâu hơn."
+      }
+    },
+    "mock": {
+      "open": "Học với video này",
+      "credit": "Video: {channel} · {license}",
+      "translationLanguage": "Tiếng Việt",
+      "meaning": "dịu dàng, nhẹ nhàng",
+      "saved": "Đã lưu “{word}”",
+      "line1": "Bạn yêu cô ấy.",
+      "line2": "Cô ấy là đam mê của bạn!",
+      "line3": "Hãy dịu dàng với cô ấy.",
+      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
+      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+    },
+    "library": "Xem thư viện video"
+  },
+  "educators": {
+    "eyebrow": "Dành cho giảng viên",
+    "title": "Giao video và bài luyện cho cả lớp",
+    "description": "Cùng những công cụ ấy, trong tay giảng viên: chọn nội dung, soạn câu hỏi và theo dõi từng học viên.",
+    "cta": "Mở Studio",
+    "points": {
+      "assign": {
+        "title": "Giao bài từ video",
+        "body": "Chọn video và câu cần luyện, giao cho lớp kèm hạn nộp."
+      },
+      "exams": {
+        "title": "Đề và ngân hàng câu hỏi",
+        "body": "Soạn hoặc nhập câu hỏi, ghép thành bài kiểm tra, chấm và phản hồi."
+      },
+      "classes": {
+        "title": "Lớp học và tiến độ",
+        "body": "Xem ai đã làm, ai cần giúp, và câu nào cả lớp hay sai."
+      }
+    }
+  },
   "closing": {
-    "title": "Sẵn sàng bắt đầu hành trình học tập của bạn?",
-    "description": "Khám phá khóa học thực tiễn, luyện tập cùng AI và theo dõi tiến bộ — tất cả trên một nền tảng.",
-    "cta": "Tạo tài khoản miễn phí"
+    "title": "Bắt đầu với video bạn đang muốn xem",
+    "description": "Một link là đủ để học câu đầu tiên. Không cần cài đặt, không cần thẻ thanh toán.",
+    "cta": "Học từ một video",
+    "ctaRegister": "Tạo tài khoản miễn phí"
   },
   "footer": {
-    "tagline": "Nền tảng học tập hiện đại cho ngôn ngữ và nhiều lĩnh vực khác. Tạo khoá học, mở lớp và theo dõi tiến độ.",
+    "tagline": "Công cụ học tập: học từ video, luyện tập, ôn lại và theo dõi tiến độ.",
     "learnTitle": "Học",
     "teachTitle": "Giảng dạy",
     "aboutTitle": "Trellis",
     "links": {
-      "catalog": "Danh mục khoá học",
-      "myCourses": "Khoá học của tôi",
+      "videoStudy": "Học từ video",
+      "myClasses": "Lớp học của tôi",
       "progress": "Tiến độ của tôi",
       "studio": "Studio",
       "questionBank": "Ngân hàng câu hỏi",

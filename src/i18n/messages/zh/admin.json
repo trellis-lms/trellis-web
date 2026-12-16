@@ -2,7 +2,9 @@
   "navLabel": "管理分区",
   "nav": {
     "dashboard": "概览",
-    "notifications": "通知"
+    "notifications": "通知",
+    "users": "用户",
+    "maintenance": "维护"
   },
   "dashboard": {
     "title": "管理概况",
