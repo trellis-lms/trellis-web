@@ -7,14 +7,12 @@ import {
   VIDEO_TRANSCRIPTS_PATH,
   type BackendFailureCode,
   type RequestTranscriptBody,
-  type PracticeAnswerResponse,
   type SaveTranslationBody,
   type TranscriptResponse,
   type TranslationRequestResponse,
   type TranslationResponse,
   type UpdateVideoLearnerSettingsBody,
   type VideoLearnerResponse,
-  VIDEO_PRACTICE_ANSWERS_PATH,
   VIDEO_STUDY_ME_PATH,
   VIDEO_STUDY_ME_SETTINGS_PATH,
   VIDEO_TRANSLATION_PATH,
@@ -284,20 +282,6 @@ export const videoRoutes: MockRoute[] = [
       return translations.get(params.id ?? "")?.has(params.language ?? "")
         ? json(readyRequest(params.id ?? "", params.language ?? ""))
         : problem(path, HTTP_STATUS.NOT_FOUND, TRANSLATION_REQUEST_NOT_FOUND, "No such translation request");
-    },
-  },
-  {
-    // Accepts and forgets: the mock keeps no learner history.
-    method: HTTP_METHODS.POST,
-    pattern: VIDEO_PRACTICE_ANSWERS_PATH,
-    handler: ({ request, path }) => {
-      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
-      if ("error" in auth) return auth.error;
-      const recorded: PracticeAnswerResponse = {
-        id: randomId(ID_PREFIX),
-        answeredAt: new Date().toISOString(),
-      };
-      return json(recorded, HTTP_STATUS.CREATED);
     },
   },
   {

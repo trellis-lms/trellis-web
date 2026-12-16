@@ -209,7 +209,8 @@
     "notes": "笔记",
     "words": "生词",
     "practice": "练习",
-    "saved": "已保存"
+    "saved": "已保存",
+    "history": "历史"
   },
   "transcript": {
     "label": "字幕",
@@ -431,5 +432,25 @@
     "remove": "取消保存",
     "emptyTitle": "还没有保存句子",
     "emptyDescription": "在文字稿中（每行的书签）或练习时保存句子。保存的句子会在这里变成填空练习。"
+  },
+  "practiceHistory": {
+    "loading": "正在加载你的练习",
+    "errorTitle": "无法加载你的练习",
+    "retry": "重试",
+    "emptyTitle": "还没有练习记录",
+    "emptyDescription": "完成一次跟读、听写或填空练习后，每个句子的最新答案会显示在这里。",
+    "recentEmptyDescription": "在任意视频中完成练习后，你最近的答案会列在这里。",
+    "recentTitle": "最近的练习",
+    "count": "{count, plural, other {已练习 # 个句子}}",
+    "practiseAgain": "再练一次这个句子",
+    "openVideo": "打开视频",
+    "loadMore": "显示更多",
+    "score": "得分 {score}%",
+    "kinds": {
+      "FILL_BLANK": "填空",
+      "DICTATION": "听写",
+      "SHADOWING": "跟读"
+    },
+    "title": "我的练习"
   }
 }

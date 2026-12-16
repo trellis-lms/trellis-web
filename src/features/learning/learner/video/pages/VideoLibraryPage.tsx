@@ -49,6 +49,8 @@ import { Container } from "@/ui/layout/Container";
 import { TintCard } from "@/ui/card/TintCard";
 import { cn } from "@/ui/lib/cn";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
+import { useRecentPractice } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
+import { RecentPracticeSection } from "../components/RecentPracticeSection";
 import {
   CAPTURE_LANGUAGES,
   CAPTURE_TRACK_ID,
@@ -136,6 +138,7 @@ export function VideoLibraryPage() {
   const requestTranscript = useRequestVideoTranscript();
   const library = useLibraryVideos();
   const removeVideo = useRemoveLibraryVideo();
+  const practice = useRecentPractice();
   useImportLegacyRecentVideos();
   const transcriptId = requestTranscript.data?.id;
   const transcript = useVideoTranscript(transcriptId);
@@ -206,6 +209,11 @@ export function VideoLibraryPage() {
   if (library.isPending) recentState = SCREEN_STATES.LOADING;
   else if (library.isError) recentState = SCREEN_STATES.ERROR;
   else if (recent.length === 0) recentState = SCREEN_STATES.EMPTY;
+  const practiceEntries = (practice.data?.pages ?? []).flatMap((page) => page.items);
+  let practiceState: ScreenState = SCREEN_STATES.READY;
+  if (practice.isPending) practiceState = SCREEN_STATES.LOADING;
+  else if (practice.isError) practiceState = SCREEN_STATES.ERROR;
+  else if (practiceEntries.length === 0) practiceState = SCREEN_STATES.EMPTY;
   const lastOpened = saved[0];
   const preview = samples[0]?.video;
 
@@ -396,6 +404,19 @@ export function VideoLibraryPage() {
             </>
           ) : null}
         </section>
+      </Container>
+
+      <Container>
+        <RecentPracticeSection
+          entries={practiceEntries}
+          state={practiceState}
+          errorMessage={practice.error ? getApiErrorMessage(practice.error, tAll) : undefined}
+          onRetry={() => void practice.refetch()}
+          hasMore={practice.hasNextPage}
+          isLoadingMore={practice.isFetchingNextPage}
+          onLoadMore={() => void practice.fetchNextPage()}
+          titles={new Map(recent.map((entry) => [entry.videoId, entry.title]))}
+        />
       </Container>
 
       <Container>

@@ -10,13 +10,14 @@ import { previewRoutes } from "./preview.handlers";
 import type { MockRoute } from "./router";
 import { videoRoutes } from "./video.handlers";
 import { videoLibraryRoutes } from "./videoLibrary.handlers";
+import { videoPracticeRoutes } from "./videoPractice.handlers";
 
 /** Mock routes per domain; `NEXT_PUBLIC_MOCK_DOMAINS` picks which groups are installed. */
 export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.AUTH]: [...authRoutes, ...authSettingsRoutes],
   [MOCK_DOMAIN.NOTIFICATION]: notificationRoutes,
   [MOCK_DOMAIN.CONFIG]: configRoutes,
-  [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes],
+  [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes],
   [MOCK_DOMAIN.OVERVIEW]: overviewRoutes,
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
