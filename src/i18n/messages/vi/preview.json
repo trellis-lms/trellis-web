@@ -1,0 +1,41 @@
+{
+  "title": "Xem trước như học viên",
+  "start": "Xem trước như học viên",
+  "menu": "Thao tác khóa học",
+  "errorTitle": "Không tải được bản xem trước",
+  "activatedAt": "Xuất bản {date}",
+  "notPublished": "Chưa xuất bản: bạn đang xem bản nháp.",
+  "unavailable": "Không khả dụng trong chế độ xem trước",
+  "sections": {
+    "videoStudy": "Học qua video",
+    "assessments": "Bài kiểm tra",
+    "progress": "Tiến độ"
+  },
+  "banner": {
+    "label": "Xem trước như học viên",
+    "exit": "Thoát xem trước",
+    "audience": {
+      "LEARNER": "Bạn đang xem trước như một học viên",
+      "INSTRUCTOR": "Bạn đang xem trước như một giảng viên"
+    },
+    "version": {
+      "PUBLISHED": "Phiên bản đã xuất bản",
+      "DRAFT": "Phiên bản nháp"
+    }
+  },
+  "ended": {
+    "title": "Bản xem trước đã kết thúc",
+    "description": "Bản xem trước đã đóng, hết hạn hoặc bạn đã đăng nhập lại. Mọi thao tác ở đây không được lưu. Hãy bắt đầu bản xem trước mới từ Studio.",
+    "back": "Quay lại Studio"
+  },
+  "notFound": {
+    "title": "Không tìm thấy bản xem trước",
+    "description": "Bản xem trước này không tồn tại hoặc không phải của bạn.",
+    "back": "Quay lại Studio"
+  },
+  "errors": {
+    "notActive": "Bản xem trước đã kết thúc hoặc hết hạn.",
+    "readOnly": "Bản xem trước chỉ để xem. Không có gì bị thay đổi.",
+    "notAllowed": "Loại xem trước này chưa khả dụng."
+  }
+}

@@ -12,6 +12,7 @@ import { ArrowLeft, BookOpen, FileText } from "@/ui/icons/lucide";
 import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { cn } from "@/ui/lib/cn";
+import { StartPreviewAction } from "@/features/preview/shared/StartPreviewAction";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import dynamic from "next/dynamic";
@@ -64,9 +65,12 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
             {course.subject ?? (course.language ? tLearning(`languages.${course.language}`) : "")}
           </p>
         </div>
-        <p className="col-start-2 justify-self-start rounded-control bg-info-subtle px-3 py-2 text-xs font-medium text-fg-brand sm:col-start-auto">
-          {tLearning(`studio.publishStates.${course.publishState}`)}
-        </p>
+        <div className="col-start-2 flex flex-wrap items-center gap-2 justify-self-start sm:col-start-auto sm:justify-self-end">
+          <p className="rounded-control bg-info-subtle px-3 py-2 text-xs font-medium text-fg-brand">
+            {tLearning(`studio.publishStates.${course.publishState}`)}
+          </p>
+          <StartPreviewAction courseCode={courseSlug} />
+        </div>
       </header>
       <section className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-4">
         <Selector
