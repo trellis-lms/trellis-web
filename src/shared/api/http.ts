@@ -104,6 +104,11 @@ export type RequestOptions = {
   /** Skip the refresh: login, register, refresh itself. */
   anonymous?: boolean;
   headers?: Record<string, string>;
+  /**
+   * Runs this one request under a preview lens (`Trellis-Preview`). A per-call option, never global
+   * state, so no request outside a preview can carry the header by accident.
+   */
+  previewId?: string;
   /** Next.js fetch extensions; only meaningful when called from a Server Component. */
   cache?: RequestCache;
   next?: { revalidate?: number | false; tags?: string[] };
@@ -158,6 +163,7 @@ async function send(req: FullRequest): Promise<Response> {
   const form = isFormData(req.body);
   const headers: Record<string, string> = {
     ...(req.body === undefined || form ? {} : { [HTTP_HEADERS.CONTENT_TYPE]: MEDIA_TYPES.JSON }),
+    ...(req.previewId ? { [HTTP_HEADERS.PREVIEW]: req.previewId } : {}),
     ...req.headers,
   };
   let body: BodyInit | undefined;

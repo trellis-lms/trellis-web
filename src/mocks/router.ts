@@ -19,6 +19,9 @@ export type MockContext = {
 };
 export type MockHandler = (context: MockContext) => Promise<Response> | Response;
 
+/** Runs before a matched route's handler; a returned response answers instead of the handler. */
+export type MockGuard = (request: Request, path: string) => Response | undefined;
+
 export type MockRoute = {
   method: HttpMethod;
   /** Path with `:name` placeholders, e.g. "/api/notifications/:notificationCode". */
@@ -94,7 +97,11 @@ function match(pattern: string, path: string): Record<string, string> | null {
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function installMockFetch(routes: readonly MockRoute[], latencyMs = DEFAULT_LATENCY_MS): void {
+export function installMockFetch(
+  routes: readonly MockRoute[],
+  latencyMs = DEFAULT_LATENCY_MS,
+  guards: readonly MockGuard[] = [],
+): void {
   const realFetch = globalThis.fetch.bind(globalThis);
 
   globalThis.fetch = async (input, init) => {
@@ -105,6 +112,10 @@ export function installMockFetch(routes: readonly MockRoute[], latencyMs = DEFAU
       const params = match(route.pattern, url.pathname);
       if (!params) continue;
       await delay(latencyMs);
+      for (const check of guards) {
+        const answer = check(request, url.pathname);
+        if (answer) return answer;
+      }
       return route.handler({ params, query: url.searchParams, request, path: url.pathname });
     }
     // Anything the mock does not own (Next assets, HMR, unmocked domains) goes to the network.

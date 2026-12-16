@@ -14,6 +14,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { CourseArtwork } from "../../shared/CourseArtwork";
 import { SHORT_DATE } from "../../shared/learning.format";
 import { LANGUAGE_TONES, PUBLISH_TONES } from "../../shared/learning.tones";
+import { StartPreviewMenu } from "@/features/preview/shared/StartPreviewMenu";
 import { PersonalTeachingWelcome } from "./PersonalTeachingWelcome";
 import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 
@@ -98,13 +99,16 @@ function CourseRow({ course }: { course: StudioCourseRow }) {
           <span>{t("updated", { date: dateLabel(course.updatedAt, SHORT_DATE) })}</span>
         </p>
       </div>
-      <Button
-        variant="secondary"
-        size="sm"
-        endContent={<Icon icon={ChevronRight} size="sm" />}
-        href={STUDIO_ROUTES.studioCourse(course.slug)}
-        label={t("open")}
-      />
+      <div className="flex items-center gap-2">
+        <Button
+          variant="secondary"
+          size="sm"
+          endContent={<Icon icon={ChevronRight} size="sm" />}
+          href={STUDIO_ROUTES.studioCourse(course.slug)}
+          label={t("open")}
+        />
+        <StartPreviewMenu courseCode={course.slug} />
+      </div>
     </article>
   );
 }
