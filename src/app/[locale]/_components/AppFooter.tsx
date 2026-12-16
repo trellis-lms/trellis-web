@@ -1,5 +1,6 @@
 "use client";
 
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { GraduationCap } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -80,12 +81,21 @@ export function AppFooter({ isDemo }: { isDemo: boolean }) {
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-muted">{t("tagline")}</p>
           </div>
 
-          {COLUMNS.filter((column) => isNavVisible(column.visibility, availability)).map((column) => (
+          {COLUMNS.filter(
+            (column) =>
+              isNavVisible(column.visibility, availability) &&
+              column.links.some(
+                (link) => isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability),
+              ),
+          ).map((column) => (
             <nav key={column.key} aria-label={t(`${column.key}Title`)} className="min-w-0">
               <h2 className="text-sm font-semibold text-fg">{t(`${column.key}Title`)}</h2>
               <ul className="mt-3 flex flex-col gap-2.5">
                 {column.links
-                  .filter((link) => isNavVisible(link.visibility, availability))
+                  .filter(
+                    (link) =>
+                      isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability),
+                  )
                   .map((link) => (
                     <li key={link.key}>
                       <Link

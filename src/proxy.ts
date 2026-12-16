@@ -1,3 +1,4 @@
+import { isReleaseRouteAvailable } from "./shared/lib/releaseFeatures";
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALES, routing } from "./i18n/routing";
@@ -23,6 +24,9 @@ const isLocale = (segment: string | undefined): segment is (typeof LOCALES)[numb
  * backend's 401 handle, and the backend decides every call.
  */
 export default async function proxy(request: NextRequest) {
+  if (!isReleaseRouteAvailable(request.nextUrl.pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
   const [locale, section] = request.nextUrl.pathname.split("/").filter(Boolean);
   if (
     !AUTH_MOCKED &&
@@ -43,6 +47,6 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except API routes, Next internals and files with an extension.
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  // Include dotted dynamic route parameters so release gates also cover those URLs.
+  matcher: ["/((?!api|_next|_vercel|images/|videos/|static/|favicon.ico|robots.txt|sitemap.xml).*)"],
 };

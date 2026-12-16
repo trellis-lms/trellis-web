@@ -1,3 +1,4 @@
+import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { HomeHero } from "../sections/HomeHero";
 import { HomeClosing } from "../sections/HomeClosing";
 import { LearningJourney } from "../sections/LearningJourney";
@@ -14,10 +15,10 @@ export function HomePage() {
   return (
     <main>
       <HomeHero />
-      <LearningJourney />
+      {RELEASE_FEATURES.learning && <LearningJourney />}
       <VideoShowcase />
       <LearningLoop />
-      <EducatorsBand />
+      {RELEASE_FEATURES.studio && <EducatorsBand />}
       <HomeClosing />
     </main>
   );

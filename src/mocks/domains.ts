@@ -38,6 +38,7 @@ export function mockAutoSignIn(raw = process.env.NEXT_PUBLIC_MOCK_AUTO_SIGN_IN):
  * value only where it is written out in full. This is the only place that reads it.
  */
 export function mockedDomains(raw = process.env.NEXT_PUBLIC_MOCK_DOMAINS): ReadonlySet<MockDomain> {
+  if (process.env.NODE_ENV === "production") return new Set();
   const value = raw?.trim();
   if (value === MOCK_ALL) return new Set(MOCK_DOMAINS);
   if (!value || value === MOCK_NONE) return new Set();

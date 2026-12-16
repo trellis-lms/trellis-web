@@ -1,3 +1,4 @@
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { Fragment } from "react";
 import { ArrowRight, Globe, Languages, MonitorSmartphone } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -47,13 +48,23 @@ export function HomeHero() {
                 className="group rounded-full bg-fg text-canvas hover:bg-fg-muted"
                 endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
                 video={{ href: VIDEO_STUDY_ROUTES.library, label: t("ctaVideo") }}
-                fallback={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
+                fallback={{
+                  href: isReleaseRouteAvailable(LEARNING_ROUTES.learn)
+                    ? LEARNING_ROUTES.learn
+                    : AUTH_ROUTES.login,
+                  label: t("ctaLearn"),
+                }}
               />
               <VideoFirstButton
                 variant="secondary"
                 size="lg"
                 className="rounded-full"
-                video={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
+                video={{
+                  href: isReleaseRouteAvailable(LEARNING_ROUTES.learn)
+                    ? LEARNING_ROUTES.learn
+                    : AUTH_ROUTES.login,
+                  label: t("ctaLearn"),
+                }}
                 fallback={{ href: AUTH_ROUTES.register, label: t("ctaRegister") }}
               />
             </HStack>
