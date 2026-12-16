@@ -56,12 +56,24 @@
   "recent": {
     "openedAt": "Last opened {date}",
     "title": "Recent videos",
-    "progressLabel": "Sentences shadowed",
-    "shadowed": "{done} of {total} sentences shadowed",
+    "progressLabel": "How much of the video you watched",
     "emptyTitle": "No videos yet",
     "emptyDescription": "Paste a YouTube link above. The videos you study will be listed here.",
     "count": "{count, plural, one {# video} other {# videos}}",
-    "percent": "{percent}%"
+    "percent": "{percent}%",
+    "stoppedAt": "Stopped at {time}",
+    "notStarted": "Not started yet",
+    "remove": "Remove {title} from recent videos",
+    "errorTitle": "Your recent videos could not be loaded",
+    "retry": "Try again",
+    "loadMore": "Show more",
+    "loading": "Loading recent videos"
+  },
+  "continueWatching": {
+    "title": "Continue watching",
+    "progressLabel": "How much of the video you watched",
+    "resumeAt": "Resume at {time}",
+    "start": "Start watching"
   },
   "modes": {
     "title": "Three ways to practise a sentence",
@@ -296,7 +308,19 @@
     "seekTo": "Jump to {time}",
     "remove": "Delete note",
     "emptyTitle": "No notes yet",
-    "emptyDescription": "Notes are tied to a moment in the video and kept only while this page is open."
+    "emptyDescription": "Notes are tied to a moment in the video and saved to your account.",
+    "loading": "Loading notes",
+    "errorTitle": "Your notes could not be loaded",
+    "retry": "Try again",
+    "editLabel": "Edit note",
+    "edit": "Edit note",
+    "save": "Save",
+    "cancel": "Cancel",
+    "errors": {
+      "gone": "This note no longer exists.",
+      "changed": "This note was changed somewhere else. The latest version is shown; edit it again.",
+      "limit": "This video already has the most notes allowed."
+    }
   },
   "words": {
     "emptyTitle": "No saved words yet",
@@ -337,7 +361,8 @@
     "other": {
       "title": "The player stopped with an error",
       "description": "Something went wrong while playing this video."
-    }
+    },
+    "removeFromLibrary": "Remove from my videos"
   },
   "panel": {
     "label": "Study panel"

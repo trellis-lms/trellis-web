@@ -56,12 +56,24 @@
   "recent": {
     "openedAt": "Mở lần cuối lúc {date}",
     "title": "Video gần đây",
-    "progressLabel": "Số câu đã nhại",
-    "shadowed": "Đã nhại {done}/{total} câu",
+    "progressLabel": "Đã xem được bao nhiêu video",
     "emptyTitle": "Chưa có video nào",
     "emptyDescription": "Hãy dán link YouTube ở trên. Các video bạn học sẽ hiện ở đây.",
     "count": "{count} video",
-    "percent": "{percent}%"
+    "percent": "{percent}%",
+    "stoppedAt": "Dừng ở {time}",
+    "notStarted": "Chưa bắt đầu",
+    "remove": "Bỏ {title} khỏi video gần đây",
+    "errorTitle": "Không tải được video gần đây của bạn",
+    "retry": "Thử lại",
+    "loadMore": "Xem thêm",
+    "loading": "Đang tải video gần đây"
+  },
+  "continueWatching": {
+    "title": "Xem tiếp",
+    "progressLabel": "Đã xem được bao nhiêu video",
+    "resumeAt": "Xem tiếp từ {time}",
+    "start": "Bắt đầu xem"
   },
   "modes": {
     "title": "Ba cách luyện một câu",
@@ -296,7 +308,19 @@
     "seekTo": "Nhảy tới {time}",
     "remove": "Xoá ghi chú",
     "emptyTitle": "Chưa có ghi chú",
-    "emptyDescription": "Ghi chú gắn với một thời điểm trong video và chỉ được giữ khi trang này còn mở."
+    "emptyDescription": "Ghi chú gắn với một thời điểm trong video và được lưu vào tài khoản của bạn.",
+    "loading": "Đang tải ghi chú",
+    "errorTitle": "Không tải được ghi chú của bạn",
+    "retry": "Thử lại",
+    "editLabel": "Sửa ghi chú",
+    "edit": "Sửa ghi chú",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "errors": {
+      "gone": "Ghi chú này không còn nữa.",
+      "changed": "Ghi chú này đã được sửa ở nơi khác. Bản mới nhất đang hiển thị, hãy sửa lại.",
+      "limit": "Video này đã có số ghi chú tối đa."
+    }
   },
   "words": {
     "emptyTitle": "Chưa lưu từ nào",
@@ -337,7 +361,8 @@
     "other": {
       "title": "Trình phát dừng vì lỗi",
       "description": "Có lỗi khi phát video này."
-    }
+    },
+    "removeFromLibrary": "Bỏ khỏi video của tôi"
   },
   "panel": {
     "label": "Bảng học"

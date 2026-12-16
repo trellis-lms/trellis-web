@@ -14,6 +14,15 @@ import { useRouter } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { useLatest } from "@/shared/hooks/useLatest";
+import { getApiErrorMessage } from "@/shared/api/errors";
+import { VIDEO_LIBRARY_ERROR_MESSAGES } from "@/entities/learning/videoStudy/library/videoLibrary.constants";
+import {
+  useAddVideoNote,
+  useDeleteVideoNote,
+  useRemoveLibraryVideo,
+  useUpdateVideoNote,
+  useVideoNotes,
+} from "@/entities/learning/videoStudy/library/videoLibrary.queries";
 import {
   VIDEO_STUDY_ROUTES,
   type VideoStudyView,
@@ -92,6 +101,7 @@ import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPane
 import { WordPopoverContent } from "../components/WordPopoverContent";
 import { WordsPanel } from "../components/WordsPanel";
 import { useCaptionTracks } from "../hooks/useCaptionTracks";
+import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { SavedSentencesPanel } from "../lesson/SavedSentencesPanel";
 import { useSavedSentences } from "../lesson/useSavedSentences";
@@ -103,7 +113,6 @@ import {
   type PlayerRange,
 } from "../hooks/useYouTubePlayer";
 import { readUploadedCaptions } from "../shared/uploadedCaptions";
-import { rememberRecentVideo } from "../shared/recentVideos";
 import { clearRecordings, recordingKey } from "../shared/recordingCache";
 import { formatMs } from "../shared/video.format";
 
@@ -540,37 +549,37 @@ function StudyScreen({
     [router, videoId],
   );
 
-  // The library lists what this browser opened (localStorage, an external store), with progress.
-  const shadowedCount = Object.keys(session.attempts).length;
-  const recentTitle = video?.source.title || videoId;
-  const recentChannel = video?.source.channel ?? "";
-  const recentDuration = video?.source.durationSeconds ?? 0;
-  useEffect(() => {
-    if (isWatchOnly) return;
-    rememberRecentVideo({
-      videoId,
-      title: recentTitle,
-      channel: recentChannel,
-      durationSeconds: recentDuration,
-      transcriptId,
-      trackId: trackId || undefined,
-      language,
-      sentenceCount: segments.length,
-      shadowedCount,
-      openedAt: new Date().toISOString(),
-    });
-  }, [
-    isWatchOnly,
+  // The library on the backend lists what the learner opened and where they stopped; this opens the
+  // video there, resumes it and saves the position while it plays.
+  useVideoLibrarySync({
     videoId,
-    recentTitle,
-    recentChannel,
-    recentDuration,
-    transcriptId,
-    trackId,
-    language,
-    segments.length,
-    shadowedCount,
-  ]);
+    isEnabled: !isWatchOnly,
+    details: {
+      title: video?.source.title || videoId,
+      channelName: video?.source.channel || undefined,
+      durationSeconds:
+        video && video.source.durationSeconds > 0 ? Math.round(video.source.durationSeconds) : undefined,
+      language: language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
+      transcriptId,
+    },
+    isPlayerReady: playback.isReady,
+    isPlaying: playback.isPlaying,
+    positionMs: playback.positionMs,
+    seekToMs: controls.seekToMs,
+  });
+
+  const tAll = useTranslations();
+  const notes = useVideoNotes(videoId, mode === STUDY_MODES.NOTES);
+  const addNote = useAddVideoNote(videoId);
+  const updateNote = useUpdateVideoNote(videoId);
+  const deleteNote = useDeleteVideoNote(videoId);
+  const removeFromLibrary = useRemoveLibraryVideo();
+  const actionError = addNote.error ?? updateNote.error ?? deleteNote.error;
+  const noteError = { codeMessages: VIDEO_LIBRARY_ERROR_MESSAGES };
+  let notesState: ScreenState = SCREEN_STATES.READY;
+  if (notes.isPending) notesState = SCREEN_STATES.LOADING;
+  else if (notes.isError) notesState = SCREEN_STATES.ERROR;
+  else if (notes.data.items.length === 0) notesState = SCREEN_STATES.EMPTY;
 
   // Takes are cached only for this visit of this video (shared/recordingCache.ts); leaving deletes them.
   useEffect(() => () => clearRecordings(videoId), [videoId]);
@@ -620,8 +629,26 @@ function StudyScreen({
             label={t("playerError.openOnYoutube")}
             icon={<Icon icon={ExternalLink} size="sm" />}
           />
+          {playback.error === PLAYER_ERROR_KINDS.UNAVAILABLE ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              label={t("playerError.removeFromLibrary")}
+              isLoading={removeFromLibrary.isPending}
+              onClick={() =>
+                removeFromLibrary.mutate(videoId, {
+                  onSuccess: () => router.push(VIDEO_STUDY_ROUTES.library),
+                })
+              }
+            />
+          ) : null}
           <BackToLibrary />
         </div>
+        {removeFromLibrary.error ? (
+          <p role="alert" className="mt-3 text-center text-sm text-danger">
+            {getApiErrorMessage(removeFromLibrary.error, tAll)}
+          </p>
+        ) : null}
         {playback.error === PLAYER_ERROR_KINDS.CONFIGURATION ? (
           <p className="mt-3 text-center text-xs text-fg-subtle">{t("playerError.configurationHint")}</p>
         ) : null}
@@ -1045,11 +1072,24 @@ function StudyScreen({
                 {mode === STUDY_MODES.NOTES ? (
                   <NotesPanel
                     key={noteSeed}
-                    notes={session.notes}
+                    notes={notes.data?.items ?? []}
+                    state={notesState}
+                    errorMessage={notes.error ? getApiErrorMessage(notes.error, tAll, noteError) : undefined}
+                    onRetry={() => void notes.refetch()}
                     positionMs={playback.positionMs}
                     draftSeed={noteSeed}
-                    onAdd={actions.addNote}
-                    onRemove={actions.removeNote}
+                    isAdding={addNote.isPending}
+                    actionError={actionError ? getApiErrorMessage(actionError, tAll, noteError) : undefined}
+                    onAdd={(atMs, text, onSaved) =>
+                      addNote.mutate({ atMs: Math.round(atMs), body: text }, { onSuccess: onSaved })
+                    }
+                    onEdit={(note, text, onSaved) =>
+                      updateNote.mutate(
+                        { note, body: { atMs: note.atMs, body: text } },
+                        { onSuccess: onSaved },
+                      )
+                    }
+                    onRemove={(id) => deleteNote.mutate(id)}
                     onSeek={(atMs) => {
                       const index = findSegmentAtOrAfter(segments, atMs);
                       setSelectedIndex(index);
