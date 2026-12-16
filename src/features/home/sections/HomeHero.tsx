@@ -1,23 +1,22 @@
 import { Fragment } from "react";
-import { ArrowRight } from "@/ui/icons/lucide";
+import { ArrowRight, Globe, Languages, MonitorSmartphone } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { useTranslations } from "next-intl";
-import { MARKETING_STATS } from "@/entities/marketing/marketing.fixtures";
-import { MARKETING_ROUTES } from "@/shared/constants/routes/marketing.routes";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { Button } from "@astryxdesign/core/Button";
-import { Grid } from "@astryxdesign/core/Grid";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { Container } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
-import { CountUp } from "../components/CountUp";
+import { VideoFirstButton } from "../components/VideoFirstButton";
+import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { HeroVisual } from "./HeroVisual";
 
 const ARROW_CLASSES = "transition-transform duration-normal ease-emphasized group-hover:translate-x-0.5";
 
-/** A quiet, centered hero framed by small learning icons. */
+/** A quiet, centered hero framed by small learning icons; video study is the way in. */
 export function HomeHero() {
   const t = useTranslations("home.hero");
   return (
@@ -42,23 +41,23 @@ export function HomeHero() {
               {t("subtitle")}
             </Text>
             <HStack gap={3} wrap="wrap" hAlign="center" className="mt-8 animate-rise stagger-3">
-              <Button
+              <VideoFirstButton
                 variant="primary"
                 size="lg"
                 className="group rounded-full bg-fg text-canvas hover:bg-fg-muted"
                 endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
-                href={LEARNING_ROUTES.learn}
-                label={t("ctaPrimary")}
+                video={{ href: VIDEO_STUDY_ROUTES.library, label: t("ctaVideo") }}
+                fallback={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
               />
-              <Button
+              <VideoFirstButton
                 variant="secondary"
                 size="lg"
                 className="rounded-full"
-                href={MARKETING_ROUTES.courses}
-                label={t("ctaSecondary")}
+                video={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
+                fallback={{ href: AUTH_ROUTES.register, label: t("ctaRegister") }}
               />
             </HStack>
-            <HomeStats />
+            <HeroPoints />
           </VStack>
         </article>
       </Container>
@@ -93,29 +92,30 @@ function RisingWords({ text }: { text: string }) {
   ));
 }
 
-/** Keep the catalogue figures, but make them a quiet footer to the centered hero copy. */
-function HomeStats() {
-  const t = useTranslations("home.stats");
+/** Study languages a video can be in; "unknown" is not one a visitor can choose. */
+const STUDY_LANGUAGE_COUNT = Object.values(CONTENT_LANGUAGES).filter(
+  (language) => language !== CONTENT_LANGUAGES.UNKNOWN,
+).length;
+
+/** What a visitor gets, said plainly: no catalogue figures, nothing to count up. */
+const HERO_POINTS = [
+  { key: "languages", icon: Globe },
+  { key: "bilingual", icon: Languages },
+  { key: "noInstall", icon: MonitorSmartphone },
+] as const;
+
+function HeroPoints() {
+  const t = useTranslations("home.hero.points");
   return (
-    <Grid
-      columns={{ minWidth: 128, max: 4, repeat: "fit" }}
-      gap={3}
-      className="mt-10 w-full max-w-3xl border-t border-border pt-6"
-    >
-      {MARKETING_STATS.map((stat) => (
-        <dl key={stat.key} className="flex flex-col gap-1">
-          <dt>
-            <Text type="supporting" color="secondary">
-              {t(stat.key)}
-            </Text>
-          </dt>
-          <dd>
-            <Text type="large" weight="bold" hasTabularNumbers>
-              <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
-            </Text>
-          </dd>
-        </dl>
+    <ul className="mt-10 flex w-full max-w-3xl animate-rise flex-wrap justify-center gap-x-6 gap-y-3 border-t border-border pt-6 stagger-4">
+      {HERO_POINTS.map(({ key, icon }) => (
+        <li key={key} className="flex items-center gap-2 text-sm font-medium text-fg-muted">
+          <span className="grid size-7 place-items-center rounded-full bg-canvas text-fg-brand">
+            <Icon icon={icon} size="sm" />
+          </span>
+          {t(key, { count: STUDY_LANGUAGE_COUNT })}
+        </li>
       ))}
-    </Grid>
+    </ul>
   );
 }
