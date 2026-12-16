@@ -1,0 +1,569 @@
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import {
+  GLOBAL_SCOPE,
+  GRANTABLE_ROLES,
+  ROLE_GRANT_ERRORS,
+  ROLE_GRANT_QUERY,
+  ROLE_GRANTS_API,
+} from "@/entities/identityAdmin/grants/roleGrants.constants";
+import type {
+  RoleGrant,
+  RoleGrantPage,
+  RoleGrantRequest,
+} from "@/entities/identityAdmin/grants/roleGrants.types";
+import {
+  ADMIN_USER_ERRORS,
+  ADMIN_USER_QUERY,
+  ADMIN_USER_REASON_MAX_LENGTH,
+  ADMIN_USER_STATUSES,
+  ADMIN_USER_TYPES,
+  ADMIN_USERS_API,
+  SESSION_END_REASONS,
+} from "@/entities/identityAdmin/users/adminUsers.constants";
+import type {
+  AdminUserDetail,
+  AdminUserPage,
+  AdminUserSession,
+  AdminUserSessionPage,
+  AdminUserSummary,
+} from "@/entities/identityAdmin/users/adminUsers.types";
+import { HTTP_HEADERS, HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
+import { CURSOR_QUERY } from "@/shared/constants/pagination";
+import { guard } from "./guard";
+import { json, noContent, problem, type MockRoute } from "./router";
+
+const DEFAULT_FIRST = 20;
+const MAX_FIRST = 100;
+const VALIDATION_FAILED = "VALIDATION_FAILED";
+const NOT_FOUND = "NOT_FOUND";
+const PLATFORM_ADMIN = GRANTABLE_ROLES.PLATFORM_ADMIN;
+/** The directory has no real accounts to read in a browser, so these are the sample ones. */
+const SAMPLE_EXTRA_LEARNERS = 24;
+
+type StoredUser = {
+  id: string;
+  displayName: string;
+  email?: string;
+  status: AdminUserDetail["status"];
+  type: AdminUserDetail["type"];
+  createdAt: string;
+  updatedAt: string;
+  emailVerifiedAt?: string;
+  lastSignInAt?: string;
+  sessions: AdminUserSession[];
+  grants: RoleGrant[];
+};
+
+let nextGrantId = 1;
+let nextSessionId = 1;
+
+const DAY_MS = 86_400_000;
+const daysAgo = (days: number) => new Date(Date.now() - days * DAY_MS).toISOString();
+
+function grantOf(role: string, subject: { id: string; type: StoredUser["type"] }): RoleGrant {
+  return {
+    id: nextGrantId++,
+    role,
+    scopeType: GLOBAL_SCOPE.TYPE,
+    scopeId: GLOBAL_SCOPE.ID,
+    subjectId: subject.id,
+    subjectType: subject.type,
+    grantedAt: daysAgo(30),
+    grantedBy: "seed",
+  };
+}
+
+function sessionOf(
+  overrides: Partial<AdminUserSession> & Pick<AdminUserSession, "active" | "createdAt">,
+): AdminUserSession {
+  return {
+    id: String(nextSessionId++),
+    userAgent: "Mozilla/5.0 (sample browser)",
+    clientIp: "203.0.113.7",
+    ...overrides,
+  };
+}
+
+function userOf(
+  id: string,
+  displayName: string,
+  email: string | undefined,
+  options: {
+    status?: StoredUser["status"];
+    type?: StoredUser["type"];
+    roles?: string[];
+    sessions?: AdminUserSession[];
+    createdDaysAgo: number;
+  },
+): StoredUser {
+  const type = options.type ?? ADMIN_USER_TYPES.USER;
+  const created = daysAgo(options.createdDaysAgo);
+  return {
+    id,
+    displayName,
+    email,
+    status: options.status ?? ADMIN_USER_STATUSES.ACTIVE,
+    type,
+    createdAt: created,
+    updatedAt: created,
+    emailVerifiedAt: options.status === ADMIN_USER_STATUSES.PENDING_VERIFICATION ? undefined : created,
+    lastSignInAt: options.sessions?.[0]?.createdAt,
+    sessions: options.sessions ?? [],
+    grants: (options.roles ?? []).map((role) => grantOf(role, { id, type })),
+  };
+}
+
+/** Email of the account each mock sign-in maps to, so "my own account" can be told apart (backend: the caller). */
+function seedDirectory(): StoredUser[] {
+  const manySessions = Array.from({ length: 12 }, (_, index) =>
+    sessionOf({
+      active: index === 0,
+      createdAt: daysAgo(index + 1),
+      ...(index === 0
+        ? {}
+        : {
+            endedAt: daysAgo(index),
+            endReason: index % 2 ? SESSION_END_REASONS.LOGOUT : SESSION_END_REASONS.EXPIRED,
+          }),
+    }),
+  );
+  return [
+    userOf("1", "Lan Chi", "admin@example.test", {
+      roles: [PLATFORM_ADMIN, GRANTABLE_ROLES.NOTIFICATION_ADMIN],
+      sessions: [sessionOf({ active: true, createdAt: daysAgo(0) })],
+      createdDaysAgo: 120,
+    }),
+    userOf("2", "Minh Anh", "member@example.test", {
+      roles: [GRANTABLE_ROLES.LEARNER],
+      sessions: manySessions,
+      createdDaysAgo: 90,
+    }),
+    userOf("3", "Quang Huy", "staff@example.test", {
+      roles: [GRANTABLE_ROLES.STAFF],
+      sessions: [
+        sessionOf({ active: true, createdAt: daysAgo(1) }),
+        sessionOf({ active: true, createdAt: daysAgo(2), userAgent: "Sample mobile app" }),
+        sessionOf({
+          active: false,
+          createdAt: daysAgo(10),
+          endedAt: daysAgo(9),
+          endReason: SESSION_END_REASONS.ADMIN_REVOKED,
+        }),
+      ],
+      createdDaysAgo: 80,
+    }),
+    userOf("4", "An Nguyen", "new@example.test", {
+      status: ADMIN_USER_STATUSES.PENDING_VERIFICATION,
+      createdDaysAgo: 3,
+    }),
+    userOf("5", "Thu Ha", "thu.ha@example.test", {
+      status: ADMIN_USER_STATUSES.DISABLED,
+      roles: [GRANTABLE_ROLES.LEARNER],
+      sessions: [
+        sessionOf({
+          active: false,
+          createdAt: daysAgo(14),
+          endedAt: daysAgo(12),
+          endReason: SESSION_END_REASONS.ACCOUNT_DISABLED,
+        }),
+      ],
+      createdDaysAgo: 60,
+    }),
+    userOf("6", "Transcript worker", "worker@example.test", {
+      type: ADMIN_USER_TYPES.SERVICE,
+      createdDaysAgo: 200,
+    }),
+    ...Array.from({ length: SAMPLE_EXTRA_LEARNERS }, (_, index) =>
+      userOf(String(7 + index), `Sample learner ${index + 1}`, `learner${index + 1}@example.test`, {
+        roles: [GRANTABLE_ROLES.LEARNER],
+        createdDaysAgo: 40 - index,
+      }),
+    ),
+  ];
+}
+
+// In memory, like the backend's tables: reloading the page keeps it, restarting the dev server resets it.
+const directory: StoredUser[] = seedDirectory();
+
+const activeSessions = (user: StoredUser) => user.sessions.filter((session) => session.active);
+const isGlobal = (grant: RoleGrant) =>
+  grant.scopeType === GLOBAL_SCOPE.TYPE && grant.scopeId === GLOBAL_SCOPE.ID;
+
+function toSummary(user: StoredUser): AdminUserSummary {
+  return {
+    id: user.id,
+    displayName: user.displayName,
+    email: user.email,
+    status: user.status,
+    type: user.type,
+    createdAt: user.createdAt,
+    emailVerifiedAt: user.emailVerifiedAt,
+  };
+}
+
+function toDetail(user: StoredUser): AdminUserDetail {
+  return {
+    ...toSummary(user),
+    updatedAt: user.updatedAt,
+    lastSignInAt: user.lastSignInAt,
+    activeSessionCount: activeSessions(user).length,
+    globalRoles: user.grants.filter(isGlobal).map((grant) => grant.role),
+  };
+}
+
+/** The backend's `isOnlyActiveHolder`: nobody else who is active holds the role that carries `user:manage`. */
+function isLastAdmin(user: StoredUser): boolean {
+  const holds = (candidate: StoredUser) => candidate.grants.some((grant) => grant.role === PLATFORM_ADMIN);
+  return (
+    user.status === ADMIN_USER_STATUSES.ACTIVE &&
+    holds(user) &&
+    !directory.some(
+      (other) => other.id !== user.id && other.status === ADMIN_USER_STATUSES.ACTIVE && holds(other),
+    )
+  );
+}
+
+/** Opaque to the client like the real HMAC cursor; here just the offset of the next row. */
+const encodeCursor = (offset: number) => btoa(String(offset));
+function decodeCursor(cursor: string | null): number {
+  if (!cursor) return 0;
+  const offset = Number.parseInt(atob(cursor), 10);
+  return Number.isInteger(offset) && offset >= 0 ? offset : 0;
+}
+function firstParam(query: URLSearchParams): number {
+  const value = Number.parseInt(query.get(CURSOR_QUERY.FIRST) ?? "", 10);
+  return Number.isInteger(value) && value > 0 ? Math.min(value, MAX_FIRST) : DEFAULT_FIRST;
+}
+
+function pageOfItems<T>(
+  items: readonly T[],
+  query: URLSearchParams,
+): { items: T[]; hasNext: boolean; nextCursor?: string } {
+  const offset = decodeCursor(query.get(CURSOR_QUERY.AFTER));
+  const first = firstParam(query);
+  const hasNext = offset + first < items.length;
+  return {
+    items: items.slice(offset, offset + first),
+    hasNext,
+    ...(hasNext ? { nextCursor: encodeCursor(offset + first) } : {}),
+  };
+}
+
+const notFound = (path: string, detail: string) => problem(path, HTTP_STATUS.NOT_FOUND, NOT_FOUND, detail);
+
+function reasonOf(body: unknown): string | null {
+  const reason = typeof body === "object" && body !== null ? Reflect.get(body, "reason") : undefined;
+  if (typeof reason !== "string") return null;
+  const trimmed = reason.trim();
+  return trimmed && trimmed.length <= ADMIN_USER_REASON_MAX_LENGTH ? trimmed : null;
+}
+
+const invalidReason = (path: string) =>
+  problem(
+    path,
+    HTTP_STATUS.UNPROCESSABLE_ENTITY,
+    VALIDATION_FAILED,
+    "Give a reason of up to 500 characters.",
+    PROBLEM_TYPES.VALIDATION,
+  );
+
+const missingKey = (path: string) =>
+  problem(path, HTTP_STATUS.BAD_REQUEST, VALIDATION_FAILED, "The Idempotency-Key header is required.");
+
+/** Shared front of the five write routes: who may, the key, the account and the reason. */
+async function lifecycle(
+  request: Request,
+  path: string,
+  userId: string | undefined,
+): Promise<{ error: Response } | { caller: { email: string }; user: StoredUser; reason: string }> {
+  const auth = guard(request, path, PERMISSIONS.USER_MANAGE);
+  if ("error" in auth) return auth;
+  if (!request.headers.get(HTTP_HEADERS.IDEMPOTENCY_KEY)) return { error: missingKey(path) };
+  const reason = reasonOf(await request.json().catch(() => null));
+  if (!reason) return { error: invalidReason(path) };
+  const user = directory.find((candidate) => candidate.id === userId);
+  if (!user) return { error: notFound(path, "User not found") };
+  return { caller: auth.user, user, reason };
+}
+
+function parseGrantRequest(value: unknown): RoleGrantRequest | null {
+  if (typeof value !== "object" || value === null) return null;
+  const text = (key: string) => {
+    const field = Reflect.get(value, key);
+    return typeof field === "string" && field ? field : null;
+  };
+  const role = text("role");
+  const subjectId = text("subjectId");
+  const scopeType = text("scopeType");
+  const scopeId = text("scopeId");
+  const subjectType = Object.values(ADMIN_USER_TYPES).find(
+    (type) => type === Reflect.get(value, "subjectType"),
+  );
+  const expiresAt = text("expiresAt") ?? undefined;
+  if (!role || !subjectId || !scopeType || !scopeId || !subjectType) return null;
+  return { role, subjectId, scopeType, scopeId, subjectType, expiresAt };
+}
+
+const isFailure = <T extends object>(result: { error: Response } | T): result is { error: Response } =>
+  "error" in result;
+
+export const identityAdminRoutes: MockRoute[] = [
+  {
+    method: HTTP_METHODS.GET,
+    pattern: ADMIN_USERS_API.LIST,
+    handler: ({ request, query, path }) => {
+      const auth = guard(request, path, PERMISSIONS.USER_READ);
+      if ("error" in auth) return auth.error;
+      const search = query.get(ADMIN_USER_QUERY.SEARCH)?.trim().toLowerCase() ?? "";
+      const status = query.get(ADMIN_USER_QUERY.STATUS);
+      const type = query.get(ADMIN_USER_QUERY.TYPE);
+      const matches = directory
+        .filter(
+          (user) =>
+            (!status || user.status === status) &&
+            (!type || user.type === type) &&
+            (!search || `${user.displayName} ${user.email ?? ""}`.toLowerCase().includes(search)),
+        )
+        .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt) || Number(b.id) - Number(a.id));
+      const page = pageOfItems(matches, query);
+      const body: AdminUserPage = { ...page, items: page.items.map(toSummary) };
+      return json(body);
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: ADMIN_USERS_API.DETAIL,
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.USER_READ);
+      if ("error" in auth) return auth.error;
+      const user = directory.find((candidate) => candidate.id === params.userId);
+      return user ? json(toDetail(user)) : notFound(path, "User not found");
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: ADMIN_USERS_API.SESSIONS,
+    handler: ({ request, params, query, path }) => {
+      const auth = guard(request, path, PERMISSIONS.USER_READ);
+      if ("error" in auth) return auth.error;
+      const user = directory.find((candidate) => candidate.id === params.userId);
+      if (!user) return notFound(path, "User not found");
+      const body: AdminUserSessionPage = pageOfItems(
+        user.sessions.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)),
+        query,
+      );
+      return json(body);
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ADMIN_USERS_API.SUSPEND,
+    handler: async ({ request, params, path }) => {
+      const front = await lifecycle(request, path, params.userId);
+      if (isFailure(front)) return front.error;
+      const { caller, user, reason: _reason } = front;
+      // Same order as the backend: yourself, then already suspended, then the last administrator.
+      if (user.email === caller.email) {
+        return problem(
+          path,
+          HTTP_STATUS.CONFLICT,
+          ADMIN_USER_ERRORS.SELF_SUSPEND,
+          "You cannot suspend your own account",
+        );
+      }
+      if (user.status === ADMIN_USER_STATUSES.DISABLED) {
+        return problem(
+          path,
+          HTTP_STATUS.CONFLICT,
+          ADMIN_USER_ERRORS.USER_ALREADY_DISABLED,
+          "This account is already suspended",
+        );
+      }
+      if (isLastAdmin(user)) {
+        return problem(
+          path,
+          HTTP_STATUS.CONFLICT,
+          ADMIN_USER_ERRORS.LAST_ADMIN_ACCOUNT,
+          "This is the last active account that can manage users",
+        );
+      }
+      const now = new Date().toISOString();
+      user.status = ADMIN_USER_STATUSES.DISABLED;
+      user.updatedAt = now;
+      user.sessions = user.sessions.map((session) =>
+        session.active
+          ? { ...session, active: false, endedAt: now, endReason: SESSION_END_REASONS.ACCOUNT_DISABLED }
+          : session,
+      );
+      return json(toDetail(user));
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ADMIN_USERS_API.RESTORE,
+    handler: async ({ request, params, path }) => {
+      const front = await lifecycle(request, path, params.userId);
+      if (isFailure(front)) return front.error;
+      const { user } = front;
+      if (user.status !== ADMIN_USER_STATUSES.DISABLED) {
+        return problem(
+          path,
+          HTTP_STATUS.CONFLICT,
+          ADMIN_USER_ERRORS.USER_NOT_DISABLED,
+          "This account is not suspended",
+        );
+      }
+      user.status = user.emailVerifiedAt
+        ? ADMIN_USER_STATUSES.ACTIVE
+        : ADMIN_USER_STATUSES.PENDING_VERIFICATION;
+      user.updatedAt = new Date().toISOString();
+      return json(toDetail(user));
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ADMIN_USERS_API.REVOKE_SESSIONS,
+    handler: async ({ request, params, path }) => {
+      const front = await lifecycle(request, path, params.userId);
+      if (isFailure(front)) return front.error;
+      const { user } = front;
+      const now = new Date().toISOString();
+      const revokedCount = activeSessions(user).length;
+      user.sessions = user.sessions.map((session) =>
+        session.active
+          ? { ...session, active: false, endedAt: now, endReason: SESSION_END_REASONS.ADMIN_REVOKED }
+          : session,
+      );
+      return json({ revokedCount });
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ADMIN_USERS_API.REVOKE_SESSION,
+    handler: async ({ request, params, path }) => {
+      const front = await lifecycle(request, path, params.userId);
+      if (isFailure(front)) return front.error;
+      const { user } = front;
+      if (!user.sessions.some((session) => session.id === params.sessionId)) {
+        return notFound(path, "Session not found");
+      }
+      // Ending a session that already ended is not an error, so an administrator can repeat the request.
+      user.sessions = user.sessions.map((session) =>
+        session.id === params.sessionId && session.active
+          ? {
+              ...session,
+              active: false,
+              endedAt: new Date().toISOString(),
+              endReason: SESSION_END_REASONS.ADMIN_REVOKED,
+            }
+          : session,
+      );
+      return noContent();
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: ROLE_GRANTS_API.LIST,
+    handler: ({ request, query, path }) => {
+      const auth = guard(request, path, PERMISSIONS.ROLE_GRANTS_MANAGE);
+      if ("error" in auth) return auth.error;
+      const subjectId = query.get(ROLE_GRANT_QUERY.SUBJECT_ID);
+      const subjectType = query.get(ROLE_GRANT_QUERY.SUBJECT_TYPE);
+      const grants = directory
+        .flatMap((user) => user.grants)
+        .filter(
+          (grant) =>
+            (!subjectId || grant.subjectId === subjectId) &&
+            (!subjectType || grant.subjectType === subjectType),
+        )
+        .toSorted((a, b) => a.id - b.id);
+      const body: RoleGrantPage = pageOfItems(grants, query);
+      return json(body);
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ROLE_GRANTS_API.LIST,
+    handler: async ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.ROLE_GRANTS_MANAGE);
+      if ("error" in auth) return auth.error;
+      if (!request.headers.get(HTTP_HEADERS.IDEMPOTENCY_KEY)) return missingKey(path);
+      const body = parseGrantRequest(await request.json().catch(() => null));
+      if (!body) {
+        return problem(
+          path,
+          HTTP_STATUS.UNPROCESSABLE_ENTITY,
+          VALIDATION_FAILED,
+          "Role, subject and scope are required.",
+          PROBLEM_TYPES.VALIDATION,
+        );
+      }
+      const user = directory.find((candidate) => candidate.id === body.subjectId);
+      if (!user) {
+        return problem(
+          path,
+          HTTP_STATUS.NOT_FOUND,
+          ROLE_GRANT_ERRORS.GRANT_SUBJECT_NOT_FOUND,
+          "Grant subject not found",
+        );
+      }
+      if (user.type !== body.subjectType) {
+        return problem(
+          path,
+          HTTP_STATUS.UNPROCESSABLE_ENTITY,
+          ROLE_GRANT_ERRORS.INVALID_GRANT_SUBJECT,
+          "Invalid grant subject",
+          PROBLEM_TYPES.VALIDATION,
+        );
+      }
+      if (!Object.values<string>(GRANTABLE_ROLES).includes(body.role)) {
+        return notFound(path, "Role not defined");
+      }
+      const existing = user.grants.find(
+        (grant) =>
+          grant.role === body.role && grant.scopeType === body.scopeType && grant.scopeId === body.scopeId,
+      );
+      if (existing) return json(existing, HTTP_STATUS.CREATED);
+      const created: RoleGrant = {
+        ...grantOf(body.role, user),
+        scopeType: body.scopeType,
+        scopeId: body.scopeId,
+        grantedAt: new Date().toISOString(),
+        grantedBy: auth.user.id,
+        expiresAt: body.expiresAt,
+      };
+      user.grants.push(created);
+      return json(created, HTTP_STATUS.CREATED);
+    },
+  },
+  {
+    method: HTTP_METHODS.DELETE,
+    pattern: ROLE_GRANTS_API.ITEM,
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.ROLE_GRANTS_MANAGE);
+      if ("error" in auth) return auth.error;
+      const holder = directory.find((user) =>
+        user.grants.some((grant) => String(grant.id) === params.grantId),
+      );
+      const grant = holder?.grants.find((candidate) => String(candidate.id) === params.grantId);
+      if (!holder || !grant) {
+        return problem(
+          path,
+          HTTP_STATUS.NOT_FOUND,
+          ROLE_GRANT_ERRORS.ROLE_GRANT_NOT_FOUND,
+          "Role grant not found",
+        );
+      }
+      if (grant.role === PLATFORM_ADMIN && isLastAdmin(holder)) {
+        return problem(
+          path,
+          HTTP_STATUS.CONFLICT,
+          ADMIN_USER_ERRORS.LAST_ADMIN_ACCOUNT,
+          "This is the last active account that can manage users",
+        );
+      }
+      holder.grants = holder.grants.filter((candidate) => candidate.id !== grant.id);
+      return noContent();
+    },
+  },
+];

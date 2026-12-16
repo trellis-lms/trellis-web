@@ -25,3 +25,10 @@ const REAL_USERS: Record<UserKey, TestUser> = {
 export const TEST_USERS: Record<UserKey, TestUser> = REAL_BACKEND
   ? REAL_USERS
   : { member: byId("u-member"), admin: byId("u-admin") };
+
+/**
+ * The backend's dev-seed administrator (`platform-admin`: `user:read`, `user:manage` and
+ * `platform.role-grants:manage`) for the user-directory specs. Only meaningful against the
+ * isolated real backend; the mock backend's own admin is `TEST_USERS.admin`.
+ */
+export const PLATFORM_ADMIN_USER: TestUser = { email: "admin@example.test", password: "admin-dev" };
