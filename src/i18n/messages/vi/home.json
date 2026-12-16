@@ -124,6 +124,24 @@
     },
     "library": "Xem thư viện video"
   },
+  "loop": {
+    "eyebrow": "Vòng lặp học tập",
+    "title": "Một vòng lặp từ video đầu tiên đến tiến bộ của bạn",
+    "description": "Xem, đọc, nói theo, lưu câu, ôn lại và học từ lỗi sai. Trellis AI chuẩn bị bản chép lời, bản dịch và chấm điểm; giáo viên cũng có thể đưa bài giao vào cùng vòng lặp này.",
+    "aria": "Sơ đồ vòng lặp học tập của Trellis. Một băng chuyền đi từ Xem video qua Bản chép lời, Nói theo, Lưu câu, Thẻ ghi nhớ và Sổ lỗi sai đến Việc học của tôi. Giáo viên và lớp học đưa bài vào từ bên cạnh, còn Trellis AI làm việc ở giữa.",
+    "aiNote": "Chép lời, dịch, chấm điểm",
+    "stations": {
+      "watch": "Xem video",
+      "transcript": "Bản chép lời",
+      "shadowing": "Nói theo",
+      "save": "Lưu câu",
+      "flashcards": "Thẻ ghi nhớ",
+      "mistakes": "Sổ lỗi sai",
+      "progress": "Việc học của tôi",
+      "teacher": "Giáo viên & lớp",
+      "ai": "Trellis AI"
+    }
+  },
   "educators": {
     "eyebrow": "Dành cho giảng viên",
     "title": "Giao video và bài luyện cho cả lớp",
