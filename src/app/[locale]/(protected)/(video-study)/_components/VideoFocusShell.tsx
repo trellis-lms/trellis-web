@@ -3,10 +3,13 @@ import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { cn } from "@/ui/lib/cn";
 import { LearnerTimeZoneSync } from "@/features/learning/learner/video/shared/LearnerTimeZoneSync";
+import { AppHeader } from "@/app/[locale]/_components/AppHeader";
+import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
 import { VideoFocusHeader } from "./VideoFocusHeader";
 
 /**
- * Focus mode inside `(protected)`: no marketing header or footer, because the screen is the video.
+ * Video study inside `(protected)`. The library carries the site header so it reads as part of the
+ * site; the study screen is focus mode, with its own slim header, because the screen is the video.
  * Routes keep the `/video` URLs so the CSP header in `next.config.ts` (`VIDEO_STUDY_PATH_SEGMENT`)
  * continues to match them.
  *
@@ -28,7 +31,11 @@ export function VideoFocusShell({
         isWorkspace ? "lg:h-dvh lg:max-h-dvh lg:flex-none lg:overflow-hidden" : null,
       )}
     >
-      <VideoFocusHeader isWide={isWorkspace} />
+      {isWorkspace ? (
+        <VideoFocusHeader isWide />
+      ) : (
+        <AppHeader isDemo={mockedDomains().has(MOCK_DOMAIN.AUTH)} />
+      )}
       <div className="flex min-h-0 flex-1 flex-col">
         <RequirePermission permission={PERMISSIONS.VIDEO_STUDY_USE}>
           <LearnerTimeZoneSync />

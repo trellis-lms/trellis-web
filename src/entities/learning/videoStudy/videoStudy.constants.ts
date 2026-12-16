@@ -85,6 +85,11 @@ export const CONTENT_LANGUAGES = {
   ZH: "zh",
   JA: "ja",
   KO: "ko",
+  RU: "ru",
+  FR: "fr",
+  DE: "de",
+  PT: "pt",
+  IT: "it",
   /** An uploaded caption file does not say which language it is in. */
   UNKNOWN: "und",
 } as const;

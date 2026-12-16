@@ -88,6 +88,11 @@
     "zh": "Chinese",
     "ja": "Japanese",
     "ko": "Korean",
+    "ru": "Russian",
+    "fr": "French",
+    "de": "German",
+    "pt": "Portuguese",
+    "it": "Italian",
     "und": "Uploaded file"
   },
   "trackKinds": {

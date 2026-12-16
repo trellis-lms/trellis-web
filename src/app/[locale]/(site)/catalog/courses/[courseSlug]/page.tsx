@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { getCourseLanding } from "@/entities/marketing/courseDetail.fixtures";
+import { NO_INDEX_METADATA } from "@/i18n/metadata";
 import { CourseLandingPage } from "@/features/learning/catalog/CourseLandingPage";
 import type { Locale } from "@/i18n/routing";
+
+export const metadata = NO_INDEX_METADATA;
 
 type PageProps = { params: Promise<{ locale: Locale; courseSlug: string }> };
 

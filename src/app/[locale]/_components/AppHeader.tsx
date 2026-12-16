@@ -11,17 +11,13 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
-import { MARKETING_ROUTES } from "@/shared/constants/routes/marketing.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Container } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
+import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
+import { HEADER_NAV, isNavVisible } from "./SiteNav.constants";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
-
-type NavEntry = {
-  key: "courses" | "educators" | "pricing" | "resources";
-  href: string;
-};
 
 /*
  * The underline grows from the centre on hover. A pseudo-element, so the link's box and the row's
@@ -30,16 +26,11 @@ type NavEntry = {
 const NAV_LINK_CLASSES =
   "relative flex items-center px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-brand after:transition-transform after:duration-normal after:ease-emphasized hover:text-fg hover:after:scale-x-100";
 
-const NAV: readonly NavEntry[] = [
-  { key: "courses", href: MARKETING_ROUTES.courses },
-  { key: "educators", href: MARKETING_ROUTES.educators },
-  { key: "pricing", href: MARKETING_ROUTES.pricing },
-  { key: "resources", href: MARKETING_ROUTES.resources },
-];
-
-export function AppHeader() {
+export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
   const me = useMe();
+  const isVideoStudyOn = useFeatureFlag("videoStudy");
+  const entries = HEADER_NAV.filter((entry) => isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }));
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -59,7 +50,7 @@ export function AppHeader() {
           aria-label={t("label")}
           className="hidden items-stretch self-stretch border-l border-border pl-3 xl:flex"
         >
-          {NAV.map((entry) => (
+          {entries.map((entry) => (
             <Link key={entry.key} href={entry.href} className={NAV_LINK_CLASSES}>
               {t(entry.key)}
             </Link>
@@ -112,7 +103,7 @@ export function AppHeader() {
           aria-label={t("label")}
           className="mx-auto flex w-full animate-slide-in flex-col gap-1 border-t border-border px-4 py-3 sm:px-6 xl:hidden"
         >
-          {NAV.map((entry) => (
+          {entries.map((entry) => (
             <Link
               key={entry.key}
               href={entry.href}
