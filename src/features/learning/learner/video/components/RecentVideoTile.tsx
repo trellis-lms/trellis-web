@@ -1,36 +1,61 @@
 import { formatDateTime } from "@/shared/lib/format";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { CONTENT_LANGUAGES, type ContentLanguage } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { RecentVideoEntry } from "../shared/recentVideos";
+import { X } from "@/ui/icons/lucide";
+import { formatMs } from "../shared/video.format";
 import { VideoThumbnail } from "./VideoThumbnail";
 
 const PERCENT = 100;
+const MS_PER_SECOND = 1000;
 
-export type RecentVideoTileProps = { entry: RecentVideoEntry };
+/** What the library shows of a video: a saved one, or a sample (no open time, nothing to remove). */
+export type RecentVideoEntry = {
+  videoId: string;
+  title: string;
+  channel: string;
+  durationSeconds: number;
+  /** Backend transcript to reopen; absent for samples. */
+  transcriptId: string | undefined;
+  language: string;
+  /** Empty for a sample, which was never opened. */
+  openedAt: string;
+  resumePositionMs: number;
+};
+
+export type RecentVideoTileProps = {
+  entry: RecentVideoEntry;
+  /** Only saved videos can be removed; a sample has no handler. */
+  onRemove?: (videoId: string) => void;
+};
 
 function knownLanguage(code: string): ContentLanguage | undefined {
   return Object.values(CONTENT_LANGUAGES).find((language) => language === code);
 }
 
-/** One recent video: thumbnail, title, channel, study language and how many sentences were shadowed. */
-export function RecentVideoTile({ entry }: RecentVideoTileProps) {
+/** The share of the video the learner has watched, from where they stopped. */
+export function resumeProgress(entry: RecentVideoEntry): number {
+  if (entry.durationSeconds <= 0) return 0;
+  const share = entry.resumePositionMs / (entry.durationSeconds * MS_PER_SECOND);
+  return Math.min(PERCENT, Math.round(share * PERCENT));
+}
+
+/** One recent video: thumbnail, title, channel, study language and how far the learner got. */
+export function RecentVideoTile({ entry, onRemove }: RecentVideoTileProps) {
   const t = useTranslations("videoStudy");
   const locale = useLocale();
   const language = knownLanguage(entry.language);
-  const progress =
-    entry.sentenceCount > 0 ? Math.round((entry.shadowedCount / entry.sentenceCount) * PERCENT) : 0;
+  const progress = resumeProgress(entry);
 
   return (
-    <li>
+    <li className="relative">
       <Link
-        href={VIDEO_STUDY_ROUTES.study(entry.videoId, {
-          transcript: entry.transcriptId,
-          track: entry.trackId,
-        })}
+        href={VIDEO_STUDY_ROUTES.study(entry.videoId, { transcript: entry.transcriptId })}
         className="group flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-3 transition-colors duration-fast ease-standard hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <VideoThumbnail videoId={entry.videoId} durationSeconds={entry.durationSeconds} />
@@ -54,7 +79,9 @@ export function RecentVideoTile({ entry }: RecentVideoTileProps) {
           <div className="mt-auto flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="text-fg-subtle">
-                {t("recent.shadowed", { done: entry.shadowedCount, total: entry.sentenceCount })}
+                {entry.resumePositionMs > 0
+                  ? t("recent.stoppedAt", { time: formatMs(entry.resumePositionMs) })
+                  : t("recent.notStarted")}
               </span>
               <span className="font-semibold text-fg">{t("recent.percent", { percent: progress })}</span>
             </div>
@@ -62,6 +89,17 @@ export function RecentVideoTile({ entry }: RecentVideoTileProps) {
           </div>
         </div>
       </Link>
+      {onRemove ? (
+        <Button
+          isIconOnly
+          className="absolute top-5 right-5"
+          label={t("recent.remove", { title: entry.title })}
+          icon={<Icon icon={X} size="sm" />}
+          variant="secondary"
+          size="sm"
+          onClick={() => onRemove(entry.videoId)}
+        />
+      ) : null}
     </li>
   );
 }

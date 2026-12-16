@@ -1,11 +1,10 @@
 "use client";
 
 import { useReducer } from "react";
-import type { SavedWord, ShadowingAttempt, StudyNote } from "@/entities/learning/videoStudy/videoStudy.types";
+import type { SavedWord, ShadowingAttempt } from "@/entities/learning/videoStudy/videoStudy.types";
 
-/** Everything the learner produces during one visit. Held in memory only: nothing is persisted yet. */
+/** What the learner produces during one visit and the backend does not keep yet. Notes live on the backend. */
 export type VideoStudySession = {
-  notes: StudyNote[];
   words: SavedWord[];
   /** Latest attempt per sentence, keyed by segment index. */
   attempts: Record<number, ShadowingAttempt>;
@@ -15,27 +14,15 @@ export type VideoStudySession = {
 };
 
 type SessionAction =
-  | { type: "noteAdded"; atMs: number; text: string }
-  | { type: "noteRemoved"; id: string }
   | { type: "wordSaved"; word: Omit<SavedWord, "id"> }
   | { type: "wordRemoved"; id: string }
   | { type: "shadowed"; attempt: ShadowingAttempt }
   | { type: "dictated"; segmentIndex: number; accuracy: number };
 
-const EMPTY_SESSION: VideoStudySession = { notes: [], words: [], attempts: {}, dictation: {}, nextId: 1 };
+const EMPTY_SESSION: VideoStudySession = { words: [], attempts: {}, dictation: {}, nextId: 1 };
 
 function reduce(state: VideoStudySession, action: SessionAction): VideoStudySession {
   switch (action.type) {
-    case "noteAdded":
-      return {
-        ...state,
-        nextId: state.nextId + 1,
-        notes: [...state.notes, { id: String(state.nextId), atMs: action.atMs, text: action.text }].sort(
-          (left, right) => left.atMs - right.atMs,
-        ),
-      };
-    case "noteRemoved":
-      return { ...state, notes: state.notes.filter((note) => note.id !== action.id) };
     case "wordSaved": {
       const exists = state.words.some(
         (word) =>
@@ -61,8 +48,6 @@ export function useVideoStudySession() {
   const [session, dispatch] = useReducer(reduce, EMPTY_SESSION);
   return {
     session,
-    addNote: (atMs: number, text: string) => dispatch({ type: "noteAdded", atMs, text }),
-    removeNote: (id: string) => dispatch({ type: "noteRemoved", id }),
     saveWord: (word: Omit<SavedWord, "id">) => dispatch({ type: "wordSaved", word }),
     removeWord: (id: string) => dispatch({ type: "wordRemoved", id }),
     recordShadowing: (attempt: ShadowingAttempt) => dispatch({ type: "shadowed", attempt }),
