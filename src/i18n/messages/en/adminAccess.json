@@ -668,7 +668,6 @@
   "maintenance": {
     "title": "Maintenance mode",
     "description": "Temporarily pause access and tell learners and educators what is happening.",
-    "mockNotice": "Browser preview: this setting applies only to tabs on this browser and origin. It does not block the backend or other devices.",
     "controls": "Access and message",
     "active": "Maintenance is on",
     "inactive": "The platform is open",
@@ -677,14 +676,12 @@
     "message": "Message for visitors",
     "limits": "Title: up to {title} characters. Message: up to {message} characters.",
     "impact": "Visitors, learners and instructors see the maintenance notice. Admins sign in by entering the admin URL directly.",
-    "readOnly": "Only the sample Admin with configuration permission can apply changes.",
+    "readOnly": "Only accounts with the maintenance permission can apply changes.",
     "save": "Save changes",
     "openSite": "Open website",
     "loadCurrent": "Load current settings",
     "saved": "Maintenance settings saved.",
     "preview": "Preview",
-    "history": "Recent changes on this browser",
-    "noHistory": "No maintenance changes yet.",
     "confirmTitle": "Apply maintenance settings?",
     "confirmEnable": "Non-admin visitors will see the message below. Admin access remains available.",
     "confirmDisable": "Restore access to the website for everyone in this browser.",
@@ -701,15 +698,9 @@
       "forbidden": "You do not have permission to change this setting.",
       "conflict": "This setting changed in another tab. Load the current version before saving.",
       "required": "Add a message and stay within the character limits.",
-      "storage": "Your browser could not save this change. Your input is preserved; please try again."
-    },
-    "actions": {
-      "enabled": "Admin enabled maintenance",
-      "disabled": "Admin restored access",
-      "updated": "Admin updated the notice"
+      "failed": "Could not save the change. Your input is preserved; please try again."
     },
     "access": "Access",
-    "scopeNote": "Preview scope",
     "recoveryHint": "The platform is under maintenance. Only the Admin account can enter; learner and instructor accounts still receive the maintenance notice.",
     "backToNotice": "Back to maintenance notice",
     "verifying": "Verifying access…",
