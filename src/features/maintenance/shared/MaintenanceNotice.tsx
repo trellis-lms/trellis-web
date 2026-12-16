@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Settings } from "@/ui/icons/lucide";
-import type { MaintenanceConfig } from "@/entities/maintenance/maintenance.preview";
+import type { MaintenanceConfig } from "@/entities/maintenance/maintenance.types";
 export function MaintenanceNotice({ config }: { config: MaintenanceConfig }) {
   const t = useTranslations("adminAccess.maintenance");
   return (

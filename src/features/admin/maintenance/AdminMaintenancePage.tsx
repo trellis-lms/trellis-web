@@ -1,28 +1,25 @@
 "use client";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Switch } from "@astryxdesign/core/Switch";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
-import { type MAINTENANCE_ERRORS, MAINTENANCE_LIMITS } from "@/entities/maintenance/maintenance.constants";
-import {
-  isMaintenanceAdmin,
-  useMaintenancePreview,
-  saveMaintenancePreview,
-} from "@/entities/maintenance/maintenance.preview";
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { useCan } from "@/entities/auth/auth.queries";
+import { MAINTENANCE_LIMITS } from "@/entities/maintenance/maintenance.constants";
+import { useMaintenance, useUpdateMaintenance } from "@/entities/maintenance/maintenance.queries";
+import type { MaintenanceView } from "@/entities/maintenance/maintenance.types";
+import { maintenanceErrorKey, type MaintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
-import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
-import { formatDateTime } from "@/shared/lib/format";
 export function AdminMaintenancePage() {
-  const current = useMaintenancePreview();
+  const query = useMaintenance();
   const t = useTranslations("adminAccess.maintenance");
-  if (!current) return null;
+  if (!query.data) return null;
   return (
     <AdminPreviewScreen
       title={t("title")}
@@ -30,26 +27,23 @@ export function AdminMaintenancePage() {
       capability={CAPABILITIES.SETTINGS_READ}
       className="py-4 lg:py-4"
     >
-      <MaintenanceForm initial={current} />
+      <MaintenanceForm initial={query.data} />
     </AdminPreviewScreen>
   );
 }
-function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof useMaintenancePreview>> }) {
-  const current = useMaintenancePreview() ?? initial;
+function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
+  const current = useMaintenance().data ?? initial;
   const t = useTranslations("adminAccess.maintenance");
-  const locale = useLocale();
-  const user = useAuthenticatedUser();
-  const { can } = useAdminPreview();
+  const { can } = useCan();
+  const update = useUpdateMaintenance();
   const [enabled, setEnabled] = useState(initial.enabled),
     [title, setTitle] = useState(initial.title),
     [message, setMessage] = useState(initial.message),
-    [revision, setRevision] = useState(initial.revision);
+    [version, setVersion] = useState(initial.version);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [error, setError] = useState<(typeof MAINTENANCE_ERRORS)[keyof typeof MAINTENANCE_ERRORS] | null>(
-      null,
-    ),
+  const [error, setError] = useState<MaintenanceErrorKey | null>(null),
     [saved, setSaved] = useState(false);
-  const writable = can(CAPABILITIES.SETTINGS_WRITE) && isMaintenanceAdmin(user);
+  const writable = can(PERMISSIONS.MAINTENANCE_MANAGE);
   const dirty = enabled !== current.enabled || title !== current.title || message !== current.message;
   const invalid =
     title.length > MAINTENANCE_LIMITS.TITLE ||
@@ -57,17 +51,22 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
     (enabled && !message.trim());
   function apply() {
     if (!writable) return;
-    const result = saveMaintenancePreview({ enabled, title, message }, revision, user);
-    if (!result.ok) {
-      setError(result.error);
-      setSaved(false);
-      return;
-    }
-    setRevision(revision + 1);
-    setTitle(title.trim());
-    setMessage(message.trim());
-    setError(null);
-    setSaved(true);
+    update.mutate(
+      { enabled, title: title.trim(), message: message.trim(), expectedVersion: version },
+      {
+        onSuccess: (result) => {
+          setVersion(result.version);
+          setTitle(result.title);
+          setMessage(result.message);
+          setError(null);
+          setSaved(true);
+        },
+        onError: (cause) => {
+          setError(maintenanceErrorKey(cause));
+          setSaved(false);
+        },
+      },
+    );
   }
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -78,7 +77,7 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
             role="status"
             className="rounded-control bg-surface-sunken px-2 py-1 text-xs font-medium text-fg-brand"
           >
-            {t(current.unavailable ? "unavailable" : current.enabled ? "active" : "inactive")}
+            {t(current.enabled ? "active" : "inactive")}
           </p>
         </header>
         <div className="grid gap-2 border-b border-border p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">
@@ -151,13 +150,14 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
             <Button
               size="sm"
               label={t("save")}
-              isDisabled={!writable || !dirty || invalid || revision !== current.revision}
+              isLoading={update.isPending}
+              isDisabled={!writable || !dirty || invalid || version !== current.version}
               onClick={apply}
             />
           </div>
         </footer>
       </section>
-      {revision !== current.revision ? (
+      {version !== current.version ? (
         <div
           role="alert"
           className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-surface p-3"
@@ -171,34 +171,13 @@ function MaintenanceForm({ initial }: { initial: NonNullable<ReturnType<typeof u
               setEnabled(current.enabled);
               setTitle(current.title);
               setMessage(current.message);
-              setRevision(current.revision);
+              setVersion(current.version);
               setError(null);
             }}
           />
         </div>
       ) : null}
-      <details className="rounded-control border border-border bg-surface px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium">{t("history")}</summary>
-        {current.history.length ? (
-          <ul className="mt-2 max-h-60 divide-y divide-border overflow-y-auto">
-            {current.history.map((event) => (
-              <li key={event.revision} className="flex flex-wrap justify-between gap-1 py-2 text-xs">
-                <span>{t(`actions.${event.action}`)}</span>
-                <time dateTime={event.at} className="text-fg-muted">
-                  {formatDateTime(event.at, locale)}
-                </time>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-2 text-xs text-fg-muted">{t("noHistory")}</p>
-        )}
-      </details>
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
-        <details className="min-w-0 flex-1">
-          <summary className="cursor-pointer">{t("scopeNote")}</summary>
-          <p className="mt-2 max-w-3xl leading-relaxed">{t("mockNotice")}</p>
-        </details>
         <Button size="sm" variant="ghost" label={t("openSite")} href={SITE_ROUTES.home} />
       </div>
       <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen}>
