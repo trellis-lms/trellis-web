@@ -109,7 +109,9 @@
   --duration-drift: 6s;
   --duration-meter: 1200ms;
   --duration-caret: 1s;
-  --duration-marquee: 40s;
+  /* The video showcase on the home page: one scene of the mock study screen, a bar's pulse, a chip's flight. */
+  --duration-scene: 5200ms;
+  --duration-pulse: 1600ms;
   /* Gap between siblings that enter one after another (`stagger-1`, `stagger-2`, ...). */
   --stagger-step: 90ms;
 
@@ -133,11 +135,24 @@
   --animate-grow-y: grow-y var(--duration-entrance) var(--ease-emphasized) both;
   /* A ProgressRing drawing itself up to its value (the ring sets --ring-circumference). */
   --animate-ring-fill: ring-fill var(--duration-meter) var(--ease-emphasized) both;
-  /* A strip of words sliding left forever; the track holds the list twice, so -50% loops cleanly. */
-  --animate-marquee: marquee var(--duration-marquee) linear infinite;
   /* The text cursor after typed text, and the three dots of "someone is typing". */
   --animate-caret: caret var(--duration-caret) steps(2, jump-none) infinite;
   --animate-typing-dot: typing-dot var(--duration-caret) ease-in-out infinite;
+  /* A mock panel arriving: fades in while settling from slightly smaller. */
+  --animate-scale-up: scale-up var(--duration-entrance) var(--ease-emphasized) both;
+  /* A small icon tile shaking once after its card pops in. */
+  --animate-wiggle: wiggle var(--duration-entrance) var(--ease-standard) both;
+  /* A scene's progress bar filling at the pace of the scene; its end moves the showcase on. */
+  --animate-scene-progress: scene-progress var(--duration-scene) linear both;
+  /* A play dot's halo swelling and fading. */
+  --animate-pulse-ring: pulse-ring var(--duration-pulse) ease-out infinite;
+  /* A line read aloud: each word, in turn, goes from dim to full strength. */
+  --animate-karaoke: karaoke var(--duration-entrance) var(--ease-standard) both;
+  /* An overlay fading in over a word that is already laid out (a correct word). */
+  --animate-appear: appear var(--motion-slow) var(--ease-standard) both;
+  /* A counter replacing its figure: the old one leaves upward, the new one arrives from below. */
+  --animate-tick-out: tick-out var(--duration-entrance) var(--ease-standard) both;
+  --animate-tick-in: tick-in var(--duration-entrance) var(--ease-standard) both;
 
   /*
    * Stacking order, low to high. Portalled content follows it: a Select opened inside a Dialog must
@@ -281,12 +296,6 @@
     }
   }
 
-  @keyframes marquee {
-    to {
-      translate: -50% 0;
-    }
-  }
-
   @keyframes caret {
     50% {
       opacity: 0;
@@ -302,6 +311,65 @@
     50% {
       opacity: 1;
       translate: 0 -0.25rem;
+    }
+  }
+
+  @keyframes scale-up {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @keyframes wiggle {
+    30% {
+      rotate: -12deg;
+    }
+    60% {
+      rotate: 8deg;
+    }
+  }
+
+  @keyframes scene-progress {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes pulse-ring {
+    from {
+      opacity: 0.5;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1.8;
+    }
+  }
+
+  @keyframes karaoke {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes tick-out {
+    to {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
     }
   }
 
@@ -369,7 +437,7 @@
   background-size: 2.5rem 2.5rem;
 }
 
-/* Freezes an infinite animation, e.g. a marquee under the pointer. */
+/* Freezes an infinite animation, e.g. the showcase scenes while off screen. */
 @utility animation-paused {
   animation-play-state: paused;
 }

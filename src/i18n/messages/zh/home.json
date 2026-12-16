@@ -58,6 +58,36 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "从真实视频学习",
+    "title": "粘贴 YouTube 链接，逐句学习",
+    "description": "观看带可点击字幕的视频，听写你听到的内容，并直接从刚听到的句子中保存生词。",
+    "cta": "用一个视频试试",
+    "languages": "支持英语、西班牙语、越南语、中文、日语和韩语视频。",
+    "modes": {
+      "dictation": {
+        "title": "听写",
+        "body": "把听到的内容打出来，每个词的对错一目了然。"
+      },
+      "words": {
+        "title": "语境生词",
+        "body": "把生词和它所在的句子一起收藏。"
+      }
+    },
+    "mock": {
+      "open": "用这个视频学习",
+      "credit": "视频：{channel} · {license}",
+      "translationLanguage": "中文",
+      "meaning": "温柔的",
+      "saved": "已收藏“{word}”",
+      "line1": "你爱她。",
+      "line2": "她是你的热爱！",
+      "line3": "对她要温柔。",
+      "line4": "要诚实！呃……要温柔。",
+      "line5": "提醒她什么是爱。"
+    },
+    "library": "浏览视频库"
+  },
   "closing": {
     "title": "准备好开启你的学习之旅了吗？",
     "description": "探索实用课程，借助 AI 练习并追踪进步——一切尽在一个平台。",
