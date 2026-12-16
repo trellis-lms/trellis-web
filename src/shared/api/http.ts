@@ -5,6 +5,7 @@ import {
   HTTP_METHODS,
   HTTP_STATUS,
   MEDIA_TYPES,
+  PLATFORM_ERROR_CODES,
   type HttpMethod,
 } from "@/shared/constants/http";
 import { buildUrl, type PathParams, type QueryParams } from "@/shared/lib/url";
@@ -60,6 +61,37 @@ let auth: AuthAdapter | null = null;
 /** Wires the auth domain into the client. Called once, from `entities/auth/auth.session.ts`. */
 export function configureAuth(adapter: AuthAdapter): void {
   auth = adapter;
+}
+
+let onMaintenanceMode: (() => void) | null = null;
+
+/**
+ * Wires the maintenance gate in. `shared/` cannot import the entity that owns the query, so the
+ * entity hands over a callback that makes the gate re-read the state.
+ */
+export function configureMaintenanceSignal(listener: () => void): void {
+  onMaintenanceMode = listener;
+}
+
+/** Window used when the 503 carries no usable `Retry-After`; matches the backend's own default. */
+const MAINTENANCE_SIGNAL_DEFAULT_MS = 30_000;
+const MS_PER_SECOND = 1000;
+let maintenanceSignalUntil = 0;
+
+/**
+ * Many queries fail together when the mode flips, so the signal fires at most once per
+ * `Retry-After` window: one status refetch is enough for the gate to react.
+ */
+function signalMaintenance(response: Response, code: string): void {
+  if (response.status !== HTTP_STATUS.SERVICE_UNAVAILABLE || code !== PLATFORM_ERROR_CODES.MAINTENANCE_MODE) {
+    return;
+  }
+  const now = Date.now();
+  if (now < maintenanceSignalUntil) return;
+  const seconds = Number(response.headers.get(HTTP_HEADERS.RETRY_AFTER));
+  maintenanceSignalUntil =
+    now + (Number.isFinite(seconds) && seconds > 0 ? seconds * MS_PER_SECOND : MAINTENANCE_SIGNAL_DEFAULT_MS);
+  onMaintenanceMode?.();
 }
 
 export type RequestOptions = {
@@ -197,6 +229,7 @@ export async function request<T>(req: FullRequest): Promise<T> {
 
   const body = await parseBody(response);
   const code = asErrorBody(body)?.code ?? "";
+  signalMaintenance(response, code);
   if (adapter && response.status === HTTP_STATUS.UNAUTHORIZED && adapter.endsSession(code)) {
     adapter.onSessionEnd();
   }
@@ -210,6 +243,7 @@ export async function request<T>(req: FullRequest): Promise<T> {
 
   // Still refused with a fresh token: this session is over, not merely stale.
   const retryBody = await parseBody(response);
+  signalMaintenance(response, asErrorBody(retryBody)?.code ?? "");
   if (response.status === HTTP_STATUS.UNAUTHORIZED) adapter.onSessionEnd();
   throw toApiError(response, retryBody);
 }

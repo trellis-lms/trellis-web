@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 // Side-effect import: registers the auth adapter with the HTTP client before the first request.
 import { registerLocalDataCleanup } from "@/entities/auth/auth.session";
 import { clearVideoStudyLocalData } from "@/features/learning/learner/video/shared/clearVideoStudyLocalData";
+import type { ServerMaintenance } from "@/entities/maintenance/maintenance.server";
 import { startMockBackend } from "@/mocks/browser";
 import dynamic from "next/dynamic";
 import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
@@ -17,13 +18,12 @@ import { trellisTheme } from "@/styles/trellis";
 import { PageViewTracker } from "./PageViewTracker";
 
 const MOCKING = mockedDomains().size > 0;
-const MAINTENANCE_PREVIEW = mockedDomains().has(MOCK_DOMAIN.AUTH);
+const MOCK_AUTH = mockedDomains().has(MOCK_DOMAIN.AUTH);
 const MockWorkspaceBoundary = dynamic(() =>
   import("@/features/learning/shared/MockWorkspaceBoundary").then((m) => m.MockWorkspaceBoundary),
 );
-const MaintenanceGate = dynamic(
-  () => import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
-  { ssr: false },
+const MaintenanceGate = dynamic(() =>
+  import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
 );
 
 const MockUserSwitcher = dynamic(
@@ -54,7 +54,13 @@ function useMockBackendReady(): boolean {
 }
 
 /** Client composition root: everything that needs context or the browser. Kept deliberately small. */
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({
+  children,
+  maintenance,
+}: {
+  children: ReactNode;
+  maintenance: ServerMaintenance;
+}) {
   const mockReady = useMockBackendReady();
   const mode = useThemeMode();
   useLayoutEffect(() => registerLocalDataCleanup(clearVideoStudyLocalData), []);
@@ -64,19 +70,13 @@ export function Providers({ children }: { children: ReactNode }) {
       <LinkProvider component={Link}>
         <QueryClientProvider client={getQueryClient()}>
           {mockReady ? (
-            MAINTENANCE_PREVIEW ? (
-              <MaintenanceGate>
-                <MockWorkspaceBoundary>{children}</MockWorkspaceBoundary>
-                <PageViewTracker />
-              </MaintenanceGate>
-            ) : (
-              <>
-                {children}
-                <PageViewTracker />
-              </>
-            )
+            // The gate reads the real maintenance state, so it wraps the app against a live backend too.
+            <MaintenanceGate server={maintenance}>
+              {MOCK_AUTH ? <MockWorkspaceBoundary>{children}</MockWorkspaceBoundary> : children}
+              <PageViewTracker />
+            </MaintenanceGate>
           ) : null}
-          {MAINTENANCE_PREVIEW && mockReady ? <MockUserSwitcher /> : null}
+          {MOCK_AUTH && mockReady ? <MockUserSwitcher /> : null}
         </QueryClientProvider>
       </LinkProvider>
     </Theme>
