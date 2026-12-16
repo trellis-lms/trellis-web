@@ -1,5 +1,6 @@
-# Isolated Postgres for the real-backend e2e run (TL-115). Own project, port and volume, so it never
-# touches the backend repo's local stack. Dev defaults only; binds to 127.0.0.1.
+# Isolated Postgres for the real-backend e2e run. Own project, port and volume, so it never touches
+# the backend repo's local stack. Dev defaults only; binds to 127.0.0.1. A run names its own project
+# (`-p`) and, when 55432 is taken, its own port (`E2E_PG_PORT`); the volume is project-scoped.
 #   docker compose -p tl115-e2e -f e2e/real-backend/compose.yaml up -d --wait
 #   docker compose -p tl115-e2e -f e2e/real-backend/compose.yaml down -v
 name: tl115-e2e
@@ -11,7 +12,7 @@ services:
       POSTGRES_DB: trellis
       POSTGRES_USER: trellis
       POSTGRES_PASSWORD: trellis
-    ports: ["127.0.0.1:55432:5432"]
+    ports: ["127.0.0.1:${E2E_PG_PORT:-55432}:5432"]
     volumes: [tl115pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U trellis -d trellis"]

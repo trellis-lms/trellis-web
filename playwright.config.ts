@@ -7,10 +7,12 @@ const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${E2E_PORT}`;
 
 export default defineConfig({
   testDir: "./e2e/tests",
-  // TRELLIS_E2E_REAL_BACKEND=1 runs only the native session specs against a real backend (TL-115):
+  // TRELLIS_E2E_REAL_BACKEND=1 runs only the specs that need a real backend (native session, user directory):
   // `TRELLIS_BACKEND_URL` names it and the dev server starts with the mock backend off. Without it,
   // everything runs on the in-browser mock backend and those specs skip.
-  testMatch: REAL_BACKEND ? "**/auth/native-lifecycle.spec.ts" : "**/*.spec.ts",
+  testMatch: REAL_BACKEND
+    ? ["**/auth/native-lifecycle.spec.ts", "**/admin/user-directory.spec.ts"]
+    : "**/*.spec.ts",
   fullyParallel: !REAL_BACKEND,
   workers: REAL_BACKEND ? 1 : undefined,
   forbidOnly: Boolean(process.env.CI),

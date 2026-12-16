@@ -73,5 +73,20 @@ export const PERMISSIONS = {
   SETTINGS_READ: "settings:read",
   SETTINGS_WRITE: "settings:write",
   MAINTENANCE_MANAGE: "platform.maintenance:manage",
+  AUDIT_READ: "platform.audit:read",
+  USER_READ: "user:read",
+  USER_MANAGE: "user:manage",
+  ROLE_GRANTS_MANAGE: "platform.role-grants:manage",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+/**
+ * Holding any of these opens the admin area; each section inside is gated by its own permission,
+ * so an account that only reads users never sees the notification screens.
+ */
+export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
+  PERMISSIONS.NOTIFICATION_MANAGE,
+  PERMISSIONS.USER_READ,
+  PERMISSIONS.AUDIT_READ,
+  PERMISSIONS.MAINTENANCE_MANAGE,
+];

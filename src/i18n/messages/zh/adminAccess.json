@@ -706,5 +706,160 @@
     "verifying": "正在验证访问权限…",
     "unavailable": "无法验证配置 · 暂停访问",
     "toggleHint": "更改仅在保存后生效。"
+  },
+  "userDirectory": {
+    "list": {
+      "title": "用户",
+      "description": "搜索账号、查看状态并管理登录会话。",
+      "search": "查找用户",
+      "searchHint": "按姓名或邮箱搜索",
+      "status": "状态",
+      "type": "账号类型",
+      "allStatuses": "所有状态",
+      "allTypes": "所有类型",
+      "emptyTitle": "还没有账号",
+      "emptyDescription": "有人注册后，账号会显示在这里。",
+      "emptySearchTitle": "没有匹配的账号",
+      "emptySearchDescription": "换个关键词，或清除筛选条件。",
+      "clear": "清除筛选",
+      "errorTitle": "无法加载用户",
+      "loadMore": "加载更多用户",
+      "endOfList": "已显示所有匹配的账号。",
+      "count": "{count, plural, other {已显示 # 位用户}}",
+      "created": "创建于 {date}"
+    },
+    "status": {
+      "PENDING_VERIFICATION": "待验证",
+      "ACTIVE": "正常",
+      "DISABLED": "已暂停"
+    },
+    "type": {
+      "USER": "个人",
+      "SERVICE": "服务账号"
+    },
+    "detail": {
+      "title": "用户详情",
+      "back": "返回用户列表",
+      "sections": "用户详情分区",
+      "tabs": {
+        "overview": "概览",
+        "access": "权限",
+        "sessions": "会话"
+      },
+      "profile": "账号资料",
+      "email": "邮箱地址",
+      "noEmail": "没有邮箱地址",
+      "emailVerified": "邮箱已验证",
+      "notVerified": "尚未验证",
+      "created": "创建时间",
+      "updated": "最近变更",
+      "lastSignIn": "最近登录",
+      "never": "从未登录",
+      "identifier": "账号 #{id}",
+      "security": "安全概览",
+      "activeSessions": "{count, plural, other {# 个活跃会话}}",
+      "roleSummary": "{count, plural, other {已分配 # 个角色}}",
+      "suspendedNote": "此账号已暂停，恢复前无法登录。",
+      "noSecrets": "凭据和原始会话令牌永远不会显示。",
+      "errorTitle": "无法加载此账号",
+      "notFoundTitle": "未找到账号",
+      "notFoundDescription": "此账号不存在，或你无权查看。请返回列表重新搜索。"
+    },
+    "sessions": {
+      "title": "会话",
+      "description": "此账号的每次登录。结束会话后，该设备在下一次请求时会被登出。",
+      "emptyTitle": "没有会话",
+      "emptyDescription": "此账号尚未登录过。",
+      "errorTitle": "无法加载会话",
+      "loadMore": "加载更多会话",
+      "endOfList": "已显示所有会话。",
+      "active": "活跃",
+      "ended": "已结束",
+      "startedAt": "登录于 {date}",
+      "endedAt": "结束于 {date}",
+      "unknownDevice": "未知设备",
+      "address": "地址 {ip}"
+    },
+    "endReason": {
+      "LOGOUT": "已登出",
+      "REPLACED": "被更新的登录取代",
+      "PASSWORD_RESET": "密码已重置",
+      "REPLAY": "因令牌重复使用而关闭",
+      "ADMIN_REVOKED": "由管理员结束",
+      "ACCOUNT_DISABLED": "账号已暂停",
+      "EXPIRED": "已过期"
+    },
+    "roles": {
+      "title": "角色",
+      "description": "此账号可以做什么，以及适用范围。",
+      "emptyTitle": "未分配角色",
+      "emptyDescription": "此账号还没有任何角色。",
+      "errorTitle": "无法加载角色",
+      "loadMore": "加载更多角色",
+      "globalScope": "全平台",
+      "scope": "适用于 {scope}",
+      "grantedAt": "分配于 {date}",
+      "expiresAt": "权限结束于 {date}",
+      "readOnly": "你可以查看此账号的角色，但不能更改。",
+      "names": {
+        "platform-admin": "平台管理员",
+        "instructor": "讲师",
+        "learner": "学员",
+        "staff": "员工",
+        "notification-reader": "通知阅读者",
+        "notification-admin": "通知管理员"
+      },
+      "pickRole": "角色",
+      "noRolesLeft": "此账号已拥有你可分配的全部角色。",
+      "grantHint": "该角色适用于整个平台，并会记录到审计日志。"
+    },
+    "actions": {
+      "suspend": "暂停账号",
+      "restore": "恢复账号",
+      "revokeSessions": "全部登出",
+      "revokeSession": "结束会话",
+      "grant": "分配角色",
+      "revokeGrant": "移除角色",
+      "cancel": "取消",
+      "confirmGrant": "分配角色",
+      "confirmRevokeGrant": "移除角色"
+    },
+    "dialog": {
+      "reason": "原因",
+      "reasonHint": "会随操作一并记录，方便其他管理员了解原因。最多 {max} 个字符。",
+      "reasonRequired": "继续之前请填写原因。",
+      "reasonTooLong": "原因请控制在 {max} 个字符以内。",
+      "target": "{name}（{email}）",
+      "targetNoEmail": "{name}",
+      "suspendTitle": "暂停此账号？",
+      "suspendImpact": "此人会在所有设备上被登出，恢复账号前无法登录。",
+      "restoreTitle": "恢复此账号？",
+      "restoreImpact": "此人可以重新登录。之前的会话仍保持已结束。",
+      "revokeSessionsTitle": "全部登出？",
+      "revokeSessionsImpact": "此账号所有活跃会话都会结束。此人仍可重新登录。",
+      "revokeSessionTitle": "结束此会话？",
+      "revokeSessionImpact": "该设备会在下一次请求时被登出。",
+      "grantTitle": "分配角色",
+      "revokeGrantTitle": "移除此角色？",
+      "revokeGrantImpact": "账号下次访问服务器时，将失去{role}的权限。"
+    },
+    "notice": {
+      "suspend": "账号已暂停。",
+      "restore": "账号已恢复。",
+      "revokeSessions": "已结束此账号的所有会话。",
+      "revokeSession": "会话已结束。",
+      "grant": "角色已分配。",
+      "revokeGrant": "角色已移除。"
+    },
+    "errors": {
+      "lastAdmin": "这是最后一个可管理用户的账号，因此不能暂停，也不能移除该角色。",
+      "selfSuspend": "你不能暂停自己的账号。",
+      "alreadyDisabled": "此账号已处于暂停状态。",
+      "notDisabled": "此账号未被暂停。",
+      "grantNotFound": "该角色分配已不存在。",
+      "notFound": "该账号已不存在。",
+      "invalidSubject": "此账号不能持有该角色。",
+      "failed": "无法完成操作。已保留你的输入，请重试。"
+    }
   }
 }

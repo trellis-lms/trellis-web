@@ -9,6 +9,7 @@ export const MOCK_DOMAIN = {
   VIDEO: "video",
   OVERVIEW: "overview",
   MAINTENANCE: "maintenance",
+  IDENTITY_ADMIN: "identityAdmin",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);

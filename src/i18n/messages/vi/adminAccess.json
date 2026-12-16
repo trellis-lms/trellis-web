@@ -706,5 +706,160 @@
     "verifying": "Đang xác minh quyền truy cập…",
     "unavailable": "Chưa xác minh được cấu hình · tạm chặn truy cập",
     "toggleHint": "Thay đổi chỉ có hiệu lực sau khi lưu."
+  },
+  "userDirectory": {
+    "list": {
+      "title": "Người dùng",
+      "description": "Tìm tài khoản, xem trạng thái và quản lý các phiên đăng nhập.",
+      "search": "Tìm người dùng",
+      "searchHint": "Tìm theo tên hoặc email",
+      "status": "Trạng thái",
+      "type": "Loại tài khoản",
+      "allStatuses": "Mọi trạng thái",
+      "allTypes": "Mọi loại",
+      "emptyTitle": "Chưa có tài khoản",
+      "emptyDescription": "Tài khoản sẽ xuất hiện ở đây khi có người đăng ký.",
+      "emptySearchTitle": "Không có tài khoản phù hợp",
+      "emptySearchDescription": "Thử từ khóa khác hoặc xóa bộ lọc.",
+      "clear": "Xóa bộ lọc",
+      "errorTitle": "Không tải được danh sách người dùng",
+      "loadMore": "Tải thêm người dùng",
+      "endOfList": "Đã hiển thị mọi tài khoản phù hợp.",
+      "count": "{count, plural, other {Đang hiển thị # người dùng}}",
+      "created": "Tạo ngày {date}"
+    },
+    "status": {
+      "PENDING_VERIFICATION": "Chờ xác minh",
+      "ACTIVE": "Hoạt động",
+      "DISABLED": "Đã tạm khóa"
+    },
+    "type": {
+      "USER": "Cá nhân",
+      "SERVICE": "Tài khoản dịch vụ"
+    },
+    "detail": {
+      "title": "Chi tiết người dùng",
+      "back": "Quay lại danh sách",
+      "sections": "Các mục của người dùng",
+      "tabs": {
+        "overview": "Tổng quan",
+        "access": "Quyền truy cập",
+        "sessions": "Phiên đăng nhập"
+      },
+      "profile": "Hồ sơ tài khoản",
+      "email": "Địa chỉ email",
+      "noEmail": "Chưa có email",
+      "emailVerified": "Email đã xác minh",
+      "notVerified": "Chưa xác minh",
+      "created": "Ngày tạo",
+      "updated": "Thay đổi gần nhất",
+      "lastSignIn": "Đăng nhập gần nhất",
+      "never": "Chưa từng đăng nhập",
+      "identifier": "Tài khoản #{id}",
+      "security": "Tổng quan bảo mật",
+      "activeSessions": "{count, plural, other {# phiên đang hoạt động}}",
+      "roleSummary": "{count, plural, other {# vai trò được gán}}",
+      "suspendedNote": "Tài khoản đang bị tạm khóa. Người này không thể đăng nhập cho đến khi được khôi phục.",
+      "noSecrets": "Thông tin đăng nhập và mã phiên không bao giờ được hiển thị.",
+      "errorTitle": "Không tải được tài khoản này",
+      "notFoundTitle": "Không tìm thấy tài khoản",
+      "notFoundDescription": "Tài khoản này không tồn tại hoặc bạn không được xem. Hãy quay lại danh sách và tìm lại."
+    },
+    "sessions": {
+      "title": "Phiên đăng nhập",
+      "description": "Mỗi lần đăng nhập của tài khoản này. Kết thúc phiên sẽ đăng xuất thiết bị đó ở yêu cầu kế tiếp.",
+      "emptyTitle": "Chưa có phiên nào",
+      "emptyDescription": "Tài khoản này chưa đăng nhập lần nào.",
+      "errorTitle": "Không tải được các phiên",
+      "loadMore": "Tải thêm phiên",
+      "endOfList": "Đã hiển thị mọi phiên.",
+      "active": "Đang hoạt động",
+      "ended": "Đã kết thúc",
+      "startedAt": "Đăng nhập {date}",
+      "endedAt": "Kết thúc {date}",
+      "unknownDevice": "Thiết bị không rõ",
+      "address": "Địa chỉ {ip}"
+    },
+    "endReason": {
+      "LOGOUT": "Đã đăng xuất",
+      "REPLACED": "Bị thay bằng lần đăng nhập mới hơn",
+      "PASSWORD_RESET": "Mật khẩu đã được đặt lại",
+      "REPLAY": "Đóng do dùng lại mã",
+      "ADMIN_REVOKED": "Quản trị viên đã kết thúc",
+      "ACCOUNT_DISABLED": "Tài khoản bị tạm khóa",
+      "EXPIRED": "Đã hết hạn"
+    },
+    "roles": {
+      "title": "Vai trò",
+      "description": "Tài khoản này được làm gì, và ở phạm vi nào.",
+      "emptyTitle": "Chưa gán vai trò",
+      "emptyDescription": "Tài khoản này chưa có vai trò nào.",
+      "errorTitle": "Không tải được vai trò",
+      "loadMore": "Tải thêm vai trò",
+      "globalScope": "Toàn nền tảng",
+      "scope": "Áp dụng cho {scope}",
+      "grantedAt": "Gán ngày {date}",
+      "expiresAt": "Hết hiệu lực {date}",
+      "readOnly": "Bạn xem được vai trò của tài khoản này nhưng không thể thay đổi.",
+      "names": {
+        "platform-admin": "Quản trị nền tảng",
+        "instructor": "Giảng viên",
+        "learner": "Học viên",
+        "staff": "Nhân sự",
+        "notification-reader": "Người đọc thông báo",
+        "notification-admin": "Quản trị thông báo"
+      },
+      "pickRole": "Vai trò",
+      "noRolesLeft": "Tài khoản này đã có mọi vai trò bạn có thể gán.",
+      "grantHint": "Vai trò áp dụng trên toàn nền tảng và được ghi vào nhật ký kiểm toán."
+    },
+    "actions": {
+      "suspend": "Tạm khóa tài khoản",
+      "restore": "Khôi phục tài khoản",
+      "revokeSessions": "Đăng xuất mọi nơi",
+      "revokeSession": "Kết thúc phiên",
+      "grant": "Gán vai trò",
+      "revokeGrant": "Gỡ vai trò",
+      "cancel": "Hủy",
+      "confirmGrant": "Gán vai trò",
+      "confirmRevokeGrant": "Gỡ vai trò"
+    },
+    "dialog": {
+      "reason": "Lý do",
+      "reasonHint": "Được ghi cùng thao tác để quản trị viên khác biết vì sao. Tối đa {max} ký tự.",
+      "reasonRequired": "Hãy nhập lý do trước khi tiếp tục.",
+      "reasonTooLong": "Lý do tối đa {max} ký tự.",
+      "target": "{name} ({email})",
+      "targetNoEmail": "{name}",
+      "suspendTitle": "Tạm khóa tài khoản này?",
+      "suspendImpact": "Người này bị đăng xuất mọi nơi và không thể đăng nhập cho đến khi bạn khôi phục tài khoản.",
+      "restoreTitle": "Khôi phục tài khoản này?",
+      "restoreImpact": "Người này có thể đăng nhập lại. Các phiên cũ vẫn đã kết thúc.",
+      "revokeSessionsTitle": "Đăng xuất mọi nơi?",
+      "revokeSessionsImpact": "Mọi phiên đang hoạt động của tài khoản này sẽ kết thúc. Người này vẫn có thể đăng nhập lại.",
+      "revokeSessionTitle": "Kết thúc phiên này?",
+      "revokeSessionImpact": "Thiết bị đó bị đăng xuất ở yêu cầu kế tiếp.",
+      "grantTitle": "Gán vai trò",
+      "revokeGrantTitle": "Gỡ vai trò này?",
+      "revokeGrantImpact": "Tài khoản mất quyền của {role} ngay khi hỏi máy chủ lần kế tiếp."
+    },
+    "notice": {
+      "suspend": "Đã tạm khóa tài khoản.",
+      "restore": "Đã khôi phục tài khoản.",
+      "revokeSessions": "Đã kết thúc mọi phiên của tài khoản này.",
+      "revokeSession": "Đã kết thúc phiên.",
+      "grant": "Đã gán vai trò.",
+      "revokeGrant": "Đã gỡ vai trò."
+    },
+    "errors": {
+      "lastAdmin": "Đây là tài khoản cuối cùng có quyền quản lý người dùng nên không thể tạm khóa hoặc gỡ vai trò đó.",
+      "selfSuspend": "Bạn không thể tạm khóa chính tài khoản của mình.",
+      "alreadyDisabled": "Tài khoản này đã bị tạm khóa.",
+      "notDisabled": "Tài khoản này không bị tạm khóa.",
+      "grantNotFound": "Vai trò được gán này không còn tồn tại.",
+      "notFound": "Tài khoản này không còn tồn tại.",
+      "invalidSubject": "Tài khoản này không thể giữ vai trò đó.",
+      "failed": "Không thực hiện được thao tác. Nội dung đã nhập được giữ lại; hãy thử lại."
+    }
   }
 }
