@@ -12,6 +12,7 @@ export const HTTP_HEADERS = {
   RETRY_AFTER: "Retry-After",
   ACCEPT_LANGUAGE: "Accept-Language",
   IDEMPOTENCY_KEY: "Idempotency-Key",
+  IF_MATCH: "If-Match",
   FORWARDED_FOR: "X-Forwarded-For",
   /** Names the preview lens a request runs under; sent only by calls made inside a preview. */
   PREVIEW: "Trellis-Preview",
@@ -50,6 +51,7 @@ export const HTTP_STATUS = {
   NOT_FOUND: 404,
   CONFLICT: 409,
   GONE: 410,
+  PRECONDITION_FAILED: 412,
   UNSUPPORTED_MEDIA_TYPE: 415,
   UNPROCESSABLE_ENTITY: 422,
   TOO_MANY_REQUESTS: 429,

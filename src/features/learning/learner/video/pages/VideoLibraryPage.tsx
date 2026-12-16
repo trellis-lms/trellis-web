@@ -8,6 +8,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
@@ -22,10 +23,15 @@ import {
   transcriptStatusOf,
 } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
+  useLibraryVideos,
+  useRemoveLibraryVideo,
+} from "@/entities/learning/videoStudy/library/videoLibrary.queries";
+import {
   useRequestVideoTranscript,
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
+import type { LibraryVideo } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import {
   Bookmark,
@@ -38,10 +44,11 @@ import {
   Sparkles,
   VideoOff,
 } from "@/ui/icons/lucide";
+import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Container } from "@/ui/layout/Container";
 import { TintCard } from "@/ui/card/TintCard";
 import { cn } from "@/ui/lib/cn";
-import { SCREEN_STATES } from "@/ui/layout/PageShell";
+import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import {
   CAPTURE_LANGUAGES,
   CAPTURE_TRACK_ID,
@@ -50,17 +57,18 @@ import {
 } from "../capture/capture.constants";
 import { CaptionFailureState } from "../components/CaptionFailureState";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
-import { RecentVideoTile } from "../components/RecentVideoTile";
-import { useRecentVideos } from "../hooks/useRecentVideos";
+import { ContinueWatching } from "../components/ContinueWatching";
+import { RecentVideoTile, type RecentVideoEntry } from "../components/RecentVideoTile";
+import { useImportLegacyRecentVideos } from "../hooks/useImportLegacyRecentVideos";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
 import { LISTENING_SOURCES, needsHostedCaptions } from "../shared/studyCapabilities";
-import type { RecentVideoEntry } from "../shared/recentVideos";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
 import { VideoThumbnail } from "../components/VideoThumbnail";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { formatMs, thumbnailUrl } from "../shared/video.format";
 
 const NO_TRANSLATION = "none";
+const RECENT_SKELETON_COUNT = 3;
 const INPUT_ERRORS = { EMPTY: "empty", INVALID: "invalid" } as const;
 const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
 const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
@@ -74,7 +82,7 @@ const PREVIEW_IMAGE_SIZES = "(min-width: 1024px) 36rem, 100vw";
 const WORD_SPLIT = /[^\p{L}\p{N}'’-]+/u;
 
 /** A sample video as a recent-video entry, so samples and opened videos share one tile. */
-function sampleEntry(video: TranscriptView, shadowedSegments: number): RecentVideoEntry {
+function sampleEntry(video: TranscriptView): RecentVideoEntry {
   const track = studyTracksOf(video)[0];
   return {
     videoId: video.source.videoId,
@@ -82,11 +90,23 @@ function sampleEntry(video: TranscriptView, shadowedSegments: number): RecentVid
     channel: video.source.channel,
     durationSeconds: video.source.durationSeconds,
     transcriptId: undefined,
-    trackId: undefined,
     language: track?.language ?? "",
-    sentenceCount: track ? (video.segmentsByTrack[track.id]?.length ?? 0) : 0,
-    shadowedCount: shadowedSegments,
     openedAt: "",
+    resumePositionMs: 0,
+  };
+}
+
+/** A saved video as the library shows it. */
+function savedEntry(video: LibraryVideo): RecentVideoEntry {
+  return {
+    videoId: video.videoId,
+    title: video.title,
+    channel: video.channelName ?? "",
+    durationSeconds: video.durationSeconds ?? 0,
+    transcriptId: video.transcriptId,
+    language: video.language ?? "",
+    openedAt: video.lastOpenedAt,
+    resumePositionMs: video.resumePositionMs,
   };
 }
 
@@ -114,7 +134,9 @@ export function VideoLibraryPage() {
   const [trackId, setTrackId] = useState("");
   const [translationId, setTranslationId] = useState(NO_TRANSLATION);
   const requestTranscript = useRequestVideoTranscript();
-  const recentVideos = useRecentVideos();
+  const library = useLibraryVideos();
+  const removeVideo = useRemoveLibraryVideo();
+  useImportLegacyRecentVideos();
   const transcriptId = requestTranscript.data?.id;
   const transcript = useVideoTranscript(transcriptId);
   const response = transcript.data;
@@ -167,17 +189,24 @@ export function VideoLibraryPage() {
 
   const samples = RECENT_VIDEOS.flatMap((entry) => {
     const video = findVideoFixture(entry.videoId);
-    return video ? [{ video, shadowedSegments: entry.shadowedSegments }] : [];
+    return video ? [{ video }] : [];
   });
-  // What this browser opened comes first; the samples fill in after it, once each.
-  const opened = new Set(recentVideos.map((entry) => entry.videoId));
+  const saved = (library.data?.pages ?? []).flatMap((page) => page.items.map(savedEntry));
+  // What the learner opened comes first; the samples fill in after the last page, once each.
+  const opened = new Set(saved.map((entry) => entry.videoId));
   const recent: RecentVideoEntry[] = [
-    ...recentVideos,
-    ...samples
-      .filter((sample) => !opened.has(sample.video.source.videoId))
-      .map(({ video, shadowedSegments }) => sampleEntry(video, shadowedSegments)),
+    ...saved,
+    ...(library.hasNextPage
+      ? []
+      : samples
+          .filter((sample) => !opened.has(sample.video.source.videoId))
+          .map(({ video }) => sampleEntry(video))),
   ];
-  const recentState = recent.length === 0 ? SCREEN_STATES.EMPTY : SCREEN_STATES.READY;
+  let recentState: ScreenState = SCREEN_STATES.READY;
+  if (library.isPending) recentState = SCREEN_STATES.LOADING;
+  else if (library.isError) recentState = SCREEN_STATES.ERROR;
+  else if (recent.length === 0) recentState = SCREEN_STATES.EMPTY;
+  const lastOpened = saved[0];
   const preview = samples[0]?.video;
 
   return (
@@ -306,29 +335,66 @@ export function VideoLibraryPage() {
         </Container>
       )}
 
+      {lastOpened ? (
+        <Container>
+          <ContinueWatching entry={lastOpened} />
+        </Container>
+      ) : null}
+
       <Container>
         <section aria-labelledby="video-recent-heading" className="flex flex-col gap-6">
           <div className="flex items-end justify-between gap-4">
             <h2 id="video-recent-heading" className="text-2xl font-semibold text-fg md:text-3xl">
               {t("recent.title")}
             </h2>
-            {recent.length > 0 ? (
+            {recentState === SCREEN_STATES.READY ? (
               <p className="text-sm text-fg-subtle">{t("recent.count", { count: recent.length })}</p>
             ) : null}
           </div>
+          {recentState === SCREEN_STATES.LOADING ? <RecentLoading /> : null}
+          {recentState === SCREEN_STATES.ERROR ? (
+            <ErrorState
+              title={t("recent.errorTitle")}
+              description={library.error ? getApiErrorMessage(library.error, tAll) : undefined}
+              retryLabel={t("recent.retry")}
+              onRetry={() => void library.refetch()}
+            />
+          ) : null}
           {recentState === SCREEN_STATES.EMPTY ? (
             <EmptyState
               icon={<Icon icon={Play} size="lg" />}
               title={t("recent.emptyTitle")}
               description={t("recent.emptyDescription")}
             />
-          ) : (
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {recent.map((entry) => (
-                <RecentVideoTile key={entry.videoId} entry={entry} />
-              ))}
-            </ul>
-          )}
+          ) : null}
+          {recentState === SCREEN_STATES.READY ? (
+            <>
+              {removeVideo.error ? (
+                <p role="alert" className="text-sm text-danger">
+                  {getApiErrorMessage(removeVideo.error, tAll)}
+                </p>
+              ) : null}
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {recent.map((entry) => (
+                  <RecentVideoTile
+                    key={entry.videoId}
+                    entry={entry}
+                    onRemove={entry.openedAt ? (videoId) => removeVideo.mutate(videoId) : undefined}
+                  />
+                ))}
+              </ul>
+              {library.hasNextPage ? (
+                <div className="flex justify-center">
+                  <Button
+                    variant="secondary"
+                    label={t("recent.loadMore")}
+                    isLoading={library.isFetchingNextPage}
+                    onClick={() => void library.fetchNextPage()}
+                  />
+                </div>
+              ) : null}
+            </>
+          ) : null}
         </section>
       </Container>
 
@@ -366,6 +432,25 @@ export function VideoLibraryPage() {
         </section>
       </Container>
     </main>
+  );
+}
+
+/** The shape of the recent-video grid while the first page loads. */
+function RecentLoading() {
+  const t = useTranslations("videoStudy.recent");
+  return (
+    <ul
+      role="status"
+      aria-busy="true"
+      aria-label={t("loading")}
+      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {Array.from({ length: RECENT_SKELETON_COUNT }, (_, index) => (
+        <li key={index}>
+          <Skeleton className="h-72 w-full rounded-card" />
+        </li>
+      ))}
+    </ul>
   );
 }
 

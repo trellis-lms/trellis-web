@@ -63,12 +63,6 @@ export type TranscriptView = {
 
 export type VideoFailure = { videoId: string; status: "failed"; failureCode: FailureCode };
 
-export type StudyNote = {
-  id: string;
-  atMs: number;
-  text: string;
-};
-
 export type SavedWord = {
   id: string;
   word: string;

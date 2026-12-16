@@ -109,6 +109,8 @@ export type RequestOptions = {
    * state, so no request outside a preview can carry the header by accident.
    */
   previewId?: string;
+  /** Lets a request outlive the page (a `pagehide` save); the browser caps such a body at 64 KiB. */
+  keepalive?: boolean;
   /** Next.js fetch extensions; only meaningful when called from a Server Component. */
   cache?: RequestCache;
   next?: { revalidate?: number | false; tags?: string[] };
@@ -174,6 +176,7 @@ async function send(req: FullRequest): Promise<Response> {
       method: req.method,
       signal: req.signal,
       cache: req.cache,
+      keepalive: req.keepalive,
       next: req.next,
       headers,
       body,

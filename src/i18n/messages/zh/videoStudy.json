@@ -56,12 +56,24 @@
   "recent": {
     "openedAt": "上次打开时间：{date}",
     "title": "最近的视频",
-    "progressLabel": "已跟读的句子",
-    "shadowed": "已跟读 {done}/{total} 句",
+    "progressLabel": "视频已观看的比例",
     "emptyTitle": "还没有视频",
     "emptyDescription": "请在上方粘贴 YouTube 链接，学过的视频会显示在这里。",
     "count": "{count} 个视频",
-    "percent": "{percent}%"
+    "percent": "{percent}%",
+    "stoppedAt": "停在 {time}",
+    "notStarted": "尚未开始",
+    "remove": "从最近的视频中移除 {title}",
+    "errorTitle": "无法加载你最近的视频",
+    "retry": "重试",
+    "loadMore": "显示更多",
+    "loading": "正在加载最近的视频"
+  },
+  "continueWatching": {
+    "title": "继续观看",
+    "progressLabel": "视频已观看的比例",
+    "resumeAt": "从 {time} 继续",
+    "start": "开始观看"
   },
   "modes": {
     "title": "三种练习一句话的方法",
@@ -296,7 +308,19 @@
     "seekTo": "跳到 {time}",
     "remove": "删除笔记",
     "emptyTitle": "还没有笔记",
-    "emptyDescription": "笔记与视频中的某个时刻绑定，仅在此页面打开期间保留。"
+    "emptyDescription": "笔记与视频中的某个时刻绑定，并保存在你的账号中。",
+    "loading": "正在加载笔记",
+    "errorTitle": "无法加载你的笔记",
+    "retry": "重试",
+    "loadMore": "显示更多笔记",
+    "editLabel": "编辑笔记",
+    "edit": "编辑笔记",
+    "save": "保存",
+    "cancel": "取消",
+    "errors": {
+      "gone": "这条笔记已不存在。",
+      "changed": "这条笔记已在别处被修改，当前显示的是最新版本，请重新编辑。"
+    }
   },
   "words": {
     "emptyTitle": "还没有保存的生词",
@@ -337,7 +361,8 @@
     "other": {
       "title": "播放器因错误而停止",
       "description": "播放该视频时出现问题。"
-    }
+    },
+    "removeFromLibrary": "从我的视频中移除"
   },
   "panel": {
     "label": "学习面板"
