@@ -28,8 +28,11 @@ describe("session cookie crypto", () => {
 
   it("rejects a tampered value", async () => {
     const sealed = await sealSession(payload, CURRENT);
-    const last = sealed.slice(-1);
-    const tampered = sealed.slice(0, -1) + (last === "A" ? "B" : "A");
+    // The last base64url character carries unused padding bits, so changing it can leave the bytes
+    // as they were; a character in the middle always changes the ciphertext.
+    const middle = Math.floor(sealed.length / 2);
+    const tampered =
+      sealed.slice(0, middle) + (sealed[middle] === "A" ? "B" : "A") + sealed.slice(middle + 1);
 
     expect(await unsealSession(tampered, [CURRENT])).toBeNull();
   });
