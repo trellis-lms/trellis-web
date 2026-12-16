@@ -11,6 +11,9 @@ export const AUTH_API = {
   ME: "/api/auth/me",
 } as const;
 
+/** `localStorage` key of the signed-in hint: the expected access expiry only, never a token. */
+export const SESSION_HINT_STORAGE_KEY = "trellis.session";
+
 /** Native identity and platform problem codes; TOKEN_EXPIRED also supports explicit mock mode. */
 export const AUTH_ERRORS = {
   UNAUTHENTICATED: "UNAUTHENTICATED",
