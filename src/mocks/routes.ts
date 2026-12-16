@@ -6,6 +6,7 @@ import { MOCK_DOMAIN, type MockDomain } from "./domains";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
 import { maintenanceRoutes } from "./maintenance.handlers";
 import { notificationRoutes } from "./notification.handlers";
+import { previewRoutes } from "./preview.handlers";
 import type { MockRoute } from "./router";
 import { videoRoutes } from "./video.handlers";
 
@@ -18,4 +19,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.OVERVIEW]: overviewRoutes,
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
+  [MOCK_DOMAIN.PREVIEW]: previewRoutes,
 };
