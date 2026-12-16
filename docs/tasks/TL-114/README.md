@@ -29,5 +29,4 @@ The owner authorized the implementation on 2026-12-15.
 - `/api/auth/reset-password` is also a BFF route: a reset ends the account's sessions, so success
   clears the cookie. Register, verify-email and forgot-password return no token and use the proxy.
 - Mock mode: `docs/guide/mock-session.md`.
-- Existing e2e `e2e/tests/auth/native-lifecycle.spec.ts` reads tokens from `localStorage` and needs
-  rewriting for the cookie session in TL-115.
+- The e2e `e2e/tests/auth/native-lifecycle.spec.ts` was rewritten for the cookie session in TL-115; evidence: [TL-115](../TL-115/evidence-native-sign-in.md).
