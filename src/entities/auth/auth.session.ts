@@ -5,7 +5,12 @@ import { ApiError } from "@/shared/api/apiError";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { configureAuth } from "@/shared/api/http";
 import { authApi } from "./auth.api";
-import { AUTH_ERRORS, REFRESHABLE_AUTH_CODES, SESSION_ENDING_AUTH_CODES } from "./auth.constants";
+import {
+  AUTH_ERRORS,
+  REFRESHABLE_AUTH_CODES,
+  SESSION_ENDING_AUTH_CODES,
+  SESSION_HINT_STORAGE_KEY,
+} from "./auth.constants";
 
 /**
  * The browser's view of the session. It holds no token: the BFF keeps them in an httpOnly cookie
@@ -14,7 +19,6 @@ import { AUTH_ERRORS, REFRESHABLE_AUTH_CODES, SESSION_ENDING_AUTH_CODES } from "
  * The hint lives in localStorage so a reload and the other tabs see it. The user is server state
  * in the React Query cache (`authKeys.me()`).
  */
-const STORAGE_KEY = "trellis.session";
 
 type SessionSnapshot = {
   signedIn: boolean;
@@ -80,7 +84,7 @@ function emit(next: SessionSnapshot): void {
 
 function readStorage(): SessionSnapshot {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(SESSION_HINT_STORAGE_KEY);
     const stored: unknown = raw ? JSON.parse(raw) : null;
     const expiresAt =
       typeof stored === "object" && stored !== null
@@ -88,7 +92,7 @@ function readStorage(): SessionSnapshot {
         : null;
     if (typeof expiresAt === "number") return { signedIn: true, accessExpiresAt: expiresAt, hydrated: true };
     // An older build kept the token pair under this key. Drop it rather than leave it readable.
-    if (raw) window.localStorage.removeItem(STORAGE_KEY);
+    if (raw) window.localStorage.removeItem(SESSION_HINT_STORAGE_KEY);
     return { signedIn: false, accessExpiresAt: null, hydrated: true };
   } catch {
     return { signedIn: false, accessExpiresAt: null, hydrated: true };
@@ -99,7 +103,7 @@ function readStorage(): SessionSnapshot {
 export function startSession(accessExpiresAt: string): void {
   const expiresAt = Date.parse(accessExpiresAt);
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ accessExpiresAt: expiresAt }));
+    window.localStorage.setItem(SESSION_HINT_STORAGE_KEY, JSON.stringify({ accessExpiresAt: expiresAt }));
   } catch {
     // Storage blocked: the hint lasts until the tab closes, and the cookie still holds the session.
   }
@@ -109,7 +113,7 @@ export function startSession(accessExpiresAt: string): void {
 /** The session is over (sign-out, revoked, expired): forget it and every cached server answer. */
 export function endSession(): void {
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(SESSION_HINT_STORAGE_KEY);
   } catch {
     // Storage blocked: nothing was recorded.
   }
@@ -121,7 +125,7 @@ if (typeof window !== "undefined") {
   snapshot = readStorage();
   // Another tab signing in, refreshing or out rewrites the same key.
   window.addEventListener("storage", (event) => {
-    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    if (event.key !== SESSION_HINT_STORAGE_KEY && event.key !== null) return;
     const next = readStorage();
     if (!next.signedIn) getQueryClient().removeQueries();
     emit(next);
