@@ -58,6 +58,36 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "Learn from real videos",
+    "title": "Paste a YouTube link, study it line by line",
+    "description": "Watch with a clickable transcript, write down what you hear and save new words from the very sentence you just heard.",
+    "cta": "Try it with a video",
+    "languages": "Works with videos in English, Spanish, Vietnamese, Chinese, Japanese and Korean.",
+    "modes": {
+      "dictation": {
+        "title": "Dictation",
+        "body": "Type what you hear and see every word marked right or wrong."
+      },
+      "words": {
+        "title": "Words in context",
+        "body": "Save a word together with the sentence it came from."
+      }
+    },
+    "mock": {
+      "open": "Study this video",
+      "credit": "Video: {channel} · {license}",
+      "translationLanguage": "Vietnamese",
+      "meaning": "gentle and caring",
+      "saved": "Saved “{word}”",
+      "line1": "Bạn yêu cô ấy.",
+      "line2": "Cô ấy là đam mê của bạn!",
+      "line3": "Hãy dịu dàng với cô ấy.",
+      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
+      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+    },
+    "library": "Browse the video library"
+  },
   "closing": {
     "title": "Ready to start your learning journey?",
     "description": "Explore practical courses, practice with AI guidance, and track your progress — all in one place.",

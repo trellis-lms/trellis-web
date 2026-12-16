@@ -283,17 +283,3 @@ export const EDUCATOR_PROOF: readonly EducatorProof[] = [
   { key: "reach", value: "10.000+" },
   { key: "insight", value: "24h" },
 ];
-
-/** The words on the strip under the hero: subjects and scripts the catalogue teaches. */
-export const MARKETING_TOPICS: readonly string[] = [
-  "中文",
-  "English",
-  "Academic Writing",
-  "Data Literacy",
-  "日本語",
-  "Presentation Skills",
-  "Research Methods",
-  "Business Chinese",
-  "한국어",
-  "Exam Preparation",
-];

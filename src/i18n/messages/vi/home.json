@@ -58,6 +58,36 @@
     "rating": "{rating} ({count})",
     "preview": "Preview {title}"
   },
+  "videoShowcase": {
+    "eyebrow": "Học từ video thật",
+    "title": "Dán link YouTube, học từng câu một",
+    "description": "Xem video với transcript bấm được, chép chính tả những gì nghe được và lưu từ mới ngay từ chính câu bạn vừa nghe.",
+    "cta": "Thử với một video",
+    "languages": "Dùng được với video tiếng Anh, Tây Ban Nha, Việt, Trung, Nhật và Hàn.",
+    "modes": {
+      "dictation": {
+        "title": "Chép chính tả",
+        "body": "Gõ lại những gì bạn nghe và xem từng từ đúng hay sai."
+      },
+      "words": {
+        "title": "Từ trong ngữ cảnh",
+        "body": "Lưu từ mới cùng câu chứa nó để nhớ lâu hơn."
+      }
+    },
+    "mock": {
+      "open": "Học với video này",
+      "credit": "Video: {channel} · {license}",
+      "translationLanguage": "Tiếng Việt",
+      "meaning": "dịu dàng, nhẹ nhàng",
+      "saved": "Đã lưu “{word}”",
+      "line1": "Bạn yêu cô ấy.",
+      "line2": "Cô ấy là đam mê của bạn!",
+      "line3": "Hãy dịu dàng với cô ấy.",
+      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
+      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+    },
+    "library": "Xem thư viện video"
+  },
   "closing": {
     "title": "Sẵn sàng bắt đầu hành trình học tập của bạn?",
     "description": "Khám phá khóa học thực tiễn, luyện tập cùng AI và theo dõi tiến bộ — tất cả trên một nền tảng.",
