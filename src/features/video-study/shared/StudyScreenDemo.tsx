@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { formatClock } from "@/features/learning/shared/learning.format";
-import { Languages, Play, Repeat } from "@/ui/icons/lucide";
+import { Languages, Repeat } from "@/ui/icons/lucide";
 import { IN_VIEW_SCALE } from "@/ui/motion/InView";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -127,12 +127,6 @@ export function StudyScreenDemo() {
             <span className="absolute top-3 left-3 flex max-w-3/4 items-center gap-2 rounded-control bg-overlay px-2 py-1 text-xs font-semibold text-on-overlay">
               <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-danger" />
               <span className="truncate">{SHOWCASE_VIDEO.title}</span>
-            </span>
-            <span className="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center">
-              <span className={cn("absolute inset-0 animate-pulse-ring rounded-full bg-overlay", paused)} />
-              <span className="relative grid size-14 place-items-center rounded-full bg-overlay text-on-overlay transition-transform duration-normal ease-emphasized group-hover:scale-110">
-                <Icon icon={Play} size="md" />
-              </span>
             </span>
             <div key={scene} className="absolute inset-x-4 bottom-5 grid justify-items-center">
               <p className="max-w-full rounded-control bg-overlay px-3 py-1.5 text-center text-on-overlay">

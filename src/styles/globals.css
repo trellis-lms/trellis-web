@@ -111,7 +111,6 @@
   --duration-caret: 1s;
   /* The video showcase on the home page: one scene of the mock study screen, a bar's pulse, a chip's flight. */
   --duration-scene: 5200ms;
-  --duration-pulse: 1600ms;
   /* One lap of a sentence card around the learning loop belt on the home page. */
   --duration-travel: 16s;
   /* Gap between siblings that enter one after another (`stagger-1`, `stagger-2`, ...). */
@@ -146,8 +145,6 @@
   --animate-wiggle: wiggle var(--duration-entrance) var(--ease-standard) both;
   /* A scene's progress bar filling at the pace of the scene; its end moves the showcase on. */
   --animate-scene-progress: scene-progress var(--duration-scene) linear both;
-  /* A play dot's halo swelling and fading. */
-  --animate-pulse-ring: pulse-ring var(--duration-pulse) ease-out infinite;
   /* A line read aloud: each word, in turn, goes from dim to full strength. */
   --animate-karaoke: karaoke var(--duration-entrance) var(--ease-standard) both;
   /* An overlay fading in over a word that is already laid out (a correct word). */
@@ -337,17 +334,6 @@
   @keyframes scene-progress {
     from {
       scale: 0 1;
-    }
-  }
-
-  @keyframes pulse-ring {
-    from {
-      opacity: 0.5;
-      scale: 1;
-    }
-    to {
-      opacity: 0;
-      scale: 1.8;
     }
   }
 
