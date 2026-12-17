@@ -726,7 +726,15 @@
       "loadMore": "Load more users",
       "endOfList": "That is every account that matches.",
       "count": "{count, plural, one {# user shown} other {# users shown}}",
-      "created": "Created {date}"
+      "columns": {
+        "name": "Name",
+        "status": "Status",
+        "type": "Type",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "rowActions": "Actions for {name}",
+      "viewDetails": "View details"
     },
     "status": {
       "PENDING_VERIFICATION": "Pending verification",

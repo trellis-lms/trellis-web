@@ -6,18 +6,24 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
+import { Link } from "@astryxdesign/core/Link";
+import { MoreMenu } from "@astryxdesign/core/MoreMenu";
+import { Table, pixel, proportional, type TableColumn } from "@astryxdesign/core/Table";
+import { Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
+import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import {
   ADMIN_USER_FILTER_ALL,
-  ADMIN_USER_PAGE_SIZE,
   ADMIN_USER_SEARCH_DEBOUNCE_MS,
   ADMIN_USER_STATUSES,
   ADMIN_USER_TYPES,
 } from "@/entities/identityAdmin/users/adminUsers.constants";
 import { useAdminUsers } from "@/entities/identityAdmin/users/adminUsers.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
-import { Link } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import type { AdminUserSummary } from "@/entities/identityAdmin/users/adminUsers.types";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
@@ -27,16 +33,26 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Search } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
+import { userRowLink } from "./userRowLink";
 import { useAdminUserFilters } from "./useAdminUserFilters";
 
 const SEARCH_INPUT_TYPE = "search";
+const USER_SKELETON_ROWS = 6;
+const USER_ID_KEY = "id";
+const TRUNCATE_CELLS = "truncate";
+const MENU_ALIGNMENT = "end";
+const NAME_COLUMN_MIN_WIDTH_PX = 220;
+const STATUS_COLUMN_WIDTH_PX = 150;
+const TYPE_COLUMN_WIDTH_PX = 140;
+const CREATED_COLUMN_WIDTH_PX = 140;
+const ACTIONS_COLUMN_WIDTH_PX = 56;
 
 function UserListSkeleton() {
   return (
-    <ul className="flex flex-col gap-3">
-      {Array.from({ length: ADMIN_USER_PAGE_SIZE / 4 }, (_, index) => (
+    <ul className="flex flex-col gap-2">
+      {Array.from({ length: USER_SKELETON_ROWS }, (_, index) => (
         <li key={index}>
-          <Skeleton className="h-16 w-full rounded-card" />
+          <Skeleton className="h-12 w-full rounded-control" />
         </li>
       ))}
     </ul>
@@ -55,6 +71,7 @@ function UserDirectory() {
   const t = useTranslations("adminAccess.userDirectory");
   const tAll = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   const { filters, isFiltered, setSearch, setStatus, setType, clear } = useAdminUserFilters();
 
   // The input follows every keystroke; only the URL (and so the request) waits for a pause.
@@ -68,41 +85,107 @@ function UserDirectory() {
   // Every state renders the same fragment shape with the toolbar first, so React keeps the search
   // box (and its focus) mounted while the list below it loads, empties or fails.
   const toolbar = (
-    <div className="mb-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_12rem]">
-      <TextInput
-        label={t("list.search")}
-        placeholder={t("list.searchHint")}
-        type={SEARCH_INPUT_TYPE}
-        startIcon={Search}
-        width="100%"
-        value={searchInput}
-        onChange={(next) => {
-          setSearchInput(next);
-          applySearch(next);
-        }}
-      />
-      <Selector
-        label={t("list.status")}
-        width="100%"
-        value={filters.status ?? ADMIN_USER_FILTER_ALL}
-        options={[
-          { value: ADMIN_USER_FILTER_ALL, label: t("list.allStatuses") },
-          ...Object.values(ADMIN_USER_STATUSES).map((value) => ({ value, label: t(`status.${value}`) })),
-        ]}
-        onChange={(value) => setStatus(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-      />
-      <Selector
-        label={t("list.type")}
-        width="100%"
-        value={filters.type ?? ADMIN_USER_FILTER_ALL}
-        options={[
-          { value: ADMIN_USER_FILTER_ALL, label: t("list.allTypes") },
-          ...Object.values(ADMIN_USER_TYPES).map((value) => ({ value, label: t(`type.${value}`) })),
-        ]}
-        onChange={(value) => setType(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-      />
-    </div>
+    <HStack gap={2} wrap="wrap" vAlign="center" hAlign="between" className="mb-4">
+      <HStack gap={2} wrap="wrap" vAlign="center" className="min-w-0 flex-1">
+        <div className="w-full min-w-0 sm:w-72">
+          <TextInput
+            label={t("list.search")}
+            isLabelHidden
+            size="sm"
+            placeholder={t("list.searchHint")}
+            type={SEARCH_INPUT_TYPE}
+            startIcon={Search}
+            width="100%"
+            value={searchInput}
+            onChange={(next) => {
+              setSearchInput(next);
+              applySearch(next);
+            }}
+          />
+        </div>
+        <Selector
+          label={t("list.status")}
+          isLabelHidden
+          size="sm"
+          value={filters.status ?? ADMIN_USER_FILTER_ALL}
+          options={[
+            { value: ADMIN_USER_FILTER_ALL, label: t("list.allStatuses") },
+            ...Object.values(ADMIN_USER_STATUSES).map((value) => ({ value, label: t(`status.${value}`) })),
+          ]}
+          onChange={(value) => setStatus(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
+        />
+        <Selector
+          label={t("list.type")}
+          isLabelHidden
+          size="sm"
+          value={filters.type ?? ADMIN_USER_FILTER_ALL}
+          options={[
+            { value: ADMIN_USER_FILTER_ALL, label: t("list.allTypes") },
+            ...Object.values(ADMIN_USER_TYPES).map((value) => ({ value, label: t(`type.${value}`) })),
+          ]}
+          onChange={(value) => setType(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
+        />
+        {isFiltered ? (
+          <Button variant="ghost" size="sm" label={t("list.clear")} onClick={resetFilters} />
+        ) : null}
+      </HStack>
+      {items ? (
+        <Text type="supporting">{t("list.count", { count: formatNumber(items.length, locale) })}</Text>
+      ) : null}
+    </HStack>
   );
+
+  const columns: TableColumn<AdminUserSummary>[] = [
+    {
+      key: "name",
+      header: t("list.columns.name"),
+      width: proportional(2, { minWidth: NAME_COLUMN_MIN_WIDTH_PX }),
+      renderCell: (user) => (
+        <VStack gap={0}>
+          <Link href={ADMIN_ROUTES.user(user.id)}>{user.displayName}</Link>
+          <Text type="supporting">{user.email ?? t("detail.noEmail")}</Text>
+        </VStack>
+      ),
+    },
+    {
+      key: "status",
+      header: t("list.columns.status"),
+      width: pixel(STATUS_COLUMN_WIDTH_PX),
+      renderCell: (user) => <AdminUserStatusBadge status={user.status} />,
+    },
+    {
+      key: "type",
+      header: t("list.columns.type"),
+      width: pixel(TYPE_COLUMN_WIDTH_PX),
+      renderCell: (user) => t(`type.${user.type}`),
+    },
+    {
+      key: "createdAt",
+      header: t("list.columns.created"),
+      width: pixel(CREATED_COLUMN_WIDTH_PX),
+      renderCell: (user) => formatDate(user.createdAt, locale),
+    },
+    {
+      key: "actions",
+      header: <VisuallyHidden>{t("list.columns.actions")}</VisuallyHidden>,
+      width: pixel(ACTIONS_COLUMN_WIDTH_PX),
+      align: "end",
+      resizable: false,
+      renderCell: (user) => (
+        <MoreMenu
+          size="sm"
+          alignment={MENU_ALIGNMENT}
+          label={t("list.rowActions", { name: user.displayName })}
+          items={[
+            {
+              label: t("list.viewDetails"),
+              onClick: () => router.push(ADMIN_ROUTES.user(user.id)),
+            },
+          ]}
+        />
+      ),
+    },
+  ];
 
   return (
     <PageShell
@@ -140,47 +223,30 @@ function UserDirectory() {
       {items ? (
         <>
           {toolbar}
-          <div className="flex flex-col gap-4">
-            <ul className="flex flex-col gap-3">
-              {items.map((user) => (
-                <li key={user.id}>
-                  <Link
-                    href={ADMIN_ROUTES.user(user.id)}
-                    className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors hover:bg-surface-hover sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <span className="flex min-w-0 flex-col gap-1">
-                      <span className="truncate font-medium text-fg">{user.displayName}</span>
-                      <span className="truncate text-sm text-fg-muted">
-                        {user.email ?? t("detail.noEmail")}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 flex-wrap items-center gap-3 text-sm text-fg-muted">
-                      <AdminUserStatusBadge status={user.status} />
-                      <span>{t(`type.${user.type}`)}</span>
-                      <time dateTime={user.createdAt}>
-                        {t("list.created", { date: formatDate(user.createdAt, locale) })}
-                      </time>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col items-center gap-2">
-              {users.hasNextPage ? (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  isLoading={users.isFetchingNextPage}
-                  onClick={() => void users.fetchNextPage()}
-                  label={t("list.loadMore")}
-                />
-              ) : (
-                <p className="text-sm text-fg-muted">{t("list.endOfList")}</p>
-              )}
-              <p className="text-xs text-fg-muted">
-                {t("list.count", { count: formatNumber(items.length, locale) })}
-              </p>
-            </div>
+          <div className="overflow-hidden rounded-card border border-border">
+            <Table
+              data={items}
+              columns={columns}
+              idKey={USER_ID_KEY}
+              hasHover
+              textOverflow={TRUNCATE_CELLS}
+              plugins={{
+                rowLink: userRowLink((user: AdminUserSummary) => router.push(ADMIN_ROUTES.user(user.id))),
+              }}
+            />
+          </div>
+          <div className="mt-4 flex flex-col items-center gap-2">
+            {users.hasNextPage ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                isLoading={users.isFetchingNextPage}
+                onClick={() => void users.fetchNextPage()}
+                label={t("list.loadMore")}
+              />
+            ) : (
+              <Text type="supporting">{t("list.endOfList")}</Text>
+            )}
           </div>
         </>
       ) : null}

@@ -726,7 +726,15 @@
       "loadMore": "加载更多用户",
       "endOfList": "已显示所有匹配的账号。",
       "count": "{count, plural, other {已显示 # 位用户}}",
-      "created": "创建于 {date}"
+      "columns": {
+        "name": "名称",
+        "status": "状态",
+        "type": "类型",
+        "created": "创建时间",
+        "actions": "操作"
+      },
+      "rowActions": "{name} 的操作",
+      "viewDetails": "查看详情"
     },
     "status": {
       "PENDING_VERIFICATION": "待验证",

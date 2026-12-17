@@ -726,7 +726,15 @@
       "loadMore": "Tải thêm người dùng",
       "endOfList": "Đã hiển thị mọi tài khoản phù hợp.",
       "count": "{count, plural, other {Đang hiển thị # người dùng}}",
-      "created": "Tạo ngày {date}"
+      "columns": {
+        "name": "Tên",
+        "status": "Trạng thái",
+        "type": "Loại",
+        "created": "Ngày tạo",
+        "actions": "Thao tác"
+      },
+      "rowActions": "Thao tác cho {name}",
+      "viewDetails": "Xem chi tiết"
     },
     "status": {
       "PENDING_VERIFICATION": "Chờ xác minh",
