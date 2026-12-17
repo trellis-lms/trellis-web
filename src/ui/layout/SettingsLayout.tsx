@@ -46,7 +46,7 @@ export function SettingsLayout({
           ))}
         </List>
       </nav>
-      <div className="max-w-3xl min-w-0">{children}</div>
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

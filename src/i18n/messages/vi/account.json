@@ -15,8 +15,8 @@
   },
   "access": {
     "title": "Quyền truy cập của bạn",
-    "description": "Các mục được đánh dấu là chức năng bạn được phép sử dụng.",
-    "count": "{count} / {total} chức năng được cấp",
+    "description": "Những việc tài khoản của bạn làm được trên Trellis, chia theo khu vực.",
+    "count": "{count} chức năng",
     "notifications": "Thông báo",
     "notificationsDescription": "Đọc thông tin cập nhật và quản lý thông báo theo quyền được phân công.",
     "granted": "Được cấp",
@@ -35,9 +35,7 @@
       "instructor": "Giảng dạy",
       "admin": "Quản trị"
     },
-    "areaCount": "{count} / {total} được cấp",
-    "details": "Chi tiết kỹ thuật",
-    "detailsDescription": "Mã quyền thô trên tài khoản của bạn, dùng khi quản trị viên cần hỏi."
+    "areaCount": "{count} / {total} được cấp"
   },
   "permissions": {
     "notificationRead": {

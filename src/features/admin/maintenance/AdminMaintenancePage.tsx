@@ -87,7 +87,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
           isDisabled={!writable}
         />
       </SettingsRow>
-      <SettingsRow label={t("noticeTitle")}>
+      <SettingsRow label={t("noticeTitle")} isStacked>
         <TextInput
           label={t("noticeTitle")}
           isLabelHidden
@@ -102,6 +102,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
       <SettingsRow
         label={t("message")}
         description={t("limits", { title: MAINTENANCE_LIMITS.TITLE, message: MAINTENANCE_LIMITS.MESSAGE })}
+        isStacked
       >
         <TextArea
           rows={4}

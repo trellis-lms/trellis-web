@@ -562,6 +562,15 @@
     color: inherit;
     letter-spacing: inherit;
   }
+
+  /* Option popups (Selector, Combobox) still scroll by wheel, touch and keyboard, but draw no
+     scrollbar: a short list of languages should not look like a scrolling panel. */
+  [role="listbox"] {
+    scrollbar-width: none;
+  }
+  [role="listbox"]::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Motion is decoration: honour the OS setting by removing it everywhere (WCAG 2.3.3). */

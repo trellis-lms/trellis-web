@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Notifications",
-    "description": "Sample feature: a cursor-paged list from the notification API.",
+    "description": "Announcements published for your account.",
     "searchLabel": "Search notifications",
     "searchPlaceholder": "Search by title",
     "emptyTitle": "No notifications yet",

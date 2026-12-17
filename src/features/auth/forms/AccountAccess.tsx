@@ -6,6 +6,7 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Text } from "@astryxdesign/core/Text";
 import { ACCOUNT_ADMIN_CAPABILITIES, ACCOUNT_ADMIN_GROUPS } from "@/entities/auth/account.fixtures";
 import { PERMISSION_AREA_ORDER, PERMISSION_CATALOG } from "@/entities/auth/account.constants";
 import type { Permission } from "@/entities/auth/auth.constants";
@@ -14,6 +15,7 @@ import { formatNumber } from "@/shared/lib/format";
 import {
   BookOpen,
   ChevronDown,
+  CircleCheck,
   History,
   LayoutDashboard,
   Layers,
@@ -145,54 +147,52 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
             </div>
           </>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-6">
             {areaGroups.map(({ area, items }) => {
-              const held = items.filter(([permission]) => user.permissions.includes(permission)).length;
+              const held = items.filter(([permission]) => user.permissions.includes(permission));
+              if (!held.length) return null;
               return (
                 <section key={area} aria-label={t(`access.areaGroups.${area}`)}>
-                  <h3 className="mb-1 flex items-baseline justify-between gap-3 text-sm font-medium">
-                    {t(`access.areaGroups.${area}`)}
-                    <span className="text-xs font-normal text-fg-muted">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+                    <Text type="label" weight="semibold">
+                      {t(`access.areaGroups.${area}`)}
+                    </Text>
+                    <Text type="supporting" color="secondary">
                       {t("access.areaCount", {
-                        count: formatNumber(held, locale),
+                        count: formatNumber(held.length, locale),
                         total: formatNumber(items.length, locale),
                       })}
-                    </span>
-                  </h3>
-                  <ul className="divide-y divide-border">
-                    {items.map(([permission, entry]) => (
-                      <li key={permission} className="py-3">
-                        <CheckboxInput
-                          size="sm"
-                          label={t(`permissions.${entry.key}.label`)}
-                          description={t(`permissions.${entry.key}.description`)}
-                          value={user.permissions.includes(permission)}
-                          isReadOnly
-                        />
+                    </Text>
+                  </div>
+                  <ul className="grid gap-x-8 xl:grid-cols-2">
+                    {held.map(([permission, entry]) => (
+                      <li key={permission} className="flex items-start gap-3 border-b border-border py-3">
+                        <Icon icon={CircleCheck} size="sm" className="mt-0.5 shrink-0 text-success" />
+                        <div className="flex min-w-0 flex-col gap-0.5">
+                          <Text type="body" weight="medium">
+                            {t(`permissions.${entry.key}.label`)}
+                          </Text>
+                          <Text type="supporting" color="secondary">
+                            {t(`permissions.${entry.key}.description`)}
+                          </Text>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 </section>
               );
             })}
-            {!user.permissions.length ? <p className="text-sm text-fg-muted">{t("noPermissions")}</p> : null}
-            {user.permissions.length ? (
-              <details className="border-t border-border pt-4">
-                <summary className="cursor-pointer text-sm font-medium">{t("access.details")}</summary>
-                <p className="mt-2 text-sm text-fg-muted">{t("access.detailsDescription")}</p>
-                <ul className="mt-3 text-xs text-fg-muted">
-                  {user.permissions.map((item) => (
-                    <li key={item} className="py-1 font-mono break-all">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </details>
+            {!granted.length ? (
+              <Text type="body" color="secondary">
+                {t("noPermissions")}
+              </Text>
             ) : null}
           </div>
         )}
       </div>
-      <p className="mt-6 border-t border-border pt-4 text-sm text-fg-muted">{t("help.description")}</p>
+      <Text type="supporting" color="secondary" className="mt-6">
+        {t("help.description")}
+      </Text>
     </section>
   );
 }

@@ -21,53 +21,51 @@ export function AccountProfileSection({
   const t = useTranslations("account");
   const locale = useLocale();
   const name = user.displayName || t("profile.fallbackName");
-  const unavailable = t("unavailable");
-  const rows = [
-    { key: "email", label: t("fields.email"), value: user.email },
-    {
-      key: "organization",
-      label: t("details.organization"),
-      value: profile ? t(`organizations.${profile.organization}`) : unavailable,
-    },
-    { key: "team", label: t("details.team"), value: profile ? t(`teams.${profile.team}`) : unavailable },
-    { key: "scope", label: t("details.scope"), value: profile ? t(`scopes.${profile.scope}`) : unavailable },
-    {
-      key: "joined",
-      label: t("details.joined"),
-      value: profile ? formatDate(profile.joinedAt, locale) : unavailable,
-    },
-    {
-      key: "verification",
-      label: t("details.emailVerification"),
-      value: profile ? t(profile.emailVerified ? "details.verified" : "details.unverified") : unavailable,
-    },
-    {
-      key: "lastSignIn",
-      label: t("details.lastSignIn"),
-      value: profile ? formatDateTime(profile.lastSignInAt, locale) : unavailable,
-    },
-  ];
+  const rows = profile
+    ? [
+        {
+          key: "organization",
+          label: t("details.organization"),
+          value: t(`organizations.${profile.organization}`),
+        },
+        { key: "team", label: t("details.team"), value: t(`teams.${profile.team}`) },
+        { key: "scope", label: t("details.scope"), value: t(`scopes.${profile.scope}`) },
+        { key: "joined", label: t("details.joined"), value: formatDate(profile.joinedAt, locale) },
+        {
+          key: "verification",
+          label: t("details.emailVerification"),
+          value: t(profile.emailVerified ? "details.verified" : "details.unverified"),
+        },
+        {
+          key: "lastSignIn",
+          label: t("details.lastSignIn"),
+          value: formatDateTime(profile.lastSignInAt, locale),
+        },
+      ]
+    : [];
 
+  // Facts the backend does not send yet are left out rather than listed as "not provided".
   return (
     <div className="flex min-w-0 flex-col">
       <SettingsSectionHeader title={t("profile.title")} description={t("profile.description")} />
-      <SettingsRow
-        label={t("fields.displayName")}
-        description={profile ? t(`roles.${profile.role}`) : undefined}
-      >
-        <div className="flex min-w-0 items-center gap-3">
-          <Avatar name={name} size={ACCOUNT_AVATAR_SIZE} tooltip={false} />
-          <Text type="body" weight="medium" maxLines={2}>
+      <div className="flex min-w-0 items-center gap-4 border-b border-border pb-5">
+        <Avatar name={name} size={ACCOUNT_AVATAR_SIZE} tooltip={false} />
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <Text type="large" weight="semibold" maxLines={1}>
             {name}
           </Text>
-        </div>
-      </SettingsRow>
-      {rows.map((row) => (
-        <SettingsRow key={row.key} label={row.label}>
-          <Text type="body" className="break-words">
-            {row.value}
+          <Text type="supporting" color="secondary" maxLines={1}>
+            {user.email}
           </Text>
-        </SettingsRow>
+          {profile ? (
+            <Text type="supporting" color="secondary">
+              {t(`roles.${profile.role}`)}
+            </Text>
+          ) : null}
+        </div>
+      </div>
+      {rows.map((row) => (
+        <SettingsRow key={row.key} label={row.label} description={row.value} />
       ))}
     </div>
   );

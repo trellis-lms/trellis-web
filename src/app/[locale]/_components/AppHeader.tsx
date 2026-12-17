@@ -48,16 +48,18 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
             <span className="text-lg font-semibold text-fg">{t("brandName")}</span>
           </Link>
 
-          <nav
-            aria-label={t("label")}
-            className="hidden items-stretch self-stretch border-l border-border pl-3 xl:flex"
-          >
-            {entries.map((entry) => (
-              <Link key={entry.key} href={entry.href} className={NAV_LINK_CLASSES}>
-                {t(entry.key)}
-              </Link>
-            ))}
-          </nav>
+          {entries.length > 0 ? (
+            <nav
+              aria-label={t("label")}
+              className="hidden items-stretch self-stretch border-l border-border pl-3 xl:flex"
+            >
+              {entries.map((entry) => (
+                <Link key={entry.key} href={entry.href} className={NAV_LINK_CLASSES}>
+                  {t(entry.key)}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -103,7 +105,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
       </Container>
 
       {/* Below `lg` the nav lives here instead of being unreachable. */}
-      {isMenuOpen ? (
+      {isMenuOpen && entries.length > 0 ? (
         <nav
           aria-label={t("label")}
           className="mx-auto flex w-full animate-slide-in flex-col gap-1 border-t border-border px-4 py-3 sm:px-6 xl:hidden"

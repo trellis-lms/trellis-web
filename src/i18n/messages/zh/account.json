@@ -15,8 +15,8 @@
   },
   "access": {
     "title": "您的访问权限",
-    "description": "勾选的项目表示您可以使用的功能。",
-    "count": "已授予 {count} / {total} 项功能",
+    "description": "您的账户在 Trellis 上可以使用的功能，按区域分组。",
+    "count": "{count} 项功能",
     "notifications": "通知",
     "notificationsDescription": "根据已分配的权限阅读更新和管理通知。",
     "granted": "已授予",
@@ -35,9 +35,7 @@
       "instructor": "教学",
       "admin": "管理"
     },
-    "areaCount": "已授予 {count} / {total}",
-    "details": "技术详情",
-    "detailsDescription": "您账户上的原始权限代码，管理员询问时可提供。"
+    "areaCount": "已授予 {count} / {total}"
   },
   "permissions": {
     "notificationRead": {

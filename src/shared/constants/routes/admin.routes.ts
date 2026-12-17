@@ -4,6 +4,7 @@ import { fillPath } from "@/shared/lib/url";
 export const ADMIN_ROUTES = {
   root: "/admin",
   users: "/admin/users",
+  notifications: "/admin/notifications",
   maintenance: "/admin/settings/maintenance",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
 } as const;

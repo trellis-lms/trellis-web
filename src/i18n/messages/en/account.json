@@ -15,8 +15,8 @@
   },
   "access": {
     "title": "Your access",
-    "description": "Checked features are available to your account.",
-    "count": "{count} / {total} features enabled",
+    "description": "What your account can do on Trellis, grouped by area.",
+    "count": "{count} features",
     "notifications": "Notifications",
     "notificationsDescription": "Read updates and manage announcements according to your assigned access.",
     "granted": "Granted",
@@ -35,9 +35,7 @@
       "instructor": "Teaching",
       "admin": "Administration"
     },
-    "areaCount": "{count} of {total} granted",
-    "details": "Technical details",
-    "detailsDescription": "The raw permission codes on your account, for when an administrator asks."
+    "areaCount": "{count} of {total} granted"
   },
   "permissions": {
     "notificationRead": {
