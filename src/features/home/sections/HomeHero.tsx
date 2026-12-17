@@ -1,10 +1,8 @@
-import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { Fragment } from "react";
 import { ArrowRight, Globe, Languages, MonitorSmartphone } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { useTranslations } from "next-intl";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading, Text } from "@astryxdesign/core/Text";
@@ -48,23 +46,13 @@ export function HomeHero() {
                 className="group rounded-full bg-fg text-canvas hover:bg-fg-muted"
                 endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
                 video={{ href: VIDEO_STUDY_ROUTES.library, label: t("ctaVideo") }}
-                fallback={{
-                  href: isReleaseRouteAvailable(LEARNING_ROUTES.learn)
-                    ? LEARNING_ROUTES.learn
-                    : AUTH_ROUTES.login,
-                  label: t("ctaLearn"),
-                }}
+                fallback={{ label: t("ctaLearn") }}
               />
               <VideoFirstButton
                 variant="secondary"
                 size="lg"
                 className="rounded-full"
-                video={{
-                  href: isReleaseRouteAvailable(LEARNING_ROUTES.learn)
-                    ? LEARNING_ROUTES.learn
-                    : AUTH_ROUTES.login,
-                  label: t("ctaLearn"),
-                }}
+                video={{ label: t("ctaLearn") }}
                 fallback={{ href: AUTH_ROUTES.register, label: t("ctaRegister") }}
               />
             </HStack>

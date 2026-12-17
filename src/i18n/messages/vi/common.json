@@ -8,9 +8,9 @@
     "home": "Trang chủ",
     "notifications": "Thông báo",
     "account": "Tài khoản",
-    "admin": "Quản trị",
     "signIn": "Đăng nhập",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "enterApp": "Vào ứng dụng"
   },
   "locale": {
     "label": "Ngôn ngữ",

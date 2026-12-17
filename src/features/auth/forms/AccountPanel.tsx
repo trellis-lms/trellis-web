@@ -10,7 +10,7 @@ import { ACCOUNT_AVATAR_SIZE, ACCOUNT_PREVIEW_ROLES } from "@/entities/auth/acco
 import { accountPreviewProfile } from "@/entities/auth/account.fixtures";
 import { AccountAccess } from "./AccountAccess";
 import { AccountDetails } from "./AccountDetails";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useLandingHref } from "@/features/shell/useEntryHref";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, CircleCheck } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
@@ -18,6 +18,7 @@ import { PageShell } from "@/ui/layout/PageShell";
 /** Account data stays owned by useMe; the checklist displays access without changing grants. */
 export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
   const t = useTranslations("account");
+  const landing = useLandingHref();
   const { data: me } = useMe();
   if (!me) return <Skeleton className="mx-auto my-8 h-80 w-full max-w-6xl rounded-card" />;
   const profile = isPreview ? accountPreviewProfile(me.id) : undefined;
@@ -66,10 +67,7 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
         <AccountDetails profile={profile} />
         <AccountAccess key={me.id} user={me} fullAdmin={fullAdmin} />
       </div>
-      <Link
-        href={LEARNING_ROUTES.learn}
-        className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg-brand"
-      >
+      <Link href={landing} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg-brand">
         <Icon icon={ArrowLeft} size="sm" />
         {t("backToLearning")}
       </Link>

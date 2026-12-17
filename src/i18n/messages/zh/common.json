@@ -8,9 +8,9 @@
     "home": "首页",
     "notifications": "通知",
     "account": "账户",
-    "admin": "管理",
     "signIn": "登录",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "enterApp": "进入应用"
   },
   "locale": {
     "label": "语言",

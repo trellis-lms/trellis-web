@@ -10,7 +10,7 @@ import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { EventType, track } from "@/shared/lib/analytics";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { AdminNavigationLink } from "./AdminNavigationLink";
+import { EnterAppButton } from "./EnterAppButton";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 /** Header area: sign-in link when signed out; account, admin (if permitted) and sign-out when in. */
@@ -62,7 +62,7 @@ export function AuthMenu() {
 
   return (
     <div className="flex min-w-0 items-center gap-1">
-      <AdminNavigationLink className="hidden md:inline-flex" />
+      <EnterAppButton className="hidden md:inline-flex" />
       <Button
         variant="ghost"
         size="sm"

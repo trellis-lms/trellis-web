@@ -1,10 +1,7 @@
 "use client";
 
 import { isReleaseRouteAvailable, RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
-import { useMe } from "@/entities/auth/auth.queries";
-import { isOverviewAvailable } from "@/entities/overview/overview.utils";
-import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
-import { AdminNavigationLink } from "@/features/auth/forms/AdminNavigationLink";
+import { EnterAppButton } from "@/features/auth/forms/EnterAppButton";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
 import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
 import { GraduationCap, Menu, Search, X } from "@/ui/icons/lucide";
@@ -29,7 +26,6 @@ const NAV_LINK_CLASSES =
 
 export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
-  const me = useMe();
   const isVideoStudyOn = useFeatureFlag("videoStudy");
   const entries = HEADER_NAV.filter(
     (entry) =>
@@ -40,10 +36,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
   return (
     <header className="sticky top-0 z-sticky scroll-raise border-b border-border bg-surface">
       <Container className="flex h-16 items-center gap-3 lg:gap-4">
-        <Link
-          href={me.data && isOverviewAvailable() ? OVERVIEW_ROUTES.home : SITE_ROUTES.home}
-          className="flex shrink-0 items-center gap-2"
-        >
+        <Link href={SITE_ROUTES.home} className="flex shrink-0 items-center gap-2">
           <span className="grid size-8 place-items-center rounded-control bg-info-subtle text-fg-brand">
             <Icon icon={GraduationCap} size="md" />
           </span>
@@ -119,7 +112,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
               {t(entry.key)}
             </Link>
           ))}
-          <AdminNavigationLink className="self-start md:hidden" />
+          <EnterAppButton className="self-start md:hidden" />
           <RegisterMenuLink className="self-start sm:hidden" />
           <div className="mt-2 flex items-center gap-2 border-t border-border pt-3 sm:hidden">
             <LocaleSwitcher />
