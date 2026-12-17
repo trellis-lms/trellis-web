@@ -13,6 +13,8 @@
     "admin": "Admin"
   },
   "areaSwitch": "Switch area",
+  "breadcrumbs": "Breadcrumb",
+  "breadcrumbDetail": "Details",
   "nav": {
     "dashboard": "Home",
     "myCourses": "My Courses",

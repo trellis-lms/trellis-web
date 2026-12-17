@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
-import type { NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
+import type { NavGroupDef } from "@/shared/navigation/appAreas.types";
+import { isNavItemCurrent } from "@/shared/navigation/appAreas.utils";
 import { cn } from "@/ui/lib/cn";
 import { NAV_ICONS } from "./navIcons";
 
@@ -12,10 +13,6 @@ import { NAV_ICONS } from "./navIcons";
 const ITEM_CLASSES =
   "flex w-full shrink-0 items-center gap-3 rounded-control px-3 py-2.5 text-sm whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
 const CURRENT_CLASSES = "bg-info-subtle font-medium text-fg-brand hover:bg-info-subtle hover:text-fg-brand";
-
-function isCurrent(pathname: string, item: NavItemDef): boolean {
-  return pathname === item.href || Boolean(item.matchDescendants && pathname.startsWith(`${item.href}/`));
-}
 
 /**
  * The area's groups, then the account entry every area carries in its own footer group, so
@@ -52,7 +49,7 @@ export function NavGroups({
           ) : null}
           <ul className="flex flex-col gap-1">
             {group.items.map((item) => {
-              const current = isCurrent(pathname, item);
+              const current = isNavItemCurrent(pathname, item);
               return (
                 <li key={`${item.href}-${item.labelKey}`}>
                   <Link

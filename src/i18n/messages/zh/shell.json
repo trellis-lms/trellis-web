@@ -13,6 +13,8 @@
     "admin": "管理"
   },
   "areaSwitch": "切换区域",
+  "breadcrumbs": "面包屑导航",
+  "breadcrumbDetail": "详情",
   "nav": {
     "dashboard": "首页",
     "myCourses": "我的课程",

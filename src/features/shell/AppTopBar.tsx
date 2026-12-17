@@ -1,49 +1,78 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { BreadcrumbItem, Breadcrumbs } from "@astryxdesign/core/Breadcrumbs";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Text } from "@astryxdesign/core/Text";
 import { Menu } from "@/ui/icons/lucide";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
-import type { AreaDef, AreaId } from "@/shared/navigation/appAreas.types";
-import type { NavContext } from "@/shared/navigation/appAreas.utils";
+import { usePathname } from "@/i18n/navigation";
+import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
+import type { AreaDef, AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
+import { currentNavItem, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { AppAccountMenu } from "./AppAccountMenu";
 import { AreaSwitch } from "./AreaSwitch";
 import { MOBILE_NAV_ID } from "./shell.constants";
 
-/** A row inside the content panel, not a bar of its own, so the page starts at the same left edge. */
+/**
+ * A row inside the content panel, as tall as the sidebar's brand row so the two line up. The left
+ * side names the page from the area registry, with a trail when the page is nested under an entry.
+ */
 export function AppTopBar({
   area,
   areas,
+  groups,
   context,
   isMenuOpen,
   onToggleMenu,
 }: {
   area: AreaId;
   areas: readonly AreaDef[];
+  groups: readonly NavGroupDef[];
   context: NavContext;
   isMenuOpen: boolean;
   onToggleMenu: () => void;
 }) {
   const t = useTranslations("shell");
+  const pathname = usePathname();
+  const item = currentNavItem([...groups, { titleKey: null, items: [ACCOUNT_NAV_ITEM] }], pathname);
+  const label = item ? t(`nav.${item.labelKey}`) : undefined;
+
   return (
-    <div className="flex items-center justify-end gap-2 px-4 py-4 md:px-6">
-      <AreaSwitch area={area} areas={areas} context={context} />
-      <LocaleSwitcher isCompact />
-      <ThemeToggle />
-      <AppAccountMenu area={area} areas={areas} context={context} />
-      <div className="shrink-0 xl:hidden">
-        <Button
-          variant="ghost"
-          size="sm"
-          isIconOnly
-          icon={<Icon icon={Menu} size="sm" />}
-          label={t("menu")}
-          aria-expanded={isMenuOpen}
-          aria-controls={MOBILE_NAV_ID}
-          onClick={onToggleMenu}
-        />
+    <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4 md:px-6">
+      <div className="min-w-0 flex-1">
+        {item && label ? (
+          pathname === item.href ? (
+            <Text type="large" weight="semibold" maxLines={1}>
+              {label}
+            </Text>
+          ) : (
+            <Breadcrumbs label={t("breadcrumbs")}>
+              <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
+              <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
+            </Breadcrumbs>
+          )
+        ) : null}
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        <AreaSwitch area={area} areas={areas} context={context} />
+        <LocaleSwitcher isCompact />
+        <ThemeToggle />
+        <AppAccountMenu area={area} areas={areas} context={context} />
+        <div className="shrink-0 xl:hidden">
+          <Button
+            variant="ghost"
+            size="sm"
+            isIconOnly
+            icon={<Icon icon={Menu} size="sm" />}
+            label={t("menu")}
+            aria-expanded={isMenuOpen}
+            aria-controls={MOBILE_NAV_ID}
+            onClick={onToggleMenu}
+          />
+        </div>
       </div>
     </div>
   );

@@ -13,6 +13,8 @@
     "admin": "Quản trị"
   },
   "areaSwitch": "Chuyển khu vực",
+  "breadcrumbs": "Đường dẫn",
+  "breadcrumbDetail": "Chi tiết",
   "nav": {
     "dashboard": "Trang chủ",
     "myCourses": "Khoá học của tôi",

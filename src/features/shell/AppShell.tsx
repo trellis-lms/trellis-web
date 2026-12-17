@@ -66,6 +66,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
               <AppTopBar
                 area={area}
                 areas={areas}
+                groups={groups}
                 context={context}
                 isMenuOpen={isMenuOpen}
                 onToggleMenu={() => {

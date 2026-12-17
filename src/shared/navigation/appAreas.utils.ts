@@ -85,3 +85,16 @@ export function areaById(id: AreaId): AreaDef {
 export function isFocusPath(pathname: string): boolean {
   return FOCUS_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
+
+export function isNavItemCurrent(pathname: string, item: NavItemDef): boolean {
+  return pathname === item.href || Boolean(item.matchDescendants && isPathInside(pathname, item.href));
+}
+
+/** The entry the page belongs to. The longest href wins, so a nested entry beats its parent. */
+export function currentNavItem(groups: readonly NavGroupDef[], pathname: string): NavItemDef | undefined {
+  let best: NavItemDef | undefined;
+  for (const item of groups.flatMap((group) => group.items)) {
+    if (isNavItemCurrent(pathname, item) && item.href.length > (best?.href.length ?? -1)) best = item;
+  }
+  return best;
+}
