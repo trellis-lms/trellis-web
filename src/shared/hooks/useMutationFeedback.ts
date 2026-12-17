@@ -1,7 +1,8 @@
 "use client";
 
-import { useToast } from "@astryxdesign/core/Toast";
 import { useApiErrorHandler, type ApiErrorMessageOptions } from "@/shared/api/errors";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 
 type MutationFeedbackOptions<TData> = {
   /** Shown as a toast when the mutation succeeds; a function may use the response. */
@@ -26,7 +27,7 @@ export function useMutationFeedback<TData = unknown>({
   onSuccess: (data: TData) => void;
   onError: (cause: unknown) => void;
 } {
-  const showToast = useToast();
+  const showToast = useAppToast();
   const handleApiError = useApiErrorHandler();
   return {
     onSuccess: (data) => {
@@ -34,7 +35,7 @@ export function useMutationFeedback<TData = unknown>({
       if (body) showToast({ body });
     },
     onError: (cause) => {
-      if (errorMessage) showToast({ body: errorMessage(cause), type: "error" });
+      if (errorMessage) showToast({ body: errorMessage(cause), tone: TOAST_TONES.ERROR });
       else handleApiError(cause, error);
     },
   };

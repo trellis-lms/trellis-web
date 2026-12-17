@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { useToast } from "@astryxdesign/core/Toast";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import {
   CAPABILITIES,
   CONNECTIONS,
@@ -54,7 +55,7 @@ const initialRecipient = (): RecipientSnapshot => ({ capabilities: [], revision:
 
 export function AdminPreviewProvider({ children }: { children: ReactNode }) {
   const t = useTranslations("adminAccess");
-  const showToast = useToast();
+  const showToast = useAppToast();
   const [model, setModel] = useState(createPreviewModel);
   const modelRef = useRef(model);
   const [persona, setPersona] = useState<Persona>(PERSONAS.ADMIN);
@@ -84,7 +85,7 @@ export function AdminPreviewProvider({ children }: { children: ReactNode }) {
     };
     recipientRef.current = next;
     setRecipient(next);
-    showToast({ body: t("preview.personalUpdate"), uniqueID: event.id });
+    showToast({ body: t("preview.personalUpdate"), tone: TOAST_TONES.INFO, uniqueID: event.id });
   }
   function reconcile() {
     const next = {
