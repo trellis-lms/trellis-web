@@ -18,18 +18,11 @@
     "backToLibrary": "Về danh sách video"
   },
   "library": {
-    "eyebrow": "Học từ video thật",
     "title": "Dán link YouTube và học từng câu",
     "description": "Xem video kèm transcript bấm được, rồi nhại theo, chép chính tả và lưu từ ngay từ những câu bạn vừa nghe.",
     "linkLabel": "Link YouTube",
     "linkPlaceholder": "https://www.youtube.com/watch?v=...",
     "start": "Bắt đầu học",
-    "formats": "Nhận link watch, youtu.be, Shorts, embed hoặc mã video 11 ký tự.",
-    "highlights": {
-      "transcript": "Transcript bấm được",
-      "shadowing": "Nhại theo và ghi âm",
-      "dictation": "Chép chính tả có chấm"
-    },
     "languageLabel": "Ngôn ngữ nói trong video",
     "requestError": "Chưa gửi được yêu cầu lấy phụ đề. Hãy thử lại sau giây lát."
   },
@@ -70,24 +63,6 @@
     "progressLabel": "Đã xem được bao nhiêu video",
     "resumeAt": "Xem tiếp từ {time}",
     "start": "Bắt đầu xem"
-  },
-  "modes": {
-    "title": "Ba cách luyện một câu",
-    "shadowing": {
-      "tag": "Nói",
-      "title": "Nhại theo (shadowing)",
-      "body": "Nghe một câu, nhại lại ngay sau đó, ghi âm giọng mình rồi so với bản gốc."
-    },
-    "dictation": {
-      "tag": "Nghe",
-      "title": "Chép chính tả",
-      "body": "Câu bị ẩn đi. Gõ lại những gì bạn nghe và xem từng từ đúng hay sai."
-    },
-    "words": {
-      "tag": "Từ vựng",
-      "title": "Từ trong ngữ cảnh",
-      "body": "Bấm vào một từ để lưu cùng câu và đúng thời điểm trong video, rồi ôn bằng thẻ ghi nhớ."
-    }
   },
   "languages": {
     "en": "Tiếng Anh",

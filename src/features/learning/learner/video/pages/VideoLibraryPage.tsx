@@ -33,20 +33,9 @@ import {
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { LibraryVideo } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
-import {
-  Bookmark,
-  Check,
-  CircleCheck,
-  Link2,
-  Mic,
-  PenLine,
-  Play,
-  Sparkles,
-  VideoOff,
-} from "@/ui/icons/lucide";
+import { CircleCheck, Link2, Play, VideoOff } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { TintCard } from "@/ui/card/TintCard";
-import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
+import { PageShell, SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import {
   CAPTURE_LANGUAGES,
   CAPTURE_TRACK_ID,
@@ -69,10 +58,6 @@ import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 const NO_TRANSLATION = "none";
 const RECENT_SKELETON_COUNT = 3;
 const INPUT_ERRORS = { EMPTY: "empty", INVALID: "invalid" } as const;
-const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
-const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
-
-/** Which sample lines the hero preview shows, and which of them plays. */
 
 /** A sample video as a recent-video entry, so samples and opened videos share one tile. */
 function sampleEntry(video: TranscriptView): RecentVideoEntry {
@@ -203,143 +188,105 @@ export function VideoLibraryPage() {
   const lastOpened = saved[0];
 
   return (
-    <div className="flex flex-col gap-14 pb-16 lg:gap-20">
-      <div className="pt-6 lg:pt-10">
-        <section
-          aria-labelledby="video-library-heading"
-          className="grid gap-10 rounded-dialog bg-surface-warm px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"
+    <PageShell title={t("library.title")} description={t("library.description")}>
+      <div className="flex flex-col gap-8">
+        <form
+          className="flex flex-col gap-3 sm:flex-row sm:items-start"
+          onSubmit={(event) => {
+            event.preventDefault();
+            submit(link);
+          }}
         >
-          <div className="flex min-w-0 flex-col gap-6">
-            <p className="inline-flex w-fit items-center gap-2 rounded-control bg-surface px-3 py-1.5 text-xs font-semibold text-fg-brand">
-              <Icon icon={Sparkles} size="xsm" />
-              {t("library.eyebrow")}
-            </p>
-            <h1 id="video-library-heading" className="text-4xl font-bold text-fg md:text-5xl">
-              {t("library.title")}
-            </h1>
-            <p className="max-w-xl text-lg text-fg-muted">{t("library.description")}</p>
-            <form
-              className="flex flex-col gap-3 sm:flex-row sm:items-start"
-              onSubmit={(event) => {
-                event.preventDefault();
-                submit(link);
+          <div className="min-w-0 flex-1">
+            <TextInput
+              label={t("library.linkLabel")}
+              isLabelHidden
+              value={link}
+              onChange={(value) => {
+                setLink(value);
+                setInputError(undefined);
               }}
-            >
-              <div className="min-w-0 flex-1">
-                <TextInput
-                  label={t("library.linkLabel")}
-                  isLabelHidden
-                  size="lg"
-                  value={link}
-                  onChange={(value) => {
-                    setLink(value);
-                    setInputError(undefined);
-                  }}
-                  placeholder={t("library.linkPlaceholder")}
-                  startIcon={Link2}
-                  status={fieldError(inputError ?? requestError)}
-                  isDisabled={isPending}
-                  width="100%"
-                  autoComplete="off"
-                  hasSpellCheck={false}
-                />
-              </div>
-              <Selector
-                label={t("library.languageLabel")}
-                isLabelHidden
-                size="lg"
-                value={language}
-                onChange={(value) => {
-                  if (isCaptureLanguage(value)) setLanguage(value);
-                }}
-                options={CAPTURE_LANGUAGES.map((code) => ({ value: code, label: t(`languages.${code}`) }))}
-                isDisabled={isPending}
-              />
-              <Button
-                variant="primary"
-                size="lg"
-                type="submit"
-                label={t("library.start")}
-                isLoading={isPending}
-                icon={<Icon icon={Play} size="sm" />}
-              />
-            </form>
-            <p className="text-sm text-fg-subtle">{t("library.formats")}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-fg">
-              {HIGHLIGHTS.map((key) => (
-                <li key={key} className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-success-subtle text-success">
-                    <Icon icon={Check} size="xsm" />
-                  </span>
-                  {t(`library.highlights.${key}`)}
-                </li>
-              ))}
-            </ul>
+              placeholder={t("library.linkPlaceholder")}
+              startIcon={Link2}
+              status={fieldError(inputError ?? requestError)}
+              isDisabled={isPending}
+              width="100%"
+              autoComplete="off"
+              hasSpellCheck={false}
+            />
           </div>
-          <ShowcaseSceneProvider>
-            <StudyScreenDemo />
-          </ShowcaseSceneProvider>
-        </section>
-      </div>
+          <Selector
+            label={t("library.languageLabel")}
+            isLabelHidden
+            value={language}
+            onChange={(value) => {
+              if (isCaptureLanguage(value)) setLanguage(value);
+            }}
+            options={CAPTURE_LANGUAGES.map((code) => ({ value: code, label: t(`languages.${code}`) }))}
+            isDisabled={isPending}
+          />
+          <Button
+            variant="primary"
+            type="submit"
+            label={t("library.start")}
+            isLoading={isPending}
+            icon={<Icon icon={Play} size="sm" />}
+          />
+        </form>
 
-      {videoId === undefined || (!isPending && !failure && !readyVideo) ? null : (
-        <div>
-          {isPending ? <VideoPendingSkeleton /> : null}
-          {failure ? (
-            <CaptionFailureState
-              needsComputer={needsComputer}
-              code={failure}
-              onUploaded={(segments) => {
-                rememberUploadedCaptions(videoId, segments);
-                router.push(VIDEO_STUDY_ROUTES.study(videoId));
-              }}
-              onWatchOnly={() =>
-                router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }))
-              }
-              // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
-              onListen={
-                canListen
-                  ? () => router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }))
-                  : undefined
-              }
-              onRetry={reset}
-            />
-          ) : null}
-          {readyVideo && transcriptId ? (
-            <ReadyPanel
-              video={readyVideo}
-              trackId={selectedTrackId}
-              translationId={translationId}
-              onTrackChange={(value) => {
-                setTrackId(value);
-                if (value === translationId) setTranslationId(NO_TRANSLATION);
-              }}
-              onTranslationChange={setTranslationId}
-              onReset={reset}
-              onStart={() =>
-                router.push(
-                  VIDEO_STUDY_ROUTES.study(videoId, {
-                    transcript: transcriptId,
-                    track: selectedTrackId,
-                    translation: translationId === NO_TRANSLATION ? undefined : translationId,
-                  }),
-                )
-              }
-            />
-          ) : null}
-        </div>
-      )}
+        {videoId === undefined || (!isPending && !failure && !readyVideo) ? null : (
+          <div>
+            {isPending ? <VideoPendingSkeleton /> : null}
+            {failure ? (
+              <CaptionFailureState
+                needsComputer={needsComputer}
+                code={failure}
+                onUploaded={(segments) => {
+                  rememberUploadedCaptions(videoId, segments);
+                  router.push(VIDEO_STUDY_ROUTES.study(videoId));
+                }}
+                onWatchOnly={() =>
+                  router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }))
+                }
+                // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
+                onListen={
+                  canListen
+                    ? () => router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }))
+                    : undefined
+                }
+                onRetry={reset}
+              />
+            ) : null}
+            {readyVideo && transcriptId ? (
+              <ReadyPanel
+                video={readyVideo}
+                trackId={selectedTrackId}
+                translationId={translationId}
+                onTrackChange={(value) => {
+                  setTrackId(value);
+                  if (value === translationId) setTranslationId(NO_TRANSLATION);
+                }}
+                onTranslationChange={setTranslationId}
+                onReset={reset}
+                onStart={() =>
+                  router.push(
+                    VIDEO_STUDY_ROUTES.study(videoId, {
+                      transcript: transcriptId,
+                      track: selectedTrackId,
+                      translation: translationId === NO_TRANSLATION ? undefined : translationId,
+                    }),
+                  )
+                }
+              />
+            ) : null}
+          </div>
+        )}
 
-      {lastOpened ? (
-        <div>
-          <ContinueWatching entry={lastOpened} />
-        </div>
-      ) : null}
+        {lastOpened ? <ContinueWatching entry={lastOpened} /> : null}
 
-      <div>
-        <section aria-labelledby="video-recent-heading" className="flex flex-col gap-6">
+        <section aria-labelledby="video-recent-heading" className="flex flex-col gap-4">
           <div className="flex items-end justify-between gap-4">
-            <h2 id="video-recent-heading" className="text-2xl font-semibold text-fg md:text-3xl">
+            <h2 id="video-recent-heading" className="text-lg font-semibold text-fg">
               {t("recent.title")}
             </h2>
             {recentState === SCREEN_STATES.READY ? (
@@ -356,11 +303,16 @@ export function VideoLibraryPage() {
             />
           ) : null}
           {recentState === SCREEN_STATES.EMPTY ? (
-            <EmptyState
-              icon={<Icon icon={Play} size="lg" />}
-              title={t("recent.emptyTitle")}
-              description={t("recent.emptyDescription")}
-            />
+            <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
+              <ShowcaseSceneProvider>
+                <StudyScreenDemo />
+              </ShowcaseSceneProvider>
+              <EmptyState
+                icon={<Icon icon={Play} size="lg" />}
+                title={t("recent.emptyTitle")}
+                description={t("recent.emptyDescription")}
+              />
+            </div>
           ) : null}
           {recentState === SCREEN_STATES.READY ? (
             <>
@@ -389,41 +341,7 @@ export function VideoLibraryPage() {
           ) : null}
         </section>
       </div>
-
-      <div>
-        <section aria-labelledby="video-modes-heading" className="flex flex-col gap-6">
-          <h2 id="video-modes-heading" className="text-2xl font-semibold text-fg md:text-3xl">
-            {t("modes.title")}
-          </h2>
-          <ul className="grid gap-5 md:grid-cols-3">
-            <li>
-              <TintCard
-                variant={TINT_VARIANTS.SHADOWING}
-                media={<ModeHeader icon={Mic} label={t("modes.shadowing.tag")} />}
-                title={t("modes.shadowing.title")}
-                body={t("modes.shadowing.body")}
-              />
-            </li>
-            <li>
-              <TintCard
-                variant={TINT_VARIANTS.DICTATION}
-                media={<ModeHeader icon={PenLine} label={t("modes.dictation.tag")} />}
-                title={t("modes.dictation.title")}
-                body={t("modes.dictation.body")}
-              />
-            </li>
-            <li>
-              <TintCard
-                variant={TINT_VARIANTS.WORDS}
-                media={<ModeHeader icon={Bookmark} label={t("modes.words.tag")} />}
-                title={t("modes.words.title")}
-                body={t("modes.words.body")}
-              />
-            </li>
-          </ul>
-        </section>
-      </div>
-    </div>
+    </PageShell>
   );
 }
 
@@ -443,17 +361,6 @@ function RecentLoading() {
         </li>
       ))}
     </ul>
-  );
-}
-
-function ModeHeader({ icon, label }: { icon: typeof Mic; label: string }) {
-  return (
-    <div className="flex items-center gap-3 px-6 pt-6 md:px-7">
-      <span className="grid size-10 place-items-center rounded-control bg-surface text-fg">
-        <Icon icon={icon} size="sm" />
-      </span>
-      <span className="text-sm font-semibold text-fg">{label}</span>
-    </div>
   );
 }
 
