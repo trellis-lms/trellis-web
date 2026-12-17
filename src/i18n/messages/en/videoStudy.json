@@ -18,11 +18,18 @@
     "backToLibrary": "Back to videos"
   },
   "library": {
+    "eyebrow": "Learn from real videos",
     "title": "Paste a YouTube link and study it line by line",
     "description": "Watch with a clickable transcript, then shadow, dictate and collect words from the exact sentences you heard.",
     "linkLabel": "YouTube link",
     "linkPlaceholder": "https://www.youtube.com/watch?v=...",
     "start": "Start studying",
+    "formats": "Accepts watch links, youtu.be links, Shorts, embed links or the 11-character video id.",
+    "highlights": {
+      "transcript": "Clickable transcript",
+      "shadowing": "Shadow and record",
+      "dictation": "Dictation with feedback"
+    },
     "languageLabel": "Language spoken in the video",
     "requestError": "The captions could not be requested. Try again in a moment."
   },
@@ -63,6 +70,24 @@
     "progressLabel": "How much of the video you watched",
     "resumeAt": "Resume at {time}",
     "start": "Start watching"
+  },
+  "modes": {
+    "title": "Three ways to practise a sentence",
+    "shadowing": {
+      "tag": "Speaking",
+      "title": "Shadowing",
+      "body": "Listen to a sentence, repeat it right after, record yourself and compare it with the original."
+    },
+    "dictation": {
+      "tag": "Listening",
+      "title": "Dictation",
+      "body": "The sentence is hidden. Type what you hear and see every word marked right or wrong."
+    },
+    "words": {
+      "tag": "Vocabulary",
+      "title": "Words in context",
+      "body": "Click any word to save it with the sentence and the exact moment in the video, then review it as a flashcard."
+    }
   },
   "languages": {
     "en": "English",

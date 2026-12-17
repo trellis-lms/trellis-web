@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { Play } from "@/ui/icons/lucide";
+import { ImageOff, Play } from "@/ui/icons/lucide";
 import { Icon } from "@astryxdesign/core/Icon";
 import { cn } from "@/ui/lib/cn";
 import { formatClock } from "@/features/learning/shared/learning.format";
@@ -16,6 +19,7 @@ const TILE_SIZES = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw";
 
 /** The YouTube thumbnail with the length in the corner and a play button that appears on hover. */
 export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThumbnailProps) {
+  const [hasFailed, setHasFailed] = useState(false);
   return (
     <div
       className={cn(
@@ -24,14 +28,21 @@ export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThu
       )}
     >
       {/* Served by YouTube's image host; there is nothing to optimise on our side. */}
-      <Image
-        src={thumbnailUrl(videoId)}
-        alt=""
-        fill
-        unoptimized
-        sizes={TILE_SIZES}
-        className="object-cover transition-transform duration-slow ease-standard group-hover:scale-105"
-      />
+      {hasFailed ? (
+        <span aria-hidden className="absolute inset-0 grid place-items-center text-fg-subtle">
+          <Icon icon={ImageOff} size="lg" />
+        </span>
+      ) : (
+        <Image
+          src={thumbnailUrl(videoId)}
+          alt=""
+          fill
+          unoptimized
+          sizes={TILE_SIZES}
+          onError={() => setHasFailed(true)}
+          className="object-cover transition-transform duration-slow ease-standard group-hover:scale-105"
+        />
+      )}
       <span
         aria-hidden
         className="absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-normal ease-standard group-hover:opacity-100 group-focus-visible:opacity-100"

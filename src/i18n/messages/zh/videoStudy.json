@@ -18,11 +18,18 @@
     "backToLibrary": "返回视频列表"
   },
   "library": {
+    "eyebrow": "用真实视频学习",
     "title": "粘贴 YouTube 链接，逐句学习",
     "description": "边看视频边点击字幕，然后跟读、听写，并从刚听到的句子里收集生词。",
     "linkLabel": "YouTube 链接",
     "linkPlaceholder": "https://www.youtube.com/watch?v=...",
     "start": "开始学习",
+    "formats": "支持 watch 链接、youtu.be、Shorts、嵌入链接，或 11 位视频 ID。",
+    "highlights": {
+      "transcript": "可点击的字幕",
+      "shadowing": "跟读并录音",
+      "dictation": "听写即时批改"
+    },
     "languageLabel": "视频中的语言",
     "requestError": "未能请求字幕。请稍后再试。"
   },
@@ -63,6 +70,24 @@
     "progressLabel": "视频已观看的比例",
     "resumeAt": "从 {time} 继续",
     "start": "开始观看"
+  },
+  "modes": {
+    "title": "三种练习一句话的方法",
+    "shadowing": {
+      "tag": "口语",
+      "title": "跟读",
+      "body": "听一句，马上跟着说，录下自己的声音，再与原声对比。"
+    },
+    "dictation": {
+      "tag": "听力",
+      "title": "听写",
+      "body": "句子被隐藏。写下你听到的内容，每个词都会标出对错。"
+    },
+    "words": {
+      "tag": "词汇",
+      "title": "语境中的生词",
+      "body": "点击任意单词，连同句子和视频中的准确时刻一起保存，再用闪卡复习。"
+    }
   },
   "languages": {
     "en": "英语",
