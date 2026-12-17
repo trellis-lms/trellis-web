@@ -106,7 +106,6 @@ function UserDirectory() {
 
   return (
     <PageShell
-      className="lg:max-w-none"
       title={t("list.title")}
       description={t("list.description")}
       state={state}

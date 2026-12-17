@@ -75,7 +75,6 @@ function UserDetail({ userId }: { userId: string }) {
   return (
     <>
       <PageShell
-        className="lg:max-w-none"
         title={user?.displayName ?? t("detail.title")}
         description={user?.email}
         state={state}

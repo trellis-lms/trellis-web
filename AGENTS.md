@@ -321,6 +321,7 @@ arbitrary or raw values that bypass the scales below (`z-[999]`, `z-50`, `durati
   never reference its files; snippets there fall back to system CJK fonts.
 
 Token names, values and behaviour: [design tokens](docs/guide/design-tokens.md) (read before styling).
+Who owns the surface and the column width: [surface layering and width](docs/guide/astryx-ui.md#surface-layering-and-width).
 
 Adding a token: put the value in `tokens.css` (colours) or the `@theme` block (others), add a
 `@utility` in `globals.css` when Tailwind has no theme namespace for it (z-index, duration), and

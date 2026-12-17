@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
-import { Container } from "./Container";
+import { Container, CONTAINER_WIDTHS, type ContainerWidth } from "./Container";
 
 /**
  * The five states every screen ships. A screen with only its `ready` state is not done.
@@ -29,12 +29,17 @@ export type PageShellProps = {
   notFound?: ReactNode;
   /** Ready content. */
   children?: ReactNode;
+  /** `full` fills the shell's content panel; public pages ask for `default`. */
+  width?: ContainerWidth;
   className?: string;
   headerClassName?: string;
   bodyClassName?: string;
 };
 
-/** Page container: the shared `Container` column, a header, and the body for the current state. */
+/**
+ * Page container: the shared `Container` column, a header, and the body for the current state.
+ * A `<section>`: the shell (signed in) or `SiteShell` (public) owns the single `<main>`.
+ */
 export function PageShell({
   title,
   description,
@@ -45,6 +50,7 @@ export function PageShell({
   error,
   notFound,
   children,
+  width = CONTAINER_WIDTHS.FULL,
   className,
   headerClassName,
   bodyClassName,
@@ -57,7 +63,7 @@ export function PageShell({
     ready: children,
   };
   return (
-    <Container as="main" className={cn("py-8 lg:py-10", className)}>
+    <Container as="section" width={width} className={cn("py-8 lg:py-10", className)}>
       {title || actions ? (
         <header className={cn("mb-6 flex flex-wrap items-start justify-between gap-4", headerClassName)}>
           <div className="flex min-w-0 flex-col gap-1">

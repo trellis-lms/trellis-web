@@ -6,7 +6,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <AppHeader isDemo={mockedDomains().has(MOCK_DOMAIN.AUTH)} />
-      {children}
+      <main>{children}</main>
     </>
   );
 }

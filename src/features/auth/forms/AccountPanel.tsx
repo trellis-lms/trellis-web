@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -23,7 +24,7 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
   const fullAdmin = profile?.role === ACCOUNT_PREVIEW_ROLES.ADMIN;
 
   return (
-    <PageShell title={t("title")} description={t("description")} className="max-w-5xl">
+    <PageShell title={t("title")} description={t("description")} width={CONTAINER_WIDTHS.NARROW}>
       <div className="flex flex-col gap-6">
         {profile ? (
           <p className="rounded-control border border-border bg-warning-subtle px-4 py-3 text-xs leading-relaxed">

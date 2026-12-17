@@ -13,13 +13,13 @@ import { VideoShowcase } from "../sections/VideoShowcase";
  */
 export function HomePage() {
   return (
-    <main>
+    <div>
       <HomeHero />
       {RELEASE_FEATURES.learning && <LearningJourney />}
       <VideoShowcase />
       <LearningLoop />
       {RELEASE_FEATURES.studio && <EducatorsBand />}
       <HomeClosing />
-    </main>
+    </div>
   );
 }

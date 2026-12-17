@@ -43,6 +43,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Button } from "@astryxdesign/core/Button";
 import dynamic from "next/dynamic";
 import { cn } from "@/ui/lib/cn";
+import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { Icon } from "@astryxdesign/core/Icon";
 
 const LearningAccountMenu = dynamic(() =>
@@ -180,15 +181,18 @@ export function LearningShell({ role = SHELL_ROLES.LEARNER, children, navigation
         isCollapsed={isCollapsed}
         onToggle={() => setIsCollapsed((collapsed) => !collapsed)}
       />
-      <div className="flex min-w-0 flex-1 flex-col rounded-card bg-surface">
-        <TopBar
-          role={role}
-          isMenuOpen={isMenuOpen}
-          onToggleMenu={() => {
-            setHasOpenedMenu(true);
-            setIsMenuOpen((open) => !open);
-          }}
-        />
+      <ContentPanel
+        header={
+          <TopBar
+            role={role}
+            isMenuOpen={isMenuOpen}
+            onToggleMenu={() => {
+              setHasOpenedMenu(true);
+              setIsMenuOpen((open) => !open);
+            }}
+          />
+        }
+      >
         {hasOpenedMenu ? (
           <LearningMobileNav
             id={MOBILE_NAV_ID}
@@ -199,8 +203,8 @@ export function LearningShell({ role = SHELL_ROLES.LEARNER, children, navigation
             onNavigate={() => setIsMenuOpen(false)}
           />
         ) : null}
-        <main className="min-w-0 px-4 py-4 pb-8 md:px-6">{children}</main>
-      </div>
+        <div className="min-w-0 px-4 py-4 pb-8 md:px-6">{children}</div>
+      </ContentPanel>
     </div>
   );
 }

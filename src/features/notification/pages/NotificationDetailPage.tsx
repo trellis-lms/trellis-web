@@ -12,6 +12,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Icon } from "@astryxdesign/core/Icon";
+import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell } from "@/ui/layout/PageShell";
 import { Prose } from "@/ui/primitives/Prose";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -35,6 +36,7 @@ export function NotificationDetailPage({ notificationCode }: { notificationCode:
 
   return (
     <PageShell
+      width={CONTAINER_WIDTHS.DEFAULT}
       actions={backLink}
       state={screenStateOf(notification)}
       loading={

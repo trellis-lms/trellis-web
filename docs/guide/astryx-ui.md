@@ -49,6 +49,25 @@ Read before building or changing a screen. The rules that must never be broken a
 Agents: `npm exec -- astryx component <Name>` prints a component's import and props, `astryx docs
 <topic>` the guides, `astryx search "<query>"` finds anything.
 
+## Surface layering and width
+
+Two layout mistakes that look unrelated and share one cause: a page deciding for itself what the
+shell should decide.
+
+1. **Missing content surface** (Gestalt common region, surface layering). `canvas` is the
+   background and `surface` holds content; a header with a surface and a body sitting straight on
+   the canvas reads as two different systems. The shared shell wraps every signed-in page's
+   `children` in `ui/layout/ContentPanel` (which also renders the page's single `<main>`), so a page
+   never sets its own surface and cannot forget one. The same holds for the public `SiteShell`: if
+   a public page body needs a surface, it comes from a `Section` `variant`, not ad-hoc `div`s.
+   `PageShell` renders a `<section>`; never add another `<main>` inside a shell.
+2. **Breakpoint override conflict.** `Container` sets `lg:max-w-10/12`, so `className="max-w-full"`
+   loses at `lg` and up: tailwind-merge does not merge classes of different breakpoints. Width comes
+   only from `Container width="default | full | narrow"` and the same prop on `PageShell` (default
+   `full`, to fill the content panel; public pages pass `default`). The lint rule
+   `local/no-container-width-classname` rejects any `max-w-*` or `lg:max-w-*` in `className` on
+   `Container` or `PageShell`.
+
 ## `src/ui/` (what is ours)
 
 - Grouped by what a component is, one level deep, imported by the full path

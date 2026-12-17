@@ -104,7 +104,7 @@ export function EducatorsPage() {
   const t = useTranslations("marketing.educators");
 
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow={t("eyebrow")}
         title={t("title")}
@@ -152,7 +152,7 @@ export function EducatorsPage() {
           />
         }
       />
-    </main>
+    </div>
   );
 }
 

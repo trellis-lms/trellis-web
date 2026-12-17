@@ -41,7 +41,7 @@ import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Section as AstryxSection } from "@astryxdesign/core/Section";
 import { Heading, Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { Container } from "@/ui/layout/Container";
+import { Container, CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
 import { EnrolDialog } from "./EnrolDialog";
 import { CourseThumbnail } from "../shared/CourseThumbnail";
@@ -116,7 +116,10 @@ export function CourseLandingPage({ course }: { course: CourseLandingDetail }) {
   return (
     <Layout height="auto" contentWidth={1280}>
       <LayoutContent role="main" padding={0} isScrollable={false}>
-        <Container className="grid grid-cols-1 items-start gap-x-8 gap-y-3 py-8 md:gap-x-10 md:gap-y-4 md:py-10 xl:max-w-9/12 xl:grid-cols-3 xl:gap-x-10 xl:gap-y-4 xl:py-12">
+        <Container
+          width={CONTAINER_WIDTHS.NARROW}
+          className="grid grid-cols-1 items-start gap-x-8 gap-y-3 py-8 md:gap-x-10 md:gap-y-4 md:py-10 xl:grid-cols-3 xl:gap-x-10 xl:gap-y-4 xl:py-12"
+        >
           <section
             aria-labelledby="course-title"
             className="min-w-0 border-b border-border bg-canvas pb-2 xl:col-span-2 xl:col-start-1 xl:row-start-1"

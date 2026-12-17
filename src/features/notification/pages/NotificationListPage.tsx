@@ -21,6 +21,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
+import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell } from "@/ui/layout/PageShell";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { NotificationSeverityBadge } from "../components/NotificationSeverityBadge";
@@ -65,6 +66,7 @@ export function NotificationListPage() {
 
   return (
     <PageShell
+      width={CONTAINER_WIDTHS.DEFAULT}
       title={t("title")}
       description={t("description")}
       actions={

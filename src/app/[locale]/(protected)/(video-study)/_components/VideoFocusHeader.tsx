@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
-import { Container } from "@/ui/layout/Container";
+import { Container, CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { cn } from "@/ui/lib/cn";
 import { ArrowLeft, Clapperboard } from "@/ui/icons/lucide";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -16,7 +16,8 @@ export function VideoFocusHeader({ isWide }: { isWide: boolean }) {
   return (
     <header className="border-b border-border bg-surface">
       <Container
-        className={cn("flex h-14 items-center gap-2 sm:gap-3", isWide ? "lg:max-w-none lg:px-5" : null)}
+        width={isWide ? CONTAINER_WIDTHS.FULL : CONTAINER_WIDTHS.DEFAULT}
+        className={cn("flex h-14 items-center gap-2 sm:gap-3", isWide ? "lg:px-5" : null)}
       >
         <Link
           href={VIDEO_STUDY_ROUTES.library}
