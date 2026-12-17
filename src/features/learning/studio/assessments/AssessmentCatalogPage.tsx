@@ -17,6 +17,7 @@ const Settings = dynamic(() =>
 );
 export function AssessmentCatalogPage() {
   const tSessions = useTranslations("instructor.sessions");
+  const tExam = useTranslations("examBuilder");
   const t = useTranslations("instructor.assessments"),
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
@@ -46,6 +47,12 @@ export function AssessmentCatalogPage() {
             variant="secondary"
             label={t("reviewAttempts")}
             href={STUDIO_ROUTES.studioAttemptReviews}
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            label={tExam("entry")}
+            href={STUDIO_ROUTES.studioAssessmentFromText}
           />
           {writable ? (
             <Button

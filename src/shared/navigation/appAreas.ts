@@ -171,7 +171,12 @@ export const APP_AREAS: readonly AreaDef[] = [
         items: [
           { labelKey: "myClasses", href: STUDIO_ROUTES.studioCohorts, icon: "users" },
           { labelKey: "assignments", href: STUDIO_ROUTES.studioAssignments, icon: "notebookPen" },
-          { labelKey: "assessments", href: STUDIO_ROUTES.studioAssessments, icon: "clipboardCheck" },
+          {
+            labelKey: "assessments",
+            href: STUDIO_ROUTES.studioAssessments,
+            icon: "clipboardCheck",
+            matchDescendants: true,
+          },
           { labelKey: "assessmentSessions", href: STUDIO_ROUTES.studioSessions, icon: "calendar" },
           { labelKey: "classroom", href: CLASSROOM_ROUTES.teaching, icon: "messageSquare" },
           { labelKey: "grading", href: STUDIO_ROUTES.studioGrading, icon: "clipboardCheck" },
@@ -285,7 +290,10 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
 ];
 
 /**
- * Screens that are the work itself (the video study screen): the same shell, with the sidebar
+ * Screens that are the work itself (the video study screen, the exam text builder): the same shell, with the sidebar
  * collapsed and the page filling the panel, instead of a different shell.
  */
-export const FOCUS_ROUTE_PREFIXES: readonly string[] = [`${VIDEO_STUDY_ROUTES.library}/`];
+export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
+  `${VIDEO_STUDY_ROUTES.library}/`,
+  STUDIO_ROUTES.studioAssessmentFromText,
+];

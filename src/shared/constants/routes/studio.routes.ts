@@ -14,6 +14,7 @@ export const STUDIO_ROUTES = {
   studioCohorts: "/studio/cohorts",
   studioCohort: (id: string) => `/studio/cohorts/${encodeURIComponent(id)}`,
   studioAssessments: "/studio/assessments",
+  studioAssessmentFromText: "/studio/assessments/new/text",
   studioAssessmentPreview: (id: string) => `/studio/assessments/${encodeURIComponent(id)}/preview`,
   studioAttemptReviews: "/studio/assessment-reviews",
   studioAttemptReview: (id: string) => `/studio/assessment-reviews/${encodeURIComponent(id)}`,
