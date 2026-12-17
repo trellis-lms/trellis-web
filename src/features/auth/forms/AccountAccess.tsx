@@ -6,7 +6,8 @@ import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ACCOUNT_ADMIN_CAPABILITIES, ACCOUNT_ADMIN_GROUPS } from "@/entities/auth/account.fixtures";
-import { ACCOUNT_PERMISSION_ITEMS } from "@/entities/auth/account.constants";
+import { PERMISSION_AREA_ORDER, PERMISSION_CATALOG } from "@/entities/auth/account.constants";
+import type { Permission } from "@/entities/auth/auth.constants";
 import type { AuthUser } from "@/entities/auth/auth.types";
 import { formatNumber } from "@/shared/lib/format";
 import {
@@ -48,14 +49,20 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
     () => new Set(ACCOUNT_ADMIN_GROUPS.slice(0, 2).map((item) => item.key)),
   );
   const allOpen = ACCOUNT_ADMIN_GROUPS.every((item) => opened.has(item.key));
-  const known = new Set<string>(ACCOUNT_PERMISSION_ITEMS.map((item) => item.permission));
-  const additional = user.permissions.filter((item) => !known.has(item));
-  const granted = ACCOUNT_PERMISSION_ITEMS.filter((item) => user.permissions.includes(item.permission));
+  const catalog = Object.entries(PERMISSION_CATALOG) as [
+    Permission,
+    (typeof PERMISSION_CATALOG)[Permission],
+  ][];
+  const granted = catalog.filter(([permission]) => user.permissions.includes(permission));
   const count = fullAdmin
     ? ACCOUNT_ADMIN_GROUPS.filter((item) =>
         item.capabilities.every((capability) => ACCOUNT_ADMIN_CAPABILITIES.includes(capability)),
       ).length
     : granted.length;
+  const areaGroups = PERMISSION_AREA_ORDER.map((area) => ({
+    area,
+    items: catalog.filter(([, entry]) => entry.area === area),
+  })).filter((group) => group.items.length > 0);
 
   return (
     <section
@@ -77,10 +84,7 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
         <p className="rounded-control bg-surface px-3 py-2 text-xs font-medium text-fg-brand">
           {t(fullAdmin ? "access.groupCount" : "access.count", {
             count: formatNumber(count, locale),
-            total: formatNumber(
-              fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : ACCOUNT_PERMISSION_ITEMS.length,
-              locale,
-            ),
+            total: formatNumber(fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : catalog.length, locale),
           })}
         </p>
       </header>
@@ -149,32 +153,43 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
             </div>
           </>
         ) : (
-          <div>
-            <h3 className="mb-2 text-sm font-medium">{t("access.notifications")}</h3>
-            <ul className="divide-y divide-border">
-              {ACCOUNT_PERMISSION_ITEMS.map((item) => (
-                <li key={item.permission} className="py-3">
-                  <CheckboxInput
-                    size="sm"
-                    label={t(`permissions.${item.key}.label`)}
-                    description={t(`permissions.${item.key}.description`)}
-                    value={user.permissions.includes(item.permission)}
-                    isReadOnly
-                  />
-                </li>
-              ))}
-            </ul>
-            {!user.permissions.length ? (
-              <p className="mt-3 text-sm text-fg-muted">{t("noPermissions")}</p>
-            ) : null}
-            {additional.length ? (
-              <details className="mt-4 border-t border-border pt-4">
-                <summary className="cursor-pointer text-sm font-medium">
-                  {t("access.additional", { count: formatNumber(additional.length, locale) })}
-                </summary>
-                <p className="mt-2 text-sm text-fg-muted">{t("access.additionalDescription")}</p>
+          <div className="flex flex-col gap-5">
+            {areaGroups.map(({ area, items }) => {
+              const held = items.filter(([permission]) => user.permissions.includes(permission)).length;
+              return (
+                <section key={area} aria-label={t(`access.areaGroups.${area}`)}>
+                  <h3 className="mb-1 flex items-baseline justify-between gap-3 text-sm font-medium">
+                    {t(`access.areaGroups.${area}`)}
+                    <span className="text-xs font-normal text-fg-muted">
+                      {t("access.areaCount", {
+                        count: formatNumber(held, locale),
+                        total: formatNumber(items.length, locale),
+                      })}
+                    </span>
+                  </h3>
+                  <ul className="divide-y divide-border">
+                    {items.map(([permission, entry]) => (
+                      <li key={permission} className="py-3">
+                        <CheckboxInput
+                          size="sm"
+                          label={t(`permissions.${entry.key}.label`)}
+                          description={t(`permissions.${entry.key}.description`)}
+                          value={user.permissions.includes(permission)}
+                          isReadOnly
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+            {!user.permissions.length ? <p className="text-sm text-fg-muted">{t("noPermissions")}</p> : null}
+            {user.permissions.length ? (
+              <details className="border-t border-border pt-4">
+                <summary className="cursor-pointer text-sm font-medium">{t("access.details")}</summary>
+                <p className="mt-2 text-sm text-fg-muted">{t("access.detailsDescription")}</p>
                 <ul className="mt-3 text-xs text-fg-muted">
-                  {additional.map((item) => (
+                  {user.permissions.map((item) => (
                     <li key={item} className="py-1 font-mono break-all">
                       {item}
                     </li>

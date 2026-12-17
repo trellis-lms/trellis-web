@@ -23,6 +23,11 @@ The sidebar, the mode switch, the proxy redirect, the release gate and the post-
 all derive from that list; never add the route to another list. `appAreas.test.ts` fails when a
 protected page is not covered or a nav entry points at no page.
 
+**A permission**: add it to `PERMISSIONS`, then to `PERMISSION_CATALOG` (`entities/auth/account.constants.ts`)
+with its area, and write `account.permissions.<key>.{label,description}` in every locale. Typecheck
+fails without the catalog entry and `permissionLabels.test.ts` fails without the text; the account
+page shows these labels and keeps raw codes inside "Technical details".
+
 **A locale**: add it to `LOCALES` and `INTL_LOCALES` in `i18n/routing.ts`, create
 `messages/<locale>/` with every namespace, add its name to `common.locale` in every locale, run
 `npm run i18n:check`.
