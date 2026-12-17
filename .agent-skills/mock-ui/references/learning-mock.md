@@ -7,7 +7,7 @@ shapes, not the content.
 
 ```text
 src/entities/learning/     learning.constants.ts   courses/   assessment/   progress/   studio/
-src/features/learning/     shell/       LearningShell.tsx
+src/features/learning/     shell/       AsOfBadge.tsx, PageHeading.tsx
                            shared/      CourseArtwork.tsx  learning.format.ts  learning.tones.ts
                            learner/     home/LearningDashboardPage.tsx  courses/CoursePlayerPage.tsx
                            catalog/     CourseCatalogPage.tsx

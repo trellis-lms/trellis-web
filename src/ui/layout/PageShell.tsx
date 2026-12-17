@@ -62,8 +62,8 @@ export function PageShell({
     notFound,
     ready: children,
   };
-  return (
-    <Container as="section" width={width} className={cn("py-8 lg:py-10", className)}>
+  const content = (
+    <>
       {title || actions ? (
         <header className={cn("mb-6 flex flex-wrap items-start justify-between gap-4", headerClassName)}>
           <div className="flex min-w-0 flex-col gap-1">
@@ -76,6 +76,14 @@ export function PageShell({
       <div aria-busy={state === SCREEN_STATES.LOADING || undefined} className={bodyClassName}>
         {body[state]}
       </div>
+    </>
+  );
+  // `full` fills the shell's content panel, which already supplies the gutter and the spacing.
+  if (width === CONTAINER_WIDTHS.FULL)
+    return <section className={cn("min-w-0", className)}>{content}</section>;
+  return (
+    <Container as="section" width={width} className={cn("py-8 lg:py-10", className)}>
+      {content}
     </Container>
   );
 }

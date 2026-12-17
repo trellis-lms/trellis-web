@@ -12,8 +12,8 @@ import { MAINTENANCE_LIMITS } from "@/entities/maintenance/maintenance.constants
 import { useMaintenance, useUpdateMaintenance } from "@/entities/maintenance/maintenance.queries";
 import type { MaintenanceView } from "@/entities/maintenance/maintenance.types";
 import { maintenanceErrorKey, type MaintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
-import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
-import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
+import { RequirePermission } from "@/features/auth/guards/RequirePermission";
+import { PageShell } from "@/ui/layout/PageShell";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 export function AdminMaintenancePage() {
@@ -21,14 +21,11 @@ export function AdminMaintenancePage() {
   const t = useTranslations("adminAccess.maintenance");
   if (!query.data) return null;
   return (
-    <AdminPreviewScreen
-      title={t("title")}
-      description={t("description")}
-      capability={CAPABILITIES.SETTINGS_READ}
-      className="py-4 lg:py-4"
-    >
-      <MaintenanceForm initial={query.data} />
-    </AdminPreviewScreen>
+    <RequirePermission permission={[PERMISSIONS.MAINTENANCE_MANAGE, PERMISSIONS.SETTINGS_READ]}>
+      <PageShell title={t("title")} description={t("description")}>
+        <MaintenanceForm initial={query.data} />
+      </PageShell>
+    </RequirePermission>
   );
 }
 function MaintenanceForm({ initial }: { initial: MaintenanceView }) {

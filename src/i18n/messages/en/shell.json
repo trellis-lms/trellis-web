@@ -1,4 +1,12 @@
 {
+  "brand": "Trellis LMS",
+  "menu": "Menu",
+  "accountMenu": "Open account menu",
+  "navLabel": "Learning",
+  "collapse": "Collapse sidebar",
+  "expand": "Expand sidebar",
+  "signOut": "Sign out",
+  "currentArea": "Current mode",
   "areas": {
     "learner": "Learn",
     "instructor": "Teach",

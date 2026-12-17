@@ -1,4 +1,12 @@
 {
+  "brand": "Trellis LMS",
+  "menu": "菜单",
+  "accountMenu": "打开账户菜单",
+  "navLabel": "学习",
+  "collapse": "收起侧边栏",
+  "expand": "展开侧边栏",
+  "signOut": "退出登录",
+  "currentArea": "当前模式",
   "areas": {
     "learner": "学习",
     "instructor": "教学",

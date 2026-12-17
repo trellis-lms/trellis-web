@@ -14,7 +14,7 @@ import { useAdminUser } from "@/entities/identityAdmin/users/adminUsers.queries"
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -39,7 +39,7 @@ export function AdminUserDetailPage({ userId }: { userId: string }) {
 function BackLink() {
   const t = useTranslations("adminAccess.userDirectory.detail");
   return (
-    <Link href={ADMIN_PREVIEW_ROUTES.users} className="mb-4 inline-block text-sm text-fg-brand">
+    <Link href={ADMIN_ROUTES.users} className="mb-4 inline-block text-sm text-fg-brand">
       {t("back")}
     </Link>
   );

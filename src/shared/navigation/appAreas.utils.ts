@@ -1,7 +1,7 @@
 import type { Permission } from "@/entities/auth/auth.constants";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
-import { APP_AREAS } from "./appAreas";
+import { APP_AREAS, FOCUS_ROUTE_PREFIXES } from "./appAreas";
 import { NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, AreaId, NavGroupDef, NavItemDef } from "./appAreas.types";
 
@@ -80,4 +80,8 @@ export function areaById(id: AreaId): AreaDef {
   const area = APP_AREAS.find((candidate) => candidate.id === id);
   if (!area) throw new Error(id);
   return area;
+}
+
+export function isFocusPath(pathname: string): boolean {
+  return FOCUS_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,7 +24,7 @@ import {
 import { cn } from "@/ui/lib/cn";
 
 const AREAS = [
-  { key: "users", href: ADMIN_PREVIEW_ROUTES.users, icon: Users, tile: "bg-tint-amber" },
+  { key: "users", href: ADMIN_ROUTES.users, icon: Users, tile: "bg-tint-amber" },
   { key: "roles", href: ADMIN_PREVIEW_ROUTES.roles, icon: ShieldCheck, tile: "bg-tint-mint" },
   { key: "courses", href: ADMIN_PREVIEW_ROUTES.courses, icon: BookOpen, tile: "bg-tint-rose" },
   { key: "questions", href: ADMIN_PREVIEW_ROUTES.questions, icon: ListChecks, tile: "bg-info-subtle" },

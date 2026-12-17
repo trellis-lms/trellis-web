@@ -19,7 +19,7 @@ import { useAdminUsers } from "@/entities/identityAdmin/users/adminUsers.queries
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
 import { formatDate, formatNumber } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
@@ -145,7 +145,7 @@ function UserDirectory() {
               {items.map((user) => (
                 <li key={user.id}>
                   <Link
-                    href={ADMIN_PREVIEW_ROUTES.user(user.id)}
+                    href={ADMIN_ROUTES.user(user.id)}
                     className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors hover:bg-surface-hover sm:flex-row sm:items-center sm:justify-between"
                   >
                     <span className="flex min-w-0 flex-col gap-1">

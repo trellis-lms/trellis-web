@@ -45,7 +45,6 @@ import {
   VideoOff,
 } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { Container } from "@/ui/layout/Container";
 import { TintCard } from "@/ui/card/TintCard";
 import { cn } from "@/ui/lib/cn";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
@@ -154,14 +153,14 @@ export function VideoLibraryPage() {
 
   if (!isEnabled) {
     return (
-      <Container as="main" className="py-16">
+      <section className="py-16">
         <EmptyState
           headingLevel={1}
           icon={<Icon icon={VideoOff} size="lg" />}
           title={t("disabled.title")}
           description={t("disabled.description")}
         />
-      </Container>
+      </section>
     );
   }
 
@@ -210,8 +209,8 @@ export function VideoLibraryPage() {
   const preview = samples[0]?.video;
 
   return (
-    <main className="flex flex-col gap-14 pb-16 lg:gap-20">
-      <Container className="pt-6 lg:pt-10">
+    <div className="flex flex-col gap-14 pb-16 lg:gap-20">
+      <div className="pt-6 lg:pt-10">
         <section
           aria-labelledby="video-library-heading"
           className="grid gap-10 rounded-dialog bg-surface-warm px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"
@@ -285,10 +284,10 @@ export function VideoLibraryPage() {
           </div>
           {preview ? <HeroPreview video={preview} /> : null}
         </section>
-      </Container>
+      </div>
 
       {videoId === undefined || (!isPending && !failure && !readyVideo) ? null : (
-        <Container>
+        <div>
           {isPending ? <VideoPendingSkeleton /> : null}
           {failure ? (
             <CaptionFailureState
@@ -332,16 +331,16 @@ export function VideoLibraryPage() {
               }
             />
           ) : null}
-        </Container>
+        </div>
       )}
 
       {lastOpened ? (
-        <Container>
+        <div>
           <ContinueWatching entry={lastOpened} />
-        </Container>
+        </div>
       ) : null}
 
-      <Container>
+      <div>
         <section aria-labelledby="video-recent-heading" className="flex flex-col gap-6">
           <div className="flex items-end justify-between gap-4">
             <h2 id="video-recent-heading" className="text-2xl font-semibold text-fg md:text-3xl">
@@ -396,9 +395,9 @@ export function VideoLibraryPage() {
             </>
           ) : null}
         </section>
-      </Container>
+      </div>
 
-      <Container>
+      <div>
         <section aria-labelledby="video-modes-heading" className="flex flex-col gap-6">
           <h2 id="video-modes-heading" className="text-2xl font-semibold text-fg md:text-3xl">
             {t("modes.title")}
@@ -430,8 +429,8 @@ export function VideoLibraryPage() {
             </li>
           </ul>
         </section>
-      </Container>
-    </main>
+      </div>
+    </div>
   );
 }
 

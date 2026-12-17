@@ -1,0 +1,9 @@
+import { fillPath } from "@/shared/lib/url";
+
+/** The admin screens that talk to the real backend; the fixture screens live under `/admin-preview`. */
+export const ADMIN_ROUTES = {
+  root: "/admin",
+  users: "/admin/users",
+  maintenance: "/admin/settings/maintenance",
+  user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
+} as const;

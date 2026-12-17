@@ -1,6 +1,8 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { CALENDAR_ROUTES } from "@/shared/constants/routes/calendar.routes";
 import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
 import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -36,6 +38,7 @@ export const APP_AREAS: readonly AreaDef[] = [
       { prefix: LEARNING_ROUTES.search, feature: "search" },
       { prefix: OVERVIEW_ROUTES.home, feature: "overview" },
       { prefix: VIDEO_STUDY_ROUTES.library, feature: "video" },
+      { prefix: CALENDAR_ROUTES.home, feature: null },
       { prefix: AUTH_ROUTES.account, feature: null },
       { prefix: "/learner-preview", feature: "learnerPreview" },
     ],
@@ -49,6 +52,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             icon: "clapperboard",
             matchDescendants: true,
           },
+          { labelKey: "calendar", href: CALENDAR_ROUTES.home, icon: "calendar" },
           { labelKey: "dashboard", href: LEARNING_ROUTES.learn, icon: "home", mode: LIVE },
           { labelKey: "myCourses", href: LEARNING_ROUTES.myCourses, icon: "bookOpen", mode: LIVE },
           { labelKey: "myClasses", href: LEARNING_ROUTES.myClasses, icon: "users", mode: LIVE },
@@ -191,9 +195,6 @@ export const APP_AREAS: readonly AreaDef[] = [
     routes: [
       { prefix: SITE_ROUTES.admin, feature: null },
       { prefix: P.root, feature: "adminPreview" },
-      // The two admin screens that talk to the real backend stay open when the preview is off.
-      { prefix: P.users, feature: null },
-      { prefix: P.maintenance, feature: null },
     ],
     groups: [
       {
@@ -213,14 +214,14 @@ export const APP_AREAS: readonly AreaDef[] = [
           },
           {
             labelKey: "adminUsers",
-            href: P.users,
+            href: ADMIN_ROUTES.users,
             icon: "users",
             permission: PERMISSIONS.USER_READ,
             matchDescendants: true,
           },
           {
             labelKey: "adminMaintenance",
-            href: P.maintenance,
+            href: ADMIN_ROUTES.maintenance,
             icon: "settings",
             permission: PERMISSIONS.MAINTENANCE_MANAGE,
           },
@@ -273,3 +274,9 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
   { prefix: AUTH_ROUTES.forgotPassword, feature: "passwordRecovery" },
   { prefix: AUTH_ROUTES.resetPassword, feature: "passwordRecovery" },
 ];
+
+/**
+ * Screens that are the work itself (the video study screen): the same shell, with the sidebar
+ * collapsed and the page filling the panel, instead of a different shell.
+ */
+export const FOCUS_ROUTE_PREFIXES: readonly string[] = [`${VIDEO_STUDY_ROUTES.library}/`];

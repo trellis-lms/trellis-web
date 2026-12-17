@@ -7,6 +7,7 @@ import type { Locale } from "./routing";
  */
 export const NAMESPACES = [
   "shell",
+  "calendar",
   "common",
   "errors",
   "auth",
