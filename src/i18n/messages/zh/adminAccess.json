@@ -705,7 +705,8 @@
     "backToNotice": "返回维护通知",
     "verifying": "正在验证访问权限…",
     "unavailable": "无法验证配置 · 暂停访问",
-    "toggleHint": "更改仅在保存后生效。"
+    "toggleHint": "更改仅在保存后生效。",
+    "unsaved": "你有未保存的更改。"
   },
   "userDirectory": {
     "list": {
@@ -869,5 +870,10 @@
       "invalidSubject": "此账号不能持有该角色。",
       "failed": "无法完成操作。已保留你的输入，请重试。"
     }
+  },
+  "settings": {
+    "title": "设置",
+    "description": "适用于所有人的平台设置。",
+    "navLabel": "设置分区"
   }
 }

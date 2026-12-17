@@ -9,9 +9,9 @@
   "noPermissions": "Không có quyền bổ sung.",
   "profile": {
     "title": "Hồ sơ tài khoản",
-    "eyebrow": "HỒ SƠ CÁ NHÂN",
     "fallbackName": "Hồ sơ của bạn",
-    "signedIn": "Bạn đang đăng nhập bằng tài khoản này"
+    "signedIn": "Bạn đang đăng nhập bằng tài khoản này",
+    "description": "Tài khoản này thuộc về ai và thông tin tổ chức."
   },
   "access": {
     "title": "Quyền truy cập của bạn",
@@ -114,8 +114,6 @@
     "system": "Theo thiết bị"
   },
   "details": {
-    "organizationTitle": "Tổ chức & trách nhiệm",
-    "securityTitle": "Bảo mật & tùy chọn",
     "organization": "Tổ chức",
     "team": "Bộ phận",
     "scope": "Phạm vi quản lý",
@@ -140,5 +138,17 @@
     "sources": "Tài liệu giảng dạy",
     "platform": "Cài đặt nền tảng",
     "announcements": "Thông báo"
+  },
+  "sections": {
+    "label": "Các mục tài khoản",
+    "profile": "Hồ sơ",
+    "access": "Quyền truy cập",
+    "preferences": "Tùy chọn"
+  },
+  "preferences": {
+    "title": "Tùy chọn",
+    "description": "Giao diện và ngôn ngữ của Trellis trên thiết bị này.",
+    "languageDescription": "Ngôn ngữ của menu, nút và thông báo.",
+    "appearanceDescription": "Chuyển giữa giao diện sáng và tối."
   }
 }

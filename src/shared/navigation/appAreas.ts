@@ -220,8 +220,9 @@ export const APP_AREAS: readonly AreaDef[] = [
             matchDescendants: true,
           },
           {
-            labelKey: "adminMaintenance",
+            labelKey: "settings",
             href: ADMIN_ROUTES.maintenance,
+            matchDescendants: true,
             icon: "settings",
             permission: PERMISSIONS.MAINTENANCE_MANAGE,
           },

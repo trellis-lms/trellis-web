@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -19,12 +20,12 @@ import {
   ListChecks,
   LockKeyhole,
   Settings,
-  ShieldCheck,
   Sparkles,
   Users,
   Bell,
 } from "@/ui/icons/lucide";
 import { IconTile } from "@/ui/primitives/IconTile";
+import { SettingsSectionHeader } from "@/ui/layout/SettingsSectionHeader";
 
 const FEATURE_ICONS = {
   workspace: LayoutDashboard,
@@ -65,30 +66,21 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
   })).filter((group) => group.items.length > 0);
 
   return (
-    <section
-      aria-labelledby="account-access-title"
-      className="overflow-hidden rounded-card border border-border bg-surface"
-    >
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-info-subtle p-5 md:p-6">
-        <div className="flex min-w-0 items-start gap-3">
-          <IconTile icon={ShieldCheck} className="bg-surface text-fg-brand" />
-          <div className="min-w-0">
-            <h2 id="account-access-title" className="text-lg font-semibold">
-              {t("access.title")}
-            </h2>
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-fg-muted">
-              {t(fullAdmin ? "access.adminDescription" : "access.description")}
-            </p>
-          </div>
-        </div>
-        <p className="rounded-control bg-surface px-3 py-2 text-xs font-medium text-fg-brand">
-          {t(fullAdmin ? "access.groupCount" : "access.count", {
-            count: formatNumber(count, locale),
-            total: formatNumber(fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : catalog.length, locale),
-          })}
-        </p>
-      </header>
-      <div className="p-4 md:p-5">
+    <section aria-labelledby="account-access-title" className="flex min-w-0 flex-col">
+      <SettingsSectionHeader
+        title={t("access.title")}
+        description={t(fullAdmin ? "access.adminDescription" : "access.description")}
+        aside={
+          <Badge
+            variant="info"
+            label={t(fullAdmin ? "access.groupCount" : "access.count", {
+              count: formatNumber(count, locale),
+              total: formatNumber(fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : catalog.length, locale),
+            })}
+          />
+        }
+      />
+      <div>
         {fullAdmin ? (
           <>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -200,9 +192,7 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
           </div>
         )}
       </div>
-      <p className="border-t border-border bg-surface-sunken px-5 py-4 text-xs leading-relaxed text-fg-muted md:px-6">
-        {t("help.description")}
-      </p>
+      <p className="mt-6 border-t border-border pt-4 text-sm text-fg-muted">{t("help.description")}</p>
     </section>
   );
 }

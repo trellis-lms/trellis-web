@@ -72,7 +72,7 @@
     "adminPrivacy": "Privacy requests",
     "adminFlags": "Feature availability",
     "adminAnnouncements": "Announcements",
-    "adminMaintenance": "Maintenance mode"
+    "settings": "Settings"
   },
   "groups": {
     "selfStudy": "Self-study",

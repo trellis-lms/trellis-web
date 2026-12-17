@@ -9,9 +9,9 @@
   "noPermissions": "没有额外权限。",
   "profile": {
     "title": "账户资料",
-    "eyebrow": "个人资料",
     "fallbackName": "您的资料",
-    "signedIn": "您正使用此账户登录"
+    "signedIn": "您正使用此账户登录",
+    "description": "此账户的所有者及组织信息。"
   },
   "access": {
     "title": "您的访问权限",
@@ -114,8 +114,6 @@
     "system": "跟随系统"
   },
   "details": {
-    "organizationTitle": "组织与职责",
-    "securityTitle": "安全与偏好",
     "organization": "组织",
     "team": "部门",
     "scope": "管理范围",
@@ -140,5 +138,17 @@
     "sources": "教学资料",
     "platform": "平台设置",
     "announcements": "公告"
+  },
+  "sections": {
+    "label": "账户分区",
+    "profile": "个人资料",
+    "access": "访问权限",
+    "preferences": "偏好设置"
+  },
+  "preferences": {
+    "title": "偏好设置",
+    "description": "Trellis 在此设备上的外观和语言。",
+    "languageDescription": "菜单、按钮和消息使用的语言。",
+    "appearanceDescription": "在浅色和深色主题之间切换。"
   }
 }

@@ -72,7 +72,7 @@
     "adminPrivacy": "Yêu cầu quyền riêng tư",
     "adminFlags": "Bật/tắt tính năng",
     "adminAnnouncements": "Thông báo nền tảng",
-    "adminMaintenance": "Chế độ bảo trì"
+    "settings": "Cài đặt"
   },
   "groups": {
     "selfStudy": "Tự học",

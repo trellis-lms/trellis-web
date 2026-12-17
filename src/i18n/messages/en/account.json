@@ -9,9 +9,9 @@
   "noPermissions": "No extra permissions.",
   "profile": {
     "title": "Account profile",
-    "eyebrow": "PERSONAL PROFILE",
     "fallbackName": "Your profile",
-    "signedIn": "You are signed in to this account"
+    "signedIn": "You are signed in to this account",
+    "description": "Who this account belongs to and its organization details."
   },
   "access": {
     "title": "Your access",
@@ -114,8 +114,6 @@
     "system": "System preference"
   },
   "details": {
-    "organizationTitle": "Organization & responsibilities",
-    "securityTitle": "Security & preferences",
     "organization": "Organization",
     "team": "Team",
     "scope": "Management scope",
@@ -140,5 +138,17 @@
     "sources": "Teaching materials",
     "platform": "Platform settings",
     "announcements": "Announcements"
+  },
+  "sections": {
+    "label": "Account sections",
+    "profile": "Profile",
+    "access": "Access",
+    "preferences": "Preferences"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "How Trellis looks and speaks for you on this device.",
+    "languageDescription": "The language of menus, buttons and messages.",
+    "appearanceDescription": "Switch between the light and dark colour themes."
   }
 }

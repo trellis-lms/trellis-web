@@ -705,7 +705,8 @@
     "backToNotice": "Back to maintenance notice",
     "verifying": "Verifying access…",
     "unavailable": "Configuration unavailable · access temporarily blocked",
-    "toggleHint": "Changes apply only after saving."
+    "toggleHint": "Changes apply only after saving.",
+    "unsaved": "You have unsaved changes."
   },
   "userDirectory": {
     "list": {
@@ -869,5 +870,10 @@
       "invalidSubject": "This account cannot hold that role.",
       "failed": "Could not complete the action. Your input is kept; try again."
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Platform-wide settings that apply to everyone.",
+    "navLabel": "Settings sections"
   }
 }

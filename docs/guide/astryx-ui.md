@@ -78,6 +78,20 @@ the server's text appears only for validation problems. The position is set once
 validation (`status={fieldError(...)}` at the field) and for a screen's own state (loading, empty,
 failed to load, a version conflict that offers a "load current" action).
 
+## Signed-in page patterns
+
+- **Top bar.** The shell's bar names the page from the area registry (`shell.nav.<labelKey>`), with a
+  breadcrumb when the path is nested under an entry. It is `h-14`, the height of the sidebar's brand
+  row; the page's own header (title, description, actions) is `PageShell` directly under it. Inside
+  the shell, pages use app styling: no marketing heroes and no tinted blocks nested in the panel.
+- **Lists of records.** An Astryx `Table` under a toolbar (search, filters, clear), with a row actions
+  menu (`MoreMenu`) and an empty state; the name cell holds a real link and `userRowLink` adds the
+  pointer shortcut for the whole row. Keyset pages use a "load more" button below the table.
+- **Settings.** `ui/layout/SettingsLayout` (section list beside the panel), `SettingsSectionHeader`,
+  `SettingsRow` (name and description left, control right) and `SettingsSaveBar`. A section exists
+  only when a real setting backs it: admin Settings lists what the backend can change today, and
+  `/account` has Profile, Access and Preferences. Results of a save are toasts.
+
 ## `src/ui/` (what is ours)
 
 - Grouped by what a component is, one level deep, imported by the full path

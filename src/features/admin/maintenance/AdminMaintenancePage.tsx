@@ -13,19 +13,19 @@ import { useMaintenance, useUpdateMaintenance } from "@/entities/maintenance/mai
 import type { MaintenanceView } from "@/entities/maintenance/maintenance.types";
 import { maintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
-import { PageShell } from "@/ui/layout/PageShell";
+import { SettingsRow } from "@/ui/layout/SettingsRow";
+import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
+import { SettingsSectionHeader } from "@/ui/layout/SettingsSectionHeader";
+import { Badge } from "@astryxdesign/core/Badge";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 export function AdminMaintenancePage() {
   const query = useMaintenance();
-  const t = useTranslations("adminAccess.maintenance");
   if (!query.data) return null;
   return (
     <RequirePermission permission={[PERMISSIONS.MAINTENANCE_MANAGE, PERMISSIONS.SETTINGS_READ]}>
-      <PageShell title={t("title")} description={t("description")}>
-        <MaintenanceForm initial={query.data} />
-      </PageShell>
+      <MaintenanceForm initial={query.data} />
     </RequirePermission>
   );
 }
@@ -65,85 +65,70 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
     );
   }
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <section className="min-w-0 overflow-hidden rounded-card border border-border bg-surface">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-          <h2 className="text-base font-semibold">{t("controls")}</h2>
-          <p
-            role="status"
-            className="rounded-control bg-surface-sunken px-2 py-1 text-xs font-medium text-fg-brand"
-          >
-            {t(current.enabled ? "active" : "inactive")}
-          </p>
-        </header>
-        <div className="grid gap-2 border-b border-border p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">
-          <p className="text-sm font-medium">{t("access")}</p>
-          <div className="min-w-0 space-y-2">
-            <Switch
-              size="sm"
-              label={t("enable")}
-              description={t("toggleHint")}
-              value={enabled}
-              onChange={(value) => {
-                setEnabled(value);
-              }}
-              isDisabled={!writable}
-            />
-            <p className="max-w-2xl text-xs leading-relaxed text-fg-muted">{t("impact")}</p>
-          </div>
-        </div>
-        <div className="grid items-start gap-2 border-b border-border p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">
-          <p className="text-sm font-medium">{t("noticeTitle")}</p>
-          <TextInput
-            size="sm"
-            label={t("noticeTitle")}
-            isLabelHidden
-            value={title}
-            onChange={(value) => {
-              setTitle(value);
-            }}
-            isDisabled={!writable}
+    <div className="flex min-w-0 flex-col">
+      <SettingsSectionHeader
+        title={t("title")}
+        description={t("description")}
+        aside={
+          <Badge
+            variant={current.enabled ? "warning" : "success"}
+            label={t(current.enabled ? "active" : "inactive")}
           />
-        </div>
-        <div className="grid items-start gap-2 p-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-5">
-          <p className="text-sm font-medium">{t("message")}</p>
-          <div className="min-w-0 space-y-2">
-            <TextArea
-              size="sm"
-              rows={3}
-              label={t("message")}
-              isLabelHidden
-              value={message}
-              onChange={(value) => {
-                setMessage(value);
-              }}
-              isDisabled={!writable}
-            />
-            <p className="text-xs text-fg-muted">
-              {t("limits", { title: MAINTENANCE_LIMITS.TITLE, message: MAINTENANCE_LIMITS.MESSAGE })}
-            </p>
-          </div>
-        </div>
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-canvas px-4 py-3">
-          <div className="min-w-0 flex-1 text-xs">
-            {!writable ? <p className="text-fg-muted">{t("readOnly")}</p> : null}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" label={t("preview")} onClick={() => setPreviewOpen(true)} />
-            <Button
-              size="sm"
-              label={t("save")}
-              isLoading={update.isPending}
-              isDisabled={!writable || !dirty || invalid || version !== current.version}
-              onClick={apply}
-            />
-          </div>
-        </footer>
-      </section>
+        }
+      />
+      <SettingsRow label={t("enable")} description={`${t("toggleHint")} ${t("impact")}`}>
+        <Switch
+          label={t("enable")}
+          isLabelHidden
+          value={enabled}
+          onChange={(value) => {
+            setEnabled(value);
+          }}
+          isDisabled={!writable}
+        />
+      </SettingsRow>
+      <SettingsRow label={t("noticeTitle")}>
+        <TextInput
+          label={t("noticeTitle")}
+          isLabelHidden
+          width="100%"
+          value={title}
+          onChange={(value) => {
+            setTitle(value);
+          }}
+          isDisabled={!writable}
+        />
+      </SettingsRow>
+      <SettingsRow
+        label={t("message")}
+        description={t("limits", { title: MAINTENANCE_LIMITS.TITLE, message: MAINTENANCE_LIMITS.MESSAGE })}
+      >
+        <TextArea
+          rows={4}
+          label={t("message")}
+          isLabelHidden
+          width="100%"
+          value={message}
+          onChange={(value) => {
+            setMessage(value);
+          }}
+          isDisabled={!writable}
+        />
+      </SettingsRow>
+      <SettingsSaveBar note={!writable ? t("readOnly") : dirty ? t("unsaved") : undefined}>
+        <Button variant="secondary" label={t("preview")} onClick={() => setPreviewOpen(true)} />
+        <Button
+          variant="primary"
+          label={t("save")}
+          isLoading={update.isPending}
+          isDisabled={!writable || !dirty || invalid || version !== current.version}
+          onClick={apply}
+        />
+      </SettingsSaveBar>
       {version !== current.version ? (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-surface p-3"
+          className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-control border border-border bg-surface p-3"
         >
           <p className="text-sm text-danger">{t("errors.conflict")}</p>
           <Button
@@ -159,7 +144,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
           />
         </div>
       ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
         <Button size="sm" variant="ghost" label={t("openSite")} href={SITE_ROUTES.home} />
       </div>
       <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen}>

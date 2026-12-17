@@ -72,7 +72,7 @@
     "adminPrivacy": "隐私请求",
     "adminFlags": "功能开关",
     "adminAnnouncements": "平台公告",
-    "adminMaintenance": "维护模式"
+    "settings": "设置"
   },
   "groups": {
     "selfStudy": "自主学习",
