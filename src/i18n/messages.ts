@@ -6,6 +6,7 @@ import type { Locale } from "./routing";
  * `npm run i18n:check` keeps the three locales in step.
  */
 export const NAMESPACES = [
+  "shell",
   "common",
   "errors",
   "auth",

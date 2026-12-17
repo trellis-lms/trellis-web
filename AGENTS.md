@@ -286,8 +286,8 @@ Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshTo
 - **CSRF:** every unsafe `/api/**` method needs `Origin` equal to the app origin (or
   `Sec-Fetch-Site: same-origin`), else 403; auth routes also need `Content-Type: application/json`.
 - **Gating:** `src/proxy.ts` redirects `(protected)` routes to sign-in when the cookie is absent or
-  does not open. Add a new top-level protected folder to `PROTECTED_SEGMENTS`
-  (`shared/session/session.constants.ts`). `RequireAuth` stays as UX; the backend authorizes.
+  does not open. `PROTECTED_SEGMENTS` is derived from the area registry
+  (`shared/navigation/appAreas.ts`): register a new top-level protected folder there. `RequireAuth` stays as UX; the backend authorizes.
 - **Mock mode:** see [mock mode and the session](docs/guide/mock-session.md).
 
 ## i18n

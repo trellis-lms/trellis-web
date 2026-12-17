@@ -17,6 +17,12 @@ per file, no combined object or barrel; a new domain gets a new file); add a mes
 needed (all three locales); add analytics events to `shared/lib/analytics.ts` if the feature needs
 them.
 
+**A signed-in page or area**: register it once in `shared/navigation/appAreas.ts`: the area's route
+prefix with its release flag, and a nav entry (route, icon key, label in `shell.nav`, permission).
+The sidebar, the mode switch, the proxy redirect, the release gate and the post-sign-in landing
+all derive from that list; never add the route to another list. `appAreas.test.ts` fails when a
+protected page is not covered or a nav entry points at no page.
+
 **A locale**: add it to `LOCALES` and `INTL_LOCALES` in `i18n/routing.ts`, create
 `messages/<locale>/` with every namespace, add its name to `common.locale` in every locale, run
 `npm run i18n:check`.

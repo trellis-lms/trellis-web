@@ -1,4 +1,5 @@
 import { LOCALES } from "@/i18n/routing";
+import { APP_AREAS, UNLISTED_ROUTE_RULES } from "@/shared/navigation/appAreas";
 
 /** Build-time release gates. Only an explicit true enables unfinished UI. */
 export const RELEASE_FEATURES = {
@@ -15,29 +16,19 @@ export const RELEASE_FEATURES = {
   passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY === "true",
 } as const;
 
+/**
+ * Every gated prefix, derived from the area registry so a page is registered once. The longest
+ * matching prefix wins, which lets a sub-route (a live admin screen) stay open under a closed area.
+ */
 const ROUTE_GATES: readonly (readonly [string, boolean])[] = [
-  ["/admin-preview/users", true],
-  ["/admin-preview/settings/maintenance", true],
-  ["/admin-preview", RELEASE_FEATURES.adminPreview],
-  ["/learn", RELEASE_FEATURES.learning],
-  ["/assessments", RELEASE_FEATURES.learning],
-  ["/study-packs", RELEASE_FEATURES.learning],
-  ["/studio", RELEASE_FEATURES.studio],
-  ["/preview", RELEASE_FEATURES.studio],
-  ["/learner-preview", RELEASE_FEATURES.learnerPreview],
-  ["/home", RELEASE_FEATURES.overview],
-  ["/video", RELEASE_FEATURES.video],
-  ["/courses", RELEASE_FEATURES.catalog],
-  ["/catalog", RELEASE_FEATURES.catalog],
-  ["/pricing", RELEASE_FEATURES.catalog],
-  ["/educators", RELEASE_FEATURES.studio],
-  ["/resources", RELEASE_FEATURES.catalog],
-  ["/search", RELEASE_FEATURES.search],
-  ["/register", RELEASE_FEATURES.registration],
-  ["/verify-email", RELEASE_FEATURES.registration],
-  ["/forgot-password", RELEASE_FEATURES.passwordRecovery],
-  ["/reset-password", RELEASE_FEATURES.passwordRecovery],
-];
+  ...APP_AREAS.flatMap((area) => area.routes),
+  ...UNLISTED_ROUTE_RULES,
+]
+  .map((rule): readonly [string, boolean] => [
+    rule.prefix,
+    rule.feature ? RELEASE_FEATURES[rule.feature] : true,
+  ])
+  .sort((left, right) => right[0].length - left[0].length);
 
 /** Shared by the server route guard and all locale-aware navigation, including Astryx links. */
 export function isReleaseRouteAvailable(href: string): boolean {
