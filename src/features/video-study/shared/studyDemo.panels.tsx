@@ -13,7 +13,7 @@ import {
   SHOWCASE_LINE_INDEX,
   SHOWCASE_WORD_INDEX,
   type DictationState,
-} from "./videoShowcase.constants";
+} from "./studyDemo.constants";
 
 /** Rows past the third are hidden on a phone, so the popover has room under the active row. */
 const PHONE_ROWS = 3;

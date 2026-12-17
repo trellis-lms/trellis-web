@@ -9,15 +9,15 @@ import { Languages, Play, Repeat } from "@/ui/icons/lucide";
 import { IN_VIEW_SCALE } from "@/ui/motion/InView";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
-import { DictationScene, WordsScene } from "./ShowcaseScenePanels";
-import { SHOWCASE_SCENES, useShowcaseScene, type ShowcaseScene } from "./ShowcaseScene";
+import { DictationScene, WordsScene } from "./studyDemo.panels";
+import { SHOWCASE_SCENES, useShowcaseScene, type ShowcaseScene } from "./studyDemo.scene";
 import {
   SHOWCASE_CLIP,
   SHOWCASE_LINES,
   SHOWCASE_LINE_INDEX,
   SHOWCASE_TRANSLATION_KEYS,
   SHOWCASE_VIDEO,
-} from "./videoShowcase.constants";
+} from "./studyDemo.constants";
 
 const LINE_OF_SCENE: Record<ShowcaseScene, number> = {
   [SHOWCASE_SCENES.DICTATION]: SHOWCASE_LINE_INDEX.DICTATION,
@@ -91,7 +91,7 @@ function LoopClip({ isPlaying }: { isPlaying: boolean }) {
  * loads. Everything that moves uses transform or opacity, and every box has its size up
  * front, so the page never shifts. The whole picture links to the real study screen.
  */
-export function ShowcaseStudyMock() {
+export function StudyScreenDemo() {
   const t = useTranslations("home.videoShowcase.mock");
   const tTabs = useTranslations("videoStudy.tabs");
   const tControls = useTranslations("videoStudy.controls");

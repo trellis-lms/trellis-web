@@ -30,10 +30,6 @@
       "shadowing": "Shadow and record",
       "dictation": "Dictation with feedback"
     },
-    "preview": {
-      "shadowing": "Shadowing {done}/{total}",
-      "saved": "Saved “{word}”"
-    },
     "languageLabel": "Language spoken in the video",
     "requestError": "The captions could not be requested. Try again in a moment."
   },

@@ -30,10 +30,6 @@
       "shadowing": "Nhại theo và ghi âm",
       "dictation": "Chép chính tả có chấm"
     },
-    "preview": {
-      "shadowing": "Nhại theo {done}/{total}",
-      "saved": "Đã lưu “{word}”"
-    },
     "languageLabel": "Ngôn ngữ nói trong video",
     "requestError": "Chưa gửi được yêu cầu lấy phụ đề. Hãy thử lại sau giây lát."
   },

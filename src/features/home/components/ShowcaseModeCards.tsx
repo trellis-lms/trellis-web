@@ -6,7 +6,11 @@ import { Bookmark, PenLine } from "@/ui/icons/lucide";
 import { IN_VIEW_POP } from "@/ui/motion/InView";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
-import { SHOWCASE_SCENES, useShowcaseScene, type ShowcaseScene } from "./ShowcaseScene";
+import {
+  SHOWCASE_SCENES,
+  useShowcaseScene,
+  type ShowcaseScene,
+} from "@/features/video-study/shared/studyDemo.scene";
 
 type ModeLook = {
   scene: ShowcaseScene;

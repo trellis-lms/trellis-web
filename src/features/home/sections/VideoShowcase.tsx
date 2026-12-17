@@ -7,9 +7,9 @@ import { cn } from "@/ui/lib/cn";
 import { Section } from "@/ui/layout/Section";
 import { IN_VIEW_RISE, InView } from "@/ui/motion/InView";
 import { ShowcaseModeCards } from "../components/ShowcaseModeCards";
-import { ShowcaseSceneProvider } from "../components/ShowcaseScene";
-import { ShowcaseStudyMock } from "../components/ShowcaseStudyMock";
-import { SHOWCASE_VIDEO } from "../components/videoShowcase.constants";
+import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.scene";
+import { StudyScreenDemo } from "@/features/video-study/shared/StudyScreenDemo";
+import { SHOWCASE_VIDEO } from "@/features/video-study/shared/studyDemo.constants";
 import { VideoStudyGate } from "../components/VideoStudyGate";
 
 const TITLE_ID = "home-video-showcase-title";
@@ -73,7 +73,7 @@ export function VideoShowcase() {
                   </p>
                 </div>
               </div>
-              <ShowcaseStudyMock />
+              <StudyScreenDemo />
             </div>
           </ShowcaseSceneProvider>
         </InView>
