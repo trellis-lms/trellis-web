@@ -28,7 +28,7 @@ export function AuthMenu() {
       <div className="flex items-center gap-2">
         {/* A phone row has no room for two labelled buttons: sign-in is an icon, register is in the menu. */}
         <Button
-          variant="secondary"
+          variant="primary"
           size="sm"
           isIconOnly
           className="sm:hidden"
@@ -37,19 +37,19 @@ export function AuthMenu() {
           label={t("signIn")}
         />
         <Button
-          className="hidden sm:inline-flex"
           variant="secondary"
-          size="sm"
-          icon={<Icon icon={LogIn} size="sm" />}
-          href={AUTH_ROUTES.login}
-          label={t("signIn")}
-        />
-        <Button
-          variant="primary"
           size="sm"
           className="hidden sm:inline-flex"
           href={AUTH_ROUTES.register}
           label={tAuth("register.title")}
+        />
+        <Button
+          className="hidden sm:inline-flex"
+          variant="primary"
+          size="sm"
+          icon={<Icon icon={LogIn} size="sm" />}
+          href={AUTH_ROUTES.login}
+          label={t("signIn")}
         />
       </div>
     );
