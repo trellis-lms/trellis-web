@@ -68,6 +68,16 @@ shell should decide.
    `local/no-container-width-classname` rejects any `max-w-*` or `lg:max-w-*` in `className` on
    `Container` or `PageShell`.
 
+## Action feedback
+
+The result of an action (a save, a grant, a suspension, a failed request) is a toast in the top-right
+corner, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
+pass its `onSuccess` and `onError` to the mutation; failures are mapped by `getApiErrorMessage`, so
+the server's text appears only for validation problems. The position is set once, on the
+`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. Inline text is only for field
+validation (`status={fieldError(...)}` at the field) and for a screen's own state (loading, empty,
+failed to load, a version conflict that offers a "load current" action).
+
 ## `src/ui/` (what is ours)
 
 - Grouped by what a component is, one level deep, imported by the full path

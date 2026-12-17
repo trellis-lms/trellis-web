@@ -10,6 +10,7 @@ import {
   useRequestVideoTranscript,
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { RefreshCw } from "@/ui/icons/lucide";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
 import { needsHostedCaptions } from "../shared/studyCapabilities";
@@ -30,6 +31,7 @@ export type ReloadTranscriptButtonProps = {
 export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTranscriptButtonProps) {
   const t = useTranslations("videoStudy");
   const request = useRequestVideoTranscript();
+  const feedback = useMutationFeedback({ errorMessage: () => t("library.requestError") });
   const needsComputer = needsHostedCaptions(useStudyCapabilities());
   const transcriptId = request.data?.id;
   const transcript = useVideoTranscript(transcriptId);
@@ -49,18 +51,13 @@ export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTra
         icon={<Icon icon={RefreshCw} size="sm" />}
         label={isWorking ? t("study.reloading") : t("study.reload")}
         isLoading={isWorking}
-        onClick={() => request.mutate({ videoId, language, preferHostedCaptions: needsComputer })}
+        onClick={() => request.mutate({ videoId, language, preferHostedCaptions: needsComputer }, feedback)}
       />
       {transcript.data && status === TRANSCRIPT_STATUSES.FAILED ? (
         <span role="alert" className="text-xs text-danger">
           {needsComputer && failureCodeOf(transcript.data) === FAILURE_CODES.UPSTREAM_BLOCKED
             ? t("failed.upstreamBlocked.useComputer")
             : t(`failed.${failureCodeOf(transcript.data)}.title`)}
-        </span>
-      ) : null}
-      {request.isError ? (
-        <span role="alert" className="text-xs text-danger">
-          {t("library.requestError")}
         </span>
       ) : null}
     </span>

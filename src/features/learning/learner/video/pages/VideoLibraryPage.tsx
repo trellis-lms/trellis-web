@@ -13,6 +13,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { fieldError } from "@/shared/lib/formStatus";
 import { VIDEO_STUDY_ROUTES, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
 import { TRACK_KINDS, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
@@ -135,6 +136,7 @@ export function VideoLibraryPage() {
   const requestTranscript = useRequestVideoTranscript();
   const library = useLibraryVideos();
   const removeVideo = useRemoveLibraryVideo();
+  const removeFeedback = useMutationFeedback();
   useImportLegacyRecentVideos();
   const transcriptId = requestTranscript.data?.id;
   const transcript = useVideoTranscript(transcriptId);
@@ -368,17 +370,14 @@ export function VideoLibraryPage() {
           ) : null}
           {recentState === SCREEN_STATES.READY ? (
             <>
-              {removeVideo.error ? (
-                <p role="alert" className="text-sm text-danger">
-                  {getApiErrorMessage(removeVideo.error, tAll)}
-                </p>
-              ) : null}
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {recent.map((entry) => (
                   <RecentVideoTile
                     key={entry.videoId}
                     entry={entry}
-                    onRemove={entry.openedAt ? (videoId) => removeVideo.mutate(videoId) : undefined}
+                    onRemove={
+                      entry.openedAt ? (videoId) => removeVideo.mutate(videoId, removeFeedback) : undefined
+                    }
                   />
                 ))}
               </ul>

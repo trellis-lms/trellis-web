@@ -11,9 +11,10 @@ import { useCan } from "@/entities/auth/auth.queries";
 import { MAINTENANCE_LIMITS } from "@/entities/maintenance/maintenance.constants";
 import { useMaintenance, useUpdateMaintenance } from "@/entities/maintenance/maintenance.queries";
 import type { MaintenanceView } from "@/entities/maintenance/maintenance.types";
-import { maintenanceErrorKey, type MaintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
+import { maintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { PageShell } from "@/ui/layout/PageShell";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { MaintenanceNotice } from "@/features/maintenance/shared/MaintenanceNotice";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 export function AdminMaintenancePage() {
@@ -38,14 +39,16 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
     [message, setMessage] = useState(initial.message),
     [version, setVersion] = useState(initial.version);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [error, setError] = useState<MaintenanceErrorKey | null>(null),
-    [saved, setSaved] = useState(false);
   const writable = can(PERMISSIONS.MAINTENANCE_MANAGE);
   const dirty = enabled !== current.enabled || title !== current.title || message !== current.message;
   const invalid =
     title.length > MAINTENANCE_LIMITS.TITLE ||
     message.length > MAINTENANCE_LIMITS.MESSAGE ||
     (enabled && !message.trim());
+  const feedback = useMutationFeedback<MaintenanceView>({
+    success: t("saved"),
+    errorMessage: (cause) => t(`errors.${maintenanceErrorKey(cause)}`),
+  });
   function apply() {
     if (!writable) return;
     update.mutate(
@@ -55,13 +58,9 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
           setVersion(result.version);
           setTitle(result.title);
           setMessage(result.message);
-          setError(null);
-          setSaved(true);
+          feedback.onSuccess(result);
         },
-        onError: (cause) => {
-          setError(maintenanceErrorKey(cause));
-          setSaved(false);
-        },
+        onError: feedback.onError,
       },
     );
   }
@@ -87,7 +86,6 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
               value={enabled}
               onChange={(value) => {
                 setEnabled(value);
-                setSaved(false);
               }}
               isDisabled={!writable}
             />
@@ -103,7 +101,6 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
             value={title}
             onChange={(value) => {
               setTitle(value);
-              setSaved(false);
             }}
             isDisabled={!writable}
           />
@@ -119,7 +116,6 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
               value={message}
               onChange={(value) => {
                 setMessage(value);
-                setSaved(false);
               }}
               isDisabled={!writable}
             />
@@ -131,16 +127,6 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-canvas px-4 py-3">
           <div className="min-w-0 flex-1 text-xs">
             {!writable ? <p className="text-fg-muted">{t("readOnly")}</p> : null}
-            {error ? (
-              <p role="alert" className="text-danger">
-                {t(`errors.${error}`)}
-              </p>
-            ) : null}
-            {saved ? (
-              <p role="status" className="text-success">
-                {t("saved")}
-              </p>
-            ) : null}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" label={t("preview")} onClick={() => setPreviewOpen(true)} />
@@ -169,7 +155,6 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
               setTitle(current.title);
               setMessage(current.message);
               setVersion(current.version);
-              setError(null);
             }}
           />
         </div>

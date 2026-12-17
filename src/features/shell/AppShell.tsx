@@ -10,6 +10,8 @@ import dynamic from "next/dynamic";
 import { usePathname } from "@/i18n/navigation";
 import { areaById, enterableAreas, isFocusPath, visibleGroups } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
+import { TOAST_INSET_BELOW_TOP_BAR_PX, TOAST_POSITION } from "@/shared/constants/toast";
+import { useIsNarrowScreen } from "@/shared/hooks/useIsNarrowScreen";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
 import { AppSidebar } from "./AppSidebar";
@@ -24,11 +26,12 @@ const COMPONENT_MESSAGES = { vi: vietnamese, zh: chinese };
 /**
  * The frame of every signed-in area: a sidebar on the canvas, and one rounded surface (the
  * content panel) holding the top bar and the page. The area comes from the route group, so a user
- * moving between pages of an area never sees the frame change. Also the one place that provides
- * Astryx's component messages and the toast viewport.
+ * moving between pages of an area never sees the frame change. It also hosts the toast viewport
+ * (the one place the toast position is set) and Astryx's component messages.
  */
 export function AppShell({ area, children }: { area: AreaId; children: ReactNode }) {
   const locale = useLocale();
+  const isNarrow = useIsNarrowScreen();
   const pathname = usePathname();
   const context = useNavContext();
   const groups = visibleGroups(areaById(area), context);
@@ -42,7 +45,10 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
 
   return (
     <InternationalizationProvider locale={locale} messages={COMPONENT_MESSAGES}>
-      <ToastViewport>
+      <ToastViewport
+        position={TOAST_POSITION}
+        inset={isNarrow ? { top: TOAST_INSET_BELOW_TOP_BAR_PX } : undefined}
+      >
         <div
           className={cn(
             "flex flex-1 gap-3 bg-canvas p-3",

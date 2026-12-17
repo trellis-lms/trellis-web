@@ -58,15 +58,13 @@ function UserDetail({ userId }: { userId: string }) {
   const [request, setRequest] = useState<UserActionRequest | null>(null);
   const [granting, setGranting] = useState(false);
   const [revokingGrant, setRevokingGrant] = useState<RoleGrant | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   const canManageUsers = can(PERMISSIONS.USER_MANAGE);
   const canManageRoles = can(PERMISSIONS.ROLE_GRANTS_MANAGE);
   const suspended = user?.status === ADMIN_USER_STATUSES.DISABLED;
   const state = screenStateOf(query);
 
-  function done(message: string) {
-    setNotice(message);
+  function done() {
     setRequest(null);
     setGranting(false);
     setRevokingGrant(null);
@@ -135,11 +133,6 @@ function UserDetail({ userId }: { userId: string }) {
             {suspended ? (
               <p className="rounded-control bg-warning-subtle p-3 text-sm text-fg">
                 {t("detail.suspendedNote")}
-              </p>
-            ) : null}
-            {notice ? (
-              <p role="status" className="rounded-control bg-success-subtle p-3 text-sm text-success">
-                {notice}
               </p>
             ) : null}
             <TabList

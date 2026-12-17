@@ -18,6 +18,7 @@ import {
   useUpdateAuthMethodSettings,
 } from "@/entities/authSettings/authSettings.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { formatDateTime } from "@/shared/lib/format";
 
 /** Sign-in methods the backend enforces, edited against the real admin API (not the preview model). */
@@ -56,6 +57,13 @@ function AuthMethodsForm({ settings, canWrite }: { settings: AuthMethodSettings;
   const t = useTranslations("adminAccess");
   const locale = useLocale();
   const update = useUpdateAuthMethodSettings();
+  const feedback = useMutationFeedback({
+    success: t("form.success"),
+    error: {
+      codeMessages: { ...AUTH_ERROR_MESSAGES, ...AUTH_SETTINGS_ERROR_MESSAGES },
+      validationMessages: AUTH_SETTINGS_ERROR_MESSAGES,
+    },
+  });
   const [password, setPassword] = useState(settings.authMethods.password);
   const [google, setGoogle] = useState(settings.authMethods.google);
   const [reason, setReason] = useState("");
@@ -66,7 +74,7 @@ function AuthMethodsForm({ settings, canWrite }: { settings: AuthMethodSettings;
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSave) return;
-    update.mutate({ password, google, reason: reason.trim(), expectedRevision: settings.revision });
+    update.mutate({ password, google, reason: reason.trim(), expectedRevision: settings.revision }, feedback);
   }
 
   return (
@@ -111,12 +119,6 @@ function AuthMethodsForm({ settings, canWrite }: { settings: AuthMethodSettings;
             onChange={(value) => setReason(value.slice(0, AUTH_METHOD_REASON_MAX_LENGTH))}
             isDisabled={update.isPending}
           />
-          {update.isError ? <ErrorLine error={update.error} /> : null}
-          {update.isSuccess ? (
-            <p role="status" className="rounded-control bg-success-subtle p-3 text-sm text-success">
-              {t("form.success")}
-            </p>
-          ) : null}
           <div>
             <Button
               variant="primary"
