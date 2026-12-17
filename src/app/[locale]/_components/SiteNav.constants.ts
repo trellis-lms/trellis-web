@@ -28,10 +28,16 @@ export type HeaderNavEntry = {
   key: "home" | "videoStudy" | "myClasses" | "studyPacks" | "practice" | "examPrep" | "forEducators";
   href: string;
   visibility: NavVisibility;
+  /** Leave the entry out while its own page is open: a link to where the visitor already is. */
+  hideWhenActive?: boolean;
 };
 
+export function isNavHiddenOn(entry: HeaderNavEntry, pathname: string): boolean {
+  return Boolean(entry.hideWhenActive) && pathname === entry.href;
+}
+
 export const HEADER_NAV: readonly HeaderNavEntry[] = [
-  { key: "home", href: SITE_ROUTES.home, visibility: NAV_VISIBILITY.ALWAYS },
+  { key: "home", href: SITE_ROUTES.home, visibility: NAV_VISIBILITY.ALWAYS, hideWhenActive: true },
   { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
   { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
   { key: "studyPacks", href: STUDY_PACK_ROUTES.learning, visibility: NAV_VISIBILITY.DEMO },

@@ -7,13 +7,13 @@ import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
 import { GraduationCap, Menu, Search, X } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Container } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
-import { HEADER_NAV, isNavVisible } from "./SiteNav.constants";
+import { HEADER_NAV, isNavHiddenOn, isNavVisible } from "./SiteNav.constants";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -27,9 +27,12 @@ const NAV_LINK_CLASSES =
 export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
   const isVideoStudyOn = useFeatureFlag("videoStudy");
+  const pathname = usePathname();
   const entries = HEADER_NAV.filter(
     (entry) =>
-      isReleaseRouteAvailable(entry.href) && isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }),
+      isReleaseRouteAvailable(entry.href) &&
+      isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }) &&
+      !isNavHiddenOn(entry, pathname),
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
