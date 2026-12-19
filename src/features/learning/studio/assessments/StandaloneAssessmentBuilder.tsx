@@ -4,10 +4,8 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import {
-  canWriteQuestionBank,
-  canReadQuestionBank,
-} from "@/entities/instructor/questions/questionBank.preview";
+import { Selector } from "@astryxdesign/core/Selector";
+import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { validateQuestionPayload } from "@/entities/learning/assessment/question.validation";
 import { allocateScorePoints, scorePoints, sumScorePoints } from "@/entities/learning/assessment/scoring";
 import { DEFINITION_ACTIONS } from "@/entities/learning/assessment/assessmentDefinition.constants";
@@ -16,25 +14,36 @@ import type { StandaloneAssessment } from "@/entities/learning/assessment/assess
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useWorkspaceNavigation } from "../../shared/WorkspaceNavigationContext";
-import { QuestionBankManager } from "../../shared/content/QuestionBankManager";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
-export function StandaloneAssessmentBuilder() {
+const totalOf = (exam: StandaloneAssessment) =>
+  scorePoints(Object.values(exam.revisions.at(-1)?.pointUnits ?? {}).reduce((sum, value) => sum + value, 0));
+
+/** Builds an exam from questions already in a bank; given `editing`, publishes that exam's next version. */
+export function StandaloneAssessmentBuilder({
+  editing,
+  onDone,
+}: {
+  editing?: StandaloneAssessment;
+  onDone: () => void;
+}) {
   const t = useTranslations("importFirst.definition"),
-    tFoundation = useTranslations("importFirst.foundation"),
-    tErrors = useTranslations("instructor.errors");
+    tErrors = useTranslations("instructor.errors"),
+    tBank = useTranslations("instructor.exams");
   const preview = useInstructorPreview(),
     navigation = useWorkspaceNavigation();
-  const [title, setTitle] = useState(""),
-    [total, setTotal] = useState("10"),
+  const latest = editing?.revisions.at(-1);
+  const [title, setTitle] = useState(latest?.title ?? ""),
+    [total, setTotal] = useState(editing ? String(totalOf(editing)) : "10"),
     [rubricLabel, setRubricLabel] = useState(""),
-    [selected, setSelected] = useState<string[]>([]),
-    [editing, setEditing] = useState<StandaloneAssessment | null>(null),
-    [error, setError] = useState<InstructorError | null>(null),
-    [saved, setSaved] = useState(false);
+    [selected, setSelected] = useState<string[]>(latest ? [...latest.questionRevisionIds] : []),
+    [error, setError] = useState<InstructorError | null>(null);
   const bank = preview.model.questionBanks.find(
     (item) =>
       item.id === preview.selectedBanks.teaching &&
       canWriteQuestionBank(preview.persona, item, preview.userId),
+  );
+  const writableBanks = preview.model.questionBanks.filter(
+    (item) => !item.archived && canWriteQuestionBank(preview.persona, item, preview.userId),
   );
   const questions = preview.model.questionBank
     .filter((item) => item.bankId === bank?.id)
@@ -44,31 +53,23 @@ export function StandaloneAssessmentBuilder() {
     });
   const chosen = questions.filter((item) => selected.includes(item.revision.id));
   const allocation = allocateScorePoints(Number(total), chosen.length);
-  const definitions = preview.model.standaloneAssessments.filter(
-    (item) =>
-      item.ownerId === preview.userId &&
-      preview.model.questionBanks.some(
-        (bank) => bank.scope === item.scope && canReadQuestionBank(preview.persona, bank, preview.userId),
-      ),
-  );
   function dirty() {
     navigation?.markDirty(STUDIO_ROUTES.studioAssessments, true);
-    setSaved(false);
-  }
-  function clear() {
-    setTitle("");
-    setSelected([]);
-    setEditing(null);
-    setError(null);
-    navigation?.markDirty(STUDIO_ROUTES.studioAssessments, false);
   }
   return (
-    <section className="space-y-5 rounded-card border border-border bg-surface p-5">
-      <header>
-        <h2 className="text-xl font-semibold">{t("title")}</h2>
-        <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
-      </header>
-      <QuestionBankManager />
+    <div className="space-y-5">
+      {editing ? null : (
+        <Selector
+          label={tBank("bank")}
+          placeholder={tBank("pickBank")}
+          value={bank?.id ?? ""}
+          onChange={(value) => {
+            preview.selectQuestionBank(value);
+            setSelected([]);
+          }}
+          options={writableBanks.map((item) => ({ value: item.id, label: item.name }))}
+        />
+      )}
       {bank ? (
         <form
           className="space-y-4"
@@ -88,8 +89,8 @@ export function StandaloneAssessmentBuilder() {
               preview.generation,
             );
             if (result.ok) {
-              clear();
-              setSaved(true);
+              navigation?.markDirty(STUDIO_ROUTES.studioAssessments, false);
+              onDone();
             } else setError(result.error);
           }}
         >
@@ -169,7 +170,7 @@ export function StandaloneAssessmentBuilder() {
             </p>
           ) : null}
           <div className="flex flex-wrap justify-end gap-2">
-            {editing ? <Button variant="secondary" label={t("cancel")} onClick={clear} /> : null}
+            <Button variant="secondary" label={t("cancel")} onClick={onDone} />
             <Button
               variant="primary"
               type="submit"
@@ -178,50 +179,7 @@ export function StandaloneAssessmentBuilder() {
             />
           </div>
         </form>
-      ) : (
-        <p className="text-sm text-fg-muted">{tFoundation("selectBank")}</p>
-      )}
-      {saved ? (
-        <p role="status" className="text-sm text-success">
-          {t("saved")}
-        </p>
       ) : null}
-      <ul className="divide-y divide-border">
-        {definitions.map((definition) => {
-          const latest = definition.revisions.at(-1);
-          if (!latest) return null;
-          return (
-            <li key={definition.id} className="space-y-3 py-4">
-              <h3 className="font-semibold">{latest.title}</h3>
-              <p className="text-sm text-fg-muted">
-                {t("published", {
-                  number: latest.number,
-                  points: scorePoints(
-                    Object.values(latest.pointUnits).reduce((sum, value) => sum + value, 0),
-                  ),
-                })}
-              </p>
-              <Button
-                variant="secondary"
-                size="sm"
-                label={t("newVersion")}
-                onClick={() => {
-                  setEditing(definition);
-                  setTitle(latest.title);
-                  setSelected([...latest.questionRevisionIds]);
-                  setTotal(
-                    String(
-                      scorePoints(Object.values(latest.pointUnits).reduce((sum, value) => sum + value, 0)),
-                    ),
-                  );
-                  preview.selectQuestionBank(latest.bankId);
-                  dirty();
-                }}
-              />
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    </div>
   );
 }

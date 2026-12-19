@@ -16,16 +16,13 @@ export function InstructorActivityPage() {
     locale = useLocale(),
     preview = useInstructorPreview();
   const [search, setSearch] = useState(""),
-    [course, setCourse] = useState(ALL),
     [action, setAction] = useState(ALL),
     [limit, setLimit] = useState(20);
   if (!instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ACTIVITY_READ))
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
-  const courses = preview.model.courses.filter(preview.canRead),
-    own = preview.model.activity.filter((row) => courses.some((item) => item.course.slug === row.courseSlug));
+  const own = preview.model.activity;
   const rows = own.filter(
     (row) =>
-      (course === ALL || row.courseSlug === course) &&
       (action === ALL || row.action === action) &&
       `${row.actor} ${row.target} ${row.reason}`.toLowerCase().includes(search.toLowerCase()),
   );
@@ -35,17 +32,8 @@ export function InstructorActivityPage() {
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 max-w-2xl text-sm text-fg-muted">{t("description")}</p>
       </header>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-2">
         <TextInput label={t("search")} value={search} onChange={setSearch} />
-        <Selector
-          label={t("course")}
-          value={course}
-          onChange={setCourse}
-          options={[
-            { value: ALL, label: t("all") },
-            ...courses.map((item) => ({ value: item.course.slug, label: item.course.title })),
-          ]}
-        />
         <Selector
           label={t("action")}
           value={action}

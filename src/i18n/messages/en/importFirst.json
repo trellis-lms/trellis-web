@@ -9,14 +9,10 @@
     "archive": "Archive bank",
     "archiveConfirm": "Archive this bank? Existing questions and assigned versions remain available, but no new questions can be added.",
     "save": "Save changes",
-    "myBanks": "My question banks",
     "backToLibrary": "Back to learning library",
-    "backToBanks": "Back to question banks",
     "unavailable": "This content is unavailable"
   },
   "definition": {
-    "title": "Independent assessments",
-    "description": "Prepare homework directly from saved bank questions. A published course is not required.",
     "name": "Assessment name",
     "total": "Total points",
     "savedTextOnly": "Only saved question content is included. Publishing freezes the selected question versions and scoring rules.",
@@ -28,9 +24,6 @@
     "allocationHelp": "Choose questions and a valid positive total. Points use two decimal places.",
     "publish": "Publish assessment version",
     "publishVersion": "Publish new version",
-    "saved": "Assessment version saved. Selected question content is now fixed.",
-    "published": "Version {number, number} · {points, number} points",
-    "newVersion": "Create a new version",
     "cancel": "Cancel"
   },
   "runtime": {
@@ -41,7 +34,6 @@
     "latePolicy": "Late submissions",
     "reject": "Reject after deadline",
     "untilClose": "Accept until session closes",
-    "noAssistance": "Assistance is disabled during this assessment.",
     "assigned": "Assigned assessments",
     "empty": "No assessments have been assigned to this account.",
     "limits": "Duration: {duration} minutes · Attempts: {attempts}",
@@ -75,10 +67,7 @@
     "runtimeAnswers": "Some responses do not match the published questions.",
     "runtimeLimit": "You have reached the attempt limit.",
     "assign": "Assign a published assessment",
-    "history": "Attempt history",
-    "personalPractice": "Personal practice",
-    "practiceScore": "Practice: {score} / {maximum} objective points. Written responses are ungraded.",
-    "samplePractice": "Sample practice"
+    "history": "Attempt history"
   },
   "import": {
     "back": "Back to question banks",

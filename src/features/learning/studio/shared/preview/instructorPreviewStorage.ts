@@ -1,0 +1,65 @@
+import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
+import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
+
+/**
+ * The mock has no backend, so the instructor sample (and the few options the owner picks) live in this
+ * browser's localStorage. The sample is one shared world, not one per account: the teacher and the
+ * students of the sample read and write the same rounds, hand-ins and results. Bump the version whenever a fixture or the model shape changes: a snapshot
+ * of another version is dropped and the sample is seeded again.
+ */
+export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 10, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
+const STORAGE_KEY = `${INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX}${INSTRUCTOR_PREVIEW_STORAGE.VERSION}`;
+
+export type InstructorPreviewSnapshot = {
+  version: typeof INSTRUCTOR_PREVIEW_STORAGE.VERSION;
+  model: InstructorModel;
+  classNow: string;
+  selectedBanks: Record<ContentArea, string>;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function isSnapshot(value: unknown): value is InstructorPreviewSnapshot {
+  return (
+    isRecord(value) &&
+    value.version === INSTRUCTOR_PREVIEW_STORAGE.VERSION &&
+    isRecord(value.model) &&
+    Array.isArray(value.model.teachingCohorts) &&
+    Array.isArray(value.model.assessmentSessions) &&
+    Array.isArray(value.model.questionBanks) &&
+    Array.isArray(value.model.videoLessons) &&
+    Array.isArray(value.model.wordReviews) &&
+    typeof value.classNow === "string" &&
+    isRecord(value.selectedBanks)
+  );
+}
+
+/** Null on the server, on a missing or unreadable entry, and on another version. */
+export function readInstructorSnapshot(): InstructorPreviewSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return isSnapshot(parsed) ? parsed : null;
+  } catch {
+    // Blocked storage or a corrupt entry: start from the seed.
+    return null;
+  }
+}
+
+export function writeInstructorSnapshot(snapshot: InstructorPreviewSnapshot): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Quota exceeded or storage blocked: the sample keeps working for this page view.
+  }
+}
+
+export function clearInstructorSnapshot(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing stored that could be cleared.
+  }
+}

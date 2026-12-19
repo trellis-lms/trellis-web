@@ -31,19 +31,17 @@ const KIND_ICONS: Record<ResourceKind, typeof FileText> = {
   template: LayoutTemplate,
 };
 
-const SAMPLE_COURSE_SLUG = "english-everyday-communication";
-
 /**
  * Each card links to the screen it talks about. Nothing here opens an article that does not exist:
  * the mock has no CMS, so a guide points at the part of the product it describes.
  */
 const KIND_TARGETS: Record<ResourceItem["key"], string> = {
-  gettingStarted: STUDIO_ROUTES.studioNewCourse,
-  courseDesign: STUDIO_ROUTES.studio,
+  gettingStarted: STUDIO_ROUTES.studioCohorts,
+  courseDesign: STUDIO_ROUTES.studioHome,
   assessmentDesign: STUDIO_ROUTES.studioQuestionBank,
   aiTutor: LEARNING_ROUTES.learn,
-  analytics: STUDIO_ROUTES.studioAnalytics,
-  accessibility: STUDIO_ROUTES.studioResources,
+  analytics: STUDIO_ROUTES.studioAssessments,
+  accessibility: STUDIO_ROUTES.studioQuestionBank,
 };
 
 const ARROW_CLASSES = "transition-transform duration-normal ease-emphasized group-hover:translate-x-1";
@@ -120,14 +118,14 @@ export function ResourcesPage() {
               variant="secondary"
               className="border-transparent"
               icon={<Icon icon={Search} size="sm" />}
-              href={LEARNING_ROUTES.search}
+              href={STUDIO_ROUTES.studioQuestionBank}
               label={t("helpSearch")}
             />
             <Button
               size="lg"
               variant="ghost"
               className="text-on-brand hover:bg-surface/15"
-              href={LEARNING_ROUTES.catalogCourse(SAMPLE_COURSE_SLUG)}
+              href={STUDIO_ROUTES.studioHome}
               label={t("helpSample")}
             />
           </>

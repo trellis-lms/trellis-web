@@ -1,0 +1,65 @@
+{
+  "gradeValue": "{score, number, ::.#}",
+  "scoreValue": "{score, number, ::.#}/{maximum, number, ::.#}",
+  "stats": {
+    "label": "你的数据",
+    "toDo": "待完成",
+    "handedIn": "已提交",
+    "waiting": "等待成绩",
+    "average": "平均分（满分 10）",
+    "rounds": "已布置试卷"
+  },
+  "home": {
+    "greeting": "你好，{name}",
+    "title": "本周概览",
+    "meta": "{classes, plural, =0 {尚未加入班级} other {# 个班级}} · {due, plural, =0 {暂无待完成} other {# 份试卷待完成}}",
+    "toDoTitle": "待完成",
+    "toDoEmpty": "目前没有待完成的任务。老师布置的新试卷会显示在这里。",
+    "seeAssignments": "全部作业",
+    "upcomingTitle": "即将开始",
+    "resultsTitle": "最新成绩",
+    "resultsEmpty": "还没有公布的成绩。老师公布后，分数会显示在这里。",
+    "seeResults": "全部成绩",
+    "classesTitle": "我的班级",
+    "seeClasses": "全部班级",
+    "waiting": "等待成绩"
+  },
+  "list": {
+    "title": "我的班级",
+    "intro": "老师邀请你加入的班级。打开班级可查看试卷和你的分数。",
+    "meta": "{count} 个班级 · {teachers} 位老师",
+    "empty": "你还没有加入班级",
+    "emptyHint": "向老师索取邀请码，然后在“加入班级”中输入。",
+    "archived": "已归档"
+  },
+  "join": {
+    "title": "加入班级",
+    "hint": "输入老师分享给你的邀请码。",
+    "code": "邀请码",
+    "submit": "加入班级",
+    "joined": "你已加入班级，班级已显示在列表中。"
+  },
+  "card": {
+    "teacher": "老师：{name}",
+    "members": "{count} 名学生",
+    "toDoBadge": "{count} 项待完成",
+    "nextDue": "下一项：{name} · 截止 {date}",
+    "nextOpen": "下一项：{name}",
+    "nothingDue": "该班级暂无待完成任务",
+    "more": "+{count}"
+  },
+  "detail": {
+    "back": "我的班级",
+    "notFound": "未找到班级",
+    "notFoundHint": "班级可能已被删除，或你已不是成员。",
+    "noDescription": "老师尚未填写说明。",
+    "teacherTitle": "老师",
+    "teacherNote": "关于本班的问题请在消息中提问。",
+    "classmatesTitle": "同学",
+    "you": "你",
+    "examsTitle": "本班试卷",
+    "examsEmpty": "老师还没有给本班布置试卷。",
+    "unavailable": "班级会在示例预览中显示。",
+    "message": "给老师发消息"
+  }
+}

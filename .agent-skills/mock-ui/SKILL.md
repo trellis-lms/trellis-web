@@ -30,6 +30,20 @@ Everything here is Markdown plus `npm` commands. No agent-specific step.
 
 ---
 
+## 0. Map the business chain before any screen
+
+A mock is only worth building as a step of a chain someone actually runs (for example: the teacher
+creates a class, the student joins with a code, the teacher assigns an exam, the student takes it,
+the teacher grades and publishes, the student reads the result). Before writing a screen, write down:
+
+- which step of which chain it is, and who uses it (teacher or student);
+- where its data comes from, and which later screen reads what it writes;
+- that both sides read the **same** mock store. A student page on its own fixture next to a
+  teacher page on the preview store breaks the chain, even if both look finished.
+
+If a screen is not a step of any chain, do not build it; if an existing one is not, remove it or
+hide it behind a flag. The current chains are in `docs/tasks/TL-203/business-flows-plan.md`.
+
 ## 1. Decide what is data and what is copy
 
 This decision shapes everything after it, and it is the one most often got wrong.
@@ -104,3 +118,31 @@ npm run typecheck && npm run lint && npm run i18n:check
 Then run the dev server and open **every** route. A mock that was never rendered is not done:
 layout nesting, overflow and empty branches only show up on screen. Check 375px and dark mode —
 tokens handle the colours, multi-column layouts do not handle themselves.
+
+## 7. Mistakes that reached the owner (do not repeat)
+
+- **A script that writes messages failed and nobody noticed**, so the page showed raw keys
+  (`teaching.classes.tabs.active`). Run Python with `python3 -X utf8` (Vietnamese text in a heredoc
+  breaks the default encoding), stop on a non-zero exit, and run `npm run typecheck` (it catches
+  missing keys) before you open the page.
+- **A sidebar link crossed areas.** The teacher's Messages pointed at `/learn/messages`, so one
+  click switched to the student area. Every nav `href` must sit under a route prefix of its own
+  area in `appAreas.ts`.
+- **Rows with many actions overlapped** (status, progress, three buttons). Give a row explicit
+  grid columns and let the actions wrap onto their own line below `sm`. Check the longest
+  Vietnamese labels at 375px and at desktop width.
+- **Hand-rolled overlap.** Negative-margin avatar stacks and rings drew text over avatars. Use
+  plain gaps.
+- **Screens built without the business.** Courses, study packs and a static analytics page were
+  mocked for a product that has no courses. See section 0.
+- **Copy register.** Vietnamese copy uses one glossary (học sinh, đề thi, lần giao đề, giao đề,
+  chấm, công bố) and reads academic, not translated. Avoid "học viên", "phiên", and "tham chiếu".
+- **A player that never loaded.** The YouTube player is allowed only on paths named in the
+  route-scoped CSP of `next.config.ts`, and a browser keeps the first document's policy across a
+  client-side navigation. A new page that embeds the player needs its path in that rule
+  (`youtube.constants.ts`) and links into it that load a new document.
+- **Date fields in UTC.** A `DateTimeInput` edits the app's wall clock: convert with
+  `toAppWallClock` / `parseAppWallClock` (`shared/lib/wallClock.ts`), never by slicing an ISO
+  string, or the field and the page show different hours.
+- **Shell chrome at 375px.** Check the top bar on every new detail page at phone width; the fix for
+  a wrapped trail goes in `AppTopBar`, not in the page.

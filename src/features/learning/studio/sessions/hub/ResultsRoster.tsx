@@ -1,0 +1,289 @@
+"use client";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Avatar } from "@astryxdesign/core/Avatar";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Selector } from "@astryxdesign/core/Selector";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { ToggleButton, ToggleButtonGroup } from "@astryxdesign/core/ToggleButton";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime } from "@/shared/lib/format";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { LayoutGrid, List, Search } from "@/ui/icons/lucide";
+import {
+  PARTICIPATION as P,
+  SESSION_FILTER_ALL as ALL,
+  SESSION_PROCTORING as PROCTORING,
+} from "@/entities/instructor/sessions/assessmentSession.constants";
+import {
+  participantAttempt,
+  participantResult,
+  participationStatus,
+  sessionMaximum,
+  sessionParticipantProfile,
+} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
+import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.types";
+import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
+import { SessionParticipants } from "../../participants/SessionParticipants";
+
+const VIEWS = { GRID: "grid", LIST: "list" } as const;
+const CARD_FIELDS = { TIMING: "timing", PROCTORING: "proctoring", COMMENT: "comment" } as const;
+type CardField = (typeof CARD_FIELDS)[keyof typeof CARD_FIELDS];
+const MS_PER_MINUTE = 60_000;
+// Score bands for the card colour, as a share of the paper's maximum.
+const SCORE_BANDS = { GOOD: 0.8, FAIR: 0.5 } as const;
+
+const DONE = new Set<string>([P.SUBMITTED, P.PENDING, P.READY, P.RELEASED]);
+const STATUS_BADGES: Record<string, "neutral" | "info" | "success" | "warning" | "error"> = {
+  [P.NOT_STARTED]: "neutral",
+  [P.IN_PROGRESS]: "info",
+  [P.SUBMITTED]: "success",
+  [P.PENDING]: "warning",
+  [P.READY]: "success",
+  [P.RELEASED]: "success",
+  [P.RESTRICTED]: "error",
+  [P.ABSENT]: "neutral",
+  [P.EXPIRED]: "warning",
+  [P.INVALIDATED]: "error",
+};
+
+const scoreTone = (score: number, maximum: number) =>
+  maximum <= 0
+    ? "text-fg"
+    : score / maximum >= SCORE_BANDS.GOOD
+      ? "text-success"
+      : score / maximum >= SCORE_BANDS.FAIR
+        ? "text-warning"
+        : "text-danger";
+
+/** Who has taken the session, as cards: the first thing an instructor checks after opening it. */
+export function ResultsRoster({ session }: { session: AssessmentSession }) {
+  const t = useTranslations("instructor.sessions"),
+    tHub = useTranslations("instructor.sessions.hub"),
+    locale = useLocale() as Locale,
+    preview = useInstructorPreview();
+  const [view, setView] = useState<string>(VIEWS.GRID),
+    [search, setSearch] = useState(""),
+    [cohort, setCohort] = useState(ALL),
+    [fields, setFields] = useState<CardField[]>([CARD_FIELDS.TIMING, CARD_FIELDS.COMMENT]),
+    [pickerOpen, setPickerOpen] = useState(false);
+  const maximum = sessionMaximum(preview.model, session);
+  // The attempt review only reads course rounds; a class round's hand-in opens on its written answer.
+  const reviewHref = (attempt: ReviewAttempt) => {
+    if (session.source.kind !== SOURCE.STANDALONE) return STUDIO_ROUTES.studioAttemptReview(attempt.id);
+    const submissionId = attempt.answers.find((answer) => answer.manualSubmissionId)?.manualSubmissionId;
+    return submissionId ? STUDIO_ROUTES.studioSubmission(submissionId) : null;
+  };
+  const rows = session.participants.flatMap((p) => {
+    const learner = sessionParticipantProfile(preview.model, session, p);
+    if (!learner) return [];
+    const status = participationStatus(preview.model, session, p);
+    return [
+      {
+        participant: p,
+        learner,
+        status,
+        attempt: participantAttempt(preview.model, session, p),
+        result: DONE.has(status) ? participantResult(preview.model, session, p) : null,
+      },
+    ];
+  });
+  const submitted = rows.filter((r) => DONE.has(r.status)).length;
+  const visible = rows
+    .filter(
+      (r) =>
+        (cohort === ALL || r.learner.cohortId === cohort) &&
+        `${r.learner.name} ${r.learner.email}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
+    )
+    // Submitted first, so the cards worth opening are on top.
+    .sort(
+      (a, b) =>
+        Number(DONE.has(b.status)) - Number(DONE.has(a.status)) ||
+        a.learner.name.localeCompare(b.learner.name),
+    );
+  const cohorts = preview.model.teachingCohorts.filter((c) => rows.some((r) => r.learner.cohortId === c.id));
+  return (
+    <section className="min-w-0 space-y-4">
+      <header className="flex min-w-0 flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-xl font-semibold">{tHub("rosterTitle")}</h2>
+          <p className="mt-1 text-sm text-fg-muted">
+            {tHub("rosterCount", { submitted, total: rows.length })}
+          </p>
+        </div>
+        <ToggleButtonGroup
+          label={tHub("view")}
+          type="single"
+          size="sm"
+          value={view}
+          onChange={(value) => {
+            if (typeof value === "string") setView(value);
+          }}
+        >
+          <ToggleButton
+            value={VIEWS.GRID}
+            label={tHub("grid")}
+            icon={<Icon icon={LayoutGrid} size="sm" />}
+            isIconOnly
+          />
+          <ToggleButton
+            value={VIEWS.LIST}
+            label={tHub("list")}
+            icon={<Icon icon={List} size="sm" />}
+            isIconOnly
+          />
+        </ToggleButtonGroup>
+      </header>
+
+      {view === VIEWS.LIST ? (
+        <SessionParticipants session={session} />
+      ) : (
+        <>
+          <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_auto] sm:items-end">
+            <TextInput
+              label={t("search")}
+              isLabelHidden
+              placeholder={tHub("searchPlaceholder")}
+              startIcon={Search}
+              value={search}
+              onChange={setSearch}
+            />
+            <Selector
+              label={t("group")}
+              isLabelHidden
+              value={cohort}
+              onChange={setCohort}
+              options={[
+                { value: ALL, label: t("anyGroup") },
+                ...cohorts.map((c) => ({ value: c.id, label: c.name })),
+              ]}
+            />
+            <Button
+              variant="secondary"
+              label={tHub("cardFields")}
+              onClick={() => setPickerOpen((open) => !open)}
+            />
+          </div>
+
+          {pickerOpen ? (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-card border border-border bg-info-subtle px-4 py-3">
+              <p className="text-sm font-medium">{tHub("cardFieldsTitle")}</p>
+              {Object.values(CARD_FIELDS).map((field) => (
+                <CheckboxInput
+                  key={field}
+                  size="sm"
+                  label={tHub(`fields.${field}`)}
+                  value={fields.includes(field)}
+                  onChange={(on) => setFields(on ? [...fields, field] : fields.filter((f) => f !== field))}
+                />
+              ))}
+              <Button size="sm" variant="primary" label={tHub("done")} onClick={() => setPickerOpen(false)} />
+            </div>
+          ) : null}
+
+          {visible.length ? (
+            <ul className="grid min-w-0 items-start gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+              {visible.map(({ learner, status, attempt, result }) => {
+                const done = DONE.has(status);
+                const minutes =
+                  attempt?.startedAt && attempt.submittedAt
+                    ? Math.max(
+                        1,
+                        Math.round(
+                          (Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / MS_PER_MINUTE,
+                        ),
+                      )
+                    : null;
+                return (
+                  <li
+                    key={learner.id}
+                    className={`min-w-0 rounded-card border p-4 transition-colors duration-fast ${
+                      done
+                        ? "border-border bg-surface hover:border-border-strong"
+                        : "border-transparent bg-surface-sunken"
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-start gap-3">
+                      <Avatar name={learner.name} size="md" />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{learner.name}</p>
+                        <p className="truncate text-xs text-fg-muted">
+                          {cohorts.find((c) => c.id === learner.cohortId)?.name ?? learner.email}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={STATUS_BADGES[status] ?? "neutral"}
+                        label={t(`participation.${status}`)}
+                      />
+                    </div>
+                    {done ? (
+                      <div className="mt-4 space-y-3">
+                        <p className="flex items-baseline gap-2">
+                          {result && !result.pending ? (
+                            <>
+                              <span className={`text-2xl font-semibold ${scoreTone(result.score, maximum)}`}>
+                                {result.score}
+                              </span>
+                              <span className="text-sm text-fg-muted">/ {maximum}</span>
+                            </>
+                          ) : (
+                            <span className="text-sm text-fg-muted">{t("pending")}</span>
+                          )}
+                        </p>
+                        {fields.includes(CARD_FIELDS.TIMING) ? (
+                          <dl className="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                              <dt className="text-fg-muted">{tHub("duration")}</dt>
+                              <dd className="font-medium">
+                                {minutes === null ? "—" : tHub("minutes", { count: minutes })}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="text-fg-muted">{tHub("submittedAt")}</dt>
+                              <dd className="font-medium">
+                                {attempt?.submittedAt ? formatDateTime(attempt.submittedAt, locale) : "—"}
+                              </dd>
+                            </div>
+                          </dl>
+                        ) : null}
+                        {fields.includes(CARD_FIELDS.PROCTORING) ? (
+                          <p className="text-xs text-fg-muted">
+                            {session.settings.delivery.proctoring === PROCTORING.OFF
+                              ? tHub("proctoringOff")
+                              : tHub("screenExits", { count: 0 })}
+                          </p>
+                        ) : null}
+                        {fields.includes(CARD_FIELDS.COMMENT) ? (
+                          <p className="text-xs text-fg-muted">{tHub("noComment")}</p>
+                        ) : null}
+                        {attempt && reviewHref(attempt) ? (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            label={tHub("openAttempt")}
+                            href={reviewHref(attempt) ?? undefined}
+                          />
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <EmptyState
+              title={rows.length ? t("empty") : tHub("emptyTitle")}
+              description={tHub("emptyDescription")}
+            />
+          )}
+        </>
+      )}
+    </section>
+  );
+}

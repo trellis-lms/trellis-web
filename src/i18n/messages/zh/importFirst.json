@@ -9,14 +9,10 @@
     "archive": "归档题库",
     "archiveConfirm": "归档此题库？现有题目和已布置的版本仍保留，但无法添加新题目。",
     "save": "保存更改",
-    "myBanks": "我的题库",
     "backToLibrary": "返回学习资料库",
-    "backToBanks": "返回题库",
     "unavailable": "此内容不可用"
   },
   "definition": {
-    "title": "独立测评",
-    "description": "直接使用题库中已保存的题目准备作业，无需发布课程。",
     "name": "测评名称",
     "total": "总分",
     "savedTextOnly": "仅包含已保存的题目内容。发布后将固定所选题目版本和评分规则。",
@@ -28,9 +24,6 @@
     "allocationHelp": "选择题目并输入有效的正数总分。分值最多保留两位小数。",
     "publish": "发布测评版本",
     "publishVersion": "发布新版本",
-    "saved": "测评版本已保存，所选题目内容现已固定。",
-    "published": "版本 {number, number} · {points, number} 分",
-    "newVersion": "创建新版本",
     "cancel": "取消"
   },
   "runtime": {
@@ -41,7 +34,6 @@
     "latePolicy": "迟交政策",
     "reject": "截止后拒绝",
     "untilClose": "关闭前允许提交",
-    "noAssistance": "此测评期间不提供辅助。",
     "assigned": "已分配的测评",
     "empty": "此账号尚未收到测评。",
     "limits": "时长：{duration} 分钟 · 次数：{attempts}",
@@ -75,10 +67,7 @@
     "runtimeAnswers": "部分回答与已发布题目不符。",
     "runtimeLimit": "已达到作答次数限制。",
     "assign": "分配已发布的测评",
-    "history": "作答历史",
-    "personalPractice": "个人练习",
-    "practiceScore": "练习：{score} / {maximum} 客观题分数，书面回答未评分。",
-    "samplePractice": "示例练习"
+    "history": "作答历史"
   },
   "import": {
     "back": "返回题库",

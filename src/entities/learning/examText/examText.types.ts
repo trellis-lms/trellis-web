@@ -1,4 +1,6 @@
+import type { QuestionPayload } from "@/entities/learning/assessment/question.types";
 import type {
+  EXAM_BANK_ISSUES,
   EXAM_ISSUES,
   EXAM_KEYWORD_SETS,
   EXAM_QUESTION_TYPES,
@@ -55,3 +57,10 @@ export type ExamToken = { text: string; tone: ExamTokenTone };
 export type ExamInfo = { durationMinutes: number; attempts: number; subject: string };
 
 export type ExamBankEntry = { id: string; subject: string; topic: string; question: ExamQuestion };
+
+export type ExamBankIssueCode = (typeof EXAM_BANK_ISSUES)[keyof typeof EXAM_BANK_ISSUES];
+export type ExamBankIssue = { questionKey: string; number: number; code: ExamBankIssueCode };
+export type ExamBankMapping = {
+  items: { question: ExamQuestion; payload: QuestionPayload }[];
+  issues: ExamBankIssue[];
+};

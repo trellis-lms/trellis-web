@@ -1,0 +1,112 @@
+{
+  "assignments": {
+    "title": "Assignments",
+    "description": "Exams and video lessons your teacher gave your classes, soonest due first.",
+    "summary": "Assignments by status",
+    "emptyTitle": "Nothing assigned yet",
+    "emptyNote": "When a teacher assigns an exam to one of your classes, it shows up here.",
+    "emptyAction": "Go to my classes",
+    "sections": {
+      "toDo": "To do",
+      "upcoming": "Upcoming",
+      "done": "Done"
+    }
+  },
+  "round": {
+    "status": {
+      "toDo": "To do",
+      "inProgress": "In progress",
+      "upcoming": "Upcoming",
+      "handedIn": "Handed in",
+      "missed": "Closed"
+    },
+    "handedInAt": "Handed in {date}",
+    "opensAt": "Opens {date}",
+    "notScheduled": "Not scheduled yet",
+    "closedAt": "Closed {date}",
+    "closed": "Closed",
+    "dueAt": "Due {date}",
+    "closesAt": "Closes {date}",
+    "noDeadline": "No deadline",
+    "viewResult": "View result",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "waiting": "Awaiting result",
+    "completed": "Completed",
+    "completedAt": "Completed {date}"
+  },
+  "detail": {
+    "window": "Opens {opens} · closes {closes}",
+    "noWindow": "Open any time",
+    "viewResult": "View result",
+    "notFoundTitle": "Assignment not found",
+    "notFoundNote": "This assignment does not exist or is not for you.",
+    "anytime": "Open any time",
+    "neverCloses": "Does not close",
+    "late": {
+      "reject": "Late work is not accepted",
+      "untilClose": "Late work accepted until it closes"
+    },
+    "minutes": "{count} minutes",
+    "unlimited": "No limit",
+    "attemptsOf": "{used} of {max} attempts used",
+    "attemptsOpen": "{used} used · no limit",
+    "paper": "{count} questions · {maximum, number, ::.#} points",
+    "teacher": "Teacher: {name}",
+    "lessonQuiz": "This is the end-of-lesson quiz of the video lesson “{title}”. Open the lesson again",
+    "purpose": "Purpose",
+    "modes": {
+      "exam": "Exam",
+      "practice": "Practice",
+      "homework": "Homework"
+    },
+    "facts": {
+      "opens": "Opens",
+      "closes": "Closes",
+      "due": "Due",
+      "duration": "Time to answer",
+      "attempts": "Attempts",
+      "paper": "Paper"
+    }
+  },
+  "results": {
+    "title": "Results",
+    "description": "The papers you handed in. A score shows once your teacher publishes the results.",
+    "summary": "Results at a glance",
+    "emptyTitle": "No hand-ins yet",
+    "emptyNote": "Hand in an assignment and its result will show here.",
+    "emptyAction": "See assignments",
+    "stats": {
+      "handedIn": "Handed in",
+      "waiting": "Waiting",
+      "average": "Average (out of 10)"
+    },
+    "handedInAt": "Handed in {date}",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "waitingBadge": "Waiting for result"
+  },
+  "result": {
+    "score": "Score",
+    "handedInAt": "Handed in {date}",
+    "notFoundTitle": "Result not found",
+    "notFoundNote": "This hand-in does not exist or is not yours.",
+    "waitingTitle": "Waiting for your teacher to publish",
+    "waitingNote": "Your paper is handed in. The score and feedback appear here once your teacher has graded it and published the results.",
+    "byQuestion": "By question",
+    "question": "Question {number}",
+    "outOf": "Up to {maximum} points",
+    "feedback": "Teacher's feedback",
+    "answersWithheld": "Your teacher has not published the points and answers per question."
+  },
+  "paper": {
+    "title": "Your paper",
+    "start": "Start the paper",
+    "continue": "Continue the paper",
+    "again": "Start a new attempt",
+    "restricted": "You are restricted in this round. Ask your teacher if you need to take it.",
+    "noAttemptsLeft": "You have used all your attempts.",
+    "attempts": "Your attempts",
+    "startedAt": "Started {date}",
+    "submittedAt": "Handed in {date}",
+    "waiting": "Waiting for results"
+  }
+}

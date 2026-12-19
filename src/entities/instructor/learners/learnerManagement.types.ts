@@ -8,26 +8,21 @@ import type {
 export type LearnerState = (typeof LEARNER_STATES)[keyof typeof LEARNER_STATES];
 export type LearnerAction = (typeof LEARNER_ACTIONS)[keyof typeof LEARNER_ACTIONS];
 export type ManagementError = (typeof MANAGEMENT_ERRORS)[keyof typeof MANAGEMENT_ERRORS];
-export type ManagedLearner = {
+/** One student of the teacher, however many classes they sit in. Derived, never stored. */
+export type ClassStudent = {
   id: string;
-  learnerUserId: string;
   name: string;
   email: string;
-  courseSlug: string;
-  cohortId: string;
-  versionId: string;
+  classes: { id: string; name: string }[];
   state: LearnerState;
-  revision: number;
   progress: number;
-  joinedAt: string | null;
-  lastActiveAt: string | null;
-  invitationAttempts: number;
   reason: string;
 };
+/** The only per-student state the store keeps; everything else comes from class membership. */
+export type SuspendedLearner = { id: string; reason: string };
 export type InstructorActivity = {
   resourceId?: string;
   id: string;
-  courseSlug?: string;
   action:
     (typeof ACTIVITY_KINDS)[keyof typeof ACTIVITY_KINDS] | LearnerAction | SessionAction | "workspaceOpened";
   actor: string;
@@ -36,18 +31,9 @@ export type InstructorActivity = {
   reason: string;
   outcome: "success" | "failed" | "denied";
 };
-export type LearnerInput = {
-  name: string;
-  email: string;
-  courseSlug: string;
-  cohortId: string;
-  versionId: string;
-};
 export type LearnerCommand = {
   kind: LearnerAction;
   target: string;
-  expectedRevision: number;
-  input?: LearnerInput;
   reason: string;
   confirmed: boolean;
 };

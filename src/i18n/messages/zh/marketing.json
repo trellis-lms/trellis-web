@@ -1,37 +1,4 @@
 {
-  "catalog": {
-    "meta": {
-      "title": "课程"
-    },
-    "eyebrow": "课程目录",
-    "title": "找到与你实际时间相匹配的课程",
-    "subtitle": "每门课程都写明难度、时长，以及学完后你能做到什么。",
-    "searchLabel": "在目录中搜索",
-    "searchPlaceholder": "搜索课程或技能…",
-    "filterTopic": "主题",
-    "filterLevel": "难度",
-    "all": "全部",
-    "topics": {
-      "language": "语言",
-      "business": "职场",
-      "academic": "学术",
-      "data": "数据"
-    },
-    "resultCount": "{count, plural, =0 {暂无课程} other {# 门课程}}",
-    "emptyTitle": "没有符合筛选条件的课程",
-    "emptyBody": "请去掉一个筛选条件，或者搜索更宽泛的关键词。",
-    "clearFilters": "清除筛选"
-  },
-  "card": {
-    "bestseller": "热门",
-    "ratingCount": "({count})",
-    "meta": "{level} • {weeks} 周",
-    "learnersCount": "{count} 名学员",
-    "weeksCount": "{count} 周",
-    "viewCourse": "查看课程",
-    "taughtBy": "讲师 {name}",
-    "factsLabel": "课程信息"
-  },
   "educators": {
     "meta": {
       "title": "面向教师"

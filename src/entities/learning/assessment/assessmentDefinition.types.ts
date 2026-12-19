@@ -1,28 +1,13 @@
-import type { ClassroomSource } from "../classroom/classroom.types";
-import type { StudyPackAssessmentSource } from "../studyPacks/studyPack.types";
 import type { InstructorScope } from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
 import type { SCORING_POLICIES } from "./scoring.constants";
-export type CourseAssessmentSource = {
-  kind: typeof ASSESSMENT_SOURCE_KINDS.COURSE;
-  courseSlug: string;
-  versionId: string;
-  assessmentId: string;
-};
 export type StandaloneAssessmentSource = {
   kind: typeof ASSESSMENT_SOURCE_KINDS.STANDALONE;
   assessmentId: string;
   pinnedRevisionId: string;
 };
-import type { PersonalPracticeSource } from "../personalization/examPrep.types";
-import type { WorkbookAssessmentSource } from "../workbooks/workbook.types";
-export type AssessmentSource =
-  | ClassroomSource
-  | WorkbookAssessmentSource
-  | PersonalPracticeSource
-  | CourseAssessmentSource
-  | StandaloneAssessmentSource
-  | StudyPackAssessmentSource;
+/** Every round delivers a standalone exam; the other sources went with courses, packs and workbooks. */
+export type AssessmentSource = StandaloneAssessmentSource;
 export type StandaloneAssessmentRevision = Readonly<{
   id: string;
   number: number;

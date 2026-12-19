@@ -9,14 +9,10 @@
     "archive": "Lưu trữ ngân hàng",
     "archiveConfirm": "Lưu trữ ngân hàng này? Câu hỏi và phiên bản đã giao vẫn được giữ, nhưng không thể thêm câu hỏi mới.",
     "save": "Lưu thay đổi",
-    "myBanks": "Ngân hàng câu hỏi của tôi",
     "backToLibrary": "Về thư viện học tập",
-    "backToBanks": "Về ngân hàng câu hỏi",
     "unavailable": "Không thể truy cập nội dung này"
   },
   "definition": {
-    "title": "Bài kiểm tra độc lập",
-    "description": "Chuẩn bị bài tập trực tiếp từ câu hỏi đã lưu. Không cần xuất bản khóa học.",
     "name": "Tên bài kiểm tra",
     "total": "Tổng điểm",
     "savedTextOnly": "Chỉ dùng nội dung câu hỏi đã lưu. Xuất bản sẽ cố định phiên bản câu hỏi và quy tắc chấm điểm đã chọn.",
@@ -28,9 +24,6 @@
     "allocationHelp": "Chọn câu hỏi và tổng điểm dương hợp lệ. Điểm có tối đa hai chữ số thập phân.",
     "publish": "Xuất bản phiên bản bài kiểm tra",
     "publishVersion": "Xuất bản phiên bản mới",
-    "saved": "Đã lưu phiên bản bài kiểm tra. Nội dung câu hỏi được chọn đã cố định.",
-    "published": "Phiên bản {number, number} · {points, number} điểm",
-    "newVersion": "Tạo phiên bản mới",
     "cancel": "Hủy"
   },
   "runtime": {
@@ -41,7 +34,6 @@
     "latePolicy": "Nộp muộn",
     "reject": "Từ chối sau hạn nộp",
     "untilClose": "Chấp nhận đến khi đóng phiên",
-    "noAssistance": "Không có trợ giúp trong bài đánh giá này.",
     "assigned": "Bài đánh giá được giao",
     "empty": "Tài khoản này chưa được giao bài đánh giá.",
     "limits": "Thời lượng: {duration} phút · Số lượt: {attempts}",
@@ -75,10 +67,7 @@
     "runtimeAnswers": "Một số câu trả lời không khớp câu hỏi đã công bố.",
     "runtimeLimit": "Đã đạt giới hạn số lượt làm.",
     "assign": "Giao đề đã công bố",
-    "history": "Lịch sử bài làm",
-    "personalPractice": "Luyện tập cá nhân",
-    "practiceScore": "Luyện tập: {score} / {maximum} điểm khách quan. Câu trả lời tự luận chưa được chấm.",
-    "samplePractice": "Luyện tập mẫu"
+    "history": "Lịch sử bài làm"
   },
   "import": {
     "back": "Về ngân hàng câu hỏi",

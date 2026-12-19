@@ -11,9 +11,6 @@ export const QUESTION_ACTIONS = {
   CREATE: "createQuestion",
   SAVE: "saveQuestion",
   REVISE: "reviseQuestion",
-  ADD: "addQuestion",
-  REMOVE: "removeQuestion",
-  PIN: "pinQuestion",
 } as const;
 export const QUESTION_FILTER_ALL = "all";
 export const QUESTION_FILTER_STATES = {
@@ -23,13 +20,10 @@ export const QUESTION_FILTER_STATES = {
   VIEW_ONLY: "viewOnly",
 } as const;
 export const NEW_QUESTION_DRAFT_KEY = "newQuestion";
-export const QUESTION_USE_KINDS = {
-  STANDALONE: "standalone",
-  ASSESSMENT: "assessment",
-  EDITION: "edition",
-  ATTEMPT: "attempt",
-  ARCHIVED: "archived",
-} as const;
+export const QUESTION_USE_KINDS = { STANDALONE: "standalone" } as const;
 
 export const newQuestionDraftKey = (bankId: string | undefined) =>
   `${NEW_QUESTION_DRAFT_KEY}:${bankId ?? ""}`;
+
+/** Who the sample attributes a question edit to when no teacher name is known. */
+export const QUESTION_AUTHOR = "Noor Ali";

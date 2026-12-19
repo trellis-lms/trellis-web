@@ -55,6 +55,33 @@ Câu 15. Thuộc tính dùng để chỉ đường dẫn ảnh là
 Đáp án: src
 `;
 
+export const EXAM_SAMPLE_GRAMMAR = `Part 1: Single choice
+Question 1. She ___ to the library every Saturday.
+    A. go   *B. goes   C. going   D. gone
+Question 2. They have lived here ___ 2019.
+    A. for   B. during   *C. since   D. while
+Question 3. If it rains tomorrow, we ___ the picnic.
+    A. cancel   *B. will cancel   C. cancelled   D. would cancelled
+Question 4. Choose the correct sentence.
+    A. He don't like tea.   *B. He doesn't like tea.   C. He not like tea.   D. He doesn't likes tea.
+
+Part 2: Multiple choice
+Question 5. Which words are articles?
+    *A. a   *B. the   C. some   *D. an
+Question 6. Which sentences are in the past tense?
+    *A. I walked home.   B. I walk home.   *C. She was tired.   D. She is tired.
+
+Part 3: True / False
+Question 7. About the present perfect
+    *a) It uses have or has plus a past participle   b) It always names the exact time
+    *c) It can link the past to now   d) It cannot be used in questions
+
+Part 4: Fill in the blank
+Question 8. The past tense of the verb "go" is
+Answer: went
+Explanation: "Go" is irregular, so the past tense is not "goed".
+`;
+
 export const EXAM_TEMPLATES: Readonly<Record<ExamQuestionType | "full", string>> = {
   [Q.SINGLE]: `Câu 1. Nội dung câu hỏi?
     *A. Đáp án đúng   B. Đáp án sai
@@ -165,3 +192,27 @@ export const ARENA_PLAYERS: readonly { name: string; accuracy: number }[] = [
 
 /** Where the mock learner starts, so the progress bar is not empty on first sight. */
 export const GAME_PROGRESS_SEED = { xp: 240, streakDays: 4 } as const;
+
+/** The two exams the instructor story is built on: the same texts the builder's samples use. */
+export const SAMPLE_EXAMS = {
+  WEB: {
+    key: "web-fundamentals",
+    title: "Web fundamentals · HTML, CSS and SQL",
+    subject: "Web",
+    totalPoints: 100,
+    text: EXAM_SAMPLE_FULL,
+  },
+  GRAMMAR: {
+    key: "english-grammar",
+    title: "English grammar · quick check",
+    subject: "English",
+    totalPoints: 40,
+    text: EXAM_SAMPLE_GRAMMAR,
+  },
+} as const;
+export type SampleExam = (typeof SAMPLE_EXAMS)[keyof typeof SAMPLE_EXAMS];
+/** The sample behind a published exam, found by title: a saved exam keeps its questions, not its text. */
+export const sampleExamByTitle = (title: string): SampleExam | undefined =>
+  Object.values(SAMPLE_EXAMS).find((exam) => exam.title === title);
+export const sampleExamByKey = (key: string | undefined): SampleExam | undefined =>
+  Object.values(SAMPLE_EXAMS).find((exam) => exam.key === key);

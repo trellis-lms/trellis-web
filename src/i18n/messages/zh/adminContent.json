@@ -96,7 +96,6 @@
   "updateSearch": "请求更新搜索",
   "reindexScopeNote": "此操作使用现有运维流程更新组织的关联搜索集，并非独立的单文档索引流程。",
   "uploadWorkflowNote": "新上传和处理仍由现有文档审批流程负责，请来源所有者通过该流程提交。",
-  "documentWorkflow": "打开文档流程",
   "qualityChecks": "已登记质量检查",
   "qualitySample": "{checked} 个样例片段中有 {accepted} 个通过登记检查。",
   "noQualityEvidence": "尚未登记质量检查证据。",

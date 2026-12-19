@@ -22,6 +22,8 @@ export type NavItemDef = {
   mode?: NavMode;
   /** Active on `href` and everything below it, not only on `href` itself. */
   matchDescendants?: boolean;
+  /** Other paths whose pages belong to this entry though their URL sits elsewhere (and everything below them). */
+  alsoMatches?: readonly string[];
   hasDot?: boolean;
 };
 
@@ -29,6 +31,11 @@ export type NavGroupDef = {
   /** `null` for the first group, which carries no heading. */
   titleKey: NavGroupKey | null;
   items: readonly NavItemDef[];
+  /**
+   * Secondary entries: the heading becomes a toggle and the list starts folded unless the current
+   * page is inside it, so the area's main chain stays in view.
+   */
+  foldable?: boolean;
 };
 
 /** A URL prefix and the release flag that opens it; `null` means always open. */

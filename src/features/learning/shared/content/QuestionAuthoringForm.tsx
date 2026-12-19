@@ -101,7 +101,6 @@ export function QuestionAuthoringForm({
         : {
             kind: QUESTION_ACTIONS.CREATE,
             bankId: draft.bankId,
-            courseSlug: draft.courseSlug,
             creationKey: draft.creationKey,
             value: input,
           };
@@ -130,20 +129,6 @@ export function QuestionAuthoringForm({
               onChange={(bankId) => preview.selectQuestionBank(bankId, area)}
             />
           ) : null}
-          <Selector
-            label={t("course")}
-            value={draft.courseSlug ?? ""}
-            options={[
-              ...(draft.bankId ? [{ value: "", label: tBank("withoutCourse") }] : []),
-              ...preview.model.courses
-                .filter(preview.canRead)
-                .map((course) => ({ value: course.course.slug, label: course.course.title })),
-            ]}
-            onChange={(courseSlug) =>
-              preview.updateQuestionDraft(key, { ...draft, courseSlug: courseSlug || null }, area)
-            }
-            isDisabled={pending}
-          />
         </>
       ) : null}
       {draft.bankId ? (

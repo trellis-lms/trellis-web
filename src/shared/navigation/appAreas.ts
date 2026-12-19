@@ -2,22 +2,14 @@ import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.const
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { CALENDAR_ROUTES } from "@/shared/constants/routes/calendar.routes";
-import { CLASSROOM_ROUTES } from "@/shared/constants/routes/classroom.routes";
-import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
-import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
-import { PRACTICE_MODE_ROUTES } from "@/shared/constants/routes/practiceMode.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
-import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { AREA_IDS, NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, NavItemDef, RouteRule } from "./appAreas.types";
 
-const LIVE = NAV_MODES.LIVE;
 const FIXTURE = NAV_MODES.FIXTURE;
 
 /**
@@ -34,117 +26,45 @@ export const APP_AREAS: readonly AreaDef[] = [
     entry: null,
     routes: [
       { prefix: LEARNING_ROUTES.learn, feature: "learning" },
-      { prefix: "/assessments", feature: "learning" },
-      { prefix: LEARNING_ROUTES.search, feature: "search" },
-      { prefix: OVERVIEW_ROUTES.home, feature: "overview" },
       { prefix: VIDEO_STUDY_ROUTES.library, feature: "video" },
-      { prefix: CALENDAR_ROUTES.home, feature: null },
       { prefix: NOTIFICATION_ROUTES.notifications, feature: null },
       { prefix: AUTH_ROUTES.account, feature: null },
-      { prefix: "/learner-preview", feature: "learnerPreview" },
     ],
     groups: [
       {
         titleKey: null,
         items: [
+          { labelKey: "dashboard", href: LEARNING_ROUTES.learn, icon: "home" },
           {
-            labelKey: "video",
-            href: VIDEO_STUDY_ROUTES.library,
-            icon: "clapperboard",
+            labelKey: "myClasses",
+            href: LEARNING_ROUTES.myClasses,
+            icon: "users",
             matchDescendants: true,
           },
-          { labelKey: "calendar", href: CALENDAR_ROUTES.home, icon: "calendar" },
-          {
-            labelKey: "adminNotifications",
-            href: NOTIFICATION_ROUTES.notifications,
-            icon: "bell",
-            permission: PERMISSIONS.NOTIFICATION_READ,
-            matchDescendants: true,
-          },
-          { labelKey: "dashboard", href: LEARNING_ROUTES.learn, icon: "home", mode: LIVE },
-          { labelKey: "myCourses", href: LEARNING_ROUTES.myCourses, icon: "bookOpen", mode: LIVE },
-          { labelKey: "myClasses", href: LEARNING_ROUTES.myClasses, icon: "users", mode: LIVE },
           {
             labelKey: "assignmentsAndTests",
             href: LEARNING_ROUTES.assignments,
             icon: "clipboardCheck",
-            mode: LIVE,
+            matchDescendants: true,
           },
-          { labelKey: "catalog", href: LEARNING_ROUTES.catalog, icon: "layoutGrid", mode: LIVE },
           {
-            labelKey: "messages",
-            href: LEARNING_ROUTES.learnMessages,
-            icon: "messageSquare",
-            hasDot: true,
-            mode: LIVE,
+            labelKey: "results",
+            href: LEARNING_ROUTES.results,
+            icon: "listChecks",
+            matchDescendants: true,
           },
-          { labelKey: "dashboard", href: R.home, icon: "home", mode: FIXTURE },
-          { labelKey: "myCourses", href: R.courses, icon: "bookOpen", mode: FIXTURE, matchDescendants: true },
-          { labelKey: "myClasses", href: R.classes, icon: "users", mode: FIXTURE },
-          { labelKey: "assignmentsAndTests", href: R.assignments, icon: "clipboardCheck", mode: FIXTURE },
-          { labelKey: "catalog", href: LEARNING_ROUTES.catalog, icon: "library", mode: FIXTURE },
-          {
-            labelKey: "messages",
-            href: LEARNING_ROUTES.learnMessages,
-            icon: "messageSquare",
-            hasDot: true,
-            mode: FIXTURE,
-          },
-          { labelKey: "classroom", href: CLASSROOM_ROUTES.learning, icon: "messageSquare", mode: FIXTURE },
+          { labelKey: "messages", href: LEARNING_ROUTES.learnMessages, icon: "messageSquare", hasDot: true },
         ],
       },
       {
         titleKey: "selfStudy",
+        foldable: true,
         items: [
-          { labelKey: "progress", href: LEARNING_ROUTES.learnProgress, icon: "barChart3", mode: LIVE },
-          { labelKey: "achievements", href: LEARNING_ROUTES.learnAchievements, icon: "award" },
-          { labelKey: "notes", href: LEARNING_ROUTES.learnNotes, icon: "fileText" },
-          { labelKey: "bookmarks", href: LEARNING_ROUTES.learnBookmarks, icon: "bookmark" },
-          { labelKey: "studyPlan", href: LEARNING_ROUTES.learnStudyPlan, icon: "calendar", mode: LIVE },
+          { labelKey: "practiceReview", href: LEARNING_ROUTES.review, icon: "rotateCcw" },
           {
-            labelKey: "practiceModes",
-            href: PRACTICE_MODE_ROUTES.learning,
-            icon: "rotateCcw",
-            mode: FIXTURE,
-          },
-          { labelKey: "studyPacks", href: STUDY_PACK_ROUTES.learning, icon: "bookOpen", mode: FIXTURE },
-          { labelKey: "progress", href: R.progress, icon: "barChart3", mode: FIXTURE },
-          { labelKey: "studyPlan", href: R.studyPlan, icon: "calendar", mode: FIXTURE },
-          {
-            labelKey: "practiceLibrary",
-            href: R.library,
-            icon: "library",
-            mode: FIXTURE,
-            matchDescendants: true,
-          },
-          { labelKey: "workbooks", href: WORKBOOK_ROUTES.learning, icon: "bookOpen", mode: FIXTURE },
-          { labelKey: "revisions", href: WORKBOOK_ROUTES.revisions, icon: "rotateCcw", mode: FIXTURE },
-          {
-            labelKey: "practiceReview",
-            href: R.review,
-            icon: "rotateCcw",
-            mode: FIXTURE,
-            matchDescendants: true,
-          },
-          {
-            labelKey: "aiTutor",
-            href: R.tutor,
-            icon: "messageSquare",
-            mode: FIXTURE,
-            matchDescendants: true,
-          },
-          {
-            labelKey: "pronunciation",
-            href: R.pronunciation,
-            icon: "mic",
-            mode: FIXTURE,
-            matchDescendants: true,
-          },
-          {
-            labelKey: "privacy",
-            href: R.settings,
-            icon: "shieldCheck",
-            mode: FIXTURE,
+            labelKey: "video",
+            href: VIDEO_STUDY_ROUTES.library,
+            icon: "clapperboard",
             matchDescendants: true,
           },
         ],
@@ -154,51 +74,55 @@ export const APP_AREAS: readonly AreaDef[] = [
   {
     id: AREA_IDS.INSTRUCTOR,
     entry: null,
-    routes: [
-      { prefix: STUDIO_ROUTES.studio, feature: "studio" },
-      { prefix: "/preview", feature: "studio" },
-    ],
+    routes: [{ prefix: STUDIO_ROUTES.studio, feature: "studio" }],
     groups: [
       {
         titleKey: null,
         items: [
           { labelKey: "dashboard", href: STUDIO_ROUTES.studioHome, icon: "home" },
-          { labelKey: "messages", href: LEARNING_ROUTES.learnMessages, icon: "messageSquare", hasDot: true },
+          { labelKey: "messages", href: STUDIO_ROUTES.studioMessages, icon: "messageSquare", hasDot: true },
         ],
       },
       {
         titleKey: "teachingManagement",
         items: [
-          { labelKey: "myClasses", href: STUDIO_ROUTES.studioCohorts, icon: "users" },
-          { labelKey: "assignments", href: STUDIO_ROUTES.studioAssignments, icon: "notebookPen" },
+          {
+            labelKey: "myClasses",
+            href: STUDIO_ROUTES.studioCohorts,
+            icon: "users",
+            matchDescendants: true,
+          },
           {
             labelKey: "assessments",
             href: STUDIO_ROUTES.studioAssessments,
             icon: "clipboardCheck",
             matchDescendants: true,
+            // A round of an exam is reached from the exam, so its pages keep "Exams" lit.
+            alsoMatches: [STUDIO_ROUTES.studioSessions],
           },
-          { labelKey: "assessmentSessions", href: STUDIO_ROUTES.studioSessions, icon: "calendar" },
-          { labelKey: "classroom", href: CLASSROOM_ROUTES.teaching, icon: "messageSquare" },
-          { labelKey: "grading", href: STUDIO_ROUTES.studioGrading, icon: "clipboardCheck" },
-          { labelKey: "learners", href: STUDIO_ROUTES.studioLearners, icon: "users" },
+          {
+            labelKey: "videoLessons",
+            href: STUDIO_ROUTES.studioVideoLessons,
+            icon: "clapperboard",
+            matchDescendants: true,
+          },
+          { labelKey: "learners", href: STUDIO_ROUTES.studioLearners, icon: "users", matchDescendants: true },
         ],
       },
       {
         titleKey: "contentTools",
         items: [
-          { labelKey: "myCourses", href: STUDIO_ROUTES.studio, icon: "bookOpen" },
-          { labelKey: "questionBank", href: STUDIO_ROUTES.studioQuestionBank, icon: "library" },
-          { labelKey: "resources", href: STUDIO_ROUTES.studioResources, icon: "folder" },
-          { labelKey: "workbooks", href: WORKBOOK_ROUTES.teaching, icon: "notebookPen" },
+          {
+            labelKey: "questionBank",
+            href: STUDIO_ROUTES.studioQuestionBank,
+            icon: "library",
+            matchDescendants: true,
+          },
         ],
       },
       {
-        titleKey: "reports",
-        items: [
-          { labelKey: "analytics", href: STUDIO_ROUTES.studioAnalytics, icon: "barChart3" },
-          { labelKey: "certificates", href: STUDIO_ROUTES.studioCertificates, icon: "award" },
-          { labelKey: "activity", href: STUDIO_ROUTES.studioActivity, icon: "fileText" },
-        ],
+        titleKey: null,
+        items: [{ labelKey: "activity", href: STUDIO_ROUTES.studioActivity, icon: "fileText" }],
       },
     ],
   },
@@ -277,9 +201,6 @@ export const ACCOUNT_NAV_ITEM: NavItemDef = {
 
 /** Gated routes that belong to no sidebar: the public site, shared links and the auth flows. */
 export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
-  { prefix: "/study-packs", feature: "learning" },
-  { prefix: "/courses", feature: "catalog" },
-  { prefix: "/catalog", feature: "catalog" },
   { prefix: "/pricing", feature: "catalog" },
   { prefix: "/educators", feature: "studio" },
   { prefix: "/resources", feature: "catalog" },

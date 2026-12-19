@@ -5,13 +5,10 @@ import { APP_AREAS, UNLISTED_ROUTE_RULES } from "@/shared/navigation/appAreas";
 export const RELEASE_FEATURES = {
   learning: process.env.NEXT_PUBLIC_FEATURE_LEARNING === "true",
   studio: process.env.NEXT_PUBLIC_FEATURE_STUDIO === "true",
-  learnerPreview: process.env.NEXT_PUBLIC_FEATURE_LEARNER_PREVIEW === "true",
   adminPreview: process.env.NEXT_PUBLIC_FEATURE_ADMIN_PREVIEW === "true",
-  overview: process.env.NEXT_PUBLIC_FEATURE_OVERVIEW === "true",
   // Video is integrated end to end: on unless explicitly set to false.
   video: process.env.NEXT_PUBLIC_FEATURE_VIDEO !== "false",
   catalog: process.env.NEXT_PUBLIC_FEATURE_CATALOG === "true",
-  search: process.env.NEXT_PUBLIC_FEATURE_SEARCH === "true",
   registration: process.env.NEXT_PUBLIC_FEATURE_REGISTRATION === "true",
   passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY === "true",
 } as const;

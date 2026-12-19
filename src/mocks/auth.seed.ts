@@ -1,4 +1,3 @@
-import { OVERVIEW_NEW_USER_ID } from "@/entities/overview/overview.constants";
 import { ACCOUNT_PREVIEW_USER_IDS } from "@/entities/auth/account.constants";
 import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
 
@@ -16,17 +15,17 @@ export type SeedUser = {
 
 export const SEED_USERS: readonly SeedUser[] = [
   {
-    id: OVERVIEW_NEW_USER_ID,
-    email: "new@example.test",
-    password: "new-pass",
-    displayName: "An Nguyen",
-    permissions: [PERMISSIONS.NOTIFICATION_READ, PERMISSIONS.VIDEO_STUDY_USE],
-  },
-  {
     id: ACCOUNT_PREVIEW_USER_IDS.MEMBER,
     email: "member@example.test",
     password: "member-pass",
     displayName: "Minh Anh",
+    permissions: [PERMISSIONS.NOTIFICATION_READ, PERMISSIONS.VIDEO_STUDY_USE],
+  },
+  {
+    id: ACCOUNT_PREVIEW_USER_IDS.SECOND_MEMBER,
+    email: "hana@example.test",
+    password: "hana-pass",
+    displayName: "Hana Kim",
     permissions: [PERMISSIONS.NOTIFICATION_READ, PERMISSIONS.VIDEO_STUDY_USE],
   },
   {

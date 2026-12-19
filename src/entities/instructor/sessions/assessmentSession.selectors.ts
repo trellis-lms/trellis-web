@@ -1,11 +1,7 @@
-import { classroomClass } from "@/entities/learning/classroom/classroom.access";
-import { CLASSROOM_LIMITS } from "@/entities/learning/classroom/classroom.constants";
 import { structuredResponseText } from "@/entities/learning/assessment/question.interactions";
-import { packQuestionIds } from "@/entities/learning/studyPacks/studyPack.sources";
 import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
 import type { SessionRelease } from "./assessmentSession.types";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
-import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import {
   deliverySnapshot,
   deliveryMaximum,
@@ -20,11 +16,7 @@ import {
 import { sumScorePoints, scorePoints } from "@/entities/learning/assessment/scoring";
 import { isRichDocument } from "@/ui/editor/richText.document";
 import { SESSION_CHECKS as CHECK } from "./assessmentSession.constants";
-import { COURSE_VERSION_STATES } from "../courses/courseVersion.constants";
 import { INSTRUCTOR_PERSONAS as P } from "../model/instructor.constants";
-import { instructorCanReadCourse } from "../model/instructor.preview";
-import { LEARNER_STATES } from "../learners/learnerManagement.constants";
-import { canReadTeachingCohort } from "../groups/teachingGroups.preview";
 import { resolveQuestionRevision } from "../questions/questionAuthoring.selectors";
 import { canReadSubmission, gradeTotal } from "../grading/grading.preview";
 import {
@@ -36,8 +28,8 @@ import {
   SESSION_MODES,
   SESSION_TIMEZONE,
   SESSION_LIMITS as L,
+  SESSION_PASSWORD_MAX,
 } from "./assessmentSession.constants";
-import { validAuthoringDocument } from "../courses/authoringDocument.preview";
 import { richAssetIds } from "@/ui/editor/richText.document";
 import type { InstructorModel, InstructorPersona } from "../model/instructor.types";
 import type {
@@ -46,113 +38,23 @@ import type {
   SessionParticipant,
   SessionChannel,
 } from "./assessmentSession.types";
-export function sessionSource(
-  model: InstructorModel,
-  session: Pick<AssessmentSession, "courseSlug" | "versionId" | "assessmentId" | "source">,
-) {
-  if (
-    session.source.kind !== SOURCE.COURSE ||
-    session.source.courseSlug !== session.courseSlug ||
-    session.source.versionId !== session.versionId ||
-    session.source.assessmentId !== session.assessmentId
-  )
-    return null;
-  const course = model.courses.find((c) => c.course.slug === session.courseSlug);
-  const version = course?.versioning.history.find(
-    (v) => v.id === session.versionId && v.state === COURSE_VERSION_STATES.PUBLISHED,
-  );
-  const assessment = version?.content.assessments.find((a) => a.id === session.assessmentId);
-  return course && version && assessment ? { course, version, assessment } : null;
-}
 export function canReadSession(
   model: InstructorModel,
   persona: InstructorPersona,
   session: AssessmentSession,
   userId?: string,
 ): boolean {
-  if (session.source.kind === SOURCE.CLASSROOM)
-    return (
-      session.source.ownerId === userId &&
-      Boolean(
-        classroomClass(model, session.classId ?? "", {
-          userId: userId ?? "",
-          name: "",
-          now: "",
-          available: true,
-          persona,
-          outcome: "success",
-        }),
-      )
-    );
-  if (session.source.kind === SOURCE.WORKBOOK) {
-    const source = deliverySnapshot(model, session);
-    return (
-      !session.source.practiceOwnerId &&
-      source?.ownerId === userId &&
-      (persona === P.PERSONAL || persona === P.INSTRUCTOR)
-    );
-  }
-  if (session.source.kind === SOURCE.STANDALONE)
-    return canReadStandaloneAssessment(model, session.source, { persona, userId, outcome: "success" });
-  if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) return false;
-  const source = sessionSource(model, session);
-  return Boolean(
-    source &&
-    instructorCanReadCourse(persona, source.course) &&
-    (persona === P.INSTRUCTOR || persona === P.READER),
-  );
+  return canReadStandaloneAssessment(model, session.source, { persona, userId, outcome: "success" });
 }
 export function canManageSession(persona: InstructorPersona): boolean {
-  return persona === P.INSTRUCTOR || persona === P.PERSONAL;
+  return persona === P.PERSONAL;
 }
 export function eligibleSessionLearners(
   model: InstructorModel,
   session: AssessmentSession,
-  persona: InstructorPersona,
+  _persona: InstructorPersona,
 ) {
-  if (
-    session.source.kind === SOURCE.PACK ||
-    session.source.kind === SOURCE.PERSONAL ||
-    (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
-  )
-    return session.participants.flatMap((p) =>
-      p.userId ? [{ id: p.learnerId, learnerUserId: p.userId, name: p.name ?? "", cohortId: "" }] : [],
-    );
-  if (session.source.kind === SOURCE.CLASSROOM) {
-    const source = session.source,
-      cohort = classroomClass(model, session.classId ?? "", {
-        userId: source.ownerId,
-        name: "",
-        now: "",
-        available: true,
-        persona,
-        outcome: "success",
-      });
-    return cohort
-      ? cohort.members
-          .filter((m) => m.id !== cohort.instructorId)
-          .map((m) => ({
-            id: `${cohort.id}:${m.id}`,
-            learnerUserId: m.id,
-            name: m.name,
-            cohortId: cohort.id,
-          }))
-      : [];
-  }
-  if (session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK)
-    return personalAudience(model, session);
-  return model.managedLearners.filter(
-    (l) =>
-      l.courseSlug === session.courseSlug &&
-      l.versionId === session.versionId &&
-      l.state === LEARNER_STATES.ACTIVE &&
-      model.teachingCohorts.some(
-        (c) =>
-          c.id === l.cohortId &&
-          c.members.some((m) => m.id === l.learnerUserId) &&
-          canReadTeachingCohort(persona, c),
-      ),
-  );
+  return personalAudience(model, session);
 }
 export function audienceLearners(
   model: InstructorModel,
@@ -175,15 +77,7 @@ export function participantAttempt(
   session: AssessmentSession,
   p: SessionParticipant,
 ) {
-  const learner =
-    session.source.kind !== SOURCE.COURSE
-      ? p.userId
-        ? { learnerUserId: p.userId, cohortId: p.cohortId }
-        : null
-      : model.managedLearners.find(
-          (l) =>
-            l.id === p.learnerId && l.courseSlug === session.courseSlug && l.versionId === session.versionId,
-        );
+  const learner = p.userId ? { learnerUserId: p.userId, cohortId: p.cohortId } : null;
   const source = deliverySnapshot(model, session);
   const attempt = model.assessmentAttempts.find(
     (a) =>
@@ -191,9 +85,8 @@ export function participantAttempt(
       a.learnerUserId === learner?.learnerUserId &&
       a.cohortId === learner?.cohortId &&
       a.assessmentId === session.assessmentId &&
-      (session.source.kind !== SOURCE.COURSE
-        ? a.sessionId === session.id && JSON.stringify(a.source) === JSON.stringify(session.source)
-        : a.courseSlug === session.courseSlug && a.versionId === session.versionId),
+      a.sessionId === session.id &&
+      JSON.stringify(a.source) === JSON.stringify(session.source),
   );
   if (
     !source ||
@@ -215,9 +108,7 @@ export function participantAttempt(
             sub.cohortId === attempt.cohortId &&
             sub.assessmentId === session.assessmentId &&
             sub.questionRevisionId === a.revisionId &&
-            (session.source.kind !== SOURCE.COURSE
-              ? sub.sessionId === session.id
-              : sub.courseSlug === session.courseSlug && sub.courseVersionId === session.versionId),
+            sub.sessionId === session.id,
         )),
   )
     ? attempt
@@ -246,17 +137,7 @@ export function participantResult(
   const values = attempt.answers.map((a) =>
     a.manualSubmissionId ? gradeFor(a.manualSubmissionId) : a.points,
   );
-  const pending = values.some(
-    (v, index) =>
-      (v === null || v === undefined) &&
-      !(
-        (session.source.kind === SOURCE.PACK ||
-          session.source.kind === SOURCE.PERSONAL ||
-          (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)) &&
-        resolveQuestionRevision(model, attempt.answers[index]?.revisionId ?? "")?.revision.payload.kind ===
-          QUESTION_KINDS.ESSAY
-      ),
-  );
+  const pending = values.some((v) => v === null || v === undefined);
   const score = sumScorePoints(values.map((v) => (typeof v === "number" ? v : v ? gradeTotal(v) : 0))) ?? 0;
   const signature = JSON.stringify([attempt.id, attempt.answers, values]);
   return { attempt, pending, score, signature, gradeRefs };
@@ -295,6 +176,42 @@ export function participationStatus(
 }
 export function sessionMaximum(model: InstructorModel, session: AssessmentSession) {
   return deliveryMaximum(model, session);
+}
+/** Statuses of a learner who has handed the paper in, whatever its grading stage. */
+export const SUBMITTED_STATUSES: ReadonlySet<string> = new Set([
+  PS.SUBMITTED,
+  PS.PENDING,
+  PS.READY,
+  PS.RELEASED,
+]);
+
+/** How far a round has come: who handed in, what still needs the teacher, and the class average. */
+export function sessionProgress(model: InstructorModel, session: AssessmentSession) {
+  let submitted = 0,
+    pending = 0,
+    ready = 0,
+    scored = 0,
+    total = 0;
+  for (const p of session.participants) {
+    const status = participationStatus(model, session, p);
+    if (!SUBMITTED_STATUSES.has(status)) continue;
+    submitted += 1;
+    if (status === PS.PENDING) pending += 1;
+    if (status === PS.READY) ready += 1;
+    const result = status === PS.PENDING ? null : participantResult(model, session, p);
+    if (result) {
+      scored += 1;
+      total += result.score;
+    }
+  }
+  return {
+    participants: session.participants.length,
+    submitted,
+    pending,
+    ready,
+    average: scored ? total / scored : null,
+    maximum: sessionMaximum(model, session),
+  };
 }
 export function allowedDisclosures(
   model: InstructorModel,
@@ -372,16 +289,21 @@ export function participantReleaseProjection(
     }),
   ) as Record<SessionChannel, boolean>;
   const available = (channel: SessionChannel) => flags[channel] && release.channels[channel];
-  const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
-    if (!session.settings.hideIncorrectAnswers) return true;
-    const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
-    const maximum = units === undefined ? undefined : scorePoints(units);
-    const grade = a.manualSubmissionId
+  const gradeOf = (a: (typeof result.attempt.answers)[number]) =>
+    a.manualSubmissionId
       ? model.gradingSubmissions
           .find((s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId)
           ?.grades.find((g) => g.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.gradeId)
       : undefined;
-    const points = a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
+  const pointsOf = (a: (typeof result.attempt.answers)[number]) => {
+    const grade = gradeOf(a);
+    return a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
+  };
+  const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
+    if (!session.settings.hideIncorrectAnswers) return true;
+    const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
+    const maximum = units === undefined ? undefined : scorePoints(units);
+    const points = pointsOf(a);
     return maximum !== undefined && points !== null && points >= maximum;
   };
   return {
@@ -421,6 +343,21 @@ export function participantReleaseProjection(
           };
         })
       : undefined,
+    // What each question earned: the points follow the answer-key rule (they would give the key away),
+    // the teacher's written feedback follows the score.
+    outcomes: available("score")
+      ? result.attempt.answers.map((a) => {
+          const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
+          const feedback = gradeOf(a)?.feedback;
+          return {
+            revisionId: a.revisionId,
+            prompt: resolveQuestionRevision(model, a.revisionId)?.revision.payload.prompt ?? "",
+            maximum: units === undefined ? 0 : scorePoints(units),
+            ...(available("answers") && canRevealAnswer(a) ? { points: pointsOf(a) ?? 0 } : {}),
+            ...(feedback ? { feedback } : {}),
+          };
+        })
+      : undefined,
     explanations: available("explanations")
       ? result.attempt.answers.filter(canRevealAnswer).map((a) => ({
           revisionId: a.revisionId,
@@ -436,62 +373,25 @@ export function sessionPreflight(
 ) {
   const settings = session.settings,
     errors: (typeof CHECK)[keyof typeof CHECK][] = [];
+  const snapshot = deliverySnapshot(model, session);
   if (
-    !deliverySnapshot(model, session) ||
-    (session.source.kind !== SOURCE.WORKBOOK &&
-      session.source.kind !== SOURCE.CLASSROOM &&
-      !deliverySnapshot(model, session)?.questionRevisionIds.length) ||
-    deliverySnapshot(model, session)?.questionRevisionIds.some((id) => {
+    !snapshot ||
+    !snapshot.questionRevisionIds.length ||
+    snapshot.questionRevisionIds.some((id) => {
       const q = resolveQuestionRevision(model, id);
-      if (
-        session.settings.mode === SESSION_MODES.EXAM &&
-        (model.assessmentSessions.some(
-          (s) =>
-            s.source.kind === SOURCE.CLASSROOM &&
-            s.source.questionRevisionId === id &&
-            s.state !== S.CANCELLED,
-        ) ||
-          model.packShares.some(
-            (share) =>
-              !share.revoked &&
-              model.studyPacks.some(
-                (pack) =>
-                  pack.id === share.packId &&
-                  !pack.archived &&
-                  pack.versions.some(
-                    (version) =>
-                      version.id === share.revisionId &&
-                      packQuestionIds(model, pack, version.id, false).includes(id),
-                  ),
-              ),
-          ))
-      )
-        return true;
-      if (!q || (session.source.kind === SOURCE.COURSE && q.question.courseSlug !== session.courseSlug))
-        return true;
+      if (!q) return true;
       if (q.revision.payload.kind !== QUESTION_KINDS.ESSAY) return false;
-      const snapshot = deliverySnapshot(model, session),
-        rubricId = snapshot?.rubricIds[id];
+      const rubricId = snapshot.rubricIds[id];
       const rubric = model.gradingRubrics.find(
         (item) => item.id === rubricId && item.questionRevisionId === id,
       );
-      const units = snapshot?.pointUnits[id];
+      const units = snapshot.pointUnits[id];
       return (
         !rubric ||
         units === undefined ||
         sumScorePoints(rubric.criteria.map((item) => item.max)) !== scorePoints(units)
       );
     })
-  )
-    errors.push(CHECK.SOURCE);
-  if (
-    session.source.kind === SOURCE.CLASSROOM &&
-    (settings.mode !== SESSION_MODES.PRACTICE ||
-      !settings.opensAt ||
-      !settings.closesAt ||
-      Date.parse(settings.closesAt) - Date.parse(settings.opensAt) >
-        CLASSROOM_LIMITS.MINUTES * CLASSROOM_LIMITS.MINUTE_MS ||
-      eligibleSessionLearners(model, session, persona).length > CLASSROOM_LIMITS.PARTICIPANTS)
   )
     errors.push(CHECK.SOURCE);
   if (
@@ -556,14 +456,10 @@ export function sessionPreflight(
     SESSION_CHANNELS.some((c) => !Object.values(D).includes(settings.disclosure[c]))
   )
     errors.push(CHECK.DISCLOSURE);
+  if (!settings.delivery.keyboards.length || settings.delivery.password.length > SESSION_PASSWORD_MAX)
+    errors.push(CHECK.DELIVERY);
   if (
-    [settings.instructions, settings.notice].some(
-      (doc) =>
-        !(session.source.kind === SOURCE.COURSE
-          ? validAuthoringDocument(doc, session.source.courseSlug)
-          : isRichDocument(doc) && !richAssetIds(doc).length) ||
-        richAssetIds(doc).some((id) => model.revokedAuthoringAssets.includes(id)),
-    )
+    [settings.instructions, settings.notice].some((doc) => !isRichDocument(doc) || richAssetIds(doc).length)
   )
     errors.push(CHECK.RESOURCES);
   return errors;
@@ -586,21 +482,11 @@ export function manualSessionSubmission(
 }
 
 export function sessionParticipantProfile(
-  model: InstructorModel,
-  session: AssessmentSession,
+  _model: InstructorModel,
+  _session: AssessmentSession,
   p: SessionParticipant,
 ) {
-  if (
-    session.source.kind === SOURCE.STANDALONE ||
-    session.source.kind === SOURCE.WORKBOOK ||
-    session.source.kind === SOURCE.CLASSROOM
-  )
-    return p.userId && p.cohortId
-      ? { id: p.learnerId, learnerUserId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
-      : null;
-  return (
-    model.managedLearners.find(
-      (l) => l.id === p.learnerId && l.courseSlug === session.courseSlug && l.versionId === session.versionId,
-    ) ?? null
-  );
+  return p.userId && p.cohortId
+    ? { id: p.learnerId, learnerUserId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
+    : null;
 }

@@ -3,10 +3,7 @@
   "accountMenu": "Open account menu",
   "learn": "Learning mode",
   "teach": "Teaching mode",
-  "switchMode": "Switch learning or teaching mode",
-  "currentMode": "Current mode",
   "context": "Teaching context",
-  "activeContext": "Context: {context}",
   "contexts": {
     "personal": "Personal teaching",
     "examples": "Institutional examples · developer scenario",
@@ -14,7 +11,6 @@
   },
   "settings": "Account settings",
   "signOut": "Sign out",
-  "sessionOnly": "Mock workspace: committed changes are kept while you navigate in this signed-in session. Reloading or signing out clears this demo.",
   "unsaved": {
     "title": "Leave unsaved work?",
     "description": "This form has unsaved changes. Stay to save them, or discard this form before continuing. Previously saved changes remain in your mock workspace.",
@@ -52,8 +48,6 @@
     "save": "Save class",
     "name": "Class name",
     "description": "Description",
-    "optionalCourse": "Link a course (optional)",
-    "withoutCourse": "Independent class · no course required",
     "noCourseRequired": "Your private classes belong to your personal teaching space. Start teaching without creating an organization or publishing a course.",
     "cancel": "Cancel",
     "details": "Class details",
@@ -83,10 +77,50 @@
     "retainedHistory": "Removing a learner or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
     "confirm": "Confirm",
     "clock": "Invitation date · sample scenario",
-    "clockInitial": "Original sample date",
-    "clockLater": "Later sample date · invitations expire",
     "descriptionIntro": "Create and manage your private classes, invitations and learners.",
-    "copyUnavailable": "Clipboard access is unavailable. Select and copy the displayed code instead."
+    "noDescription": "No class description",
+    "standalone": "Standalone class",
+    "liveRounds": "{count} rounds in progress",
+    "stats": {
+      "students": "Students",
+      "rounds": "Rounds",
+      "average": "Average",
+      "submissionRate": "Hand-in rate"
+    },
+    "gradeValue": "{score, number, ::.#}/10",
+    "submissionRate": "Hand-in rate",
+    "percent": "{value}%",
+    "noRoundsYet": "No exam assigned to this class yet",
+    "more": "+{count}",
+    "pendingPapers": "{count} papers to grade",
+    "lastActivity": "Last hand-in {time}",
+    "totalsLabel": "Across your classes",
+    "totals": {
+      "students": "Students enrolled",
+      "pending": "Papers to grade",
+      "invites": "Valid invite codes"
+    },
+    "tabs": {
+      "active": "Teaching ({count})",
+      "archived": "Archived ({count})"
+    },
+    "search": "Search by class name or description",
+    "noMatches": "No matching classes",
+    "noMatchesNote": "Try another term or the other tab.",
+    "emptyTitle": "You have no classes yet",
+    "emptyNote": "Create a class, send students an invite code, then assign exams to the whole class.",
+    "teacher": "Teacher: {name}",
+    "assignExam": "Assign an exam",
+    "students": "Students ({count})",
+    "lastSubmitted": "Last hand-in {time}",
+    "neverSubmitted": "Nothing handed in yet",
+    "handedIn": "Handed in {submitted}/{total}",
+    "formerCount": "{count} former students",
+    "formerRow": "{name} · left {date}",
+    "roundsTitle": "Rounds assigned to this class",
+    "noRounds": "No exam assigned yet. Open an exam and choose “Assign”.",
+    "openInvites": "{count} valid",
+    "courseTitle": "Linked course"
   },
   "enrollment": {
     "title": "Join a private class",
@@ -97,11 +131,6 @@
     "teacher": "Tutor: {name}",
     "archived": "This class is archived. Existing learning history is retained."
   },
-  "emptyCourses": {
-    "title": "No courses yet",
-    "description": "Create a course for structured lessons when you need one. You can already create private classes without a course."
-  },
-  "mockNotice": "Personal teaching mock · saved data stays across Learning and Teaching in this signed-in session.",
   "banks": {
     "title": "Your question banks",
     "description": "Create reusable questions for any subject. A bank does not need a course.",
@@ -113,7 +142,6 @@
     "questions": "{count} questions",
     "empty": "Create your first question bank",
     "bank": "Question bank",
-    "withoutCourse": "No course association",
     "topic": "Topic (optional)",
     "objective": "Learning objective (optional)",
     "noLanguage": "Not language-specific",
@@ -121,28 +149,22 @@
     "subjectFilter": "Filter by subject",
     "topicFilter": "Filter by topic",
     "allDifficulties": "All difficulties",
-    "subjectRequired": "Enter a subject or choose a language.",
-    "courseDescription": "Create a private course for any subject. Language levels are optional and apply only to language study.",
-    "courseTitlePlaceholder": "For example: Algebra foundations",
-    "languageStudy": "Language subject (optional)",
     "emptyQuestions": "No questions in this bank yet",
     "emptyQuestionsNote": "Create a question in your bank. You can add a course association later."
   },
   "overview": "My overview",
   "home": {
     "title": "Teaching home",
-    "description": "Your courses, grading queue and sessions in one place.",
+    "description": "Your classes, grading queue and rounds in one place.",
     "create": {
-      "course": "Create a course",
       "class": "Create a class",
-      "test": "Create a test"
+      "test": "Write an exam"
     },
     "emptyTitle": "Start teaching your way",
-    "emptyDescription": "Create your first course, class or test. No administrator approval is needed.",
-    "courses": "My courses",
+    "emptyDescription": "Create your first class or exam. No administrator approval is needed.",
     "grading": "Waiting for grading",
-    "sessions": "Today’s sessions",
+    "sessions": "Today’s rounds",
     "today": "Today",
-    "noSessions": "No sessions scheduled today."
+    "noSessions": "No rounds scheduled today."
   }
 }

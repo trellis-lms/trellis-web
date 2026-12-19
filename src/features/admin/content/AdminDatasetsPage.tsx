@@ -15,7 +15,6 @@ import { datasetRightsApproved } from "@/entities/adminContent/adminContent.prev
 import type { ContentCommand, Dataset } from "@/entities/adminContent/adminContent.types";
 import { RECOVERY_KINDS } from "@/entities/adminOperations/adminOperations.constants";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
-import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { useAdminContent } from "../shared/providers/AdminContentProvider";
 import { useAdminAi } from "../shared/providers/AdminAiProvider";
@@ -236,14 +235,6 @@ export function AdminDatasetsPage({ datasetId }: { datasetId?: string }) {
                   </div>
                 ) : null}
                 <p className="mt-4 text-xs text-fg-muted">{t("uploadWorkflowNote")}</p>
-                {can(CAPABILITIES.COURSE_CREATE) ? (
-                  <Link
-                    href={STUDIO_ROUTES.studioResources}
-                    className="mt-2 inline-block text-sm font-medium text-fg-brand"
-                  >
-                    {t("documentWorkflow")}
-                  </Link>
-                ) : null}
                 <AdminTechnicalDetails>
                   <p>{t("reindexScopeNote")}</p>
                   <p>{dataset.ingestionRun}</p>

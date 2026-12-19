@@ -5,36 +5,28 @@ export const AREA_IDS = {
 } as const;
 
 /**
- * `live` entries talk to the real backend; `fixture` entries exist only while the auth domain is
- * mocked. A mocked learner sees the fixture set instead of the live one, never both.
+ * `fixture` entries exist only while the auth domain is mocked; an entry without a mode shows in
+ * both. (The learner area has one list: its screens read the sample store where one is mounted.)
  */
-export const NAV_MODES = { LIVE: "live", FIXTURE: "fixture" } as const;
+export const NAV_MODES = { FIXTURE: "fixture" } as const;
 
 /** Icons are named here and resolved to components by the shell, so this module stays server-safe. */
 export const NAV_ICON_KEYS = [
-  "award",
-  "barChart3",
   "bell",
   "bookOpen",
-  "bookmark",
-  "calendar",
   "circleUser",
   "clapperboard",
   "clipboardCheck",
   "fileText",
-  "folder",
   "history",
   "home",
   "layers",
   "layoutDashboard",
-  "layoutGrid",
   "library",
   "listChecks",
   "lockKeyhole",
   "megaphone",
   "messageSquare",
-  "mic",
-  "notebookPen",
   "rotateCcw",
   "settings",
   "shieldCheck",

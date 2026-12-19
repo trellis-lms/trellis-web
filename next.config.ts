@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { LOCALES } from "./src/i18n/routing";
 import {
+  VIDEO_LESSON_PATH,
   VIDEO_STUDY_PATH_SEGMENT,
   VIDEO_STUDY_PERMISSIONS_POLICY,
   VIDEO_STUDY_REFERRER_POLICY,
@@ -144,6 +145,14 @@ const nextConfig: NextConfig = {
         // A later rule that sets the same keys wins for the paths it matches (Next.js headers docs),
         // so the rest of the site keeps the global policy above.
         source: `/:locale(${LOCALES.join("|")})/${VIDEO_STUDY_PATH_SEGMENT}/:path*`,
+        headers: [
+          { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },
+          { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },
+          { key: "Permissions-Policy", value: VIDEO_STUDY_PERMISSIONS_POLICY },
+        ],
+      },
+      {
+        source: `/:locale(${LOCALES.join("|")})/${VIDEO_LESSON_PATH}/:path*`,
         headers: [
           { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },
           { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },

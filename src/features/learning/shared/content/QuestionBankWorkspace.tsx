@@ -1,7 +1,4 @@
 "use client";
-import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
-import { QuestionFamilyManager } from "../personalPrep/QuestionFamilyManager";
-import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -11,7 +8,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { FileText, Plus, Search } from "@/ui/icons/lucide";
-import { TEACHING_CONTEXTS, INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import {
   canReadQuestion,
@@ -31,7 +28,6 @@ import {
   canReadQuestionBank,
   canWriteQuestionBank,
 } from "@/entities/instructor/questions/questionBank.preview";
-import { instructorCanReadCourse } from "@/entities/instructor/model/instructor.preview";
 import { QuestionBankManager } from "./QuestionBankManager";
 export function QuestionBankWorkspace({
   area = CONTENT_AREAS.TEACHING,
@@ -44,8 +40,6 @@ export function QuestionBankWorkspace({
   onNew?: () => void;
   onOpen?: (id: string) => void;
 }) {
-  const tPacks = useTranslations("studyPacks");
-  const tWorkbook = useTranslations("workbooks");
   const t = useTranslations("instructor.questions");
   const tBank = useTranslations("teaching.banks");
   const tImport = useTranslations("importFirst.import");
@@ -60,7 +54,6 @@ export function QuestionBankWorkspace({
     : "";
   const selectedBank = banks.find((bank) => bank.id === selectedBankId);
   const [search, setSearch] = useState("");
-  const [course, setCourse] = useState(QUESTION_FILTER_ALL);
   const [kind, setKind] = useState(QUESTION_FILTER_ALL);
   const [state, setState] = useState(QUESTION_FILTER_ALL);
   const [subject, setSubject] = useState("");
@@ -68,7 +61,6 @@ export function QuestionBankWorkspace({
   const [difficulty, setDifficulty] = useState(QUESTION_FILTER_ALL);
   if (!instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.QUESTION_READ))
     return <EmptyState title={t("denied")} description={t("deniedNote")} />;
-  const assigned = preview.model.courses.filter((course) => instructorCanReadCourse(actor.persona, course));
   const own = preview.model.questionBank.filter((item) =>
     canReadQuestion(preview.model, actor.persona, item, actor.userId),
   );
@@ -78,7 +70,6 @@ export function QuestionBankWorkspace({
     const frozen = questionRevisionFrozen(preview.model, latest.id);
     return (
       (!selectedBankId || question.bankId === selectedBankId) &&
-      (course === QUESTION_FILTER_ALL || question.courseSlug === course) &&
       (kind === QUESTION_FILTER_ALL || latest.payload.kind === kind) &&
       (state === QUESTION_FILTER_ALL ||
         (state === QUESTION_FILTER_STATES.FROZEN
@@ -98,21 +89,9 @@ export function QuestionBankWorkspace({
     Boolean(selectedBank && canWriteQuestionBank(actor.persona, selectedBank, actor.userId));
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      <Button
-        variant="secondary"
-        label={tWorkbook("title")}
-        href={area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.learning : WORKBOOK_ROUTES.teaching}
-      />
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <Button
-            className="mt-3"
-            size="sm"
-            variant="secondary"
-            label={tPacks("title")}
-            href={area === CONTENT_AREAS.LEARNING ? STUDY_PACK_ROUTES.learning : STUDY_PACK_ROUTES.teaching}
-          />
           <Button
             className="mt-3"
             size="sm"
@@ -136,21 +115,9 @@ export function QuestionBankWorkspace({
         ) : null}
       </header>
       <QuestionBankManager area={area} />
-      {selectedBankId ? (
-        <QuestionFamilyManager key={selectedBankId} bankId={selectedBankId} area={area} />
-      ) : null}
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
         <TextInput label={t("search")} value={search} onChange={setSearch} startIcon={Search} type="search" />
-        <div className="mt-3 grid min-w-0 gap-3 md:grid-cols-3">
-          <Selector
-            label={t("course")}
-            value={course}
-            onChange={setCourse}
-            options={[
-              { value: QUESTION_FILTER_ALL, label: t("allCourses") },
-              ...assigned.map((item) => ({ value: item.course.slug, label: item.course.title })),
-            ]}
-          />
+        <div className="mt-3 grid min-w-0 gap-3 md:grid-cols-2">
           <Selector
             label={t("kind")}
             value={kind}
@@ -196,15 +163,9 @@ export function QuestionBankWorkspace({
       {!questions.length ? (
         <EmptyState
           icon={<Icon icon={FileText} size="lg" />}
-          title={
-            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
-              ? tBank("emptyQuestions")
-              : t(own.length ? "noMatches" : "empty")
-          }
+          title={!own.length ? tBank("emptyQuestions") : t(own.length ? "noMatches" : "empty")}
           description={
-            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
-              ? tBank("emptyQuestionsNote")
-              : t(own.length ? "noMatchesNote" : "emptyNote")
+            !own.length ? tBank("emptyQuestionsNote") : t(own.length ? "noMatchesNote" : "emptyNote")
           }
         />
       ) : (
@@ -219,8 +180,7 @@ export function QuestionBankWorkspace({
                 className="flex min-w-0 flex-col rounded-card border border-border bg-surface p-4"
               >
                 <p className="text-xs text-fg-muted">
-                  {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name ??
-                    assigned.find((item) => item.course.slug === question.courseSlug)?.course.title}
+                  {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name}
                 </p>
                 <h2 className="mt-2 text-base font-semibold break-words">{revision.payload.prompt}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">

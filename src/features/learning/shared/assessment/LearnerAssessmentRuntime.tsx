@@ -1,12 +1,13 @@
 "use client";
-import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
-import { WorkbookBlocks } from "../workbooks/WorkbookBlocks";
-import type { WorkbookProgress } from "@/entities/learning/workbooks/workbook.types";
 import { StructuredResponseInput } from "./StructuredResponseInput";
-import { Selector } from "@astryxdesign/core/Selector";
-import { PRACTICE_CONFIDENCE } from "@/entities/learning/personalization/examPrep.constants";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Icon } from "@astryxdesign/core/Icon";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime } from "@/shared/lib/format";
+import { Play } from "@/ui/icons/lucide";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
@@ -21,151 +22,188 @@ import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentR
 import type { RuntimeResponse, RuntimeError } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) {
+const ATTEMPT_BADGES = {
+  [S.ACTIVE]: "info",
+  [S.SUBMITTED]: "success",
+  [S.EXPIRED]: "warning",
+  [S.INVALIDATED]: "error",
+} as const;
+const attemptBadge = (state: string) =>
+  (ATTEMPT_BADGES as Record<string, "info" | "success" | "warning" | "error">)[state] ?? "neutral";
+
+/** A class round opened from the student's assignments; the page above already shows its rules and window. */
+export function LearnerAssessmentRuntime({ roundId }: { roundId: string }) {
   const runtime = useAssessmentRuntime(),
-    t = useTranslations("importFirst.runtime");
+    t = useTranslations("importFirst.runtime"),
+    tPaper = useTranslations("learnerRounds.paper"),
+    locale = useLocale() as Locale;
   const [error, setError] = useState<RuntimeError | null>(null),
     [busy, setBusy] = useState(false);
-  const tWorkbook = useTranslations("workbooks");
+  const shown = runtime.deliveries.filter((s) => s.id === roundId);
   return (
-    <section className="min-w-0 space-y-4" aria-label={t(sessionId ? "personalPractice" : "assigned")}>
-      {!sessionId ? (
-        <Button variant="secondary" label={tWorkbook("openRevisions")} href={WORKBOOK_ROUTES.revisions} />
-      ) : null}
-      <h2 className="text-xl font-semibold">{t(sessionId ? "personalPractice" : "assigned")}</h2>
-      {!runtime.deliveries.filter((s) => (sessionId ? s.id === sessionId : !s.personalPractice)).length ? (
-        <EmptyState title={t("empty")} />
-      ) : null}
-      {runtime.deliveries
-        .filter((s) => (sessionId ? s.id === sessionId : !s.personalPractice))
-        .map((session) => (
-          <section
-            key={session.id}
-            className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4"
-          >
-            <header>
-              <h3 className="text-lg font-semibold break-words">{session.name}</h3>
-              {session.pack?.sample ? <p className="text-xs text-fg-muted">{t("samplePractice")}</p> : null}
-              <p className="text-sm text-fg-muted">
-                {session.className} · {session.title}
-              </p>
-            </header>
-            <p className="text-xs text-fg-muted">
-              {t("limits", {
-                duration: session.durationMinutes ?? t("unlimited"),
-                attempts: session.maxAttempts ?? t("unlimited"),
-              })}
-            </p>
-            {session.opensAt ? (
-              <p className="text-xs text-fg-muted">
-                {t("window", { opens: session.opensAt, closes: session.closesAt })}
-              </p>
-            ) : null}
-            {session.dueAt ? (
-              <p className="text-xs text-fg-muted">
-                {t("deadline", { date: session.dueAt, policy: t(session.lateSubmission) })}
-              </p>
-            ) : null}
-            <Button
-              variant="primary"
-              label={t("start")}
-              isDisabled={busy || session.restricted}
-              onClick={async () => {
-                setBusy(true);
-                setError(null);
-                const result = await runtime.run(
-                  { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
-                  runtime.generation,
-                );
-                if (!result.ok) setError(result.error);
-                setBusy(false);
-              }}
-            />
-            <ol className="space-y-4">
-              {session.history.map((attempt, index) => (
-                <li key={attempt.id} className="min-w-0 space-y-3 border-t border-border pt-4">
-                  <p className="font-medium">
-                    {t("attempt", { number: index + 1 })} · {t(attempt.state)}
+    <section className="min-w-0 space-y-4" aria-label={t("assigned")}>
+      {!shown.length ? <EmptyState title={t("empty")} /> : null}
+      {shown.map((session) => {
+        const active = session.history.find((attempt) => attempt.state === S.ACTIVE);
+        const outOfAttempts =
+          !active && session.maxAttempts != null && session.history.length >= session.maxAttempts;
+        const startLabel = active
+          ? tPaper("continue")
+          : session.history.length
+            ? tPaper("again")
+            : tPaper("start");
+        return (
+          <div key={session.id} className="flex min-w-0 flex-col gap-4">
+            {!active ? (
+              <section className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h2 className="text-lg font-semibold">{tPaper("title")}</h2>
+                  <p className="mt-1 text-sm text-fg-muted">
+                    {session.restricted
+                      ? tPaper("restricted")
+                      : outOfAttempts
+                        ? tPaper("noAttemptsLeft")
+                        : t("saveNote")}
                   </p>
-                  <p className="text-xs break-all text-fg-muted">{t("attemptId", { id: attempt.id })}</p>
-                  {attempt.expiresAt ? (
-                    <p className="text-xs text-fg-muted">{t("expires", { date: attempt.expiresAt })}</p>
-                  ) : null}
-                  {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
-                    <RuntimeAnswerForm
-                      key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
-                      session={session}
-                      attempt={attempt}
+                </div>
+                {outOfAttempts ? null : (
+                  <span className="shrink-0 self-start sm:self-center">
+                    <Button
+                      variant="primary"
+                      icon={<Icon icon={Play} size="sm" />}
+                      label={startLabel}
+                      isDisabled={busy || session.restricted || outOfAttempts}
+                      isLoading={busy}
+                      onClick={async () => {
+                        setBusy(true);
+                        setError(null);
+                        const result = await runtime.run(
+                          { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
+                          runtime.generation,
+                        );
+                        if (!result.ok) setError(result.error);
+                        setBusy(false);
+                      }}
                     />
-                  ) : null}
-                  {attempt.state !== S.ACTIVE && session.workbook ? (
-                    <WorkbookBlocks view={session.workbook} progress={attempt.workbook} />
-                  ) : null}
-                  {attempt.receipt ? (
-                    <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
-                  ) : null}
-                  {attempt.score !== undefined ? (
-                    <p className="font-semibold">
-                      {t(session.personalPractice ? "practiceScore" : "score", {
-                        score: attempt.score,
-                        maximum: attempt.maximum ?? 0,
-                      })}
-                    </p>
-                  ) : attempt.state === S.SUBMITTED ? (
-                    <p className="text-sm text-fg-muted">{t("withheld")}</p>
-                  ) : null}
-                  {attempt.releasedResponses ? (
-                    <ol className="list-inside list-decimal text-sm">
-                      {attempt.releasedResponses.map((r) => (
-                        <li key={r.revisionId} className="whitespace-pre-wrap">
-                          {r.text ||
-                            r.structuredText ||
-                            [
-                              ...r.options,
-                              ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
-                              ...(r.orderedIds ?? []),
-                            ].join(" · ")}
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                  {attempt.answers ? (
-                    <section>
-                      <h4 className="font-medium">{t("answers")}</h4>
-                      <ol className="list-inside list-decimal text-sm">
-                        {attempt.answers.map((a) => (
-                          <li key={a.revisionId}>
-                            {[
-                              ...(a.structuredText ? [a.structuredText] : []),
-                              ...a.options,
-                              ...a.accepted,
-                              ...(!a.structuredText
-                                ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
-                                : []),
-                              ...(!a.structuredText ? (a.orderedIds ?? []) : []),
-                            ].join(" · ") || t("manual")}
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ) : null}
-                  {attempt.explanations ? (
-                    <section>
-                      <h4 className="font-medium">{t("explanations")}</h4>
-                      <ol className="list-inside list-decimal text-sm">
-                        {attempt.explanations.map((e) => (
-                          <li key={e.revisionId} className="whitespace-pre-wrap">
-                            {e.text}
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+                  </span>
+                )}
+              </section>
+            ) : null}
+            {session.history.length ? (
+              <section className="min-w-0 space-y-3">
+                <h2 className="text-lg font-semibold">{tPaper("attempts")}</h2>
+                <ol className="flex min-w-0 flex-col gap-3">
+                  {session.history.toReversed().map((attempt) => {
+                    const number = session.history.indexOf(attempt) + 1;
+                    return (
+                      <li
+                        key={attempt.id}
+                        className="min-w-0 space-y-3 rounded-card border border-border bg-surface p-5"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div className="min-w-0 space-y-1">
+                            <p className="flex flex-wrap items-center gap-2 font-semibold">
+                              {t("attempt", { number })}
+                              <Badge variant={attemptBadge(attempt.state)} label={t(attempt.state)} />
+                            </p>
+                            <p className="text-xs text-fg-muted">
+                              {[
+                                attempt.startedAt
+                                  ? tPaper("startedAt", { date: formatDateTime(attempt.startedAt, locale) })
+                                  : null,
+                                attempt.submittedAt
+                                  ? tPaper("submittedAt", {
+                                      date: formatDateTime(attempt.submittedAt, locale),
+                                    })
+                                  : attempt.expiresAt
+                                    ? t("expires", { date: formatDateTime(attempt.expiresAt, locale) })
+                                    : null,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </p>
+                          </div>
+                          {attempt.score !== undefined ? (
+                            <span
+                              className={`text-2xl font-semibold ${scoreTone(attempt.score, attempt.maximum ?? 0)}`}
+                            >
+                              {t("score", { score: attempt.score, maximum: attempt.maximum ?? 0 })}
+                            </span>
+                          ) : attempt.state === S.SUBMITTED ? (
+                            <Badge variant="warning" label={tPaper("waiting")} />
+                          ) : null}
+                        </div>
+                        {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
+                          <RuntimeAnswerForm
+                            key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
+                            session={session}
+                            attempt={attempt}
+                          />
+                        ) : null}
+                        {attempt.state === S.SUBMITTED && attempt.score === undefined ? (
+                          <p className="text-sm text-fg-muted">{t("withheld")}</p>
+                        ) : null}
+                        {attempt.releasedResponses ? (
+                          <ol className="list-inside list-decimal text-sm">
+                            {attempt.releasedResponses.map((r) => (
+                              <li key={r.revisionId} className="whitespace-pre-wrap">
+                                {r.text ||
+                                  r.structuredText ||
+                                  [
+                                    ...r.options,
+                                    ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
+                                    ...(r.orderedIds ?? []),
+                                  ].join(" · ")}
+                              </li>
+                            ))}
+                          </ol>
+                        ) : null}
+                        {attempt.answers ? (
+                          <section>
+                            <h4 className="font-medium">{t("answers")}</h4>
+                            <ol className="list-inside list-decimal text-sm">
+                              {attempt.answers.map((a) => (
+                                <li key={a.revisionId}>
+                                  {[
+                                    ...(a.structuredText ? [a.structuredText] : []),
+                                    ...a.options,
+                                    ...a.accepted,
+                                    ...(!a.structuredText
+                                      ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
+                                      : []),
+                                    ...(!a.structuredText ? (a.orderedIds ?? []) : []),
+                                  ].join(" · ") || t("manual")}
+                                </li>
+                              ))}
+                            </ol>
+                          </section>
+                        ) : null}
+                        {attempt.explanations ? (
+                          <section>
+                            <h4 className="font-medium">{t("explanations")}</h4>
+                            <ol className="list-inside list-decimal text-sm">
+                              {attempt.explanations.map((e) => (
+                                <li key={e.revisionId} className="whitespace-pre-wrap">
+                                  {e.text}
+                                </li>
+                              ))}
+                            </ol>
+                          </section>
+                        ) : null}
+                        {attempt.receipt ? (
+                          <p className="text-xs break-all text-fg-subtle">
+                            {t("receipt", { id: attempt.receipt })}
+                          </p>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ) : null}
+          </div>
+        );
+      })}
       {error ? (
         <p role="alert" className="text-sm text-danger">
           {t(error)}
@@ -183,11 +221,7 @@ function RuntimeAnswerForm({
 }) {
   const runtime = useAssessmentRuntime(),
     t = useTranslations("importFirst.runtime"),
-    tPrep = useTranslations("personalPrep"),
     navigation = useWorkspaceNavigation();
-  const [workbook, setWorkbook] = useState<WorkbookProgress>(
-    attempt.workbook ?? { checks: [], selfReviews: [] },
-  );
   const [responses, setResponses] = useState<RuntimeResponse[]>(() =>
       (attempt.responses ?? []).map((r) => {
         const q = attempt.questions?.find((q) => q.revisionId === r.revisionId);
@@ -215,7 +249,6 @@ function RuntimeAnswerForm({
         attemptId: attempt.id,
         expectedRevision: attempt.revision,
         responses,
-        ...(session.workbook ? { workbook } : {}),
       },
       runtime.generation,
     );
@@ -240,26 +273,6 @@ function RuntimeAnswerForm({
         <h4 className="font-medium whitespace-pre-wrap">
           {index + 1}. {q.prompt}
         </h4>
-        {session.confidenceAllowed ? (
-          <Selector
-            label={tPrep("confidenceLabel", { number: index + 1 })}
-            value={response.confidence ?? ""}
-            isDisabled={busy}
-            onChange={(value) =>
-              change({
-                ...response,
-                confidence: Object.values(PRACTICE_CONFIDENCE).find((v) => v === value),
-              })
-            }
-            options={[
-              { value: "", label: tPrep("skipConfidence") },
-              ...Object.values(PRACTICE_CONFIDENCE).map((value) => ({
-                value,
-                label: tPrep(`confidence.${value}`),
-              })),
-            ]}
-          />
-        ) : null}
         {q.matching || q.ordering ? (
           <StructuredResponseInput question={q} response={response} onChange={change} disabled={busy} />
         ) : q.options.length ? (
@@ -300,32 +313,11 @@ function RuntimeAnswerForm({
   }
   return (
     <section className="min-w-0 space-y-5">
-      {session.workbook ? (
-        <WorkbookBlocks
-          view={session.workbook}
-          progress={workbook}
-          onChange={
-            busy
-              ? undefined
-              : (next) => {
-                  setWorkbook(next);
-                  setSaved(false);
-                  navigation?.markDirty(LEARNING_ROUTES.learn, true);
-                }
-          }
-          question={(id) => {
-            const index = attempt.questions?.findIndex((q) => q.revisionId === id) ?? -1,
-              q = attempt.questions?.[index];
-            return q ? questionContent(q, index) : null;
-          }}
-        />
-      ) : (
-        <ol className="space-y-5">
-          {attempt.questions?.map((q, index) => (
-            <li key={q.revisionId}>{questionContent(q, index)}</li>
-          ))}
-        </ol>
-      )}
+      <ol className="space-y-5">
+        {attempt.questions?.map((q, index) => (
+          <li key={q.revisionId}>{questionContent(q, index)}</li>
+        ))}
+      </ol>
       <p className="text-xs text-fg-muted">{t("saveNote")}</p>
       <footer className="flex flex-wrap gap-2">
         <Button

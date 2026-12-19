@@ -11,8 +11,6 @@ import {
   RECALL_INTERVAL_MINUTES,
   RECALL_MS_PER_MINUTE,
 } from "./flashcard.constants";
-import { learnerCanReadSource } from "../preview/learnerPreview.selectors";
-import { LEARNER_ACCESS } from "../preview/learnerPreview.constants";
 import { SAVED_KINDS } from "./library.types";
 import type { RecallCommand, RecallRating, RecallResult, RecallLog } from "./flashcard.types";
 import type { LearnerPreviewModel, LearnerPersona, LearnerOutcome } from "../preview/learnerPreview.types";
@@ -49,11 +47,6 @@ export function applyRecallCommand(
     (item) => item.id === command.itemId && item.ownerId === ownerId && item.kind !== SAVED_KINDS.LESSON,
   );
   if (!entry) return fail(E.NOT_FOUND);
-  if (!entry.personal) {
-    const source = model.sources.find((s) => s.id === entry.sourceId);
-    if (!source || !learnerCanReadSource(model, persona, LEARNER_ACCESS.AVAILABLE, source))
-      return fail(E.NOT_FOUND);
-  }
   if (!command.clientReviewId.trim()) return fail(E.REQUIRED);
   if (entry.revision !== command.expectedRevision || entry.dueAt > now) return fail(E.CONFLICT);
   if (outcome !== LEARNER_OUTCOMES.SUCCESS) return fail(outcome);
