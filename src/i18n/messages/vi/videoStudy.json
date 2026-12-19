@@ -205,7 +205,8 @@
     "notes": "Ghi chú",
     "words": "Từ vựng",
     "practice": "Luyện tập",
-    "saved": "Câu đã lưu"
+    "saved": "Câu đã lưu",
+    "history": "Lịch sử"
   },
   "transcript": {
     "label": "Transcript",
@@ -427,5 +428,25 @@
     "remove": "Bỏ lưu",
     "emptyTitle": "Chưa có câu nào được lưu",
     "emptyDescription": "Lưu câu từ transcript (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây."
+  },
+  "practiceHistory": {
+    "loading": "Đang tải bài đã luyện",
+    "errorTitle": "Không tải được bài đã luyện của bạn",
+    "retry": "Thử lại",
+    "emptyTitle": "Chưa có bài luyện nào",
+    "emptyDescription": "Làm một bài nhại giọng, nghe chép hoặc điền từ, câu trả lời gần nhất của mỗi câu sẽ hiện ở đây.",
+    "recentEmptyDescription": "Làm một bài tập trong bất kỳ video nào, các câu trả lời gần đây sẽ hiện ở đây.",
+    "recentTitle": "Luyện tập gần đây",
+    "count": "{count, plural, other {Đã luyện # câu}}",
+    "practiseAgain": "Luyện lại câu này",
+    "openVideo": "Mở video",
+    "loadMore": "Xem thêm",
+    "score": "Điểm {score}%",
+    "kinds": {
+      "FILL_BLANK": "Điền từ",
+      "DICTATION": "Nghe chép",
+      "SHADOWING": "Nhại giọng"
+    },
+    "title": "Bài đã luyện của tôi"
   }
 }

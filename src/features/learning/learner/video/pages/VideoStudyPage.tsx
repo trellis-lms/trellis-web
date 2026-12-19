@@ -31,6 +31,7 @@ import {
 import { YOUTUBE_HOSTS, YOUTUBE_VIDEO_ID_PATTERN } from "@/shared/constants/youtube.constants";
 import {
   CONTENT_LANGUAGES,
+  PRACTICE_KIND_MODES,
   STUDY_MODES,
   SUBTITLE_VISIBILITY,
   TRACK_KINDS,
@@ -92,6 +93,7 @@ import { ReloadTranscriptButton } from "../components/ReloadTranscriptButton";
 import { CurrentCaption } from "../components/CurrentCaption";
 import { DictationPanel } from "../components/DictationPanel";
 import { NotesPanel } from "../components/NotesPanel";
+import { PracticeHistoryPanel } from "../components/PracticeHistoryPanel";
 import { PlayerFrame } from "../components/PlayerFrame";
 import { SessionSummary } from "../components/SessionSummary";
 import { ShadowingPanel } from "../components/ShadowingPanel";
@@ -104,6 +106,8 @@ import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { SavedSentencesPanel } from "../lesson/SavedSentencesPanel";
 import { useSavedSentences } from "../lesson/useSavedSentences";
+import type { PracticeEntry } from "@/entities/learning/videoStudy/practice/videoPractice.api";
+import { useLatestPractice } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
 import { usePracticeAnswers } from "../practice/usePracticeAnswers";
 import {
   LOOP_FOREVER,
@@ -143,6 +147,7 @@ const PRACTICE_MODES = [
   STUDY_MODES.DICTATION,
   STUDY_MODES.CLOZE,
   STUDY_MODES.SAVED,
+  STUDY_MODES.HISTORY,
 ] as const;
 type PracticeMode = (typeof PRACTICE_MODES)[number];
 
@@ -510,6 +515,15 @@ function StudyScreen({
     }
   }
 
+  /** Seeks to the answered sentence and opens the exercise it was answered in. */
+  function practiseAgain(entry: PracticeEntry) {
+    const exact = segments.findIndex((segment) => segment.startMs === entry.segmentStartMs);
+    goTo(exact >= 0 ? exact : findSegmentAtOrAfter(segments, entry.segmentStartMs), { keepLoop: false });
+    const next = PRACTICE_KIND_MODES[entry.kind];
+    setPracticeMode(next);
+    setMode(next);
+  }
+
   function toggleLoop() {
     if (isLooping) {
       setLooping(false);
@@ -573,6 +587,11 @@ function StudyScreen({
   const updateNote = useUpdateVideoNote(videoId);
   const deleteNote = useDeleteVideoNote(videoId);
   const removeFromLibrary = useRemoveLibraryVideo();
+  const practice = useLatestPractice(videoId, mode === STUDY_MODES.HISTORY);
+  let practiceState: ScreenState = SCREEN_STATES.READY;
+  if (practice.isPending) practiceState = SCREEN_STATES.LOADING;
+  else if (practice.isError) practiceState = SCREEN_STATES.ERROR;
+  else if (practice.data.items.length === 0) practiceState = SCREEN_STATES.EMPTY;
   const actionError = addNote.error ?? updateNote.error ?? deleteNote.error;
   const noteError = { codeMessages: VIDEO_LIBRARY_ERROR_MESSAGES };
   let notesState: ScreenState = SCREEN_STATES.READY;
@@ -942,7 +961,7 @@ function StudyScreen({
                         <SegmentedControlItem key={value} value={value} label={t(`tabs.${value}`)} />
                       ))}
                     </SegmentedControl>
-                    {mode !== STUDY_MODES.SAVED && currentSegment ? (
+                    {mode !== STUDY_MODES.SAVED && mode !== STUDY_MODES.HISTORY && currentSegment ? (
                       <Button
                         variant={savedStartMs.has(currentSegment.startMs) ? "secondary" : "ghost"}
                         size="sm"
@@ -972,6 +991,7 @@ function StudyScreen({
                 {segments.length === 0 &&
                 mode !== STUDY_MODES.NOTES &&
                 mode !== STUDY_MODES.WORDS &&
+                mode !== STUDY_MODES.HISTORY &&
                 !(mode === STUDY_MODES.TRANSCRIPT && isCaptureTrack) ? (
                   <EmptyState
                     isCompact
@@ -1112,6 +1132,15 @@ function StudyScreen({
                       controls.clearRange();
                       controls.seekToMs(startMs);
                     }}
+                  />
+                ) : null}
+                {mode === STUDY_MODES.HISTORY ? (
+                  <PracticeHistoryPanel
+                    entries={practice.data?.items ?? []}
+                    state={practiceState}
+                    errorMessage={practice.error ? getApiErrorMessage(practice.error, tAll) : undefined}
+                    onRetry={() => void practice.refetch()}
+                    onPractise={practiseAgain}
                   />
                 ) : null}
                 {mode === STUDY_MODES.WORDS ? (

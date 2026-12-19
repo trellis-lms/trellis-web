@@ -9,6 +9,8 @@ export const STUDY_MODES = {
   SAVED: "saved",
   NOTES: "notes",
   WORDS: "words",
+  /** "My practice": the learner's latest answer in each sentence of this video. */
+  HISTORY: "history",
 } as const;
 export type StudyMode = (typeof STUDY_MODES)[keyof typeof STUDY_MODES];
 
@@ -54,6 +56,13 @@ export const PRACTICE_EXERCISE_KINDS = {
   FILL_BLANK: "FILL_BLANK",
   DICTATION: "DICTATION",
   SHADOWING: "SHADOWING",
+} as const;
+
+/** The study mode that redoes each kind of exercise. */
+export const PRACTICE_KIND_MODES = {
+  [PRACTICE_EXERCISE_KINDS.FILL_BLANK]: STUDY_MODES.CLOZE,
+  [PRACTICE_EXERCISE_KINDS.DICTATION]: STUDY_MODES.DICTATION,
+  [PRACTICE_EXERCISE_KINDS.SHADOWING]: STUDY_MODES.SHADOWING,
 } as const;
 
 /** Wire values of `TranslationView.engine`. */
