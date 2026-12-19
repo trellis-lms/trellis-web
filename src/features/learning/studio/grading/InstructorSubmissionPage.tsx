@@ -9,7 +9,6 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import {
   canReadSubmission,
   gradingContext,
-  activeSubmissionDelegation,
   canReadGradingKey,
   canGradeSubmission,
   gradeTotal,
@@ -33,7 +32,6 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
   const context = submission ? gradingContext(preview.model, submission) : null;
   if (!submission || !context)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
-  const delegated = activeSubmissionDelegation(preview.model, preview.persona, submission);
   const showKey = canReadGradingKey(preview.model, preview.persona, submission, preview.userId);
   const writable = canGradeSubmission(preview.model, preview.persona, submission, preview.userId);
   const current = submission.grades.at(-1);
@@ -52,20 +50,6 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
           {context.title} · {context.cohort.name}
         </p>
       </header>
-      {delegated ? (
-        <section className="rounded-card border border-border bg-info-subtle p-4">
-          <h2 className="text-sm font-semibold">{t("delegatedScope")}</h2>
-          <p className="mt-2 text-sm">
-            {t("delegationNote", {
-              course: context.title,
-              date: formatDateTime(delegated.until, locale),
-            })}
-          </p>
-          <p className="mt-2 text-xs text-fg-muted">
-            {t(writable ? "delegationCanGrade" : "delegationReadOnly")}
-          </p>
-        </section>
-      ) : null}
       <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className="min-w-0 rounded-card border border-border bg-surface p-5">
           <h2 className="text-lg font-semibold">{t("responseTitle")}</h2>
@@ -141,19 +125,6 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
       )}
       {writable ? <SubmissionRevisionPanel submission={submission} /> : null}
       <GradingHistory submission={submission} showNotes={showKey} />
-      {writable ? (
-        <details className="rounded-card border border-border bg-canvas p-4">
-          <summary className="cursor-pointer text-sm font-medium">{t("concurrentScenario")}</summary>
-          <p className="mt-2 text-xs text-fg-muted">{t("concurrentNote")}</p>
-          <Button
-            className="mt-3"
-            size="sm"
-            variant="secondary"
-            label={t("simulateConcurrent")}
-            onClick={() => preview.simulateConcurrentGrade(submission.id)}
-          />
-        </details>
-      ) : null}
     </div>
   );
 }

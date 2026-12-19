@@ -101,7 +101,6 @@
     "title": "Chưa có khóa học",
     "description": "Tạo khóa học khi bạn cần bài giảng có cấu trúc. Bạn đã có thể tạo lớp riêng mà không cần khóa học."
   },
-  "mockNotice": "Mock giảng dạy cá nhân · dữ liệu đã lưu được giữ khi chuyển giữa Học và Dạy trong phiên đăng nhập này.",
   "banks": {
     "title": "Ngân hàng câu hỏi của bạn",
     "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào. Ngân hàng không cần liên kết khóa học.",

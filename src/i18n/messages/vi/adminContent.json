@@ -96,7 +96,6 @@
   "updateSearch": "Yêu cầu cập nhật tìm kiếm",
   "reindexScopeNote": "Thao tác dùng quy trình Vận hành cho bộ tìm kiếm liên quan của tổ chức. Đây không phải luồng xử lý chỉ mục riêng cho từng tài liệu.",
   "uploadWorkflowNote": "Tài liệu mới và xử lý vẫn đi qua quy trình duyệt tài liệu hiện có. Nhờ chủ nguồn gửi tài liệu qua quy trình đó.",
-  "documentWorkflow": "Mở quy trình tài liệu",
   "qualityChecks": "Kiểm tra chất lượng đã ghi nhận",
   "qualitySample": "{accepted} / {checked} phần mẫu đạt các kiểm tra đã ghi nhận.",
   "noQualityEvidence": "Chưa ghi nhận bằng chứng kiểm tra chất lượng.",

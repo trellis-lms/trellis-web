@@ -10,7 +10,6 @@ import {
   PERSONAL_CLASS_ACTIONS as A,
   CLASS_INVITE_LIFETIME_DAYS,
   MILLISECONDS_PER_DAY,
-  PERSONAL_GRANT_UNTIL,
   PERSONAL_CLASS_LIMITS,
 } from "./teachingGroups.constants";
 import { instructorCanReadCourse } from "../model/instructor.preview";
@@ -49,13 +48,10 @@ export function applyPersonalClassCommand(
       id: `personal-class-${model.groupSequence}`,
       name: command.name.trim(),
       scope: S.PERSONAL,
-      organizationId: "",
-      organizationName: "",
       instructorId: actor.userId,
       instructorName: actor.displayName ?? actor.userId,
       revision: 1,
       members: [],
-      grants: [{ persona: P.PERSONAL, from: INSTRUCTOR_NOW, until: PERSONAL_GRANT_UNTIL, active: true }],
       personal: {
         description: command.description.trim(),
         courseSlug: command.courseSlug,

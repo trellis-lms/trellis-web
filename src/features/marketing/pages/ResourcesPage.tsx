@@ -43,7 +43,7 @@ const KIND_TARGETS: Record<ResourceItem["key"], string> = {
   assessmentDesign: STUDIO_ROUTES.studioQuestionBank,
   aiTutor: LEARNING_ROUTES.learn,
   analytics: STUDIO_ROUTES.studioAnalytics,
-  accessibility: STUDIO_ROUTES.studioResources,
+  accessibility: STUDIO_ROUTES.studioQuestionBank,
 };
 
 const ARROW_CLASSES = "transition-transform duration-normal ease-emphasized group-hover:translate-x-1";

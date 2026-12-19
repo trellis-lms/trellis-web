@@ -1,84 +1,44 @@
 /** Read-only cohort snapshot shares Admin P2 IDs; scoped teaching contracts replace it at integration. */
-import {
-  INSTRUCTOR_PERSONAS,
-  INSTRUCTOR_SCOPES,
-  INSTRUCTOR_COURSE_IDS,
-  INSTRUCTOR_NOW,
-} from "../model/instructor.constants";
+import { INSTRUCTOR_SCOPES, INSTRUCTOR_COURSE_IDS, INSTRUCTOR_NOW } from "../model/instructor.constants";
 import {
   TEACHING_ASSIGNMENT_STATES,
   TEACHING_NOTIFICATION_STATES,
   TEACHING_DEFAULT_DUE,
 } from "./teachingGroups.constants";
 import type { TeachingCohort, CourseAssignment } from "./teachingGroups.types";
-export function createTeachingCohorts(): TeachingCohort[] {
+import type { SampleOwner } from "../model/instructor.types";
+
+/** Two more learners so the first class reads like a real roster. */
+const FOUNDATIONS_EXTRA_MEMBERS = [
+  { id: "1012", name: "Priya Shah" },
+  { id: "1013", name: "Omar Haddad" },
+] as const;
+
+/**
+ * The signed-in sample teacher owns the sample classes: personal teaching shows the whole sample.
+ */
+export function createTeachingCohorts(owner: SampleOwner): TeachingCohort[] {
   return [
     {
       id: "cohort-foundations",
       name: "Foundations · Winter",
-      scope: INSTRUCTOR_SCOPES.ACADEMY,
-      organizationId: "org-academy",
-      organizationName: "Academy",
-      instructorId: "1006",
-      instructorName: "Noor Ali",
+      scope: INSTRUCTOR_SCOPES.PERSONAL,
+      instructorId: owner.id,
+      instructorName: owner.name,
       revision: 1,
       members: [
         { id: "1002", name: "Minh Anh" },
         { id: "1004", name: "Jamie Park" },
         { id: "1005", name: "Sam Rivera" },
+        ...FOUNDATIONS_EXTRA_MEMBERS,
       ],
-      grants: [
-        {
-          persona: INSTRUCTOR_PERSONAS.INSTRUCTOR,
-          from: "2026-11-01T00:00:00Z",
-          until: "2027-02-01T00:00:00Z",
-          active: true,
-        },
-        {
-          persona: INSTRUCTOR_PERSONAS.READER,
-          from: "2026-11-01T00:00:00Z",
-          until: "2027-02-01T00:00:00Z",
-          active: true,
-        },
-      ],
-    },
-    {
-      id: "cohort-lab",
-      name: "Research Circle",
-      scope: INSTRUCTOR_SCOPES.RESEARCH,
-      organizationId: "org-lab",
-      organizationName: "Learning Lab",
-      instructorId: "1003",
-      instructorName: "Lin Wei",
-      revision: 1,
-      members: [{ id: "1007", name: "Taylor Reed" }],
-      grants: [
-        {
-          persona: INSTRUCTOR_PERSONAS.UNRELATED,
-          from: "2026-11-01T00:00:00Z",
-          until: "2027-02-01T00:00:00Z",
-          active: true,
-        },
-      ],
-    },
-    {
-      id: "cohort-previous",
-      name: "Previous teaching group",
-      scope: INSTRUCTOR_SCOPES.ACADEMY,
-      organizationId: "org-academy",
-      organizationName: "Academy",
-      instructorId: "1006",
-      instructorName: "Noor Ali",
-      revision: 1,
-      members: [],
-      grants: [
-        {
-          persona: INSTRUCTOR_PERSONAS.INSTRUCTOR,
-          from: "2026-01-01T00:00:00Z",
-          until: "2026-02-01T00:00:00Z",
-          active: false,
-        },
-      ],
+      personal: {
+        description: "Winter beginner group for the Chinese course.",
+        archived: false,
+        courseSlug: INSTRUCTOR_COURSE_IDS.CHINESE,
+        formerMembers: [],
+        invitations: [],
+      },
     },
   ];
 }

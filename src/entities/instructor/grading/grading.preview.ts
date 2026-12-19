@@ -18,7 +18,7 @@ import {
 import { instructorCan, instructorCanReadCourse } from "../model/instructor.preview";
 import { canReadTeachingCohort } from "../groups/teachingGroups.preview";
 import { TEACHING_ASSIGNMENT_STATES } from "../groups/teachingGroups.constants";
-import { GRADING_DELEGATION_STATES, GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
+import { GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
 import type { InstructorModel, InstructorPersona, InstructorActor } from "../model/instructor.types";
 import type { GradingSubmission, GradingCommand, GradingResult, GradeEntry } from "./grading.types";
 export function gradingContext(model: InstructorModel, submission: GradingSubmission): GradingContext {
@@ -121,21 +121,6 @@ function rootGradingContext(model: InstructorModel, submission: GradingSubmissio
       }
     : null;
 }
-export function activeSubmissionDelegation(
-  model: InstructorModel,
-  persona: InstructorPersona,
-  submission: GradingSubmission,
-) {
-  return model.submissionDelegations.find(
-    (item) =>
-      item.persona === persona &&
-      item.courseSlug === submission.courseSlug &&
-      item.submissionIds.includes(submission.id) &&
-      item.state === GRADING_DELEGATION_STATES.ACTIVE &&
-      item.from <= INSTRUCTOR_NOW &&
-      item.until > INSTRUCTOR_NOW,
-  );
-}
 function groupSubmissionAccess(
   model: InstructorModel,
   persona: InstructorPersona,
@@ -169,14 +154,13 @@ export function canReadSubmission(
       context.ownerId === userId &&
       userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+      persona === INSTRUCTOR_PERSONAS.PERSONAL,
     );
   }
   return (
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.SUBMISSION_READ) &&
     Boolean(gradingContext(model, submission)) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)))
+    groupSubmissionAccess(model, persona, submission)
   );
 }
 export function canReadGradingKey(
@@ -192,14 +176,13 @@ export function canReadGradingKey(
       context.ownerId === userId &&
       userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+      persona === INSTRUCTOR_PERSONAS.PERSONAL,
     );
   }
   return (
     canReadSubmission(model, persona, submission) &&
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)?.canReadKey))
+    groupSubmissionAccess(model, persona, submission)
   );
 }
 export function canGradeSubmission(
@@ -215,14 +198,13 @@ export function canGradeSubmission(
       context.ownerId === userId &&
       userId !== submission.learnerUserId &&
       userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
+      persona === INSTRUCTOR_PERSONAS.PERSONAL,
     );
   }
   return (
     canReadGradingKey(model, persona, submission) &&
     instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADE_WRITE) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)?.canGrade))
+    groupSubmissionAccess(model, persona, submission)
   );
 }
 export function gradeTotal(entry: GradeEntry): number {
@@ -274,10 +256,9 @@ export function applyGradingCommand(
           ? INSTRUCTOR_ERRORS.CONFLICT
           : INSTRUCTOR_ERRORS.FAILURE,
     };
-  const delegation = activeSubmissionDelegation(model, actor.persona, submission);
   const entry: GradeEntry = {
     id: `grade-${model.gradeSequence}`,
-    actor: delegation ? "Delegated reviewer" : context.cohort.instructorName || GRADING_AUTHOR,
+    actor: context.cohort.instructorName || GRADING_AUTHOR,
     at: actor.now ?? INSTRUCTOR_NOW,
     rubricId: submission.rubricId,
     scores: Object.fromEntries(criteria.map((item) => [item.id, Number(command.draft.scores[item.id])])),

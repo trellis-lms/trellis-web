@@ -6,7 +6,6 @@ import { createManagedLearners, INITIAL_ACTIVITY } from "../learners/learnerMana
 import {
   createGradingRubrics,
   createGradingSubmissions,
-  createSubmissionDelegations,
   linkGradingGraph,
 } from "../grading/grading.fixtures";
 import { createTeachingCohorts, createCourseAssignments } from "../groups/teachingGroups.fixtures";
@@ -18,9 +17,17 @@ import { PUBLISH_STATES, LESSON_VISIBILITIES } from "@/entities/learning/studio/
 import type { StudioCourseRow, StudioLessonDraft } from "@/entities/learning/studio/studio.types";
 import { INSTRUCTOR_SCOPES, INSTRUCTOR_NOW } from "./instructor.constants";
 import { createCourseVersioning } from "../courses/courseVersion.fixtures";
-import type { InstructorCourse, InstructorModel } from "./instructor.types";
+import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
+import { addTeachingStory } from "../sessions/sessionStory.fixtures";
+import type { InstructorCourse, InstructorModel, SampleOwner } from "./instructor.types";
 
-export function createInstructorModel(contentNamespace = ""): InstructorModel {
+/** Used when nobody is signed in, so the sample still has one consistent owner. */
+const DEFAULT_SAMPLE_OWNER: SampleOwner = EXAMPLE_TEACHER;
+
+export function createInstructorModel(
+  contentNamespace = "",
+  owner: SampleOwner = DEFAULT_SAMPLE_OWNER,
+): InstructorModel {
   const rowFor = (slug: string): StudioCourseRow => {
     const row = STUDIO_COURSES.find((item) => item.slug === slug);
     if (!row) {
@@ -75,7 +82,7 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
   };
   const records: Omit<InstructorCourse, "versioning">[] = [
     {
-      scope: INSTRUCTOR_SCOPES.ACADEMY,
+      scope: INSTRUCTOR_SCOPES.PERSONAL,
       sourceReference: null,
       revision: 1,
       lessonRevisions: {},
@@ -90,7 +97,7 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
       lessons: chineseLessons,
     },
     {
-      scope: INSTRUCTOR_SCOPES.ACADEMY,
+      scope: INSTRUCTOR_SCOPES.PERSONAL,
       sourceReference: { datasetId: "dataset-language", version: 8 },
       revision: 1,
       lessonRevisions: {},
@@ -114,22 +121,6 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
       },
       row: { ...rowFor("english-everyday-communication"), updatedAt: INSTRUCTOR_NOW },
       lessons: [reading],
-    },
-    {
-      scope: INSTRUCTOR_SCOPES.RESEARCH,
-      sourceReference: null,
-      revision: 1,
-      lessonRevisions: {},
-      course: {
-        ...STUDIO_COURSE,
-        slug: "business-chinese",
-        title: "Business Chinese",
-        art: COURSE_ART.SKYLINE,
-        modules: [],
-        openLesson: STUDIO_COURSE.openLesson,
-      },
-      row: rowFor("business-chinese"),
-      lessons: [],
     },
   ];
   const model = linkGradingGraph({
@@ -155,7 +146,6 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
     activitySequence: 2,
     gradingSubmissions: createGradingSubmissions(),
     gradingRubrics: createGradingRubrics(),
-    submissionDelegations: createSubmissionDelegations(),
     gradeSequence: 1,
     questionBank: createAuthoredQuestions(),
     practiceGamePreferences: {},
@@ -165,7 +155,7 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
     questionFamilies: [],
     contentNamespace,
     questionSequence: 1,
-    teachingCohorts: createTeachingCohorts(),
+    teachingCohorts: createTeachingCohorts(owner),
     courseAssignments: createCourseAssignments(),
     assignmentSequence: 2,
     courses: records.map((record) => ({
@@ -184,11 +174,11 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
   const sampled = addSessionSamples(
     addAssessmentSamples({ ...model, managedLearners: createManagedLearners(model) }),
   );
-  return addPublicStudyPack({
+  const withBanks = addPublicStudyPack({
     ...sampled,
     questionBanks: sampled.courses.map((record) => ({
       id: `course-bank-${record.course.slug}`,
-      ownerId: record.scope === INSTRUCTOR_SCOPES.RESEARCH ? "1003" : "1006",
+      ownerId: owner.id,
       scope: record.scope,
       name: record.course.title,
       subject: record.course.subject ?? record.course.language ?? record.course.title,
@@ -201,6 +191,7 @@ export function createInstructorModel(contentNamespace = ""): InstructorModel {
       bankId: `course-bank-${question.courseSlug}`,
     })),
   });
+  return addTeachingStory(withBanks, owner);
 }
 
 export function createGuestInstructorModel(): InstructorModel {

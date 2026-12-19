@@ -169,7 +169,6 @@ export function applyWorkbook(
           },
         ],
         releases: [],
-        receipts: [],
       };
       next = { ...model, assessmentSessions: [...model.assessmentSessions, session] };
     }

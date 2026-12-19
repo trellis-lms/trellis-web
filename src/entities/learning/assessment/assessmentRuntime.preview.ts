@@ -118,9 +118,8 @@ export function canRuntimeParticipate(
       model,
       session,
       session.settings,
-      session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK
-        ? INSTRUCTOR_PERSONAS.PERSONAL
-        : INSTRUCTOR_PERSONAS.INSTRUCTOR,
+      // Teaching is personal: course sessions are taught from the instructor's own classes too.
+      INSTRUCTOR_PERSONAS.PERSONAL,
     ).some((l) => l.id === p.learnerId)
   );
 }

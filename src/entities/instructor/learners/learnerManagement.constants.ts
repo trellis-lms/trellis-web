@@ -28,7 +28,6 @@ export const ACTIVITY_KINDS = {
   QUESTION: "questionChanged",
   ASSIGNMENT: "assignmentChanged",
   GRADE: "gradeRecorded",
-  DELEGATION: "delegationChanged",
   GROUP: "groupChanged",
   RESOURCE: "resourceChanged",
   ACCESS: "accessChanged",

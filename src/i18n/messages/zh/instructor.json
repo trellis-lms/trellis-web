@@ -1,10 +1,8 @@
 {
-  "banner": "教师预览 · 示例课程 · 修改仅保留在本次会话，刷新后重置。",
-  "scenarios": "预览场景",
   "persona": "预览身份",
   "screen": "页面状态",
   "outcome": "下一次保存结果",
-  "reset": "重置全部模拟数据",
+  "resetSample": "重置示例数据",
   "retry": "重试",
   "personas": {
     "instructor": "教师 · Academy",
@@ -111,9 +109,6 @@
     "learnerDuplicate": "此学员已有该课程的参与记录或有效邀请。",
     "learnerState": "参与状态已变更，请核对最新记录。",
     "learnerReason": "请填写原因并确认影响后继续。",
-    "materialEligibility": "此示例尚未满足安全检查或使用许可条件。",
-    "materialState": "审核状态已变更，请打开最新记录。",
-    "materialRequired": "请选择有效课程及课时，填写原因并确认。",
     "importInvalid": "完整包必须具有有效且受支持的映射，未保存部分导入。",
     "toolUnavailable": "此工具未获批准用于所选课时及课程。",
     "sessionState": "无法进行此状态更改，或仍有作答正在进行。",
@@ -122,7 +117,6 @@
     "sessionEligibility": "所选学员已不符合条件，请刷新并检查受众。",
     "sessionSelection": "选择为空、重复或已过期，请重新检查可见行。",
     "sessionResult": "所选结果为临时值、不可用或没有可发布的信息。",
-    "sessionPackage": "样例包缺页、格式不支持、重复、歧义或引用不匹配。未应用任何更改。",
     "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。"
   },
   "cancel": "取消",
@@ -495,9 +489,6 @@
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
     "confirmRecord": "在预览中记录分数",
-    "concurrentScenario": "评分审核场景",
-    "concurrentNote": "此预览操作会添加另一条示例审核，用于检查冲突及草稿反馈保留。",
-    "simulateConcurrent": "模拟另一位审核者记录分数",
     "revokeDelegation": "撤销示例作业委派",
     "filters": {
       "all": "所有可访问作业",
@@ -607,7 +598,6 @@
       "sessionAliasChanged": "更改准考别名",
       "sessionReleased": "发布结果",
       "sessionInvalidated": "使结果失效",
-      "sessionOfflineApplied": "应用离线样例",
       "sessionGradeAdjusted": "调整场次评分"
     },
     "outcomes": {
@@ -661,84 +651,6 @@
       "hidden": "暂不展示"
     }
   },
-  "materials": {
-    "title": "教学资料",
-    "description": "审核所负责课程的资料、使用权限及发布条件。",
-    "sample": "资料场景",
-    "lesson": "关联课时",
-    "course": "课程",
-    "reason": "原因",
-    "confirm": "我已核对资料或课时及访问权限影响。",
-    "confirmAction": "在预览中确认",
-    "metadataOnly": "仅含示例文件信息，不上传、扫描、下载或打开真实文件。",
-    "withdrawImpact": "在预览中撤回学员对此课时版本的访问，保留课程快照和成绩；搜索清理另行处理。",
-    "reviewLatest": "我已核对最新保存的记录。",
-    "search": "查找资料",
-    "reviewState": "审核状态",
-    "all": "全部",
-    "open": "查看资料",
-    "empty": "无匹配资料",
-    "emptyNote": "调整筛选或为负责的课程提交示例资料。",
-    "back": "返回资料列表",
-    "useStatus": "教学使用情况",
-    "eligible": "示例信息已满足审核条件。",
-    "blocked": "批准前请完成检查或确认使用许可。",
-    "published": "已批准并被已发布的示例课程引用。",
-    "notPublished": "尚未通过已发布课程提供。",
-    "approvalSeparate": "审核与发布是独立步骤，仅已审核且发布的来源可进入检索预览。",
-    "fileDetails": "文件与来源详情",
-    "format": "文件格式",
-    "size": "文件大小",
-    "bytes": "{size} 字节",
-    "provenance": "来源及使用证据",
-    "version": "来源版本",
-    "checksum": "示例校验码",
-    "history": "审核历史",
-    "noHistory": "本次会话暂无审核决定。",
-    "lessonAccess": "教学资料与课时访问",
-    "sourceLink": "查看来源：{name}",
-    "withdrawn": "预览中已撤回学员对此课时版本的访问。",
-    "accessNote": "查看相关来源或撤回已发布课时。授权教师仍可查看历史。",
-    "cleanupPending": "访问已阻止，示例搜索数据待清理，保留成绩及历史作答。",
-    "staleScenario": "高级访问检查场景",
-    "tryStale": "测试旧搜索数据、停止的任务及延迟发布",
-    "staleDenied": "三条示例路径均被拒绝，旧记录不会恢复访问。",
-    "selectPublished": "请选择已发布版本以撤回学员访问。",
-    "actions": {
-      "uploadDocument": "提交示例资料",
-      "approveDocument": "批准资料",
-      "rejectDocument": "拒绝资料",
-      "resubmitDocument": "重新提交修订示例",
-      "attachDocument": "关联课程草稿来源",
-      "withdrawLesson": "撤回已发布课时"
-    },
-    "states": {
-      "pending": "待审核",
-      "approved": "已批准",
-      "rejected": "已拒绝"
-    },
-    "scans": {
-      "clean": "示例检查通过",
-      "pending": "示例检查待完成",
-      "blocked": "示例文件不受支持"
-    },
-    "licenses": {
-      "permitted": "示例使用许可已确认",
-      "unknown": "使用许可待确认"
-    },
-    "samples": {
-      "clean": "文件有效且许可确认",
-      "scanPending": "文件待安全检查",
-      "unknownRights": "许可未确认的文件",
-      "unsupported": "不支持的文件格式"
-    },
-    "blockedPaths": {
-      "lesson": "课时内容：已阻止",
-      "asset": "资料访问：已阻止",
-      "search": "搜索片段：已阻止",
-      "assistant": "AI 引用：已阻止"
-    }
-  },
   "integrations": {
     "back": "返回题库",
     "importTitle": "导入示例题目包",
@@ -774,16 +686,12 @@
     "instructions": "开始前的说明",
     "courseOverview": "课程简介",
     "reviewCurrent": "已查看当前版本，保留我的草稿",
-    "revokeAssets": "试用图片撤回场景",
-    "restoreAssets": "恢复示例编辑图片",
     "currentOverview": "当前保存的简介",
     "saveCourse": "保存课程介绍"
   },
   "sessions": {
     "title": "测评场次",
-    "description": "为符合条件的学员配置测评。本预览使用示例数据。",
     "create": "创建场次",
-    "open": "查看场次",
     "back": "全部场次",
     "name": "场次名称",
     "source": "已发布的测评",
@@ -824,7 +732,6 @@
     "overview": "参与者",
     "settings": "设置",
     "results": "结果",
-    "offline": "离线样例",
     "insights": "统计与活动",
     "section": "场次页面",
     "empty": "没有匹配的场次或参与者。",
@@ -863,16 +770,6 @@
     "correctionNote": "更正追加到评分历史中，之前公布的结果持续显示，直到获授权教师公布已审阅的替代结果。",
     "noScore": "暂无最终结果",
     "scoreValue": "{score} / {maximum}",
-    "package": "已批准的样例包",
-    "completePackage": "写作样例 · 完整",
-    "missingPackage": "写作样例 · 缺页",
-    "unsupportedPackage": "不支持的样例格式",
-    "offlineNote": "仅暂存样例：不上传、不识别扫描件、不自动评分。原子校验页面、学员、版本及提交引用。",
-    "page": "样例页面",
-    "mapLearner": "映射到已报名学员",
-    "stage": "检查映射",
-    "receipt": "已应用 · 回执可用",
-    "receiptNote": "重新应用此包仅返回回执，不会重复创建作答或评分。",
     "report": "样例结果报告",
     "reportNote": "仅供预览；不会上传或发送文件。隐藏及临时结果不会包含。",
     "freshness": "示例数据 · {at}",
@@ -918,29 +815,15 @@
       "sessionAliasChanged": "更改准考别名",
       "sessionReleased": "发布结果",
       "sessionInvalidated": "使结果失效",
-      "sessionOfflineApplied": "应用离线样例",
       "sessionGradeAdjusted": "调整场次评分"
     },
-    "missingPage": "缺少必需页面",
-    "unsupported": "不支持的格式",
-    "versionMismatch": "试卷或版本与此包不匹配",
-    "unmatched": "无匹配的固定学员／提交引用",
-    "ambiguous": "引用存在歧义 · 无法应用",
-    "duplicate": "页面或提交已分配／参与者不可用",
-    "ready": "映射已验证 · 待检查",
     "belowHalf": "低于 50%",
     "middleBand": "50% 至低于 80%",
     "upperBand": "80% 及以上",
     "count": "人数",
     "scorePolicy": "分布使用每位有效提交者最新的最终量规总分，不含缺席、失效或受限结果。",
-    "receiptValue": "导入回执：{id}",
     "unsavedToggle": "更改仅在保存后生效。",
-    "sampleStart": "场景：标记未提交作答为进行中",
-    "sampleClear": "场景：清除进行中的样例状态",
-    "attentionOnly": "待评分或发布",
-    "attention": "{count} 项待处理",
     "manualAnswer": "此回答使用量规评分，没有唯一的自动答案。",
-    "sampleResponse": "已批准的样例页面内容",
     "reviewSubmission": "查看提交",
     "visibilitySettings": "分数与答案显示",
     "presentationSettings": "答题说明与考前通知",
@@ -963,14 +846,257 @@
     "noWindow": "不限制开放时间",
     "closePreview": "关闭预览",
     "questionsHidden": "配置预览中不包含试题与答案。",
-    "ambiguousPackage": "示例 · 学员对应关系不明确",
-    "lowConfidencePackage": "示例 · 匹配依据不足",
-    "lowConfidence": "没有足够依据确认试卷页面的所有者",
-    "courseFilter": "课程",
-    "sessionStatus": "场次状态",
-    "anyCourse": "全部课程",
-    "anyMode": "全部模式",
     "archivedResultsNote": "该场次已归档。设置与学员名单保持固定；有权限的教师仍可更正分数并重新发布结果，操作记录会保留。",
-    "homework": "家庭作业"
+    "homework": "家庭作业",
+    "deliveryCheck": "请至少选择一种键盘，并确保密码不超过长度限制。",
+    "settingsPage": {
+      "toc": "本页目录",
+      "discard": "放弃更改",
+      "sections": {
+        "mode": {
+          "title": "考试类型",
+          "description": "选择考试方式，系统会推荐相应设置。"
+        },
+        "general": {
+          "title": "常规",
+          "description": "本场考试的时长和次数会覆盖试卷自身的设置。设置开放时间和参加者。"
+        },
+        "security": {
+          "title": "安全",
+          "description": "限制作答次数，保护试卷。"
+        },
+        "shuffle": {
+          "title": "题目与选项乱序",
+          "description": "让每位学生看到不同顺序。"
+        },
+        "input": {
+          "title": "答题输入",
+          "description": "学生作答简答题和填空题时使用的工具。"
+        },
+        "disclosure": {
+          "title": "分数与答案",
+          "description": ""
+        },
+        "other": {
+          "title": "其他",
+          "description": "学生在考试前和考试中看到的内容。"
+        }
+      },
+      "modes": {
+        "exam": "正式考试：结束前不公开试卷和答案。",
+        "practice": "练习：不限次数，立即查看答案。",
+        "homework": "家庭作业：有截止时间，提交后查看结果。"
+      },
+      "fields": {
+        "identity": {
+          "title": "试卷信息",
+          "note": "名称、年级和用途便于日后查找。"
+        },
+        "durationNote": "取消限制即可不计时作答。",
+        "window": "开放时间",
+        "windowNote": "留空表示不限时间。",
+        "windowWarning": "学生开始作答后只能延长时间，提前可能导致答卷丢失。",
+        "windowReset": "清除时间设置",
+        "audienceNote": "只有此范围内的学生可以参加。",
+        "computerLab": "机房考试",
+        "computerLabNote": "提交后自动退出，避免共用电脑时串号。",
+        "computerLabToggle": "提交后自动退出",
+        "attemptsNote": "取消限制即可不限次数。",
+        "password": "考试密码",
+        "passwordNote": "学生开始前需输入密码，留空则不需要。",
+        "passwordPlaceholder": "未设置密码",
+        "passwordTooLong": "最多 {max} 个字符。",
+        "proctoring": "自动监考",
+        "proctoringNote": "在电脑浏览器上效果最佳。",
+        "proctoringModes": {
+          "off": {
+            "label": "关闭",
+            "description": "不记录离开页面。"
+          },
+          "screenExit": {
+            "label": "监测离开页面",
+            "description": "记录学生每次离开答题页面。"
+          }
+        },
+        "learnerIdentity": "学生信息确认",
+        "learnerIdentityNote": "学生开始前需填写这些信息。",
+        "identityFields": {
+          "studentCode": "学号",
+          "className": "班级",
+          "birthDate": "出生日期",
+          "phone": "电话号码"
+        },
+        "appOnly": "仅限应用",
+        "appOnlyNote": "仅能在移动应用中作答，安全性更高。",
+        "appOnlyToggle": "只允许通过应用作答",
+        "shuffleQuestions": "题目与选项乱序",
+        "shuffleQuestionsNote": "每次作答顺序不同；分组试卷只在组内打乱。",
+        "shuffleQuestionsToggle": "打乱顺序",
+        "groupOrder": "分组顺序",
+        "groupOrderNote": "调换题组位置，减少按组对答案。",
+        "groupOrders": {
+          "keep": {
+            "label": "不打乱",
+            "description": "保持原卷顺序。"
+          },
+          "all": {
+            "label": "打乱所有分组",
+            "description": "所有分组均可互换。"
+          },
+          "bySet": {
+            "label": "按组集打乱",
+            "description": "仅在同一组集内互换。"
+          }
+        },
+        "groupDisplay": "分组显示",
+        "hideGroupTitles": "隐藏分组标题",
+        "hideGroupTitlesNote": "在线作答和下载试卷时均隐藏。",
+        "restartNumbering": "每部分从第 1 题开始",
+        "restartNumberingNote": "每部分重新编号。",
+        "keyboards": "键盘类型",
+        "keyboardsNote": "可多选。",
+        "keyboardsRequired": "请至少选择一种键盘。",
+        "keyboardKinds": {
+          "basic": {
+            "label": "基础",
+            "description": "普通文本键盘。"
+          },
+          "math": {
+            "label": "数学",
+            "description": "输入数学公式。"
+          },
+          "richText": {
+            "label": "富文本",
+            "description": "支持格式；不适用于填空题。"
+          }
+        },
+        "learnerView": "学生可见内容",
+        "learnerViewNote": "向学生隐藏作答次数。",
+        "hideAttemptCount": "隐藏作答次数统计",
+        "paperHeaderNote": "学生开始时显示在试卷标题中。",
+        "instructionsNote": "考试全程显示。",
+        "noticeNote": "学生开始前阅读。",
+        "notEnforced": "暂未生效"
+      }
+    },
+    "hub": {
+      "window": "{opens} → {closes}",
+      "noWindow": "不限开放时间",
+      "untimed": "不计时",
+      "minutes": "{count} 分钟",
+      "unlimitedAttempts": "不限次数",
+      "attempts": "{count} 次",
+      "nav": {
+        "overview": "作答情况",
+        "settings": "设置",
+        "results": "成绩与发布",
+        "insights": "统计"
+      },
+      "intro": {
+        "overview": "",
+        "settings": "保存后更改才会生效。",
+        "results": "批改、发布或作废每位学生的成绩。",
+        "insights": "本次考试的分数与难题。"
+      },
+      "lifecycle": "状态",
+      "assignedTo": "分配给",
+      "edit": "编辑",
+      "participants": "{count} 名学生",
+      "content": "内容",
+      "viewContent": "查看试卷",
+      "rosterTitle": "作答名单",
+      "rosterCount": "{submitted}/{total} 名学生已提交",
+      "view": "显示方式",
+      "grid": "卡片",
+      "list": "列表",
+      "searchPlaceholder": "按姓名或邮箱搜索",
+      "cardFields": "卡片信息",
+      "cardFieldsTitle": "卡片显示：",
+      "fields": {
+        "timing": "用时与提交时间",
+        "proctoring": "离开页面记录",
+        "comment": "评语"
+      },
+      "done": "完成",
+      "duration": "用时",
+      "submittedAt": "提交时间",
+      "proctoringOff": "未开启监考",
+      "screenExits": "离开页面 {count} 次",
+      "noComment": "暂无评语",
+      "openAttempt": "查看答卷",
+      "emptyTitle": "本次考试暂无学生",
+      "emptyDescription": "分享链接或分配班级，学生即可开始作答。"
+    }
+  },
+  "exams": {
+    "title": "试卷",
+    "description": "编写试卷，布置给班级，并在每次布置中跟进学生的作答。",
+    "compose": "编写新试卷",
+    "fromBank": "从题库组卷",
+    "assign": "布置试卷",
+    "attention": {
+      "label": "待处理事项",
+      "live": "进行中的布置",
+      "pending": "待批改答卷",
+      "ready": "已批改未公布"
+    },
+    "tabs": {
+      "exams": "试卷（{count}）",
+      "rounds": "全部布置（{count}）",
+      "courses": "课程内试卷"
+    },
+    "meta": "{questions} 道题 · {points, number, ::.##} 分 · 第 {version} 版",
+    "hasGames": "含复习游戏",
+    "notAssigned": "尚未布置给班级",
+    "roundCount": "{count, plural, other {已布置 # 次}}",
+    "handedIn": "{submitted}/{total} 名学生已交卷",
+    "progressLabel": "已交卷学生比例",
+    "liveCount": "{count, plural, other {# 次布置进行中}}",
+    "pendingCount": "{count, plural, other {# 份待批改}}",
+    "readyCount": "{count, plural, other {# 份待公布}}",
+    "window": "{opens} – {closes}",
+    "noWindow": "不限开放时间",
+    "average": "平均 {score, number, ::.#}/{maximum, number, ::.##}",
+    "noAverage": "暂无成绩",
+    "searchRounds": "按试卷或布置名称搜索",
+    "focusLabel": "显示",
+    "focus": {
+      "all": "全部布置",
+      "live": "进行中",
+      "pending": "有待批改",
+      "ready": "有待公布"
+    },
+    "noRounds": "没有符合的布置",
+    "noRoundsNote": "打开一份试卷并选择“布置试卷”。",
+    "emptyTitle": "你还没有试卷",
+    "emptyNote": "用文本编写试卷并加入复习游戏，然后布置给班级。",
+    "coursesNote": "附在课程课时中的试卷，题目和设置随课程版本管理。",
+    "fromBankTitle": "从题库组卷",
+    "fromBankNote": "选择已有题目并设定总分，分数平均分配到每题。",
+    "newVersionTitle": "编写试卷新版本",
+    "newVersionNote": "之前的布置保留原版本，之后的布置使用新版本。",
+    "detail": {
+      "notFound": "未找到试卷",
+      "notFoundNote": "试卷可能已删除，或不属于你。",
+      "updated": "更新于 {date}",
+      "games": "用游戏复习",
+      "revise": "编写新版本",
+      "stats": {
+        "rounds": "布置次数",
+        "handedIn": "已交卷学生",
+        "pending": "待批改",
+        "average": "平均分"
+      },
+      "roundsTitle": "本试卷的布置",
+      "noRounds": "本试卷尚未布置",
+      "noRoundsNote": "布置给一个或多个班级，并设定开放时间和作答时长。",
+      "questionsTitle": "试卷题目",
+      "missingQuestion": "题目已不在题库中",
+      "points": "{points, number, ::.##} 分",
+      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}"
+    },
+    "allRounds": "全部布置",
+    "bank": "题库",
+    "pickBank": "选择一个题库"
   }
 }

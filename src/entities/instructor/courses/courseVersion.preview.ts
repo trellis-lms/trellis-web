@@ -3,8 +3,6 @@ import { documentEligible } from "../materials/material.selectors";
 import type { LearningDocument, LessonWithdrawal } from "../materials/material.types";
 import type { AuthoredQuestion } from "../questions/questionAuthoring.types";
 import { validateQuestionPayload } from "../questions/questionAuthoring.validation";
-import { DATASET_LICENSES, RIGHTS_STATES } from "@/entities/adminContent/adminContent.constants";
-import { createContentModel } from "@/entities/adminContent/adminContent.fixtures";
 import { PUBLISH_STATES } from "@/entities/learning/studio/studio.constants";
 import {
   INSTRUCTOR_CAPABILITIES,
@@ -110,9 +108,6 @@ export function coursePreflight(
   withdrawals: readonly LessonWithdrawal[] = [],
 ): PreflightCheck[] {
   const content = workingVersionContent(record);
-  const source = createContentModel().datasets.find(
-    (item) => item.id === record.sourceReference?.datasetId && item.scope === record.scope,
-  );
   const reviewedSource = documents.find(
     (item) =>
       item.courseSlug === record.course.slug &&
@@ -153,12 +148,9 @@ export function coursePreflight(
             record.lessons.some((lesson) => lesson.id === item.lessonId),
         ) &&
         Boolean(
-          reviewedSource
-            ? reviewedSource.state === MATERIAL_STATES.APPROVED && documentEligible(reviewedSource)
-            : source &&
-                source.rights === RIGHTS_STATES.APPROVED &&
-                source.license !== DATASET_LICENSES.UNKNOWN &&
-                source.versions.some((version) => version.version === record.sourceReference?.version),
+          reviewedSource &&
+          reviewedSource.state === MATERIAL_STATES.APPROVED &&
+          documentEligible(reviewedSource),
         ),
     },
     {

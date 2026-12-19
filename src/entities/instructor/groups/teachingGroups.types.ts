@@ -1,10 +1,5 @@
 import type { Cohort } from "@/entities/adminWorkspace/adminWorkspace.types";
-import type {
-  InstructorPersona,
-  InstructorModel,
-  InstructorError,
-  InstructorScope,
-} from "../model/instructor.types";
+import type { InstructorModel, InstructorError, InstructorScope } from "../model/instructor.types";
 import type {
   TEACHING_ACTIONS,
   TEACHING_ERRORS,
@@ -14,20 +9,18 @@ import type {
   CLASS_INVITATION_STATES,
 } from "./teachingGroups.constants";
 export type TeachingError = (typeof TEACHING_ERRORS)[keyof typeof TEACHING_ERRORS];
-export type TeachingCohort = Pick<Cohort, "id" | "name" | "organizationId" | "instructorId"> & {
+export type TeachingCohort = Pick<Cohort, "id" | "name" | "instructorId"> & {
   scope: InstructorScope;
-  personal?: {
+  personal: {
     description: string;
     archived: boolean;
     courseSlug: string | null;
     formerMembers: { id: string; name: string; removedAt: string }[];
     invitations: ClassInvitation[];
   };
-  organizationName: string;
   instructorName: string;
   revision: number;
   members: { id: string; name: string }[];
-  grants: { persona: InstructorPersona; from: string; until: string; active: boolean }[];
 };
 export type ClassInvitation = {
   id: string;
@@ -82,7 +75,6 @@ export type TeachingCommand = {
   kind: (typeof TEACHING_ACTIONS)[keyof typeof TEACHING_ACTIONS];
   input: AssignmentInput;
   confirmed: boolean;
-  notificationFailed: boolean;
 };
 export type TeachingResult =
   | { ok: true; model: InstructorModel; assignmentId: string }

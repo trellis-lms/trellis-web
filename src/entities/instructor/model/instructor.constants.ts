@@ -1,12 +1,7 @@
 export const MOCK_CONTENT_NAMESPACE_PREFIX = "workspace-";
 export const INSTRUCTOR_PERSONAS = {
   PERSONAL: "personal",
-  REVIEWER: "documentReviewer",
-  INSTRUCTOR: "instructor",
-  ASSISTANT: "assistant",
-  UNRELATED: "unrelated",
-  GRADER: "assistantGrader",
-  READER: "reader",
+  /** No signed-in teacher: nothing is readable or writable. */
   NONE: "none",
 } as const;
 export const INSTRUCTOR_CAPABILITIES = {
@@ -29,8 +24,7 @@ export const INSTRUCTOR_CAPABILITIES = {
   ASSESSMENT_WRITE: "editAssessments",
   COURSE_PUBLISH: "publishCourse",
 } as const;
-export const INSTRUCTOR_SCOPES = { PERSONAL: "personal", ACADEMY: "academy", RESEARCH: "lab" } as const;
-export const TEACHING_CONTEXTS = { PERSONAL: "personal", EXAMPLES: "examples" } as const;
+export const INSTRUCTOR_SCOPES = { PERSONAL: "personal" } as const;
 export const INSTRUCTOR_ERRORS = {
   NOT_FOUND: "notFound",
   FORBIDDEN: "forbidden",
@@ -47,5 +41,4 @@ export const INSTRUCTOR_ACTION_DELAY = 350;
 export const INSTRUCTOR_COURSE_IDS = {
   CHINESE: "chinese-for-beginners",
   ENGLISH: "english-everyday-communication",
-  RESEARCH: "business-chinese",
 } as const;

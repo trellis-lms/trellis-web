@@ -1,5 +1,4 @@
 {
-  "entry": "Write as text",
   "title": "New exam",
   "titleLabel": "Exam title",
   "titlePlaceholder": "Untitled exam",
@@ -128,11 +127,31 @@
     "points": "Total points",
     "issues": "Issues",
     "byType": "By type",
-    "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before learners can take this exam. You can save a draft and fix them later.",
+    "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before this exam can be saved.",
     "readyNote": "Every question has an answer key. Learners will see the exam as in the preview.",
     "back": "Keep editing",
-    "save": "Save draft",
-    "saved": "Draft saved (preview only: nothing is stored yet)"
+    "save": "Save exam",
+    "saved": "Exam saved as “{title}” (preview only: nothing is stored yet)",
+    "saveAndAssign": "Save and assign",
+    "savedRevision": "Exam updated to version {number} of “{title}” (preview only)",
+    "bank": {
+      "label": "Question bank",
+      "placeholder": "Choose a bank",
+      "hint": "The exam's questions are added to this bank, then the exam is saved from them.",
+      "none": "You have no bank you can write to yet. Create one to continue.",
+      "create": "New bank",
+      "name": "Bank name",
+      "createAction": "Create bank",
+      "cancel": "Cancel"
+    },
+    "blocked": {
+      "title": "These questions cannot be stored in a bank yet",
+      "unsupported": "This type has no matching bank question kind.",
+      "invalid": "Needs fixing: check the answer key, choices and points."
+    },
+    "errors": {
+      "examQuestions": "Some questions cannot be stored in the question bank. Fix them and try again."
+    }
   },
   "syntax": {
     "title": "Text format",

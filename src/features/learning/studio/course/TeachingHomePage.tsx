@@ -38,7 +38,7 @@ export function TeachingHomePage() {
   const summaries = [
     { key: "courses" as const, count: courses.length, href: STUDIO_ROUTES.studio },
     { key: "grading" as const, count: waiting.length, href: STUDIO_ROUTES.studioGrading },
-    { key: "sessions" as const, count: sessions.length, href: STUDIO_ROUTES.studioSessions },
+    { key: "sessions" as const, count: sessions.length, href: STUDIO_ROUTES.studioExamRounds },
   ] as const;
   return (
     <div className="flex min-w-0 flex-col gap-6">

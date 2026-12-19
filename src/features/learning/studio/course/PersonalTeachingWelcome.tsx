@@ -6,7 +6,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 const WELCOME_ACTIONS = [
   { key: "class", href: STUDIO_ROUTES.studioCohorts },
   { key: "bank", href: STUDIO_ROUTES.studioQuestionBank },
-  { key: "homework", href: STUDIO_ROUTES.studioSessions },
+  { key: "homework", href: STUDIO_ROUTES.studioAssessments },
   { key: "import", href: STUDIO_ROUTES.studioQuestionImport },
 ] as const;
 

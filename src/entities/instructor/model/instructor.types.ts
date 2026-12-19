@@ -13,19 +13,14 @@ import type { ImportReceipt } from "@/entities/learning/contentImport/contentImp
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
 import type { IntegrationError, ToolLink } from "../integrations/integration.types";
-import type { LearningDocument, LessonWithdrawal, MaterialError } from "../materials/material.types";
+import type { LearningDocument, LessonWithdrawal } from "../materials/material.types";
 import type { ReviewAttempt } from "../assessmentReview/assessmentReview.types";
 import type {
   ManagedLearner,
   InstructorActivity,
   ManagementError,
 } from "../learners/learnerManagement.types";
-import type {
-  GradingSubmission,
-  GradingRubric,
-  SubmissionDelegation,
-  GradingError,
-} from "../grading/grading.types";
+import type { GradingSubmission, GradingRubric, GradingError } from "../grading/grading.types";
 import type { TeachingCohort, CourseAssignment, TeachingError } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
 import type { OwnedQuestionBank } from "../questions/questionBank.types";
@@ -52,7 +47,6 @@ export type InstructorError =
   | TeachingError
   | GradingError
   | ManagementError
-  | MaterialError
   | IntegrationError
   | SessionError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
@@ -104,7 +98,6 @@ export type InstructorModel = {
   assignmentSequence: number;
   gradingSubmissions: GradingSubmission[];
   gradingRubrics: GradingRubric[];
-  submissionDelegations: SubmissionDelegation[];
   gradeSequence: number;
 };
 export type LessonEdit = Omit<StudioLessonDraft, "durationMinutes"> & { duration: string };
@@ -121,4 +114,6 @@ export type InstructorActor = {
   displayName?: string;
   now?: string;
 };
+/** Who the sample data belongs to: the signed-in account, so every owner-only rule passes. */
+export type SampleOwner = { id: string; name: string };
 export type InstructorResult = { ok: true; model: InstructorModel } | { ok: false; error: InstructorError };

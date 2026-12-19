@@ -16,7 +16,6 @@ import { SHORT_DATE } from "../../shared/learning.format";
 import { LANGUAGE_TONES, PUBLISH_TONES } from "../../shared/learning.tones";
 import { StartPreviewMenu } from "@/features/preview/shared/StartPreviewMenu";
 import { PersonalTeachingWelcome } from "./PersonalTeachingWelcome";
-import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 
 /** M10 — what an instructor owns. The entry point the studio never had. */
 export function StudioCoursesPage() {
@@ -26,11 +25,11 @@ export function StudioCoursesPage() {
   const courses = preview
     ? preview.model.courses.filter(preview.canRead).map((item) => item.row)
     : STUDIO_COURSES;
-  const personal = preview?.context === TEACHING_CONTEXTS.PERSONAL;
+  const personal = Boolean(preview);
 
   return (
     <div className="flex flex-col gap-4">
-      {preview?.context === TEACHING_CONTEXTS.PERSONAL ? <PersonalTeachingWelcome /> : null}
+      {personal ? <PersonalTeachingWelcome /> : null}
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-fg">{t("title")}</h1>

@@ -58,7 +58,6 @@ export function startPersonalPractice(
       },
     ],
     releases: [],
-    receipts: [],
   };
   return applyAssessmentRuntime(
     { ...model, assessmentSessions: [...model.assessmentSessions, session] },

@@ -9,8 +9,26 @@ import {
   SESSION_AUDIENCES as AU,
   SESSION_DISCLOSURES as D,
   SESSION_TIMEZONE,
+  SESSION_PROCTORING as PR,
+  SESSION_GROUP_ORDER as GO,
+  SESSION_KEYBOARDS as KB,
 } from "./assessmentSession.constants";
-import type { SessionSettings } from "./assessmentSession.types";
+import type { SessionDelivery, SessionSettings } from "./assessmentSession.types";
+export function defaultSessionDelivery(): SessionDelivery {
+  return {
+    computerLab: false,
+    password: "",
+    proctoring: PR.OFF,
+    identityFields: [],
+    appOnly: false,
+    shuffleQuestions: false,
+    groupOrder: GO.KEEP,
+    hideGroupTitles: false,
+    restartNumbering: false,
+    keyboards: [KB.BASIC],
+    hideAttemptCount: false,
+  };
+}
 export function sessionModePreset(
   mode: SessionSettings["mode"],
 ): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
@@ -48,5 +66,6 @@ export function defaultSessionSettings(name: string): SessionSettings {
     disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
     threshold: DEFAULTS.THRESHOLD,
     hideIncorrectAnswers: false,
+    delivery: defaultSessionDelivery(),
   };
 }

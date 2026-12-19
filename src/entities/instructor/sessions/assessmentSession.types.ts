@@ -14,11 +14,31 @@ import type {
   SESSION_CHANNELS,
   SESSION_ACTIONS,
   SESSION_ERRORS,
+  SESSION_PROCTORING,
+  SESSION_GROUP_ORDER,
+  SESSION_KEYBOARDS,
+  SESSION_IDENTITY_FIELDS,
 } from "./assessmentSession.constants";
 export type SessionState = (typeof SESSION_STATES)[keyof typeof SESSION_STATES];
 export type SessionError = (typeof SESSION_ERRORS)[keyof typeof SESSION_ERRORS];
 export type SessionAction = (typeof SESSION_ACTIONS)[keyof typeof SESSION_ACTIONS];
 export type SessionChannel = (typeof SESSION_CHANNELS)[number];
+export type SessionKeyboard = (typeof SESSION_KEYBOARDS)[keyof typeof SESSION_KEYBOARDS];
+export type SessionIdentityField = (typeof SESSION_IDENTITY_FIELDS)[keyof typeof SESSION_IDENTITY_FIELDS];
+/** How the paper is delivered and protected; the mock's proposal for the future exam contract. */
+export type SessionDelivery = {
+  computerLab: boolean;
+  password: string;
+  proctoring: (typeof SESSION_PROCTORING)[keyof typeof SESSION_PROCTORING];
+  identityFields: SessionIdentityField[];
+  appOnly: boolean;
+  shuffleQuestions: boolean;
+  groupOrder: (typeof SESSION_GROUP_ORDER)[keyof typeof SESSION_GROUP_ORDER];
+  hideGroupTitles: boolean;
+  restartNumbering: boolean;
+  keyboards: SessionKeyboard[];
+  hideAttemptCount: boolean;
+};
 export type SessionSettings = {
   name: string;
   mode: (typeof SESSION_MODES)[keyof typeof SESSION_MODES];
@@ -39,6 +59,7 @@ export type SessionSettings = {
   disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
   threshold: number;
   hideIncorrectAnswers: boolean;
+  delivery: SessionDelivery;
 };
 export type SessionParticipant = {
   learnerId: string;
@@ -79,7 +100,6 @@ export type AssessmentSession = SessionSourceRef & {
   settings: SessionSettings;
   participants: SessionParticipant[];
   releases: SessionRelease[];
-  receipts: { packageId: string; attemptId: string; learnerId: string; at: string }[];
 };
 export type SessionCommand = {
   sessionId: string;
@@ -109,6 +129,5 @@ export type SessionCommand = {
     }
   | { kind: typeof SESSION_ACTIONS.RELEASE; learnerIds: string[]; signatures: Record<string, string> }
   | { kind: typeof SESSION_ACTIONS.ALIAS; learnerId: string; alias: string }
-  | { kind: typeof SESSION_ACTIONS.OFFLINE; packageId: string; learnerId: string; pageId: string }
 );
-export type SessionSection = "overview" | "settings" | "results" | "offline" | "insights";
+export type SessionSection = "overview" | "settings" | "results" | "insights";

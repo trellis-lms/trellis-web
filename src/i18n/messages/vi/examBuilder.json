@@ -1,5 +1,4 @@
 {
-  "entry": "Soạn bằng văn bản",
   "title": "Đề thi mới",
   "titleLabel": "Tên đề thi",
   "titlePlaceholder": "Đề thi chưa đặt tên",
@@ -128,11 +127,31 @@
     "points": "Tổng điểm",
     "issues": "Lỗi",
     "byType": "Theo loại",
-    "issuesWarning": "Còn {count} câu cần sửa trước khi học viên làm được đề. Bạn có thể lưu nháp và sửa sau.",
+    "issuesWarning": "Còn {count} câu cần sửa trước khi lưu được đề này.",
     "readyNote": "Mọi câu đều có đáp án. Học viên sẽ thấy đề giống phần xem trước.",
     "back": "Sửa tiếp",
-    "save": "Lưu bản nháp",
-    "saved": "Đã lưu bản nháp (bản mô phỏng: chưa lưu thật)"
+    "save": "Lưu đề thi",
+    "saved": "Đã lưu đề “{title}” (bản mô phỏng: chưa lưu thật)",
+    "saveAndAssign": "Lưu và giao bài",
+    "savedRevision": "Đã cập nhật đề “{title}” lên phiên bản {number} (bản mô phỏng)",
+    "bank": {
+      "label": "Ngân hàng câu hỏi",
+      "placeholder": "Chọn ngân hàng",
+      "hint": "Các câu hỏi của đề được thêm vào ngân hàng này, rồi đề thi được lưu từ chúng.",
+      "none": "Bạn chưa có ngân hàng nào được ghi. Hãy tạo một ngân hàng để tiếp tục.",
+      "create": "Ngân hàng mới",
+      "name": "Tên ngân hàng",
+      "createAction": "Tạo ngân hàng",
+      "cancel": "Huỷ"
+    },
+    "blocked": {
+      "title": "Những câu này chưa thể lưu vào ngân hàng",
+      "unsupported": "Loại câu này chưa có dạng câu hỏi tương ứng trong ngân hàng.",
+      "invalid": "Cần sửa: kiểm tra đáp án, lựa chọn và điểm."
+    },
+    "errors": {
+      "examQuestions": "Một số câu hỏi không thể lưu vào ngân hàng câu hỏi. Hãy sửa rồi thử lại."
+    }
   },
   "syntax": {
     "title": "Cú pháp soạn đề",

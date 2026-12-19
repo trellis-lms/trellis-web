@@ -8,7 +8,6 @@ import {
   INSTRUCTOR_CAPABILITIES as C,
   INSTRUCTOR_ERRORS as E,
   INSTRUCTOR_OUTCOMES as O,
-  INSTRUCTOR_PERSONAS as P,
   INSTRUCTOR_SCOPES,
   INSTRUCTOR_NOW,
 } from "../model/instructor.constants";
@@ -42,12 +41,7 @@ export function createInstructorCourse(
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   const slug = `${COURSE_PREFIX}${model.courses.length + 1}`;
   const course: InstructorCourse = {
-    scope:
-      actor.persona === P.PERSONAL
-        ? INSTRUCTOR_SCOPES.PERSONAL
-        : actor.persona === P.UNRELATED
-          ? INSTRUCTOR_SCOPES.RESEARCH
-          : INSTRUCTOR_SCOPES.ACADEMY,
+    scope: INSTRUCTOR_SCOPES.PERSONAL,
     sourceReference: null,
     revision: 1,
     lessonRevisions: {},

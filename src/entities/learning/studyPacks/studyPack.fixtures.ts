@@ -120,7 +120,6 @@ export function emptyPackModel(model: InstructorModel): InstructorModel {
     assessmentAttempts: [],
     gradingSubmissions: [],
     gradingRubrics: [],
-    submissionDelegations: [],
     courses: [],
     teachingCohorts: [],
     courseAssignments: [],

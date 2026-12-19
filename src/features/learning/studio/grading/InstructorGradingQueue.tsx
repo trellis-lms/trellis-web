@@ -11,12 +11,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { GRADING_FILTERS } from "@/entities/instructor/grading/grading.constants";
-import {
-  canReadSubmission,
-  activeSubmissionDelegation,
-  gradingContext,
-  gradeTotal,
-} from "@/entities/instructor/grading/grading.preview";
+import { canReadSubmission, gradingContext, gradeTotal } from "@/entities/instructor/grading/grading.preview";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
@@ -59,9 +54,7 @@ export function InstructorGradingQueue() {
           ))) &&
       (state === GRADING_FILTERS.ALL ||
         (state === GRADING_FILTERS.WAITING && !item.grades.length) ||
-        (state === GRADING_FILTERS.GRADED && item.grades.length > 0) ||
-        (state === GRADING_FILTERS.DELEGATED &&
-          Boolean(activeSubmissionDelegation(preview.model, preview.persona, item)))) &&
+        (state === GRADING_FILTERS.GRADED && item.grades.length > 0)) &&
       `${item.learnerName} ${context?.assessment.title} ${context?.title}`
         .toLowerCase()
         .includes(search.toLowerCase())
@@ -129,7 +122,6 @@ export function InstructorGradingQueue() {
           {rows.map((submission) => {
             const context = gradingContext(preview.model, submission);
             const current = submission.grades.at(-1);
-            const delegated = activeSubmissionDelegation(preview.model, preview.persona, submission);
             return (
               <li key={submission.id} className="min-w-0 rounded-card border border-border bg-surface p-4">
                 <div className="flex items-center gap-3">
@@ -161,11 +153,6 @@ export function InstructorGradingQueue() {
                     href={STUDIO_ROUTES.studioSubmission(submission.id)}
                   />
                 </div>
-                {delegated ? (
-                  <p className="mt-3 text-xs text-fg-brand">
-                    {t("delegatedUntil", { date: formatDateTime(delegated.until, locale) })}
-                  </p>
-                ) : null}
               </li>
             );
           })}

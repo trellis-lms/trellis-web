@@ -22,6 +22,8 @@ export type NavItemDef = {
   mode?: NavMode;
   /** Active on `href` and everything below it, not only on `href` itself. */
   matchDescendants?: boolean;
+  /** Other paths whose pages belong to this entry though their URL sits elsewhere (and everything below them). */
+  alsoMatches?: readonly string[];
   hasDot?: boolean;
 };
 

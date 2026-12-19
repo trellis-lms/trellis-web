@@ -3,7 +3,6 @@ import type { RuntimeActor } from "../assessment/assessmentRuntime.types";
 import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
 import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
-import { INSTRUCTOR_PERSONAS as P } from "@/entities/instructor/model/instructor.constants";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "../assessment/assessmentDefinition.constants";
 import { QUESTION_KINDS } from "../studio/studio.constants";
@@ -16,10 +15,8 @@ export function classroomClass(model: InstructorModel, classId: string, actor: C
     (c) =>
       c.id === classId &&
       c.instructorId === actor.userId &&
-      (actor.persona === P.INSTRUCTOR || actor.persona === P.PERSONAL) &&
-      (c.personal
-        ? !c.personal.archived && actor.persona === P.PERSONAL
-        : canReadTeachingCohort(actor.persona, c)),
+      !c.personal.archived &&
+      canReadTeachingCohort(actor.persona, c),
   );
 }
 export function classroomRoom(model: InstructorModel, id: string) {

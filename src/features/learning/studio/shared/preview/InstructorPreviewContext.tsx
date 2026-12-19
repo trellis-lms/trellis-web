@@ -3,14 +3,12 @@ import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSe
 import type { RichDocument } from "@/ui/editor/richText.types";
 import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview/assessmentReview.types";
 import type { IntegrationCommand } from "@/entities/instructor/integrations/integration.types";
-import type { MaterialCommand } from "@/entities/instructor/materials/material.types";
 import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
 import { createContext, useContext } from "react";
 import type {
   InstructorCourse,
   InstructorModel,
-  InstructorOutcome,
   InstructorPersona,
   InstructorResult,
   LessonEdit,
@@ -37,9 +35,8 @@ import type {
 } from "@/entities/instructor/questions/questionAuthoring.types";
 import type { LessonRules, VersionCommand } from "@/entities/instructor/courses/courseVersion.types";
 import type { StudioLessonDraft } from "@/entities/learning/studio/studio.types";
-import type { ScreenState } from "@/ui/layout/PageShell";
 import type { CreateInstructorCourse } from "@/entities/instructor/courses/courseCreation.preview";
-import type { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
+import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type { DefinitionCommand } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
 import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
@@ -51,9 +48,9 @@ export type InstructorContextValue = {
   contentGeneration: (area: ContentArea) => string;
   importContent: (command: ImportCommand, generation: string, area: ContentArea) => Promise<ImportResult>;
   publishDefinition: (command: DefinitionCommand, generation: number) => InstructorResult;
+  saveExam: (command: SaveExamCommand, generation: number) => SaveExamResult;
   userId: string;
   classNow: string;
-  setClassNow: (value: string) => void;
   selectedBanks: Record<ContentArea, string>;
   selectQuestionBank: (bankId: string, area?: ContentArea) => void;
   contentActor: (area?: ContentArea) => InstructorActor;
@@ -66,9 +63,6 @@ export type InstructorContextValue = {
   learnerIdentity: { id: string; name: string };
   joinPersonalClass: (code: string) => InstructorResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
-  context: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS];
-  setContext: (value: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS]) => void;
-  setSessionInProgress: (active: boolean) => void;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   createCourse: (command: CreateInstructorCourse, generation: number) => InstructorResult;
   courseDocumentDraft: (record: InstructorCourse) => { value: RichDocument; expectedRevision: number };
@@ -78,18 +72,11 @@ export type InstructorContextValue = {
     command: { courseSlug: string; draftId: string; expectedRevision: number; document: RichDocument },
     generation: number,
   ) => InstructorResult;
-  setAuthoringAssetsAvailable: (available: boolean) => void;
   applyIntegration: (command: IntegrationCommand, generation: number) => InstructorResult;
-  applyMaterial: (command: MaterialCommand, generation: number) => InstructorResult;
   applyAssessment: (command: AssessmentSettingsCommand, generation: number) => InstructorResult;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;
   persona: InstructorPersona;
-  setPersona: (value: InstructorPersona) => void;
-  screen: ScreenState;
-  setScreen: (value: ScreenState) => void;
-  outcome: InstructorOutcome;
-  setOutcome: (value: InstructorOutcome) => void;
   reset: () => void;
   generation: number;
   canRead: (record: InstructorCourse) => boolean;
@@ -116,17 +103,12 @@ export type InstructorContextValue = {
   assignmentDrafts: Record<string, AssignmentInput>;
   updateAssignmentDraft: (key: string, input: AssignmentInput) => void;
   applyTeaching: (command: TeachingCommand, generation: number) => TeachingResult;
-  membershipChanged: () => void;
-  notificationFailed: boolean;
-  setNotificationFailed: (value: boolean) => void;
   gradingDraftFor: (submission: GradingSubmission) => GradingDraft;
   updateGradingDraft: (submissionId: string, draft: GradingDraft) => void;
   savedGradingFeedback: Record<string, string>;
   saveGradingFeedback: (submissionId: string) => void;
   applyGrading: (command: GradingCommand, generation: number) => GradingResult;
   reviewGradingDraft: (submissionId: string) => void;
-  simulateConcurrentGrade: (submissionId: string) => void;
-  revokeGradingDelegations: () => void;
   save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 export const InstructorContext = createContext<InstructorContextValue | null>(null);

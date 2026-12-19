@@ -59,7 +59,6 @@ export function addSessionSamples(model: InstructorModel): InstructorModel {
         settings: defaultSessionSettings("Winter writing check"),
         participants,
         releases: [],
-        receipts: [],
       },
     ],
   };

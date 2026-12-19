@@ -5,7 +5,6 @@ import {
   INSTRUCTOR_ERRORS as E,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_NOW,
-  INSTRUCTOR_PERSONAS,
 } from "../model/instructor.constants";
 import {
   LEARNER_ACTIONS as A,
@@ -163,7 +162,7 @@ export function applyLearnerCommand(
     model: withActivity(next, {
       courseSlug: course.course.slug,
       action: command.kind,
-      actor: actor.persona === INSTRUCTOR_PERSONAS.UNRELATED ? "Lin Wei" : "Noor Ali",
+      actor: "Noor Ali",
       target: created?.name ?? row?.name ?? course.course.title,
       reason: command.reason.trim(),
       outcome: "success",
@@ -220,13 +219,7 @@ export function recordModelActivity(
     target,
     courseSlug,
     reason,
-    actor:
-      actorName ??
-      (persona === INSTRUCTOR_PERSONAS.UNRELATED
-        ? "Lin Wei"
-        : persona === INSTRUCTOR_PERSONAS.GRADER
-          ? "Delegated reviewer"
-          : "Noor Ali"),
+    actor: actorName ?? "Noor Ali",
     outcome: "success",
   });
 }

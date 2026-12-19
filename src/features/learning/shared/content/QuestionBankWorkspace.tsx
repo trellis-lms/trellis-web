@@ -11,7 +11,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { FileText, Plus, Search } from "@/ui/icons/lucide";
-import { TEACHING_CONTEXTS, INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
+import { INSTRUCTOR_CAPABILITIES } from "@/entities/instructor/model/instructor.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import {
   canReadQuestion,
@@ -196,15 +196,9 @@ export function QuestionBankWorkspace({
       {!questions.length ? (
         <EmptyState
           icon={<Icon icon={FileText} size="lg" />}
-          title={
-            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
-              ? tBank("emptyQuestions")
-              : t(own.length ? "noMatches" : "empty")
-          }
+          title={!own.length ? tBank("emptyQuestions") : t(own.length ? "noMatches" : "empty")}
           description={
-            !own.length && (area === CONTENT_AREAS.LEARNING || preview.context === TEACHING_CONTEXTS.PERSONAL)
-              ? tBank("emptyQuestionsNote")
-              : t(own.length ? "noMatchesNote" : "emptyNote")
+            !own.length ? tBank("emptyQuestionsNote") : t(own.length ? "noMatchesNote" : "emptyNote")
           }
         />
       ) : (

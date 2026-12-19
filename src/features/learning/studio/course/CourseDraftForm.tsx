@@ -18,7 +18,6 @@ import { useOptionalInstructorPreview } from "../shared/preview/InstructorPrevie
 import { useRouter } from "@/i18n/navigation";
 import { richTextPlain, richTextFromPlain } from "@/ui/editor/richText.document";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
-import { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useWorkspaceNavigation } from "../../shared/WorkspaceNavigationContext";
 
@@ -37,7 +36,7 @@ export function CourseDraftForm() {
 
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState<CourseLanguage | undefined>(
-    preview?.context === TEACHING_CONTEXTS.PERSONAL ? undefined : COURSE_LANGUAGES.CHINESE,
+    preview ? undefined : COURSE_LANGUAGES.CHINESE,
   );
   const [subject, setSubject] = useState("");
   const [framework, setFramework] = useState<LevelFramework>(LEVEL_FRAMEWORKS.CHINESE_CURRICULUM);
@@ -105,11 +104,7 @@ export function CourseDraftForm() {
               setTitle(value);
               navigation?.markDirty(STUDIO_ROUTES.studioNewCourse, true);
             }}
-            placeholder={
-              preview?.context === TEACHING_CONTEXTS.PERSONAL
-                ? tBank("courseTitlePlaceholder")
-                : t("titlePlaceholder")
-            }
+            placeholder={preview ? tBank("courseTitlePlaceholder") : t("titlePlaceholder")}
             status={fieldError(titleError)}
             statusVariant="detached"
             width="100%"

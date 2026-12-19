@@ -1,8 +1,8 @@
 import { COURSE_VERSION_STATES } from "../courses/courseVersion.constants";
 import {
   INSTRUCTOR_CAPABILITIES,
-  INSTRUCTOR_NOW,
   INSTRUCTOR_ERRORS,
+  INSTRUCTOR_NOW,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_PERSONAS,
   INSTRUCTOR_SCOPES,
@@ -20,17 +20,10 @@ import {
 import type { InstructorPersona, InstructorModel, InstructorActor } from "../model/instructor.types";
 import type { TeachingCohort, TeachingCommand, TeachingResult } from "./teachingGroups.types";
 export function canReadTeachingCohort(persona: InstructorPersona, cohort: TeachingCohort): boolean {
-  if ((persona === INSTRUCTOR_PERSONAS.PERSONAL) !== (cohort.scope === INSTRUCTOR_SCOPES.PERSONAL))
-    return false;
   return (
-    instructorCan(persona, INSTRUCTOR_CAPABILITIES.GROUP_READ) &&
-    cohort.grants.some(
-      (grant) =>
-        grant.persona === persona &&
-        grant.active &&
-        grant.from <= INSTRUCTOR_NOW &&
-        grant.until > INSTRUCTOR_NOW,
-    )
+    persona === INSTRUCTOR_PERSONAS.PERSONAL &&
+    cohort.scope === INSTRUCTOR_SCOPES.PERSONAL &&
+    instructorCan(persona, INSTRUCTOR_CAPABILITIES.GROUP_READ)
   );
 }
 export function assignmentDueAt(value: string): string | null {
@@ -126,12 +119,7 @@ export function applyTeachingCommand(
       command.kind === TEACHING_ACTIONS.SAVE
         ? TEACHING_ASSIGNMENT_STATES.DRAFT
         : TEACHING_ASSIGNMENT_STATES.ASSIGNED,
-    notification:
-      command.kind === TEACHING_ACTIONS.SAVE
-        ? null
-        : command.notificationFailed
-          ? TEACHING_NOTIFICATION_STATES.FAILED
-          : TEACHING_NOTIFICATION_STATES.PENDING,
+    notification: command.kind === TEACHING_ACTIONS.SAVE ? null : TEACHING_NOTIFICATION_STATES.PENDING,
   };
   return {
     ok: true,

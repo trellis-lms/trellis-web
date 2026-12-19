@@ -86,10 +86,7 @@ export function CourseAssignmentDialog({
   };
   const due = assignmentDueAt(input.dueLocal);
   const apply = (kind: (typeof TEACHING_ACTIONS)[keyof typeof TEACHING_ACTIONS]) => {
-    const result = preview.applyTeaching(
-      { kind, input, confirmed, notificationFailed: preview.notificationFailed },
-      preview.generation,
-    );
+    const result = preview.applyTeaching({ kind, input, confirmed }, preview.generation);
     if (!result.ok) {
       setError(result.error);
       setReviewed(false);

@@ -1,3 +1,4 @@
+import { INSTRUCTOR_SCOPES } from "../model/instructor.constants";
 export const INTEGRATION_ACTIONS = { IMPORT: "importQuestions", TOOL: "linkTool" } as const;
 export const IMPORT_SAMPLES = {
   VALID: "valid",
@@ -8,7 +9,7 @@ export const APPROVED_TOOLS = [
   {
     id: "language-lab",
     name: "Language Lab · approved sample",
-    scope: "academy",
+    scope: INSTRUCTOR_SCOPES.PERSONAL,
     origin: "https://language-lab.example.test",
     deployment: "sample-approved",
   },

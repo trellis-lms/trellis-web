@@ -1,10 +1,8 @@
 {
-  "banner": "Instructor preview · sample courses · edits stay in this session and reset on reload.",
-  "scenarios": "Preview scenarios",
   "persona": "Review as",
   "screen": "Page state",
   "outcome": "Next save result",
-  "reset": "Reset all mock data",
+  "resetSample": "Reset sample data",
   "retry": "Try again",
   "personas": {
     "instructor": "Instructor · Academy",
@@ -111,9 +109,6 @@
     "learnerDuplicate": "This learner already has an active participation record or invitation for the course.",
     "learnerState": "The participation status has changed. Review the current record.",
     "learnerReason": "Provide a reason and confirm the impact before continuing.",
-    "materialEligibility": "This sample has not met safety or usage-permission checks.",
-    "materialState": "Review status changed. Open the current record.",
-    "materialRequired": "Provide a valid course/lesson, reason and confirmation.",
     "importInvalid": "The complete package must have valid supported mappings. No partial import was saved.",
     "toolUnavailable": "This tool is not approved for the selected lesson and course.",
     "sessionState": "This lifecycle change is unavailable, or an attempt is still in progress.",
@@ -122,7 +117,6 @@
     "sessionEligibility": "A selected learner is no longer eligible. Refresh and review the audience.",
     "sessionSelection": "Selection is empty, duplicated or stale. Review the visible rows.",
     "sessionResult": "A selected result is provisional, unavailable or has no permitted disclosure.",
-    "sessionPackage": "Sample package has missing, unsupported, duplicate, ambiguous or mismatched references. No changes applied.",
     "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work."
   },
   "cancel": "Cancel",
@@ -495,9 +489,6 @@
     "reviewLatest": "I reviewed the latest grade history and want to retry my proposal.",
     "confirm": "I reviewed the learner, assessment, criteria and score impact.",
     "confirmRecord": "Record grade in preview",
-    "concurrentScenario": "Grading review scenarios",
-    "concurrentNote": "This preview action adds another sample review so you can check conflicts without losing draft feedback.",
-    "simulateConcurrent": "Simulate another reviewer recording a score",
     "revokeDelegation": "Revoke sample submission delegations",
     "filters": {
       "all": "All permitted work",
@@ -607,7 +598,6 @@
       "sessionAliasChanged": "Admission alias changed",
       "sessionReleased": "Results released",
       "sessionInvalidated": "Result invalidated",
-      "sessionOfflineApplied": "Offline sample applied",
       "sessionGradeAdjusted": "Session grade adjusted"
     },
     "outcomes": {
@@ -661,84 +651,6 @@
       "hidden": "Hidden"
     }
   },
-  "materials": {
-    "title": "Teaching documents",
-    "description": "Review course-scoped documents, permitted use and publication eligibility.",
-    "sample": "Document scenario",
-    "lesson": "Related lesson",
-    "course": "Course",
-    "reason": "Reason",
-    "confirm": "I reviewed the document or lesson and the access impact.",
-    "confirmAction": "Confirm in preview",
-    "metadataOnly": "Metadata-only samples. No real file is uploaded, scanned, downloaded or opened.",
-    "withdrawImpact": "Withdraw learner access to this lesson edition in the preview. Keep course snapshots and grades; search cleanup remains separate.",
-    "reviewLatest": "I reviewed the latest saved record.",
-    "search": "Find a document",
-    "reviewState": "Review status",
-    "all": "All",
-    "open": "View document",
-    "empty": "No matching documents",
-    "emptyNote": "Change filters or submit a document sample for an assigned course.",
-    "back": "Back to documents",
-    "useStatus": "Use in learning content",
-    "eligible": "The sample metadata meets the conditions for review.",
-    "blocked": "Resolve pending checks or unconfirmed usage permission before approval.",
-    "published": "Approved and referenced by a published sample edition.",
-    "notPublished": "Not available through a published course edition.",
-    "approvalSeparate": "Approval and publication are separate. Only an approved published source can be used in retrieval previews.",
-    "fileDetails": "File and source details",
-    "format": "File format",
-    "size": "File size",
-    "bytes": "{size} bytes",
-    "provenance": "Source and usage evidence",
-    "version": "Source version",
-    "checksum": "Example checksum",
-    "history": "Review history",
-    "noHistory": "No review decisions in this session yet.",
-    "lessonAccess": "Teaching materials and learner access",
-    "sourceLink": "View source: {name}",
-    "withdrawn": "Learner access is withdrawn for this lesson edition in the preview.",
-    "accessNote": "Review related sources or withdraw a published lesson edition. Historical Instructor views remain available to authorized teachers.",
-    "cleanupPending": "Access is blocked now; search-data cleanup is pending in the sample. Grades and past attempts stay unchanged.",
-    "staleScenario": "Advanced access-check scenarios",
-    "tryStale": "Try stale search, stopped worker and late publication",
-    "staleDenied": "Denied in all three sample paths. A stale record does not restore access.",
-    "selectPublished": "Select a published edition to withdraw learner access.",
-    "actions": {
-      "uploadDocument": "Submit document sample",
-      "approveDocument": "Approve document",
-      "rejectDocument": "Decline document",
-      "resubmitDocument": "Resubmit corrected sample",
-      "attachDocument": "Link source to course draft",
-      "withdrawLesson": "Withdraw published lesson"
-    },
-    "states": {
-      "pending": "Awaiting review",
-      "approved": "Approved",
-      "rejected": "Declined"
-    },
-    "scans": {
-      "clean": "Sample checks passed",
-      "pending": "Sample checks pending",
-      "blocked": "Sample file unsupported"
-    },
-    "licenses": {
-      "permitted": "Usage permission confirmed in sample",
-      "unknown": "Usage permission unconfirmed"
-    },
-    "samples": {
-      "clean": "Supported document with usage permission",
-      "scanPending": "Document awaiting safety checks",
-      "unknownRights": "Document with unconfirmed rights",
-      "unsupported": "Unsupported file format"
-    },
-    "blockedPaths": {
-      "lesson": "Lesson content: blocked",
-      "asset": "Document access: blocked",
-      "search": "Search excerpt: blocked",
-      "assistant": "AI citation: blocked"
-    }
-  },
   "integrations": {
     "back": "Back to question bank",
     "importTitle": "Import question package sample",
@@ -774,16 +686,12 @@
     "instructions": "Instructions before starting",
     "courseOverview": "Course overview",
     "reviewCurrent": "I reviewed the current version; keep my draft",
-    "revokeAssets": "Try revoked editor images",
-    "restoreAssets": "Restore sample editor images",
     "currentOverview": "Current saved overview",
     "saveCourse": "Save course overview"
   },
   "sessions": {
     "title": "Assessment sessions",
-    "description": "Configure an assessment for eligible learners. Changes in this preview use sample data.",
     "create": "Create session",
-    "open": "View session",
     "back": "All sessions",
     "name": "Session name",
     "source": "Published assessment",
@@ -824,7 +732,6 @@
     "overview": "Participants",
     "settings": "Settings",
     "results": "Results",
-    "offline": "Offline samples",
     "insights": "Insights & activity",
     "section": "Session section",
     "empty": "No matching sessions or participants.",
@@ -863,16 +770,6 @@
     "correctionNote": "A correction appends to grading history. The prior released result stays visible until an authorized teacher releases the reviewed replacement.",
     "noScore": "No final result",
     "scoreValue": "{score} / {maximum}",
-    "package": "Approved sample package",
-    "completePackage": "Writing sample · complete",
-    "missingPackage": "Writing sample · missing page",
-    "unsupportedPackage": "Unsupported sample format",
-    "offlineNote": "Staged sample only: no upload, scan recognition or automatic marking. Stable page, learner, version and submission references are checked atomically.",
-    "page": "Sample page",
-    "mapLearner": "Map to enrolled learner",
-    "stage": "Review mapping",
-    "receipt": "Already applied · receipt available",
-    "receiptNote": "Reapplying this package returns its receipt without duplicating attempts or grades.",
     "report": "Sample results report",
     "reportNote": "Preview only; no file is uploaded or sent. Hidden and provisional results are omitted.",
     "freshness": "Sample data · {at}",
@@ -918,29 +815,15 @@
       "sessionAliasChanged": "Admission alias changed",
       "sessionReleased": "Results released",
       "sessionInvalidated": "Result invalidated",
-      "sessionOfflineApplied": "Offline sample applied",
       "sessionGradeAdjusted": "Session grade adjusted"
     },
-    "missingPage": "Missing required page",
-    "unsupported": "Unsupported format",
-    "versionMismatch": "Assessment or version does not match this package",
-    "unmatched": "No matching stable learner / submission reference",
-    "ambiguous": "Ambiguous reference · cannot apply",
-    "duplicate": "Page or submission already assigned / participant unavailable",
-    "ready": "Mapping validated · ready for review",
     "belowHalf": "Below 50%",
     "middleBand": "50% to below 80%",
     "upperBand": "80% or above",
     "count": "Participants",
     "scorePolicy": "Distribution uses the latest final rubric total for each valid submitted participant; it does not include absent, invalidated or restricted results.",
-    "receiptValue": "Import receipt: {id}",
     "unsavedToggle": "Changes apply only after saving.",
-    "sampleStart": "Scenario: mark unsubmitted attempts in progress",
-    "sampleClear": "Scenario: clear in-progress sample state",
-    "attentionOnly": "Needs grading or release",
-    "attention": "{count} need attention",
     "manualAnswer": "This response uses a rubric, with no single automatic answer.",
-    "sampleResponse": "Approved sample page content",
     "reviewSubmission": "Review submission",
     "visibilitySettings": "Scores and answer visibility",
     "presentationSettings": "Instructions and pre-start notice",
@@ -963,14 +846,257 @@
     "noWindow": "No availability window",
     "closePreview": "Close preview",
     "questionsHidden": "Questions and answers are not included in this configuration preview.",
-    "ambiguousPackage": "Sample · ambiguous participant",
-    "lowConfidencePackage": "Sample · insufficient matching evidence",
-    "lowConfidence": "Not enough evidence to confirm the page owner",
-    "courseFilter": "Course",
-    "sessionStatus": "Session status",
-    "anyCourse": "All courses",
-    "anyMode": "All modes",
     "archivedResultsNote": "This session is archived. Settings and participants stay fixed; authorized score corrections and result release remain available with history.",
-    "homework": "Homework"
+    "homework": "Homework",
+    "deliveryCheck": "Pick at least one keyboard and keep the password within the limit.",
+    "settingsPage": {
+      "toc": "On this page",
+      "discard": "Discard changes",
+      "sections": {
+        "mode": {
+          "title": "Session type",
+          "description": "Pick how the session runs; we suggest matching settings."
+        },
+        "general": {
+          "title": "General",
+          "description": "The session's duration and attempts override the paper's own. Set when it is open and who may take it."
+        },
+        "security": {
+          "title": "Security",
+          "description": "Limit attempts and protect the paper during the session."
+        },
+        "shuffle": {
+          "title": "Shuffling",
+          "description": "Give each learner a different order."
+        },
+        "input": {
+          "title": "Answer input",
+          "description": "Tools learners use for written and fill-in answers."
+        },
+        "disclosure": {
+          "title": "Scores and answers",
+          "description": ""
+        },
+        "other": {
+          "title": "Other",
+          "description": "What learners see before and during the session."
+        }
+      },
+      "modes": {
+        "exam": "Formal exam: paper and answers stay hidden until it ends.",
+        "practice": "Practice: unlimited attempts, answers right away.",
+        "homework": "Homework: a due date, results after submitting."
+      },
+      "fields": {
+        "identity": {
+          "title": "About the paper",
+          "note": "Name, grade and purpose help you find it later."
+        },
+        "durationNote": "Turn off the limit to let learners work untimed.",
+        "window": "Availability",
+        "windowNote": "Leave empty for no time window.",
+        "windowWarning": "Once learners have started, only extend the window. Moving it earlier can lose their work.",
+        "windowReset": "Clear the window",
+        "audienceNote": "Only learners in this audience can open the session.",
+        "computerLab": "Computer lab",
+        "computerLabNote": "Sign out after submitting, so the next learner on a shared computer starts clean.",
+        "computerLabToggle": "Sign out after submitting",
+        "attemptsNote": "Turn off the limit for unlimited attempts.",
+        "password": "Session password",
+        "passwordNote": "Learners enter it before starting. Leave empty if not needed.",
+        "passwordPlaceholder": "No password",
+        "passwordTooLong": "At most {max} characters.",
+        "proctoring": "Automatic proctoring",
+        "proctoringNote": "Works best in a desktop browser.",
+        "proctoringModes": {
+          "off": {
+            "label": "Off",
+            "description": "Leaving the screen is not recorded."
+          },
+          "screenExit": {
+            "label": "Track leaving the screen",
+            "description": "Record each time a learner leaves the tab or window."
+          }
+        },
+        "learnerIdentity": "Learner details",
+        "learnerIdentityNote": "Learners fill these in before starting.",
+        "identityFields": {
+          "studentCode": "Student ID",
+          "className": "Class",
+          "birthDate": "Date of birth",
+          "phone": "Phone number"
+        },
+        "appOnly": "App only",
+        "appOnlyNote": "The session runs only in the mobile app, for stronger security.",
+        "appOnlyToggle": "Allow the app only",
+        "shuffleQuestions": "Shuffle questions and options",
+        "shuffleQuestionsNote": "Each attempt gets its own order. In a grouped paper, only within each group.",
+        "shuffleQuestionsToggle": "Shuffle the order",
+        "groupOrder": "Group order",
+        "groupOrderNote": "Move whole groups to make swapping answers by group harder.",
+        "groupOrders": {
+          "keep": {
+            "label": "Keep order",
+            "description": "As in the original paper."
+          },
+          "all": {
+            "label": "Shuffle all groups",
+            "description": "Any group can move anywhere."
+          },
+          "bySet": {
+            "label": "Shuffle within sets",
+            "description": "Groups move only within their set."
+          }
+        },
+        "groupDisplay": "Group display",
+        "hideGroupTitles": "Hide group titles",
+        "hideGroupTitlesNote": "Online and in downloaded papers.",
+        "restartNumbering": "Restart numbering in each part",
+        "restartNumberingNote": "Number questions again from 1 in each part.",
+        "keyboards": "Keyboards",
+        "keyboardsNote": "Pick one or more.",
+        "keyboardsRequired": "Pick at least one keyboard.",
+        "keyboardKinds": {
+          "basic": {
+            "label": "Basic",
+            "description": "A plain text keyboard."
+          },
+          "math": {
+            "label": "Math",
+            "description": "For math formulas."
+          },
+          "richText": {
+            "label": "Rich text",
+            "description": "Formatted text; not for fill-in answers."
+          }
+        },
+        "learnerView": "What learners see",
+        "learnerViewNote": "Hide how many times the paper was taken.",
+        "hideAttemptCount": "Hide how many times it was taken",
+        "paperHeaderNote": "Added to the paper's title when learners start.",
+        "instructionsNote": "Shown throughout the session.",
+        "noticeNote": "Learners read this before starting.",
+        "notEnforced": "Not enforced yet"
+      }
+    },
+    "hub": {
+      "window": "{opens} → {closes}",
+      "noWindow": "Open any time",
+      "untimed": "Untimed",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "unlimitedAttempts": "unlimited attempts",
+      "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+      "nav": {
+        "overview": "Submissions",
+        "settings": "Settings",
+        "results": "Results and release",
+        "insights": "Statistics"
+      },
+      "intro": {
+        "overview": "",
+        "settings": "Changes take effect when you save.",
+        "results": "Grade, release or invalidate each learner's result.",
+        "insights": "Scores and the hardest questions in this session."
+      },
+      "lifecycle": "Status",
+      "assignedTo": "Assigned to",
+      "edit": "Edit",
+      "participants": "{count, plural, one {# learner} other {# learners}}",
+      "content": "Content",
+      "viewContent": "View the paper",
+      "rosterTitle": "Submissions",
+      "rosterCount": "{submitted} of {total} learners submitted",
+      "view": "View",
+      "grid": "Cards",
+      "list": "List",
+      "searchPlaceholder": "Search by name or email",
+      "cardFields": "Card details",
+      "cardFieldsTitle": "Show on each card:",
+      "fields": {
+        "timing": "Time taken and submitted",
+        "proctoring": "Leaving the screen",
+        "comment": "Comment"
+      },
+      "done": "Done",
+      "duration": "Time taken",
+      "submittedAt": "Submitted",
+      "proctoringOff": "Proctoring off",
+      "screenExits": "{count, plural, one {Left the screen # time} other {Left the screen # times}}",
+      "noComment": "No comment yet",
+      "openAttempt": "Open the attempt",
+      "emptyTitle": "No learners in this session yet",
+      "emptyDescription": "Share the link or assign a class so learners can start."
+    }
+  },
+  "exams": {
+    "title": "Exams",
+    "description": "Write exams, assign them to your classes and follow every student's work in each round.",
+    "compose": "Write a new exam",
+    "fromBank": "Build from question bank",
+    "assign": "Assign",
+    "attention": {
+      "label": "Needs your attention",
+      "live": "Rounds in progress",
+      "pending": "Papers to grade",
+      "ready": "Graded, not yet released"
+    },
+    "tabs": {
+      "exams": "Exams ({count})",
+      "rounds": "All rounds ({count})",
+      "courses": "Course exams"
+    },
+    "meta": "{questions} questions · {points, number, ::.##} points · version {version}",
+    "hasGames": "Includes review games",
+    "notAssigned": "Not assigned to a class yet",
+    "roundCount": "{count, plural, one {Assigned once} other {Assigned # times}}",
+    "handedIn": "{submitted}/{total} students handed in",
+    "progressLabel": "Share of students who handed in",
+    "liveCount": "{count, plural, one {# round in progress} other {# rounds in progress}}",
+    "pendingCount": "{count, plural, one {# paper to grade} other {# papers to grade}}",
+    "readyCount": "{count, plural, one {# paper to release} other {# papers to release}}",
+    "window": "{opens} – {closes}",
+    "noWindow": "Open with no time window",
+    "average": "Avg {score, number, ::.#}/{maximum, number, ::.##}",
+    "noAverage": "No scores yet",
+    "searchRounds": "Search by exam or round",
+    "focusLabel": "Show",
+    "focus": {
+      "all": "All rounds",
+      "live": "In progress",
+      "pending": "With papers to grade",
+      "ready": "With papers to release"
+    },
+    "noRounds": "No matching rounds",
+    "noRoundsNote": "Open an exam and choose “Assign” to hand it to a class.",
+    "emptyTitle": "You have no exams yet",
+    "emptyNote": "Write an exam as text, with review games, then assign it to a class.",
+    "coursesNote": "Exams attached to lessons in a course. Their questions and settings follow the course version.",
+    "fromBankTitle": "Build an exam from the question bank",
+    "fromBankNote": "Pick existing questions and set the total; points are split evenly.",
+    "newVersionTitle": "Write a new version of the exam",
+    "newVersionNote": "Earlier rounds keep the version they used; later rounds use the new one.",
+    "detail": {
+      "notFound": "Exam not found",
+      "notFoundNote": "It may have been removed, or it is not yours.",
+      "updated": "Updated {date}",
+      "games": "Review with games",
+      "revise": "Write a new version",
+      "stats": {
+        "rounds": "Rounds",
+        "handedIn": "Students handed in",
+        "pending": "Papers to grade",
+        "average": "Average score"
+      },
+      "roundsTitle": "Rounds of this exam",
+      "noRounds": "This exam has not been assigned",
+      "noRoundsNote": "Assign it to one or more classes, with an opening window and a time limit.",
+      "questionsTitle": "Questions",
+      "missingQuestion": "Question no longer in the bank",
+      "points": "{points, number, ::.##} pts",
+      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}"
+    },
+    "allRounds": "All rounds",
+    "bank": "Question bank",
+    "pickBank": "Choose a bank to take questions from"
   }
 }

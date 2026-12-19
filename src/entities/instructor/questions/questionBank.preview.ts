@@ -23,7 +23,7 @@ export function canWriteQuestionBank(
     !bank.archived &&
     canReadQuestionBank(persona, bank, userId) &&
     Boolean(userId && (bank.ownerId === userId || bank.writerIds.includes(userId))) &&
-    [P.PERSONAL, P.INSTRUCTOR, P.UNRELATED].some((value) => value === persona)
+    persona === P.PERSONAL
   );
 }
 
@@ -32,26 +32,21 @@ export function canReadQuestionBank(
   bank: OwnedQuestionBank,
   userId?: string,
 ): boolean {
-  return (
-    (persona === P.PERSONAL && bank.scope === S.PERSONAL && bank.ownerId === userId) ||
-    ([P.INSTRUCTOR, P.READER].some((value) => value === persona) && bank.scope === S.ACADEMY) ||
-    (persona === P.UNRELATED && bank.scope === S.RESEARCH)
-  );
+  return persona === P.PERSONAL && bank.scope === S.PERSONAL && bank.ownerId === userId;
 }
 export function createQuestionBank(
   model: InstructorModel,
   command: CreateQuestionBank,
   actor: InstructorActor,
 ): InstructorResult {
-  if (![P.PERSONAL, P.INSTRUCTOR, P.UNRELATED].some((persona) => persona === actor.persona) || !actor.userId)
-    return { ok: false, error: E.FORBIDDEN };
+  if (actor.persona !== P.PERSONAL || !actor.userId) return { ok: false, error: E.FORBIDDEN };
   if (!command.name.trim() || !command.subject.trim()) return { ok: false, error: E.REQUIRED };
   if (actor.outcome !== O.SUCCESS)
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   const bank: OwnedQuestionBank = {
     id: `${BANK_ID_PREFIX}${model.contentNamespace ? `${model.contentNamespace}:` : ""}${model.questionBanks.length + 1}`,
     ownerId: actor.userId,
-    scope: actor.persona === P.PERSONAL ? S.PERSONAL : actor.persona === P.UNRELATED ? S.RESEARCH : S.ACADEMY,
+    scope: S.PERSONAL,
     name: command.name.trim(),
     subject: command.subject.trim(),
     revision: 1,

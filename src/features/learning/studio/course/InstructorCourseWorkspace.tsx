@@ -19,9 +19,6 @@ import dynamic from "next/dynamic";
 const LessonToolPanel = dynamic(() =>
   import("../resources/LessonToolPanel").then((module) => module.LessonToolPanel),
 );
-const LessonAccessPanel = dynamic(() =>
-  import("../resources/LessonAccessPanel").then((module) => module.LessonAccessPanel),
-);
 import { InstructorCourseOverview } from "./InstructorCourseOverview";
 import { InstructorLessonEditor } from "../lessons/InstructorLessonEditor";
 
@@ -184,7 +181,6 @@ export function InstructorCourseWorkspace({ courseSlug }: { courseSlug: string }
               lessonId={lesson.id}
               versionId={versionId}
             />
-            <LessonAccessPanel courseSlug={courseSlug} versionId={versionId} lessonId={lesson.id} />
             <InstructorLessonRules
               record={record}
               lessonId={lesson.id}

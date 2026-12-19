@@ -15,8 +15,6 @@
     "unavailable": "Không thể truy cập nội dung này"
   },
   "definition": {
-    "title": "Bài kiểm tra độc lập",
-    "description": "Chuẩn bị bài tập trực tiếp từ câu hỏi đã lưu. Không cần xuất bản khóa học.",
     "name": "Tên bài kiểm tra",
     "total": "Tổng điểm",
     "savedTextOnly": "Chỉ dùng nội dung câu hỏi đã lưu. Xuất bản sẽ cố định phiên bản câu hỏi và quy tắc chấm điểm đã chọn.",
@@ -28,9 +26,6 @@
     "allocationHelp": "Chọn câu hỏi và tổng điểm dương hợp lệ. Điểm có tối đa hai chữ số thập phân.",
     "publish": "Xuất bản phiên bản bài kiểm tra",
     "publishVersion": "Xuất bản phiên bản mới",
-    "saved": "Đã lưu phiên bản bài kiểm tra. Nội dung câu hỏi được chọn đã cố định.",
-    "published": "Phiên bản {number, number} · {points, number} điểm",
-    "newVersion": "Tạo phiên bản mới",
     "cancel": "Hủy"
   },
   "runtime": {

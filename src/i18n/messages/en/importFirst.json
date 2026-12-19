@@ -15,8 +15,6 @@
     "unavailable": "This content is unavailable"
   },
   "definition": {
-    "title": "Independent assessments",
-    "description": "Prepare homework directly from saved bank questions. A published course is not required.",
     "name": "Assessment name",
     "total": "Total points",
     "savedTextOnly": "Only saved question content is included. Publishing freezes the selected question versions and scoring rules.",
@@ -28,9 +26,6 @@
     "allocationHelp": "Choose questions and a valid positive total. Points use two decimal places.",
     "publish": "Publish assessment version",
     "publishVersion": "Publish new version",
-    "saved": "Assessment version saved. Selected question content is now fixed.",
-    "published": "Version {number, number} · {points, number} points",
-    "newVersion": "Create a new version",
     "cancel": "Cancel"
   },
   "runtime": {

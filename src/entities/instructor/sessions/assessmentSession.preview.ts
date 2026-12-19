@@ -2,7 +2,6 @@ import { expireDueSessionAttempts } from "@/entities/learning/assessment/assessm
 import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionSourceFields } from "./assessmentSession.source";
 import { SESSION_OPERATOR } from "./assessmentSession.constants";
-import { applySessionOffline } from "./sessionOffline.preview";
 import { applySessionResults } from "./sessionResults.preview";
 import { sessionActivity } from "./sessionActivity.preview";
 import { applySessionParticipants } from "./sessionParticipants.preview";
@@ -46,7 +45,6 @@ export function applySessionCommand(
       settings: structuredClone(command.settings),
       participants: [],
       releases: [],
-      receipts: [],
     };
     if (!canReadSession(model, actor.persona, session, actor.userId))
       return { ok: false, error: E.NOT_FOUND };
@@ -90,8 +88,6 @@ export function applySessionCommand(
     (s) => s.id === command.sessionId && canReadSession(model, actor.persona, s, actor.userId),
   );
   if (!session) return { ok: false, error: E.NOT_FOUND };
-  if (command.kind === A.OFFLINE && session.receipts.some((r) => r.packageId === command.packageId))
-    return applySessionOffline(model, session, command, actor);
   if (session.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
   if (
     session.state === S.CANCELLED ||
@@ -254,6 +250,5 @@ export function applySessionCommand(
     return applySessionParticipants(model, session, command, actor);
   if (command.kind === A.RELEASE || command.kind === A.INVALIDATE)
     return applySessionResults(model, session, command, actor);
-  if (command.kind === A.OFFLINE) return applySessionOffline(model, session, command, actor);
   return { ok: false, error: E.FORBIDDEN };
 }

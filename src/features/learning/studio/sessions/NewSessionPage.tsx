@@ -16,8 +16,10 @@ import { canManageSession } from "@/entities/instructor/sessions/assessmentSessi
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionSettingsForm } from "./SessionSettingsForm";
-export function NewSessionPage() {
+/** `assessmentId` preselects that exam (its latest revision) when it arrives from the exam list. */
+export function NewSessionPage({ assessmentId }: { assessmentId?: string }) {
   const t = useTranslations("instructor.sessions"),
+    tExams = useTranslations("instructor.exams"),
     tRuntime = useTranslations("importFirst.runtime"),
     preview = useInstructorPreview();
   const sources = preview.model.courses.filter(preview.canRead).flatMap((c) =>
@@ -63,14 +65,15 @@ export function NewSessionPage() {
   );
   const [classId, setClassId] = useState(""),
     [pendingClass, setPendingClass] = useState<string | null>(null);
-  const [selected, setSelected] = useState(sources[0]?.key ?? ""),
+  const requested = sources.findLast((s) => s.source.assessmentId === assessmentId);
+  const [selected, setSelected] = useState(requested?.key ?? sources[0]?.key ?? ""),
     [dirty, setDirty] = useState(false),
     [nextSource, setNextSource] = useState<string | null>(null);
   const source = sources.find((s) => s.key === selected);
   if (!canManageSession(preview.persona) || !source) return <EmptyState title={t("empty")} />;
   return (
     <section className="min-w-0 space-y-5">
-      <Button variant="ghost" size="sm" label={t("back")} href={STUDIO_ROUTES.studioSessions} />
+      <Button variant="ghost" size="sm" label={tExams("title")} href={STUDIO_ROUTES.studioAssessments} />
       <h1 className="text-2xl font-semibold">{t("create")}</h1>
       <Selector
         label={t("source")}
@@ -120,7 +123,6 @@ export function NewSessionPage() {
             },
             participants: [],
             releases: [],
-            receipts: [],
           }}
         />
       )}

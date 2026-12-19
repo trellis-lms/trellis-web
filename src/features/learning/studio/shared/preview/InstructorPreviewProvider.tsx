@@ -15,6 +15,7 @@ import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.c
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
 import { INSTITUTIONAL_LEARNER_IDS } from "@/entities/learning/assessment/assessmentRuntime.fixtures";
+import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import type { ReactNode } from "react";
 import { InstructorContext } from "./InstructorPreviewContext";
@@ -220,6 +221,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           command.questionRevisionIds.some(questions.hasUnsavedQuestion)
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
+        saveExam: (command, generation) =>
+          store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
         selectedBanks: store.selectedBanks,
         selectQuestionBank: (bankId, area = CONTENT_AREAS.TEACHING) => store.selectBank(area, bankId),
@@ -227,7 +230,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         applyBank: (command, generation, area) =>
           store.run(command, generation, applyBankCommand, contentActor(area)),
         classNow: store.classNow,
-        setClassNow: store.setClassNow,
         createQuestionBank: (command, generation, area) =>
           store.run(command, generation, createQuestionBank, contentActor(area)),
         learnerIdentity,
@@ -248,22 +250,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         },
         applyPersonalClass: (command, generation) =>
           store.run(command, generation, applyPersonalClassCommand),
-        context: store.context,
-        setContext: (value) => {
-          clearWorkspaces();
-          store.setContext(value);
-        },
         model: store.model,
         persona: store.persona,
-        outcome: store.outcome,
-        screen: store.screen,
         generation: store.generation,
-        setOutcome: store.setOutcome,
-        setScreen: store.setScreen,
-        setPersona: (value) => {
-          clearWorkspaces();
-          store.setPersona(value);
-        },
         reset: () => {
           clearWorkspaces();
           store.reset();

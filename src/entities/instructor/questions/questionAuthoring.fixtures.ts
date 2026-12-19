@@ -108,37 +108,6 @@ export function createAuthoredQuestions(): AuthoredQuestion[] {
         },
       ],
     },
-    {
-      id: "q-research-only",
-      courseSlug: INSTRUCTOR_COURSE_IDS.RESEARCH,
-      revision: 1,
-      creationKey: null,
-      revisions: [
-        {
-          sealed: false,
-          id: "research-question:r1",
-          number: 1,
-          at: INSTRUCTOR_NOW,
-          author: VERSION_AUTHOR,
-          summary: "Research workspace example",
-          payload: {
-            prompt: "Choose a suitable greeting for a business meeting.",
-            kind: QUESTION_KINDS.SINGLE_CHOICE,
-            points: 1,
-            difficulty: QUESTION_DIFFICULTIES.EASY,
-            language: COURSE_LANGUAGES.CHINESE,
-            skill: COURSE_SKILLS.SPEAKING,
-            options: [
-              { id: "option-1", text: "您好，很高兴认识您。" },
-              { id: "option-2", text: "明天见。" },
-            ],
-            correctOptionId: "option-1",
-            acceptedAnswers: [],
-            rationale: "A polite introduction fits a first meeting.",
-          },
-        },
-      ],
-    },
   ];
 }
 export const ARCHIVED_QUESTION_USES: readonly QuestionUse[] = [

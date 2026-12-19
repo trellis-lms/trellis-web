@@ -69,7 +69,6 @@ export function startPackPractice(
         },
       ],
       releases: [],
-      receipts: [],
     };
     next = { ...model, assessmentSessions: [...model.assessmentSessions, session] };
   }

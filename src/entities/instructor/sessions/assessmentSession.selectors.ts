@@ -36,6 +36,7 @@ import {
   SESSION_MODES,
   SESSION_TIMEZONE,
   SESSION_LIMITS as L,
+  SESSION_PASSWORD_MAX,
 } from "./assessmentSession.constants";
 import { validAuthoringDocument } from "../courses/authoringDocument.preview";
 import { richAssetIds } from "@/ui/editor/richText.document";
@@ -86,24 +87,16 @@ export function canReadSession(
     );
   if (session.source.kind === SOURCE.WORKBOOK) {
     const source = deliverySnapshot(model, session);
-    return (
-      !session.source.practiceOwnerId &&
-      source?.ownerId === userId &&
-      (persona === P.PERSONAL || persona === P.INSTRUCTOR)
-    );
+    return !session.source.practiceOwnerId && source?.ownerId === userId && persona === P.PERSONAL;
   }
   if (session.source.kind === SOURCE.STANDALONE)
     return canReadStandaloneAssessment(model, session.source, { persona, userId, outcome: "success" });
   if (session.source.kind === SOURCE.PACK || session.source.kind === SOURCE.PERSONAL) return false;
   const source = sessionSource(model, session);
-  return Boolean(
-    source &&
-    instructorCanReadCourse(persona, source.course) &&
-    (persona === P.INSTRUCTOR || persona === P.READER),
-  );
+  return Boolean(source && instructorCanReadCourse(persona, source.course) && persona === P.PERSONAL);
 }
 export function canManageSession(persona: InstructorPersona): boolean {
-  return persona === P.INSTRUCTOR || persona === P.PERSONAL;
+  return persona === P.PERSONAL;
 }
 export function eligibleSessionLearners(
   model: InstructorModel,
@@ -295,6 +288,42 @@ export function participationStatus(
 }
 export function sessionMaximum(model: InstructorModel, session: AssessmentSession) {
   return deliveryMaximum(model, session);
+}
+/** Statuses of a learner who has handed the paper in, whatever its grading stage. */
+export const SUBMITTED_STATUSES: ReadonlySet<string> = new Set([
+  PS.SUBMITTED,
+  PS.PENDING,
+  PS.READY,
+  PS.RELEASED,
+]);
+
+/** How far a round has come: who handed in, what still needs the teacher, and the class average. */
+export function sessionProgress(model: InstructorModel, session: AssessmentSession) {
+  let submitted = 0,
+    pending = 0,
+    ready = 0,
+    scored = 0,
+    total = 0;
+  for (const p of session.participants) {
+    const status = participationStatus(model, session, p);
+    if (!SUBMITTED_STATUSES.has(status)) continue;
+    submitted += 1;
+    if (status === PS.PENDING) pending += 1;
+    if (status === PS.READY) ready += 1;
+    const result = status === PS.PENDING ? null : participantResult(model, session, p);
+    if (result) {
+      scored += 1;
+      total += result.score;
+    }
+  }
+  return {
+    participants: session.participants.length,
+    submitted,
+    pending,
+    ready,
+    average: scored ? total / scored : null,
+    maximum: sessionMaximum(model, session),
+  };
 }
 export function allowedDisclosures(
   model: InstructorModel,
@@ -556,6 +585,8 @@ export function sessionPreflight(
     SESSION_CHANNELS.some((c) => !Object.values(D).includes(settings.disclosure[c]))
   )
     errors.push(CHECK.DISCLOSURE);
+  if (!settings.delivery.keyboards.length || settings.delivery.password.length > SESSION_PASSWORD_MAX)
+    errors.push(CHECK.DELIVERY);
   if (
     [settings.instructions, settings.notice].some(
       (doc) =>
