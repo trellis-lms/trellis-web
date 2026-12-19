@@ -6,18 +6,15 @@ The release baseline is frontend PR #24, merged into main at `1fa1011`.
 
 Set these variables before building. Only the literal `true` enables a group, except VIDEO, which is on unless set to `false`. Missing values and `false` keep the other groups hidden. Rebuild after changing them. `.env.example` and `.env.development` set every group to false except VIDEO (true), so local development matches what ships.
 
-| Variable prefix `NEXT_PUBLIC_FEATURE_` | Routes                                           | Reason for default false                                                                          |
-| -------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| LEARNING                               | `/learn`, `/assessments`, `/study-packs`         | Fixture-backed learner and assessment workflows                                                   |
-| STUDIO                                 | `/studio`, `/preview`, `/educators`              | Authoring and preview still include fixture-backed workflows                                      |
-| LEARNER_PREVIEW                        | `/learner-preview`                               | Includes mock AI tutor, pronunciation and practice screens                                        |
-| ADMIN_PREVIEW                          | `/admin-preview` except users and maintenance    | Mock governance, audit, AI and operations screens                                                 |
-| OVERVIEW                               | `/home`                                          | Mock overview read model                                                                          |
-| VIDEO                                  | `/video`                                         | Default true: integrated end to end. Set false to hide the library, study pages and home showcase |
-| CATALOG                                | `/courses`, `/catalog`, `/pricing`, `/resources` | Sample catalog and marketing data                                                                 |
-| SEARCH                                 | `/search`                                        | Sample search data                                                                                |
-| REGISTRATION                           | `/register`, `/verify-email`                     | Full current end-to-end delivery not verified in the sign-in evidence                             |
-| PASSWORD_RECOVERY                      | `/forgot-password`, `/reset-password`            | Full current end-to-end delivery not verified in the sign-in evidence                             |
+| Variable prefix `NEXT_PUBLIC_FEATURE_` | Routes                                        | Reason for default false                                                                          |
+| -------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| LEARNING                               | `/learn`                                      | Fixture-backed learner and assessment workflows                                                   |
+| STUDIO                                 | `/studio`, `/educators`                       | Authoring and preview still include fixture-backed workflows                                      |
+| ADMIN_PREVIEW                          | `/admin-preview` except users and maintenance | Mock governance, audit, AI and operations screens                                                 |
+| VIDEO                                  | `/video`                                      | Default true: integrated end to end. Set false to hide the library, study pages and home showcase |
+| CATALOG                                | `/pricing`, `/resources`                      | Sample marketing data                                                                             |
+| REGISTRATION                           | `/register`, `/verify-email`                  | Full current end-to-end delivery not verified in the sign-in evidence                             |
+| PASSWORD_RECOVERY                      | `/forgot-password`, `/reset-password`         | Full current end-to-end delivery not verified in the sign-in evidence                             |
 
 Enabled baseline includes video, home, native login/account, notifications, admin entry, user directory and maintenance. Sources include web PRs #5, #20–22 and #24, backend PRs #17–18, and `docs/tasks/TL-115/evidence-native-sign-in.md`. Registration and recovery are conservative release decisions pending verification. Static home content remains, while learning and educator sections follow their release gates.
 
@@ -28,7 +25,7 @@ Production always disables the in-browser mock backend, even when `NEXT_PUBLIC_M
 ## Manual checks
 
 1. Build with all release variables false (VIDEO included) and `NEXT_PUBLIC_MOCK_DOMAINS=false`. Open home in vi/en/zh and check desktop and 375px navigation. Disabled feature links and search UI should be absent.
-2. Request `/en/learn`, `/vi/studio`, `/zh/learner-preview/tutor`, `/video`, `/en/admin-preview/ai/providers`, and `/en/learn/courses/example.test`. Each should return 404, including direct navigation and refresh.
+2. Request `/en/learn`, `/vi/studio`, `/zh/learn/classes`, `/video`, `/en/admin-preview/ai/providers`, and `/en/learn/results/example.test`. Each should return 404, including direct navigation and refresh.
 3. Sign in and verify account, notifications, admin users and maintenance still work against the configured backend. Follow permissions for the signed-in account.
 4. Sign in with a redirect query pointing at `/learn`. The landing page should fall back to account.
 5. In local development, set one release flag true with its required mock domains, restart, and verify that group's routes and links. Restore false afterward.

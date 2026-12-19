@@ -6,7 +6,6 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
-import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
@@ -142,7 +141,7 @@ export function StudentHome() {
                 size="sm"
                 variant="ghost"
                 label={t("home.seeClasses")}
-                href={LEARNER_PREVIEW_ROUTES.classes}
+                href={LEARNING_ROUTES.myClasses}
               />
             </span>
             {classes.length ? null : <p className="text-sm text-fg-muted">{t("list.emptyHint")}</p>}
@@ -150,7 +149,7 @@ export function StudentHome() {
               {classes.map((item) => (
                 <li key={item.group.id}>
                   <Link
-                    href={LEARNER_PREVIEW_ROUTES.classDetail(item.group.id)}
+                    href={LEARNING_ROUTES.classDetail(item.group.id)}
                     className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
                   >
                     <span

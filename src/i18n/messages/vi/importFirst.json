@@ -9,9 +9,7 @@
     "archive": "Lưu trữ ngân hàng",
     "archiveConfirm": "Lưu trữ ngân hàng này? Câu hỏi và phiên bản đã giao vẫn được giữ, nhưng không thể thêm câu hỏi mới.",
     "save": "Lưu thay đổi",
-    "myBanks": "Ngân hàng câu hỏi của tôi",
     "backToLibrary": "Về thư viện học tập",
-    "backToBanks": "Về ngân hàng câu hỏi",
     "unavailable": "Không thể truy cập nội dung này"
   },
   "definition": {
@@ -36,7 +34,6 @@
     "latePolicy": "Nộp muộn",
     "reject": "Từ chối sau hạn nộp",
     "untilClose": "Chấp nhận đến khi đóng phiên",
-    "noAssistance": "Không có trợ giúp trong bài đánh giá này.",
     "assigned": "Bài đánh giá được giao",
     "empty": "Tài khoản này chưa được giao bài đánh giá.",
     "limits": "Thời lượng: {duration} phút · Số lượt: {attempts}",
@@ -70,10 +67,7 @@
     "runtimeAnswers": "Một số câu trả lời không khớp câu hỏi đã công bố.",
     "runtimeLimit": "Đã đạt giới hạn số lượt làm.",
     "assign": "Giao đề đã công bố",
-    "history": "Lịch sử bài làm",
-    "personalPractice": "Luyện tập cá nhân",
-    "practiceScore": "Luyện tập: {score} / {maximum} điểm khách quan. Câu trả lời tự luận chưa được chấm.",
-    "samplePractice": "Luyện tập mẫu"
+    "history": "Lịch sử bài làm"
   },
   "import": {
     "back": "Về ngân hàng câu hỏi",

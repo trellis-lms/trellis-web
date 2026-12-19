@@ -47,7 +47,6 @@ export function canEnterArea(area: AreaDef, can: NavContext["can"]): boolean {
 
 function isItemVisible(item: NavItemDef, context: NavContext): boolean {
   if (item.mode === NAV_MODES.FIXTURE && !context.isFixtureMode) return false;
-  if (item.mode === NAV_MODES.LIVE && context.isFixtureMode) return false;
   if (item.permission && !context.can(item.permission)) return false;
   return isReleaseRouteAvailable(item.href);
 }

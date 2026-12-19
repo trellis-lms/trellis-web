@@ -1,4 +1,3 @@
-import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "./assessmentDefinition.constants";
 import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { LearnerDelivery } from "./assessmentRuntime.selectors";
 import {
@@ -43,7 +42,6 @@ const dueKey = (round: LearnerRound) => {
   const at = time(round.dueAt || round.closesAt || round.opensAt);
   return Number.isFinite(at) ? at : NEVER;
 };
-const isClassRound = (delivery: LearnerDelivery) => delivery.sourceKind === SOURCE.STANDALONE;
 
 function statusOf(delivery: LearnerDelivery, now: number): LearnerRoundStatus {
   if (delivery.history.some((attempt) => attempt.state === S.SUBMITTED)) return STATUS.HANDED_IN;
@@ -56,14 +54,11 @@ function statusOf(delivery: LearnerDelivery, now: number): LearnerRoundStatus {
   return delivery.history.some((attempt) => attempt.state === S.ACTIVE) ? STATUS.IN_PROGRESS : STATUS.TO_DO;
 }
 
-/** The exams assigned to this student's classes, soonest due first; practice and course rounds are not part of it. */
+/** The exams assigned to this student's classes, soonest due first. */
 export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: string): LearnerRound[] {
   const now = Date.parse(nowIso);
   return deliveries
-    .filter(
-      (delivery) =>
-        isClassRound(delivery) && !delivery.personalPractice && delivery.state !== SESSION_STATES.CANCELLED,
-    )
+    .filter((delivery) => delivery.state !== SESSION_STATES.CANCELLED)
     .map((delivery): LearnerRound => {
       const submitted = delivery.history.findLast((attempt) => attempt.state === S.SUBMITTED);
       return {
@@ -87,7 +82,6 @@ export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: st
 /** Every hand-in of the student's class rounds, newest first, with the score only once it is published. */
 export function learnerResults(deliveries: readonly LearnerDelivery[]): LearnerResult[] {
   return deliveries
-    .filter((delivery) => isClassRound(delivery) && !delivery.personalPractice)
     .flatMap((delivery) =>
       delivery.history
         .filter((attempt) => attempt.state === S.SUBMITTED)

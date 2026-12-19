@@ -32,7 +32,6 @@ import {
 } from "./instructorPreviewStorage";
 type FailedGeneration = { ok: false; error: typeof INSTRUCTOR_ERRORS.CONFLICT };
 const EMPTY_BANKS: Record<ContentArea, string> = {
-  [CONTENT_AREAS.LEARNING]: "",
   [CONTENT_AREAS.TEACHING]: "",
 };
 

@@ -1,9 +1,6 @@
-import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { PRACTICE_MODE_ROUTES } from "@/shared/constants/routes/practiceMode.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 
 /** When a link may be shown. Hiding is only UX: the screens still authorize on their own. */
@@ -25,7 +22,7 @@ export function isNavVisible(visibility: NavVisibility, availability: NavAvailab
 }
 
 export type HeaderNavEntry = {
-  key: "home" | "videoStudy" | "myClasses" | "studyPacks" | "practice" | "examPrep" | "forEducators";
+  key: "home" | "videoStudy" | "myClasses" | "forEducators";
   href: string;
   visibility: NavVisibility;
   /** Leave the entry out while its own page is open: a link to where the visitor already is. */
@@ -40,21 +37,10 @@ export const HEADER_NAV: readonly HeaderNavEntry[] = [
   { key: "home", href: SITE_ROUTES.home, visibility: NAV_VISIBILITY.ALWAYS, hideWhenActive: true },
   { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
   { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
-  { key: "studyPacks", href: STUDY_PACK_ROUTES.learning, visibility: NAV_VISIBILITY.DEMO },
-  { key: "practice", href: PRACTICE_MODE_ROUTES.learning, visibility: NAV_VISIBILITY.DEMO },
-  { key: "examPrep", href: LEARNER_PREVIEW_ROUTES.studyPlan, visibility: NAV_VISIBILITY.DEMO },
   { key: "forEducators", href: STUDIO_ROUTES.studioHome, visibility: NAV_VISIBILITY.DEMO },
 ];
 
 export type FooterLinkKey =
-  | "videoStudy"
-  | "myClasses"
-  | "progress"
-  | "studio"
-  | "questionBank"
-  | "analytics"
-  | "search"
-  | "notifications"
-  | "signIn";
+  "videoStudy" | "myClasses" | "studio" | "questionBank" | "notifications" | "signIn";
 
 export type FooterColumnKey = "learn" | "teach" | "about";

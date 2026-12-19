@@ -52,7 +52,7 @@
       "average": "平均分(10 分制)"
     },
     "handedInAt": "提交于 {date}",
-    "score": "{score} / {maximum}",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waitingBadge": "待公布成绩"
   },
   "result": {

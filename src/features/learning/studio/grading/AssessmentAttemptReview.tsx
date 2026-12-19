@@ -7,6 +7,8 @@ import {
   canReadReviewAttempt,
   attemptScore,
 } from "@/entities/instructor/assessmentReview/assessmentReview.preview";
+import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import { resolveStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading/grading.preview";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
@@ -65,9 +67,11 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   if (!attempt)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
   const result = attemptScore(preview.model, attempt);
-  const course = preview.model.courses.find((item) => item.course.slug === attempt.courseSlug);
-  const version = course?.versioning.history.find((item) => item.id === attempt.versionId);
-  const assessment = version?.content.assessments.find((item) => item.id === attempt.assessmentId);
+  const session = preview.model.assessmentSessions.find((item) => item.id === attempt.sessionId);
+  const assessment = session ? deliverySnapshot(preview.model, session) : null;
+  const edition = session
+    ? resolveStandaloneAssessment(preview.model, session.source)?.revision.number
+    : null;
   return (
     <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-5">
       <Button
@@ -80,8 +84,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         <h1 className="text-2xl font-semibold">{attempt.learnerName}</h1>
         <p className="mt-2 text-sm">{assessment?.title}</p>
         <p className="mt-1 text-xs text-fg-muted">
-          {t("pinnedVersion", { number: version?.number ?? 1 })} ·{" "}
-          {formatDateTime(attempt.submittedAt ?? "", locale)}
+          {t("pinnedVersion", { number: edition ?? 1 })} · {formatDateTime(attempt.submittedAt ?? "", locale)}
         </p>
         <p className="mt-4 text-lg font-semibold">
           {t(result.pending ? "pendingTotal" : "completedTotal", {

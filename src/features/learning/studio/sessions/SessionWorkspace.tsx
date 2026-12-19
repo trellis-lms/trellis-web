@@ -1,16 +1,10 @@
 "use client";
-import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import {
-  canReadSession,
-  sessionSource,
-  canManageSession,
-} from "@/entities/instructor/sessions/assessmentSession.selectors";
+import { canReadSession, canManageSession } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import {
   SESSION_SECTIONS,
   SESSION_STATES as S,
@@ -39,8 +33,7 @@ export function SessionWorkspace({
   sessionId: string;
   section?: SessionSection;
 }) {
-  const t = useTranslations("instructor.sessions"),
-    tHub = useTranslations("instructor.sessions.hub"),
+  const tHub = useTranslations("instructor.sessions.hub"),
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
   const [command, setCommand] = useState<SessionCommand | null>(null),
@@ -50,19 +43,14 @@ export function SessionWorkspace({
   );
   if (!session)
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
-  if (session.source.kind === "classroom")
-    return <Button label={t("back")} href={STUDIO_ROUTES.studioExamRounds} />;
-  const source = sessionSource(preview.model, session),
-    actions: SessionAction[] = [];
+  const actions: SessionAction[] = [];
   if (canManageSession(preview.persona)) {
     if (session.state === S.DRAFT) actions.push(A.SCHEDULE, A.OPEN, A.CANCEL);
     if (session.state === S.SCHEDULED) actions.push(A.OPEN, A.CANCEL);
     if (session.state === S.OPEN) actions.push(A.CLOSE, A.CANCEL);
     if (session.state === S.CLOSED) actions.push(A.ARCHIVE);
   }
-  const sourceTitle = source
-    ? `${source.course.course.title} · ${source.assessment.title} · v${source.version.number}`
-    : (deliverySnapshot(preview.model, session)?.title ?? "");
+  const sourceTitle = deliverySnapshot(preview.model, session)?.title ?? "";
   const sections = [...SESSION_SECTIONS];
   return (
     <div className="grid min-w-0 gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -111,11 +99,7 @@ export function SessionWorkspace({
       {command && LIFECYCLE.has(command.kind) ? (
         <SessionCommandDialog
           command={command}
-          affected={session.participants.flatMap((p) =>
-            p.name
-              ? [p.name]
-              : preview.model.managedLearners.filter((l) => l.id === p.learnerId).map((l) => l.name),
-          )}
+          affected={session.participants.flatMap((p) => (p.name ? [p.name] : []))}
           onClose={() => setCommand(null)}
         />
       ) : null}

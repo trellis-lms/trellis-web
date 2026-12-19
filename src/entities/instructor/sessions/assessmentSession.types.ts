@@ -1,5 +1,3 @@
-import type { PracticeModeRun } from "@/entities/learning/practiceModes/practiceMode.types";
-import type { ClassroomData } from "@/entities/learning/classroom/classroom.types";
 import type {
   SESSION_LATE_POLICIES,
   SESSION_ASSISTANCE,
@@ -83,12 +81,8 @@ export type SessionRelease = {
   channels: Record<SessionChannel, boolean>;
   at: string;
 };
-export type SessionSourceRef =
-  | { source: Extract<AssessmentSource, { kind: "course" }>; courseSlug: string; versionId: string }
-  | { source: Exclude<AssessmentSource, { kind: "course" }>; courseSlug?: never; versionId?: never };
+export type SessionSourceRef = { source: AssessmentSource };
 export type AssessmentSession = SessionSourceRef & {
-  classroom?: ClassroomData;
-  practiceGame?: PracticeModeRun;
   classId?: string;
   publishedAt?: string;
   membershipRevision?: number;

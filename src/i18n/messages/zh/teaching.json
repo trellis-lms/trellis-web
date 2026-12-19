@@ -3,10 +3,7 @@
   "accountMenu": "打开账户菜单",
   "learn": "学习模式",
   "teach": "教学模式",
-  "switchMode": "切换学习或教学模式",
-  "currentMode": "当前模式",
   "context": "教学空间",
-  "activeContext": "空间：{context}",
   "contexts": {
     "personal": "个人教学",
     "examples": "机构示例 · 开发场景",
@@ -14,7 +11,6 @@
   },
   "settings": "账户设置",
   "signOut": "退出登录",
-  "sessionOnly": "模拟空间：在当前登录会话内切换页面时保留已保存的数据。刷新页面或退出登录将清除演示数据。",
   "unsaved": {
     "title": "离开未保存的内容？",
     "description": "此表单有未保存的更改。请留下保存，或放弃此表单后继续。之前保存的数据仍保留在模拟空间中。",
@@ -52,8 +48,6 @@
     "save": "保存班级",
     "name": "班级名称",
     "description": "说明",
-    "optionalCourse": "关联课程（可选）",
-    "withoutCourse": "独立班级 · 无需课程",
     "noCourseRequired": "私人班级属于你的个人教学空间。无需建立机构或发布课程即可开始教学。",
     "cancel": "取消",
     "details": "班级详情",
@@ -83,10 +77,7 @@
     "retainedHistory": "移出学员或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
     "confirm": "确认",
     "clock": "邀请日期 · 示例场景",
-    "clockInitial": "初始示例日期",
-    "clockLater": "较晚示例日期 · 邀请已过期",
     "descriptionIntro": "创建并管理你的私人班级、邀请和学员。",
-    "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。",
     "noDescription": "暂无班级描述",
     "standalone": "独立班级",
     "liveRounds": "{count} 次布置进行中",
@@ -140,10 +131,6 @@
     "teacher": "导师：{name}",
     "archived": "班级已归档，现有学习历史仍保留。"
   },
-  "emptyCourses": {
-    "title": "暂无课程",
-    "description": "需要系统课程时再创建课程。你现在即可创建私人班级，无需先建课程。"
-  },
   "banks": {
     "title": "你的题库",
     "description": "为任何学科创建可重复使用的题目。题库无需关联课程。",
@@ -155,7 +142,6 @@
     "questions": "{count} 道题目",
     "empty": "创建你的第一个题库",
     "bank": "题库",
-    "withoutCourse": "不关联课程",
     "topic": "主题（可选）",
     "objective": "学习目标（可选）",
     "noLanguage": "不适用语言学科",
@@ -163,28 +149,22 @@
     "subjectFilter": "按学科筛选",
     "topicFilter": "按主题筛选",
     "allDifficulties": "所有难度",
-    "subjectRequired": "请输入学科或选择语言。",
-    "courseDescription": "为任何学科创建私人课程。语言等级为可选项，仅适用于语言学习。",
-    "courseTitlePlaceholder": "例如：代数基础",
-    "languageStudy": "语言学科（可选）",
     "emptyQuestions": "此题库暂无题目",
     "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
   },
   "overview": "我的概览",
   "home": {
     "title": "教学首页",
-    "description": "在此查看您的课程、待批改作业和课堂安排。",
+    "description": "在此查看您的班级、待批改作业和测验安排。",
     "create": {
-      "course": "创建课程",
       "class": "创建班级",
       "test": "创建测验"
     },
     "emptyTitle": "开始您的教学之旅",
-    "emptyDescription": "创建第一个课程、班级或测验，无需管理员审批。",
-    "courses": "我的课程",
+    "emptyDescription": "创建第一个班级或测验，无需管理员审批。",
     "grading": "待批改",
-    "sessions": "今日课堂",
+    "sessions": "今日测验",
     "today": "今天",
-    "noSessions": "今天没有安排课堂。"
+    "noSessions": "今天没有安排测验。"
   }
 }

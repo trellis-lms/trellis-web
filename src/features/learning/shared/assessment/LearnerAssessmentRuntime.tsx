@@ -1,10 +1,5 @@
 "use client";
-import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
-import { WorkbookBlocks } from "../workbooks/WorkbookBlocks";
-import type { WorkbookProgress } from "@/entities/learning/workbooks/workbook.types";
 import { StructuredResponseInput } from "./StructuredResponseInput";
-import { Selector } from "@astryxdesign/core/Selector";
-import { PRACTICE_CONFIDENCE } from "@/entities/learning/personalization/examPrep.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -21,41 +16,21 @@ import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentR
 import type { RuntimeResponse, RuntimeError } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-/**
- * `sessionId` is a practice round opened from its own screen; `roundId` is a class round opened from
- * the student's assignments, whose page already shows the round's name and class.
- */
-export function LearnerAssessmentRuntime({ sessionId, roundId }: { sessionId?: string; roundId?: string }) {
+/** A class round opened from the student's assignments, whose page already shows the round's name and class. */
+export function LearnerAssessmentRuntime({ roundId }: { roundId: string }) {
   const runtime = useAssessmentRuntime(),
     t = useTranslations("importFirst.runtime");
   const [error, setError] = useState<RuntimeError | null>(null),
     [busy, setBusy] = useState(false);
-  const tWorkbook = useTranslations("workbooks");
-  const only = sessionId ?? roundId;
-  const shown = runtime.deliveries.filter((s) => (only ? s.id === only : !s.personalPractice));
+  const shown = runtime.deliveries.filter((s) => s.id === roundId);
   return (
-    <section className="min-w-0 space-y-4" aria-label={t(sessionId ? "personalPractice" : "assigned")}>
-      {!only ? (
-        <Button variant="secondary" label={tWorkbook("openRevisions")} href={WORKBOOK_ROUTES.revisions} />
-      ) : null}
-      {!roundId ? (
-        <h2 className="text-xl font-semibold">{t(sessionId ? "personalPractice" : "assigned")}</h2>
-      ) : null}
+    <section className="min-w-0 space-y-4" aria-label={t("assigned")}>
       {!shown.length ? <EmptyState title={t("empty")} /> : null}
       {shown.map((session) => (
         <section
           key={session.id}
           className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4"
         >
-          {!roundId ? (
-            <header>
-              <h3 className="text-lg font-semibold break-words">{session.name}</h3>
-              {session.pack?.sample ? <p className="text-xs text-fg-muted">{t("samplePractice")}</p> : null}
-              <p className="text-sm text-fg-muted">
-                {session.className} · {session.title}
-              </p>
-            </header>
-          ) : null}
           <p className="text-xs text-fg-muted">
             {t("limits", {
               duration: session.durationMinutes ?? t("unlimited"),
@@ -104,18 +79,12 @@ export function LearnerAssessmentRuntime({ sessionId, roundId }: { sessionId?: s
                     attempt={attempt}
                   />
                 ) : null}
-                {attempt.state !== S.ACTIVE && session.workbook ? (
-                  <WorkbookBlocks view={session.workbook} progress={attempt.workbook} />
-                ) : null}
                 {attempt.receipt ? (
                   <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
                 ) : null}
                 {attempt.score !== undefined ? (
                   <p className="font-semibold">
-                    {t(session.personalPractice ? "practiceScore" : "score", {
-                      score: attempt.score,
-                      maximum: attempt.maximum ?? 0,
-                    })}
+                    {t("score", { score: attempt.score, maximum: attempt.maximum ?? 0 })}
                   </p>
                 ) : attempt.state === S.SUBMITTED ? (
                   <p className="text-sm text-fg-muted">{t("withheld")}</p>
@@ -189,11 +158,7 @@ function RuntimeAnswerForm({
 }) {
   const runtime = useAssessmentRuntime(),
     t = useTranslations("importFirst.runtime"),
-    tPrep = useTranslations("personalPrep"),
     navigation = useWorkspaceNavigation();
-  const [workbook, setWorkbook] = useState<WorkbookProgress>(
-    attempt.workbook ?? { checks: [], selfReviews: [] },
-  );
   const [responses, setResponses] = useState<RuntimeResponse[]>(() =>
       (attempt.responses ?? []).map((r) => {
         const q = attempt.questions?.find((q) => q.revisionId === r.revisionId);
@@ -221,7 +186,6 @@ function RuntimeAnswerForm({
         attemptId: attempt.id,
         expectedRevision: attempt.revision,
         responses,
-        ...(session.workbook ? { workbook } : {}),
       },
       runtime.generation,
     );
@@ -246,26 +210,6 @@ function RuntimeAnswerForm({
         <h4 className="font-medium whitespace-pre-wrap">
           {index + 1}. {q.prompt}
         </h4>
-        {session.confidenceAllowed ? (
-          <Selector
-            label={tPrep("confidenceLabel", { number: index + 1 })}
-            value={response.confidence ?? ""}
-            isDisabled={busy}
-            onChange={(value) =>
-              change({
-                ...response,
-                confidence: Object.values(PRACTICE_CONFIDENCE).find((v) => v === value),
-              })
-            }
-            options={[
-              { value: "", label: tPrep("skipConfidence") },
-              ...Object.values(PRACTICE_CONFIDENCE).map((value) => ({
-                value,
-                label: tPrep(`confidence.${value}`),
-              })),
-            ]}
-          />
-        ) : null}
         {q.matching || q.ordering ? (
           <StructuredResponseInput question={q} response={response} onChange={change} disabled={busy} />
         ) : q.options.length ? (
@@ -306,32 +250,11 @@ function RuntimeAnswerForm({
   }
   return (
     <section className="min-w-0 space-y-5">
-      {session.workbook ? (
-        <WorkbookBlocks
-          view={session.workbook}
-          progress={workbook}
-          onChange={
-            busy
-              ? undefined
-              : (next) => {
-                  setWorkbook(next);
-                  setSaved(false);
-                  navigation?.markDirty(LEARNING_ROUTES.learn, true);
-                }
-          }
-          question={(id) => {
-            const index = attempt.questions?.findIndex((q) => q.revisionId === id) ?? -1,
-              q = attempt.questions?.[index];
-            return q ? questionContent(q, index) : null;
-          }}
-        />
-      ) : (
-        <ol className="space-y-5">
-          {attempt.questions?.map((q, index) => (
-            <li key={q.revisionId}>{questionContent(q, index)}</li>
-          ))}
-        </ol>
-      )}
+      <ol className="space-y-5">
+        {attempt.questions?.map((q, index) => (
+          <li key={q.revisionId}>{questionContent(q, index)}</li>
+        ))}
+      </ol>
       <p className="text-xs text-fg-muted">{t("saveNote")}</p>
       <footer className="flex flex-wrap gap-2">
         <Button

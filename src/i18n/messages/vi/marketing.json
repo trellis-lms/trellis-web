@@ -1,37 +1,4 @@
 {
-  "catalog": {
-    "meta": {
-      "title": "Khoá học"
-    },
-    "eyebrow": "Danh mục",
-    "title": "Tìm khoá học vừa với quỹ thời gian bạn thực sự có",
-    "subtitle": "Mỗi khoá đều nói rõ trình độ, thời lượng và bạn sẽ làm được gì sau khi học xong.",
-    "searchLabel": "Tìm trong danh mục",
-    "searchPlaceholder": "Tìm khoá học hoặc kỹ năng…",
-    "filterTopic": "Chủ đề",
-    "filterLevel": "Trình độ",
-    "all": "Tất cả",
-    "topics": {
-      "language": "Ngôn ngữ",
-      "business": "Công việc",
-      "academic": "Học thuật",
-      "data": "Dữ liệu"
-    },
-    "resultCount": "{count, plural, =0 {Không có khoá học} other {# khoá học}}",
-    "emptyTitle": "Không có khoá nào khớp bộ lọc",
-    "emptyBody": "Hãy bỏ bớt một bộ lọc, hoặc tìm từ khoá rộng hơn.",
-    "clearFilters": "Xoá bộ lọc"
-  },
-  "card": {
-    "bestseller": "Bán chạy",
-    "ratingCount": "({count})",
-    "meta": "{level} • {weeks} tuần",
-    "learnersCount": "{count} học viên",
-    "weeksCount": "{count} tuần",
-    "viewCourse": "Xem khoá học",
-    "taughtBy": "Giảng viên {name}",
-    "factsLabel": "Thông tin khoá học"
-  },
   "educators": {
     "meta": {
       "title": "Dành cho giảng viên"

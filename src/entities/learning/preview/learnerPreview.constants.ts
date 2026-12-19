@@ -28,13 +28,3 @@ export const LEARNER_ERRORS = {
 } as const;
 export const LEARNER_NOW = "2026-12-04T02:00:00Z";
 export const LEARNER_ACTION_DELAY = 350;
-export const LEARNER_SOURCE_STATES = {
-  AVAILABLE: "available",
-  REVOKED: "revoked",
-  UNAVAILABLE: "unavailable",
-} as const;
-export const LEARNER_COURSE_SLUGS = {
-  CHINESE: "chinese-i-foundations",
-  ENGLISH: "english-everyday-communication",
-  RESEARCH: "business-chinese",
-} as const;

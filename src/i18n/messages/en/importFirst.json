@@ -9,9 +9,7 @@
     "archive": "Archive bank",
     "archiveConfirm": "Archive this bank? Existing questions and assigned versions remain available, but no new questions can be added.",
     "save": "Save changes",
-    "myBanks": "My question banks",
     "backToLibrary": "Back to learning library",
-    "backToBanks": "Back to question banks",
     "unavailable": "This content is unavailable"
   },
   "definition": {
@@ -36,7 +34,6 @@
     "latePolicy": "Late submissions",
     "reject": "Reject after deadline",
     "untilClose": "Accept until session closes",
-    "noAssistance": "Assistance is disabled during this assessment.",
     "assigned": "Assigned assessments",
     "empty": "No assessments have been assigned to this account.",
     "limits": "Duration: {duration} minutes · Attempts: {attempts}",
@@ -70,10 +67,7 @@
     "runtimeAnswers": "Some responses do not match the published questions.",
     "runtimeLimit": "You have reached the attempt limit.",
     "assign": "Assign a published assessment",
-    "history": "Attempt history",
-    "personalPractice": "Personal practice",
-    "practiceScore": "Practice: {score} / {maximum} objective points. Written responses are ungraded.",
-    "samplePractice": "Sample practice"
+    "history": "Attempt history"
   },
   "import": {
     "back": "Back to question banks",

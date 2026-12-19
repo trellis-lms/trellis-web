@@ -201,7 +201,7 @@ export function SessionRail({
           variant="ghost"
           icon={<Icon icon={FileText} size="sm" />}
           label={tHub("viewContent")}
-          href={STUDIO_ROUTES.studioAssessmentPreview(session.assessmentId)}
+          href={STUDIO_ROUTES.studioExam(session.assessmentId)}
         />
       </section>
     </aside>

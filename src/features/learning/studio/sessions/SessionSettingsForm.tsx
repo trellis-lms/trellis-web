@@ -27,7 +27,6 @@ import {
   sessionMaximum,
   canManageSession,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
-import { authoringAssets } from "@/entities/instructor/courses/authoringDocument.preview";
 import type {
   AssessmentSession,
   SessionCommand,
@@ -79,7 +78,6 @@ export function SessionSettingsForm({
     [command, setCommand] = useState<SessionCommand | null>(null),
     [modeChange, setModeChange] = useState<SessionSettings["mode"] | null>(null),
     [showPreview, setShowPreview] = useState(false);
-  const course = preview.model.courses.find((c) => c.course.slug === session.courseSlug);
   const stale = !isNew && revision !== session.revision,
     terminal = session.state === S.ARCHIVED || session.state === S.CANCELLED;
   const readOnly = !canManageSession(preview.persona) || terminal;
@@ -98,7 +96,7 @@ export function SessionSettingsForm({
     change({ ...settings, [key]: value });
   const included = audienceLearners(preview.model, session, settings, preview.persona),
     checks = sessionPreflight(preview.model, { ...session, settings }, preview.persona);
-  const assets = course ? authoringAssets(course, preview.model.revokedAuthoringAssets) : [];
+  const assets: [] = [];
   const saveDisabled = readOnly || stale || checks.length > 0 || (!isNew && !dirty);
   const fields = { settings, onChange: change, isReadOnly: readOnly };
   const save = () =>

@@ -11,7 +11,6 @@ import { dayKey } from "@/shared/lib/format";
 import { Link } from "@/i18n/navigation";
 
 const QUICK_ACTIONS = [
-  { key: "course", href: STUDIO_ROUTES.studioNewCourse },
   { key: "class", href: STUDIO_ROUTES.studioCohorts },
   { key: "test", href: STUDIO_ROUTES.studioNewSession },
 ] as const;
@@ -20,7 +19,6 @@ const QUICK_ACTIONS = [
 export function TeachingHomePage() {
   const t = useTranslations("teaching.home");
   const preview = useOptionalInstructorPreview();
-  const courses = preview?.model.courses.filter(preview.canRead) ?? [];
   const waiting =
     preview?.model.gradingSubmissions.filter(
       (item) =>
@@ -36,7 +34,6 @@ export function TeachingHomePage() {
         dayKey(item.settings.opensAt) === today,
     ) ?? [];
   const summaries = [
-    { key: "courses" as const, count: courses.length, href: STUDIO_ROUTES.studio },
     { key: "grading" as const, count: waiting.length, href: STUDIO_ROUTES.studioExamRounds },
     { key: "sessions" as const, count: sessions.length, href: STUDIO_ROUTES.studioExamRounds },
   ] as const;
@@ -56,10 +53,10 @@ export function TeachingHomePage() {
           ))}
         </div>
       </header>
-      {courses.length === 0 && waiting.length === 0 && sessions.length === 0 ? (
+      {waiting.length === 0 && sessions.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : null}
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-2">
         {summaries.map((item) => (
           <Link
             key={item.key}

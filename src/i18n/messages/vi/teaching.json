@@ -3,10 +3,7 @@
   "accountMenu": "Mở menu tài khoản",
   "learn": "Chế độ học",
   "teach": "Chế độ dạy",
-  "switchMode": "Chuyển chế độ học hoặc dạy",
-  "currentMode": "Chế độ hiện tại",
   "context": "Không gian giảng dạy",
-  "activeContext": "Không gian: {context}",
   "contexts": {
     "personal": "Giảng dạy cá nhân",
     "examples": "Ví dụ tổ chức · kịch bản phát triển",
@@ -14,7 +11,6 @@
   },
   "settings": "Cài đặt tài khoản",
   "signOut": "Đăng xuất",
-  "sessionOnly": "Không gian mock: dữ liệu đã lưu được giữ khi chuyển trang trong phiên đăng nhập này. Tải lại trang hoặc đăng xuất sẽ xóa dữ liệu mô phỏng.",
   "unsaved": {
     "title": "Rời nội dung chưa lưu?",
     "description": "Biểu mẫu này có thay đổi chưa lưu. Hãy ở lại để lưu hoặc bỏ thay đổi trước khi tiếp tục. Dữ liệu đã lưu trước đó vẫn được giữ trong không gian mock.",
@@ -52,8 +48,6 @@
     "save": "Lưu lớp",
     "name": "Tên lớp",
     "description": "Mô tả",
-    "optionalCourse": "Liên kết khóa học (không bắt buộc)",
-    "withoutCourse": "Lớp độc lập · không cần khóa học",
     "noCourseRequired": "Lớp riêng thuộc không gian giảng dạy cá nhân của bạn. Bắt đầu dạy mà không cần tạo tổ chức hay xuất bản khóa học.",
     "cancel": "Hủy",
     "details": "Thông tin lớp",
@@ -83,10 +77,7 @@
     "retainedHistory": "Xóa học viên khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
     "confirm": "Xác nhận",
     "clock": "Ngày nhận lời mời · kịch bản mẫu",
-    "clockInitial": "Ngày mẫu ban đầu",
-    "clockLater": "Ngày mẫu sau hạn lời mời",
     "descriptionIntro": "Quản lý học sinh, mã mời và kết quả làm bài của từng lớp.",
-    "copyUnavailable": "Không thể truy cập bộ nhớ tạm. Bạn có thể chọn và sao chép mã đang hiển thị.",
     "noDescription": "Chưa có mô tả lớp",
     "standalone": "Lớp độc lập",
     "liveRounds": "{count} lần giao đang diễn ra",
@@ -140,10 +131,6 @@
     "teacher": "Gia sư: {name}",
     "archived": "Lớp đã lưu trữ. Lịch sử học hiện có vẫn được giữ."
   },
-  "emptyCourses": {
-    "title": "Chưa có khóa học",
-    "description": "Tạo khóa học khi bạn cần bài giảng có cấu trúc. Bạn đã có thể tạo lớp riêng mà không cần khóa học."
-  },
   "banks": {
     "title": "Ngân hàng câu hỏi của bạn",
     "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào. Ngân hàng không cần liên kết khóa học.",
@@ -155,7 +142,6 @@
     "questions": "{count} câu hỏi",
     "empty": "Tạo ngân hàng câu hỏi đầu tiên",
     "bank": "Ngân hàng câu hỏi",
-    "withoutCourse": "Không liên kết khóa học",
     "topic": "Chủ đề (không bắt buộc)",
     "objective": "Mục tiêu học tập (không bắt buộc)",
     "noLanguage": "Không áp dụng ngôn ngữ",
@@ -163,28 +149,22 @@
     "subjectFilter": "Lọc theo môn học",
     "topicFilter": "Lọc theo chủ đề",
     "allDifficulties": "Mọi mức độ",
-    "subjectRequired": "Nhập môn học hoặc chọn ngôn ngữ.",
-    "courseDescription": "Tạo khóa học riêng cho bất kỳ môn nào. Chỉ chọn cấp độ ngôn ngữ khi dạy ngôn ngữ.",
-    "courseTitlePlaceholder": "Ví dụ: Nền tảng Đại số",
-    "languageStudy": "Môn ngôn ngữ (không bắt buộc)",
     "emptyQuestions": "Ngân hàng chưa có câu hỏi",
     "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn. Bạn có thể liên kết khóa học sau."
   },
   "overview": "Tổng quan",
   "home": {
     "title": "Trang chủ giảng dạy",
-    "description": "Các khóa học, bài chờ chấm và phiên học của bạn.",
+    "description": "Lớp học, bài chờ chấm và lần giao đề của bạn.",
     "create": {
-      "course": "Tạo khóa học",
-      "class": "Tạo lớp học",
-      "test": "Tạo bài kiểm tra"
+      "class": "Tạo lớp",
+      "test": "Soạn đề thi"
     },
     "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
-    "emptyDescription": "Tạo khóa học, lớp hoặc bài kiểm tra đầu tiên. Không cần quản trị viên phê duyệt.",
-    "courses": "Khóa học của tôi",
+    "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên phê duyệt.",
     "grading": "Bài chờ chấm",
-    "sessions": "Phiên học hôm nay",
+    "sessions": "Lần giao đề hôm nay",
     "today": "Hôm nay",
-    "noSessions": "Hôm nay chưa có phiên học theo lịch."
+    "noSessions": "Hôm nay chưa có lần giao đề theo lịch."
   }
 }

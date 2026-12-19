@@ -27,9 +27,6 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
   const rows = groups.map((group) => ({
     group,
     insights: classInsights(preview.model, group, preview.classNow),
-    courseTitle: group.personal.courseSlug
-      ? (preview.model.courses.find((c) => c.course.slug === group.personal.courseSlug)?.course.title ?? null)
-      : null,
   }));
   const active = rows.filter((row) => !row.group.personal.archived);
   const archived = rows.filter((row) => row.group.personal.archived);
@@ -121,7 +118,7 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((row) => (
             <li key={row.group.id} className="min-w-0">
-              <ClassCard group={row.group} insights={row.insights} courseTitle={row.courseTitle} />
+              <ClassCard group={row.group} insights={row.insights} />
             </li>
           ))}
         </ul>

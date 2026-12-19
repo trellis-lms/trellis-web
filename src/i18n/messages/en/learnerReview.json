@@ -25,7 +25,6 @@
   "progress": "Cards reviewed",
   "prompt": "Recall the meaning",
   "answer": "Meaning & example",
-  "sourceUnavailable": "Source examples are hidden because the source is unavailable. Your personal saved meaning remains visible under the preview policy.",
   "thinkFirst": "Take a moment. You can reveal the meaning whenever you are ready.",
   "reveal": "Show meaning",
   "chooseRating": "How easily did you remember?",

@@ -1,6 +1,6 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). Nothing built yet; work starts at P0.
+Status: approved by the owner 2026-12-19 (D1–D5 below). P0 and P1 are committed; P2 (sidebars and removal) is Done (uncommitted); P3 is next.
 
 ## 1. Why
 
@@ -223,11 +223,12 @@ Done when:
 Done when C1.3 → C4.1 → C5.1 → C6 run teacher → student → teacher → student with no fixture between
 the steps.
 
-### P2 Sidebars and removal (D1, D3)
+### P2 Sidebars and removal (D1, D3): Done (uncommitted)
 
 | Task                                                                                                                    | Files                                                          |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | New sidebars; no LIVE/FIXTURE split in mock mode                                                                        | `appAreas.ts`, `useNavContext.ts`, `shell/landing.ts`          |
+| Secondary groups ("Self-study") are `foldable`: folded unless the current page is inside (owner, 2026-12-19)            | `appAreas.types.ts`, `shell/NavGroups.tsx` (done before P2)    |
 | Delete course, study pack, workbook and student-extra routes, features, entities, fixtures and messages; budget entries | the lists in §6                                                |
 | Store: drop the retired keys; build the Students page from members; bump `VERSION`                                      | `instructor.types.ts`, fixtures, `instructorPreviewStorage.ts` |
 

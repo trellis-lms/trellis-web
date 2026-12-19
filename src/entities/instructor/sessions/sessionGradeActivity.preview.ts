@@ -20,7 +20,6 @@ export function recordSessionGradeActivity(
       ),
     )) {
       next = withActivity(next, {
-        courseSlug: session.courseSlug,
         action: SESSION_ACTIONS.GRADE,
         actor: grade.grades.at(-1)?.actor ?? actor,
         resourceId: session.id,

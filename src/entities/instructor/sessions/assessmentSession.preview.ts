@@ -72,7 +72,6 @@ export function applySessionCommand(
           assessmentSessions: [...model.assessmentSessions, session],
         },
         {
-          courseSlug: session.courseSlug,
           action: A.CREATE,
           actor: actor.displayName ?? SESSION_OPERATOR,
           at: actor.now,

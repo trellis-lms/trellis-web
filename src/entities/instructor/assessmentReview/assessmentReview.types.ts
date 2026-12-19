@@ -1,27 +1,7 @@
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AttemptState } from "@/entities/learning/assessment/assessmentRuntime.types";
-import type { RichDocument } from "@/ui/editor/richText.types";
-import type { ASSESSMENT_FEEDBACK } from "./assessmentReview.constants";
-export type AssessmentSettings = {
-  instructions?: RichDocument;
-  durationMinutes: number;
-  maxAttempts: number;
-  feedback: (typeof ASSESSMENT_FEEDBACK)[keyof typeof ASSESSMENT_FEEDBACK];
-};
-export type AssessmentSettingsCommand = {
-  courseSlug: string;
-  assessmentId: string | null;
-  expectedRevision: number;
-  title: string;
-  lessonId: string;
-  settings: AssessmentSettings;
-  confirmed: boolean;
-};
-import type { PracticeConfidence } from "@/entities/learning/personalization/examPrep.types";
-import type { WorkbookProgress } from "@/entities/learning/workbooks/workbook.types";
 import type { MatchingPair } from "@/entities/learning/assessment/question.interactions";
 export type ReviewAttempt = {
-  workbook?: WorkbookProgress;
   id: string;
   source?: AssessmentSource;
   sessionId?: string;
@@ -31,9 +11,7 @@ export type ReviewAttempt = {
   startedAt?: string;
   expiresAt?: string | null;
   receipt?: { id: string; signature: string };
-  courseSlug?: string;
   cohortId: string;
-  versionId?: string;
   learnerUserId: string;
   learnerName: string;
   assessmentId: string;
@@ -41,7 +19,6 @@ export type ReviewAttempt = {
   answers: {
     pairs?: MatchingPair[];
     orderedIds?: string[];
-    confidence?: PracticeConfidence;
     revisionId: string;
     selectedOptionIds: string[];
     text: string;

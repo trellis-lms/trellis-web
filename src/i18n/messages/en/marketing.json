@@ -1,37 +1,4 @@
 {
-  "catalog": {
-    "meta": {
-      "title": "Courses"
-    },
-    "eyebrow": "Catalogue",
-    "title": "Find a course that fits the week you actually have",
-    "subtitle": "Every course states its level, its length and what you will be able to do at the end.",
-    "searchLabel": "Search the catalogue",
-    "searchPlaceholder": "Search a course or a skill…",
-    "filterTopic": "Topic",
-    "filterLevel": "Level",
-    "all": "All",
-    "topics": {
-      "language": "Languages",
-      "business": "Business",
-      "academic": "Academic",
-      "data": "Data"
-    },
-    "resultCount": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
-    "emptyTitle": "Nothing matches those filters",
-    "emptyBody": "Clear a filter, or search for something broader.",
-    "clearFilters": "Clear filters"
-  },
-  "card": {
-    "bestseller": "Bestseller",
-    "ratingCount": "({count})",
-    "meta": "{level} • {weeks} weeks",
-    "learnersCount": "{count} learners",
-    "weeksCount": "{count, plural, one {# week} other {# weeks}}",
-    "viewCourse": "View course",
-    "taughtBy": "Taught by {name}",
-    "factsLabel": "Course details"
-  },
   "educators": {
     "meta": {
       "title": "For educators"

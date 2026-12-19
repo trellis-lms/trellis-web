@@ -1,6 +1,3 @@
-import { classroomMember } from "../classroom/classroom.access";
-import type { PackSources } from "../studyPacks/studyPack.types";
-import { workbookView } from "../workbooks/workbook.selectors";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import { participantReleaseProjection } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -11,28 +8,9 @@ import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { RuntimeActor } from "./assessmentRuntime.types";
 
 /** Explicit projection: keys, rubrics, grader reasons and other learners never enter this DTO. */
-export function learnerDeliveries(
-  model: InstructorModel,
-  baseActor: RuntimeActor,
-  workbookNow?: string,
-  sources?: PackSources,
-) {
-  if (!baseActor.available) return [];
+export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
+  if (!actor.available) return [];
   return model.assessmentSessions.flatMap((session) => {
-    if (session.source.kind === "classroom") {
-      const source = session.source;
-      const room = source.parentSessionId && classroomMember(model, source.parentSessionId, baseActor);
-      if (
-        !room ||
-        !room.data.joinedIds.includes(baseActor.userId) ||
-        !room.data.rounds.some((r) => r.id === source.roundId && r.sessionId === session.id)
-      )
-        return [];
-    }
-    const actor =
-      (session.source.kind === "workbook" || session.source.kind === "classroom") && workbookNow
-        ? { ...baseActor, now: workbookNow }
-        : baseActor;
     const p = runtimeParticipant(session, actor),
       snapshot = deliverySnapshot(model, session);
     if (!p || !snapshot || (!session.publishedAt && session.state === SESSION_STATES.DRAFT)) return [];
@@ -40,17 +18,11 @@ export function learnerDeliveries(
       .filter((a) => runtimeOwnsAttempt(a, session, actor))
       .map((attempt) => {
         const state = attempt.state ?? S.SUBMITTED;
-        const released =
-          (session.source.kind !== "studyPack" &&
-            session.source.kind !== "personalPractice" &&
-            !(session.source.kind === "workbook" && session.source.practiceOwnerId)) ||
-          canRuntimeParticipate(model, session, p, actor)
-            ? participantReleaseProjection(model, session, {
-                ...p,
-                attemptId: attempt.id,
-                invalidated: state === S.INVALIDATED || (p.invalidated && p.attemptId === attempt.id),
-              })
-            : null;
+        const released = participantReleaseProjection(model, session, {
+          ...p,
+          attemptId: attempt.id,
+          invalidated: state === S.INVALIDATED || (p.invalidated && p.attemptId === attempt.id),
+        });
         const maximum = deliveryMaximum(model, session);
         const active =
           (session.state === SESSION_STATES.OPEN || session.state === SESSION_STATES.SCHEDULED) &&
@@ -76,7 +48,6 @@ export function learnerDeliveries(
                   text: a.text,
                   ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
                   ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
-                  ...(actor.personalization && a.confidence ? { confidence: a.confidence } : {}),
                 })),
                 questions: snapshot.questionRevisionIds.flatMap((id) => {
                   const payload = resolveQuestionRevision(model, id)?.revision.payload;
@@ -105,7 +76,6 @@ export function learnerDeliveries(
                 }),
               }
             : {}),
-          ...(attempt.workbook ? { workbook: structuredClone(attempt.workbook) } : {}),
           ...(released?.score !== undefined ? { score: released.score, maximum } : {}),
           ...(released?.responses ? { releasedResponses: released.responses } : {}),
           ...(released?.answers ? { answers: released.answers } : {}),
@@ -115,35 +85,7 @@ export function learnerDeliveries(
       });
     return [
       {
-        workbook:
-          session.source.kind === "workbook"
-            ? workbookView(
-                model,
-                session.source.workbookId,
-                session.source.revisionId,
-                session.source.practiceOwnerId !== undefined ||
-                  Boolean(participantReleaseProjection(model, session, p)?.explanations),
-                sources,
-              )
-            : undefined,
-        personalPractice:
-          session.source.kind === "classroom" ||
-          session.source.kind === "studyPack" ||
-          session.source.kind === "personalPractice" ||
-          (session.source.kind === "workbook" && Boolean(session.source.practiceOwnerId)),
-        confidenceAllowed:
-          actor.personalization === true &&
-          (session.source.kind === "studyPack" || session.source.kind === "personalPractice"),
-        pack:
-          session.source.kind === "studyPack"
-            ? {
-                packId: session.source.packId,
-                revisionId: session.source.revisionId,
-                sample: session.source.sample,
-              }
-            : undefined,
         id: session.id,
-        sourceKind: session.source.kind,
         revision: session.revision,
         name: session.settings.name,
         title: snapshot.title,

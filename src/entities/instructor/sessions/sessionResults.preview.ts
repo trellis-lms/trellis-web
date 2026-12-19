@@ -5,7 +5,7 @@ import {
   SESSION_CHANNELS,
   SESSION_STATES as S,
 } from "./assessmentSession.constants";
-import { participantResult, allowedDisclosures, audienceLearners } from "./assessmentSession.selectors";
+import { participantResult, allowedDisclosures } from "./assessmentSession.selectors";
 import { sessionActivity } from "./sessionActivity.preview";
 import { INSTRUCTOR_NOW, INSTRUCTOR_ERRORS } from "../model/instructor.constants";
 import type { AssessmentSession, SessionCommand } from "./assessmentSession.types";
@@ -56,9 +56,6 @@ export function applySessionResults(
     );
   }
   if (command.kind !== A.RELEASE) return { ok: false, error: E.SELECTION };
-  const eligible = audienceLearners(model, session, session.settings, actor.persona);
-  if (session.source.kind === "course" && rows.some((p) => !eligible.some((l) => l.id === p.learnerId)))
-    return { ok: false, error: E.ELIGIBILITY };
   if (rows.some((p) => participantResult(model, session, p)?.signature !== command.signatures[p.learnerId]))
     return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
   if (

@@ -93,7 +93,6 @@ export function applyContentImport(
       {
         kind: QUESTION_ACTIONS.CREATE,
         bankId: bank.id,
-        courseSlug: null,
         creationKey: `${receipt.id}:${row.id}`,
         value: {
           ...payload,

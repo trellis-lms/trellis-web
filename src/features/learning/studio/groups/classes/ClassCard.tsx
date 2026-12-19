@@ -17,15 +17,7 @@ const AVATAR_STACK = 4;
 const PERCENT = 100;
 
 /** A class on the list: who is in it, what it was given, and how it is doing. */
-export function ClassCard({
-  group,
-  insights,
-  courseTitle,
-}: {
-  group: TeachingCohort;
-  insights: ClassInsights;
-  courseTitle: string | null;
-}) {
+export function ClassCard({ group, insights }: { group: TeachingCohort; insights: ClassInsights }) {
   const t = useTranslations("teaching.classes"),
     locale = useLocale() as Locale;
   const shown = group.members.slice(0, AVATAR_STACK);
@@ -50,7 +42,6 @@ export function ClassCard({
       </span>
 
       <span className="flex flex-wrap gap-2">
-        <Badge variant={courseTitle ? "blue" : "neutral"} label={courseTitle ?? t("standalone")} />
         {group.personal.archived ? <Badge variant="warning" label={t("archived")} /> : null}
         {insights.live ? <Badge variant="success" label={t("liveRounds", { count: insights.live })} /> : null}
       </span>

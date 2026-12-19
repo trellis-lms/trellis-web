@@ -52,7 +52,7 @@
       "average": "Điểm trung bình (thang 10)"
     },
     "handedInAt": "Nộp lúc {date}",
-    "score": "{score} / {maximum}",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waitingBadge": "Chờ công bố kết quả"
   },
   "result": {

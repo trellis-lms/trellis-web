@@ -1,5 +1,4 @@
 "use client";
-import { PersonalRecallLibrary } from "../../shared/personalPrep/PersonalRecallLibrary";
 import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -19,8 +18,6 @@ import { recallDueAt } from "@/entities/learning/library/flashcard.preview";
 import type { RecallCommand, RecallRating } from "@/entities/learning/library/flashcard.types";
 import type { PracticeEntry } from "@/entities/learning/library/practiceLibrary.types";
 import type { LearnerError } from "@/entities/learning/preview/learnerPreview.types";
-import { learnerCanReadSource } from "@/entities/learning/preview/learnerPreview.selectors";
-import { LEARNER_PREVIEW_ROUTES as R } from "@/shared/constants/routes/learnerPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useLearnerPreview } from "../shared/LearnerPreviewContext";
 import { RecallHistory } from "./RecallHistory";
@@ -51,8 +48,6 @@ export function LearnerReview() {
       (item) =>
         item.id === current.id && !item.personal && item.ownerId === LEARNER_IDENTITIES[preview.persona].id,
     );
-  const source = live && preview.model.sources.find((item) => item.id === live.sourceId);
-  const readable = source && learnerCanReadSource(preview.model, preview.persona, preview.access, source);
   const done = Boolean(session && session.index >= session.entries.length);
   function start() {
     serial.current += 1;
@@ -91,7 +86,6 @@ export function LearnerReview() {
   }
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      <PersonalRecallLibrary />
       <header className="flex items-start gap-3 rounded-card border border-border bg-info-subtle p-5">
         <IconTile icon={RotateCcw} className="bg-surface" />
         <div className="min-w-0">
@@ -112,14 +106,12 @@ export function LearnerReview() {
               <Button className="mt-4" size="sm" variant="primary" label={t("start")} onClick={start} />
             </>
           )}
-          <Button className="mt-4" variant="ghost" size="sm" label={t("library")} href={R.library} />
         </section>
       ) : done ? (
         <section className="rounded-card border border-border bg-success-subtle p-5">
           <h2 className="text-xl font-semibold">{t("complete")}</h2>
           <p className="mt-2 text-sm">{t("summary", { count: session.index, remaining: due.length })}</p>
           <p className="mt-3 text-xs leading-relaxed text-fg-muted">{t("officialNote")}</p>
-          <Button className="mt-4" variant="secondary" size="sm" label={t("library")} href={R.library} />
         </section>
       ) : !current || !live ? (
         <EmptyState title={t("unavailable")} description={t("unavailableNote")} />
@@ -149,11 +141,7 @@ export function LearnerReview() {
             {session.revealed ? (
               <>
                 <p className="mt-4 text-lg">{current.meaning}</p>
-                {readable ? (
-                  <p className="mt-3 text-sm leading-relaxed text-fg-muted">{current.example}</p>
-                ) : (
-                  <p className="mt-3 text-xs text-fg-muted">{t("sourceUnavailable")}</p>
-                )}
+                <p className="mt-3 text-sm leading-relaxed text-fg-muted">{current.example}</p>
               </>
             ) : (
               <p className="mt-4 text-sm text-fg-muted">{t("thinkFirst")}</p>

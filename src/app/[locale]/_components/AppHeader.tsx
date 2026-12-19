@@ -1,15 +1,14 @@
 "use client";
 
-import { isReleaseRouteAvailable, RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { EnterAppButton } from "@/features/auth/forms/EnterAppButton";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
 import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
-import { GraduationCap, Menu, Search, X } from "@/ui/icons/lucide";
+import { GraduationCap, Menu, X } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Container } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
@@ -64,28 +63,6 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          {RELEASE_FEATURES.search && (
-            <label className="hidden w-72 min-w-0 shrink items-center gap-2 rounded-control border border-border bg-canvas px-3 py-2 transition-colors duration-fast ease-standard focus-within:border-brand focus-within:bg-surface hover:border-border-strong 2xl:flex">
-              <Icon icon={Search} size="sm" className="text-fg-subtle" />
-              <span className="sr-only">{t("searchLabel")}</span>
-              <input
-                type="search"
-                placeholder={t("searchPlaceholder")}
-                className="w-full min-w-0 bg-transparent text-sm text-fg outline-none placeholder:text-fg-subtle"
-              />
-              <kbd className="shrink-0 rounded-control bg-surface px-1.5 py-0.5 text-xs text-fg-subtle">
-                {t("searchShortcut")}
-              </kbd>
-            </label>
-          )}
-
-          <Link
-            href={LEARNING_ROUTES.search}
-            aria-label={t("searchLabel")}
-            className="grid size-9 place-items-center rounded-control border border-border text-fg-muted hover:bg-surface-hover hover:text-fg 2xl:hidden"
-          >
-            <Icon icon={Search} size="sm" />
-          </Link>
           {/* Not in the design, but without them neither theme nor language is reachable here. */}
           {/* Below `sm` these move into the menu: a phone row has room for the main action only. */}
           <div className="hidden items-center gap-2 sm:flex">

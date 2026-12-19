@@ -65,13 +65,12 @@ routes belong to which area, who may enter it and which are released.
 ```text
 (protected)/layout.tsx               RequireAuth, noindex
   (learner)/layout.tsx               AppShell area=learner
-    learn/, search/, home/, video/ (focus mode on /video/[id]), calendar/, account/, learner-preview/
+    learn/, video/ (focus mode on /video/[id]), notifications/, account/
   (instructor)/layout.tsx            AppShell area=instructor
     studio/
   (admin)/layout.tsx                 AppShell area=admin
     admin/                           real-backend screens, RequirePermission
     admin-preview/                   sample-data screens, same frame
-  assessments/, preview/             own full-screen chrome
 ```
 
 `AppShell` (`features/shell/`) renders the sidebar, the top bar with the area switch and account
@@ -79,23 +78,20 @@ menu, and `ui/layout/ContentPanel`, which holds the page and its single `<main>`
 
 ## Route inventory
 
-| Boundary                                | Routes (without locale prefix)                                                                                                                                                                                                                                                                          |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Public marketing                        | `/`, `/courses`, `/catalog/courses/[courseSlug]`, `/educators`, `/pricing`, `/resources`                                                                                                                                                                                                                |
-| Public identity                         | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`                                                                                                                                                                                                                           |
-| Public notice UI                        | `/notices`, `/notices/[noticeCode]`; API calls retain backend authorization                                                                                                                                                                                                                             |
-| Public fallback                         | `[...rest]` retains existing not-found behavior                                                                                                                                                                                                                                                         |
-| Authenticated learner                   | `/learn`, `/learn/courses`, `/learn/courses/[courseSlug]`, `/learn/catalog`, `/learn/catalog/[code]`, `/learn/progress`, `/learn/achievements`, `/learn/messages`, `/learn/notes`, `/learn/bookmarks`, `/learn/study-plan`                                                                              |
-| Authenticated instructor UI             | `/studio`, `/studio/courses/new`, `/studio/courses/[courseSlug]`, `/studio/courses/[courseSlug]/publish`, `/studio/assessments/[assessmentId]`, `/studio/assignments`, `/studio/grading`, `/studio/resources`, `/studio/certificates`, `/studio/learners`, `/studio/question-bank`, `/studio/analytics` |
-| Authenticated assessment                | `/assessments/[assessmentId]`, `/assessments/[assessmentId]/start`, `/assessments/[assessmentId]/attempts/[attemptId]`                                                                                                                                                                                  |
-| Authenticated search/account            | `/search`, `/account`                                                                                                                                                                                                                                                                                   |
-| Authenticated and permission restricted | `/admin`: existing `notice:manage` requirement                                                                                                                                                                                                                                                          |
+| Boundary                                | Routes (without locale prefix)                                                                                                                                                                                                   |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public marketing                        | `/`, `/educators`, `/pricing`, `/resources`                                                                                                                                                                                      |
+| Public identity                         | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`                                                                                                                                                    |
+| Public notice UI                        | `/notices`, `/notices/[noticeCode]`; API calls retain backend authorization                                                                                                                                                      |
+| Public fallback                         | `[...rest]` retains existing not-found behavior                                                                                                                                                                                  |
+| Authenticated learner                   | `/learn`, `/learn/classes`, `/learn/classes/[classId]`, `/learn/assignments`, `/learn/assignments/[roundId]`, `/learn/results`, `/learn/results/[attemptId]`, `/learn/review`, `/learn/messages`, `/video`, `/video/[videoId]`   |
+| Authenticated instructor UI             | `/studio` (opens `/studio/home`), `/studio/messages`, `/studio/cohorts`, `/studio/assessments`, `/studio/assessment-sessions`, `/studio/grading/[submissionId]`, `/studio/learners`, `/studio/question-bank`, `/studio/activity` |
+| Authenticated account                   | `/account`, `/notifications`                                                                                                                                                                                                     |
+| Authenticated and permission restricted | `/admin`: existing `notice:manage` requirement                                                                                                                                                                                   |
 
 ## Data and security boundaries
 
-Public discovery uses marketing fixtures (`CatalogPage`, public course preview); authenticated
-`/learn/catalog` uses the authorized REST course API through client queries. Moving routes does not
-make the backend course API public. Ordinary reads and commands continue through REST; composed
+Courses are retired in the web (the backend course module is untouched). Ordinary reads and commands continue through REST; composed
 notice reads retain selective GraphQL.
 
 RequireAuth is a client UX guard. The current session is stored in localStorage, unavailable to

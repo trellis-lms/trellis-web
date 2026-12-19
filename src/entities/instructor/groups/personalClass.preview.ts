@@ -12,7 +12,6 @@ import {
   MILLISECONDS_PER_DAY,
   PERSONAL_CLASS_LIMITS,
 } from "./teachingGroups.constants";
-import { instructorCanReadCourse } from "../model/instructor.preview";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
 import type { PersonalClassCommand, TeachingCohort } from "./teachingGroups.types";
 
@@ -32,16 +31,6 @@ export function applyPersonalClassCommand(
       command.description.length > PERSONAL_CLASS_LIMITS.DESCRIPTION
     )
       return { ok: false, error: E.REQUIRED };
-    if (
-      command.courseSlug &&
-      !model.courses.some(
-        (course) =>
-          course.course.slug === command.courseSlug &&
-          course.scope === S.PERSONAL &&
-          instructorCanReadCourse(actor.persona, course),
-      )
-    )
-      return { ok: false, error: E.NOT_FOUND };
   }
   if (command.kind === A.CREATE) {
     const group: TeachingCohort = {
@@ -54,7 +43,6 @@ export function applyPersonalClassCommand(
       members: [],
       personal: {
         description: command.description.trim(),
-        courseSlug: command.courseSlug,
         archived: false,
         formerMembers: [],
         invitations: [],
@@ -80,7 +68,7 @@ export function applyPersonalClassCommand(
     next = {
       ...next,
       name: command.name.trim(),
-      personal: { ...next.personal, description: command.description.trim(), courseSlug: command.courseSlug },
+      personal: { ...next.personal, description: command.description.trim() },
     };
   if (command.kind === A.ARCHIVE)
     next.personal = {

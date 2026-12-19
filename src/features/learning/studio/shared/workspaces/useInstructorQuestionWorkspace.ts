@@ -2,17 +2,13 @@
 import { useState } from "react";
 import type { InstructorPreviewStore } from "../preview/useInstructorModel";
 import type { InstructorContextValue } from "../preview/InstructorPreviewContext";
+import { questionPayloadOf } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
-import { canReadQuestion } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { applyQuestionCommand } from "@/entities/instructor/questions/questionAuthoring.preview";
-import {
-  questionFormOf,
-  questionPayloadOf,
-} from "@/entities/instructor/questions/questionAuthoring.validation";
+import { questionFormOf } from "@/entities/instructor/questions/questionAuthoring.validation";
 import {
   newQuestionDraftKey,
   QUESTION_ACTIONS,
-  QUESTION_ERRORS,
 } from "@/entities/instructor/questions/questionAuthoring.constants";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import {
@@ -43,24 +39,6 @@ export function useInstructorQuestionWorkspace(
   ): QuestionResult {
     const commandActor = actorForArea(area);
     if (expectedGeneration !== store.getGeneration()) return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
-    if (command.kind === QUESTION_ACTIONS.PIN || command.kind === QUESTION_ACTIONS.ADD) {
-      const id = command.kind === QUESTION_ACTIONS.PIN ? command.toRevisionId : command.revisionId;
-      const question = store
-        .getModel()
-        .questionBank.find(
-          (item) =>
-            canReadQuestion(store.getModel(), commandActor.persona, item, commandActor.userId) &&
-            item.revisions.some((revision) => revision.id === id),
-        );
-      const revision = question?.revisions.find((item) => item.id === id);
-      const unsaved = question ? questionDrafts[`${question.id}:${id}`]?.value : undefined;
-      if (
-        revision &&
-        unsaved &&
-        JSON.stringify(questionPayloadOf(unsaved)) !== JSON.stringify(revision.payload)
-      )
-        return { ok: false, error: QUESTION_ERRORS.UNSAVED };
-    }
     const result = applyQuestionCommand(store.getModel(), command, commandActor);
     store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
     if (result.ok) {
@@ -92,12 +70,11 @@ export function useInstructorQuestionWorkspace(
     questionDraft: (question, revision) =>
       questionDrafts[`${question.id}:${revision.id}`] ?? {
         bankId: question.bankId,
-        courseSlug: question.courseSlug,
         value: questionFormOf(revision),
         expectedRevision: question.revision,
         creationKey: question.creationKey ?? question.id,
       },
-    newQuestionDraft: (_course, area = CONTENT_AREAS.TEACHING) => {
+    newQuestionDraft: (area = CONTENT_AREAS.TEACHING) => {
       const actor = actorForArea(area);
       const bank = model.questionBanks.find(
         (item) =>
@@ -106,7 +83,6 @@ export function useInstructorQuestionWorkspace(
       return (
         questionDrafts[newQuestionDraftKey(bank?.id)] ?? {
           bankId: bank?.id,
-          courseSlug: null,
           expectedRevision: 0,
           creationKey: `${generation}:${bank?.id}:question-${model.questionSequence}`,
           value: {

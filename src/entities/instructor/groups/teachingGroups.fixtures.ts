@@ -1,11 +1,6 @@
 /** Read-only cohort snapshot shares Admin P2 IDs; scoped teaching contracts replace it at integration. */
-import { INSTRUCTOR_SCOPES, INSTRUCTOR_COURSE_IDS, INSTRUCTOR_NOW } from "../model/instructor.constants";
-import {
-  TEACHING_ASSIGNMENT_STATES,
-  TEACHING_NOTIFICATION_STATES,
-  TEACHING_DEFAULT_DUE,
-} from "./teachingGroups.constants";
-import type { TeachingCohort, CourseAssignment } from "./teachingGroups.types";
+import { INSTRUCTOR_SCOPES } from "../model/instructor.constants";
+import type { TeachingCohort } from "./teachingGroups.types";
 import type { SampleOwner } from "../model/instructor.types";
 
 /** Two more learners so the first class reads like a real roster. */
@@ -33,29 +28,11 @@ export function createTeachingCohorts(owner: SampleOwner): TeachingCohort[] {
         ...FOUNDATIONS_EXTRA_MEMBERS,
       ],
       personal: {
-        description: "Winter beginner group for the Chinese course.",
+        description: "Winter beginner group.",
         archived: false,
-        courseSlug: INSTRUCTOR_COURSE_IDS.CHINESE,
         formerMembers: [],
         invitations: [],
       },
-    },
-  ];
-}
-export function createCourseAssignments(): CourseAssignment[] {
-  return [
-    {
-      id: "course-assignment-1",
-      revision: 1,
-      cohortId: "cohort-foundations",
-      courseSlug: INSTRUCTOR_COURSE_IDS.CHINESE,
-      versionId: `${INSTRUCTOR_COURSE_IDS.CHINESE}:v1`,
-      dueLocal: TEACHING_DEFAULT_DUE,
-      exceptions: [],
-      reason: "Winter teaching schedule",
-      state: TEACHING_ASSIGNMENT_STATES.ASSIGNED,
-      notification: TEACHING_NOTIFICATION_STATES.PENDING,
-      at: INSTRUCTOR_NOW,
     },
   ];
 }

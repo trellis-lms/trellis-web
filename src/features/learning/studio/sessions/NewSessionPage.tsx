@@ -9,7 +9,6 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
-import { COURSE_VERSION_STATES } from "@/entities/instructor/courses/courseVersion.constants";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { defaultSessionSettings } from "@/entities/instructor/sessions/assessmentSession.defaults";
 import { canManageSession } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -22,23 +21,7 @@ export function NewSessionPage({ assessmentId }: { assessmentId?: string }) {
     tExams = useTranslations("instructor.exams"),
     tRuntime = useTranslations("importFirst.runtime"),
     preview = useInstructorPreview();
-  const sources = preview.model.courses.filter(preview.canRead).flatMap((c) =>
-    c.versioning.history
-      .filter((v) => v.state === COURSE_VERSION_STATES.PUBLISHED)
-      .flatMap((v) =>
-        v.content.assessments.map((a) => ({
-          source: {
-            kind: "course",
-            courseSlug: c.course.slug,
-            versionId: v.id,
-            assessmentId: a.id,
-          } as AssessmentSource,
-          instructions: a.settings?.instructions,
-          key: JSON.stringify([c.course.slug, v.id, a.id]),
-          label: `${c.course.title} · v${v.number} · ${a.title}`,
-        })),
-      ),
-  );
+  const sources: { source: AssessmentSource; instructions: undefined; key: string; label: string }[] = [];
   sources.push(
     ...preview.model.standaloneAssessments.flatMap((definition) =>
       definition.revisions.flatMap((revision) => {

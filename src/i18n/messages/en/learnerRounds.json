@@ -52,7 +52,7 @@
       "average": "Average (out of 10)"
     },
     "handedInAt": "Handed in {date}",
-    "score": "{score} / {maximum}",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waitingBadge": "Waiting for result"
   },
   "result": {

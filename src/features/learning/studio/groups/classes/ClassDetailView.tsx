@@ -38,10 +38,6 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
   const { personal } = group;
   const insights = classInsights(preview.model, group, preview.classNow);
   const fields = { cohortId: group.id, expectedRevision: group.revision };
-  const courseTitle = personal.courseSlug
-    ? preview.model.courses.find((c) => c.course.slug === personal.courseSlug)?.course.title
-    : null;
-  const assignments = preview.model.courseAssignments.filter((item) => item.cohortId === group.id);
   const average = insights.share === null ? null : insights.share * GRADE_SCALE;
   function run(command: PersonalClassCommand) {
     const result = preview.applyPersonalClass(command, preview.generation);
@@ -85,7 +81,6 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
             {personal.description ? <p className="text-sm text-fg-muted">{personal.description}</p> : null}
             <div className="flex flex-wrap gap-2">
-              <Badge variant={courseTitle ? "blue" : "neutral"} label={courseTitle ?? t("standalone")} />
               <Badge
                 variant={personal.archived ? "warning" : "success"}
                 label={t(personal.archived ? "archived" : "active")}
@@ -321,21 +316,6 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
               </ul>
             ) : (
               <p className="text-xs text-fg-subtle">{t("noInvitations")}</p>
-            )}
-          </section>
-
-          <section className="space-y-3 rounded-card border border-border bg-surface p-4">
-            <h2 className="font-semibold">{t("courseTitle")}</h2>
-            {assignments.length ? (
-              <ul className="space-y-2 text-sm">
-                {assignments.map((item) => (
-                  <li key={item.id}>
-                    {preview.model.courses.find((c) => c.course.slug === item.courseSlug)?.course.title}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs text-fg-muted">{courseTitle ?? t("withoutCourse")}</p>
             )}
           </section>
 

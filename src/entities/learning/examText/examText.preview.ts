@@ -57,7 +57,6 @@ export function saveExamAssessment(
       {
         kind: QUESTION_ACTIONS.CREATE,
         bankId: bank.id,
-        courseSlug: null,
         creationKey: `${EXAM_CREATION_KEY_PREFIX}:${command.draftId}:${question.key}:${fingerprint(JSON.stringify(payload))}`,
         value: {
           ...payload,

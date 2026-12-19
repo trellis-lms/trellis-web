@@ -27,9 +27,7 @@ import type { QuestionPayload } from "@/entities/learning/assessment/question.ty
 import { QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
 import { SAMPLE_EXAMS, type SampleExam } from "@/entities/learning/examText/examText.fixtures";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
-import { GRADING_MANUAL_ASSESSMENT_ID } from "../grading/grading.constants";
 import {
-  INSTRUCTOR_COURSE_IDS,
   INSTRUCTOR_NOW,
   INSTRUCTOR_OUTCOMES,
   INSTRUCTOR_PERSONAS,
@@ -177,7 +175,6 @@ function withWritingExam(
       {
         kind: QUESTION_ACTIONS.CREATE,
         bankId,
-        courseSlug: null,
         creationKey: `${WRITING_EXAM.key}:${index}`,
         value: {
           ...payload,
@@ -460,7 +457,6 @@ function eveningClass(owner: SampleOwner): TeachingCohort {
     personal: {
       description: "Weekday evening group.",
       archived: false,
-      courseSlug: null,
       formerMembers: [],
       invitations: [],
     },
@@ -479,7 +475,6 @@ function readingClass(owner: SampleOwner): TeachingCohort {
     personal: {
       description: "Saturday morning group: reading, grammar and short quizzes.",
       archived: false,
-      courseSlug: null,
       formerMembers: [],
       invitations: [],
     },
@@ -587,21 +582,6 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
     actor,
   );
   model = step(retake.model, retake.id, A.SCHEDULE, actor);
-
-  // A second session on the course assessment, next to the open "Winter writing check".
-  const course = INSTRUCTOR_COURSE_IDS.CHINESE;
-  model = create(
-    model,
-    {
-      kind: SOURCE.COURSE,
-      courseSlug: course,
-      versionId: `${course}:v1`,
-      assessmentId: GRADING_MANUAL_ASSESSMENT_ID,
-    },
-    undefined,
-    settingsFor("Winter writing check · make-up", SESSION_MODES.EXAM, { opensAt: "", closesAt: "" }),
-    actor,
-  ).model;
 
   // The student chain: Minh Anh has work to do, a result with feedback, and a missed round behind her.
   const writing = withWritingExam(model, STORY_IDS.GRAMMAR_BANK, actor);

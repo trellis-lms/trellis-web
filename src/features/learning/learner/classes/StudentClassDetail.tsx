@@ -6,7 +6,6 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ArrowLeft, MessageSquare } from "@/ui/icons/lucide";
-import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
@@ -25,7 +24,7 @@ export function StudentClassDetail({ classId }: { classId: string }) {
         size="sm"
         icon={<Icon icon={ArrowLeft} size="sm" />}
         label={t("detail.back")}
-        href={LEARNER_PREVIEW_ROUTES.classes}
+        href={LEARNING_ROUTES.myClasses}
       />
     </span>
   );

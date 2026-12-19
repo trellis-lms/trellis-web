@@ -53,10 +53,6 @@ export function applyLearnerCommand(
       state === S.SUSPENDED
         ? [...model.suspendedLearners, { id: student.id, reason }]
         : model.suspendedLearners.filter((item) => item.id !== student.id),
-    // Course-source rounds (retired in P2) still read this roster for eligibility.
-    managedLearners: model.managedLearners.map((item) =>
-      item.learnerUserId === student.id ? { ...item, state, revision: item.revision + 1, reason } : item,
-    ),
   };
   return {
     ok: true,
@@ -78,7 +74,6 @@ export function recordModelActivity(
   if (before.activity !== after.activity) return after;
   let action: InstructorActivity["action"] | undefined,
     target = "",
-    courseSlug = "",
     reason = "";
   const grade = after.gradingSubmissions.find(
     (item) => item.revision !== before.gradingSubmissions.find((old) => old.id === item.id)?.revision,
@@ -86,38 +81,19 @@ export function recordModelActivity(
   const question = after.questionBank.find(
     (item) => item.revision !== before.questionBank.find((old) => old.id === item.id)?.revision,
   );
-  const course = after.courses.find(
-    (item) => item.revision !== before.courses.find((old) => old.course.slug === item.course.slug)?.revision,
-  );
-  const assignment = after.courseAssignments.find(
-    (item) => item.revision !== before.courseAssignments.find((old) => old.id === item.id)?.revision,
-  );
   if (grade) {
     action = K.GRADE;
     target = grade.learnerName;
-    courseSlug = grade.courseSlug ?? "";
     reason = grade.grades.at(-1)?.reason ?? "";
   } else if (question) {
     action = K.QUESTION;
     target = question.revisions.at(-1)?.payload.prompt ?? question.id;
-    courseSlug = question.courseSlug ?? "";
     reason = question.revisions.at(-1)?.summary ?? "";
-  } else if (course) {
-    action = K.COURSE;
-    target = course.course.title;
-    courseSlug = course.course.slug;
-    reason = course.versioning.draft?.summary ?? "";
-  } else if (assignment) {
-    action = K.ASSIGNMENT;
-    courseSlug = assignment.courseSlug;
-    target = after.teachingCohorts.find((item) => item.id === assignment.cohortId)?.name ?? "";
-    reason = assignment.reason;
   }
   if (!action) return after;
   return withActivity(after, {
     action,
     target,
-    courseSlug,
     reason,
     actor: actorName ?? "Noor Ali",
     outcome: "success",

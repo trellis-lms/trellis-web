@@ -1,11 +1,11 @@
 "use client";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
-import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -30,7 +30,7 @@ export function StudentClassCard({ item }: { item: StudentClass }) {
   ] as const;
   return (
     <Link
-      href={LEARNER_PREVIEW_ROUTES.classDetail(group.id)}
+      href={LEARNING_ROUTES.classDetail(group.id)}
       className="group flex h-full min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 transition-colors duration-fast hover:border-border-strong"
     >
       <span className="flex min-w-0 items-start gap-3">

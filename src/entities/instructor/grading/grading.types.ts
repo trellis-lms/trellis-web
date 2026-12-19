@@ -33,8 +33,6 @@ export type GradingSubmission = {
   source?: AssessmentSource;
   sessionId?: string;
   actorId?: string;
-  courseSlug?: string;
-  courseVersionId?: string;
   assessmentId: string;
   questionRevisionId: string;
   rubricId: string;

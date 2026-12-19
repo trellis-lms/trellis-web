@@ -9,7 +9,7 @@ import {
 } from "@/entities/instructor/grading/grading.preview";
 import { INSTRUCTOR_ERRORS, INSTRUCTOR_OUTCOMES } from "@/entities/instructor/model/instructor.constants";
 import type { GradingDraft, GradingSubmission } from "@/entities/instructor/grading/grading.types";
-export function useInstructorGradingWorkspace(store: InstructorPreviewStore, workbookNow?: () => string) {
+export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
   const { model } = store;
   const [gradingDrafts, setGradingDrafts] = useState<Record<string, GradingDraft>>({}),
     [savedGradingFeedback, setSavedGradingFeedback] = useState<Record<string, string>>({});
@@ -85,12 +85,7 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore, wor
     applyGrading: (command, expectedGeneration) => {
       if (expectedGeneration !== store.getGeneration())
         return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
-      const submission = store.getModel().gradingSubmissions.find((s) => s.id === command.submissionId);
-      const actor =
-        submission?.source?.kind === "workbook" && workbookNow
-          ? { ...store.getActor(), now: workbookNow() }
-          : store.getActor();
-      const result = applyGradingCommand(store.getModel(), command, actor);
+      const result = applyGradingCommand(store.getModel(), command, store.getActor());
       store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
       if (result.ok) {
         store.commit(result.model);
