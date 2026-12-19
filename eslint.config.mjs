@@ -9,6 +9,7 @@ import tseslint from "typescript-eslint";
 import noHardcodedColors from "./eslint-rules/no-hardcoded-colors.mjs";
 import noRawFetch from "./eslint-rules/no-raw-fetch.mjs";
 import uiBoundary from "./eslint-rules/ui-boundary.mjs";
+import noContainerWidthClassname from "./eslint-rules/no-container-width-classname.mjs";
 import sourceOrganization from "./eslint-rules/source-organization.mjs";
 
 /**
@@ -39,6 +40,7 @@ const local = {
   rules: {
     "no-hardcoded-colors": noHardcodedColors,
     "no-raw-fetch": noRawFetch,
+    "no-container-width-classname": noContainerWidthClassname,
     "ui-boundary": uiBoundary,
     "source-organization": sourceOrganization,
   },
@@ -129,6 +131,7 @@ export default tseslint.config(
         { allow: ["src/shared/api/http.ts", "src/shared/api/bff.server.ts"] },
       ],
       "local/ui-boundary": "error",
+      "local/no-container-width-classname": "error",
       "local/source-organization": [
         "error",
         {

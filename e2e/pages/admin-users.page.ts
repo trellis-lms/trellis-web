@@ -1,9 +1,9 @@
 import type { Locator } from "@playwright/test";
 import { BasePage } from "./base.page";
 
-/** The live user directory (`/admin-preview/users`) and the detail screen behind each row. */
+/** The live user directory (`/admin/users`) and the detail screen behind each row. */
 export class AdminUsersPage extends BasePage {
-  protected readonly path = "/admin-preview/users";
+  protected readonly path = "/admin/users";
 
   get search(): Locator {
     return this.page.getByLabel("Find a user");

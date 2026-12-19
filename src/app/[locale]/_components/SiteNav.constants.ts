@@ -1,6 +1,7 @@
 import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { PRACTICE_MODE_ROUTES } from "@/shared/constants/routes/practiceMode.routes";
+import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { STUDY_PACK_ROUTES } from "@/shared/constants/routes/studyPack.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
@@ -24,12 +25,19 @@ export function isNavVisible(visibility: NavVisibility, availability: NavAvailab
 }
 
 export type HeaderNavEntry = {
-  key: "videoStudy" | "myClasses" | "studyPacks" | "practice" | "examPrep" | "forEducators";
+  key: "home" | "videoStudy" | "myClasses" | "studyPacks" | "practice" | "examPrep" | "forEducators";
   href: string;
   visibility: NavVisibility;
+  /** Leave the entry out while its own page is open: a link to where the visitor already is. */
+  hideWhenActive?: boolean;
 };
 
+export function isNavHiddenOn(entry: HeaderNavEntry, pathname: string): boolean {
+  return Boolean(entry.hideWhenActive) && pathname === entry.href;
+}
+
 export const HEADER_NAV: readonly HeaderNavEntry[] = [
+  { key: "home", href: SITE_ROUTES.home, visibility: NAV_VISIBILITY.ALWAYS, hideWhenActive: true },
   { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
   { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
   { key: "studyPacks", href: STUDY_PACK_ROUTES.learning, visibility: NAV_VISIBILITY.DEMO },

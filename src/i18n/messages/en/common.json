@@ -8,9 +8,9 @@
     "home": "Home",
     "notifications": "Notifications",
     "account": "Account",
-    "admin": "Admin",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "enterApp": "Open the app"
   },
   "locale": {
     "label": "Language",

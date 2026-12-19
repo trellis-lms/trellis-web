@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -13,6 +12,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { fieldError } from "@/shared/lib/formStatus";
 import { VIDEO_STUDY_ROUTES, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
 import { TRACK_KINDS, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
@@ -45,9 +45,7 @@ import {
   VideoOff,
 } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { Container } from "@/ui/layout/Container";
 import { TintCard } from "@/ui/card/TintCard";
-import { cn } from "@/ui/lib/cn";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import {
   CAPTURE_LANGUAGES,
@@ -63,9 +61,10 @@ import { useImportLegacyRecentVideos } from "../hooks/useImportLegacyRecentVideo
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
 import { LISTENING_SOURCES, needsHostedCaptions } from "../shared/studyCapabilities";
 import { VideoPendingSkeleton } from "../components/VideoPendingSkeleton";
+import { StudyScreenDemo } from "@/features/video-study/shared/StudyScreenDemo";
+import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.scene";
 import { VideoThumbnail } from "../components/VideoThumbnail";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
-import { formatMs, thumbnailUrl } from "../shared/video.format";
 
 const NO_TRANSLATION = "none";
 const RECENT_SKELETON_COUNT = 3;
@@ -74,12 +73,6 @@ const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } a
 const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
 
 /** Which sample lines the hero preview shows, and which of them plays. */
-const PREVIEW_FIRST_LINE = 1;
-const PREVIEW_LINE_COUNT = 3;
-const PREVIEW_ACTIVE_OFFSET = 1;
-const PREVIEW_SHADOWED = 12;
-const PREVIEW_IMAGE_SIZES = "(min-width: 1024px) 36rem, 100vw";
-const WORD_SPLIT = /[^\p{L}\p{N}'’-]+/u;
 
 /** A sample video as a recent-video entry, so samples and opened videos share one tile. */
 function sampleEntry(video: TranscriptView): RecentVideoEntry {
@@ -136,6 +129,7 @@ export function VideoLibraryPage() {
   const requestTranscript = useRequestVideoTranscript();
   const library = useLibraryVideos();
   const removeVideo = useRemoveLibraryVideo();
+  const removeFeedback = useMutationFeedback();
   useImportLegacyRecentVideos();
   const transcriptId = requestTranscript.data?.id;
   const transcript = useVideoTranscript(transcriptId);
@@ -154,14 +148,14 @@ export function VideoLibraryPage() {
 
   if (!isEnabled) {
     return (
-      <Container as="main" className="py-16">
+      <section className="py-16">
         <EmptyState
           headingLevel={1}
           icon={<Icon icon={VideoOff} size="lg" />}
           title={t("disabled.title")}
           description={t("disabled.description")}
         />
-      </Container>
+      </section>
     );
   }
 
@@ -207,11 +201,10 @@ export function VideoLibraryPage() {
   else if (library.isError) recentState = SCREEN_STATES.ERROR;
   else if (recent.length === 0) recentState = SCREEN_STATES.EMPTY;
   const lastOpened = saved[0];
-  const preview = samples[0]?.video;
 
   return (
-    <main className="flex flex-col gap-14 pb-16 lg:gap-20">
-      <Container className="pt-6 lg:pt-10">
+    <div className="flex flex-col gap-10 pb-12 lg:gap-12">
+      <div className="pt-2 lg:pt-4">
         <section
           aria-labelledby="video-library-heading"
           className="grid gap-10 rounded-dialog bg-surface-warm px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"
@@ -283,12 +276,14 @@ export function VideoLibraryPage() {
               ))}
             </ul>
           </div>
-          {preview ? <HeroPreview video={preview} /> : null}
+          <ShowcaseSceneProvider>
+            <StudyScreenDemo />
+          </ShowcaseSceneProvider>
         </section>
-      </Container>
+      </div>
 
       {videoId === undefined || (!isPending && !failure && !readyVideo) ? null : (
-        <Container>
+        <div>
           {isPending ? <VideoPendingSkeleton /> : null}
           {failure ? (
             <CaptionFailureState
@@ -332,16 +327,16 @@ export function VideoLibraryPage() {
               }
             />
           ) : null}
-        </Container>
+        </div>
       )}
 
       {lastOpened ? (
-        <Container>
+        <div>
           <ContinueWatching entry={lastOpened} />
-        </Container>
+        </div>
       ) : null}
 
-      <Container>
+      <div>
         <section aria-labelledby="video-recent-heading" className="flex flex-col gap-6">
           <div className="flex items-end justify-between gap-4">
             <h2 id="video-recent-heading" className="text-2xl font-semibold text-fg md:text-3xl">
@@ -369,17 +364,14 @@ export function VideoLibraryPage() {
           ) : null}
           {recentState === SCREEN_STATES.READY ? (
             <>
-              {removeVideo.error ? (
-                <p role="alert" className="text-sm text-danger">
-                  {getApiErrorMessage(removeVideo.error, tAll)}
-                </p>
-              ) : null}
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {recent.map((entry) => (
                   <RecentVideoTile
                     key={entry.videoId}
                     entry={entry}
-                    onRemove={entry.openedAt ? (videoId) => removeVideo.mutate(videoId) : undefined}
+                    onRemove={
+                      entry.openedAt ? (videoId) => removeVideo.mutate(videoId, removeFeedback) : undefined
+                    }
                   />
                 ))}
               </ul>
@@ -396,9 +388,9 @@ export function VideoLibraryPage() {
             </>
           ) : null}
         </section>
-      </Container>
+      </div>
 
-      <Container>
+      <div>
         <section aria-labelledby="video-modes-heading" className="flex flex-col gap-6">
           <h2 id="video-modes-heading" className="text-2xl font-semibold text-fg md:text-3xl">
             {t("modes.title")}
@@ -430,8 +422,8 @@ export function VideoLibraryPage() {
             </li>
           </ul>
         </section>
-      </Container>
-    </main>
+      </div>
+    </div>
   );
 }
 
@@ -463,89 +455,6 @@ function ModeHeader({ icon, label }: { icon: typeof Mic; label: string }) {
       <span className="text-sm font-semibold text-fg">{label}</span>
     </div>
   );
-}
-
-/**
- * Decorative product shot built from the first sample video: the player with a caption, three
- * transcript lines with the playing one highlighted, and two floating study chips. Hidden from
- * assistive technology because the copy beside it already says what the screen does.
- */
-function HeroPreview({ video }: { video: TranscriptView }) {
-  const t = useTranslations("videoStudy.library.preview");
-  const studyTrack = studyTracksOf(video)[0];
-  const segments = studyTrack ? (video.segmentsByTrack[studyTrack.id] ?? []) : [];
-  const lines = segments.slice(PREVIEW_FIRST_LINE, PREVIEW_FIRST_LINE + PREVIEW_LINE_COUNT);
-  const active = lines[PREVIEW_ACTIVE_OFFSET];
-  const savedWord = active ? longestWord(active.text) : undefined;
-
-  return (
-    <div aria-hidden className="relative mx-auto w-full max-w-lg lg:mr-0">
-      <div className="flex flex-col gap-3 rounded-dialog border border-border bg-surface p-3">
-        <div className="relative aspect-video overflow-hidden rounded-card bg-surface-sunken">
-          <Image
-            src={thumbnailUrl(video.source.videoId)}
-            alt=""
-            fill
-            unoptimized
-            priority
-            sizes={PREVIEW_IMAGE_SIZES}
-            // The sample films are wider than 16:9 and their thumbnails carry letterbox bars; the
-            // decorative preview crops them away.
-            className="scale-125 object-cover"
-          />
-          {active ? (
-            <p className="absolute inset-x-6 bottom-4 rounded-control bg-overlay px-3 py-1.5 text-center text-sm font-medium text-on-overlay">
-              {active.text}
-            </p>
-          ) : null}
-        </div>
-        <ul className="flex flex-col gap-1">
-          {lines.map((line, index) => {
-            const isActive = index === PREVIEW_ACTIVE_OFFSET;
-            return (
-              <li
-                key={line.startMs}
-                className={cn(
-                  "grid grid-cols-[2.75rem_minmax(0,1fr)] gap-2 rounded-card px-3 py-2 text-sm",
-                  isActive ? "bg-info-subtle text-fg" : "text-fg-muted",
-                )}
-              >
-                <span
-                  className={cn(
-                    "font-mono text-xs leading-5",
-                    isActive ? "font-semibold text-fg-brand" : "text-fg-subtle",
-                  )}
-                >
-                  {formatMs(line.startMs)}
-                </span>
-                <span className="truncate leading-5">{line.text}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <p className="absolute -top-4 -right-3 hidden items-center gap-2 rounded-card bg-tint-mint px-3 py-2 text-sm font-semibold text-fg sm:flex">
-        <Icon icon={Mic} size="sm" />
-        {t("shadowing", { done: PREVIEW_SHADOWED, total: segments.length })}
-      </p>
-      {savedWord ? (
-        <p className="absolute -bottom-4 -left-3 hidden items-center gap-2 rounded-card bg-tint-rose px-3 py-2 text-sm font-semibold text-fg sm:flex">
-          <Icon icon={Bookmark} size="sm" />
-          {t("saved", { word: savedWord })}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-function longestWord(text: string): string | undefined {
-  return text
-    .split(WORD_SPLIT)
-    .filter(Boolean)
-    .reduce<string | undefined>(
-      (best, word) => (!best || word.length > best.length ? word : best),
-      undefined,
-    );
 }
 
 type ReadyPanelProps = {

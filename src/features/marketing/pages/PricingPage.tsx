@@ -21,7 +21,7 @@ export function PricingPage() {
   const tClosing = useTranslations("home.closing");
 
   return (
-    <main>
+    <div>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} description={t("subtitle")} />
 
       <Section>
@@ -73,7 +73,7 @@ export function PricingPage() {
           />
         }
       />
-    </main>
+    </div>
   );
 }
 

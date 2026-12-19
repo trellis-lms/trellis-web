@@ -9,7 +9,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <AppHeader isDemo={isDemo} />
-      <div className="flex flex-1 flex-col bg-canvas">{children}</div>
+      <main className="flex flex-1 flex-col bg-canvas">{children}</main>
       <AppFooter isDemo={isDemo} />
     </>
   );

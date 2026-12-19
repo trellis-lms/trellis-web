@@ -1,5 +1,6 @@
 "use client";
 
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useLocale, useTranslations } from "next-intl";
 import { Table, proportional, type TableColumn } from "@astryxdesign/core/Table";
 import { Button } from "@astryxdesign/core/Button";
@@ -28,7 +29,7 @@ export function GrantTable({
       header: t("fields.subject"),
       width: proportional(2),
       renderCell: (grant) => (
-        <Link href={ADMIN_PREVIEW_ROUTES.user(grant.userId)} className="font-medium text-fg-brand">
+        <Link href={ADMIN_ROUTES.user(grant.userId)} className="font-medium text-fg-brand">
           {model.users.find((user) => user.id === grant.userId)?.name}
         </Link>
       ),

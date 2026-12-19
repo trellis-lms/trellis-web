@@ -18,7 +18,8 @@
     "getStarted": "Get started",
     "label": "主导航",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "closeMenu": "关闭菜单",
+    "home": "首页"
   },
   "hero": {
     "badge": "Trellis",

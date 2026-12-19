@@ -1,11 +1,4 @@
 {
-  "navLabel": "Các mục quản trị",
-  "nav": {
-    "dashboard": "Tổng quan",
-    "notifications": "Thông báo",
-    "users": "Người dùng",
-    "maintenance": "Bảo trì"
-  },
   "dashboard": {
     "title": "Tổng quan quản trị",
     "emptyTitle": "Chưa có thông tin tổng quan",

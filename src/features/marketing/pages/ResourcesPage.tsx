@@ -91,7 +91,7 @@ export function ResourcesPage() {
   const t = useTranslations("marketing.resources");
 
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow={t("eyebrow")}
         title={t("title")}
@@ -133,7 +133,7 @@ export function ResourcesPage() {
           </>
         }
       />
-    </main>
+    </div>
   );
 }
 

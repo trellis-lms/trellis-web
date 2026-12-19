@@ -38,7 +38,9 @@ const globalPolicy: Record<string, string[]> = {
   "default-src": ["'self'"],
   "script-src": ["'self'", "'unsafe-inline'", ...(isProduction ? [] : ["'unsafe-eval'"])],
   "style-src": ["'self'", "'unsafe-inline'"],
-  "img-src": ["'self'", "data:", "blob:"],
+  // Thumbnails also show on pages reached by client-side navigation from a page loaded with this
+  // policy (sign-in, the shell's other pages): the browser keeps the first document's policy.
+  "img-src": ["'self'", "data:", "blob:", YOUTUBE_HOSTS.image],
   "font-src": ["'self'"],
   "connect-src": ["'self'", ...(isProduction ? [] : ["ws:"])],
   "object-src": ["'none'"],
@@ -60,7 +62,6 @@ const videoStudyPolicy: Record<string, string[]> = {
   "frame-src": [YOUTUBE_HOSTS.frame],
   // The shadowing recorder plays the learner's own take from an in-memory blob URL.
   "media-src": ["'self'", "blob:"],
-  "img-src": [...(globalPolicy["img-src"] ?? []), YOUTUBE_HOSTS.image],
 };
 
 /**

@@ -10,7 +10,7 @@ import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { EventType, track } from "@/shared/lib/analytics";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { AdminNavigationLink } from "./AdminNavigationLink";
+import { EnterAppButton } from "./EnterAppButton";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 /** Header area: sign-in link when signed out; account, admin (if permitted) and sign-out when in. */
@@ -28,7 +28,7 @@ export function AuthMenu() {
       <div className="flex items-center gap-2">
         {/* A phone row has no room for two labelled buttons: sign-in is an icon, register is in the menu. */}
         <Button
-          variant="secondary"
+          variant="primary"
           size="sm"
           isIconOnly
           className="sm:hidden"
@@ -37,19 +37,19 @@ export function AuthMenu() {
           label={t("signIn")}
         />
         <Button
-          className="hidden sm:inline-flex"
           variant="secondary"
-          size="sm"
-          icon={<Icon icon={LogIn} size="sm" />}
-          href={AUTH_ROUTES.login}
-          label={t("signIn")}
-        />
-        <Button
-          variant="primary"
           size="sm"
           className="hidden sm:inline-flex"
           href={AUTH_ROUTES.register}
           label={tAuth("register.title")}
+        />
+        <Button
+          className="hidden sm:inline-flex"
+          variant="primary"
+          size="sm"
+          icon={<Icon icon={LogIn} size="sm" />}
+          href={AUTH_ROUTES.login}
+          label={t("signIn")}
         />
       </div>
     );
@@ -62,7 +62,7 @@ export function AuthMenu() {
 
   return (
     <div className="flex min-w-0 items-center gap-1">
-      <AdminNavigationLink className="hidden md:inline-flex" />
+      <EnterAppButton className="hidden md:inline-flex" />
       <Button
         variant="ghost"
         size="sm"

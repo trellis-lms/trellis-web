@@ -1,29 +1,6 @@
 {
   "shell": {
-    "brand": "Trellis LMS",
-    "searchCourses": "搜索课程…",
-    "searchTools": "搜索工具…",
-    "searchShortcut": "⌘K",
-    "notifications": "通知",
-    "navLabel": "学习",
-    "toolsLabel": "学习工具",
-    "instructorToolsLabel": "教师工具",
-    "roleLearner": "学员",
-    "roleInstructor": "教师",
-    "accountMenu": "打开账户菜单",
-    "upcoming": "即将推出",
-    "promoTitle": "探索新课程",
-    "promoDescription": "用 Trellis LMS 提升你的语言能力。",
-    "promoAction": "浏览课程目录",
-    "studioPromoTitle": "打造更好的课程",
-    "studioPromoDescription": "用 Trellis LMS 创建、整理并发布学习内容。",
-    "studioPromoAction": "创建课程",
-    "menu": "菜单",
-    "selfStudyLabel": "自主学习",
-    "teachingManagementLabel": "教学管理",
-    "contentToolsLabel": "内容与工具",
-    "reportsLabel": "报告",
-    "organizationLabel": "组织"
+    "brand": "Trellis LMS"
   },
   "nav": {
     "dashboard": "首页",
@@ -629,10 +606,6 @@
     "label": "切换区域",
     "learn": "学习",
     "studio": "教学"
-  },
-  "sidebar": {
-    "collapse": "收起侧边栏",
-    "expand": "展开侧边栏"
   },
   "savedKinds": {
     "vocabulary": "Vocabulary",

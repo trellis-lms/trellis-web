@@ -56,6 +56,27 @@ were removed after moving their parent tree under the shared guard. Deep-link qu
 retained in the login return path. SiteShell owns presentation only; LearningShell's role prop selects
 navigation and visuals. Neither shell grants permissions.
 
+## Current layout (TL-198)
+
+One layout per area, so the frame persists while the user moves inside it. Folders under
+`(protected)` are grouped by area; the registry (`shared/navigation/appAreas.ts`) owns which
+routes belong to which area, who may enter it and which are released.
+
+```text
+(protected)/layout.tsx               RequireAuth, noindex
+  (learner)/layout.tsx               AppShell area=learner
+    learn/, search/, home/, video/ (focus mode on /video/[id]), calendar/, account/, learner-preview/
+  (instructor)/layout.tsx            AppShell area=instructor
+    studio/
+  (admin)/layout.tsx                 AppShell area=admin
+    admin/                           real-backend screens, RequirePermission
+    admin-preview/                   sample-data screens, same frame
+  assessments/, preview/             own full-screen chrome
+```
+
+`AppShell` (`features/shell/`) renders the sidebar, the top bar with the area switch and account
+menu, and `ui/layout/ContentPanel`, which holds the page and its single `<main>`.
+
 ## Route inventory
 
 | Boundary                                | Routes (without locale prefix)                                                                                                                                                                                                                                                                          |

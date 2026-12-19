@@ -6,7 +6,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useLogin } from "@/entities/auth/auth.queries";
 import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { useRouter } from "@/i18n/navigation";
 const USERNAME_AUTOCOMPLETE = "username";
@@ -25,7 +25,7 @@ export function MaintenanceAdminLogin() {
     // `mutateAsync`: starting the session swaps this page out, and a `mutate` callback would be lost.
     login
       .mutateAsync({ email: email.trim(), password })
-      .then(() => router.replace(ADMIN_PREVIEW_ROUTES.maintenance))
+      .then(() => router.replace(ADMIN_ROUTES.maintenance))
       .catch(() => undefined);
   }
   return (

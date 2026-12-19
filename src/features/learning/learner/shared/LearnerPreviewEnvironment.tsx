@@ -13,9 +13,7 @@ import {
 } from "@/entities/learning/preview/learnerPreview.constants";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { LearningShell } from "../../shell/LearningShell";
 import { useLearnerPreview } from "./LearnerPreviewContext";
-import { LEARNER_PREVIEW_NAV } from "./learnerPreview.navigation";
 import { LearnerPracticeScenarios } from "./LearnerPracticeScenarios";
 export function LearnerPreviewEnvironment({
   children,
@@ -27,9 +25,7 @@ export function LearnerPreviewEnvironment({
   const locale = useLocale();
   return (
     <InternationalizationProvider locale={locale} messages={messages}>
-      <LearningShell navigation={LEARNER_PREVIEW_NAV}>
-        <Workspace>{children}</Workspace>
-      </LearningShell>
+      <Workspace>{children}</Workspace>
     </InternationalizationProvider>
   );
 }

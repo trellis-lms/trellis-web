@@ -1,11 +1,4 @@
 {
-  "navLabel": "管理分区",
-  "nav": {
-    "dashboard": "概览",
-    "notifications": "通知",
-    "users": "用户",
-    "maintenance": "维护"
-  },
   "dashboard": {
     "title": "管理概况",
     "emptyTitle": "暂无概况信息",

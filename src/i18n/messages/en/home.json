@@ -18,7 +18,8 @@
     "getStarted": "Get started",
     "label": "Main",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "home": "Home"
   },
   "hero": {
     "badge": "Trellis",

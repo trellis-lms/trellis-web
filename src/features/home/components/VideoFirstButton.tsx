@@ -2,9 +2,11 @@
 
 import type { ComponentProps } from "react";
 import { Button } from "@astryxdesign/core/Button";
+import { useEntryHref } from "@/features/shell/useEntryHref";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 
-type Target = { href: string; label: string };
+/** `href` omitted means the app entry: sign-in when signed out, the first open area when signed in. */
+type Target = { href?: string; label: string };
 
 export type VideoFirstButtonProps = Omit<ComponentProps<typeof Button>, "href" | "label"> & {
   /** Where the button leads while video study is on: the product's front door. */
@@ -16,6 +18,7 @@ export type VideoFirstButtonProps = Omit<ComponentProps<typeof Button>, "href" |
 /** A call to action that opens video study when it is switched on, and something else when not. */
 export function VideoFirstButton({ video, fallback, ...props }: VideoFirstButtonProps) {
   const isVideoOn = useFeatureFlag("videoStudy");
+  const entryHref = useEntryHref();
   const target = isVideoOn ? video : fallback;
-  return <Button {...props} href={target.href} label={target.label} />;
+  return <Button {...props} href={target.href ?? entryHref} label={target.label} />;
 }

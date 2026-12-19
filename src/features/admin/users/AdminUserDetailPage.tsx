@@ -14,7 +14,7 @@ import { useAdminUser } from "@/entities/identityAdmin/users/adminUsers.queries"
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -39,7 +39,7 @@ export function AdminUserDetailPage({ userId }: { userId: string }) {
 function BackLink() {
   const t = useTranslations("adminAccess.userDirectory.detail");
   return (
-    <Link href={ADMIN_PREVIEW_ROUTES.users} className="mb-4 inline-block text-sm text-fg-brand">
+    <Link href={ADMIN_ROUTES.users} className="mb-4 inline-block text-sm text-fg-brand">
       {t("back")}
     </Link>
   );
@@ -58,15 +58,13 @@ function UserDetail({ userId }: { userId: string }) {
   const [request, setRequest] = useState<UserActionRequest | null>(null);
   const [granting, setGranting] = useState(false);
   const [revokingGrant, setRevokingGrant] = useState<RoleGrant | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   const canManageUsers = can(PERMISSIONS.USER_MANAGE);
   const canManageRoles = can(PERMISSIONS.ROLE_GRANTS_MANAGE);
   const suspended = user?.status === ADMIN_USER_STATUSES.DISABLED;
   const state = screenStateOf(query);
 
-  function done(message: string) {
-    setNotice(message);
+  function done() {
     setRequest(null);
     setGranting(false);
     setRevokingGrant(null);
@@ -75,7 +73,6 @@ function UserDetail({ userId }: { userId: string }) {
   return (
     <>
       <PageShell
-        className="lg:max-w-none"
         title={user?.displayName ?? t("detail.title")}
         description={user?.email}
         state={state}
@@ -136,11 +133,6 @@ function UserDetail({ userId }: { userId: string }) {
             {suspended ? (
               <p className="rounded-control bg-warning-subtle p-3 text-sm text-fg">
                 {t("detail.suspendedNote")}
-              </p>
-            ) : null}
-            {notice ? (
-              <p role="status" className="rounded-control bg-success-subtle p-3 text-sm text-success">
-                {notice}
               </p>
             ) : null}
             <TabList

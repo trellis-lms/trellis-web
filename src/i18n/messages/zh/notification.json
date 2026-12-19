@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "通知",
-    "description": "示例功能：来自通知 API 的游标分页列表。",
+    "description": "发送到您账户的公告。",
     "searchLabel": "搜索通知",
     "searchPlaceholder": "按标题搜索",
     "emptyTitle": "暂无通知",

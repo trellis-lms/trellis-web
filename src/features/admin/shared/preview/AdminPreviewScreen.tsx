@@ -7,7 +7,6 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Button } from "@astryxdesign/core/Button";
 import type { Capability } from "@/entities/identityAdmin/identityAdmin.types";
 import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
-import { cn } from "@/ui/lib/cn";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { useAdminPreview } from "../providers/AdminPreviewProvider";
 
@@ -42,14 +41,14 @@ export function AdminPreviewScreen({
           : SCREEN_STATES.READY;
   if (!can(capability)) {
     return (
-      <PageShell title={title} className={cn("lg:max-w-none", className)}>
+      <PageShell title={title} className={className}>
         <EmptyState title={t("states.forbidden")} description={t("states.forbiddenDescription")} />
       </PageShell>
     );
   }
   return (
     <PageShell
-      className={cn("lg:max-w-none", className)}
+      className={className}
       title={title}
       description={description}
       actions={actions}

@@ -1,29 +1,6 @@
 {
   "shell": {
-    "brand": "Trellis LMS",
-    "searchCourses": "Search courses...",
-    "searchTools": "Search tools...",
-    "searchShortcut": "⌘K",
-    "notifications": "Notifications",
-    "navLabel": "Learning",
-    "toolsLabel": "Learning Tools",
-    "instructorToolsLabel": "Instructor Tools",
-    "roleLearner": "Learner",
-    "roleInstructor": "Instructor",
-    "accountMenu": "Open account menu",
-    "upcoming": "Coming soon",
-    "promoTitle": "Explore New Courses",
-    "promoDescription": "Grow your language skills with Trellis LMS.",
-    "promoAction": "Browse Catalog",
-    "studioPromoTitle": "Create Better Courses",
-    "studioPromoDescription": "Build, organise, and publish learning experiences with Trellis LMS.",
-    "studioPromoAction": "Create a course",
-    "menu": "Menu",
-    "selfStudyLabel": "Self-study",
-    "teachingManagementLabel": "Teaching management",
-    "contentToolsLabel": "Content & tools",
-    "reportsLabel": "Reports",
-    "organizationLabel": "Organization"
+    "brand": "Trellis LMS"
   },
   "nav": {
     "dashboard": "Home",
@@ -629,10 +606,6 @@
     "label": "Switch area",
     "learn": "Learning",
     "studio": "Studio"
-  },
-  "sidebar": {
-    "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
   },
   "savedKinds": {
     "vocabulary": "Vocabulary",

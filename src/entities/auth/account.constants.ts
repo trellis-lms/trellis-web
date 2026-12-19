@@ -1,11 +1,33 @@
-import { PERMISSIONS } from "./auth.constants";
+import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
+import type { AreaId } from "@/shared/navigation/appAreas.types";
+import { PERMISSIONS, type Permission } from "./auth.constants";
 
-/** Product labels for the permissions exposed by the current identity contract. */
-export const ACCOUNT_PERMISSION_ITEMS = [
-  { permission: PERMISSIONS.NOTIFICATION_READ, key: "read" },
-  { permission: PERMISSIONS.NOTIFICATION_READ_STAFF, key: "staff" },
-  { permission: PERMISSIONS.NOTIFICATION_MANAGE, key: "manage" },
-] as const;
+/**
+ * Every permission in product language: the i18n key under `account.permissions.<key>` and the
+ * area it belongs to. A `Record` over `Permission`, so a new permission without an entry fails
+ * typecheck, and `permissionLabels.test.ts` fails when a locale lacks its label.
+ */
+export const PERMISSION_CATALOG = {
+  [PERMISSIONS.NOTIFICATION_READ]: { key: "notificationRead", area: AREA_IDS.LEARNER },
+  [PERMISSIONS.NOTIFICATION_READ_STAFF]: { key: "notificationReadStaff", area: AREA_IDS.LEARNER },
+  [PERMISSIONS.VIDEO_STUDY_USE]: { key: "videoStudyUse", area: AREA_IDS.LEARNER },
+  [PERMISSIONS.NOTIFICATION_MANAGE]: { key: "notificationManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.SETTINGS_READ]: { key: "settingsRead", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.SETTINGS_WRITE]: { key: "settingsWrite", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.MAINTENANCE_MANAGE]: { key: "maintenanceManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.AUDIT_READ]: { key: "auditRead", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.USER_READ]: { key: "userRead", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.USER_MANAGE]: { key: "userManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.ROLE_GRANTS_MANAGE]: { key: "roleGrantsManage", area: AREA_IDS.ADMIN },
+} as const satisfies Record<Permission, { key: string; area: AreaId }>;
+
+/** Areas in the order the account page lists them. */
+export const PERMISSION_AREA_ORDER: readonly AreaId[] = [
+  AREA_IDS.LEARNER,
+  AREA_IDS.INSTRUCTOR,
+  AREA_IDS.ADMIN,
+];
+
 export const ACCOUNT_AVATAR_SIZE = 64;
 
 export const ACCOUNT_PREVIEW_USER_IDS = { ADMIN: "u-admin", MEMBER: "u-member", STAFF: "u-staff" } as const;

@@ -12,6 +12,7 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 
@@ -46,18 +47,21 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     );
 
   return (
-    <PageShell
-      state={state}
-      loading={<Skeleton className="h-40 w-full rounded-card" />}
-      error={
-        <ErrorState
-          title={t("common.states.errorTitle")}
-          description={getApiErrorMessage(me.error, t)}
-          retryLabel={t("common.actions.retry")}
-          onRetry={() => void me.refetch()}
-        />
-      }
-    />
+    <main>
+      <PageShell
+        width={CONTAINER_WIDTHS.DEFAULT}
+        state={state}
+        loading={<Skeleton className="h-40 w-full rounded-card" />}
+        error={
+          <ErrorState
+            title={t("common.states.errorTitle")}
+            description={getApiErrorMessage(me.error, t)}
+            retryLabel={t("common.actions.retry")}
+            onRetry={() => void me.refetch()}
+          />
+        }
+      />
+    </main>
   );
 }
 

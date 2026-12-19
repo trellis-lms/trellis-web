@@ -2,28 +2,32 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Text } from "@astryxdesign/core/Text";
 import { ACCOUNT_ADMIN_CAPABILITIES, ACCOUNT_ADMIN_GROUPS } from "@/entities/auth/account.fixtures";
-import { ACCOUNT_PERMISSION_ITEMS } from "@/entities/auth/account.constants";
+import { PERMISSION_AREA_ORDER, PERMISSION_CATALOG } from "@/entities/auth/account.constants";
+import type { Permission } from "@/entities/auth/auth.constants";
 import type { AuthUser } from "@/entities/auth/auth.types";
 import { formatNumber } from "@/shared/lib/format";
 import {
   BookOpen,
   ChevronDown,
+  CircleCheck,
   History,
   LayoutDashboard,
   Layers,
   ListChecks,
   LockKeyhole,
   Settings,
-  ShieldCheck,
   Sparkles,
   Users,
   Bell,
 } from "@/ui/icons/lucide";
 import { IconTile } from "@/ui/primitives/IconTile";
+import { SettingsSectionHeader } from "@/ui/layout/SettingsSectionHeader";
 
 const FEATURE_ICONS = {
   workspace: LayoutDashboard,
@@ -48,43 +52,37 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
     () => new Set(ACCOUNT_ADMIN_GROUPS.slice(0, 2).map((item) => item.key)),
   );
   const allOpen = ACCOUNT_ADMIN_GROUPS.every((item) => opened.has(item.key));
-  const known = new Set<string>(ACCOUNT_PERMISSION_ITEMS.map((item) => item.permission));
-  const additional = user.permissions.filter((item) => !known.has(item));
-  const granted = ACCOUNT_PERMISSION_ITEMS.filter((item) => user.permissions.includes(item.permission));
+  const catalog = Object.entries(PERMISSION_CATALOG) as [
+    Permission,
+    (typeof PERMISSION_CATALOG)[Permission],
+  ][];
+  const granted = catalog.filter(([permission]) => user.permissions.includes(permission));
   const count = fullAdmin
     ? ACCOUNT_ADMIN_GROUPS.filter((item) =>
         item.capabilities.every((capability) => ACCOUNT_ADMIN_CAPABILITIES.includes(capability)),
       ).length
     : granted.length;
+  const areaGroups = PERMISSION_AREA_ORDER.map((area) => ({
+    area,
+    items: catalog.filter(([, entry]) => entry.area === area),
+  })).filter((group) => group.items.length > 0);
 
   return (
-    <section
-      aria-labelledby="account-access-title"
-      className="overflow-hidden rounded-card border border-border bg-surface"
-    >
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-info-subtle p-5 md:p-6">
-        <div className="flex min-w-0 items-start gap-3">
-          <IconTile icon={ShieldCheck} className="bg-surface text-fg-brand" />
-          <div className="min-w-0">
-            <h2 id="account-access-title" className="text-lg font-semibold">
-              {t("access.title")}
-            </h2>
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-fg-muted">
-              {t(fullAdmin ? "access.adminDescription" : "access.description")}
-            </p>
-          </div>
-        </div>
-        <p className="rounded-control bg-surface px-3 py-2 text-xs font-medium text-fg-brand">
-          {t(fullAdmin ? "access.groupCount" : "access.count", {
-            count: formatNumber(count, locale),
-            total: formatNumber(
-              fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : ACCOUNT_PERMISSION_ITEMS.length,
-              locale,
-            ),
-          })}
-        </p>
-      </header>
-      <div className="p-4 md:p-5">
+    <section aria-labelledby="account-access-title" className="flex min-w-0 flex-col">
+      <SettingsSectionHeader
+        title={t("access.title")}
+        description={t(fullAdmin ? "access.adminDescription" : "access.description")}
+        aside={
+          <Badge
+            variant="info"
+            label={t(fullAdmin ? "access.groupCount" : "access.count", {
+              count: formatNumber(count, locale),
+              total: formatNumber(fullAdmin ? ACCOUNT_ADMIN_GROUPS.length : catalog.length, locale),
+            })}
+          />
+        }
+      />
+      <div>
         {fullAdmin ? (
           <>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -149,45 +147,52 @@ export function AccountAccess({ user, fullAdmin }: { user: AuthUser; fullAdmin: 
             </div>
           </>
         ) : (
-          <div>
-            <h3 className="mb-2 text-sm font-medium">{t("access.notifications")}</h3>
-            <ul className="divide-y divide-border">
-              {ACCOUNT_PERMISSION_ITEMS.map((item) => (
-                <li key={item.permission} className="py-3">
-                  <CheckboxInput
-                    size="sm"
-                    label={t(`permissions.${item.key}.label`)}
-                    description={t(`permissions.${item.key}.description`)}
-                    value={user.permissions.includes(item.permission)}
-                    isReadOnly
-                  />
-                </li>
-              ))}
-            </ul>
-            {!user.permissions.length ? (
-              <p className="mt-3 text-sm text-fg-muted">{t("noPermissions")}</p>
-            ) : null}
-            {additional.length ? (
-              <details className="mt-4 border-t border-border pt-4">
-                <summary className="cursor-pointer text-sm font-medium">
-                  {t("access.additional", { count: formatNumber(additional.length, locale) })}
-                </summary>
-                <p className="mt-2 text-sm text-fg-muted">{t("access.additionalDescription")}</p>
-                <ul className="mt-3 text-xs text-fg-muted">
-                  {additional.map((item) => (
-                    <li key={item} className="py-1 font-mono break-all">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </details>
+          <div className="flex flex-col gap-6">
+            {areaGroups.map(({ area, items }) => {
+              const held = items.filter(([permission]) => user.permissions.includes(permission));
+              if (!held.length) return null;
+              return (
+                <section key={area} aria-label={t(`access.areaGroups.${area}`)}>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+                    <Text type="label" weight="semibold">
+                      {t(`access.areaGroups.${area}`)}
+                    </Text>
+                    <Text type="supporting" color="secondary">
+                      {t("access.areaCount", {
+                        count: formatNumber(held.length, locale),
+                        total: formatNumber(items.length, locale),
+                      })}
+                    </Text>
+                  </div>
+                  <ul className="grid gap-x-8 xl:grid-cols-2">
+                    {held.map(([permission, entry]) => (
+                      <li key={permission} className="flex items-start gap-3 border-b border-border py-3">
+                        <Icon icon={CircleCheck} size="sm" className="mt-0.5 shrink-0 text-success" />
+                        <div className="flex min-w-0 flex-col gap-0.5">
+                          <Text type="body" weight="medium">
+                            {t(`permissions.${entry.key}.label`)}
+                          </Text>
+                          <Text type="supporting" color="secondary">
+                            {t(`permissions.${entry.key}.description`)}
+                          </Text>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+            {!granted.length ? (
+              <Text type="body" color="secondary">
+                {t("noPermissions")}
+              </Text>
             ) : null}
           </div>
         )}
       </div>
-      <p className="border-t border-border bg-surface-sunken px-5 py-4 text-xs leading-relaxed text-fg-muted md:px-6">
+      <Text type="supporting" color="secondary" className="mt-6">
         {t("help.description")}
-      </p>
+      </Text>
     </section>
   );
 }

@@ -122,6 +122,9 @@ export {
   Upload,
   Users,
   VideoOff,
+  ImageOff,
+  SlidersHorizontal,
+  Wrench,
   Volume2,
   X,
 } from "lucide-react";
