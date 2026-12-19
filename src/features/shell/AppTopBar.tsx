@@ -49,10 +49,23 @@ export function AppTopBar({
               {label}
             </Text>
           ) : (
-            <Breadcrumbs label={t("breadcrumbs")}>
-              <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
-              <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
-            </Breadcrumbs>
+            <>
+              {/* At phone width the two-item trail wraps under the bar's fixed height, so only the
+                  way back to the section shows there. */}
+              <span className="block truncate sm:hidden">
+                <Breadcrumbs label={t("breadcrumbs")}>
+                  <BreadcrumbItem href={item.href} isCurrent={false}>
+                    {label}
+                  </BreadcrumbItem>
+                </Breadcrumbs>
+              </span>
+              <span className="hidden sm:block">
+                <Breadcrumbs label={t("breadcrumbs")}>
+                  <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
+                  <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
+                </Breadcrumbs>
+              </span>
+            </>
           )
         ) : null}
       </div>

@@ -16,6 +16,10 @@ import type {
 } from "@/entities/instructor/grading/grading.types";
 import type { PersonalClassCommand } from "@/entities/instructor/groups/teachingGroups.types";
 import type {
+  VideoLessonCommand,
+  VideoProgressCommand,
+} from "@/entities/instructor/videoLessons/videoLessons.types";
+import type {
   AuthoredQuestion,
   AuthoredRevision,
   QuestionCommand,
@@ -47,6 +51,9 @@ export type InstructorContextValue = {
   learnerIdentity: { id: string; name: string };
   joinPersonalClass: (code: string) => InstructorResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
+  applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
+  /** The signed-in student's work on a video lesson of one of their classes. */
+  recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;

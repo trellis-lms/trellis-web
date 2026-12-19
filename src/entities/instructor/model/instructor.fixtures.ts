@@ -2,6 +2,7 @@ import { INITIAL_ACTIVITY } from "../learners/learnerManagement.fixtures";
 import { createTeachingCohorts } from "../groups/teachingGroups.fixtures";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
 import { addTeachingStory } from "../sessions/sessionStory.fixtures";
+import { addVideoLessonStory } from "../videoLessons/videoLessons.fixtures";
 import type { InstructorModel, SampleOwner } from "./instructor.types";
 
 /** Used when nobody is signed in, so the sample still has one consistent owner. */
@@ -29,6 +30,10 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     contentNamespace,
     questionSequence: 1,
     teachingCohorts: [],
+    videoLessons: [],
+    videoAssignments: [],
+    videoProgress: [],
+    videoSequence: 1,
   };
 }
 
@@ -37,7 +42,10 @@ export function createInstructorModel(
   owner: SampleOwner = DEFAULT_SAMPLE_OWNER,
 ): InstructorModel {
   const base = emptyInstructorModel(contentNamespace);
-  return addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
+  return addVideoLessonStory(
+    addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner),
+    owner,
+  );
 }
 
 export function createGuestInstructorModel(): InstructorModel {

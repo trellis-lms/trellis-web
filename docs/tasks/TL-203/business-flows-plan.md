@@ -1,6 +1,6 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). P0 and P1 are committed; P2 (sidebars and removal) is Done (uncommitted); P3 is next.
+Status: approved by the owner 2026-12-19 (D1–D5 below). P0 and P1 are committed; P2 (sidebars and removal) and P3 (video lessons) are Done (uncommitted); P4 is next.
 
 ## 1. Why
 
@@ -237,7 +237,9 @@ Done when:
 - every sidebar entry in both areas opens a chain screen (no 404s, no inert rows);
 - a grep finds no imports of the removed modules.
 
-### P3 Video lessons (C3, C4.2, C5.2)
+### P3 Video lessons (C3, C4.2, C5.2): Done (uncommitted)
+
+Note: the end-of-lesson quiz (an attached exam) moved to P4; P3 ships the `watch`, `shadow` and `dictation` steps only.
 
 | Task                                                                                                               | Files                      |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------- |

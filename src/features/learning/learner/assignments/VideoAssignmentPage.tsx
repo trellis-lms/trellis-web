@@ -1,0 +1,321 @@
+"use client";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime } from "@/shared/lib/format";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { BookmarkCheck, BookmarkPlus, CircleCheck, Mic, Volume2 } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
+import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
+import {
+  VIDEO_PROGRESS_ACTIONS as PA,
+  VIDEO_STEPS,
+  type VideoStep,
+} from "@/entities/instructor/videoLessons/videoLessons.constants";
+import {
+  findVideoLesson,
+  isAssignmentComplete,
+  isStepDone,
+  progressOf,
+} from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import { useYouTubePlayer } from "@/features/learning/learner/video/hooks/useYouTubePlayer";
+import { PlayerFrame } from "@/features/learning/learner/video/components/PlayerFrame";
+import { DictationPanel } from "@/features/learning/learner/video/components/DictationPanel";
+import { formatMs } from "@/features/learning/learner/video/shared/video.format";
+
+const WORDS_TAB = "words";
+type PanelTab = VideoStep | typeof WORDS_TAB;
+const PLAY_ONCE = 1;
+
+/** A video lesson the teacher gave: watch the key sentences, say them, write them, keep the words. */
+export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) {
+  const t = useTranslations("videoLessons.student"),
+    tSteps = useTranslations("videoLessons.steps"),
+    locale = useLocale() as Locale,
+    preview = useOptionalInstructorPreview();
+  const assignment = preview?.model.videoAssignments.find((item) => item.id === assignmentId);
+  const lesson = assignment && preview ? findVideoLesson(preview.model, assignment.lessonId) : undefined;
+  const learnerId = preview?.learnerIdentity.id ?? "";
+  const cohort = preview?.model.teachingCohorts.find(
+    (item) => assignment?.cohortIds.includes(item.id) && item.members.some((m) => m.id === learnerId),
+  );
+  const player = useYouTubePlayer(cohort ? lesson?.videoId : undefined, t("playerLabel"));
+  const [tab, setTab] = useState<PanelTab | null>(null);
+
+  // Another student's lesson reads as missing, as the backend answers.
+  if (!preview || !assignment || !lesson || !cohort)
+    return (
+      <EmptyState
+        title={t("notFoundTitle")}
+        description={t("notFoundNote")}
+        actions={<Button variant="secondary" label={t("toAssignments")} href={LEARNING_ROUTES.assignments} />}
+      />
+    );
+
+  const progress = progressOf(preview.model, assignment.id, learnerId);
+  const tabs: PanelTab[] = [...assignment.steps, WORDS_TAB];
+  const active =
+    tab && tabs.includes(tab)
+      ? tab
+      : (assignment.steps.find((step) => !isStepDone(step, lesson, progress)) ?? WORDS_TAB);
+  const isOpen = Date.parse(preview.classNow) >= Date.parse(assignment.opensAt);
+  const done = assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length;
+  const complete = isAssignmentComplete(assignment, lesson, progress);
+  const record = (command: Parameters<typeof preview.recordVideoProgress>[0]) =>
+    preview.recordVideoProgress(command);
+  const play = (cue: TranscriptSegment) =>
+    player.controls.playRange({ startMs: cue.startMs, endMs: cue.endMs, plays: PLAY_ONCE });
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <header className="min-w-0">
+        <p className="text-xs text-fg-muted">{[cohort.name, lesson.channel].filter(Boolean).join(" · ")}</p>
+        <h1 className="mt-1 text-2xl font-semibold break-words">{lesson.title}</h1>
+        <p className="mt-2 text-sm text-fg-muted">
+          {t("due", { date: formatDateTime(assignment.dueAt, locale) })}
+        </p>
+        <ol
+          className="mt-3 flex flex-wrap gap-2"
+          aria-label={t("progress", { done, total: assignment.steps.length })}
+        >
+          {assignment.steps.map((step) => {
+            const finished = isStepDone(step, lesson, progress);
+            return (
+              <li
+                key={step}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-control px-2 py-1 text-xs",
+                  finished ? "bg-success-subtle" : "bg-surface-sunken text-fg-muted",
+                )}
+              >
+                {finished ? <Icon icon={CircleCheck} size="sm" /> : null}
+                {tSteps(`${step}.title`)}
+              </li>
+            );
+          })}
+        </ol>
+      </header>
+
+      {complete ? (
+        <p role="status" className="flex items-center gap-2 rounded-card bg-success-subtle px-4 py-3 text-sm">
+          <Icon icon={CircleCheck} size="sm" />
+          {t("completed")}
+        </p>
+      ) : null}
+
+      {!isOpen ? (
+        <EmptyState
+          title={t("upcomingTitle")}
+          description={t("upcomingNote", { date: formatDateTime(assignment.opensAt, locale) })}
+        />
+      ) : (
+        <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+          <div className="min-w-0 lg:sticky lg:top-4">
+            <PlayerFrame containerRef={player.containerRef} isReady={player.state.isReady} />
+          </div>
+          <section className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-4">
+            <TabList
+              value={active}
+              onChange={(value) => setTab(tabs.find((item) => item === value) ?? null)}
+              hasDivider
+            >
+              {tabs.map((item) => (
+                <Tab
+                  key={item}
+                  value={item}
+                  label={item === WORDS_TAB ? t("wordsTab") : tSteps(`${item}.title`)}
+                />
+              ))}
+            </TabList>
+            {active === VIDEO_STEPS.WATCH || active === VIDEO_STEPS.SHADOW ? (
+              <SentenceList
+                step={active}
+                lesson={lesson}
+                progress={progress}
+                onPlay={(index, cue) => {
+                  play(cue);
+                  if (active === VIDEO_STEPS.WATCH) record({ assignmentId, kind: PA.WATCH, cueIndex: index });
+                }}
+                onShadowed={(index) => record({ assignmentId, kind: PA.SHADOW, cueIndex: index })}
+              />
+            ) : active === VIDEO_STEPS.DICTATION ? (
+              <DictationStep
+                lesson={lesson}
+                progress={progress}
+                onPlay={play}
+                onChecked={(index, accuracy) =>
+                  record({ assignmentId, kind: PA.DICTATE, cueIndex: index, accuracy })
+                }
+              />
+            ) : (
+              <WordList
+                lesson={lesson}
+                progress={progress}
+                onToggle={(wordId) => record({ assignmentId, kind: PA.TOGGLE_WORD, wordId })}
+              />
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SentenceList({
+  step,
+  lesson,
+  progress,
+  onPlay,
+  onShadowed,
+}: {
+  step: typeof VIDEO_STEPS.WATCH | typeof VIDEO_STEPS.SHADOW;
+  lesson: VideoLesson;
+  progress: VideoProgress | undefined;
+  onPlay: (index: number, cue: TranscriptSegment) => void;
+  onShadowed: (index: number) => void;
+}) {
+  const t = useTranslations("videoLessons.student");
+  const isShadow = step === VIDEO_STEPS.SHADOW;
+  const doneList = (isShadow ? progress?.shadowedCueIndexes : progress?.watchedCueIndexes) ?? [];
+  return (
+    <>
+      <p className="text-sm text-fg-muted">{t(isShadow ? "shadowNote" : "watchNote")}</p>
+      <ol className="flex flex-col divide-y divide-border">
+        {lesson.keyCueIndexes.map((index) => {
+          const cue = lesson.cues[index];
+          if (!cue) return null;
+          const finished = doneList.includes(index);
+          return (
+            <li key={index} className="flex min-w-0 flex-wrap items-center gap-3 py-3">
+              <Button
+                size="sm"
+                variant="secondary"
+                isIconOnly
+                icon={<Icon icon={Volume2} size="sm" />}
+                label={t("play")}
+                onClick={() => onPlay(index, cue)}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm break-words">{cue.text}</span>
+                <span className="block font-mono text-xs text-fg-muted">{formatMs(cue.startMs)}</span>
+              </span>
+              {finished ? (
+                <span className="flex items-center gap-1 text-xs text-fg-muted">
+                  <Icon icon={CircleCheck} size="sm" />
+                  {t(isShadow ? "shadowed" : "watched")}
+                </span>
+              ) : isShadow ? (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  icon={<Icon icon={Mic} size="sm" />}
+                  label={t("markShadowed")}
+                  onClick={() => onShadowed(index)}
+                />
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
+function DictationStep({
+  lesson,
+  progress,
+  onPlay,
+  onChecked,
+}: {
+  lesson: VideoLesson;
+  progress: VideoProgress | undefined;
+  onPlay: (cue: TranscriptSegment) => void;
+  onChecked: (index: number, accuracy: number) => void;
+}) {
+  const t = useTranslations("videoLessons.student");
+  const first = lesson.keyCueIndexes.findIndex((index) => progress?.dictation[String(index)] === undefined);
+  const [position, setPosition] = useState(Math.max(0, first));
+  const cueIndex = lesson.keyCueIndexes[position] ?? 0;
+  return (
+    <>
+      <ol className="flex flex-wrap gap-2" aria-label={t("dictationSentences")}>
+        {lesson.keyCueIndexes.map((index, order) => {
+          const best = progress?.dictation[String(index)];
+          return (
+            <li key={index}>
+              <Button
+                size="sm"
+                variant={order === position ? "primary" : "secondary"}
+                label={
+                  best === undefined
+                    ? t("sentence", { number: order + 1 })
+                    : t("sentenceScore", { number: order + 1, score: best })
+                }
+                onClick={() => setPosition(order)}
+              />
+            </li>
+          );
+        })}
+      </ol>
+      <DictationPanel
+        key={cueIndex}
+        segment={lesson.cues[cueIndex]}
+        language={lesson.language}
+        hasNext={position < lesson.keyCueIndexes.length - 1}
+        onPlayRange={(range) => {
+          const cue = lesson.cues[cueIndex];
+          if (cue) onPlay({ ...cue, startMs: range.startMs, endMs: range.endMs });
+        }}
+        onChecked={(accuracy) => onChecked(cueIndex, accuracy)}
+        onNext={() => setPosition((value) => value + 1)}
+      />
+    </>
+  );
+}
+
+function WordList({
+  lesson,
+  progress,
+  onToggle,
+}: {
+  lesson: VideoLesson;
+  progress: VideoProgress | undefined;
+  onToggle: (wordId: string) => void;
+}) {
+  const t = useTranslations("videoLessons.student");
+  if (!lesson.vocabulary.length) return <p className="text-sm text-fg-muted">{t("noWords")}</p>;
+  return (
+    <>
+      <p className="text-sm text-fg-muted">{t("wordsNote")}</p>
+      <ul className="flex flex-col divide-y divide-border">
+        {lesson.vocabulary.map((word) => {
+          const saved = progress?.savedWordIds.includes(word.id) ?? false;
+          return (
+            <li key={word.id} className="flex min-w-0 items-start gap-3 py-3">
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm">
+                  <span className="font-semibold">{word.word}</span>
+                  <span className="text-fg-muted"> · {word.meaning}</span>
+                </span>
+                <span className="mt-1 block text-xs break-words text-fg-muted">{word.sentence}</span>
+              </span>
+              <Button
+                size="sm"
+                variant={saved ? "secondary" : "ghost"}
+                icon={<Icon icon={saved ? BookmarkCheck : BookmarkPlus} size="sm" />}
+                label={t(saved ? "saved" : "save")}
+                onClick={() => onToggle(word.id)}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}

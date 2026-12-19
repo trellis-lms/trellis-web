@@ -137,3 +137,12 @@ tokens handle the colours, multi-column layouts do not handle themselves.
   mocked for a product that has no courses. See section 0.
 - **Copy register.** Vietnamese copy uses one glossary (học sinh, đề thi, lần giao đề, giao đề,
   chấm, công bố) and reads academic, not translated. Avoid "học viên", "phiên", and "tham chiếu".
+- **A player that never loaded.** The YouTube player is allowed only on paths named in the
+  route-scoped CSP of `next.config.ts`, and a browser keeps the first document's policy across a
+  client-side navigation. A new page that embeds the player needs its path in that rule
+  (`youtube.constants.ts`) and links into it that load a new document.
+- **Date fields in UTC.** A `DateTimeInput` edits the app's wall clock: convert with
+  `toAppWallClock` / `parseAppWallClock` (`shared/lib/wallClock.ts`), never by slicing an ISO
+  string, or the field and the page show different hours.
+- **Shell chrome at 375px.** Check the top bar on every new detail page at phone width; the fix for
+  a wrapped trail goes in `AppTopBar`, not in the page.

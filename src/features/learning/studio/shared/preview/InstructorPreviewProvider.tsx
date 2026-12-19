@@ -14,6 +14,10 @@ import {
   applyPersonalClassCommand,
   acceptPersonalClassInvitation,
 } from "@/entities/instructor/groups/personalClass.preview";
+import {
+  applyVideoLessonCommand,
+  applyVideoProgress,
+} from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
 import {
@@ -40,6 +44,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     return persona === LEARNER_PERSONAS.MAIN && user
       ? { id: user.id, name: user.displayName }
       : LEARNER_IDENTITIES[persona];
+  }
+  function canActAsLearner() {
+    return learner.getPersona() !== LEARNER_PERSONAS.NONE && learner.getAccess() === LEARNER_ACCESS.AVAILABLE;
   }
   const store = useInstructorModel();
   const runtime = useConnectedAssessmentWorkspace(
@@ -103,12 +110,20 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         createQuestionBank: (command, generation, area) =>
           store.run(command, generation, createQuestionBank, contentActor(area)),
         learnerIdentity: { ...learnerIdentity, id: learnerMemberId(learnerIdentity.id) },
+        applyVideoLesson: (command, generation) => store.run(command, generation, applyVideoLessonCommand),
+        recordVideoProgress: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyVideoProgress(
+            store.getModel(),
+            command,
+            learnerMemberId(currentLearnerIdentity().id),
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
         joinPersonalClass: (code) => {
-          if (
-            learner.getPersona() === LEARNER_PERSONAS.NONE ||
-            learner.getAccess() !== LEARNER_ACCESS.AVAILABLE
-          )
-            return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
           const result = acceptPersonalClassInvitation(
             store.getModel(),
             code,

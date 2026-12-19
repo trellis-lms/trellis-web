@@ -23,6 +23,7 @@ import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { classInsights } from "./classInsights.utils";
+import { ClassVideoLessons } from "../../videoLessons/ClassVideoLessons";
 
 const PERCENT = 100;
 
@@ -259,6 +260,8 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
               </p>
             )}
           </section>
+
+          <ClassVideoLessons cohortId={group.id} />
         </div>
 
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">

@@ -1,7 +1,7 @@
 {
   "assignments": {
     "title": "Assignments",
-    "description": "The exams your teacher gave to your classes, soonest due first.",
+    "description": "Exams and video lessons your teacher gave your classes, soonest due first.",
     "summary": "Assignments by status",
     "emptyTitle": "Nothing assigned yet",
     "emptyNote": "When a teacher assigns an exam to one of your classes, it shows up here.",
@@ -30,7 +30,9 @@
     "noDeadline": "No deadline",
     "viewResult": "View result",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waiting": "Awaiting result"
+    "waiting": "Awaiting result",
+    "completed": "Completed",
+    "completedAt": "Completed {date}"
   },
   "detail": {
     "window": "Opens {opens} · closes {closes}",

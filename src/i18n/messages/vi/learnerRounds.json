@@ -1,7 +1,7 @@
 {
   "assignments": {
     "title": "Bài được giao",
-    "description": "Các đề thi giáo viên giao cho lớp của bạn, xếp theo hạn nộp.",
+    "description": "Đề thi và bài học video giáo viên giao cho lớp của bạn, xếp theo hạn.",
     "summary": "Bài được giao theo trạng thái",
     "emptyTitle": "Chưa có bài nào được giao",
     "emptyNote": "Khi giáo viên giao đề thi cho lớp của bạn, bài sẽ hiện ở đây.",
@@ -30,7 +30,9 @@
     "noDeadline": "Không có hạn nộp",
     "viewResult": "Xem kết quả",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waiting": "Chờ kết quả"
+    "waiting": "Chờ kết quả",
+    "completed": "Đã hoàn thành",
+    "completedAt": "Hoàn thành lúc {date}"
   },
   "detail": {
     "window": "Mở {opens} · đóng {closes}",

@@ -3,14 +3,18 @@ import type { LearnerDelivery } from "./assessmentRuntime.selectors";
 import {
   LEARNER_RESULT_STATUSES as RESULT,
   LEARNER_ROUND_STATUSES as STATUS,
+  LEARNER_ROUND_KINDS as KIND,
   type LearnerResultStatus,
+  type LearnerRoundKind,
   type LearnerRoundStatus,
 } from "./learnerRounds.constants";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 
 export type LearnerRound = {
   id: string;
+  kind: LearnerRoundKind;
   name: string;
+  /** The exam's title, or the video lesson's channel: the second line under the name. */
   examTitle: string;
   classId: string | undefined;
   className: string | undefined;
@@ -63,6 +67,7 @@ export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: st
       const submitted = delivery.history.findLast((attempt) => attempt.state === S.SUBMITTED);
       return {
         id: delivery.id,
+        kind: KIND.EXAM,
         name: delivery.name,
         examTitle: delivery.title,
         classId: delivery.classId,
@@ -76,7 +81,12 @@ export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: st
           : {}),
       };
     })
-    .sort((a, b) => dueKey(a) - dueKey(b));
+    .sort(byDue);
+}
+
+/** Soonest due first; a round with no date goes last. */
+export function byDue(a: LearnerRound, b: LearnerRound): number {
+  return dueKey(a) - dueKey(b);
 }
 
 /** Every hand-in of the student's class rounds, newest first, with the score only once it is published. */

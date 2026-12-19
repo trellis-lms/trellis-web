@@ -30,3 +30,17 @@ export function parseAppWallClock(value: string): IsoDateTime | undefined {
   }
   return `${date}T${hour}:${minute}:${second}${APP_UTC_OFFSET}`;
 }
+
+const MS_PER_MINUTE = 60_000;
+const MINUTES_PER_HOUR = 60;
+const WALL_CLOCK_MINUTE_LENGTH = 16;
+
+/** The app-zone date and time of an instant, as a datetime-local input shows it (`YYYY-MM-DDTHH:mm`). */
+export function toAppWallClock(iso: string): string | undefined {
+  const instant = Date.parse(iso);
+  if (!Number.isFinite(instant)) return undefined;
+  const sign = APP_UTC_OFFSET.startsWith("-") ? -1 : 1;
+  const [hours = "0", minutes = "0"] = APP_UTC_OFFSET.slice(1).split(":");
+  const offsetMinutes = sign * (Number(hours) * MINUTES_PER_HOUR + Number(minutes));
+  return new Date(instant + offsetMinutes * MS_PER_MINUTE).toISOString().slice(0, WALL_CLOCK_MINUTE_LENGTH);
+}

@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "listTitle": "Bài học video",
+    "newTitle": "Tạo bài học video",
+    "detailTitle": "Bài học video",
+    "studentTitle": "Bài học video"
+  },
+  "list": {
+    "title": "Bài học video",
+    "description": "Biến một video YouTube thành bài học: chọn những câu quan trọng và từ cần học, rồi giao cho lớp.",
+    "create": "Tạo bài học video",
+    "totalsLabel": "Tổng quan bài học video",
+    "totals": {
+      "lessons": "Bài học",
+      "students": "Học sinh được giao",
+      "completed": "Đã hoàn thành"
+    },
+    "emptyTitle": "Chưa có bài học video",
+    "emptyNote": "Dán một link YouTube để tạo bài học đầu tiên.",
+    "meta": "{sentences} câu chính · {words} từ",
+    "assigned": "{count, plural, =0 {Chưa giao lớp nào} other {Đã giao # lần}}",
+    "completion": "{done}/{total} hoàn thành"
+  },
+  "editor": {
+    "stepSource": "Bước 1/2",
+    "stepContent": "Bước 2/2",
+    "title": "Tạo bài học video",
+    "description": "Dán link video YouTube. Lời thoại của video sẽ thành nội dung bài học.",
+    "url": "Link YouTube",
+    "urlHint": "Ví dụ https://www.youtube.com/watch?v=…",
+    "fetch": "Lấy lời thoại",
+    "samples": "Hoặc thử video mẫu:",
+    "invalidUrl": "Link này không phải video YouTube.",
+    "noTranscript": "Video này chưa có lời thoại. Tải file phụ đề (.vtt hoặc .srt) lên để tiếp tục.",
+    "uploadFailed": "Không đọc được file phụ đề này.",
+    "language": "Ngôn ngữ nói trong video",
+    "upload": "File phụ đề",
+    "uploadHint": "File .vtt hoặc .srt mà bạn có quyền sử dụng.",
+    "contentDescription": "Đặt tên bài học, chọn các câu chính để học sinh nói theo và nghe chép, rồi soạn từ vựng.",
+    "changeVideo": "Đổi video",
+    "save": "Lưu bài học",
+    "lessonTitle": "Tên bài học",
+    "cueCount": "Lời thoại có {count} câu",
+    "transcriptTitle": "Lời thoại",
+    "transcriptNote": "Chọn tối đa {max} câu chính. Học sinh sẽ nói theo video và nghe chép những câu này.",
+    "keyCount": "Đã chọn {count}/{max} câu chính",
+    "vocabTitle": "Từ vựng",
+    "vocabNote": "Những từ học sinh cần học, kèm nghĩa và câu trong video có từ đó.",
+    "suggest": "Gợi ý từ câu chính ({count})",
+    "addWord": "Thêm từ",
+    "word": "Từ",
+    "meaning": "Nghĩa",
+    "sentence": "Câu trong video",
+    "removeWord": "Xoá từ",
+    "noWords": "Chưa có từ nào. Hãy thêm từ hoặc dùng gợi ý.",
+    "pickSentencesFirst": "Hãy chọn câu chính trước; từ vựng lấy từ các câu đó."
+  },
+  "errors": {
+    "notFound": "Bài học hoặc lớp này không còn tồn tại.",
+    "forbidden": "Bạn chỉ sửa được bài học và lớp của mình.",
+    "required": "Hãy nhập tên bài học, chọn ít nhất một câu chính và điền nghĩa cho mọi từ. Khi giao bài, hãy chọn lớp và ít nhất một bước.",
+    "duration": "Hạn hoàn thành phải sau thời điểm mở.",
+    "conflict": "Dữ liệu vừa thay đổi trong lúc bạn sửa. Hãy tải lại trang rồi thử lại.",
+    "failure": "Lưu không thành công. Nội dung bạn nhập vẫn còn; hãy thử lại."
+  },
+  "assign": {
+    "title": "Giao bài học",
+    "description": "Giao “{title}” cho lớp của bạn.",
+    "classes": "Lớp",
+    "students": "{count} học sinh",
+    "noClasses": "Bạn chưa có lớp nào đang hoạt động. Hãy tạo lớp trước.",
+    "opensAt": "Mở lúc",
+    "dueAt": "Hạn hoàn thành",
+    "steps": "Các bước cần làm",
+    "stepsNote": "Bài học được tính là hoàn thành khi học sinh làm xong mọi bước với mọi câu chính.",
+    "cancel": "Huỷ",
+    "submit": "Giao bài"
+  },
+  "steps": {
+    "watch": {
+      "title": "Xem",
+      "note": "Nghe từng câu chính trong video."
+    },
+    "shadow": {
+      "title": "Nói theo",
+      "note": "Nói theo từng câu chính cùng video."
+    },
+    "dictation": {
+      "title": "Nghe chép",
+      "note": "Nghe và viết lại từng câu chính."
+    }
+  },
+  "states": {
+    "notStarted": "Chưa bắt đầu",
+    "started": "Đang làm",
+    "completed": "Đã hoàn thành"
+  },
+  "detail": {
+    "notFoundTitle": "Không tìm thấy bài học video",
+    "notFoundNote": "Bài học này không tồn tại hoặc không phải của bạn.",
+    "toList": "Tất cả bài học video",
+    "figures": "{sentences} câu chính · {words} từ · {assignments, plural, =0 {chưa giao lớp nào} other {đã giao # lần}}",
+    "assign": "Giao bài",
+    "assignmentsTitle": "Các lần giao",
+    "noAssignmentsTitle": "Chưa giao cho lớp nào",
+    "noAssignmentsNote": "Giao bài học cho một lớp để theo dõi tiến độ của từng học sinh tại đây.",
+    "sentencesTitle": "Câu chính",
+    "wordsTitle": "Từ vựng",
+    "noWords": "Bài học này chưa có từ vựng.",
+    "window": "Mở {opens} · hạn {due}",
+    "completed": "{done}/{total} hoàn thành",
+    "completedAt": "Hoàn thành lúc {date}",
+    "lastActive": "Làm lần cuối {date}",
+    "notOpened": "Chưa mở bài",
+    "steps": "{done}/{total} bước",
+    "noDictation": "Chưa nghe chép",
+    "dictation": "Nghe chép {score}%",
+    "noStudents": "Các lớp này chưa có học sinh."
+  },
+  "student": {
+    "playerLabel": "Video bài học",
+    "notFoundTitle": "Không tìm thấy bài học video",
+    "notFoundNote": "Bài học này không tồn tại hoặc không được giao cho lớp của bạn.",
+    "toAssignments": "Bài được giao",
+    "due": "Hạn {date}",
+    "progress": "Đã xong {done}/{total} bước",
+    "completed": "Bạn đã hoàn thành bài học này. Bạn vẫn có thể luyện lại.",
+    "upcomingTitle": "Bài học chưa mở",
+    "upcomingNote": "Bài học mở lúc {date}.",
+    "wordsTab": "Từ vựng",
+    "watchNote": "Bấm từng câu chính để nghe câu đó trong video.",
+    "shadowNote": "Bấm nghe một câu, nói theo cùng video, rồi đánh dấu đã nói.",
+    "play": "Nghe câu này",
+    "watched": "Đã nghe",
+    "shadowed": "Đã nói",
+    "markShadowed": "Tôi đã nói theo",
+    "dictationSentences": "Các câu chính",
+    "sentence": "Câu {number}",
+    "sentenceScore": "Câu {number} · {score}%",
+    "noWords": "Bài học này chưa có từ vựng.",
+    "wordsNote": "Lưu những từ bạn muốn ôn lại sau.",
+    "save": "Lưu để ôn",
+    "saved": "Đã lưu"
+  },
+  "classSection": {
+    "title": "Bài học video",
+    "due": "Hạn {date}",
+    "completed": "{done}/{total} hoàn thành",
+    "empty": "Lớp này chưa có bài học video nào.",
+    "emptyAction": "Đến trang bài học video"
+  }
+}

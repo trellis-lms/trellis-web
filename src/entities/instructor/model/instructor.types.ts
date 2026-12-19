@@ -11,6 +11,7 @@ import type { GradingSubmission, GradingRubric, GradingError } from "../grading/
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
 import type { OwnedQuestionBank } from "../questions/questionBank.types";
+import type { VideoAssignment, VideoLesson, VideoProgress } from "../videoLessons/videoLessons.types";
 import type {
   INSTRUCTOR_CAPABILITIES,
   INSTRUCTOR_ERRORS,
@@ -49,6 +50,10 @@ export type InstructorModel = {
   gradingSubmissions: GradingSubmission[];
   gradingRubrics: GradingRubric[];
   gradeSequence: number;
+  videoLessons: VideoLesson[];
+  videoAssignments: VideoAssignment[];
+  videoProgress: VideoProgress[];
+  videoSequence: number;
 };
 export type InstructorActor = {
   persona: InstructorPersona;
