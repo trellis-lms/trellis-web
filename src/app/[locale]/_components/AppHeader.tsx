@@ -15,6 +15,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { HEADER_NAV, isNavHiddenOn, isNavVisible } from "./SiteNav.constants";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { MockUserSwitcherSlot } from "./MockUserSwitcherSlot";
 import { ThemeToggle } from "./ThemeToggle";
 
 /*
@@ -88,6 +89,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           {/* Not in the design, but without them neither theme nor language is reachable here. */}
           {/* Below `sm` these move into the menu: a phone row has room for the main action only. */}
           <div className="hidden items-center gap-2 sm:flex">
+            <MockUserSwitcherSlot className="hidden lg:block" />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>
@@ -122,7 +124,8 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           ))}
           <EnterAppButton className="self-start md:hidden" />
           <RegisterMenuLink className="self-start sm:hidden" />
-          <div className="mt-2 flex items-center gap-2 border-t border-border pt-3 sm:hidden">
+          <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-3 sm:hidden">
+            <MockUserSwitcherSlot />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>

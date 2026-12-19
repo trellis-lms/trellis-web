@@ -1,0 +1,125 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Selector } from "@astryxdesign/core/Selector";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
+import { EXAM_BANK } from "@/entities/learning/examText/examText.fixtures";
+import type { ExamBankEntry } from "@/entities/learning/examText/examText.types";
+import { Check, Search } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
+
+const ALL = "all";
+const DIALOG_WIDTH = 720;
+
+export function ExamBankDialog({
+  usedPrompts,
+  onInsert,
+  onClose,
+}: {
+  usedPrompts: ReadonlySet<string>;
+  onInsert: (entries: ExamBankEntry[]) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("examBuilder");
+  const [search, setSearch] = useState("");
+  const [type, setType] = useState<string>(ALL);
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
+  const needle = search.trim().toLowerCase();
+  const entries = EXAM_BANK.filter(
+    (entry) =>
+      (type === ALL || entry.question.type === type) &&
+      (!needle || `${entry.question.prompt} ${entry.topic} ${entry.subject}`.toLowerCase().includes(needle)),
+  );
+  const toggle = (id: string) => {
+    const next = new Set(picked);
+    if (!next.delete(id)) next.add(id);
+    setPicked(next);
+  };
+
+  return (
+    <Dialog isOpen purpose="form" width={DIALOG_WIDTH} onOpenChange={(open) => !open && onClose()}>
+      <DialogHeader title={t("bankDialog.title")} onOpenChange={() => onClose()} />
+      <div className="flex flex-col gap-4 p-5">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem]">
+          <TextInput
+            type="search"
+            label={t("bankDialog.search")}
+            isLabelHidden
+            placeholder={t("bankDialog.search")}
+            startIcon={Search}
+            value={search}
+            onChange={setSearch}
+          />
+          <Selector
+            label={t("bankDialog.type")}
+            isLabelHidden
+            value={type}
+            onChange={setType}
+            options={[
+              { value: ALL, label: t("bankDialog.allTypes") },
+              ...Object.values(Q).map((value) => ({ value, label: t(`types.${value}`) })),
+            ]}
+          />
+        </div>
+        {entries.length ? (
+          <ul className="flex flex-col gap-2">
+            {entries.map((entry) => {
+              const isPicked = picked.has(entry.id);
+              const isUsed = usedPrompts.has(entry.question.prompt);
+              return (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    aria-pressed={isPicked}
+                    disabled={isUsed}
+                    onClick={() => toggle(entry.id)}
+                    className={cn(
+                      "flex w-full items-start gap-3 rounded-control border px-3 py-3 text-left transition-colors duration-fast",
+                      isPicked ? "border-brand bg-surface-hover" : "border-border hover:bg-surface-hover",
+                      isUsed && "cursor-not-allowed opacity-60",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-control border",
+                        isPicked || isUsed ? "border-brand bg-brand text-on-brand" : "border-border-strong",
+                      )}
+                    >
+                      {isPicked || isUsed ? <Icon icon={Check} size="sm" /> : null}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="text-sm break-words text-fg">{entry.question.prompt}</span>
+                      <span className="text-xs text-fg-muted">
+                        {entry.question.type ? t(`types.${entry.question.type}`) : null}
+                        {` · ${entry.subject} · ${entry.topic}`}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="py-8 text-center text-sm text-fg-muted">{t("bankDialog.empty")}</p>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+          <span className="text-sm text-fg-muted">{t("bankDialog.selected", { count: picked.size })}</span>
+          <span className="flex gap-2">
+            <Button variant="secondary" label={t("cancel")} onClick={onClose} />
+            <Button
+              variant="primary"
+              label={t("bankDialog.insert")}
+              isDisabled={!picked.size}
+              onClick={() => onInsert(EXAM_BANK.filter((entry) => picked.has(entry.id)))}
+            />
+          </span>
+        </div>
+      </div>
+    </Dialog>
+  );
+}

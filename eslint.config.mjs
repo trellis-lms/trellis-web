@@ -114,6 +114,12 @@ export default tseslint.config(
             },
             { name: "axios", message: "Use the HTTP client in @/shared/api/http." },
             {
+              name: "@astryxdesign/core/Toast",
+              importNames: ["useToast"],
+              message:
+                "Use useAppToast from @/shared/hooks/useAppToast: it gives every toast the same light card and the 3-second timer.",
+            },
+            {
               name: "lucide-react",
               allowTypeImports: true,
               message:

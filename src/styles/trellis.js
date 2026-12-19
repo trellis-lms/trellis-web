@@ -432,6 +432,18 @@ export const trellisTheme = {
       "base": {
         "padding": "var(--spacing-3)"
       }
+    },
+    "toast": {
+      "base": {
+        "backgroundColor": "var(--surface)",
+        "color": "var(--fg)",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "var(--border)"
+      },
+      "type:error": {
+        "borderColor": "var(--danger)"
+      }
     }
   },
   __onDark: {

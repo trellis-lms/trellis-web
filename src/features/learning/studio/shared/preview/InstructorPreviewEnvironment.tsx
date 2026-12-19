@@ -18,6 +18,8 @@ import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { usePathname } from "@/i18n/navigation";
+import { isFocusPath } from "@/shared/navigation/appAreas.utils";
+import { cn } from "@/ui/lib/cn";
 import { SCREEN_STATES } from "@/ui/layout/PageShell";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CLASS_CLOCKS } from "@/entities/instructor/groups/teachingGroups.constants";
@@ -40,6 +42,8 @@ function Workspace({ children }: { children: ReactNode }) {
   const tTeaching = useTranslations("teaching");
   const preview = useInstructorPreview();
   const pathname = usePathname();
+  // A focus screen fills the flush panel, so the sample-data frame must pass the height down.
+  const isFocus = isFocusPath(pathname);
   const courseRoute =
     pathname === STUDIO_ROUTES.studio ||
     pathname === STUDIO_ROUTES.studioHome ||
@@ -104,7 +108,7 @@ function Workspace({ children }: { children: ReactNode }) {
     />
   ) : null;
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className={cn("flex min-w-0 flex-col gap-5", isFocus && "min-h-0 flex-1 gap-3 p-3")}>
       <p className="rounded-control border border-border bg-warning-subtle px-4 py-3 text-xs leading-relaxed">
         {preview.context === TEACHING_CONTEXTS.PERSONAL ? tTeaching("mockNotice") : t("banner")}
       </p>
@@ -233,7 +237,13 @@ function Workspace({ children }: { children: ReactNode }) {
         </div>
         <Button className="mt-4" variant="secondary" size="sm" label={t("reset")} onClick={preview.reset} />
       </details>
-      <div key={`${preview.persona}:${preview.generation}`} className="min-w-0">
+      <div
+        key={`${preview.persona}:${preview.generation}`}
+        className={cn(
+          "min-w-0",
+          isFocus && "flex min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-border",
+        )}
+      >
         {ownState ?? children}
       </div>
     </div>

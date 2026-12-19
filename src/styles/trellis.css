@@ -535,6 +535,18 @@
     --astryx-section-padding: var(--spacing-3);
   }
 
+  .astryx-toast {
+    background-color: var(--surface);
+    color: var(--fg);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--border);
+  }
+
+  .astryx-toast[data-type="error"] {
+    border-color: var(--danger);
+  }
+
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
 
   .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }

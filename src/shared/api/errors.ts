@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import type { MessageKey } from "@/i18n/i18n.types";
-import { useToast } from "@astryxdesign/core/Toast";
 import { ApiError, NETWORK_ERROR_STATUS } from "@/shared/api/apiError";
 import { HTTP_STATUS, PLATFORM_ERROR_CODES, PROBLEM_TYPES } from "@/shared/constants/http";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 
 /**
  * Turning any thrown value into a message the user may see.
@@ -78,12 +79,12 @@ export function getApiErrorMessage(
  */
 export function useApiErrorHandler(): (error: unknown, options?: ApiErrorMessageOptions) => void {
   const t = useTranslations();
-  const showToast = useToast();
+  const showToast = useAppToast();
   return useCallback(
     (error: unknown, options?: ApiErrorMessageOptions) => {
       // The gate swaps the whole page for the maintenance notice; a toast per failed call would pile up behind it.
       if (error instanceof ApiError && error.code === PLATFORM_ERROR_CODES.MAINTENANCE_MODE) return;
-      showToast({ body: getApiErrorMessage(error, t as Translate, options), type: "error" });
+      showToast({ body: getApiErrorMessage(error, t as Translate, options), tone: TOAST_TONES.ERROR });
     },
     [t, showToast],
   );
