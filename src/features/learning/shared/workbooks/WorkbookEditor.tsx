@@ -23,7 +23,6 @@ import {
 } from "@/entities/learning/workbooks/workbook.constants";
 import type { Workbook, WorkbookDraft, WorkbookBlock } from "@/entities/learning/workbooks/workbook.types";
 import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
-import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
 import { WORKBOOK_ROUTES } from "@/shared/constants/routes/workbook.routes";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 export function WorkbookEditor({
@@ -63,7 +62,7 @@ export function WorkbookEditor({
     [discarding, setDiscarding] = useState(false);
   const sequence = useRef(1),
     lock = useRef(false),
-    navigationKey = area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.learning : WORKBOOK_ROUTES.teaching;
+    navigationKey = WORKBOOK_ROUTES.learning;
   function change(value: WorkbookDraft) {
     setDraft(value);
     setDirty(true);

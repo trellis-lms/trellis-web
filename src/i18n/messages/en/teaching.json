@@ -86,7 +86,50 @@
     "clockInitial": "Original sample date",
     "clockLater": "Later sample date · invitations expire",
     "descriptionIntro": "Create and manage your private classes, invitations and learners.",
-    "copyUnavailable": "Clipboard access is unavailable. Select and copy the displayed code instead."
+    "copyUnavailable": "Clipboard access is unavailable. Select and copy the displayed code instead.",
+    "noDescription": "No class description",
+    "standalone": "Standalone class",
+    "liveRounds": "{count} rounds in progress",
+    "stats": {
+      "students": "Students",
+      "rounds": "Rounds",
+      "average": "Average",
+      "submissionRate": "Hand-in rate"
+    },
+    "gradeValue": "{score, number, ::.#}/10",
+    "submissionRate": "Hand-in rate",
+    "percent": "{value}%",
+    "noRoundsYet": "No exam assigned to this class yet",
+    "more": "+{count}",
+    "pendingPapers": "{count} papers to grade",
+    "lastActivity": "Last hand-in {time}",
+    "totalsLabel": "Across your classes",
+    "totals": {
+      "students": "Students enrolled",
+      "pending": "Papers to grade",
+      "invites": "Valid invite codes"
+    },
+    "tabs": {
+      "active": "Teaching ({count})",
+      "archived": "Archived ({count})"
+    },
+    "search": "Search by class name or description",
+    "noMatches": "No matching classes",
+    "noMatchesNote": "Try another term or the other tab.",
+    "emptyTitle": "You have no classes yet",
+    "emptyNote": "Create a class, send students an invite code, then assign exams to the whole class.",
+    "teacher": "Teacher: {name}",
+    "assignExam": "Assign an exam",
+    "students": "Students ({count})",
+    "lastSubmitted": "Last hand-in {time}",
+    "neverSubmitted": "Nothing handed in yet",
+    "handedIn": "Handed in {submitted}/{total}",
+    "formerCount": "{count} former students",
+    "formerRow": "{name} · left {date}",
+    "roundsTitle": "Rounds assigned to this class",
+    "noRounds": "No exam assigned yet. Open an exam and choose “Assign”.",
+    "openInvites": "{count} valid",
+    "courseTitle": "Linked course"
   },
   "enrollment": {
     "title": "Join a private class",

@@ -179,8 +179,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             // A round of an exam is reached from the exam, so its pages keep "Exams" lit.
             alsoMatches: [STUDIO_ROUTES.studioSessions],
           },
-          { labelKey: "classroom", href: CLASSROOM_ROUTES.teaching, icon: "messageSquare" },
-          { labelKey: "grading", href: STUDIO_ROUTES.studioGrading, icon: "clipboardCheck" },
           { labelKey: "learners", href: STUDIO_ROUTES.studioLearners, icon: "users" },
         ],
       },
@@ -189,7 +187,6 @@ export const APP_AREAS: readonly AreaDef[] = [
         items: [
           { labelKey: "myCourses", href: STUDIO_ROUTES.studio, icon: "bookOpen" },
           { labelKey: "questionBank", href: STUDIO_ROUTES.studioQuestionBank, icon: "library" },
-          { labelKey: "workbooks", href: WORKBOOK_ROUTES.teaching, icon: "notebookPen" },
         ],
       },
       {

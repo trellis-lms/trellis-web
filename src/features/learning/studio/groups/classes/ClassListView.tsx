@@ -1,0 +1,139 @@
+"use client";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { Link } from "@/i18n/navigation";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { ClipboardCheck, MailCheck, Plus, Users } from "@/ui/icons/lucide";
+import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
+import { ClassCard } from "./ClassCard";
+import { classInsights } from "./classInsights.utils";
+
+const TABS = { ACTIVE: "active", ARCHIVED: "archived" } as const;
+const TILE_CLASS = "flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4";
+type ClassTab = (typeof TABS)[keyof typeof TABS];
+
+/** The teacher's classes: totals across them, then one card per class. */
+export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; onCreate: () => void }) {
+  const t = useTranslations("teaching.classes"),
+    preview = useInstructorPreview();
+  const [search, setSearch] = useState(""),
+    [tab, setTab] = useState<ClassTab>(TABS.ACTIVE);
+  const rows = groups.map((group) => ({
+    group,
+    insights: classInsights(preview.model, group, preview.classNow),
+    courseTitle: group.personal.courseSlug
+      ? (preview.model.courses.find((c) => c.course.slug === group.personal.courseSlug)?.course.title ?? null)
+      : null,
+  }));
+  const active = rows.filter((row) => !row.group.personal.archived);
+  const archived = rows.filter((row) => row.group.personal.archived);
+  const needle = search.trim().toLocaleLowerCase();
+  const visible = (tab === TABS.ACTIVE ? active : archived).filter((row) =>
+    `${row.group.name} ${row.group.personal.description}`.toLocaleLowerCase().includes(needle),
+  );
+  const totals = [
+    {
+      key: "students",
+      icon: Users,
+      tone: "bg-info-subtle",
+      value: active.reduce((s, r) => s + r.group.members.length, 0),
+    },
+    {
+      key: "pending",
+      icon: ClipboardCheck,
+      tone: "bg-warning-subtle",
+      value: active.reduce((s, r) => s + r.insights.pending, 0),
+      href: STUDIO_ROUTES.studioExamRounds,
+    },
+    {
+      key: "invites",
+      icon: MailCheck,
+      tone: "bg-success-subtle",
+      value: active.reduce((s, r) => s + r.insights.openInvites, 0),
+    },
+  ] as const;
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl min-w-0">
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="mt-2 text-sm text-fg-muted">{t("descriptionIntro")}</p>
+        </div>
+        <Button
+          variant="primary"
+          icon={<Icon icon={Plus} size="sm" />}
+          label={t("create")}
+          onClick={onCreate}
+        />
+      </header>
+
+      <section aria-label={t("totalsLabel")} className="grid gap-3 sm:grid-cols-3">
+        {totals.map((item) => {
+          const body = (
+            <>
+              <span
+                className={`flex size-10 shrink-0 items-center justify-center rounded-control ${item.tone}`}
+              >
+                <Icon icon={item.icon} size="md" color="primary" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-2xl leading-none font-semibold">{item.value}</span>
+                <span className="mt-1 block text-xs text-fg-muted">{t(`totals.${item.key}`)}</span>
+              </span>
+            </>
+          );
+          return "href" in item ? (
+            <Link
+              key={item.key}
+              href={item.href}
+              className={`${TILE_CLASS} transition-colors duration-fast hover:border-border-strong`}
+            >
+              {body}
+            </Link>
+          ) : (
+            <div key={item.key} className={TILE_CLASS}>
+              {body}
+            </div>
+          );
+        })}
+      </section>
+
+      <div className="flex flex-col gap-4">
+        <TabList
+          value={tab}
+          onChange={(value) => setTab(value === TABS.ARCHIVED ? TABS.ARCHIVED : TABS.ACTIVE)}
+          hasDivider
+        >
+          <Tab value={TABS.ACTIVE} label={t("tabs.active", { count: active.length })} />
+          <Tab value={TABS.ARCHIVED} label={t("tabs.archived", { count: archived.length })} />
+        </TabList>
+        <TextInput label={t("search")} value={search} onChange={setSearch} />
+      </div>
+
+      {visible.length ? (
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visible.map((row) => (
+            <li key={row.group.id} className="min-w-0">
+              <ClassCard group={row.group} insights={row.insights} courseTitle={row.courseTitle} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState
+          title={t(groups.length ? "noMatches" : "emptyTitle")}
+          description={t(groups.length ? "noMatchesNote" : "emptyNote")}
+          actions={
+            groups.length ? undefined : <Button variant="primary" label={t("create")} onClick={onCreate} />
+          }
+        />
+      )}
+    </div>
+  );
+}

@@ -67,11 +67,9 @@ export function WorkbookLibrary({ area }: { area: ContentArea }) {
                 : STUDIO_ROUTES.studioQuestionBank
             }
           />
-          <Button
-            label={t(area === CONTENT_AREAS.LEARNING ? "openRevisions" : "openGrading")}
-            variant="secondary"
-            href={area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.revisions : STUDIO_ROUTES.studioGrading}
-          />
+          {area === CONTENT_AREAS.LEARNING ? (
+            <Button label={t("openRevisions")} variant="secondary" href={WORKBOOK_ROUTES.revisions} />
+          ) : null}
         </HStack>
       </header>
       {classes.length ? (

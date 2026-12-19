@@ -429,21 +429,13 @@
   "grading": {
     "title": "审核学员作业",
     "description": "仅审核分配给您的作业。阅读、查看评分指南及评分需要分别授权。",
-    "search": "查找学员、测验或课程",
-    "filter": "作业状态",
-    "queueSummary": "可查看 {count} 份作业 · {waiting} 份尚未评分",
     "graded": "已记录分数",
     "waiting": "待审核",
     "score": "{score, number} / {max, number} 分",
     "ungraded": "尚未评分",
-    "open": "查看作业",
     "submitted": "提交于 {date}",
     "delegatedUntil": "委派访问有效至 {date}",
-    "empty": "暂无分配给您的作业",
-    "emptyNote": "请检查教学分配或委派范围及有效期。",
-    "noMatches": "没有匹配的作业",
-    "noMatchesNote": "请更改搜索词或状态筛选。",
-    "back": "返回审核列表",
+    "back": "返回考试轮次",
     "detailTitle": "{name} 的作业",
     "delegatedScope": "本次委派的作业范围",
     "delegationNote": "您可在 {date} 之前查看 {course} 中的此份作业，不代表可查看全部学员或题库。",
@@ -489,14 +481,7 @@
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
     "confirmRecord": "在预览中记录分数",
-    "revokeDelegation": "撤销示例作业委派",
-    "filters": {
-      "all": "所有可访问作业",
-      "waiting": "尚未首次评分",
-      "graded": "已有评分记录",
-      "delegated": "委派给当前审核者的作业"
-    },
-    "fullAttempts": "评阅完整作答"
+    "revokeDelegation": "撤销示例作业委派"
   },
   "management": {
     "title": "学员",

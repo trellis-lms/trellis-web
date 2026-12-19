@@ -725,17 +725,6 @@
     "emptyTitle": "Chưa có học viên",
     "emptyDescription": "Học viên sẽ xuất hiện ở đây sau khi ghi danh."
   },
-  "gradingPage": {
-    "title": "Grading",
-    "description": "Answers a person has to mark.",
-    "waitingCount": "{count, plural, one {# answer waiting} other {# answers waiting}}",
-    "submittedAt": "Submitted {date}",
-    "pointsOf": "{awarded} / {possible}",
-    "mark": "Mark",
-    "appendOnlyNote": "A mark is added, never overwritten, so the original stays on record.",
-    "emptyTitle": "Nothing to mark",
-    "emptyDescription": "Hand-marked answers land here when learners submit them."
-  },
   "analyticsPage": {
     "title": "Analytics",
     "description": "Where a cohort is strong, and where it is not.",

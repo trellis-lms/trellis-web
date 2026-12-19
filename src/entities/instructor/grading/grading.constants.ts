@@ -1,9 +1,4 @@
 export const GRADING_ACTIONS = { RECORD: "recordGrade" } as const;
-export const GRADING_FILTERS = {
-  ALL: "all",
-  WAITING: "waiting",
-  GRADED: "graded",
-} as const;
 export const GRADING_ERRORS = {
   SCORES: "gradingScores",
   REASON: "gradingReason",

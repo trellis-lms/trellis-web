@@ -10,6 +10,7 @@
  * Add a name to the list when a screen needs a new icon (`local/no-restricted-imports` enforces it).
  */
 export {
+  Archive,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
@@ -136,6 +137,7 @@ export {
   Underline,
   Upload,
   User,
+  UserPlus,
   Users,
   VideoOff,
   Volume2,

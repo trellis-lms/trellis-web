@@ -50,7 +50,7 @@ const DUAL_OVERVIEW: Overview = {
       area: "teaching",
       kind: "grading",
       deadline: "2026-12-14T12:00:00+07:00",
-      href: STUDIO_ROUTES.studioGrading,
+      href: STUDIO_ROUTES.studioExamRounds,
     },
     {
       id: "a3",

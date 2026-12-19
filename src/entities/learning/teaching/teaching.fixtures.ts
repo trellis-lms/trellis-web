@@ -1,14 +1,12 @@
-/** Sample teaching data: learners, the marking queue, skill gaps, assignments, assets. */
+/** Sample teaching data: learners, skill gaps, assignments, assets. */
 import { COURSE_LANGUAGES } from "../learning.constants";
 import {
   SCAN_STATES,
-  SUBMISSION_STATES,
   type AssetRow,
   type AssignmentRow,
   type CertificateRow,
   type SkillGapRow,
   type LearnerRow,
-  type SubmissionRow,
 } from "./teaching.types";
 
 export const LEARNERS: readonly LearnerRow[] = [
@@ -47,37 +45,6 @@ export const LEARNERS: readonly LearnerRow[] = [
     percentComplete: 91,
     lastActivityAt: "2026-01-27T06:02:00Z",
     isAtRisk: false,
-  },
-];
-
-export const SUBMISSIONS: readonly SubmissionRow[] = [
-  {
-    id: "sub-1",
-    learnerName: "Minh Pham",
-    assessmentTitle: "Unit 4 — Language in everyday life",
-    questionPrompt: "Write one sentence about your daily routine.",
-    submittedAt: "2026-01-26T13:38:00Z",
-    state: SUBMISSION_STATES.WAITING,
-    pointsPossible: 4,
-  },
-  {
-    id: "sub-2",
-    learnerName: "Dana Okafor",
-    assessmentTitle: "Unit 4 — Language in everyday life",
-    questionPrompt: "Write one sentence about your daily routine.",
-    submittedAt: "2026-01-26T15:10:00Z",
-    state: SUBMISSION_STATES.WAITING,
-    pointsPossible: 4,
-  },
-  {
-    id: "sub-3",
-    learnerName: "Aiko Tanaka",
-    assessmentTitle: "Unit 3 — Meetings",
-    questionPrompt: "Summarise the meeting in three sentences.",
-    submittedAt: "2026-01-22T09:00:00Z",
-    state: SUBMISSION_STATES.MARKED,
-    pointsPossible: 6,
-    pointsAwarded: 5,
   },
 ];
 

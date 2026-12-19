@@ -73,11 +73,9 @@ export function StudyPackLibrary({ area = CONTENT_AREAS.LEARNING }: { area?: Con
   );
   return (
     <section className="min-w-0 space-y-5">
-      <Button
-        variant="secondary"
-        label={tWorkbook("title")}
-        href={area === CONTENT_AREAS.LEARNING ? WORKBOOK_ROUTES.learning : WORKBOOK_ROUTES.teaching}
-      />
+      {area === CONTENT_AREAS.LEARNING ? (
+        <Button variant="secondary" label={tWorkbook("title")} href={WORKBOOK_ROUTES.learning} />
+      ) : null}
       <Button
         size="sm"
         variant="ghost"

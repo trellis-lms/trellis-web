@@ -38,7 +38,6 @@ export const STUDIO_ROUTES = {
   studioLearner: (id: string) => `/studio/learners/${encodeURIComponent(id)}`,
   studioLearners: "/studio/learners",
   studioSubmission: (id: string) => `/studio/grading/${encodeURIComponent(id)}`,
-  studioGrading: "/studio/grading",
   studioAnalytics: "/studio/analytics",
   studioAssignments: "/studio/assignments",
   studioCertificates: "/studio/certificates",

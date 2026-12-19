@@ -38,7 +38,7 @@ export function InstructorSubmissionPage({ submissionId }: { submissionId: strin
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header>
-        <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioGrading} />
+        <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioExamRounds} />
         <div className="mt-4 flex items-center gap-3">
           <Avatar name={submission.learnerName} size="lg" />
           <div className="min-w-0">

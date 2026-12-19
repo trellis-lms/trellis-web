@@ -429,21 +429,13 @@
   "grading": {
     "title": "Bài làm cần kiểm tra",
     "description": "Kiểm tra bài làm trong phạm vi được phân công. Quyền đọc bài, xem hướng dẫn chấm và ghi điểm được cấp riêng.",
-    "search": "Tìm học viên, bài kiểm tra hoặc khóa học",
-    "filter": "Trạng thái bài làm",
-    "queueSummary": "{count} bài trong phạm vi · {waiting} bài chưa được chấm",
     "graded": "Đã ghi điểm",
     "waiting": "Chờ kiểm tra",
     "score": "{score, number} / {max, number} điểm",
     "ungraded": "Chưa có điểm",
-    "open": "Xem bài làm",
     "submitted": "Nộp lúc {date}",
     "delegatedUntil": "Được ủy quyền đến {date}",
-    "empty": "Chưa có bài làm trong phạm vi phụ trách",
-    "emptyNote": "Hãy kiểm tra phân công giảng dạy hoặc phạm vi và thời hạn ủy quyền.",
-    "noMatches": "Không có bài làm phù hợp",
-    "noMatchesNote": "Hãy đổi từ khóa hoặc bộ lọc trạng thái.",
-    "back": "Về danh sách bài làm",
+    "back": "Về các lần giao đề",
     "detailTitle": "Bài làm của {name}",
     "delegatedScope": "Phạm vi bài làm được ủy quyền",
     "delegationNote": "Bạn được xem bài làm này trong {course} đến {date}. Quyền này không mở toàn bộ học viên hay ngân hàng câu hỏi.",
@@ -489,14 +481,7 @@
     "reviewLatest": "Tôi đã kiểm tra lịch sử điểm mới nhất và muốn thử lại với đề xuất này.",
     "confirm": "Tôi đã kiểm tra học viên, bài kiểm tra, các tiêu chí và thay đổi điểm.",
     "confirmRecord": "Ghi điểm trong mô phỏng",
-    "revokeDelegation": "Thu hồi ủy quyền bài làm mẫu",
-    "filters": {
-      "all": "Tất cả bài được phép xem",
-      "waiting": "Chưa chấm lần đầu",
-      "graded": "Đã ghi điểm",
-      "delegated": "Bài được ủy quyền cho góc nhìn này"
-    },
-    "fullAttempts": "Chấm toàn bộ bài kiểm tra"
+    "revokeDelegation": "Thu hồi ủy quyền bài làm mẫu"
   },
   "management": {
     "title": "Học viên",

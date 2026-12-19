@@ -86,7 +86,50 @@
     "clockInitial": "初始示例日期",
     "clockLater": "较晚示例日期 · 邀请已过期",
     "descriptionIntro": "创建并管理你的私人班级、邀请和学员。",
-    "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。"
+    "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。",
+    "noDescription": "暂无班级描述",
+    "standalone": "独立班级",
+    "liveRounds": "{count} 次布置进行中",
+    "stats": {
+      "students": "学生",
+      "rounds": "布置次数",
+      "average": "平均分",
+      "submissionRate": "交卷率"
+    },
+    "gradeValue": "{score, number, ::.#}/10",
+    "submissionRate": "交卷率",
+    "percent": "{value}%",
+    "noRoundsYet": "尚未给本班布置试卷",
+    "more": "+{count}",
+    "pendingPapers": "{count} 份待批改",
+    "lastActivity": "最近交卷 {time}",
+    "totalsLabel": "全部班级概览",
+    "totals": {
+      "students": "在读学生",
+      "pending": "待批改答卷",
+      "invites": "有效邀请码"
+    },
+    "tabs": {
+      "active": "授课中（{count}）",
+      "archived": "已归档（{count}）"
+    },
+    "search": "按班级名称或描述搜索",
+    "noMatches": "没有符合的班级",
+    "noMatchesNote": "换个关键词或查看另一个标签。",
+    "emptyTitle": "你还没有班级",
+    "emptyNote": "创建班级，把邀请码发给学生，再给全班布置试卷。",
+    "teacher": "教师：{name}",
+    "assignExam": "给本班布置试卷",
+    "students": "学生（{count}）",
+    "lastSubmitted": "最近交卷 {time}",
+    "neverSubmitted": "尚未交卷",
+    "handedIn": "已交 {submitted}/{total}",
+    "formerCount": "{count} 名已离班学生",
+    "formerRow": "{name} · {date} 离班",
+    "roundsTitle": "本班的布置",
+    "noRounds": "尚未布置试卷。打开一份试卷并选择“布置试卷”。",
+    "openInvites": "{count} 个有效",
+    "courseTitle": "关联课程"
   },
   "enrollment": {
     "title": "加入私人班级",

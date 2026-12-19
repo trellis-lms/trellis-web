@@ -39,10 +39,6 @@ export function frozenTone(isFrozen: boolean): BadgeTone {
   return isFrozen ? "warning" : "neutral";
 }
 
-export function submissionTone(isWaiting: boolean): BadgeTone {
-  return isWaiting ? "warning" : "success";
-}
-
 /** Badges that always carry the same tone, named so no screen spells one inline. */
 export const UNREAD_TONE: BadgeTone = "info";
 export const AT_RISK_TONE: BadgeTone = "warning";

@@ -82,11 +82,3 @@ export type RevisionOutcome =
   | { ok: true; submissionId?: string }
   | { ok: false; error: (typeof REVISION_ERRORS)[keyof typeof REVISION_ERRORS] };
 export type RevisionResult = { model: InstructorModel; outcome: RevisionOutcome };
-
-export const REVISION_QUEUE_FILTERS = {
-  ALL: "all",
-  PENDING: "pending",
-  REQUESTED: "requestedQueue",
-  OVERDUE: "overdue",
-  READY: "ready",
-} as const;

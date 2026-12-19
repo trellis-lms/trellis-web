@@ -429,21 +429,13 @@
   "grading": {
     "title": "Review learner work",
     "description": "Review only the learner work assigned to you. Reading, answer-key access and grading have separate permissions.",
-    "search": "Find a learner, assessment or course",
-    "filter": "Work status",
-    "queueSummary": "{count} visible submissions · {waiting} awaiting a first review",
     "graded": "Has a recorded score",
     "waiting": "Awaiting review",
     "score": "{score, number} / {max, number} points",
     "ungraded": "Not graded yet",
-    "open": "View learner work",
     "submitted": "Submitted {date}",
     "delegatedUntil": "Delegated access until {date}",
-    "empty": "No learner work is assigned to you",
-    "emptyNote": "Check your teaching assignment or the scope and expiry of your delegation.",
-    "noMatches": "No matching learner work",
-    "noMatchesNote": "Change the search or work-status filter.",
-    "back": "Back to review queue",
+    "back": "Back to exam rounds",
     "detailTitle": "Work submitted by {name}",
     "delegatedScope": "Access to this delegated submission",
     "delegationNote": "Your access covers this submission in {course} until {date}. It does not grant access to all learners or questions.",
@@ -489,14 +481,7 @@
     "reviewLatest": "I reviewed the latest grade history and want to retry my proposal.",
     "confirm": "I reviewed the learner, assessment, criteria and score impact.",
     "confirmRecord": "Record grade in preview",
-    "revokeDelegation": "Revoke sample submission delegations",
-    "filters": {
-      "all": "All permitted work",
-      "waiting": "Awaiting first score",
-      "graded": "Has recorded score",
-      "delegated": "Delegated to this reviewer"
-    },
-    "fullAttempts": "Review complete attempts"
+    "revokeDelegation": "Revoke sample submission delegations"
   },
   "management": {
     "title": "Learners",
