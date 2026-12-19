@@ -4,6 +4,7 @@
  * the same commands the screens use. Replaced by the video lesson contract when it lands.
  */
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
+import { RECALL_RATINGS } from "@/entities/learning/library/flashcard.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
 import {
@@ -12,7 +13,7 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
-import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
+import { applyVideoLessonCommand, applyVideoProgress, applyWordReview } from "./videoLessons.preview";
 import type { VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
 const STORY = {
@@ -36,7 +37,9 @@ const TEARS_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
   },
   { word: "worry", meaning: "lo lắng", sentence: "Nothing to worry about." },
 ];
-const STUDENTS = { HANA: "1021", MAI: "1025", OMAR: "1026" } as const;
+const STUDENTS = { MINH_ANH: "1002", HANA: "1021", MAI: "1025", OMAR: "1026" } as const;
+/** Minh Anh keeps three words and has already rated the first one, so the review page has both states. */
+const MINH_ANH_WORDS = 3;
 
 function unwrap(result: InstructorResult): InstructorModel {
   if (!result.ok) throw new Error(`Sample video step failed: ${result.error}`);
@@ -106,10 +109,34 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
     [STUDENTS.MAI, { assignmentId, kind: PA.DICTATE, cueIndex: TEARS_KEY_CUES[0] ?? 0, accuracy: 75 }],
     [STUDENTS.OMAR, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
     [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[0]?.id ?? "" }],
+    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
+    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[1] ?? 0 }],
+    ...tears.vocabulary
+      .slice(0, MINH_ANH_WORDS)
+      .map((word): [string, VideoProgressCommand] => [
+        STUDENTS.MINH_ANH,
+        { assignmentId, kind: PA.TOGGLE_WORD, wordId: word.id },
+      ]),
   ];
-  return work.reduce(
+  const worked = work.reduce(
     (current, [learnerId, command]) =>
       unwrap(applyVideoProgress(current, command, learnerId, STORY.WORKED_AT)),
     next,
+  );
+  const first = tears.vocabulary[0];
+  if (!first) return worked;
+  return unwrap(
+    applyWordReview(
+      worked,
+      {
+        lessonId: tears.id,
+        wordId: first.id,
+        clientReviewId: "sample-word-review-1",
+        rating: RECALL_RATINGS.GOOD,
+        expectedRevision: 0,
+      },
+      STUDENTS.MINH_ANH,
+      STORY.WORKED_AT,
+    ),
   );
 }

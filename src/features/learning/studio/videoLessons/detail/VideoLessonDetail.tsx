@@ -6,15 +6,18 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { SESSION_PANELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { Send } from "@/ui/icons/lucide";
 import { formatClock } from "@/features/learning/shared/learning.format";
 import { VIDEO_PROGRESS_STATES as STATE } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
   assignmentRoster,
   dictationAverage,
+  findQuiz,
   findVideoLesson,
   lessonFigures,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
@@ -151,6 +154,7 @@ function AssignmentCard({ assignment, lesson }: { assignment: VideoAssignment; l
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
   const rows = assignmentRoster(preview.model, assignment, lesson);
+  const quiz = findQuiz(preview.model, assignment);
   const done = rows.filter((row) => row.state === STATE.COMPLETED).length;
   const classNames = preview.model.teachingCohorts
     .filter((cohort) => assignment.cohortIds.includes(cohort.id))
@@ -170,6 +174,17 @@ function AssignmentCard({ assignment, lesson }: { assignment: VideoAssignment; l
           <p className="mt-1 text-xs text-fg-muted">
             {assignment.steps.map((step) => tSteps(`${step}.title`)).join(" · ")}
           </p>
+          {quiz ? (
+            <p className="mt-1 text-xs text-fg-muted">
+              {t("quiz")}{" "}
+              <Link
+                href={STUDIO_ROUTES.studioSession(quiz.id, SESSION_PANELS.RESULTS)}
+                className="font-medium text-fg-brand hover:underline"
+              >
+                {quiz.settings.name}
+              </Link>
+            </p>
+          ) : null}
         </div>
         <span className="text-sm font-semibold">{t("completed", { done, total: rows.length })}</span>
       </header>
@@ -180,14 +195,14 @@ function AssignmentCard({ assignment, lesson }: { assignment: VideoAssignment; l
             return (
               <li
                 key={row.learner.id}
-                className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_7rem_auto]"
+                className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_10rem_7rem_auto]"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={row.learner.name} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium">{row.learner.name}</span>
                     <span className="block text-xs text-fg-muted">
-                      {row.progress?.completedAt
+                      {row.state === STATE.COMPLETED && row.progress?.completedAt
                         ? t("completedAt", { date: formatDateTime(row.progress.completedAt, locale) })
                         : row.progress
                           ? t("lastActive", { date: formatDateTime(row.progress.updatedAt, locale) })
@@ -197,6 +212,9 @@ function AssignmentCard({ assignment, lesson }: { assignment: VideoAssignment; l
                 </span>
                 <span className="hidden text-xs text-fg-muted sm:block">
                   {t("steps", { done: row.stepsDone, total: assignment.steps.length })}
+                  {quiz ? (
+                    <span className="block">{t(row.quizDone ? "quizHandedIn" : "quizPending")}</span>
+                  ) : null}
                 </span>
                 <span className="hidden text-xs text-fg-muted sm:block">
                   {average === undefined ? t("noDictation") : t("dictation", { score: Math.round(average) })}

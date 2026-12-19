@@ -74,7 +74,12 @@
     "steps": "Các bước cần làm",
     "stepsNote": "Bài học được tính là hoàn thành khi học sinh làm xong mọi bước với mọi câu chính.",
     "cancel": "Huỷ",
-    "submit": "Giao bài"
+    "submit": "Giao bài",
+    "quiz": "Bài kiểm tra cuối bài",
+    "quizNote": "Không bắt buộc. Học sinh làm sau khi xong các bước; bài học chỉ tính là hoàn thành khi đã nộp bài này.",
+    "quizPickClasses": "Chọn lớp trước để xem các lần giao đề dùng được.",
+    "quizNone": "Không có bài kiểm tra",
+    "quizEmpty": "Chưa có lần giao đề nào đang mở cho tất cả các lớp đã chọn."
   },
   "steps": {
     "watch": {
@@ -115,7 +120,10 @@
     "steps": "{done}/{total} bước",
     "noDictation": "Chưa nghe chép",
     "dictation": "Nghe chép {score}%",
-    "noStudents": "Các lớp này chưa có học sinh."
+    "noStudents": "Các lớp này chưa có học sinh.",
+    "quiz": "Bài kiểm tra cuối bài:",
+    "quizHandedIn": "Đã nộp bài kiểm tra",
+    "quizPending": "Chưa nộp bài kiểm tra"
   },
   "student": {
     "playerLabel": "Video bài học",
@@ -140,7 +148,12 @@
     "noWords": "Bài học này chưa có từ vựng.",
     "wordsNote": "Lưu những từ bạn muốn ôn lại sau.",
     "save": "Lưu để ôn",
-    "saved": "Đã lưu"
+    "saved": "Đã lưu",
+    "quizChip": "Bài kiểm tra",
+    "quizTitle": "Bài kiểm tra cuối bài",
+    "quizReady": "Bạn đã làm xong các bước. Làm bài “{name}” để hoàn thành bài học.",
+    "quizLocked": "Làm xong các bước ở trên để mở bài “{name}”.",
+    "quizOpen": "Làm bài kiểm tra"
   },
   "classSection": {
     "title": "Bài học video",

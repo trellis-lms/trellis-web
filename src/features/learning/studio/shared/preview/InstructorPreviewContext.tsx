@@ -18,6 +18,7 @@ import type { PersonalClassCommand } from "@/entities/instructor/groups/teaching
 import type {
   VideoLessonCommand,
   VideoProgressCommand,
+  WordReviewCommand,
 } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type {
   AuthoredQuestion,
@@ -54,6 +55,8 @@ export type InstructorContextValue = {
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
   /** The signed-in student's work on a video lesson of one of their classes. */
   recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
+  /** Rates a word the signed-in student saved, as that student. */
+  reviewWord: (command: WordReviewCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;

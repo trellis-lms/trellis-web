@@ -11,7 +11,13 @@ import type { GradingSubmission, GradingRubric, GradingError } from "../grading/
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
 import type { OwnedQuestionBank } from "../questions/questionBank.types";
-import type { VideoAssignment, VideoLesson, VideoProgress } from "../videoLessons/videoLessons.types";
+import type {
+  VideoAssignment,
+  VideoLesson,
+  VideoProgress,
+  WordReview,
+  WordReviewLog,
+} from "../videoLessons/videoLessons.types";
 import type {
   INSTRUCTOR_CAPABILITIES,
   INSTRUCTOR_ERRORS,
@@ -53,6 +59,8 @@ export type InstructorModel = {
   videoLessons: VideoLesson[];
   videoAssignments: VideoAssignment[];
   videoProgress: VideoProgress[];
+  wordReviews: WordReview[];
+  wordReviewLog: WordReviewLog[];
   videoSequence: number;
 };
 export type InstructorActor = {

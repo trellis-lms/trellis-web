@@ -39,7 +39,34 @@
     "noWindow": "随时可做",
     "viewResult": "查看成绩",
     "notFoundTitle": "找不到这次布置",
-    "notFoundNote": "这次布置不存在,或不属于你。"
+    "notFoundNote": "这次布置不存在,或不属于你。",
+    "anytime": "随时开放",
+    "neverCloses": "不关闭",
+    "late": {
+      "reject": "不接受迟交",
+      "untilClose": "关闭前可迟交"
+    },
+    "minutes": "{count} 分钟",
+    "unlimited": "不限",
+    "attemptsOf": "已用 {used}/{max} 次",
+    "attemptsOpen": "已用 {used} 次 · 不限",
+    "paper": "{count} 题 · {maximum, number, ::.#} 分",
+    "teacher": "教师：{name}",
+    "lessonQuiz": "这是视频课“{title}”的课后测验。重新打开课程",
+    "purpose": "目的",
+    "modes": {
+      "exam": "考试",
+      "practice": "练习",
+      "homework": "作业"
+    },
+    "facts": {
+      "opens": "开放时间",
+      "closes": "关闭时间",
+      "due": "截止时间",
+      "duration": "答题时长",
+      "attempts": "作答次数",
+      "paper": "试卷"
+    }
   },
   "results": {
     "title": "成绩",
@@ -69,5 +96,17 @@
     "outOf": "满分 {maximum} 分",
     "feedback": "老师评语",
     "answersWithheld": "老师暂未公布各题得分和答案。"
+  },
+  "paper": {
+    "title": "作答",
+    "start": "开始作答",
+    "continue": "继续作答",
+    "again": "开始新一次作答",
+    "restricted": "你在本次考试中受到限制。如需作答，请联系老师。",
+    "noAttemptsLeft": "你的作答次数已用完。",
+    "attempts": "作答记录",
+    "startedAt": "开始于 {date}",
+    "submittedAt": "提交于 {date}",
+    "waiting": "等待结果"
   }
 }

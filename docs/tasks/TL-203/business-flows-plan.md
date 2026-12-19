@@ -1,6 +1,6 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). P0 and P1 are committed; P2 (sidebars and removal) and P3 (video lessons) are Done (uncommitted); P4 is next.
+Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is in progress (uncommitted): the teacher's student page and the review page are done; the end-of-lesson quiz is next.
 
 ## 1. Why
 
@@ -252,11 +252,11 @@ Done when one walk takes a lesson from link → assignment → student completio
 
 ### P4 Results and review (C5.3, C6.4, C7)
 
-| Task                                                                                           | Files                                         |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Student results list and detail with feedback, per release rules                               | `learner/results/`                            |
-| Review: games and flashcards from attempted exams (reuse the `examText` games) and saved words | `learner/review/`                             |
-| Teacher student page: rounds and lessons across classes                                        | `studio/learners/InstructorLearnerDetail.tsx` |
+| Task                                                                                                               | Files                                         |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Student results list and detail with feedback, per release rules                                                   | `learner/results/`                            |
+| Review: due flashcards, words saved from video lessons, released papers to reread (done; games from exams not yet) | `learner/review/`                             |
+| Teacher student page: rounds and lessons across classes (done)                                                     | `studio/learners/InstructorLearnerDetail.tsx` |
 
 ### P5 Messages and notifications (C8), then the full walk
 

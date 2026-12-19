@@ -4,6 +4,9 @@ import {
   LEARNER_ROUND_STATUSES as ROUND,
 } from "@/entities/learning/assessment/learnerRounds.constants";
 import { INSTRUCTOR_ERRORS } from "../model/instructor.constants";
+import { SESSION_STATES } from "../sessions/assessmentSession.constants";
+import { SUBMITTED_STATUSES, participationStatus } from "../sessions/assessmentSession.selectors";
+import type { AssessmentSession } from "../sessions/assessmentSession.types";
 import type { InstructorError, InstructorModel } from "../model/instructor.types";
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import {
@@ -12,9 +15,21 @@ import {
   type VideoProgressState,
   type VideoStep,
 } from "./videoLessons.constants";
-import type { VideoAssignment, VideoLesson, VideoProgress } from "./videoLessons.types";
+import type { RecallRating } from "@/entities/learning/library/flashcard.types";
+import type {
+  VideoAssignment,
+  VideoLesson,
+  VideoLessonWord,
+  VideoProgress,
+  WordReview,
+} from "./videoLessons.types";
 
 const PERCENT = 100;
+const QUIZ_EXCLUDED_STATES: ReadonlySet<string> = new Set([
+  SESSION_STATES.CANCELLED,
+  SESSION_STATES.ARCHIVED,
+  SESSION_STATES.CLOSED,
+]);
 const VIDEO_ERROR_KEYS: readonly string[] = Object.values(INSTRUCTOR_ERRORS);
 
 export type VideoLessonErrorKey = (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS];
@@ -72,9 +87,41 @@ export function progressState(
   assignment: VideoAssignment,
   lesson: VideoLesson,
   progress: VideoProgress | undefined,
+  quizHandedIn = true,
 ): VideoProgressState {
-  if (progress?.completedAt || isAssignmentComplete(assignment, lesson, progress)) return STATE.COMPLETED;
+  const stepsDone = Boolean(progress?.completedAt) || isAssignmentComplete(assignment, lesson, progress);
+  if (stepsDone && quizHandedIn) return STATE.COMPLETED;
   return progress ? STATE.STARTED : STATE.NOT_STARTED;
+}
+
+/** Exam rounds that cover every given class and still take hand-ins: what a video lesson may end with. */
+export function quizCandidates(model: InstructorModel, cohortIds: readonly string[]): AssessmentSession[] {
+  return model.assessmentSessions.filter(
+    (session) =>
+      !QUIZ_EXCLUDED_STATES.has(session.state) &&
+      cohortIds.length > 0 &&
+      cohortIds.every((id) => session.participants.some((p) => p.cohortId === id)),
+  );
+}
+
+export function findQuiz(model: InstructorModel, assignment: VideoAssignment): AssessmentSession | undefined {
+  return assignment.quizSessionId
+    ? model.assessmentSessions.find((session) => session.id === assignment.quizSessionId)
+    : undefined;
+}
+
+/** True when the assignment has no quiz, or the student has handed its paper in. */
+export function quizHandedIn(
+  model: InstructorModel,
+  assignment: VideoAssignment,
+  learnerId: string,
+): boolean {
+  const quiz = findQuiz(model, assignment);
+  if (!assignment.quizSessionId) return true;
+  const participant = quiz?.participants.find((p) => p.userId === learnerId);
+  return Boolean(
+    quiz && participant && SUBMITTED_STATUSES.has(participationStatus(model, quiz, participant)),
+  );
 }
 
 export type VideoRosterRow = {
@@ -83,6 +130,8 @@ export type VideoRosterRow = {
   progress: VideoProgress | undefined;
   state: VideoProgressState;
   stepsDone: number;
+  /** True when the assignment has no quiz or this student handed it in. */
+  quizDone: boolean;
 };
 
 /** Every student of the assigned classes, once each, with where they stand. */
@@ -98,11 +147,13 @@ export function assignmentRoster(
     .filter(({ learner }) => (seen.has(learner.id) ? false : (seen.add(learner.id), true)))
     .map(({ learner, cohort }) => {
       const progress = progressOf(model, assignment.id, learner.id);
+      const quizDone = quizHandedIn(model, assignment, learner.id);
       return {
         learner,
         cohort,
         progress,
-        state: progressState(assignment, lesson, progress),
+        quizDone,
+        state: progressState(assignment, lesson, progress, quizDone),
         stepsDone: assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length,
       };
     });
@@ -149,7 +200,7 @@ export function learnerVideoRounds(
     );
     if (!lesson || !cohort) return [];
     const progress = progressOf(model, assignment.id, learnerId);
-    const state = progressState(assignment, lesson, progress);
+    const state = progressState(assignment, lesson, progress, quizHandedIn(model, assignment, learnerId));
     const status =
       state === STATE.COMPLETED
         ? ROUND.HANDED_IN
@@ -158,7 +209,7 @@ export function learnerVideoRounds(
           : state === STATE.STARTED
             ? ROUND.IN_PROGRESS
             : ROUND.TO_DO;
-    const completedAt = progress?.completedAt;
+    const completedAt = state === STATE.COMPLETED ? progress?.completedAt : undefined;
     return [
       {
         id: assignment.id,
@@ -175,4 +226,59 @@ export function learnerVideoRounds(
       },
     ];
   });
+}
+
+export type SavedVideoWord = {
+  word: VideoLessonWord;
+  lesson: VideoLesson;
+  assignmentId: string;
+  savedAt: string;
+};
+
+/** The words a student kept from their video lessons, newest first; a word saved twice counts once. */
+export function savedVideoWords(model: InstructorModel, learnerId: string): SavedVideoWord[] {
+  const seen = new Set<string>();
+  return model.videoProgress
+    .filter((progress) => progress.learnerId === learnerId)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .flatMap((progress) => {
+      const assignment = model.videoAssignments.find((item) => item.id === progress.assignmentId);
+      const lesson = assignment && findVideoLesson(model, assignment.lessonId);
+      if (!assignment || !lesson) return [];
+      return progress.savedWordIds.flatMap((wordId) => {
+        const word = lesson.vocabulary.find((item) => item.id === wordId);
+        const key = `${lesson.id}:${wordId}`;
+        if (!word || seen.has(key)) return [];
+        seen.add(key);
+        return [{ word, lesson, assignmentId: assignment.id, savedAt: progress.updatedAt }];
+      });
+    });
+}
+
+export type ReviewCard = SavedVideoWord & { dueAt: string; revision: number; lastRating?: RecallRating };
+
+export function findWordReview(
+  model: InstructorModel,
+  learnerId: string,
+  lessonId: string,
+  wordId: string,
+): WordReview | undefined {
+  return model.wordReviews.find(
+    (item) => item.learnerId === learnerId && item.lessonId === lessonId && item.wordId === wordId,
+  );
+}
+
+/** Every saved word as a card: a word never rated is due from the moment it was saved. */
+export function reviewCards(model: InstructorModel, learnerId: string): ReviewCard[] {
+  return savedVideoWords(model, learnerId)
+    .map((saved) => {
+      const review = findWordReview(model, learnerId, saved.lesson.id, saved.word.id);
+      return {
+        ...saved,
+        dueAt: review?.dueAt ?? saved.savedAt,
+        revision: review?.revision ?? 0,
+        lastRating: review?.lastRating,
+      };
+    })
+    .sort((a, b) => a.dueAt.localeCompare(b.dueAt));
 }

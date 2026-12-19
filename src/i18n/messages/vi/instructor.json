@@ -410,7 +410,28 @@
       "total": "Học sinh",
       "active": "Đang học",
       "suspended": "Tạm dừng"
-    }
+    },
+    "stats": {
+      "rounds": "Lần giao đề",
+      "handedIn": "Đã nộp",
+      "average": "Điểm trung bình (thang 10)",
+      "videos": "Bài học video xong"
+    },
+    "ofTotal": "{done}/{total}",
+    "grade": "{value, number, ::.0}",
+    "toGrade": "{count} bài chờ chấm",
+    "lastActivity": "Hoạt động gần nhất {time}",
+    "noActivity": "Chưa có hoạt động nào",
+    "classesTitle": "Lớp đang học",
+    "roundsTitle": "Đề thi được giao",
+    "handedInAt": "Nộp lúc {date}",
+    "dueAt": "Hạn {date}",
+    "score": "{score, number, ::.#}/{maximum, number}",
+    "noRounds": "Chưa được giao đề thi nào",
+    "noRoundsNote": "Giao một đề thi cho lớp của học sinh, bài làm sẽ hiện ở đây.",
+    "videosTitle": "Bài học video",
+    "noVideos": "Chưa được giao bài học video nào",
+    "noVideosNote": "Giao một bài học video cho lớp của học sinh để theo dõi tiến độ ở đây."
   },
   "activity": {
     "title": "Nhật ký giảng dạy",

@@ -74,7 +74,12 @@
     "steps": "需完成的步骤",
     "stepsNote": "每个重点句的所有步骤都完成后，这节课才算完成。",
     "cancel": "取消",
-    "submit": "布置"
+    "submit": "布置",
+    "quiz": "课后测验",
+    "quizNote": "可选。学生完成各步骤后参加测验；交卷后本课才算完成。",
+    "quizPickClasses": "请先选择班级，再查看可用的考试场次。",
+    "quizNone": "不设测验",
+    "quizEmpty": "没有覆盖所选全部班级且仍开放的考试场次。"
   },
   "steps": {
     "watch": {
@@ -115,7 +120,10 @@
     "steps": "{done}/{total} 步",
     "noDictation": "无听写",
     "dictation": "听写 {score}%",
-    "noStudents": "这些班级还没有学生。"
+    "noStudents": "这些班级还没有学生。",
+    "quiz": "课后测验：",
+    "quizHandedIn": "测验已交",
+    "quizPending": "测验未交"
   },
   "student": {
     "playerLabel": "课程视频",
@@ -140,7 +148,12 @@
     "noWords": "这节课没有单词。",
     "wordsNote": "保存想以后复习的单词。",
     "save": "保存以便复习",
-    "saved": "已保存"
+    "saved": "已保存",
+    "quizChip": "测验",
+    "quizTitle": "课后测验",
+    "quizReady": "你已完成各步骤。参加“{name}”以完成本课。",
+    "quizLocked": "完成上面的步骤后即可开始“{name}”。",
+    "quizOpen": "开始测验"
   },
   "classSection": {
     "title": "视频课",

@@ -39,7 +39,34 @@
     "noWindow": "Open any time",
     "viewResult": "View result",
     "notFoundTitle": "Assignment not found",
-    "notFoundNote": "This assignment does not exist or is not for you."
+    "notFoundNote": "This assignment does not exist or is not for you.",
+    "anytime": "Open any time",
+    "neverCloses": "Does not close",
+    "late": {
+      "reject": "Late work is not accepted",
+      "untilClose": "Late work accepted until it closes"
+    },
+    "minutes": "{count} minutes",
+    "unlimited": "No limit",
+    "attemptsOf": "{used} of {max} attempts used",
+    "attemptsOpen": "{used} used · no limit",
+    "paper": "{count} questions · {maximum, number, ::.#} points",
+    "teacher": "Teacher: {name}",
+    "lessonQuiz": "This is the end-of-lesson quiz of the video lesson “{title}”. Open the lesson again",
+    "purpose": "Purpose",
+    "modes": {
+      "exam": "Exam",
+      "practice": "Practice",
+      "homework": "Homework"
+    },
+    "facts": {
+      "opens": "Opens",
+      "closes": "Closes",
+      "due": "Due",
+      "duration": "Time to answer",
+      "attempts": "Attempts",
+      "paper": "Paper"
+    }
   },
   "results": {
     "title": "Results",
@@ -69,5 +96,17 @@
     "outOf": "Up to {maximum} points",
     "feedback": "Teacher's feedback",
     "answersWithheld": "Your teacher has not published the points and answers per question."
+  },
+  "paper": {
+    "title": "Your paper",
+    "start": "Start the paper",
+    "continue": "Continue the paper",
+    "again": "Start a new attempt",
+    "restricted": "You are restricted in this round. Ask your teacher if you need to take it.",
+    "noAttemptsLeft": "You have used all your attempts.",
+    "attempts": "Your attempts",
+    "startedAt": "Started {date}",
+    "submittedAt": "Handed in {date}",
+    "waiting": "Waiting for results"
   }
 }

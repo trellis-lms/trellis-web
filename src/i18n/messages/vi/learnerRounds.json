@@ -39,7 +39,34 @@
     "noWindow": "Mở bất cứ lúc nào",
     "viewResult": "Xem kết quả",
     "notFoundTitle": "Không tìm thấy lần giao đề",
-    "notFoundNote": "Lần giao đề này không tồn tại hoặc không dành cho bạn."
+    "notFoundNote": "Lần giao đề này không tồn tại hoặc không dành cho bạn.",
+    "anytime": "Mở bất cứ lúc nào",
+    "neverCloses": "Không đóng",
+    "late": {
+      "reject": "Không nhận bài nộp muộn",
+      "untilClose": "Nhận bài muộn đến khi đóng"
+    },
+    "minutes": "{count} phút",
+    "unlimited": "Không giới hạn",
+    "attemptsOf": "Đã dùng {used}/{max} lượt",
+    "attemptsOpen": "Đã dùng {used} lượt · không giới hạn",
+    "paper": "{count} câu · {maximum, number, ::.#} điểm",
+    "teacher": "Giáo viên: {name}",
+    "lessonQuiz": "Đây là bài kiểm tra cuối bài của bài học video “{title}”. Mở lại bài học",
+    "purpose": "Mục đích",
+    "modes": {
+      "exam": "Bài thi",
+      "practice": "Luyện tập",
+      "homework": "Bài tập về nhà"
+    },
+    "facts": {
+      "opens": "Mở lúc",
+      "closes": "Đóng lúc",
+      "due": "Hạn nộp",
+      "duration": "Thời gian làm bài",
+      "attempts": "Số lượt làm",
+      "paper": "Đề thi"
+    }
   },
   "results": {
     "title": "Kết quả",
@@ -69,5 +96,17 @@
     "outOf": "Tối đa {maximum} điểm",
     "feedback": "Nhận xét của giáo viên",
     "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án."
+  },
+  "paper": {
+    "title": "Làm bài",
+    "start": "Bắt đầu làm bài",
+    "continue": "Tiếp tục làm bài",
+    "again": "Làm lượt mới",
+    "restricted": "Bạn đang bị hạn chế ở lần giao đề này. Hỏi giáo viên nếu cần làm bài.",
+    "noAttemptsLeft": "Bạn đã dùng hết số lượt làm bài.",
+    "attempts": "Các lượt làm",
+    "startedAt": "Bắt đầu {date}",
+    "submittedAt": "Nộp {date}",
+    "waiting": "Chờ kết quả"
   }
 }

@@ -33,6 +33,8 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     videoLessons: [],
     videoAssignments: [],
     videoProgress: [],
+    wordReviews: [],
+    wordReviewLog: [],
     videoSequence: 1,
   };
 }

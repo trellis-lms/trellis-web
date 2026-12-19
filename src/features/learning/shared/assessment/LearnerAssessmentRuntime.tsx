@@ -1,7 +1,13 @@
 "use client";
 import { StructuredResponseInput } from "./StructuredResponseInput";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Icon } from "@astryxdesign/core/Icon";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime } from "@/shared/lib/format";
+import { Play } from "@/ui/icons/lucide";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
@@ -16,131 +22,188 @@ import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentR
 import type { RuntimeResponse, RuntimeError } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-/** A class round opened from the student's assignments, whose page already shows the round's name and class. */
+const ATTEMPT_BADGES = {
+  [S.ACTIVE]: "info",
+  [S.SUBMITTED]: "success",
+  [S.EXPIRED]: "warning",
+  [S.INVALIDATED]: "error",
+} as const;
+const attemptBadge = (state: string) =>
+  (ATTEMPT_BADGES as Record<string, "info" | "success" | "warning" | "error">)[state] ?? "neutral";
+
+/** A class round opened from the student's assignments; the page above already shows its rules and window. */
 export function LearnerAssessmentRuntime({ roundId }: { roundId: string }) {
   const runtime = useAssessmentRuntime(),
-    t = useTranslations("importFirst.runtime");
+    t = useTranslations("importFirst.runtime"),
+    tPaper = useTranslations("learnerRounds.paper"),
+    locale = useLocale() as Locale;
   const [error, setError] = useState<RuntimeError | null>(null),
     [busy, setBusy] = useState(false);
   const shown = runtime.deliveries.filter((s) => s.id === roundId);
   return (
     <section className="min-w-0 space-y-4" aria-label={t("assigned")}>
       {!shown.length ? <EmptyState title={t("empty")} /> : null}
-      {shown.map((session) => (
-        <section
-          key={session.id}
-          className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4"
-        >
-          <p className="text-xs text-fg-muted">
-            {t("limits", {
-              duration: session.durationMinutes ?? t("unlimited"),
-              attempts: session.maxAttempts ?? t("unlimited"),
-            })}
-          </p>
-          {session.opensAt ? (
-            <p className="text-xs text-fg-muted">
-              {t("window", { opens: session.opensAt, closes: session.closesAt })}
-            </p>
-          ) : null}
-          {session.dueAt ? (
-            <p className="text-xs text-fg-muted">
-              {t("deadline", { date: session.dueAt, policy: t(session.lateSubmission) })}
-            </p>
-          ) : null}
-          <Button
-            variant="primary"
-            label={t("start")}
-            isDisabled={busy || session.restricted}
-            onClick={async () => {
-              setBusy(true);
-              setError(null);
-              const result = await runtime.run(
-                { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
-                runtime.generation,
-              );
-              if (!result.ok) setError(result.error);
-              setBusy(false);
-            }}
-          />
-          <ol className="space-y-4">
-            {session.history.map((attempt, index) => (
-              <li key={attempt.id} className="min-w-0 space-y-3 border-t border-border pt-4">
-                <p className="font-medium">
-                  {t("attempt", { number: index + 1 })} · {t(attempt.state)}
-                </p>
-                <p className="text-xs break-all text-fg-muted">{t("attemptId", { id: attempt.id })}</p>
-                {attempt.expiresAt ? (
-                  <p className="text-xs text-fg-muted">{t("expires", { date: attempt.expiresAt })}</p>
-                ) : null}
-                {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
-                  <RuntimeAnswerForm
-                    key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
-                    session={session}
-                    attempt={attempt}
-                  />
-                ) : null}
-                {attempt.receipt ? (
-                  <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
-                ) : null}
-                {attempt.score !== undefined ? (
-                  <p className="font-semibold">
-                    {t("score", { score: attempt.score, maximum: attempt.maximum ?? 0 })}
+      {shown.map((session) => {
+        const active = session.history.find((attempt) => attempt.state === S.ACTIVE);
+        const outOfAttempts =
+          !active && session.maxAttempts != null && session.history.length >= session.maxAttempts;
+        const startLabel = active
+          ? tPaper("continue")
+          : session.history.length
+            ? tPaper("again")
+            : tPaper("start");
+        return (
+          <div key={session.id} className="flex min-w-0 flex-col gap-4">
+            {!active ? (
+              <section className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h2 className="text-lg font-semibold">{tPaper("title")}</h2>
+                  <p className="mt-1 text-sm text-fg-muted">
+                    {session.restricted
+                      ? tPaper("restricted")
+                      : outOfAttempts
+                        ? tPaper("noAttemptsLeft")
+                        : t("saveNote")}
                   </p>
-                ) : attempt.state === S.SUBMITTED ? (
-                  <p className="text-sm text-fg-muted">{t("withheld")}</p>
-                ) : null}
-                {attempt.releasedResponses ? (
-                  <ol className="list-inside list-decimal text-sm">
-                    {attempt.releasedResponses.map((r) => (
-                      <li key={r.revisionId} className="whitespace-pre-wrap">
-                        {r.text ||
-                          r.structuredText ||
-                          [
-                            ...r.options,
-                            ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
-                            ...(r.orderedIds ?? []),
-                          ].join(" · ")}
+                </div>
+                {outOfAttempts ? null : (
+                  <span className="shrink-0 self-start sm:self-center">
+                    <Button
+                      variant="primary"
+                      icon={<Icon icon={Play} size="sm" />}
+                      label={startLabel}
+                      isDisabled={busy || session.restricted || outOfAttempts}
+                      isLoading={busy}
+                      onClick={async () => {
+                        setBusy(true);
+                        setError(null);
+                        const result = await runtime.run(
+                          { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
+                          runtime.generation,
+                        );
+                        if (!result.ok) setError(result.error);
+                        setBusy(false);
+                      }}
+                    />
+                  </span>
+                )}
+              </section>
+            ) : null}
+            {session.history.length ? (
+              <section className="min-w-0 space-y-3">
+                <h2 className="text-lg font-semibold">{tPaper("attempts")}</h2>
+                <ol className="flex min-w-0 flex-col gap-3">
+                  {session.history.toReversed().map((attempt) => {
+                    const number = session.history.indexOf(attempt) + 1;
+                    return (
+                      <li
+                        key={attempt.id}
+                        className="min-w-0 space-y-3 rounded-card border border-border bg-surface p-5"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div className="min-w-0 space-y-1">
+                            <p className="flex flex-wrap items-center gap-2 font-semibold">
+                              {t("attempt", { number })}
+                              <Badge variant={attemptBadge(attempt.state)} label={t(attempt.state)} />
+                            </p>
+                            <p className="text-xs text-fg-muted">
+                              {[
+                                attempt.startedAt
+                                  ? tPaper("startedAt", { date: formatDateTime(attempt.startedAt, locale) })
+                                  : null,
+                                attempt.submittedAt
+                                  ? tPaper("submittedAt", {
+                                      date: formatDateTime(attempt.submittedAt, locale),
+                                    })
+                                  : attempt.expiresAt
+                                    ? t("expires", { date: formatDateTime(attempt.expiresAt, locale) })
+                                    : null,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </p>
+                          </div>
+                          {attempt.score !== undefined ? (
+                            <span
+                              className={`text-2xl font-semibold ${scoreTone(attempt.score, attempt.maximum ?? 0)}`}
+                            >
+                              {t("score", { score: attempt.score, maximum: attempt.maximum ?? 0 })}
+                            </span>
+                          ) : attempt.state === S.SUBMITTED ? (
+                            <Badge variant="warning" label={tPaper("waiting")} />
+                          ) : null}
+                        </div>
+                        {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
+                          <RuntimeAnswerForm
+                            key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
+                            session={session}
+                            attempt={attempt}
+                          />
+                        ) : null}
+                        {attempt.state === S.SUBMITTED && attempt.score === undefined ? (
+                          <p className="text-sm text-fg-muted">{t("withheld")}</p>
+                        ) : null}
+                        {attempt.releasedResponses ? (
+                          <ol className="list-inside list-decimal text-sm">
+                            {attempt.releasedResponses.map((r) => (
+                              <li key={r.revisionId} className="whitespace-pre-wrap">
+                                {r.text ||
+                                  r.structuredText ||
+                                  [
+                                    ...r.options,
+                                    ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
+                                    ...(r.orderedIds ?? []),
+                                  ].join(" · ")}
+                              </li>
+                            ))}
+                          </ol>
+                        ) : null}
+                        {attempt.answers ? (
+                          <section>
+                            <h4 className="font-medium">{t("answers")}</h4>
+                            <ol className="list-inside list-decimal text-sm">
+                              {attempt.answers.map((a) => (
+                                <li key={a.revisionId}>
+                                  {[
+                                    ...(a.structuredText ? [a.structuredText] : []),
+                                    ...a.options,
+                                    ...a.accepted,
+                                    ...(!a.structuredText
+                                      ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
+                                      : []),
+                                    ...(!a.structuredText ? (a.orderedIds ?? []) : []),
+                                  ].join(" · ") || t("manual")}
+                                </li>
+                              ))}
+                            </ol>
+                          </section>
+                        ) : null}
+                        {attempt.explanations ? (
+                          <section>
+                            <h4 className="font-medium">{t("explanations")}</h4>
+                            <ol className="list-inside list-decimal text-sm">
+                              {attempt.explanations.map((e) => (
+                                <li key={e.revisionId} className="whitespace-pre-wrap">
+                                  {e.text}
+                                </li>
+                              ))}
+                            </ol>
+                          </section>
+                        ) : null}
+                        {attempt.receipt ? (
+                          <p className="text-xs break-all text-fg-subtle">
+                            {t("receipt", { id: attempt.receipt })}
+                          </p>
+                        ) : null}
                       </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {attempt.answers ? (
-                  <section>
-                    <h4 className="font-medium">{t("answers")}</h4>
-                    <ol className="list-inside list-decimal text-sm">
-                      {attempt.answers.map((a) => (
-                        <li key={a.revisionId}>
-                          {[
-                            ...(a.structuredText ? [a.structuredText] : []),
-                            ...a.options,
-                            ...a.accepted,
-                            ...(!a.structuredText
-                              ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
-                              : []),
-                            ...(!a.structuredText ? (a.orderedIds ?? []) : []),
-                          ].join(" · ") || t("manual")}
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                ) : null}
-                {attempt.explanations ? (
-                  <section>
-                    <h4 className="font-medium">{t("explanations")}</h4>
-                    <ol className="list-inside list-decimal text-sm">
-                      {attempt.explanations.map((e) => (
-                        <li key={e.revisionId} className="whitespace-pre-wrap">
-                          {e.text}
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+                    );
+                  })}
+                </ol>
+              </section>
+            ) : null}
+          </div>
+        );
+      })}
       {error ? (
         <p role="alert" className="text-sm text-danger">
           {t(error)}

@@ -8,7 +8,7 @@ import { Tab, TabList } from "@astryxdesign/core/TabList";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { BookmarkCheck, BookmarkPlus, CircleCheck, Mic, Volume2 } from "@/ui/icons/lucide";
+import { BookmarkCheck, BookmarkPlus, CircleCheck, FileText, Lock, Mic, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import {
@@ -18,7 +18,9 @@ import {
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
   findVideoLesson,
+  findQuiz,
   isAssignmentComplete,
+  quizHandedIn,
   isStepDone,
   progressOf,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
@@ -66,7 +68,10 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
       : (assignment.steps.find((step) => !isStepDone(step, lesson, progress)) ?? WORDS_TAB);
   const isOpen = Date.parse(preview.classNow) >= Date.parse(assignment.opensAt);
   const done = assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length;
-  const complete = isAssignmentComplete(assignment, lesson, progress);
+  const stepsComplete = isAssignmentComplete(assignment, lesson, progress);
+  const quiz = findQuiz(preview.model, assignment);
+  const quizDone = quizHandedIn(preview.model, assignment, learnerId);
+  const complete = stepsComplete && quizDone;
   const record = (command: Parameters<typeof preview.recordVideoProgress>[0]) =>
     preview.recordVideoProgress(command);
   const play = (cue: TranscriptSegment) =>
@@ -99,6 +104,17 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
               </li>
             );
           })}
+          {quiz ? (
+            <li
+              className={cn(
+                "flex items-center gap-1.5 rounded-control px-2 py-1 text-xs",
+                quizDone ? "bg-success-subtle" : "bg-surface-sunken text-fg-muted",
+              )}
+            >
+              {quizDone ? <Icon icon={CircleCheck} size="sm" /> : null}
+              {t("quizChip")}
+            </li>
+          ) : null}
         </ol>
       </header>
 
@@ -107,6 +123,32 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
           <Icon icon={CircleCheck} size="sm" />
           {t("completed")}
         </p>
+      ) : null}
+
+      {quiz && isOpen && !quizDone ? (
+        <section
+          className={cn(
+            "flex min-w-0 flex-col gap-3 rounded-card border border-border p-4 sm:flex-row sm:items-center sm:justify-between",
+            stepsComplete ? "bg-info-subtle" : "bg-surface",
+          )}
+        >
+          <div className="flex min-w-0 items-start gap-3">
+            <Icon icon={stepsComplete ? FileText : Lock} size="md" color="secondary" />
+            <div className="min-w-0">
+              <h2 className="font-semibold">{t("quizTitle")}</h2>
+              <p className="mt-1 text-sm text-fg-muted">
+                {stepsComplete
+                  ? t("quizReady", { name: quiz.settings.name })
+                  : t("quizLocked", { name: quiz.settings.name })}
+              </p>
+            </div>
+          </div>
+          {stepsComplete ? (
+            <span className="shrink-0 self-start sm:self-center">
+              <Button variant="primary" label={t("quizOpen")} href={LEARNING_ROUTES.assignment(quiz.id)} />
+            </span>
+          ) : null}
+        </section>
       ) : null}
 
       {!isOpen ? (

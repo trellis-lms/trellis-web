@@ -410,7 +410,28 @@
       "total": "学生",
       "active": "在学",
       "suspended": "已暂停"
-    }
+    },
+    "stats": {
+      "rounds": "考试场次",
+      "handedIn": "已提交",
+      "average": "平均分（10 分制）",
+      "videos": "已完成视频课"
+    },
+    "ofTotal": "{done}/{total}",
+    "grade": "{value, number, ::.0}",
+    "toGrade": "{count} 份待批改",
+    "lastActivity": "最近活动 {time}",
+    "noActivity": "暂无活动",
+    "classesTitle": "所在班级",
+    "roundsTitle": "布置的考试",
+    "handedInAt": "提交于 {date}",
+    "dueAt": "截止 {date}",
+    "score": "{score, number, ::.#}/{maximum, number}",
+    "noRounds": "尚未布置考试",
+    "noRoundsNote": "给该学生所在班级布置考试后，作答会显示在这里。",
+    "videosTitle": "视频课",
+    "noVideos": "尚未布置视频课",
+    "noVideosNote": "给该学生所在班级布置视频课后，可在这里跟进进度。"
   },
   "activity": {
     "title": "教学活动记录",

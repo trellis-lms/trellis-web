@@ -12,12 +12,22 @@ import {
   VIDEO_PROGRESS_ACTIONS as PA,
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
-import { findVideoLesson, isAssignmentComplete, progressOf } from "./videoLessons.selectors";
+import { recallDueAt } from "@/entities/learning/library/flashcard.preview";
+import {
+  findVideoLesson,
+  isAssignmentComplete,
+  progressOf,
+  quizCandidates,
+  reviewCards,
+} from "./videoLessons.selectors";
 import type {
   VideoLessonCommand,
   VideoLessonDraft,
   VideoProgress,
   VideoProgressCommand,
+  WordReview,
+  WordReviewCommand,
+  WordReviewLog,
 } from "./videoLessons.types";
 
 const MAX_ACCURACY = 100;
@@ -100,6 +110,12 @@ export function applyVideoLessonCommand(
   )
     return { ok: false, error: E.REQUIRED };
   if (due <= opens) return { ok: false, error: E.DURATION };
+  // The quiz must reach every assigned class, or some students could never finish the lesson.
+  if (
+    command.quizSessionId &&
+    !quizCandidates(model, command.cohortIds).some((session) => session.id === command.quizSessionId)
+  )
+    return { ok: false, error: E.NOT_FOUND };
   const assignment = {
     id: `${VIDEO_ASSIGNMENT_ID_PREFIX}${model.videoSequence}`,
     lessonId: lesson.id,
@@ -107,6 +123,7 @@ export function applyVideoLessonCommand(
     opensAt: command.opensAt,
     dueAt: command.dueAt,
     steps: VIDEO_STEP_ORDER.filter((step) => command.steps.includes(step)),
+    ...(command.quizSessionId ? { quizSessionId: command.quizSessionId } : {}),
     createdAt: now,
   };
   return {
@@ -181,4 +198,61 @@ export function applyVideoProgress(
     (item) => item.assignmentId !== assignment.id || item.learnerId !== learnerId,
   );
   return { ok: true, model: { ...model, videoProgress: [...others, next] } };
+}
+
+/**
+ * Rates one saved word and schedules it again. A retried request with the same client id is answered
+ * from the log instead of being counted twice; a stale revision or a word not yet due is a conflict.
+ */
+export function applyWordReview(
+  model: InstructorModel,
+  command: WordReviewCommand,
+  learnerId: string,
+  now: string,
+): InstructorResult {
+  if (!command.clientReviewId.trim()) return { ok: false, error: E.REQUIRED };
+  const prior = model.wordReviewLog.find(
+    (item) => item.id === command.clientReviewId && item.learnerId === learnerId,
+  );
+  if (prior)
+    return prior.lessonId === command.lessonId &&
+      prior.wordId === command.wordId &&
+      prior.rating === command.rating
+      ? { ok: true, model }
+      : { ok: false, error: E.CONFLICT };
+  const card = reviewCards(model, learnerId).find(
+    (item) => item.lesson.id === command.lessonId && item.word.id === command.wordId,
+  );
+  // A word the student never saved, or one in a lesson they cannot see, reads as missing.
+  if (!card) return { ok: false, error: E.NOT_FOUND };
+  if (card.revision !== command.expectedRevision || card.dueAt > now) return { ok: false, error: E.CONFLICT };
+  const dueAt = recallDueAt(command.rating, now);
+  const review: WordReview = {
+    learnerId,
+    lessonId: card.lesson.id,
+    wordId: card.word.id,
+    dueAt,
+    revision: card.revision + 1,
+    lastRating: command.rating,
+    reviewedAt: now,
+  };
+  const log: WordReviewLog = {
+    id: command.clientReviewId,
+    learnerId,
+    lessonId: card.lesson.id,
+    wordId: card.word.id,
+    word: card.word.word,
+    rating: command.rating,
+    reviewedAt: now,
+    dueAt,
+    previousRevision: card.revision,
+  };
+  const others = model.wordReviews.filter(
+    (item) =>
+      !(item.learnerId === learnerId && item.lessonId === card.lesson.id && item.wordId === card.word.id),
+  );
+  return {
+    ok: true,
+    model: { ...model, wordReviews: [...others, review], wordReviewLog: [log, ...model.wordReviewLog] },
+  };
 }

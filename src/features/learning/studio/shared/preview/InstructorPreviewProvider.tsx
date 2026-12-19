@@ -17,6 +17,7 @@ import {
 import {
   applyVideoLessonCommand,
   applyVideoProgress,
+  applyWordReview,
 } from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
@@ -114,6 +115,17 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         recordVideoProgress: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
           const result = applyVideoProgress(
+            store.getModel(),
+            command,
+            learnerMemberId(currentLearnerIdentity().id),
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        reviewWord: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyWordReview(
             store.getModel(),
             command,
             learnerMemberId(currentLearnerIdentity().id),

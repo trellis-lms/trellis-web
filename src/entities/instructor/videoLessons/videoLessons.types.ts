@@ -1,3 +1,4 @@
+import type { RecallRating } from "@/entities/learning/library/flashcard.types";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { VIDEO_LESSON_ACTIONS, VIDEO_PROGRESS_ACTIONS, VideoStep } from "./videoLessons.constants";
 
@@ -30,6 +31,8 @@ export type VideoAssignment = {
   opensAt: string;
   dueAt: string;
   steps: VideoStep[];
+  /** An exam round of the same classes the student hands in after the steps; the lesson is done only then. */
+  quizSessionId?: string;
   createdAt: string;
 };
 
@@ -68,6 +71,7 @@ export type VideoLessonCommand =
       opensAt: string;
       dueAt: string;
       steps: VideoStep[];
+      quizSessionId?: string;
     };
 
 export type VideoProgressCommand = { assignmentId: string } & (
@@ -76,3 +80,35 @@ export type VideoProgressCommand = { assignmentId: string } & (
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.DICTATE; cueIndex: number; accuracy: number }
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.TOGGLE_WORD; wordId: string }
 );
+
+/** Where one saved word stands in a student's review schedule; a saved word with no row is due now. */
+export type WordReview = {
+  learnerId: string;
+  lessonId: string;
+  wordId: string;
+  dueAt: string;
+  revision: number;
+  lastRating?: RecallRating;
+  reviewedAt?: string;
+};
+
+export type WordReviewLog = {
+  /** The client's id for this rating, so a retried request records it once. */
+  id: string;
+  learnerId: string;
+  lessonId: string;
+  wordId: string;
+  word: string;
+  rating: RecallRating;
+  reviewedAt: string;
+  dueAt: string;
+  previousRevision: number;
+};
+
+export type WordReviewCommand = {
+  lessonId: string;
+  wordId: string;
+  clientReviewId: string;
+  rating: RecallRating;
+  expectedRevision: number;
+};

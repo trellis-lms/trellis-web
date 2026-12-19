@@ -91,6 +91,11 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
         title: snapshot.title,
         classId: session.classId,
         className: model.teachingCohorts.find((c) => c.id === session.classId)?.name,
+        teacherName: model.teachingCohorts.find((c) => c.id === (session.classId ?? p.cohortId))
+          ?.instructorName,
+        purpose: session.settings.purpose,
+        questionCount: snapshot.questionRevisionIds.length,
+        maximum: deliveryMaximum(model, session),
         mode: session.settings.mode,
         state: session.state,
         opensAt: session.settings.opensAt,

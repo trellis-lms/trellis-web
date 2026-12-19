@@ -5,6 +5,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { CheckboxList, CheckboxListItem } from "@astryxdesign/core/CheckboxList";
 import { DateTimeInput, type ISODateTimeString } from "@astryxdesign/core/DateTimeInput";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
+import { Selector } from "@astryxdesign/core/Selector";
 import {
   VIDEO_LESSON_ACTIONS,
   VIDEO_STEP_ORDER,
@@ -12,7 +13,10 @@ import {
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { parseAppWallClock, toAppWallClock } from "@/shared/lib/wallClock";
 import { MILLISECONDS_PER_DAY } from "@/entities/instructor/groups/teachingGroups.constants";
-import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import {
+  quizCandidates,
+  videoLessonErrorKey,
+} from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
@@ -39,8 +43,14 @@ export function AssignVideoDialog({ lesson, onClose }: { lesson: VideoLesson; on
       new Date(Date.parse(preview.classNow) + DEFAULT_DAYS * MILLISECONDS_PER_DAY).toISOString(),
     ),
     [steps, setSteps] = useState<string[]>([...VIDEO_STEP_ORDER]),
+    [quizId, setQuizId] = useState<string | null>(null),
     [generation] = useState(preview.generation),
     [error, setError] = useState<InstructorError | null>(null);
+  const quizzes = quizCandidates(preview.model, cohortIds);
+  // A quiz chosen for other classes no longer reaches every student, so it drops out with them.
+  const quiz = quizzes.find((session) => session.id === quizId);
+  const examTitle = (assessmentId: string) =>
+    preview.model.standaloneAssessments.find((exam) => exam.id === assessmentId)?.revisions.at(-1)?.title;
   const close = (open: boolean) => {
     if (!open) onClose();
   };
@@ -60,6 +70,7 @@ export function AssignVideoDialog({ lesson, onClose }: { lesson: VideoLesson; on
               opensAt,
               dueAt,
               steps: steps.filter(isStep),
+              ...(quiz ? { quizSessionId: quiz.id } : {}),
             },
             generation,
           );
@@ -110,6 +121,21 @@ export function AssignVideoDialog({ lesson, onClose }: { lesson: VideoLesson; on
             />
           ))}
         </CheckboxList>
+        <Selector
+          label={t("quiz")}
+          description={cohortIds.length ? t("quizNote") : t("quizPickClasses")}
+          placeholder={t("quizNone")}
+          options={quizzes.map((session) => ({
+            value: session.id,
+            label: session.settings.name,
+            description: examTitle(session.assessmentId),
+          }))}
+          value={quiz?.id ?? null}
+          onChange={(value: string | null) => setQuizId(value)}
+          hasClear
+          isDisabled={!quizzes.length}
+          emptyText={t("quizEmpty")}
+        />
         {error ? (
           <p role="alert" className="text-sm text-danger">
             {tErrors(videoLessonErrorKey(error))}

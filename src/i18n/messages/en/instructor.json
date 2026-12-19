@@ -410,7 +410,28 @@
       "total": "Students",
       "active": "Active",
       "suspended": "Paused"
-    }
+    },
+    "stats": {
+      "rounds": "Exam rounds",
+      "handedIn": "Handed in",
+      "average": "Average (out of 10)",
+      "videos": "Video lessons done"
+    },
+    "ofTotal": "{done}/{total}",
+    "grade": "{value, number, ::.0}",
+    "toGrade": "{count} to grade",
+    "lastActivity": "Last active {time}",
+    "noActivity": "No activity yet",
+    "classesTitle": "Classes",
+    "roundsTitle": "Exam rounds",
+    "handedInAt": "Handed in {date}",
+    "dueAt": "Due {date}",
+    "score": "{score, number, ::.#}/{maximum, number}",
+    "noRounds": "No exam rounds yet",
+    "noRoundsNote": "Assign an exam to one of this student's classes and their work shows here.",
+    "videosTitle": "Video lessons",
+    "noVideos": "No video lessons yet",
+    "noVideosNote": "Assign a video lesson to one of this student's classes to follow their progress here."
   },
   "activity": {
     "title": "Teaching activity",
