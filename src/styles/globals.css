@@ -111,7 +111,8 @@
   --duration-caret: 1s;
   /* The video showcase on the home page: one scene of the mock study screen, a bar's pulse, a chip's flight. */
   --duration-scene: 5200ms;
-  --duration-pulse: 1600ms;
+  /* One lap of a sentence card around the learning loop belt on the home page. */
+  --duration-travel: 16s;
   /* Gap between siblings that enter one after another (`stagger-1`, `stagger-2`, ...). */
   --stagger-step: 90ms;
 
@@ -144,8 +145,6 @@
   --animate-wiggle: wiggle var(--duration-entrance) var(--ease-standard) both;
   /* A scene's progress bar filling at the pace of the scene; its end moves the showcase on. */
   --animate-scene-progress: scene-progress var(--duration-scene) linear both;
-  /* A play dot's halo swelling and fading. */
-  --animate-pulse-ring: pulse-ring var(--duration-pulse) ease-out infinite;
   /* A line read aloud: each word, in turn, goes from dim to full strength. */
   --animate-karaoke: karaoke var(--duration-entrance) var(--ease-standard) both;
   /* An overlay fading in over a word that is already laid out (a correct word). */
@@ -153,6 +152,8 @@
   /* A counter replacing its figure: the old one leaves upward, the new one arrives from below. */
   --animate-tick-out: tick-out var(--duration-entrance) var(--ease-standard) both;
   --animate-tick-in: tick-in var(--duration-entrance) var(--ease-standard) both;
+  /* A packet riding a CSS motion path (`offset-path`) from its start to its end, lap after lap. */
+  --animate-travel: travel var(--duration-travel) linear infinite;
 
   /*
    * Stacking order, low to high. Portalled content follows it: a Select opened inside a Dialog must
@@ -336,17 +337,6 @@
     }
   }
 
-  @keyframes pulse-ring {
-    from {
-      opacity: 0.5;
-      scale: 1;
-    }
-    to {
-      opacity: 0;
-      scale: 1.8;
-    }
-  }
-
   @keyframes karaoke {
     from {
       opacity: 0.35;
@@ -363,6 +353,15 @@
     to {
       opacity: 0;
       translate: 0 -0.5rem;
+    }
+  }
+
+  @keyframes travel {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
     }
   }
 
@@ -385,6 +384,14 @@
  * Pair it with a time-based entrance (`animate-rise`). It does nothing for `reveal`, whose timeline
  * is the scroll position, not the clock.
  */
+/*
+ * `travel-offset-<n>` starts a looping `animate-travel` n quarters of a lap ahead, so several
+ * packets share one belt at even spacing. The delay is negative: they are already under way.
+ */
+@utility travel-offset-* {
+  animation-delay: calc(var(--duration-travel) / -4 * --value(integer));
+}
+
 @utility stagger-* {
   animation-delay: calc(var(--stagger-step) * --value(integer));
 }
@@ -554,6 +561,15 @@
     font-family: inherit;
     color: inherit;
     letter-spacing: inherit;
+  }
+
+  /* Option popups (Selector, Combobox) still scroll by wheel, touch and keyboard, but draw no
+     scrollbar: a short list of languages should not look like a scrolling panel. */
+  [role="listbox"] {
+    scrollbar-width: none;
+  }
+  [role="listbox"]::-webkit-scrollbar {
+    display: none;
   }
 }
 

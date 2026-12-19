@@ -7,7 +7,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   question: (questionId: string) => fillPath("/admin-preview/questions/:questionId", { questionId }),
   questionFamily: (familyId: string) => fillPath("/admin-preview/questions/families/:familyId", { familyId }),
   dataset: (datasetId: string) => fillPath("/admin-preview/datasets/:datasetId", { datasetId }),
-  users: "/admin-preview/users",
   roles: "/admin-preview/roles",
   permissions: "/admin-preview/permissions",
   grants: "/admin-preview/grants",
@@ -17,7 +16,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   audit: "/admin-preview/audit",
   privacy: "/admin-preview/privacy-requests",
   settings: "/admin-preview/settings",
-  maintenance: "/admin-preview/settings/maintenance",
   flags: "/admin-preview/settings/feature-flags",
   announcements: "/admin-preview/announcements",
   events: "/admin-preview/operations/events",
@@ -42,6 +40,5 @@ export const ADMIN_PREVIEW_ROUTES = {
     fillPath("/admin-preview/privacy-requests/:requestId", { requestId }),
   announcement: (announcementId: string) =>
     fillPath("/admin-preview/announcements/:announcementId", { announcementId }),
-  user: (userId: string) => fillPath("/admin-preview/users/:userId", { userId }),
   role: (roleId: string) => fillPath("/admin-preview/roles/:roleId", { roleId }),
 } as const;

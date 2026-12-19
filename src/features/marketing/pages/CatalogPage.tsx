@@ -42,7 +42,7 @@ export function CatalogPage() {
   const hasFilters = !!query || !!topic || !!level;
 
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow={t("eyebrow")}
         title={t("title")}
@@ -117,7 +117,7 @@ export function CatalogPage() {
           </ul>
         )}
       </Section>
-    </main>
+    </div>
   );
 }
 

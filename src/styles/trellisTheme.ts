@@ -26,4 +26,18 @@ export const trellisTheme = defineTheme({
     "--radius-container": "1rem",
     "--radius-page": "1.5rem",
   },
+  components: {
+    // Toasts are light cards in both modes (the content is `ui/feedback/ToastCard`); Astryx's
+    // default is an inverted, near-black card that reads as a system alert rather than feedback.
+    toast: {
+      base: {
+        backgroundColor: "var(--surface)",
+        color: "var(--fg)",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "var(--border)",
+      },
+      "type:error": { borderColor: "var(--danger)" },
+    },
+  },
 });

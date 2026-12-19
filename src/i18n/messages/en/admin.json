@@ -1,11 +1,4 @@
 {
-  "navLabel": "Admin sections",
-  "nav": {
-    "dashboard": "Dashboard",
-    "notifications": "Notifications",
-    "users": "Users",
-    "maintenance": "Maintenance"
-  },
   "dashboard": {
     "title": "Administration overview",
     "emptyTitle": "No overview information yet",

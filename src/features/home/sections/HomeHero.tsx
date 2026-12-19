@@ -3,7 +3,6 @@ import { ArrowRight, Globe, Languages, MonitorSmartphone } from "@/ui/icons/luci
 import { cn } from "@/ui/lib/cn";
 import { useTranslations } from "next-intl";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading, Text } from "@astryxdesign/core/Text";
@@ -47,13 +46,13 @@ export function HomeHero() {
                 className="group rounded-full bg-fg text-canvas hover:bg-fg-muted"
                 endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
                 video={{ href: VIDEO_STUDY_ROUTES.library, label: t("ctaVideo") }}
-                fallback={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
+                fallback={{ label: t("ctaLearn") }}
               />
               <VideoFirstButton
                 variant="secondary"
                 size="lg"
                 className="rounded-full"
-                video={{ href: LEARNING_ROUTES.learn, label: t("ctaLearn") }}
+                video={{ label: t("ctaLearn") }}
                 fallback={{ href: AUTH_ROUTES.register, label: t("ctaRegister") }}
               />
             </HStack>

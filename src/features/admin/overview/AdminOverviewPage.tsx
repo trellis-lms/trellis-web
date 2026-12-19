@@ -1,5 +1,6 @@
 "use client";
 
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Selector } from "@astryxdesign/core/Selector";
@@ -64,7 +65,7 @@ export function AdminOverviewPage() {
       key: "users",
       count: users.length,
       capability: CAPABILITIES.USERS_READ,
-      href: ADMIN_PREVIEW_ROUTES.users,
+      href: ADMIN_ROUTES.users,
     },
     {
       key: "courses",
@@ -277,7 +278,7 @@ export function AdminOverviewPage() {
                       .filter((row) => row.state === ACCOUNT_STATES.INVITED)
                       .map((row) => (
                         <li key={row.id} className="py-3">
-                          <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.user(row.id)}>
+                          <Link className="text-sm text-fg-brand" href={ADMIN_ROUTES.user(row.id)}>
                             {row.name} · {t("accountStates.invited")}
                           </Link>
                         </li>

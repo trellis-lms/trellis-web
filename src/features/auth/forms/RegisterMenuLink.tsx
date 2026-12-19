@@ -12,7 +12,7 @@ export function RegisterMenuLink({ className }: { className?: string }) {
   if (!hydrated || signedIn) return null;
   return (
     <Button
-      variant="primary"
+      variant="secondary"
       size="sm"
       className={className}
       href={AUTH_ROUTES.register}

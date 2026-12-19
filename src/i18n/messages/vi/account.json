@@ -9,14 +9,14 @@
   "noPermissions": "Không có quyền bổ sung.",
   "profile": {
     "title": "Hồ sơ tài khoản",
-    "eyebrow": "HỒ SƠ CÁ NHÂN",
     "fallbackName": "Hồ sơ của bạn",
-    "signedIn": "Bạn đang đăng nhập bằng tài khoản này"
+    "signedIn": "Bạn đang đăng nhập bằng tài khoản này",
+    "description": "Tài khoản này thuộc về ai và thông tin tổ chức."
   },
   "access": {
     "title": "Quyền truy cập của bạn",
-    "description": "Các mục được đánh dấu là chức năng bạn được phép sử dụng.",
-    "count": "{count} / {total} chức năng được cấp",
+    "description": "Những việc tài khoản của bạn làm được trên Trellis, chia theo khu vực.",
+    "count": "{count} chức năng",
     "notifications": "Thông báo",
     "notificationsDescription": "Đọc thông tin cập nhật và quản lý thông báo theo quyền được phân công.",
     "granted": "Được cấp",
@@ -29,20 +29,58 @@
     "actionCount": "{count} / {total} thao tác được cấp",
     "expand": "Mở tất cả nhóm",
     "collapse": "Thu gọn các nhóm",
-    "actions": "{count} quyền"
+    "actions": "{count} quyền",
+    "areaGroups": {
+      "learner": "Học tập",
+      "instructor": "Giảng dạy",
+      "admin": "Quản trị"
+    },
+    "areaCount": "{count} / {total} được cấp"
   },
   "permissions": {
-    "read": {
+    "notificationRead": {
       "label": "Đọc thông báo",
       "description": "Xem các thông báo dành cho tài khoản của bạn."
     },
-    "staff": {
+    "notificationReadStaff": {
       "label": "Xem thông báo nội bộ",
       "description": "Đọc thông báo dành riêng cho nhân viên."
     },
-    "manage": {
+    "notificationManage": {
       "label": "Quản lý thông báo",
       "description": "Tạo, chỉnh sửa, xuất bản và lưu trữ thông báo."
+    },
+    "videoStudyUse": {
+      "label": "Học qua video",
+      "description": "Mở thư viện video, màn hình học và lưu ghi chú của riêng bạn."
+    },
+    "settingsRead": {
+      "label": "Xem cài đặt nền tảng",
+      "description": "Xem cách nền tảng đang được cấu hình."
+    },
+    "settingsWrite": {
+      "label": "Thay đổi cài đặt nền tảng",
+      "description": "Chỉnh sửa cài đặt và tính năng đang bật của nền tảng."
+    },
+    "maintenanceManage": {
+      "label": "Quản lý chế độ bảo trì",
+      "description": "Bật hoặc tắt chế độ bảo trì và sửa nội dung thông báo."
+    },
+    "auditRead": {
+      "label": "Xem lịch sử hoạt động",
+      "description": "Đọc nhật ký ai đã thay đổi điều gì."
+    },
+    "userRead": {
+      "label": "Xem người dùng",
+      "description": "Tra cứu danh sách người dùng và mở hồ sơ từng người."
+    },
+    "userManage": {
+      "label": "Quản lý người dùng",
+      "description": "Khoá, mở khoá, đăng xuất người dùng và đặt lại quyền truy cập."
+    },
+    "roleGrantsManage": {
+      "label": "Phân công vai trò",
+      "description": "Cấp và thu hồi vai trò của người dùng."
     }
   },
   "help": {
@@ -74,8 +112,6 @@
     "system": "Theo thiết bị"
   },
   "details": {
-    "organizationTitle": "Tổ chức & trách nhiệm",
-    "securityTitle": "Bảo mật & tùy chọn",
     "organization": "Tổ chức",
     "team": "Bộ phận",
     "scope": "Phạm vi quản lý",
@@ -100,5 +136,17 @@
     "sources": "Tài liệu giảng dạy",
     "platform": "Cài đặt nền tảng",
     "announcements": "Thông báo"
+  },
+  "sections": {
+    "label": "Các mục tài khoản",
+    "profile": "Hồ sơ",
+    "access": "Quyền truy cập",
+    "preferences": "Tùy chọn"
+  },
+  "preferences": {
+    "title": "Tùy chọn",
+    "description": "Giao diện và ngôn ngữ của Trellis trên thiết bị này.",
+    "languageDescription": "Ngôn ngữ của menu, nút và thông báo.",
+    "appearanceDescription": "Chuyển giữa giao diện sáng và tối."
   }
 }

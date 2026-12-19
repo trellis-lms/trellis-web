@@ -1,5 +1,6 @@
 "use client";
 
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Table, proportional, type TableColumn } from "@astryxdesign/core/Table";
@@ -68,7 +69,7 @@ export function AdminGovernanceDetail({ view, resourceId }: { view: WorkspaceVie
       header: t("fields.user"),
       width: proportional(2),
       renderCell: (row) => (
-        <Link href={ADMIN_PREVIEW_ROUTES.user(row.userId)} className="text-fg-brand">
+        <Link href={ADMIN_ROUTES.user(row.userId)} className="text-fg-brand">
           {userLabel(row.userId)}
         </Link>
       ),
@@ -198,7 +199,7 @@ export function AdminGovernanceDetail({ view, resourceId }: { view: WorkspaceVie
                 <ul className="divide-y divide-border rounded-control border border-border bg-surface">
                   {cohort.memberIds.map((id) => (
                     <li key={id} className="p-4 text-sm">
-                      <Link href={ADMIN_PREVIEW_ROUTES.user(id)} className="text-fg-brand">
+                      <Link href={ADMIN_ROUTES.user(id)} className="text-fg-brand">
                         {userLabel(id)}
                       </Link>
                     </li>

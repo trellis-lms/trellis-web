@@ -1,0 +1,43 @@
+import type shell from "@/i18n/messages/en/shell.json";
+import type { Permission } from "@/entities/auth/auth.constants";
+import type { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
+import type { AREA_IDS, NAV_ICON_KEYS, NAV_MODES } from "./appAreas.constants";
+
+export type AreaId = (typeof AREA_IDS)[keyof typeof AREA_IDS];
+export type NavIconKey = (typeof NAV_ICON_KEYS)[number];
+export type NavMode = (typeof NAV_MODES)[keyof typeof NAV_MODES];
+export type ReleaseFeatureKey = keyof typeof RELEASE_FEATURES;
+
+/** Message keys of `shell.nav` and `shell.groups`: a registry entry without a label fails typecheck. */
+export type NavLabelKey = keyof typeof shell.nav;
+export type NavGroupKey = keyof typeof shell.groups;
+
+export type NavItemDef = {
+  labelKey: NavLabelKey;
+  href: string;
+  icon: NavIconKey;
+  /** The one permission that shows this entry; the backend still checks every call. */
+  permission?: Permission;
+  /** Where the entry is shown; omitted means in both modes. */
+  mode?: NavMode;
+  /** Active on `href` and everything below it, not only on `href` itself. */
+  matchDescendants?: boolean;
+  hasDot?: boolean;
+};
+
+export type NavGroupDef = {
+  /** `null` for the first group, which carries no heading. */
+  titleKey: NavGroupKey | null;
+  items: readonly NavItemDef[];
+};
+
+/** A URL prefix and the release flag that opens it; `null` means always open. */
+export type RouteRule = { prefix: string; feature: ReleaseFeatureKey | null };
+
+export type AreaDef = {
+  id: AreaId;
+  /** Holding any of these opens the area; `null` means every signed-in user. */
+  entry: readonly Permission[] | null;
+  routes: readonly RouteRule[];
+  groups: readonly NavGroupDef[];
+};

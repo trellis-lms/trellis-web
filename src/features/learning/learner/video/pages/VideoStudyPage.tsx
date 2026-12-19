@@ -74,7 +74,6 @@ import {
   VideoOff,
 } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { Container } from "@/ui/layout/Container";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { cn } from "@/ui/lib/cn";
 import { CAPTURE_TRACK_ID, CAPTURE_LANGUAGES } from "../capture/capture.constants";
@@ -270,7 +269,7 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
 
   if (!isEnabled) {
     return (
-      <Container as="main" className="py-16">
+      <section className="py-16">
         <EmptyState
           headingLevel={1}
           icon={<Icon icon={VideoOff} size="lg" />}
@@ -278,13 +277,13 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
           description={t("disabled.description")}
           actions={<BackToLibrary />}
         />
-      </Container>
+      </section>
     );
   }
   if (state === SCREEN_STATES.LOADING) return <StudyLoading />;
   if (state === SCREEN_STATES.NOT_FOUND || (!video && !isWatchOnly)) {
     return (
-      <Container as="main" className="py-16">
+      <section className="py-16">
         <EmptyState
           headingLevel={1}
           icon={<Icon icon={VideoOff} size="lg" />}
@@ -292,7 +291,7 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
           description={t("notFound.description")}
           actions={<BackToLibrary />}
         />
-      </Container>
+      </section>
     );
   }
   return (
@@ -324,7 +323,7 @@ function BackToLibrary() {
 function StudyLoading() {
   const t = useTranslations("videoStudy");
   return (
-    <Container as="main" className="py-6 lg:py-8">
+    <section className="py-6 lg:py-8">
       <div role="status" aria-busy="true" aria-label={t("loading")} className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
           <Skeleton className="h-6 w-64 rounded-control" />
@@ -338,7 +337,7 @@ function StudyLoading() {
           <Skeleton className="h-112 w-full rounded-dialog lg:h-176" />
         </div>
       </div>
-    </Container>
+    </section>
   );
 }
 
@@ -631,7 +630,7 @@ function StudyScreen({
 
   if (playback.error) {
     return (
-      <Container as="main" className="py-16">
+      <section className="py-16">
         <ErrorState
           title={t(`playerError.${playback.error}.title`)}
           description={t(`playerError.${playback.error}.description`)}
@@ -671,7 +670,7 @@ function StudyScreen({
         {playback.error === PLAYER_ERROR_KINDS.CONFIGURATION ? (
           <p className="mt-3 text-center text-xs text-fg-subtle">{t("playerError.configurationHint")}</p>
         ) : null}
-      </Container>
+      </section>
     );
   }
 
@@ -779,7 +778,7 @@ function StudyScreen({
   const scrollsItself = mode === STUDY_MODES.TRANSCRIPT && (segments.length > 0 || isCaptureTrack);
 
   return (
-    <main className="flex flex-col px-3 py-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:px-5 lg:py-4">
+    <div className="flex flex-col px-3 py-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:px-5 lg:py-4">
       {/* One workspace fills the viewport: a header row, then the stage and the study panel side by side. */}
       <div className="flex flex-col overflow-clip rounded-card border border-border bg-surface lg:min-h-0 lg:flex-1">
         <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-5">
@@ -1160,6 +1159,6 @@ function StudyScreen({
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -18,7 +18,8 @@
     "getStarted": "Get started",
     "label": "主导航",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "closeMenu": "关闭菜单",
+    "home": "首页"
   },
   "hero": {
     "badge": "Trellis",
@@ -123,6 +124,24 @@
       "line5": "提醒她什么是爱。"
     },
     "library": "浏览视频库"
+  },
+  "loop": {
+    "eyebrow": "学习闭环",
+    "title": "从第一个视频到你的进步,一个闭环",
+    "description": "观看、阅读、跟读、收藏、复习,再从错题中学习。Trellis AI 负责准备字幕、翻译和评分,老师也可以把作业送入同一个闭环。",
+    "aria": "Trellis 学习闭环示意图。传送带从观看视频出发,依次经过字幕、跟读、收藏句子、闪卡和错题本,到达我的学习。老师和班级从侧面向传送带输送内容,Trellis AI 在中间工作。",
+    "aiNote": "字幕、翻译、评分",
+    "stations": {
+      "watch": "观看视频",
+      "transcript": "字幕",
+      "shadowing": "跟读",
+      "save": "收藏句子",
+      "flashcards": "闪卡",
+      "mistakes": "错题本",
+      "progress": "我的学习",
+      "teacher": "老师与班级",
+      "ai": "Trellis AI"
+    }
   },
   "educators": {
     "eyebrow": "面向教师",

@@ -1,3 +1,4 @@
+import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
 
 /**
@@ -6,5 +7,5 @@ import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
  */
 export function isOverviewAvailable(): boolean {
   const domains = mockedDomains();
-  return domains.has(MOCK_DOMAIN.OVERVIEW) && domains.has(MOCK_DOMAIN.AUTH);
+  return RELEASE_FEATURES.overview && domains.has(MOCK_DOMAIN.OVERVIEW) && domains.has(MOCK_DOMAIN.AUTH);
 }

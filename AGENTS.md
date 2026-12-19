@@ -286,8 +286,12 @@ Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshTo
 - **CSRF:** every unsafe `/api/**` method needs `Origin` equal to the app origin (or
   `Sec-Fetch-Site: same-origin`), else 403; auth routes also need `Content-Type: application/json`.
 - **Gating:** `src/proxy.ts` redirects `(protected)` routes to sign-in when the cookie is absent or
-  does not open. Add a new top-level protected folder to `PROTECTED_SEGMENTS`
-  (`shared/session/session.constants.ts`). `RequireAuth` stays as UX; the backend authorizes.
+  does not open. `PROTECTED_SEGMENTS` is derived from the area registry
+  (`shared/navigation/appAreas.ts`): register a new top-level protected folder there. `RequireAuth` stays as UX; the backend authorizes.
+- **Entry:** a signed-in visitor on `/login` is redirected by `LoginForm` (not the proxy: the cookie can
+  outlive a session the backend ended, which would loop) to the same-origin `redirect` path, else the
+  first open area. Every "get started" target (header button, hero, sign-in
+  success, account back link) comes from `landingFor` in the area registry, never a hand-written route.
 - **Mock mode:** see [mock mode and the session](docs/guide/mock-session.md).
 
 ## i18n
@@ -321,6 +325,7 @@ arbitrary or raw values that bypass the scales below (`z-[999]`, `z-50`, `durati
   never reference its files; snippets there fall back to system CJK fonts.
 
 Token names, values and behaviour: [design tokens](docs/guide/design-tokens.md) (read before styling).
+Who owns the surface and the column width: [surface layering and width](docs/guide/astryx-ui.md#surface-layering-and-width).
 
 Adding a token: put the value in `tokens.css` (colours) or the `@theme` block (others), add a
 `@utility` in `globals.css` when Tailwind has no theme namespace for it (z-index, duration), and

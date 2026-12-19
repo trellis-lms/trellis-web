@@ -30,10 +30,6 @@
       "shadowing": "跟读并录音",
       "dictation": "听写即时批改"
     },
-    "preview": {
-      "shadowing": "跟读 {done}/{total}",
-      "saved": "已收藏“{word}”"
-    },
     "languageLabel": "视频中的语言",
     "requestError": "未能请求字幕。请稍后再试。"
   },

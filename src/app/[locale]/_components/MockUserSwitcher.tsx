@@ -8,11 +8,12 @@ import { useSession } from "@/entities/auth/auth.session";
 import { SEED_USERS } from "@/mocks/auth.seed";
 import { switchMockUser } from "@/mocks/mockSession";
 import { getQueryClient } from "@/shared/api/queryClient";
+import { cn } from "@/ui/lib/cn";
 
 const GUEST = "guest";
 
-/** Mock builds only: switches between the sample accounts so each permission set can be reviewed. */
-export function MockUserSwitcher() {
+/** Mock builds only, in the header next to the language picker: switches between the sample accounts so each permission set can be reviewed. */
+export function MockUserSwitcher({ className }: { className?: string }) {
   const t = useTranslations("common.mockUser");
   const { signedIn, hydrated } = useSession();
   const me = useMe();
@@ -34,7 +35,7 @@ export function MockUserSwitcher() {
   ];
 
   return (
-    <aside className="fixed bottom-3 left-3 z-toast max-w-64 rounded-card border border-border bg-surface p-1">
+    <span className={cn("block w-52 shrink-0", className)}>
       <Selector
         label={t("label")}
         isLabelHidden
@@ -43,7 +44,7 @@ export function MockUserSwitcher() {
         value={signedIn ? (me.data?.id ?? "") : GUEST}
         onChange={onChange}
       />
-    </aside>
+    </span>
   );
 }
 

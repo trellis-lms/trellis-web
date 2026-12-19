@@ -1,3 +1,6 @@
+import type calendar from "./messages/en/calendar.json";
+import type examBuilder from "./messages/en/examBuilder.json";
+import type shell from "./messages/en/shell.json";
 import type overview from "./messages/en/overview.json";
 import type classroom from "./messages/en/classroom.json";
 import type practiceModes from "./messages/en/practiceModes.json";
@@ -35,6 +38,9 @@ import type { Locale } from "./routing";
 
 /** English is the reference shape; the parity script holds vi and zh to it. */
 export type AppMessages = {
+  calendar: typeof calendar;
+  examBuilder: typeof examBuilder;
+  shell: typeof shell;
   common: typeof common;
   errors: typeof errors;
   auth: typeof auth;

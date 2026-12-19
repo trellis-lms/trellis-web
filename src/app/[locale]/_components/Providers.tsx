@@ -26,11 +26,6 @@ const MaintenanceGate = dynamic(() =>
   import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
 );
 
-const MockUserSwitcher = dynamic(
-  () => import("./MockUserSwitcher").then((module) => module.MockUserSwitcher),
-  { ssr: false },
-);
-
 /**
  * Holds the tree back until the mock backend is installed; otherwise the first queries race it
  * and hit the network. Renders immediately when mocking is off (every non-dev environment).
@@ -76,7 +71,6 @@ export function Providers({
               <PageViewTracker />
             </MaintenanceGate>
           ) : null}
-          {MOCK_AUTH && mockReady ? <MockUserSwitcher /> : null}
         </QueryClientProvider>
       </LinkProvider>
     </Theme>

@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Thông báo",
-    "description": "Tính năng mẫu: danh sách phân trang theo con trỏ từ API thông báo.",
+    "description": "Các thông báo được gửi tới tài khoản của bạn.",
     "searchLabel": "Tìm thông báo",
     "searchPlaceholder": "Tìm theo tiêu đề",
     "emptyTitle": "Chưa có thông báo nào",

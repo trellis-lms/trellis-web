@@ -9,14 +9,14 @@
   "noPermissions": "No extra permissions.",
   "profile": {
     "title": "Account profile",
-    "eyebrow": "PERSONAL PROFILE",
     "fallbackName": "Your profile",
-    "signedIn": "You are signed in to this account"
+    "signedIn": "You are signed in to this account",
+    "description": "Who this account belongs to and its organization details."
   },
   "access": {
     "title": "Your access",
-    "description": "Checked features are available to your account.",
-    "count": "{count} / {total} features enabled",
+    "description": "What your account can do on Trellis, grouped by area.",
+    "count": "{count} features",
     "notifications": "Notifications",
     "notificationsDescription": "Read updates and manage announcements according to your assigned access.",
     "granted": "Granted",
@@ -29,20 +29,58 @@
     "actionCount": "{count} / {total} actions granted",
     "expand": "Show all features",
     "collapse": "Collapse features",
-    "actions": "{count} actions"
+    "actions": "{count} actions",
+    "areaGroups": {
+      "learner": "Learning",
+      "instructor": "Teaching",
+      "admin": "Administration"
+    },
+    "areaCount": "{count} of {total} granted"
   },
   "permissions": {
-    "read": {
+    "notificationRead": {
       "label": "Read notifications",
       "description": "View notifications available to your account."
     },
-    "staff": {
+    "notificationReadStaff": {
       "label": "View staff updates",
       "description": "Read internal notifications intended for staff."
     },
-    "manage": {
+    "notificationManage": {
       "label": "Manage announcements",
       "description": "Create, edit, publish and archive notifications."
+    },
+    "videoStudyUse": {
+      "label": "Study with videos",
+      "description": "Open the video library and study screens, and save your own notes."
+    },
+    "settingsRead": {
+      "label": "View platform settings",
+      "description": "See how the platform is configured."
+    },
+    "settingsWrite": {
+      "label": "Change platform settings",
+      "description": "Edit platform settings and feature availability."
+    },
+    "maintenanceManage": {
+      "label": "Manage maintenance mode",
+      "description": "Turn maintenance mode on or off and edit its notice."
+    },
+    "auditRead": {
+      "label": "View activity history",
+      "description": "Read the record of who changed what."
+    },
+    "userRead": {
+      "label": "View users",
+      "description": "Browse the user directory and open a profile."
+    },
+    "userManage": {
+      "label": "Manage users",
+      "description": "Disable, enable and sign out users, and reset their access."
+    },
+    "roleGrantsManage": {
+      "label": "Assign roles",
+      "description": "Grant and revoke roles for users."
     }
   },
   "help": {
@@ -74,8 +112,6 @@
     "system": "System preference"
   },
   "details": {
-    "organizationTitle": "Organization & responsibilities",
-    "securityTitle": "Security & preferences",
     "organization": "Organization",
     "team": "Team",
     "scope": "Management scope",
@@ -100,5 +136,17 @@
     "sources": "Teaching materials",
     "platform": "Platform settings",
     "announcements": "Announcements"
+  },
+  "sections": {
+    "label": "Account sections",
+    "profile": "Profile",
+    "access": "Access",
+    "preferences": "Preferences"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "How Trellis looks and speaks for you on this device.",
+    "languageDescription": "The language of menus, buttons and messages.",
+    "appearanceDescription": "Switch between the light and dark colour themes."
   }
 }

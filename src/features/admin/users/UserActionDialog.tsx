@@ -17,7 +17,7 @@ import {
   useSuspendAdminUser,
 } from "@/entities/identityAdmin/users/adminUsers.queries";
 import type { AdminUserDetail } from "@/entities/identityAdmin/users/adminUsers.types";
-import { getApiErrorMessage } from "@/shared/api/errors";
+import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { fieldError } from "@/shared/lib/formStatus";
 
 const DIALOG_WIDTH = "34rem";
@@ -34,7 +34,7 @@ type Props = {
   request: UserActionRequest;
   onClose: () => void;
   /** Called with the confirmation text once the backend has accepted the action. */
-  onDone: (notice: string) => void;
+  onDone: () => void;
 };
 
 const DESTRUCTIVE_ACTIONS: readonly string[] = [
@@ -46,7 +46,6 @@ const DESTRUCTIVE_ACTIONS: readonly string[] = [
 /** Every lifecycle action asks for a reason first; the backend records it with the action. */
 export function UserActionDialog({ user, request, onClose, onDone }: Props) {
   const t = useTranslations("adminAccess.userDirectory");
-  const tAll = useTranslations();
   const [reason, setReason] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const trimmed = reason.trim();
@@ -71,18 +70,22 @@ export function UserActionDialog({ user, request, onClose, onDone }: Props) {
     : trimmed.length > ADMIN_USER_REASON_MAX_LENGTH
       ? t("dialog.reasonTooLong", { max: ADMIN_USER_REASON_MAX_LENGTH })
       : undefined;
-  const failure = action.isError
-    ? getApiErrorMessage(action.error, tAll, {
-        codeMessages: ADMIN_USER_ERROR_MESSAGES,
-        fallback: "adminAccess.userDirectory.errors.failed",
-      })
-    : null;
+  const feedback = useMutationFeedback({
+    success: t(`notice.${request.kind}`),
+    error: { codeMessages: ADMIN_USER_ERROR_MESSAGES, fallback: "adminAccess.userDirectory.errors.failed" },
+  });
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
     if (reasonError || action.isPending) return;
-    action.mutate(trimmed, { onSuccess: () => onDone(t(`notice.${request.kind}`)) });
+    action.mutate(trimmed, {
+      onSuccess: (data) => {
+        feedback.onSuccess(data);
+        onDone();
+      },
+      onError: feedback.onError,
+    });
   }
 
   function changeOpen(open: boolean) {
@@ -116,11 +119,6 @@ export function UserActionDialog({ user, request, onClose, onDone }: Props) {
           status={submitted ? fieldError(reasonError) : undefined}
           statusVariant="detached"
         />
-        {failure ? (
-          <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
-            {failure}
-          </p>
-        ) : null}
         <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
           <Button label={t("actions.cancel")} onClick={onClose} isDisabled={action.isPending} />
           <Button

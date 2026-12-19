@@ -1,13 +1,13 @@
 "use client";
 
-import { isOverviewAvailable } from "@/entities/overview/overview.utils";
-import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
+import { useLandingHref } from "@/features/shell/useEntryHref";
 import { fieldError } from "@/shared/lib/formStatus";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
-import { useLogin } from "@/entities/auth/auth.queries";
+import { useLogin, useMe } from "@/entities/auth/auth.queries";
+import { useSession } from "@/entities/auth/auth.session";
 import { useRouter } from "@/i18n/navigation";
 import { CircleAlert } from "@/ui/icons/lucide";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -16,6 +16,7 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { safeRedirectPath } from "@/shared/lib/url";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -31,6 +32,20 @@ export function LoginForm() {
   const searchParams = useSearchParams();
   const login = useLogin();
   const authMethods = useAuthMethods();
+  const { signedIn, hydrated } = useSession();
+  const me = useMe();
+  const landing = useLandingHref();
+
+  // Already signed in (or just signed in): the page has nothing to offer, so move on. Done here and
+  // not in the proxy: the cookie can outlive a session the backend ended, which would loop between
+  // the proxy and the sign-in redirect; the browser's own session hint is what the app trusts.
+  const destination = safeRedirectPath(searchParams.get(REDIRECT_PARAM));
+  const target = destination && isReleaseRouteAvailable(destination) ? destination : landing;
+  const isLeaving = hydrated && signedIn && Boolean(me.data);
+  // Navigation is an external system: a legitimate effect, not derived state.
+  useEffect(() => {
+    if (isLeaving) router.replace(target);
+  }, [isLeaving, router, target]);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -55,15 +70,11 @@ export function LoginForm() {
     // callback of the unmounted observer would never run. The error shows through `login.error`.
     login
       .mutateAsync({ email: email.trim(), password })
-      .then(() => {
-        track({ type: EventType.LoginSucceeded });
-        router.replace(
-          safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ??
-            (isOverviewAvailable() ? OVERVIEW_ROUTES.home : AUTH_ROUTES.account),
-        );
-      })
+      .then(() => track({ type: EventType.LoginSucceeded }))
       .catch(() => undefined);
   };
+
+  if (hydrated && signedIn) return null;
 
   if (!authMethods.password) {
     return (

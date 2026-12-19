@@ -49,6 +49,53 @@ Read before building or changing a screen. The rules that must never be broken a
 Agents: `npm exec -- astryx component <Name>` prints a component's import and props, `astryx docs
 <topic>` the guides, `astryx search "<query>"` finds anything.
 
+## Surface layering and width
+
+Two layout mistakes that look unrelated and share one cause: a page deciding for itself what the
+shell should decide.
+
+1. **Missing content surface** (Gestalt common region, surface layering). `canvas` is the
+   background and `surface` holds content; a header with a surface and a body sitting straight on
+   the canvas reads as two different systems. The shared shell wraps every signed-in page's
+   `children` in `ui/layout/ContentPanel` (which also renders the page's single `<main>`), so a page
+   never sets its own surface and cannot forget one. The same holds for the public `SiteShell`: if
+   a public page body needs a surface, it comes from a `Section` `variant`, not ad-hoc `div`s.
+   `PageShell` renders a `<section>`; never add another `<main>` inside a shell.
+2. **Breakpoint override conflict.** `Container` sets `lg:max-w-10/12`, so `className="max-w-full"`
+   loses at `lg` and up: tailwind-merge does not merge classes of different breakpoints. Width comes
+   only from `Container width="default | full | narrow"` and the same prop on `PageShell` (default
+   `full`, to fill the content panel; public pages pass `default`). The lint rule
+   `local/no-container-width-classname` rejects any `max-w-*` or `lg:max-w-*` in `className` on
+   `Container` or `PageShell`.
+
+## Action feedback
+
+The result of an action (a save, a grant, a suspension, a failed request) is a toast in the top-right
+corner, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
+pass its `onSuccess` and `onError` to the mutation; failures are mapped by `getApiErrorMessage`, so
+the server's text appears only for validation problems. The position is set once, on the
+`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. Any other toast goes through
+`useAppToast` (`shared/hooks`), never Astryx `useToast` directly (lint enforces it): it renders the
+light `ui/feedback/ToastCard` (tone icon, close button, a bar that runs out) and hides after
+`TOAST_AUTO_HIDE_MS` (3 s), errors included. The card's surface and border come from the `toast`
+override in `styles/trellisTheme.ts`. Inline text is only for field
+validation (`status={fieldError(...)}` at the field) and for a screen's own state (loading, empty,
+failed to load, a version conflict that offers a "load current" action).
+
+## Signed-in page patterns
+
+- **Top bar.** The shell's bar names the page from the area registry (`shell.nav.<labelKey>`), with a
+  breadcrumb when the path is nested under an entry. It is `h-14`, the height of the sidebar's brand
+  row; the page's own header (title, description, actions) is `PageShell` directly under it. Inside
+  the shell, pages use app styling: no marketing heroes and no tinted blocks nested in the panel.
+- **Lists of records.** An Astryx `Table` under a toolbar (search, filters, clear), with a row actions
+  menu (`MoreMenu`) and an empty state; the name cell holds a real link and `userRowLink` adds the
+  pointer shortcut for the whole row. Keyset pages use a "load more" button below the table.
+- **Settings.** `ui/layout/SettingsLayout` (section list beside the panel), `SettingsSectionHeader`,
+  `SettingsRow` (name and description left, control right) and `SettingsSaveBar`. A section exists
+  only when a real setting backs it: admin Settings lists what the backend can change today, and
+  `/account` has Profile, Access and Preferences. Results of a save are toasts.
+
 ## `src/ui/` (what is ours)
 
 - Grouped by what a component is, one level deep, imported by the full path

@@ -1,29 +1,6 @@
 {
   "shell": {
-    "brand": "Trellis LMS",
-    "searchCourses": "Tìm khoá học...",
-    "searchTools": "Tìm công cụ...",
-    "searchShortcut": "⌘K",
-    "notifications": "Thông báo",
-    "navLabel": "Học tập",
-    "toolsLabel": "Công cụ học tập",
-    "instructorToolsLabel": "Công cụ giảng viên",
-    "roleLearner": "Học viên",
-    "roleInstructor": "Giảng viên",
-    "accountMenu": "Mở menu tài khoản",
-    "upcoming": "Sắp có",
-    "promoTitle": "Khám phá khoá học mới",
-    "promoDescription": "Nâng trình ngoại ngữ của bạn cùng Trellis LMS.",
-    "promoAction": "Xem danh mục",
-    "studioPromoTitle": "Xây khoá học tốt hơn",
-    "studioPromoDescription": "Soạn, sắp xếp và xuất bản nội dung học tập với Trellis LMS.",
-    "studioPromoAction": "Tạo khoá học",
-    "menu": "Menu",
-    "selfStudyLabel": "Tự học",
-    "teachingManagementLabel": "Quản lý học tập",
-    "contentToolsLabel": "Nội dung & công cụ",
-    "reportsLabel": "Báo cáo",
-    "organizationLabel": "Tổ chức"
+    "brand": "Trellis LMS"
   },
   "nav": {
     "dashboard": "Trang chủ",
@@ -629,10 +606,6 @@
     "label": "Chuyển khu vực",
     "learn": "Học tập",
     "studio": "Giảng dạy"
-  },
-  "sidebar": {
-    "collapse": "Thu gọn thanh bên",
-    "expand": "Mở rộng thanh bên"
   },
   "savedKinds": {
     "vocabulary": "Vocabulary",

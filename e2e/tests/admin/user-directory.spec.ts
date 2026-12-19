@@ -23,7 +23,7 @@ const READER = TEST_USERS[USER_KEYS.MEMBER];
 const READER_NAME = "Dev Reader";
 const LOGIN_URL = /\/en\/login/;
 const ACCOUNT_PATH = "/en/account";
-const USERS_PATH = "/en/admin-preview/users";
+const USERS_PATH = "/en/admin/users";
 const FORBIDDEN_COPY = "You do not have access here";
 const HTTP = { OK: 200, UNAUTHORIZED: 401, FORBIDDEN: 403, NOT_FOUND: 404 } as const;
 const JSON_BODY = { "Content-Type": "application/json" } as const;
@@ -105,7 +105,7 @@ test("1 the administrator searches for the reader", { tag: [TestTag.P0, AreaTag.
 
   await users.row(READER_NAME).click();
   await expect(page.getByRole("heading", { name: READER_NAME })).toBeVisible();
-  await expect(page).toHaveURL(new RegExp(`/admin-preview/users/${readerId}$`));
+  await expect(page).toHaveURL(new RegExp(`/admin/users/${readerId}$`));
   await expectNoHorizontalScrollAtPhoneWidth(page);
 });
 
@@ -198,7 +198,7 @@ test(
 test("6 the administrator assigns and removes a role", { tag: [AreaTag.ADMIN] }, async () => {
   const { page } = adminSession;
   const users = new AdminUsersPage(page);
-  await page.goto(`/en/admin-preview/users/${readerId}`);
+  await page.goto(`/en/admin/users/${readerId}`);
   await users.tab("Access").click();
   const staff = page.getByRole("main").getByRole("listitem").filter({ hasText: "Staff" });
   await expect(staff).toHaveCount(0);

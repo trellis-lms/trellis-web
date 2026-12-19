@@ -5,6 +5,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useCourse, useCourses } from "@/entities/course/course.queries";
 import { Link } from "@/i18n/navigation";
 import { screenStateOf } from "@/shared/lib/screenState";
+import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell } from "@/ui/layout/PageShell";
 
 const statuses = ["ACTIVE", "DRAFT", "ARCHIVED"] as const;
@@ -17,6 +18,7 @@ export function CourseDirectory() {
   const rows = courses.data?.pages.flatMap((page) => page.items) ?? [];
   return (
     <PageShell
+      width={CONTAINER_WIDTHS.DEFAULT}
       title={t("learning.catalog.title")}
       actions={
         <>
@@ -71,6 +73,7 @@ export function CourseDetails({ code }: { code: string }) {
   const course = useCourse(code);
   return (
     <PageShell
+      width={CONTAINER_WIDTHS.DEFAULT}
       title={course.data?.name}
       state={course.isSuccess && !course.data ? "notFound" : screenStateOf(course)}
       notFound={t("common.states.notFoundTitle")}

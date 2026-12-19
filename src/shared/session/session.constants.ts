@@ -1,3 +1,5 @@
+import { protectedSegments } from "@/shared/navigation/appAreas.utils";
+
 /**
  * Vocabulary of the BFF-held session: the cookie, the crypto format and the wire codes of the
  * failures the web host itself reports (the backend's own codes live in `entities/auth`).
@@ -46,20 +48,8 @@ export const FETCH_SITE = {
 export const SAFE_METHODS: readonly string[] = ["GET", "HEAD", "OPTIONS"];
 
 /**
- * First path segment (after the locale) of every route under `app/[locale]/(protected)`. The
- * proxy redirects these without a session; `RequireAuth` stays as the UX fallback if a new
- * protected folder is added and this list is forgotten.
+ * First path segment (after the locale) of every route under `app/[locale]/(protected)`, derived
+ * from the area registry. The proxy redirects these without a session; `RequireAuth` stays as the
+ * UX fallback, and `protectedSegments.test.ts` fails when a folder is not registered.
  */
-export const PROTECTED_SEGMENTS: readonly string[] = [
-  "account",
-  "admin",
-  "admin-preview",
-  "assessments",
-  "home",
-  "learn",
-  "learner-preview",
-  "preview",
-  "search",
-  "studio",
-  "video",
-];
+export const PROTECTED_SEGMENTS: readonly string[] = protectedSegments();
