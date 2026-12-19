@@ -12,9 +12,6 @@ import {
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { isLiveRound, type RoundSummary } from "../../assessments/catalog/examCatalog.utils";
 
-/** Scores are compared across papers of different totals, so they are shown on the 10-point scale teachers use. */
-export const GRADE_SCALE = 10;
-
 export type MemberInsight = {
   id: string;
   name: string;

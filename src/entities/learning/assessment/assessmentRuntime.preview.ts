@@ -30,14 +30,20 @@ import {
 import type { RuntimeActor, RuntimeCommand, RuntimeResponse, RuntimeResult } from "./assessmentRuntime.types";
 
 export function runtimeParticipant(session: AssessmentSession, actor: RuntimeActor) {
-  const id = session.source.kind === SOURCE.COURSE ? actor.institutionalLearnerId : actor.userId;
-  return session.participants.find((p) => p.userId === id || (!p.userId && p.learnerId === id));
+  if (session.source.kind === SOURCE.COURSE) {
+    const id = actor.institutionalLearnerId;
+    return session.participants.find((p) => p.userId === id || (!p.userId && p.learnerId === id));
+  }
+  return session.participants.find(
+    (p) => p.userId === actor.userId || (actor.memberId !== undefined && p.userId === actor.memberId),
+  );
 }
 export function runtimeOwnsAttempt(attempt: ReviewAttempt, session: AssessmentSession, actor: RuntimeActor) {
   if (attempt.sessionId)
     return (
       attempt.sessionId === session.id &&
-      attempt.actorId === actor.userId &&
+      (attempt.actorId === actor.userId ||
+        (actor.memberId !== undefined && attempt.actorId === actor.memberId)) &&
       attempt.assessmentId === session.assessmentId &&
       JSON.stringify(attempt.source) === JSON.stringify(session.source)
     );
@@ -225,7 +231,8 @@ export function applyAssessmentRuntime(
       id,
       source: structuredClone(session.source),
       sessionId: session.id,
-      actorId: actor.userId,
+      // The seat's own id: a class round seats students by member id, a practice round by account id.
+      actorId: p.userId ?? actor.userId,
       ...(session.source.kind === SOURCE.COURSE
         ? { courseSlug: session.source.courseSlug, versionId: session.source.versionId }
         : {}),
@@ -367,7 +374,7 @@ export function applyAssessmentRuntime(
         revision: 1,
         source: structuredClone(session.source),
         sessionId: session.id,
-        actorId: actor.userId,
+        actorId: attempt.actorId ?? actor.userId,
         ...(session.source.kind === SOURCE.COURSE
           ? { courseSlug: session.source.courseSlug, courseVersionId: session.source.versionId }
           : {}),

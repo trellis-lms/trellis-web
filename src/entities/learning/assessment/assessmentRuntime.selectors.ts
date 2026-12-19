@@ -110,6 +110,7 @@ export function learnerDeliveries(
           ...(released?.responses ? { releasedResponses: released.responses } : {}),
           ...(released?.answers ? { answers: released.answers } : {}),
           ...(released?.explanations ? { explanations: released.explanations } : {}),
+          ...(released?.outcomes ? { outcomes: released.outcomes } : {}),
         };
       });
     return [
@@ -142,9 +143,11 @@ export function learnerDeliveries(
               }
             : undefined,
         id: session.id,
+        sourceKind: session.source.kind,
         revision: session.revision,
         name: session.settings.name,
         title: snapshot.title,
+        classId: session.classId,
         className: model.teachingCohorts.find((c) => c.id === session.classId)?.name,
         mode: session.settings.mode,
         state: session.state,

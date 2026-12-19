@@ -102,7 +102,11 @@ export function overviewFixture(userId: string): {
 } {
   if (
     userId === OVERVIEW_NEW_USER_ID ||
-    ![ACCOUNT_PREVIEW_USER_IDS.MEMBER, ACCOUNT_PREVIEW_USER_IDS.ADMIN].some((id) => id === userId)
+    ![
+      ACCOUNT_PREVIEW_USER_IDS.MEMBER,
+      ACCOUNT_PREVIEW_USER_IDS.SECOND_MEMBER,
+      ACCOUNT_PREVIEW_USER_IDS.ADMIN,
+    ].some((id) => id === userId)
   )
     return { overview: EMPTY_OVERVIEW, relationships: [] };
   return { overview: DUAL_OVERVIEW, relationships: DUAL_RELATIONSHIPS };

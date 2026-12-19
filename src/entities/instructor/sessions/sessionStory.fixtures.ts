@@ -13,6 +13,18 @@ import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { resolveQuestionRevision } from "../questions/questionAuthoring.selectors";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
+import { mapExamToBank } from "@/entities/learning/examText/examText.bank";
+import { applyQuestionCommand } from "../questions/questionAuthoring.preview";
+import { QUESTION_ACTIONS } from "../questions/questionAuthoring.constants";
+import { applyGradingCommand } from "../grading/grading.preview";
+import { GRADING_ACTIONS } from "../grading/grading.constants";
+import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
+import {
+  DEFINITION_ACTIONS,
+  STANDALONE_RUBRIC_CRITERION,
+} from "@/entities/learning/assessment/assessmentDefinition.constants";
+import type { QuestionPayload } from "@/entities/learning/assessment/question.types";
+import { QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
 import { SAMPLE_EXAMS, type SampleExam } from "@/entities/learning/examText/examText.fixtures";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import { GRADING_MANUAL_ASSESSMENT_ID } from "../grading/grading.constants";
@@ -36,6 +48,7 @@ import type {
 import type { OwnedQuestionBank } from "../questions/questionBank.types";
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import type { ReviewAttempt } from "../assessmentReview/assessmentReview.types";
+import type { GradingSubmission } from "../grading/grading.types";
 import type { AssessmentSession, SessionCommand, SessionSettings } from "./assessmentSession.types";
 
 export const STORY_IDS = {
@@ -43,6 +56,7 @@ export const STORY_IDS = {
   GRAMMAR_BANK: "bank-english-grammar",
   CLASS_FOUNDATIONS: "cohort-foundations",
   CLASS_EVENING: "personal-class-evening",
+  CLASS_READING: "personal-class-reading",
 } as const;
 
 const SAMPLE_REASON = "Sample data";
@@ -53,10 +67,19 @@ const EVENING_MEMBERS = [
   { id: "1024", name: "Lucas Meyer" },
 ] as const;
 /** Coprime with both exam lengths (15 and 8), so a learner's wrong answers spread across the paper. */
+const READING_MEMBERS = [
+  { id: "1002", name: "Minh Anh" },
+  { id: "1021", name: "Hana Kim" },
+  { id: "1025", name: "Mai Tran" },
+  { id: "1026", name: "Omar Haddad" },
+  { id: "1027", name: "Lena Fischer" },
+] as const;
 const WRONG_ANSWER_STRIDE = 7;
 
+/** How the teacher marked an essay: absent means the paper is handed in and waiting to be graded. */
+type EssayMark = { points: number; feedback: string };
 type Attendance =
-  | { kind: "submitted"; correct: number; at: string }
+  | { kind: "submitted"; correct: number; at: string; essay?: EssayMark }
   | { kind: "inProgress"; startedAt: string; expiresAt: string }
   | { kind: "absent" };
 type Roster = Record<string, Attendance>;
@@ -109,6 +132,88 @@ function withExam(
   return {
     model: result.model,
     source: { kind: SOURCE.STANDALONE, assessmentId: result.assessmentId, pinnedRevisionId: revision.id },
+  };
+}
+
+/** The one sample exam with a written answer; the text builder has no essay type, so it is built from bank questions. */
+const WRITING_EXAM = {
+  key: "english-writing",
+  title: "English writing · short task",
+  subject: "English",
+  totalPoints: 30,
+  choices: `Question 1. Which sentence is a polite request?
+    A. Give me the pen.   *B. Could you pass me the pen, please?   C. Pen now.   D. You pass pen.
+Question 2. Choose the best linking word: I was tired, ___ I finished the report.
+    *A. but   B. because   C. so that   D. or`,
+  essayPrompt:
+    "Write three sentences about what you plan to do this weekend. Use at least two time expressions.",
+  rubricLabel: "Clear, correct sentences",
+  answer:
+    "On Saturday morning I will visit my grandmother. After lunch we will cook together. Next week I will tell my friends about it.",
+} as const;
+
+function withWritingExam(
+  model: InstructorModel,
+  bankId: string,
+  actor: InstructorActor,
+): { model: InstructorModel; source: AssessmentSource } {
+  const mapping = mapExamToBank(parseExamText(WRITING_EXAM.choices).questions, WRITING_EXAM.subject);
+  const essay: QuestionPayload = {
+    kind: QUESTION_KINDS.ESSAY,
+    prompt: WRITING_EXAM.essayPrompt,
+    points: 10,
+    difficulty: QUESTION_DIFFICULTIES.MEDIUM,
+    subject: WRITING_EXAM.subject,
+    options: [],
+    correctOptionId: "",
+    acceptedAnswers: [],
+    rationale: "Look for a clear plan and correct time expressions.",
+  };
+  let next = model;
+  const revisionIds: string[] = [];
+  [...mapping.items.map((item) => item.payload), essay].forEach((payload, index) => {
+    const created = applyQuestionCommand(
+      next,
+      {
+        kind: QUESTION_ACTIONS.CREATE,
+        bankId,
+        courseSlug: null,
+        creationKey: `${WRITING_EXAM.key}:${index}`,
+        value: {
+          ...payload,
+          points: String(payload.points),
+          acceptedAnswersText: payload.acceptedAnswers.join("\n"),
+          nextOptionNumber: payload.options.length + 1,
+        },
+      },
+      actor,
+    );
+    if (!created.ok) throw new Error(`Sample question failed: ${created.error}`);
+    next = created.model;
+    revisionIds.push(created.revisionId);
+  });
+  const known = next.standaloneAssessments.map((item) => item.id);
+  const published = publishStandaloneAssessment(
+    next,
+    {
+      kind: DEFINITION_ACTIONS.PUBLISH,
+      assessmentId: null,
+      expectedRevision: 0,
+      bankId,
+      title: WRITING_EXAM.title,
+      questionRevisionIds: revisionIds,
+      totalPoints: WRITING_EXAM.totalPoints,
+      rubricLabel: WRITING_EXAM.rubricLabel,
+    },
+    actor,
+  );
+  if (!published.ok) throw new Error(`Sample exam failed: ${published.error}`);
+  const definition = published.model.standaloneAssessments.find((item) => !known.includes(item.id));
+  const revision = definition?.revisions.at(-1);
+  if (!definition || !revision) throw new Error("Missing sample exam revision");
+  return {
+    model: published.model,
+    source: { kind: SOURCE.STANDALONE, assessmentId: definition.id, pinnedRevisionId: revision.id },
   };
 }
 
@@ -169,7 +274,13 @@ function create(
 }
 
 /** Fills one paper: the first `correct` questions in a learner-specific order are answered right. */
-function answersFor(model: InstructorModel, target: AssessmentSession, correct: number, seed: number) {
+function answersFor(
+  model: InstructorModel,
+  target: AssessmentSession,
+  correct: number,
+  seed: number,
+  attemptId: string,
+) {
   const snapshot = deliverySnapshot(model, target);
   if (!snapshot) throw new Error("Missing sample paper");
   const total = snapshot.questionRevisionIds.length;
@@ -177,6 +288,14 @@ function answersFor(model: InstructorModel, target: AssessmentSession, correct: 
     const payload = resolveQuestionRevision(model, revisionId)?.revision.payload;
     if (!payload) throw new Error("Missing sample question");
     const right = (index * WRONG_ANSWER_STRIDE + seed) % total < correct;
+    if (payload.kind === QUESTION_KINDS.ESSAY)
+      return {
+        revisionId,
+        selectedOptionIds: [],
+        text: WRITING_EXAM.answer,
+        points: null,
+        manualSubmissionId: `${attemptId}:${revisionId}:submission`,
+      };
     const key = new Set(payload.correctOptionIds ?? [payload.correctOptionId]);
     const wrong = payload.options.find((option) => !key.has(option.id));
     const selected =
@@ -196,8 +315,13 @@ function answersFor(model: InstructorModel, target: AssessmentSession, correct: 
   });
 }
 
-/** Adds the attempts of a roster and links each to its participant row. */
-function withAttempts(model: InstructorModel, id: string, roster: Roster): InstructorModel {
+/** Adds the attempts of a roster and links each to its participant row; essay answers become papers to grade. */
+function withAttempts(
+  model: InstructorModel,
+  id: string,
+  roster: Roster,
+  actor?: InstructorActor,
+): InstructorModel {
   const target = session(model, id);
   const snapshot = deliverySnapshot(model, target);
   if (!snapshot) throw new Error("Missing sample paper");
@@ -225,7 +349,7 @@ function withAttempts(model: InstructorModel, id: string, roster: Roster): Instr
             startedAt: plan.at,
             expiresAt: null,
             submittedAt: plan.at,
-            answers: answersFor(model, target, plan.correct, index),
+            answers: answersFor(model, target, plan.correct, index, attemptId),
           }
         : {
             ...base,
@@ -244,13 +368,62 @@ function withAttempts(model: InstructorModel, id: string, roster: Roster): Instr
     );
     return { ...row, started: true, attemptId, attemptIds: [attemptId] };
   });
-  return {
+  const submissions: GradingSubmission[] = attempts.flatMap((attempt) =>
+    attempt.answers.flatMap((answer) =>
+      answer.manualSubmissionId
+        ? [
+            {
+              id: answer.manualSubmissionId,
+              revision: 1,
+              source: structuredClone(target.source),
+              sessionId: target.id,
+              actorId: attempt.actorId,
+              learnerUserId: attempt.learnerUserId ?? "",
+              learnerName: attempt.learnerName ?? "",
+              cohortId: attempt.cohortId ?? "",
+              assessmentId: target.assessmentId,
+              questionRevisionId: answer.revisionId,
+              rubricId: snapshot.rubricIds[answer.revisionId] ?? "",
+              submittedAt: attempt.submittedAt ?? attempt.startedAt ?? "",
+              response: answer.text,
+              attachments: [],
+              grades: [],
+            },
+          ]
+        : [],
+    ),
+  );
+  let next: InstructorModel = {
     ...model,
     assessmentAttempts: [...model.assessmentAttempts, ...attempts],
+    gradingSubmissions: [...model.gradingSubmissions, ...submissions],
     assessmentSessions: model.assessmentSessions.map((item) =>
       item.id === id ? { ...item, participants: linked } : item,
     ),
   };
+  // Marked through the grading command, so the sample grade is the one the grading screen records.
+  for (const submission of submissions) {
+    const mark = (roster[submission.learnerUserId] as Extract<Attendance, { kind: "submitted" }>).essay;
+    if (!mark || !actor) continue;
+    const graded = applyGradingCommand(
+      next,
+      {
+        kind: GRADING_ACTIONS.RECORD,
+        submissionId: submission.id,
+        confirmed: true,
+        draft: {
+          expectedRevision: submission.revision,
+          scores: { [STANDALONE_RUBRIC_CRITERION]: String(mark.points) },
+          feedback: mark.feedback,
+          reason: SAMPLE_REASON,
+        },
+      },
+      actor,
+    );
+    if (!graded.ok) throw new Error(`Sample grade failed: ${graded.error}`);
+    next = graded.model;
+  }
+  return next;
 }
 
 function release(model: InstructorModel, id: string, actor: InstructorActor): InstructorModel {
@@ -294,6 +467,25 @@ function eveningClass(owner: SampleOwner): TeachingCohort {
   };
 }
 
+function readingClass(owner: SampleOwner): TeachingCohort {
+  return {
+    id: STORY_IDS.CLASS_READING,
+    name: "Saturday reading club",
+    scope: INSTRUCTOR_SCOPES.PERSONAL,
+    instructorId: owner.id,
+    instructorName: owner.name,
+    revision: 1,
+    members: READING_MEMBERS.map((member) => ({ ...member })),
+    personal: {
+      description: "Saturday morning group: reading, grammar and short quizzes.",
+      archived: false,
+      courseSlug: null,
+      formerMembers: [],
+      invitations: [],
+    },
+  };
+}
+
 export function addTeachingStory(base: InstructorModel, owner: SampleOwner): InstructorModel {
   const actor: InstructorActor = {
     persona: INSTRUCTOR_PERSONAS.PERSONAL,
@@ -304,7 +496,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   };
   let model: InstructorModel = {
     ...base,
-    teachingCohorts: [...base.teachingCohorts, eveningClass(owner)],
+    teachingCohorts: [...base.teachingCohorts, eveningClass(owner), readingClass(owner)],
     questionBanks: [
       ...base.questionBanks,
       bank(STORY_IDS.WEB_BANK, "Web fundamentals", SAMPLE_EXAMS.WEB.subject, owner),
@@ -398,7 +590,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
 
   // A second session on the course assessment, next to the open "Winter writing check".
   const course = INSTRUCTOR_COURSE_IDS.CHINESE;
-  return create(
+  model = create(
     model,
     {
       kind: SOURCE.COURSE,
@@ -410,4 +602,124 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
     settingsFor("Winter writing check · make-up", SESSION_MODES.EXAM, { opensAt: "", closesAt: "" }),
     actor,
   ).model;
+
+  // The student chain: Minh Anh has work to do, a result with feedback, and a missed round behind her.
+  const writing = withWritingExam(model, STORY_IDS.GRAMMAR_BANK, actor);
+  model = writing.model;
+  const unitCheck = create(
+    model,
+    writing.source,
+    STORY_IDS.CLASS_FOUNDATIONS,
+    settingsFor("English writing · unit check", SESSION_MODES.EXAM, {
+      opensAt: "2026-11-25T01:00:00Z",
+      closesAt: "2026-11-25T03:00:00Z",
+    }),
+    actor,
+  );
+  model = step(unitCheck.model, unitCheck.id, A.OPEN, actor);
+  model = withAttempts(
+    model,
+    unitCheck.id,
+    {
+      "1002": {
+        kind: "submitted",
+        correct: 2,
+        at: "2026-11-25T01:45:00Z",
+        essay: {
+          points: 8,
+          feedback: 'Clear plan and good time words. Check the verb after "will": it stays in its base form.',
+        },
+      },
+      "1004": {
+        kind: "submitted",
+        correct: 1,
+        at: "2026-11-25T01:50:00Z",
+        essay: { points: 6, feedback: "Good ideas. Add one more time expression." },
+      },
+      "1005": {
+        kind: "submitted",
+        correct: 2,
+        at: "2026-11-25T01:55:00Z",
+        essay: { points: 9, feedback: "Well organised and easy to follow." },
+      },
+    },
+    actor,
+  );
+  model = release(step(model, unitCheck.id, A.CLOSE, actor), unitCheck.id, actor);
+  const weekly = create(
+    model,
+    writing.source,
+    STORY_IDS.CLASS_FOUNDATIONS,
+    settingsFor("English writing · weekly task", SESSION_MODES.HOMEWORK, {
+      opensAt: "2026-12-01T01:00:00Z",
+      closesAt: "2026-12-20T15:00:00Z",
+      dueAt: "2026-12-18T15:00:00Z",
+    }),
+    actor,
+  );
+  model = step(weekly.model, weekly.id, A.OPEN, actor);
+  model = withAttempts(
+    model,
+    weekly.id,
+    { "1004": { kind: "submitted", correct: 2, at: "2026-12-02T09:30:00Z" } },
+    actor,
+  );
+  return addReadingClubRounds(model, web.source, grammar.source, actor);
+}
+
+// Minh Anh's second class: a released result, a quiz still to do and a test on the calendar.
+function addReadingClubRounds(
+  base: InstructorModel,
+  web: AssessmentSource,
+  grammar: AssessmentSource,
+  actor: InstructorActor,
+): InstructorModel {
+  const check = create(
+    base,
+    web,
+    STORY_IDS.CLASS_READING,
+    settingsFor("Web fundamentals · reading check", SESSION_MODES.EXAM, {
+      opensAt: "2026-11-21T02:00:00Z",
+      closesAt: "2026-11-21T04:00:00Z",
+    }),
+    actor,
+  );
+  let model = step(check.model, check.id, A.OPEN, actor);
+  model = withAttempts(model, check.id, {
+    "1002": { kind: "submitted", correct: 12, at: "2026-11-21T02:50:00Z" },
+    "1021": { kind: "submitted", correct: 10, at: "2026-11-21T02:55:00Z" },
+    "1025": { kind: "submitted", correct: 15, at: "2026-11-21T03:05:00Z" },
+    "1026": { kind: "submitted", correct: 7, at: "2026-11-21T03:20:00Z" },
+    "1027": { kind: "absent" },
+  });
+  model = release(step(model, check.id, A.CLOSE, actor), check.id, actor);
+
+  const quiz = create(
+    model,
+    grammar,
+    STORY_IDS.CLASS_READING,
+    settingsFor("English grammar · Saturday quiz", SESSION_MODES.HOMEWORK, {
+      opensAt: "2026-12-01T01:00:00Z",
+      closesAt: "2026-12-12T15:00:00Z",
+      dueAt: "2026-12-11T15:00:00Z",
+    }),
+    actor,
+  );
+  model = step(quiz.model, quiz.id, A.OPEN, actor);
+  model = withAttempts(model, quiz.id, {
+    "1021": { kind: "submitted", correct: 7, at: "2026-12-02T03:15:00Z" },
+    "1025": { kind: "submitted", correct: 9, at: "2026-12-02T04:40:00Z" },
+  });
+
+  const term = create(
+    model,
+    grammar,
+    STORY_IDS.CLASS_READING,
+    settingsFor("English grammar · term test", SESSION_MODES.EXAM, {
+      opensAt: "2026-12-13T02:00:00Z",
+      closesAt: "2026-12-13T04:00:00Z",
+    }),
+    actor,
+  );
+  return step(term.model, term.id, A.SCHEDULE, actor);
 }

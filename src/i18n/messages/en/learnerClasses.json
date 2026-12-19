@@ -1,0 +1,65 @@
+{
+  "gradeValue": "{score, number, ::.#}",
+  "scoreValue": "{score, number, ::.#}/{maximum, number, ::.#}",
+  "stats": {
+    "label": "Your figures",
+    "toDo": "To do",
+    "handedIn": "Handed in",
+    "waiting": "Awaiting results",
+    "average": "Average (out of 10)",
+    "rounds": "Exams given"
+  },
+  "home": {
+    "greeting": "Hello, {name}",
+    "title": "Your week at a glance",
+    "meta": "{classes, plural, =0 {No class yet} one {# class} other {# classes}} · {due, plural, =0 {nothing to do} one {# exam to do} other {# exams to do}}",
+    "toDoTitle": "To do",
+    "toDoEmpty": "Nothing to do right now. New exams from your teachers appear here.",
+    "seeAssignments": "All assignments",
+    "upcomingTitle": "Coming up",
+    "resultsTitle": "Recent results",
+    "resultsEmpty": "No published results yet. Your score appears here once your teacher publishes it.",
+    "seeResults": "All results",
+    "classesTitle": "My classes",
+    "seeClasses": "All classes",
+    "waiting": "Awaiting result"
+  },
+  "list": {
+    "title": "My classes",
+    "intro": "The classes your teachers invited you to. Open one to see its exams and your scores.",
+    "meta": "{count, plural, one {# class} other {# classes}} · {teachers, plural, one {# teacher} other {# teachers}}",
+    "empty": "You are not in a class yet",
+    "emptyHint": "Ask your teacher for an invite code and enter it in Join a class.",
+    "archived": "Archived"
+  },
+  "join": {
+    "title": "Join a class",
+    "hint": "Enter the invite code your teacher shared with you.",
+    "code": "Invite code",
+    "submit": "Join class",
+    "joined": "You joined the class. It now appears in your list."
+  },
+  "card": {
+    "teacher": "Teacher: {name}",
+    "members": "{count, plural, one {# student} other {# students}}",
+    "toDoBadge": "{count, plural, one {# to do} other {# to do}}",
+    "nextDue": "Next: {name} · due {date}",
+    "nextOpen": "Next: {name}",
+    "nothingDue": "Nothing to do in this class",
+    "more": "+{count}"
+  },
+  "detail": {
+    "back": "My classes",
+    "notFound": "Class not found",
+    "notFoundHint": "It may have been removed, or you are no longer a member.",
+    "noDescription": "No description from the teacher.",
+    "teacherTitle": "Teacher",
+    "teacherNote": "Ask questions about this class in Messages.",
+    "classmatesTitle": "Classmates",
+    "you": "You",
+    "examsTitle": "Exams in this class",
+    "examsEmpty": "Your teacher has not given this class an exam yet.",
+    "unavailable": "Classes appear here in the sample preview.",
+    "message": "Message the teacher"
+  }
+}

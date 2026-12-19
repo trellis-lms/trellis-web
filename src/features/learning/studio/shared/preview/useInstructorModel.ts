@@ -38,9 +38,8 @@ const EMPTY_BANKS: Record<ContentArea, string> = {
 
 export function useInstructorModel() {
   const user = useAuthenticatedUser();
-  const owner = user ? { id: user.id, name: user.displayName } : undefined;
   // The saved sample is read once, lazily: localStorage is a browser-only external system.
-  const [saved] = useState(() => (user ? readInstructorSnapshot(user.id) : null));
+  const [saved] = useState(() => (user ? readInstructorSnapshot() : null));
   const [classNow, setClassNowState] = useState<string>(saved?.classNow ?? CLASS_CLOCKS.INITIAL);
   const [selectedBanks, setSelectedBanks] = useState<Record<ContentArea, string>>({
     ...EMPTY_BANKS,
@@ -50,7 +49,7 @@ export function useInstructorModel() {
       () =>
         saved?.model ??
         (user
-          ? createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX), owner)
+          ? createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX))
           : createGuestInstructorModel()),
     ),
     // The only teacher is the signed-in owner, so the persona never changes after sign-in.
@@ -61,7 +60,6 @@ export function useInstructorModel() {
     if (!user) return;
     writeInstructorSnapshot({
       version: INSTRUCTOR_PREVIEW_STORAGE.VERSION,
-      userId: user.id,
       model,
       classNow,
       selectedBanks,
@@ -132,7 +130,7 @@ export function useInstructorModel() {
     reset: () => {
       clearInstructorSnapshot();
       setClassNow(CLASS_CLOCKS.INITIAL);
-      const next = createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX), owner);
+      const next = createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX));
       setSelectedBanks(EMPTY_BANKS);
       current.current = next;
       setModelState(next);

@@ -69,6 +69,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             href: LEARNING_ROUTES.assignments,
             icon: "clipboardCheck",
             mode: LIVE,
+            matchDescendants: true,
+          },
+          {
+            labelKey: "results",
+            href: LEARNING_ROUTES.results,
+            icon: "listChecks",
+            matchDescendants: true,
           },
           { labelKey: "catalog", href: LEARNING_ROUTES.catalog, icon: "layoutGrid", mode: LIVE },
           {
@@ -80,8 +87,14 @@ export const APP_AREAS: readonly AreaDef[] = [
           },
           { labelKey: "dashboard", href: R.home, icon: "home", mode: FIXTURE },
           { labelKey: "myCourses", href: R.courses, icon: "bookOpen", mode: FIXTURE, matchDescendants: true },
-          { labelKey: "myClasses", href: R.classes, icon: "users", mode: FIXTURE },
-          { labelKey: "assignmentsAndTests", href: R.assignments, icon: "clipboardCheck", mode: FIXTURE },
+          { labelKey: "myClasses", href: R.classes, icon: "users", mode: FIXTURE, matchDescendants: true },
+          {
+            labelKey: "assignmentsAndTests",
+            href: LEARNING_ROUTES.assignments,
+            icon: "clipboardCheck",
+            mode: FIXTURE,
+            matchDescendants: true,
+          },
           { labelKey: "catalog", href: LEARNING_ROUTES.catalog, icon: "library", mode: FIXTURE },
           {
             labelKey: "messages",

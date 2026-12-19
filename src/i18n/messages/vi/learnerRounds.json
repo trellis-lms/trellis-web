@@ -1,0 +1,71 @@
+{
+  "assignments": {
+    "title": "Bài được giao",
+    "description": "Các đề thi giáo viên giao cho lớp của bạn, xếp theo hạn nộp.",
+    "summary": "Bài được giao theo trạng thái",
+    "emptyTitle": "Chưa có bài nào được giao",
+    "emptyNote": "Khi giáo viên giao đề thi cho lớp của bạn, bài sẽ hiện ở đây.",
+    "emptyAction": "Đến lớp của tôi",
+    "sections": {
+      "toDo": "Cần làm",
+      "upcoming": "Sắp tới",
+      "done": "Đã xong"
+    }
+  },
+  "round": {
+    "status": {
+      "toDo": "Cần làm",
+      "inProgress": "Đang làm",
+      "upcoming": "Sắp mở",
+      "handedIn": "Đã nộp",
+      "missed": "Đã đóng"
+    },
+    "handedInAt": "Nộp lúc {date}",
+    "opensAt": "Mở lúc {date}",
+    "notScheduled": "Chưa có lịch",
+    "closedAt": "Đóng lúc {date}",
+    "closed": "Đã đóng",
+    "dueAt": "Hạn nộp {date}",
+    "closesAt": "Đóng lúc {date}",
+    "noDeadline": "Không có hạn nộp",
+    "viewResult": "Xem kết quả",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "waiting": "Chờ kết quả"
+  },
+  "detail": {
+    "window": "Mở {opens} · đóng {closes}",
+    "noWindow": "Mở bất cứ lúc nào",
+    "viewResult": "Xem kết quả",
+    "notFoundTitle": "Không tìm thấy lần giao đề",
+    "notFoundNote": "Lần giao đề này không tồn tại hoặc không dành cho bạn."
+  },
+  "results": {
+    "title": "Kết quả",
+    "description": "Các bài làm bạn đã nộp. Điểm hiện ra khi giáo viên công bố kết quả.",
+    "summary": "Tổng quan kết quả",
+    "emptyTitle": "Chưa có bài làm nào",
+    "emptyNote": "Nộp một bài được giao, kết quả sẽ hiện ở đây.",
+    "emptyAction": "Xem bài được giao",
+    "stats": {
+      "handedIn": "Bài đã nộp",
+      "waiting": "Chờ công bố",
+      "average": "Điểm trung bình (thang 10)"
+    },
+    "handedInAt": "Nộp lúc {date}",
+    "score": "{score} / {maximum}",
+    "waitingBadge": "Chờ công bố kết quả"
+  },
+  "result": {
+    "score": "Điểm",
+    "handedInAt": "Nộp lúc {date}",
+    "notFoundTitle": "Không tìm thấy bài làm",
+    "notFoundNote": "Bài làm này không tồn tại hoặc không phải của bạn.",
+    "waitingTitle": "Đang chờ giáo viên công bố kết quả",
+    "waitingNote": "Bài làm của bạn đã được nộp. Điểm và nhận xét sẽ hiện ở đây khi giáo viên chấm xong và công bố kết quả.",
+    "byQuestion": "Kết quả theo câu",
+    "question": "Câu {number}",
+    "outOf": "Tối đa {maximum} điểm",
+    "feedback": "Nhận xét của giáo viên",
+    "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án."
+  }
+}

@@ -18,6 +18,8 @@ import type admin from "./messages/en/admin.json";
 import type adminAccess from "./messages/en/adminAccess.json";
 import type adminAi from "./messages/en/adminAi.json";
 import type learnerPractice from "./messages/en/learnerPractice.json";
+import type learnerRounds from "./messages/en/learnerRounds.json";
+import type learnerClasses from "./messages/en/learnerClasses.json";
 import type personalPrep from "./messages/en/personalPrep.json";
 import type studyPacks from "./messages/en/studyPacks.json";
 import type importFirst from "./messages/en/importFirst.json";
@@ -63,6 +65,8 @@ export type AppMessages = {
   learnerPrivacy: typeof learnerPrivacy;
   learnerJourney: typeof learnerJourney;
   learnerPractice: typeof learnerPractice;
+  learnerRounds: typeof learnerRounds;
+  learnerClasses: typeof learnerClasses;
   learnerLibrary: typeof learnerLibrary;
   learnerReview: typeof learnerReview;
   messaging: typeof messaging;

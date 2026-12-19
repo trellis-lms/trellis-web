@@ -4,9 +4,6 @@ import { useOptionalInstructorPreview } from "../shared/preview/InstructorPrevie
 const Preview = dynamic(() =>
   import("./CourseAssignmentsPage").then((module) => module.CourseAssignmentsPage),
 );
-const Legacy = dynamic(() =>
-  import("../../learner/courses/AssignmentsPage").then((module) => module.AssignmentsPage),
-);
 export function StudioCourseAssignmentsPage() {
-  return useOptionalInstructorPreview() ? <Preview /> : <Legacy />;
+  return useOptionalInstructorPreview() ? <Preview /> : null;
 }

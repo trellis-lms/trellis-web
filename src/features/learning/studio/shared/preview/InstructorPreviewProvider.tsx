@@ -14,7 +14,6 @@ import { LEARNER_SOURCE_STATES } from "@/entities/learning/preview/learnerPrevie
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
-import { INSTITUTIONAL_LEARNER_IDS } from "@/entities/learning/assessment/assessmentRuntime.fixtures";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import type { ReactNode } from "react";
@@ -36,6 +35,7 @@ import {
   LEARNER_PERSONAS,
   LEARNER_IDENTITIES,
   LEARNER_ACCESS,
+  learnerMemberId,
 } from "@/entities/learning/preview/learnerPreview.constants";
 import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import { QUESTION_ERRORS } from "@/entities/instructor/questions/questionAuthoring.constants";
@@ -68,7 +68,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
         guest: !user,
         now: store.getNow(),
-        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+        libraryOwnerId: learnerMemberId(nativeId),
       };
     },
     () => {
@@ -98,8 +98,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
         guest: !user,
         now: learner.getNow(),
-        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
-        institutionalLearnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
+        libraryOwnerId: learnerMemberId(nativeId),
+        institutionalLearnerId: learnerMemberId(nativeId),
       };
     },
     () => ({
@@ -150,9 +150,8 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           learner.getPersona() !== LEARNER_PERSONAS.NONE &&
           learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
         institutionalLearnerId:
-          learner.getPersona() === LEARNER_PERSONAS.MAIN
-            ? INSTITUTIONAL_LEARNER_IDS[identity.id]
-            : identity.id,
+          learner.getPersona() === LEARNER_PERSONAS.MAIN ? learnerMemberId(identity.id) : identity.id,
+        memberId: learnerMemberId(identity.id),
       };
     },
     learner.getGeneration,
@@ -232,7 +231,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         classNow: store.classNow,
         createQuestionBank: (command, generation, area) =>
           store.run(command, generation, createQuestionBank, contentActor(area)),
-        learnerIdentity,
+        learnerIdentity: { ...learnerIdentity, id: learnerMemberId(learnerIdentity.id) },
         joinPersonalClass: (code) => {
           if (
             learner.getPersona() === LEARNER_PERSONAS.NONE ||
@@ -242,7 +241,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           const result = acceptPersonalClassInvitation(
             store.getModel(),
             code,
-            currentLearnerIdentity(),
+            { ...currentLearnerIdentity(), id: learnerMemberId(currentLearnerIdentity().id) },
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);

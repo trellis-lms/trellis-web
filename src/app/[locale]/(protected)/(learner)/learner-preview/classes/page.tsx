@@ -1,8 +1,8 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
-import { PersonalClassEnrollment } from "@/features/learning/learner/courses/PersonalClassEnrollment";
+import { StudentClassesPage } from "@/features/learning/learner/classes/StudentClassesPage";
 
-export const generateMetadata = createLocalizedMetadata("learning.nav.myClasses");
+export const generateMetadata = createLocalizedMetadata("learnerClasses.list.title");
 
 export default function Page() {
-  return <PersonalClassEnrollment />;
+  return <StudentClassesPage />;
 }

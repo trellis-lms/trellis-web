@@ -1,7 +1,11 @@
 import { INSTRUCTOR_PERSONAS as P } from "@/entities/instructor/model/instructor.constants";
 import type { InstructorActor, InstructorPersona } from "@/entities/instructor/model/instructor.types";
-/** The sample teacher, used when nobody is signed in so the sample still has one consistent owner. */
-export const EXAMPLE_TEACHER = { id: "1006", name: "Noor Ali" } as const;
+import { ACCOUNT_PREVIEW_USER_IDS } from "@/entities/auth/account.constants";
+/**
+ * The sample teacher (Lan Chi) owns every class, exam and round of the shared sample, whichever
+ * account is signed in, so a student account opening the app first still finds the teacher's work.
+ */
+export const EXAMPLE_TEACHER = { id: ACCOUNT_PREVIEW_USER_IDS.ADMIN, name: "Lan Chi" } as const;
 export function teachingActor(
   persona: InstructorPersona,
   user: { id: string; displayName: string } | undefined,

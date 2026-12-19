@@ -15,7 +15,9 @@ import { resolveQuestionRevision } from "@/entities/instructor/questions/questio
 import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { RoundRow } from "../catalog/RoundRow";
-import { examSummary, examTile, scoreTone } from "../catalog/examCatalog.utils";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import { examSummary } from "../catalog/examCatalog.utils";
+import { tileTone } from "@/features/learning/shared/tileTone";
 
 const ExamFromBankDialog = dynamic(() =>
   import("../catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
@@ -69,7 +71,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
       <header className="flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-5 md:flex-row md:items-start md:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <span
-            className={`flex size-14 shrink-0 items-center justify-center rounded-card ${examTile(exam.id)}`}
+            className={`flex size-14 shrink-0 items-center justify-center rounded-card ${tileTone(exam.id)}`}
           >
             <Icon icon={games ? Gamepad2 : ClipboardCheck} size="lg" color="primary" />
           </span>

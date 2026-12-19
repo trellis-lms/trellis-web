@@ -9,7 +9,8 @@ import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ChevronRight } from "@/ui/icons/lucide";
 import { SESSION_STATE_BADGES } from "../../sessions/hub/SessionRail";
-import { scoreTone, type RoundSummary } from "./examCatalog.utils";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import type { RoundSummary } from "./examCatalog.utils";
 
 /** One round of an exam in a list: its state, when it runs, how many handed in and how they did. */
 export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?: string }) {

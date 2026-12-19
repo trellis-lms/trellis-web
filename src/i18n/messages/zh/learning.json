@@ -1,7 +1,4 @@
 {
-  "shell": {
-    "brand": "Trellis LMS"
-  },
   "nav": {
     "dashboard": "首页",
     "myCourses": "我的课程",
@@ -366,50 +363,6 @@
       "revisionOf": "Revision {number}"
     }
   },
-  "assessment": {
-    "backToCourse": "返回课程",
-    "rules": "测验规则",
-    "eyebrow": "测验 · {course}",
-    "instructions": "请仔细阅读每道题并选择一个答案。作答过程中答案会自动保存。",
-    "savedLocally": "已本地保存",
-    "timeRemaining": "剩余时间",
-    "questionPosition": "第 {current}/{total} 题",
-    "questionsViewed": "已浏览 {viewed}/{total} 题",
-    "attemptPosition": "第 {current}/{total} 次作答",
-    "questionType": "单选题 · 一个答案",
-    "points": "{count} 分",
-    "selectHint": "选择最合适的答案。提交前可以随时修改。",
-    "previous": "上一题",
-    "flag": "标记待复查",
-    "unflag": "取消标记",
-    "saveAndNext": "保存并下一题",
-    "navigatorTitle": "题目导航",
-    "navigatorDescription": "可跳转到任意题目，提交前再检查一遍答案。",
-    "goToQuestion": "第 {number} 题",
-    "legendAnswered": "已作答",
-    "legendCurrent": "当前题",
-    "legendFlagged": "已标记",
-    "attemptTitle": "本次作答",
-    "answered": "已作答",
-    "answeredOf": "{done}/{total}",
-    "flaggedForReview": "标记待复查",
-    "attemptsAllowed": "允许作答次数",
-    "submission": "提交状态",
-    "notSubmitted": "未提交",
-    "submit": "提交测验",
-    "footerNote": "为专注作答而设计。在本地原型中，答案仅保存在本机。",
-    "shortcutsLabel": "快捷键",
-    "shortcutChoose": "选择答案",
-    "shortcutNext": "下一题",
-    "shortcutFlag": "标记"
-  },
-  "attemptStates": {
-    "inProgress": "In progress",
-    "grading": "Grading",
-    "graded": "Graded",
-    "expired": "Expired",
-    "invalid": "Not counted"
-  },
   "gradingRules": {
     "best": "Best attempt",
     "last": "Last attempt",
@@ -425,11 +378,6 @@
     "free": "免费",
     "invite": "仅限邀请",
     "paid": "付费"
-  },
-  "answerOutcomes": {
-    "correct": "Correct",
-    "incorrect": "Incorrect",
-    "pending": "Awaiting marking"
   },
   "lock": {
     "badge": "Locked",
@@ -534,43 +482,6 @@
     "viewResult": "View result",
     "backToCourse": "Back to the course",
     "proposedNote": "These rules follow the proposed defaults and are not approved yet."
-  },
-  "result": {
-    "title": "Result",
-    "eyebrow": "Assessment · {course}",
-    "scoreLabel": "Your score",
-    "scoreValue": "{score} / {max}",
-    "effectiveScore": "Counts towards your grade",
-    "passed": "Passed",
-    "failed": "Not passed",
-    "passMark": "Pass mark {score}%",
-    "submittedAt": "Submitted {date}",
-    "gradingTitle": "Grading this attempt",
-    "gradingDescription": "Marking is still running. The score appears here when it finishes.",
-    "revisionTitle": "Graded against",
-    "assessmentRevision": "Assessment revision",
-    "gradingRuleRevision": "Grading rule revision",
-    "revisionNote": "Both are frozen, so re-running the grade gives the same result.",
-    "questionsTitle": "Questions",
-    "questionPoints": "{earned} / {possible} points",
-    "feedbackHidden": "Feedback opens once every attempt is finalised.",
-    "pendingNote": "An instructor marks this answer by hand.",
-    "adjustmentsTitle": "Grade adjustments",
-    "adjustmentRow": "{actor} changed {from} to {to}",
-    "adjustmentsNote": "Adjustments are added, never edited, so the original mark stays on record.",
-    "historyTab": "Attempt history",
-    "questionsTab": "Questions",
-    "historyNote": "Your grade uses the {rule}, so it does not always follow the latest attempt.",
-    "tryAgain": "Try again",
-    "backToCourse": "Back to the course",
-    "duplicateSubmitNote": "You submitted this attempt twice. The second submission returned the grade that already existed."
-  },
-  "submitConfirm": {
-    "title": "Submit this attempt?",
-    "description": "You have answered {answered} of {total} questions. Submitting ends the attempt and starts grading.",
-    "unanswered": "{count} questions have no answer yet.",
-    "confirm": "Submit",
-    "cancel": "Keep working"
   },
   "complete": {
     "action": "Mark as complete",
@@ -734,15 +645,6 @@
     "withheldNote": "Below five learners a figure identifies people, so it is withheld.",
     "emptyTitle": "Not enough data yet",
     "emptyDescription": "Figures appear once a cohort has worked through the assessments."
-  },
-  "assignmentsPage": {
-    "title": "Assignments",
-    "description": "What you have set, and how much is in.",
-    "due": "Due {date}",
-    "overdue": "Closed {date}",
-    "submittedOf": "{submitted} of {total} submitted",
-    "emptyTitle": "No assignments yet",
-    "emptyDescription": "Set an assignment from a course to see it here."
   },
   "certificatesPage": {
     "title": "Certificates",

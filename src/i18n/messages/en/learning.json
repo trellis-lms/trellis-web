@@ -1,7 +1,4 @@
 {
-  "shell": {
-    "brand": "Trellis LMS"
-  },
   "nav": {
     "dashboard": "Home",
     "myCourses": "My Courses",
@@ -366,50 +363,6 @@
       "revisionOf": "Revision {number}"
     }
   },
-  "assessment": {
-    "backToCourse": "Back to course",
-    "rules": "Assessment rules",
-    "eyebrow": "Assessment · {course}",
-    "instructions": "Read each question carefully and choose one answer. Your answers are saved as you go.",
-    "savedLocally": "Saved locally",
-    "timeRemaining": "Time remaining",
-    "questionPosition": "Question {current} of {total}",
-    "questionsViewed": "{viewed} of {total} questions viewed",
-    "attemptPosition": "Attempt {current} of {total}",
-    "questionType": "Multiple choice · Single answer",
-    "points": "{count, plural, one {# point} other {# points}}",
-    "selectHint": "Select the best answer. You can change your choice before submitting.",
-    "previous": "Previous",
-    "flag": "Flag for review",
-    "unflag": "Remove flag",
-    "saveAndNext": "Save & next",
-    "navigatorTitle": "Question navigator",
-    "navigatorDescription": "Jump to any question and review your answers before submitting.",
-    "goToQuestion": "Question {number}",
-    "legendAnswered": "Answered",
-    "legendCurrent": "Current",
-    "legendFlagged": "Flagged",
-    "attemptTitle": "Your attempt",
-    "answered": "Answered",
-    "answeredOf": "{done} / {total}",
-    "flaggedForReview": "Flagged for review",
-    "attemptsAllowed": "Attempts allowed",
-    "submission": "Submission",
-    "notSubmitted": "Not submitted",
-    "submit": "Submit assessment",
-    "footerNote": "Designed for focused learning. Answers are saved only in this local prototype.",
-    "shortcutsLabel": "Keyboard shortcuts",
-    "shortcutChoose": "Choose answer",
-    "shortcutNext": "Next",
-    "shortcutFlag": "Flag"
-  },
-  "attemptStates": {
-    "inProgress": "In progress",
-    "grading": "Grading",
-    "graded": "Graded",
-    "expired": "Expired",
-    "invalid": "Not counted"
-  },
   "gradingRules": {
     "best": "Best attempt",
     "last": "Last attempt",
@@ -425,11 +378,6 @@
     "free": "Free",
     "invite": "Invite only",
     "paid": "Paid"
-  },
-  "answerOutcomes": {
-    "correct": "Correct",
-    "incorrect": "Incorrect",
-    "pending": "Awaiting marking"
   },
   "lock": {
     "badge": "Locked",
@@ -534,43 +482,6 @@
     "viewResult": "View result",
     "backToCourse": "Back to the course",
     "proposedNote": "These rules follow the proposed defaults and are not approved yet."
-  },
-  "result": {
-    "title": "Result",
-    "eyebrow": "Assessment · {course}",
-    "scoreLabel": "Your score",
-    "scoreValue": "{score} / {max}",
-    "effectiveScore": "Counts towards your grade",
-    "passed": "Passed",
-    "failed": "Not passed",
-    "passMark": "Pass mark {score}%",
-    "submittedAt": "Submitted {date}",
-    "gradingTitle": "Grading this attempt",
-    "gradingDescription": "Marking is still running. The score appears here when it finishes.",
-    "revisionTitle": "Graded against",
-    "assessmentRevision": "Assessment revision",
-    "gradingRuleRevision": "Grading rule revision",
-    "revisionNote": "Both are frozen, so re-running the grade gives the same result.",
-    "questionsTitle": "Questions",
-    "questionPoints": "{earned} / {possible} points",
-    "feedbackHidden": "Feedback opens once every attempt is finalised.",
-    "pendingNote": "An instructor marks this answer by hand.",
-    "adjustmentsTitle": "Grade adjustments",
-    "adjustmentRow": "{actor} changed {from} to {to}",
-    "adjustmentsNote": "Adjustments are added, never edited, so the original mark stays on record.",
-    "historyTab": "Attempt history",
-    "questionsTab": "Questions",
-    "historyNote": "Your grade uses the {rule}, so it does not always follow the latest attempt.",
-    "tryAgain": "Try again",
-    "backToCourse": "Back to the course",
-    "duplicateSubmitNote": "You submitted this attempt twice. The second submission returned the grade that already existed."
-  },
-  "submitConfirm": {
-    "title": "Submit this attempt?",
-    "description": "You have answered {answered} of {total} questions. Submitting ends the attempt and starts grading.",
-    "unanswered": "{count} questions have no answer yet.",
-    "confirm": "Submit",
-    "cancel": "Keep working"
   },
   "complete": {
     "action": "Mark as complete",
@@ -734,15 +645,6 @@
     "withheldNote": "Below five learners a figure identifies people, so it is withheld.",
     "emptyTitle": "Not enough data yet",
     "emptyDescription": "Figures appear once a cohort has worked through the assessments."
-  },
-  "assignmentsPage": {
-    "title": "Assignments",
-    "description": "What you have set, and how much is in.",
-    "due": "Due {date}",
-    "overdue": "Closed {date}",
-    "submittedOf": "{submitted} of {total} submitted",
-    "emptyTitle": "No assignments yet",
-    "emptyDescription": "Set an assignment from a course to see it here."
   },
   "certificatesPage": {
     "title": "Certificates",

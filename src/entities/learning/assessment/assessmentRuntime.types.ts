@@ -9,6 +9,8 @@ export type RuntimeActor = {
   now: string;
   available: boolean;
   institutionalLearnerId?: string;
+  /** The class-member id of the signed-in student, when it differs from `userId` (see `LEARNER_MEMBER_IDS`). */
+  memberId?: string;
 };
 import type { StructuredResponse } from "./question.interactions";
 import type { WorkbookProgress } from "../workbooks/workbook.types";

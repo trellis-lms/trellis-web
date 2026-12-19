@@ -1,9 +1,8 @@
-/** Sample teaching data: learners, skill gaps, assignments, assets. */
+/** Sample teaching data: learners, skill gaps, certificates, assets. */
 import { COURSE_LANGUAGES } from "../learning.constants";
 import {
   SCAN_STATES,
   type AssetRow,
-  type AssignmentRow,
   type CertificateRow,
   type SkillGapRow,
   type LearnerRow,
@@ -56,33 +55,6 @@ export const SKILL_GAPS: readonly SkillGapRow[] = [
   { skill: "Listening", attainment: 64, cohortSize: 42, isTooSmallToShow: false },
   { skill: "Vocabulary", attainment: 71, cohortSize: 42, isTooSmallToShow: false },
   { skill: "Writing", attainment: 0, cohortSize: 4, isTooSmallToShow: true },
-];
-
-export const ASSIGNMENTS: readonly AssignmentRow[] = [
-  {
-    id: "a-1",
-    title: "Unit 4 quiz",
-    courseTitle: "Chinese for Beginners",
-    dueAt: "2026-01-31T00:00:00Z",
-    submitted: 28,
-    cohortSize: 42,
-  },
-  {
-    id: "a-2",
-    title: "Self-introduction recording",
-    courseTitle: "Chinese for Beginners",
-    dueAt: "2026-02-07T00:00:00Z",
-    submitted: 4,
-    cohortSize: 42,
-  },
-  {
-    id: "a-3",
-    title: "Meeting summary",
-    courseTitle: "Business Chinese",
-    dueAt: "2026-01-24T00:00:00Z",
-    submitted: 19,
-    cohortSize: 19,
-  },
 ];
 
 export const CERTIFICATES: readonly CertificateRow[] = [

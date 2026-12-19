@@ -22,6 +22,15 @@ const ACCOUNT_PROFILES: Readonly<Record<string, AccountPreviewProfile>> = {
     lastSignInAt: "2026-12-03T02:00:00Z",
     emailVerified: true,
   },
+  [ACCOUNT_PREVIEW_USER_IDS.SECOND_MEMBER]: {
+    role: ACCOUNT_PREVIEW_ROLES.MEMBER,
+    organization: "academy",
+    team: "learning",
+    scope: "personal",
+    joinedAt: "2026-04-02T02:00:00Z",
+    lastSignInAt: "2026-12-03T02:00:00Z",
+    emailVerified: true,
+  },
 };
 export function accountPreviewProfile(userId: string): AccountPreviewProfile | undefined {
   return Object.hasOwn(ACCOUNT_PROFILES, userId) ? ACCOUNT_PROFILES[userId] : undefined;

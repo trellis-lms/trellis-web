@@ -1,7 +1,4 @@
 {
-  "shell": {
-    "brand": "Trellis LMS"
-  },
   "nav": {
     "dashboard": "Trang chủ",
     "myCourses": "Khoá học của tôi",
@@ -366,50 +363,6 @@
       "revisionOf": "Revision {number}"
     }
   },
-  "assessment": {
-    "backToCourse": "Về khoá học",
-    "rules": "Quy định bài kiểm tra",
-    "eyebrow": "Bài kiểm tra · {course}",
-    "instructions": "Đọc kỹ từng câu và chọn một đáp án. Câu trả lời được lưu trong lúc bạn làm bài.",
-    "savedLocally": "Đã lưu cục bộ",
-    "timeRemaining": "Thời gian còn lại",
-    "questionPosition": "Câu {current}/{total}",
-    "questionsViewed": "Đã xem {viewed}/{total} câu",
-    "attemptPosition": "Lượt làm {current}/{total}",
-    "questionType": "Trắc nghiệm · Một đáp án",
-    "points": "{count} điểm",
-    "selectHint": "Chọn đáp án đúng nhất. Bạn có thể đổi lựa chọn trước khi nộp.",
-    "previous": "Câu trước",
-    "flag": "Đánh dấu xem lại",
-    "unflag": "Bỏ đánh dấu",
-    "saveAndNext": "Lưu & tiếp",
-    "navigatorTitle": "Danh sách câu hỏi",
-    "navigatorDescription": "Nhảy tới câu bất kỳ và xem lại đáp án trước khi nộp.",
-    "goToQuestion": "Câu {number}",
-    "legendAnswered": "Đã trả lời",
-    "legendCurrent": "Đang làm",
-    "legendFlagged": "Đã đánh dấu",
-    "attemptTitle": "Lượt làm của bạn",
-    "answered": "Đã trả lời",
-    "answeredOf": "{done}/{total}",
-    "flaggedForReview": "Đánh dấu xem lại",
-    "attemptsAllowed": "Số lượt cho phép",
-    "submission": "Nộp bài",
-    "notSubmitted": "Chưa nộp",
-    "submit": "Nộp bài",
-    "footerNote": "Thiết kế để tập trung làm bài. Trong bản dựng này, đáp án chỉ lưu cục bộ.",
-    "shortcutsLabel": "Phím tắt",
-    "shortcutChoose": "Chọn đáp án",
-    "shortcutNext": "Câu tiếp",
-    "shortcutFlag": "Đánh dấu"
-  },
-  "attemptStates": {
-    "inProgress": "In progress",
-    "grading": "Grading",
-    "graded": "Graded",
-    "expired": "Expired",
-    "invalid": "Not counted"
-  },
   "gradingRules": {
     "best": "Best attempt",
     "last": "Last attempt",
@@ -425,11 +378,6 @@
     "free": "Miễn phí",
     "invite": "Theo lời mời",
     "paid": "Trả phí"
-  },
-  "answerOutcomes": {
-    "correct": "Correct",
-    "incorrect": "Incorrect",
-    "pending": "Awaiting marking"
   },
   "lock": {
     "badge": "Locked",
@@ -534,43 +482,6 @@
     "viewResult": "View result",
     "backToCourse": "Back to the course",
     "proposedNote": "These rules follow the proposed defaults and are not approved yet."
-  },
-  "result": {
-    "title": "Result",
-    "eyebrow": "Assessment · {course}",
-    "scoreLabel": "Your score",
-    "scoreValue": "{score} / {max}",
-    "effectiveScore": "Counts towards your grade",
-    "passed": "Passed",
-    "failed": "Not passed",
-    "passMark": "Pass mark {score}%",
-    "submittedAt": "Submitted {date}",
-    "gradingTitle": "Grading this attempt",
-    "gradingDescription": "Marking is still running. The score appears here when it finishes.",
-    "revisionTitle": "Graded against",
-    "assessmentRevision": "Assessment revision",
-    "gradingRuleRevision": "Grading rule revision",
-    "revisionNote": "Both are frozen, so re-running the grade gives the same result.",
-    "questionsTitle": "Questions",
-    "questionPoints": "{earned} / {possible} points",
-    "feedbackHidden": "Feedback opens once every attempt is finalised.",
-    "pendingNote": "An instructor marks this answer by hand.",
-    "adjustmentsTitle": "Grade adjustments",
-    "adjustmentRow": "{actor} changed {from} to {to}",
-    "adjustmentsNote": "Adjustments are added, never edited, so the original mark stays on record.",
-    "historyTab": "Attempt history",
-    "questionsTab": "Questions",
-    "historyNote": "Your grade uses the {rule}, so it does not always follow the latest attempt.",
-    "tryAgain": "Try again",
-    "backToCourse": "Back to the course",
-    "duplicateSubmitNote": "You submitted this attempt twice. The second submission returned the grade that already existed."
-  },
-  "submitConfirm": {
-    "title": "Submit this attempt?",
-    "description": "You have answered {answered} of {total} questions. Submitting ends the attempt and starts grading.",
-    "unanswered": "{count} questions have no answer yet.",
-    "confirm": "Submit",
-    "cancel": "Keep working"
   },
   "complete": {
     "action": "Mark as complete",
@@ -734,15 +645,6 @@
     "withheldNote": "Below five learners a figure identifies people, so it is withheld.",
     "emptyTitle": "Not enough data yet",
     "emptyDescription": "Figures appear once a cohort has worked through the assessments."
-  },
-  "assignmentsPage": {
-    "title": "Assignments",
-    "description": "What you have set, and how much is in.",
-    "due": "Due {date}",
-    "overdue": "Closed {date}",
-    "submittedOf": "{submitted} of {total} submitted",
-    "emptyTitle": "No assignments yet",
-    "emptyDescription": "Set an assignment from a course to see it here."
   },
   "certificatesPage": {
     "title": "Certificates",

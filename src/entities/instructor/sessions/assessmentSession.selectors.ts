@@ -401,16 +401,21 @@ export function participantReleaseProjection(
     }),
   ) as Record<SessionChannel, boolean>;
   const available = (channel: SessionChannel) => flags[channel] && release.channels[channel];
-  const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
-    if (!session.settings.hideIncorrectAnswers) return true;
-    const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
-    const maximum = units === undefined ? undefined : scorePoints(units);
-    const grade = a.manualSubmissionId
+  const gradeOf = (a: (typeof result.attempt.answers)[number]) =>
+    a.manualSubmissionId
       ? model.gradingSubmissions
           .find((s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId)
           ?.grades.find((g) => g.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.gradeId)
       : undefined;
-    const points = a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
+  const pointsOf = (a: (typeof result.attempt.answers)[number]) => {
+    const grade = gradeOf(a);
+    return a.manualSubmissionId ? (grade ? gradeTotal(grade) : null) : a.points;
+  };
+  const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
+    if (!session.settings.hideIncorrectAnswers) return true;
+    const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
+    const maximum = units === undefined ? undefined : scorePoints(units);
+    const points = pointsOf(a);
     return maximum !== undefined && points !== null && points >= maximum;
   };
   return {
@@ -447,6 +452,21 @@ export function participantReleaseProjection(
             }),
             ...(payload?.matching ? { pairs: structuredClone(payload.matching.answer) } : {}),
             ...(payload?.ordering ? { orderedIds: [...payload.ordering.answer] } : {}),
+          };
+        })
+      : undefined,
+    // What each question earned: the points follow the answer-key rule (they would give the key away),
+    // the teacher's written feedback follows the score.
+    outcomes: available("score")
+      ? result.attempt.answers.map((a) => {
+          const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
+          const feedback = gradeOf(a)?.feedback;
+          return {
+            revisionId: a.revisionId,
+            prompt: resolveQuestionRevision(model, a.revisionId)?.revision.payload.prompt ?? "",
+            maximum: units === undefined ? 0 : scorePoints(units),
+            ...(available("answers") && canRevealAnswer(a) ? { points: pointsOf(a) ?? 0 } : {}),
+            ...(feedback ? { feedback } : {}),
           };
         })
       : undefined,

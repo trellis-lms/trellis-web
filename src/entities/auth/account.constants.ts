@@ -30,5 +30,11 @@ export const PERMISSION_AREA_ORDER: readonly AreaId[] = [
 
 export const ACCOUNT_AVATAR_SIZE = 64;
 
-export const ACCOUNT_PREVIEW_USER_IDS = { ADMIN: "u-admin", MEMBER: "u-member", STAFF: "u-staff" } as const;
+export const ACCOUNT_PREVIEW_USER_IDS = {
+  ADMIN: "u-admin",
+  MEMBER: "u-member",
+  /** The second sample student, in a different class from `MEMBER`. */
+  SECOND_MEMBER: "u-member-2",
+  STAFF: "u-staff",
+} as const;
 export const ACCOUNT_PREVIEW_ROLES = { ADMIN: "admin", MEMBER: "member" } as const;

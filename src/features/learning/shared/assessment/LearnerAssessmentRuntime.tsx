@@ -21,28 +21,33 @@ import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentR
 import type { RuntimeResponse, RuntimeError } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) {
+/**
+ * `sessionId` is a practice round opened from its own screen; `roundId` is a class round opened from
+ * the student's assignments, whose page already shows the round's name and class.
+ */
+export function LearnerAssessmentRuntime({ sessionId, roundId }: { sessionId?: string; roundId?: string }) {
   const runtime = useAssessmentRuntime(),
     t = useTranslations("importFirst.runtime");
   const [error, setError] = useState<RuntimeError | null>(null),
     [busy, setBusy] = useState(false);
   const tWorkbook = useTranslations("workbooks");
+  const only = sessionId ?? roundId;
+  const shown = runtime.deliveries.filter((s) => (only ? s.id === only : !s.personalPractice));
   return (
     <section className="min-w-0 space-y-4" aria-label={t(sessionId ? "personalPractice" : "assigned")}>
-      {!sessionId ? (
+      {!only ? (
         <Button variant="secondary" label={tWorkbook("openRevisions")} href={WORKBOOK_ROUTES.revisions} />
       ) : null}
-      <h2 className="text-xl font-semibold">{t(sessionId ? "personalPractice" : "assigned")}</h2>
-      {!runtime.deliveries.filter((s) => (sessionId ? s.id === sessionId : !s.personalPractice)).length ? (
-        <EmptyState title={t("empty")} />
+      {!roundId ? (
+        <h2 className="text-xl font-semibold">{t(sessionId ? "personalPractice" : "assigned")}</h2>
       ) : null}
-      {runtime.deliveries
-        .filter((s) => (sessionId ? s.id === sessionId : !s.personalPractice))
-        .map((session) => (
-          <section
-            key={session.id}
-            className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4"
-          >
+      {!shown.length ? <EmptyState title={t("empty")} /> : null}
+      {shown.map((session) => (
+        <section
+          key={session.id}
+          className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4"
+        >
+          {!roundId ? (
             <header>
               <h3 className="text-lg font-semibold break-words">{session.name}</h3>
               {session.pack?.sample ? <p className="text-xs text-fg-muted">{t("samplePractice")}</p> : null}
@@ -50,122 +55,123 @@ export function LearnerAssessmentRuntime({ sessionId }: { sessionId?: string }) 
                 {session.className} · {session.title}
               </p>
             </header>
+          ) : null}
+          <p className="text-xs text-fg-muted">
+            {t("limits", {
+              duration: session.durationMinutes ?? t("unlimited"),
+              attempts: session.maxAttempts ?? t("unlimited"),
+            })}
+          </p>
+          {session.opensAt ? (
             <p className="text-xs text-fg-muted">
-              {t("limits", {
-                duration: session.durationMinutes ?? t("unlimited"),
-                attempts: session.maxAttempts ?? t("unlimited"),
-              })}
+              {t("window", { opens: session.opensAt, closes: session.closesAt })}
             </p>
-            {session.opensAt ? (
-              <p className="text-xs text-fg-muted">
-                {t("window", { opens: session.opensAt, closes: session.closesAt })}
-              </p>
-            ) : null}
-            {session.dueAt ? (
-              <p className="text-xs text-fg-muted">
-                {t("deadline", { date: session.dueAt, policy: t(session.lateSubmission) })}
-              </p>
-            ) : null}
-            <Button
-              variant="primary"
-              label={t("start")}
-              isDisabled={busy || session.restricted}
-              onClick={async () => {
-                setBusy(true);
-                setError(null);
-                const result = await runtime.run(
-                  { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
-                  runtime.generation,
-                );
-                if (!result.ok) setError(result.error);
-                setBusy(false);
-              }}
-            />
-            <ol className="space-y-4">
-              {session.history.map((attempt, index) => (
-                <li key={attempt.id} className="min-w-0 space-y-3 border-t border-border pt-4">
-                  <p className="font-medium">
-                    {t("attempt", { number: index + 1 })} · {t(attempt.state)}
+          ) : null}
+          {session.dueAt ? (
+            <p className="text-xs text-fg-muted">
+              {t("deadline", { date: session.dueAt, policy: t(session.lateSubmission) })}
+            </p>
+          ) : null}
+          <Button
+            variant="primary"
+            label={t("start")}
+            isDisabled={busy || session.restricted}
+            onClick={async () => {
+              setBusy(true);
+              setError(null);
+              const result = await runtime.run(
+                { kind: A.START, sessionId: session.id, expectedSessionRevision: session.revision },
+                runtime.generation,
+              );
+              if (!result.ok) setError(result.error);
+              setBusy(false);
+            }}
+          />
+          <ol className="space-y-4">
+            {session.history.map((attempt, index) => (
+              <li key={attempt.id} className="min-w-0 space-y-3 border-t border-border pt-4">
+                <p className="font-medium">
+                  {t("attempt", { number: index + 1 })} · {t(attempt.state)}
+                </p>
+                <p className="text-xs break-all text-fg-muted">{t("attemptId", { id: attempt.id })}</p>
+                {attempt.expiresAt ? (
+                  <p className="text-xs text-fg-muted">{t("expires", { date: attempt.expiresAt })}</p>
+                ) : null}
+                {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
+                  <RuntimeAnswerForm
+                    key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
+                    session={session}
+                    attempt={attempt}
+                  />
+                ) : null}
+                {attempt.state !== S.ACTIVE && session.workbook ? (
+                  <WorkbookBlocks view={session.workbook} progress={attempt.workbook} />
+                ) : null}
+                {attempt.receipt ? (
+                  <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
+                ) : null}
+                {attempt.score !== undefined ? (
+                  <p className="font-semibold">
+                    {t(session.personalPractice ? "practiceScore" : "score", {
+                      score: attempt.score,
+                      maximum: attempt.maximum ?? 0,
+                    })}
                   </p>
-                  <p className="text-xs break-all text-fg-muted">{t("attemptId", { id: attempt.id })}</p>
-                  {attempt.expiresAt ? (
-                    <p className="text-xs text-fg-muted">{t("expires", { date: attempt.expiresAt })}</p>
-                  ) : null}
-                  {attempt.state === S.ACTIVE && attempt.questions && attempt.responses ? (
-                    <RuntimeAnswerForm
-                      key={`${attempt.id}:${attempt.revision}:${runtime.generation}`}
-                      session={session}
-                      attempt={attempt}
-                    />
-                  ) : null}
-                  {attempt.state !== S.ACTIVE && session.workbook ? (
-                    <WorkbookBlocks view={session.workbook} progress={attempt.workbook} />
-                  ) : null}
-                  {attempt.receipt ? (
-                    <p className="text-xs break-all text-fg-muted">{t("receipt", { id: attempt.receipt })}</p>
-                  ) : null}
-                  {attempt.score !== undefined ? (
-                    <p className="font-semibold">
-                      {t(session.personalPractice ? "practiceScore" : "score", {
-                        score: attempt.score,
-                        maximum: attempt.maximum ?? 0,
-                      })}
-                    </p>
-                  ) : attempt.state === S.SUBMITTED ? (
-                    <p className="text-sm text-fg-muted">{t("withheld")}</p>
-                  ) : null}
-                  {attempt.releasedResponses ? (
+                ) : attempt.state === S.SUBMITTED ? (
+                  <p className="text-sm text-fg-muted">{t("withheld")}</p>
+                ) : null}
+                {attempt.releasedResponses ? (
+                  <ol className="list-inside list-decimal text-sm">
+                    {attempt.releasedResponses.map((r) => (
+                      <li key={r.revisionId} className="whitespace-pre-wrap">
+                        {r.text ||
+                          r.structuredText ||
+                          [
+                            ...r.options,
+                            ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
+                            ...(r.orderedIds ?? []),
+                          ].join(" · ")}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {attempt.answers ? (
+                  <section>
+                    <h4 className="font-medium">{t("answers")}</h4>
                     <ol className="list-inside list-decimal text-sm">
-                      {attempt.releasedResponses.map((r) => (
-                        <li key={r.revisionId} className="whitespace-pre-wrap">
-                          {r.text ||
-                            r.structuredText ||
-                            [
-                              ...r.options,
-                              ...(r.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? []),
-                              ...(r.orderedIds ?? []),
-                            ].join(" · ")}
+                      {attempt.answers.map((a) => (
+                        <li key={a.revisionId}>
+                          {[
+                            ...(a.structuredText ? [a.structuredText] : []),
+                            ...a.options,
+                            ...a.accepted,
+                            ...(!a.structuredText
+                              ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
+                              : []),
+                            ...(!a.structuredText ? (a.orderedIds ?? []) : []),
+                          ].join(" · ") || t("manual")}
                         </li>
                       ))}
                     </ol>
-                  ) : null}
-                  {attempt.answers ? (
-                    <section>
-                      <h4 className="font-medium">{t("answers")}</h4>
-                      <ol className="list-inside list-decimal text-sm">
-                        {attempt.answers.map((a) => (
-                          <li key={a.revisionId}>
-                            {[
-                              ...(a.structuredText ? [a.structuredText] : []),
-                              ...a.options,
-                              ...a.accepted,
-                              ...(!a.structuredText
-                                ? (a.pairs?.map((p) => `${p.leftId} → ${p.rightId}`) ?? [])
-                                : []),
-                              ...(!a.structuredText ? (a.orderedIds ?? []) : []),
-                            ].join(" · ") || t("manual")}
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ) : null}
-                  {attempt.explanations ? (
-                    <section>
-                      <h4 className="font-medium">{t("explanations")}</h4>
-                      <ol className="list-inside list-decimal text-sm">
-                        {attempt.explanations.map((e) => (
-                          <li key={e.revisionId} className="whitespace-pre-wrap">
-                            {e.text}
-                          </li>
-                        ))}
-                      </ol>
-                    </section>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+                  </section>
+                ) : null}
+                {attempt.explanations ? (
+                  <section>
+                    <h4 className="font-medium">{t("explanations")}</h4>
+                    <ol className="list-inside list-decimal text-sm">
+                      {attempt.explanations.map((e) => (
+                        <li key={e.revisionId} className="whitespace-pre-wrap">
+                          {e.text}
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
       {error ? (
         <p role="alert" className="text-sm text-danger">
           {t(error)}

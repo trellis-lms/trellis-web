@@ -1,0 +1,128 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { Avatar } from "@astryxdesign/core/Avatar";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { ArrowLeft, MessageSquare } from "@/ui/icons/lucide";
+import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { tileTone } from "@/features/learning/shared/tileTone";
+import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
+import { StudentStatTiles } from "./StudentStatTiles";
+import { resultForRound } from "./studentClasses.utils";
+import { useStudentClasses } from "./useStudentClasses";
+
+/** One class as its student sees it: the teacher, the classmates, and every exam given to it with the student's score. */
+export function StudentClassDetail({ classId }: { classId: string }) {
+  const t = useTranslations("learnerClasses"),
+    { available, classes, memberId } = useStudentClasses();
+  const back = (
+    <span className="self-start">
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={<Icon icon={ArrowLeft} size="sm" />}
+        label={t("detail.back")}
+        href={LEARNER_PREVIEW_ROUTES.classes}
+      />
+    </span>
+  );
+  if (!available) return <EmptyState title={t("list.title")} description={t("detail.unavailable")} />;
+  const item = classes.find((entry) => entry.group.id === classId);
+  if (!item)
+    return (
+      <div className="flex min-w-0 flex-col gap-4">
+        {back}
+        <EmptyState title={t("detail.notFound")} description={t("detail.notFoundHint")} />
+      </div>
+    );
+  const { group, rounds, results, figures } = item;
+  const classmates = [...group.members].sort((a, b) =>
+    a.id === memberId ? -1 : b.id === memberId ? 1 : a.name.localeCompare(b.name),
+  );
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      {back}
+      <header className="flex min-w-0 items-start gap-4">
+        <span
+          aria-hidden="true"
+          className={`flex size-14 shrink-0 items-center justify-center rounded-card text-lg font-semibold ${tileTone(group.id)}`}
+        >
+          {group.name.slice(0, 2).toLocaleUpperCase()}
+        </span>
+        <span className="min-w-0">
+          <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
+          <p className="mt-1 text-sm text-fg-muted">
+            {t("card.teacher", { name: group.instructorName })} ·{" "}
+            {t("card.members", { count: group.members.length })}
+          </p>
+          <p className="mt-2 max-w-2xl text-sm">{group.personal.description || t("detail.noDescription")}</p>
+          {group.personal.archived ? (
+            <span className="mt-2 inline-block">
+              <Badge variant="neutral" label={t("list.archived")} />
+            </span>
+          ) : null}
+        </span>
+      </header>
+
+      <StudentStatTiles figures={figures} />
+
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <section className="min-w-0 space-y-3">
+          <h2 className="text-lg font-semibold">{t("detail.examsTitle")}</h2>
+          {rounds.length ? (
+            <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+              {rounds.map((round) => (
+                <LearnerRoundRow
+                  key={round.id}
+                  round={round}
+                  result={resultForRound(results, round.id)}
+                  hideClass
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
+              {t("detail.examsEmpty")}
+            </p>
+          )}
+        </section>
+
+        <aside className="flex min-w-0 flex-col gap-4">
+          <section className="space-y-3 rounded-card border border-border bg-surface p-5">
+            <h2 className="text-sm font-semibold text-fg-muted">{t("detail.teacherTitle")}</h2>
+            <span className="flex items-center gap-3">
+              <Avatar name={group.instructorName} size="md" />
+              <span className="min-w-0 font-medium break-words">{group.instructorName}</span>
+            </span>
+            <p className="text-xs text-fg-muted">{t("detail.teacherNote")}</p>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Icon icon={MessageSquare} size="sm" />}
+              label={t("detail.message")}
+              href={LEARNING_ROUTES.learnMessages}
+            />
+          </section>
+          <section className="space-y-3 rounded-card border border-border bg-surface p-5">
+            <h2 className="text-sm font-semibold text-fg-muted">
+              {t("detail.classmatesTitle")} · {group.members.length}
+            </h2>
+            <ul className="space-y-2">
+              {classmates.map((member) => (
+                <li key={member.id} className="flex min-w-0 items-center gap-2">
+                  <Avatar name={member.name} size="sm" />
+                  <span className="min-w-0 truncate text-sm">{member.name}</span>
+                  {member.id === memberId ? <Badge variant="info" label={t("detail.you")} /> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}

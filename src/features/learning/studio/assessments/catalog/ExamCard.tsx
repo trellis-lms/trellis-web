@@ -5,7 +5,8 @@ import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ClipboardCheck, Gamepad2 } from "@/ui/icons/lucide";
-import { examTile, type ExamSummary } from "./examCatalog.utils";
+import type { ExamSummary } from "./examCatalog.utils";
+import { tileTone } from "@/features/learning/shared/tileTone";
 
 /** An exam on the catalog: what it is, how often it was handed out, and how much has come back. */
 export function ExamCard({ summary }: { summary: ExamSummary }) {
@@ -18,7 +19,7 @@ export function ExamCard({ summary }: { summary: ExamSummary }) {
     >
       <span className="flex min-w-0 items-start gap-3">
         <span
-          className={`flex size-11 shrink-0 items-center justify-center rounded-control ${examTile(exam.id)}`}
+          className={`flex size-11 shrink-0 items-center justify-center rounded-control ${tileTone(exam.id)}`}
         >
           <Icon icon={games ? Gamepad2 : ClipboardCheck} size="md" color="primary" />
         </span>

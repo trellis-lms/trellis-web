@@ -1,0 +1,53 @@
+"use client";
+import { useTranslations } from "next-intl";
+import type { LucideIcon } from "lucide-react";
+import { Icon } from "@astryxdesign/core/Icon";
+import { ClipboardCheck, Clock, Send, Trophy } from "@/ui/icons/lucide";
+import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import type { StudentFigures } from "./studentClasses.utils";
+
+type Tile = { key: "toDo" | "handedIn" | "waiting" | "average"; icon: LucideIcon; tone: string };
+const TILES: readonly Tile[] = [
+  { key: "toDo", icon: ClipboardCheck, tone: "bg-info-subtle" },
+  { key: "handedIn", icon: Send, tone: "bg-tint-mint" },
+  { key: "waiting", icon: Clock, tone: "bg-warning-subtle" },
+  { key: "average", icon: Trophy, tone: "bg-tint-amber" },
+];
+
+/** The four figures a student plans around: what is open, what was handed in, what awaits a mark, the average. */
+export function StudentStatTiles({ figures }: { figures: StudentFigures }) {
+  const t = useTranslations("learnerClasses");
+  const values = {
+    toDo: String(figures.toDo),
+    handedIn: String(figures.handedIn),
+    waiting: String(figures.waiting),
+    average: figures.average === null ? "—" : t("gradeValue", { score: figures.average }),
+  };
+  return (
+    <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {TILES.map((tile) => (
+        <div
+          key={tile.key}
+          className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4"
+        >
+          <span className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tile.tone}`}>
+            <Icon icon={tile.icon} size="sm" />
+          </span>
+          <span className="min-w-0">
+            <span
+              className={`block text-xl leading-tight font-semibold ${
+                tile.key === "average" && figures.average !== null
+                  ? scoreTone(figures.average, GRADE_SCALE)
+                  : ""
+              }`}
+            >
+              {values[tile.key]}
+            </span>
+            <span className="block text-xs leading-snug text-fg-muted">{t(`stats.${tile.key}`)}</span>
+          </span>
+        </div>
+      ))}
+    </section>
+  );
+}

@@ -19,8 +19,10 @@ import type { PersonalClassCommand, TeachingCohort } from "@/entities/instructor
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { RoundRow } from "../../assessments/catalog/RoundRow";
-import { examTile, scoreTone } from "../../assessments/catalog/examCatalog.utils";
-import { GRADE_SCALE, classInsights } from "./classInsights.utils";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import { tileTone } from "@/features/learning/shared/tileTone";
+import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
+import { classInsights } from "./classInsights.utils";
 
 const PERCENT = 100;
 
@@ -75,7 +77,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
       <header className="flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-5 md:flex-row md:items-start md:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <span
-            className={`flex size-14 shrink-0 items-center justify-center rounded-card text-lg font-semibold ${examTile(group.id)}`}
+            className={`flex size-14 shrink-0 items-center justify-center rounded-card text-lg font-semibold ${tileTone(group.id)}`}
           >
             {group.name.slice(0, 2).toLocaleUpperCase()}
           </span>

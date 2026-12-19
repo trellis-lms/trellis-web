@@ -1,0 +1,71 @@
+{
+  "assignments": {
+    "title": "已布置的作业",
+    "description": "老师布置给你所在班级的试卷,按截止时间排序。",
+    "summary": "按状态查看作业",
+    "emptyTitle": "还没有布置的作业",
+    "emptyNote": "老师给你的班级布置试卷后,会显示在这里。",
+    "emptyAction": "前往我的班级",
+    "sections": {
+      "toDo": "待完成",
+      "upcoming": "即将开始",
+      "done": "已完成"
+    }
+  },
+  "round": {
+    "status": {
+      "toDo": "待完成",
+      "inProgress": "进行中",
+      "upcoming": "即将开放",
+      "handedIn": "已提交",
+      "missed": "已关闭"
+    },
+    "handedInAt": "提交于 {date}",
+    "opensAt": "{date} 开放",
+    "notScheduled": "尚未安排时间",
+    "closedAt": "{date} 关闭",
+    "closed": "已关闭",
+    "dueAt": "截止 {date}",
+    "closesAt": "{date} 关闭",
+    "noDeadline": "无截止时间",
+    "viewResult": "查看成绩",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "waiting": "等待成绩"
+  },
+  "detail": {
+    "window": "开放 {opens} · 关闭 {closes}",
+    "noWindow": "随时可做",
+    "viewResult": "查看成绩",
+    "notFoundTitle": "找不到这次布置",
+    "notFoundNote": "这次布置不存在,或不属于你。"
+  },
+  "results": {
+    "title": "成绩",
+    "description": "你提交过的作答。老师公布成绩后会显示分数。",
+    "summary": "成绩概览",
+    "emptyTitle": "还没有作答",
+    "emptyNote": "提交一份作业后,成绩会显示在这里。",
+    "emptyAction": "查看作业",
+    "stats": {
+      "handedIn": "已提交",
+      "waiting": "待公布",
+      "average": "平均分(10 分制)"
+    },
+    "handedInAt": "提交于 {date}",
+    "score": "{score} / {maximum}",
+    "waitingBadge": "待公布成绩"
+  },
+  "result": {
+    "score": "分数",
+    "handedInAt": "提交于 {date}",
+    "notFoundTitle": "找不到这份成绩",
+    "notFoundNote": "这份作答不存在,或不是你的。",
+    "waitingTitle": "等待老师公布成绩",
+    "waitingNote": "你的作答已提交。老师批改并公布成绩后,分数和评语会显示在这里。",
+    "byQuestion": "各题成绩",
+    "question": "第 {number} 题",
+    "outOf": "满分 {maximum} 分",
+    "feedback": "老师评语",
+    "answersWithheld": "老师暂未公布各题得分和答案。"
+  }
+}

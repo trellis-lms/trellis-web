@@ -27,6 +27,8 @@ import {
   sessionParticipantProfile,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
+import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.types";
+import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { SessionParticipants } from "../../participants/SessionParticipants";
 
@@ -72,6 +74,12 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
     [fields, setFields] = useState<CardField[]>([CARD_FIELDS.TIMING, CARD_FIELDS.COMMENT]),
     [pickerOpen, setPickerOpen] = useState(false);
   const maximum = sessionMaximum(preview.model, session);
+  // The attempt review only reads course rounds; a class round's hand-in opens on its written answer.
+  const reviewHref = (attempt: ReviewAttempt) => {
+    if (session.source.kind !== SOURCE.STANDALONE) return STUDIO_ROUTES.studioAttemptReview(attempt.id);
+    const submissionId = attempt.answers.find((answer) => answer.manualSubmissionId)?.manualSubmissionId;
+    return submissionId ? STUDIO_ROUTES.studioSubmission(submissionId) : null;
+  };
   const rows = session.participants.flatMap((p) => {
     const learner = sessionParticipantProfile(preview.model, session, p);
     if (!learner) return [];
@@ -254,12 +262,12 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                         {fields.includes(CARD_FIELDS.COMMENT) ? (
                           <p className="text-xs text-fg-muted">{tHub("noComment")}</p>
                         ) : null}
-                        {attempt ? (
+                        {attempt && reviewHref(attempt) ? (
                           <Button
                             size="sm"
                             variant="secondary"
                             label={tHub("openAttempt")}
-                            href={STUDIO_ROUTES.studioAttemptReview(attempt.id)}
+                            href={reviewHref(attempt) ?? undefined}
                           />
                         ) : null}
                       </div>

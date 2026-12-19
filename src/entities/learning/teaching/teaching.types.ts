@@ -21,15 +21,6 @@ export type SkillGapRow = {
   isTooSmallToShow: boolean;
 };
 
-export type AssignmentRow = {
-  id: string;
-  title: string;
-  courseTitle: string;
-  dueAt: string;
-  submitted: number;
-  cohortSize: number;
-};
-
 export type CertificateRow = {
   id: string;
   learnerName: string;

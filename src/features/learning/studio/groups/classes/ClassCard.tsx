@@ -8,8 +8,10 @@ import type { Locale } from "@/i18n/routing";
 import { formatRelativeTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
-import { examTile, scoreTone } from "../../assessments/catalog/examCatalog.utils";
-import { GRADE_SCALE, type ClassInsights } from "./classInsights.utils";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import { tileTone } from "@/features/learning/shared/tileTone";
+import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
+import type { ClassInsights } from "./classInsights.utils";
 
 const AVATAR_STACK = 4;
 const PERCENT = 100;
@@ -35,7 +37,7 @@ export function ClassCard({
     >
       <span className="flex min-w-0 items-start gap-3">
         <span
-          className={`flex size-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold ${examTile(group.id)}`}
+          className={`flex size-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold ${tileTone(group.id)}`}
         >
           {group.name.slice(0, 2).toLocaleUpperCase()}
         </span>

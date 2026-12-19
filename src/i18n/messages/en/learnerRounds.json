@@ -1,0 +1,71 @@
+{
+  "assignments": {
+    "title": "Assignments",
+    "description": "The exams your teacher gave to your classes, soonest due first.",
+    "summary": "Assignments by status",
+    "emptyTitle": "Nothing assigned yet",
+    "emptyNote": "When a teacher assigns an exam to one of your classes, it shows up here.",
+    "emptyAction": "Go to my classes",
+    "sections": {
+      "toDo": "To do",
+      "upcoming": "Upcoming",
+      "done": "Done"
+    }
+  },
+  "round": {
+    "status": {
+      "toDo": "To do",
+      "inProgress": "In progress",
+      "upcoming": "Upcoming",
+      "handedIn": "Handed in",
+      "missed": "Closed"
+    },
+    "handedInAt": "Handed in {date}",
+    "opensAt": "Opens {date}",
+    "notScheduled": "Not scheduled yet",
+    "closedAt": "Closed {date}",
+    "closed": "Closed",
+    "dueAt": "Due {date}",
+    "closesAt": "Closes {date}",
+    "noDeadline": "No deadline",
+    "viewResult": "View result",
+    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "waiting": "Awaiting result"
+  },
+  "detail": {
+    "window": "Opens {opens} · closes {closes}",
+    "noWindow": "Open any time",
+    "viewResult": "View result",
+    "notFoundTitle": "Assignment not found",
+    "notFoundNote": "This assignment does not exist or is not for you."
+  },
+  "results": {
+    "title": "Results",
+    "description": "The papers you handed in. A score shows once your teacher publishes the results.",
+    "summary": "Results at a glance",
+    "emptyTitle": "No hand-ins yet",
+    "emptyNote": "Hand in an assignment and its result will show here.",
+    "emptyAction": "See assignments",
+    "stats": {
+      "handedIn": "Handed in",
+      "waiting": "Waiting",
+      "average": "Average (out of 10)"
+    },
+    "handedInAt": "Handed in {date}",
+    "score": "{score} / {maximum}",
+    "waitingBadge": "Waiting for result"
+  },
+  "result": {
+    "score": "Score",
+    "handedInAt": "Handed in {date}",
+    "notFoundTitle": "Result not found",
+    "notFoundNote": "This hand-in does not exist or is not yours.",
+    "waitingTitle": "Waiting for your teacher to publish",
+    "waitingNote": "Your paper is handed in. The score and feedback appear here once your teacher has graded it and published the results.",
+    "byQuestion": "By question",
+    "question": "Question {number}",
+    "outOf": "Up to {maximum} points",
+    "feedback": "Teacher's feedback",
+    "answersWithheld": "Your teacher has not published the points and answers per question."
+  }
+}

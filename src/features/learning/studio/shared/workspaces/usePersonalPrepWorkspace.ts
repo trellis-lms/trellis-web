@@ -15,7 +15,7 @@ import {
 import { INSTRUCTOR_PERSONAS } from "@/entities/instructor/model/instructor.constants";
 import { cachedShareSources } from "@/features/learning/shared/studyPacks/studyPackShareCache";
 import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
-import { INSTITUTIONAL_LEARNER_IDS } from "@/entities/learning/assessment/assessmentRuntime.fixtures";
+import { learnerMemberId } from "@/entities/learning/preview/learnerPreview.constants";
 import { originItems, goalReadable } from "@/entities/learning/personalization/examPrep.sources";
 import {
   goalCoverage,
@@ -48,7 +48,7 @@ export function usePersonalPrepWorkspace(
     return {
       ...actor,
       now: getNow(),
-      institutionalLearnerId: INSTITUTIONAL_LEARNER_IDS[actor.userId] ?? actor.userId,
+      institutionalLearnerId: learnerMemberId(actor.userId),
       personalization: learner.getModel().preferences[id]?.personalization ?? false,
     };
   };
