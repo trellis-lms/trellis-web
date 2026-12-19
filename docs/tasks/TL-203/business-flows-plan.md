@@ -198,15 +198,17 @@ Each phase is one change, finished in this order:
 
 ### P0 Bugs
 
-| Task                                                                                             | Files                                                |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| Teacher Messages stays in the teaching area: `/studio/messages` renders `MessagingPage` until P5 | `appAreas.ts`, `studio.routes.ts`, new route page    |
-| Students page: row grid with explicit columns; course admission rows dropped (D1)                | `studio/learners/*`, `learnerManagement.fixtures.ts` |
-| Class pages: copy, avatar overlap (done 2026-12-19)                                              | `studio/groups/classes/*`                            |
+| Task                                                                                                                   | Files                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Teacher Messages stays in the teaching area: `/studio/messages` renders `MessagingPage` until P5                       | `appAreas.ts`, `studio.routes.ts`, new route page    |
+| Students page: row grid with explicit columns; course admission rows dropped (D1)                                      | `studio/learners/*`, `learnerManagement.fixtures.ts` |
+| Remove the Học/Dạy segmented switch from the top bar; switching area stays only in the avatar menu (owner, 2026-12-19) | `features/shell/AppTopBar.tsx`, `AreaSwitch`         |
+| Class pages: copy, avatar overlap (done 2026-12-19)                                                                    | `studio/groups/classes/*`                            |
 
 Done when:
 
 - every teacher sidebar entry opens without switching area;
+- the top bar has no area switch, and the avatar menu still switches area;
 - the Students page has no overlap at 375px or at desktop.
 
 ### P1 One story

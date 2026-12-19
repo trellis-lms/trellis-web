@@ -21,9 +21,20 @@ export type ManagedLearner = {
   progress: number;
   joinedAt: string | null;
   lastActiveAt: string | null;
-  invitationAttempts: number;
   reason: string;
 };
+/** One student of the teacher, however many classes they sit in. Derived, never stored. */
+export type ClassStudent = {
+  id: string;
+  name: string;
+  email: string;
+  classes: { id: string; name: string }[];
+  state: LearnerState;
+  progress: number;
+  reason: string;
+};
+/** The only per-student state the store keeps; everything else comes from class membership. */
+export type SuspendedLearner = { id: string; reason: string };
 export type InstructorActivity = {
   resourceId?: string;
   id: string;
@@ -36,18 +47,9 @@ export type InstructorActivity = {
   reason: string;
   outcome: "success" | "failed" | "denied";
 };
-export type LearnerInput = {
-  name: string;
-  email: string;
-  courseSlug: string;
-  cohortId: string;
-  versionId: string;
-};
 export type LearnerCommand = {
   kind: LearnerAction;
   target: string;
-  expectedRevision: number;
-  input?: LearnerInput;
   reason: string;
   confirmed: boolean;
 };

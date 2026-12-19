@@ -124,6 +124,7 @@ export function emptyPackModel(model: InstructorModel): InstructorModel {
     teachingCohorts: [],
     courseAssignments: [],
     managedLearners: [],
+    suspendedLearners: [],
     learningDocuments: [],
     withdrawals: [],
     toolLinks: [],

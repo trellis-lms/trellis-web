@@ -17,6 +17,7 @@ import type { LearningDocument, LessonWithdrawal } from "../materials/material.t
 import type { ReviewAttempt } from "../assessmentReview/assessmentReview.types";
 import type {
   ManagedLearner,
+  SuspendedLearner,
   InstructorActivity,
   ManagementError,
 } from "../learners/learnerManagement.types";
@@ -88,6 +89,7 @@ export type InstructorModel = {
   withdrawals: LessonWithdrawal[];
   assessmentAttempts: ReviewAttempt[];
   managedLearners: ManagedLearner[];
+  suspendedLearners: SuspendedLearner[];
   activity: InstructorActivity[];
   activitySequence: number;
   courses: InstructorCourse[];

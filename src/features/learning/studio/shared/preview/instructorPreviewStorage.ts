@@ -6,7 +6,7 @@ import type { ContentArea } from "@/entities/instructor/questions/questionBank.t
  * browser's localStorage. Bump the version whenever a fixture or the model shape changes: a snapshot
  * of another version is dropped and the sample is seeded again.
  */
-export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 3, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
+export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 5, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
 const STORAGE_KEY = `${INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX}${INSTRUCTOR_PREVIEW_STORAGE.VERSION}`;
 
 export type InstructorPreviewSnapshot = {

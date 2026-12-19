@@ -14,7 +14,6 @@ import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
 import type { AreaDef, AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { currentNavItem, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { AppAccountMenu } from "./AppAccountMenu";
-import { AreaSwitch } from "./AreaSwitch";
 import { MOBILE_NAV_ID } from "./shell.constants";
 
 /**
@@ -59,7 +58,6 @@ export function AppTopBar({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <MockUserSwitcherSlot className="hidden md:block" />
-        <AreaSwitch area={area} areas={areas} context={context} />
         <LocaleSwitcher isCompact />
         <ThemeToggle />
         <AppAccountMenu area={area} areas={areas} context={context} />

@@ -142,6 +142,7 @@ export function createInstructorModel(
     withdrawals: [],
     assessmentAttempts: [],
     managedLearners: [],
+    suspendedLearners: [],
     activity: [INITIAL_ACTIVITY],
     activitySequence: 2,
     gradingSubmissions: createGradingSubmissions(),

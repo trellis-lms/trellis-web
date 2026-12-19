@@ -82,9 +82,6 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
             <AppMobileNav
               id={MOBILE_NAV_ID}
               groups={groups}
-              areas={areas}
-              context={context}
-              area={area}
               isOpen={isMenuOpen}
               onOpenChange={setIsMenuOpen}
             />

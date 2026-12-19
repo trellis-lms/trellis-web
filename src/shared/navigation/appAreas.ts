@@ -163,7 +163,7 @@ export const APP_AREAS: readonly AreaDef[] = [
         titleKey: null,
         items: [
           { labelKey: "dashboard", href: STUDIO_ROUTES.studioHome, icon: "home" },
-          { labelKey: "messages", href: LEARNING_ROUTES.learnMessages, icon: "messageSquare", hasDot: true },
+          { labelKey: "messages", href: STUDIO_ROUTES.studioMessages, icon: "messageSquare", hasDot: true },
         ],
       },
       {

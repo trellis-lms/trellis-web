@@ -12,7 +12,6 @@
     "instructor": "Dạy",
     "admin": "Quản trị"
   },
-  "areaSwitch": "Chuyển khu vực",
   "breadcrumbs": "Đường dẫn",
   "breadcrumbDetail": "Chi tiết",
   "nav": {
@@ -25,7 +24,7 @@
     "notes": "Ghi chú",
     "bookmarks": "Đã lưu",
     "studyPlan": "Kế hoạch học",
-    "learners": "Học viên",
+    "learners": "Học sinh",
     "grading": "Chấm bài",
     "analytics": "Phân tích",
     "courseStudio": "Course Studio",
