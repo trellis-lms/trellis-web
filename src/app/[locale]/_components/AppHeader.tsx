@@ -1,5 +1,6 @@
 "use client";
 
+import { isReleaseRouteAvailable, RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { useMe } from "@/entities/auth/auth.queries";
 import { isOverviewAvailable } from "@/entities/overview/overview.utils";
 import { OVERVIEW_ROUTES } from "@/shared/constants/routes/overview.routes";
@@ -30,7 +31,10 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
   const me = useMe();
   const isVideoStudyOn = useFeatureFlag("videoStudy");
-  const entries = HEADER_NAV.filter((entry) => isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }));
+  const entries = HEADER_NAV.filter(
+    (entry) =>
+      isReleaseRouteAvailable(entry.href) && isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }),
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -57,18 +61,20 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           ))}
         </nav>
 
-        <label className="ml-auto hidden w-72 min-w-0 shrink items-center gap-2 rounded-control border border-border bg-canvas px-3 py-2 transition-colors duration-fast ease-standard focus-within:border-brand focus-within:bg-surface hover:border-border-strong 2xl:flex">
-          <Icon icon={Search} size="sm" className="text-fg-subtle" />
-          <span className="sr-only">{t("searchLabel")}</span>
-          <input
-            type="search"
-            placeholder={t("searchPlaceholder")}
-            className="w-full min-w-0 bg-transparent text-sm text-fg outline-none placeholder:text-fg-subtle"
-          />
-          <kbd className="shrink-0 rounded-control bg-surface px-1.5 py-0.5 text-xs text-fg-subtle">
-            {t("searchShortcut")}
-          </kbd>
-        </label>
+        {RELEASE_FEATURES.search && (
+          <label className="ml-auto hidden w-72 min-w-0 shrink items-center gap-2 rounded-control border border-border bg-canvas px-3 py-2 transition-colors duration-fast ease-standard focus-within:border-brand focus-within:bg-surface hover:border-border-strong 2xl:flex">
+            <Icon icon={Search} size="sm" className="text-fg-subtle" />
+            <span className="sr-only">{t("searchLabel")}</span>
+            <input
+              type="search"
+              placeholder={t("searchPlaceholder")}
+              className="w-full min-w-0 bg-transparent text-sm text-fg outline-none placeholder:text-fg-subtle"
+            />
+            <kbd className="shrink-0 rounded-control bg-surface px-1.5 py-0.5 text-xs text-fg-subtle">
+              {t("searchShortcut")}
+            </kbd>
+          </label>
+        )}
 
         <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-3">
           <Link

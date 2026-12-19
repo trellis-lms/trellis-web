@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useMe } from "@/entities/auth/auth.queries";
 import { useNotifications } from "@/entities/notification/notification.queries";
 import { Link } from "@/i18n/navigation";
-import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import {
@@ -46,7 +46,8 @@ const STAGGER = [
 ];
 
 /** The management areas exist only as sample-data screens, so a real backend does not link to them. */
-const HAS_PREVIEW_AREAS = mockedDomains().has(MOCK_DOMAIN.AUTH);
+const AVAILABLE_AREAS = AREAS.filter((area) => isReleaseRouteAvailable(area.href));
+const HAS_PREVIEW_AREAS = AVAILABLE_AREAS.length > 0;
 const LATEST_COUNT = 4;
 
 export function AdminHomeDashboard() {
@@ -67,7 +68,7 @@ export function AdminHomeDashboard() {
       {HAS_PREVIEW_AREAS ? (
         <section aria-label={t("sections")}>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {AREAS.map((area, index) => (
+            {AVAILABLE_AREAS.map((area, index) => (
               <li key={area.key} className={cn("animate-rise", STAGGER[index])}>
                 <Link
                   href={area.href}

@@ -16,6 +16,7 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { safeRedirectPath } from "@/shared/lib/url";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -57,8 +58,9 @@ export function LoginForm() {
       .mutateAsync({ email: email.trim(), password })
       .then(() => {
         track({ type: EventType.LoginSucceeded });
+        const destination = safeRedirectPath(searchParams.get(REDIRECT_PARAM));
         router.replace(
-          safeRedirectPath(searchParams.get(REDIRECT_PARAM)) ??
+          (destination && isReleaseRouteAvailable(destination) ? destination : null) ??
             (isOverviewAvailable() ? OVERVIEW_ROUTES.home : AUTH_ROUTES.account),
         );
       })

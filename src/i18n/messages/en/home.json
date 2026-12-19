@@ -124,6 +124,24 @@
     },
     "library": "Browse the video library"
   },
+  "loop": {
+    "eyebrow": "The learning loop",
+    "title": "One loop from the first video to your own progress",
+    "description": "Watch, read, speak, save, review and learn from your mistakes. Trellis AI prepares the transcripts, the translations and the scoring, and teachers can feed the same loop with assignments.",
+    "aria": "Diagram of the Trellis learning loop. A belt runs from Watch video through Transcript, Shadowing, Save sentence, Flashcards and Mistakes notebook to My learning. Teacher and class feed the belt from the side, and Trellis AI works in the middle.",
+    "aiNote": "Transcripts, translation, scoring",
+    "stations": {
+      "watch": "Watch video",
+      "transcript": "Transcript",
+      "shadowing": "Shadowing",
+      "save": "Save sentence",
+      "flashcards": "Flashcards",
+      "mistakes": "Mistakes notebook",
+      "progress": "My learning",
+      "teacher": "Teacher & class",
+      "ai": "Trellis AI"
+    }
+  },
   "educators": {
     "eyebrow": "For teachers",
     "title": "Hand videos and practice to a whole class",

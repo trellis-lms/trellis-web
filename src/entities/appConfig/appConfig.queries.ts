@@ -1,5 +1,6 @@
 "use client";
 
+import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { useQuery } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import { DEFAULT_FEATURE_FLAGS, readCachedFlags, type FeatureFlagKey } from "@/shared/lib/featureFlags";
@@ -33,5 +34,5 @@ export function useAuthMethods() {
 export function useFeatureFlag(key: FeatureFlagKey) {
   const { data } = useAppConfig(Number.POSITIVE_INFINITY);
   const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);
-  return (data?.featureFlags ?? cached)[key];
+  return (key !== "videoStudy" || RELEASE_FEATURES.video) && (data?.featureFlags ?? cached)[key];
 }

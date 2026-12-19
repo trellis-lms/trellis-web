@@ -21,7 +21,7 @@ const ARROW_CLASSES = "transition-transform duration-normal ease-emphasized grou
 export function EducatorsBand() {
   const t = useTranslations("home.educators");
   return (
-    <AfterShowcaseBand>
+    <AfterShowcaseBand position="second">
       <Container className="py-10 md:py-14">
         <InView>
           <article className="grid gap-8 rounded-dialog border border-border bg-surface-warm p-6 md:p-10 lg:grid-cols-5 lg:items-center">
