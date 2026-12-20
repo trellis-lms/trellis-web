@@ -1,6 +1,6 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is in progress (uncommitted): the teacher's student page and the review page are done; the end-of-lesson quiz is next.
+Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is done: the teacher's student page, the review page with games from released exams, and the end-of-lesson quiz. P5 is next.
 
 ## 1. Why
 
@@ -252,11 +252,11 @@ Done when one walk takes a lesson from link → assignment → student completio
 
 ### P4 Results and review (C5.3, C6.4, C7)
 
-| Task                                                                                                               | Files                                         |
-| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
-| Student results list and detail with feedback, per release rules                                                   | `learner/results/`                            |
-| Review: due flashcards, words saved from video lessons, released papers to reread (done; games from exams not yet) | `learner/review/`                             |
-| Teacher student page: rounds and lessons across classes (done)                                                     | `studio/learners/InstructorLearnerDetail.tsx` |
+| Task                                                                                                                | Files                                         |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Student results list and detail with feedback, per release rules                                                    | `learner/results/`                            |
+| Review: due flashcards, words saved from video lessons, released papers to reread, games from released exams (done) | `learner/review/`                             |
+| Teacher student page: rounds and lessons across classes (done)                                                      | `studio/learners/InstructorLearnerDetail.tsx` |
 
 ### P5 Messages and notifications (C8), then the full walk
 
@@ -302,6 +302,7 @@ Record any step that does not happen as described as a bug in this folder's READ
 | Classes, membership, invite codes                        | —                                                        | class, membership, invite code                       |
 | Question bank, exams, rounds, attempts, grading, release | — (`trellis-assessment` is an empty folder)              | all of it                                            |
 | Video lessons and assignments                            | the student video library (`/me/videos` in the contract) | video lesson, transcript fetch, assignment, progress |
+| Review games from released exams (race record per paper) | —                                                        | released paper with keys, game run (score per round) |
 | Notifications                                            | notification module (publish, list, read)                | chain event kinds and per-user recipients            |
 | Messages                                                 | —                                                        | conversations                                        |
 | Courses                                                  | course, lesson, publishing                               | not used by the web after D1                         |

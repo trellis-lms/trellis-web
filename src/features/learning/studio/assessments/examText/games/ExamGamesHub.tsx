@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -43,10 +44,15 @@ import {
 import { cn } from "@/ui/lib/cn";
 import { EXAM_GAMES, type ExamGame } from "../examBuilder.constants";
 import { ClassArenaGame } from "./ClassArenaGame";
-import { BACKDROPS, GameBackdrop } from "./GameBackdrop";
+import { BACKDROPS, GameBackdrop } from "@/features/learning/shared/games/GameBackdrop";
 import { GameProgressStrip, PlayerBanner } from "./GameProgressBar";
 import { SpacedReviewGame } from "./SpacedReviewGame";
-import { TimeAttackGame } from "./TimeAttackGame";
+
+// The race and its motion library load when the teacher opens it, not with the exam builder.
+const TimeAttackGame = dynamic(
+  () => import("@/features/learning/shared/games/TimeAttackGame").then((mod) => mod.TimeAttackGame),
+  { ssr: false },
+);
 
 /** Each game owns one colour, used for its art, border, facts and button. */
 const GAME_LOOK = {

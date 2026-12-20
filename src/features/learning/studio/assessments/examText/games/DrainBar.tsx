@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { cn } from "@/ui/lib/cn";
-import { useDrainAnimation } from "./useDrainAnimation";
+import { useDrainAnimation } from "@/features/learning/shared/games/useDrainAnimation";
 
 const scaleTo = (share: number): Keyframe => ({ transform: `scaleX(${share})` });
 

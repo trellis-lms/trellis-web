@@ -46,9 +46,6 @@ export const FLASHCARD_KEYS = {
 export const EXAM_GAMES = { TIME_ATTACK: "timeAttack", SPACED: "spaced", ARENA: "arena" } as const;
 export type ExamGame = (typeof EXAM_GAMES)[keyof typeof EXAM_GAMES];
 
-export const GAME_PHASES = { READY: "ready", PLAYING: "playing", DONE: "done" } as const;
-export type GamePhase = (typeof GAME_PHASES)[keyof typeof GAME_PHASES];
-
 export const ARENA_PHASES = {
   LOBBY: "lobby",
   QUESTION: "question",
@@ -62,7 +59,3 @@ export type ArenaPhase = (typeof ARENA_PHASES)[keyof typeof ARENA_PHASES];
 export const ARENA_JOIN_HOST = "trellis.example.test/join";
 /** Room codes are six digits, as players type them on a phone keypad. */
 export const ARENA_PIN_DIGITS = 6;
-/** Timers redraw this often; finer is invisible and only costs renders. */
-export const GAME_TICK_MS = 200;
-/** The time bar turns to a warning colour for the last seconds. */
-export const GAME_HURRY_SECONDS = 10;

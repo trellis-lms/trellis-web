@@ -35,6 +35,7 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     videoProgress: [],
     wordReviews: [],
     wordReviewLog: [],
+    reviewGameRuns: [],
     videoSequence: 1,
   };
 }

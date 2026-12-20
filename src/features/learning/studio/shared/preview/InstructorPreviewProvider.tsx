@@ -1,5 +1,6 @@
 "use client";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
+import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
@@ -50,25 +51,22 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     return learner.getPersona() !== LEARNER_PERSONAS.NONE && learner.getAccess() === LEARNER_ACCESS.AVAILABLE;
   }
   const store = useInstructorModel();
-  const runtime = useConnectedAssessmentWorkspace(
-    store,
-    () => {
-      const identity = currentLearnerIdentity();
-      return {
-        userId: identity.id,
-        name: identity.name,
-        now: store.getNow(),
-        available:
-          Boolean(user) &&
-          learner.getPersona() !== LEARNER_PERSONAS.NONE &&
-          learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
-        institutionalLearnerId:
-          learner.getPersona() === LEARNER_PERSONAS.MAIN ? learnerMemberId(identity.id) : identity.id,
-        memberId: learnerMemberId(identity.id),
-      };
-    },
-    learner.getGeneration,
-  );
+  function currentRuntimeActor() {
+    const identity = currentLearnerIdentity();
+    return {
+      userId: identity.id,
+      name: identity.name,
+      now: store.getNow(),
+      available:
+        Boolean(user) &&
+        learner.getPersona() !== LEARNER_PERSONAS.NONE &&
+        learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
+      institutionalLearnerId:
+        learner.getPersona() === LEARNER_PERSONAS.MAIN ? learnerMemberId(identity.id) : identity.id,
+      memberId: learnerMemberId(identity.id),
+    };
+  }
+  const runtime = useConnectedAssessmentWorkspace(store, currentRuntimeActor, learner.getGeneration);
   const questions = useInstructorQuestionWorkspace(store, contentActor),
     grading = useInstructorGradingWorkspace(store);
   function contentActor(_area: ContentArea = CONTENT_AREAS.TEACHING) {
@@ -130,6 +128,17 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             command,
             learnerMemberId(currentLearnerIdentity().id),
             store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        recordReviewGame: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyReviewGameRun(
+            store.getModel(),
+            command,
+            currentRuntimeActor(),
+            learnerMemberId(currentLearnerIdentity().id),
           );
           if (result.ok) store.commit(result.model);
           return result;

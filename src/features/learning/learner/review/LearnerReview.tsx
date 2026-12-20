@@ -22,6 +22,7 @@ import {
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { WordReviewCommand } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
+import { ExamGames } from "./ExamGames";
 import { ExamsToRevisit } from "./ExamsToRevisit";
 import { RecallHistory } from "./RecallHistory";
 import { SavedVideoWords } from "./SavedVideoWords";
@@ -302,6 +303,7 @@ export function LearnerReview() {
             </div>
             <RecallHistory logs={logs} now={now} />
           </div>
+          <ExamGames />
         </>
       )}
 

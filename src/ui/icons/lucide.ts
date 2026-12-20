@@ -89,6 +89,7 @@ export {
   LogOut,
   MailCheck,
   Maximize,
+  Minimize,
   Megaphone,
   Menu,
   MessageSquare,

@@ -30,6 +30,10 @@ export const GAME_TONES = {
   TIMER_HURRY: "text-danger",
   BAR_CALM: "bg-brand",
   BAR_HURRY: "bg-danger",
+  INK_SUCCESS: "text-success",
+  INK_INFO: "text-info",
+  INK_WARNING: "text-warning",
+  INK_BRAND: "text-fg-brand",
 } as const;
 
 /** Rank names by level; levels past the last keep the last one. */

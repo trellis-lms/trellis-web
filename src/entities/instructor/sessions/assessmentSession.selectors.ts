@@ -328,8 +328,16 @@ export function participantReleaseProjection(
     answers: available("answers")
       ? result.attempt.answers.filter(canRevealAnswer).map((a) => {
           const payload = resolveQuestionRevision(model, a.revisionId)?.revision.payload;
+          // The question travels with its key, so a released paper can be replayed as review games.
           return {
             revisionId: a.revisionId,
+            ...(payload
+              ? {
+                  kind: payload.kind,
+                  prompt: payload.prompt,
+                  choices: payload.options.map((o) => ({ id: o.id, text: o.text })),
+                }
+              : {}),
             options: [
               ...(payload?.correctOptionIds ?? (payload?.correctOptionId ? [payload.correctOptionId] : [])),
             ],

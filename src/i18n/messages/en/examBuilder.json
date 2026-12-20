@@ -311,7 +311,9 @@
       "tally": "{correct}/{answered} correct",
       "comboLabel": "Combo",
       "comboMax": "Max combo! Keep it up.",
-      "comboNext": "{count, plural, one {# more right answer} other {# more right answers}} to boost the combo"
+      "comboNext": "{count, plural, one {# more right answer} other {# more right answers}} to boost the combo",
+      "recordLabel": "RECORD",
+      "go": "Go!"
     },
     "spaced": {
       "today": "Day {day}",

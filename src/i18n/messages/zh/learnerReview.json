@@ -1,6 +1,6 @@
 {
   "title": "复习",
-  "description": "你在视频课中收藏的单词会按计划成为复习卡片。旁边是已公布成绩、值得重读评语的试卷。",
+  "description": "你在视频课中保存的词会按复习计划变成卡片。已公布答案的考试会变成游戏，可以配合老师的评语再练一次。",
   "history": "你的复习历史",
   "recordedAt": "预览记录时间：{date}",
   "nextDue": "下次复习 {date}",
@@ -71,5 +71,62 @@
     "note": "已公布成绩的试卷，分数最低的排在前面。",
     "all": "全部成绩"
   },
-  "backToOverview": "返回复习"
+  "backToOverview": "返回复习",
+  "games": {
+    "title": "重玩做过的考试",
+    "note": "只有已公布答案的题目才会进入游戏。重玩不会改变正式成绩。",
+    "questions": "题数",
+    "best": "纪录",
+    "noBest": "未玩过",
+    "points": "{score} 分",
+    "leave": "退出游戏",
+    "emptyTitle": "还没有可重玩的考试",
+    "emptyNote": "老师公布你做过的考试结果并附上答案后，它会出现在这里。",
+    "race": {
+      "name": "60 秒竞速",
+      "start": "60 秒竞速"
+    },
+    "cards": {
+      "name": "翻卡片",
+      "start": "翻卡片",
+      "progress": "已记住 {known} / {total} 张",
+      "progressLabel": "已记住的卡片",
+      "shuffle": "洗牌",
+      "notYet": "还没记住",
+      "known": "记住了",
+      "flipFirst": "先回想答案，再点击卡片翻面。",
+      "doneTitle": "这份考试你都记住了",
+      "doneNote": "{count} 张卡片都已完成。想复习时可以再翻一遍。",
+      "again": "从头再翻"
+    },
+    "errors": {
+      "notFound": "这份考试已不能重玩。",
+      "failure": "本局成绩未能保存。再玩一次即可记录。"
+    },
+    "missed": "答错",
+    "playingCount": "{name} · {count} 题",
+    "picker": {
+      "title": "选择要复习的题",
+      "open": "选择题目",
+      "close": "关闭",
+      "label": "要复习的题",
+      "missed": "答错的题（{count}）",
+      "all": "全部（{count}）",
+      "custom": "自选",
+      "selectAll": "全选",
+      "clear": "清除",
+      "question": "第 {number} 题 · {prompt}",
+      "results": {
+        "right": "对",
+        "wrong": "错"
+      },
+      "noneMissed": "这份考试中已公布答案的题你都答对了。选择“全部”可以复习整份试卷。",
+      "missedHidden": "有 {count} 道答错的题，老师隐藏了答案，暂时无法在这里复习。",
+      "chosen": "已选 {count} 题",
+      "raceSome": "竞速可用其中 {count} 题；多选题只在翻卡片中出现。",
+      "raceNone": "所选的题都是多选题，只能用翻卡片复习。"
+    },
+    "enlarge": "全屏",
+    "shrink": "退出全屏"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Ôn tập",
-  "description": "Từ bạn lưu trong bài học video trở thành thẻ ôn theo lịch. Bên cạnh là các bài thi đã công bố điểm để đọc lại nhận xét.",
+  "description": "Từ bạn lưu trong bài học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
   "history": "Lịch sử ôn của bạn",
   "recordedAt": "Ghi nhận trong mô phỏng: {date}",
   "nextDue": "Ôn lại lúc {date}",
@@ -71,5 +71,62 @@
     "note": "Các bài đã công bố điểm, bài điểm thấp nhất lên trước.",
     "all": "Tất cả kết quả"
   },
-  "backToOverview": "Về trang ôn tập"
+  "backToOverview": "Về trang ôn tập",
+  "games": {
+    "title": "Chơi lại đề đã làm",
+    "note": "Chỉ những câu đã được công bố đáp án mới vào trò chơi. Chơi lại không đổi điểm chính thức.",
+    "questions": "Số câu",
+    "best": "Kỷ lục",
+    "noBest": "Chưa chơi",
+    "points": "{score} điểm",
+    "leave": "Thoát trò chơi",
+    "emptyTitle": "Chưa có đề nào để chơi lại",
+    "emptyNote": "Khi giáo viên công bố kết quả kèm đáp án của một đề bạn đã làm, đề đó sẽ hiện ở đây.",
+    "race": {
+      "name": "Chạy đua 60 giây",
+      "start": "Chạy đua 60 giây"
+    },
+    "cards": {
+      "name": "Lật thẻ",
+      "start": "Lật thẻ",
+      "progress": "Đã nhớ {known} / {total} thẻ",
+      "progressLabel": "Số thẻ đã nhớ",
+      "shuffle": "Xáo thẻ",
+      "notYet": "Chưa nhớ",
+      "known": "Đã nhớ",
+      "flipFirst": "Nhớ lại đáp án rồi chạm vào thẻ để lật.",
+      "doneTitle": "Bạn đã nhớ hết đề này",
+      "doneNote": "Đã qua cả {count} thẻ. Lật lại khi muốn ôn thêm.",
+      "again": "Lật lại từ đầu"
+    },
+    "errors": {
+      "notFound": "Đề này không còn mở để chơi lại.",
+      "failure": "Chưa lưu được kỷ lục lượt này. Chơi lại để ghi nhận."
+    },
+    "missed": "Làm sai",
+    "playingCount": "{name} · {count} câu",
+    "picker": {
+      "title": "Chọn câu để ôn",
+      "open": "Chọn câu để ôn",
+      "close": "Đóng",
+      "label": "Câu muốn ôn",
+      "missed": "Câu làm sai ({count})",
+      "all": "Tất cả ({count})",
+      "custom": "Tự chọn",
+      "selectAll": "Chọn tất cả",
+      "clear": "Bỏ chọn",
+      "question": "Câu {number} · {prompt}",
+      "results": {
+        "right": "Đúng",
+        "wrong": "Sai"
+      },
+      "noneMissed": "Bạn không sai câu nào có đáp án trong đề này. Chọn Tất cả để ôn lại cả đề.",
+      "missedHidden": "{count} câu làm sai đang được giáo viên ẩn đáp án nên chưa ôn ở đây được.",
+      "chosen": "Đã chọn {count} câu",
+      "raceSome": "Chạy đua dùng được {count} câu; câu nhiều đáp án chỉ có ở Lật thẻ.",
+      "raceNone": "Các câu đã chọn đều là câu nhiều đáp án, chỉ ôn được bằng Lật thẻ."
+    },
+    "enlarge": "Phóng to",
+    "shrink": "Thu nhỏ"
+  }
 }

@@ -27,6 +27,7 @@ import type {
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
+import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type { DefinitionCommand } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
@@ -57,6 +58,8 @@ export type InstructorContextValue = {
   recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
   /** Rates a word the signed-in student saved, as that student. */
   reviewWord: (command: WordReviewCommand) => InstructorResult;
+  /** Records a finished race on a released paper, as the signed-in student. */
+  recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;

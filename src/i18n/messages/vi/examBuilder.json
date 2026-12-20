@@ -311,7 +311,9 @@
       "tally": "Đúng {correct}/{answered}",
       "comboLabel": "Combo",
       "comboMax": "Combo tối đa! Giữ phong độ nhé.",
-      "comboNext": "Đúng thêm {count} câu để tăng combo"
+      "comboNext": "Đúng thêm {count} câu để tăng combo",
+      "recordLabel": "KỶ LỤC",
+      "go": "Chạy!"
     },
     "spaced": {
       "today": "Ngày {day}",

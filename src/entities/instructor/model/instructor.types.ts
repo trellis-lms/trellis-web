@@ -1,3 +1,4 @@
+import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
@@ -61,6 +62,7 @@ export type InstructorModel = {
   videoProgress: VideoProgress[];
   wordReviews: WordReview[];
   wordReviewLog: WordReviewLog[];
+  reviewGameRuns: ReviewGameRun[];
   videoSequence: number;
 };
 export type InstructorActor = {

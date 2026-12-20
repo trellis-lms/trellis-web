@@ -1,6 +1,6 @@
 {
   "title": "Review",
-  "description": "Words you save in video lessons become review cards on a schedule. Next to them, the released papers whose feedback is worth rereading.",
+  "description": "Words you save in video lessons become cards on a review schedule. Papers whose answers were released become games to practise again, next to your teacher's feedback.",
   "history": "Your review history",
   "recordedAt": "Recorded in preview: {date}",
   "nextDue": "Back on {date}",
@@ -71,5 +71,62 @@
     "note": "Released papers, lowest score first.",
     "all": "All results"
   },
-  "backToOverview": "Back to review"
+  "backToOverview": "Back to review",
+  "games": {
+    "title": "Replay your exams",
+    "note": "Only questions whose answers were released go into the games. Replaying never changes your official score.",
+    "questions": "Questions",
+    "best": "Record",
+    "noBest": "Not played",
+    "points": "{score} points",
+    "leave": "Leave game",
+    "emptyTitle": "No exam to replay yet",
+    "emptyNote": "When your teacher releases the results of an exam you took, with its answers, it shows up here.",
+    "race": {
+      "name": "60-second race",
+      "start": "60-second race"
+    },
+    "cards": {
+      "name": "Flip cards",
+      "start": "Flip cards",
+      "progress": "Remembered {known} / {total} cards",
+      "progressLabel": "Cards remembered",
+      "shuffle": "Shuffle",
+      "notYet": "Not yet",
+      "known": "Remembered",
+      "flipFirst": "Recall the answer, then tap the card to flip it.",
+      "doneTitle": "You remembered the whole paper",
+      "doneNote": "All {count} cards done. Flip them again whenever you like.",
+      "again": "Start over"
+    },
+    "errors": {
+      "notFound": "This exam is no longer open to replay.",
+      "failure": "This run's score was not saved. Play again to record it."
+    },
+    "missed": "Missed",
+    "playingCount": "{name} · {count} questions",
+    "picker": {
+      "title": "Choose what to practise",
+      "open": "Choose questions",
+      "close": "Close",
+      "label": "Questions to practise",
+      "missed": "Missed ({count})",
+      "all": "All ({count})",
+      "custom": "Choose",
+      "selectAll": "Select all",
+      "clear": "Clear",
+      "question": "Question {number} · {prompt}",
+      "results": {
+        "right": "Right",
+        "wrong": "Wrong"
+      },
+      "noneMissed": "You got no question with a released answer wrong in this exam. Pick All to go over the whole paper.",
+      "missedHidden": "{count} missed questions have answers your teacher keeps hidden, so they cannot be practised here yet.",
+      "chosen": "{count} questions chosen",
+      "raceSome": "The race can ask {count} of them; multiple-answer questions are in Flip cards only.",
+      "raceNone": "Every chosen question has several answers, so only Flip cards can practise them."
+    },
+    "enlarge": "Full screen",
+    "shrink": "Exit full screen"
+  }
 }

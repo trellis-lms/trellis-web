@@ -21,13 +21,12 @@ import {
   ARENA_JOIN_HOST,
   ARENA_PHASES as P,
   ARENA_PIN_DIGITS,
-  GAME_HURRY_SECONDS,
-  GAME_TICK_MS,
   type ArenaPhase,
 } from "../examBuilder.constants";
+import { GAME_HURRY_SECONDS, GAME_TICK_MS } from "@/features/learning/shared/games/games.constants";
 import { DrainBar } from "./DrainBar";
-import { BACKDROPS, GameBackdrop } from "./GameBackdrop";
-import { answerTile, GAME_TONES, TRUTH_LABEL } from "./gameLook";
+import { BACKDROPS, GameBackdrop } from "@/features/learning/shared/games/GameBackdrop";
+import { answerTile, GAME_TONES, TRUTH_LABEL } from "@/features/learning/shared/games/gameLook";
 
 const MS = 1000;
 const PODIUM_ORDER = [1, 0, 2] as const;
