@@ -7,6 +7,8 @@ import { NotificationSummaryStatus } from "@/shared/api/generated/model/notifica
 export const NOTIFICATION_API = {
   LIST: "/api/notifications",
   DETAIL: "/api/notifications/:notificationCode",
+  PUBLISH: "/api/notifications/:notificationCode/publish",
+  ARCHIVE: "/api/notifications/:notificationCode/archive",
 } as const;
 
 /** Query-string names the list endpoint accepts besides the cursor (`first`, `after`). */
@@ -33,10 +35,32 @@ export type NotificationStatus = (typeof NOTIFICATION_STATUSES)[keyof typeof NOT
 /** Backend `NotificationErrorCode` values (REST `code`, GraphQL `extensions.errorCode`). */
 export const NOTIFICATION_ERRORS = {
   NOT_FOUND: "NOTIFICATION_NOT_FOUND",
+  /** The status change is not allowed from the current status (409). */
+  INVALID_TRANSITION: "NOTIFICATION_INVALID_TRANSITION",
+  /** `If-Match` names an older version: someone else changed the notice (412). */
+  VERSION_MISMATCH: "NOTIFICATION_VERSION_MISMATCH",
+  /** `If-Match` is not an ETag this API returned (400). */
+  INVALID_PRECONDITION: "NOTIFICATION_INVALID_PRECONDITION",
 } as const;
 
 export const NOTIFICATION_ERROR_MESSAGES: ErrorMessageMap = {
   [NOTIFICATION_ERRORS.NOT_FOUND]: "notification.errors.notFound",
+  [NOTIFICATION_ERRORS.INVALID_TRANSITION]: "notification.errors.invalidTransition",
+  [NOTIFICATION_ERRORS.VERSION_MISMATCH]: "notification.errors.versionMismatch",
+  [NOTIFICATION_ERRORS.INVALID_PRECONDITION]: "notification.errors.invalidPrecondition",
 };
+
+/**
+ * What a manager may offer when composing. The contract also has CRITICAL, but the product has no urgent
+ * level, so the compose form never offers it; the badge still renders one if the backend sends it.
+ */
+export const NOTIFICATION_COMPOSE_SEVERITIES = [
+  NOTIFICATION_SEVERITIES.INFO,
+  NOTIFICATION_SEVERITIES.WARNING,
+] as const;
+
+/** Backend limits (`NotificationContent`): checked in the form so a long text is not sent to be refused. */
+export const NOTIFICATION_TITLE_MAX = 200;
+export const NOTIFICATION_BODY_MAX = 20_000;
 
 export const NOTIFICATION_PAGE_SIZE = 10;

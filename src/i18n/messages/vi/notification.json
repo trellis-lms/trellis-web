@@ -28,7 +28,10 @@
     "CRITICAL": "Khẩn cấp"
   },
   "errors": {
-    "notFound": "Không tìm thấy thông báo."
+    "notFound": "Không tìm thấy thông báo.",
+    "invalidTransition": "Thông báo này không ở trạng thái cho phép thay đổi đó. Hãy tải lại danh sách rồi thử lại.",
+    "versionMismatch": "Có người khác vừa sửa thông báo này khi bạn đang soạn. Hãy đóng biểu mẫu và mở lại.",
+    "invalidPrecondition": "Không đọc được phiên bản của thông báo. Hãy đóng biểu mẫu và mở lại."
   },
   "inbox": {
     "title": "Thông báo",
@@ -65,5 +68,84 @@
     "emptyNote": "Khi có bài mới, kết quả hay bài nộp, thông báo sẽ hiện ở đây.",
     "pageNoteStudent": "Bài được giao và kết quả của bạn.",
     "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm."
+  },
+  "admin": {
+    "title": "Quản lý thông báo",
+    "description": "Soạn thông báo, đăng cho đối tượng nhận và lưu trữ những thông báo không còn cần.",
+    "compose": "Soạn thông báo",
+    "searchLabel": "Tìm thông báo",
+    "searchPlaceholder": "Tìm theo tiêu đề",
+    "listLabel": "Danh sách thông báo",
+    "columns": {
+      "title": "Tiêu đề",
+      "status": "Trạng thái",
+      "severity": "Mức độ",
+      "audience": "Đối tượng nhận",
+      "createdAt": "Ngày soạn",
+      "publishedAt": "Ngày đăng",
+      "actions": "Thao tác"
+    },
+    "notPosted": "Chưa đăng",
+    "status": {
+      "DRAFT": "Bản nháp",
+      "PUBLISHED": "Đã đăng",
+      "ARCHIVED": "Đã lưu trữ"
+    },
+    "audience": {
+      "ALL": "Mọi người",
+      "STAFF": "Chỉ nhân viên"
+    },
+    "filters": {
+      "status": "Trạng thái",
+      "severity": "Mức độ",
+      "audience": "Đối tượng nhận",
+      "createdAt": "Ngày soạn",
+      "pageNote": "Bộ lọc trạng thái, mức độ và ngày áp dụng cho trang bạn đang xem."
+    },
+    "actions": {
+      "edit": "Sửa",
+      "publish": "Đăng",
+      "archive": "Lưu trữ"
+    },
+    "emptyTitle": "Chưa có thông báo nào",
+    "emptyDescription": "Hãy soạn thông báo đầu tiên để gửi tới học sinh của bạn.",
+    "emptySearchTitle": "Không có thông báo nào khớp",
+    "emptySearchDescription": "Hãy thử từ khóa khác hoặc xóa bộ lọc.",
+    "errorTitle": "Không tải được danh sách thông báo",
+    "noAccessTitle": "Bạn chưa có quyền quản lý thông báo",
+    "noAccessDescription": "Hãy nhờ quản trị viên cấp quyền quản lý thông báo cho bạn.",
+    "form": {
+      "createTitle": "Soạn thông báo",
+      "editTitle": "Sửa thông báo",
+      "titleLabel": "Tiêu đề",
+      "bodyLabel": "Nội dung",
+      "severityLabel": "Mức độ",
+      "audienceLabel": "Đối tượng nhận",
+      "titleRequired": "Hãy nhập tiêu đề.",
+      "titleTooLong": "Tiêu đề tối đa {max} ký tự.",
+      "titleSingleLine": "Tiêu đề phải nằm trên một dòng.",
+      "bodyRequired": "Hãy nhập nội dung.",
+      "bodyTooLong": "Nội dung tối đa {max} ký tự.",
+      "saveDraft": "Lưu bản nháp",
+      "save": "Lưu",
+      "saveAndPublish": "Lưu và đăng ngay",
+      "cancel": "Hủy",
+      "loadFailed": "Không tải được thông báo này"
+    },
+    "confirm": {
+      "publishTitle": "Đăng thông báo này?",
+      "publishBody": "\"{title}\" sẽ hiển thị ngay cho {audience}.",
+      "archiveTitle": "Lưu trữ thông báo này?",
+      "archiveBody": "\"{title}\" sẽ không còn hiển thị cho người đọc. Bạn có thể đăng lại sau.",
+      "cancel": "Hủy"
+    },
+    "toast": {
+      "created": "Đã lưu bản nháp.",
+      "updated": "Đã lưu thông báo.",
+      "published": "Đã đăng thông báo.",
+      "archived": "Đã lưu trữ thông báo."
+    },
+    "postedOn": "Đăng ngày {date}",
+    "writtenOn": "Soạn ngày {date}"
   }
 }

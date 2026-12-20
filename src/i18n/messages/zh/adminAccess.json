@@ -403,7 +403,8 @@
       "ai": "AI",
       "operations": "运维",
       "settings": "设置"
-    }
+    },
+    "filterToggle": "筛选{count, plural, =0 {} other {（#）}}"
   },
   "workspaceViews": {
     "organizations": {

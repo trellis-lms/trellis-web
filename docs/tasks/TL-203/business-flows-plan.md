@@ -267,13 +267,13 @@ Done when one walk takes a lesson from link → assignment → student completio
 
 ### P5 Messages and notifications (C8), then the full walk
 
-| Task                                                                                                    | Files                                     |
-| ------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `conversations` in the store; teacher and student message pages over it                                 | `features/messaging`, store               |
-| Bell and popover in `AppTopBar`; restyled `/notifications`; chain events write `notifications`          | `features/shell`, `features/notification` |
-| `/admin/notifications` as notice management: filters, paging, compose, publish, archive                 | `features/admin`, `features/notification` |
-| Admin users: filters for role and created / last sign-in date range (needs the backend params below)    | `features/admin/users`                    |
-| Full walk of C1–C8 as both roles, recorded in `walkthrough.md` here (steps, outcome, screenshots named) | this folder                               |
+| Task                                                                                                                                                                                                                                                     | Files                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `conversations` in the store; teacher and student message pages over it                                                                                                                                                                                  | `features/messaging`, store               |
+| Bell and popover in `AppTopBar`; restyled `/notifications`; chain events write `notifications`                                                                                                                                                           | `features/shell`, `features/notification` |
+| `/admin/notifications` as notice management: filters, paging, compose, publish, archive (done: `AdminNoticesPage`; Edit on draft and posted, Post on draft and archived, Archive on posted, as the backend allows; compose offers Info and Warning only) | `features/admin`, `features/notification` |
+| Admin users: filters for role and created / last sign-in date range (needs the backend params below)                                                                                                                                                     | `features/admin/users`                    |
+| Full walk of C1–C8 as both roles, recorded in `walkthrough.md` here (steps, outcome, screenshots named)                                                                                                                                                  | this folder                               |
 
 ## 8. Glossary
 
@@ -305,15 +305,16 @@ Record any step that does not happen as described as a bug in this folder's READ
 
 ## 10. Feature → backend
 
-| Feature                                                  | Backend has                                              | Backend missing                                      |
-| -------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
-| Accounts and sign-in                                     | identity (users, sessions)                               | —                                                    |
-| Classes, membership, invite codes                        | —                                                        | class, membership, invite code                       |
-| Question bank, exams, rounds, attempts, grading, release | — (`trellis-assessment` is an empty folder)              | all of it                                            |
-| Video lessons and assignments                            | the student video library (`/me/videos` in the contract) | video lesson, transcript fetch, assignment, progress |
-| Review games from released exams (race record per paper) | —                                                        | released paper with keys, game run (score per round) |
-| Notifications                                            | notification module (publish, list, read)                | chain event kinds and per-user recipients            |
-| Admin notice filters                                     | `audience`, `query` on the list                          | status, severity, source module, publish date range  |
-| Admin user filters                                       | `status`, `type`, `q` on the list                        | role, created and last sign-in date range            |
-| Messages                                                 | —                                                        | conversations                                        |
-| Courses                                                  | course, lesson, publishing                               | not used by the web after D1                         |
+| Feature                                                  | Backend has                                                                | Backend missing                                                                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Accounts and sign-in                                     | identity (users, sessions)                                                 | —                                                                                                             |
+| Classes, membership, invite codes                        | —                                                                          | class, membership, invite code                                                                                |
+| Question bank, exams, rounds, attempts, grading, release | — (`trellis-assessment` is an empty folder)                                | all of it                                                                                                     |
+| Video lessons and assignments                            | the student video library (`/me/videos` in the contract)                   | video lesson, transcript fetch, assignment, progress                                                          |
+| Review games from released exams (race record per paper) | —                                                                          | released paper with keys, game run (score per round)                                                          |
+| Notifications                                            | notification module (publish, list, read)                                  | chain event kinds and per-user recipients                                                                     |
+| Admin notice filters                                     | `audience`, `query` on the list                                            | status, severity, source module, publish date range                                                           |
+| Admin notice write (create, edit, post, archive)         | `POST`, `PUT` with `If-Match`, `publish` with `Idempotency-Key`, `archive` | list `status`, `severity`, created-date range (status, level and date filter only the loaded page until then) |
+| Admin user filters                                       | `status`, `type`, `q` on the list                                          | role, created and last sign-in date range                                                                     |
+| Messages                                                 | —                                                                          | conversations                                                                                                 |
+| Courses                                                  | course, lesson, publishing                                                 | not used by the web after D1                                                                                  |

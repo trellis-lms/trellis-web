@@ -403,7 +403,8 @@
       "ai": "AI",
       "operations": "Vận hành",
       "settings": "Cài đặt"
-    }
+    },
+    "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}"
   },
   "workspaceViews": {
     "organizations": {
