@@ -6,6 +6,12 @@ export const MESSAGE_STATES = {
   ERROR: "error",
 } as const;
 export const MESSAGE_SENDERS = { SELF: "self", PEER: "peer" } as const;
+/** A thread is the whole class or one teacher with one student; each value is also an i18n key segment. */
+export const CONVERSATION_KINDS = { CLASS: "class", DIRECT: "direct" } as const;
+/** Who the other side of a thread is, for the viewer; each value is also an i18n key segment. */
+export const PEER_ROLES = { TEACHER: "teacher", STUDENT: "student" } as const;
+/** Thread ids are made from the class or the two people, so a thread can be opened before it is stored. */
+export const THREAD_ID_PREFIXES = { CLASS: "class-", DIRECT: "direct-" } as const;
 export const MEDIA_KINDS = { IMAGE: "image", GIF: "gif", STICKER: "sticker" } as const;
 export const CHAT_ACTIONS = {
   SEND: "send",
@@ -16,8 +22,7 @@ export const CHAT_ACTIONS = {
   HIDE: "hide",
   REACT: "react",
   SAVE: "save",
-  RECEIPT: "receipt",
-  INCOMING: "incoming",
+  START: "start",
   OPEN: "open",
   PIN: "pin",
   MUTE: "mute",
@@ -42,7 +47,6 @@ export const CHAT_VIEWS = { ALL: "all", SAVED: "saved", MEDIA: "media" } as cons
 export const CHAT_PICKERS = { IMAGE: "image", GIF: "gif", STICKER: "sticker", EMOJI: "emoji" } as const;
 export const CHAT_REACTIONS = { LIKE: "like", HEART: "heart", CELEBRATE: "celebrate" } as const;
 export const CHAT_REACTION_SYMBOLS = { like: "👍", heart: "❤️", celebrate: "🎉" } as const;
-export const CHAT_NOW = "2026-12-02T09:00:00Z";
 export const CHAT_DELAY_MS = 500;
 export const CHAT_RECALL_WINDOW_MS = 15 * 60 * 1000;
 export const CHAT_TEXT_LIMIT = 2000;

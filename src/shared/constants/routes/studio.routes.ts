@@ -1,5 +1,7 @@
 /** Query parameter that preselects an exam on the new-session page. */
 export const NEW_SESSION_ASSESSMENT_PARAM = "assessment";
+/** Query parameter that opens one message thread on the messages page (shared by both areas). */
+export const MESSAGE_THREAD_PARAM = "thread";
 /** Query parameter that opens a tab of the exam catalog. */
 export const EXAM_CATALOG_TAB_PARAM = "tab";
 export const EXAM_CATALOG_TABS = { EXAMS: "exams", ROUNDS: "rounds" } as const;
@@ -36,6 +38,8 @@ export const STUDIO_ROUTES = {
   studioNewVideoLesson: "/studio/video-lessons/new",
   studioVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}`,
   studioMessages: "/studio/messages",
+  studioMessageThread: (threadId: string) =>
+    `/studio/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,
   /** The teacher's inbox: the bell's "See all" in the teaching area. */
   studioNotifications: "/studio/notifications",
   studioActivity: "/studio/activity",

@@ -1,3 +1,4 @@
+import type { ConversationKind } from "@/entities/messaging/messaging.types";
 import type { InboxKind } from "./inbox.constants";
 
 /**
@@ -14,6 +15,8 @@ export type InboxItem = {
   subject: string;
   /** Where it happened: the class, or the round's exam. */
   context?: string;
+  /** A new message: whether it came in a class thread or a 1:1 thread. */
+  detail?: ConversationKind;
 };
 
 /** When one person read one item. */

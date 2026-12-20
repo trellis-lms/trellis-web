@@ -1,3 +1,4 @@
+import { MESSAGE_STATES } from "@/entities/messaging/messaging.constants";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
 
@@ -7,7 +8,7 @@ import type { ContentArea } from "@/entities/instructor/questions/questionBank.t
  * students of the sample read and write the same rounds, hand-ins and results. Bump the version whenever a fixture or the model shape changes: a snapshot
  * of another version is dropped and the sample is seeded again.
  */
-export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 13, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
+export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 14, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
 const STORAGE_KEY = `${INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX}${INSTRUCTOR_PREVIEW_STORAGE.VERSION}`;
 
 export type InstructorPreviewSnapshot = {
@@ -32,9 +33,29 @@ function isSnapshot(value: unknown): value is InstructorPreviewSnapshot {
     Array.isArray(value.model.wordReviews) &&
     Array.isArray(value.model.reviewGameRuns) &&
     Array.isArray(value.model.inboxReads) &&
+    isRecord(value.model.messaging) &&
+    Array.isArray(value.model.messaging.conversations) &&
+    Array.isArray(value.model.messaging.messages) &&
     typeof value.classNow === "string" &&
     isRecord(value.selectedBanks)
   );
+}
+
+/** A message still "sending" when the page closed will never be settled; it becomes one to retry. */
+function settleInterruptedMessages(snapshot: InstructorPreviewSnapshot): InstructorPreviewSnapshot {
+  const { messaging } = snapshot.model;
+  return {
+    ...snapshot,
+    model: {
+      ...snapshot.model,
+      messaging: {
+        ...messaging,
+        messages: messaging.messages.map((item) =>
+          item.state === MESSAGE_STATES.SENDING ? { ...item, state: MESSAGE_STATES.ERROR } : item,
+        ),
+      },
+    },
+  };
 }
 
 /** Null on the server, on a missing or unreadable entry, and on another version. */
@@ -43,7 +64,7 @@ export function readInstructorSnapshot(): InstructorPreviewSnapshot | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return isSnapshot(parsed) ? parsed : null;
+    return isSnapshot(parsed) ? settleInterruptedMessages(parsed) : null;
   } catch {
     // Blocked storage or a corrupt entry: start from the seed.
     return null;

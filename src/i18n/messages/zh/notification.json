@@ -44,7 +44,8 @@
       "studentJoined": "{subject} 加入了班级",
       "handIn": "{subject} 已提交，等待评分",
       "roundOpened": "新作业：{subject}",
-      "resultReleased": "成绩已公布：{subject}"
+      "resultReleased": "成绩已公布：{subject}",
+      "newMessage": "{detail, select, direct {{subject}给你发了一条消息} other {{subject}在{context}发了一条消息}}"
     },
     "readLabel": "阅读状态",
     "kindLabel": "类型",
@@ -57,7 +58,8 @@
       "studentJoined": "学生加入",
       "handIn": "待评分的提交",
       "roundOpened": "新作业",
-      "resultReleased": "成绩已公布"
+      "resultReleased": "成绩已公布",
+      "newMessage": "新消息"
     },
     "groups": {
       "today": "今天",

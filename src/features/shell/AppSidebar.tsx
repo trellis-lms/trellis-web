@@ -5,16 +5,18 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { GraduationCap, PanelLeftClose, PanelLeftOpen } from "@/ui/icons/lucide";
 import { Link } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
-import type { NavGroupDef } from "@/shared/navigation/appAreas.types";
+import type { AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { cn } from "@/ui/lib/cn";
 import { NavGroups } from "./NavGroups";
 
 /** Wide screens only: below `xl` the same entries open from the top bar's menu. */
 export function AppSidebar({
+  area,
   groups,
   isCollapsed,
   onToggle,
 }: {
+  area: AreaId;
   groups: readonly NavGroupDef[];
   isCollapsed: boolean;
   onToggle: () => void;
@@ -50,7 +52,7 @@ export function AppSidebar({
         </button>
       </div>
       <nav aria-label={t("navLabel")} className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
-        <NavGroups groups={groups} isCollapsed={isCollapsed} />
+        <NavGroups area={area} groups={groups} isCollapsed={isCollapsed} />
       </nav>
     </aside>
   );

@@ -1,13 +1,15 @@
 /** UI fixtures only. Replace with authorized messaging and attachment contracts when available. */
+import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import {
   CHAT_GIF_POSTER,
   CHAT_GIF_URL,
   CHAT_REACTIONS,
+  CONVERSATION_KINDS,
   MEDIA_KINDS,
-  MESSAGE_SENDERS,
   MESSAGE_STATES,
 } from "./messaging.constants";
-import type { ChatDraft, ChatMedia, ChatMessage, MessagingModel } from "./messaging.types";
+import { classThreadId, directThreadId } from "./messaging.selectors";
+import type { ChatDraft, ChatMedia, Conversation, MessagingState, StoredMessage } from "./messaging.types";
 
 export const CHAT_GIFS: readonly ChatMedia[] = [
   {
@@ -54,120 +56,118 @@ export const CHAT_STICKERS: readonly ChatMedia[] = [
   },
 ];
 export const CHAT_EMOJI = ["😊", "👍", "❤️", "🎉", "🙏", "📚", "✨", "💡"] as const;
-export const CHAT_INCOMING_TEXT =
-  "Thanks for your message. Let’s review the practice material together in our next lesson.";
+const EMPTY_MESSAGING: MessagingState = { conversations: [], messages: [], sequence: 0 };
+export function createEmptyMessagingState(): MessagingState {
+  return EMPTY_MESSAGING;
+}
 
-export function createMessagingModel(): MessagingModel {
+/**
+ * A few days of talk in the first class: the class thread, a 1:1 thread whose last word is the
+ * teacher's, and a student's question the teacher has not read. Times sit before the class clock,
+ * so every seeded message is already in the past. Replace with the conversation API when it exists.
+ */
+export function createMessagingState(cohorts: readonly TeachingCohort[]): MessagingState {
+  const cohort = cohorts[0];
+  const first = cohort?.members.at(0);
+  const second = cohort?.members.at(1);
+  if (!cohort || !first || !second) {
+    return EMPTY_MESSAGING;
+  }
+  const teacherId = cohort.instructorId;
+  const classId = classThreadId(cohort.id);
+  const firstId = directThreadId(teacherId, first.id);
+  const secondId = directThreadId(teacherId, second.id);
+  let seq = 0;
   const message = (
-    id: string,
-    sender: ChatMessage["sender"],
+    conversationId: string,
+    authorId: string,
     text: string,
-    changes: Partial<ChatMessage> = {},
-  ): ChatMessage => ({
+    createdAt: string,
+    changes: Partial<StoredMessage> = {},
+  ): StoredMessage => {
+    seq += 1;
+    return {
+      id: `message-${seq}`,
+      seq,
+      conversationId,
+      authorId,
+      text,
+      media: [],
+      replyToId: null,
+      state: MESSAGE_STATES.SENT,
+      createdAt,
+      editedAt: null,
+      recalledAt: null,
+      hiddenBy: [],
+      savedBy: [],
+      reactions: [],
+      ...changes,
+    };
+  };
+  const conversation = (
+    id: string,
+    kind: Conversation["kind"],
+    studentId: string | null,
+    createdAt: string,
+    reads: Record<string, number>,
+  ): Conversation => ({
     id,
-    threadId: "thread-chen",
-    sender,
-    text,
-    media: [],
-    replyToId: null,
-    state: MESSAGE_STATES.READ,
-    createdAt: "2026-12-02T08:54:00Z",
-    editedAt: null,
-    recalledAt: null,
-    hidden: false,
-    saved: false,
-    reactions: [],
-    ...changes,
+    kind,
+    cohortId: cohort.id,
+    teacherId,
+    studentId,
+    createdAt,
+    reads,
+    pinnedBy: [],
+    mutedBy: [],
+    receiptsOffBy: [],
   });
+  const messages = [
+    message(
+      classId,
+      teacherId,
+      "Chào cả lớp, tuần này mình luyện nghe ở Unit 4. Hạn nộp bài là thứ Sáu nhé.",
+      "2026-12-02T01:00:00Z",
+    ),
+    message(classId, first.id, "Thưa cô, bài nghe có được làm lại không ạ?", "2026-12-02T01:12:00Z"),
+    message(classId, teacherId, "Được nhé, các bạn làm lại được một lần trước hạn.", "2026-12-02T01:20:00Z", {
+      replyToId: "message-2",
+    }),
+    message(classId, second.id, "Cảm ơn cô, mình hiểu rồi ạ.", "2026-12-02T01:31:00Z", {
+      reactions: [{ code: CHAT_REACTIONS.LIKE, by: [teacherId] }],
+    }),
+    message(
+      firstId,
+      teacherId,
+      "Chào bạn, mình đã xem bài viết của bạn. Phần mở bài rất tốt, bạn xem thêm góp ý ở cuối bài nhé.",
+      "2026-12-02T03:00:00Z",
+    ),
+    message(firstId, first.id, "Cảm ơn cô ạ, mình sẽ sửa lại trong tối nay.", "2026-12-02T03:25:00Z"),
+    message(firstId, teacherId, "Hạn là thứ Sáu, bạn cứ thong thả nhé.", "2026-12-02T03:30:00Z"),
+    message(
+      secondId,
+      second.id,
+      "Cô ơi, mình xin nộp bài muộn một ngày được không ạ?",
+      "2026-12-03T00:30:00Z",
+    ),
+  ];
+  const seen = Object.fromEntries(cohort.members.map((member) => [member.id, 4]));
   return {
-    sequence: 100,
-    threads: [
-      {
-        id: "thread-chen",
-        name: "Mira Chen",
-        context: "Chinese I · Foundations",
-        role: "instructor",
-        unread: 2,
-        pinned: true,
-        muted: false,
-        receiptsEnabled: true,
-      },
-      {
-        id: "thread-hughes",
-        name: "Alex Hughes",
-        context: "English · Everyday Communication",
-        role: "instructor",
-        unread: 0,
-        pinned: false,
-        muted: false,
-        receiptsEnabled: true,
-      },
-      {
-        id: "thread-support",
-        name: "Learning support",
-        context: "Learning account",
-        role: "support",
-        unread: 0,
-        pinned: false,
-        muted: true,
-        receiptsEnabled: true,
-      },
-    ],
-    messages: [
-      message("message-old", MESSAGE_SENDERS.SELF, "I’m working through the tone exercises.", {
-        createdAt: "2026-12-01T08:30:00Z",
+    sequence: seq,
+    messages,
+    conversations: [
+      conversation(classId, CONVERSATION_KINDS.CLASS, null, "2026-12-02T01:00:00Z", {
+        ...seen,
+        [teacherId]: 4,
+        [first.id]: 2,
       }),
-      message("message-1", MESSAGE_SENDERS.PEER, "Hello! How is your practice going this week?", {
-        createdAt: "2026-12-02T08:52:00Z",
+      conversation(firstId, CONVERSATION_KINDS.DIRECT, first.id, "2026-12-02T03:00:00Z", {
+        [teacherId]: 7,
+        [first.id]: 6,
       }),
-      message(
-        "message-2",
-        MESSAGE_SENDERS.SELF,
-        "The third tone is getting easier. Could we review my notes?",
-        { saved: true, reactions: [{ code: CHAT_REACTIONS.LIKE, mine: false, others: 1 }] },
-      ),
-      message(
-        "message-3",
-        MESSAGE_SENDERS.PEER,
-        "Of course. Here is the practice sheet for our next lesson.",
-        {
-          createdAt: "2026-12-02T08:56:00Z",
-          media: [
-            {
-              id: "sample-image",
-              kind: MEDIA_KINDS.IMAGE,
-              name: "Practice inspiration",
-              url: "/images/courses/lantern.jpg",
-            },
-          ],
-        },
-      ),
-      message(
-        "message-4",
-        MESSAGE_SENDERS.PEER,
-        "Try the Unit 4 recording before Friday. You’re making steady progress.",
-        { createdAt: "2026-12-02T08:58:00Z" },
-      ),
-      message("message-5", MESSAGE_SENDERS.SELF, "Thank you! I’ll practice before our lesson.", {
-        createdAt: "2026-12-02T08:59:00Z",
-        state: MESSAGE_STATES.DELIVERED,
-        replyToId: "message-4",
+      conversation(secondId, CONVERSATION_KINDS.DIRECT, second.id, "2026-12-03T00:30:00Z", {
+        [second.id]: 8,
       }),
-      message("message-6", MESSAGE_SENDERS.PEER, "I’ve left feedback on your writing task.", {
-        threadId: "thread-hughes",
-        createdAt: "2026-12-02T08:40:00Z",
-      }),
-      message("message-7", MESSAGE_SENDERS.SELF, "I’ll read it this afternoon.", {
-        threadId: "thread-hughes",
-        state: MESSAGE_STATES.SENT,
-        createdAt: "2026-12-02T08:41:00Z",
-      }),
-      message(
-        "message-8",
-        MESSAGE_SENDERS.PEER,
-        "Your certificate download should work now. Let us know if you need help.",
-        { threadId: "thread-support", createdAt: "2026-12-01T10:00:00Z" },
-      ),
     ],
   };
 }

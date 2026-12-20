@@ -44,7 +44,8 @@
       "studentJoined": "{subject} đã vào lớp",
       "handIn": "{subject} nộp bài, đang chờ chấm",
       "roundOpened": "Bài mới được giao: {subject}",
-      "resultReleased": "Đã có kết quả: {subject}"
+      "resultReleased": "Đã có kết quả: {subject}",
+      "newMessage": "{detail, select, direct {{subject} đã gửi tin nhắn cho bạn} other {{subject} đã gửi tin nhắn trong {context}}}"
     },
     "readLabel": "Trạng thái đọc",
     "kindLabel": "Loại thông báo",
@@ -57,7 +58,8 @@
       "studentJoined": "Học sinh vào lớp",
       "handIn": "Bài nộp chờ chấm",
       "roundOpened": "Bài mới được giao",
-      "resultReleased": "Kết quả đã công bố"
+      "resultReleased": "Kết quả đã công bố",
+      "newMessage": "Tin nhắn mới"
     },
     "groups": {
       "today": "Hôm nay",

@@ -38,7 +38,7 @@ export function useInbox(area: AreaId): Inbox | null {
     ...learnerRounds(runtime.deliveries, now),
     ...learnerVideoRounds(preview.model, preview.learnerIdentity.id, now),
   ];
-  const items = studentInbox(preview.model, rounds, learnerResults(runtime.deliveries), now);
+  const items = studentInbox(preview.model, recipientId, rounds, learnerResults(runtime.deliveries), now);
   return {
     items,
     unread: unreadIds(items, preview.model.inboxReads, recipientId),

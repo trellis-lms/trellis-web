@@ -65,8 +65,8 @@ export function MessageRow({
   return (
     <ChatMessageView
       sender={self ? CHAT_PRESENTATION.SELF : CHAT_PRESENTATION.PEER}
-      avatar={self ? undefined : <Avatar name={thread.name} size="sm" />}
-      name={<span className="sr-only">{self ? t("you") : thread.name}</span>}
+      avatar={self ? undefined : <Avatar name={message.authorName} size="sm" />}
+      name={<span className="sr-only">{self ? t("you") : message.authorName}</span>}
     >
       <ChatMessageBubble
         className={
@@ -137,7 +137,7 @@ export function MessageRow({
                                 variant="ghost"
                                 size="sm"
                                 icon={<Icon icon={MoreHorizontal} size="sm" />}
-                                label={t("messageActions", { name: self ? t("you") : thread.name })}
+                                label={t("messageActions", { name: self ? t("you") : message.authorName })}
                                 tooltip={t("messageMenu")}
                               />
                             )}

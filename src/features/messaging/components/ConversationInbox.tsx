@@ -8,7 +8,7 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { CHAT_FILTERS } from "@/entities/messaging/messaging.constants";
+import { CHAT_FILTERS, CONVERSATION_KINDS } from "@/entities/messaging/messaging.constants";
 import type { ChatDraft, ChatMessage, ChatThread } from "@/entities/messaging/messaging.types";
 import { availableMessage } from "@/entities/messaging/messaging.preview";
 
@@ -38,16 +38,13 @@ export function ConversationInbox({
     const last = messages.filter((item) => item.threadId === thread.id && !item.hidden).at(-1);
     return last ? (availableMessage(last) ? last.text || t("mediaMessage") : t("recalled")) : t("noMessages");
   };
-  const rows = threads
-    .filter(
-      (thread) =>
-        (filter === CHAT_FILTERS.ALL ||
-          (filter === CHAT_FILTERS.UNREAD ? thread.unread > 0 : thread.pinned)) &&
-        `${thread.name} ${thread.context} ${preview(thread)}`
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
-    )
-    .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+  const rows = threads.filter(
+    (thread) =>
+      (filter === CHAT_FILTERS.ALL || (filter === CHAT_FILTERS.UNREAD ? thread.unread > 0 : thread.pinned)) &&
+      `${thread.name} ${thread.context} ${preview(thread)}`
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
   return (
     <aside className="flex min-w-0 flex-col gap-3 bg-surface p-3">
       <div className="flex items-center justify-between gap-2">
@@ -91,13 +88,13 @@ export function ConversationInbox({
                     <p className="line-clamp-1 text-xs text-fg-muted">
                       {draft?.text || draft?.media.length ? t("draftLabel") : preview(thread)}
                     </p>
-                    {thread.pinned || thread.muted ? (
-                      <p className="text-xs text-fg-subtle">
-                        {thread.pinned ? t("pinned") : null}
-                        {thread.pinned && thread.muted ? t("separator") : null}
-                        {thread.muted ? t("muted") : null}
-                      </p>
-                    ) : null}
+                    <p className="text-xs text-fg-subtle">
+                      {thread.kind === CONVERSATION_KINDS.CLASS
+                        ? t("kinds.class", { count: thread.memberCount })
+                        : t("kinds.direct", { context: thread.context })}
+                      {thread.pinned ? `${t("separator")}${t("pinned")}` : null}
+                      {thread.muted ? `${t("separator")}${t("muted")}` : null}
+                    </p>
                   </div>
                 }
               />

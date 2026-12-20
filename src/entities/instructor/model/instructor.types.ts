@@ -1,4 +1,5 @@
 import type { InboxRead } from "../inbox/inbox.types";
+import type { MessagingState } from "@/entities/messaging/messaging.types";
 import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
@@ -65,6 +66,7 @@ export type InstructorModel = {
   wordReviewLog: WordReviewLog[];
   reviewGameRuns: ReviewGameRun[];
   inboxReads: InboxRead[];
+  messaging: MessagingState;
   videoSequence: number;
 };
 export type InstructorActor = {

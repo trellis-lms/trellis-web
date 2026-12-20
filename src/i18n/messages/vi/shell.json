@@ -74,5 +74,6 @@
     "fixtures": "Dữ liệu mẫu"
   },
   "back": "Quay lại",
-  "pagination": "Phân trang"
+  "pagination": "Phân trang",
+  "unreadDot": "Có tin nhắn chưa đọc"
 }

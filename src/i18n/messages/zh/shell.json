@@ -74,5 +74,6 @@
     "fixtures": "示例数据"
   },
   "back": "返回",
-  "pagination": "分页"
+  "pagination": "分页",
+  "unreadDot": "有未读消息"
 }

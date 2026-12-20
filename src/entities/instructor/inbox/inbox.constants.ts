@@ -4,6 +4,7 @@ export const INBOX_KINDS = {
   HAND_IN: "handIn",
   ROUND_OPENED: "roundOpened",
   RESULT_RELEASED: "resultReleased",
+  NEW_MESSAGE: "newMessage",
 } as const;
 export type InboxKind = (typeof INBOX_KINDS)[keyof typeof INBOX_KINDS];
 

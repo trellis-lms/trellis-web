@@ -44,7 +44,8 @@
       "studentJoined": "{subject} joined the class",
       "handIn": "{subject} handed in, waiting for grading",
       "roundOpened": "New assignment: {subject}",
-      "resultReleased": "Result released: {subject}"
+      "resultReleased": "Result released: {subject}",
+      "newMessage": "{detail, select, direct {{subject} sent you a message} other {{subject} sent a message in {context}}}"
     },
     "readLabel": "Read state",
     "kindLabel": "Kind",
@@ -57,7 +58,8 @@
       "studentJoined": "Student joined",
       "handIn": "Hand-in to grade",
       "roundOpened": "New assignment",
-      "resultReleased": "Result released"
+      "resultReleased": "Result released",
+      "newMessage": "New message"
     },
     "groups": {
       "today": "Today",

@@ -1,15 +1,15 @@
 {
   "eyebrow": "LEARN TOGETHER",
   "title": "Messages",
-  "description": "Stay connected with your instructors and learning support.",
-  "previewNotice": "Interactive preview · messages and receipts are simulated, files stay in this browser, nothing is sent to another person. Reload to reset.",
+  "description": "Talk with your teacher and your class.",
+  "previewNotice": "Interactive preview · messages are shared between the sample teacher and student accounts in this browser; files stay in this browser.",
   "newConversation": "New conversation",
-  "knownContacts": "Choose an existing learning contact. This preview does not discover or invite other people.",
+  "knownContacts": "Pick who to message privately. Only teachers and students of your classes are listed.",
   "conversations": "Conversations",
   "conversation": "Current conversation",
   "conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
   "unreadCount": "{count, plural, one {# unread} other {# unread}}",
-  "searchPeople": "Search people or courses",
+  "searchPeople": "Search classes, people or messages",
   "inboxFilter": "Show conversations",
   "filters": {
     "all": "All conversations",
@@ -28,13 +28,13 @@
   "clearSearchHint": "Try another search or show all conversations.",
   "conversationEmptyHint": "Try another search or view all messages, then start with a text or image.",
   "pickConversation": "A conversation starts here",
-  "pickHint": "Choose an instructor or support contact to view your messages.",
+  "pickHint": "Choose a class or a private thread to read.",
   "back": "Back",
   "backToMessages": "Back to messages",
   "conversationMenu": "Conversation options",
   "roles": {
-    "instructor": "Instructor",
-    "support": "Learning support"
+    "teacher": "Teacher",
+    "student": "Student"
   },
   "pin": "Pin conversation",
   "unpin": "Unpin conversation",
@@ -53,7 +53,6 @@
   "transcript": "Message history",
   "olderMessages": "Load earlier messages",
   "newMessages": "New messages",
-  "typing": "{name} is typing · simulation",
   "offlineNotice": "Offline simulation. New messages may fail; reconnect and retry the same message.",
   "recallPolicy": "Demo policy: edit or recall your successful messages within 15 minutes. Already viewed content may have been copied.",
   "you": "You",
@@ -117,15 +116,11 @@
     "sticker-study": "Study time"
   },
   "scenarios": "Preview scenarios",
-  "scenarioNote": "These controls simulate peer activity and connection results. Delivery, read and typing indicators are sample evidence, not live status.",
+  "scenarioNote": "These switches simulate the connection and the screen state. Messages, read marks and notifications are real data of the sample, shared between accounts.",
   "online": "Simulate connection available",
   "failNext": "Fail next send",
   "screenState": "Screen state",
-  "simulateDelivered": "Simulate delivered",
-  "simulateRead": "Simulate read",
-  "simulateTyping": "Toggle peer typing",
-  "simulateIncoming": "Simulate incoming message",
-  "reset": "Reset preview",
+  "reset": "Reset the connection simulation",
   "screens": {
     "ready": "Ready",
     "loading": "Loading",
@@ -134,9 +129,9 @@
     "notFound": "Conversation unavailable"
   },
   "screenHints": {
-    "empty": "Start a conversation with an existing learning contact.",
+    "empty": "Start a private thread with a teacher or a student from your classes.",
     "error": "Try loading your messages again. Your local drafts remain available.",
-    "notFound": "This conversation may no longer be available to you. Return to your messages."
+    "notFound": "This thread may no longer be yours. Go back to your messages."
   },
   "errors": {
     "required": "Write a message or attach an image, GIF or sticker.",
@@ -152,5 +147,12 @@
     "failed": "The simulated send failed. Your message is kept; retry it without sending a duplicate.",
     "clipboard": "Text could not be copied. Select and copy the available text manually."
   },
-  "previewShortNotice": "Preview · no real messages sent"
+  "previewShortNotice": "Preview · no real messages sent",
+  "noContacts": "Nobody shares a class with you yet.",
+  "contactLabel": "{name} · {classes}",
+  "memberCount": "{count, plural, one {# member} other {# members}}",
+  "kinds": {
+    "class": "Whole class · {count, plural, one {# person} other {# people}}",
+    "direct": "Private · {context}"
+  }
 }

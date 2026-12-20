@@ -33,6 +33,7 @@ import type { DefinitionCommand } from "@/entities/learning/assessment/assessmen
 import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
 import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
 import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
+import type { ChatCommand, ChatResult } from "@/entities/messaging/messaging.types";
 import type { ImportCommand, ImportResult } from "@/entities/learning/contentImport/contentImport.types";
 export type InstructorContextValue = {
   contentGeneration: (area: ContentArea) => string;
@@ -53,6 +54,8 @@ export type InstructorContextValue = {
   learnerIdentity: { id: string; name: string };
   /** Marks inbox items read for the viewer whose inbox they are (teacher user id or student member id). */
   markInboxRead: (recipientId: string, itemIds: readonly string[]) => void;
+  /** One message command from one person on the shared store: the teacher and the students read the same threads. */
+  applyChat: (command: ChatCommand, viewerId: string) => ChatResult;
   joinPersonalClass: (code: string) => InstructorResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;

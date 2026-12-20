@@ -8,13 +8,14 @@ import {
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { dayKey } from "@/shared/lib/format";
+import { newMessageItems } from "@/entities/messaging/messaging.selectors";
 import { INBOX_DAY_GROUPS, INBOX_KINDS, INBOX_WEEK_DAYS, type InboxDayGroup } from "./inbox.constants";
 import type { InboxItem, InboxRead } from "./inbox.types";
 
 const itemId = (kind: string, ref: string) => `${kind}:${ref}`;
 const newestFirst = (a: InboxItem, b: InboxItem) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id);
 
-/** The teacher's inbox: students who joined a class with a code, and hand-ins waiting for a grade. */
+/** The teacher's inbox: students who joined a class with a code, hand-ins waiting for a grade, and new messages. */
 export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: string): InboxItem[] {
   const own = model.teachingCohorts.filter((cohort) => cohort.instructorId === teacherId);
   const ownIds = new Set(own.map((cohort) => cohort.id));
@@ -46,12 +47,13 @@ export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: 
       subject: item.learnerName,
       context: own.find((cohort) => cohort.id === item.cohortId)?.name,
     }));
-  return [...joins, ...handIns].sort(newestFirst);
+  return [...joins, ...handIns, ...newMessageItems(model, teacherId)].sort(newestFirst);
 }
 
-/** The student's inbox: rounds and lessons that opened for them, and results the teacher released. */
+/** The student's inbox: rounds and lessons that opened for them, results the teacher released, and new messages. */
 export function studentInbox(
   model: InstructorModel,
+  studentId: string,
   rounds: readonly LearnerRound[],
   results: readonly LearnerResult[],
   nowIso: string,
@@ -91,7 +93,7 @@ export function studentInbox(
         ]
       : [];
   });
-  return [...opened, ...released].sort(newestFirst);
+  return [...opened, ...released, ...newMessageItems(model, studentId)].sort(newestFirst);
 }
 
 export function unreadIds(

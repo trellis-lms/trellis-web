@@ -74,5 +74,6 @@
     "fixtures": "Sample data"
   },
   "back": "Back",
-  "pagination": "Pages"
+  "pagination": "Pages",
+  "unreadDot": "You have unread messages"
 }
