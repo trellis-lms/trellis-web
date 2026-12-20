@@ -19,6 +19,8 @@ export type ClassInvitation = {
   expiresAt: string;
   state: (typeof CLASS_INVITATION_STATES)[keyof typeof CLASS_INVITATION_STATES];
   acceptedBy: string | null;
+  /** When the code was used; seeded joins have none. */
+  acceptedAt?: string;
 };
 export type PersonalClassCommand =
   | {

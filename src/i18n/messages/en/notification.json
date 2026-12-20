@@ -29,5 +29,41 @@
   },
   "errors": {
     "notFound": "Notification not found."
+  },
+  "inbox": {
+    "title": "Notifications",
+    "bellUnread": "Notifications, {count} unread",
+    "markAll": "Mark all read",
+    "seeAll": "See all",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "kinds": {
+      "studentJoined": "{subject} joined the class",
+      "handIn": "{subject} handed in, waiting for grading",
+      "roundOpened": "New assignment: {subject}",
+      "resultReleased": "Result released: {subject}"
+    },
+    "readLabel": "Read state",
+    "kindLabel": "Kind",
+    "filters": {
+      "all": "All",
+      "unread": "Unread ({count})",
+      "allKinds": "All kinds"
+    },
+    "kindNames": {
+      "studentJoined": "Student joined",
+      "handIn": "Hand-in to grade",
+      "roundOpened": "New assignment",
+      "resultReleased": "Result released"
+    },
+    "groups": {
+      "today": "Today",
+      "week": "Last 7 days",
+      "earlier": "Earlier"
+    },
+    "noneUnread": "You have read everything.",
+    "emptyNote": "New assignments, results and hand-ins will show up here.",
+    "pageNoteStudent": "Your assignments and results.",
+    "pageNoteTeacher": "Students who joined and hand-ins waiting for grading."
   }
 }

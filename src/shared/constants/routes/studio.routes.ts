@@ -36,6 +36,8 @@ export const STUDIO_ROUTES = {
   studioNewVideoLesson: "/studio/video-lessons/new",
   studioVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}`,
   studioMessages: "/studio/messages",
+  /** The teacher's inbox: the bell's "See all" in the teaching area. */
+  studioNotifications: "/studio/notifications",
   studioActivity: "/studio/activity",
   studioLearner: (id: string) => `/studio/learners/${encodeURIComponent(id)}`,
   studioLearners: "/studio/learners",

@@ -1,0 +1,114 @@
+import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
+import type { LearnerResult, LearnerRound } from "@/entities/learning/assessment/learnerRounds.selectors";
+import {
+  LEARNER_RESULT_STATUSES as RESULT,
+  LEARNER_ROUND_KINDS as KIND,
+  LEARNER_ROUND_STATUSES as STATUS,
+} from "@/entities/learning/assessment/learnerRounds.constants";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { dayKey } from "@/shared/lib/format";
+import { INBOX_DAY_GROUPS, INBOX_KINDS, INBOX_WEEK_DAYS, type InboxDayGroup } from "./inbox.constants";
+import type { InboxItem, InboxRead } from "./inbox.types";
+
+const itemId = (kind: string, ref: string) => `${kind}:${ref}`;
+const newestFirst = (a: InboxItem, b: InboxItem) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id);
+
+/** The teacher's inbox: students who joined a class with a code, and hand-ins waiting for a grade. */
+export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: string): InboxItem[] {
+  const own = model.teachingCohorts.filter((cohort) => cohort.instructorId === teacherId);
+  const ownIds = new Set(own.map((cohort) => cohort.id));
+  const joins = own.flatMap((cohort) =>
+    (cohort.personal?.invitations ?? []).flatMap((invite) => {
+      const member = cohort.members.find((item) => item.id === invite.acceptedBy);
+      // Seeded joins carry no time; only a join made in the app has one to show.
+      return invite.acceptedAt && member && invite.acceptedAt <= nowIso
+        ? [
+            {
+              id: itemId(INBOX_KINDS.STUDENT_JOINED, invite.id),
+              kind: INBOX_KINDS.STUDENT_JOINED,
+              at: invite.acceptedAt,
+              href: STUDIO_ROUTES.studioCohort(cohort.id),
+              subject: member.name,
+              context: cohort.name,
+            },
+          ]
+        : [];
+    }),
+  );
+  const handIns = model.gradingSubmissions
+    .filter((item) => ownIds.has(item.cohortId) && !item.grades.length && item.submittedAt <= nowIso)
+    .map<InboxItem>((item) => ({
+      id: itemId(INBOX_KINDS.HAND_IN, item.id),
+      kind: INBOX_KINDS.HAND_IN,
+      at: item.submittedAt,
+      href: STUDIO_ROUTES.studioSubmission(item.id),
+      subject: item.learnerName,
+      context: own.find((cohort) => cohort.id === item.cohortId)?.name,
+    }));
+  return [...joins, ...handIns].sort(newestFirst);
+}
+
+/** The student's inbox: rounds and lessons that opened for them, and results the teacher released. */
+export function studentInbox(
+  model: InstructorModel,
+  rounds: readonly LearnerRound[],
+  results: readonly LearnerResult[],
+  nowIso: string,
+): InboxItem[] {
+  const opened = rounds
+    .filter((round) => round.status !== STATUS.UPCOMING && round.opensAt && round.opensAt <= nowIso)
+    .map<InboxItem>((round) => ({
+      id: itemId(INBOX_KINDS.ROUND_OPENED, round.id),
+      kind: INBOX_KINDS.ROUND_OPENED,
+      at: round.opensAt,
+      href:
+        round.kind === KIND.VIDEO
+          ? LEARNING_ROUTES.videoAssignment(round.id)
+          : LEARNING_ROUTES.assignment(round.id),
+      subject: round.name,
+      context: round.className,
+    }));
+  const releases = new Map(
+    model.assessmentSessions.flatMap((session) =>
+      session.releases.flatMap((release) =>
+        release.attemptId ? [[release.attemptId, release.at] as const] : [],
+      ),
+    ),
+  );
+  const released = results.flatMap((result) => {
+    const at = releases.get(result.attemptId);
+    return result.status === RESULT.RELEASED && at && at <= nowIso
+      ? [
+          {
+            id: itemId(INBOX_KINDS.RESULT_RELEASED, result.attemptId),
+            kind: INBOX_KINDS.RESULT_RELEASED,
+            at,
+            href: LEARNING_ROUTES.result(result.attemptId),
+            subject: result.name,
+            context: result.className,
+          },
+        ]
+      : [];
+  });
+  return [...opened, ...released].sort(newestFirst);
+}
+
+export function unreadIds(
+  items: readonly InboxItem[],
+  reads: readonly InboxRead[],
+  recipientId: string,
+): Set<string> {
+  const read = new Set(reads.filter((item) => item.recipientId === recipientId).map((item) => item.itemId));
+  return new Set(items.filter((item) => !read.has(item.id)).map((item) => item.id));
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Which group of the page an item falls in, by calendar day in the app's time zone. */
+export function inboxDayGroup(at: string, nowIso: string): InboxDayGroup {
+  if (dayKey(at) === dayKey(nowIso)) return INBOX_DAY_GROUPS.TODAY;
+  return Date.parse(nowIso) - Date.parse(at) < INBOX_WEEK_DAYS * DAY_MS
+    ? INBOX_DAY_GROUPS.WEEK
+    : INBOX_DAY_GROUPS.EARLIER;
+}

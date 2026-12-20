@@ -29,5 +29,41 @@
   },
   "errors": {
     "notFound": "Không tìm thấy thông báo."
+  },
+  "inbox": {
+    "title": "Thông báo",
+    "bellUnread": "Thông báo, {count} chưa đọc",
+    "markAll": "Đánh dấu đã đọc hết",
+    "seeAll": "Xem tất cả",
+    "empty": "Chưa có thông báo nào.",
+    "unread": "Chưa đọc",
+    "kinds": {
+      "studentJoined": "{subject} đã vào lớp",
+      "handIn": "{subject} nộp bài, đang chờ chấm",
+      "roundOpened": "Bài mới được giao: {subject}",
+      "resultReleased": "Đã có kết quả: {subject}"
+    },
+    "readLabel": "Trạng thái đọc",
+    "kindLabel": "Loại thông báo",
+    "filters": {
+      "all": "Tất cả",
+      "unread": "Chưa đọc ({count})",
+      "allKinds": "Mọi loại"
+    },
+    "kindNames": {
+      "studentJoined": "Học sinh vào lớp",
+      "handIn": "Bài nộp chờ chấm",
+      "roundOpened": "Bài mới được giao",
+      "resultReleased": "Kết quả đã công bố"
+    },
+    "groups": {
+      "today": "Hôm nay",
+      "week": "7 ngày qua",
+      "earlier": "Trước đó"
+    },
+    "noneUnread": "Bạn đã đọc hết thông báo.",
+    "emptyNote": "Khi có bài mới, kết quả hay bài nộp, thông báo sẽ hiện ở đây.",
+    "pageNoteStudent": "Bài được giao và kết quả của bạn.",
+    "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm."
   }
 }

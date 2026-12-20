@@ -146,7 +146,7 @@ export function acceptPersonalClassInvitation(
     personal: {
       ...group.personal,
       invitations: group.personal.invitations.map((item) =>
-        item === invite ? { ...item, state: I.ACCEPTED, acceptedBy: learner.id } : item,
+        item === invite ? { ...item, state: I.ACCEPTED, acceptedBy: learner.id, acceptedAt: now } : item,
       ),
     },
   };

@@ -29,5 +29,41 @@
   },
   "errors": {
     "notFound": "找不到该通知。"
+  },
+  "inbox": {
+    "title": "通知",
+    "bellUnread": "通知，{count} 条未读",
+    "markAll": "全部标为已读",
+    "seeAll": "查看全部",
+    "empty": "还没有通知。",
+    "unread": "未读",
+    "kinds": {
+      "studentJoined": "{subject} 加入了班级",
+      "handIn": "{subject} 已提交，等待评分",
+      "roundOpened": "新作业：{subject}",
+      "resultReleased": "成绩已公布：{subject}"
+    },
+    "readLabel": "阅读状态",
+    "kindLabel": "类型",
+    "filters": {
+      "all": "全部",
+      "unread": "未读（{count}）",
+      "allKinds": "所有类型"
+    },
+    "kindNames": {
+      "studentJoined": "学生加入",
+      "handIn": "待评分的提交",
+      "roundOpened": "新作业",
+      "resultReleased": "成绩已公布"
+    },
+    "groups": {
+      "today": "今天",
+      "week": "最近 7 天",
+      "earlier": "更早"
+    },
+    "noneUnread": "所有通知都已读。",
+    "emptyNote": "新作业、成绩和提交会显示在这里。",
+    "pageNoteStudent": "你的作业和成绩。",
+    "pageNoteTeacher": "加入班级的学生和待评分的提交。"
   }
 }

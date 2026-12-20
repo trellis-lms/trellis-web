@@ -4,6 +4,7 @@ import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.p
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
+import { markInboxRead } from "@/entities/instructor/inbox/inbox.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import type { ReactNode } from "react";
 import { InstructorContext } from "./InstructorPreviewContext";
@@ -142,6 +143,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           );
           if (result.ok) store.commit(result.model);
           return result;
+        },
+        markInboxRead: (recipientId, itemIds) => {
+          store.commit(markInboxRead(store.getModel(), recipientId, itemIds, store.classNow));
         },
         joinPersonalClass: (code) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };

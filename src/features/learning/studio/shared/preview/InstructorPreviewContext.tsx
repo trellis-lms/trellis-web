@@ -51,6 +51,8 @@ export type InstructorContextValue = {
     area?: ContentArea,
   ) => InstructorResult;
   learnerIdentity: { id: string; name: string };
+  /** Marks inbox items read for the viewer whose inbox they are (teacher user id or student member id). */
+  markInboxRead: (recipientId: string, itemIds: readonly string[]) => void;
   joinPersonalClass: (code: string) => InstructorResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;

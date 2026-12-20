@@ -26,11 +26,11 @@ const SAMPLE_TOPICS = [
   "Course catalogue refreshed",
 ] as const;
 
+// The product has no "urgent" level for a single teacher's notices; the contract still allows it.
 const SEVERITY_CYCLE = [
   NOTIFICATION_SEVERITIES.INFO,
   NOTIFICATION_SEVERITIES.INFO,
   NOTIFICATION_SEVERITIES.WARNING,
-  NOTIFICATION_SEVERITIES.CRITICAL,
 ];
 const DAY_MS = 24 * 3600 * 1000;
 /** Fixed origin so the seed is the same on every load. */
@@ -79,7 +79,7 @@ const EXTRA_NOTICES: readonly ExtraNotice[] = [
   {
     title: "Bảo trì hệ thống tối chủ nhật",
     body: "Hệ thống tạm dừng từ 22:00 đến 23:00. Bài làm đang dở được lưu tự động.",
-    severity: NOTIFICATION_SEVERITIES.CRITICAL,
+    severity: NOTIFICATION_SEVERITIES.WARNING,
     audience: NOTIFICATION_AUDIENCES.ALL,
     status: NOTIFICATION_STATUSES.PUBLISHED,
     writtenOnDay: 37,
@@ -133,7 +133,7 @@ const EXTRA_NOTICES: readonly ExtraNotice[] = [
   {
     title: "Sự cố đăng nhập đã được khắc phục",
     body: "Sự cố ngày 14/11 đã được xử lý. Cảm ơn bạn đã kiên nhẫn.",
-    severity: NOTIFICATION_SEVERITIES.CRITICAL,
+    severity: NOTIFICATION_SEVERITIES.WARNING,
     audience: NOTIFICATION_AUDIENCES.ALL,
     status: NOTIFICATION_STATUSES.ARCHIVED,
     writtenOnDay: 14,

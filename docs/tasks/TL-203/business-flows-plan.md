@@ -146,7 +146,7 @@ Format: **actor, screen**: action → what is written → where it shows next.
 3. **Admin notices.** `/admin/notifications` today renders the personal inbox, so nothing can be
    written there. It becomes the management page: a filtered, paged table (status draft / published /
    archived, severity, audience, module that raised it, publish date range), a compose form (title,
-   body, severity, audience, publish now or keep as draft), and publish / archive actions. A notice
+   body, severity (information or warning; the product has no urgent level), audience, publish now or keep as draft), and publish / archive actions. A notice
    published here reaches the right inboxes and bells; the inbox stays at `/notifications`.
 4. **Chain events.** Student joined (teacher), new assignment and result released (student), hand-in
    waiting for grading (teacher). Each writes one inbox item per recipient, linked to its object.
