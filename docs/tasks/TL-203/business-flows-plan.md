@@ -1,6 +1,6 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is done: the teacher's student page, the review page with games from released exams, and the end-of-lesson quiz. P5 is next.
+Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is done: the teacher's student page, the review page with games from released exams (question picker, full screen), the end-of-lesson quiz, back buttons that return to the opening page, paged learner and admin lists, admin list filters, and a richer teacher and admin seed. P5 is next.
 
 ## 1. Why
 
@@ -143,6 +143,13 @@ Format: **actor, screen**: action → what is written → where it shows next.
      latest items (each links to its object) plus "Mark all read".
    - **Page.** "See all" opens `/notifications`: grouped by day (today, this week, earlier), unread
      marked, a filter (all, unread, kind), and the round row style (icon tile, title, object, time).
+3. **Admin notices.** `/admin/notifications` today renders the personal inbox, so nothing can be
+   written there. It becomes the management page: a filtered, paged table (status draft / published /
+   archived, severity, audience, module that raised it, publish date range), a compose form (title,
+   body, severity, audience, publish now or keep as draft), and publish / archive actions. A notice
+   published here reaches the right inboxes and bells; the inbox stays at `/notifications`.
+4. **Chain events.** Student joined (teacher), new assignment and result released (student), hand-in
+   waiting for grading (teacher). Each writes one inbox item per recipient, linked to its object.
 
 ## 6. Screens after the change
 
@@ -264,6 +271,8 @@ Done when one walk takes a lesson from link → assignment → student completio
 | ------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | `conversations` in the store; teacher and student message pages over it                                 | `features/messaging`, store               |
 | Bell and popover in `AppTopBar`; restyled `/notifications`; chain events write `notifications`          | `features/shell`, `features/notification` |
+| `/admin/notifications` as notice management: filters, paging, compose, publish, archive                 | `features/admin`, `features/notification` |
+| Admin users: filters for role and created / last sign-in date range (needs the backend params below)    | `features/admin/users`                    |
 | Full walk of C1–C8 as both roles, recorded in `walkthrough.md` here (steps, outcome, screenshots named) | this folder                               |
 
 ## 8. Glossary
@@ -304,5 +313,7 @@ Record any step that does not happen as described as a bug in this folder's READ
 | Video lessons and assignments                            | the student video library (`/me/videos` in the contract) | video lesson, transcript fetch, assignment, progress |
 | Review games from released exams (race record per paper) | —                                                        | released paper with keys, game run (score per round) |
 | Notifications                                            | notification module (publish, list, read)                | chain event kinds and per-user recipients            |
+| Admin notice filters                                     | `audience`, `query` on the list                          | status, severity, source module, publish date range  |
+| Admin user filters                                       | `status`, `type`, `q` on the list                        | role, created and last sign-in date range            |
 | Messages                                                 | —                                                        | conversations                                        |
 | Courses                                                  | course, lesson, publishing                               | not used by the web after D1                         |

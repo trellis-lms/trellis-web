@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@astryxdesign/core/Pagination";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -79,7 +81,8 @@ function UserDirectory() {
   const applySearch = useDebouncedCallback(setSearch, ADMIN_USER_SEARCH_DEBOUNCE_MS);
 
   const users = useAdminUsers(filters);
-  const items = users.data?.pages.flatMap((page) => page.items);
+  const pager = useCursorPages(users);
+  const items = pager.items;
   const state = screenStateOf(users, { isEmpty: items?.length === 0 });
 
   // Every state renders the same fragment shape with the toolbar first, so React keeps the search
@@ -225,7 +228,7 @@ function UserDirectory() {
           {toolbar}
           <div className="overflow-hidden rounded-card border border-border">
             <Table
-              data={items}
+              data={[...items]}
               columns={columns}
               idKey={USER_ID_KEY}
               hasHover
@@ -236,17 +239,16 @@ function UserDirectory() {
             />
           </div>
           <div className="mt-4 flex flex-col items-center gap-2">
-            {users.hasNextPage ? (
-              <Button
-                variant="secondary"
+            {pager.totalPages > 1 ? (
+              <Pagination
                 size="sm"
-                isLoading={users.isFetchingNextPage}
-                onClick={() => void users.fetchNextPage()}
-                label={t("list.loadMore")}
+                label={tAll("shell.pagination")}
+                page={pager.page}
+                totalPages={pager.totalPages}
+                isDisabled={pager.isLoading}
+                onChange={(page) => void pager.goTo(page)}
               />
-            ) : (
-              <Text type="supporting">{t("list.endOfList")}</Text>
-            )}
+            ) : null}
           </div>
         </>
       ) : null}

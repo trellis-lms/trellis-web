@@ -394,7 +394,16 @@
     "audience": "受众",
     "unavailable": "信息暂不可用",
     "severity": "级别",
-    "enrollmentTarget": "{user} · {course}"
+    "enrollmentTarget": "{user} · {course}",
+    "clearFilters": "清除筛选",
+    "module": "模块",
+    "modules": {
+      "access": "账号与权限",
+      "content": "内容",
+      "ai": "AI",
+      "operations": "运维",
+      "settings": "设置"
+    }
   },
   "workspaceViews": {
     "organizations": {

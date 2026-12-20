@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@astryxdesign/core/Pagination";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -25,7 +27,8 @@ export function AdminUserSessions({ user, onRevoke }: Props) {
   const locale = useLocale();
   const { can } = useCan();
   const sessions = useAdminUserSessions(user.id);
-  const items = sessions.data?.pages.flatMap((page) => page.items);
+  const pager = useCursorPages(sessions);
+  const items = pager.items;
   const canManage = can(PERMISSIONS.USER_MANAGE);
 
   if (sessions.isPending) {
@@ -96,17 +99,16 @@ export function AdminUserSessions({ user, onRevoke }: Props) {
         ))}
       </ul>
       <div className="flex justify-center">
-        {sessions.hasNextPage ? (
-          <Button
-            variant="secondary"
+        {pager.totalPages > 1 ? (
+          <Pagination
             size="sm"
-            isLoading={sessions.isFetchingNextPage}
-            onClick={() => void sessions.fetchNextPage()}
-            label={t("sessions.loadMore")}
+            label={tAll("shell.pagination")}
+            page={pager.page}
+            totalPages={pager.totalPages}
+            isDisabled={pager.isLoading}
+            onChange={(page) => void pager.goTo(page)}
           />
-        ) : (
-          <p className="text-sm text-fg-muted">{t("sessions.endOfList")}</p>
-        )}
+        ) : null}
       </div>
     </div>
   );

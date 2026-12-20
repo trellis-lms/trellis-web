@@ -394,7 +394,16 @@
     "audience": "Đối tượng",
     "unavailable": "Chưa có thông tin",
     "severity": "Mức độ",
-    "enrollmentTarget": "{user} · {course}"
+    "enrollmentTarget": "{user} · {course}",
+    "clearFilters": "Xoá bộ lọc",
+    "module": "Module",
+    "modules": {
+      "access": "Tài khoản & quyền",
+      "content": "Nội dung",
+      "ai": "AI",
+      "operations": "Vận hành",
+      "settings": "Cài đặt"
+    }
   },
   "workspaceViews": {
     "organizations": {

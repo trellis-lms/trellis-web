@@ -5,13 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { proportional, type TableColumn } from "@astryxdesign/core/Table";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
-import { Selector } from "@astryxdesign/core/Selector";
-import { CAPABILITIES, FILTER_ALL, PREVIEW_NOW } from "@/entities/identityAdmin/identityAdmin.constants";
-import { TIME_WINDOWS } from "@/entities/adminWorkspace/adminWorkspace.constants";
+import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { RECOVERY_AUDIT_ACTIONS } from "@/entities/adminOperations/adminOperations.constants";
 import type { ScopeId } from "@/entities/identityAdmin/identityAdmin.types";
 import { formatDateTime } from "@/shared/lib/format";
 import { AdminCollection } from "../shared/AdminCollection";
+import { ADMIN_FILTER_KINDS } from "../shared/filters/adminFilters";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
@@ -31,7 +30,25 @@ type AuditRow = {
   reason: string;
   correlationId: string;
   outcome: typeof AUDIT_SUCCESS | typeof AUDIT_DENIED | typeof AUDIT_FAILED;
+  module: AuditModule;
 };
+/** The part of the platform an entry comes from; each value is also an i18n key segment. */
+const AUDIT_MODULES = {
+  CONTENT: "content",
+  AI: "ai",
+  OPERATIONS: "operations",
+  ACCESS: "access",
+  SETTINGS: "settings",
+} as const;
+/** Filter keys of this list. */
+const AUDIT_FILTERS = {
+  MODULE: "module",
+  ACTION: "action",
+  ACTOR: "actor",
+  OUTCOME: "outcome",
+  AT: "at",
+} as const;
+type AuditModule = (typeof AUDIT_MODULES)[keyof typeof AUDIT_MODULES];
 const AUDIT_ACTOR = "Alex Morgan";
 const AUDIT_SUCCESS = "success";
 const AUDIT_DENIED = "denied";
@@ -49,9 +66,6 @@ export function AdminAuditPage() {
   const ai = useAdminAi();
   const content = useAdminContent();
   const [detail, setDetail] = useState<AuditRow | null>(null);
-  const [outcome, setOutcome] = useState<string>(FILTER_ALL);
-  const [window, setWindow] = useState<string>(TIME_WINDOWS.ALL);
-  const [action, setAction] = useState<string>(FILTER_ALL);
   function targetLabel(id: string): string {
     const contentTarget =
       content.model.questions.find((item) => item.id === id)?.title ??
@@ -93,6 +107,7 @@ export function AdminAuditPage() {
       reason: entry.reason,
       correlationId: entry.correlationId,
       outcome: AUDIT_SUCCESS,
+      module: AUDIT_MODULES.CONTENT,
     })),
     ...ai.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
@@ -105,6 +120,7 @@ export function AdminAuditPage() {
       reason: entry.reason,
       correlationId: entry.correlationId,
       outcome: entry.action === AI_ACTIONS.FAIL ? AUDIT_FAILED : AUDIT_SUCCESS,
+      module: AUDIT_MODULES.AI,
     })),
     ...operations.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
@@ -117,6 +133,7 @@ export function AdminAuditPage() {
       reason: entry.reason,
       correlationId: entry.correlationId,
       outcome: entry.action === RECOVERY_AUDIT_ACTIONS.FAIL ? AUDIT_FAILED : AUDIT_SUCCESS,
+      module: AUDIT_MODULES.OPERATIONS,
     })),
     ...preview.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
@@ -129,6 +146,7 @@ export function AdminAuditPage() {
       reason: entry.reason,
       correlationId: entry.id,
       outcome: AUDIT_SUCCESS,
+      module: AUDIT_MODULES.ACCESS,
     })),
     ...workspace.model.audit.map<AuditRow>((entry) => ({
       id: entry.id,
@@ -141,29 +159,25 @@ export function AdminAuditPage() {
       reason: entry.reason,
       correlationId: entry.correlationId,
       outcome: AUDIT_SUCCESS,
+      module: AUDIT_MODULES.SETTINGS,
     })),
   ];
   const permitted = rows.filter((row) => workspace.inScope(row.scope));
-  const matching = permitted
-    .filter(
-      (row) =>
-        (outcome === FILTER_ALL || outcome === row.outcome) &&
-        (action === FILTER_ALL || action === row.action) &&
-        (window === TIME_WINDOWS.ALL || row.at.slice(0, 10) === PREVIEW_NOW.slice(0, 10)),
-    )
-    .sort((left, right) => right.at.localeCompare(left.at) || right.id.localeCompare(left.id));
+  const matching = permitted.sort(
+    (left, right) => right.at.localeCompare(left.at) || right.id.localeCompare(left.id),
+  );
   const columns: TableColumn<AuditRow>[] = [
     {
-      key: "at",
+      key: AUDIT_FILTERS.AT,
       header: t("workspace.time"),
       width: proportional(2),
       renderCell: (row) => formatDateTime(row.at, locale),
     },
-    { key: "actor", header: t("workspace.actor"), width: proportional(1) },
-    { key: "action", header: t("workspace.action"), width: proportional(2) },
+    { key: AUDIT_FILTERS.ACTOR, header: t("workspace.actor"), width: proportional(1) },
+    { key: AUDIT_FILTERS.ACTION, header: t("workspace.action"), width: proportional(2) },
     { key: "target", header: t("workspace.resource"), width: proportional(2) },
     {
-      key: "outcome",
+      key: AUDIT_FILTERS.OUTCOME,
       header: t("workspace.outcome"),
       width: proportional(1),
       renderCell: (row) => t(`auditOutcomes.${row.outcome}`),
@@ -188,39 +202,44 @@ export function AdminAuditPage() {
         searchText={(row) =>
           `${row.actor} ${row.action} ${row.target} ${preview.can(CAPABILITIES.DIAGNOSTICS_READ) ? row.correlationId : ""} ${row.reason}`
         }
-        filters={
-          <div className="grid gap-3 md:grid-cols-3">
-            <Selector
-              label={t("workspace.outcome")}
-              value={outcome}
-              options={[
-                { value: FILTER_ALL, label: t("workspace.all") },
-                { value: AUDIT_SUCCESS, label: t("auditOutcomes.success") },
-                { value: AUDIT_DENIED, label: t("auditOutcomes.denied") },
-                { value: AUDIT_FAILED, label: t("auditOutcomes.failed") },
-              ]}
-              onChange={setOutcome}
-            />
-            <Selector
-              label={t("workspace.action")}
-              value={action}
-              options={[
-                { value: FILTER_ALL, label: t("workspace.all") },
-                ...[...new Set(permitted.map((row) => row.action))].map((value) => ({ value, label: value })),
-              ]}
-              onChange={setAction}
-            />
-            <Selector
-              label={t("workspace.timeWindow")}
-              value={window}
-              options={Object.values(TIME_WINDOWS).map((value) => ({
-                value,
-                label: t(`timeWindows.${value}`),
-              }))}
-              onChange={setWindow}
-            />
-          </div>
-        }
+        filterFields={[
+          {
+            kind: ADMIN_FILTER_KINDS.SELECT,
+            key: AUDIT_FILTERS.MODULE,
+            label: t("workspace.module"),
+            value: (row) => row.module,
+            optionLabel: (value) => t(`workspace.modules.${value as AuditModule}`),
+          },
+          {
+            kind: ADMIN_FILTER_KINDS.SELECT,
+            key: AUDIT_FILTERS.ACTION,
+            label: t("workspace.action"),
+            value: (row) => row.action,
+          },
+          {
+            kind: ADMIN_FILTER_KINDS.SELECT,
+            key: AUDIT_FILTERS.ACTOR,
+            label: t("workspace.actor"),
+            value: (row) => row.actor,
+          },
+          {
+            kind: ADMIN_FILTER_KINDS.SELECT,
+            key: AUDIT_FILTERS.OUTCOME,
+            label: t("workspace.outcome"),
+            value: (row) => row.outcome,
+            // Every outcome is offered, so "denied" can be checked even when nothing was refused.
+            options: ([AUDIT_SUCCESS, AUDIT_DENIED, AUDIT_FAILED] as const).map((value) => ({
+              value,
+              label: t(`auditOutcomes.${value}`),
+            })),
+          },
+          {
+            kind: ADMIN_FILTER_KINDS.DATE_RANGE,
+            key: AUDIT_FILTERS.AT,
+            label: t("workspace.time"),
+            value: (row) => row.at,
+          },
+        ]}
       >
         <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">{t("workspace.auditNote")}</p>
       </AdminCollection>

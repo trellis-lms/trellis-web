@@ -394,7 +394,16 @@
     "audience": "Audience",
     "unavailable": "Information unavailable",
     "severity": "Severity",
-    "enrollmentTarget": "{user} · {course}"
+    "enrollmentTarget": "{user} · {course}",
+    "clearFilters": "Clear filters",
+    "module": "Module",
+    "modules": {
+      "access": "Accounts & access",
+      "content": "Content",
+      "ai": "AI",
+      "operations": "Operations",
+      "settings": "Settings"
+    }
   },
   "workspaceViews": {
     "organizations": {
