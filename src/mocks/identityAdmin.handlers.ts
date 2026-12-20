@@ -37,8 +37,151 @@ const MAX_FIRST = 100;
 const VALIDATION_FAILED = "VALIDATION_FAILED";
 const NOT_FOUND = "NOT_FOUND";
 const PLATFORM_ADMIN = GRANTABLE_ROLES.PLATFORM_ADMIN;
-/** The directory has no real accounts to read in a browser, so these are the sample ones. */
-const SAMPLE_EXTRA_LEARNERS = 24;
+const MOBILE_APP_AGENT = "Sample mobile app";
+/** An account last seen within this many days still has its session open. */
+const OPEN_SESSION_DAYS = 2;
+
+/**
+ * The directory has no real accounts to read in a browser, so these are the sample ones: the teachers
+ * and students of the teaching sample (a student's email is the one the Students page shows), with a
+ * spread of roles, states and last sign-ins so every filter has something to show.
+ */
+type SamplePerson = {
+  name: string;
+  email: string;
+  roles: string[];
+  createdDaysAgo: number;
+  status?: StoredUser["status"];
+  type?: StoredUser["type"];
+  /** Days since the last sign-in; absent means the account never signed in. */
+  seenDaysAgo?: number;
+  onMobile?: boolean;
+};
+const learner = (
+  name: string,
+  memberId: string,
+  createdDaysAgo: number,
+  rest: Partial<SamplePerson> = {},
+): SamplePerson => ({
+  name,
+  email: `learner${memberId}@example.test`,
+  roles: [GRANTABLE_ROLES.LEARNER],
+  createdDaysAgo,
+  ...rest,
+});
+const SAMPLE_PEOPLE: readonly SamplePerson[] = [
+  {
+    name: "Phạm Văn Đức",
+    email: "duc.pham@example.test",
+    roles: [GRANTABLE_ROLES.INSTRUCTOR],
+    createdDaysAgo: 110,
+    seenDaysAgo: 0,
+  },
+  {
+    name: "Ngô Thị Mai",
+    email: "mai.ngo@example.test",
+    roles: [GRANTABLE_ROLES.INSTRUCTOR],
+    createdDaysAgo: 75,
+    seenDaysAgo: 6,
+  },
+  {
+    name: "Hồ Thanh Bình",
+    email: "binh.ho@example.test",
+    roles: [GRANTABLE_ROLES.INSTRUCTOR],
+    createdDaysAgo: 150,
+    status: ADMIN_USER_STATUSES.DISABLED,
+    seenDaysAgo: 41,
+  },
+  {
+    name: "Đào Thu Trang",
+    email: "trang.dao@example.test",
+    roles: [GRANTABLE_ROLES.STAFF],
+    createdDaysAgo: 95,
+    seenDaysAgo: 1,
+    onMobile: true,
+  },
+  {
+    name: "Hana Kim",
+    email: "hana@example.test",
+    roles: [GRANTABLE_ROLES.LEARNER],
+    createdDaysAgo: 85,
+    seenDaysAgo: 1,
+  },
+  learner("Jamie Park", "1004", 70, { seenDaysAgo: 2 }),
+  learner("Sam Rivera", "1005", 70, { seenDaysAgo: 1, onMobile: true }),
+  learner("Priya Shah", "1012", 66, { seenDaysAgo: 4 }),
+  learner("Omar Haddad", "1013", 66, { status: ADMIN_USER_STATUSES.DISABLED, seenDaysAgo: 19 }),
+  learner("Trịnh Mai Phương", "1014", 2, { status: ADMIN_USER_STATUSES.PENDING_VERIFICATION }),
+  learner("Diego Alvarez", "1022", 58, { seenDaysAgo: 3 }),
+  learner("Aisha Khan", "1023", 58, { seenDaysAgo: 0, onMobile: true }),
+  learner("Lucas Meyer", "1024", 58, { status: ADMIN_USER_STATUSES.DISABLED, seenDaysAgo: 24 }),
+  learner("Mai Tran", "1025", 52, { seenDaysAgo: 1 }),
+  learner("Đinh Văn Khoa", "1026", 52, { seenDaysAgo: 9 }),
+  learner("Lena Fischer", "1027", 52, { seenDaysAgo: 5 }),
+  learner("Nguyễn Gia Bảo", "1031", 38, { seenDaysAgo: 0 }),
+  learner("Trần Thu Hà", "1032", 38, { seenDaysAgo: 1 }),
+  learner("Lê Quốc Huy", "1033", 37, { seenDaysAgo: 0, onMobile: true }),
+  learner("Phạm Ngọc Lan", "1034", 37, { seenDaysAgo: 12 }),
+  learner("Hoàng Đức Tài", "1035", 37, { seenDaysAgo: 3 }),
+  learner("Vũ Khánh Linh", "1036", 31, { seenDaysAgo: 2 }),
+  learner("Đặng Hoàng Nam", "1041", 29, { seenDaysAgo: 0 }),
+  learner("Bùi Thanh Tâm", "1042", 29, { seenDaysAgo: 1 }),
+  learner("Ngô Minh Châu", "1043", 28, { seenDaysAgo: 7 }),
+  learner("Đỗ Anh Tuấn", "1044", 28, { status: ADMIN_USER_STATUSES.DISABLED, seenDaysAgo: 15 }),
+  learner("Lý Bảo Châu", "1051", 120, { seenDaysAgo: 33 }),
+  learner("Phan Gia Hân", "1052", 120, { seenDaysAgo: 36 }),
+  {
+    name: "Lâm Quỳnh Anh",
+    email: "quynh.anh@example.test",
+    roles: [GRANTABLE_ROLES.LEARNER],
+    createdDaysAgo: 1,
+    status: ADMIN_USER_STATUSES.PENDING_VERIFICATION,
+  },
+  {
+    name: "Tạ Tiến Dũng",
+    email: "tien.dung@example.test",
+    roles: [GRANTABLE_ROLES.LEARNER],
+    createdDaysAgo: 5,
+    status: ADMIN_USER_STATUSES.PENDING_VERIFICATION,
+  },
+  {
+    name: "Notification stats worker",
+    email: "stats-worker@example.test",
+    roles: [],
+    createdDaysAgo: 180,
+    type: ADMIN_USER_TYPES.SERVICE,
+  },
+  {
+    name: "Report exporter",
+    email: "exporter@example.test",
+    roles: [],
+    createdDaysAgo: 45,
+    type: ADMIN_USER_TYPES.SERVICE,
+    status: ADMIN_USER_STATUSES.DISABLED,
+  },
+];
+
+function sessionsOf(person: SamplePerson): AdminUserSession[] {
+  if (person.seenDaysAgo === undefined) return [];
+  const seen = person.seenDaysAgo;
+  const open = seen <= OPEN_SESSION_DAYS && person.status !== ADMIN_USER_STATUSES.DISABLED;
+  return [
+    sessionOf({
+      active: open,
+      createdAt: daysAgo(seen),
+      ...(person.onMobile ? { userAgent: MOBILE_APP_AGENT } : {}),
+      ...(open
+        ? {}
+        : {
+            endedAt: daysAgo(Math.max(seen - 1, 0)),
+            endReason:
+              person.status === ADMIN_USER_STATUSES.DISABLED
+                ? SESSION_END_REASONS.ACCOUNT_DISABLED
+                : SESSION_END_REASONS.EXPIRED,
+          }),
+    }),
+  ];
+}
 
 type StoredUser = {
   id: string;
@@ -142,7 +285,7 @@ function seedDirectory(): StoredUser[] {
       roles: [GRANTABLE_ROLES.STAFF],
       sessions: [
         sessionOf({ active: true, createdAt: daysAgo(1) }),
-        sessionOf({ active: true, createdAt: daysAgo(2), userAgent: "Sample mobile app" }),
+        sessionOf({ active: true, createdAt: daysAgo(2), userAgent: MOBILE_APP_AGENT }),
         sessionOf({
           active: false,
           createdAt: daysAgo(10),
@@ -173,10 +316,13 @@ function seedDirectory(): StoredUser[] {
       type: ADMIN_USER_TYPES.SERVICE,
       createdDaysAgo: 200,
     }),
-    ...Array.from({ length: SAMPLE_EXTRA_LEARNERS }, (_, index) =>
-      userOf(String(7 + index), `Sample learner ${index + 1}`, `learner${index + 1}@example.test`, {
-        roles: [GRANTABLE_ROLES.LEARNER],
-        createdDaysAgo: 40 - index,
+    ...SAMPLE_PEOPLE.map((person, index) =>
+      userOf(String(7 + index), person.name, person.email, {
+        status: person.status,
+        type: person.type,
+        roles: person.roles,
+        sessions: sessionsOf(person),
+        createdDaysAgo: person.createdDaysAgo,
       }),
     ),
   ];

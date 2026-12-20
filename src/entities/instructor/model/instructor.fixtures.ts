@@ -1,6 +1,7 @@
 import { INITIAL_ACTIVITY } from "../learners/learnerManagement.fixtures";
 import { createTeachingCohorts } from "../groups/teachingGroups.fixtures";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
+import { addClassroomStory } from "../sessions/classroomStory.fixtures";
 import { addTeachingStory } from "../sessions/sessionStory.fixtures";
 import { addVideoLessonStory } from "../videoLessons/videoLessons.fixtures";
 import type { InstructorModel, SampleOwner } from "./instructor.types";
@@ -45,10 +46,8 @@ export function createInstructorModel(
   owner: SampleOwner = DEFAULT_SAMPLE_OWNER,
 ): InstructorModel {
   const base = emptyInstructorModel(contentNamespace);
-  return addVideoLessonStory(
-    addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner),
-    owner,
-  );
+  const taught = addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
+  return addVideoLessonStory(addClassroomStory(taught, owner), owner);
 }
 
 export function createGuestInstructorModel(): InstructorModel {

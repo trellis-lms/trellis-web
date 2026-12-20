@@ -57,7 +57,7 @@ export const STORY_IDS = {
   CLASS_READING: "personal-class-reading",
 } as const;
 
-const SAMPLE_REASON = "Sample data";
+export const SAMPLE_REASON = "Sample data";
 const EVENING_MEMBERS = [
   { id: "1021", name: "Hana Kim" },
   { id: "1022", name: "Diego Alvarez" },
@@ -69,7 +69,7 @@ const READING_MEMBERS = [
   { id: "1002", name: "Minh Anh" },
   { id: "1021", name: "Hana Kim" },
   { id: "1025", name: "Mai Tran" },
-  { id: "1026", name: "Omar Haddad" },
+  { id: "1026", name: "Đinh Văn Khoa" },
   { id: "1027", name: "Lena Fischer" },
 ] as const;
 const WRONG_ANSWER_STRIDE = 7;
@@ -80,18 +80,18 @@ type Attendance =
   | { kind: "submitted"; correct: number; at: string; essay?: EssayMark }
   | { kind: "inProgress"; startedAt: string; expiresAt: string }
   | { kind: "absent" };
-type Roster = Record<string, Attendance>;
+export type Roster = Record<string, Attendance>;
 
-function unwrap(result: InstructorResult): InstructorModel {
+export function unwrap(result: InstructorResult): InstructorModel {
   if (!result.ok) throw new Error(`Sample data step failed: ${result.error}`);
   return result.model;
 }
-function session(model: InstructorModel, id: string): AssessmentSession {
+export function session(model: InstructorModel, id: string): AssessmentSession {
   const found = model.assessmentSessions.find((item) => item.id === id);
   if (!found) throw new Error("Missing sample session");
   return found;
 }
-const bank = (id: string, name: string, subject: string, owner: SampleOwner): OwnedQuestionBank => ({
+export const bank = (id: string, name: string, subject: string, owner: SampleOwner): OwnedQuestionBank => ({
   id,
   ownerId: owner.id,
   scope: INSTRUCTOR_SCOPES.PERSONAL,
@@ -102,7 +102,7 @@ const bank = (id: string, name: string, subject: string, owner: SampleOwner): Ow
   writerIds: [],
 });
 
-function withExam(
+export function withExam(
   model: InstructorModel,
   exam: SampleExam,
   bankId: string,
@@ -134,7 +134,7 @@ function withExam(
 }
 
 /** The one sample exam with a written answer; the text builder has no essay type, so it is built from bank questions. */
-const WRITING_EXAM = {
+export const WRITING_EXAM = {
   key: "english-writing",
   title: "English writing · short task",
   subject: "English",
@@ -150,7 +150,7 @@ Question 2. Choose the best linking word: I was tired, ___ I finished the report
     "On Saturday morning I will visit my grandmother. After lunch we will cook together. Next week I will tell my friends about it.",
 } as const;
 
-function withWritingExam(
+export function withWritingExam(
   model: InstructorModel,
   bankId: string,
   actor: InstructorActor,
@@ -214,7 +214,7 @@ function withWritingExam(
   };
 }
 
-function settingsFor(
+export function settingsFor(
   name: string,
   mode: SessionSettings["mode"],
   window: { opensAt: string; closesAt: string; dueAt?: string },
@@ -225,10 +225,10 @@ function settingsFor(
 function run(model: InstructorModel, command: SessionCommand, actor: InstructorActor): InstructorModel {
   return unwrap(applySessionCommand(model, command, actor));
 }
-function step(
+export function step(
   model: InstructorModel,
   id: string,
-  kind: typeof A.OPEN | typeof A.CLOSE | typeof A.SCHEDULE,
+  kind: typeof A.OPEN | typeof A.CLOSE | typeof A.SCHEDULE | typeof A.CANCEL | typeof A.ARCHIVE,
   actor: InstructorActor,
 ) {
   return run(
@@ -243,7 +243,7 @@ function step(
     actor,
   );
 }
-function create(
+export function create(
   model: InstructorModel,
   source: AssessmentSource,
   classId: string | undefined,
@@ -313,7 +313,7 @@ function answersFor(
 }
 
 /** Adds the attempts of a roster and links each to its participant row; essay answers become papers to grade. */
-function withAttempts(
+export function withAttempts(
   model: InstructorModel,
   id: string,
   roster: Roster,
@@ -423,7 +423,7 @@ function withAttempts(
   return next;
 }
 
-function release(model: InstructorModel, id: string, actor: InstructorActor): InstructorModel {
+export function release(model: InstructorModel, id: string, actor: InstructorActor): InstructorModel {
   const target = session(model, id);
   const signatures: Record<string, string> = {};
   for (const row of target.participants) {

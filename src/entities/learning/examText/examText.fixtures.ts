@@ -82,6 +82,95 @@ Answer: went
 Explanation: "Go" is irregular, so the past tense is not "goed".
 `;
 
+export const EXAM_SAMPLE_MATH = `Phần 1: Trắc nghiệm 1 đáp án đúng
+Câu 1. Nghiệm của phương trình 2x + 6 = 0 là
+    A. x = 3   *B. x = -3   C. x = 6   D. x = -6
+Câu 2. Phương trình nào là phương trình bậc nhất một ẩn?
+    A. x² + 1 = 0   *B. 3x - 5 = 0   C. 1/x = 2   D. x³ = 8
+Câu 3. Với x = 2, giá trị của biểu thức 3x - 4 là
+    A. 10   B. 6   *C. 2   D. -2
+Câu 4 [2]. Tập nghiệm của phương trình 5x = 0 là
+    A. {5}   *B. {0}   C. rỗng   D. {1}
+Lời giải: Chia hai vế cho 5 ta được x = 0.
+
+Phần 2: Trắc nghiệm nhiều đáp án đúng
+Câu 5. Những phương trình nào có nghiệm x = 1?
+    *A. x + 2 = 3   *B. 2x = 2   C. x - 1 = 1   *D. 3x - 3 = 0
+Câu 6. Những số nào là nghiệm của phương trình x² = 9?
+    *A. 3   *B. -3   C. 9   D. 0
+
+Phần 3: Đúng / Sai
+Câu 7. Về phương trình bậc nhất ax + b = 0 (a khác 0)
+    *a) Luôn có đúng một nghiệm   b) Có thể vô nghiệm
+    *c) Nghiệm là x = -b/a   d) Có hai nghiệm phân biệt
+
+Phần 4: Điền từ
+Câu 8. Nghiệm của phương trình x - 7 = 0 là
+Đáp án: 7
+Lời giải: Chuyển -7 sang vế phải ta được x = 7.
+Câu 9. Giá trị của 4x khi x = 5 là
+Đáp án: 20
+`;
+
+export const EXAM_SAMPLE_VOCABULARY = `Part 1: Single choice
+Question 1. The plane was delayed, so we waited at the ___ for two hours.
+    A. harbour   *B. airport   C. platform   D. garage
+Question 2. A ticket that lets you travel both ways is a ___ ticket.
+    A. single   *B. return   C. empty   D. spare
+Question 3. Which word means a place where you stay on holiday?
+    A. luggage   B. passport   *C. accommodation   D. souvenir
+Question 4. Please fasten your ___ before take-off.
+    *A. seat belt   B. suitcase   C. map   D. ticket
+
+Part 2: Multiple choice
+Question 5. Which of these are means of transport?
+    *A. ferry   *B. tram   C. suitcase   *D. coach
+Question 6. Which words describe the weather?
+    *A. foggy   B. crowded   *C. humid   *D. breezy
+
+Part 3: True / False
+Question 7. About the word "journey"
+    *a) It is a noun   b) It means a short rest
+    *c) It can mean a trip from one place to another   d) It is only a verb
+
+Part 4: Fill in the blank
+Question 8. A small gift you buy to remember a place is a
+Answer: souvenir
+Explanation: A souvenir reminds you of a place you visited.
+Question 9. The document you show at border control is your
+Answer: passport
+`;
+
+export const EXAM_SAMPLE_NETWORKS = `Phần 1: Trắc nghiệm 1 đáp án đúng
+Câu 1. LAN là viết tắt của?
+    *A. Local Area Network   B. Large Area Network
+    C. Linked Access Node   D. Local Access Number
+Câu 2. Thiết bị nào kết nối nhiều máy tính trong cùng mạng LAN?
+    A. Loa   *B. Switch   C. Máy in   D. Bàn phím
+Câu 3. Địa chỉ nào là địa chỉ IPv4 hợp lệ?
+    A. 300.1.1.1   *B. 192.168.1.10   C. 12.34.56   D. abc.def.1.1
+Câu 4 [2]. Giao thức nào dùng để duyệt web an toàn?
+    A. HTTP   B. FTP   *C. HTTPS   D. SMTP
+Lời giải: HTTPS là HTTP có mã hóa, nên dữ liệu không bị đọc giữa đường.
+
+Phần 2: Trắc nghiệm nhiều đáp án đúng
+Câu 5. Các thiết bị mạng thường gặp:
+    *A. Router   *B. Switch   C. Webcam   *D. Modem
+Câu 6. Các giao thức tầng ứng dụng:
+    *A. HTTP   *B. DNS   C. Ethernet   *D. SMTP
+
+Phần 3: Đúng / Sai
+Câu 7. Về địa chỉ IP
+    *a) Dùng để định danh thiết bị trong mạng   b) Mỗi thiết bị luôn có địa chỉ cố định suốt đời
+    *c) IPv4 gồm bốn số từ 0 đến 255   d) IPv6 ngắn hơn IPv4
+
+Phần 4: Điền từ
+Câu 8. Dịch vụ chuyển tên miền thành địa chỉ IP là
+Đáp án: DNS
+Câu 9. Thiết bị phát Wi-Fi trong nhà thường gọi là
+Đáp án: router
+`;
+
 export const EXAM_TEMPLATES: Readonly<Record<ExamQuestionType | "full", string>> = {
   [Q.SINGLE]: `Câu 1. Nội dung câu hỏi?
     *A. Đáp án đúng   B. Đáp án sai
@@ -94,7 +183,7 @@ export const EXAM_TEMPLATES: Readonly<Record<ExamQuestionType | "full", string>>
     *c) Nhận định đúng   d) Nhận định sai`,
   [Q.FILL_BLANK]: `Câu 1. Câu có chỗ trống cần điền là ...
 Đáp án: từ cần điền
-Lời giải: Giải thích ngắn cho học viên.`,
+Lời giải: Giải thích ngắn cho học sinh.`,
   full: EXAM_SAMPLE_FULL,
 };
 
@@ -208,6 +297,27 @@ export const SAMPLE_EXAMS = {
     subject: "English",
     totalPoints: 40,
     text: EXAM_SAMPLE_GRAMMAR,
+  },
+  MATH: {
+    key: "math-linear-equations",
+    title: "Toán 9 · Phương trình bậc nhất",
+    subject: "Toán",
+    totalPoints: 100,
+    text: EXAM_SAMPLE_MATH,
+  },
+  VOCABULARY: {
+    key: "english-vocabulary-travel",
+    title: "English vocabulary · Unit 5 travel",
+    subject: "English",
+    totalPoints: 50,
+    text: EXAM_SAMPLE_VOCABULARY,
+  },
+  NETWORKS: {
+    key: "it-networks-basics",
+    title: "Tin học · Mạng máy tính cơ bản",
+    subject: "Tin học",
+    totalPoints: 100,
+    text: EXAM_SAMPLE_NETWORKS,
   },
 } as const;
 export type SampleExam = (typeof SAMPLE_EXAMS)[keyof typeof SAMPLE_EXAMS];
