@@ -3,7 +3,7 @@ import type { InstructorModel } from "@/entities/instructor/model/instructor.typ
 import { RUNTIME_ERRORS } from "./assessmentRuntime.constants";
 import type { RuntimeActor, RuntimeError } from "./assessmentRuntime.types";
 import { EXAM_LINK_AVAILABILITY, EXAM_LINK_LEARNER_PREFIX, EXAM_LINK_LIMITS } from "./examLink.constants";
-import { examLinkView, sessionByLinkCode } from "./examLink.selectors";
+import { examLinkView, isRoundOwner, sessionByLinkCode } from "./examLink.selectors";
 import type { ExamLinkTaker } from "./examLink.types";
 
 export type ExamLinkJoinResult =
@@ -25,7 +25,13 @@ export function joinRoundByLink(
 ): ExamLinkJoinResult {
   const session = sessionByLinkCode(model, command.code),
     view = examLinkView(model, command.code, now);
-  if (!session || !view) return { ok: false, error: RUNTIME_ERRORS.ACCESS };
+  if (
+    !session ||
+    !view ||
+    isRoundOwner(model, command.code, command.taker.userId) ||
+    (command.memberId !== undefined && isRoundOwner(model, command.code, command.memberId))
+  )
+    return { ok: false, error: RUNTIME_ERRORS.ACCESS };
   const { taker } = command,
     name = taker.name.trim(),
     email = (taker.email ?? "").trim();

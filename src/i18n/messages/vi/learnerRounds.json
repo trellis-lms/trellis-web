@@ -52,7 +52,7 @@
     "attemptsOpen": "Đã dùng {used} lượt · không giới hạn",
     "paper": "{count} câu · {maximum, number, ::.#} điểm",
     "teacher": "Giáo viên: {name}",
-    "lessonQuiz": "Đây là bài kiểm tra cuối bài của bài học video “{title}”. Mở lại bài học",
+    "lessonQuiz": "Đây là đề thi cuối bài của bài học video “{title}”. Mở lại bài học",
     "purpose": "Mục đích",
     "modes": {
       "exam": "Bài thi",

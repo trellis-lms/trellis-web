@@ -38,5 +38,8 @@
   "emailHint": "Chỉ để gửi kết quả cho bạn.",
   "start": "Bắt đầu làm bài",
   "signIn": "Đã có tài khoản? Đăng nhập",
+  "ownerPreviewTitle": "Bạn đang xem thử đề của mình",
+  "ownerPreviewNote": "Đây là trang học sinh thấy khi mở đường dẫn. Bạn không có chỗ trong đề đã giao và không có bài làm nào được ghi lại.",
+  "ownerPreviewOpen": "Mở đề đã giao",
   "recordNote": "Khi làm bài, hệ thống ghi lại thiết bị, trình duyệt, mạng và số lần bạn rời khỏi trang bài làm. Giáo viên sẽ thấy các thông tin này."
 }

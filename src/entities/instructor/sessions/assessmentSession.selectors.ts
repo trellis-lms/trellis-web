@@ -141,6 +141,21 @@ export function participantResult(
   const signature = JSON.stringify([attempt.id, attempt.answers, values]);
   return { attempt, pending, score, signature, gradeRefs };
 }
+/** When the participant's current result was released to them, or undefined while it is withheld. */
+export function participantReleasedAt(
+  model: InstructorModel,
+  session: AssessmentSession,
+  p: SessionParticipant,
+): string | undefined {
+  const result = participantResult(model, session, p);
+  if (!result || result.pending) return undefined;
+  return session.releases.findLast(
+    (r) =>
+      r.learnerId === p.learnerId &&
+      r.signature === result.signature &&
+      r.policyRevision === session.policyRevision,
+  )?.at;
+}
 export function participationStatus(
   model: InstructorModel,
   session: AssessmentSession,

@@ -38,5 +38,8 @@
   "emailHint": "Only used to send you the result.",
   "start": "Start the exam",
   "signIn": "Have an account? Sign in",
+  "ownerPreviewTitle": "You are previewing your own exam",
+  "ownerPreviewNote": "This is the page students see when they open the link. You get no seat in the round and no attempt is recorded.",
+  "ownerPreviewOpen": "Open the round",
   "recordNote": "While you take the paper, the device, browser, network and the number of times you leave the page are recorded. Your teacher will see this."
 }

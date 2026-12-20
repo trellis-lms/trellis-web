@@ -13,13 +13,13 @@
   "signOut": "Đăng xuất",
   "unsaved": {
     "title": "Rời nội dung chưa lưu?",
-    "description": "Biểu mẫu này có thay đổi chưa lưu. Hãy ở lại để lưu hoặc bỏ thay đổi trước khi tiếp tục. Dữ liệu đã lưu trước đó vẫn được giữ trong không gian mock.",
+    "description": "Biểu mẫu này có thay đổi chưa lưu. Hãy ở lại để lưu hoặc bỏ thay đổi trước khi tiếp tục. Dữ liệu đã lưu trước đó vẫn được giữ trong không gian làm việc của bạn.",
     "stay": "Tiếp tục chỉnh sửa",
     "leave": "Bỏ thay đổi và tiếp tục"
   },
   "welcome": {
     "title": "Không gian dạy của bạn, {name}",
-    "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay phê duyệt từ quản trị viên.",
+    "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay chấp nhận từ quản trị viên.",
     "class": {
       "title": "Tạo lớp đầu tiên",
       "description": "Mời học sinh và quản lý bài tập cùng tiến độ học.",
@@ -55,7 +55,7 @@
     "archived": "Đã lưu trữ",
     "archive": "Lưu trữ lớp",
     "archiveNote": "Lớp này chỉ còn được xem. Lời mời đã thu hồi; kết quả học vẫn được giữ.",
-    "personal": "Lớp cá nhân",
+    "personal": "Lớp",
     "invitations": "Mã mời học sinh",
     "invite": "Tạo mã mời",
     "inviteNote": "Mã mời chỉ áp dụng cho lớp này, hết hạn vào ngày hiển thị và dùng một lần. Gửi mã cho học sinh bạn muốn mời; mã không cấp quyền giảng dạy.",
@@ -124,12 +124,12 @@
     "courseTitle": "Khoá học liên kết"
   },
   "enrollment": {
-    "title": "Tham gia lớp riêng",
-    "description": "Dùng mã mời do gia sư chia sẻ. Tham gia chỉ cấp quyền học sinh; chủ lớp không thể tự tham gia lớp của mình với vai trò học sinh.",
+    "title": "Tham gia lớp",
+    "description": "Dùng mã mời do giáo viên chia sẻ. Tham gia chỉ cấp quyền học sinh; chủ lớp không thể tự tham gia lớp của mình với vai trò học sinh.",
     "code": "Mã mời",
     "join": "Tham gia lớp",
-    "joined": "Bạn đã tham gia lớp. Gia sư đã thấy tư cách thành viên của bạn.",
-    "teacher": "Gia sư: {name}",
+    "joined": "Bạn đã tham gia lớp. Giáo viên đã thấy tư cách thành viên của bạn.",
+    "teacher": "Giáo viên: {name}",
     "archived": "Lớp đã lưu trữ. Lịch sử học hiện có vẫn được giữ."
   },
   "banks": {
@@ -162,7 +162,7 @@
       "test": "Soạn đề thi"
     },
     "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
-    "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên phê duyệt.",
+    "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên chấp nhận.",
     "grading": "Bài chờ chấm",
     "sessions": "Đề mở hôm nay",
     "today": "Hôm nay",

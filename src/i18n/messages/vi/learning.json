@@ -9,7 +9,7 @@
     "learners": "Học sinh",
     "grading": "Chấm bài",
     "analytics": "Phân tích",
-    "assessments": "Bài kiểm tra",
+    "assessments": "Đề thi",
     "assignments": "Bài tập",
     "questionBank": "Ngân hàng câu hỏi",
     "certificates": "Chứng chỉ",
@@ -61,7 +61,7 @@
     "greeting": "Chào {name}",
     "intro": "Tiếp tục hành trình ngoại ngữ của bạn: xây kỹ năng, theo dõi tiến độ và đạt mục tiêu cùng Trellis.",
     "goals": {
-      "takeQuiz": "Làm một bài kiểm tra"
+      "takeQuiz": "Làm một đề thi"
     }
   },
   "catalog": {
@@ -88,7 +88,7 @@
       "completeAllLessons": "Hoàn thành toàn bộ bài học",
       "buildVocabulary": "Tích luỹ 200 từ vựng",
       "holdConversation": "Nói được hội thoại hằng ngày đơn giản",
-      "takeQuiz": "Làm bài kiểm tra cuối khoá"
+      "takeQuiz": "Làm đề thi cuối khoá"
     },
     "bookmark": "Lưu bài học này",
     "tabs": {

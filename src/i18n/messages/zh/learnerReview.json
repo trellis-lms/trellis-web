@@ -2,7 +2,7 @@
   "title": "复习",
   "description": "你在视频课中保存的词会按复习计划变成卡片。已公布答案的考试会变成游戏，可以配合老师的评语再练一次。",
   "history": "你的复习历史",
-  "recordedAt": "预览记录时间：{date}",
+  "recordedAt": "记录时间：{date}",
   "nextDue": "下次复习 {date}",
   "scheduleDetails": "示例安排详情",
   "version": "安排预设：{version}",
@@ -38,7 +38,7 @@
   "reload": "重新载入示例会话",
   "retry": "重试此复习记录",
   "exitTitle": "结束本次示例复习？",
-  "exitNote": "已记录的复习仍保存在预览中。当前未评价卡片仍保持到期，不会自动评价。",
+  "exitNote": "已记录的复习仍会保存。当前未评价卡片仍保持到期，不会自动评价。",
   "stay": "继续复习",
   "confirmExit": "结束会话",
   "errors": {

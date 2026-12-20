@@ -79,7 +79,7 @@
     "evaluations": "AI quality checks",
     "analytics": "Learning analytics",
     "settings": "Platform settings",
-    "cohorts": "Cohorts",
+    "cohorts": "Classes",
     "privacy": "Privacy requests",
     "flags": "Feature availability",
     "announcements": "Announcements",
@@ -158,7 +158,7 @@
       "description": "Broad platform responsibilities, including recovery. This protected role cannot be assigned in this demonstration."
     },
     "instructor": {
-      "name": "Instructor",
+      "name": "Teacher",
       "description": "Prepare course content in an assigned area. This role does not include administration."
     },
     "auditor": {
@@ -348,17 +348,17 @@
     "settingsNote": "Changes here are demonstrations. Restoring a previous value adds a new history entry. Enabling a feature does not give users permission to use it.",
     "organization": "Organization",
     "owner": "Owner",
-    "cohorts": "Cohorts",
-    "cohort": "Cohort",
+    "cohorts": "Classes",
+    "cohort": "Class",
     "course": "Course",
-    "instructor": "Instructor",
+    "instructor": "Teacher",
     "members": "Members",
     "published": "Published",
     "draft": "Draft",
     "detail": "Organization and course details",
     "restricted": "Restricted account",
     "lifecycleNote": "Pausing course access stops this learner from continuing the course. Their past work is kept. Restoring access requires an active account and a published course.",
-    "cohortAssignments": "Cohort & instructor assignments",
+    "cohortAssignments": "Class & teacher assignments",
     "noCohort": "No learning group has been assigned yet.",
     "enrollments": "Course access & learning history",
     "noEnrollment": "No learners have course access in the selected area yet.",
@@ -412,8 +412,8 @@
       "description": "Explore organization ownership, cohorts and course assignments."
     },
     "cohorts": {
-      "title": "Cohorts",
-      "description": "See who is learning together, their instructor and their assigned courses."
+      "title": "Classes",
+      "description": "See who is learning together, their teacher and their assigned courses."
     },
     "courses": {
       "title": "Course governance",
@@ -685,7 +685,7 @@
     "noticeTitle": "Notice title",
     "message": "Message for visitors",
     "limits": "Title: up to {title} characters. Message: up to {message} characters.",
-    "impact": "Visitors, learners and instructors see the maintenance notice. Admins sign in by entering the admin URL directly.",
+    "impact": "Visitors, learners and teachers see the maintenance notice. Admins sign in by entering the admin URL directly.",
     "readOnly": "Only accounts with the maintenance permission can apply changes.",
     "save": "Save changes",
     "openSite": "Open website",
@@ -711,7 +711,7 @@
       "failed": "Could not save the change. Your input is preserved; please try again."
     },
     "access": "Access",
-    "recoveryHint": "The platform is under maintenance. Only the Admin account can enter; learner and instructor accounts still receive the maintenance notice.",
+    "recoveryHint": "The platform is under maintenance. Only the Admin account can enter; learner and teacher accounts still receive the maintenance notice.",
     "backToNotice": "Back to maintenance notice",
     "verifying": "Verifying access…",
     "unavailable": "Configuration unavailable · access temporarily blocked",
@@ -822,7 +822,7 @@
       "readOnly": "You can see the roles of this account but not change them.",
       "names": {
         "platform-admin": "Platform administrator",
-        "instructor": "Instructor",
+        "instructor": "Teacher",
         "learner": "Learner",
         "staff": "Staff",
         "notification-reader": "Notification reader",

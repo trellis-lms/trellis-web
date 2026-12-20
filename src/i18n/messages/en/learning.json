@@ -9,12 +9,12 @@
     "learners": "Learners",
     "grading": "Grading",
     "analytics": "Analytics",
-    "assessments": "Assessments",
+    "assessments": "Exams",
     "assignments": "Assignments",
     "questionBank": "Question Bank",
     "certificates": "Certificates",
     "resources": "Resources",
-    "cohorts": "Teaching groups",
+    "cohorts": "Classes",
     "activity": "Activity history",
     "practiceLibrary": "Words & grammar",
     "practiceReview": "Flashcard review",
@@ -48,7 +48,7 @@
   "formats": {
     "selfPaced": "Self-Paced",
     "liveClass": "Live Class",
-    "cohort": "Cohort"
+    "cohort": "Class"
   },
   "units": {
     "lessonCount": "{count, plural, one {# Lesson} other {# Lessons}}",
@@ -61,7 +61,7 @@
     "greeting": "Hi, {name}",
     "intro": "Continue your language journey. Build skills, track progress, and reach your goals with Trellis.",
     "goals": {
-      "takeQuiz": "Take a quiz"
+      "takeQuiz": "Take an exam"
     }
   },
   "catalog": {
@@ -88,7 +88,7 @@
       "completeAllLessons": "Complete all lessons",
       "buildVocabulary": "Build a 200-word vocabulary",
       "holdConversation": "Hold a simple daily conversation",
-      "takeQuiz": "Take the course quiz"
+      "takeQuiz": "Take the course exam"
     },
     "bookmark": "Bookmark this lesson",
     "tabs": {

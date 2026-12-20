@@ -2,7 +2,7 @@
   "title": "Review",
   "description": "Words you save in video lessons become cards on a review schedule. Papers whose answers were released become games to practise again, next to your teacher's feedback.",
   "history": "Your review history",
-  "recordedAt": "Recorded in preview: {date}",
+  "recordedAt": "Recorded: {date}",
   "nextDue": "Back on {date}",
   "scheduleDetails": "How this sample schedule was recorded",
   "version": "Schedule preset: {version}",
@@ -38,7 +38,7 @@
   "reload": "Reload sample session",
   "retry": "Retry this review",
   "exitTitle": "End this sample session?",
-  "exitNote": "Recorded reviews stay saved in this preview. The current unrated card stays due; it will not be rated automatically.",
+  "exitNote": "Recorded reviews stay saved. The current unrated card stays due; it will not be rated automatically.",
   "stay": "Keep practicing",
   "confirmExit": "End session",
   "errors": {

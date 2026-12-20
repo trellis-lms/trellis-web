@@ -75,10 +75,10 @@
     "stepsNote": "The lesson counts as finished when every step is done for every key sentence.",
     "cancel": "Cancel",
     "submit": "Assign",
-    "quiz": "End-of-lesson quiz",
+    "quiz": "End-of-lesson exam",
     "quizNote": "Optional. Students take it after the steps; the lesson counts as finished only once it is handed in.",
     "quizPickClasses": "Choose classes first to see the exam rounds you can use.",
-    "quizNone": "No quiz",
+    "quizNone": "No exam",
     "quizEmpty": "No open exam round reaches every class you chose."
   },
   "steps": {
@@ -121,9 +121,9 @@
     "noDictation": "No dictation",
     "dictation": "Dictation {score}%",
     "noStudents": "These classes have no students yet.",
-    "quiz": "End-of-lesson quiz:",
-    "quizHandedIn": "Quiz handed in",
-    "quizPending": "Quiz not handed in"
+    "quiz": "End-of-lesson exam:",
+    "quizHandedIn": "Exam handed in",
+    "quizPending": "Exam not handed in"
   },
   "student": {
     "playerLabel": "Lesson video",
@@ -149,11 +149,11 @@
     "wordsNote": "Save the words you want to review later.",
     "save": "Save to review",
     "saved": "Saved",
-    "quizChip": "Quiz",
-    "quizTitle": "End-of-lesson quiz",
+    "quizChip": "Exam",
+    "quizTitle": "End-of-lesson exam",
     "quizReady": "You have finished the steps. Take “{name}” to finish the lesson.",
     "quizLocked": "Finish the steps above to open “{name}”.",
-    "quizOpen": "Take the quiz"
+    "quizOpen": "Take the exam"
   },
   "classSection": {
     "title": "Video lessons",

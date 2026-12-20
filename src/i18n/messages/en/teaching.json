@@ -13,7 +13,7 @@
   "signOut": "Sign out",
   "unsaved": {
     "title": "Leave unsaved work?",
-    "description": "This form has unsaved changes. Stay to save them, or discard this form before continuing. Previously saved changes remain in your mock workspace.",
+    "description": "This form has unsaved changes. Stay to save them, or discard this form before continuing. Previously saved changes remain in your workspace.",
     "stay": "Keep editing",
     "leave": "Discard and continue"
   },
@@ -22,7 +22,7 @@
     "description": "Teach privately using the same account you use to learn. Start with a class or your questions; a course, subscription or administrator approval is not required.",
     "class": {
       "title": "Create your first class",
-      "description": "Invite your learners and keep homework and progress together.",
+      "description": "Invite your students and keep homework and progress together.",
       "action": "My classes"
     },
     "bank": {
@@ -32,7 +32,7 @@
     },
     "homework": {
       "title": "Prepare an assignment",
-      "description": "Choose questions and decide when learners can see feedback.",
+      "description": "Choose questions and decide when students can see feedback.",
       "action": "Assignments"
     },
     "import": {
@@ -43,7 +43,7 @@
   },
   "classes": {
     "title": "My classes",
-    "create": "Create a private class",
+    "create": "Create new class",
     "edit": "Edit class",
     "save": "Save class",
     "name": "Class name",
@@ -55,11 +55,11 @@
     "archived": "Archived",
     "archive": "Archive class",
     "archiveNote": "This class is read-only. Invitations are revoked; learning results remain available.",
-    "personal": "Personal class",
-    "invitations": "Learner invitations",
-    "invite": "Create invitation code",
+    "personal": "Class",
+    "invitations": "Student invite codes",
+    "invite": "Create invite code",
     "inviteNote": "An invite code is scoped to this class, expires on the date shown and can be used once. Send it to the student you want to invite; it does not grant teaching access.",
-    "noInvitations": "No invitations yet. Create a code to invite your first learner.",
+    "noInvitations": "No invitations yet. Create a code to invite your first student.",
     "invitationStates": {
       "pending": "Pending",
       "accepted": "Accepted",
@@ -70,14 +70,14 @@
     "copyCode": "Copy code",
     "copied": "Copied",
     "revoke": "Revoke invitation",
-    "members": "Learners ({count})",
-    "noMembers": "No learners have joined yet. Accepted invitations will appear here.",
-    "remove": "Remove learner",
-    "formerMembers": "Former learners",
-    "retainedHistory": "Removing a learner or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
+    "members": "Students ({count})",
+    "noMembers": "No students have joined yet. Accepted invitations will appear here.",
+    "remove": "Remove from class",
+    "formerMembers": "Former students",
+    "retainedHistory": "Removing a student or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
     "confirm": "Confirm",
     "clock": "Invitation date · sample scenario",
-    "descriptionIntro": "Create and manage your private classes, invitations and learners.",
+    "descriptionIntro": "Manage students, invite codes and exam results for each class.",
     "noDescription": "No class description",
     "standalone": "Standalone class",
     "liveRounds": "{count} rounds in progress",
@@ -124,12 +124,12 @@
     "courseTitle": "Linked course"
   },
   "enrollment": {
-    "title": "Join a private class",
-    "description": "Use the invitation code shared by your tutor. Joining gives learner access only; class owners cannot join their own class as a learner.",
-    "code": "Invitation code",
+    "title": "Join a class",
+    "description": "Use the invite code shared by your teacher. Joining gives student access only; class owners cannot join their own class as a student.",
+    "code": "Invite code",
     "join": "Join class",
-    "joined": "You joined the class. Your tutor now sees your membership.",
-    "teacher": "Tutor: {name}",
+    "joined": "You joined the class. Your teacher now sees your membership.",
+    "teacher": "Teacher: {name}",
     "archived": "This class is archived. Existing learning history is retained."
   },
   "banks": {

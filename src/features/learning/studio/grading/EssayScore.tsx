@@ -81,9 +81,13 @@ export function EssayScore({ submission, canGrade }: { submission: GradingSubmis
     <form onSubmit={save} noValidate className="mt-4 flex min-w-0 flex-col gap-3 border-t border-border pt-4">
       <div className="flex min-w-0 flex-wrap gap-3">
         {context.rubric.criteria.map((criterion) => (
-          <span key={criterion.id} className="w-full max-w-48 min-w-0">
+          <div key={criterion.id} className="w-full max-w-48 min-w-0">
             <TextInput
-              label={context.rubric.criteria.length > 1 ? criterion.label : t("score")}
+              label={
+                context.rubric.criteria.length > 1 && criterion.label
+                  ? `${t("score")} · ${criterion.label}`
+                  : t("score")
+              }
               value={draft.scores[criterion.id] ?? ""}
               onChange={(score) => change({ scores: { ...draft.scores, [criterion.id]: score } })}
               inputMode="decimal"
@@ -93,7 +97,7 @@ export function EssayScore({ submission, canGrade }: { submission: GradingSubmis
                 error && !adjusting ? { type: FIELD_ERROR, message: tRoot(`errors.${error}`) } : undefined
               }
             />
-          </span>
+          </div>
         ))}
       </div>
       <TextArea

@@ -1,9 +1,9 @@
 {
   "educators": {
     "meta": {
-      "title": "Dành cho giảng viên"
+      "title": "Dành cho giáo viên"
     },
-    "eyebrow": "Dành cho giảng viên",
+    "eyebrow": "Dành cho giáo viên",
     "title": "Soạn một lần, dạy lại mỗi kỳ",
     "subtitle": "Soạn trong Studio, phát hành một phiên bản đóng băng, và nhìn thấy lớp học thực sự tiến tới đâu.",
     "ctaPrimary": "Mở Studio",
@@ -51,7 +51,7 @@
       "proBody": "Cho người luyện tập mỗi ngày và cần bằng chứng về tiến bộ.",
       "proCta": "Chọn gói Pro",
       "teamName": "Team",
-      "teamBody": "Cho giảng viên và bộ môn đang vận hành lớp thật.",
+      "teamBody": "Cho giáo viên và bộ môn đang vận hành lớp thật.",
       "teamCta": "Chọn gói Team"
     },
     "features": {
@@ -72,7 +72,7 @@
       "trialQuestion": "Có bản dùng thử không?",
       "trialAnswer": "Gói miễn phí không giới hạn thời gian, nên nó đóng luôn vai trò bản dùng thử.",
       "teamQuestion": "Thế nào thì tính là Team?",
-      "teamAnswer": "Bất kỳ ai phát hành khoá học. Một giảng viên dùng gói Team có đủ công cụ như cả bộ môn."
+      "teamAnswer": "Bất kỳ ai phát hành khoá học. Một giáo viên dùng gói Team có đủ công cụ như cả bộ môn."
     }
   },
   "resources": {

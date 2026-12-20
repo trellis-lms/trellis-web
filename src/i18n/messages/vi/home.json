@@ -6,7 +6,7 @@
     "brandName": "Trellis LMS",
     "videoStudy": "Học từ video",
     "myClasses": "Lớp học của tôi",
-    "forEducators": "Cho giảng viên",
+    "forEducators": "Cho giáo viên",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "Điều hướng chính",
@@ -43,7 +43,7 @@
     "steps": {
       "content": {
         "title": "Chọn nội dung",
-        "body": "Dán link YouTube bạn thích, hoặc mở bài giảng viên đã giao trong lớp. Trellis dựng transcript song ngữ từng câu."
+        "body": "Dán link YouTube bạn thích, hoặc mở bài giáo viên đã giao trong lớp. Trellis dựng transcript song ngữ từng câu."
       },
       "practice": {
         "title": "Luyện tập",
@@ -137,9 +137,9 @@
     }
   },
   "educators": {
-    "eyebrow": "Dành cho giảng viên",
+    "eyebrow": "Dành cho giáo viên",
     "title": "Giao video và bài luyện cho cả lớp",
-    "description": "Cùng những công cụ ấy, trong tay giảng viên: chọn nội dung, soạn câu hỏi và theo dõi từng học sinh.",
+    "description": "Cùng những công cụ ấy, trong tay giáo viên: chọn nội dung, soạn câu hỏi và theo dõi từng học sinh.",
     "cta": "Mở Studio",
     "points": {
       "assign": {
@@ -148,7 +148,7 @@
       },
       "exams": {
         "title": "Đề và ngân hàng câu hỏi",
-        "body": "Soạn hoặc nhập câu hỏi, ghép thành bài kiểm tra, chấm và phản hồi."
+        "body": "Soạn hoặc nhập câu hỏi, ghép thành đề thi, chấm và phản hồi."
       },
       "classes": {
         "title": "Lớp học và tiến độ",

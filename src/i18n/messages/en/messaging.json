@@ -53,7 +53,7 @@
   "transcript": "Message history",
   "olderMessages": "Load earlier messages",
   "newMessages": "New messages",
-  "offlineNotice": "Offline simulation. New messages may fail; reconnect and retry the same message.",
+  "offlineNotice": "You are offline. New messages may fail; reconnect and retry the same message.",
   "recallPolicy": "Demo policy: edit or recall your successful messages within 15 minutes. Already viewed content may have been copied.",
   "you": "You",
   "edited": "Edited",
@@ -79,7 +79,7 @@
   },
   "impacts": {
     "edit": "Update your message text. An edited label remains visible. This demonstration does not change any real message.",
-    "recall": "Remove this message and its media, reactions and saved entry from all simulated views. Replies show an unavailable-message notice. Recall cannot erase copies already made.",
+    "recall": "Remove this message and its media, reactions and saved entry from all views. Replies show an unavailable-message notice. Recall cannot erase copies already made.",
     "hide": "Hide this message in your local view only. Other people would still have their copy. This is different from recalling a message for everyone."
   },
   "cancel": "Cancel",
@@ -143,8 +143,8 @@
     "expired": "Only your successfully sent messages from the last 15 demo minutes can be edited or recalled.",
     "busy": "A message is already sending in this conversation. Wait for its result.",
     "reply": "The original message is unavailable. Cancel the reply and send a new message.",
-    "offline": "Not sent in the offline simulation. Reconnect and retry this message.",
-    "failed": "The simulated send failed. Your message is kept; retry it without sending a duplicate.",
+    "offline": "Not sent because you are offline. Reconnect and retry this message.",
+    "failed": "The send failed. Your message is kept; retry it without sending a duplicate.",
     "clipboard": "Text could not be copied. Select and copy the available text manually."
   },
   "previewShortNotice": "Preview · no real messages sent",

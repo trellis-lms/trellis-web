@@ -12,20 +12,20 @@
     "proof": {
       "setupTitle": "建好一门课仅需",
       "setupBody": "从模板开始，而不是面对一张白纸。",
-      "reachTitle": "触达学员",
+      "reachTitle": "触达学生",
       "reachBody": "一个版本服务整个班级。",
       "insightTitle": "作业汇总时间",
       "insightBody": "批改队列与分析报表在夜间刷新。"
     },
     "stepsTitle": "一门课是如何上线的",
-    "stepsSubtitle": "四个步骤，每一步都有一道你能看见的关卡，内容才会到达学员手中。",
+    "stepsSubtitle": "四个步骤，每一步都有一道你能看见的关卡，内容才会到达学生手中。",
     "steps": {
       "designTitle": "设计大纲",
       "designBody": "章节、课时与学习目标都在草稿中编写，不会影响已发布的版本。",
       "publishTitle": "通过发布前检查",
       "publishBody": "缺少学习目标、空章节和失效链接会拦住发布，并说明原因。",
       "teachTitle": "按版本授课",
-      "teachBody": "学员报名进入冻结版本，内容不会在学期中途发生变化。",
+      "teachBody": "学生报名进入冻结版本，内容不会在学期中途发生变化。",
       "measureTitle": "读取信号",
       "measureBody": "进度、作答与风险提示，每项都标注了计算时间。"
     },
@@ -45,10 +45,10 @@
     "includedTitle": "包含内容",
     "plans": {
       "freeName": "免费版",
-      "freeBody": "学员完成第一门课所需的一切。",
+      "freeBody": "学生完成第一门课所需的一切。",
       "freeCta": "开始学习",
       "proName": "专业版",
-      "proBody": "适合每天练习、并希望看到进步证明的学员。",
+      "proBody": "适合每天练习、并希望看到进步证明的学生。",
       "proCta": "选择专业版",
       "teamName": "团队版",
       "teamBody": "适合真正在带班的教师与院系。",
@@ -91,7 +91,7 @@
     "readTime": "{minutes} 分钟",
     "items": {
       "gettingStartedTitle": "Trellis 入门",
-      "gettingStartedBody": "建立第一门课程，从大纲到第一位报名的学员。",
+      "gettingStartedBody": "建立第一门课程，从大纲到第一位报名的学生。",
       "courseDesignTitle": "设计一门能被学完的课程",
       "courseDesignBody": "把章节切到合适的大小，让流失发生在第一周，而不是第五周。",
       "assessmentDesignTitle": "出值得批改的题",

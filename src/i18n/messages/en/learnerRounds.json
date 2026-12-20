@@ -52,7 +52,7 @@
     "attemptsOpen": "{used} used · no limit",
     "paper": "{count} questions · {maximum, number, ::.#} points",
     "teacher": "Teacher: {name}",
-    "lessonQuiz": "This is the end-of-lesson quiz of the video lesson “{title}”. Open the lesson again",
+    "lessonQuiz": "This is the end-of-lesson exam of the video lesson “{title}”. Open the lesson again",
     "purpose": "Purpose",
     "modes": {
       "exam": "Exam",

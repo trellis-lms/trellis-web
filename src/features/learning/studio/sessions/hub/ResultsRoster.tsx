@@ -21,6 +21,7 @@ import {
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   participantAttempt,
+  participantReleasedAt,
   participantResult,
   participationStatus,
   sessionMaximum,
@@ -31,8 +32,10 @@ import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/asses
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ParticipantViaBadge } from "../../participants/ParticipantViaBadge";
+import { ParticipantContact } from "../../participants/ParticipantContact";
 import { SessionParticipants } from "../../participants/SessionParticipants";
 import { AttemptFlags } from "../../results/AttemptFlags";
+import { ReleaseStateBadge } from "../../results/ReleaseStateBadge";
 import { AttemptRecordSection } from "../../grading/AttemptRecordSection";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 
@@ -96,6 +99,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
         status,
         attempt: participantAttempt(preview.model, session, p),
         result: DONE.has(status) ? participantResult(preview.model, session, p) : null,
+        releasedAt: participantReleasedAt(preview.model, session, p),
       },
     ];
   });
@@ -203,7 +207,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
 
           {visible.length ? (
             <ul className="grid min-w-0 items-start gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-              {visible.map(({ learner, status, attempt, result }) => {
+              {visible.map(({ participant, learner, status, attempt, result, releasedAt }) => {
                 const done = DONE.has(status);
                 const minutes =
                   attempt?.startedAt && attempt.submittedAt
@@ -231,7 +235,11 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                           <ParticipantViaBadge via={learner.via} />
                         </p>
                         <p className="truncate text-xs text-fg-muted">
-                          {learner.email || (cohorts.find((c) => c.id === learner.cohortId)?.name ?? "")}
+                          {participant.via ? (
+                            <ParticipantContact participant={participant} attempt={attempt} />
+                          ) : (
+                            (cohorts.find((c) => c.id === learner.cohortId)?.name ?? "")
+                          )}
                         </p>
                       </div>
                       <Badge
@@ -242,6 +250,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                     {done ? (
                       <div className="mt-4 space-y-3">
                         <AttemptFlags attempt={attempt} />
+                        {result ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
                         <p className="flex items-baseline gap-2">
                           {result && !result.pending ? (
                             <>

@@ -6,7 +6,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useSession } from "@/entities/auth/auth.session";
 import { RUNTIME_ACTIONS, RUNTIME_ERRORS } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import type { RuntimeError } from "@/entities/learning/assessment/assessmentRuntime.types";
-import { examLinkView } from "@/entities/learning/assessment/examLink.selectors";
+import { examLinkView, isRoundOwner } from "@/entities/learning/assessment/examLink.selectors";
 import { useAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import {
   useOptionalInstructorPreview,
@@ -99,15 +99,25 @@ function MemberWorld({
     );
     return started.ok ? null : started.error;
   }
-  if (screen === EXAM_LINK_SCREENS.TAKE)
+  // The round's own teacher gets a preview on both screens: no seat, no attempt, nothing recorded.
+  const ownerPreview = isRoundOwner(preview.model, code, preview.userId);
+  if (screen === EXAM_LINK_SCREENS.TAKE && !ownerPreview)
     return <ExamLinkTake code={code} model={preview.model} now={preview.classNow} />;
-  return (
+  const body = (
     <ExamLinkBody
       code={code}
       model={preview.model}
       now={preview.classNow}
       memberName={preview.learnerIdentity.name}
+      ownerPreview={ownerPreview}
       enter={enter}
     />
+  );
+  return screen === EXAM_LINK_SCREENS.TAKE ? (
+    <Container width={CONTAINER_WIDTHS.NARROW} className="py-8">
+      {body}
+    </Container>
+  ) : (
+    body
   );
 }

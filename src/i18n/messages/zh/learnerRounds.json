@@ -52,7 +52,7 @@
     "attemptsOpen": "已用 {used} 次 · 不限",
     "paper": "{count} 题 · {maximum, number, ::.#} 分",
     "teacher": "教师：{name}",
-    "lessonQuiz": "这是视频课“{title}”的课后测验。重新打开课程",
+    "lessonQuiz": "这是视频课“{title}”的课后试卷。重新打开课程",
     "purpose": "目的",
     "modes": {
       "exam": "考试",

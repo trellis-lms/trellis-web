@@ -2,7 +2,7 @@
   "title": "Ôn tập",
   "description": "Từ bạn lưu trong bài học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
   "history": "Lịch sử ôn của bạn",
-  "recordedAt": "Ghi nhận trong mô phỏng: {date}",
+  "recordedAt": "Ghi nhận: {date}",
   "nextDue": "Ôn lại lúc {date}",
   "scheduleDetails": "Thông tin lịch ôn mẫu",
   "version": "Bộ lịch mẫu: {version}",

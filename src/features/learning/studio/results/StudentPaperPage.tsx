@@ -19,6 +19,7 @@ import {
 } from "@/ui/icons/lucide";
 import {
   canReadSession,
+  participantReleasedAt,
   participantResult,
   participationStatus,
   sessionMaximum,
@@ -39,8 +40,10 @@ import {
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { ParticipantContact } from "../participants/ParticipantContact";
 import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
 import { AttemptFlags } from "./AttemptFlags";
+import { ReleaseStateBadge } from "./ReleaseStateBadge";
 import { AttemptRecordSection } from "../grading/AttemptRecordSection";
 import { EssayScore } from "../grading/EssayScore";
 
@@ -188,8 +191,10 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
               <span className="text-lg font-semibold break-words">{learner.name}</span>
               <ParticipantViaBadge via={learner.via} />
             </p>
-            <span className="mt-1 flex flex-wrap items-center gap-2">
+            <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-muted">
+              <ParticipantContact participant={participant} attempt={attempt} />
               <Badge variant={STATUS_BADGES[status] ?? "info"} label={tSessions(`participation.${status}`)} />
+              <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, participant)} />
               <AttemptFlags attempt={attempt} />
             </span>
           </div>
@@ -202,7 +207,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
               </span>
               <span className="text-sm text-fg-muted">/ {formatNumber(maximum, locale)}</span>
             </p>
-            <span className="mt-1 block w-24 sm:w-32">
+            <div className="mt-1 w-24 sm:w-32">
               <ProgressBar
                 label={t("scoreLabel")}
                 isLabelHidden
@@ -218,7 +223,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
                         : "error"
                 }
               />
-            </span>
+            </div>
             {result.pending ? (
               <p className="mt-1 text-xs font-medium text-warning">
                 {t("pendingCount", { count: questions.filter((q) => q.mark === MARKS.PENDING).length })}

@@ -51,10 +51,12 @@ export function ExamQuestionCard({
 }) {
   const t = useTranslations("learnerRounds.exam");
   const multi = question.kind === QUESTION_KINDS.MULTI_CHOICE;
-  const promptId = `${questionAnchor(index)}-prompt`;
+  const anchor = questionAnchor(index);
+  const promptId = `${anchor}-prompt`;
+  const hintId = `${anchor}-hint`;
   return (
     <article
-      id={questionAnchor(index)}
+      id={anchor}
       aria-labelledby={promptId}
       className="min-w-0 scroll-mt-32 rounded-card border border-border bg-surface p-5 sm:p-7"
     >
@@ -95,22 +97,26 @@ export function ExamQuestionCard({
             disabled={disabled}
           />
         ) : question.options.length ? (
-          <fieldset className="min-w-0">
-            <legend className="mb-3 text-xs text-fg-muted">{t(multi ? "pickMany" : "pickOne")}</legend>
+          // Named by the visible prompt, so a screen reader does not read the question twice.
+          <fieldset className="min-w-0" aria-labelledby={promptId} aria-describedby={hintId}>
+            <p id={hintId} className="mb-3 text-xs text-fg-muted">
+              {t(multi ? "pickMany" : "pickOne")}
+            </p>
             <ul className="flex flex-col gap-2.5">
               {question.options.map((option, i) => {
                 const on = response.selectedOptionIds.includes(option.id);
+                const letter = optionLetter(i);
                 return (
                   <li key={option.id}>
                     <label
-                      className={`flex min-w-0 cursor-pointer items-center gap-3 rounded-control border px-4 py-3 transition-colors duration-fast has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring ${
+                      className={`relative flex min-w-0 cursor-pointer items-center gap-3 rounded-control border px-4 py-3 transition-colors duration-fast has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring ${
                         on ? OPTION_TONES.ON : OPTION_TONES.OFF
                       } ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
                     >
                       <input
                         type={multi ? "checkbox" : "radio"}
                         name={question.revisionId}
-                        className="sr-only"
+                        className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                         checked={on}
                         disabled={disabled}
                         onChange={(event) =>
@@ -130,9 +136,12 @@ export function ExamQuestionCard({
                           on ? LETTER_TONES.ON : LETTER_TONES.OFF
                         }`}
                       >
-                        {on && multi ? <Icon icon={Check} size="sm" /> : optionLetter(i)}
+                        {on && multi ? <Icon icon={Check} size="sm" /> : letter}
                       </span>
-                      <span className="min-w-0 flex-1 text-base break-words">{option.text}</span>
+                      <span className="min-w-0 flex-1 text-base break-words">
+                        <span className="sr-only">{letter}. </span>
+                        {option.text}
+                      </span>
                     </label>
                   </li>
                 );

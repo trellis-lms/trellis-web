@@ -6,15 +6,15 @@
     "messages": "消息",
     "notes": "笔记",
     "bookmarks": "收藏",
-    "learners": "学员",
+    "learners": "学生",
     "grading": "批改",
     "analytics": "数据分析",
-    "assessments": "测验",
+    "assessments": "试卷",
     "assignments": "作业",
     "questionBank": "题库",
     "certificates": "证书",
     "resources": "资源",
-    "cohorts": "教学小组",
+    "cohorts": "班级",
     "activity": "活动记录",
     "practiceLibrary": "词汇与语法",
     "practiceReview": "卡片复习",
@@ -61,7 +61,7 @@
     "greeting": "你好，{name}",
     "intro": "继续你的语言学习之旅：积累技能、跟踪进度，和 Trellis 一起达成目标。",
     "goals": {
-      "takeQuiz": "做一次测验"
+      "takeQuiz": "做一份试卷"
     }
   },
   "catalog": {
@@ -88,7 +88,7 @@
       "completeAllLessons": "完成全部课时",
       "buildVocabulary": "积累 200 个词汇",
       "holdConversation": "进行简单的日常对话",
-      "takeQuiz": "完成课程测验"
+      "takeQuiz": "完成课程试卷"
     },
     "bookmark": "收藏本课",
     "tabs": {
@@ -117,7 +117,7 @@
       "analytics": "数据分析"
     },
     "visibility": {
-      "visible": "学员可见",
+      "visible": "学生可见",
       "hidden": "隐藏"
     },
     "required": "必填",
@@ -125,7 +125,7 @@
       "title": "我的教学课程",
       "description": "分配到您教学工作区的课程。",
       "versions": "{count, plural, =0 {尚未发布} other {# 个版本}}",
-      "learners": "{count, plural, =0 {暂无学员} other {# 名学员}}",
+      "learners": "{count, plural, =0 {暂无学生} other {# 名学生}}",
       "updated": "更新于 {date}",
       "open": "打开课程",
       "emptyTitle": "尚未分配课程",
@@ -225,14 +225,14 @@
     "note": "Progress is rebuilt in the background, so it can trail a few minutes behind what you just did."
   },
   "learnersPage": {
-    "title": "学员",
-    "description": "所有已加入你所授课程的学员。",
+    "title": "学生",
+    "description": "所有已加入你所授课程的学生。",
     "progress": "进度",
     "lastActive": "最近活跃：{date}",
     "atRisk": "需要关注",
-    "atRiskNote": "由规则标记，供你查看，并非对学员的判定。",
+    "atRiskNote": "由规则标记，供你查看，并非对学生的判定。",
     "message": "发消息",
-    "emptyTitle": "暂无学员",
-    "emptyDescription": "学员报名后会显示在这里。"
+    "emptyTitle": "暂无学生",
+    "emptyDescription": "学生报名后会显示在这里。"
   }
 }

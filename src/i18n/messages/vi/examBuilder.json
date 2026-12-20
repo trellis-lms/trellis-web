@@ -131,9 +131,9 @@
     "readyNote": "Mọi câu đều có đáp án. Học sinh sẽ thấy đề giống phần xem trước.",
     "back": "Sửa tiếp",
     "save": "Lưu đề thi",
-    "saved": "Đã lưu đề “{title}” (bản mô phỏng: chưa lưu thật)",
+    "saved": "Đã lưu đề “{title}”",
     "saveAndAssign": "Lưu và giao bài",
-    "savedRevision": "Đã cập nhật đề “{title}” lên phiên bản {number} (bản mô phỏng)",
+    "savedRevision": "Đã cập nhật đề “{title}” lên phiên bản {number}",
     "bank": {
       "label": "Ngân hàng câu hỏi",
       "placeholder": "Chọn ngân hàng",
@@ -221,7 +221,7 @@
     "reviewAgain": "Ôn lại {count} thẻ chưa nhớ",
     "restart": "Ôn lại từ đầu",
     "save": "Lưu thành bộ flashcard",
-    "saved": "Đã lưu bộ {count} flashcard (bản mô phỏng: chưa lưu thật)"
+    "saved": "Đã lưu bộ {count} flashcard"
   },
   "games": {
     "label": "Trò chơi ôn tập",

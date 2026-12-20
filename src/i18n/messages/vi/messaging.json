@@ -53,7 +53,7 @@
   "transcript": "Lịch sử tin nhắn",
   "olderMessages": "Xem tin nhắn trước",
   "newMessages": "Tin nhắn mới",
-  "offlineNotice": "Đang mô phỏng mất kết nối. Tin mới có thể gửi lỗi; kết nối lại rồi gửi lại tin đó.",
+  "offlineNotice": "Đang mất kết nối. Tin mới có thể gửi lỗi; kết nối lại rồi gửi lại tin đó.",
   "recallPolicy": "Quy tắc minh họa: sửa hoặc thu hồi tin của bạn đã gửi thành công trong 15 phút. Nội dung đã xem có thể đã được sao chép.",
   "you": "Bạn",
   "edited": "Đã chỉnh sửa",
@@ -79,7 +79,7 @@
   },
   "impacts": {
     "edit": "Cập nhật nội dung tin của bạn. Nhãn đã chỉnh sửa vẫn hiển thị. Thao tác minh họa không đổi tin nhắn thật.",
-    "recall": "Gỡ nội dung tin, media, reaction và mục đã lưu khỏi mọi giao diện mô phỏng. Trích dẫn sẽ báo tin gốc không còn hiển thị. Thu hồi không xóa được bản sao đã tạo.",
+    "recall": "Gỡ nội dung tin, media, reaction và mục đã lưu khỏi mọi giao diện. Trích dẫn sẽ báo tin gốc không còn hiển thị. Thu hồi không xóa được bản sao đã tạo.",
     "hide": "Chỉ ẩn tin trong giao diện của bạn. Người khác vẫn có bản của họ. Thao tác này khác với thu hồi tin nhắn với mọi người."
   },
   "cancel": "Hủy",
@@ -143,11 +143,11 @@
     "expired": "Chỉ sửa hoặc thu hồi tin của bạn đã gửi thành công trong 15 phút minh họa gần nhất.",
     "busy": "Một tin đang được gửi trong cuộc trò chuyện này. Hãy đợi kết quả.",
     "reply": "Tin gốc không còn hiển thị. Hủy trích dẫn rồi gửi tin mới.",
-    "offline": "Chưa gửi được do đang mô phỏng mất kết nối. Kết nối lại rồi gửi lại tin này.",
-    "failed": "Lần gửi mô phỏng thất bại. Tin vẫn được giữ; gửi lại tin đó để tránh tạo bản trùng.",
+    "offline": "Chưa gửi được do mất kết nối. Kết nối lại rồi gửi lại tin này.",
+    "failed": "Gửi thất bại. Tin vẫn được giữ; gửi lại tin đó để tránh tạo bản trùng.",
     "clipboard": "Không sao chép được. Hãy chọn và sao chép phần văn bản đang hiển thị."
   },
-  "previewShortNotice": "Mô phỏng · không gửi tin thật",
+  "previewShortNotice": "Bản xem thử · không gửi tin thật",
   "noContacts": "Chưa có ai cùng lớp để nhắn riêng.",
   "contactLabel": "{name} · {classes}",
   "memberCount": "{count} thành viên",

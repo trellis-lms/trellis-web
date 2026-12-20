@@ -2,7 +2,7 @@
   "title": "New exam",
   "titleLabel": "Exam title",
   "titlePlaceholder": "Untitled exam",
-  "back": "Back to assessments",
+  "back": "Back to exams",
   "cancel": "Cancel",
   "continue": "Continue",
   "stats": "{questions, plural, one {# question} other {# questions}} · {points} pts",
@@ -128,12 +128,12 @@
     "issues": "Issues",
     "byType": "By type",
     "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before this exam can be saved.",
-    "readyNote": "Every question has an answer key. Learners will see the exam as in the preview.",
+    "readyNote": "Every question has an answer key. Students will see the exam as in the preview.",
     "back": "Keep editing",
     "save": "Save exam",
-    "saved": "Exam saved as “{title}” (preview only: nothing is stored yet)",
+    "saved": "Exam saved as “{title}”",
     "saveAndAssign": "Save and assign",
-    "savedRevision": "Exam updated to version {number} of “{title}” (preview only)",
+    "savedRevision": "Exam updated to version {number} of “{title}”",
     "bank": {
       "label": "Question bank",
       "placeholder": "Choose a bank",
@@ -169,7 +169,7 @@
     "answerCode": "Answer: Paris",
     "answerText": "Fill-in-the-blank answer",
     "explanationCode": "Explanation: …",
-    "explanationText": "Shown to learners after grading"
+    "explanationText": "Shown to students after grading"
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -221,7 +221,7 @@
     "reviewAgain": "Review {count} again",
     "restart": "Start over",
     "save": "Save as flashcard set",
-    "saved": "Saved a set of {count} flashcards (preview only: nothing is stored yet)"
+    "saved": "Saved a set of {count} flashcards"
   },
   "games": {
     "label": "Review games",

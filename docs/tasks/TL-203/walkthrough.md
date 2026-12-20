@@ -38,13 +38,14 @@ results row, the import receipt and provenance no longer print internal ids) and
 confirmation (a written answer is scored in place on the student's paper; only changing a score
 asks for a reason).
 
-Still open:
+Fixed in P6.4 (2026-12-20): 2 and 3 wording (no "mô phỏng"/"mock" in teacher or student copy;
+lớp, giáo viên, đề thi, học sinh; "Đề thi mới"), 4 the "released" state (a badge with the release time
+on the round's result rows and the student's paper), 5 answer choices (native radio/checkbox with a
+label) and the score field label, and from the C10 test: the round's own teacher opening the link gets
+a preview, and link guests show the email or the hand-in time.
 
-2. Other teacher-facing strings still say "mô phỏng".
-3. Glossary still broken in some screens: "Nhóm học", "Bài kiểm tra đã xuất bản", "Lớp cá nhân",
-   "giảng viên", "kỳ thi", "duyệt", "người tham gia", "Bài kiểm tra mới".
-4. After release the teacher's row shows no "released" state.
-5. Answer checkboxes and score fields are missing from the accessibility tree's interactive list.
+Left on purpose: admin screens keep "duyệt" (content review queue) and the messaging/admin simulation
+controls keep "mô phỏng".
 
 ## Later
 

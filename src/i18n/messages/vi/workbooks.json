@@ -1,6 +1,6 @@
 {
   "title": "Workbook",
-  "description": "Soạn worksheet độc lập, tự luyện hoặc giao phiên bản cố định cho lớp cá nhân.",
+  "description": "Soạn worksheet độc lập, tự luyện hoặc giao phiên bản cố định cho lớp.",
   "create": "Tạo workbook",
   "edit": "Sửa bản nháp",
   "name": "Tiêu đề",
@@ -34,7 +34,7 @@
   "version": "Phiên bản {number}",
   "practice": "Bắt đầu tự luyện",
   "assign": "Giao bài về nhà",
-  "class": "Lớp cá nhân",
+  "class": "Lớp",
   "assigned": "Đã mở bài tập cho danh sách lớp đã chốt.",
   "unavailable": "Block chưa khả dụng hoặc chưa được công bố.",
   "matching": "Ghép cặp",
@@ -83,7 +83,7 @@
     "rubric": "Rubric"
   },
   "errors": {
-    "revisionAccess": "Bạn không có quyền sửa hoặc duyệt bài này.",
+    "revisionAccess": "Bạn không có quyền sửa hoặc xác nhận bài này.",
     "revisionStale": "Bài đã đổi. Mở lại trước khi thử.",
     "revisionRequired": "Hoàn thiện bài, giải thích và các việc đã xử lý.",
     "revisionDeadline": "Hạn nộp không hợp lệ hoặc đã qua.",

@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
+import { ParticipantContact } from "../participants/ParticipantContact";
 import { AttemptFlags } from "./AttemptFlags";
+import { ReleaseStateBadge } from "./ReleaseStateBadge";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 import { useTranslations } from "next-intl";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
@@ -17,6 +19,7 @@ import {
   sessionParticipantProfile,
   participantResult,
   releasedParticipantView,
+  participantReleasedAt,
   sessionMaximum,
   canManageSession,
   allowedDisclosures,
@@ -156,7 +159,11 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   )}
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
                     <ParticipantViaBadge via={p.via} />
+                    <ParticipantContact participant={p} attempt={result?.attempt} />
                     <AttemptFlags attempt={result?.attempt} />
+                    {result ? (
+                      <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, p)} />
+                    ) : null}
                     {result
                       ? result.pending
                         ? t("pending")

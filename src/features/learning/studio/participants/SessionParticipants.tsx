@@ -29,6 +29,7 @@ import type {
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { ParticipantViaBadge } from "./ParticipantViaBadge";
+import { ParticipantContact } from "./ParticipantContact";
 import { AttemptFlags } from "../results/AttemptFlags";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
@@ -166,11 +167,14 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
                 <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-brand">
                   {t(`participation.${state}`)}
                   <ParticipantViaBadge via={p.via} />
+                  <ParticipantContact participant={p} attempt={attempt} />
                   <AttemptFlags attempt={attempt} />
                 </p>
-                <p className="mt-1 text-xs text-fg-muted">
-                  {preview.model.teachingCohorts.find((c) => c.id === learner.cohortId)?.name}
-                </p>
+                {!p.via ? (
+                  <p className="mt-1 text-xs text-fg-muted">
+                    {preview.model.teachingCohorts.find((c) => c.id === learner.cohortId)?.name}
+                  </p>
+                ) : null}
                 {p.alias ? (
                   <p className="mt-1 text-xs break-words">
                     {t("alias")} · {p.alias}

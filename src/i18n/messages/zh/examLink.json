@@ -38,5 +38,8 @@
   "emailHint": "仅用于向您发送成绩。",
   "start": "开始做题",
   "signIn": "已有账号？登录",
+  "ownerPreviewTitle": "您正在预览自己的试卷",
+  "ownerPreviewNote": "这是学生打开链接时看到的页面。您不会占用名额，也不会记录任何作答。",
+  "ownerPreviewOpen": "打开已布置的试卷",
   "recordNote": "答题期间，系统会记录你的设备、浏览器、网络以及离开答题页的次数，老师可以看到这些信息。"
 }

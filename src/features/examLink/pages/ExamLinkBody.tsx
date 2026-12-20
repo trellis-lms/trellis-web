@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
+import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -16,6 +17,7 @@ import type { Locale } from "@/i18n/routing";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { EXAM_LINK_ROUTES } from "@/shared/constants/routes/examLink.routes";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { requestFullScreen } from "@/shared/lib/fullScreen";
 import { formatDateTime } from "@/shared/lib/format";
@@ -45,12 +47,14 @@ export function ExamLinkBody({
   model,
   now,
   memberName,
+  ownerPreview = false,
   enter,
 }: {
   code: string;
   model: InstructorModel;
   now: string;
   memberName: string | null;
+  ownerPreview?: boolean;
   enter: (entry: { name: string; email: string }) => Promise<RuntimeError | null>;
 }) {
   const runtime = useAssessmentRuntime();
@@ -59,14 +63,36 @@ export function ExamLinkBody({
   const seated = runtime.deliveries.some((d) => d.id === view.sessionId);
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      {ownerPreview ? <OwnerPreviewBanner sessionId={view.sessionId} /> : null}
       <RoundHeader view={view} />
       <AvailabilityNote view={view} seated={seated} />
-      {seated ? (
+      {ownerPreview ? null : seated ? (
         <Runtime roundId={view.sessionId} takeHref={EXAM_LINK_ROUTES.take(code)} />
       ) : view.availability === AVAILABILITY.OPEN ? (
         <Entry code={code} memberName={memberName} enter={enter} />
       ) : null}
     </div>
+  );
+}
+
+const BANNER_STATUS = "info";
+
+function OwnerPreviewBanner({ sessionId }: { sessionId: string }) {
+  const t = useTranslations("examLink");
+  return (
+    <Banner
+      status={BANNER_STATUS}
+      title={t("ownerPreviewTitle")}
+      description={t("ownerPreviewNote")}
+      endContent={
+        <Button
+          variant="secondary"
+          size="sm"
+          label={t("ownerPreviewOpen")}
+          href={STUDIO_ROUTES.studioSession(sessionId)}
+        />
+      }
+    />
   );
 }
 

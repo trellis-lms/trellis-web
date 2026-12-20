@@ -45,3 +45,10 @@ export function examLinkView(model: InstructorModel, rawCode: string, now: strin
   };
 }
 export type ExamLinkView = NonNullable<ReturnType<typeof examLinkView>>;
+
+/** True when the signed-in user owns the exam the link opens: they preview it, they do not take it. */
+export function isRoundOwner(model: InstructorModel, rawCode: string, userId: string): boolean {
+  const session = sessionByLinkCode(model, rawCode),
+    snapshot = session && deliverySnapshot(model, session);
+  return Boolean(userId && snapshot && snapshot.ownerId === userId);
+}

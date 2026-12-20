@@ -1,6 +1,6 @@
 {
   "title": "Workbooks",
-  "description": "Compose independent worksheets, practice privately, or assign a pinned edition to a personal class.",
+  "description": "Compose independent worksheets, practice privately, or assign a pinned edition to a class.",
   "create": "New workbook",
   "edit": "Edit draft",
   "name": "Title",
@@ -34,7 +34,7 @@
   "version": "Edition {number}",
   "practice": "Start private practice",
   "assign": "Assign homework",
-  "class": "Personal class",
+  "class": "Class",
   "assigned": "Homework opened for the pinned class roster.",
   "unavailable": "This block is unavailable or withheld by the release policy.",
   "matching": "Matching",
