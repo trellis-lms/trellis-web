@@ -1,4 +1,5 @@
 "use client";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -37,6 +38,7 @@ export function LearnerRoundRow({
 }) {
   const t = useTranslations("learnerRounds.round"),
     locale = useLocale() as Locale;
+  const linkBack = useReturnLink();
   const at = (iso: string) => formatDateTime(iso, locale);
   const isVideo = round.kind === KIND.VIDEO;
   const timing =
@@ -58,8 +60,8 @@ export function LearnerRoundRow({
   const href = isVideo
     ? LEARNING_ROUTES.videoAssignment(round.id)
     : round.attemptId && round.status === STATUS.HANDED_IN
-      ? LEARNING_ROUTES.result(round.attemptId)
-      : LEARNING_ROUTES.assignment(round.id);
+      ? linkBack(LEARNING_ROUTES.result(round.attemptId))
+      : linkBack(LEARNING_ROUTES.assignment(round.id));
   const scored = result?.score !== undefined && result.maximum !== undefined;
   return (
     <li>

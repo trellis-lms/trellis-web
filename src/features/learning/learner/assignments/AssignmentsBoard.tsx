@@ -1,4 +1,6 @@
 "use client";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -69,11 +71,15 @@ export function AssignmentsBoard() {
             return items.length ? (
               <section key={key} className="min-w-0 space-y-3">
                 <h2 className="text-lg font-semibold">{t(`sections.${key}`)}</h2>
-                <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-                  {items.map((round) => (
-                    <LearnerRoundRow key={round.id} round={round} />
-                  ))}
-                </ul>
+                <PagedList items={items} pageSize={LIST_PAGE_SIZES.ROWS}>
+                  {(page) => (
+                    <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+                      {page.map((round) => (
+                        <LearnerRoundRow key={round.id} round={round} />
+                      ))}
+                    </ul>
+                  )}
+                </PagedList>
               </section>
             ) : null;
           })}

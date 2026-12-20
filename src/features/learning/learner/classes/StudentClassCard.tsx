@@ -1,4 +1,5 @@
 "use client";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -17,6 +18,7 @@ const AVATAR_STACK = 4;
 export function StudentClassCard({ item }: { item: StudentClass }) {
   const t = useTranslations("learnerClasses"),
     locale = useLocale() as Locale;
+  const linkBack = useReturnLink();
   const { group, figures, next } = item;
   const shown = group.members.slice(0, AVATAR_STACK);
   const stats = [
@@ -30,7 +32,7 @@ export function StudentClassCard({ item }: { item: StudentClass }) {
   ] as const;
   return (
     <Link
-      href={LEARNING_ROUTES.classDetail(group.id)}
+      href={linkBack(LEARNING_ROUTES.classDetail(group.id))}
       className="group flex h-full min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 transition-colors duration-fast hover:border-border-strong"
     >
       <span className="flex min-w-0 items-start gap-3">

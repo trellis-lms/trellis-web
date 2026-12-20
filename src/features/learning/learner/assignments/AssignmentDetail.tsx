@@ -1,4 +1,6 @@
 "use client";
+import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -9,16 +11,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import {
-  ArrowLeft,
-  CalendarClock,
-  Clapperboard,
-  Clock,
-  FileText,
-  RotateCcw,
-  Target,
-  Timer,
-} from "@/ui/icons/lucide";
+import { CalendarClock, Clapperboard, Clock, FileText, RotateCcw, Target, Timer } from "@/ui/icons/lucide";
 import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
@@ -39,25 +32,16 @@ const STATUS_BADGES = {
 } as const;
 
 /** One round as the student sees it: what it is, its rules and window, then the paper itself. */
-export function AssignmentDetail({ roundId }: { roundId: string }) {
+export function AssignmentDetail({ roundId, from }: { roundId: string; from?: string | undefined }) {
   const t = useTranslations("learnerRounds"),
     locale = useLocale() as Locale,
     { available, rounds } = useLearnerRounds(),
     runtime = useOptionalAssessmentRuntime(),
     shared = useOptionalInstructorPreview();
+  const linkBack = useReturnLink();
   const round = rounds.find((item) => item.id === roundId);
   const delivery = runtime?.deliveries.find((item) => item.id === roundId);
-  const back = (
-    <span className="self-start">
-      <Button
-        size="sm"
-        variant="ghost"
-        icon={<Icon icon={ArrowLeft} size="sm" />}
-        label={t("assignments.title")}
-        href={LEARNING_ROUTES.assignments}
-      />
-    </span>
-  );
+  const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.assignments} />;
   if (!available || !round || !delivery)
     return (
       <div className="flex min-w-0 flex-col gap-6">
@@ -130,7 +114,7 @@ export function AssignmentDetail({ roundId }: { roundId: string }) {
             <Button
               variant="secondary"
               label={t("detail.viewResult")}
-              href={LEARNING_ROUTES.result(round.attemptId)}
+              href={linkBack(LEARNING_ROUTES.result(round.attemptId))}
             />
           </span>
         ) : null}

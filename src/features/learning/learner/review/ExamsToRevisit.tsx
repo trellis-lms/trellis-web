@@ -1,4 +1,5 @@
 "use client";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -19,6 +20,7 @@ export function ExamsToRevisit() {
     tResults = useTranslations("learnerRounds.results"),
     locale = useLocale() as Locale,
     { available, results } = useLearnerRounds();
+  const linkBack = useReturnLink();
   const released = results
     .flatMap((item) =>
       item.status === RESULT.RELEASED && item.score !== undefined && item.maximum
@@ -40,7 +42,7 @@ export function ExamsToRevisit() {
         {released.slice(0, SHOWN).map((item) => (
           <li key={item.attemptId}>
             <Link
-              href={LEARNING_ROUTES.result(item.attemptId)}
+              href={linkBack(LEARNING_ROUTES.result(item.attemptId))}
               className="flex min-w-0 items-center gap-3 px-4 py-3 transition-colors duration-fast hover:bg-surface-hover"
             >
               <Icon icon={FileText} size="sm" color="secondary" />

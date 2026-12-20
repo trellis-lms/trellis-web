@@ -1,12 +1,15 @@
 "use client";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
-import { ArrowLeft, MessageSquare } from "@/ui/icons/lucide";
+import { MessageSquare } from "@/ui/icons/lucide";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
 import { StudentStatTiles } from "./StudentStatTiles";
@@ -14,20 +17,10 @@ import { resultForRound } from "./studentClasses.utils";
 import { useStudentClasses } from "./useStudentClasses";
 
 /** One class as its student sees it: the teacher, the classmates, and every exam given to it with the student's score. */
-export function StudentClassDetail({ classId }: { classId: string }) {
+export function StudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
   const t = useTranslations("learnerClasses"),
     { available, classes, memberId } = useStudentClasses();
-  const back = (
-    <span className="self-start">
-      <Button
-        variant="ghost"
-        size="sm"
-        icon={<Icon icon={ArrowLeft} size="sm" />}
-        label={t("detail.back")}
-        href={LEARNING_ROUTES.myClasses}
-      />
-    </span>
-  );
+  const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.myClasses} />;
   if (!available) return <EmptyState title={t("list.title")} description={t("detail.unavailable")} />;
   const item = classes.find((entry) => entry.group.id === classId);
   if (!item)
@@ -73,16 +66,20 @@ export function StudentClassDetail({ classId }: { classId: string }) {
         <section className="min-w-0 space-y-3">
           <h2 className="text-lg font-semibold">{t("detail.examsTitle")}</h2>
           {rounds.length ? (
-            <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-              {rounds.map((round) => (
-                <LearnerRoundRow
-                  key={round.id}
-                  round={round}
-                  result={resultForRound(results, round.id)}
-                  hideClass
-                />
-              ))}
-            </ul>
+            <PagedList items={rounds} pageSize={LIST_PAGE_SIZES.ROWS}>
+              {(page) => (
+                <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+                  {page.map((round) => (
+                    <LearnerRoundRow
+                      key={round.id}
+                      round={round}
+                      result={resultForRound(results, round.id)}
+                      hideClass
+                    />
+                  ))}
+                </ul>
+              )}
+            </PagedList>
           ) : (
             <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
               {t("detail.examsEmpty")}
@@ -110,15 +107,19 @@ export function StudentClassDetail({ classId }: { classId: string }) {
             <h2 className="text-sm font-semibold text-fg-muted">
               {t("detail.classmatesTitle")} · {group.members.length}
             </h2>
-            <ul className="space-y-2">
-              {classmates.map((member) => (
-                <li key={member.id} className="flex min-w-0 items-center gap-2">
-                  <Avatar name={member.name} size="sm" />
-                  <span className="min-w-0 truncate text-sm">{member.name}</span>
-                  {member.id === memberId ? <Badge variant="info" label={t("detail.you")} /> : null}
-                </li>
-              ))}
-            </ul>
+            <PagedList items={classmates} pageSize={LIST_PAGE_SIZES.PEOPLE}>
+              {(page) => (
+                <ul className="space-y-2">
+                  {page.map((member) => (
+                    <li key={member.id} className="flex min-w-0 items-center gap-2">
+                      <Avatar name={member.name} size="sm" />
+                      <span className="min-w-0 truncate text-sm">{member.name}</span>
+                      {member.id === memberId ? <Badge variant="info" label={t("detail.you")} /> : null}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </PagedList>
           </section>
         </aside>
       </div>

@@ -72,5 +72,7 @@
     "contentTools": "内容与工具",
     "reports": "报告",
     "fixtures": "示例数据"
-  }
+  },
+  "back": "返回",
+  "pagination": "分页"
 }

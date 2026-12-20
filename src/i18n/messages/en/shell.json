@@ -72,5 +72,7 @@
     "contentTools": "Content & tools",
     "reports": "Reports",
     "fixtures": "Sample data"
-  }
+  },
+  "back": "Back",
+  "pagination": "Pages"
 }

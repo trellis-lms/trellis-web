@@ -1,23 +1,23 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { ArrowLeft, Clock } from "@/ui/icons/lucide";
+import { Clock } from "@/ui/icons/lucide";
 import { ATTEMPT_STATES as S } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
+import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 
 /**
  * One hand-in. Only this student's own attempts are in the runtime, so another student's id is "not
  * found"; what is shown past the hand-in itself is exactly what the round's release rules publish.
  */
-export function ResultDetail({ attemptId }: { attemptId: string }) {
+export function ResultDetail({ attemptId, from }: { attemptId: string; from?: string | undefined }) {
   const t = useTranslations("learnerRounds.result"),
     tResults = useTranslations("learnerRounds.results"),
     locale = useLocale() as Locale,
@@ -26,17 +26,7 @@ export function ResultDetail({ attemptId }: { attemptId: string }) {
     item.history.some((attempt) => attempt.id === attemptId && attempt.state === S.SUBMITTED),
   );
   const attempt = delivery?.history.find((item) => item.id === attemptId);
-  const back = (
-    <span className="self-start">
-      <Button
-        size="sm"
-        variant="ghost"
-        icon={<Icon icon={ArrowLeft} size="sm" />}
-        label={tResults("title")}
-        href={LEARNING_ROUTES.results}
-      />
-    </span>
-  );
+  const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.results} />;
   if (!delivery || !attempt)
     return (
       <div className="flex min-w-0 flex-col gap-6">

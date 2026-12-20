@@ -1,4 +1,5 @@
 "use client";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
@@ -27,6 +28,7 @@ export function StudentHome() {
     locale = useLocale() as Locale,
     user = useAuthenticatedUser(),
     { available, preview, classes, rounds, results, figures } = useStudentClasses();
+  const linkBack = useReturnLink();
   if (!available || !preview)
     return <EmptyState title={t("home.title")} description={t("detail.unavailable")} />;
   const name = user?.displayName ?? preview.learnerIdentity.name;
@@ -97,7 +99,7 @@ export function StudentHome() {
                   return (
                     <li key={result.attemptId} className="min-w-0">
                       <Link
-                        href={LEARNING_ROUTES.result(result.attemptId)}
+                        href={linkBack(LEARNING_ROUTES.result(result.attemptId))}
                         className="flex h-full min-w-0 flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-fast hover:border-border-strong"
                       >
                         <span className="flex items-start justify-between gap-3">
@@ -149,7 +151,7 @@ export function StudentHome() {
               {classes.map((item) => (
                 <li key={item.group.id}>
                   <Link
-                    href={LEARNING_ROUTES.classDetail(item.group.id)}
+                    href={linkBack(LEARNING_ROUTES.classDetail(item.group.id))}
                     className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
                   >
                     <span

@@ -1,4 +1,7 @@
 "use client";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -19,6 +22,7 @@ export function ResultsPage() {
   const t = useTranslations("learnerRounds.results"),
     locale = useLocale() as Locale,
     { available, results } = useLearnerRounds();
+  const linkBack = useReturnLink();
   const released = results.filter((item) => item.status === RESULT.RELEASED);
   // Papers have different totals, so the average is read on the 10-point scale.
   const shares = released.flatMap((item) =>
@@ -74,41 +78,45 @@ export function ResultsPage() {
               </div>
             ))}
           </section>
-          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-            {results.map((item) => (
-              <li key={item.attemptId}>
-                <Link
-                  href={LEARNING_ROUTES.result(item.attemptId)}
-                  className="grid min-w-0 gap-3 px-4 py-4 transition-colors duration-fast hover:bg-surface-hover sm:grid-cols-[minmax(0,1fr)_13rem_9rem_auto] sm:items-center"
-                >
-                  <span className="min-w-0 space-y-1">
-                    <span className="block font-semibold break-words">{item.name}</span>
-                    <span className="block text-xs text-fg-muted">
-                      {item.className ? `${item.className} · ` : ""}
-                      {item.examTitle}
-                    </span>
-                  </span>
-                  <span className="text-xs text-fg-muted">
-                    {t("handedInAt", { date: formatDateTime(item.submittedAt, locale) })}
-                  </span>
-                  <span className="text-sm">
-                    {item.status === RESULT.RELEASED &&
-                    item.score !== undefined &&
-                    item.maximum !== undefined ? (
-                      <span className={`font-semibold ${scoreTone(item.score, item.maximum)}`}>
-                        {t("score", { score: item.score, maximum: item.maximum })}
+          <PagedList items={results} pageSize={LIST_PAGE_SIZES.ROWS}>
+            {(page) => (
+              <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+                {page.map((item) => (
+                  <li key={item.attemptId}>
+                    <Link
+                      href={linkBack(LEARNING_ROUTES.result(item.attemptId))}
+                      className="grid min-w-0 gap-3 px-4 py-4 transition-colors duration-fast hover:bg-surface-hover sm:grid-cols-[minmax(0,1fr)_13rem_9rem_auto] sm:items-center"
+                    >
+                      <span className="min-w-0 space-y-1">
+                        <span className="block font-semibold break-words">{item.name}</span>
+                        <span className="block text-xs text-fg-muted">
+                          {item.className ? `${item.className} · ` : ""}
+                          {item.examTitle}
+                        </span>
                       </span>
-                    ) : (
-                      <Badge variant="warning" label={t("waitingBadge")} />
-                    )}
-                  </span>
-                  <span className="hidden sm:block">
-                    <Icon icon={ChevronRight} size="sm" color="secondary" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                      <span className="text-xs text-fg-muted">
+                        {t("handedInAt", { date: formatDateTime(item.submittedAt, locale) })}
+                      </span>
+                      <span className="text-sm">
+                        {item.status === RESULT.RELEASED &&
+                        item.score !== undefined &&
+                        item.maximum !== undefined ? (
+                          <span className={`font-semibold ${scoreTone(item.score, item.maximum)}`}>
+                            {t("score", { score: item.score, maximum: item.maximum })}
+                          </span>
+                        ) : (
+                          <Badge variant="warning" label={t("waitingBadge")} />
+                        )}
+                      </span>
+                      <span className="hidden sm:block">
+                        <Icon icon={ChevronRight} size="sm" color="secondary" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </PagedList>
         </>
       )}
     </div>
