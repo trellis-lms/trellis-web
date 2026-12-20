@@ -47,13 +47,15 @@ export function canRuntimeParticipate(
     actor.available &&
     !p.restricted &&
     !p.invalidated &&
-    audienceLearners(
-      model,
-      session,
-      session.settings,
-      // Teaching is personal: a round is taught from the instructor's own classes.
-      INSTRUCTOR_PERSONAS.PERSONAL,
-    ).some((l) => l.id === p.learnerId)
+    // A link taker is not on the class roster: the link, not the audience, let them in.
+    (p.via !== undefined ||
+      audienceLearners(
+        model,
+        session,
+        session.settings,
+        // Teaching is personal: a round is taught from the instructor's own classes.
+        INSTRUCTOR_PERSONAS.PERSONAL,
+      ).some((l) => l.id === p.learnerId))
   );
 }
 function acceptsWork(session: AssessmentSession, now: number) {
@@ -141,6 +143,9 @@ export function applyAssessmentRuntime(
   const owned = model.assessmentAttempts.filter((a) => runtimeOwnsAttempt(a, session, actor));
   if (command.kind === A.START) {
     if (!canRuntimeParticipate(model, session, p, actor) || !acceptsWork(session, now))
+      return { ok: false, error: E.ACCESS };
+    // A new attempt through the link needs the link to be on; a paper already begun can be finished.
+    if (p.via !== undefined && !session.link.enabled && !owned.some((a) => a.state === S.ACTIVE))
       return { ok: false, error: E.ACCESS };
     const active = owned.find((a) => a.state === S.ACTIVE);
     if (active)

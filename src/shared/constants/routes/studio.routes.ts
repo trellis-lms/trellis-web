@@ -1,5 +1,7 @@
 /** Query parameter that preselects an exam on the new-session page. */
 export const NEW_SESSION_ASSESSMENT_PARAM = "assessment";
+/** The class an assign form (or the exam list that leads to it) starts with. */
+export const NEW_SESSION_CLASS_PARAM = "class";
 /** Query parameter that opens one message thread on the messages page (shared by both areas). */
 export const MESSAGE_THREAD_PARAM = "thread";
 /** Query parameter that opens a tab of the exam catalog. */
@@ -16,8 +18,13 @@ export const STUDIO_ROUTES = {
   studioHome: "/studio/home",
   studioSessions: "/studio/assessment-sessions",
   studioNewSession: "/studio/assessment-sessions/new",
-  studioNewSessionFor: (assessmentId: string) =>
-    `/studio/assessment-sessions/new?${NEW_SESSION_ASSESSMENT_PARAM}=${encodeURIComponent(assessmentId)}`,
+  studioNewSessionFor: (assessmentId: string, classId?: string) =>
+    `/studio/assessment-sessions/new?${NEW_SESSION_ASSESSMENT_PARAM}=${encodeURIComponent(assessmentId)}${
+      classId ? `&${NEW_SESSION_CLASS_PARAM}=${encodeURIComponent(classId)}` : ""
+    }`,
+  /** The exam list in "pick an exam for this class" mode: each exam leads on to the assign form. */
+  studioAssessmentsForClass: (classId: string) =>
+    `/studio/assessments?${NEW_SESSION_CLASS_PARAM}=${encodeURIComponent(classId)}`,
   studioSession: (id: string, section = "overview") =>
     `/studio/assessment-sessions/${encodeURIComponent(id)}${section === "overview" ? "" : `/${encodeURIComponent(section)}`}`,
   studioQuestionImport: "/studio/question-bank/import",

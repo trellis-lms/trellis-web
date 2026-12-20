@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Làm bài từ đường dẫn"
+  },
+  "badge": "Làm bài bằng đường dẫn",
+  "home": "Về trang chủ",
+  "notFoundTitle": "Không tìm thấy đề thi",
+  "notFoundNote": "Đường dẫn này đã tắt, đã được đổi sang đường dẫn mới hoặc bị gõ sai. Hãy hỏi lại giáo viên để lấy đường dẫn mới.",
+  "teacher": "Giáo viên: {name}",
+  "anytime": "Mở ngay",
+  "neverCloses": "Không giới hạn",
+  "untimed": "Không giới hạn thời gian",
+  "minutes": "{count} phút",
+  "attempts": "Tối đa {count} lần làm",
+  "attemptsOpen": "Làm không giới hạn lần",
+  "paper": "{count} câu · {maximum} điểm",
+  "facts": {
+    "opens": "Mở lúc",
+    "closes": "Đóng lúc",
+    "duration": "Thời gian làm bài",
+    "attempts": "Số lần làm",
+    "paper": "Đề"
+  },
+  "notYetTitle": "Đề thi chưa mở",
+  "notYetAt": "Bạn có thể vào làm bài từ {time}.",
+  "notYetNote": "Giáo viên chưa mở đề thi này. Hãy quay lại sau.",
+  "closedTitle": "Đề thi đã đóng",
+  "closedAt": "Đề thi đã đóng lúc {time}.",
+  "closedNote": "Giáo viên đã đóng đề thi này.",
+  "yourResult": "Bài làm và kết quả của bạn vẫn xem được bên dưới.",
+  "signedInTitle": "Làm bài ngay",
+  "signedInNote": "Bạn đang đăng nhập là {name}. Bài làm được ghi theo tên của bạn, bạn không cần vào lớp.",
+  "guestTitle": "Nhập tên để làm bài",
+  "guestNote": "Bạn không cần tài khoản. Hãy ghi đúng tên để giáo viên chấm bài cho bạn.",
+  "nameLabel": "Họ và tên",
+  "nameRequired": "Hãy nhập họ và tên của bạn.",
+  "emailLabel": "Email",
+  "emailHint": "Chỉ để gửi kết quả cho bạn.",
+  "start": "Bắt đầu làm bài",
+  "signIn": "Đã có tài khoản? Đăng nhập"
+}

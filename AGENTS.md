@@ -303,7 +303,9 @@ Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshTo
   type-checked keys (`i18n/i18n.types.ts`).
 - Placeholders are ICU: `{name}`, plurals `{count, plural, one {...} other {...}}`. Never build sentences
   by concatenation.
-- Dates and times are shown in `APP_TIME_ZONE` (`Asia/Ho_Chi_Minh`) through `shared/lib/format.ts`; never rely on the device zone.
+- Times are stored and sent as UTC instants. They are shown in the viewer's local time zone (the browser's)
+  through `shared/lib/format.ts`, and a time the user types is read in that zone. `APP_TIME_ZONE`
+  (`Asia/Ho_Chi_Minh`) is only the fallback when no viewer zone is known (server render).
 - Date-times sent to the backend always carry an offset: use `toApiDateTime`.
 - Dates and numbers through `shared/lib/format.ts` with the current locale; never hardcode a locale.
 - Link with `Link` / `useRouter` from `@/i18n/navigation` (keeps the locale prefix); `next/link` is

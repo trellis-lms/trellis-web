@@ -12,6 +12,7 @@ import {
   MILLISECONDS_PER_DAY,
   PERSONAL_CLASS_LIMITS,
 } from "./teachingGroups.constants";
+import { nextInviteCode, normalizeInviteCode } from "./inviteCode.utils";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
 import type { PersonalClassCommand, TeachingCohort } from "./teachingGroups.types";
 
@@ -80,11 +81,14 @@ export function applyPersonalClassCommand(
     };
   if (command.kind === A.INVITE) {
     const id = `${group.id}-invite-${group.personal.invitations.length + 1}`;
+    const taken = new Set(
+      model.teachingCohorts.flatMap((c) => c.personal?.invitations.map((i) => i.code) ?? []),
+    );
     next.personal.invitations = [
       ...next.personal.invitations,
       {
         id,
-        code: id.toUpperCase(),
+        code: nextInviteCode(taken.size + 1, taken),
         expiresAt: new Date(
           Date.parse(actor.now ?? INSTRUCTOR_NOW) + CLASS_INVITE_LIFETIME_DAYS * MILLISECONDS_PER_DAY,
         ).toISOString(),
@@ -119,9 +123,9 @@ export function acceptPersonalClassInvitation(
   now: string,
 ): InstructorResult {
   const group = model.teachingCohorts.find((item) =>
-    item.personal?.invitations.some((invite) => invite.code === code.trim().toUpperCase()),
+    item.personal?.invitations.some((invite) => invite.code === normalizeInviteCode(code)),
   );
-  const invite = group?.personal?.invitations.find((item) => item.code === code.trim().toUpperCase());
+  const invite = group?.personal?.invitations.find((item) => item.code === normalizeInviteCode(code));
   if (
     !group?.personal ||
     !invite ||

@@ -1,9 +1,16 @@
 "use client";
 import type { InstructorPreviewStore } from "../preview/useInstructorModel";
+import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { AssessmentRuntimeValue } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import type { RuntimeActor } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { learnerDeliveries } from "@/entities/learning/assessment/assessmentRuntime.selectors";
 import { RUNTIME_ERRORS } from "@/entities/learning/assessment/assessmentRuntime.constants";
+/** The part of a store the runtime needs, so a page with its own store can run a paper too. */
+export type AssessmentRuntimeStore = {
+  model: InstructorModel;
+  getModel: () => InstructorModel;
+  commit: (next: InstructorModel) => void;
+};
 export function useConnectedAssessmentWorkspace(
   store: InstructorPreviewStore,
   getActor: () => RuntimeActor,
@@ -16,7 +23,7 @@ export function useConnectedAssessmentWorkspace(
   );
 }
 export function assessmentRuntimeWorkspace(
-  store: InstructorPreviewStore,
+  store: AssessmentRuntimeStore,
   getActor: () => RuntimeActor,
   getGeneration: () => string,
 ): AssessmentRuntimeValue {

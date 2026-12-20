@@ -44,3 +44,14 @@ export function toAppWallClock(iso: string): string | undefined {
   const offsetMinutes = sign * (Number(hours) * MINUTES_PER_HOUR + Number(minutes));
   return new Date(instant + offsetMinutes * MS_PER_MINUTE).toISOString().slice(0, WALL_CLOCK_MINUTE_LENGTH);
 }
+
+const FRACTION_ZERO = ".000Z";
+
+/**
+ * The UTC instant (ISO 8601 with `Z`, whole seconds) of a wall-clock value typed in the app zone.
+ * Stored times are always UTC; the zone is kept beside them where the wall-clock meaning matters.
+ */
+export function appWallClockToUtc(value: string): IsoDateTime | undefined {
+  const local = parseAppWallClock(value);
+  return local ? new Date(local).toISOString().replace(FRACTION_ZERO, "Z") : undefined;
+}

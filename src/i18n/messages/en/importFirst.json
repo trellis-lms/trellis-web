@@ -30,7 +30,7 @@
     "personalClass": "Personal class",
     "chooseClass": "Choose a class",
     "classRequired": "Choose an active class with members. Create a class and invite a learner first.",
-    "dueAt": "Submission deadline (UTC, optional)",
+    "dueAt": "Submission deadline (optional)",
     "latePolicy": "Late submissions",
     "reject": "Reject after deadline",
     "untilClose": "Accept until session closes",

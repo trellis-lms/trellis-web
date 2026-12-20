@@ -369,7 +369,7 @@
     "confirmationImpact": "This appends a local grade for the pinned submission and rubric. Learners see feedback only after an authorized release permits it.",
     "reviewLatest": "I reviewed the latest grade history and want to retry my proposal.",
     "confirm": "I reviewed the learner, assessment, criteria and score impact.",
-    "confirmRecord": "Record grade in preview"
+    "confirmRecord": "Record grade"
   },
   "management": {
     "title": "Students",
@@ -378,7 +378,7 @@
     "group": "Class",
     "reason": "Reason",
     "confirm": "I have checked the student and what this action does.",
-    "confirmAction": "Confirm in preview",
+    "confirmAction": "Confirm",
     "policy": "This only changes the student's access within the class and deletes no data.",
     "suspendImpact": "Pauses the student's access in this class. The account, membership and recorded results stay.",
     "historyImpact": "Keep earlier records and record the reason for this change.",
@@ -469,7 +469,10 @@
       "sessionAliasChanged": "Admission alias changed",
       "sessionReleased": "Results released",
       "sessionInvalidated": "Result invalidated",
-      "sessionGradeAdjusted": "Session grade adjusted"
+      "sessionGradeAdjusted": "Session grade adjusted",
+      "sessionLinkOn": "Exam link turned on",
+      "sessionLinkOff": "Exam link turned off",
+      "sessionLinkReplaced": "Exam link replaced"
     },
     "outcomes": {
       "success": "Completed",
@@ -534,7 +537,8 @@
   },
   "sessions": {
     "title": "Assessment sessions",
-    "create": "Create session",
+    "create": "Assign exam",
+    "saveDraft": "Save draft",
     "back": "All sessions",
     "name": "Session name",
     "source": "Published assessment",
@@ -545,8 +549,8 @@
     "instructions": "Instructions",
     "notice": "Pre-start notice",
     "paperHeader": "Paper header",
-    "opensAt": "Opens at (UTC)",
-    "closesAt": "Closes at (UTC)",
+    "opensAt": "Opens at",
+    "closesAt": "Closes at",
     "duration": "Duration (minutes)",
     "attempts": "Attempt limit",
     "unlimited": "Unlimited",
@@ -582,11 +586,11 @@
     "selectVisible": "Select visible rows only ({count})",
     "selection": "{count} selected participants",
     "share": "Share protected reference",
-    "shareNote": "This Instructor reference requires existing permissions. It does not enroll learners or grant access. No email or SMS is sent.",
+    "shareNote": "Anyone with this link can take this exam: a signed-in person goes straight in without joining the class, and a guest only types a name. Their papers show up with the class's hand-ins for this round.",
     "copy": "Copy link",
     "copied": "Link copied.",
-    "copyFailed": "Copy unavailable. Select the link manually.",
-    "qr": "Protected reference QR",
+    "copyFailed": "Could not copy. Select the link and copy it by hand.",
+    "qr": "QR code of the exam link",
     "impact": "Review the affected participants and consequences before confirming. Existing work and history are preserved.",
     "alias": "Admission alias",
     "score": "Score",
@@ -649,7 +653,10 @@
       "sessionAliasChanged": "Admission alias changed",
       "sessionReleased": "Results released",
       "sessionInvalidated": "Result invalidated",
-      "sessionGradeAdjusted": "Session grade adjusted"
+      "sessionGradeAdjusted": "Session grade adjusted",
+      "sessionLinkOn": "Exam link turned on",
+      "sessionLinkOff": "Exam link turned off",
+      "sessionLinkReplaced": "Exam link replaced"
     },
     "belowHalf": "Below 50%",
     "middleBand": "50% to below 80%",
@@ -862,10 +869,24 @@
     "audienceCheck": "Select at least one eligible enrolled learner.",
     "sourceCheck": "Pinned questions, assessment version and required grading guides must be available.",
     "limitsCheck": "Duration: 1–480 minutes; attempts: 1–20, or explicitly unlimited.",
-    "windowCheck": "Provide both UTC dates in chronological order, or leave both empty.",
+    "windowCheck": "Provide both dates in chronological order, or leave both empty.",
     "disclosureCheck": "Check release rules and the score threshold.",
     "resourcesCheck": "Instruction images must remain available in this course.",
-    "deliveryCheck": "Pick at least one keyboard and keep the password within the limit."
+    "deliveryCheck": "Pick at least one keyboard and keep the password within the limit.",
+    "shareSwitch": "Let people take the exam with the link",
+    "shareOn": "On. Anyone with the link can take the exam while it is open.",
+    "shareOff": "Off. The link does not open until you turn it on again.",
+    "shareLink": "Exam link",
+    "shareCode": "Code: {code}",
+    "shareReplace": "Replace link",
+    "shareReplaceConfirm": "Replace now",
+    "shareReplaceCancel": "Keep it",
+    "shareReplaceNote": "The old link stops working. Papers already taken are kept.",
+    "shareFailed": "Could not save the change. Try again.",
+    "via": {
+      "guest": "Guest",
+      "link": "Via link"
+    }
   },
   "exams": {
     "title": "Exams",
@@ -931,10 +952,31 @@
       "questionsTitle": "Questions",
       "missingQuestion": "Question no longer in the bank",
       "points": "{points, number, ::.##} pts",
-      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}"
+      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}",
+      "assignTitle": "Assign to a class",
+      "assignNote": "Choose the class that takes “{title}”. You set the time and settings on the next step.",
+      "assignClass": "Class",
+      "assignPick": "Choose a class",
+      "assignContinue": "Continue",
+      "cancel": "Cancel",
+      "students": "{count, plural, one {# student} other {# students}}",
+      "noClass": "You have no active class yet. The exam stays in your list; create a class when you want to assign it.",
+      "createClass": "Create a class",
+      "useQuestions": "Use questions",
+      "useTitle": "Use questions of this exam",
+      "useNote": "Tick the questions to take. This exam stays as it is.",
+      "useTarget": "Add to",
+      "useTargetNote": "Only exams on the same question bank are listed. An existing exam gets a new version; rounds already given keep theirs.",
+      "useNewExam": "A new exam",
+      "useNewTitle": "New exam name",
+      "useConfirm": "Add questions",
+      "useDone": "Added {count, plural, one {# question} other {# questions}} to “{title}”."
     },
     "allRounds": "All rounds",
     "bank": "Question bank",
-    "pickBank": "Choose a bank to take questions from"
+    "pickBank": "Choose a bank to take questions from",
+    "forClassTitle": "Choose an exam for {name}",
+    "forClassNote": "Pick an exam below; the class is already chosen on the next step.",
+    "forClassClear": "Show all exams"
   }
 }

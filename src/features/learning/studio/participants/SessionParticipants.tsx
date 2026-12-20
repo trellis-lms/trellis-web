@@ -28,6 +28,7 @@ import type {
 } from "@/entities/instructor/sessions/assessmentSession.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { ParticipantViaBadge } from "./ParticipantViaBadge";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionParticipants({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),
@@ -144,7 +145,10 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
                 ) : (
                   <h2 className="text-sm font-semibold break-words">{learner.name}</h2>
                 )}
-                <p className="mt-2 text-sm text-fg-brand">{t(`participation.${state}`)}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-brand">
+                  {t(`participation.${state}`)}
+                  <ParticipantViaBadge via={p.via} />
+                </p>
                 <p className="mt-1 text-xs text-fg-muted">
                   {preview.model.teachingCohorts.find((c) => c.id === learner.cohortId)?.name}
                 </p>

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "通过链接做题"
+  },
+  "badge": "链接做题",
+  "home": "返回首页",
+  "notFoundTitle": "找不到这份试卷",
+  "notFoundNote": "此链接已关闭、已被新链接取代，或输入有误。请向老师索取新链接。",
+  "teacher": "老师：{name}",
+  "anytime": "立即开放",
+  "neverCloses": "不限",
+  "untimed": "不限时",
+  "minutes": "{count} 分钟",
+  "attempts": "最多 {count} 次",
+  "attemptsOpen": "次数不限",
+  "paper": "{count} 题 · {maximum} 分",
+  "facts": {
+    "opens": "开放时间",
+    "closes": "关闭时间",
+    "duration": "作答时长",
+    "attempts": "作答次数",
+    "paper": "试卷"
+  },
+  "notYetTitle": "试卷尚未开放",
+  "notYetAt": "您可以从 {time} 开始作答。",
+  "notYetNote": "老师尚未开放这份试卷，请稍后再来。",
+  "closedTitle": "试卷已关闭",
+  "closedAt": "试卷已于 {time} 关闭。",
+  "closedNote": "老师已关闭这份试卷。",
+  "yourResult": "您的答卷和成绩仍可在下方查看。",
+  "signedInTitle": "立即做题",
+  "signedInNote": "您已登录为 {name}。答卷将记在您的名下，无需加入班级。",
+  "guestTitle": "输入姓名开始做题",
+  "guestNote": "无需账号。请填写真实姓名，方便老师批改。",
+  "nameLabel": "姓名",
+  "nameRequired": "请输入您的姓名。",
+  "emailLabel": "邮箱",
+  "emailHint": "仅用于向您发送成绩。",
+  "start": "开始做题",
+  "signIn": "已有账号？登录"
+}

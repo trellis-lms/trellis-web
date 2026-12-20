@@ -113,7 +113,9 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
             </div>
             <p className="text-xs text-fg-muted">
               {record.lastActivity
-                ? t("lastActivity", { time: formatRelativeTime(record.lastActivity, locale) })
+                ? t("lastActivity", {
+                    time: formatRelativeTime(record.lastActivity, locale, new Date(preview.classNow)),
+                  })
                 : t("noActivity")}
             </p>
           </div>

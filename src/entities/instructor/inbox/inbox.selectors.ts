@@ -59,11 +59,12 @@ export function studentInbox(
   nowIso: string,
 ): InboxItem[] {
   const opened = rounds
-    .filter((round) => round.status !== STATUS.UPCOMING && round.opensAt && round.opensAt <= nowIso)
-    .map<InboxItem>((round) => ({
+    .map((round) => ({ round, at: round.opensAt || round.publishedAt || "" }))
+    .filter(({ round, at }) => round.status !== STATUS.UPCOMING && at && at <= nowIso)
+    .map<InboxItem>(({ round, at }) => ({
       id: itemId(INBOX_KINDS.ROUND_OPENED, round.id),
       kind: INBOX_KINDS.ROUND_OPENED,
-      at: round.opensAt,
+      at,
       href:
         round.kind === KIND.VIDEO
           ? LEARNING_ROUTES.videoAssignment(round.id)

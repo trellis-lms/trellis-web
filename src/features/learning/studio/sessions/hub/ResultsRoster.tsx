@@ -30,6 +30,7 @@ import type { AssessmentSession } from "@/entities/instructor/sessions/assessmen
 import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.types";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
+import { ParticipantViaBadge } from "../../participants/ParticipantViaBadge";
 import { SessionParticipants } from "../../participants/SessionParticipants";
 
 const VIEWS = { GRID: "grid", LIST: "list" } as const;
@@ -212,9 +213,12 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                     <div className="flex min-w-0 items-start gap-3">
                       <Avatar name={learner.name} size="md" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold">{learner.name}</p>
+                        <p className="flex min-w-0 items-center gap-2 font-semibold">
+                          <span className="truncate">{learner.name}</span>
+                          <ParticipantViaBadge via={learner.via} />
+                        </p>
                         <p className="truncate text-xs text-fg-muted">
-                          {cohorts.find((c) => c.id === learner.cohortId)?.name ?? learner.email}
+                          {learner.email || (cohorts.find((c) => c.id === learner.cohortId)?.name ?? "")}
                         </p>
                       </div>
                       <Badge

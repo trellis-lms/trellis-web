@@ -58,7 +58,7 @@
     "personal": "Personal class",
     "invitations": "Learner invitations",
     "invite": "Create invitation code",
-    "inviteNote": "Mock invitation codes are scoped to this class, expire on the date shown and can be used once. Share a code with another eligible mock learner; it does not grant teaching access.",
+    "inviteNote": "An invite code is scoped to this class, expires on the date shown and can be used once. Send it to the student you want to invite; it does not grant teaching access.",
     "noInvitations": "No invitations yet. Create a code to invite your first learner.",
     "invitationStates": {
       "pending": "Pending",
@@ -87,6 +87,7 @@
       "average": "Average",
       "submissionRate": "Hand-in rate"
     },
+    "memberScore": "Score",
     "gradeValue": "{score, number, ::.#}/10",
     "submissionRate": "Hand-in rate",
     "percent": "{value}%",

@@ -8,7 +8,7 @@ import {
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { SESSION_LATE_POLICIES as LP } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionModePreset } from "@/entities/instructor/sessions/assessmentSession.defaults";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -32,6 +32,8 @@ import type {
   SessionCommand,
   SessionSettings,
 } from "@/entities/instructor/sessions/assessmentSession.types";
+import { appWallClockToUtc, toAppWallClock } from "@/shared/lib/wallClock";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import {
   Eye,
@@ -55,8 +57,9 @@ import { SettingsToc } from "./settings/SettingsToc";
 import { InputFields, SecurityFields, ShuffleFields, VisibilityFields } from "./settings/DeliveryFields";
 
 const HORIZONTAL = "horizontal" as const;
-const toApiMinute = (value: string | undefined) => (value ? `${value.slice(0, 16)}:00Z` : "");
-const toInputMinute = (value: string) => (value ? (value.slice(0, 16) as ISODateTimeString) : undefined);
+// The pickers show and edit wall-clock time in the app zone; the store keeps the UTC instant.
+const toApiMinute = (value: string | undefined) => (value ? (appWallClockToUtc(value) ?? "") : "");
+const toInputMinute = (value: string) => (value ? (toAppWallClock(value) as ISODateTimeString) : undefined);
 
 export function SessionSettingsForm({
   session,
@@ -70,9 +73,13 @@ export function SessionSettingsForm({
   const t = useTranslations("instructor.sessions"),
     tPage = useTranslations("instructor.sessions.settingsPage"),
     tRuntime = useTranslations("importFirst.runtime"),
+    tRoot = useTranslations("instructor"),
     preview = useInstructorPreview(),
     router = useRouter(),
     navigation = useWorkspaceNavigation();
+  const busy = useRef(false);
+  const [creating, setCreating] = useState(false),
+    [createError, setCreateError] = useState<InstructorError | null>(null);
   const [settings, setSettings] = useState(session.settings),
     [revision, setRevision] = useState(session.revision),
     [command, setCommand] = useState<SessionCommand | null>(null),
@@ -100,35 +107,65 @@ export function SessionSettingsForm({
   const saveDisabled = readOnly || stale || checks.length > 0 || (!isNew && !dirty);
   const fields = { settings, onChange: change, isReadOnly: readOnly };
   const save = () =>
-    setCommand(
-      isNew
-        ? {
-            kind: ACT.CREATE,
-            sessionId: "",
-            expectedRevision: 0,
-            source: session.source,
-            classId: session.classId,
-            settings,
-            reason: "",
-            confirmed: false,
-          }
-        : {
-            kind: ACT.SAVE,
-            sessionId: session.id,
-            expectedRevision: revision,
-            settings,
-            reason: "",
-            confirmed: false,
-          },
+    setCommand({
+      kind: ACT.SAVE,
+      sessionId: session.id,
+      expectedRevision: revision,
+      settings,
+      reason: "",
+      confirmed: false,
+    });
+  // Creating a round needs no reason and no dialog: "Giao đề" opens it at once, "Lưu nháp" keeps it draft.
+  async function createRound(open: boolean) {
+    if (busy.current) return;
+    busy.current = true;
+    setCreating(true);
+    setCreateError(null);
+    const result = await preview.applySession(
+      {
+        kind: ACT.CREATE,
+        sessionId: "",
+        expectedRevision: 0,
+        source: session.source,
+        classId: session.classId,
+        settings,
+        open,
+        reason: "",
+        confirmed: true,
+      },
+      preview.generation,
     );
+    if (!result.ok) {
+      busy.current = false;
+      setCreating(false);
+      setCreateError(result.error);
+      return;
+    }
+    navigation?.markDirty(STUDIO_ROUTES.studioNewSession, false);
+    const created = result.model.assessmentSessions.at(-1);
+    if (created) router.push(STUDIO_ROUTES.studioSession(created.id));
+  }
   const actions = (
     <div className="flex flex-wrap gap-2 xl:flex-col xl:items-stretch">
-      <Button
-        variant="primary"
-        label={t(isNew ? "create" : "save")}
-        isDisabled={saveDisabled}
-        onClick={save}
-      />
+      {isNew ? (
+        <>
+          <Button
+            variant="primary"
+            label={t("create")}
+            isDisabled={saveDisabled}
+            isLoading={creating}
+            onClick={() => void createRound(true)}
+          />
+          <Button
+            variant="secondary"
+            label={t("saveDraft")}
+            isDisabled={saveDisabled || creating}
+            onClick={() => void createRound(false)}
+          />
+        </>
+      ) : (
+        <Button variant="primary" label={t("save")} isDisabled={saveDisabled} onClick={save} />
+      )}
       <Button label={t("previewSettings")} variant="secondary" onClick={() => setShowPreview(true)} />
       {!isNew && dirty ? (
         <Button
@@ -148,6 +185,11 @@ export function SessionSettingsForm({
         <SettingsToc />
       </div>
       <div className="min-w-0 space-y-5">
+        {createError ? (
+          <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
+            {tRoot(`errors.${createError}`)}
+          </p>
+        ) : null}
         {locked ? <p className="rounded-control bg-info-subtle p-3 text-sm">{t("locked")}</p> : null}
         {stale ? (
           <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
@@ -455,15 +497,10 @@ export function SessionSettingsForm({
               isNew ? STUDIO_ROUTES.studioNewSession : STUDIO_ROUTES.studioSession(session.id),
               false,
             );
-            if (isNew) {
-              const created = result.model.assessmentSessions.at(-1);
-              if (created) router.push(STUDIO_ROUTES.studioSession(created.id));
-            } else {
-              setRevision(
-                result.model.assessmentSessions.find((s) => s.id === session.id)?.revision ?? revision,
-              );
-              onDirtyChange?.(false);
-            }
+            setRevision(
+              result.model.assessmentSessions.find((s) => s.id === session.id)?.revision ?? revision,
+            );
+            onDirtyChange?.(false);
           }}
         />
       ) : null}

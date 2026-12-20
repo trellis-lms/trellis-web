@@ -8,7 +8,7 @@ import type { ContentArea } from "@/entities/instructor/questions/questionBank.t
  * students of the sample read and write the same rounds, hand-ins and results. Bump the version whenever a fixture or the model shape changes: a snapshot
  * of another version is dropped and the sample is seeded again.
  */
-export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 14, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
+export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 16, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
 const STORAGE_KEY = `${INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX}${INSTRUCTOR_PREVIEW_STORAGE.VERSION}`;
 
 export type InstructorPreviewSnapshot = {
@@ -71,8 +71,19 @@ export function readInstructorSnapshot(): InstructorPreviewSnapshot | null {
   }
 }
 
+/**
+ * Every version keeps its own key, so an old sample is never read by newer code but would also pile
+ * up until the browser's storage quota refuses the write that saves the teacher's work.
+ */
+function removeOtherVersions(): void {
+  for (const key of Object.keys(window.localStorage))
+    if (key.startsWith(INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX) && key !== STORAGE_KEY)
+      window.localStorage.removeItem(key);
+}
+
 export function writeInstructorSnapshot(snapshot: InstructorPreviewSnapshot): void {
   try {
+    removeOtherVersions();
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
     // Quota exceeded or storage blocked: the sample keeps working for this page view.

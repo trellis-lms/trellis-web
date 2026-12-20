@@ -6,7 +6,7 @@
     "messages": "Tin nhắn",
     "notes": "Ghi chú",
     "bookmarks": "Đã lưu",
-    "learners": "Học viên",
+    "learners": "Học sinh",
     "grading": "Chấm bài",
     "analytics": "Phân tích",
     "assessments": "Bài kiểm tra",
@@ -117,7 +117,7 @@
       "analytics": "Phân tích"
     },
     "visibility": {
-      "visible": "Học viên xem được",
+      "visible": "Học sinh xem được",
       "hidden": "Ẩn"
     },
     "required": "Bắt buộc",
@@ -125,7 +125,7 @@
       "title": "Khóa học phụ trách",
       "description": "Các khóa học được phân công trong không gian giảng dạy của bạn.",
       "versions": "{count, plural, =0 {Chưa có bản xuất bản} other {# phiên bản}}",
-      "learners": "{count, plural, =0 {Chưa có học viên} other {# học viên}}",
+      "learners": "{count, plural, =0 {Chưa có học sinh} other {# học sinh}}",
       "updated": "Cập nhật {date}",
       "open": "Mở khóa học",
       "emptyTitle": "Chưa có khóa học được phân công",
@@ -225,14 +225,14 @@
     "note": "Progress is rebuilt in the background, so it can trail a few minutes behind what you just did."
   },
   "learnersPage": {
-    "title": "Học viên",
-    "description": "Tất cả học viên đã ghi danh vào khóa học bạn giảng dạy.",
+    "title": "Học sinh",
+    "description": "Tất cả học sinh đã ghi danh vào khóa học bạn giảng dạy.",
     "progress": "Tiến độ",
     "lastActive": "Hoạt động gần nhất {date}",
     "atRisk": "Cần chú ý",
-    "atRiskNote": "Được đánh dấu theo quy tắc để bạn xem xét. Đây không phải là quyết định về học viên.",
+    "atRiskNote": "Được đánh dấu theo quy tắc để bạn xem xét. Đây không phải là quyết định về học sinh.",
     "message": "Nhắn tin",
-    "emptyTitle": "Chưa có học viên",
-    "emptyDescription": "Học viên sẽ xuất hiện ở đây sau khi ghi danh."
+    "emptyTitle": "Chưa có học sinh",
+    "emptyDescription": "Học sinh sẽ xuất hiện ở đây sau khi ghi danh."
   }
 }

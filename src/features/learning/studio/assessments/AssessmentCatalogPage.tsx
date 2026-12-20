@@ -27,7 +27,7 @@ const isTab = (value: string): value is ExamCatalogTab => Object.values<string>(
 type Focus = (typeof ROUND_FOCUS)[keyof typeof ROUND_FOCUS];
 
 /** The teacher's exams: what needs attention, each exam as a card, and every round. */
-export function AssessmentCatalogPage({ initialTab }: { initialTab?: string }) {
+export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: string; classId?: string }) {
   const t = useTranslations("instructor.exams"),
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
@@ -46,6 +46,9 @@ export function AssessmentCatalogPage({ initialTab }: { initialTab?: string }) {
     [ROUND_FOCUS.READY]: rounds.reduce((sum, round) => sum + round.progress.ready, 0),
   };
   const canWrite = instructorCan(preview.persona, C.ASSESSMENT_WRITE);
+  const forClass = preview.model.teachingCohorts.find(
+    (cohort) => cohort.id === classId && cohort.instructorId === preview.userId && !cohort.personal.archived,
+  );
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -72,6 +75,21 @@ export function AssessmentCatalogPage({ initialTab }: { initialTab?: string }) {
         ) : null}
       </header>
 
+      {forClass ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface-sunken p-4">
+          <div className="min-w-0">
+            <p className="font-semibold break-words">{t("forClassTitle", { name: forClass.name })}</p>
+            <p className="mt-1 text-sm text-fg-muted">{t("forClassNote")}</p>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            label={t("forClassClear")}
+            href={STUDIO_ROUTES.studioAssessments}
+          />
+        </div>
+      ) : null}
+
       <AttentionStrip
         counts={counts}
         onSelect={(next) => {
@@ -96,7 +114,7 @@ export function AssessmentCatalogPage({ initialTab }: { initialTab?: string }) {
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {exams.map((summary) => (
               <li key={summary.exam.id} className="min-w-0">
-                <ExamCard summary={summary} />
+                <ExamCard summary={summary} classId={forClass?.id} />
               </li>
             ))}
           </ul>

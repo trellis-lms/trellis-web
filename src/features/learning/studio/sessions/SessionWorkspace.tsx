@@ -1,7 +1,7 @@
 "use client";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { canReadSession, canManageSession } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -15,6 +15,7 @@ import type {
   SessionCommand,
   SessionAction,
 } from "@/entities/instructor/sessions/assessmentSession.types";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "./SessionCommandDialog";
 import { SessionRail } from "./hub/SessionRail";
@@ -37,7 +38,9 @@ export function SessionWorkspace({
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
   const [command, setCommand] = useState<SessionCommand | null>(null),
-    [share, setShare] = useState(false);
+    [share, setShare] = useState(false),
+    [openError, setOpenError] = useState<InstructorError | null>(null);
+  const opening = useRef(false);
   const session = preview.model.assessmentSessions.find(
     (s) => s.id === sessionId && canReadSession(preview.model, preview.persona, s, preview.userId),
   );
@@ -49,6 +52,18 @@ export function SessionWorkspace({
     if (session.state === S.SCHEDULED) actions.push(A.OPEN, A.CANCEL);
     if (session.state === S.OPEN) actions.push(A.CLOSE, A.CANCEL);
     if (session.state === S.CLOSED) actions.push(A.ARCHIVE);
+  }
+  // Opening or scheduling a round nobody has started changes no one's work, so it needs no reason.
+  async function openWithoutReason(kind: typeof A.OPEN | typeof A.SCHEDULE) {
+    if (!session || opening.current) return;
+    opening.current = true;
+    setOpenError(null);
+    const result = await preview.applySession(
+      { kind, sessionId: session.id, expectedRevision: session.revision, reason: "", confirmed: true },
+      preview.generation,
+    );
+    opening.current = false;
+    if (!result.ok) setOpenError(result.error);
   }
   const sourceTitle = deliverySnapshot(preview.model, session)?.title ?? "";
   const sections = [...SESSION_SECTIONS];
@@ -62,13 +77,11 @@ export function SessionWorkspace({
         actions={actions}
         onShare={() => setShare(true)}
         onAction={(kind) => {
-          if (
-            kind === A.SCHEDULE ||
-            kind === A.OPEN ||
-            kind === A.CLOSE ||
-            kind === A.CANCEL ||
-            kind === A.ARCHIVE
-          )
+          if (kind === A.SCHEDULE || kind === A.OPEN) {
+            void openWithoutReason(kind);
+            return;
+          }
+          if (kind === A.CLOSE || kind === A.CANCEL || kind === A.ARCHIVE)
             setCommand({
               kind,
               sessionId: session.id,
@@ -79,6 +92,11 @@ export function SessionWorkspace({
         }}
       />
       <main className="min-w-0 space-y-5">
+        {openError ? (
+          <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
+            {tRoot(`errors.${openError}`)}
+          </p>
+        ) : null}
         {section !== "overview" ? (
           <header>
             <h2 className="text-xl font-semibold">{tHub(`nav.${section}`)}</h2>

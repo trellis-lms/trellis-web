@@ -15,6 +15,7 @@ import {
   CLASS_INVITATION_STATES as I,
   PERSONAL_CLASS_ACTIONS as A,
 } from "@/entities/instructor/groups/teachingGroups.constants";
+import { formatInviteCode } from "@/entities/instructor/groups/inviteCode.utils";
 import type { PersonalClassCommand, TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
@@ -93,7 +94,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             <p className="text-xs text-fg-muted">
               {t("teacher", { name: group.instructorName })}
               {insights.lastActivity
-                ? ` · ${t("lastActivity", { time: formatRelativeTime(insights.lastActivity, locale) })}`
+                ? ` · ${t("lastActivity", { time: formatRelativeTime(insights.lastActivity, locale, new Date(preview.classNow)) })}`
                 : ""}
             </p>
           </div>
@@ -116,7 +117,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
               variant="primary"
               icon={<Icon icon={Send} size="sm" />}
               label={t("assignExam")}
-              href={STUDIO_ROUTES.studioAssessments}
+              href={STUDIO_ROUTES.studioAssessmentsForClass(group.id)}
             />
           </div>
         ) : null}
@@ -172,7 +173,11 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                           <span className="block text-xs text-fg-muted">
                             {member.lastSubmittedAt
                               ? t("lastSubmitted", {
-                                  time: formatRelativeTime(member.lastSubmittedAt, locale),
+                                  time: formatRelativeTime(
+                                    member.lastSubmittedAt,
+                                    locale,
+                                    new Date(preview.classNow),
+                                  ),
                                 })
                               : t("neverSubmitted")}
                           </span>
@@ -183,7 +188,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                           {t("handedIn", { submitted: member.submitted, total: member.assigned })}
                         </span>
                         <ProgressBar
-                          label={t("submissionRate")}
+                          label={t("handedIn", { submitted: member.submitted, total: member.assigned })}
                           isLabelHidden
                           value={member.submitted}
                           max={Math.max(member.assigned, 1)}
@@ -195,6 +200,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                       <span
                         className={`text-sm font-semibold ${grade === null ? "text-fg-muted" : scoreTone(grade, GRADE_SCALE)}`}
                       >
+                        <span className="sr-only">{t("memberScore")}</span>
                         {grade === null ? "—" : t("gradeValue", { score: grade })}
                         {member.pending ? (
                           <span className="block text-xs font-normal text-warning">
@@ -281,7 +287,9 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                   return (
                     <li key={invite.id} className="space-y-2 rounded-control bg-surface-sunken p-3">
                       <span className="flex items-center justify-between gap-2">
-                        <code className="font-mono text-sm font-semibold break-all">{invite.code}</code>
+                        <code className="font-mono text-sm font-semibold break-all">
+                          {formatInviteCode(invite.code)}
+                        </code>
                         <Badge
                           variant={state === I.PENDING ? "success" : "neutral"}
                           label={t(`invitationStates.${state}`)}
@@ -298,7 +306,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                             label={t(copied === invite.id ? "copied" : "copyCode")}
                             onClick={async () => {
                               try {
-                                await navigator.clipboard.writeText(invite.code);
+                                await navigator.clipboard.writeText(formatInviteCode(invite.code));
                                 setCopied(invite.id);
                               } catch {
                                 setCopied(null);

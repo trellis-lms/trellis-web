@@ -11,6 +11,7 @@ import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import type { ClassInsights } from "./classInsights.utils";
 
 const AVATAR_STACK = 4;
@@ -19,7 +20,8 @@ const PERCENT = 100;
 /** A class on the list: who is in it, what it was given, and how it is doing. */
 export function ClassCard({ group, insights }: { group: TeachingCohort; insights: ClassInsights }) {
   const t = useTranslations("teaching.classes"),
-    locale = useLocale() as Locale;
+    locale = useLocale() as Locale,
+    preview = useInstructorPreview();
   const shown = group.members.slice(0, AVATAR_STACK);
   const average = insights.share === null ? null : insights.share * GRADE_SCALE;
   return (
@@ -99,7 +101,9 @@ export function ClassCard({ group, insights }: { group: TeachingCohort; insights
             {insights.pending
               ? t("pendingPapers", { count: insights.pending })
               : insights.lastActivity
-                ? t("lastActivity", { time: formatRelativeTime(insights.lastActivity, locale) })
+                ? t("lastActivity", {
+                    time: formatRelativeTime(insights.lastActivity, locale, new Date(preview.classNow)),
+                  })
                 : null}
           </span>
         </span>

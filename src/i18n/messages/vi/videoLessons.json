@@ -77,9 +77,9 @@
     "submit": "Giao bài",
     "quiz": "Bài kiểm tra cuối bài",
     "quizNote": "Không bắt buộc. Học sinh làm sau khi xong các bước; bài học chỉ tính là hoàn thành khi đã nộp bài này.",
-    "quizPickClasses": "Chọn lớp trước để xem các lần giao đề dùng được.",
+    "quizPickClasses": "Chọn lớp trước để xem đề đã giao dùng được.",
     "quizNone": "Không có bài kiểm tra",
-    "quizEmpty": "Chưa có lần giao đề nào đang mở cho tất cả các lớp đã chọn."
+    "quizEmpty": "Chưa có đề nào đang mở cho tất cả các lớp đã chọn."
   },
   "steps": {
     "watch": {
@@ -106,7 +106,7 @@
     "toList": "Tất cả bài học video",
     "figures": "{sentences} câu chính · {words} từ · {assignments, plural, =0 {chưa giao lớp nào} other {đã giao # lần}}",
     "assign": "Giao bài",
-    "assignmentsTitle": "Các lần giao",
+    "assignmentsTitle": "Đã giao cho lớp",
     "noAssignmentsTitle": "Chưa giao cho lớp nào",
     "noAssignmentsNote": "Giao bài học cho một lớp để theo dõi tiến độ của từng học sinh tại đây.",
     "sentencesTitle": "Câu chính",

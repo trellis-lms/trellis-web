@@ -58,7 +58,7 @@
     "personal": "个人班级",
     "invitations": "学员邀请",
     "invite": "创建邀请码",
-    "inviteNote": "模拟邀请码仅适用于本班级，按所示日期到期且只能使用一次。请分享给另一名符合条件的模拟学员；邀请码不会授予教学权限。",
+    "inviteNote": "邀请码仅适用于本班级，按所示日期到期且只能使用一次。请发给您想邀请的学生；邀请码不会授予教学权限。",
     "noInvitations": "暂无邀请。创建邀请码邀请第一名学员。",
     "invitationStates": {
       "pending": "待接受",
@@ -87,6 +87,7 @@
       "average": "平均分",
       "submissionRate": "交卷率"
     },
+    "memberScore": "分数",
     "gradeValue": "{score, number, ::.#}/10",
     "submissionRate": "交卷率",
     "percent": "{value}%",

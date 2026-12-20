@@ -15,8 +15,14 @@ import { canManageSession } from "@/entities/instructor/sessions/assessmentSessi
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionSettingsForm } from "./SessionSettingsForm";
-/** `assessmentId` preselects that exam (its latest revision) when it arrives from the exam list. */
-export function NewSessionPage({ assessmentId }: { assessmentId?: string }) {
+/** `assessmentId` preselects that exam (its latest revision) and `classId` that class, when they arrive from the exam or class page. */
+export function NewSessionPage({
+  assessmentId,
+  classId: initialClassId,
+}: {
+  assessmentId?: string;
+  classId?: string;
+}) {
   const t = useTranslations("instructor.sessions"),
     tExams = useTranslations("instructor.exams"),
     tRuntime = useTranslations("importFirst.runtime"),
@@ -46,7 +52,7 @@ export function NewSessionPage({ assessmentId }: { assessmentId?: string }) {
   const classes = preview.model.teachingCohorts.filter(
     (c) => c.personal && !c.personal.archived && c.instructorId === preview.userId,
   );
-  const [classId, setClassId] = useState(""),
+  const [classId, setClassId] = useState(() => classes.find((c) => c.id === initialClassId)?.id ?? ""),
     [pendingClass, setPendingClass] = useState<string | null>(null);
   const requested = sources.findLast((s) => s.source.assessmentId === assessmentId);
   const [selected, setSelected] = useState(requested?.key ?? sources[0]?.key ?? ""),
@@ -106,6 +112,7 @@ export function NewSessionPage({ assessmentId }: { assessmentId?: string }) {
             },
             participants: [],
             releases: [],
+            link: { code: "", enabled: false },
           }}
         />
       )}

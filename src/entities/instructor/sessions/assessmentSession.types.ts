@@ -16,6 +16,7 @@ import type {
   SESSION_GROUP_ORDER,
   SESSION_KEYBOARDS,
   SESSION_IDENTITY_FIELDS,
+  SESSION_PARTICIPANT_VIA,
 } from "./assessmentSession.constants";
 export type SessionState = (typeof SESSION_STATES)[keyof typeof SESSION_STATES];
 export type SessionError = (typeof SESSION_ERRORS)[keyof typeof SESSION_ERRORS];
@@ -24,6 +25,9 @@ export type SessionChannel = (typeof SESSION_CHANNELS)[number];
 export type SessionKeyboard = (typeof SESSION_KEYBOARDS)[keyof typeof SESSION_KEYBOARDS];
 export type SessionIdentityField = (typeof SESSION_IDENTITY_FIELDS)[keyof typeof SESSION_IDENTITY_FIELDS];
 /** How the paper is delivered and protected; the mock's proposal for the future exam contract. */
+export type SessionParticipantVia = (typeof SESSION_PARTICIPANT_VIA)[keyof typeof SESSION_PARTICIPANT_VIA];
+/** The public address of a round: `/t/<code>`. Turning it off or replacing the code stops the old one. */
+export type SessionLink = { code: string; enabled: boolean };
 export type SessionDelivery = {
   computerLab: boolean;
   password: string;
@@ -65,6 +69,10 @@ export type SessionParticipant = {
   name?: string;
   cohortId?: string;
   attemptIds?: string[];
+  /** Set when the person came in through the round's link and is not on the class roster. */
+  via?: SessionParticipantVia;
+  /** A guest's optional email, kept only so the teacher can send the result. */
+  email?: string;
   restricted: boolean;
   invalidated: boolean;
   started: boolean;
@@ -94,6 +102,7 @@ export type AssessmentSession = SessionSourceRef & {
   settings: SessionSettings;
   participants: SessionParticipant[];
   releases: SessionRelease[];
+  link: SessionLink;
 };
 export type SessionCommand = {
   sessionId: string;
@@ -106,6 +115,8 @@ export type SessionCommand = {
       source: AssessmentSource;
       classId?: string;
       settings: SessionSettings;
+      /** Assign: open the new round at once (or schedule it when `opensAt` is still ahead). */
+      open?: boolean;
     }
   | { kind: typeof SESSION_ACTIONS.SAVE; settings: SessionSettings }
   | {
@@ -123,5 +134,11 @@ export type SessionCommand = {
     }
   | { kind: typeof SESSION_ACTIONS.RELEASE; learnerIds: string[]; signatures: Record<string, string> }
   | { kind: typeof SESSION_ACTIONS.ALIAS; learnerId: string; alias: string }
+  | {
+      kind:
+        | typeof SESSION_ACTIONS.LINK_ON
+        | typeof SESSION_ACTIONS.LINK_OFF
+        | typeof SESSION_ACTIONS.LINK_REPLACE;
+    }
 );
 export type SessionSection = "overview" | "settings" | "results" | "insights";

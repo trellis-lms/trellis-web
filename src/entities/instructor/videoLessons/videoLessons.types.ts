@@ -30,6 +30,8 @@ export type VideoAssignment = {
   cohortIds: string[];
   opensAt: string;
   dueAt: string;
+  /** IANA zone the teacher chose the times in; the instants above are UTC. */
+  timeZone: string;
   steps: VideoStep[];
   /** An exam round of the same classes the student hands in after the steps; the lesson is done only then. */
   quizSessionId?: string;
@@ -70,6 +72,7 @@ export type VideoLessonCommand =
       cohortIds: string[];
       opensAt: string;
       dueAt: string;
+      timeZone?: string;
       steps: VideoStep[];
       quizSessionId?: string;
     };

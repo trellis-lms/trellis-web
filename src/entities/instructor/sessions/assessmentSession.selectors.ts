@@ -495,6 +495,13 @@ export function sessionParticipantProfile(
   p: SessionParticipant,
 ) {
   return p.userId && p.cohortId
-    ? { id: p.learnerId, learnerUserId: p.userId, name: p.name ?? p.alias, cohortId: p.cohortId, email: "" }
+    ? {
+        id: p.learnerId,
+        learnerUserId: p.userId,
+        name: p.name ?? p.alias,
+        cohortId: p.cohortId,
+        email: p.email ?? "",
+        via: p.via,
+      }
     : null;
 }

@@ -20,6 +20,7 @@ export const NAMESPACES = [
   "examBuilder",
   "teaching",
   "importFirst",
+  "examLink",
   "workbooks",
   "richText",
   "learnerReview",

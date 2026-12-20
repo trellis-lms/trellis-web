@@ -1,3 +1,4 @@
+import { APP_TIME_ZONE } from "@/shared/constants/time";
 export const SESSION_STATES = {
   DRAFT: "draft",
   SCHEDULED: "scheduled",
@@ -29,7 +30,18 @@ export const SESSION_ACTIONS = {
   ALIAS: "sessionAliasChanged",
   RELEASE: "sessionReleased",
   INVALIDATE: "sessionInvalidated",
+  LINK_ON: "sessionLinkOn",
+  LINK_OFF: "sessionLinkOff",
+  LINK_REPLACE: "sessionLinkReplaced",
 } as const;
+/** Link commands change who may enter, not anyone's work, so they need no reason and keep the revision. */
+export const SESSION_LINK_ACTIONS: ReadonlySet<string> = new Set([
+  SESSION_ACTIONS.LINK_ON,
+  SESSION_ACTIONS.LINK_OFF,
+  SESSION_ACTIONS.LINK_REPLACE,
+]);
+/** How a person got onto a round besides the class roster: a guest has no account. */
+export const SESSION_PARTICIPANT_VIA = { LINK: "link", GUEST: "guest" } as const;
 export const SESSION_ERRORS = {
   STATE: "sessionState",
   PREFLIGHT: "sessionPreflight",
@@ -53,7 +65,8 @@ export const PARTICIPATION = {
   INVALIDATED: "invalidated",
 } as const;
 export const SESSION_SECTIONS = ["overview", "settings", "results", "insights"] as const;
-export const SESSION_TIMEZONE = "UTC";
+/** The zone the round's times are meant in; the instants themselves are stored in UTC. */
+export const SESSION_TIMEZONE = APP_TIME_ZONE;
 export const SESSION_FILTER_ALL = "all";
 
 export const SESSION_FIELDS = {

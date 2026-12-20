@@ -99,6 +99,7 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
         mode: session.settings.mode,
         state: session.state,
         opensAt: session.settings.opensAt,
+        publishedAt: session.publishedAt ?? "",
         closesAt: session.settings.closesAt,
         dueAt: session.settings.dueAt,
         lateSubmission: session.settings.lateSubmission,

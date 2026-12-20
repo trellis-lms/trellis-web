@@ -29,10 +29,15 @@ import type {
 } from "@/entities/instructor/questions/questionAuthoring.types";
 import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
-import type { DefinitionCommand } from "@/entities/learning/assessment/assessmentDefinition.types";
+import type {
+  CopyExamQuestionsCommand,
+  CopyExamQuestionsResult,
+  DefinitionCommand,
+} from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
 import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
 import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
+import type { ExamLinkJoinResult } from "@/entities/learning/assessment/examLink.preview";
 import type { ChatCommand, ChatResult } from "@/entities/messaging/messaging.types";
 import type { ImportCommand, ImportResult } from "@/entities/learning/contentImport/contentImport.types";
 export type InstructorContextValue = {
@@ -40,6 +45,7 @@ export type InstructorContextValue = {
   importContent: (command: ImportCommand, generation: string, area: ContentArea) => Promise<ImportResult>;
   publishDefinition: (command: DefinitionCommand, generation: number) => InstructorResult;
   saveExam: (command: SaveExamCommand, generation: number) => SaveExamResult;
+  copyExamQuestions: (command: CopyExamQuestionsCommand, generation: number) => CopyExamQuestionsResult;
   userId: string;
   classNow: string;
   selectedBanks: Record<ContentArea, string>;
@@ -57,6 +63,8 @@ export type InstructorContextValue = {
   /** One message command from one person on the shared store: the teacher and the students read the same threads. */
   applyChat: (command: ChatCommand, viewerId: string) => ChatResult;
   joinPersonalClass: (code: string) => InstructorResult;
+  /** Seats the signed-in person on the round an exam link opens, whether or not they are in its class. */
+  joinExamLink: (code: string) => ExamLinkJoinResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
   /** The signed-in student's work on a video lesson of one of their classes. */

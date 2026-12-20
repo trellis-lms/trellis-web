@@ -85,12 +85,13 @@ const REMOVED_FROM_EVENING = "1024";
 const invitation = (
   classId: string,
   number: number,
+  code: string,
   state: ClassInvitation["state"],
   expiresAt: string,
   acceptedBy: string | null = null,
 ): ClassInvitation => ({
   id: `${classId}-invite-${number}`,
-  code: `${classId}-invite-${number}`.toUpperCase(),
+  code,
   expiresAt,
   state,
   acceptedBy,
@@ -161,11 +162,18 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
           invitation(
             CLASSROOM_IDS.CLASS_IT,
             1,
+            "K7Q4MP",
             CLASS_INVITATION_STATES.ACCEPTED,
             "2026-11-12T02:00:00Z",
             "1036",
           ),
-          invitation(CLASSROOM_IDS.CLASS_IT, 2, CLASS_INVITATION_STATES.PENDING, "2026-12-09T02:00:00Z"),
+          invitation(
+            CLASSROOM_IDS.CLASS_IT,
+            2,
+            "TW8H3R",
+            CLASS_INVITATION_STATES.PENDING,
+            "2026-12-09T02:00:00Z",
+          ),
         ],
       ),
       personalClass(
@@ -175,8 +183,20 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
         "Nhóm luyện viết và từ vựng cho kỳ thi IELTS.",
         IELTS_MEMBERS,
         [
-          invitation(CLASSROOM_IDS.CLASS_IELTS, 1, CLASS_INVITATION_STATES.REVOKED, "2026-11-20T02:00:00Z"),
-          invitation(CLASSROOM_IDS.CLASS_IELTS, 2, CLASS_INVITATION_STATES.EXPIRED, "2026-11-28T02:00:00Z"),
+          invitation(
+            CLASSROOM_IDS.CLASS_IELTS,
+            1,
+            "N5DX9C",
+            CLASS_INVITATION_STATES.REVOKED,
+            "2026-11-20T02:00:00Z",
+          ),
+          invitation(
+            CLASSROOM_IDS.CLASS_IELTS,
+            2,
+            "B2YF6J",
+            CLASS_INVITATION_STATES.EXPIRED,
+            "2026-11-28T02:00:00Z",
+          ),
         ],
       ),
       personalClass(

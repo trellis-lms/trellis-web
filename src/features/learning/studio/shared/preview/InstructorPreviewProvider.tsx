@@ -4,9 +4,12 @@ import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.p
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
+import { joinRoundByLink } from "@/entities/learning/assessment/examLink.preview";
+import { RUNTIME_ERRORS } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { markInboxRead } from "@/entities/instructor/inbox/inbox.preview";
 import { applyChatCommand } from "@/entities/messaging/messaging.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
+import { copyExamQuestions } from "@/entities/learning/assessment/assessmentCopy.preview";
 import type { ReactNode } from "react";
 import { InstructorContext } from "./InstructorPreviewContext";
 import { useInstructorModel } from "./useInstructorModel";
@@ -99,6 +102,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           command.questionRevisionIds.some(questions.hasUnsavedQuestion)
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
+        copyExamQuestions: (command, generation) => store.run(command, generation, copyExamQuestions),
         saveExam: (command, generation) =>
           store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
@@ -159,6 +163,18 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             store.getModel(),
             code,
             { ...currentLearnerIdentity(), id: learnerMemberId(currentLearnerIdentity().id) },
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        joinExamLink: (code) => {
+          if (!canActAsLearner()) return { ok: false, error: RUNTIME_ERRORS.ACCESS };
+          const identity = currentLearnerIdentity(),
+            memberId = learnerMemberId(identity.id);
+          const result = joinRoundByLink(
+            store.getModel(),
+            { code, taker: { userId: memberId, name: identity.name, guest: false }, memberId },
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);

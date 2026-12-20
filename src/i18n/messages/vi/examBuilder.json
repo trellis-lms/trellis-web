@@ -128,7 +128,7 @@
     "issues": "Lỗi",
     "byType": "Theo loại",
     "issuesWarning": "Còn {count} câu cần sửa trước khi lưu được đề này.",
-    "readyNote": "Mọi câu đều có đáp án. Học viên sẽ thấy đề giống phần xem trước.",
+    "readyNote": "Mọi câu đều có đáp án. Học sinh sẽ thấy đề giống phần xem trước.",
     "back": "Sửa tiếp",
     "save": "Lưu đề thi",
     "saved": "Đã lưu đề “{title}” (bản mô phỏng: chưa lưu thật)",
@@ -169,7 +169,7 @@
     "answerCode": "Đáp án: Hà Nội",
     "answerText": "Đáp án câu điền từ",
     "explanationCode": "Lời giải: …",
-    "explanationText": "Hiện cho học viên sau khi chấm"
+    "explanationText": "Hiện cho học sinh sau khi chấm"
   },
   "toasts": {
     "notFound": "Không có câu {number}",

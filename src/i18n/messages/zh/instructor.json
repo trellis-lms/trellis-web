@@ -369,7 +369,7 @@
     "confirmationImpact": "为固定的提交版本与量表追加评分。学员仅在获授权且符合策略的公布后看到反馈。",
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
-    "confirmRecord": "在预览中记录分数"
+    "confirmRecord": "记录分数"
   },
   "management": {
     "title": "学生",
@@ -378,7 +378,7 @@
     "group": "班级",
     "reason": "原因",
     "confirm": "我已核对学生及此操作的影响。",
-    "confirmAction": "在预览中确认",
+    "confirmAction": "确认",
     "policy": "此操作仅更改学生在班级中的学习权限，不会删除数据。",
     "suspendImpact": "暂停该学生在本班的学习权限。账号、班级成员身份和已记录的成绩保持不变。",
     "historyImpact": "保留历史并记录本次变更原因。",
@@ -469,7 +469,10 @@
       "sessionAliasChanged": "更改准考别名",
       "sessionReleased": "发布结果",
       "sessionInvalidated": "使结果失效",
-      "sessionGradeAdjusted": "调整场次评分"
+      "sessionGradeAdjusted": "调整场次评分",
+      "sessionLinkOn": "开启做题链接",
+      "sessionLinkOff": "关闭做题链接",
+      "sessionLinkReplaced": "更换做题链接"
     },
     "outcomes": {
       "success": "成功",
@@ -534,7 +537,8 @@
   },
   "sessions": {
     "title": "测评场次",
-    "create": "创建场次",
+    "create": "布置考试",
+    "saveDraft": "保存草稿",
     "back": "全部场次",
     "name": "场次名称",
     "source": "已发布的测评",
@@ -545,8 +549,8 @@
     "instructions": "作答说明",
     "notice": "开始前通知",
     "paperHeader": "试卷页眉",
-    "opensAt": "开放时间（UTC）",
-    "closesAt": "结束时间（UTC）",
+    "opensAt": "开放时间",
+    "closesAt": "结束时间",
     "duration": "时长（分钟）",
     "attempts": "作答次数上限",
     "unlimited": "不限",
@@ -582,11 +586,11 @@
     "selectVisible": "仅选择可见行（{count}）",
     "selection": "已选择 {count} 名参与者",
     "share": "分享受保护的链接",
-    "shareNote": "此教师链接需要已有权限，不会报名或授权，也不会发送邮件或短信。",
+    "shareNote": "任何拿到此链接的人都可以做这份试卷：已登录的人直接进入，无需加入班级；访客只需输入姓名。他们的答卷会和班级的提交一起显示在本场考试中。",
     "copy": "复制链接",
     "copied": "链接已复制。",
-    "copyFailed": "无法复制，请手动选择链接。",
-    "qr": "受保护链接二维码",
+    "copyFailed": "无法复制，请选中链接后手动复制。",
+    "qr": "考试链接二维码",
     "impact": "确认前请检查受影响的参与者及后果。现有作答和历史将保留。",
     "alias": "准考别名",
     "score": "分数",
@@ -649,7 +653,10 @@
       "sessionAliasChanged": "更改准考别名",
       "sessionReleased": "发布结果",
       "sessionInvalidated": "使结果失效",
-      "sessionGradeAdjusted": "调整场次评分"
+      "sessionGradeAdjusted": "调整场次评分",
+      "sessionLinkOn": "开启做题链接",
+      "sessionLinkOff": "关闭做题链接",
+      "sessionLinkReplaced": "更换做题链接"
     },
     "belowHalf": "低于 50%",
     "middleBand": "50% 至低于 80%",
@@ -862,10 +869,24 @@
     "audienceCheck": "请至少选择一名已报名且符合条件的学员。",
     "sourceCheck": "固定的题目、测评版本和必需评分指南必须可用。",
     "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限。",
-    "windowCheck": "请按时间顺序提供两个 UTC 时间，或同时留空。",
+    "windowCheck": "请按时间顺序提供两个时间，或同时留空。",
     "disclosureCheck": "请检查发布规则和分数门槛。",
     "resourcesCheck": "说明图片必须在本课程中仍然可用。",
-    "deliveryCheck": "请至少选择一种键盘，并确保密码不超过长度限制。"
+    "deliveryCheck": "请至少选择一种键盘，并确保密码不超过长度限制。",
+    "shareSwitch": "允许通过链接做题",
+    "shareOn": "已开启。考试开放期间，任何有链接的人都可以做题。",
+    "shareOff": "已关闭。重新开启前，链接无法打开。",
+    "shareLink": "做题链接",
+    "shareCode": "代码：{code}",
+    "shareReplace": "更换链接",
+    "shareReplaceConfirm": "立即更换",
+    "shareReplaceCancel": "保持不变",
+    "shareReplaceNote": "旧链接将失效。已完成的答卷会保留。",
+    "shareFailed": "无法保存更改，请重试。",
+    "via": {
+      "guest": "访客",
+      "link": "通过链接"
+    }
   },
   "exams": {
     "title": "试卷",
@@ -931,10 +952,31 @@
       "questionsTitle": "试卷题目",
       "missingQuestion": "题目已不在题库中",
       "points": "{points, number, ::.##} 分",
-      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}"
+      "averageValue": "{score, number, ::.#}/{maximum, number, ::.##}",
+      "assignTitle": "布置给班级",
+      "assignNote": "选择接收“{title}”的班级。时间和设置在下一步填写。",
+      "assignClass": "班级",
+      "assignPick": "选择班级",
+      "assignContinue": "继续",
+      "cancel": "取消",
+      "students": "{count} 名学生",
+      "noClass": "你还没有有效的班级。试卷会保留在列表中，想布置时再创建班级。",
+      "createClass": "创建班级",
+      "useQuestions": "使用题目",
+      "useTitle": "使用本试卷的题目",
+      "useNote": "勾选要使用的题目。本试卷保持不变。",
+      "useTarget": "加入到",
+      "useTargetNote": "只列出同一题库的试卷。已有试卷会生成新版本，已布置的轮次保留原版本。",
+      "useNewExam": "新试卷",
+      "useNewTitle": "新试卷名称",
+      "useConfirm": "加入题目",
+      "useDone": "已将 {count} 道题加入“{title}”。"
     },
     "allRounds": "全部布置",
     "bank": "题库",
-    "pickBank": "选择一个题库"
+    "pickBank": "选择一个题库",
+    "forClassTitle": "为 {name} 选择试卷",
+    "forClassNote": "在下方选择一份试卷；下一步已选好班级。",
+    "forClassClear": "显示全部试卷"
   }
 }

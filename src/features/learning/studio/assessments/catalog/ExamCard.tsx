@@ -8,13 +8,13 @@ import { ClipboardCheck, Gamepad2 } from "@/ui/icons/lucide";
 import type { ExamSummary } from "./examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
 
-/** An exam on the catalog: what it is, how often it was handed out, and how much has come back. */
-export function ExamCard({ summary }: { summary: ExamSummary }) {
+/** An exam on the catalog: what it is, how often it was handed out, and how much has come back. With `classId` it leads to that class's assign form. */
+export function ExamCard({ summary, classId }: { summary: ExamSummary; classId?: string }) {
   const t = useTranslations("instructor.exams");
   const { exam, latest, games } = summary;
   return (
     <Link
-      href={STUDIO_ROUTES.studioExam(exam.id)}
+      href={classId ? STUDIO_ROUTES.studioNewSessionFor(exam.id, classId) : STUDIO_ROUTES.studioExam(exam.id)}
       className="group flex h-full min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 transition-colors duration-fast hover:border-border-strong"
     >
       <span className="flex min-w-0 items-start gap-3">

@@ -1,4 +1,8 @@
-import type { InstructorScope } from "@/entities/instructor/model/instructor.types";
+import type {
+  InstructorError,
+  InstructorModel,
+  InstructorScope,
+} from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
 import type { SCORING_POLICIES } from "./scoring.constants";
 export type StandaloneAssessmentSource = {
@@ -36,3 +40,15 @@ export type DefinitionCommand = {
   totalPoints: number;
   rubricLabel: string;
 };
+/** Takes questions of one exam into another exam of the same owner (a new revision) or into a new exam. */
+export type CopyExamQuestionsCommand = {
+  kind: typeof DEFINITION_ACTIONS.COPY_QUESTIONS;
+  sourceAssessmentId: string;
+  /** Question revisions of the source exam's latest revision. */
+  questionRevisionIds: string[];
+  /** The exam that receives the questions; `null` makes a new exam named `newTitle`. */
+  targetAssessmentId: string | null;
+  newTitle: string;
+};
+export type CopyExamQuestionsResult =
+  { ok: true; model: InstructorModel; assessmentId: string } | { ok: false; error: InstructorError };

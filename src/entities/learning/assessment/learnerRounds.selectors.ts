@@ -19,6 +19,8 @@ export type LearnerRound = {
   classId: string | undefined;
   className: string | undefined;
   opensAt: string;
+  /** When the teacher opened it; a round with no opening time is announced at this moment. */
+  publishedAt?: string;
   closesAt: string;
   dueAt: string;
   status: LearnerRoundStatus;
@@ -73,6 +75,7 @@ export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: st
         classId: delivery.classId,
         className: delivery.className,
         opensAt: delivery.opensAt,
+        publishedAt: delivery.publishedAt,
         closesAt: delivery.closesAt,
         dueAt: delivery.dueAt,
         status: statusOf(delivery, now),

@@ -12,20 +12,20 @@
     "proof": {
       "setupTitle": "Dựng xong một khoá trong",
       "setupBody": "Bắt đầu từ mẫu có sẵn thay vì một trang trắng.",
-      "reachTitle": "Học viên tiếp cận",
+      "reachTitle": "Học sinh tiếp cận",
       "reachBody": "Một phiên bản phục vụ cả lớp.",
       "insightTitle": "Bài nộp được tổng hợp trong",
       "insightBody": "Hàng chờ chấm và báo cáo phân tích cập nhật qua đêm."
     },
     "stepsTitle": "Một khoá học ra mắt thế nào",
-    "stepsSubtitle": "Bốn bước, mỗi bước có một cửa kiểm tra bạn nhìn thấy trước khi nội dung tới tay học viên.",
+    "stepsSubtitle": "Bốn bước, mỗi bước có một cửa kiểm tra bạn nhìn thấy trước khi nội dung tới tay học sinh.",
     "steps": {
       "designTitle": "Thiết kế đề cương",
       "designBody": "Chương, bài và mục tiêu đầu ra, soạn ở bản nháp mà không động tới phiên bản đã phát hành.",
       "publishTitle": "Qua vòng kiểm tra",
       "publishBody": "Thiếu mục tiêu, chương rỗng hay link hỏng sẽ chặn phát hành và nói rõ lý do.",
       "teachTitle": "Dạy theo phiên bản",
-      "teachBody": "Học viên ghi danh vào một phiên bản đóng băng, nên nội dung không đổi giữa kỳ.",
+      "teachBody": "Học sinh ghi danh vào một phiên bản đóng băng, nên nội dung không đổi giữa kỳ.",
       "measureTitle": "Đọc tín hiệu",
       "measureBody": "Tiến độ, lượt làm bài và cảnh báo nguy cơ, mỗi con số đều ghi rõ thời điểm tính."
     },
@@ -45,7 +45,7 @@
     "includedTitle": "Bạn nhận được",
     "plans": {
       "freeName": "Miễn phí",
-      "freeBody": "Đủ mọi thứ để học viên hoàn thành khoá học đầu tiên.",
+      "freeBody": "Đủ mọi thứ để học sinh hoàn thành khoá học đầu tiên.",
       "freeCta": "Bắt đầu học",
       "proName": "Pro",
       "proBody": "Cho người luyện tập mỗi ngày và cần bằng chứng về tiến bộ.",
@@ -91,8 +91,8 @@
     "readTime": "{minutes} phút",
     "items": {
       "gettingStartedTitle": "Bắt đầu với Trellis",
-      "gettingStartedBody": "Dựng khoá học đầu tiên, từ đề cương tới học viên ghi danh đầu tiên.",
-      "courseDesignTitle": "Thiết kế khoá học để học viên học hết",
+      "gettingStartedBody": "Dựng khoá học đầu tiên, từ đề cương tới học sinh ghi danh đầu tiên.",
+      "courseDesignTitle": "Thiết kế khoá học để học sinh học hết",
       "courseDesignBody": "Chia chương vừa sức, để nếu có bỏ ngang thì rơi vào tuần một chứ không phải tuần năm.",
       "assessmentDesignTitle": "Ra đề đáng để chấm",
       "assessmentDesignBody": "Phiên bản câu hỏi, ngân hàng đóng băng, và xử lý thế nào khi phát hiện một câu sai.",

@@ -139,7 +139,7 @@
   "educators": {
     "eyebrow": "Dành cho giảng viên",
     "title": "Giao video và bài luyện cho cả lớp",
-    "description": "Cùng những công cụ ấy, trong tay giảng viên: chọn nội dung, soạn câu hỏi và theo dõi từng học viên.",
+    "description": "Cùng những công cụ ấy, trong tay giảng viên: chọn nội dung, soạn câu hỏi và theo dõi từng học sinh.",
     "cta": "Mở Studio",
     "points": {
       "assign": {
@@ -175,7 +175,7 @@
       "notifications": "Thông báo",
       "signIn": "Đăng nhập"
     },
-    "note": "Trellis LMS — bản demo. Khoá học, số liệu và học viên trên trang này là dữ liệu mẫu."
+    "note": "Trellis LMS — bản demo. Khoá học, số liệu và học sinh trên trang này là dữ liệu mẫu."
   },
   "shelf": {
     "label": "Danh mục khoá học",

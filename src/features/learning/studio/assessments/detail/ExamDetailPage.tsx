@@ -8,7 +8,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { ArrowLeft, ClipboardCheck, Gamepad2, PenLine, Send } from "@/ui/icons/lucide";
+import { ArrowLeft, ClipboardCheck, Copy, Gamepad2, PenLine, Send } from "@/ui/icons/lucide";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
@@ -19,6 +19,12 @@ import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
 
+const AssignToClassDialog = dynamic(() =>
+  import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
+);
+const UseQuestionsDialog = dynamic(() =>
+  import("./UseQuestionsDialog").then((module) => module.UseQuestionsDialog),
+);
 const ExamFromBankDialog = dynamic(() =>
   import("../catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
 );
@@ -29,7 +35,9 @@ export function ExamDetailPage({ examId }: { examId: string }) {
     tDetail = useTranslations("instructor.exams.detail"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
-  const [revising, setRevising] = useState(false);
+  const [revising, setRevising] = useState(false),
+    [assigning, setAssigning] = useState(false),
+    [usingQuestions, setUsingQuestions] = useState(false);
   const exam = preview.model.standaloneAssessments.find(
     (item) => item.id === examId && item.ownerId === preview.userId,
   );
@@ -55,6 +63,20 @@ export function ExamDetailPage({ examId }: { examId: string }) {
 
   const { latest, games, rounds } = summary;
   const canWrite = instructorCan(preview.persona, C.ASSESSMENT_WRITE);
+  const classes = preview.model.teachingCohorts.filter(
+    (cohort) => cohort.instructorId === preview.userId && !cohort.personal.archived,
+  );
+  // Writing an exam never needs a class; only handing it out does.
+  const assignAction = classes.length ? (
+    <Button
+      variant="primary"
+      icon={<Icon icon={Send} size="sm" />}
+      label={t("assign")}
+      onClick={() => setAssigning(true)}
+    />
+  ) : (
+    <Button variant="secondary" label={tDetail("createClass")} href={STUDIO_ROUTES.studioCohorts} />
+  );
   const scored = rounds.filter((round) => round.progress.average !== null);
   const average = scored.length
     ? scored.reduce((sum, round) => sum + (round.progress.average ?? 0), 0) / scored.length
@@ -111,13 +133,17 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           ) : null}
           {canWrite ? (
             <Button
-              variant="primary"
-              icon={<Icon icon={Send} size="sm" />}
-              label={t("assign")}
-              href={STUDIO_ROUTES.studioNewSessionFor(exam.id)}
+              variant="secondary"
+              icon={<Icon icon={Copy} size="sm" />}
+              label={tDetail("useQuestions")}
+              onClick={() => setUsingQuestions(true)}
             />
           ) : null}
+          {canWrite ? assignAction : null}
         </div>
+        {canWrite && !classes.length ? (
+          <p className="text-sm text-fg-muted md:basis-full">{tDetail("noClass")}</p>
+        ) : null}
       </header>
 
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -149,15 +175,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           <EmptyState
             title={tDetail("noRounds")}
             description={tDetail("noRoundsNote")}
-            actions={
-              canWrite ? (
-                <Button
-                  variant="primary"
-                  label={t("assign")}
-                  href={STUDIO_ROUTES.studioNewSessionFor(exam.id)}
-                />
-              ) : undefined
-            }
+            actions={canWrite ? assignAction : undefined}
           />
         )}
       </section>
@@ -180,6 +198,15 @@ export function ExamDetailPage({ examId }: { examId: string }) {
         </ol>
       </section>
 
+      {assigning ? (
+        <AssignToClassDialog
+          examId={exam.id}
+          title={latest.title}
+          classes={classes}
+          onClose={() => setAssigning(false)}
+        />
+      ) : null}
+      {usingQuestions ? <UseQuestionsDialog exam={exam} onClose={() => setUsingQuestions(false)} /> : null}
       {revising ? <ExamFromBankDialog editing={exam} onClose={() => setRevising(false)} /> : null}
     </div>
   );

@@ -22,7 +22,7 @@
     "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay phê duyệt từ quản trị viên.",
     "class": {
       "title": "Tạo lớp đầu tiên",
-      "description": "Mời học viên và quản lý bài tập cùng tiến độ học.",
+      "description": "Mời học sinh và quản lý bài tập cùng tiến độ học.",
       "action": "Lớp của tôi"
     },
     "bank": {
@@ -32,7 +32,7 @@
     },
     "homework": {
       "title": "Chuẩn bị bài tập",
-      "description": "Chọn câu hỏi và thời điểm học viên được xem phản hồi.",
+      "description": "Chọn câu hỏi và thời điểm học sinh được xem phản hồi.",
       "action": "Bài tập"
     },
     "import": {
@@ -58,8 +58,8 @@
     "personal": "Lớp cá nhân",
     "invitations": "Mã mời học sinh",
     "invite": "Tạo mã mời",
-    "inviteNote": "Mã mời mock chỉ áp dụng cho lớp này, hết hạn vào ngày hiển thị và dùng một lần. Chia sẻ mã với học viên mock đủ điều kiện khác; mã không cấp quyền giảng dạy.",
-    "noInvitations": "Chưa có lời mời. Tạo mã để mời học viên đầu tiên.",
+    "inviteNote": "Mã mời chỉ áp dụng cho lớp này, hết hạn vào ngày hiển thị và dùng một lần. Gửi mã cho học sinh bạn muốn mời; mã không cấp quyền giảng dạy.",
+    "noInvitations": "Chưa có lời mời. Tạo mã để mời học sinh đầu tiên.",
     "invitationStates": {
       "pending": "Đang chờ",
       "accepted": "Đã chấp nhận",
@@ -71,22 +71,23 @@
     "copied": "Đã sao chép",
     "revoke": "Thu hồi lời mời",
     "members": "Học sinh ({count})",
-    "noMembers": "Chưa có học viên tham gia. Người chấp nhận lời mời sẽ xuất hiện tại đây.",
+    "noMembers": "Chưa có học sinh tham gia. Người chấp nhận lời mời sẽ xuất hiện tại đây.",
     "remove": "Xóa khỏi lớp",
-    "formerMembers": "Học viên từng tham gia",
-    "retainedHistory": "Xóa học viên khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
+    "formerMembers": "Học sinh từng tham gia",
+    "retainedHistory": "Xóa học sinh khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
     "confirm": "Xác nhận",
     "clock": "Ngày nhận lời mời · kịch bản mẫu",
     "descriptionIntro": "Quản lý học sinh, mã mời và kết quả làm bài của từng lớp.",
     "noDescription": "Chưa có mô tả lớp",
     "standalone": "Lớp độc lập",
-    "liveRounds": "{count} lần giao đang diễn ra",
+    "liveRounds": "{count} đề đang mở",
     "stats": {
       "students": "Học sinh",
-      "rounds": "Lần giao đề",
+      "rounds": "Đề đã giao",
       "average": "Điểm TB",
       "submissionRate": "Tỉ lệ nộp bài"
     },
+    "memberScore": "Điểm",
     "gradeValue": "{score, number, ::.#}/10",
     "submissionRate": "Tỉ lệ nộp bài",
     "percent": "{value}%",
@@ -117,14 +118,14 @@
     "handedIn": "Đã nộp {submitted}/{total}",
     "formerCount": "{count} học sinh đã rời lớp",
     "formerRow": "{name} · rời lớp {date}",
-    "roundsTitle": "Các lần giao đề cho lớp",
+    "roundsTitle": "Đề đã giao cho lớp",
     "noRounds": "Lớp chưa được giao đề. Mở một đề thi và chọn “Giao đề”.",
     "openInvites": "{count} còn hiệu lực",
     "courseTitle": "Khoá học liên kết"
   },
   "enrollment": {
     "title": "Tham gia lớp riêng",
-    "description": "Dùng mã mời do gia sư chia sẻ. Tham gia chỉ cấp quyền học viên; chủ lớp không thể tự tham gia lớp của mình với vai trò học viên.",
+    "description": "Dùng mã mời do gia sư chia sẻ. Tham gia chỉ cấp quyền học sinh; chủ lớp không thể tự tham gia lớp của mình với vai trò học sinh.",
     "code": "Mã mời",
     "join": "Tham gia lớp",
     "joined": "Bạn đã tham gia lớp. Gia sư đã thấy tư cách thành viên của bạn.",
@@ -155,7 +156,7 @@
   "overview": "Tổng quan",
   "home": {
     "title": "Trang chủ giảng dạy",
-    "description": "Lớp học, bài chờ chấm và lần giao đề của bạn.",
+    "description": "Lớp học, bài chờ chấm và đề đã giao của bạn.",
     "create": {
       "class": "Tạo lớp",
       "test": "Soạn đề thi"
@@ -163,8 +164,8 @@
     "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
     "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên phê duyệt.",
     "grading": "Bài chờ chấm",
-    "sessions": "Lần giao đề hôm nay",
+    "sessions": "Đề mở hôm nay",
     "today": "Hôm nay",
-    "noSessions": "Hôm nay chưa có lần giao đề theo lịch."
+    "noSessions": "Hôm nay không có đề nào mở theo lịch."
   }
 }

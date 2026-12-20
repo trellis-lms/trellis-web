@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
@@ -131,7 +132,8 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   ) : (
                     <h2 className="font-semibold break-words">{learner?.name}</h2>
                   )}
-                  <p className="mt-2 text-sm text-fg-muted">
+                  <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+                    <ParticipantViaBadge via={p.via} />
                     {result
                       ? result.pending
                         ? t("pending")
