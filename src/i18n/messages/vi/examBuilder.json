@@ -390,5 +390,13 @@
       "earned": "Đã mở!",
       "progress": "{value}/{goal}"
     }
+  },
+  "fromSaved": {
+    "notFound": "Không tìm thấy đề này",
+    "back": "Về danh sách đề",
+    "copyTitle": "{title} (bản sao)",
+    "skipped": "{count, plural, other {# câu nối cặp, sắp xếp hoặc tự luận chưa soạn được bằng văn bản và không có trong bản này.}}",
+    "reviseTitle": "Soạn phiên bản mới của đề",
+    "copyPageTitle": "Đề mới từ câu hỏi có sẵn"
   }
 }

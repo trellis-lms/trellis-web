@@ -1,4 +1,9 @@
 "use client";
+import {
+  attemptClockNow,
+  readAttemptStart,
+  writeAttemptStart,
+} from "@/features/learning/shared/assessment/attemptClock";
 import type { InstructorPreviewStore } from "../preview/useInstructorModel";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { AssessmentRuntimeValue } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
@@ -12,14 +17,6 @@ export type AssessmentRuntimeStore = {
   getModel: () => InstructorModel;
   commit: (next: InstructorModel) => void;
 };
-/**
- * The sample's class clock does not move, so a start and a hand-in would carry the same instant.
- * The attempt clock is the class clock plus the real time since the attempt began in this page, so
- * duration and leave times are real gaps placed on the clock the rest of the attempt uses. After a
- * reload the offset is unknown and falls back to the class clock.
- */
-const ATTEMPT_STARTS_REAL_MS = new Map<string, number>();
-
 export function useConnectedAssessmentWorkspace(
   store: InstructorPreviewStore,
   getActor: () => RuntimeActor,
@@ -45,11 +42,8 @@ export function assessmentRuntimeWorkspace(
       if (generation !== getGeneration()) return { ok: false, error: RUNTIME_ERRORS.CONFLICT };
       const realNow = Date.now();
       const base = getActor();
-      const startedReal = "attemptId" in command ? ATTEMPT_STARTS_REAL_MS.get(command.attemptId) : undefined;
-      const now =
-        startedReal === undefined
-          ? base.now
-          : new Date(Date.parse(base.now) + realNow - startedReal).toISOString();
+      // The attempt clock: the class clock plus the real time since this attempt began.
+      const now = "attemptId" in command ? attemptClockNow(command.attemptId, base.now, realNow) : base.now;
       // The browser is the one who knows its own label; the real backend reads it from the request.
       const actor = { ...base, now, client: currentClientLabel() };
       const model = store.getModel();
@@ -59,8 +53,14 @@ export function assessmentRuntimeWorkspace(
           : command;
       const result = applyAssessmentRuntime(model, runnable, actor);
       if (!result.ok) return result;
-      if (command.kind === RUNTIME_ACTIONS.START && !ATTEMPT_STARTS_REAL_MS.has(result.attemptId))
-        ATTEMPT_STARTS_REAL_MS.set(result.attemptId, realNow);
+      // A new attempt starts a new clock: after a sample reset an attempt id comes back, and its old
+      // start must not carry over. A resumed attempt keeps the start it has.
+      const created = !model.assessmentAttempts.some((a) => a.id === result.attemptId);
+      if (
+        command.kind === RUNTIME_ACTIONS.START &&
+        (created || readAttemptStart(result.attemptId) === undefined)
+      )
+        writeAttemptStart(result.attemptId, realNow);
       store.commit(result.model);
       return {
         ok: true,

@@ -1028,7 +1028,19 @@
     "pickBank": "选择一个题库",
     "forClassTitle": "为 {name} 选择试卷",
     "forClassNote": "在下方选择一份试卷；下一步已选好班级。",
-    "forClassClear": "显示全部试卷"
+    "forClassClear": "显示全部试卷",
+    "paper": {
+      "summary": "{count} 道题 · {points} 分",
+      "showAllExplanations": "显示解析",
+      "hideAllExplanations": "隐藏解析",
+      "missing": "第 {number} 题：该题已不在题库中。",
+      "question": "第 {number} 题",
+      "points": "{points} 分",
+      "key": "答案：{answer}",
+      "teacherGraded": "由老师批改",
+      "showExplanation": "显示解析",
+      "hideExplanation": "隐藏解析"
+    }
   },
   "attemptRecord": {
     "title": "作答信息",

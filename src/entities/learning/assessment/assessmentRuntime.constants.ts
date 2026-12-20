@@ -25,6 +25,11 @@ export const SESSION_LATE_POLICIES = { REJECT: "reject", UNTIL_CLOSE: "untilClos
 export const SESSION_ASSISTANCE = { DISABLED: "disabled", PRACTICE: "practiceHints" } as const;
 /** How a paper reached the teacher: by the student, by the clock, or by the leave limit of the round. */
 export const SUBMIT_KINDS = { MANUAL: "manual", TIME_UP: "time-up", LEAVE_LIMIT: "leave-limit" } as const;
+/**
+ * A hand-in the taker's clock sent when time ran out reaches the store a moment after the deadline
+ * (the tick, the network). It is still taken, timed at the deadline, so the answers are not lost.
+ */
+export const TIME_UP_GRACE_MS = 30_000;
 /** The signal that started a leave; one leave can carry several signals, the strongest names it. */
 export const INTEGRITY_KINDS = {
   TAB_HIDDEN: "tab-hidden",

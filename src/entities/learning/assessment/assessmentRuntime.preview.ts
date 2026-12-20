@@ -22,6 +22,7 @@ import {
   MOCK_NETWORK,
   SESSION_LATE_POLICIES,
   SUBMIT_KINDS,
+  TIME_UP_GRACE_MS,
 } from "./assessmentRuntime.constants";
 import type {
   NetworkRecord,
@@ -268,8 +269,16 @@ export function applyAssessmentRuntime(
     return command.kind === A.RESUME
       ? { ok: true, model, attemptId: attempt.id }
       : { ok: false, error: E.STATE };
-  if ((attempt.expiresAt && now >= Date.parse(attempt.expiresAt)) || !acceptsWork(session, now))
+  const deadlineMs = attempt.expiresAt ? Date.parse(attempt.expiresAt) : null;
+  const timeUpInGrace =
+    command.kind === A.SUBMIT &&
+    command.submitKind === SUBMIT_KINDS.TIME_UP &&
+    deadlineMs !== null &&
+    now - deadlineMs <= TIME_UP_GRACE_MS;
+  if (!timeUpInGrace && ((deadlineMs !== null && now >= deadlineMs) || !acceptsWork(session, now)))
     return expire(model, attempt);
+  const at =
+    timeUpInGrace && deadlineMs !== null && now > deadlineMs ? new Date(deadlineMs).toISOString() : actor.now;
   if (!canRuntimeParticipate(model, session, p, actor)) return { ok: false, error: E.ACCESS };
   if (command.kind === A.RESUME) return { ok: true, model, attemptId: attempt.id };
   if (command.kind === A.EXPIRE) return { ok: false, error: E.STATE };
@@ -324,7 +333,7 @@ export function applyAssessmentRuntime(
         assessmentId: session.assessmentId,
         questionRevisionId: response.revisionId,
         rubricId: snapshot.rubricIds[response.revisionId] ?? "",
-        submittedAt: actor.now,
+        submittedAt: at,
         response: response.text,
         attachments: [],
         grades: [],
@@ -356,7 +365,7 @@ export function applyAssessmentRuntime(
     revision: (attempt.revision ?? 0) + 1,
     answers,
     state: command.kind === A.SUBMIT ? S.SUBMITTED : S.ACTIVE,
-    submittedAt: command.kind === A.SUBMIT ? actor.now : null,
+    submittedAt: command.kind === A.SUBMIT ? at : null,
     receipt,
     ...(command.kind === A.SUBMIT
       ? {

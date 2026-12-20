@@ -6,15 +6,15 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
+import { useRouter } from "@/i18n/navigation";
 import { formatDate } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { ArrowLeft, ClipboardCheck, Copy, Gamepad2, PenLine, Send } from "@/ui/icons/lucide";
+import { ArrowLeft, ClipboardCheck, Copy, Eye, EyeOff, Gamepad2, PenLine, Send } from "@/ui/icons/lucide";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
-import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
-import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { RoundRow } from "../catalog/RoundRow";
+import { ExamPaperQuestions } from "./ExamPaperQuestions";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -22,22 +22,17 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 const AssignToClassDialog = dynamic(() =>
   import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
 );
-const UseQuestionsDialog = dynamic(() =>
-  import("./UseQuestionsDialog").then((module) => module.UseQuestionsDialog),
-);
-const ExamFromBankDialog = dynamic(() =>
-  import("../catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
-);
 
 /** One exam: hand it out, revise it, and follow every round it was given in. */
 export function ExamDetailPage({ examId }: { examId: string }) {
   const t = useTranslations("instructor.exams"),
     tDetail = useTranslations("instructor.exams.detail"),
+    tPaper = useTranslations("instructor.exams.paper"),
     locale = useLocale() as Locale,
-    preview = useInstructorPreview();
-  const [revising, setRevising] = useState(false),
-    [assigning, setAssigning] = useState(false),
-    [usingQuestions, setUsingQuestions] = useState(false);
+    preview = useInstructorPreview(),
+    router = useRouter();
+  const [assigning, setAssigning] = useState(false),
+    [explainAll, setExplainAll] = useState(false);
   const exam = preview.model.standaloneAssessments.find(
     (item) => item.id === examId && item.ownerId === preview.userId,
   );
@@ -127,7 +122,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
               label={tDetail("revise")}
               onClick={() => {
                 preview.selectQuestionBank(latest.bankId);
-                setRevising(true);
+                router.push(STUDIO_ROUTES.studioExamRevise(exam.id));
               }}
             />
           ) : null}
@@ -136,7 +131,10 @@ export function ExamDetailPage({ examId }: { examId: string }) {
               variant="secondary"
               icon={<Icon icon={Copy} size="sm" />}
               label={tDetail("useQuestions")}
-              onClick={() => setUsingQuestions(true)}
+              onClick={() => {
+                preview.selectQuestionBank(latest.bankId);
+                router.push(STUDIO_ROUTES.studioExamCopy(exam.id));
+              }}
             />
           ) : null}
           {canWrite ? assignAction : null}
@@ -181,21 +179,23 @@ export function ExamDetailPage({ examId }: { examId: string }) {
       </section>
 
       <section className="min-w-0 space-y-3">
-        <h2 className="text-lg font-semibold">{tDetail("questionsTitle")}</h2>
-        <ol className="divide-y divide-border rounded-card border border-border bg-surface">
-          {latest.questionRevisionIds.map((id, index) => {
-            const prompt = resolveQuestionRevision(preview.model, id)?.revision.payload.prompt;
-            return (
-              <li key={id} className="flex min-w-0 items-start gap-3 px-4 py-3 text-sm">
-                <span className="w-6 shrink-0 font-semibold text-fg-muted">{index + 1}</span>
-                <span className="min-w-0 flex-1 break-words">{prompt ?? tDetail("missingQuestion")}</span>
-                <span className="shrink-0 text-xs text-fg-muted">
-                  {tDetail("points", { points: scorePoints(latest.pointUnits[id] ?? 0) })}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold">{tDetail("questionsTitle")}</h2>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={<Icon icon={explainAll ? EyeOff : Eye} size="sm" />}
+            label={tPaper(explainAll ? "hideAllExplanations" : "showAllExplanations")}
+            onClick={() => setExplainAll(!explainAll)}
+          />
+        </div>
+        <ExamPaperQuestions
+          key={String(explainAll)}
+          questionRevisionIds={latest.questionRevisionIds}
+          pointUnits={latest.pointUnits}
+          allExplained={explainAll}
+          className="rounded-card border border-border bg-surface px-5 sm:px-6"
+        />
       </section>
 
       {assigning ? (
@@ -206,8 +206,6 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           onClose={() => setAssigning(false)}
         />
       ) : null}
-      {usingQuestions ? <UseQuestionsDialog exam={exam} onClose={() => setUsingQuestions(false)} /> : null}
-      {revising ? <ExamFromBankDialog editing={exam} onClose={() => setRevising(false)} /> : null}
     </div>
   );
 }

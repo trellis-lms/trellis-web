@@ -1028,7 +1028,19 @@
     "pickBank": "Choose a bank to take questions from",
     "forClassTitle": "Choose an exam for {name}",
     "forClassNote": "Pick an exam below; the class is already chosen on the next step.",
-    "forClassClear": "Show all exams"
+    "forClassClear": "Show all exams",
+    "paper": {
+      "summary": "{count} questions · {points} points",
+      "showAllExplanations": "Show explanations",
+      "hideAllExplanations": "Hide explanations",
+      "missing": "Question {number}: this question is no longer in the bank.",
+      "question": "Question {number}",
+      "points": "{points} points",
+      "key": "Answer: {answer}",
+      "teacherGraded": "Graded by the teacher",
+      "showExplanation": "Show explanation",
+      "hideExplanation": "Hide explanation"
+    }
   },
   "attemptRecord": {
     "title": "Attempt details",

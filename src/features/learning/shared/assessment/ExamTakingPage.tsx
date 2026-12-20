@@ -25,6 +25,7 @@ import { useAssessmentRuntime } from "./AssessmentRuntimeContext";
 import { ExamQuestionCard } from "./ExamQuestionCard";
 import { useAttemptWork, type ActiveAttempt } from "./useAttemptWork";
 import { useExamClock } from "./useExamClock";
+import { attemptClockNow } from "./attemptClock";
 import { useExamFocusRecord } from "./useExamFocusRecord";
 import { QuestionNavigator } from "./QuestionNavigator";
 import {
@@ -135,8 +136,10 @@ function ExamPaper({
       showToast({ tone: TOAST_TONES.INFO, body: tPaper("leftWarning", { count: leaves.current }) });
     },
   });
+  // Read once: the countdown then runs on real time from this instant of the attempt clock.
+  const [clockNow] = useState(() => attemptClockNow(attempt.id, delivery.now));
   const remaining = useExamClock({
-    now: delivery.now,
+    now: clockNow,
     expiresAt: attempt.expiresAt ?? undefined,
     onTimeUp: () => void handIn(SUBMIT_KINDS.TIME_UP),
   });

@@ -59,3 +59,7 @@ export type ArenaPhase = (typeof ARENA_PHASES)[keyof typeof ARENA_PHASES];
 export const ARENA_JOIN_HOST = "trellis.example.test/join";
 /** Room codes are six digits, as players type them on a phone keypad. */
 export const ARENA_PIN_DIGITS = 6;
+
+/** How a saved exam opens in the editor: its next version, or a new exam from its questions. */
+export const EXAM_FROM_SAVED = { REVISE: "revise", COPY: "copy" } as const;
+export type ExamFromSavedMode = (typeof EXAM_FROM_SAVED)[keyof typeof EXAM_FROM_SAVED];

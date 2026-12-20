@@ -390,5 +390,13 @@
       "earned": "Unlocked!",
       "progress": "{value}/{goal}"
     }
+  },
+  "fromSaved": {
+    "notFound": "This exam was not found",
+    "back": "Back to exams",
+    "copyTitle": "{title} (copy)",
+    "skipped": "{count, plural, one {# matching, ordering or written question cannot be edited as text yet and is left out of this copy.} other {# matching, ordering or written questions cannot be edited as text yet and are left out of this copy.}}",
+    "reviseTitle": "New version of the exam",
+    "copyPageTitle": "New exam from these questions"
   }
 }

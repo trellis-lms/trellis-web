@@ -42,6 +42,8 @@ export const STUDIO_ROUTES = {
     `/studio/assessments/new/text?${EXAM_SAMPLE_PARAM}=${encodeURIComponent(key)}`,
   studioExamRounds: `/studio/assessments?${EXAM_CATALOG_TAB_PARAM}=${EXAM_CATALOG_TABS.ROUNDS}`,
   studioExam: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}`,
+  studioExamRevise: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}/edit`,
+  studioExamCopy: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}/copy`,
   studioAttemptReviews: "/studio/assessment-reviews",
   studioAttemptReview: (id: string) => `/studio/assessment-reviews/${encodeURIComponent(id)}`,
   studioVideoLessons: "/studio/video-lessons",

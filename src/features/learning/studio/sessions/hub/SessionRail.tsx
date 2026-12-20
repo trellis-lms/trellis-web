@@ -1,5 +1,8 @@
 "use client";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import { ExamPaperDialog } from "../../assessments/detail/ExamPaperDialog";
 import type { LucideIcon } from "lucide-react";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -70,6 +73,9 @@ export function SessionRail({
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
   const { settings } = session;
+  const [paperOpen, setPaperOpen] = useState(false);
+  // The round's own copy of the paper: what its students received, even if the exam changed since.
+  const snapshot = deliverySnapshot(preview.model, session);
   const exam = preview.model.standaloneAssessments.find((item) => item.id === session.assessmentId);
   const cohorts =
     settings.audience === AU.COHORTS
@@ -201,8 +207,16 @@ export function SessionRail({
           variant="ghost"
           icon={<Icon icon={FileText} size="sm" />}
           label={tHub("viewContent")}
-          href={STUDIO_ROUTES.studioExam(session.assessmentId)}
+          onClick={() => setPaperOpen(true)}
         />
+        {paperOpen && snapshot ? (
+          <ExamPaperDialog
+            title={snapshot.title}
+            questionRevisionIds={snapshot.questionRevisionIds}
+            pointUnits={snapshot.pointUnits}
+            onClose={() => setPaperOpen(false)}
+          />
+        ) : null}
       </section>
     </aside>
   );

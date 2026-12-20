@@ -1028,7 +1028,19 @@
     "pickBank": "Chọn ngân hàng để lấy câu hỏi",
     "forClassTitle": "Chọn đề giao cho lớp {name}",
     "forClassNote": "Chọn một đề bên dưới; lớp đã được chọn sẵn ở bước sau.",
-    "forClassClear": "Xem tất cả đề"
+    "forClassClear": "Xem tất cả đề",
+    "paper": {
+      "summary": "{count} câu · {points} điểm",
+      "showAllExplanations": "Hiện giải thích",
+      "hideAllExplanations": "Ẩn giải thích",
+      "missing": "Câu {number}: câu hỏi này không còn trong ngân hàng.",
+      "question": "Câu {number}",
+      "points": "{points} điểm",
+      "key": "Đáp án: {answer}",
+      "teacherGraded": "Giáo viên chấm",
+      "showExplanation": "Hiện giải thích",
+      "hideExplanation": "Ẩn giải thích"
+    }
   },
   "attemptRecord": {
     "title": "Thông tin lượt làm",

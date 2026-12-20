@@ -111,9 +111,11 @@ const cardId = (question: ExamQuestion) => `exam-question-${question.key}`;
 type ExamTextBuilderProps = {
   /** A sample exam to open instead of an empty page, so its review games are one click away. */
   initialExam?: { title: string; subject: string; text: string };
+  /** The saved exam this text revises: saving then makes its next version instead of a new exam. */
+  revising?: SavedExam;
 };
 
-export function ExamTextBuilderPage({ initialExam }: ExamTextBuilderProps) {
+export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderProps) {
   const t = useTranslations("examBuilder");
   const feedback = useMutationFeedback<string>({
     success: (message) => message,
@@ -127,7 +129,7 @@ export function ExamTextBuilderPage({ initialExam }: ExamTextBuilderProps) {
   const [info, setInfo] = useState<ExamInfo>(
     initialExam ? { ...DEFAULT_INFO, subject: initialExam.subject } : DEFAULT_INFO,
   );
-  const [saved, setSaved] = useState<SavedExam | null>(null);
+  const [saved, setSaved] = useState<SavedExam | null>(revising ?? null);
   const draftId = useId();
   const [cursorLine, setCursorLine] = useState<number | null>(null);
   const [dialog, setDialog] = useState<ExamDialog | null>(null);

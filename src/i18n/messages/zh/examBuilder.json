@@ -390,5 +390,13 @@
       "earned": "已解锁！",
       "progress": "{value}/{goal}"
     }
+  },
+  "fromSaved": {
+    "notFound": "找不到这份试卷",
+    "back": "返回试卷列表",
+    "copyTitle": "{title}（副本）",
+    "skipped": "{count, plural, other {# 道连线、排序或问答题暂不能以文本编辑，本版本未包含。}}",
+    "reviseTitle": "编辑试卷新版本",
+    "copyPageTitle": "用这些题目新建试卷"
   }
 }
