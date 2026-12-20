@@ -4,7 +4,8 @@
  * the same commands the screens use. Replaced by the video lesson contract when it lands.
  */
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
-import { RECALL_RATINGS } from "@/entities/learning/library/flashcard.constants";
+import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
+import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
 import {
@@ -13,7 +14,7 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
-import { applyVideoLessonCommand, applyVideoProgress, applyWordReview } from "./videoLessons.preview";
+import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
 import type { VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
 const STORY = {
@@ -38,7 +39,7 @@ const TEARS_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
   { word: "worry", meaning: "lo lắng", sentence: "Nothing to worry about." },
 ];
 const STUDENTS = { MINH_ANH: "1002", HANA: "1021", MAI: "1025", KHOA: "1026" } as const;
-/** Minh Anh keeps three words and has already rated the first one, so the review page has both states. */
+/** Minh Anh keeps three words from the lesson she is working on; the review fixtures add the rest of her deck. */
 const MINH_ANH_WORDS = 3;
 
 function unwrap(result: InstructorResult): InstructorModel {
@@ -130,25 +131,12 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       unwrap(applyVideoProgress(current, command, learnerId, STORY.WORKED_AT)),
     next,
   );
-  const first = tears.vocabulary[0];
-  if (!first) return addIeltsLessons(worked, owner);
-  return addIeltsLessons(
-    unwrap(
-      applyWordReview(
-        worked,
-        {
-          lessonId: tears.id,
-          wordId: first.id,
-          clientReviewId: "sample-word-review-1",
-          rating: RECALL_RATINGS.GOOD,
-          expectedRevision: 0,
-        },
-        STUDENTS.MINH_ANH,
-        STORY.WORKED_AT,
-      ),
-    ),
-    owner,
-  );
+  return addReviewStory(addIeltsLessons(worked, owner));
+}
+
+/** The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. */
+function addReviewStory(model: InstructorModel): InstructorModel {
+  return addReviewFixtures(model, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
 }
 
 const IELTS = {

@@ -2,54 +2,22 @@
   "title": "Review",
   "description": "Words you save in video lessons become cards on a review schedule. Papers whose answers were released become games to practise again, next to your teacher's feedback.",
   "history": "Your review history",
-  "recordedAt": "Recorded: {date}",
   "nextDue": "Back on {date}",
-  "scheduleDetails": "How this sample schedule was recorded",
-  "version": "Schedule preset: {version}",
   "noHistory": "No reviews yet.",
   "emptyLibrary": "Nothing to review yet",
   "emptyLibraryNote": "In a video lesson, open the Words tab and save the words you want to remember. Each saved word becomes a card.",
   "noDue": "All caught up",
   "noDueNote": "The next card comes back on {date}.",
-  "dueCount": "{count, plural, one {# card ready to review} other {# cards ready to review}}",
-  "startNote": "Recall the meaning before you flip the card, then rate how well you knew it. Cards come back on your review schedule.",
+  "startNote": "Recall the meaning before you flip the card, then rate how well you knew it. Each button shows when the card comes back.",
   "start": "Start review",
-  "library": "Open collection",
-  "complete": "All due cards reviewed",
-  "summary": "Reviewed {count} cards. Each comes back according to how well you knew it.",
-  "officialNote": "These are practice records. They never change an official grade, mark a lesson complete or send reminders. Review time is fixed to the example scenario; dates display in your local time.",
   "unavailable": "Review is not available",
   "unavailableNote": "Reload the page to see your cards.",
-  "position": "Card {current} of {total}",
-  "exit": "End session",
   "progress": "Cards reviewed",
-  "prompt": "Recall the meaning",
-  "answer": "Meaning & example",
-  "thinkFirst": "Take a moment. You can reveal the meaning whenever you are ready.",
-  "reveal": "Show meaning",
-  "chooseRating": "How easily did you remember?",
   "ratings": {
     "again": "Again · I did not remember",
     "hard": "Hard · with effort",
     "good": "Good · I remembered",
     "easy": "Easy · immediately"
-  },
-  "saving": "Recording this sample review…",
-  "reload": "Reload sample session",
-  "retry": "Retry this review",
-  "exitTitle": "End this sample session?",
-  "exitNote": "Recorded reviews stay saved. The current unrated card stays due; it will not be rated automatically.",
-  "stay": "Keep practicing",
-  "confirmExit": "End session",
-  "errors": {
-    "notFound": "This word is no longer in your saved words.",
-    "required": "This review is incomplete. Start again.",
-    "conflict": "This card's schedule just changed. Start again to keep going.",
-    "failure": "The review was not saved. Try again.",
-    "duplicate": "This review has already been recorded.",
-    "consent": "Check your data choices before continuing.",
-    "forbidden": "This account cannot review cards.",
-    "duration": "The review was not saved. Try again."
   },
   "statsLabel": "Review summary",
   "stats": {
@@ -64,14 +32,21 @@
     "title": "Words from video lessons",
     "note": "Each word with its sentence and its next review. Open the lesson to hear the sentence again.",
     "dueNow": "Due now",
-    "dueAt": "Back on {date}"
+    "dueAt": "Back on {date}",
+    "states": {
+      "new": "New",
+      "learning": "Learning",
+      "review": "Review",
+      "relearning": "Relearning",
+      "suspended": "Suspended"
+    },
+    "more": "Showing {shown} of {total} cards."
   },
   "exams": {
     "title": "Reread your papers",
     "note": "Released papers, lowest score first.",
     "all": "All results"
   },
-  "backToOverview": "Back to review",
   "games": {
     "title": "Replay your exams",
     "note": "Only questions whose answers were released go into the games. Replaying never changes your official score.",
@@ -128,5 +103,90 @@
     },
     "enlarge": "Full screen",
     "shrink": "Exit full screen"
+  },
+  "noDueNone": "You have no card scheduled yet.",
+  "todayCount": "Today: {due, plural, one {# card to review} other {# cards to review}} · {fresh, plural, one {# new word} other {# new words}}",
+  "session": {
+    "metaTitle": "Review session",
+    "loading": "Preparing your cards…",
+    "unavailable": "Review is not available",
+    "unavailableNote": "Reload the page to see your cards.",
+    "exit": "Exit",
+    "exitTitle": "Leave this session?",
+    "exitNote": "{count, plural, one {Your # answer is saved} other {Your # answers are saved}}. The cards you have not answered stay due.",
+    "exitStay": "Keep going",
+    "exitLeave": "Leave",
+    "progressLabel": "Cards done",
+    "progress": "{done} / {total}",
+    "counters": "Cards left in this batch",
+    "counterNew": "New {count}",
+    "counterLearning": "Learning {count}",
+    "counterReview": "Review {count}",
+    "undoHint": "Undo last answer (Z)",
+    "reveal": "Show answer",
+    "revealHint": "Space",
+    "ratingGroup": "How well did you remember?",
+    "ratings": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "rating": "{name} · {interval}",
+    "ratingKey": "Key {key}",
+    "intervals": {
+      "minute": "{count, plural, one {# minute} other {# minutes}}",
+      "hour": "{count, plural, one {# hour} other {# hours}}",
+      "day": "{count, plural, one {# day} other {# days}}",
+      "month": "{count, plural, one {# month} other {# months}}",
+      "year": "{count, plural, one {# year} other {# years}}"
+    },
+    "faces": {
+      "wordToMeaning": "What does this word mean?",
+      "meaningToWord": "Which word has this meaning?",
+      "listening": "Listen, then recall the meaning",
+      "cloze": "Fill in the blank"
+    },
+    "listen": "Listen",
+    "blank": "blank",
+    "watchInVideo": "Open the video lesson",
+    "typedLabel": "Type the word",
+    "typedPlaceholder": "Your answer",
+    "typedRight": "You typed it right",
+    "typedWrong": "Not quite. You typed “{typed}”.",
+    "pos": {
+      "noun": "noun",
+      "verb": "verb",
+      "adj": "adjective",
+      "adv": "adverb"
+    },
+    "shortcuts": "Space shows the answer · 1–4 rate the card · Z undoes the last answer",
+    "errors": {
+      "notFound": "This card is no longer in your deck.",
+      "required": "This answer is incomplete.",
+      "conflict": "This card changed in the meantime. Start the session again.",
+      "failure": "The answer was not saved. Try again.",
+      "duration": "The answer was not saved. Try again.",
+      "forbidden": "This account cannot review cards."
+    },
+    "empty": {
+      "title": "Nothing to review right now",
+      "note": "Every card due today is done. New cards and the next reviews will show up here when they are ready.",
+      "back": "Back to Review"
+    },
+    "summary": {
+      "title": "This batch is done",
+      "streak": "{count, plural, one {# day in a row} other {# days in a row}}",
+      "done": "Cards answered",
+      "again": "Marked Again",
+      "time": "Time spent",
+      "retention": "Remembered",
+      "retentionNone": "No review cards",
+      "nextDue": "Next card comes back",
+      "nextNone": "No card scheduled",
+      "continue": "Review more",
+      "home": "Back to Review",
+      "undoLast": "Undo last answer"
+    }
   }
 }

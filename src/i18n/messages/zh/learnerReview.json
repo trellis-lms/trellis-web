@@ -2,54 +2,22 @@
   "title": "复习",
   "description": "你在视频课中保存的词会按复习计划变成卡片。已公布答案的考试会变成游戏，可以配合老师的评语再练一次。",
   "history": "你的复习历史",
-  "recordedAt": "记录时间：{date}",
   "nextDue": "下次复习 {date}",
-  "scheduleDetails": "示例安排详情",
-  "version": "安排预设：{version}",
   "noHistory": "还没有复习记录。",
   "emptyLibrary": "还没有可复习的单词",
   "emptyLibraryNote": "在视频课中打开“单词”标签，收藏想记住的单词。每个收藏的单词都会成为一张卡片。",
   "noDue": "到期卡片已全部复习",
   "noDueNote": "下一张卡片将于 {date} 回来。",
-  "dueCount": "{count} 张卡片可复习",
-  "startNote": "先回想意思再翻卡片，然后评估记忆程度。卡片会按复习计划再次出现。",
+  "startNote": "翻卡之前先回想词义，再选择记得有多牢。每个按钮都会显示卡片何时再出现。",
   "start": "开始复习",
-  "library": "打开学习库",
-  "complete": "到期卡片已复习完",
-  "summary": "已复习 {count} 张卡片。卡片会按你的记忆程度再次出现。",
-  "officialNote": "这些练习记录不会更改正式成绩、完成课时或发送提醒。复习时间固定为示例场景时间，日期按你的本地时区显示。",
   "unavailable": "暂时无法复习",
   "unavailableNote": "刷新页面查看你的卡片。",
-  "position": "第 {current} 张，共 {total} 张",
-  "exit": "结束会话",
   "progress": "已复习卡片",
-  "prompt": "回忆释义",
-  "answer": "释义与示例",
-  "thinkFirst": "花一点时间回忆，准备好后再显示释义。",
-  "reveal": "显示释义",
-  "chooseRating": "你记得有多轻松？",
   "ratings": {
     "again": "忘记了 · 再学一次",
     "hard": "较难 · 需要思考",
     "good": "记得",
     "easy": "立即想起"
-  },
-  "saving": "正在记录示例复习…",
-  "reload": "重新载入示例会话",
-  "retry": "重试此复习记录",
-  "exitTitle": "结束本次示例复习？",
-  "exitNote": "已记录的复习仍会保存。当前未评价卡片仍保持到期，不会自动评价。",
-  "stay": "继续复习",
-  "confirmExit": "结束会话",
-  "errors": {
-    "notFound": "该单词已不在你的收藏中。",
-    "required": "本次复习不完整，请重新开始。",
-    "conflict": "卡片的复习计划刚刚变化，请重新开始。",
-    "failure": "复习未保存，请重试。",
-    "duplicate": "此复习已经记录。",
-    "consent": "请先检查数据选择。",
-    "forbidden": "该账号无法复习卡片。",
-    "duration": "复习未保存，请重试。"
   },
   "statsLabel": "复习概览",
   "stats": {
@@ -64,14 +32,21 @@
     "title": "视频课收藏的单词",
     "note": "每个单词附有原句和下次复习时间。打开课程可以再听一遍。",
     "dueNow": "现在复习",
-    "dueAt": "{date} 复习"
+    "dueAt": "{date} 复习",
+    "states": {
+      "new": "新卡",
+      "learning": "学习中",
+      "review": "复习",
+      "relearning": "重学",
+      "suspended": "已暂停"
+    },
+    "more": "显示 {total} 张卡片中的 {shown} 张。"
   },
   "exams": {
     "title": "重读试卷",
     "note": "已公布成绩的试卷，分数最低的排在前面。",
     "all": "全部成绩"
   },
-  "backToOverview": "返回复习",
   "games": {
     "title": "重玩做过的考试",
     "note": "只有已公布答案的题目才会进入游戏。重玩不会改变正式成绩。",
@@ -128,5 +103,90 @@
     },
     "enlarge": "全屏",
     "shrink": "退出全屏"
+  },
+  "noDueNone": "你还没有已安排的卡片。",
+  "todayCount": "今天：{due} 张卡片待复习 · {fresh} 个新词",
+  "session": {
+    "metaTitle": "复习环节",
+    "loading": "正在准备你的卡片…",
+    "unavailable": "暂时无法打开复习",
+    "unavailableNote": "刷新页面以查看你的卡片。",
+    "exit": "退出",
+    "exitTitle": "退出本次复习？",
+    "exitNote": "你已回答的 {count} 张卡片已保存。尚未回答的卡片仍然到期。",
+    "exitStay": "继续复习",
+    "exitLeave": "退出",
+    "progressLabel": "已复习的卡片",
+    "progress": "{done} / {total}",
+    "counters": "本批剩余卡片",
+    "counterNew": "新卡 {count}",
+    "counterLearning": "学习中 {count}",
+    "counterReview": "复习 {count}",
+    "undoHint": "撤销上一个回答 (Z)",
+    "reveal": "显示答案",
+    "revealHint": "空格键",
+    "ratingGroup": "你记得有多牢？",
+    "ratings": {
+      "again": "重来",
+      "hard": "困难",
+      "good": "良好",
+      "easy": "简单"
+    },
+    "rating": "{name} · {interval}",
+    "ratingKey": "按键 {key}",
+    "intervals": {
+      "minute": "{count} 分钟",
+      "hour": "{count} 小时",
+      "day": "{count} 天",
+      "month": "{count} 个月",
+      "year": "{count} 年"
+    },
+    "faces": {
+      "wordToMeaning": "这个词是什么意思？",
+      "meaningToWord": "哪个词有这个意思？",
+      "listening": "先听，再回想词义",
+      "cloze": "填空"
+    },
+    "listen": "朗读",
+    "blank": "空白",
+    "watchInVideo": "打开视频课程",
+    "typedLabel": "输入单词",
+    "typedPlaceholder": "你的答案",
+    "typedRight": "输入正确",
+    "typedWrong": "不太对。你输入的是“{typed}”。",
+    "pos": {
+      "noun": "名词",
+      "verb": "动词",
+      "adj": "形容词",
+      "adv": "副词"
+    },
+    "shortcuts": "空格显示答案 · 1–4 评分 · Z 撤销上一个回答",
+    "errors": {
+      "notFound": "这张卡片已不在你的卡组中。",
+      "required": "回答不完整。",
+      "conflict": "卡片刚刚发生了变化。请重新开始复习。",
+      "failure": "回答未能保存，请重试。",
+      "duration": "回答未能保存，请重试。",
+      "forbidden": "此账号无法复习卡片。"
+    },
+    "empty": {
+      "title": "现在没有需要复习的卡片",
+      "note": "今天到期的卡片都已完成。新卡片和下一次复习准备好后会出现在这里。",
+      "back": "返回复习"
+    },
+    "summary": {
+      "title": "本批已完成",
+      "streak": "连续 {count} 天",
+      "done": "已回答的卡片",
+      "again": "选择“重来”",
+      "time": "用时",
+      "retention": "记住的比例",
+      "retentionNone": "没有复习卡",
+      "nextDue": "下一张卡片出现",
+      "nextNone": "没有已安排的卡片",
+      "continue": "继续复习",
+      "home": "返回复习",
+      "undoLast": "撤销上一个回答"
+    }
   }
 }

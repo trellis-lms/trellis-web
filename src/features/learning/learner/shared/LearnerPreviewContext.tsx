@@ -1,5 +1,4 @@
 "use client";
-import type { RecallCommand, RecallResult } from "@/entities/learning/library/flashcard.types";
 import { createContext, useContext } from "react";
 import type {
   LearnerPreviewModel,
@@ -18,7 +17,6 @@ export type LearnerPreviewContextValue = {
   getAccess: () => LearnerAccess;
   getGeneration: () => number;
   model: LearnerPreviewModel;
-  runReview: (command: RecallCommand, generation: number) => RecallResult;
   persona: LearnerPersona;
   setPersona: (value: LearnerPersona) => void;
   access: LearnerAccess;

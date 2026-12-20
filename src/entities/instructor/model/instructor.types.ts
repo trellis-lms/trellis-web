@@ -1,5 +1,6 @@
 import type { InboxRead } from "../inbox/inbox.types";
 import type { MessagingState } from "@/entities/messaging/messaging.types";
+import type { ReviewCard, ReviewLog } from "@/entities/learning/review/review.types";
 import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
@@ -14,13 +15,7 @@ import type { GradingSubmission, GradingRubric, GradingError } from "../grading/
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
 import type { OwnedQuestionBank } from "../questions/questionBank.types";
-import type {
-  VideoAssignment,
-  VideoLesson,
-  VideoProgress,
-  WordReview,
-  WordReviewLog,
-} from "../videoLessons/videoLessons.types";
+import type { VideoAssignment, VideoLesson, VideoProgress } from "../videoLessons/videoLessons.types";
 import type {
   INSTRUCTOR_CAPABILITIES,
   INSTRUCTOR_ERRORS,
@@ -62,8 +57,8 @@ export type InstructorModel = {
   videoLessons: VideoLesson[];
   videoAssignments: VideoAssignment[];
   videoProgress: VideoProgress[];
-  wordReviews: WordReview[];
-  wordReviewLog: WordReviewLog[];
+  reviewCards: ReviewCard[];
+  reviewLogs: ReviewLog[];
   reviewGameRuns: ReviewGameRun[];
   inboxReads: InboxRead[];
   messaging: MessagingState;

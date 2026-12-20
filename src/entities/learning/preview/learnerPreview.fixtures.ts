@@ -2,5 +2,5 @@
 import { createPracticeLibrary } from "../library/practiceLibrary.fixtures";
 import type { LearnerPreviewModel } from "./learnerPreview.types";
 export function createLearnerPreviewModel(): LearnerPreviewModel {
-  return { revision: 1, library: createPracticeLibrary(), recallLog: [] };
+  return { revision: 1, library: createPracticeLibrary() };
 }

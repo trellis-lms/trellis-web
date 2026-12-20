@@ -23,9 +23,13 @@ import {
 import {
   applyVideoLessonCommand,
   applyVideoProgress,
-  applyWordReview,
 } from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import {
+  applyCardAction,
+  applyReviewAnswer,
+  undoReviewAnswer,
+} from "@/entities/learning/review/review.preview";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
 import {
   LEARNER_PERSONAS,
@@ -127,12 +131,34 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           if (result.ok) store.commit(result.model);
           return result;
         },
-        reviewWord: (command) => {
+        answerReview: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const result = applyWordReview(
+          const result = applyReviewAnswer(
             store.getModel(),
             command,
             learnerMemberId(currentLearnerIdentity().id),
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        undoReview: (clientReviewId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = undoReviewAnswer(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            clientReviewId,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        actOnCard: (cardId, action) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyCardAction(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardId,
+            action,
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);

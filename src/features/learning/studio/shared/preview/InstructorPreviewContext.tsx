@@ -1,4 +1,5 @@
 "use client";
+import type { ReviewAction, ReviewAnswerCommand } from "@/entities/learning/review/review.types";
 import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
 import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
@@ -18,7 +19,6 @@ import type { PersonalClassCommand } from "@/entities/instructor/groups/teaching
 import type {
   VideoLessonCommand,
   VideoProgressCommand,
-  WordReviewCommand,
 } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type {
   AuthoredQuestion,
@@ -69,8 +69,12 @@ export type InstructorContextValue = {
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
   /** The signed-in student's work on a video lesson of one of their classes. */
   recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
-  /** Rates a word the signed-in student saved, as that student. */
-  reviewWord: (command: WordReviewCommand) => InstructorResult;
+  /** Records one answer on a card of the signed-in student, with the schedule the session computed. */
+  answerReview: (command: ReviewAnswerCommand) => InstructorResult;
+  /** Takes back the student's last answer. */
+  undoReview: (clientReviewId: string) => InstructorResult;
+  /** Suspend, resume, bury, reset or delete one card of the signed-in student. */
+  actOnCard: (cardId: string, action: ReviewAction) => InstructorResult;
   /** Records a finished race on a released paper, as the signed-in student. */
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;

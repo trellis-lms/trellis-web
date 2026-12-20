@@ -2,54 +2,22 @@
   "title": "Ôn tập",
   "description": "Từ bạn lưu trong bài học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
   "history": "Lịch sử ôn của bạn",
-  "recordedAt": "Ghi nhận: {date}",
   "nextDue": "Ôn lại lúc {date}",
-  "scheduleDetails": "Thông tin lịch ôn mẫu",
-  "version": "Bộ lịch mẫu: {version}",
   "noHistory": "Chưa có lượt ôn nào.",
   "emptyLibrary": "Chưa có từ nào để ôn",
   "emptyLibraryNote": "Trong bài học video, mở thẻ Từ vựng và lưu những từ bạn muốn nhớ. Mỗi từ đã lưu thành một thẻ ôn.",
   "noDue": "Đã ôn hết thẻ đến hạn",
   "noDueNote": "Thẻ tiếp theo quay lại lúc {date}.",
-  "dueCount": "{count} thẻ sẵn sàng để ôn",
-  "startNote": "Nhớ nghĩa trước khi lật thẻ, rồi chọn mức độ nhớ. Thẻ sẽ quay lại theo lịch ôn của bạn.",
+  "startNote": "Nhớ nghĩa trước khi lật thẻ, rồi chọn mức độ nhớ. Mỗi nút cho biết khi nào thẻ quay lại.",
   "start": "Bắt đầu ôn",
-  "library": "Mở thư viện",
-  "complete": "Đã ôn xong các thẻ đến hạn",
-  "summary": "Đã ôn {count} thẻ. Thẻ sẽ quay lại theo mức nhớ bạn chọn.",
-  "officialNote": "Đây là dữ liệu luyện tập, không đổi điểm chính thức, đánh dấu hoàn thành bài hoặc gửi nhắc nhở. Thời điểm ôn cố định theo kịch bản mẫu; ngày giờ hiển thị theo múi giờ của bạn.",
   "unavailable": "Không mở được phần ôn tập",
   "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
-  "position": "Thẻ {current} / {total}",
-  "exit": "Kết thúc phiên",
   "progress": "Số thẻ đã ôn",
-  "prompt": "Thử nhớ nghĩa",
-  "answer": "Nghĩa & ví dụ",
-  "thinkFirst": "Dành một chút thời gian để nhớ lại. Mở nghĩa khi bạn sẵn sàng.",
-  "reveal": "Xem nghĩa",
-  "chooseRating": "Bạn đã nhớ dễ dàng đến mức nào?",
   "ratings": {
     "again": "Chưa nhớ · ôn lại",
     "hard": "Khó nhớ · cần suy nghĩ",
     "good": "Nhớ được",
     "easy": "Nhớ ngay"
-  },
-  "saving": "Đang ghi nhận lượt ôn mẫu…",
-  "reload": "Tải lại phiên ôn mẫu",
-  "retry": "Thử lưu lại lượt ôn này",
-  "exitTitle": "Kết thúc phiên ôn mẫu?",
-  "exitNote": "Các lượt ôn đã ghi nhận vẫn được giữ trong bản xem thử. Thẻ hiện tại chưa đánh giá vẫn đến hạn và không bị tự đánh giá.",
-  "stay": "Tiếp tục ôn",
-  "confirmExit": "Kết thúc phiên",
-  "errors": {
-    "notFound": "Từ này không còn trong danh sách đã lưu của bạn.",
-    "required": "Lượt ôn chưa đầy đủ. Hãy bắt đầu lại.",
-    "conflict": "Lịch ôn của thẻ vừa thay đổi. Bắt đầu lại để ôn tiếp.",
-    "failure": "Chưa lưu được lượt ôn. Thử lại.",
-    "duplicate": "Lượt ôn đã được ghi nhận.",
-    "consent": "Kiểm tra lựa chọn dữ liệu trước khi tiếp tục.",
-    "forbidden": "Tài khoản này không thể ôn thẻ.",
-    "duration": "Chưa lưu được lượt ôn. Thử lại."
   },
   "statsLabel": "Tổng quan ôn tập",
   "stats": {
@@ -64,14 +32,21 @@
     "title": "Từ đã lưu từ bài học video",
     "note": "Mỗi từ kèm câu gốc và lần ôn tiếp theo. Mở bài học để nghe lại câu đó.",
     "dueNow": "Đến hạn ôn",
-    "dueAt": "Ôn lại lúc {date}"
+    "dueAt": "Ôn lại lúc {date}",
+    "states": {
+      "new": "Mới",
+      "learning": "Đang học",
+      "review": "Ôn lại",
+      "relearning": "Học lại",
+      "suspended": "Tạm dừng"
+    },
+    "more": "Đang hiện {shown} trong {total} thẻ."
   },
   "exams": {
     "title": "Đọc lại bài thi",
     "note": "Các bài đã công bố điểm, bài điểm thấp nhất lên trước.",
     "all": "Tất cả kết quả"
   },
-  "backToOverview": "Về trang ôn tập",
   "games": {
     "title": "Chơi lại đề đã làm",
     "note": "Chỉ những câu đã được công bố đáp án mới vào trò chơi. Chơi lại không đổi điểm chính thức.",
@@ -128,5 +103,90 @@
     },
     "enlarge": "Phóng to",
     "shrink": "Thu nhỏ"
+  },
+  "noDueNone": "Bạn chưa có thẻ nào được lên lịch.",
+  "todayCount": "Hôm nay: {due} thẻ cần ôn · {fresh} từ mới",
+  "session": {
+    "metaTitle": "Phiên ôn tập",
+    "loading": "Đang chuẩn bị thẻ của bạn…",
+    "unavailable": "Không mở được phần ôn tập",
+    "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
+    "exit": "Thoát",
+    "exitTitle": "Thoát phiên ôn?",
+    "exitNote": "{count} câu trả lời của bạn đã được lưu. Các thẻ chưa trả lời vẫn đến hạn.",
+    "exitStay": "Tiếp tục ôn",
+    "exitLeave": "Thoát",
+    "progressLabel": "Số thẻ đã ôn",
+    "progress": "{done} / {total}",
+    "counters": "Số thẻ còn lại trong lượt này",
+    "counterNew": "Mới {count}",
+    "counterLearning": "Đang học {count}",
+    "counterReview": "Ôn lại {count}",
+    "undoHint": "Hoàn tác câu trả lời vừa rồi (Z)",
+    "reveal": "Xem đáp án",
+    "revealHint": "Phím cách",
+    "ratingGroup": "Bạn nhớ được đến mức nào?",
+    "ratings": {
+      "again": "Lại",
+      "hard": "Khó",
+      "good": "Được",
+      "easy": "Dễ"
+    },
+    "rating": "{name} · {interval}",
+    "ratingKey": "Phím {key}",
+    "intervals": {
+      "minute": "{count} phút",
+      "hour": "{count} giờ",
+      "day": "{count} ngày",
+      "month": "{count} tháng",
+      "year": "{count} năm"
+    },
+    "faces": {
+      "wordToMeaning": "Từ này nghĩa là gì?",
+      "meaningToWord": "Từ nào có nghĩa này?",
+      "listening": "Nghe rồi nhớ lại nghĩa",
+      "cloze": "Điền vào chỗ trống"
+    },
+    "listen": "Nghe",
+    "blank": "chỗ trống",
+    "watchInVideo": "Mở bài học video",
+    "typedLabel": "Gõ từ",
+    "typedPlaceholder": "Câu trả lời của bạn",
+    "typedRight": "Bạn gõ đúng",
+    "typedWrong": "Chưa đúng. Bạn đã gõ “{typed}”.",
+    "pos": {
+      "noun": "danh từ",
+      "verb": "động từ",
+      "adj": "tính từ",
+      "adv": "trạng từ"
+    },
+    "shortcuts": "Phím cách xem đáp án · 1–4 chọn mức nhớ · Z hoàn tác câu vừa trả lời",
+    "errors": {
+      "notFound": "Thẻ này không còn trong bộ thẻ của bạn.",
+      "required": "Câu trả lời chưa đầy đủ.",
+      "conflict": "Thẻ vừa thay đổi. Hãy bắt đầu lại phiên ôn.",
+      "failure": "Chưa lưu được câu trả lời. Thử lại.",
+      "duration": "Chưa lưu được câu trả lời. Thử lại.",
+      "forbidden": "Tài khoản này không thể ôn thẻ."
+    },
+    "empty": {
+      "title": "Hiện chưa có thẻ cần ôn",
+      "note": "Bạn đã ôn hết thẻ đến hạn hôm nay. Thẻ mới và lượt ôn tiếp theo sẽ hiện ở đây khi đến hạn.",
+      "back": "Về trang Ôn tập"
+    },
+    "summary": {
+      "title": "Bạn đã xong lượt này",
+      "streak": "{count} ngày liên tiếp",
+      "done": "Số thẻ đã trả lời",
+      "again": "Chọn Lại",
+      "time": "Thời gian",
+      "retention": "Tỉ lệ nhớ",
+      "retentionNone": "Chưa có thẻ ôn lại",
+      "nextDue": "Thẻ tiếp theo quay lại",
+      "nextNone": "Chưa có thẻ nào được lên lịch",
+      "continue": "Ôn tiếp",
+      "home": "Về trang Ôn tập",
+      "undoLast": "Hoàn tác câu vừa trả lời"
+    }
   }
 }

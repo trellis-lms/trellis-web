@@ -12,25 +12,17 @@ import {
   VIDEO_PROGRESS_ACTIONS as PA,
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
-import { recallDueAt } from "@/entities/learning/library/flashcard.preview";
-import {
-  findVideoLesson,
-  isAssignmentComplete,
-  progressOf,
-  quizCandidates,
-  reviewCards,
-} from "./videoLessons.selectors";
+import { removeWordSource, saveWordCard } from "@/entities/learning/review/review.preview";
+import { findVideoLesson, isAssignmentComplete, progressOf, quizCandidates } from "./videoLessons.selectors";
 import type {
   VideoLessonCommand,
   VideoLessonDraft,
   VideoProgress,
   VideoProgressCommand,
-  WordReview,
-  WordReviewCommand,
-  WordReviewLog,
 } from "./videoLessons.types";
 
 const MAX_ACCURACY = 100;
+const MS_PER_SECOND = 1000;
 
 function isValidDraft(draft: VideoLessonDraft): boolean {
   const title = draft.title.trim();
@@ -166,9 +158,27 @@ export function applyVideoProgress(
     updatedAt: now,
   };
   let next: VideoProgress;
+  let reviewed = model;
   if (command.kind === PA.TOGGLE_WORD) {
-    if (!lesson.vocabulary.some((word) => word.id === command.wordId))
-      return { ok: false, error: E.NOT_FOUND };
+    const word = lesson.vocabulary.find((item) => item.id === command.wordId);
+    if (!word) return { ok: false, error: E.NOT_FOUND };
+    // A saved word is a review card from this moment on; saving it again from another sentence joins the same card.
+    const cueIndex = lesson.cues.findIndex((cue) => cue.text === word.sentence);
+    const cue = lesson.cues[cueIndex];
+    const source = {
+      text: word.sentence,
+      lessonId: lesson.id,
+      cueIndex: cue ? cueIndex : null,
+      startSeconds: cue ? cue.startMs / MS_PER_SECOND : null,
+    };
+    reviewed = current.savedWordIds.includes(word.id)
+      ? removeWordSource(model, learnerId, word.word, lesson.language, source)
+      : saveWordCard(
+          model,
+          learnerId,
+          { surface: word.word, meaning: word.meaning, language: lesson.language, deckId: lesson.id, source },
+          now,
+        );
     next = {
       ...current,
       savedWordIds: current.savedWordIds.includes(command.wordId)
@@ -197,62 +207,5 @@ export function applyVideoProgress(
   const others = model.videoProgress.filter(
     (item) => item.assignmentId !== assignment.id || item.learnerId !== learnerId,
   );
-  return { ok: true, model: { ...model, videoProgress: [...others, next] } };
-}
-
-/**
- * Rates one saved word and schedules it again. A retried request with the same client id is answered
- * from the log instead of being counted twice; a stale revision or a word not yet due is a conflict.
- */
-export function applyWordReview(
-  model: InstructorModel,
-  command: WordReviewCommand,
-  learnerId: string,
-  now: string,
-): InstructorResult {
-  if (!command.clientReviewId.trim()) return { ok: false, error: E.REQUIRED };
-  const prior = model.wordReviewLog.find(
-    (item) => item.id === command.clientReviewId && item.learnerId === learnerId,
-  );
-  if (prior)
-    return prior.lessonId === command.lessonId &&
-      prior.wordId === command.wordId &&
-      prior.rating === command.rating
-      ? { ok: true, model }
-      : { ok: false, error: E.CONFLICT };
-  const card = reviewCards(model, learnerId).find(
-    (item) => item.lesson.id === command.lessonId && item.word.id === command.wordId,
-  );
-  // A word the student never saved, or one in a lesson they cannot see, reads as missing.
-  if (!card) return { ok: false, error: E.NOT_FOUND };
-  if (card.revision !== command.expectedRevision || card.dueAt > now) return { ok: false, error: E.CONFLICT };
-  const dueAt = recallDueAt(command.rating, now);
-  const review: WordReview = {
-    learnerId,
-    lessonId: card.lesson.id,
-    wordId: card.word.id,
-    dueAt,
-    revision: card.revision + 1,
-    lastRating: command.rating,
-    reviewedAt: now,
-  };
-  const log: WordReviewLog = {
-    id: command.clientReviewId,
-    learnerId,
-    lessonId: card.lesson.id,
-    wordId: card.word.id,
-    word: card.word.word,
-    rating: command.rating,
-    reviewedAt: now,
-    dueAt,
-    previousRevision: card.revision,
-  };
-  const others = model.wordReviews.filter(
-    (item) =>
-      !(item.learnerId === learnerId && item.lessonId === card.lesson.id && item.wordId === card.word.id),
-  );
-  return {
-    ok: true,
-    model: { ...model, wordReviews: [...others, review], wordReviewLog: [log, ...model.wordReviewLog] },
-  };
+  return { ok: true, model: { ...reviewed, videoProgress: [...others, next] } };
 }

@@ -1,4 +1,3 @@
-import type { RecallLog } from "../library/flashcard.types";
 import type { PracticeEntry } from "../library/practiceLibrary.types";
 import type {
   LEARNER_PERSONAS,
@@ -12,6 +11,5 @@ export type LearnerOutcome = (typeof LEARNER_OUTCOMES)[keyof typeof LEARNER_OUTC
 export type LearnerError = (typeof LEARNER_ERRORS)[keyof typeof LEARNER_ERRORS];
 export type LearnerPreviewModel = {
   library: PracticeEntry[];
-  recallLog: RecallLog[];
   revision: number;
 };

@@ -1,5 +1,8 @@
 import { MESSAGE_THREAD_PARAM } from "./studio.routes";
 
+/** The query parameter that names a deck on the review session page. */
+export const REVIEW_DECK_PARAM = "deck";
+
 /** The learner area under /learn (LMS mock). */
 export const LEARNING_ROUTES = {
   learn: "/learn",
@@ -13,6 +16,11 @@ export const LEARNING_ROUTES = {
   results: "/learn/results",
   result: (attemptId: string) => `/learn/results/${encodeURIComponent(attemptId)}`,
   review: "/learn/review",
+  /** One card at a time, full screen, no app shell. `deckId` limits it to one deck. */
+  reviewSession: (deckId?: string) =>
+    deckId
+      ? `/learn/review/session?${REVIEW_DECK_PARAM}=${encodeURIComponent(deckId)}`
+      : "/learn/review/session",
   learnMessages: "/learn/messages",
   learnMessageThread: (threadId: string) =>
     `/learn/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,

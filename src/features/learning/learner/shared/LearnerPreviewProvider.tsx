@@ -6,8 +6,6 @@ import {
   LEARNER_PERSONAS,
   LEARNER_ACCESS,
   LEARNER_OUTCOMES,
-  LEARNER_ERRORS,
-  LEARNER_IDENTITIES,
 } from "@/entities/learning/preview/learnerPreview.constants";
 import type {
   LearnerPersona,
@@ -15,7 +13,6 @@ import type {
   LearnerOutcome,
 } from "@/entities/learning/preview/learnerPreview.types";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
-import { applyRecallCommand } from "@/entities/learning/library/flashcard.preview";
 import { LearnerPreviewContext } from "./LearnerPreviewContext";
 export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
   const [clock] = useState(createPersonalPrepClock);
@@ -64,18 +61,6 @@ export function LearnerPreviewProvider({ children }: { children: ReactNode }) {
         setOutcome: (value) => {
           nextOutcome.current = value;
           setOutcome(value);
-        },
-        runReview: (command, expectedGeneration) => {
-          if (expectedGeneration !== epoch.current) return { ok: false, error: LEARNER_ERRORS.CONFLICT };
-          const result = applyRecallCommand(current.current, command, actor.current, nextOutcome.current, {
-            ownerId: LEARNER_IDENTITIES[actor.current].id,
-            now: clock.getNow(),
-            available: currentAccess.current === LEARNER_ACCESS.AVAILABLE,
-          });
-          nextOutcome.current = LEARNER_OUTCOMES.SUCCESS;
-          setOutcome(LEARNER_OUTCOMES.SUCCESS);
-          if (result.result.ok) updateModel(result.model);
-          return result.result;
         },
         setScreen,
         setPersona: (value) => {

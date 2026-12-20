@@ -15,14 +15,7 @@ import {
   type VideoProgressState,
   type VideoStep,
 } from "./videoLessons.constants";
-import type { RecallRating } from "@/entities/learning/library/flashcard.types";
-import type {
-  VideoAssignment,
-  VideoLesson,
-  VideoLessonWord,
-  VideoProgress,
-  WordReview,
-} from "./videoLessons.types";
+import type { VideoAssignment, VideoLesson, VideoProgress } from "./videoLessons.types";
 
 const PERCENT = 100;
 const QUIZ_EXCLUDED_STATES: ReadonlySet<string> = new Set([
@@ -226,59 +219,4 @@ export function learnerVideoRounds(
       },
     ];
   });
-}
-
-export type SavedVideoWord = {
-  word: VideoLessonWord;
-  lesson: VideoLesson;
-  assignmentId: string;
-  savedAt: string;
-};
-
-/** The words a student kept from their video lessons, newest first; a word saved twice counts once. */
-export function savedVideoWords(model: InstructorModel, learnerId: string): SavedVideoWord[] {
-  const seen = new Set<string>();
-  return model.videoProgress
-    .filter((progress) => progress.learnerId === learnerId)
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .flatMap((progress) => {
-      const assignment = model.videoAssignments.find((item) => item.id === progress.assignmentId);
-      const lesson = assignment && findVideoLesson(model, assignment.lessonId);
-      if (!assignment || !lesson) return [];
-      return progress.savedWordIds.flatMap((wordId) => {
-        const word = lesson.vocabulary.find((item) => item.id === wordId);
-        const key = `${lesson.id}:${wordId}`;
-        if (!word || seen.has(key)) return [];
-        seen.add(key);
-        return [{ word, lesson, assignmentId: assignment.id, savedAt: progress.updatedAt }];
-      });
-    });
-}
-
-export type ReviewCard = SavedVideoWord & { dueAt: string; revision: number; lastRating?: RecallRating };
-
-export function findWordReview(
-  model: InstructorModel,
-  learnerId: string,
-  lessonId: string,
-  wordId: string,
-): WordReview | undefined {
-  return model.wordReviews.find(
-    (item) => item.learnerId === learnerId && item.lessonId === lessonId && item.wordId === wordId,
-  );
-}
-
-/** Every saved word as a card: a word never rated is due from the moment it was saved. */
-export function reviewCards(model: InstructorModel, learnerId: string): ReviewCard[] {
-  return savedVideoWords(model, learnerId)
-    .map((saved) => {
-      const review = findWordReview(model, learnerId, saved.lesson.id, saved.word.id);
-      return {
-        ...saved,
-        dueAt: review?.dueAt ?? saved.savedAt,
-        revision: review?.revision ?? 0,
-        lastRating: review?.lastRating,
-      };
-    })
-    .sort((a, b) => a.dueAt.localeCompare(b.dueAt));
 }
