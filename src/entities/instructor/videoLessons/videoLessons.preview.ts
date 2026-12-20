@@ -12,7 +12,6 @@ import {
   VIDEO_PROGRESS_ACTIONS as PA,
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
-import { APP_TIME_ZONE } from "@/shared/constants/time";
 import { recallDueAt } from "@/entities/learning/library/flashcard.preview";
 import {
   findVideoLesson,
@@ -123,7 +122,6 @@ export function applyVideoLessonCommand(
     cohortIds: [...new Set(command.cohortIds)],
     opensAt: command.opensAt,
     dueAt: command.dueAt,
-    timeZone: command.timeZone ?? APP_TIME_ZONE,
     steps: VIDEO_STEP_ORDER.filter((step) => command.steps.includes(step)),
     ...(command.quizSessionId ? { quizSessionId: command.quizSessionId } : {}),
     createdAt: now,

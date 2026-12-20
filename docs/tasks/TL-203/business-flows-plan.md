@@ -390,7 +390,15 @@ screen; switching tab twice shows the warning with 2; hand in; as Lan Chi the ha
 leaves and the timeline; with "Tự nộp bài sau 2 lần rời" on, the second leave hands the paper in.
 The same works on `/t/<code>/take` as a guest. 375 px: no horizontal scroll on the exam page.
 
-#### P6.3 Times shown in the viewer's local zone (D6)
+#### P6.3 Times shown in the viewer's local zone (D6) — done 2026-12-20
+
+Built differently from the table in one place: instead of a hook in every caller, the formatters
+default to `viewerTimeZone()`, which the composition root (`useViewerTimeZoneRoot` in `Providers`)
+sets before its children render: the app zone on the server and during hydration, then the
+browser's, with the tree keyed on the zone so a viewer outside it sees every time redrawn once.
+Server Components still format in `APP_TIME_ZONE`. Checked with Playwright `timezoneId`: a round
+08:00–22:00 Hà Nội reads 02:00–16:00 in `Europe/Berlin`, unchanged in `Asia/Ho_Chi_Minh`, no
+hydration warning. Store VERSION 19.
 
 | Task                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Files                                                                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |

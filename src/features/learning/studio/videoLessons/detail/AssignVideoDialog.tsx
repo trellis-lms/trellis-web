@@ -11,8 +11,7 @@ import {
   VIDEO_STEP_ORDER,
   type VideoStep,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
-import { appWallClockToUtc, toAppWallClock } from "@/shared/lib/wallClock";
-import { APP_TIME_ZONE } from "@/shared/constants/time";
+import { localWallClockToUtc, toLocalWallClock } from "@/shared/lib/wallClock";
 import { MILLISECONDS_PER_DAY } from "@/entities/instructor/groups/teachingGroups.constants";
 import {
   quizCandidates,
@@ -25,8 +24,8 @@ import { useInstructorPreview } from "../../shared/preview/InstructorPreviewCont
 /** A week is the usual time a teacher gives for one lesson. */
 const DEFAULT_DAYS = 7;
 /** The field shows and edits the app's wall clock; the store keeps the UTC instant. */
-const toInput = (value: string) => toAppWallClock(value) as ISODateTimeString | undefined;
-const fromInput = (value: string | null | undefined) => (value ? (appWallClockToUtc(value) ?? "") : "");
+const toInput = (value: string) => toLocalWallClock(value) as ISODateTimeString | undefined;
+const fromInput = (value: string | null | undefined) => (value ? (localWallClockToUtc(value) ?? "") : "");
 const isStep = (value: string): value is VideoStep => VIDEO_STEP_ORDER.some((step) => step === value);
 
 /** Give the lesson to one or more classes, with a window and the steps that count as finished. */
@@ -70,7 +69,6 @@ export function AssignVideoDialog({ lesson, onClose }: { lesson: VideoLesson; on
               cohortIds,
               opensAt,
               dueAt,
-              timeZone: APP_TIME_ZONE,
               steps: steps.filter(isStep),
               ...(quiz ? { quizSessionId: quiz.id } : {}),
             },

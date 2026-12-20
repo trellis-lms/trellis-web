@@ -26,7 +26,6 @@ import {
   SESSION_DISCLOSURES as D,
   SESSION_CHANNELS,
   SESSION_MODES,
-  SESSION_TIMEZONE,
   SESSION_LIMITS as L,
   SESSION_PASSWORD_MAX,
 } from "./assessmentSession.constants";
@@ -426,7 +425,6 @@ export function sessionPreflight(
   )
     errors.push(CHECK.AUDIENCE);
   if (
-    settings.timezone !== SESSION_TIMEZONE ||
     Boolean(settings.opensAt) !== Boolean(settings.closesAt) ||
     (settings.opensAt &&
       (!Number.isFinite(Date.parse(settings.opensAt)) ||

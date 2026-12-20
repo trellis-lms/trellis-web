@@ -1,4 +1,3 @@
-import { APP_TIME_ZONE } from "@/shared/constants/time";
 export const SESSION_STATES = {
   DRAFT: "draft",
   SCHEDULED: "scheduled",
@@ -71,8 +70,6 @@ export const PARTICIPATION = {
   INVALIDATED: "invalidated",
 } as const;
 export const SESSION_SECTIONS = ["overview", "settings", "results", "insights"] as const;
-/** The zone the round's times are meant in; the instants themselves are stored in UTC. */
-export const SESSION_TIMEZONE = APP_TIME_ZONE;
 export const SESSION_FILTER_ALL = "all";
 
 export const SESSION_FIELDS = {

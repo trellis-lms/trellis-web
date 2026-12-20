@@ -1,11 +1,12 @@
 import { INTL_LOCALES, type Locale } from "@/i18n/routing";
-import { APP_TIME_ZONE } from "@/shared/constants/time";
-import { isDateOnly, parseAppWallClock } from "./wallClock";
+import { isDateOnly, parseLocalWallClock } from "./wallClock";
+import { viewerTimeZone } from "./viewerTimeZone";
 import type { IsoDateTime } from "@/shared/types/api.types";
 
 /**
  * Presentation-only formatting through `Intl`, keyed by the UI locale. No domain knowledge.
- * Pass the locale from `useLocale()` / `getLocale()`; never hardcode one.
+ * Pass the locale from `useLocale()` / `getLocale()`; never hardcode one. Times are shown in the
+ * viewer's zone (`viewerTimeZone`); pass a zone only to show one on purpose.
  */
 
 export const DATE_STYLES = {
@@ -36,10 +37,10 @@ export function formatDate(
   iso: IsoDateTime,
   locale: Locale,
   style: DateStyle | Intl.DateTimeFormatOptions = DATE_STYLES.MEDIUM,
-  timeZone: string = APP_TIME_ZONE,
+  timeZone: string = viewerTimeZone(),
 ): string {
   const options = typeof style === "string" ? { dateStyle: style } : style;
-  const instant = parseAppWallClock(iso) ?? iso;
+  const instant = parseLocalWallClock(iso) ?? iso;
   return new Intl.DateTimeFormat(intlLocale(locale), {
     ...options,
     timeZone: isDateOnly(iso) ? "UTC" : timeZone,
@@ -50,7 +51,7 @@ export function formatDateTime(
   iso: IsoDateTime,
   locale: Locale,
   style: DateStyle = DATE_STYLES.MEDIUM,
-  timeZone: string = APP_TIME_ZONE,
+  timeZone: string = viewerTimeZone(),
 ): string {
   return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.SHORT }, timeZone);
 }
@@ -60,16 +61,15 @@ export function formatDateTimeSeconds(
   iso: IsoDateTime,
   locale: Locale,
   style: DateStyle = DATE_STYLES.MEDIUM,
-  timeZone: string = APP_TIME_ZONE,
+  timeZone: string = viewerTimeZone(),
 ): string {
   return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.MEDIUM }, timeZone);
 }
 
 /**
- * `YYYY-MM-DD` of an instant in the app zone, for grouping or comparing "same day" regardless of
- * the device zone. Not for display; use `formatDate`.
+ * `YYYY-MM-DD` of an instant in the viewer's zone, for grouping or comparing "same day". Not for display; use `formatDate`.
  */
-export function dayKey(iso: IsoDateTime, timeZone: string = APP_TIME_ZONE): string {
+export function dayKey(iso: IsoDateTime, timeZone: string = viewerTimeZone()): string {
   return new Intl.DateTimeFormat(DAY_KEY_LOCALE, {
     timeZone,
     year: "numeric",
@@ -78,7 +78,7 @@ export function dayKey(iso: IsoDateTime, timeZone: string = APP_TIME_ZONE): stri
   }).format(new Date(iso));
 }
 
-export function formatTime(iso: IsoDateTime, locale: Locale, timeZone: string = APP_TIME_ZONE): string {
+export function formatTime(iso: IsoDateTime, locale: Locale, timeZone: string = viewerTimeZone()): string {
   return formatDate(iso, locale, { timeStyle: DATE_STYLES.SHORT }, timeZone);
 }
 

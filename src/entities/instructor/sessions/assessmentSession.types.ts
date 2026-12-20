@@ -53,7 +53,6 @@ export type SessionSettings = {
   assistance: (typeof SESSION_ASSISTANCE)[keyof typeof SESSION_ASSISTANCE];
   opensAt: string;
   closesAt: string;
-  timezone: string;
   durationMinutes: number | null;
   maxAttempts: number | null;
   audience: (typeof SESSION_AUDIENCES)[keyof typeof SESSION_AUDIENCES];

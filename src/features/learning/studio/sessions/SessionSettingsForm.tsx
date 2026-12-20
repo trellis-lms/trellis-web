@@ -32,7 +32,7 @@ import type {
   SessionCommand,
   SessionSettings,
 } from "@/entities/instructor/sessions/assessmentSession.types";
-import { appWallClockToUtc, toAppWallClock } from "@/shared/lib/wallClock";
+import { localWallClockToUtc, toLocalWallClock } from "@/shared/lib/wallClock";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import {
@@ -58,8 +58,8 @@ import { InputFields, SecurityFields, ShuffleFields, VisibilityFields } from "./
 
 const HORIZONTAL = "horizontal" as const;
 // The pickers show and edit wall-clock time in the app zone; the store keeps the UTC instant.
-const toApiMinute = (value: string | undefined) => (value ? (appWallClockToUtc(value) ?? "") : "");
-const toInputMinute = (value: string) => (value ? (toAppWallClock(value) as ISODateTimeString) : undefined);
+const toApiMinute = (value: string | undefined) => (value ? (localWallClockToUtc(value) ?? "") : "");
+const toInputMinute = (value: string) => (value ? (toLocalWallClock(value) as ISODateTimeString) : undefined);
 
 export function SessionSettingsForm({
   session,
