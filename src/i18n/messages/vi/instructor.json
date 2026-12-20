@@ -325,7 +325,7 @@
     "description": "Kiểm tra bài làm trong phạm vi được phân công. Quyền đọc bài, xem hướng dẫn chấm và ghi điểm được cấp riêng.",
     "graded": "Đã ghi điểm",
     "waiting": "Chờ kiểm tra",
-    "score": "{score, number} / {max, number} điểm",
+    "score": "Điểm",
     "ungraded": "Chưa có điểm",
     "submitted": "Nộp lúc {date}",
     "back": "Về đề đã giao",
@@ -369,7 +369,48 @@
     "confirmationImpact": "Thêm điểm vào lịch sử của bài nộp và rubric đã chốt. Học sinh chỉ thấy phản hồi khi được công bố theo quyền phù hợp.",
     "reviewLatest": "Tôi đã kiểm tra lịch sử điểm mới nhất và muốn thử lại với đề xuất này.",
     "confirm": "Tôi đã kiểm tra học sinh, bài kiểm tra, các tiêu chí và thay đổi điểm.",
-    "confirmRecord": "Ghi điểm"
+    "confirmRecord": "Ghi điểm",
+    "paperNav": "Chuyển giữa các bài làm",
+    "paperPosition": "Bài {current}/{total}",
+    "previousPaper": "Bài trước",
+    "nextPaper": "Bài sau",
+    "paperContext": "{exam} · {className} · nộp lúc {date}",
+    "totalScore": "{score, number} / {max, number} điểm",
+    "pendingCount": "{count, plural, other {Còn # câu chờ chấm}}",
+    "questionLabel": "Câu {number} · {max, number} điểm",
+    "pointsOf": "{score, number}/{max, number}",
+    "theirAnswer": "Học sinh chọn:",
+    "correctAnswer": "Đáp án đúng:",
+    "noAnswer": "Bỏ trống",
+    "attachmentSize": "{size} KB",
+    "attemptTitle": "Thông tin lượt làm",
+    "scoreOutOf": "Từ {min, number} đến {max, number}",
+    "comment": "Nhận xét cho học sinh (không bắt buộc)",
+    "changeReason": "Lý do đổi điểm",
+    "saveScore": "Lưu điểm",
+    "editScore": "Sửa điểm",
+    "needsGrading": "Chờ chấm",
+    "changedTimes": "{count, plural, other {Đã đổi điểm # lần}}",
+    "paperTitle": "Bài làm của học sinh",
+    "backToResults": "Kết quả · {round}",
+    "scoreLabel": "Điểm",
+    "statRight": "Trắc nghiệm đúng",
+    "statRightValue": "{right}/{total}",
+    "statTime": "Thời gian làm",
+    "statMinutes": "{count, plural, other {# phút}}",
+    "statSubmitted": "Nộp lúc",
+    "statLeft": "Rời bài",
+    "statLeftValue": "{count, plural, =0 {Không lần nào} other {# lần}}",
+    "questionStrip": "Các câu trong bài",
+    "questionJump": "Câu {number}: {state}",
+    "marks": {
+      "right": "Đúng",
+      "wrong": "Sai",
+      "pending": "Chờ chấm",
+      "graded": "Đã chấm"
+    },
+    "chosen": "Học sinh chọn",
+    "correctOption": "Đáp án đúng"
   },
   "management": {
     "title": "Học sinh",
@@ -814,7 +855,14 @@
         "paperHeaderNote": "Thêm dòng này vào tiêu đề đề thi khi học sinh vào thi.",
         "instructionsNote": "Hướng dẫn hiển thị trong suốt bài thi.",
         "noticeNote": "Học sinh đọc thông báo này trước khi bắt đầu.",
-        "notEnforced": "Chưa áp dụng khi làm bài"
+        "notEnforced": "Chưa áp dụng khi làm bài",
+        "requireFullScreen": "Bắt buộc toàn màn hình",
+        "requireFullScreenNote": "Trang làm bài nhắc học sinh bật toàn màn hình, và mỗi lần thoát toàn màn hình được tính là một lần rời bài. Điện thoại không hỗ trợ toàn màn hình vẫn được ghi lại các lần rời bài.",
+        "requireFullScreenToggle": "Bắt buộc làm bài toàn màn hình",
+        "autoSubmit": "Tự nộp bài sau … lần rời",
+        "autoSubmitNote": "Mặc định chỉ ghi lại các lần rời bài và cảnh báo học sinh. Bật để tự nộp phần đã làm khi học sinh rời bài đủ số lần.",
+        "autoSubmitToggle": "Tự nộp bài khi rời bài quá số lần",
+        "autoSubmitCount": "Số lần rời"
       }
     },
     "hub": {
@@ -868,7 +916,7 @@
     "nameCheck": "Nhập tên và chế độ hợp lệ.",
     "audienceCheck": "Chọn ít nhất một học sinh đã ghi danh đủ điều kiện.",
     "sourceCheck": "Cần có sẵn các câu hỏi, phiên bản đề và hướng dẫn chấm bắt buộc đã ghim.",
-    "limitsCheck": "Thời lượng 1–480 phút; 1–20 lượt làm hoặc chọn không giới hạn.",
+    "limitsCheck": "Thời lượng 1–480 phút; 1–20 lượt làm hoặc chọn không giới hạn; tự nộp sau 1–10 lần rời.",
     "windowCheck": "Nhập cả hai mốc thời gian theo đúng thứ tự hoặc để trống cả hai.",
     "disclosureCheck": "Kiểm tra quy tắc công bố và ngưỡng điểm.",
     "resourcesCheck": "Ảnh hướng dẫn phải còn khả dụng trong khóa học này.",
@@ -886,7 +934,10 @@
     "via": {
       "guest": "Khách",
       "link": "Qua link"
-    }
+    },
+    "requireFullScreenPreview": "Bắt buộc toàn màn hình",
+    "autoSubmitPreview": "Tự nộp bài sau {count} lần rời",
+    "openPaper": "Xem bài làm"
   },
   "exams": {
     "title": "Đề thi",
@@ -978,5 +1029,46 @@
     "forClassTitle": "Chọn đề giao cho lớp {name}",
     "forClassNote": "Chọn một đề bên dưới; lớp đã được chọn sẵn ở bước sau.",
     "forClassClear": "Xem tất cả đề"
+  },
+  "attemptRecord": {
+    "title": "Thông tin lượt làm",
+    "startedAt": "Bắt đầu",
+    "submittedAt": "Nộp bài",
+    "taken": "Thời gian làm",
+    "submitKind": "Cách nộp bài",
+    "submitKinds": {
+      "manual": "Học sinh tự nộp",
+      "time-up": "Hết giờ, hệ thống tự nộp",
+      "leave-limit": "Rời bài quá số lần cho phép, hệ thống tự nộp"
+    },
+    "device": "Thiết bị và trình duyệt",
+    "deviceAtSubmit": "Thiết bị lúc nộp bài",
+    "clientValue": "{browser} · {os} · {type}",
+    "unknownClient": "Không rõ",
+    "deviceTypes": {
+      "desktop": "Máy tính",
+      "mobile": "Điện thoại",
+      "tablet": "Máy tính bảng"
+    },
+    "ip": "Địa chỉ mạng (đã ẩn)",
+    "ipChanged": "{ip} (đổi mạng giữa chừng)",
+    "leftTitle": "Số lần rời bài",
+    "leftValue": "{count} lần · {time} ngoài bài",
+    "leftNone": "Không rời bài lần nào",
+    "timeline": "Các lần rời bài",
+    "kinds": {
+      "tab-hidden": "Chuyển tab hoặc thu nhỏ trình duyệt",
+      "window-blur": "Chuyển sang cửa sổ khác",
+      "fullscreen-exit": "Thoát toàn màn hình"
+    },
+    "awaySeconds": "{count} giây",
+    "awayMinutes": "{minutes} phút {seconds} giây",
+    "filter": "Cần xem kỹ ({count})",
+    "flags": {
+      "left": "Rời {count} lần",
+      "device": "Đổi thiết bị",
+      "network": "Đổi mạng",
+      "auto": "Tự nộp"
+    }
   }
 }

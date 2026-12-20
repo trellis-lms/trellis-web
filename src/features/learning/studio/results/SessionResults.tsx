@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
 import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
+import { AttemptFlags } from "./AttemptFlags";
+import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 import { useTranslations } from "next-intl";
+import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import {
@@ -15,7 +18,6 @@ import {
   participantResult,
   releasedParticipantView,
   sessionMaximum,
-  manualSessionSubmission,
   canManageSession,
   allowedDisclosures,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -29,8 +31,10 @@ import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionResults({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),
+    tRecord = useTranslations("instructor.attemptRecord"),
     preview = useInstructorPreview();
   const [selected, setSelected] = useState<string[]>([]),
+    [needsReview, setNeedsReview] = useState(false),
     [command, setCommand] = useState<SessionCommand | null>(null);
   const manage = canManageSession(preview.persona),
     writable =
@@ -47,6 +51,18 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
       .filter(Boolean)
       .join(" · ");
   };
+  const attemptOf = (p: AssessmentSession["participants"][number]) =>
+    participantResult(preview.model, session, p)?.attempt;
+  const flagged = session.participants.filter((p) => {
+    const attempt = attemptOf(p);
+    return attempt && attemptIntegrity(attempt).needsReview;
+  }).length;
+  const shown = needsReview
+    ? session.participants.filter((p) => {
+        const attempt = attemptOf(p);
+        return attempt && attemptIntegrity(attempt).needsReview;
+      })
+    : session.participants;
   return (
     <section className="min-w-0 space-y-5">
       <section className="space-y-3 rounded-card border border-border bg-surface p-4">
@@ -104,8 +120,14 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
           />
         </div>
       ) : null}
+      <CheckboxInput
+        size="sm"
+        label={tRecord("filter", { count: flagged })}
+        value={needsReview}
+        onChange={setNeedsReview}
+      />
       <ul className="divide-y divide-border rounded-card border border-border bg-surface px-4">
-        {session.participants.map((p) => {
+        {shown.map((p) => {
           const learner = sessionParticipantProfile(preview.model, session, p),
             result = participantResult(preview.model, session, p),
             released = manage
@@ -119,7 +141,7 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   {writable ? (
                     <CheckboxInput
                       size="sm"
-                      label={learner?.name ?? p.learnerId}
+                      label={learner?.name ?? p.alias}
                       value={selected.includes(p.learnerId)}
                       onChange={(v) =>
                         setSelected(
@@ -134,6 +156,7 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   )}
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
                     <ParticipantViaBadge via={p.via} />
+                    <AttemptFlags attempt={result?.attempt} />
                     {result
                       ? result.pending
                         ? t("pending")
@@ -142,27 +165,23 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                           : t("withheld")
                       : t("noScore")}
                   </p>
-                  {(p.attemptIds ?? (p.attemptId ? [p.attemptId] : [])).map((id) => (
-                    <p key={id} className="mt-1 text-xs break-all text-fg-muted">
-                      {id}
-                    </p>
-                  ))}
                   {p.invalidated ? (
                     <p className="mt-1 text-sm text-danger">{t("participation.invalidated")}</p>
                   ) : null}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {manualSessionSubmission(preview.model, preview.persona, session, p, preview.userId).map(
-                    (sub) => (
-                      <Button
-                        key={sub.id}
-                        variant="secondary"
-                        size="sm"
-                        label={t(manage ? "grade" : "reviewSubmission")}
-                        href={STUDIO_ROUTES.studioSubmission(sub.id)}
-                      />
-                    ),
-                  )}
+                  {result ? (
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      label={t("openPaper")}
+                      href={
+                        session.source.kind === SOURCE.STANDALONE
+                          ? STUDIO_ROUTES.studioSessionPaper(session.id, result.attempt.id)
+                          : STUDIO_ROUTES.studioAttemptReview(result.attempt.id)
+                      }
+                    />
+                  ) : null}
                 </div>
               </div>
               {manage ? (

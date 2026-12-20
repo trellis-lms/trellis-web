@@ -158,7 +158,7 @@ export function AssignmentDetail({ roundId, from }: { roundId: string; from?: st
         </section>
       ) : null}
 
-      <Runtime roundId={round.id} />
+      <Runtime roundId={round.id} takeHref={LEARNING_ROUTES.assignmentTake(round.id)} />
     </div>
   );
 }

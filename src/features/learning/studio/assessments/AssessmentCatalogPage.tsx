@@ -2,6 +2,8 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -111,13 +113,17 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
 
       {tab === TABS.EXAMS ? (
         exams.length ? (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {exams.map((summary) => (
-              <li key={summary.exam.id} className="min-w-0">
-                <ExamCard summary={summary} classId={forClass?.id} />
-              </li>
-            ))}
-          </ul>
+          <PagedList items={exams} pageSize={LIST_PAGE_SIZES.CARDS}>
+            {(pageExams) => (
+              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {pageExams.map((summary) => (
+                  <li key={summary.exam.id} className="min-w-0">
+                    <ExamCard summary={summary} classId={forClass?.id} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </PagedList>
         ) : (
           <EmptyState
             title={t("emptyTitle")}

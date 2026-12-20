@@ -37,5 +37,6 @@
   "emailLabel": "Email",
   "emailHint": "Only used to send you the result.",
   "start": "Start the exam",
-  "signIn": "Have an account? Sign in"
+  "signIn": "Have an account? Sign in",
+  "recordNote": "While you take the paper, the device, browser, network and the number of times you leave the page are recorded. Your teacher will see this."
 }

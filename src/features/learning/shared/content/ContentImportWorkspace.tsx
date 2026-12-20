@@ -368,7 +368,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
             />
             {receipt ? (
               <p role="status" className="text-sm text-success">
-                {t("committed", { count: receipt.questionIds.length, id: receipt.id })}
+                {t("committed", { count: receipt.questionIds.length })}
               </p>
             ) : null}
             {error ? (

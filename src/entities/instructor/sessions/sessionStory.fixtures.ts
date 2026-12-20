@@ -7,7 +7,13 @@
  */
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
-import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import {
+  ATTEMPT_STATES,
+  MOCK_NETWORK,
+  SUBMIT_KINDS,
+} from "@/entities/learning/assessment/assessmentRuntime.constants";
+import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
+import { CLIENT_DEVICE_TYPES, type ClientLabel } from "@/shared/lib/clientLabel";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
@@ -36,7 +42,7 @@ import {
 import { applySessionCommand } from "./assessmentSession.preview";
 import { participantResult } from "./assessmentSession.selectors";
 import { defaultSessionSettings, sessionModePreset } from "./assessmentSession.defaults";
-import { SESSION_ACTIONS as A, SESSION_MODES } from "./assessmentSession.constants";
+import { SESSION_ACTIONS as A, SESSION_DEFAULTS, SESSION_MODES } from "./assessmentSession.constants";
 import type {
   InstructorActor,
   InstructorModel,
@@ -76,8 +82,32 @@ const WRONG_ANSWER_STRIDE = 7;
 
 /** How the teacher marked an essay: absent means the paper is handed in and waiting to be graded. */
 type EssayMark = { points: number; feedback: string };
+/**
+ * How a sample hand-in was taken. Without one, the paper is a clean hand-in on the usual desktop
+ * browser; a seed adds only what the teacher screens must show: leaves, a changed device or network,
+ * or a hand-in made by the clock or the leave limit.
+ */
+type AttemptSeed = {
+  minutes?: number;
+  leaves?: { kind: IntegrityKind; minutesBeforeHandIn: number; secondsAway: number }[];
+  deviceChange?: boolean;
+  networkChange?: boolean;
+  submitKind?: SubmitKind;
+};
+const SAMPLE_CLIENT: ClientLabel = {
+  browser: "Chrome",
+  os: "macOS",
+  deviceType: CLIENT_DEVICE_TYPES.DESKTOP,
+};
+const SAMPLE_OTHER_CLIENT: ClientLabel = {
+  browser: "Safari",
+  os: "iOS",
+  deviceType: CLIENT_DEVICE_TYPES.MOBILE,
+};
+const MS_PER_MINUTE = 60_000;
+const MS_PER_SECOND = 1000;
 type Attendance =
-  | { kind: "submitted"; correct: number; at: string; essay?: EssayMark }
+  | { kind: "submitted"; correct: number; at: string; essay?: EssayMark; record?: AttemptSeed }
   | { kind: "inProgress"; startedAt: string; expiresAt: string }
   | { kind: "absent" };
 export type Roster = Record<string, Attendance>;
@@ -312,6 +342,30 @@ function answersFor(
   });
 }
 
+function isoMinus(iso: string, ms: number) {
+  return new Date(Date.parse(iso) - ms).toISOString();
+}
+function attemptRecord(attemptId: string, handedInAt: string, seed: AttemptSeed) {
+  const network = { ipMasked: `${MOCK_NETWORK.PREFIX}${MOCK_NETWORK.MASK}`, ipChanged: false };
+  return {
+    submitKind: seed.submitKind ?? SUBMIT_KINDS.MANUAL,
+    clientStart: SAMPLE_CLIENT,
+    clientEnd: seed.deviceChange ? SAMPLE_OTHER_CLIENT : SAMPLE_CLIENT,
+    networkStart: network,
+    networkEnd: { ...network, ipChanged: seed.networkChange === true },
+    integrityEvents: (seed.leaves ?? []).map((leave, index) => {
+      const leftAt = isoMinus(handedInAt, leave.minutesBeforeHandIn * MS_PER_MINUTE);
+      return {
+        id: `${attemptId}:leave-${index + 1}`,
+        kind: leave.kind,
+        leftAt,
+        returnedAt: new Date(Date.parse(leftAt) + leave.secondsAway * MS_PER_SECOND).toISOString(),
+        secondsAway: leave.secondsAway,
+      };
+    }),
+  };
+}
+
 /** Adds the attempts of a roster and links each to its participant row; essay answers become papers to grade. */
 export function withAttempts(
   model: InstructorModel,
@@ -338,12 +392,14 @@ export function withAttempts(
       learnerName: row.name ?? "",
       revision: 2,
     };
+    const record = plan.kind === "submitted" ? (plan.record ?? {}) : {};
     attempts.push(
       plan.kind === "submitted"
         ? {
             ...base,
+            ...attemptRecord(attemptId, plan.at, record),
             state: ATTEMPT_STATES.SUBMITTED,
-            startedAt: plan.at,
+            startedAt: record.minutes ? isoMinus(plan.at, record.minutes * MS_PER_MINUTE) : plan.at,
             expiresAt: null,
             submittedAt: plan.at,
             answers: answersFor(model, target, plan.correct, index, attemptId),
@@ -630,11 +686,17 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
     model,
     writing.source,
     STORY_IDS.CLASS_FOUNDATIONS,
-    settingsFor("English writing · weekly task", SESSION_MODES.HOMEWORK, {
-      opensAt: "2026-12-01T01:00:00Z",
-      closesAt: "2026-12-20T15:00:00Z",
-      dueAt: "2026-12-18T15:00:00Z",
-    }),
+    {
+      ...settingsFor("English writing · weekly task", SESSION_MODES.HOMEWORK, {
+        opensAt: "2026-12-01T01:00:00Z",
+        closesAt: "2026-12-20T15:00:00Z",
+        dueAt: "2026-12-18T15:00:00Z",
+      }),
+      // The one open round that shows the exam page's rules: a timer, full screen, and a leave limit.
+      durationMinutes: 45,
+      requireFullScreen: true,
+      autoSubmitAfterLeaves: SESSION_DEFAULTS.LEAVES,
+    },
     actor,
   );
   model = step(weekly.model, weekly.id, A.OPEN, actor);

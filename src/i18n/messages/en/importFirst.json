@@ -42,9 +42,7 @@
     "deadline": "Deadline: {date} · {policy}",
     "start": "Start or continue",
     "attempt": "Attempt {number}",
-    "attemptId": "Attempt ID: {id}",
     "expires": "Expires: {date}",
-    "receipt": "Submission receipt: {id}",
     "score": "{score} / {maximum} points",
     "withheld": "Submitted. Your result is awaiting grading or an authorized release.",
     "answers": "Released answer key",
@@ -158,7 +156,7 @@
     "reviewRow": "Source row {number} · {id}: {prompt}",
     "confirmImport": "I reviewed the destination and every selected row. Import these valid questions atomically.",
     "commit": "Import approved questions",
-    "committed": "Imported {count} questions · receipt {id}",
+    "committed": "Imported {count} questions",
     "done": "Close receipt",
     "reload": "Reload destination and review",
     "retry": "Retry same import receipt",
@@ -179,6 +177,6 @@
       "valid": "Valid rows"
     },
     "contentLanguage": "Content language",
-    "provenance": "Imported local ID {id} · {location} · receipt {receipt}"
+    "provenance": "Imported from {location}"
   }
 }

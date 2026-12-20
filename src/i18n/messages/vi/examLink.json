@@ -37,5 +37,6 @@
   "emailLabel": "Email",
   "emailHint": "Chỉ để gửi kết quả cho bạn.",
   "start": "Bắt đầu làm bài",
-  "signIn": "Đã có tài khoản? Đăng nhập"
+  "signIn": "Đã có tài khoản? Đăng nhập",
+  "recordNote": "Khi làm bài, hệ thống ghi lại thiết bị, trình duyệt, mạng và số lần bạn rời khỏi trang bài làm. Giáo viên sẽ thấy các thông tin này."
 }

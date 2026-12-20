@@ -6,6 +6,7 @@
  * screens use. Replaced by the real contracts when they land.
  */
 import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
+import { INTEGRITY_KINDS, SUBMIT_KINDS } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
@@ -235,9 +236,38 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
   model = withAttempts(model, itTest.id, {
     "1031": { kind: "submitted", correct: 8, at: "2026-11-26T01:20:00Z" },
     "1032": { kind: "submitted", correct: 9, at: "2026-11-26T01:18:00Z" },
-    "1033": { kind: "submitted", correct: 6, at: "2026-11-26T01:25:00Z" },
-    "1034": { kind: "submitted", correct: 4, at: "2026-11-26T01:29:00Z" },
-    "1035": { kind: "submitted", correct: 7, at: "2026-11-26T01:27:00Z" },
+    "1033": {
+      kind: "submitted",
+      correct: 6,
+      at: "2026-11-26T01:25:00Z",
+      record: { minutes: 15, submitKind: SUBMIT_KINDS.TIME_UP },
+    },
+    "1034": {
+      kind: "submitted",
+      correct: 4,
+      at: "2026-11-26T01:29:00Z",
+      record: {
+        minutes: 14,
+        leaves: [
+          { kind: INTEGRITY_KINDS.TAB_HIDDEN, minutesBeforeHandIn: 9, secondsAway: 45 },
+          { kind: INTEGRITY_KINDS.WINDOW_BLUR, minutesBeforeHandIn: 5, secondsAway: 20 },
+        ],
+      },
+    },
+    "1035": {
+      kind: "submitted",
+      correct: 7,
+      at: "2026-11-26T01:27:00Z",
+      record: {
+        minutes: 15,
+        submitKind: SUBMIT_KINDS.LEAVE_LIMIT,
+        leaves: [
+          { kind: INTEGRITY_KINDS.TAB_HIDDEN, minutesBeforeHandIn: 12, secondsAway: 30 },
+          { kind: INTEGRITY_KINDS.TAB_HIDDEN, minutesBeforeHandIn: 8, secondsAway: 75 },
+          { kind: INTEGRITY_KINDS.FULLSCREEN_EXIT, minutesBeforeHandIn: 4, secondsAway: 0 },
+        ],
+      },
+    },
     "1036": { kind: "absent" },
   });
   model = release(step(model, itTest.id, A.CLOSE, actor), itTest.id, actor);
@@ -327,9 +357,23 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
   model = step(vocabularyQuiz.model, vocabularyQuiz.id, A.OPEN, actor);
   model = withAttempts(model, vocabularyQuiz.id, {
     "1041": { kind: "submitted", correct: 8, at: "2026-11-27T12:00:00Z" },
-    "1042": { kind: "submitted", correct: 6, at: "2026-11-28T03:30:00Z" },
+    "1042": {
+      kind: "submitted",
+      correct: 6,
+      at: "2026-11-28T03:30:00Z",
+      record: { minutes: 22, deviceChange: true },
+    },
     "1043": { kind: "submitted", correct: 9, at: "2026-11-28T13:20:00Z" },
-    "1044": { kind: "submitted", correct: 5, at: "2026-11-29T02:10:00Z" },
+    "1044": {
+      kind: "submitted",
+      correct: 5,
+      at: "2026-11-29T02:10:00Z",
+      record: {
+        minutes: 18,
+        networkChange: true,
+        leaves: [{ kind: INTEGRITY_KINDS.TAB_HIDDEN, minutesBeforeHandIn: 10, secondsAway: 100 }],
+      },
+    },
     "1005": { kind: "submitted", correct: 7, at: "2026-11-29T09:45:00Z" },
     "1012": { kind: "absent" },
   });

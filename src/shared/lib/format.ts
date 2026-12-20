@@ -55,6 +55,16 @@ export function formatDateTime(
   return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.SHORT }, timeZone);
 }
 
+/** Like `formatDateTime`, with the seconds: for a record where a gap of a few seconds matters. */
+export function formatDateTimeSeconds(
+  iso: IsoDateTime,
+  locale: Locale,
+  style: DateStyle = DATE_STYLES.MEDIUM,
+  timeZone: string = APP_TIME_ZONE,
+): string {
+  return formatDate(iso, locale, { dateStyle: style, timeStyle: DATE_STYLES.MEDIUM }, timeZone);
+}
+
 /**
  * `YYYY-MM-DD` of an instant in the app zone, for grouping or comparing "same day" regardless of
  * the device zone. Not for display; use `formatDate`.
@@ -70,6 +80,21 @@ export function dayKey(iso: IsoDateTime, timeZone: string = APP_TIME_ZONE): stri
 
 export function formatTime(iso: IsoDateTime, locale: Locale, timeZone: string = APP_TIME_ZONE): string {
   return formatDate(iso, locale, { timeStyle: DATE_STYLES.SHORT }, timeZone);
+}
+
+const SECONDS_PER_MINUTE = 60;
+const MINUTES_PER_HOUR = 60;
+const CLOCK_PAD = 2;
+
+/** `m:ss`, or `h:mm:ss` from an hour up: the face of a countdown. */
+export function formatClock(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.floor(totalSeconds));
+  const minutes = Math.floor(seconds / SECONDS_PER_MINUTE);
+  const pad = (value: number) => String(value).padStart(CLOCK_PAD, "0");
+  const rest = pad(seconds % SECONDS_PER_MINUTE);
+  return minutes >= MINUTES_PER_HOUR
+    ? `${Math.floor(minutes / MINUTES_PER_HOUR)}:${pad(minutes % MINUTES_PER_HOUR)}:${rest}`
+    : `${minutes}:${rest}`;
 }
 
 /** "3 days ago", "in 2 hours". `now` is injectable so callers rendering on the server stay deterministic. */

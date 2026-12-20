@@ -75,6 +75,14 @@ export function SessionSettingsPreview({
             </section>
           ))}
         </dl>
+        {settings.requireFullScreen || settings.autoSubmitAfterLeaves !== null ? (
+          <ul className="list-inside list-disc text-xs text-fg-muted">
+            {settings.requireFullScreen ? <li>{t("requireFullScreenPreview")}</li> : null}
+            {settings.autoSubmitAfterLeaves !== null ? (
+              <li>{t("autoSubmitPreview", { count: settings.autoSubmitAfterLeaves })}</li>
+            ) : null}
+          </ul>
+        ) : null}
         {settings.hideIncorrectAnswers ? (
           <p className="text-xs text-fg-muted">{t("hideIncorrectNote")}</p>
         ) : null}

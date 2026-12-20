@@ -39,6 +39,8 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
           startedAt: attempt.startedAt,
           expiresAt: attempt.expiresAt,
           submittedAt: attempt.submittedAt,
+          leaveCount: attempt.integrityEvents?.length ?? 0,
+          ...(attempt.submitKind ? { submitKind: attempt.submitKind } : {}),
           ...(attempt.receipt ? { receipt: attempt.receipt.id } : {}),
           ...(active
             ? {
@@ -105,6 +107,10 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
         lateSubmission: session.settings.lateSubmission,
         durationMinutes: session.settings.durationMinutes,
         maxAttempts: session.settings.maxAttempts,
+        requireFullScreen: session.settings.requireFullScreen,
+        autoSubmitAfterLeaves: session.settings.autoSubmitAfterLeaves,
+        // The class clock the answers are judged on; the exam page counts real time forward from it.
+        now: actor.now,
         restricted: p.restricted || p.invalidated,
         history,
       },

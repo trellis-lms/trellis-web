@@ -3,8 +3,12 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import {
+  SESSION_DEFAULTS as DEFAULTS,
+  SESSION_FIELDS as F,
+  SESSION_LIMITS as LIMITS,
   SESSION_GROUP_ORDER as GO,
   SESSION_IDENTITY_FIELDS as IDENTITY,
   SESSION_KEYBOARDS as KB,
@@ -84,6 +88,35 @@ export function SecurityFields(props: FieldsProps) {
             />
           ))}
         </RadioList>
+      </SettingRow>
+      <SettingRow title={t("requireFullScreen")} description={t("requireFullScreenNote")}>
+        <CheckboxInput
+          label={t("requireFullScreenToggle")}
+          value={props.settings.requireFullScreen}
+          onChange={(on) => props.onChange({ ...props.settings, [F.FULL_SCREEN]: on })}
+          isDisabled={disabled}
+        />
+      </SettingRow>
+      <SettingRow title={t("autoSubmit")} description={t("autoSubmitNote")}>
+        <div className="grid gap-3 sm:grid-cols-[auto_minmax(0,10rem)] sm:items-end">
+          <CheckboxInput
+            label={t("autoSubmitToggle")}
+            value={props.settings.autoSubmitAfterLeaves !== null}
+            onChange={(on) =>
+              props.onChange({ ...props.settings, [F.AUTO_SUBMIT]: on ? DEFAULTS.LEAVES : null })
+            }
+            isDisabled={disabled}
+          />
+          <NumberInput
+            label={t("autoSubmitCount")}
+            isLabelHidden
+            min={1}
+            max={LIMITS.LEAVES}
+            value={props.settings.autoSubmitAfterLeaves}
+            onChange={(value) => props.onChange({ ...props.settings, [F.AUTO_SUBMIT]: value })}
+            isDisabled={disabled || props.settings.autoSubmitAfterLeaves === null}
+          />
+        </div>
       </SettingRow>
       <SettingRow title={t("learnerIdentity")} description={t("learnerIdentityNote")} badge={<NotEnforced />}>
         <div className="grid gap-2 sm:grid-cols-2">

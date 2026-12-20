@@ -112,11 +112,7 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
       <section className="min-w-0 rounded-card border border-border bg-surface p-5">
         {revision.importSource ? (
           <p className="mb-4 text-xs break-words text-fg-muted">
-            {tImport("provenance", {
-              id: revision.importSource.localId,
-              location: revision.importSource.location,
-              receipt: revision.importSource.receiptId,
-            })}
+            {tImport("provenance", { location: revision.importSource.location })}
           </p>
         ) : null}
         {writable && !frozen && supported ? (

@@ -14,6 +14,8 @@ import {
 } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { CONTAINER_WIDTHS, Container } from "@/ui/layout/Container";
 import { ExamLinkBody } from "./ExamLinkBody";
+import { EXAM_LINK_SCREENS, type ExamLinkScreen } from "./examLink.constants";
+import { ExamLinkTake } from "./ExamLinkTake";
 
 // The signed-out path seeds a sample store; only that visitor pays for it.
 import { ExamLinkGuestWorld as GuestWorld } from "./ExamLinkGuestWorld";
@@ -25,9 +27,11 @@ const noopSubscribe = () => () => {};
  */
 export function ExamLinkPage({
   code,
+  screen = EXAM_LINK_SCREENS.SUMMARY,
   componentMessages,
 }: {
   code: string;
+  screen?: ExamLinkScreen;
   componentMessages: ComponentProps<typeof InternationalizationProvider>["messages"];
 }) {
   const locale = useLocale();
@@ -38,9 +42,21 @@ export function ExamLinkPage({
   );
   return (
     <InternationalizationProvider locale={locale} messages={componentMessages}>
-      <Container width={CONTAINER_WIDTHS.NARROW} className="py-8">
-        {hydrated ? <ExamLinkLoaded code={code} /> : <Skeleton className="h-48 w-full rounded-card" />}
-      </Container>
+      {screen === EXAM_LINK_SCREENS.TAKE ? (
+        hydrated ? (
+          <ExamLinkLoaded code={code} screen={screen} />
+        ) : (
+          <Skeleton className="h-48 w-full" />
+        )
+      ) : (
+        <Container width={CONTAINER_WIDTHS.NARROW} className="py-8">
+          {hydrated ? (
+            <ExamLinkLoaded code={code} screen={screen} />
+          ) : (
+            <Skeleton className="h-48 w-full rounded-card" />
+          )}
+        </Container>
+      )}
     </InternationalizationProvider>
   );
 }
@@ -50,19 +66,27 @@ export function ExamLinkPage({
  * writes to), so the page must use it: a second store on the page would overwrite its saves. Only
  * a signed-out visitor, who has no workspace, gets the page's own store.
  */
-function ExamLinkLoaded({ code }: { code: string }) {
+function ExamLinkLoaded({ code, screen }: { code: string; screen: ExamLinkScreen }) {
   const { signedIn, hydrated } = useSession(),
     preview = useOptionalInstructorPreview();
   if (!hydrated) return <Skeleton className="h-48 w-full rounded-card" />;
-  if (!signedIn) return <GuestWorld code={code} />;
+  if (!signedIn) return <GuestWorld code={code} screen={screen} />;
   return preview ? (
-    <MemberWorld code={code} preview={preview} />
+    <MemberWorld code={code} preview={preview} screen={screen} />
   ) : (
     <Skeleton className="h-48 w-full rounded-card" />
   );
 }
 
-function MemberWorld({ code, preview }: { code: string; preview: InstructorContextValue }) {
+function MemberWorld({
+  code,
+  preview,
+  screen,
+}: {
+  code: string;
+  preview: InstructorContextValue;
+  screen: ExamLinkScreen;
+}) {
   const runtime = useAssessmentRuntime();
   async function enter(): Promise<RuntimeError | null> {
     const view = examLinkView(preview.model, code, preview.classNow);
@@ -75,6 +99,8 @@ function MemberWorld({ code, preview }: { code: string; preview: InstructorConte
     );
     return started.ok ? null : started.error;
   }
+  if (screen === EXAM_LINK_SCREENS.TAKE)
+    return <ExamLinkTake code={code} model={preview.model} now={preview.classNow} />;
   return (
     <ExamLinkBody
       code={code}

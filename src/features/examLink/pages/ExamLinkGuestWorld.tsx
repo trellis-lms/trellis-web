@@ -9,16 +9,26 @@ import { assessmentRuntimeWorkspace } from "@/features/learning/studio/shared/wo
 import { rememberExamLinkGuest, useExamLinkGuest } from "../hooks/useExamLinkGuest";
 import { useExamLinkStore, type ExamLinkStore } from "../hooks/useExamLinkStore";
 import { ExamLinkBody, ExamLinkNotFound } from "./ExamLinkBody";
+import { EXAM_LINK_SCREENS, type ExamLinkScreen } from "./examLink.constants";
+import { ExamLinkTake } from "./ExamLinkTake";
 
 /** The same constant for every render: the link page has one store and never replays a stale command. */
 const LINK_GENERATION = "link";
 
-export function ExamLinkGuestWorld({ code }: { code: string }) {
+export function ExamLinkGuestWorld({ code, screen }: { code: string; screen: ExamLinkScreen }) {
   const store = useExamLinkStore();
-  return store ? <GuestSession code={code} store={store} /> : <ExamLinkNotFound />;
+  return store ? <GuestSession code={code} store={store} screen={screen} /> : <ExamLinkNotFound />;
 }
 
-function GuestSession({ code, store }: { code: string; store: ExamLinkStore }) {
+function GuestSession({
+  code,
+  store,
+  screen,
+}: {
+  code: string;
+  store: ExamLinkStore;
+  screen: ExamLinkScreen;
+}) {
   const guest = useExamLinkGuest(code);
   const taker: ExamLinkTaker | null = guest
     ? { userId: guest.id, name: guest.name, email: guest.email, guest: true }
@@ -56,7 +66,11 @@ function GuestSession({ code, store }: { code: string; store: ExamLinkStore }) {
   }
   return (
     <AssessmentRuntimeContext.Provider value={runtime}>
-      <ExamLinkBody code={code} model={store.model} now={store.now} memberName={null} enter={enter} />
+      {screen === EXAM_LINK_SCREENS.TAKE ? (
+        <ExamLinkTake code={code} model={store.model} now={store.now} />
+      ) : (
+        <ExamLinkBody code={code} model={store.model} now={store.now} memberName={null} enter={enter} />
+      )}
     </AssessmentRuntimeContext.Provider>
   );
 }

@@ -32,6 +32,9 @@ import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessmen
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ParticipantViaBadge } from "../../participants/ParticipantViaBadge";
 import { SessionParticipants } from "../../participants/SessionParticipants";
+import { AttemptFlags } from "../../results/AttemptFlags";
+import { AttemptRecordSection } from "../../grading/AttemptRecordSection";
+import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 
 const VIEWS = { GRID: "grid", LIST: "list" } as const;
 const CARD_FIELDS = { TIMING: "timing", PROCTORING: "proctoring", COMMENT: "comment" } as const;
@@ -66,21 +69,22 @@ const scoreTone = (score: number, maximum: number) =>
 /** Who has taken the session, as cards: the first thing an instructor checks after opening it. */
 export function ResultsRoster({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),
+    tRecord = useTranslations("instructor.attemptRecord"),
     tHub = useTranslations("instructor.sessions.hub"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
   const [view, setView] = useState<string>(VIEWS.GRID),
     [search, setSearch] = useState(""),
     [cohort, setCohort] = useState(ALL),
+    [needsReview, setNeedsReview] = useState(false),
     [fields, setFields] = useState<CardField[]>([CARD_FIELDS.TIMING, CARD_FIELDS.COMMENT]),
     [pickerOpen, setPickerOpen] = useState(false);
   const maximum = sessionMaximum(preview.model, session);
-  // The attempt review only reads course rounds; a class round's hand-in opens on its written answer.
-  const reviewHref = (attempt: ReviewAttempt) => {
-    if (session.source.kind !== SOURCE.STANDALONE) return STUDIO_ROUTES.studioAttemptReview(attempt.id);
-    const submissionId = attempt.answers.find((answer) => answer.manualSubmissionId)?.manualSubmissionId;
-    return submissionId ? STUDIO_ROUTES.studioSubmission(submissionId) : null;
-  };
+  // A class round's paper opens on its own page; course rounds keep the older attempt review.
+  const reviewHref = (attempt: ReviewAttempt) =>
+    session.source.kind === SOURCE.STANDALONE
+      ? STUDIO_ROUTES.studioSessionPaper(session.id, attempt.id)
+      : STUDIO_ROUTES.studioAttemptReview(attempt.id);
   const rows = session.participants.flatMap((p) => {
     const learner = sessionParticipantProfile(preview.model, session, p);
     if (!learner) return [];
@@ -100,6 +104,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
     .filter(
       (r) =>
         (cohort === ALL || r.learner.cohortId === cohort) &&
+        (!needsReview || (r.attempt != null && attemptIntegrity(r.attempt).needsReview)) &&
         `${r.learner.name} ${r.learner.email}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
     )
     // Submitted first, so the cards worth opening are on top.
@@ -108,6 +113,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
         Number(DONE.has(b.status)) - Number(DONE.has(a.status)) ||
         a.learner.name.localeCompare(b.learner.name),
     );
+  const flagged = rows.filter((r) => r.attempt && attemptIntegrity(r.attempt).needsReview).length;
   const cohorts = preview.model.teachingCohorts.filter((c) => rows.some((r) => r.learner.cohortId === c.id));
   return (
     <section className="min-w-0 space-y-4">
@@ -172,6 +178,13 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
             />
           </div>
 
+          <CheckboxInput
+            size="sm"
+            label={tRecord("filter", { count: flagged })}
+            value={needsReview}
+            onChange={setNeedsReview}
+          />
+
           {pickerOpen ? (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-card border border-border bg-info-subtle px-4 py-3">
               <p className="text-sm font-medium">{tHub("cardFieldsTitle")}</p>
@@ -228,6 +241,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                     </div>
                     {done ? (
                       <div className="mt-4 space-y-3">
+                        <AttemptFlags attempt={attempt} />
                         <p className="flex items-baseline gap-2">
                           {result && !result.pending ? (
                             <>
@@ -266,12 +280,20 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                         {fields.includes(CARD_FIELDS.COMMENT) ? (
                           <p className="text-xs text-fg-muted">{tHub("noComment")}</p>
                         ) : null}
-                        {attempt && reviewHref(attempt) ? (
+                        {attempt && attemptIntegrity(attempt).needsReview ? (
+                          <details className="min-w-0 text-sm">
+                            <summary className="cursor-pointer font-medium">{tRecord("title")}</summary>
+                            <div className="mt-2">
+                              <AttemptRecordSection attempt={attempt} isTitleHidden />
+                            </div>
+                          </details>
+                        ) : null}
+                        {attempt ? (
                           <Button
                             size="sm"
                             variant="secondary"
                             label={tHub("openAttempt")}
-                            href={reviewHref(attempt) ?? undefined}
+                            href={reviewHref(attempt)}
                           />
                         ) : null}
                       </div>

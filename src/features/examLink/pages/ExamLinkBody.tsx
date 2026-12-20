@@ -13,9 +13,11 @@ import { EXAM_LINK_AVAILABILITY as AVAILABILITY } from "@/entities/learning/asse
 import { examLinkView, type ExamLinkView } from "@/entities/learning/assessment/examLink.selectors";
 import { useAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import type { Locale } from "@/i18n/routing";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
+import { EXAM_LINK_ROUTES } from "@/shared/constants/routes/examLink.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
+import { requestFullScreen } from "@/shared/lib/fullScreen";
 import { formatDateTime } from "@/shared/lib/format";
 import { fieldError } from "@/shared/lib/formStatus";
 import { CalendarClock, Clock, FileText, RotateCcw, Timer } from "@/ui/icons/lucide";
@@ -60,9 +62,9 @@ export function ExamLinkBody({
       <RoundHeader view={view} />
       <AvailabilityNote view={view} seated={seated} />
       {seated ? (
-        <Runtime roundId={view.sessionId} />
+        <Runtime roundId={view.sessionId} takeHref={EXAM_LINK_ROUTES.take(code)} />
       ) : view.availability === AVAILABILITY.OPEN ? (
-        <Entry memberName={memberName} enter={enter} />
+        <Entry code={code} memberName={memberName} enter={enter} />
       ) : null}
     </div>
   );
@@ -136,29 +138,36 @@ function AvailabilityNote({ view, seated }: { view: ExamLinkView; seated: boolea
 }
 
 function Entry({
+  code,
   memberName,
   enter,
 }: {
+  code: string;
   memberName: string | null;
   enter: (entry: { name: string; email: string }) => Promise<RuntimeError | null>;
 }) {
   const t = useTranslations("examLink"),
     tRuntime = useTranslations("importFirst.runtime"),
-    pathname = usePathname();
+    pathname = usePathname(),
+    router = useRouter();
   const [name, setName] = useState(""),
     [email, setEmail] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<RuntimeError | typeof NAME_ERROR | null>(null);
   async function start() {
     if (busy) return;
+    // Full screen is allowed only inside the click, so it is asked before anything waits.
+    requestFullScreen();
     if (memberName === null && !name.trim()) {
       setError(NAME_ERROR);
       return;
     }
     setBusy(true);
     setError(null);
-    setError(await enter({ name, email }));
+    const failed = await enter({ name, email });
+    setError(failed);
     setBusy(false);
+    if (!failed) router.push(EXAM_LINK_ROUTES.take(code));
   }
   return (
     <section className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-5">
@@ -190,6 +199,7 @@ function Entry({
           />
         </>
       )}
+      <p className="text-xs text-fg-muted">{t("recordNote")}</p>
       <div className="flex flex-wrap items-center gap-3">
         <Button
           variant="primary"

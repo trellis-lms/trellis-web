@@ -1,5 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -57,11 +59,16 @@ export function ExamRoundsList({
         />
       </div>
       {rows.length ? (
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-          {rows.map(({ round, title }) => (
-            <RoundRow key={round.session.id} round={round} examTitle={title} />
-          ))}
-        </ul>
+        // A new filter or search starts again from the first page.
+        <PagedList key={`${focus}:${search}`} items={rows} pageSize={LIST_PAGE_SIZES.ROUNDS}>
+          {(pageRows) => (
+            <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+              {pageRows.map(({ round, title }) => (
+                <RoundRow key={round.session.id} round={round} examTitle={title} />
+              ))}
+            </ul>
+          )}
+        </PagedList>
       ) : (
         <EmptyState title={t("noRounds")} description={t("noRoundsNote")} />
       )}

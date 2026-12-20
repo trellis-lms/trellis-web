@@ -325,7 +325,7 @@
     "description": "仅审核分配给您的作业。阅读、查看评分指南及评分需要分别授权。",
     "graded": "已记录分数",
     "waiting": "待审核",
-    "score": "{score, number} / {max, number} 分",
+    "score": "分数",
     "ungraded": "尚未评分",
     "submitted": "提交于 {date}",
     "back": "返回考试轮次",
@@ -369,7 +369,48 @@
     "confirmationImpact": "为固定的提交版本与量表追加评分。学员仅在获授权且符合策略的公布后看到反馈。",
     "reviewLatest": "我已检查最新评分历史，并希望重试此方案。",
     "confirm": "我已审核学员、测验、评分标准及分数影响。",
-    "confirmRecord": "记录分数"
+    "confirmRecord": "记录分数",
+    "paperNav": "切换答卷",
+    "paperPosition": "第 {current}/{total} 份",
+    "previousPaper": "上一份",
+    "nextPaper": "下一份",
+    "paperContext": "{exam} · {className} · 提交于 {date}",
+    "totalScore": "{score, number} / {max, number} 分",
+    "pendingCount": "{count, plural, other {还有 # 题待批改}}",
+    "questionLabel": "第 {number} 题 · {max, number} 分",
+    "pointsOf": "{score, number}/{max, number}",
+    "theirAnswer": "学生的答案：",
+    "correctAnswer": "正确答案：",
+    "noAnswer": "未作答",
+    "attachmentSize": "{size} KB",
+    "attemptTitle": "作答信息",
+    "scoreOutOf": "{min, number} 到 {max, number}",
+    "comment": "给学生的评语（可选）",
+    "changeReason": "修改分数的原因",
+    "saveScore": "保存分数",
+    "editScore": "修改分数",
+    "needsGrading": "待批改",
+    "changedTimes": "{count, plural, other {已修改分数 # 次}}",
+    "paperTitle": "学生答卷",
+    "backToResults": "结果 · {round}",
+    "scoreLabel": "分数",
+    "statRight": "选择题答对",
+    "statRightValue": "{right}/{total}",
+    "statTime": "用时",
+    "statMinutes": "{count, plural, other {# 分钟}}",
+    "statSubmitted": "提交时间",
+    "statLeft": "离开答卷",
+    "statLeftValue": "{count, plural, =0 {没有} other {# 次}}",
+    "questionStrip": "答卷中的题目",
+    "questionJump": "第 {number} 题：{state}",
+    "marks": {
+      "right": "正确",
+      "wrong": "错误",
+      "pending": "待批改",
+      "graded": "已批改"
+    },
+    "chosen": "学生所选",
+    "correctOption": "正确答案"
   },
   "management": {
     "title": "学生",
@@ -814,7 +855,14 @@
         "paperHeaderNote": "学生开始时显示在试卷标题中。",
         "instructionsNote": "考试全程显示。",
         "noticeNote": "学生开始前阅读。",
-        "notEnforced": "暂未生效"
+        "notEnforced": "暂未生效",
+        "requireFullScreen": "要求全屏",
+        "requireFullScreenNote": "答题页会提示学生开启全屏，每次退出全屏都算一次离开。不支持全屏的手机仍会记录离开次数。",
+        "requireFullScreenToggle": "作答时要求全屏",
+        "autoSubmit": "离开 … 次后自动提交",
+        "autoSubmitNote": "默认只记录离开并提醒学生。开启后，学生离开达到次数时会自动提交已作答的内容。",
+        "autoSubmitToggle": "离开次数过多时自动提交",
+        "autoSubmitCount": "离开次数"
       }
     },
     "hub": {
@@ -868,7 +916,7 @@
     "nameCheck": "请输入有效名称和模式。",
     "audienceCheck": "请至少选择一名已报名且符合条件的学员。",
     "sourceCheck": "固定的题目、测评版本和必需评分指南必须可用。",
-    "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限。",
+    "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限；离开 1–10 次后自动提交。",
     "windowCheck": "请按时间顺序提供两个时间，或同时留空。",
     "disclosureCheck": "请检查发布规则和分数门槛。",
     "resourcesCheck": "说明图片必须在本课程中仍然可用。",
@@ -886,7 +934,10 @@
     "via": {
       "guest": "访客",
       "link": "通过链接"
-    }
+    },
+    "requireFullScreenPreview": "要求全屏",
+    "autoSubmitPreview": "离开 {count} 次后自动提交",
+    "openPaper": "查看答卷"
   },
   "exams": {
     "title": "试卷",
@@ -978,5 +1029,46 @@
     "forClassTitle": "为 {name} 选择试卷",
     "forClassNote": "在下方选择一份试卷；下一步已选好班级。",
     "forClassClear": "显示全部试卷"
+  },
+  "attemptRecord": {
+    "title": "作答信息",
+    "startedAt": "开始时间",
+    "submittedAt": "交卷时间",
+    "taken": "用时",
+    "submitKind": "交卷方式",
+    "submitKinds": {
+      "manual": "学生自己交卷",
+      "time-up": "时间到，系统自动交卷",
+      "leave-limit": "离开答题页次数超限，系统自动交卷"
+    },
+    "device": "设备和浏览器",
+    "deviceAtSubmit": "交卷时的设备",
+    "clientValue": "{browser} · {os} · {type}",
+    "unknownClient": "未知",
+    "deviceTypes": {
+      "desktop": "电脑",
+      "mobile": "手机",
+      "tablet": "平板"
+    },
+    "ip": "网络地址（已隐藏）",
+    "ipChanged": "{ip}（中途更换了网络）",
+    "leftTitle": "离开答题页次数",
+    "leftValue": "{count} 次 · 离开共 {time}",
+    "leftNone": "从未离开答题页",
+    "timeline": "每次离开",
+    "kinds": {
+      "tab-hidden": "切换标签页或最小化浏览器",
+      "window-blur": "切换到其他窗口",
+      "fullscreen-exit": "退出全屏"
+    },
+    "awaySeconds": "{count} 秒",
+    "awayMinutes": "{minutes} 分 {seconds} 秒",
+    "filter": "需要重点查看（{count}）",
+    "flags": {
+      "left": "离开 {count} 次",
+      "device": "更换设备",
+      "network": "更换网络",
+      "auto": "自动交卷"
+    }
   }
 }

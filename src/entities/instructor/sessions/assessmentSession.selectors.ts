@@ -453,7 +453,11 @@ export function sessionPreflight(
     (settings.maxAttempts !== null &&
       (!Number.isInteger(settings.maxAttempts) ||
         settings.maxAttempts < 1 ||
-        settings.maxAttempts > L.ATTEMPTS))
+        settings.maxAttempts > L.ATTEMPTS)) ||
+    (settings.autoSubmitAfterLeaves !== null &&
+      (!Number.isInteger(settings.autoSubmitAfterLeaves) ||
+        settings.autoSubmitAfterLeaves < 1 ||
+        settings.autoSubmitAfterLeaves > L.LEAVES))
   )
     errors.push(CHECK.LIMITS);
   if (

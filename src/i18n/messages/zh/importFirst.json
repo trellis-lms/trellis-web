@@ -42,9 +42,7 @@
     "deadline": "截止：{date} · {policy}",
     "start": "开始或继续",
     "attempt": "第 {number} 次作答",
-    "attemptId": "作答编号：{id}",
     "expires": "到期：{date}",
-    "receipt": "提交回执：{id}",
     "score": "{score} / {maximum} 分",
     "withheld": "已提交，等待评分或授权发布结果。",
     "answers": "已发布的答案",
@@ -158,7 +156,7 @@
     "reviewRow": "来源第 {number} 行 · {id}：{prompt}",
     "confirmImport": "我已审核目标题库和每个所选行。将这些有效题目一次性导入。",
     "commit": "导入已批准题目",
-    "committed": "已导入 {count} 题 · 回执 {id}",
+    "committed": "已导入 {count} 道题",
     "done": "关闭回执",
     "reload": "重新加载目标并审核",
     "retry": "重试同一导入回执",
@@ -179,6 +177,6 @@
       "valid": "有效行"
     },
     "contentLanguage": "内容语言",
-    "provenance": "导入本地编号 {id} · {location} · 回执 {receipt}"
+    "provenance": "导入自 {location}"
   }
 }

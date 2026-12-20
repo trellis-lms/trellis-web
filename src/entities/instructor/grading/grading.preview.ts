@@ -121,8 +121,11 @@ export function applyGradingCommand(
     command.draft.feedback.length > REVISION_LIMITS.NOTE
   )
     return { ok: false, error: GRADING_ERRORS.REASON };
-  if (!command.draft.reason.trim()) return { ok: false, error: GRADING_ERRORS.REASON };
-  if (!command.confirmed) return { ok: false, error: GRADING_ERRORS.CONFIRM };
+  // A first grade is the teacher's own judgement; only changing a recorded score needs a reason
+  // and an explicit confirmation, because that is what an audit has to reconstruct.
+  const adjusting = submission.grades.length > 0;
+  if (adjusting && !command.draft.reason.trim()) return { ok: false, error: GRADING_ERRORS.REASON };
+  if (adjusting && !command.confirmed) return { ok: false, error: GRADING_ERRORS.CONFIRM };
   if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS)
     return {
       ok: false,

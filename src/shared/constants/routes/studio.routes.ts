@@ -27,6 +27,9 @@ export const STUDIO_ROUTES = {
     `/studio/assessments?${NEW_SESSION_CLASS_PARAM}=${encodeURIComponent(classId)}`,
   studioSession: (id: string, section = "overview") =>
     `/studio/assessment-sessions/${encodeURIComponent(id)}${section === "overview" ? "" : `/${encodeURIComponent(section)}`}`,
+  /** One student's paper in a round, opened from the round's results. */
+  studioSessionPaper: (sessionId: string, attemptId: string) =>
+    `/studio/assessment-sessions/${encodeURIComponent(sessionId)}/papers/${encodeURIComponent(attemptId)}`,
   studioQuestionImport: "/studio/question-bank/import",
   studioQuestionBank: "/studio/question-bank",
   studioNewQuestion: "/studio/question-bank/new",

@@ -33,28 +33,21 @@ Fixed during the walk:
 Fixed after the walk (D6–D8, C9): 1 the long invite code, 3 "Giao đề cho lớp" without the class,
 4 a reason asked when creating or opening a round, 5 assigning took two steps, 10 relative times
 on the device clock, 11 the roster score under "Tỉ lệ nộp bài". 2 is fixed for the invite note and
-the grading confirmation.
+the grading confirmation. Fixed in P6.1/P6.2 (2026-12-20): 3 raw ids (the hand-in receipt, the
+results row, the import receipt and provenance no longer print internal ids) and 4 the grading
+confirmation (a written answer is scored in place on the student's paper; only changing a score
+asks for a reason).
 
 Still open:
 
 2. Other teacher-facing strings still say "mô phỏng".
-3. The hand-in receipt prints raw ids (`session-20:personal-class-1:1002:attempt-1:receipt`); so
-   does the teacher's results row.
-4. The grading confirmation needs a tick box and a reason on top of the review step.
-5. Glossary still broken in some screens: "Nhóm học", "Bài kiểm tra đã xuất bản", "Lớp cá nhân",
+3. Glossary still broken in some screens: "Nhóm học", "Bài kiểm tra đã xuất bản", "Lớp cá nhân",
    "giảng viên", "kỳ thi", "duyệt", "người tham gia", "Bài kiểm tra mới".
-6. After release the teacher's row shows no "released" state.
-7. Answer checkboxes and score fields are missing from the accessibility tree's interactive list.
+4. After release the teacher's row shows no "released" state.
+5. Answer checkboxes and score fields are missing from the accessibility tree's interactive list.
 
-## Later (owner, 2026-12-20: noted, not started)
+## Later
 
-Run one after another, after C10, since all three touch the exam page and the results page:
-
-1. D9: the full-screen exam page, outside the app shell, with the leave/return record and the
-   "hand in automatically after N leaves" setting.
-2. D6: show times in the viewer's local zone. `format.ts` and the wall-clock helpers read the
-   browser's zone, with `APP_TIME_ZONE` only for the server render, and the round
-   `settings.timezone` and video assignment `timeZone` fields added on 2026-12-20 come out.
-3. The open bugs above, plus two from the C10 test: a teacher opening the link to their own round
-   should get a preview, not a real hand-in; and guests with the same name need their email or
-   hand-in time shown.
+Planned in detail as phase P6 of [business-flows-plan.md](business-flows-plan.md#7-phases)
+(P6.1 attempt record for the teacher, first; P6.2 full-screen exam page; P6.3 local times; P6.4
+these bugs and two from the C10 test).

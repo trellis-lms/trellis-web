@@ -325,7 +325,7 @@
     "description": "Review only the learner work assigned to you. Reading, answer-key access and grading have separate permissions.",
     "graded": "Has a recorded score",
     "waiting": "Awaiting review",
-    "score": "{score, number} / {max, number} points",
+    "score": "Score",
     "ungraded": "Not graded yet",
     "submitted": "Submitted {date}",
     "back": "Back to exam rounds",
@@ -369,7 +369,48 @@
     "confirmationImpact": "This appends a local grade for the pinned submission and rubric. Learners see feedback only after an authorized release permits it.",
     "reviewLatest": "I reviewed the latest grade history and want to retry my proposal.",
     "confirm": "I reviewed the learner, assessment, criteria and score impact.",
-    "confirmRecord": "Record grade"
+    "confirmRecord": "Record grade",
+    "paperNav": "Move between papers",
+    "paperPosition": "Paper {current}/{total}",
+    "previousPaper": "Previous paper",
+    "nextPaper": "Next paper",
+    "paperContext": "{exam} · {className} · handed in {date}",
+    "totalScore": "{score, number} / {max, number} points",
+    "pendingCount": "{count, plural, one {# question to grade} other {# questions to grade}}",
+    "questionLabel": "Question {number} · {max, number} points",
+    "pointsOf": "{score, number}/{max, number}",
+    "theirAnswer": "Student's answer:",
+    "correctAnswer": "Correct answer:",
+    "noAnswer": "Left blank",
+    "attachmentSize": "{size} KB",
+    "attemptTitle": "Attempt details",
+    "scoreOutOf": "From {min, number} to {max, number}",
+    "comment": "Comment for the student (optional)",
+    "changeReason": "Reason for the change",
+    "saveScore": "Save score",
+    "editScore": "Change score",
+    "needsGrading": "To grade",
+    "changedTimes": "{count, plural, one {Score changed # time} other {Score changed # times}}",
+    "paperTitle": "Student's paper",
+    "backToResults": "Results · {round}",
+    "scoreLabel": "Score",
+    "statRight": "Choice right",
+    "statRightValue": "{right}/{total}",
+    "statTime": "Time taken",
+    "statMinutes": "{count, plural, one {# minute} other {# minutes}}",
+    "statSubmitted": "Handed in",
+    "statLeft": "Left the paper",
+    "statLeftValue": "{count, plural, =0 {Not once} one {# time} other {# times}}",
+    "questionStrip": "Questions in the paper",
+    "questionJump": "Question {number}: {state}",
+    "marks": {
+      "right": "Right",
+      "wrong": "Wrong",
+      "pending": "To grade",
+      "graded": "Graded"
+    },
+    "chosen": "Chosen",
+    "correctOption": "Correct answer"
   },
   "management": {
     "title": "Students",
@@ -814,7 +855,14 @@
         "paperHeaderNote": "Added to the paper's title when learners start.",
         "instructionsNote": "Shown throughout the session.",
         "noticeNote": "Learners read this before starting.",
-        "notEnforced": "Not enforced yet"
+        "notEnforced": "Not enforced yet",
+        "requireFullScreen": "Require full screen",
+        "requireFullScreenNote": "The exam page asks the student to turn on full screen, and each exit from full screen counts as a leave. Phones without full screen still get their leaves recorded.",
+        "requireFullScreenToggle": "Require full screen while taking the exam",
+        "autoSubmit": "Hand in automatically after … leaves",
+        "autoSubmitNote": "By default leaves are only recorded and the student is warned. Turn on to hand in what is answered once the student has left that many times.",
+        "autoSubmitToggle": "Hand in automatically after too many leaves",
+        "autoSubmitCount": "Number of leaves"
       }
     },
     "hub": {
@@ -868,7 +916,7 @@
     "nameCheck": "Provide a valid name and mode.",
     "audienceCheck": "Select at least one eligible enrolled learner.",
     "sourceCheck": "Pinned questions, assessment version and required grading guides must be available.",
-    "limitsCheck": "Duration: 1–480 minutes; attempts: 1–20, or explicitly unlimited.",
+    "limitsCheck": "Duration: 1–480 minutes; attempts: 1–20, or explicitly unlimited; automatic hand-in after 1–10 leaves.",
     "windowCheck": "Provide both dates in chronological order, or leave both empty.",
     "disclosureCheck": "Check release rules and the score threshold.",
     "resourcesCheck": "Instruction images must remain available in this course.",
@@ -886,7 +934,10 @@
     "via": {
       "guest": "Guest",
       "link": "Via link"
-    }
+    },
+    "requireFullScreenPreview": "Full screen required",
+    "autoSubmitPreview": "Handed in automatically after {count, plural, one {# leave} other {# leaves}}",
+    "openPaper": "Open paper"
   },
   "exams": {
     "title": "Exams",
@@ -978,5 +1029,46 @@
     "forClassTitle": "Choose an exam for {name}",
     "forClassNote": "Pick an exam below; the class is already chosen on the next step.",
     "forClassClear": "Show all exams"
+  },
+  "attemptRecord": {
+    "title": "Attempt details",
+    "startedAt": "Started",
+    "submittedAt": "Handed in",
+    "taken": "Time taken",
+    "submitKind": "How it was handed in",
+    "submitKinds": {
+      "manual": "The student handed it in",
+      "time-up": "Time ran out, handed in automatically",
+      "leave-limit": "Left the paper too many times, handed in automatically"
+    },
+    "device": "Device and browser",
+    "deviceAtSubmit": "Device at hand-in",
+    "clientValue": "{browser} · {os} · {type}",
+    "unknownClient": "Unknown",
+    "deviceTypes": {
+      "desktop": "Computer",
+      "mobile": "Phone",
+      "tablet": "Tablet"
+    },
+    "ip": "Network address (masked)",
+    "ipChanged": "{ip} (network changed midway)",
+    "leftTitle": "Times left the paper",
+    "leftValue": "{count, plural, one {# time} other {# times}} · {time} away",
+    "leftNone": "Never left the paper",
+    "timeline": "Each time they left",
+    "kinds": {
+      "tab-hidden": "Switched tab or minimised the browser",
+      "window-blur": "Switched to another window",
+      "fullscreen-exit": "Left full screen"
+    },
+    "awaySeconds": "{count} s",
+    "awayMinutes": "{minutes} min {seconds} s",
+    "filter": "Needs a closer look ({count})",
+    "flags": {
+      "left": "Left {count, plural, one {# time} other {# times}}",
+      "device": "Device changed",
+      "network": "Network changed",
+      "auto": "Auto hand-in"
+    }
   }
 }

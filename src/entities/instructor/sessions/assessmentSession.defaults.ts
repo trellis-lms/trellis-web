@@ -66,6 +66,8 @@ export function defaultSessionSettings(name: string): SessionSettings {
     disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
     threshold: DEFAULTS.THRESHOLD,
     hideIncorrectAnswers: false,
+    requireFullScreen: false,
+    autoSubmitAfterLeaves: null,
     delivery: defaultSessionDelivery(),
   };
 }

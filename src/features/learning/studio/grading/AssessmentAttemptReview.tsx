@@ -16,6 +16,7 @@ import { resolveQuestionRevision } from "@/entities/instructor/questions/questio
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { AttemptRecordSection } from "./AttemptRecordSection";
 import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const t = useTranslations("instructor.assessments"),
@@ -94,6 +95,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         </p>
         <p className="mt-2 text-xs text-fg-muted">{t("reviewNote")}</p>
       </header>
+      <AttemptRecordSection attempt={attempt} />
       <ol className="space-y-4">
         {attempt.answers.map((answer, index) => {
           const entry = resolveQuestionRevision(preview.model, answer.revisionId);

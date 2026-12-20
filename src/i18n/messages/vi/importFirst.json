@@ -42,9 +42,7 @@
     "deadline": "Hạn nộp: {date} · {policy}",
     "start": "Bắt đầu hoặc tiếp tục",
     "attempt": "Lượt làm {number}",
-    "attemptId": "Mã bài làm: {id}",
     "expires": "Hết hạn: {date}",
-    "receipt": "Biên nhận nộp bài: {id}",
     "score": "{score} / {maximum} điểm",
     "withheld": "Đã nộp. Kết quả đang chờ chấm hoặc được công bố.",
     "answers": "Đáp án đã công bố",
@@ -158,7 +156,7 @@
     "reviewRow": "Dòng nguồn {number} · {id}: {prompt}",
     "confirmImport": "Tôi đã duyệt ngân hàng đích và từng dòng đã chọn. Nhập toàn bộ các câu hợp lệ này cùng lúc.",
     "commit": "Nhập câu hỏi đã duyệt",
-    "committed": "Đã nhập {count} câu · biên nhận {id}",
+    "committed": "Đã nhập {count} câu hỏi",
     "done": "Đóng biên nhận",
     "reload": "Tải lại ngân hàng đích và duyệt",
     "retry": "Thử lại cùng biên nhận import",
@@ -179,6 +177,6 @@
       "valid": "Dòng hợp lệ"
     },
     "contentLanguage": "Ngôn ngữ nội dung",
-    "provenance": "Mã nguồn đã nhập {id} · {location} · biên nhận {receipt}"
+    "provenance": "Nhập từ {location}"
   }
 }

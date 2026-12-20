@@ -51,7 +51,13 @@ export const SESSION_ERRORS = {
   RESULT: "sessionResult",
   UNFINISHED: "sessionUnfinished",
 } as const;
-export const SESSION_LIMITS = { DURATION: 480, ATTEMPTS: 20, TITLE: 160, ALIAS: 40 } as const;
+export const SESSION_LIMITS = {
+  DURATION: 480,
+  ATTEMPTS: 20,
+  TITLE: 160,
+  ALIAS: 40,
+  LEAVES: 10,
+} as const;
 export const PARTICIPATION = {
   EXPIRED: "expired",
   NOT_STARTED: "notStarted",
@@ -84,6 +90,8 @@ export const SESSION_FIELDS = {
   INSTRUCTIONS: "instructions",
   NOTICE: "notice",
   DELIVERY: "delivery",
+  FULL_SCREEN: "requireFullScreen",
+  AUTO_SUBMIT: "autoSubmitAfterLeaves",
 } as const;
 export const SESSION_SORT = { ASC: "ascending", DESC: "descending" } as const;
 export const NEW_SESSION_ID = "new-session";
@@ -95,7 +103,7 @@ export const SESSION_PANELS = {
   INSIGHTS: "insights",
 } as const;
 
-export const SESSION_DEFAULTS = { DURATION: 30, ATTEMPTS: 1, THRESHOLD: 0 } as const;
+export const SESSION_DEFAULTS = { DURATION: 30, ATTEMPTS: 1, THRESHOLD: 0, LEAVES: 3 } as const;
 export const SESSION_CHECKS = {
   SOURCE: "source",
   NAME: "name",

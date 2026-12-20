@@ -61,6 +61,10 @@ export type SessionSettings = {
   disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
   threshold: number;
   hideIncorrectAnswers: boolean;
+  /** The taker must stay in full screen; the exam page asks for it and shows a bar when it is off. */
+  requireFullScreen: boolean;
+  /** Hand the paper in when the taker has left this many times; `null` only records the leaves. */
+  autoSubmitAfterLeaves: number | null;
   delivery: SessionDelivery;
 };
 export type SessionParticipant = {

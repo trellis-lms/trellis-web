@@ -19,9 +19,17 @@ import {
   RUNTIME_ACTIONS as A,
   RUNTIME_ERRORS as E,
   RUNTIME_LIMITS as L,
+  MOCK_NETWORK,
   SESSION_LATE_POLICIES,
+  SUBMIT_KINDS,
 } from "./assessmentRuntime.constants";
-import type { RuntimeActor, RuntimeCommand, RuntimeResponse, RuntimeResult } from "./assessmentRuntime.types";
+import type {
+  NetworkRecord,
+  RuntimeActor,
+  RuntimeCommand,
+  RuntimeResponse,
+  RuntimeResult,
+} from "./assessmentRuntime.types";
 
 export function runtimeParticipant(session: AssessmentSession, actor: RuntimeActor) {
   return session.participants.find(
@@ -78,6 +86,13 @@ function deadline(session: AssessmentSession, started: number) {
   ];
   const at = Math.min(...limits);
   return Number.isFinite(at) ? new Date(at).toISOString() : null;
+}
+/**
+ * The teacher only ever sees the masked address, so the sample keeps nothing more. A real backend
+ * compares the full addresses of the start and the hand-in; the sample address never moves.
+ */
+function mockNetwork(): NetworkRecord {
+  return { ipMasked: `${MOCK_NETWORK.PREFIX}${MOCK_NETWORK.MASK}`, ipChanged: false };
 }
 function replaceAttempt(model: InstructorModel, attempt: ReviewAttempt): InstructorModel {
   return {
@@ -173,6 +188,9 @@ export function applyAssessmentRuntime(
       submittedAt: null,
       revision: 1,
       state: S.ACTIVE,
+      ...(actor.client ? { clientStart: actor.client } : {}),
+      networkStart: mockNetwork(),
+      integrityEvents: [],
       answers: snapshot.questionRevisionIds.map((revisionId) => ({
         revisionId,
         selectedOptionIds: [],
@@ -216,6 +234,25 @@ export function applyAssessmentRuntime(
   }
   const attempt = owned.find((a) => a.id === command.attemptId);
   if (!attempt) return { ok: false, error: E.ACCESS };
+  if (command.kind === A.RECORD_LEAVE) {
+    if (attempt.state !== S.ACTIVE) return { ok: false, error: E.STATE };
+    const events = attempt.integrityEvents ?? [];
+    // A replay of the same client event must not count twice.
+    if (events.some((event) => event.id === command.event.id))
+      return { ok: true, model, attemptId: attempt.id };
+    // The revision stays: a leave is not an answer, and the open form is keyed on it.
+    return {
+      ok: true,
+      attemptId: attempt.id,
+      model: replaceAttempt(model, {
+        ...attempt,
+        integrityEvents: [
+          ...events,
+          { ...command.event, secondsAway: Math.max(0, Math.round(command.event.secondsAway)) },
+        ],
+      }),
+    };
+  }
   if (command.kind === A.SUBMIT && attempt.receipt) {
     const ordered = snapshot.questionRevisionIds.map((id) =>
       command.responses.find((r) => r.revisionId === id),
@@ -321,6 +358,13 @@ export function applyAssessmentRuntime(
     state: command.kind === A.SUBMIT ? S.SUBMITTED : S.ACTIVE,
     submittedAt: command.kind === A.SUBMIT ? actor.now : null,
     receipt,
+    ...(command.kind === A.SUBMIT
+      ? {
+          submitKind: command.submitKind ?? SUBMIT_KINDS.MANUAL,
+          ...(actor.client ? { clientEnd: actor.client } : {}),
+          networkEnd: mockNetwork(),
+        }
+      : {}),
   });
   return {
     ok: true,

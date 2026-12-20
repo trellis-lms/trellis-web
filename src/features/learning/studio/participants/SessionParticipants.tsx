@@ -29,13 +29,17 @@ import type {
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { ParticipantViaBadge } from "./ParticipantViaBadge";
+import { AttemptFlags } from "../results/AttemptFlags";
+import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionParticipants({ session }: { session: AssessmentSession }) {
   const t = useTranslations("instructor.sessions"),
+    tRecord = useTranslations("instructor.attemptRecord"),
     preview = useInstructorPreview();
   const [search, setSearch] = useState(""),
     [status, setStatus] = useState(ALL),
     [group, setGroup] = useState(ALL),
+    [needsReview, setNeedsReview] = useState(false),
     [descending, setDescending] = useState(false),
     [selected, setSelected] = useState<string[]>([]),
     [command, setCommand] = useState<SessionCommand | null>(null),
@@ -44,14 +48,23 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
   const rows = session.participants.flatMap((p) => {
     const learner = sessionParticipantProfile(preview.model, session, p);
     return learner
-      ? [{ participant: p, learner, status: participationStatus(preview.model, session, p) }]
+      ? [
+          {
+            participant: p,
+            learner,
+            status: participationStatus(preview.model, session, p),
+            attempt: participantAttempt(preview.model, session, p),
+          },
+        ]
       : [];
   });
+  const flagged = rows.filter((r) => r.attempt && attemptIntegrity(r.attempt).needsReview).length;
   const visible = rows
     .filter(
       (row) =>
         (status === ALL || row.status === status) &&
         (group === ALL || row.learner.cohortId === group) &&
+        (!needsReview || (row.attempt != null && attemptIntegrity(row.attempt).needsReview)) &&
         `${row.learner.name} ${row.learner.email} ${row.participant.alias}`
           .toLocaleLowerCase()
           .includes(search.toLocaleLowerCase()),
@@ -101,6 +114,12 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
           ]}
         />
       </div>
+      <CheckboxInput
+        size="sm"
+        label={tRecord("filter", { count: flagged })}
+        value={needsReview}
+        onChange={setNeedsReview}
+      />
       {writable ? (
         <div className="flex flex-wrap items-center gap-3">
           <CheckboxInput
@@ -124,9 +143,8 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
         </div>
       ) : null}
       <ul className="divide-y divide-border rounded-card border border-border bg-surface px-4">
-        {visible.map(({ learner, participant: p, status: state }) => {
-          const attempt = participantAttempt(preview.model, session, p),
-            subs = manualSessionSubmission(preview.model, preview.persona, session, p, preview.userId);
+        {visible.map(({ learner, participant: p, status: state, attempt }) => {
+          const subs = manualSessionSubmission(preview.model, preview.persona, session, p, preview.userId);
           return (
             <li key={learner.id} className="flex min-w-0 flex-wrap items-start gap-3 py-4">
               <Avatar name={learner.name} size="md" />
@@ -148,6 +166,7 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
                 <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-brand">
                   {t(`participation.${state}`)}
                   <ParticipantViaBadge via={p.via} />
+                  <AttemptFlags attempt={attempt} />
                 </p>
                 <p className="mt-1 text-xs text-fg-muted">
                   {preview.model.teachingCohorts.find((c) => c.id === learner.cohortId)?.name}
