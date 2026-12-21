@@ -234,6 +234,14 @@ const SINTEL_GLOSSARY: Record<string, GlossaryEntry> = {
   dragon: glossary("con rồng", "a large mythical flying reptile", "龙"),
   hunter: glossary("thợ săn", "a person who hunts animals", "猎人"),
   unprepared: glossary("không chuẩn bị", "not ready for what may happen", "没有准备的"),
+  黑暗: glossary("đen tối", "dark", "没有光；不光明"),
+  过去: glossary("quá khứ", "the past", "以前的时间"),
+  无辜: glossary("vô tội", "innocent", "没有罪的"),
+  幸运: glossary("may mắn", "lucky", "运气好"),
+  土地: glossary("vùng đất", "land", "地方；田地"),
+  孤单: glossary("đơn độc", "lonely", "一个人，没有伴"),
+  猎人: glossary("thợ săn", "hunter", "打猎的人"),
+  危险: glossary("nguy hiểm", "dangerous", "不安全"),
 };
 
 const TEARS_SOURCE: VideoSource = {

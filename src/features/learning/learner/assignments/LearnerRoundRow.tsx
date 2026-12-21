@@ -3,10 +3,11 @@ import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Link, getPathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { ChevronRight, Clapperboard, FileText } from "@/ui/icons/lucide";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -37,7 +38,8 @@ export function LearnerRoundRow({
   hideClass?: boolean;
 }) {
   const t = useTranslations("learnerRounds.round"),
-    locale = useLocale() as Locale;
+    locale = useLocale() as Locale,
+    { onLinkClick } = useOpenDocument();
   const linkBack = useReturnLink();
   const at = (iso: string) => formatDateTime(iso, locale);
   const isVideo = round.kind === KIND.VIDEO;
@@ -67,13 +69,7 @@ export function LearnerRoundRow({
     <li>
       <Link
         href={href}
-        onClick={(event) => {
-          // The lesson page sends the player's security policy, which a client-side navigation would
-          // not pick up (see VIDEO_LESSON_PATH), so a plain click loads a new document.
-          if (!isVideo || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-          event.preventDefault();
-          window.location.assign(getPathname({ href, locale }));
-        }}
+        onClick={isVideo ? onLinkClick(href) : undefined}
         className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-4 transition-colors duration-fast hover:bg-surface-hover sm:grid-cols-[auto_minmax(0,1fr)_12rem_8rem_auto]"
       >
         <span

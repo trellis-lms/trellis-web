@@ -3,7 +3,8 @@
     "listTitle": "Video lessons",
     "newTitle": "New video lesson",
     "detailTitle": "Video lesson",
-    "studentTitle": "Video lesson"
+    "studentTitle": "Video lesson",
+    "editTitle": "Edit video lesson"
   },
   "list": {
     "title": "Video lessons",
@@ -19,41 +20,167 @@
     "emptyNote": "Paste a YouTube link to make your first lesson.",
     "meta": "{sentences, plural, one {# key sentence} other {# key sentences}} · {words, plural, one {# word} other {# words}}",
     "assigned": "{count, plural, =0 {Not assigned yet} one {Assigned once} other {Assigned # times}}",
-    "completion": "{done}/{total} finished"
+    "completion": "{done}/{total} finished",
+    "draft": "Draft",
+    "untitled": "Untitled lesson"
+  },
+  "create": {
+    "toList": "All video lessons",
+    "title": "Add a video",
+    "description": "A video is all it takes: key sentences and words are picked for you to check, then assign.",
+    "linkTitle": "Your video",
+    "url": "YouTube link",
+    "urlHint": "Paste the link here and its transcript is fetched right away.",
+    "wrongLink": "This link is not a YouTube video.",
+    "language": "Lesson language",
+    "continue": "Continue",
+    "captionLanguages": "This video has captions in {languages}.",
+    "useLanguage": "Make it in {language}",
+    "failures": {
+      "noCaptions": "This video has no captions yet.",
+      "languageUnavailable": "This video has no captions in the language you chose.",
+      "videoUnavailable": "This video is private or has been deleted.",
+      "notEmbeddable": "The owner does not let this video play on other sites."
+    },
+    "nextSteps": {
+      "noCaptions": "Drop a caption file or the video file in the box below to continue.",
+      "languageUnavailable": "Choose a language it has, or drop your own caption file in the box below.",
+      "videoUnavailable": "Paste the link of another video.",
+      "notEmbeddable": "Students would not be able to watch it. Paste the link of another video."
+    },
+    "or": "or",
+    "files": "Upload from your computer",
+    "filesHint": "A video (mp4, webm, mov), with its caption file (vtt, srt) if you have one.",
+    "filesPlaceholder": "Drop a video or a caption file here",
+    "fileIssues": {
+      "unreadable": "This caption file could not be read. Try another .vtt or .srt file.",
+      "needsVideo": "A caption file needs its video. Paste the link above, or drop the video file too."
+    },
+    "progressTitle": "Preparing the lesson",
+    "progressUnknown": "Looking for the video",
+    "uploaded": "Uploaded video",
+    "steps": {
+      "link": {
+        "find": "Find the video",
+        "captions": "Fetch the transcript",
+        "split": "Split it into sentences and pick the key ones"
+      },
+      "upload": {
+        "find": "Upload the video",
+        "captions": "Listen and write down what is said",
+        "split": "Split it into sentences and pick the key ones"
+      }
+    },
+    "leaveNote": "You can leave this page. We will tell you when it is ready.",
+    "cancel": "Cancel",
+    "failed": "The lesson could not be created. Please try again.",
+    "ready": "“{title}” is ready for you to check.",
+    "openDraft": "Check the lesson",
+    "untitled": "Untitled lesson",
+    "libraryTitle": "Ready in the library",
+    "libraryNote": "These have a transcript already, so you can start right away.",
+    "sentenceCount": "{count, plural, one {# sentence} other {# sentences}}",
+    "keyCount": "{count, plural, one {# key sentence} other {# key sentences}}",
+    "wordCount": "{count, plural, one {# word} other {# words}}",
+    "draftsTitle": "Unfinished drafts",
+    "editedAt": "Last edited {at}"
   },
   "editor": {
-    "stepSource": "Step 1 of 2",
-    "stepContent": "Step 2 of 2",
-    "title": "New video lesson",
-    "description": "Paste the link of a YouTube video. Its transcript becomes the lesson.",
-    "url": "YouTube link",
-    "urlHint": "For example https://www.youtube.com/watch?v=…",
-    "fetch": "Get the transcript",
-    "samples": "Or try a sample:",
-    "invalidUrl": "This link is not a YouTube video.",
-    "noTranscript": "There is no transcript for this video yet. Upload its caption file (.vtt or .srt) to continue.",
-    "uploadFailed": "This caption file could not be read.",
-    "language": "Language spoken in the video",
-    "upload": "Caption file",
-    "uploadHint": "A .vtt or .srt file you have the right to use.",
-    "contentDescription": "Name the lesson, pick the key sentences students will repeat and write down, and the words to learn.",
-    "changeVideo": "Change video",
-    "save": "Save lesson",
-    "lessonTitle": "Lesson title",
-    "cueCount": "{count, plural, one {# sentence} other {# sentences}} in the transcript",
-    "transcriptTitle": "Transcript",
-    "transcriptNote": "Pick up to {max} key sentences. Students say them along with the video and write them from dictation.",
-    "keyCount": "{count}/{max} key sentences picked",
-    "vocabTitle": "Words",
-    "vocabNote": "Words students should learn, each with its meaning and the sentence it comes from.",
-    "suggest": "Suggest from key sentences ({count})",
+    "titleNew": "Check the lesson",
+    "titleEdit": "Edit the lesson",
+    "noteNew": "Key sentences and words are suggestions. Change whatever you like.",
+    "noteEdit": "Click a sentence to hear that part of the video.",
+    "toList": "All video lessons",
+    "toLesson": "Back to the lesson",
+    "playerLabel": "Lesson video",
+    "sourceLabel": "Video and lesson details",
+    "workingTitle": "{count, plural, one {# student is} other {# students are}} working on this lesson",
+    "workingNote": "They keep the version they were given. What you save here is used the next time you assign it.",
+    "tabs": {
+      "transcript": "Transcript ({count})",
+      "words": "Words ({count})"
+    },
+    "filterLabel": "Filter sentences",
+    "filters": {
+      "all": "All {count}",
+      "key": "Key {count}",
+      "review": "To check {count}"
+    },
+    "keysNote": "Tick the sentences students should say along and write down.",
+    "keysFull": "You have {max} key sentences, the most a lesson can hold. Untick one to pick another.",
+    "emptyKeys": "No key sentences yet. Tick at least one for students to practise.",
+    "emptyReview": "Nothing left to check.",
+    "showAll": "Show all sentences",
+    "pickKey": "Key sentence: {sentence}",
+    "play": "Play: {sentence}",
+    "noTranslation": "No meaning yet",
+    "edit": "Edit",
+    "flags": {
+      "unclear": "Worth checking: hard to hear",
+      "long": "Worth checking: too long"
+    },
+    "flagOk": "It is fine",
+    "sentence": "Sentence",
+    "meaning": "Meaning",
+    "listen": "Play {from}–{to}",
+    "split": "Split",
+    "merge": "Join with the next one",
+    "splitNote": "Put the cursor where you want to cut, then press “Split”. Otherwise it is cut at the punctuation closest to the middle.",
+    "cancel": "Cancel",
+    "done": "Done",
+    "wordsNote": "Words come from the key sentences. Remove what you do not need, add what is missing.",
+    "wordsFull": "You have {max} words, the most a lesson can hold. Remove one to add another.",
+    "suggest": "{count, plural, one {Add # suggested word} other {Add # suggested words}}",
     "addWord": "Add a word",
     "word": "Word",
-    "meaning": "Meaning",
-    "sentence": "Sentence in the video",
-    "removeWord": "Remove word",
-    "noWords": "No words yet. Add some, or take the suggestions.",
-    "pickSentencesFirst": "Pick key sentences first; words come from them."
+    "wordSentence": "Sentence with this word",
+    "wordSentenceNone": "Choose a sentence of the video",
+    "twin": "“{word}” is already in the list.",
+    "editWord": "Edit {word}",
+    "removeWord": "Remove {word}",
+    "noWords": "No words yet. Students can still practise the sentences; add words if you want them reviewed.",
+    "lessonTitle": "Lesson title",
+    "uploaded": "Uploaded video",
+    "facts": {
+      "channel": "Channel",
+      "length": "Length",
+      "language": "Language",
+      "keys": "Key sentences",
+      "words": "Words",
+      "time": "Per student, about"
+    },
+    "keysOf": "{count}/{max}",
+    "minutes": "{count} min",
+    "script": {
+      "label": "Characters",
+      "simplified": "Simplified",
+      "traditional": "Traditional",
+      "converted": "converted from {from}"
+    },
+    "reading": {
+      "label": "Readings",
+      "pinyin": "Pinyin",
+      "zhuyin": "Zhuyin"
+    },
+    "blocked": "The owner does not let this video play on other sites, so it cannot be assigned.",
+    "videoLost": "The video could not be opened. You can still edit the transcript.",
+    "otherVideo": "Choose another video",
+    "saving": "Saving draft…",
+    "savedAt": "Draft saved {time}",
+    "noChanges": "No changes yet",
+    "deleteDraft": "Delete draft",
+    "deleteDraftNote": "This lesson has never been saved. Once deleted it cannot be brought back.",
+    "dropChanges": "Discard changes",
+    "dropChangesNote": "The lesson goes back to the last saved version.",
+    "draftDeleted": "Draft deleted.",
+    "changesDropped": "Changes discarded.",
+    "save": "Save lesson",
+    "saveAndAssign": "Save and assign",
+    "saved": "Lesson saved.",
+    "missing": {
+      "title": "The lesson needs a title.",
+      "keys": "Pick at least one key sentence."
+    }
   },
   "errors": {
     "notFound": "This lesson or class no longer exists.",
@@ -65,7 +192,6 @@
   },
   "assign": {
     "title": "Assign the lesson",
-    "description": "Give “{title}” to your classes.",
     "classes": "Classes",
     "students": "{count, plural, one {# student} other {# students}}",
     "noClasses": "You have no active class. Create a class first.",
@@ -79,7 +205,10 @@
     "quizNote": "Optional. Students take it after the steps; the lesson counts as finished only once it is handed in.",
     "quizPickClasses": "Choose classes first to see the exam rounds you can use.",
     "quizNone": "No exam",
-    "quizEmpty": "No open exam round reaches every class you chose."
+    "quizEmpty": "No open exam round reaches every class you chose.",
+    "done": "{students, plural, one {Assigned to # student.} other {Assigned to # students.}}",
+    "outcome": "{sentences, plural, one {# sentence} other {# sentences}} for {students, plural, one {# student} other {# students}} · about {minutes} min each · due {due}",
+    "outcomeMissing": "Choose a class, a due date and at least one step to assign the lesson."
   },
   "steps": {
     "watch": {
@@ -119,7 +248,7 @@
       "language": "Language",
       "sentences": "Key sentences",
       "words": "Words",
-      "created": "Created"
+      "updated": "Last edited"
     },
     "noAssignmentsTitle": "Not given to a class yet",
     "noAssignmentsNote": "Once it is, this page shows who needs a reminder and which sentences the class finds hard.",
@@ -186,7 +315,14 @@
     "wordSaved": "Saved by {count}",
     "steps": "{done}/{total} steps",
     "noDictation": "No dictation",
-    "dictationLine": "Dictation {score}%"
+    "dictationLine": "Dictation {score}%",
+    "edit": "Edit",
+    "continueEditing": "Continue editing",
+    "uploaded": "Uploaded video",
+    "untitled": "Untitled lesson",
+    "draftTitle": "This lesson is still a draft",
+    "draftNote": "Check it and save it, then you can assign it.",
+    "pinnedNote": "This class works on the version from before your edits. The new one is used the next time you assign it."
   },
   "student": {
     "playerLabel": "Lesson video",

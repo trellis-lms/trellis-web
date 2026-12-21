@@ -1,14 +1,18 @@
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
-import type { VIDEO_LESSON_ACTIONS, VIDEO_PROGRESS_ACTIONS, VideoStep } from "./videoLessons.constants";
+import type {
+  CueFlag,
+  ReadingStyle,
+  VIDEO_LESSON_ACTIONS,
+  VIDEO_PROGRESS_ACTIONS,
+  VideoStep,
+} from "./videoLessons.constants";
 
 /** A word the teacher wants the class to learn, with the sentence of the video it comes from. */
 export type VideoLessonWord = { id: string; word: string; meaning: string; sentence: string };
 
-/** A YouTube video turned into a lesson: its transcript, the sentences that matter, and the words. */
-export type VideoLesson = {
-  id: string;
-  ownerId: string;
+/** What a lesson is made of: its transcript, the sentences that matter, and the words. */
+export type VideoLessonDraft = {
   videoId: string;
   title: string;
   channel: string;
@@ -21,7 +25,26 @@ export type VideoLesson = {
   /** Indexes into `cues`, in transcript order. Shadowing and dictation work on these sentences. */
   keyCueIndexes: number[];
   vocabulary: VideoLessonWord[];
+  /** Why a cue deserves a second look, by cue index as text. Only advice: a lesson is saved with flags in it. */
+  cueFlags: Partial<Record<string, CueFlag>>;
+  /** The file name, for a video the teacher uploaded rather than linked. */
+  uploadName?: string;
+  /** The script the captions came in, when the teacher switched a Chinese lesson to the other one. */
+  convertedFrom?: string;
+  /** How a Chinese lesson shows its readings. */
+  reading?: ReadingStyle;
+};
+
+/** A video turned into a lesson. */
+export type VideoLesson = VideoLessonDraft & {
+  id: string;
+  ownerId: string;
+  /** Never saved as a lesson yet: only its teacher sees it and it cannot be assigned. */
+  isDraft: boolean;
+  /** Edits to a saved lesson that the teacher has not saved yet. */
+  pending?: { content: VideoLessonDraft; at: string };
   createdAt: string;
+  updatedAt: string;
   revision: number;
 };
 
@@ -35,6 +58,8 @@ export type VideoAssignment = {
   steps: VideoStep[];
   /** An exam round of the same classes the student hands in after the steps; the lesson is done only then. */
   quizSessionId?: string;
+  /** The content this class works on, kept from the moment the teacher saved a newer version of the lesson. */
+  pinned?: VideoLessonDraft;
   createdAt: string;
 };
 
@@ -58,20 +83,11 @@ export type VideoProgress = {
   completedAt?: string;
 };
 
-export type VideoLessonDraft = {
-  videoId: string;
-  title: string;
-  channel: string;
-  durationSeconds: number;
-  language: string;
-  cues: TranscriptSegment[];
-  translations: string[];
-  keyCueIndexes: number[];
-  vocabulary: VideoLessonWord[];
-};
-
 export type VideoLessonCommand =
-  | ({ kind: typeof VIDEO_LESSON_ACTIONS.CREATE } & VideoLessonDraft)
+  | { kind: typeof VIDEO_LESSON_ACTIONS.CREATE; content: VideoLessonDraft; isDraft: boolean }
+  | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE_DRAFT; lessonId: string; content: VideoLessonDraft }
+  | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE; lessonId: string; content: VideoLessonDraft }
+  | { kind: typeof VIDEO_LESSON_ACTIONS.DISCARD; lessonId: string }
   | {
       kind: typeof VIDEO_LESSON_ACTIONS.ASSIGN;
       lessonId: string;

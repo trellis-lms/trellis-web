@@ -3,7 +3,8 @@
     "listTitle": "视频课",
     "newTitle": "新建视频课",
     "detailTitle": "视频课",
-    "studentTitle": "视频课"
+    "studentTitle": "视频课",
+    "editTitle": "编辑视频课"
   },
   "list": {
     "title": "视频课",
@@ -19,41 +20,167 @@
     "emptyNote": "粘贴 YouTube 链接，创建你的第一节视频课。",
     "meta": "{sentences, plural, other {# 个重点句}} · {words, plural, other {# 个单词}}",
     "assigned": "{count, plural, =0 {尚未布置} other {已布置 # 次}}",
-    "completion": "{done}/{total} 人已完成"
+    "completion": "{done}/{total} 人已完成",
+    "draft": "草稿",
+    "untitled": "未命名课程"
+  },
+  "create": {
+    "toList": "全部视频课",
+    "title": "添加视频",
+    "description": "有视频就有课：重点句和单词已为你选好，检查后即可布置。",
+    "linkTitle": "你的视频",
+    "url": "YouTube 链接",
+    "urlHint": "把链接粘贴到这里，会立即获取字幕。",
+    "wrongLink": "这个链接不是 YouTube 视频。",
+    "language": "课程语言",
+    "continue": "继续",
+    "captionLanguages": "视频有这些语言的字幕：{languages}。",
+    "useLanguage": "用{language}制作",
+    "failures": {
+      "noCaptions": "这个视频还没有字幕。",
+      "languageUnavailable": "这个视频没有你所选语言的字幕。",
+      "videoUnavailable": "这个视频是私享的或已被删除。",
+      "notEmbeddable": "视频作者不允许在其他网站播放。"
+    },
+    "nextSteps": {
+      "noCaptions": "把字幕文件或视频文件拖到下方即可继续。",
+      "languageUnavailable": "请选择已有的语言，或把你的字幕文件拖到下方。",
+      "videoUnavailable": "请粘贴另一个视频的链接。",
+      "notEmbeddable": "学生将无法观看。请粘贴另一个视频的链接。"
+    },
+    "or": "或",
+    "files": "从电脑上传",
+    "filesHint": "视频（mp4、webm、mov），如有字幕文件（vtt、srt）可一起上传。",
+    "filesPlaceholder": "把视频或字幕文件拖到这里",
+    "fileIssues": {
+      "unreadable": "无法读取这个字幕文件。请换一个 .vtt 或 .srt 文件。",
+      "needsVideo": "字幕文件需要配合视频。请在上方粘贴链接，或同时拖入视频文件。"
+    },
+    "progressTitle": "正在准备课程",
+    "progressUnknown": "正在查找视频",
+    "uploaded": "上传的视频",
+    "steps": {
+      "link": {
+        "find": "查找视频",
+        "captions": "获取字幕",
+        "split": "分句并选出重点句"
+      },
+      "upload": {
+        "find": "上传视频",
+        "captions": "听写视频中的对话",
+        "split": "分句并选出重点句"
+      }
+    },
+    "leaveNote": "你可以离开此页，完成后会通知你。",
+    "cancel": "取消",
+    "failed": "未能创建课程，请重试。",
+    "ready": "“{title}”已准备好，等你检查。",
+    "openDraft": "检查课程",
+    "untitled": "未命名课程",
+    "libraryTitle": "资料库中已有",
+    "libraryNote": "已有字幕，选中即可开始。",
+    "sentenceCount": "{count} 句",
+    "keyCount": "{count} 个重点句",
+    "wordCount": "{count} 个单词",
+    "draftsTitle": "未完成的草稿",
+    "editedAt": "上次编辑：{at}"
   },
   "editor": {
-    "stepSource": "第 1 步，共 2 步",
-    "stepContent": "第 2 步，共 2 步",
-    "title": "新建视频课",
-    "description": "粘贴 YouTube 视频链接，视频的字幕将成为课程内容。",
-    "url": "YouTube 链接",
-    "urlHint": "例如 https://www.youtube.com/watch?v=…",
-    "fetch": "获取字幕",
-    "samples": "或试试示例：",
-    "invalidUrl": "这个链接不是 YouTube 视频。",
-    "noTranscript": "这个视频暂无字幕。请上传字幕文件（.vtt 或 .srt）后继续。",
-    "uploadFailed": "无法读取这个字幕文件。",
-    "language": "视频使用的语言",
-    "upload": "字幕文件",
-    "uploadHint": "你有权使用的 .vtt 或 .srt 文件。",
-    "contentDescription": "为课程命名，选出学生要跟读和听写的重点句，以及要学的单词。",
-    "changeVideo": "更换视频",
-    "save": "保存视频课",
-    "lessonTitle": "课程标题",
-    "cueCount": "字幕共 {count, plural, other {# 句}}",
-    "transcriptTitle": "字幕",
-    "transcriptNote": "最多选 {max} 个重点句。学生会跟着视频跟读，并听写这些句子。",
-    "keyCount": "已选 {count}/{max} 个重点句",
-    "vocabTitle": "单词",
-    "vocabNote": "学生要学的单词，附词义和出处句子。",
-    "suggest": "从重点句中推荐（{count}）",
+    "titleNew": "检查课程",
+    "titleEdit": "编辑课程",
+    "noteNew": "重点句和单词是推荐内容，你可以随意修改。",
+    "noteEdit": "点击句子即可播放视频中的对应片段。",
+    "toList": "全部视频课",
+    "toLesson": "返回课程",
+    "playerLabel": "课程视频",
+    "sourceLabel": "视频和课程信息",
+    "workingTitle": "{count} 名学生正在学习这节课",
+    "workingNote": "他们继续使用已布置的版本。你在这里保存的版本用于下次布置。",
+    "tabs": {
+      "transcript": "字幕（{count}）",
+      "words": "单词（{count}）"
+    },
+    "filterLabel": "筛选句子",
+    "filters": {
+      "all": "全部 {count}",
+      "key": "重点 {count}",
+      "review": "检查 {count}"
+    },
+    "keysNote": "勾选要让学生跟读和听写的句子。",
+    "keysFull": "已选满 {max} 个重点句。取消一句才能再选。",
+    "emptyKeys": "还没有重点句。请至少勾选一句供学生练习。",
+    "emptyReview": "没有需要检查的句子了。",
+    "showAll": "显示全部句子",
+    "pickKey": "重点句：{sentence}",
+    "play": "播放：{sentence}",
+    "noTranslation": "暂无释义",
+    "edit": "编辑",
+    "flags": {
+      "unclear": "建议检查：听不清",
+      "long": "建议检查：句子太长"
+    },
+    "flagOk": "没问题",
+    "sentence": "句子",
+    "meaning": "释义",
+    "listen": "播放 {from}–{to}",
+    "split": "拆分句子",
+    "merge": "与下一句合并",
+    "splitNote": "把光标放在要拆分的位置，再点“拆分句子”。未放置时，在最靠近中间的标点处拆分。",
+    "cancel": "取消",
+    "done": "完成",
+    "wordsNote": "单词来自重点句。删去不需要的，补上缺少的。",
+    "wordsFull": "已满 {max} 个单词。删除一个才能再添加。",
+    "suggest": "添加 {count} 个推荐单词",
     "addWord": "添加单词",
     "word": "单词",
-    "meaning": "词义",
-    "sentence": "视频中的句子",
-    "removeWord": "删除单词",
-    "noWords": "还没有单词。请添加，或采用推荐。",
-    "pickSentencesFirst": "请先选择重点句，单词来自这些句子。"
+    "wordSentence": "包含该词的句子",
+    "wordSentenceNone": "选择视频中的句子",
+    "twin": "列表中已有“{word}”。",
+    "editWord": "编辑 {word}",
+    "removeWord": "删除 {word}",
+    "noWords": "还没有单词。学生仍可练习句子；如需复习请添加单词。",
+    "lessonTitle": "课程标题",
+    "uploaded": "上传的视频",
+    "facts": {
+      "channel": "频道",
+      "length": "时长",
+      "language": "语言",
+      "keys": "重点句",
+      "words": "单词",
+      "time": "每人约需"
+    },
+    "keysOf": "{count}/{max}",
+    "minutes": "{count} 分钟",
+    "script": {
+      "label": "字体",
+      "simplified": "简体",
+      "traditional": "繁体",
+      "converted": "由{from}转换"
+    },
+    "reading": {
+      "label": "注音方式",
+      "pinyin": "拼音",
+      "zhuyin": "注音"
+    },
+    "blocked": "视频作者不允许在其他网站播放，因此无法布置这节课。",
+    "videoLost": "无法打开视频。你仍可编辑字幕。",
+    "otherVideo": "选择其他视频",
+    "saving": "正在保存草稿…",
+    "savedAt": "草稿已保存 {time}",
+    "noChanges": "尚无更改",
+    "deleteDraft": "删除草稿",
+    "deleteDraftNote": "这节课从未保存过，删除后无法恢复。",
+    "dropChanges": "放弃更改",
+    "dropChangesNote": "课程将恢复到上次保存的版本。",
+    "draftDeleted": "草稿已删除。",
+    "changesDropped": "已放弃更改。",
+    "save": "保存课程",
+    "saveAndAssign": "保存并布置",
+    "saved": "课程已保存。",
+    "missing": {
+      "title": "课程需要标题。",
+      "keys": "请至少选择一个重点句。"
+    }
   },
   "errors": {
     "notFound": "这节课或这个班级已不存在。",
@@ -65,7 +192,6 @@
   },
   "assign": {
     "title": "布置课程",
-    "description": "把“{title}”布置给你的班级。",
     "classes": "班级",
     "students": "{count, plural, other {# 名学生}}",
     "noClasses": "你还没有进行中的班级。请先创建班级。",
@@ -79,7 +205,10 @@
     "quizNote": "可选。学生完成各步骤后完成这份试卷；交卷后本课才算完成。",
     "quizPickClasses": "请先选择班级，再查看可用的考试场次。",
     "quizNone": "不设试卷",
-    "quizEmpty": "没有覆盖所选全部班级且仍开放的考试场次。"
+    "quizEmpty": "没有覆盖所选全部班级且仍开放的考试场次。",
+    "done": "已布置给 {students} 名学生。",
+    "outcome": "把 {sentences} 句布置给 {students} 名学生 · 每人约 {minutes} 分钟 · 截止 {due}",
+    "outcomeMissing": "请选择班级、截止时间和至少一个步骤。"
   },
   "steps": {
     "watch": {
@@ -119,7 +248,7 @@
       "language": "语言",
       "sentences": "重点句",
       "words": "词汇",
-      "created": "创建日期"
+      "updated": "上次编辑"
     },
     "noAssignmentsTitle": "还没有布置给班级",
     "noAssignmentsNote": "布置后，这里会显示需要提醒的学生和全班较弱的句子。",
@@ -186,7 +315,14 @@
     "wordSaved": "{count} 人已收藏",
     "steps": "{done}/{total} 步",
     "noDictation": "无听写",
-    "dictationLine": "听写 {score}%"
+    "dictationLine": "听写 {score}%",
+    "edit": "编辑",
+    "continueEditing": "继续编辑",
+    "uploaded": "上传的视频",
+    "untitled": "未命名课程",
+    "draftTitle": "这节课还是草稿",
+    "draftNote": "检查并保存后即可布置给班级。",
+    "pinnedNote": "这个班使用你修改之前的版本。新版本用于下次布置。"
   },
   "student": {
     "playerLabel": "课程视频",

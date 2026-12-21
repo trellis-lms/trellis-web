@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -6,7 +7,9 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import type { Locale } from "@/i18n/routing";
+import { useRouter } from "@/i18n/navigation";
 import {
+  assignedLesson,
   assignmentStandings,
   findQuiz,
   findVideoLesson,
@@ -20,17 +23,29 @@ import { Send } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { AssignmentRoster } from "./AssignmentRoster";
 import { AssignmentTiles } from "./AssignmentTiles";
-import { AssignVideoDialog } from "./AssignVideoDialog";
 import { LessonSentences, LessonVocabulary } from "./LessonContent";
 import { LessonHeaderCard } from "./LessonHeaderCard";
 import { PANEL_CLASS } from "./videoLessonDetail.constants";
 import { WeakSentencesPanel } from "./WeakSentencesPanel";
 
+// Loaded on its own so pages that never need it stay light.
+const AssignVideoDialog = dynamic(() =>
+  import("./AssignVideoDialog").then((module) => module.AssignVideoDialog),
+);
+
 /** One lesson: who to remind, which sentences to teach again, and what the lesson is made of. */
-export function VideoLessonDetail({ lessonId }: { lessonId: string }) {
+export function VideoLessonDetail({
+  lessonId,
+  opensAssign = false,
+}: {
+  lessonId: string;
+  /** Straight from saving: the teacher asked to assign, so the dialog is already open. */
+  opensAssign?: boolean;
+}) {
   const t = useTranslations("videoLessons.detail"),
     preview = useInstructorPreview();
-  const [assigning, setAssigning] = useState(false);
+  const router = useRouter();
+  const [assigning, setAssigning] = useState(opensAssign);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const lesson = findVideoLesson(preview.model, lessonId);
   if (!lesson || lesson.ownerId !== preview.userId)
@@ -53,7 +68,7 @@ export function VideoLessonDetail({ lessonId }: { lessonId: string }) {
           key={current.id}
           assignment={current}
           assignments={assignments}
-          lesson={lesson}
+          lesson={assignedLesson(preview.model, current) ?? lesson}
           onPick={setPickedId}
         />
       ) : (
@@ -62,17 +77,21 @@ export function VideoLessonDetail({ lessonId }: { lessonId: string }) {
             className={`${PANEL_CLASS} flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between`}
           >
             <div className="min-w-0">
-              <h2 className="font-semibold">{t("noAssignmentsTitle")}</h2>
-              <p className="mt-1 text-sm text-fg-muted">{t("noAssignmentsNote")}</p>
+              <h2 className="font-semibold">{t(lesson.isDraft ? "draftTitle" : "noAssignmentsTitle")}</h2>
+              <p className="mt-1 text-sm text-fg-muted">
+                {t(lesson.isDraft ? "draftNote" : "noAssignmentsNote")}
+              </p>
             </div>
-            <span className="shrink-0">
-              <Button
-                variant="secondary"
-                icon={<Icon icon={Send} size="sm" />}
-                label={t("pickClass")}
-                onClick={() => setAssigning(true)}
-              />
-            </span>
+            {lesson.isDraft ? null : (
+              <span className="shrink-0">
+                <Button
+                  variant="secondary"
+                  icon={<Icon icon={Send} size="sm" />}
+                  label={t("pickClass")}
+                  onClick={() => setAssigning(true)}
+                />
+              </span>
+            )}
           </section>
           <div className="grid min-w-0 gap-4 lg:grid-cols-2 lg:items-start">
             <LessonSentences lesson={lesson} />
@@ -80,7 +99,16 @@ export function VideoLessonDetail({ lessonId }: { lessonId: string }) {
           </div>
         </>
       )}
-      {assigning ? <AssignVideoDialog lesson={lesson} onClose={() => setAssigning(false)} /> : null}
+      {assigning && !lesson.isDraft ? (
+        <AssignVideoDialog
+          lesson={lesson}
+          onClose={() => {
+            setAssigning(false);
+            // Otherwise a reload would open the dialog again.
+            if (opensAssign) router.replace(STUDIO_ROUTES.studioVideoLesson(lesson.id));
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -129,6 +157,7 @@ function AssignmentView({
           <p className="mt-1 text-sm text-fg-muted">
             {assignment.steps.map((step) => tSteps(`${step}.title`)).join(" · ")}
           </p>
+          {assignment.pinned ? <p className="mt-1 text-sm text-fg-muted">{t("pinnedNote")}</p> : null}
         </div>
         {assignments.length > 1 ? (
           <div className="w-full md:w-80">

@@ -11,7 +11,7 @@ import { VIDEO_PROGRESS_STATES as STATE } from "@/entities/instructor/videoLesso
 import {
   assignmentRoster,
   assignmentsForCohort,
-  findVideoLesson,
+  assignedLesson,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 
@@ -21,7 +21,7 @@ export function ClassVideoLessons({ cohortId }: { cohortId: string }) {
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
   const rows = assignmentsForCohort(preview.model, cohortId).flatMap((assignment) => {
-    const lesson = findVideoLesson(preview.model, assignment.lessonId);
+    const lesson = assignedLesson(preview.model, assignment);
     if (!lesson) return [];
     const roster = assignmentRoster(preview.model, assignment, lesson).filter(
       (row) => row.cohort.id === cohortId,

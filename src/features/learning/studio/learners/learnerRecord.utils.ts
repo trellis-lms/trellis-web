@@ -14,6 +14,7 @@ import {
   type VideoProgressState,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
+  assignedLesson,
   dictationAverage,
   isStepDone,
   progressOf,
@@ -93,7 +94,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string) {
   const videos: LearnerVideoRecord[] = model.videoAssignments
     .filter((assignment) => assignment.cohortIds.some((id) => memberOf.has(id)))
     .flatMap((assignment) => {
-      const lesson = model.videoLessons.find((item) => item.id === assignment.lessonId);
+      const lesson = assignedLesson(model, assignment);
       if (!lesson) return [];
       const progress = progressOf(model, assignment.id, learnerId);
       return [

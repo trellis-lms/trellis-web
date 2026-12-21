@@ -5,7 +5,8 @@ import { cn } from "@/ui/lib/cn";
 export const READING_LINE_CLASSES = "[word-spacing:0.25em]";
 /** The word comes first and its reading under it: the eye meets the word before how it is said. */
 export const READING_WORD_CLASSES = "whitespace-nowrap [ruby-position:under]";
-export const READING_CLASSES = "text-xs font-normal [word-spacing:normal] text-fg-muted";
+/** The side padding keeps neighbours apart where words have no space between them, as in Chinese. */
+export const READING_CLASSES = "px-0.5 text-xs font-normal [word-spacing:normal] text-fg-muted";
 
 type Props = {
   text: string;

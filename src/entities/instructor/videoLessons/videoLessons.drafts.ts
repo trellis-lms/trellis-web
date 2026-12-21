@@ -1,28 +1,32 @@
 import type { Locale } from "@/i18n/routing";
 import { lemmaOf } from "@/entities/learning/review/review.preview";
+import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { wordsOf } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import { VIDEO_LESSON_LIMITS } from "./videoLessons.constants";
 import type { VideoLessonDraft, VideoLessonWord } from "./videoLessons.types";
 
-/** The study track of a known video: the manual track in the spoken language. */
-const STUDY_TRACK_ID = "en";
 /** The meaning track the sample teacher and class read; a lesson has none when nobody wrote it. */
 const MEANING_TRACK_ID = "vi";
 const WORD_ID_PREFIX = "word-";
 
 /** A lesson draft from the transcript the mock backend holds for a video. No sentence is picked yet. */
-export function draftFromTranscript(view: TranscriptView): VideoLessonDraft {
+export function draftFromTranscript(
+  view: TranscriptView,
+  language: string = CONTENT_LANGUAGES.EN,
+): VideoLessonDraft {
   return {
     videoId: view.source.videoId,
     title: view.source.title,
     channel: view.source.channel,
     durationSeconds: view.source.durationSeconds,
-    language: view.tracks.find((track) => track.id === STUDY_TRACK_ID)?.language ?? STUDY_TRACK_ID,
-    cues: view.segmentsByTrack[STUDY_TRACK_ID] ?? [],
+    language,
+    // A manual track's id is its language code.
+    cues: view.segmentsByTrack[language] ?? [],
     translations: (view.segmentsByTrack[MEANING_TRACK_ID] ?? []).map((segment) => segment.text),
     keyCueIndexes: [],
     vocabulary: [],
+    cueFlags: {},
   };
 }
 
@@ -43,6 +47,7 @@ export function draftFromCaptions(
     translations: [],
     keyCueIndexes: [],
     vocabulary: [],
+    cueFlags: {},
   };
 }
 

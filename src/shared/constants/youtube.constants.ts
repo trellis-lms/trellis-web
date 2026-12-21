@@ -14,6 +14,7 @@ export const YOUTUBE_HOSTS = {
 
 export const YOUTUBE_IFRAME_API_URL = `${YOUTUBE_HOSTS.script}/iframe_api`;
 export const YOUTUBE_EMBED_PATH = "/embed/";
+export const YOUTUBE_WATCH_URL = `${YOUTUBE_HOSTS.script}/watch?v=`;
 export const YOUTUBE_VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 export const YOUTUBE_THUMBNAIL_FILE = "hqdefault.jpg";
 export const YOUTUBE_THUMBNAIL_PATH = "/vi/";
@@ -28,6 +29,8 @@ export const VIDEO_STUDY_PATH_SEGMENT = "video";
 export const VIDEO_LESSON_PATH = "learn/assignments/video";
 /** The review session plays the moment of the video a sentence card came from; the same rule applies. */
 export const REVIEW_SESSION_PATH = "learn/review/session";
+/** The page where a teacher checks a lesson against its video; the same rule applies. */
+export const VIDEO_LESSON_EDITOR_PATH = "studio/video-lessons/:lessonId/edit";
 
 /**
  * The player reports its host page through `Referer`; with `no-referrer` it can answer with a

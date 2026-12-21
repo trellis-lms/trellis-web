@@ -8,20 +8,22 @@ import { formatClock } from "@/features/learning/shared/learning.format";
 import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
 import { formatDate, formatLanguage } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { ArrowLeft, Send } from "@/ui/icons/lucide";
+import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
+import { ArrowLeft, Pencil, Send } from "@/ui/icons/lucide";
 import { PANEL_CLASS } from "./videoLessonDetail.constants";
 
 /** What the lesson is made of, with the one thing to do with it. */
 export function LessonHeaderCard({ lesson, onAssign }: { lesson: VideoLesson; onAssign: () => void }) {
   const t = useTranslations("videoLessons.detail"),
-    locale = useLocale() as Locale;
+    locale = useLocale() as Locale,
+    { open } = useOpenDocument();
   const facts = [
-    ["channel", lesson.channel],
+    ["channel", lesson.channel || (lesson.uploadName ? t("uploaded") : "")],
     ["length", formatClock(lesson.durationSeconds)],
     ["language", formatLanguage(lesson.language, locale)],
     ["sentences", String(lesson.keyCueIndexes.length)],
     ["words", String(lesson.vocabulary.length)],
-    ["created", formatDate(lesson.createdAt, locale)],
+    ["updated", formatDate(lesson.updatedAt, locale)],
   ] as const;
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -43,14 +45,22 @@ export function LessonHeaderCard({ lesson, onAssign }: { lesson: VideoLesson; on
         />
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
-            <h1 className="min-w-0 text-2xl font-semibold break-words">{lesson.title}</h1>
-            <span className="shrink-0">
+            <h1 className="min-w-0 text-2xl font-semibold break-words">{lesson.title || t("untitled")}</h1>
+            <span className="flex shrink-0 flex-wrap gap-2">
               <Button
-                variant="primary"
-                icon={<Icon icon={Send} size="sm" />}
-                label={t("assign")}
-                onClick={onAssign}
+                variant={lesson.isDraft ? "primary" : "secondary"}
+                icon={<Icon icon={Pencil} size="sm" />}
+                label={t(lesson.isDraft || lesson.pending ? "continueEditing" : "edit")}
+                onClick={() => open(STUDIO_ROUTES.studioEditVideoLesson(lesson.id))}
               />
+              {lesson.isDraft ? null : (
+                <Button
+                  variant="primary"
+                  icon={<Icon icon={Send} size="sm" />}
+                  label={t("assign")}
+                  onClick={onAssign}
+                />
+              )}
             </span>
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 xl:grid-cols-6">

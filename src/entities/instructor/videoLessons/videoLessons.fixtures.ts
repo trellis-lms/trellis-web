@@ -6,7 +6,11 @@
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
 import { addVideoPracticeFixtures } from "@/entities/learning/videoPractice/videoPractice.fixtures";
-import { SELF_RATINGS, type SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  CONTENT_LANGUAGES,
+  SELF_RATINGS,
+  type SelfRating,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
@@ -16,6 +20,7 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
+import { lessonFromUpload, lessonFromView } from "./videoLessons.lookup";
 import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
 import type { VideoLesson, VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
@@ -103,7 +108,7 @@ function lessonFor(
   return unwrap(
     applyVideoLessonCommand(
       model,
-      { kind: A.CREATE, ...draft, vocabulary },
+      { kind: A.CREATE, isDraft: false, content: { ...draft, vocabulary } },
       {
         persona: INSTRUCTOR_PERSONAS.PERSONAL,
         outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
@@ -169,7 +174,43 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       unwrap(applyVideoProgress(current, command, learnerId, STORY.WORKED_AT)),
     next,
   );
-  return addReviewStory(addIeltsLessons(worked, owner));
+  return addReviewStory(addAuthoringLessons(addIeltsLessons(worked, owner), owner));
+}
+
+const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";
+const DRAFT_TITLE = "Sintel · tự giới thiệu và hỏi thăm";
+const UPLOAD_NAME = "Hoi thoai phim truong.mp4";
+const AUTHORED_AT = "2026-12-02T08:40:00Z";
+const DRAFTED_AT = "2026-12-03T01:20:00Z";
+
+/** What the editor needs to show: a Chinese lesson, one from an uploaded file, and one not finished. */
+function addAuthoringLessons(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  const sintel = findVideoFixture(STORY.SINTEL);
+  if (!sintel) return model;
+  const chinese = lessonFromView(sintel, CONTENT_LANGUAGES.ZH, SAMPLE_LOCALE);
+  const upload = lessonFromUpload(UPLOAD_NAME, CONTENT_LANGUAGES.EN, undefined, SAMPLE_LOCALE);
+  const draft = lessonFromView(sintel, CONTENT_LANGUAGES.EN, SAMPLE_LOCALE);
+  return [
+    { content: { ...chinese, title: CHINESE_TITLE }, isDraft: false, now: AUTHORED_AT },
+    { content: { ...upload, title: "Hội thoại ở phim trường" }, isDraft: false, now: AUTHORED_AT },
+    { content: { ...draft, title: DRAFT_TITLE }, isDraft: true, now: DRAFTED_AT },
+  ].reduce(
+    (current, { content, isDraft, now }) =>
+      unwrap(
+        applyVideoLessonCommand(
+          current,
+          { kind: A.CREATE, content, isDraft },
+          {
+            persona: INSTRUCTOR_PERSONAS.PERSONAL,
+            outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+            userId: owner.id,
+            displayName: owner.name,
+            now,
+          },
+        ),
+      ),
+    model,
+  );
 }
 
 /** The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. */

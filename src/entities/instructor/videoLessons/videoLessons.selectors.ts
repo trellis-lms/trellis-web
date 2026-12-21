@@ -23,7 +23,7 @@ import {
   type VideoProgressState,
   type VideoStep,
 } from "./videoLessons.constants";
-import type { VideoAssignment, VideoLesson, VideoProgress } from "./videoLessons.types";
+import type { VideoAssignment, VideoLesson, VideoLessonDraft, VideoProgress } from "./videoLessons.types";
 
 const PERCENT = 100;
 const SECONDS_PER_MINUTE = 60;
@@ -43,6 +43,37 @@ export function videoLessonErrorKey(error: InstructorError): VideoLessonErrorKey
 
 export function findVideoLesson(model: InstructorModel, lessonId: string): VideoLesson | undefined {
   return model.videoLessons.find((lesson) => lesson.id === lessonId);
+}
+
+/** Only what the lesson teaches, without the record around it. */
+export function contentOf(lesson: VideoLesson): VideoLessonDraft {
+  const {
+    id: _id,
+    ownerId: _ownerId,
+    isDraft: _isDraft,
+    pending: _pending,
+    createdAt: _createdAt,
+    updatedAt: _updatedAt,
+    revision: _revision,
+    ...content
+  } = lesson;
+  return content;
+}
+
+/** The lesson as the assigned classes see it: the version they were given, even after the teacher saved a newer one. */
+export function assignedLesson(model: InstructorModel, assignment: VideoAssignment): VideoLesson | undefined {
+  const lesson = findVideoLesson(model, assignment.lessonId);
+  return lesson && assignment.pinned ? { ...lesson, ...assignment.pinned } : lesson;
+}
+
+/** Students who still have to finish a lesson given to them, over every assignment of it. */
+export function studentsWorkingOn(model: InstructorModel, lesson: VideoLesson): number {
+  const ids = model.videoAssignments
+    .filter((item) => item.lessonId === lesson.id)
+    .flatMap((item) => assignmentRoster(model, item, assignedLesson(model, item) ?? lesson))
+    .filter((row) => row.state !== STATE.COMPLETED)
+    .map((row) => row.learner.id);
+  return new Set(ids).size;
 }
 
 export function progressOf(
@@ -265,7 +296,9 @@ export type VideoLessonFigures = {
 
 export function lessonFigures(model: InstructorModel, lesson: VideoLesson): VideoLessonFigures {
   const assignments = model.videoAssignments.filter((assignment) => assignment.lessonId === lesson.id);
-  const rows = assignments.flatMap((assignment) => assignmentRoster(model, assignment, lesson));
+  const rows = assignments.flatMap((assignment) =>
+    assignmentRoster(model, assignment, assignedLesson(model, assignment) ?? lesson),
+  );
   const completed = rows.filter((row) => row.state === STATE.COMPLETED).length;
   return {
     assignments: assignments.length,
@@ -290,7 +323,7 @@ export function learnerVideoRounds(
 ): LearnerRound[] {
   const now = Date.parse(nowIso);
   return model.videoAssignments.flatMap((assignment): LearnerRound[] => {
-    const lesson = findVideoLesson(model, assignment.lessonId);
+    const lesson = assignedLesson(model, assignment);
     const cohort = model.teachingCohorts.find(
       (item) => assignment.cohortIds.includes(item.id) && item.members.some((m) => m.id === learnerId),
     );

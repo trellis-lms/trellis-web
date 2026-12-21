@@ -5,6 +5,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { CircleCheck, Clapperboard, Plus, Users } from "@/ui/icons/lucide";
 import { lessonFigures } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
@@ -87,15 +88,18 @@ export function VideoLessonsPage() {
 }
 
 function LessonCard({ lesson, figures }: { lesson: VideoLesson; figures: VideoLessonFigures }) {
-  const t = useTranslations("videoLessons.list");
+  const t = useTranslations("videoLessons.list"),
+    { onLinkClick } = useOpenDocument();
+  const editHref = STUDIO_ROUTES.studioEditVideoLesson(lesson.id);
   return (
     <Link
-      href={STUDIO_ROUTES.studioVideoLesson(lesson.id)}
+      href={lesson.isDraft ? editHref : STUDIO_ROUTES.studioVideoLesson(lesson.id)}
+      onClick={lesson.isDraft ? onLinkClick(editHref) : undefined}
       className="group flex h-full min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-3 transition-colors duration-fast hover:border-border-strong"
     >
       <VideoThumbnail videoId={lesson.videoId} durationSeconds={lesson.durationSeconds} />
       <span className="min-w-0 px-1">
-        <span className="line-clamp-2 block font-semibold break-words">{lesson.title}</span>
+        <span className="line-clamp-2 block font-semibold break-words">{lesson.title || t("untitled")}</span>
         <span className="mt-1 block text-xs text-fg-muted">
           {t("meta", {
             sentences: lesson.keyCueIndexes.length,
@@ -104,7 +108,9 @@ function LessonCard({ lesson, figures }: { lesson: VideoLesson; figures: VideoLe
         </span>
       </span>
       <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border px-1 pt-3 text-xs">
-        <span className="text-fg-muted">{t("assigned", { count: figures.assignments })}</span>
+        <span className="text-fg-muted">
+          {lesson.isDraft ? t("draft") : t("assigned", { count: figures.assignments })}
+        </span>
         {figures.completionRate === undefined ? null : (
           <span className="font-semibold">
             {t("completion", { done: figures.completed, total: figures.students })}

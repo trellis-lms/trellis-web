@@ -13,6 +13,8 @@ export type ExamCatalogTab = (typeof EXAM_CATALOG_TABS)[keyof typeof EXAM_CATALO
 export const EXAM_SAMPLE_PARAM = "sample";
 
 /** The instructor area under /studio (LMS mock). */
+export const ASSIGN_LESSON_PARAM = "assign";
+
 export const STUDIO_ROUTES = {
   studio: "/studio",
   studioHome: "/studio/home",
@@ -49,6 +51,10 @@ export const STUDIO_ROUTES = {
   studioVideoLessons: "/studio/video-lessons",
   studioNewVideoLesson: "/studio/video-lessons/new",
   studioVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}`,
+  studioEditVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}/edit`,
+  /** The lesson with its assign dialog already open. */
+  studioAssignVideoLesson: (id: string) =>
+    `/studio/video-lessons/${encodeURIComponent(id)}?${ASSIGN_LESSON_PARAM}=1`,
   studioMessages: "/studio/messages",
   studioMessageThread: (threadId: string) =>
     `/studio/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ComponentProps, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
@@ -8,6 +9,11 @@ import { usePathname } from "@/i18n/navigation";
 import { isFocusPath } from "@/shared/navigation/appAreas.utils";
 import { cn } from "@/ui/lib/cn";
 import { useInstructorPreview } from "./InstructorPreviewContext";
+
+// Loaded on its own so pages that never need it stay light.
+const VideoImportWatcher = dynamic(() =>
+  import("../../videoLessons/import/VideoImportWatcher").then((module) => module.VideoImportWatcher),
+);
 
 type EnvironmentProps = {
   children: ReactNode;
@@ -33,6 +39,7 @@ function Workspace({ children }: { children: ReactNode }) {
   const isFocus = isFocusPath(pathname);
   return (
     <div className={cn("flex min-w-0 flex-col gap-5", isFocus && "min-h-0 flex-1 gap-3 p-3")}>
+      <VideoImportWatcher />
       <div
         key={`${preview.persona}:${preview.generation}`}
         className={cn(

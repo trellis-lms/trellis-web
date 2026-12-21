@@ -14,7 +14,7 @@ import {
 import {
   estimatedMinutes,
   findQuiz,
-  findVideoLesson,
+  assignedLesson,
   isAssignmentComplete,
   isSentenceDone,
   isStepDone,
@@ -71,7 +71,7 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
     showToast = useAppToast(),
     preview = useOptionalInstructorPreview();
   const assignment = preview?.model.videoAssignments.find((item) => item.id === assignmentId);
-  const lesson = assignment && preview ? findVideoLesson(preview.model, assignment.lessonId) : undefined;
+  const lesson = assignment && preview ? assignedLesson(preview.model, assignment) : undefined;
   const learnerId = preview?.learnerIdentity.id ?? "";
   const cohort = preview?.model.teachingCohorts.find(
     (item) => assignment?.cohortIds.includes(item.id) && item.members.some((m) => m.id === learnerId),

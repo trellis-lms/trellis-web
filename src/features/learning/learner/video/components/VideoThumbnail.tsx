@@ -9,9 +9,10 @@ import { formatClock } from "@/features/learning/shared/learning.format";
 import { thumbnailUrl } from "../shared/video.format";
 
 export type VideoThumbnailProps = {
-  videoId: string;
   /** Decorative: the title next to the tile names the video. */
-  durationSeconds: number;
+  videoId: string;
+  /** Absent while the length is not known yet. */
+  durationSeconds: number | undefined;
   className?: string;
 };
 
@@ -51,9 +52,11 @@ export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThu
           <Icon icon={Play} size="md" />
         </span>
       </span>
-      <span className="absolute right-2 bottom-2 rounded-control bg-overlay px-1.5 py-0.5 font-mono text-xs text-on-overlay">
-        {formatClock(durationSeconds)}
-      </span>
+      {durationSeconds === undefined ? null : (
+        <span className="absolute right-2 bottom-2 rounded-control bg-overlay px-1.5 py-0.5 font-mono text-xs text-on-overlay">
+          {formatClock(durationSeconds)}
+        </span>
+      )}
     </div>
   );
 }
