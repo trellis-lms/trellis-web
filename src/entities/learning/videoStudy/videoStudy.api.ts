@@ -30,11 +30,6 @@ export const videoStudyMeApi = {
     put<VideoLearnerResponse>(VIDEO_STUDY_ME_SETTINGS_PATH, body),
 };
 
-/** Answered practice exercises, kept for the learner's progress and lessons. */
-export const videoPracticeApi = {
-  recordAnswer: (body: PracticeAnswerBody) => post<PracticeAnswerResponse>(VIDEO_PRACTICE_ANSWERS_PATH, body),
-};
-
 /** The backend's transcript endpoints: authenticated learners with `video-study:use` (plan TL-7). */
 export const videoTranscriptApi = {
   /** Answers 202 with a pending transcript, or 200 with one already known for the same request. */

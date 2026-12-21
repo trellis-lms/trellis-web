@@ -205,7 +205,8 @@
     "notes": "Notes",
     "words": "Words",
     "practice": "Practice",
-    "saved": "Saved"
+    "saved": "Saved",
+    "history": "History"
   },
   "transcript": {
     "label": "Transcript",
@@ -427,5 +428,25 @@
     "remove": "Remove from saved",
     "emptyTitle": "No saved sentences yet",
     "emptyDescription": "Save a sentence from the transcript (the bookmark on each line) or while practising. Saved sentences become a fill-in-the-blank lesson here."
+  },
+  "practiceHistory": {
+    "loading": "Loading your practice",
+    "errorTitle": "Your practice could not be loaded",
+    "retry": "Try again",
+    "emptyTitle": "No practice yet",
+    "emptyDescription": "Answer a shadowing, dictation or fill-in exercise and your latest answer for each sentence shows up here.",
+    "recentEmptyDescription": "Answer an exercise in any video and your latest answers are listed here.",
+    "recentTitle": "Recent practice",
+    "count": "{count, plural, one {# sentence practised} other {# sentences practised}}",
+    "practiseAgain": "Practise this sentence again",
+    "openVideo": "Open video",
+    "loadMore": "Show more",
+    "score": "Score {score}%",
+    "kinds": {
+      "FILL_BLANK": "Fill in",
+      "DICTATION": "Dictation",
+      "SHADOWING": "Shadowing"
+    },
+    "title": "My practice"
   }
 }
