@@ -13,16 +13,68 @@
     "totalsLabel": "视频课统计",
     "totals": {
       "lessons": "课程",
-      "students": "已布置学生",
-      "completed": "已完成"
+      "active": "进行中",
+      "completed": "学生完成率",
+      "overdue": "逾期学生"
     },
     "emptyTitle": "还没有视频课",
     "emptyNote": "粘贴 YouTube 链接，创建你的第一节视频课。",
     "meta": "{sentences, plural, other {# 个重点句}} · {words, plural, other {# 个单词}}",
-    "assigned": "{count, plural, =0 {尚未布置} other {已布置 # 次}}",
-    "completion": "{done}/{total} 人已完成",
-    "draft": "草稿",
-    "untitled": "未命名课程"
+    "completion": "{done}/{total} 人",
+    "untitled": "未命名课程",
+    "search": "搜索",
+    "searchPlaceholder": "课程、频道或班级",
+    "statusLabel": "状态",
+    "languageLabel": "语言",
+    "allLanguages": "所有语言",
+    "sortLabel": "排序",
+    "listLabel": "视频课列表",
+    "found": "{count} 节课",
+    "clearFilters": "清除筛选",
+    "noMatchTitle": "没有符合的课程",
+    "noMatchNote": "请更换关键词或减少筛选条件。",
+    "uploaded": "上传的视频",
+    "edited": "{date} 修改",
+    "menuLabel": "{title} 的操作",
+    "assign": "布置",
+    "edit": "编辑",
+    "copy": "创建副本",
+    "copySuffix": "（副本）",
+    "copied": "已创建“{title}”的副本。",
+    "copyFailed": "无法创建副本，请重试。",
+    "overdueCount": "{count} 人逾期",
+    "due": "截止 {date}",
+    "progressLabel": "已完成的学生",
+    "draftNote": "尚未编辑完成",
+    "unassignedNote": "还没有班级学习这节课",
+    "resume": "继续编辑",
+    "statuses": {
+      "all": "全部",
+      "draft": "草稿",
+      "unassigned": "未布置",
+      "active": "进行中",
+      "ended": "已截止",
+      "overdue": "有学生逾期"
+    },
+    "sorts": {
+      "updated": "最近修改",
+      "due": "最先截止",
+      "title": "标题 A–Z"
+    },
+    "steps": {
+      "paste": {
+        "title": "粘贴链接",
+        "note": "Trellis 会获取 YouTube 视频的字幕。"
+      },
+      "review": {
+        "title": "检查",
+        "note": "选择重点句和单词，并修改错误。"
+      },
+      "assign": {
+        "title": "布置",
+        "note": "设置截止时间，并跟进每名学生。"
+      }
+    }
   },
   "create": {
     "toList": "全部视频课",

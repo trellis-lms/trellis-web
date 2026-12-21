@@ -1,6 +1,6 @@
 # Bài học video: định nghĩa UX và giao diện
 
-Trạng thái: đã duyệt 2026-12-21. Đã dựng bước 1 ở §8, đang chờ duyệt kiểu dáng. Quyết định sản phẩm nằm ở
+Trạng thái: đã duyệt 2026-12-21. Đã dựng bước 1, 2 và trang danh sách (§4.1) ở §8. Quyết định sản phẩm nằm ở
 [TL-205](../TL-205/shadowing-plan.md); file này nói người dùng trải qua những gì và màn hình trông thế nào.
 
 ## 1. Ba người dùng, ba mục tiêu
@@ -118,7 +118,7 @@ Mỗi màn có: việc cần làm, bố cục, dữ liệu hiển thị, trạng
 
 - Bảng dùng cột cố định, em cần nhắc xếp trên. Nhiều lần giao thì đổi ở ô chọn lớp.
 - Bấm một em mở ngăn bên: từng câu với tự chấm, điểm chép tốt nhất, số lần thử, lần cuối, kết quả đề cuối bài. Có dòng "Bản ghi âm chỉ nằm trên máy học sinh".
-- "Nhắc" gửi tin nhắn 1:1 có sẵn nội dung để sửa.
+- "Nhắc" gửi lời nhắc có sẵn nội dung để sửa; học sinh thấy ở chuông thông báo (tính năng tin nhắn ẩn đến sau go-live).
 - **Chưa giao:** khối trái là nội dung bài (câu chính và từ vựng) và nút "Giao bài", không có bảng rỗng.
 - **Chưa em nào làm:** cột phải ghi "Hiện khi có ít nhất 3 em luyện xong một câu".
 

@@ -1,42 +1,38 @@
 "use client";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Link } from "@/i18n/navigation";
+import {
+  DEFAULT_LESSON_FILTER,
+  LESSON_FILTER_ALL,
+  filterLessons,
+  lessonListItems,
+  type LessonFilter,
+} from "@/entities/instructor/videoLessons/videoLessons.list";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
-import { CircleCheck, Clapperboard, Plus, Users } from "@/ui/icons/lucide";
-import { lessonFigures } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
-import type { VideoLessonFigures } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
+import { Plus } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { LessonCard } from "./list/LessonCard";
+import { LessonFilters } from "./list/LessonFilters";
+import { LessonTotals } from "./list/LessonTotals";
 
-const TILE_CLASS = "flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4";
+const FIRST_STEPS = ["paste", "review", "assign"] as const;
 
-/** The teacher's video lessons: totals, then one card per lesson, newest first. */
+/** The teacher's video lessons: totals, filters, then one card per lesson, a page at a time. */
 export function VideoLessonsPage() {
   const t = useTranslations("videoLessons.list"),
     preview = useInstructorPreview();
-  const rows = preview.model.videoLessons
-    .filter((lesson) => lesson.ownerId === preview.userId)
-    .map((lesson) => ({ lesson, figures: lessonFigures(preview.model, lesson) }));
-  const totals = [
-    { key: "lessons", icon: Clapperboard, tone: "bg-info-subtle", value: rows.length },
-    {
-      key: "students",
-      icon: Users,
-      tone: "bg-warning-subtle",
-      value: rows.reduce((sum, row) => sum + row.figures.students, 0),
-    },
-    {
-      key: "completed",
-      icon: CircleCheck,
-      tone: "bg-success-subtle",
-      value: rows.reduce((sum, row) => sum + row.figures.completed, 0),
-    },
-  ] as const;
+  const [filter, setFilter] = useState<LessonFilter>(DEFAULT_LESSON_FILTER);
+  const items = lessonListItems(preview.model, preview.userId, preview.classNow);
+  const visible = filterLessons(items, filter);
+  const isNarrowed =
+    filter.query.trim() !== "" ||
+    filter.status !== LESSON_FILTER_ALL ||
+    filter.language !== LESSON_FILTER_ALL;
   const create = (
     <Button
       variant="primary"
@@ -45,6 +41,7 @@ export function VideoLessonsPage() {
       href={STUDIO_ROUTES.studioNewVideoLesson}
     />
   );
+  const clear = () => setFilter({ ...DEFAULT_LESSON_FILTER, sort: filter.sort });
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -53,70 +50,65 @@ export function VideoLessonsPage() {
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         </div>
-        {create}
+        {items.length ? create : null}
       </header>
-      {rows.length ? (
+      {items.length ? (
         <>
-          <section aria-label={t("totalsLabel")} className="grid gap-3 sm:grid-cols-3">
-            {totals.map((item) => (
-              <div key={item.key} className={TILE_CLASS}>
-                <span
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-control ${item.tone}`}
-                >
-                  <Icon icon={item.icon} size="md" color="primary" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-2xl leading-none font-semibold">{item.value}</span>
-                  <span className="mt-1 block text-xs text-fg-muted">{t(`totals.${item.key}`)}</span>
-                </span>
-              </div>
-            ))}
+          <LessonTotals
+            items={items}
+            status={filter.status}
+            onStatus={(status) => setFilter({ ...filter, status })}
+          />
+          <LessonFilters
+            filter={filter}
+            languages={[...new Set(items.map((item) => item.lesson.language))].toSorted()}
+            onChange={setFilter}
+          />
+          <section aria-label={t("listLabel")} className="flex min-w-0 flex-col gap-4">
+            <div className="flex min-h-8 flex-wrap items-center justify-between gap-2">
+              <p role="status" className="text-sm text-fg-muted">
+                {t("found", { count: visible.length })}
+              </p>
+              {isNarrowed ? (
+                <Button size="sm" variant="ghost" label={t("clearFilters")} onClick={clear} />
+              ) : null}
+            </div>
+            {visible.length ? (
+              // A new filter or order starts again from page one.
+              <PagedList key={JSON.stringify(filter)} items={visible} pageSize={LIST_PAGE_SIZES.VIDEO_CARDS}>
+                {(pageItems) => (
+                  <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {pageItems.map((item) => (
+                      <li key={item.lesson.id} className="min-w-0">
+                        <LessonCard item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </PagedList>
+            ) : (
+              <EmptyState title={t("noMatchTitle")} description={t("noMatchNote")} />
+            )}
           </section>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {rows.map(({ lesson, figures }) => (
-              <li key={lesson.id} className="min-w-0">
-                <LessonCard lesson={lesson} figures={figures} />
-              </li>
-            ))}
-          </ul>
         </>
       ) : (
-        <EmptyState title={t("emptyTitle")} description={t("emptyNote")} actions={create} />
+        <div className="flex min-w-0 flex-col gap-6">
+          <EmptyState title={t("emptyTitle")} description={t("emptyNote")} actions={create} />
+          <ol className="grid gap-3 md:grid-cols-3">
+            {FIRST_STEPS.map((step, index) => (
+              <li key={step} className="flex gap-3 rounded-card border border-border bg-surface p-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-info-subtle text-sm font-semibold">
+                  {index + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold">{t(`steps.${step}.title`)}</span>
+                  <span className="mt-1 block text-sm text-fg-muted">{t(`steps.${step}.note`)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
     </div>
-  );
-}
-
-function LessonCard({ lesson, figures }: { lesson: VideoLesson; figures: VideoLessonFigures }) {
-  const t = useTranslations("videoLessons.list"),
-    { onLinkClick } = useOpenDocument();
-  const editHref = STUDIO_ROUTES.studioEditVideoLesson(lesson.id);
-  return (
-    <Link
-      href={lesson.isDraft ? editHref : STUDIO_ROUTES.studioVideoLesson(lesson.id)}
-      onClick={lesson.isDraft ? onLinkClick(editHref) : undefined}
-      className="group flex h-full min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-3 transition-colors duration-fast hover:border-border-strong"
-    >
-      <VideoThumbnail videoId={lesson.videoId} durationSeconds={lesson.durationSeconds} />
-      <span className="min-w-0 px-1">
-        <span className="line-clamp-2 block font-semibold break-words">{lesson.title || t("untitled")}</span>
-        <span className="mt-1 block text-xs text-fg-muted">
-          {t("meta", {
-            sentences: lesson.keyCueIndexes.length,
-            words: lesson.vocabulary.length,
-          })}
-        </span>
-      </span>
-      <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border px-1 pt-3 text-xs">
-        <span className="text-fg-muted">
-          {lesson.isDraft ? t("draft") : t("assigned", { count: figures.assignments })}
-        </span>
-        {figures.completionRate === undefined ? null : (
-          <span className="font-semibold">
-            {t("completion", { done: figures.completed, total: figures.students })}
-          </span>
-        )}
-      </span>
-    </Link>
   );
 }

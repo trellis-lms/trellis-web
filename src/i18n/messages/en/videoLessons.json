@@ -13,16 +13,68 @@
     "totalsLabel": "Video lesson totals",
     "totals": {
       "lessons": "Lessons",
-      "students": "Students assigned",
-      "completed": "Finished"
+      "active": "Running",
+      "completed": "Students finished",
+      "overdue": "Students overdue"
     },
     "emptyTitle": "No video lessons yet",
     "emptyNote": "Paste a YouTube link to make your first lesson.",
     "meta": "{sentences, plural, one {# key sentence} other {# key sentences}} · {words, plural, one {# word} other {# words}}",
-    "assigned": "{count, plural, =0 {Not assigned yet} one {Assigned once} other {Assigned # times}}",
-    "completion": "{done}/{total} finished",
-    "draft": "Draft",
-    "untitled": "Untitled lesson"
+    "completion": "{done}/{total} students",
+    "untitled": "Untitled lesson",
+    "search": "Search",
+    "searchPlaceholder": "Lesson, channel or class",
+    "statusLabel": "Status",
+    "languageLabel": "Language",
+    "allLanguages": "All languages",
+    "sortLabel": "Sort by",
+    "listLabel": "Video lessons",
+    "found": "{count, plural, one {# lesson} other {# lessons}}",
+    "clearFilters": "Clear filters",
+    "noMatchTitle": "No matching lessons",
+    "noMatchNote": "Change the search or remove a filter.",
+    "uploaded": "Uploaded video",
+    "edited": "edited {date}",
+    "menuLabel": "Actions for {title}",
+    "assign": "Assign",
+    "edit": "Edit",
+    "copy": "Duplicate",
+    "copySuffix": "(copy)",
+    "copied": "Duplicated “{title}”.",
+    "copyFailed": "The lesson could not be duplicated. Try again.",
+    "overdueCount": "{count} overdue",
+    "due": "Due {date}",
+    "progressLabel": "Students finished",
+    "draftNote": "Not finished yet",
+    "unassignedNote": "No class has this lesson yet",
+    "resume": "Continue",
+    "statuses": {
+      "all": "All",
+      "draft": "Draft",
+      "unassigned": "Not assigned",
+      "active": "Running",
+      "ended": "Past due",
+      "overdue": "Has overdue students"
+    },
+    "sorts": {
+      "updated": "Recently edited",
+      "due": "Due soonest",
+      "title": "Title A–Z"
+    },
+    "steps": {
+      "paste": {
+        "title": "Paste a link",
+        "note": "Trellis gets the transcript from the YouTube video."
+      },
+      "review": {
+        "title": "Review",
+        "note": "Pick the key sentences and words, and fix what is wrong."
+      },
+      "assign": {
+        "title": "Assign",
+        "note": "Set a due date and follow each student."
+      }
+    }
   },
   "create": {
     "toList": "All video lessons",

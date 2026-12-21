@@ -10,6 +10,8 @@ import { Link } from "@/i18n/navigation";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ClipboardCheck, MailCheck, Plus, Users } from "@/ui/icons/lucide";
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ClassCard } from "./ClassCard";
 import { classInsights } from "./classInsights.utils";
@@ -115,13 +117,17 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
       </div>
 
       {visible.length ? (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((row) => (
-            <li key={row.group.id} className="min-w-0">
-              <ClassCard group={row.group} insights={row.insights} />
-            </li>
-          ))}
-        </ul>
+        <PagedList key={`${tab}:${needle}`} items={visible} pageSize={LIST_PAGE_SIZES.CARDS}>
+          {(pageRows) => (
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {pageRows.map((row) => (
+                <li key={row.group.id} className="min-w-0">
+                  <ClassCard group={row.group} insights={row.insights} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </PagedList>
       ) : (
         <EmptyState
           title={t(groups.length ? "noMatches" : "emptyTitle")}

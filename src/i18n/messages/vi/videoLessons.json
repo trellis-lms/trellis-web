@@ -13,16 +13,68 @@
     "totalsLabel": "Tổng quan bài học video",
     "totals": {
       "lessons": "Bài học",
-      "students": "Học sinh được giao",
-      "completed": "Đã hoàn thành"
+      "active": "Đang giao",
+      "completed": "Học sinh hoàn thành",
+      "overdue": "Em quá hạn"
     },
     "emptyTitle": "Chưa có bài học video",
     "emptyNote": "Dán một link YouTube để tạo bài học đầu tiên.",
     "meta": "{sentences} câu chính · {words} từ",
-    "assigned": "{count, plural, =0 {Chưa giao lớp nào} other {Đã giao # lần}}",
-    "completion": "{done}/{total} hoàn thành",
-    "draft": "Bản nháp",
-    "untitled": "Bài chưa đặt tên"
+    "completion": "{done}/{total} em",
+    "untitled": "Bài chưa đặt tên",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Tên bài, kênh hoặc lớp",
+    "statusLabel": "Trạng thái",
+    "languageLabel": "Ngôn ngữ",
+    "allLanguages": "Mọi ngôn ngữ",
+    "sortLabel": "Sắp xếp",
+    "listLabel": "Danh sách bài học video",
+    "found": "{count} bài học",
+    "clearFilters": "Xoá bộ lọc",
+    "noMatchTitle": "Không có bài học phù hợp",
+    "noMatchNote": "Đổi từ khoá hoặc xoá bớt bộ lọc.",
+    "uploaded": "Video tải lên",
+    "edited": "sửa {date}",
+    "menuLabel": "Thao tác với {title}",
+    "assign": "Giao bài",
+    "edit": "Sửa bài",
+    "copy": "Tạo bản sao",
+    "copySuffix": "(bản sao)",
+    "copied": "Đã tạo bản sao của “{title}”.",
+    "copyFailed": "Chưa tạo được bản sao. Hãy thử lại.",
+    "overdueCount": "{count} em quá hạn",
+    "due": "Hạn {date}",
+    "progressLabel": "Số em đã hoàn thành",
+    "draftNote": "Chưa soạn xong",
+    "unassignedNote": "Chưa có lớp nào học bài này",
+    "resume": "Soạn tiếp",
+    "statuses": {
+      "all": "Tất cả",
+      "draft": "Bản nháp",
+      "unassigned": "Chưa giao",
+      "active": "Đang giao",
+      "ended": "Đã hết hạn",
+      "overdue": "Có em quá hạn"
+    },
+    "sorts": {
+      "updated": "Mới sửa",
+      "due": "Sắp đến hạn",
+      "title": "Tên A–Z"
+    },
+    "steps": {
+      "paste": {
+        "title": "Dán link",
+        "note": "Trellis lấy sẵn lời thoại từ video YouTube."
+      },
+      "review": {
+        "title": "Xem lại",
+        "note": "Chọn câu chính và từ cần học, sửa chỗ chưa đúng."
+      },
+      "assign": {
+        "title": "Giao lớp",
+        "note": "Đặt hạn rồi theo dõi từng em."
+      }
+    }
   },
   "create": {
     "toList": "Tất cả bài học video",
