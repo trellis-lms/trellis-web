@@ -77,5 +77,8 @@
   },
   "back": "Quay lại",
   "pagination": "Phân trang",
-  "unreadDot": "Có tin nhắn chưa đọc"
+  "unreadDot": "Có tin nhắn chưa đọc",
+  "pages": {
+    "reviewSession": "Ôn thẻ"
+  }
 }

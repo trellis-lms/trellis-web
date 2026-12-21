@@ -1,22 +1,23 @@
 "use client";
 
-import { Suspense, use, useState } from "react";
+import { Suspense, use } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { IconButton } from "@astryxdesign/core/IconButton";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { cardKindFor } from "@/entities/learning/review/review.selectors";
+import { reviewDecks } from "@/entities/learning/review/review.stats";
 import { isWordTopic } from "@/entities/learning/review/review.topics";
 import { getScheduler, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
+import { GamePanel } from "@/features/learning/shared/games/GamePanel";
+import { BOARD_CARD_BORDER, BOARD_CARD_CLASS, PANEL_LOOK } from "@/features/learning/shared/games/panelLook";
 import { useRouter } from "@/i18n/navigation";
 import {
   LEARNING_ROUTES,
@@ -29,8 +30,10 @@ import {
 import { useLatest } from "@/shared/hooks/useLatest";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
 import { stopSpeaking } from "@/shared/lib/speech";
-import { RotateCcw, X } from "@/ui/icons/lucide";
+import { CircleCheck, RotateCcw } from "@/ui/icons/lucide";
+import { useDeckLabel } from "../shared/useDeckLabel";
 import { lessonHref } from "../shared/lessonHref";
+import { cn } from "@/ui/lib/cn";
 import { useWindowKeys } from "./useWindowKeys";
 import { ReviewCardFace } from "./ReviewCardFace";
 import { ReviewRatingBar } from "./ReviewRatingBar";
@@ -50,7 +53,7 @@ function CardSkeleton() {
 }
 
 /**
- * The review session, outside the app shell: one card at a time, the answer on Space, the rating on
+ * The review session: one card at a time, the answer on Space, the rating on
  * 1–4, the last answer back on Z. The scheduler loads with this page only.
  */
 export function ReviewSessionPage() {
@@ -72,7 +75,9 @@ function SessionLoader() {
 
 function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   const t = useTranslations("learnerReview.session"),
-    tSentence = useTranslations("learnerReview.sentence");
+    tSentence = useTranslations("learnerReview.sentence"),
+    tTopics = useTranslations("learnerReview.topics"),
+    deckLabel = useDeckLabel();
   const router = useRouter();
   const params = useSearchParams();
   const deckId = params.get(REVIEW_DECK_PARAM);
@@ -86,13 +91,12 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
     extraNew,
   });
   const preview = useOptionalInstructorPreview();
-  const [confirming, setConfirming] = useState(false);
   const { state, card, previews } = session;
-  const latest = useLatest({ session, confirming });
+  const latest = useLatest(session);
 
   useWindowKeys((event) => {
-    const { session: current, confirming: dialogOpen } = latest.current;
-    if (dialogOpen || event.metaKey || event.ctrlKey || event.altKey) return;
+    const current = latest.current;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target;
     const typing =
       target instanceof HTMLElement && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
@@ -113,11 +117,18 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   });
 
   const homeHref = isWordTopic(topic) ? LEARNING_ROUTES.reviewTopic(topic) : LEARNING_ROUTES.review;
-  function leave() {
-    stopSpeaking();
-    router.push(homeHref);
-  }
-
+  const deck =
+    deckId && preview
+      ? reviewDecks(preview.model, preview.learnerIdentity.id, session.now).find((item) => item.id === deckId)
+      : undefined;
+  const scopeName = isWordTopic(topic)
+    ? t("scopeTopic", { topic: tTopics(`names.${topic}`) })
+    : deck
+      ? deckLabel(deck)
+      : t("scopeToday");
+  const homeLabel = isWordTopic(topic)
+    ? t("backToTopic", { topic: tTopics(`names.${topic}`) })
+    : t("empty.back");
   const kind = card ? cardKindFor(card, canSpeak) : null;
   const links =
     card && preview
@@ -137,129 +148,126 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
       />
     ) : null;
 
-  return (
-    <div className="flex min-h-dvh flex-col bg-canvas">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:gap-x-5">
-          <Button
-            size="sm"
-            variant="ghost"
-            label={t("exit")}
-            icon={<Icon icon={X} size="sm" />}
-            onClick={() => (state.answered > 0 ? setConfirming(true) : leave())}
-          />
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="min-w-0 flex-1">
-              <ProgressBar
-                label={t("progressLabel")}
-                isLabelHidden
-                value={session.total ? (session.done / session.total) * 100 : 0}
-              />
-            </div>
-            <p className="shrink-0 text-sm font-medium tabular-nums">
-              {t("progress", { done: session.done, total: session.total })}
-            </p>
-          </div>
-          <IconButton
-            label={t("undoHint")}
-            icon={<Icon icon={RotateCcw} size="sm" />}
-            isDisabled={!state.last}
-            onClick={session.undo}
-          />
-          <p
-            aria-label={t("counters")}
-            className="col-span-3 flex min-w-0 flex-wrap gap-x-4 text-xs text-fg-muted md:col-span-1 md:col-start-2"
-          >
-            <span>{t("counterNew", { count: session.counts.new })}</span>
-            <span>{t("counterLearning", { count: session.counts.learning })}</span>
-            <span>{t("counterReview", { count: session.counts.review })}</span>
-            {session.requeued > 0 ? <span>{t("counterRepeat", { count: session.requeued })}</span> : null}
-          </p>
-        </div>
-      </header>
+  const progress = (
+    <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-4">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <span className="text-sm text-fg-muted">
+          {t("progress", { done: session.done, total: session.total })}
+        </span>
+        <Button
+          size="sm"
+          variant="ghost"
+          label={t("undo")}
+          tooltip={t("undoHint")}
+          icon={<Icon icon={RotateCcw} size="sm" />}
+          isDisabled={!state.last}
+          onClick={session.undo}
+        />
+      </div>
+      <ProgressBar
+        label={t("progressLabel")}
+        isLabelHidden
+        variant="success"
+        value={session.done}
+        max={Math.max(session.total, 1)}
+      />
+    </div>
+  );
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 pt-4 pb-40 md:py-8 lg:pt-16">
-        {session.summary ? (
-          <div className="mx-auto w-full max-w-2xl">
-            <ReviewSummary
-              summary={session.summary}
-              moreToday={session.moreToday}
-              canUndo={Boolean(state.last)}
-              onContinue={session.nextBatch}
-              onUndo={session.undo}
-              homeHref={homeHref}
-            />
-          </div>
-        ) : session.empty || !card || !kind || !previews ? (
-          <EmptyState
-            title={t("empty.title")}
-            description={t("empty.note")}
-            actions={<Button variant="primary" label={t("empty.back")} href={homeHref} />}
+  let board;
+  if (session.summary)
+    board = (
+      <ReviewSummary
+        summary={session.summary}
+        moreToday={session.moreToday}
+        canUndo={Boolean(state.last)}
+        onContinue={session.nextBatch}
+        onUndo={session.undo}
+        homeHref={homeHref}
+        homeLabel={homeLabel}
+      />
+    );
+  else if (session.empty || !card || !kind || !previews)
+    board = (
+      <div className={cn("rounded-card border px-5 py-10", BOARD_CARD_CLASS, BOARD_CARD_BORDER)}>
+        <EmptyState
+          icon={<Icon icon={CircleCheck} size="lg" />}
+          title={t("empty.title")}
+          description={t("empty.note")}
+          actions={<Button variant="primary" label={homeLabel} href={homeHref} />}
+        />
+      </div>
+    );
+  else
+    board = (
+      <>
+        {progress}
+        {card.sentence ? (
+          <SentenceCardFace
+            key={`${card.id}:${state.serial}`}
+            card={card}
+            revealed={state.revealed}
+            outcome={state.outcome}
+            canSpeak={canSpeak}
+            attempts={
+              preview
+                ? sentenceAttempts(
+                    preview.model,
+                    preview.learnerIdentity.id,
+                    card.sentence.videoId,
+                    card.sentence.textKey,
+                  )
+                : []
+            }
+            now={session.now}
+            actions={actions}
+            onAnswered={session.answerSentence}
           />
         ) : (
-          <>
-            {card.sentence ? (
-              <SentenceCardFace
-                key={`${card.id}:${state.serial}`}
-                card={card}
-                revealed={state.revealed}
-                outcome={state.outcome}
-                canSpeak={canSpeak}
-                attempts={
-                  preview
-                    ? sentenceAttempts(
-                        preview.model,
-                        preview.learnerIdentity.id,
-                        card.sentence.videoId,
-                        card.sentence.textKey,
-                      )
-                    : []
-                }
-                now={session.now}
-                actions={actions}
-                onAnswered={session.answerSentence}
-              />
-            ) : (
-              <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-                <ReviewCardFace
-                  key={`${card.id}:${state.serial}`}
-                  card={card}
-                  kind={kind}
-                  revealed={state.revealed}
-                  canSpeak={canSpeak}
-                  typed={state.typed}
-                  typedRight={state.typedRight}
-                  onTyped={session.setTyped}
-                  onSubmitTyped={() => session.reveal(state.typed)}
-                  links={links}
-                />
-                <div className={SESSION_ACTIONS_CLASSES}>{actions}</div>
-              </div>
-            )}
-            {state.error ? (
-              <p role="alert" className="rounded-control bg-warning-subtle p-3 text-sm">
-                {t(`errors.${videoLessonErrorKey(state.error)}`)}
-              </p>
-            ) : null}
-            <p className="hidden text-center text-xs text-fg-muted md:block">
-              {card.sentence ? tSentence("shortcuts") : t("shortcuts")}
-            </p>
-          </>
+          <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-4">
+            <ReviewCardFace
+              key={`${card.id}:${state.serial}`}
+              card={card}
+              kind={kind}
+              number={session.done + 1}
+              revealed={state.revealed}
+              canSpeak={canSpeak}
+              typed={state.typed}
+              typedRight={state.typedRight}
+              onTyped={session.setTyped}
+              onReveal={() => session.reveal(state.typed)}
+              links={links}
+            />
+            <div className={SESSION_ACTIONS_CLASSES}>{actions}</div>
+          </div>
         )}
-      </main>
+        <p className="hidden text-center text-xs text-fg-muted md:block">
+          {card.sentence ? tSentence("shortcuts") : t("shortcuts")}
+        </p>
+      </>
+    );
 
-      <AlertDialog
-        isOpen={confirming}
-        onOpenChange={setConfirming}
-        title={t("exitTitle")}
-        description={t("exitNote", { count: state.answered })}
-        actionLabel={t("exitLeave")}
-        cancelLabel={t("exitStay")}
-        onAction={() => {
-          setConfirming(false);
-          leave();
+  return (
+    // The phone's answer bar is fixed to the bottom, so the page leaves room for it.
+    <div className="min-w-0 pb-24 md:pb-0">
+      <GamePanel
+        isPage
+        look={PANEL_LOOK.CARDS}
+        title={scopeName}
+        note={session.total ? t("cardCount", { count: session.total }) : undefined}
+        closeLabel={t("leave")}
+        onClose={() => {
+          stopSpeaking();
+          router.push(homeHref);
         }}
-      />
+      >
+        {board}
+        {state.error ? (
+          <p role="alert" className="mx-auto w-full max-w-2xl rounded-control bg-warning-subtle p-3 text-sm">
+            {t(`errors.${videoLessonErrorKey(state.error)}`)}
+          </p>
+        ) : null}
+      </GamePanel>
     </div>
   );
 }

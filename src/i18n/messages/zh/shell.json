@@ -77,5 +77,8 @@
   },
   "back": "返回",
   "pagination": "分页",
-  "unreadDot": "有未读消息"
+  "unreadDot": "有未读消息",
+  "pages": {
+    "reviewSession": "复习卡片"
+  }
 }

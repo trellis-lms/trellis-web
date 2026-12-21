@@ -66,21 +66,12 @@
     "shrink": "Exit full screen"
   },
   "session": {
-    "metaTitle": "Review session",
+    "metaTitle": "Review cards",
     "loading": "Preparing your cards…",
     "unavailable": "Review is not available",
     "unavailableNote": "Reload the page to see your cards.",
-    "exit": "Exit",
-    "exitTitle": "Leave this session?",
-    "exitNote": "{count, plural, one {Your # answer is saved} other {Your # answers are saved}}. The cards you have not answered stay due.",
-    "exitStay": "Keep going",
-    "exitLeave": "Leave",
     "progressLabel": "Cards done",
-    "progress": "{done} / {total}",
-    "counters": "Cards left in this batch",
-    "counterNew": "New {count}",
-    "counterLearning": "Learning {count}",
-    "counterReview": "Review {count}",
+    "progress": "{done} of {total} cards reviewed",
     "undoHint": "Undo last answer (Z)",
     "reveal": "Show answer",
     "revealHint": "Space",
@@ -91,7 +82,6 @@
       "good": "Good",
       "easy": "Easy"
     },
-    "rating": "{name} · {interval}",
     "ratingKey": "Key {key}",
     "intervals": {
       "minute": "{count, plural, one {# minute} other {# minutes}}",
@@ -137,17 +127,26 @@
       "title": "This batch is done",
       "streak": "{count, plural, one {# day in a row} other {# days in a row}}",
       "done": "Cards answered",
-      "again": "Marked Again",
+      "again": "Not remembered",
       "time": "Time spent",
       "retention": "Remembered",
-      "retentionNone": "No review cards",
-      "nextDue": "Next card comes back",
+      "nextDue": "The next card comes back at {at}",
       "nextNone": "No card scheduled",
-      "continue": "Review more",
-      "home": "Back to Review",
+      "continue": "Review {count} more",
       "undoLast": "Undo last answer"
     },
-    "counterRepeat": "+{count} repeats"
+    "scopeToday": "Today's cards",
+    "cardNumber": "Card {number}",
+    "answer": "Answer",
+    "flipHint": "Recall it first, then press the card to turn it over",
+    "fromSentence": "{count, plural, one {The sentence you saved} other {The sentences you saved}}",
+    "note": "Note: {note}",
+    "comesBack": "Again in {interval}",
+    "backToTopic": "Back to {topic}",
+    "undo": "Undo",
+    "scopeTopic": "Review: {topic}",
+    "leave": "Leave",
+    "cardCount": "{count, plural, one {# card} other {# cards}} in this round"
   },
   "loading": "Loading…",
   "wordsLink": "Vocabulary",
@@ -255,7 +254,7 @@
     "selectAll": "Select all {count}",
     "count": "{count, plural, one {# card} other {# cards}}",
     "search": "Search",
-    "searchPlaceholder": "A word, a sentence or its meaning",
+    "searchPlaceholder": "A word, its reading or meaning",
     "stateFilter": "State",
     "allStates": "Every state",
     "deckFilter": "Deck",
@@ -264,7 +263,8 @@
     "sorts": {
       "due": "Next review",
       "added": "Newest first",
-      "lapses": "Most forgotten"
+      "lapses": "Most forgotten",
+      "name": "Name A–Z"
     },
     "forgetful": "Often forgotten",
     "forgetfulNote": "Cards you forgot 3 times or more.",
@@ -294,6 +294,13 @@
       "deleteConfirm": "Delete {count, plural, one {# card} other {# cards}}",
       "cancel": "Cancel",
       "topic": "Change topic"
+    },
+    "totals": {
+      "label": "Vocabulary at a glance",
+      "all": "Words and sentences saved",
+      "due": "To review today",
+      "known": "Known well ({percent}%)",
+      "forgetful": "Often forgotten"
     }
   },
   "card": {
@@ -412,7 +419,7 @@
     "description": "Words from every video, grouped by what they are about. All languages share the topics.",
     "topicNote": "Open a word to see its sentence, or select several to change their topic together.",
     "backToAll": "All topics",
-    "searchPlaceholder": "A topic, a word or its meaning",
+    "searchPlaceholder": "A topic, word, reading or meaning",
     "language": "Language",
     "allLanguages": "All languages",
     "listLabel": "Topics",
@@ -455,6 +462,15 @@
       "technology": "Technology",
       "law": "Law and safety",
       "culture": "Culture and history"
-    }
+    },
+    "sorts": {
+      "words": "Most words",
+      "due": "Most to review",
+      "recent": "Newest words",
+      "name": "Topic name A–Z"
+    },
+    "knownCount": "{known} of {total} known well",
+    "foundWords": "{count, plural, one {# word found} other {# words found}}",
+    "languageCount": "{count, plural, one {# language} other {# languages}}"
   }
 }

@@ -66,21 +66,12 @@
     "shrink": "Thu nhỏ"
   },
   "session": {
-    "metaTitle": "Phiên ôn tập",
+    "metaTitle": "Ôn thẻ",
     "loading": "Đang chuẩn bị thẻ của bạn…",
     "unavailable": "Không mở được phần ôn tập",
     "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
-    "exit": "Thoát",
-    "exitTitle": "Thoát phiên ôn?",
-    "exitNote": "{count} câu trả lời của bạn đã được lưu. Các thẻ chưa trả lời vẫn đến hạn.",
-    "exitStay": "Tiếp tục ôn",
-    "exitLeave": "Thoát",
     "progressLabel": "Số thẻ đã ôn",
-    "progress": "{done} / {total}",
-    "counters": "Số thẻ còn lại trong lượt này",
-    "counterNew": "Mới {count}",
-    "counterLearning": "Đang học {count}",
-    "counterReview": "Ôn lại {count}",
+    "progress": "Đã ôn {done} / {total} thẻ",
     "undoHint": "Hoàn tác câu trả lời vừa rồi (Z)",
     "reveal": "Xem đáp án",
     "revealHint": "Phím cách",
@@ -91,7 +82,6 @@
       "good": "Được",
       "easy": "Dễ"
     },
-    "rating": "{name} · {interval}",
     "ratingKey": "Phím {key}",
     "intervals": {
       "minute": "{count} phút",
@@ -123,7 +113,7 @@
     "errors": {
       "notFound": "Thẻ này không còn trong bộ thẻ của bạn.",
       "required": "Câu trả lời chưa đầy đủ.",
-      "conflict": "Thẻ vừa thay đổi. Hãy bắt đầu lại phiên ôn.",
+      "conflict": "Thẻ vừa thay đổi. Hãy bắt đầu ôn lại.",
       "failure": "Chưa lưu được câu trả lời. Thử lại.",
       "duration": "Chưa lưu được câu trả lời. Thử lại.",
       "forbidden": "Tài khoản này không thể ôn thẻ."
@@ -136,18 +126,27 @@
     "summary": {
       "title": "Bạn đã xong lượt này",
       "streak": "{count} ngày liên tiếp",
-      "done": "Số thẻ đã trả lời",
-      "again": "Chọn Lại",
+      "done": "Thẻ đã trả lời",
+      "again": "Lần chưa nhớ",
       "time": "Thời gian",
       "retention": "Tỉ lệ nhớ",
-      "retentionNone": "Chưa có thẻ ôn lại",
-      "nextDue": "Thẻ tiếp theo quay lại",
+      "nextDue": "Thẻ tiếp theo quay lại lúc {at}",
       "nextNone": "Chưa có thẻ nào được lên lịch",
-      "continue": "Ôn tiếp",
-      "home": "Về trang Ôn tập",
+      "continue": "Ôn tiếp {count} thẻ",
       "undoLast": "Hoàn tác câu vừa trả lời"
     },
-    "counterRepeat": "Lặp lại {count}"
+    "scopeToday": "Ôn thẻ hôm nay",
+    "cardNumber": "Thẻ {number}",
+    "answer": "Đáp án",
+    "flipHint": "Nhớ lại trước, rồi bấm vào thẻ để lật",
+    "fromSentence": "{count, plural, other {Câu bạn lưu}}",
+    "note": "Ghi chú: {note}",
+    "comesBack": "Hỏi lại sau {interval}",
+    "backToTopic": "Về chủ đề {topic}",
+    "undo": "Hoàn tác",
+    "scopeTopic": "Ôn chủ đề {topic}",
+    "leave": "Thoát",
+    "cardCount": "{count} thẻ trong lượt này"
   },
   "loading": "Đang tải…",
   "wordsLink": "Từ vựng",
@@ -255,7 +254,7 @@
     "selectAll": "Chọn cả {count} thẻ",
     "count": "{count} thẻ",
     "search": "Tìm kiếm",
-    "searchPlaceholder": "Từ, câu hoặc nghĩa",
+    "searchPlaceholder": "Từ, phiên âm hoặc nghĩa",
     "stateFilter": "Trạng thái",
     "allStates": "Mọi trạng thái",
     "deckFilter": "Bộ thẻ",
@@ -264,7 +263,8 @@
     "sorts": {
       "due": "Lần ôn tới",
       "added": "Mới thêm trước",
-      "lapses": "Hay quên nhất"
+      "lapses": "Hay quên nhất",
+      "name": "Tên A–Z"
     },
     "forgetful": "Hay quên",
     "forgetfulNote": "Các thẻ bạn đã quên từ 3 lần trở lên.",
@@ -294,6 +294,13 @@
       "deleteConfirm": "Xóa {count} thẻ",
       "cancel": "Hủy",
       "topic": "Đổi chủ đề"
+    },
+    "totals": {
+      "label": "Tổng quan từ vựng",
+      "all": "Từ và câu đã lưu",
+      "due": "Cần ôn hôm nay",
+      "known": "Đã thuộc ({percent}%)",
+      "forgetful": "Hay quên"
     }
   },
   "card": {
@@ -412,7 +419,7 @@
     "description": "Từ bạn lưu ở mọi video, xếp theo nội dung. Các thứ tiếng nằm chung một chủ đề.",
     "topicNote": "Mở một từ để xem câu gốc, hoặc chọn nhiều từ để đổi chủ đề cùng lúc.",
     "backToAll": "Tất cả chủ đề",
-    "searchPlaceholder": "Chủ đề, từ hoặc nghĩa",
+    "searchPlaceholder": "Chủ đề, từ, phiên âm hoặc nghĩa",
     "language": "Ngôn ngữ",
     "allLanguages": "Mọi ngôn ngữ",
     "listLabel": "Các chủ đề",
@@ -455,6 +462,15 @@
       "technology": "Công nghệ",
       "law": "Luật và an ninh",
       "culture": "Văn hóa và lịch sử"
-    }
+    },
+    "sorts": {
+      "words": "Nhiều từ nhất",
+      "due": "Cần ôn nhiều nhất",
+      "recent": "Mới thêm từ",
+      "name": "Tên chủ đề A–Z"
+    },
+    "knownCount": "Đã thuộc {known}/{total} từ",
+    "foundWords": "Tìm thấy {count} từ",
+    "languageCount": "{count} thứ tiếng"
   }
 }

@@ -15,7 +15,7 @@ import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
 import type { AreaDef, AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { currentNavItem, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { AppAccountMenu } from "./AppAccountMenu";
-import { MOBILE_NAV_ID } from "./shell.constants";
+import { MOBILE_NAV_ID, NAMED_PAGES } from "./shell.constants";
 
 // The inbox reads the whole sample store; every page shares this header, so it loads after the page.
 const InboxBell = dynamic(
@@ -46,6 +46,7 @@ export function AppTopBar({
   const pathname = usePathname();
   const item = currentNavItem([...groups, { titleKey: null, items: [ACCOUNT_NAV_ITEM] }], pathname);
   const label = item ? t(`nav.${item.labelKey}`) : undefined;
+  const pageName = NAMED_PAGES[pathname];
 
   return (
     <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4 sm:gap-3 md:px-6">
@@ -69,7 +70,9 @@ export function AppTopBar({
               <span className="hidden sm:block">
                 <Breadcrumbs label={t("breadcrumbs")}>
                   <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
-                  <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
+                  <BreadcrumbItem isCurrent>
+                    {pageName ? t(`pages.${pageName}`) : t("breadcrumbDetail")}
+                  </BreadcrumbItem>
                 </Breadcrumbs>
               </span>
             </>

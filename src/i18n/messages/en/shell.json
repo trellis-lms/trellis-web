@@ -77,5 +77,8 @@
   },
   "back": "Back",
   "pagination": "Pages",
-  "unreadDot": "You have unread messages"
+  "unreadDot": "You have unread messages",
+  "pages": {
+    "reviewSession": "Review cards"
+  }
 }

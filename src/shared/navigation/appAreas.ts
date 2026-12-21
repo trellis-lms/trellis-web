@@ -67,7 +67,12 @@ export const APP_AREAS: readonly AreaDef[] = [
         titleKey: "selfStudy",
         foldable: true,
         items: [
-          { labelKey: "practiceReview", href: LEARNING_ROUTES.review, icon: "rotateCcw" },
+          {
+            labelKey: "practiceReview",
+            href: LEARNING_ROUTES.review,
+            icon: "rotateCcw",
+            alsoMatches: [LEARNING_ROUTES.reviewSession()],
+          },
           {
             labelKey: "video",
             href: VIDEO_STUDY_ROUTES.library,

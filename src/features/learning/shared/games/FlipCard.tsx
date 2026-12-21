@@ -6,6 +6,7 @@ import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.
 import type { ExamFlashcard } from "@/entities/learning/examText/examText.flashcards";
 import { Check } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "./panelLook";
 
 /** A question on the front, its answer key and explanation on the back; shared by the exam builder and the student's review. */
 export function FlipCard({
@@ -44,8 +45,9 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
   return (
     <span
       className={cn(
-        "col-start-1 row-start-1 flex min-h-80 flex-col gap-5 rounded-card border bg-surface p-6 backface-hidden md:p-8",
-        isBack ? "rotate-y-180 border-success" : "border-border group-hover:border-border-strong",
+        "col-start-1 row-start-1 flex min-h-80 flex-col gap-5 rounded-card border p-6 backface-hidden md:p-8",
+        BOARD_CARD_CLASS,
+        isBack ? "rotate-y-180 border-success" : cn(BOARD_CARD_BORDER, "group-hover:border-border-strong"),
       )}
     >
       <span className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
@@ -118,7 +120,7 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
         </span>
       ) : null}
 
-      {!isBack ? <span className="mt-auto text-xs text-fg-subtle">{t("flashcards.flipHint")}</span> : null}
+      {!isBack ? <span className="mt-auto text-xs text-fg-muted">{t("flashcards.flipHint")}</span> : null}
     </span>
   );
 }

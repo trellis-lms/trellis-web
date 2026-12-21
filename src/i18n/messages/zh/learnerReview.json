@@ -66,21 +66,12 @@
     "shrink": "退出全屏"
   },
   "session": {
-    "metaTitle": "复习环节",
+    "metaTitle": "复习卡片",
     "loading": "正在准备你的卡片…",
     "unavailable": "暂时无法打开复习",
     "unavailableNote": "刷新页面以查看你的卡片。",
-    "exit": "退出",
-    "exitTitle": "退出本次复习？",
-    "exitNote": "你已回答的 {count} 张卡片已保存。尚未回答的卡片仍然到期。",
-    "exitStay": "继续复习",
-    "exitLeave": "退出",
     "progressLabel": "已复习的卡片",
-    "progress": "{done} / {total}",
-    "counters": "本批剩余卡片",
-    "counterNew": "新卡 {count}",
-    "counterLearning": "学习中 {count}",
-    "counterReview": "复习 {count}",
+    "progress": "已复习 {done} / {total} 张",
     "undoHint": "撤销上一个回答 (Z)",
     "reveal": "显示答案",
     "revealHint": "空格键",
@@ -91,7 +82,6 @@
       "good": "良好",
       "easy": "简单"
     },
-    "rating": "{name} · {interval}",
     "ratingKey": "按键 {key}",
     "intervals": {
       "minute": "{count} 分钟",
@@ -137,17 +127,26 @@
       "title": "本批已完成",
       "streak": "连续 {count} 天",
       "done": "已回答的卡片",
-      "again": "选择“重来”",
+      "again": "没记住的次数",
       "time": "用时",
       "retention": "记住的比例",
-      "retentionNone": "没有复习卡",
-      "nextDue": "下一张卡片出现",
+      "nextDue": "下一张卡片将于 {at} 再次出现",
       "nextNone": "没有已安排的卡片",
-      "continue": "继续复习",
-      "home": "返回复习",
+      "continue": "再复习 {count} 张",
       "undoLast": "撤销上一个回答"
     },
-    "counterRepeat": "重复 {count}"
+    "scopeToday": "今日卡片",
+    "cardNumber": "卡片 {number}",
+    "answer": "答案",
+    "flipHint": "先在心里回想，再点卡片翻面",
+    "fromSentence": "{count, plural, other {你保存的句子}}",
+    "note": "备注：{note}",
+    "comesBack": "{interval}后再问",
+    "backToTopic": "返回{topic}",
+    "undo": "撤销",
+    "scopeTopic": "复习：{topic}",
+    "leave": "退出",
+    "cardCount": "本轮 {count} 张卡片"
   },
   "loading": "加载中…",
   "wordsLink": "单词",
@@ -255,7 +254,7 @@
     "selectAll": "选择全部 {count} 张",
     "count": "{count} 张卡片",
     "search": "搜索",
-    "searchPlaceholder": "单词、句子或含义",
+    "searchPlaceholder": "单词、读音或含义",
     "stateFilter": "状态",
     "allStates": "所有状态",
     "deckFilter": "卡组",
@@ -264,7 +263,8 @@
     "sorts": {
       "due": "下次复习",
       "added": "最新添加",
-      "lapses": "最常忘记"
+      "lapses": "最常忘记",
+      "name": "名称 A–Z"
     },
     "forgetful": "常忘记",
     "forgetfulNote": "忘记 3 次及以上的卡片。",
@@ -294,6 +294,13 @@
       "deleteConfirm": "删除 {count} 张卡片",
       "cancel": "取消",
       "topic": "更改主题"
+    },
+    "totals": {
+      "label": "词汇概览",
+      "all": "已保存的单词和句子",
+      "due": "今天要复习",
+      "known": "已掌握（{percent}%）",
+      "forgetful": "经常忘记"
     }
   },
   "card": {
@@ -412,7 +419,7 @@
     "description": "来自所有视频的单词，按内容分组。各种语言共用同一套主题。",
     "topicNote": "打开单词查看原句，或选择多个单词一起更改主题。",
     "backToAll": "全部主题",
-    "searchPlaceholder": "主题、单词或含义",
+    "searchPlaceholder": "主题、单词、读音或含义",
     "language": "语言",
     "allLanguages": "所有语言",
     "listLabel": "主题列表",
@@ -455,6 +462,15 @@
       "technology": "科技",
       "law": "法律与安全",
       "culture": "文化与历史"
-    }
+    },
+    "sorts": {
+      "words": "单词最多",
+      "due": "待复习最多",
+      "recent": "最近添加",
+      "name": "主题名称 A–Z"
+    },
+    "knownCount": "已掌握 {known}/{total} 个",
+    "foundWords": "找到 {count} 个单词",
+    "languageCount": "{count} 种语言"
   }
 }

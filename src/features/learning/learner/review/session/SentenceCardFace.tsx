@@ -22,6 +22,7 @@ import { cn } from "@/ui/lib/cn";
 import { ExerciseAnswerPanel } from "../../practice/exercises/ExerciseAnswerPanel";
 import { ExerciseView } from "../../practice/exercises/ExerciseView";
 import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
+import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "@/features/learning/shared/games/panelLook";
 import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
 import { PlayerFrame } from "../../video/components/PlayerFrame";
 import { sentenceVideoHref } from "../shared/sentenceVideoHref";
@@ -71,7 +72,9 @@ export function SentenceCardFace({
   return (
     <article
       className={cn(
-        "mx-auto grid w-full min-w-0 overflow-hidden rounded-card border border-border bg-surface",
+        "mx-auto grid w-full min-w-0 overflow-hidden rounded-card border",
+        BOARD_CARD_CLASS,
+        BOARD_CARD_BORDER,
         audio.usesVideo ? "lg:grid-cols-2 lg:grid-rows-[auto_1fr]" : "max-w-2xl",
       )}
     >
@@ -85,7 +88,7 @@ export function SentenceCardFace({
           audio.usesVideo && "lg:row-span-2 lg:border-l lg:border-border",
         )}
       >
-        <h1 className="text-lg font-semibold">{t(`faces.${kind}`)}</h1>
+        <h2 className="text-lg font-semibold">{t(`faces.${kind}`)}</h2>
         {kind === EXERCISE_KINDS.CLOZE && card.meaning && !revealed ? (
           <p className="rounded-control bg-surface-sunken px-4 py-3 text-sm break-words">{card.meaning}</p>
         ) : null}
