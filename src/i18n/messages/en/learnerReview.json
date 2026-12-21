@@ -369,6 +369,7 @@
     "attemptsTitle": "{count, plural, one {Practised once} other {Practised # times}}",
     "noAttempts": "You have not practised this sentence yet.",
     "inReview": "In Review",
+    "inLesson": "In a lesson from your teacher",
     "selfStudy": "On the video page",
     "yourAnswer": "You typed: {answer}",
     "score": "{score}%",

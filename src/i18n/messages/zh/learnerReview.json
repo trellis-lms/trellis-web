@@ -369,6 +369,7 @@
     "attemptsTitle": "练习过 {count} 次",
     "noAttempts": "你还没有练习过这句话。",
     "inReview": "在复习中",
+    "inLesson": "在老师布置的课里",
     "selfStudy": "在视频页",
     "yourAnswer": "你输入了：{answer}",
     "score": "{score}%",

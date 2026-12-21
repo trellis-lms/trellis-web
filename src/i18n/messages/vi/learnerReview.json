@@ -369,6 +369,7 @@
     "attemptsTitle": "{count} lần luyện câu này",
     "noAttempts": "Bạn chưa luyện câu này lần nào.",
     "inReview": "Trong Ôn tập",
+    "inLesson": "Trong bài giáo viên giao",
     "selfStudy": "Trên trang video",
     "yourAnswer": "Bạn đã gõ: {answer}",
     "score": "{score}%",

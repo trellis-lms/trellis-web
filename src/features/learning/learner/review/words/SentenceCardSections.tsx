@@ -15,6 +15,12 @@ import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { ExternalLink } from "@/ui/icons/lucide";
 
+const CONTEXT_KEYS = {
+  [EXERCISE_CONTEXTS.REVIEW]: "inReview",
+  [EXERCISE_CONTEXTS.SELF_STUDY]: "selfStudy",
+  [EXERCISE_CONTEXTS.LESSON]: "inLesson",
+} as const;
+
 const ATTEMPT_PAGE_SIZE = 5;
 const OUTCOME_BADGES = {
   [EXERCISE_OUTCOMES.FINE]: "green",
@@ -79,10 +85,7 @@ export function SentenceCardSections({ sentence, href, attempts }: Props) {
                       </p>
                     ) : null}
                     <p className="text-xs text-fg-subtle">
-                      {[
-                        formatDateTime(attempt.at, locale),
-                        attempt.context === EXERCISE_CONTEXTS.REVIEW ? t("inReview") : t("selfStudy"),
-                      ].join(" · ")}
+                      {[formatDateTime(attempt.at, locale), t(CONTEXT_KEYS[attempt.context])].join(" · ")}
                     </p>
                   </li>
                 ))}

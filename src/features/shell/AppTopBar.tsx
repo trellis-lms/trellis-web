@@ -48,7 +48,7 @@ export function AppTopBar({
   const label = item ? t(`nav.${item.labelKey}`) : undefined;
 
   return (
-    <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4 md:px-6">
+    <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4 sm:gap-3 md:px-6">
       <div className="min-w-0 flex-1">
         {item && label ? (
           pathname === item.href ? (
@@ -76,7 +76,7 @@ export function AppTopBar({
           )
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
         <MockUserSwitcherSlot className="hidden md:block" />
         <LocaleSwitcher isCompact />
         <InboxBell area={area} />

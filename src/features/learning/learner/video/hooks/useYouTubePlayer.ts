@@ -182,7 +182,12 @@ export function useYouTubePlayer(
     rangeRef.current = home;
     remainingPlaysRef.current = home?.plays ?? 0;
     iframe.src = embedUrl(videoId, home?.startMs ?? 0);
-    iframe.title = frameTitle;
+    iframe.setAttribute("aria-label", frameTitle);
+    // The API writes the video's name into `title`, which the browser shows as a tooltip over the lesson.
+    const titleObserver = new MutationObserver(() => {
+      if (iframe.hasAttribute("title")) iframe.removeAttribute("title");
+    });
+    titleObserver.observe(iframe, { attributeFilter: ["title"] });
     iframe.allow = IFRAME_ALLOW;
     iframe.referrerPolicy = IFRAME_REFERRER_POLICY;
     iframe.className = "absolute inset-0 size-full border-0";
@@ -242,6 +247,7 @@ export function useYouTubePlayer(
     return () => {
       isCancelled = true;
       stopPolling();
+      titleObserver.disconnect();
       playerRef.current?.destroy();
       playerRef.current = undefined;
       iframe.remove();

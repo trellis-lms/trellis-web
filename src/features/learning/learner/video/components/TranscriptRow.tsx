@@ -20,7 +20,11 @@ import type { Mastery } from "@/entities/learning/videoPractice/videoPractice.ty
 import { BookmarkCheck, BookmarkPlus } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { MasteryMark } from "../../practice/MasteryMark";
-import { READING_CLASSES, READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
+import {
+  READING_CLASSES,
+  READING_WORD_CLASSES,
+  READING_LINE_CLASSES,
+} from "../../practice/pronunciation/ReadingText";
 import { formatMs } from "../shared/video.format";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -179,7 +183,7 @@ export const TranscriptRow = memo(function TranscriptRow({
                       )}
                     >
                       {readings[tokenIndex]?.reading ? (
-                        <ruby className="whitespace-nowrap">
+                        <ruby className={READING_WORD_CLASSES}>
                           {token.text}
                           <rt className={READING_CLASSES}>{readings[tokenIndex].reading}</rt>
                         </ruby>

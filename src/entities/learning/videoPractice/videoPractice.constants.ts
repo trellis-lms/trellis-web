@@ -13,7 +13,7 @@ export const EXERCISE_NEEDS = { LISTEN: "listen", MICROPHONE: "microphone", KEYB
 /** The one signal mastery and review read, whatever the exercise was. */
 export const EXERCISE_OUTCOMES = { MISSED: "missed", SHAKY: "shaky", FINE: "fine" } as const;
 
-export const EXERCISE_CONTEXTS = { SELF_STUDY: "selfStudy", REVIEW: "review" } as const;
+export const EXERCISE_CONTEXTS = { SELF_STUDY: "selfStudy", REVIEW: "review", LESSON: "lesson" } as const;
 
 export const FULL_SCORE = 100;
 /** Where a 0–100 score turns into an outcome. */

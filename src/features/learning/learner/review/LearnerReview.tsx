@@ -47,9 +47,13 @@ export function LearnerReview() {
     ? learner.store.reviewCards.some((card) => card.learnerId === learner.learnerId)
     : false;
   const seen = learner ? learner.store.reviewGuideSeen.includes(learner.learnerId) : true;
-  // The first visit opens the tour by itself; "Hướng dẫn" opens it on demand. A learner with no cards
+  const hasReviewed = learner
+    ? learner.store.reviewLogs.some((log) => log.learnerId === learner.learnerId)
+    : false;
+  // The tour opens by itself once, for someone who has never reviewed; anyone who has knows the page
+  // and would only be interrupted. "Hướng dẫn" opens it on demand. A learner with no cards
   // also sees the steps written out under the tabs, because there is nothing to point at yet.
-  const showTour = tourOpen || (hasCards && !seen);
+  const showTour = tourOpen || (hasCards && !hasReviewed && !seen);
 
   function closeTour() {
     setTourOpen(false);

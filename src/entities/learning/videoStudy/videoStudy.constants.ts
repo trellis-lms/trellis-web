@@ -130,7 +130,7 @@ export const DICTATION_TOKEN_STATES = {
 } as const;
 export type DictationTokenState = (typeof DICTATION_TOKEN_STATES)[keyof typeof DICTATION_TOKEN_STATES];
 
-export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25] as const;
+export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5] as const;
 export const DEFAULT_PLAYBACK_RATE = 1;
 
 /** Default learner profile settings matching `VideoLearner` on the backend. */

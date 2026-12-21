@@ -33,9 +33,13 @@ type Props = {
   labels: GuideLabels;
 };
 
-type Box = { top: number; left: number; width: number; height: number };
+type Box = { top: number; left: number; width: number; height: number; radius: number };
 
+/** Air around a target that draws no edge of its own, such as a group of buttons, and the corner it gets. */
 const TARGET_PADDING = 6;
+const PADDED_RADIUS = 14;
+/** Wide enough to darken the whole page from any target. */
+const SCRIM_SPREAD = "0 0 0 200vmax var(--overlay)";
 const REMEASURE_MS = 400;
 const CALLOUT_WIDTH = 352;
 const CALLOUT_WIDTH_CSS = `min(${CALLOUT_WIDTH}px, calc(100vw - 2rem))`;
@@ -62,11 +66,15 @@ function useTargetBox(targetId: string | undefined): Box | null {
         element.scrollIntoView({ block: "center" });
       }
       const rect = element.getBoundingClientRect();
+      // A card is hugged along its own corners: a ring set apart from its border reads as a gap.
+      const ownRadius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
+      const padding = ownRadius > 0 ? 0 : TARGET_PADDING;
       const next = {
-        top: rect.top - TARGET_PADDING,
-        left: rect.left - TARGET_PADDING,
-        width: rect.width + TARGET_PADDING * 2,
-        height: rect.height + TARGET_PADDING * 2,
+        top: rect.top - padding,
+        left: rect.left - padding,
+        width: rect.width + padding * 2,
+        height: rect.height + padding * 2,
+        radius: ownRadius || PADDED_RADIUS,
       };
       // The same box again is not a change: the retry timer would otherwise re-render the tour forever.
       setBox((previous) =>
@@ -74,7 +82,8 @@ function useTargetBox(targetId: string | undefined): Box | null {
         previous.top === next.top &&
         previous.left === next.left &&
         previous.width === next.width &&
-        previous.height === next.height
+        previous.height === next.height &&
+        previous.radius === next.radius
           ? previous
           : next,
       );
@@ -150,33 +159,19 @@ export function GuideTour({ steps, step, onStepChange, onClose, label, stepCount
       className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 backdrop:bg-transparent"
     >
       {box ? (
-        <>
-          <div
-            aria-hidden
-            className="fixed inset-x-0 top-0 bg-overlay"
-            style={{ height: Math.max(0, box.top) }}
-          />
-          <div
-            aria-hidden
-            className="fixed inset-x-0 bottom-0 bg-overlay"
-            style={{ top: box.top + box.height }}
-          />
-          <div
-            aria-hidden
-            className="fixed left-0 bg-overlay"
-            style={{ top: box.top, height: box.height, width: Math.max(0, box.left) }}
-          />
-          <div
-            aria-hidden
-            className="fixed right-0 bg-overlay"
-            style={{ top: box.top, height: box.height, left: box.left + box.width }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none fixed rounded-card border-2 border-brand"
-            style={{ top: box.top, left: box.left, width: box.width, height: box.height }}
-          />
-        </>
+        // One element draws the ring and the scrim around it, so the hole has the ring's rounded corners.
+        <div
+          aria-hidden
+          className="pointer-events-none fixed border-2 border-brand"
+          style={{
+            top: box.top,
+            left: box.left,
+            width: box.width,
+            height: box.height,
+            borderRadius: box.radius,
+            boxShadow: SCRIM_SPREAD,
+          }}
+        />
       ) : (
         <div aria-hidden className="fixed inset-0 bg-overlay" />
       )}
