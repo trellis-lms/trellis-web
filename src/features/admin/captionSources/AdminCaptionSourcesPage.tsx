@@ -25,6 +25,7 @@ import { useAdminCaptionSources } from "../shared/providers/AdminCaptionSourcesP
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { CaptionKeysSection } from "./CaptionKeysSection";
 import { CaptionSourceRow } from "./CaptionSourceRow";
+import { CaptionUsageSection } from "./CaptionUsageSection";
 
 const BANNER_TONES = { WARNING: "warning", ERROR: "error" } as const;
 
@@ -39,6 +40,7 @@ export function AdminCaptionSourcesPage() {
       <div className="flex min-w-0 flex-col gap-8">
         <CaptionPolicyForm />
         <CaptionKeysSection />
+        <CaptionUsageSection />
         <CaptionPolicyHistory />
       </div>
     </AdminPreviewScreen>

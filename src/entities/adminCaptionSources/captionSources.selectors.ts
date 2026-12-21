@@ -4,6 +4,7 @@ import {
   CAPTION_PROVIDERS,
   CAPTION_SOURCE_IDS,
   CAPTION_SOURCE_STATES as STATES,
+  CAPTION_USAGE_METRICS,
   CAPTION_WARNINGS,
 } from "./captionSources.constants";
 import type {
@@ -15,6 +16,11 @@ import type {
   CaptionSourceId,
   CaptionSourceSetting,
   CaptionSourceState,
+  CaptionSourcesModel,
+  CaptionUsage,
+  CaptionUsageDay,
+  CaptionUsageMetric,
+  CaptionUsagePeriod,
   CaptionWarning,
   MoveDirection,
 } from "./captionSources.types";
@@ -78,8 +84,36 @@ export function captionWarnings(
 }
 
 /** Share of today's calls that returned captions, or null when there were none. */
-export function captionSuccessRate(activity: CaptionSourceActivity): number | null {
+export function captionSuccessRate(activity: CaptionUsage): number | null {
   return activity.calls ? activity.successes / activity.calls : null;
+}
+
+export const CAPTION_PROVIDER_METRICS: Record<CaptionProviderId, CaptionUsageMetric> = {
+  [CAPTION_PROVIDERS.APIFY]: CAPTION_USAGE_METRICS.COST,
+  [CAPTION_PROVIDERS.SUPADATA]: CAPTION_USAGE_METRICS.CALLS,
+};
+
+export function totalCaptionUsage(items: readonly CaptionUsage[]): CaptionUsage {
+  return items.reduce<CaptionUsage>(
+    (sum, item) => ({
+      calls: sum.calls + item.calls,
+      successes: sum.successes + item.successes,
+      costMicros: sum.costMicros + item.costMicros,
+    }),
+    { calls: 0, successes: 0, costMicros: 0 },
+  );
+}
+
+/** An account's last days, oldest first. Today is added up from its sources, so both always agree. */
+export function providerUsage(
+  model: CaptionSourcesModel,
+  provider: CaptionProviderId,
+  period: CaptionUsagePeriod,
+  today: string,
+): CaptionUsageDay[] {
+  const ids = new Set(sourcesOfProvider(model.settings, provider).map((setting) => setting.id));
+  const spentToday = totalCaptionUsage(model.activity.filter((item) => ids.has(item.id)));
+  return [...model.pastUsage[provider], { day: today, ...spentToday }].slice(-period);
 }
 
 export function moveCaptionSource(

@@ -10,8 +10,8 @@ import dynamic from "next/dynamic";
 import { usePathname } from "@/i18n/navigation";
 import { areaById, enterableAreas, isFocusPath, visibleGroups } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
-import { TOAST_INSET_BELOW_TOP_BAR_PX, TOAST_POSITION } from "@/shared/constants/toast";
-import { useIsNarrowScreen } from "@/shared/hooks/useIsNarrowScreen";
+import { TOAST_POSITION } from "@/shared/constants/toast";
+import { useToastInset } from "@/shared/hooks/useToastInset";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
 import { AppSidebar } from "./AppSidebar";
@@ -31,7 +31,7 @@ const COMPONENT_MESSAGES = { vi: vietnamese, zh: chinese };
  */
 export function AppShell({ area, children }: { area: AreaId; children: ReactNode }) {
   const locale = useLocale();
-  const isNarrow = useIsNarrowScreen();
+  const toastInset = useToastInset();
   const pathname = usePathname();
   const context = useNavContext();
   const groups = visibleGroups(areaById(area), context);
@@ -45,10 +45,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
 
   return (
     <InternationalizationProvider locale={locale} messages={COMPONENT_MESSAGES}>
-      <ToastViewport
-        position={TOAST_POSITION}
-        inset={isNarrow ? { top: TOAST_INSET_BELOW_TOP_BAR_PX } : undefined}
-      >
+      <ToastViewport position={TOAST_POSITION} inset={toastInset}>
         <div
           className={cn(
             "flex flex-1 gap-3 bg-canvas p-3",

@@ -56,6 +56,11 @@ export const CAPTION_KEY_MAX_LENGTH = 200;
 /** The only part of a saved key that anyone can see again. */
 export const CAPTION_KEY_VISIBLE_CHARS = 4;
 
+/** What a provider bills by, so what its usage chart plots. */
+export const CAPTION_USAGE_METRICS = { COST: "cost", CALLS: "calls" } as const;
+/** Days shown in the usage charts, today included. */
+export const CAPTION_USAGE_PERIODS = { WEEK: 7, MONTH: 30 } as const;
+
 export const MOVE_DIRECTIONS = { UP: -1, DOWN: 1 } as const;
 
 /** Costs are whole millionths of a dollar: one Dami transcript is 900, too small for cents. */

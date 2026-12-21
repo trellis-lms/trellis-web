@@ -7,6 +7,8 @@ import type {
   CAPTION_PROVIDERS,
   CAPTION_SOURCE_IDS,
   CAPTION_SOURCE_STATES,
+  CAPTION_USAGE_METRICS,
+  CAPTION_USAGE_PERIODS,
   CAPTION_WARNINGS,
   MOVE_DIRECTIONS,
 } from "./captionSources.constants";
@@ -18,6 +20,8 @@ export type CaptionError = (typeof CAPTION_ERRORS)[keyof typeof CAPTION_ERRORS];
 export type CaptionProviderId = (typeof CAPTION_PROVIDERS)[keyof typeof CAPTION_PROVIDERS];
 export type CaptionKeyState = (typeof CAPTION_KEY_STATES)[keyof typeof CAPTION_KEY_STATES];
 export type CaptionKeyError = (typeof CAPTION_KEY_ERRORS)[keyof typeof CAPTION_KEY_ERRORS];
+export type CaptionUsageMetric = (typeof CAPTION_USAGE_METRICS)[keyof typeof CAPTION_USAGE_METRICS];
+export type CaptionUsagePeriod = (typeof CAPTION_USAGE_PERIODS)[keyof typeof CAPTION_USAGE_PERIODS];
 export type MoveDirection = (typeof MOVE_DIRECTIONS)[keyof typeof MOVE_DIRECTIONS];
 
 /** One line of the policy. The position in the list is the order of use. */
@@ -48,6 +52,10 @@ export type CaptionProviderKey = {
   isRejected: boolean;
 };
 
+export type CaptionUsage = { calls: number; successes: number; costMicros: number };
+/** One UTC day (`YYYY-MM-DD`) of an account. It outlives the key: a replaced key continues the series. */
+export type CaptionUsageDay = CaptionUsage & { day: string };
+
 export type CaptionPolicyChange = {
   kind: (typeof CAPTION_CHANGE_KINDS)[keyof typeof CAPTION_CHANGE_KINDS];
   sourceId: CaptionSourceId;
@@ -64,6 +72,8 @@ export type CaptionSourcesModel = {
   settings: CaptionSourceSetting[];
   activity: CaptionSourceActivity[];
   keys: CaptionProviderKey[];
+  /** Finished days, oldest first; today is still in `activity`. */
+  pastUsage: Record<CaptionProviderId, CaptionUsageDay[]>;
   history: CaptionHistoryEntry[];
 };
 

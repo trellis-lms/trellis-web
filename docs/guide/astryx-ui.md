@@ -74,9 +74,10 @@ The result of an action (a save, a grant, a suspension, a failed request) is a t
 corner, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
 pass its `onSuccess` and `onError` to the mutation; failures are mapped by `getApiErrorMessage`, so
 the server's text appears only for validation problems. The position is set once, on the
-`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. Any other toast goes through
+`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. On a phone it
+starts below the top bar, and at the screen's edge once that bar has scrolled away (`useToastInset`). Any other toast goes through
 `useAppToast` (`shared/hooks`), never Astryx `useToast` directly (lint enforces it): it renders the
-light `ui/feedback/ToastCard` (tone icon, close button, a bar that runs out) and hides after
+light `ui/feedback/ToastCard` (tone icon, close button and, from `sm` up, a bar that runs out) and hides after
 `TOAST_AUTO_HIDE_MS` (3 s), errors included. The card's surface and border come from the `toast`
 override in `styles/trellisTheme.ts`. Inline text is only for field
 validation (`status={fieldError(...)}` at the field) and for a screen's own state (loading, empty,

@@ -13,8 +13,8 @@
   "states": {
     "active": "In use",
     "off": "Off",
-    "noKey": "No key",
-    "keyRejected": "Key refused",
+    "noKey": "Not connected",
+    "keyRejected": "Connection refused",
     "resting": "Resting until {time}",
     "capped": "Daily limit reached"
   },
@@ -38,12 +38,12 @@
       "description": "New videos will get no automatic captions; people will have to upload a caption file."
     },
     "missingKey": {
-      "title": "A source is on but has no key",
-      "description": "It is skipped until it has a key. Enter one under Service keys below."
+      "title": "A source is on but not connected",
+      "description": "It is skipped until you connect it under Connected accounts below."
     },
     "rejectedKey": {
-      "title": "A source is on but its key was refused",
-      "description": "It is skipped until it has a new key. Replace it under Service keys below."
+      "title": "A source is on but its connection was refused",
+      "description": "It is skipped until you reconnect it under Connected accounts below."
     }
   },
   "conflict": {
@@ -62,25 +62,25 @@
   "save": "Save changes",
   "saved": "Caption sources saved.",
   "keys": {
-    "title": "Service keys",
-    "description": "A key lets Trellis call a paid service with your account. A new key is used within about a minute.",
+    "title": "Connected accounts",
+    "description": "The paid accounts Trellis uses to get captions. Changes take effect within about a minute.",
     "states": {
-      "saved": "Saved",
-      "missing": "No key",
-      "rejected": "Key refused"
+      "saved": "Connected",
+      "missing": "Not connected",
+      "rejected": "Refused"
     },
     "usedBy": "Used by {sources}",
     "endsWith": "Key ends with {lastFour}",
-    "savedMeta": "Saved by {author}, {time}",
-    "rejectedHint": "{name} does not accept this key. Get a new one and replace it here.",
-    "enter": "Enter key",
-    "replace": "Replace key",
-    "remove": "Remove key",
-    "enterFor": "Enter the {name} key",
-    "replaceFor": "Replace the {name} key",
-    "removeFor": "Remove the {name} key",
-    "enterTitle": "Enter the {name} key",
-    "replaceTitle": "Replace the {name} key",
+    "savedMeta": "Connected by {author}, {time}",
+    "rejectedHint": "{name} no longer accepts this key. Get a new one and connect again.",
+    "enter": "Connect",
+    "replace": "Change key",
+    "remove": "Disconnect",
+    "enterFor": "Connect {name}",
+    "replaceFor": "Change the {name} key",
+    "removeFor": "Disconnect {name}",
+    "enterTitle": "Connect {name}",
+    "replaceTitle": "Change the {name} key",
     "field": "{name} API key",
     "fieldHints": {
       "apify": "Find it in your Apify account under Settings, API & Integrations.",
@@ -90,17 +90,41 @@
     "replaceNote": "The old key stops being used as soon as the new one takes effect. Once saved, this page shows only the last 4 characters.",
     "sampleNote": "This is a preview: enter a test value, not a real key.",
     "cancel": "Cancel",
-    "save": "Save key",
-    "saved": "{name} key saved.",
-    "removed": "{name} key removed.",
-    "removeTitle": "Remove the {name} key?",
+    "save": "Save",
+    "saved": "{name} connected.",
+    "removed": "{name} disconnected.",
+    "removeTitle": "Disconnect {name}?",
     "removeStops": "These sources are on and will stop working: {sources}. To use them again you must enter a new key.",
-    "removeStopsNothing": "No source that is on uses this key. To use it again you must enter a new key.",
-    "readOnly": "You do not have permission to change service keys.",
+    "removeStopsNothing": "No source that is on uses this account. To use it again you must enter a new key.",
+    "readOnly": "You do not have permission to change connected accounts.",
     "errors": {
-      "forbidden": "You do not have permission to change service keys.",
+      "forbidden": "You do not have permission to change connected accounts.",
       "invalid": "This does not look like a key. Copy the whole key again, without spaces.",
-      "failure": "The key was not saved. Try again."
+      "failure": "This was not saved. Try again."
+    }
+  },
+  "usage": {
+    "title": "Usage",
+    "description": "How much each account has used, by UTC day.",
+    "periodLabel": "Period",
+    "period": "{days} days",
+    "metrics": {
+      "cost": "Cost per day",
+      "calls": "Calls per day"
+    },
+    "total": "Last {days} days",
+    "today": "{day} (today)",
+    "calls": "{count, plural, one {# call} other {# calls}}",
+    "success": "{rate} successful",
+    "noCalls": "No calls",
+    "chartLabel": "{metric} for {name}, last {days} days: {total} in total, highest {peak} on {day}.",
+    "empty": "No calls in the last {days} days.",
+    "table": "View as a table",
+    "columns": {
+      "day": "Day",
+      "calls": "Calls",
+      "success": "Success",
+      "cost": "Cost"
     }
   },
   "historyTitle": "Change history",
@@ -110,7 +134,7 @@
     "disabled": "Turned off {name}",
     "moved": "Moved {name} up",
     "limited": "Changed the limit of {name}",
-    "keySaved": "Saved the {name} key",
-    "keyRemoved": "Removed the {name} key"
+    "keySaved": "Connected {name}",
+    "keyRemoved": "Disconnected {name}"
   }
 }
