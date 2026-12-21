@@ -37,7 +37,6 @@ import type {
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
-import type { KeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.types";
 import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type {
@@ -58,7 +57,6 @@ export type InstructorContextValue = {
   saveExam: (command: SaveExamCommand, generation: number) => SaveExamResult;
   copyExamQuestions: (command: CopyExamQuestionsCommand, generation: number) => CopyExamQuestionsResult;
   /** The teacher's write on an exam's key terms: add, edit or delete one. Never a new exam revision. */
-  applyKeyTerm: (command: KeyTermCommand, generation: number) => InstructorResult;
   userId: string;
   classNow: string;
   selectedBanks: Record<ContentArea, string>;
@@ -101,8 +99,6 @@ export type InstructorContextValue = {
   saveSentenceSettings: (settings: Omit<SentenceCardSettings, "learnerId">) => InstructorResult;
   /** Remembers that the signed-in student has seen the first-visit guide of Review. */
   markReviewGuideSeen: () => void;
-  /** Adds the key terms of a released exam the signed-in student does not have yet to their cards. */
-  addExamTerms: (assessmentId: string) => InstructorResult;
   /** Records a finished race on a released paper, as the signed-in student. */
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;

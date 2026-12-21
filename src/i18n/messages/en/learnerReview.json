@@ -150,7 +150,7 @@
     "counterRepeat": "+{count} repeats"
   },
   "loading": "Loading…",
-  "wordsLink": "Words and sentences",
+  "wordsLink": "Vocabulary",
   "tabs": {
     "cards": "Cards",
     "exams": "Replay exams"
@@ -229,18 +229,17 @@
   "decks": {
     "label": "Decks",
     "title": "Where your cards come from",
-    "note": "One deck per video lesson, the key terms of exams you added, the words you saved yourself, and the sentences of your own videos.",
+    "note": "Each video lesson is a deck, next to the words you saved yourself and the sentences from your videos.",
     "own": "My own words",
     "counts": "{due} due · {fresh} new · {total} in total",
     "review": "Review this deck",
     "emptyTitle": "No decks yet",
-    "emptyNote": "Save words in a video lesson and its deck appears here.",
-    "exam": "Exam: {title}"
+    "emptyNote": "Save words in a video lesson and its deck appears here."
   },
   "wordList": {
-    "metaTitle": "Words and sentences",
+    "metaTitle": "Vocabulary",
     "back": "Back to Review",
-    "title": "Words and sentences",
+    "title": "Vocabulary",
     "description": "Every card you have: search, filter, and manage them in bulk.",
     "unavailable": "The card list is not available",
     "unavailableNote": "Reload the page to see your cards.",
@@ -302,7 +301,7 @@
     "back": "All cards",
     "notFoundTitle": "This card is not in your list",
     "notFoundNote": "It may have been deleted.",
-    "toList": "Back to words and sentences",
+    "toList": "Back to vocabulary",
     "lapses": "{count, plural, one {forgotten once} other {forgotten # times}}",
     "suspend": "Suspend",
     "resume": "Resume",
@@ -332,8 +331,7 @@
     "deleteTitle": "Delete this card?",
     "deleteNote": "The card and its {count, plural, one {# answer} other {# answers}} are removed. This cannot be undone.",
     "deleteConfirm": "Delete",
-    "cancel": "Cancel",
-    "fromExam": "From exam: {title}"
+    "cancel": "Cancel"
   },
   "progress": {
     "label": "Progress",

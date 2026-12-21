@@ -30,7 +30,7 @@ import { useLatest } from "@/shared/hooks/useLatest";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
 import { stopSpeaking } from "@/shared/lib/speech";
 import { RotateCcw, X } from "@/ui/icons/lucide";
-import { sourceLinkOf } from "../shared/sourceLink";
+import { lessonHref } from "../shared/lessonHref";
 import { useWindowKeys } from "./useWindowKeys";
 import { ReviewCardFace } from "./ReviewCardFace";
 import { ReviewRatingBar } from "./ReviewRatingBar";
@@ -121,9 +121,7 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   const kind = card ? cardKindFor(card, canSpeak) : null;
   const links =
     card && preview
-      ? card.sources.flatMap(
-          (source) => sourceLinkOf(preview.model, preview.learnerIdentity.id, source) ?? [],
-        )
+      ? card.sources.flatMap((source) => lessonHref(preview.model, preview.learnerIdentity.id, source) ?? [])
       : [];
 
   const actions =

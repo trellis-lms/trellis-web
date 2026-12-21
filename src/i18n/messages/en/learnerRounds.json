@@ -96,17 +96,6 @@
     "outOf": "Up to {maximum} points",
     "feedback": "Teacher's feedback",
     "answersWithheld": "Your teacher has not published the points and answers per question.",
-    "keyTerms": {
-      "title": "Key terms of this exam",
-      "note": "Your teacher picked these words from the exam. You choose whether they go into your review.",
-      "count": "{count, plural, one {# word} other {# words}}",
-      "addAll": "Add {count, plural, one {# word} other {# words}} to review",
-      "added": "Added to review",
-      "review": "Review this deck",
-      "addedBadge": "Added",
-      "newTerms": "The exam has new key terms since you last added.",
-      "failed": "Could not add the words. Try again."
-    },
     "choices": "Choices",
     "yourChoice": "Your answer",
     "correctChoice": "Correct answer"

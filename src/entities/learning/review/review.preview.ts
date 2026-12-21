@@ -80,11 +80,7 @@ export function newSchedule(now: string): CardSchedule {
   };
 }
 
-/** A key term is one source however its example is later edited, so it is matched by id, not by text. */
-const sameSource = (a: ReviewSource, b: ReviewSource) =>
-  a.keyTermId || b.keyTermId
-    ? a.assessmentId === b.assessmentId && a.keyTermId === b.keyTermId
-    : a.text === b.text && a.lessonId === b.lessonId;
+const sameSource = (a: ReviewSource, b: ReviewSource) => a.text === b.text && a.lessonId === b.lessonId;
 
 function replaceCard(model: InstructorModel, card: ReviewCard): InstructorModel {
   return { ...model, reviewCards: model.reviewCards.map((item) => (item.id === card.id ? card : item)) };

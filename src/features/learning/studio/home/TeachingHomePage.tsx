@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
 import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { canReadSubmission } from "@/entities/instructor/grading/grading.preview";
 import { canReadSession } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -9,11 +10,7 @@ import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { dayKey } from "@/shared/lib/format";
 import { Link } from "@/i18n/navigation";
-
-const QUICK_ACTIONS = [
-  { key: "class", href: STUDIO_ROUTES.studioCohorts },
-  { key: "test", href: STUDIO_ROUTES.studioNewSession },
-] as const;
+import { PenLine, Users } from "@/ui/icons/lucide";
 
 /** The same personal workspace powers the dashboard and its destination lists. */
 export function TeachingHomePage() {
@@ -43,14 +40,18 @@ export function TeachingHomePage() {
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {QUICK_ACTIONS.map((action) => (
-            <Button
-              key={action.key}
-              href={action.href}
-              label={t(`create.${action.key}`)}
-              variant="secondary"
-            />
-          ))}
+          <Button
+            variant="primary"
+            icon={<Icon icon={PenLine} size="sm" />}
+            label={t("create.test")}
+            href={STUDIO_ROUTES.studioAssessmentFromText}
+          />
+          <Button
+            variant="secondary"
+            icon={<Icon icon={Users} size="sm" />}
+            label={t("create.class")}
+            href={STUDIO_ROUTES.studioNewCohort}
+          />
         </div>
       </header>
       {waiting.length === 0 && sessions.length === 0 ? (

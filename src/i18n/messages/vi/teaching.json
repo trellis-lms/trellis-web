@@ -159,7 +159,7 @@
     "description": "Lớp học, bài chờ chấm và đề đã giao của bạn.",
     "create": {
       "class": "Tạo lớp",
-      "test": "Soạn đề thi"
+      "test": "Soạn đề mới"
     },
     "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
     "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên chấp nhận.",

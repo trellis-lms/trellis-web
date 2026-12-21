@@ -22,7 +22,6 @@ import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import { cardDayMarks, cardLogs } from "@/entities/learning/review/review.words";
 import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
-import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { useRouter } from "@/i18n/navigation";
@@ -32,7 +31,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { ArrowLeft, ExternalLink } from "@/ui/icons/lucide";
 import { RATING_BADGES } from "../home/reviewHome.constants";
 import { sentenceVideoHref } from "../shared/sentenceVideoHref";
-import { SOURCE_LINK_KINDS, sourceLinkOf } from "../shared/sourceLink";
+import { lessonHref } from "../shared/lessonHref";
 import { SentenceText } from "../shared/SentenceText";
 import { useDeckLabel } from "../shared/useDeckLabel";
 import { useIntervalText } from "../shared/useIntervalText";
@@ -112,8 +111,7 @@ function CardDetail({
     router = useRouter(),
     intervalText = useIntervalText(),
     tTopics = useTranslations("learnerReview.topics"),
-    moveToTopic = useMoveToTopic(),
-    linkBack = useReturnLink();
+    moveToTopic = useMoveToTopic();
   const { preview, store, learnerId, now, zone } = learner;
   const card = findReviewCard(store, learnerId, cardId);
   const [meaning, setMeaning] = useState(card?.meaning ?? "");
@@ -249,39 +247,22 @@ function CardDetail({
               {card.sources.length ? (
                 <ul className="flex flex-col gap-3">
                   {card.sources.map((source) => {
-                    const link = sourceLinkOf(store, learnerId, source);
+                    const href = lessonHref(store, learnerId, source);
                     return (
-                      <li
-                        key={`${source.keyTermId ?? source.lessonId}:${source.text}`}
-                        className="flex min-w-0 flex-col gap-1"
-                      >
+                      <li key={`${source.lessonId}:${source.text}`} className="flex min-w-0 flex-col gap-1">
                         {source.text ? <SentenceText text={source.text} word={card.surface} /> : null}
-                        {link?.kind === SOURCE_LINK_KINDS.VIDEO ? (
+                        {href ? (
                           <span className="self-start">
                             <Button
                               size="sm"
                               variant="ghost"
                               label={t("watchInVideo")}
-                              href={link.href}
+                              href={href}
                               // The lesson page carries the video player's security headers, which only a new document picks up.
                               target="_blank"
                               icon={<Icon icon={ExternalLink} size="sm" />}
                             />
                           </span>
-                        ) : null}
-                        {link?.kind === SOURCE_LINK_KINDS.EXAM ? (
-                          link.href ? (
-                            <span className="self-start">
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                label={t("fromExam", { title: link.title })}
-                                href={linkBack(link.href)}
-                              />
-                            </span>
-                          ) : (
-                            <p className="text-sm text-fg-muted">{t("fromExam", { title: link.title })}</p>
-                          )
                         ) : null}
                       </li>
                     );

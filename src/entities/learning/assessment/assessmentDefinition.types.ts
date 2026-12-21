@@ -4,7 +4,6 @@ import type {
   InstructorScope,
 } from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
-import type { ExamKeyTerm } from "./examKeyTerms.types";
 import type { SCORING_POLICIES } from "./scoring.constants";
 export type StandaloneAssessmentSource = {
   kind: typeof ASSESSMENT_SOURCE_KINDS.STANDALONE;
@@ -30,10 +29,6 @@ export type StandaloneAssessment = {
   scope: InstructorScope;
   revision: number;
   revisions: StandaloneAssessmentRevision[];
-  /** A study aid next to the paper: editing it does not raise `revision` or add to `revisions`. */
-  keyTerms: ExamKeyTerm[];
-  /** Counts every term ever added, so a removed term's id is never given to a new one. */
-  keyTermSequence: number;
 };
 export type DefinitionCommand = {
   kind: typeof DEFINITION_ACTIONS.PUBLISH;

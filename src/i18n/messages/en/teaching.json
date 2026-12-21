@@ -159,7 +159,7 @@
     "description": "Your classes, grading queue and rounds in one place.",
     "create": {
       "class": "Create a class",
-      "test": "Write an exam"
+      "test": "Write a new exam"
     },
     "emptyTitle": "Start teaching your way",
     "emptyDescription": "Create your first class or exam. No administrator approval is needed.",

@@ -92,10 +92,7 @@
     "sessionEligibility": "所选学生已不符合条件，请刷新并检查受众。",
     "sessionSelection": "选择为空、重复或已过期，请重新检查可见行。",
     "sessionResult": "所选结果为临时值、不可用或没有可发布的信息。",
-    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。",
-    "keyTermInvalid": "请填写单词和释义。单词最多 80 个字符,释义最多 200 个,例句最多 300 个。",
-    "keyTermDuplicate": "这个单词已在列表中。",
-    "keyTermLimit": "每份试卷最多 50 个关键词。"
+    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。"
   },
   "cancel": "取消",
   "versions": {
@@ -1054,36 +1051,6 @@
       "teacherGraded": "由老师批改",
       "showExplanation": "显示解析",
       "hideExplanation": "隐藏解析"
-    },
-    "keyTerms": {
-      "title": "试卷关键词",
-      "note": "这份试卷涉及的单词。它们是试卷之外的学习辅助:不计分,修改它们也不会生成试卷的新版本。",
-      "count": "{count, plural, other {# 个关键词}}",
-      "add": "添加关键词",
-      "listLabel": "关键词",
-      "emptyTitle": "还没有关键词",
-      "emptyNote": "成绩公布后,学生可以把这些单词加入自己的复习。请添加这份试卷涉及的单词。",
-      "edit": "编辑 {word}",
-      "remove": "删除 {word}",
-      "addTitle": "添加关键词",
-      "editTitle": "编辑关键词",
-      "word": "单词",
-      "meaning": "释义",
-      "partOfSpeech": "词性",
-      "partOfSpeechNone": "未选择",
-      "example": "例句(选填)",
-      "saveAdd": "添加",
-      "saveEdit": "保存",
-      "cancel": "取消",
-      "removeTitle": "删除这个关键词?",
-      "removeNote": "“{word}”将从这份试卷的列表中移除。已添加它的学生仍保留自己的卡片。",
-      "removeConfirm": "删除",
-      "pos": {
-        "noun": "名词",
-        "verb": "动词",
-        "adj": "形容词",
-        "adv": "副词"
-      }
     }
   },
   "attemptRecord": {

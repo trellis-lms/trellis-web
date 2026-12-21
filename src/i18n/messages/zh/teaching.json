@@ -159,7 +159,7 @@
     "description": "在此查看您的班级、待批改作业和已布置的试卷。",
     "create": {
       "class": "创建班级",
-      "test": "编写试卷"
+      "test": "编写新试卷"
     },
     "emptyTitle": "开始您的教学之旅",
     "emptyDescription": "创建第一个班级或试卷，无需管理员审批。",

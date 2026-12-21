@@ -63,7 +63,7 @@ export function BulkBar({ count, canMove, decks, onAction, onMove, onTopic, onCl
         onChange={onMove}
         // Cards leave an exam deck by being moved, but nothing is moved into one: a deck of an exam holds only that exam's terms.
         options={decks
-          .filter((deck) => deck.kind !== DECK_KINDS.EXAM && deck.kind !== DECK_KINDS.VIDEO)
+          .filter((deck) => deck.kind !== DECK_KINDS.VIDEO)
           .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
       />
       <TopicSelector

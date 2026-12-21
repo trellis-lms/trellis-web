@@ -96,17 +96,6 @@
     "outOf": "Tối đa {maximum} điểm",
     "feedback": "Nhận xét của giáo viên",
     "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án.",
-    "keyTerms": {
-      "title": "Từ khoá của đề",
-      "note": "Giáo viên chọn các từ này từ đề thi. Bạn quyết định có đưa chúng vào phần ôn tập hay không.",
-      "count": "{count, plural, other {# từ}}",
-      "addAll": "Thêm {count} từ vào ôn tập",
-      "added": "Đã thêm vào ôn tập",
-      "review": "Ôn bộ này",
-      "addedBadge": "Đã thêm",
-      "newTerms": "Đề có từ khoá mới kể từ lần bạn thêm trước.",
-      "failed": "Chưa thêm được các từ. Hãy thử lại."
-    },
     "choices": "Các lựa chọn",
     "yourChoice": "Bạn chọn",
     "correctChoice": "Đáp án đúng"

@@ -5,7 +5,6 @@ import type { ReviewCard, ReviewLog, SentenceCardSettings } from "@/entities/lea
 import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
-import type { KeyTermError } from "@/entities/learning/assessment/examKeyTerms.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
 import type { ReviewAttempt } from "../assessmentReview/assessmentReview.types";
 import type {
@@ -32,8 +31,7 @@ export type InstructorError =
   | QuestionAuthoringError
   | GradingError
   | ManagementError
-  | SessionError
-  | KeyTermError;
+  | SessionError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 import type { QuestionFamily } from "../questions/questionFamily.types";

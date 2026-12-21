@@ -25,8 +25,6 @@ import {
   applyVideoProgress,
 } from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { applyKeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.preview";
-import { addExamKeyTerms } from "@/entities/learning/review/review.examTerms";
 import {
   applyCardAction,
   applyCardActions,
@@ -120,7 +118,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
         copyExamQuestions: (command, generation) => store.run(command, generation, copyExamQuestions),
-        applyKeyTerm: (command, generation) => store.run(command, generation, applyKeyTermCommand),
         saveExam: (command, generation) =>
           store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
@@ -255,18 +252,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         markReviewGuideSeen: () => {
           if (!canActAsLearner()) return;
           store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
-        },
-        addExamTerms: (assessmentId) => {
-          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const identity = currentLearnerIdentity();
-          const result = addExamKeyTerms(
-            store.getModel(),
-            learnerMemberId(identity.id),
-            assessmentId,
-            store.getNow(),
-          );
-          if (result.ok) store.commit(result.model);
-          return result;
         },
         recordReviewGame: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };

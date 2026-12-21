@@ -25,14 +25,10 @@ export type WordSort = (typeof WORD_SORTS)[keyof typeof WORD_SORTS];
 
 /**
  * A sentence a word was saved from. A card keeps every one, so the same word is met in several contexts.
- * A video source carries `lessonId`; an exam key term carries `assessmentId` and the term's id, which is
- * how the result page knows the term is already in the learner's cards.
  */
 export type ReviewSource = {
   text: string;
   lessonId: string | null;
-  assessmentId: string | null;
-  keyTermId: string | null;
   cueIndex: number | null;
   startSeconds: number | null;
 };

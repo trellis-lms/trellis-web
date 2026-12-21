@@ -16,9 +16,7 @@ import {
   REVIEW_RATINGS,
   REVIEW_STATES,
 } from "./review.constants";
-import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
 import { ipaOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
-import { examTermSource } from "./review.examTerms";
 import { cardIdOf, lemmaOf, saveWordCard } from "./review.preview";
 import { addDays, studyDayOf, studyDayStart } from "./review.selectors";
 import { SAMPLE_LANGUAGE_WORDS, sampleTopicOf } from "./review.topics.fixtures";
@@ -30,8 +28,6 @@ const SEED = 20261203;
 const LESSON_DECKS = 3;
 const GAP_RATIO = 1.9;
 const MS_PER_SECOND = 1000;
-const MINUTES_PER_DAY = 1440;
-const HOURS_PER_DAY = 24;
 
 type Kind = "new" | "learning" | "relearning" | "young" | "mature" | "suspended" | "buried";
 const PLAN: readonly [Kind, number][] = [
@@ -128,8 +124,6 @@ function sourceOf(
   return {
     text: sentence,
     lessonId: lesson?.id ?? null,
-    assessmentId: null,
-    keyTermId: null,
     cueIndex: cue ? cueIndex : null,
     startSeconds: cue ? cue.startMs / MS_PER_SECOND : null,
   };
@@ -313,20 +307,17 @@ export function addReviewFixtures(model: InstructorModel, learnerId: string, now
     });
   });
 
-  const withExam = addExamDeck(
-    {
-      ...model,
-      reviewCards: [...model.reviewCards, ...cards],
-      reviewLogs: [...logs, ...model.reviewLogs].toSorted((a, b) => a.reviewedAt.localeCompare(b.reviewedAt)),
-    },
-    learnerId,
-    now,
-  );
-  return addLanguageWords(withExam, learnerId, now);
+  const withDeck: InstructorModel = {
+    ...model,
+    reviewCards: [...model.reviewCards, ...cards],
+    reviewLogs: [...logs, ...model.reviewLogs].toSorted((a, b) => a.reviewedAt.localeCompare(b.reviewedAt)),
+  };
+  return addLanguageWords(withDeck, learnerId, now);
 }
 
 const LANGUAGE_WORDS_ADDED_DAYS_AGO = 14;
 const LANGUAGE_WORD_INTERVAL_DAYS = 12;
+const LANGUAGE_WORD_DURATION_MS = 7 * MS_PER_SECOND;
 
 /** A few words in other languages, saved by the learner herself, so one topic is seen to hold them all. */
 function addLanguageWords(model: InstructorModel, learnerId: string, now: string): InstructorModel {
@@ -353,7 +344,7 @@ function addLanguageWords(model: InstructorModel, learnerId: string, now: string
       elapsedDays: 0,
       scheduledDays: LANGUAGE_WORD_INTERVAL_DAYS,
       dueAfter: at(dueInDays),
-      durationMs: EXAM_STORY_DURATION_MS,
+      durationMs: LANGUAGE_WORD_DURATION_MS,
       algorithmVersion: REVIEW_ALGORITHM_VERSION,
       before: null,
     };
@@ -376,126 +367,4 @@ function addLanguageWords(model: InstructorModel, learnerId: string, now: string
       ),
     };
   }, model);
-}
-
-/** One answer in a card's story: when (days before now, may be a fraction), what it was and what it set. */
-type Step = readonly [daysAgo: number, before: ReviewState, rating: ReviewRating, scheduledDays: number];
-const EXAM_DECK_ADDED_DAYS_AGO = 11;
-/**
- * How the sample student got on with the terms of "Web fundamentals", which she added after her
- * first result came out: two untouched, one in learning, one forgotten, and four in review (one
- * overdue, one due today), so the exam deck has due, new and total counts and the calendar shows them.
- */
-const EXAM_DECK_STORIES: readonly (readonly Step[])[] = [
-  [
-    [11, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0],
-    [10, REVIEW_STATES.LEARNING, REVIEW_RATINGS.GOOD, 1],
-    [9, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 3],
-    [6, REVIEW_STATES.REVIEW, REVIEW_RATINGS.EASY, 9],
-  ],
-  [
-    [11, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0],
-    [10, REVIEW_STATES.LEARNING, REVIEW_RATINGS.GOOD, 1],
-    [9, REVIEW_STATES.REVIEW, REVIEW_RATINGS.HARD, 2],
-    [7, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 5],
-  ],
-  [
-    [10, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0],
-    [9, REVIEW_STATES.LEARNING, REVIEW_RATINGS.GOOD, 1],
-    [8, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 3],
-    [5, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 7],
-  ],
-  [[0.02, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0]],
-  [
-    [9, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0],
-    [8, REVIEW_STATES.LEARNING, REVIEW_RATINGS.GOOD, 1],
-    [7, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 3],
-    [3, REVIEW_STATES.REVIEW, REVIEW_RATINGS.AGAIN, 1],
-  ],
-  [
-    [11, REVIEW_STATES.NEW, REVIEW_RATINGS.GOOD, 0],
-    [10, REVIEW_STATES.LEARNING, REVIEW_RATINGS.GOOD, 1],
-    [9, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 3],
-    [6.1, REVIEW_STATES.REVIEW, REVIEW_RATINGS.GOOD, 6],
-  ],
-  [],
-  [],
-];
-const EXAM_STORY_DURATION_MS = 7 * MS_PER_SECOND;
-
-/** The cards of the exam deck, through the same path the result page's button takes, then given a past. */
-function addExamDeck(model: InstructorModel, learnerId: string, now: string): InstructorModel {
-  const exam = model.standaloneAssessments.find((item) =>
-    item.revisions.some((revision) => revision.title === SAMPLE_EXAMS.WEB.title),
-  );
-  if (!exam) return model;
-  const at = (daysAgo: number) => new Date(Date.parse(now) - daysAgo * MS_PER_DAY).toISOString();
-  const addedAt = at(EXAM_DECK_ADDED_DAYS_AGO);
-  let next = model;
-  for (const term of exam.keyTerms)
-    next = saveWordCard(
-      next,
-      learnerId,
-      {
-        surface: term.word,
-        meaning: term.meaning,
-        language: LANGUAGE,
-        deckId: exam.id,
-        source: examTermSource(exam.id, term),
-        partOfSpeech: term.partOfSpeech,
-      },
-      addedAt,
-    );
-  const logs: ReviewLog[] = [];
-  const cards = next.reviewCards.map((card) => {
-    const index = exam.keyTerms.findIndex((term) =>
-      card.sources.some((source) => source.keyTermId === term.id),
-    );
-    const story = EXAM_DECK_STORIES[index] ?? [];
-    const last = story.at(-1);
-    if (card.deckId !== exam.id || !last) return card;
-    story.forEach(([daysAgo, before, rating, scheduledDays], step) =>
-      logs.push({
-        clientReviewId: `fx-exam-${index}-${step}`,
-        learnerId,
-        cardId: card.id,
-        word: card.surface,
-        stateBefore: before,
-        rating,
-        reviewedAt: at(daysAgo),
-        elapsedDays: 0,
-        scheduledDays,
-        dueAfter: new Date(Date.parse(at(daysAgo)) + scheduledDays * MS_PER_DAY).toISOString(),
-        durationMs: EXAM_STORY_DURATION_MS + step * MS_PER_SECOND,
-        algorithmVersion: REVIEW_ALGORITHM_VERSION,
-        before: null,
-      }),
-    );
-    const [lastDaysAgo, , lastRating, scheduledDays] = last;
-    const lapses = story.filter(([, , rating], step) => step > 0 && rating === REVIEW_RATINGS.AGAIN).length;
-    const inLearning = scheduledDays === 0;
-    return {
-      ...card,
-      state: lapses ? REVIEW_STATES.RELEARNING : inLearning ? REVIEW_STATES.LEARNING : REVIEW_STATES.REVIEW,
-      // A card answered a moment ago comes back in minutes; the others one interval after their last answer.
-      due: inLearning
-        ? at(-10 / MINUTES_PER_DAY)
-        : lastRating === REVIEW_RATINGS.AGAIN
-          ? at(3 / HOURS_PER_DAY)
-          : new Date(Date.parse(at(lastDaysAgo)) + scheduledDays * MS_PER_DAY).toISOString(),
-      stability: Math.max(scheduledDays, 1),
-      difficulty: 5,
-      reps: story.length,
-      lapses,
-      lastReviewedAt: at(lastDaysAgo),
-      learningStep: inLearning ? 1 : 0,
-      scheduledDays,
-      revision: card.revision + 1,
-    };
-  });
-  return {
-    ...next,
-    reviewCards: cards,
-    reviewLogs: [...next.reviewLogs, ...logs].toSorted((a, b) => a.reviewedAt.localeCompare(b.reviewedAt)),
-  };
 }

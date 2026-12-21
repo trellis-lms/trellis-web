@@ -256,8 +256,6 @@ export function applyVideoProgress(
     const source = {
       text: word.sentence,
       lessonId: lesson.id,
-      assessmentId: null,
-      keyTermId: null,
       cueIndex: cue ? cueIndex : null,
       startSeconds: cue ? cue.startMs / MS_PER_SECOND : null,
     };

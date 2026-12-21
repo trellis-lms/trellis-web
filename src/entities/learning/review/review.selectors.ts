@@ -101,16 +101,7 @@ export function daysBetween(from: string, to: string): string[] {
 
 // --- Cards of one learner ---------------------------------------------------------------------
 
-/**
- * The decks a card is in: its home deck (`deckId`, what "move to deck" changes) and every exam it has
- * a source from. An exam's deck is therefore the cards that came from it, even when each term joined a
- * card that already lived in a video's deck.
- */
-export function cardDeckIds(card: ReviewCard): string[] {
-  const exams = card.sources.flatMap((source) => (source.assessmentId ? [source.assessmentId] : []));
-  return [...new Set([card.deckId, ...exams])];
-}
-export const cardInDeck = (card: ReviewCard, deckId: string) => cardDeckIds(card).includes(deckId);
+export const cardInDeck = (card: ReviewCard, deckId: string) => card.deckId === deckId;
 
 export function learnerCards(store: ReviewStore, learnerId: string): ReviewCard[] {
   return store.reviewCards.filter((card) => card.learnerId === learnerId);

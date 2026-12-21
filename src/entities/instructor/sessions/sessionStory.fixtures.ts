@@ -12,11 +12,6 @@ import {
   MOCK_NETWORK,
   SUBMIT_KINDS,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
-import {
-  WEB_KEY_TERMS,
-  WRITING_KEY_TERMS,
-  withKeyTerms,
-} from "@/entities/learning/assessment/examKeyTerms.fixtures";
 import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { CLIENT_DEVICE_TYPES, type ClientLabel } from "@/shared/lib/clientLabel";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
@@ -648,13 +643,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   };
   const web = withExam(model, SAMPLE_EXAMS.WEB, STORY_IDS.WEB_BANK, actor);
   const grammar = withExam(web.model, SAMPLE_EXAMS.GRAMMAR, STORY_IDS.GRAMMAR_BANK, actor);
-  model = withKeyTerms(
-    grammar.model,
-    web.source.assessmentId,
-    WEB_KEY_TERMS,
-    // Written before the first round of the exam closes, so a term is never newer than the results it follows.
-    { ...actor, now: "2026-11-20T09:00:00Z" },
-  );
+  model = grammar.model;
 
   // Class A, midterm: closed, scores in four bands, one learner absent, results released.
   const midterm = create(
@@ -739,10 +728,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
 
   // The student chain: Minh Anh has work to do, a result with feedback, and a missed round behind her.
   const writing = withWritingExam(model, STORY_IDS.GRAMMAR_BANK, actor);
-  model = withKeyTerms(writing.model, writing.source.assessmentId, WRITING_KEY_TERMS, {
-    ...actor,
-    now: "2026-11-24T09:00:00Z",
-  });
+  model = writing.model;
   const unitCheck = create(
     model,
     writing.source,

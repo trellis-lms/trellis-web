@@ -150,7 +150,7 @@
     "counterRepeat": "Lặp lại {count}"
   },
   "loading": "Đang tải…",
-  "wordsLink": "Từ và câu",
+  "wordsLink": "Từ vựng",
   "tabs": {
     "cards": "Thẻ từ",
     "exams": "Ôn đề đã làm"
@@ -181,7 +181,7 @@
       },
       "words": {
         "title": "Mọi thẻ trong một danh sách",
-        "body": "Từ và câu chứa mọi thẻ của bạn. Bạn có thể tìm, lọc những thẻ hay quên và xử lý nhiều thẻ cùng lúc."
+        "body": "Trang Từ vựng chứa mọi thẻ của bạn. Bạn có thể tìm, lọc những thẻ hay quên và xử lý nhiều thẻ cùng lúc."
       }
     }
   },
@@ -229,18 +229,17 @@
   "decks": {
     "label": "Bộ thẻ",
     "title": "Thẻ của bạn đến từ đâu",
-    "note": "Mỗi bài học video là một bộ, cùng với từ khoá của các đề bạn đã thêm, những từ bạn tự lưu và các câu từ video của bạn.",
+    "note": "Mỗi bài học video là một bộ, cùng với những từ bạn tự lưu và các câu từ video của bạn.",
     "own": "Từ tự lưu",
     "counts": "{due} đến hạn · {fresh} mới · tổng {total}",
     "review": "Ôn bộ này",
     "emptyTitle": "Chưa có bộ thẻ nào",
-    "emptyNote": "Lưu từ trong bài học video, bộ thẻ của bài đó sẽ hiện ở đây.",
-    "exam": "Đề: {title}"
+    "emptyNote": "Lưu từ trong bài học video, bộ thẻ của bài đó sẽ hiện ở đây."
   },
   "wordList": {
-    "metaTitle": "Từ và câu",
+    "metaTitle": "Từ vựng",
     "back": "Về trang Ôn tập",
-    "title": "Từ và câu",
+    "title": "Từ vựng",
     "description": "Mọi thẻ bạn có: tìm kiếm, lọc và xử lý nhiều thẻ cùng lúc.",
     "unavailable": "Không mở được danh sách thẻ",
     "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
@@ -302,7 +301,7 @@
     "back": "Tất cả thẻ",
     "notFoundTitle": "Không có thẻ này trong danh sách của bạn",
     "notFoundNote": "Có thể thẻ này đã bị xóa.",
-    "toList": "Về Từ và câu",
+    "toList": "Về Từ vựng",
     "lapses": "quên {count} lần",
     "suspend": "Tạm dừng",
     "resume": "Tiếp tục",
@@ -332,8 +331,7 @@
     "deleteTitle": "Xóa thẻ này?",
     "deleteNote": "Thẻ và {count} lượt trả lời của nó sẽ bị xóa. Không thể hoàn tác.",
     "deleteConfirm": "Xóa",
-    "cancel": "Hủy",
-    "fromExam": "Từ đề: {title}"
+    "cancel": "Hủy"
   },
   "progress": {
     "label": "Tiến độ",

@@ -112,8 +112,6 @@ export function publishStandaloneAssessment(
     ownerId: actor.userId,
     scope: bank.scope,
     revision: number,
-    keyTerms: current?.keyTerms ?? [],
-    keyTermSequence: current?.keyTermSequence ?? 0,
     revisions: [
       ...(current?.revisions ?? []),
       {

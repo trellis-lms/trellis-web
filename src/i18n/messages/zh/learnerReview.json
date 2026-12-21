@@ -150,7 +150,7 @@
     "counterRepeat": "重复 {count}"
   },
   "loading": "加载中…",
-  "wordsLink": "单词和句子",
+  "wordsLink": "单词",
   "tabs": {
     "cards": "单词卡",
     "exams": "重做试卷"
@@ -229,18 +229,17 @@
   "decks": {
     "label": "卡组",
     "title": "你的卡片来自哪里",
-    "note": "每节视频课是一个卡组，另有你添加的试卷关键词、你自己保存的单词，以及你的视频里的句子。",
+    "note": "每节视频课是一个卡组，另有你自己保存的单词和视频中的句子。",
     "own": "自己保存的单词",
     "counts": "{due} 张到期 · {fresh} 张新卡 · 共 {total} 张",
     "review": "复习这个卡组",
     "emptyTitle": "还没有卡组",
-    "emptyNote": "在视频课里保存单词后，该课的卡组会出现在这里。",
-    "exam": "试卷:{title}"
+    "emptyNote": "在视频课里保存单词后，该课的卡组会出现在这里。"
   },
   "wordList": {
-    "metaTitle": "单词和句子",
+    "metaTitle": "单词",
     "back": "返回复习",
-    "title": "单词和句子",
+    "title": "单词",
     "description": "你所有的卡片：搜索、筛选并批量处理。",
     "unavailable": "无法打开卡片列表",
     "unavailableNote": "请刷新页面查看你的卡片。",
@@ -302,7 +301,7 @@
     "back": "全部卡片",
     "notFoundTitle": "你的列表里没有这张卡片",
     "notFoundNote": "它可能已被删除。",
-    "toList": "返回单词和句子",
+    "toList": "返回单词",
     "lapses": "忘记 {count} 次",
     "suspend": "暂停",
     "resume": "恢复",
@@ -332,8 +331,7 @@
     "deleteTitle": "删除这张卡片？",
     "deleteNote": "这张卡片及其 {count} 次作答记录将被删除，无法撤销。",
     "deleteConfirm": "删除",
-    "cancel": "取消",
-    "fromExam": "来自试卷:{title}"
+    "cancel": "取消"
   },
   "progress": {
     "label": "进度",

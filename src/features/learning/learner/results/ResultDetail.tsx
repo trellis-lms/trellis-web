@@ -1,5 +1,4 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -19,9 +18,6 @@ import { ResultChoices } from "./ResultChoices";
 const CHOICE_KINDS: readonly string[] = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.MULTI_CHOICE];
 
 // Only a released result shows it, and only then is its code worth fetching.
-const ExamKeyTermsBlock = dynamic(() =>
-  import("./ExamKeyTermsBlock").then((module) => module.ExamKeyTermsBlock),
-);
 
 /**
  * One hand-in. Only this student's own attempts are in the runtime, so another student's id is "not
@@ -131,7 +127,6 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
           {!showsPoints ? <p className="text-xs text-fg-muted">{t("answersWithheld")}</p> : null}
         </section>
       )}
-      {status === RESULT.RELEASED ? <ExamKeyTermsBlock assessmentId={delivery.assessmentId} /> : null}
     </div>
   );
 }

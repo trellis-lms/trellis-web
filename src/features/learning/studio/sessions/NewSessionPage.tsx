@@ -59,7 +59,17 @@ export function NewSessionPage({
     [dirty, setDirty] = useState(false),
     [nextSource, setNextSource] = useState<string | null>(null);
   const source = sources.find((s) => s.key === selected);
-  if (!canManageSession(preview.persona) || !source) return <EmptyState title={t("empty")} />;
+  if (!canManageSession(preview.persona)) return <EmptyState title={t("empty")} />;
+  if (!source)
+    return (
+      <EmptyState
+        title={tExams("emptyTitle")}
+        description={tExams("emptyNote")}
+        actions={
+          <Button variant="primary" label={tExams("compose")} href={STUDIO_ROUTES.studioAssessmentFromText} />
+        }
+      />
+    );
   return (
     <section className="min-w-0 space-y-5">
       <Button variant="ghost" size="sm" label={tExams("title")} href={STUDIO_ROUTES.studioAssessments} />

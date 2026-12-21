@@ -96,17 +96,6 @@
     "outOf": "满分 {maximum} 分",
     "feedback": "老师评语",
     "answersWithheld": "老师暂未公布各题得分和答案。",
-    "keyTerms": {
-      "title": "试卷关键词",
-      "note": "老师从试卷中挑选了这些单词。是否加入复习由你决定。",
-      "count": "{count, plural, other {# 个单词}}",
-      "addAll": "将 {count} 个单词加入复习",
-      "added": "已加入复习",
-      "review": "复习这个卡组",
-      "addedBadge": "已添加",
-      "newTerms": "自你上次添加后,试卷又有了新的关键词。",
-      "failed": "未能添加这些单词,请重试。"
-    },
     "choices": "选项",
     "yourChoice": "你的选择",
     "correctChoice": "正确答案"

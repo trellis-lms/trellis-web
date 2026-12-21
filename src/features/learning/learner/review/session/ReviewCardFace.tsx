@@ -14,7 +14,6 @@ import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
 import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
-import { SOURCE_LINK_KINDS, type SourceLink } from "../shared/sourceLink";
 import { SentenceText } from "../shared/SentenceText";
 import { BLANK } from "./reviewSession.constants";
 
@@ -28,7 +27,8 @@ type Props = {
   onTyped: (value: string) => void;
   onSubmitTyped: () => void;
   /** Where the video or exam the word came from opens, when the learner can open it. */
-  links: readonly SourceLink[];
+  /** Lesson pages where the sentences of this card can be watched. */
+  links: readonly string[];
 };
 
 const HIGHLIGHT_STYLE = "rounded-control bg-surface-sunken px-1 font-semibold text-fg-brand";
@@ -48,12 +48,11 @@ export function ReviewCardFace({
   onSubmitTyped,
   links,
 }: Props) {
-  const t = useTranslations("learnerReview.session"),
-    tCard = useTranslations("learnerReview.card");
+  const t = useTranslations("learnerReview.session");
   const [showReadings] = usePronunciation(card.language);
   const readingsExist = hasReadings(card.pronunciation);
   const cloze = clozeSentence(card);
-  // An exam key term may come without an example, so only sources that carry a sentence can be shown as one.
+  // A word can be saved without a sentence, so only sources that carry a sentence can be shown as one.
   const sentences = card.sources.filter((source) => source.text);
   const sentence = sentences[0]?.text ?? "";
   const showWord = kind !== CARD_KINDS.WORD_TO_MEANING;
@@ -143,7 +142,7 @@ export function ReviewCardFace({
           {others.length ? (
             <ul className="flex flex-col gap-2 text-sm text-fg-muted">
               {others.slice(kind === CARD_KINDS.CLOZE ? 0 : 1).map((source) => (
-                <li key={`${source.keyTermId ?? source.lessonId}:${source.text}`}>
+                <li key={`${source.lessonId}:${source.text}`}>
                   <SentenceText text={source.text} word={card.surface} />
                 </li>
               ))}
@@ -160,34 +159,17 @@ export function ReviewCardFace({
               />
             ) : null}
             {readingsExist ? <PronunciationSwitch language={card.language} /> : null}
-            {links.map((link) =>
-              link.kind === SOURCE_LINK_KINDS.VIDEO ? (
-                <Button
-                  key={link.href}
-                  size="sm"
-                  variant="ghost"
-                  label={t("watchInVideo")}
-                  href={link.href}
-                  target="_blank"
-                  icon={<Icon icon={ExternalLink} size="sm" />}
-                />
-              ) : link.href ? (
-                <Button
-                  key={link.href}
-                  size="sm"
-                  variant="ghost"
-                  label={tCard("fromExam", { title: link.title })}
-                  href={link.href}
-                  // The session is kept open: a result page is read, then closed.
-                  target="_blank"
-                  icon={<Icon icon={ExternalLink} size="sm" />}
-                />
-              ) : (
-                <span key={link.title} className="text-sm text-fg-muted">
-                  {tCard("fromExam", { title: link.title })}
-                </span>
-              ),
-            )}
+            {links.map((href) => (
+              <Button
+                key={href}
+                size="sm"
+                variant="ghost"
+                label={t("watchInVideo")}
+                href={href}
+                target="_blank"
+                icon={<Icon icon={ExternalLink} size="sm" />}
+              />
+            ))}
           </div>
         </div>
       ) : null}

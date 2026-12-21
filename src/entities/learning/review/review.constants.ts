@@ -97,10 +97,10 @@ export const WORD_SORTS = { DUE: "due", ADDED: "added", LAPSES: "lapses" } as co
 export const ALL_FILTER = "all";
 export const FORGETFUL_FILTER = "forgetful";
 
-/** Where a deck of cards comes from. An exam deck holds the key terms of one released exam; its id is the exam's. */
-export const DECK_KINDS = { LESSON: "lesson", OWN: "own", EXAM: "exam", VIDEO: "video" } as const;
+/** Where a deck of cards comes from. */
+export const DECK_KINDS = { LESSON: "lesson", OWN: "own", VIDEO: "video" } as const;
 
-/** The parts of speech a card (and an exam key term) can carry; each value is also an i18n key segment. */
+/** The parts of speech a card can carry; each value is also an i18n key segment. */
 export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 export const isPartOfSpeech = (value: string): value is PartOfSpeech =>

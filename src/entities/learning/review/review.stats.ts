@@ -16,7 +16,6 @@ import {
   daysBetween,
   effectiveDue,
   isBuried,
-  cardDeckIds,
   learnerCards,
   learnerLogs,
   queueCounts,
@@ -138,17 +137,13 @@ export function reviewOverview(
 
 const DECK_ORDER: Readonly<Record<DeckKind, number>> = {
   [DECK_KINDS.LESSON]: 0,
-  [DECK_KINDS.EXAM]: 1,
-  [DECK_KINDS.OWN]: 2,
-  [DECK_KINDS.VIDEO]: 3,
+  [DECK_KINDS.OWN]: 1,
+  [DECK_KINDS.VIDEO]: 2,
 };
 
-/** Every deck the learner has cards in: video lessons first, then exams (each by title), the learner's own words, and one per video of theirs last. */
+/** Every deck the learner has cards in: video lessons first (by title), then the learner's own words, and one per video of theirs last. */
 export function reviewDecks(
-  store: ReviewStore & {
-    videoLessons: readonly { id: string; title: string }[];
-    standaloneAssessments: readonly { id: string; revisions: readonly { title: string }[] }[];
-  },
+  store: ReviewStore & { videoLessons: readonly { id: string; title: string }[] },
   learnerId: string,
   now: string,
   zone: string = viewerTimeZone(),
@@ -156,40 +151,27 @@ export function reviewDecks(
   const dayEnd = studyDayStart(addDays(studyDayOf(now, zone), 1), zone);
   const decks = new Map<string, ReviewDeck>();
   for (const card of learnerCards(store, learnerId)) {
-    // A card sits in its home deck and in every exam deck it has a source from, so an exam whose terms
-    // all joined existing cards still has its deck.
-    for (const deckId of cardDeckIds(card)) {
-      const lesson = store.videoLessons.find((item) => item.id === deckId);
-      const exam = store.standaloneAssessments.find((item) => item.id === deckId);
-      const examTitle = exam?.revisions.at(-1)?.title;
-      const kind =
-        deckId === OWN_DECK_ID
-          ? DECK_KINDS.OWN
-          : deckId === card.deckId && card.sentence
-            ? DECK_KINDS.VIDEO
-            : lesson
-              ? DECK_KINDS.LESSON
-              : examTitle !== undefined
-                ? DECK_KINDS.EXAM
-                : DECK_KINDS.OWN;
-      // A source's exam that no longer exists makes no deck; only a home deck may fall back to "own".
-      if (deckId !== card.deckId && kind !== DECK_KINDS.EXAM) continue;
-      const deck = decks.get(deckId) ?? {
-        id: deckId,
-        kind,
-        title:
-          kind === DECK_KINDS.VIDEO
-            ? (card.sentence?.videoTitle ?? null)
-            : (lesson?.title ?? (kind === DECK_KINDS.EXAM ? (examTitle ?? null) : null)),
-        due: 0,
-        fresh: 0,
-        total: 0,
-      };
-      deck.total += 1;
-      if (card.state === REVIEW_STATES.NEW && !isBuried(card, now)) deck.fresh += 1;
-      else if (ACTIVE.has(card.state) && effectiveDue(card) < dayEnd) deck.due += 1;
-      decks.set(deckId, deck);
-    }
+    const lesson = store.videoLessons.find((item) => item.id === card.deckId);
+    const kind =
+      card.deckId === OWN_DECK_ID
+        ? DECK_KINDS.OWN
+        : card.sentence
+          ? DECK_KINDS.VIDEO
+          : lesson
+            ? DECK_KINDS.LESSON
+            : DECK_KINDS.OWN;
+    const deck = decks.get(card.deckId) ?? {
+      id: card.deckId,
+      kind,
+      title: kind === DECK_KINDS.VIDEO ? (card.sentence?.videoTitle ?? null) : (lesson?.title ?? null),
+      due: 0,
+      fresh: 0,
+      total: 0,
+    };
+    deck.total += 1;
+    if (card.state === REVIEW_STATES.NEW && !isBuried(card, now)) deck.fresh += 1;
+    else if (ACTIVE.has(card.state) && effectiveDue(card) < dayEnd) deck.due += 1;
+    decks.set(card.deckId, deck);
   }
   return [...decks.values()].toSorted(
     (a, b) => DECK_ORDER[a.kind] - DECK_ORDER[b.kind] || (a.title ?? "").localeCompare(b.title ?? ""),
