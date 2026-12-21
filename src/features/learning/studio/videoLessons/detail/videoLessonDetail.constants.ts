@@ -1,5 +1,7 @@
 import {
+  QUIZ_STANDINGS,
   ROSTER_STATUSES,
+  type QuizStanding,
   type RosterStatus,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { SELF_RATINGS, type SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
@@ -8,9 +10,18 @@ export const ROSTER_BADGES = {
   [ROSTER_STATUSES.OVERDUE]: "error",
   [ROSTER_STATUSES.NOT_STARTED]: "neutral",
   [ROSTER_STATUSES.STARTED]: "info",
+  [ROSTER_STATUSES.QUIZ_MISSED]: "error",
   [ROSTER_STATUSES.COMPLETED_LATE]: "warning",
   [ROSTER_STATUSES.COMPLETED]: "success",
 } as const satisfies Record<RosterStatus, string>;
+
+/** The words for where a student stands with the exam; without one there is nothing to say. */
+export const QUIZ_LABELS = {
+  [QUIZ_STANDINGS.NONE]: null,
+  [QUIZ_STANDINGS.WAITING]: "quizPending",
+  [QUIZ_STANDINGS.HANDED_IN]: "quizHandedIn",
+  [QUIZ_STANDINGS.MISSED]: "quizMissed",
+} as const satisfies Record<QuizStanding, string | null>;
 
 export const SELF_RATING_BADGES = {
   [SELF_RATINGS.HARD]: "error",

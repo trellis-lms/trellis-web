@@ -1,3 +1,4 @@
+import { isFinishedLate } from "./lateness.utils";
 import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { LearnerDelivery } from "./assessmentRuntime.selectors";
 import {
@@ -27,6 +28,10 @@ export type LearnerRound = {
   /** The hand-in to read the result from, and when it was handed in, once there is one. */
   attemptId?: string;
   submittedAt?: string;
+  /** Finished after the due date. */
+  isLate?: boolean;
+  /** A video lesson whose steps are done but whose exam closed without this student's paper. */
+  isQuizMissed?: boolean;
 };
 export type LearnerResult = {
   attemptId: string;
@@ -36,6 +41,7 @@ export type LearnerResult = {
   classId: string | undefined;
   className: string | undefined;
   submittedAt: string;
+  isLate: boolean;
   status: LearnerResultStatus;
   score?: number;
   maximum?: number;
@@ -80,7 +86,11 @@ export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: st
         dueAt: delivery.dueAt,
         status: statusOf(delivery, now),
         ...(submitted
-          ? { attemptId: submitted.id, submittedAt: submitted.submittedAt ?? submitted.startedAt ?? "" }
+          ? {
+              attemptId: submitted.id,
+              submittedAt: submitted.submittedAt ?? submitted.startedAt ?? "",
+              isLate: isFinishedLate(submitted.submittedAt, delivery.dueAt),
+            }
           : {}),
       };
     })
@@ -108,6 +118,7 @@ export function learnerResults(deliveries: readonly LearnerDelivery[]): LearnerR
             classId: delivery.classId,
             className: delivery.className,
             submittedAt: attempt.submittedAt ?? attempt.startedAt ?? "",
+            isLate: isFinishedLate(attempt.submittedAt, delivery.dueAt),
             status: released ? RESULT.RELEASED : RESULT.WAITING,
             ...(released ? { score: attempt.score, maximum: attempt.maximum } : {}),
           };

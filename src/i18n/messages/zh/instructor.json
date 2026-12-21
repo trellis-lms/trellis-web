@@ -457,7 +457,7 @@
     },
     "stats": {
       "rounds": "考试场次",
-      "handedIn": "已提交",
+      "handedIn": "已交试卷",
       "average": "平均分（10 分制）",
       "videos": "已完成视频课"
     },
@@ -923,7 +923,8 @@
       "noComment": "暂无评语",
       "openAttempt": "查看答卷",
       "emptyTitle": "本次考试暂无学生",
-      "emptyDescription": "分享链接或分配班级，学生即可开始作答。"
+      "emptyDescription": "分享链接或分配班级，学生即可开始作答。",
+      "late": "迟交"
     },
     "nameCheck": "请输入有效名称和模式。",
     "audienceCheck": "请至少选择一名已加入且符合条件的学生。",

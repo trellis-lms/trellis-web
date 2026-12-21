@@ -23,7 +23,7 @@ export function ClassVideoLessons({ cohortId }: { cohortId: string }) {
   const rows = assignmentsForCohort(preview.model, cohortId).flatMap((assignment) => {
     const lesson = assignedLesson(preview.model, assignment);
     if (!lesson) return [];
-    const roster = assignmentRoster(preview.model, assignment, lesson).filter(
+    const roster = assignmentRoster(preview.model, assignment, lesson, preview.classNow).filter(
       (row) => row.cohort.id === cohortId,
     );
     return [

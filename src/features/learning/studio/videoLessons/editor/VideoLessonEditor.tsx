@@ -66,7 +66,7 @@ function Editor({ lesson }: { lesson: VideoLesson }) {
     [error, setError] = useState<InstructorError | null>(null);
   const player = useYouTubePlayer(content.videoId, t("playerLabel"));
   const { isPlaying, positionMs } = player.state;
-  const working = lesson.isDraft ? 0 : studentsWorkingOn(preview.model, lesson);
+  const working = lesson.isDraft ? 0 : studentsWorkingOn(preview.model, lesson, preview.classNow);
   const savedAt = lesson.isDraft ? lesson.updatedAt : lesson.pending?.at;
   const isBlocked = player.state.error === PLAYER_ERROR_KINDS.NOT_EMBEDDABLE;
   const missing = !content.title.trim()

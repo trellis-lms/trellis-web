@@ -2,6 +2,7 @@
 import { SESSION_SORT as SORT } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
@@ -31,6 +32,7 @@ import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext
 import { ParticipantViaBadge } from "./ParticipantViaBadge";
 import { ParticipantContact } from "./ParticipantContact";
 import { AttemptFlags } from "../results/AttemptFlags";
+import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionParticipants({ session }: { session: AssessmentSession }) {
@@ -168,6 +170,9 @@ export function SessionParticipants({ session }: { session: AssessmentSession })
                   {t(`participation.${state}`)}
                   <ParticipantViaBadge via={p.via} />
                   <ParticipantContact participant={p} attempt={attempt} />
+                  {isFinishedLate(attempt?.submittedAt, session.settings.dueAt) ? (
+                    <Badge variant="warning" label={t("hub.late")} />
+                  ) : null}
                   <AttemptFlags attempt={attempt} />
                 </p>
                 {!p.via ? (

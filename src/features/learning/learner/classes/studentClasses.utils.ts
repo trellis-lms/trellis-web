@@ -1,6 +1,9 @@
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
-import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
+import {
+  LEARNER_ROUND_KINDS as KIND,
+  LEARNER_ROUND_STATUSES as STATUS,
+} from "@/entities/learning/assessment/learnerRounds.constants";
 import type { LearnerResult, LearnerRound } from "@/entities/learning/assessment/learnerRounds.selectors";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 
@@ -9,7 +12,9 @@ export const isOpenRound = (round: LearnerRound) => OPEN_STATUSES.has(round.stat
 
 export type StudentFigures = {
   toDo: number;
+  /** Exams handed in; video lessons are counted apart, since only exams are marked. */
   handedIn: number;
+  videosDone: number;
   waiting: number;
   released: number;
   /** Mean of the released papers on the 10-point scale, so papers of different totals compare. */
@@ -34,9 +39,11 @@ export function studentFigures(
     (result): result is LearnerResult & { score: number; maximum: number } =>
       result.score !== undefined && result.maximum !== undefined && result.maximum > 0,
   );
+  const finished = rounds.filter((round) => round.status === STATUS.HANDED_IN);
   return {
     toDo: rounds.filter(isOpenRound).length,
-    handedIn: rounds.filter((round) => round.status === STATUS.HANDED_IN).length,
+    handedIn: finished.filter((round) => round.kind === KIND.EXAM).length,
+    videosDone: finished.filter((round) => round.kind === KIND.VIDEO).length,
     waiting: results.length - scored.length,
     released: scored.length,
     average: scored.length

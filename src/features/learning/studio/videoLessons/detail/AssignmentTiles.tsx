@@ -1,6 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import { VIDEO_PROGRESS_STATES as STATE } from "@/entities/instructor/videoLessons/videoLessons.constants";
+import {
+  ROSTER_STATUSES,
+  VIDEO_PROGRESS_STATES as STATE,
+} from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
   dictationAverage,
   type RosterStanding,
@@ -27,9 +30,7 @@ export function AssignmentTiles({ rows }: { rows: readonly RosterStanding[] }) {
       key: "working",
       icon: Clock3,
       tone: "bg-info-subtle",
-      value: String(
-        rows.filter((row) => row.state === STATE.STARTED && !REMINDED_STATUSES.has(row.status)).length,
-      ),
+      value: String(rows.filter((row) => row.status === ROSTER_STATUSES.STARTED).length),
     },
     {
       key: "remind",

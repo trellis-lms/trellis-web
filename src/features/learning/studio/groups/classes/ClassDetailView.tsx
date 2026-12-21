@@ -48,16 +48,13 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
       setConfirm(null);
     } else setError(result.error);
   }
+  const percent = (share: number | null) =>
+    share === null ? "—" : t("percent", { value: Math.round(share * PERCENT) });
   const stats = [
     { key: "students", value: String(group.members.length) },
     { key: "rounds", value: String(insights.rounds.length) },
-    {
-      key: "submissionRate",
-      value:
-        insights.submissionRate === null
-          ? "—"
-          : t("percent", { value: Math.round(insights.submissionRate * PERCENT) }),
-    },
+    { key: "submissionRate", value: percent(insights.submissionRate) },
+    { key: "videoRate", value: percent(insights.videoRate) },
   ] as const;
 
   return (
@@ -129,14 +126,14 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         </p>
       ) : null}
 
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {stats.map((stat) => (
           <div key={stat.key} className="rounded-card border border-border bg-surface p-4">
             <dt className="text-xs text-fg-muted">{t(`stats.${stat.key}`)}</dt>
             <dd className="mt-1 text-2xl font-semibold">{stat.value}</dd>
           </div>
         ))}
-        <div className="rounded-card border border-border bg-surface p-4">
+        <div className="col-span-2 rounded-card border border-border bg-surface p-4 md:col-span-1">
           <dt className="text-xs text-fg-muted">{t("stats.average")}</dt>
           <dd
             className={`mt-1 text-2xl font-semibold ${average === null ? "text-fg-muted" : scoreTone(average, GRADE_SCALE)}`}
@@ -164,7 +161,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                   return (
                     <li
                       key={member.id}
-                      className="grid min-w-0 gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_9rem_5rem_auto] sm:items-center"
+                      className="grid min-w-0 gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_10rem_5rem_auto] sm:items-center"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <Avatar name={member.name} size="sm" />
@@ -196,6 +193,11 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                             member.assigned && member.submitted === member.assigned ? "success" : "accent"
                           }
                         />
+                        {member.videosAssigned ? (
+                          <span className="block text-xs text-fg-muted">
+                            {t("videosFinished", { done: member.videosDone, total: member.videosAssigned })}
+                          </span>
+                        ) : null}
                       </span>
                       <span
                         className={`text-sm font-semibold ${grade === null ? "text-fg-muted" : scoreTone(grade, GRADE_SCALE)}`}

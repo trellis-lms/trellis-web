@@ -4,17 +4,18 @@
   "stats": {
     "label": "Số liệu của bạn",
     "toDo": "Cần làm",
-    "handedIn": "Đã nộp",
+    "handedIn": "Đề đã nộp",
     "waiting": "Chờ kết quả",
     "average": "Điểm TB (thang 10)",
-    "rounds": "Đề đã giao"
+    "rounds": "Bài đã giao",
+    "videosDone": "Video đã xong"
   },
   "home": {
     "greeting": "Chào {name}",
     "title": "Tuần này của bạn",
-    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {due, plural, =0 {không có bài cần làm} other {# đề cần làm}}",
+    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {due, plural, =0 {không có bài cần làm} other {# bài cần làm}}",
     "toDoTitle": "Cần làm",
-    "toDoEmpty": "Hiện chưa có bài cần làm. Đề mới giáo viên giao sẽ hiện ở đây.",
+    "toDoEmpty": "Hiện chưa có bài cần làm. Bài mới giáo viên giao sẽ hiện ở đây.",
     "seeAssignments": "Tất cả bài được giao",
     "upcomingTitle": "Sắp tới",
     "resultsTitle": "Kết quả mới",
@@ -57,8 +58,8 @@
     "teacherNote": "Hỏi về lớp này trong mục Tin nhắn.",
     "classmatesTitle": "Bạn cùng lớp",
     "you": "Bạn",
-    "examsTitle": "Các đề thi của lớp",
-    "examsEmpty": "Giáo viên chưa giao đề nào cho lớp này.",
+    "examsTitle": "Bài được giao của lớp",
+    "examsEmpty": "Giáo viên chưa giao bài nào cho lớp này.",
     "unavailable": "Danh sách lớp hiển thị trong bản xem thử dữ liệu mẫu.",
     "message": "Nhắn giáo viên"
   }

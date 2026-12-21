@@ -286,7 +286,8 @@
     "notStarted": "Not opened",
     "started": "In progress",
     "completedLate": "Finished late",
-    "completed": "Finished"
+    "completed": "Finished",
+    "quizMissed": "Exam missed"
   },
   "detail": {
     "notFoundTitle": "Video lesson not found",
@@ -362,7 +363,8 @@
     "untitled": "Untitled lesson",
     "draftTitle": "This lesson is still a draft",
     "draftNote": "Check it and save it, then you can assign it.",
-    "pinnedNote": "This class works on the version from before your edits. The new one is used the next time you assign it."
+    "pinnedNote": "This class works on the version from before your edits. The new one is used the next time you assign it.",
+    "quizMissed": "Exam missed"
   },
   "student": {
     "playerLabel": "Lesson video",
@@ -439,9 +441,12 @@
       "allGood": "No sentence gave you trouble.",
       "openQuiz": "Take the exam",
       "toAssignments": "Back to assignments",
-      "redo": "Practise the hard ones"
+      "redo": "Practise the hard ones",
+      "noteQuizMissed": "“{name}” closed before you handed it in, so this lesson is marked as missing its exam."
     },
-    "playVideo": "Play the video"
+    "playVideo": "Play the video",
+    "lateBadge": "Late",
+    "quizMissedBadge": "Exam missed"
   },
   "classSection": {
     "title": "Video lessons",

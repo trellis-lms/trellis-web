@@ -153,12 +153,13 @@ Lớp · tên bài                          hạn 23:00 9/12 · còn 2 ngày
 - Tốc độ 0,5–1,5×. Trên máy tính có phím tắt, ghi ngay dưới các nút.
 - **Điện thoại:** video thu gọn ghim trên, một câu ở giữa, nút chính ghim dưới trong tầm ngón cái, cao ít nhất 44 px. Ô gõ không bị bàn phím che.
 
-| Trạng thái            | Thấy gì                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| Chưa mở               | Giờ mở, số câu, thời gian ước tính, từ vựng để xem trước                                            |
-| Quá hạn, chưa xong    | Vẫn làm được, nhãn "Nộp muộn"                                                                       |
-| Video không phát được | Nói lý do; vẫn nghe chép và xem câu bằng giọng đọc của trình duyệt; giáo viên thấy bài bị lỗi video |
-| Mất mạng              | Câu vừa làm được giữ lại và gửi lại sau                                                             |
+| Trạng thái              | Thấy gì                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| Chưa mở                 | Giờ mở, số câu, thời gian ước tính, từ vựng để xem trước                                            |
+| Quá hạn, chưa xong      | Vẫn làm được, nhãn "Quá hạn"; xong thì thêm nhãn "Nộp muộn"                                         |
+| Đủ các bước, đề đã đóng | Nhãn "Thiếu đề" và lý do; không còn nút làm đề                                                      |
+| Video không phát được   | Nói lý do; vẫn nghe chép và xem câu bằng giọng đọc của trình duyệt; giáo viên thấy bài bị lỗi video |
+| Mất mạng                | Câu vừa làm được giữ lại và gửi lại sau                                                             |
 
 ### 4.7 Hoàn thành
 
@@ -170,16 +171,22 @@ Lớp · tên bài                          hạn 23:00 9/12 · còn 2 ngày
 
 ## 5. Quy tắc nghiệp vụ backend sẽ theo
 
-| #   | Quy tắc                                                                                                                    |
-| --- | -------------------------------------------------------------------------------------------------------------------------- |
-| R1  | Bước xong khi mọi câu chính xong: đã phát, đã tự chấm, đã chép ít nhất một lần                                             |
-| R2  | Câu tự chấm Khó, chép dưới 60%, hoặc hai lần liền chưa chắc thì thành thẻ ôn; mỗi em một thẻ cho một câu (luật của TL-215) |
-| R3  | Bài đã giao giữ nguyên bản nội dung lúc giao                                                                               |
-| R4  | Giáo viên thấy tự chấm, điểm chép và số lần thử; không có bản ghi âm                                                       |
-| R5  | "Câu cả lớp còn yếu": từ 3 em trở lên đã luyện câu đó và ít nhất 2 em yếu, xếp theo tỉ lệ em có kết quả yếu                |
-| R6  | Video cấm phát ở trang khác thì không giao được                                                                            |
-| R8  | Phiên âm nằm dưới từ, ở mọi màn hình có phiên âm                                                                           |
-| R7  | Sau hạn vẫn làm được và được đánh dấu nộp muộn                                                                             |
+| #   | Quy tắc                                                                                                                                                                                                     |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | Bước xong khi mọi câu chính xong: đã phát, đã tự chấm, đã chép ít nhất một lần                                                                                                                              |
+| R2  | Câu tự chấm Khó, chép dưới 60%, hoặc hai lần liền chưa chắc thì thành thẻ ôn; mỗi em một thẻ cho một câu (luật của TL-215)                                                                                  |
+| R3  | Bài đã giao giữ nguyên bản nội dung lúc giao                                                                                                                                                                |
+| R4  | Giáo viên thấy tự chấm, điểm chép và số lần thử; không có bản ghi âm                                                                                                                                        |
+| R5  | "Câu cả lớp còn yếu": từ 3 em trở lên đã luyện câu đó và ít nhất 2 em yếu, xếp theo tỉ lệ em có kết quả yếu                                                                                                 |
+| R6  | Video cấm phát ở trang khác thì không giao được                                                                                                                                                             |
+| R7  | Sau hạn vẫn làm được và được đánh dấu "Nộp muộn". Trễ hay không tính theo việc xong sau cùng: các bước hoặc đề cuối bài                                                                                     |
+| R8  | Phiên âm nằm dưới từ, ở mọi màn hình có phiên âm                                                                                                                                                            |
+| R9  | Đề cuối bài bị huỷ thì bài học không còn đòi nộp đề. Đề đã đóng mà em làm đủ các bước nhưng chưa nộp thì ghi "Thiếu đề": không tính là xong, không còn trong việc cần làm và không nằm trong danh sách nhắc |
+| R10 | Học sinh vào lớp sau được nhận cả bài học video lẫn các đề còn nhận bài của lớp. Đề giao riêng cho vài em thì không                                                                                         |
+| R11 | Đề thi nhận bài sau hạn cũng ghi "Nộp muộn", ở cả phía giáo viên và học sinh                                                                                                                                |
+| R12 | Số đề đã nộp và số video đã xong đếm riêng. Điểm nghe chép không tính vào điểm trung bình                                                                                                                   |
+| R13 | Một ngày có chấm ít nhất một câu nói theo hoặc nghe chép cũng được tính vào chuỗi ngày học                                                                                                                  |
+| R14 | Giáo viên nhắc làm đề và nhắc làm video bằng cùng một hộp; học sinh thấy ở chuông. Chỉ nhắc được khi đề đang mở, và khách làm bài qua đường dẫn không có chuông                                             |
 
 ## 6. Dữ liệu mẫu
 

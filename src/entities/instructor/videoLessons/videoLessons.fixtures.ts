@@ -11,6 +11,7 @@ import {
   SELF_RATINGS,
   type SelfRating,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { CLOSED_QUIZ_NAMES } from "../sessions/classroomStory.fixtures";
 import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
@@ -197,7 +198,83 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       },
     ),
   );
-  return addReviewStory(addAuthoringLessons(addIeltsLessons(reminded, owner), owner), owner);
+  return addReviewStory(
+    addAuthoringLessons(addFinishedLesson(addIeltsLessons(reminded, owner), owner), owner),
+    owner,
+  );
+}
+
+const FINISHED = {
+  OPENS_AT: "2026-11-24T01:00:00Z",
+  DUE_AT: "2026-11-30T16:00:00Z",
+  WORKED_AT: "2026-11-27T12:40:00Z",
+} as const;
+
+/**
+ * Last week's lesson of the reading club, over by now. Two students finished it with its exam, Minh Anh
+ * did every step but missed the exam, one stopped half way and one never opened it.
+ */
+function addFinishedLesson(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  // Newest first: the last match is the original lesson, not its revision, which stays unassigned.
+  const sintel = model.videoLessons.findLast((lesson) => lesson.videoId === STORY.SINTEL);
+  if (!sintel) return model;
+  const assigned = unwrap(
+    applyVideoLessonCommand(
+      model,
+      {
+        kind: A.ASSIGN,
+        lessonId: sintel.id,
+        cohortIds: [STORY.CLASS_READING],
+        opensAt: FINISHED.OPENS_AT,
+        dueAt: FINISHED.DUE_AT,
+        steps: [...VIDEO_STEP_ORDER],
+      },
+      {
+        persona: INSTRUCTOR_PERSONAS.PERSONAL,
+        outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+        userId: owner.id,
+        displayName: owner.name,
+        now: FINISHED.OPENS_AT,
+      },
+    ),
+  );
+  const assignmentId = assigned.videoAssignments[0]?.id ?? "";
+  const next = withClosedQuiz(assigned, assignmentId, CLOSED_QUIZ_NAMES.READING);
+  const work = [
+    ...workOf(sintel, assignmentId, STUDENTS.HANA, {
+      watched: 4,
+      said: [GOOD, GOOD, OK, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.MAI, {
+      watched: 4,
+      said: [OK, GOOD, GOOD, OK],
+      missed: [1, 0, 0, 1],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.MINH_ANH, {
+      watched: 4,
+      said: [GOOD, OK, GOOD, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.KHOA, { watched: 2, said: [OK] }),
+  ];
+  return work.reduce(
+    (current, [learnerId, command]) =>
+      unwrap(applyVideoProgress(current, command, learnerId, FINISHED.WORKED_AT)),
+    next,
+  );
+}
+
+/** A lesson can only be given with an exam that still takes papers; this one closed since. */
+function withClosedQuiz(model: InstructorModel, assignmentId: string, quizName: string): InstructorModel {
+  const quiz = model.assessmentSessions.find((session) => session.settings.name === quizName);
+  if (!quiz) throw new Error("Missing sample exam");
+  return {
+    ...model,
+    videoAssignments: model.videoAssignments.map((assignment) =>
+      assignment.id === assignmentId ? { ...assignment, quizSessionId: quiz.id } : assignment,
+    ),
+  };
 }
 
 const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";
@@ -261,7 +338,14 @@ const IELTS = {
   SECOND_DUE_AT: "2026-12-10T16:00:00Z",
   SECOND_WORKED_AT: "2026-12-02T14:00:00Z",
 } as const;
-const IELTS_STUDENTS = { NAM: "1041", TAM: "1042", CHAU: "1043", TUAN: "1044", SAM: "1005" } as const;
+const IELTS_STUDENTS = {
+  NAM: "1041",
+  TAM: "1042",
+  CHAU: "1043",
+  TUAN: "1044",
+  SAM: "1005",
+  PRIYA: "1012",
+} as const;
 const SPEAKING_TITLE = "Tears of Steel · hội thoại ngắn";
 const SPEAKING_KEY_CUES = [3, 6, 10, 15];
 const SINTEL_REVISION_KEY_CUES = [1, 3, 5, 9];
@@ -303,6 +387,7 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
     ),
   );
   const overdue = next.videoAssignments[0]?.id ?? "";
+  next = withClosedQuiz(next, overdue, CLOSED_QUIZ_NAMES.IELTS);
   next = unwrap(
     applyVideoLessonCommand(
       next,
@@ -328,6 +413,12 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
     }),
     ...workOf(sintel, overdue, IELTS_STUDENTS.TAM, { watched: 4, said: [OK, HARD], missed: [0, 6] }),
     ...workOf(sintel, overdue, IELTS_STUDENTS.CHAU, { watched: 1 }),
+    // Did every step but was absent from the exam the lesson ends with.
+    ...workOf(sintel, overdue, IELTS_STUDENTS.PRIYA, {
+      watched: 4,
+      said: [GOOD, GOOD, OK, OK],
+      missed: [0, 0, 2, 1],
+    }),
   ];
   const lateWork = workOf(sintel, overdue, IELTS_STUDENTS.SAM, {
     watched: 4,

@@ -457,7 +457,7 @@
     },
     "stats": {
       "rounds": "Đề đã giao",
-      "handedIn": "Đã nộp",
+      "handedIn": "Đề đã nộp",
       "average": "Điểm trung bình (thang 10)",
       "videos": "Bài học video xong"
     },
@@ -923,7 +923,8 @@
       "noComment": "Chưa có nhận xét",
       "openAttempt": "Xem bài làm",
       "emptyTitle": "Chưa có học sinh nào trong đề đã giao",
-      "emptyDescription": "Chia sẻ đường dẫn hoặc giao đề cho lớp để học sinh bắt đầu làm bài."
+      "emptyDescription": "Chia sẻ đường dẫn hoặc giao đề cho lớp để học sinh bắt đầu làm bài.",
+      "late": "Nộp muộn"
     },
     "nameCheck": "Nhập tên và chế độ hợp lệ.",
     "audienceCheck": "Chọn ít nhất một học sinh đã ghi danh đủ điều kiện.",

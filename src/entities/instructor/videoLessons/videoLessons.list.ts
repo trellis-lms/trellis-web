@@ -72,7 +72,7 @@ export function lessonListItems(model: InstructorModel, ownerId: string, nowIso:
         lesson,
         status,
         current,
-        figures: lessonFigures(model, lesson),
+        figures: lessonFigures(model, lesson, nowIso),
         overdue: assignments
           .flatMap((item) => assignmentStandings(model, item, assignedLesson(model, item) ?? lesson, nowIso))
           .filter((row) => row.status === ROSTER_STATUSES.OVERDUE).length,

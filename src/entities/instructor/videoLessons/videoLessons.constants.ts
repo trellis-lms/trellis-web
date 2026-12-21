@@ -64,11 +64,26 @@ export const ROSTER_STATUSES = {
   OVERDUE: "overdue",
   NOT_STARTED: "notStarted",
   STARTED: "started",
+  QUIZ_MISSED: "quizMissed",
   COMPLETED_LATE: "completedLate",
   COMPLETED: "completed",
 } as const;
 export type RosterStatus = (typeof ROSTER_STATUSES)[keyof typeof ROSTER_STATUSES];
+/** Finished counts whether or not it was on time. */
+export const FINISHED_STATUSES: ReadonlySet<RosterStatus> = new Set([
+  ROSTER_STATUSES.COMPLETED,
+  ROSTER_STATUSES.COMPLETED_LATE,
+]);
 export const ROSTER_ORDER: readonly RosterStatus[] = Object.values(ROSTER_STATUSES);
+
+/** Where a student stands with the exam a lesson ends with; `none` also covers an exam the teacher cancelled. */
+export const QUIZ_STANDINGS = {
+  NONE: "none",
+  WAITING: "waiting",
+  HANDED_IN: "handedIn",
+  MISSED: "missed",
+} as const;
+export type QuizStanding = (typeof QUIZ_STANDINGS)[keyof typeof QUIZ_STANDINGS];
 
 /** With fewer students a "weak sentence" would say more about one person than about the class. */
 export const WEAK_SENTENCE_MIN_STUDENTS = 3;

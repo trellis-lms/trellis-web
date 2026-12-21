@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -7,6 +9,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import {
+  QUIZ_STANDINGS as QUIZ,
   VIDEO_PROGRESS_ACTIONS as PA,
   VIDEO_STEPS,
   type VideoStep,
@@ -19,9 +22,11 @@ import {
   isSentenceDone,
   isStepDone,
   progressOf,
-  quizHandedIn,
+  quizRecord,
+  finishedAt,
   sentencesDone,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { PlayerFrame } from "@/features/learning/learner/video/components/PlayerFrame";
@@ -36,12 +41,19 @@ import { LessonFinished } from "./LessonFinished";
 import { LessonSentenceList } from "./LessonSentenceList";
 import { LessonStepBar } from "./LessonStepBar";
 import { LessonWords } from "./LessonWords";
-import { SpeakPanel } from "./SpeakPanel";
 import { useLessonAudio } from "./useLessonAudio";
 import { VideoLossNotice } from "./VideoLossNotice";
 import { PANEL_CLASS, PLAY_ONCE } from "./videoLessonWork.constants";
 import { WatchPanel } from "./WatchPanel";
-import { WritePanel } from "./WritePanel";
+
+const PanelSkeleton = () => <Skeleton className="h-80 w-full rounded-card" />;
+// The later steps load when the student reaches them; the video and the first step come first.
+const SpeakPanel = dynamic(() => import("./SpeakPanel").then((module) => module.SpeakPanel), {
+  loading: PanelSkeleton,
+});
+const WritePanel = dynamic(() => import("./WritePanel").then((module) => module.WritePanel), {
+  loading: PanelSkeleton,
+});
 
 const WORDS_TAB = "words";
 const RESULT_TAB = "result";
@@ -113,9 +125,12 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
   const isOpen = now >= Date.parse(assignment.opensAt);
   const stepsComplete = isAssignmentComplete(assignment, lesson, progress);
   const quiz = findQuiz(preview.model, assignment);
-  const quizDone = quizHandedIn(preview.model, assignment, learnerId);
-  const isComplete = stepsComplete && quizDone;
-  const isOverdue = !isComplete && now > Date.parse(assignment.dueAt);
+  const quizWork = quizRecord(preview.model, assignment, learnerId, preview.classNow);
+  const isQuizMissed = stepsComplete && quizWork.standing === QUIZ.MISSED;
+  const isComplete =
+    stepsComplete && (quizWork.standing === QUIZ.NONE || quizWork.standing === QUIZ.HANDED_IN);
+  const isLate = isComplete && isFinishedLate(finishedAt(progress, quizWork), assignment.dueAt);
+  const isOverdue = !isComplete && !isQuizMissed && now > Date.parse(assignment.dueAt);
   const total = lesson.keyCueIndexes.length;
   const savedIds = progress?.savedWordIds ?? [];
 
@@ -197,6 +212,8 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
           </div>
           <p className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted sm:text-sm">
             {isComplete ? <Badge variant="success" label={t("completedBadge")} /> : null}
+            {isLate ? <Badge variant="warning" label={t("lateBadge")} /> : null}
+            {isQuizMissed ? <Badge variant="error" label={t("quizMissedBadge")} /> : null}
             {isOverdue ? <Badge variant="error" label={t("overdueBadge")} /> : null}
             {isOverdue
               ? t("overdue", { date: formatDateTime(assignment.dueAt, locale) })
@@ -321,7 +338,8 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
               <LessonFinished
                 lesson={lesson}
                 progress={progress}
-                quiz={quizDone ? undefined : quiz}
+                quiz={isComplete ? undefined : quiz}
+                isQuizMissed={isQuizMissed}
                 onRedo={(next) => setView({ tab: lastStep, position: next })}
               />
             )}

@@ -28,6 +28,7 @@ import { RemindDialog } from "../../shared/reminders/RemindDialog";
 import { StudentResultDrawer } from "./StudentResultDrawer";
 import {
   PANEL_CLASS,
+  QUIZ_LABELS,
   REMINDED_STATUSES,
   ROSTER_BADGES,
   ROSTER_PAGE_SIZE,
@@ -94,6 +95,7 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
             {(page) => (
               <ul className="divide-y divide-border">
                 {page.map((row) => {
+                  const quizLabel = QUIZ_LABELS[row.quiz];
                   const average = dictationAverage(row.progress);
                   const counts = VIDEO_STEP_ORDER.map((step) => ({
                     step,
@@ -117,12 +119,12 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
                               {row.progress
                                 ? t("lastActive", {
                                     date: formatDate(
-                                      row.progress.completedAt ?? row.progress.updatedAt,
+                                      row.finishedAt ?? row.progress.completedAt ?? row.progress.updatedAt,
                                       locale,
                                     ),
                                   })
                                 : t("notOpened")}
-                              {quiz ? ` · ${t(row.quizDone ? "quizHandedIn" : "quizPending")}` : ""}
+                              {quizLabel ? ` · ${t(quizLabel)}` : ""}
                             </span>
                           </span>
                           <span className="shrink-0 sm:hidden">
@@ -186,7 +188,6 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
           row={open}
           lesson={lesson}
           assignment={assignment}
-          hasQuiz={quiz !== undefined}
           onClose={() => setOpenId(null)}
         />
       ) : null}

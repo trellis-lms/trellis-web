@@ -286,7 +286,8 @@
     "notStarted": "Chưa mở",
     "started": "Đang làm",
     "completedLate": "Nộp muộn",
-    "completed": "Hoàn thành"
+    "completed": "Hoàn thành",
+    "quizMissed": "Thiếu đề"
   },
   "detail": {
     "notFoundTitle": "Không tìm thấy bài học video",
@@ -362,7 +363,8 @@
     "untitled": "Bài chưa đặt tên",
     "draftTitle": "Bài này còn là bản nháp",
     "draftNote": "Xem lại và lưu bài, rồi bạn giao được cho lớp.",
-    "pinnedNote": "Lớp này làm bản trước khi bạn sửa bài. Bản mới dùng cho lần giao sau."
+    "pinnedNote": "Lớp này làm bản trước khi bạn sửa bài. Bản mới dùng cho lần giao sau.",
+    "quizMissed": "Không nộp đề"
   },
   "student": {
     "playerLabel": "Video bài học",
@@ -439,9 +441,12 @@
       "allGood": "Bạn không vướng câu nào.",
       "openQuiz": "Làm đề thi",
       "toAssignments": "Về bài được giao",
-      "redo": "Luyện lại câu yếu"
+      "redo": "Luyện lại câu yếu",
+      "noteQuizMissed": "Đề “{name}” đã đóng khi bạn chưa nộp, nên bài này ghi là thiếu đề."
     },
-    "playVideo": "Phát video"
+    "playVideo": "Phát video",
+    "lateBadge": "Nộp muộn",
+    "quizMissedBadge": "Thiếu đề"
   },
   "classSection": {
     "title": "Bài học video",

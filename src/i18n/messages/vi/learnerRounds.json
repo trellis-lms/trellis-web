@@ -32,7 +32,10 @@
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waiting": "Chờ kết quả",
     "completed": "Đã hoàn thành",
-    "completedAt": "Hoàn thành lúc {date}"
+    "completedAt": "Hoàn thành lúc {date}",
+    "late": "Nộp muộn",
+    "quizMissed": "Thiếu đề",
+    "quizMissedNote": "Đề cuối bài đã đóng"
   },
   "detail": {
     "window": "Mở {opens} · đóng {closes}",
@@ -82,7 +85,8 @@
     },
     "handedInAt": "Nộp lúc {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waitingBadge": "Chờ công bố kết quả"
+    "waitingBadge": "Chờ công bố kết quả",
+    "late": "Nộp muộn"
   },
   "result": {
     "score": "Điểm",

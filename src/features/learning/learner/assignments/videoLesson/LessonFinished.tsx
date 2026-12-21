@@ -7,7 +7,7 @@ import { dictationAverage, isSentenceWeak } from "@/entities/instructor/videoLes
 import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { CircleCheck, FileText, RotateCcw } from "@/ui/icons/lucide";
+import { CircleAlert, CircleCheck, FileText, RotateCcw } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { ACTION_BAR_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
 
@@ -16,14 +16,16 @@ const RATING_COUNT = 3;
 type Props = {
   lesson: VideoLesson;
   progress: VideoProgress | undefined;
-  /** The exam still to hand in, or undefined when there is none left. */
+  /** The exam without this student's paper, or undefined when there is none. */
   quiz: AssessmentSession | undefined;
+  /** That exam is over, so it can no longer be handed in. */
+  isQuizMissed: boolean;
   /** Opens the first sentence worth another go, at its position in the lesson. */
   onRedo: (position: number) => void;
 };
 
 /** What the student got done, which sentences come back in Review, and the one thing to do next. */
-export function LessonFinished({ lesson, progress, quiz, onRedo }: Props) {
+export function LessonFinished({ lesson, progress, quiz, isQuizMissed, onRedo }: Props) {
   const t = useTranslations("videoLessons.student.finished"),
     tRatings = useTranslations("videoStudy.shadowing.ratings");
   const average = dictationAverage(progress);
@@ -41,13 +43,21 @@ export function LessonFinished({ lesson, progress, quiz, onRedo }: Props) {
   ];
   return (
     <section className={cn(PANEL_CLASS, "flex flex-col")} aria-labelledby="lesson-finished">
-      <header className="flex items-start gap-3 rounded-t-card bg-success-subtle px-4 py-4">
-        <Icon icon={CircleCheck} size="md" color="success" />
+      <header
+        className={`flex items-start gap-3 rounded-t-card ${isQuizMissed ? "bg-warning-subtle" : "bg-success-subtle"} px-4 py-4`}
+      >
+        <Icon
+          icon={isQuizMissed ? CircleAlert : CircleCheck}
+          size="md"
+          color={isQuizMissed ? "warning" : "success"}
+        />
         <div className="min-w-0">
           <h2 id="lesson-finished" className="font-semibold">
             {t(quiz ? "titleQuiz" : "title")}
           </h2>
-          <p className="mt-1 text-sm">{quiz ? t("noteQuiz", { name: quiz.settings.name }) : t("note")}</p>
+          <p className="mt-1 text-sm">
+            {quiz ? t(isQuizMissed ? "noteQuizMissed" : "noteQuiz", { name: quiz.settings.name }) : t("note")}
+          </p>
         </div>
       </header>
       <dl className="grid grid-cols-6 gap-2 p-4 sm:grid-cols-5">
@@ -84,7 +94,7 @@ export function LessonFinished({ lesson, progress, quiz, onRedo }: Props) {
       </div>
       <div className={ACTION_BAR_CLASS}>
         <div className="flex flex-col gap-2 sm:flex-row">
-          {quiz ? (
+          {quiz && !isQuizMissed ? (
             <Button
               variant="primary"
               className="sm:flex-1"

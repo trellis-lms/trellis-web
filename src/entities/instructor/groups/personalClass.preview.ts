@@ -12,6 +12,7 @@ import {
   MILLISECONDS_PER_DAY,
   PERSONAL_CLASS_LIMITS,
 } from "./teachingGroups.constants";
+import { seatInOpenRounds } from "../sessions/sessionRoster.preview";
 import { nextInviteCode, normalizeInviteCode } from "./inviteCode.utils";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
 import type { PersonalClassCommand, TeachingCohort } from "./teachingGroups.types";
@@ -154,8 +155,9 @@ export function acceptPersonalClassInvitation(
       ),
     },
   };
-  return {
-    ok: true,
-    model: { ...model, teachingCohorts: model.teachingCohorts.map((item) => (item === group ? next : item)) },
+  const joined = {
+    ...model,
+    teachingCohorts: model.teachingCohorts.map((item) => (item === group ? next : item)),
   };
+  return { ok: true, model: seatInOpenRounds(joined, group.id, learner.id, now) };
 }

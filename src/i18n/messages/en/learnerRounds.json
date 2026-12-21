@@ -32,7 +32,10 @@
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waiting": "Awaiting result",
     "completed": "Completed",
-    "completedAt": "Completed {date}"
+    "completedAt": "Completed {date}",
+    "late": "Late",
+    "quizMissed": "Exam missed",
+    "quizMissedNote": "The closing exam is over"
   },
   "detail": {
     "window": "Opens {opens} · closes {closes}",
@@ -82,7 +85,8 @@
     },
     "handedInAt": "Handed in {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waitingBadge": "Waiting for result"
+    "waitingBadge": "Waiting for result",
+    "late": "Late"
   },
   "result": {
     "score": "Score",

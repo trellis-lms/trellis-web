@@ -10,6 +10,7 @@ import type { AssessmentSource } from "@/entities/learning/assessment/assessment
 import {
   ATTEMPT_STATES,
   MOCK_NETWORK,
+  SESSION_LATE_POLICIES,
   SUBMIT_KINDS,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
@@ -321,7 +322,8 @@ export function withReadingExam(
 export function settingsFor(
   name: string,
   mode: SessionSettings["mode"],
-  window: { opensAt: string; closesAt: string; dueAt?: string },
+  window: Pick<SessionSettings, "opensAt" | "closesAt"> &
+    Partial<Pick<SessionSettings, "dueAt" | "lateSubmission">>,
 ): SessionSettings {
   return { ...defaultSessionSettings(name), ...sessionModePreset(mode), ...window };
 }
@@ -816,12 +818,15 @@ function addReadingClubRounds(
     settingsFor("Web fundamentals · reading check", SESSION_MODES.EXAM, {
       opensAt: "2026-11-21T02:00:00Z",
       closesAt: "2026-11-21T04:00:00Z",
+      // Minh Anh and two classmates hand in after this, so both sides show a late paper.
+      dueAt: "2026-11-21T03:00:00Z",
+      lateSubmission: SESSION_LATE_POLICIES.UNTIL_CLOSE,
     }),
     actor,
   );
   let model = step(check.model, check.id, A.OPEN, actor);
   model = withAttempts(model, check.id, {
-    "1002": { kind: "submitted", correct: 12, at: "2026-11-21T02:50:00Z" },
+    "1002": { kind: "submitted", correct: 12, at: "2026-11-21T03:10:00Z" },
     "1021": { kind: "submitted", correct: 10, at: "2026-11-21T02:55:00Z" },
     "1025": { kind: "submitted", correct: 15, at: "2026-11-21T03:05:00Z" },
     "1026": { kind: "submitted", correct: 7, at: "2026-11-21T03:20:00Z" },

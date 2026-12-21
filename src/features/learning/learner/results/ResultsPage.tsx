@@ -94,8 +94,9 @@ export function ResultsPage() {
                           {item.examTitle}
                         </span>
                       </span>
-                      <span className="text-xs text-fg-muted">
+                      <span className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
                         {t("handedInAt", { date: formatDateTime(item.submittedAt, locale) })}
+                        {item.isLate ? <Badge variant="warning" label={t("late")} /> : null}
                       </span>
                       <span className="text-sm">
                         {item.status === RESULT.RELEASED &&

@@ -1,3 +1,4 @@
+import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import type { LearnerRound } from "@/entities/learning/assessment/learnerRounds.selectors";
 import {
   LEARNER_ROUND_KINDS,
@@ -7,11 +8,16 @@ import { EXERCISE_OUTCOME } from "@/entities/learning/videoPractice/videoPractic
 import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { INSTRUCTOR_ERRORS } from "../model/instructor.constants";
 import { SESSION_STATES } from "../sessions/assessmentSession.constants";
-import { SUBMITTED_STATUSES, participationStatus } from "../sessions/assessmentSession.selectors";
+import {
+  SUBMITTED_STATUSES,
+  participantAttempt,
+  participationStatus,
+} from "../sessions/assessmentSession.selectors";
 import type { AssessmentSession } from "../sessions/assessmentSession.types";
 import type { InstructorError, InstructorModel } from "../model/instructor.types";
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import {
+  QUIZ_STANDINGS as QUIZ,
   ROSTER_ORDER,
   ROSTER_STATUSES as ROSTER,
   STEP_SECONDS_PER_SENTENCE,
@@ -19,6 +25,7 @@ import {
   VIDEO_STEPS,
   WEAK_SENTENCE_MIN_STUDENTS,
   WEAK_SENTENCE_MIN_WEAK,
+  type QuizStanding,
   type RosterStatus,
   type VideoProgressState,
   type VideoStep,
@@ -32,6 +39,7 @@ const QUIZ_EXCLUDED_STATES: ReadonlySet<string> = new Set([
   SESSION_STATES.ARCHIVED,
   SESSION_STATES.CLOSED,
 ]);
+const QUIZ_ENDED_STATES: ReadonlySet<string> = new Set([SESSION_STATES.CLOSED, SESSION_STATES.ARCHIVED]);
 const VIDEO_ERROR_KEYS: readonly string[] = Object.values(INSTRUCTOR_ERRORS);
 
 export type VideoLessonErrorKey = (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS];
@@ -66,12 +74,12 @@ export function assignedLesson(model: InstructorModel, assignment: VideoAssignme
   return lesson && assignment.pinned ? { ...lesson, ...assignment.pinned } : lesson;
 }
 
-/** Students who still have to finish a lesson given to them, over every assignment of it. */
-export function studentsWorkingOn(model: InstructorModel, lesson: VideoLesson): number {
+/** Students with steps of the lesson still to do, over every assignment of it. */
+export function studentsWorkingOn(model: InstructorModel, lesson: VideoLesson, nowIso: string): number {
   const ids = model.videoAssignments
     .filter((item) => item.lessonId === lesson.id)
-    .flatMap((item) => assignmentRoster(model, item, assignedLesson(model, item) ?? lesson))
-    .filter((row) => row.state !== STATE.COMPLETED)
+    .flatMap((item) => assignmentRoster(model, item, assignedLesson(model, item) ?? lesson, nowIso))
+    .filter((row) => !row.isStepsComplete)
     .map((row) => row.learner.id);
   return new Set(ids).size;
 }
@@ -144,15 +152,25 @@ export function dictationAverage(progress: VideoProgress | undefined): number | 
   return scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : undefined;
 }
 
+const quizSettles = (standing: QuizStanding) => standing === QUIZ.NONE || standing === QUIZ.HANDED_IN;
+
 export function progressState(
   assignment: VideoAssignment,
   lesson: VideoLesson,
   progress: VideoProgress | undefined,
-  quizHandedIn = true,
+  quiz: QuizStanding,
 ): VideoProgressState {
-  const stepsDone = Boolean(progress?.completedAt) || isAssignmentComplete(assignment, lesson, progress);
-  if (stepsDone && quizHandedIn) return STATE.COMPLETED;
+  if (isStepsComplete(assignment, lesson, progress) && quizSettles(quiz)) return STATE.COMPLETED;
   return progress ? STATE.STARTED : STATE.NOT_STARTED;
+}
+
+/** Finishing the steps counts from the day it happened, even if the lesson changed after it. */
+function isStepsComplete(
+  assignment: VideoAssignment,
+  lesson: VideoLesson,
+  progress: VideoProgress | undefined,
+): boolean {
+  return Boolean(progress?.completedAt) || isAssignmentComplete(assignment, lesson, progress);
 }
 
 /** Exam rounds that cover every given class and still take hand-ins: what a video lesson may end with. */
@@ -165,24 +183,44 @@ export function quizCandidates(model: InstructorModel, cohortIds: readonly strin
   );
 }
 
+/** The exam the lesson ends with. A cancelled one asks nothing of anybody, so it reads as no exam. */
 export function findQuiz(model: InstructorModel, assignment: VideoAssignment): AssessmentSession | undefined {
-  return assignment.quizSessionId
-    ? model.assessmentSessions.find((session) => session.id === assignment.quizSessionId)
-    : undefined;
+  return model.assessmentSessions.find(
+    (session) => session.id === assignment.quizSessionId && session.state !== SESSION_STATES.CANCELLED,
+  );
 }
 
-/** True when the assignment has no quiz, or the student has handed its paper in. */
-export function quizHandedIn(
+export type QuizRecord = { standing: QuizStanding; submittedAt?: string };
+
+export function quizRecord(
   model: InstructorModel,
   assignment: VideoAssignment,
   learnerId: string,
-): boolean {
+  nowIso: string,
+): QuizRecord {
   const quiz = findQuiz(model, assignment);
-  if (!assignment.quizSessionId) return true;
-  const participant = quiz?.participants.find((p) => p.userId === learnerId);
-  return Boolean(
-    quiz && participant && SUBMITTED_STATUSES.has(participationStatus(model, quiz, participant)),
-  );
+  if (!quiz) return { standing: QUIZ.NONE };
+  const participant = quiz.participants.find((p) => p.userId === learnerId);
+  // A draft reads its students when it opens. After that, a student without a seat was never given the paper.
+  if (!participant) return { standing: quiz.state === SESSION_STATES.DRAFT ? QUIZ.WAITING : QUIZ.NONE };
+  if (SUBMITTED_STATUSES.has(participationStatus(model, quiz, participant))) {
+    const submittedAt = participantAttempt(model, quiz, participant)?.submittedAt;
+    return { standing: QUIZ.HANDED_IN, ...(submittedAt ? { submittedAt } : {}) };
+  }
+  const { closesAt } = quiz.settings;
+  const isOver =
+    participant.invalidated ||
+    QUIZ_ENDED_STATES.has(quiz.state) ||
+    (closesAt !== "" && Date.parse(nowIso) >= Date.parse(closesAt));
+  return { standing: isOver ? QUIZ.MISSED : QUIZ.WAITING };
+}
+
+/** When the lesson was really finished: the last of its steps and its exam. */
+export function finishedAt(progress: VideoProgress | undefined, quiz: QuizRecord): string | undefined {
+  return [progress?.completedAt, quiz.submittedAt]
+    .filter((at) => at !== undefined)
+    .toSorted((a, b) => Date.parse(a) - Date.parse(b))
+    .at(-1);
 }
 
 export type VideoRosterRow = {
@@ -191,8 +229,11 @@ export type VideoRosterRow = {
   progress: VideoProgress | undefined;
   state: VideoProgressState;
   stepsDone: number;
-  /** True when the assignment has no quiz or this student handed it in. */
-  quizDone: boolean;
+  /** Every step is done, whatever happened to the exam. */
+  isStepsComplete: boolean;
+  quiz: QuizStanding;
+  /** Set once the lesson is completed. */
+  finishedAt: string | undefined;
 };
 
 /** Every student of the assigned classes, once each, with where they stand. */
@@ -200,6 +241,7 @@ export function assignmentRoster(
   model: InstructorModel,
   assignment: VideoAssignment,
   lesson: VideoLesson,
+  nowIso: string,
 ): VideoRosterRow[] {
   const seen = new Set<string>();
   return model.teachingCohorts
@@ -208,13 +250,16 @@ export function assignmentRoster(
     .filter(({ learner }) => (seen.has(learner.id) ? false : (seen.add(learner.id), true)))
     .map(({ learner, cohort }) => {
       const progress = progressOf(model, assignment.id, learner.id);
-      const quizDone = quizHandedIn(model, assignment, learner.id);
+      const quiz = quizRecord(model, assignment, learner.id, nowIso);
+      const state = progressState(assignment, lesson, progress, quiz.standing);
       return {
         learner,
         cohort,
         progress,
-        quizDone,
-        state: progressState(assignment, lesson, progress, quizDone),
+        state,
+        quiz: quiz.standing,
+        isStepsComplete: isStepsComplete(assignment, lesson, progress),
+        finishedAt: state === STATE.COMPLETED ? finishedAt(progress, quiz) : undefined,
         stepsDone: assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length,
       };
     });
@@ -222,10 +267,10 @@ export function assignmentRoster(
 
 /** The roster's word for a student: their progress against the due date. */
 export function rosterStatus(row: VideoRosterRow, assignment: VideoAssignment, nowIso: string): RosterStatus {
-  if (row.state === STATE.COMPLETED) {
-    const finishedAt = row.progress?.completedAt;
-    return finishedAt && finishedAt > assignment.dueAt ? ROSTER.COMPLETED_LATE : ROSTER.COMPLETED;
-  }
+  if (row.state === STATE.COMPLETED)
+    return isFinishedLate(row.finishedAt, assignment.dueAt) ? ROSTER.COMPLETED_LATE : ROSTER.COMPLETED;
+  // Nothing is left for the student to do, so this is not "overdue": a reminder could not help.
+  if (row.isStepsComplete && row.quiz === QUIZ.MISSED) return ROSTER.QUIZ_MISSED;
   if (Date.parse(nowIso) > Date.parse(assignment.dueAt)) return ROSTER.OVERDUE;
   return row.state === STATE.STARTED ? ROSTER.STARTED : ROSTER.NOT_STARTED;
 }
@@ -239,7 +284,7 @@ export function assignmentStandings(
   lesson: VideoLesson,
   nowIso: string,
 ): RosterStanding[] {
-  return assignmentRoster(model, assignment, lesson)
+  return assignmentRoster(model, assignment, lesson, nowIso)
     .map((row) => ({ ...row, status: rosterStatus(row, assignment, nowIso) }))
     .toSorted(
       (a, b) =>
@@ -294,10 +339,14 @@ export type VideoLessonFigures = {
   completionRate: number | undefined;
 };
 
-export function lessonFigures(model: InstructorModel, lesson: VideoLesson): VideoLessonFigures {
+export function lessonFigures(
+  model: InstructorModel,
+  lesson: VideoLesson,
+  nowIso: string,
+): VideoLessonFigures {
   const assignments = model.videoAssignments.filter((assignment) => assignment.lessonId === lesson.id);
   const rows = assignments.flatMap((assignment) =>
-    assignmentRoster(model, assignment, assignedLesson(model, assignment) ?? lesson),
+    assignmentRoster(model, assignment, assignedLesson(model, assignment) ?? lesson, nowIso),
   );
   const completed = rows.filter((row) => row.state === STATE.COMPLETED).length;
   return {
@@ -329,16 +378,21 @@ export function learnerVideoRounds(
     );
     if (!lesson || !cohort) return [];
     const progress = progressOf(model, assignment.id, learnerId);
-    const state = progressState(assignment, lesson, progress, quizHandedIn(model, assignment, learnerId));
+    const quiz = quizRecord(model, assignment, learnerId, nowIso);
+    const state = progressState(assignment, lesson, progress, quiz.standing);
+    // With the steps done and the exam closed there is nothing left to do, so the lesson leaves the to-do list.
+    const isQuizMissed = quiz.standing === QUIZ.MISSED && isStepsComplete(assignment, lesson, progress);
     const status =
       state === STATE.COMPLETED
         ? ROUND.HANDED_IN
-        : now < Date.parse(assignment.opensAt)
-          ? ROUND.UPCOMING
-          : state === STATE.STARTED
-            ? ROUND.IN_PROGRESS
-            : ROUND.TO_DO;
-    const completedAt = state === STATE.COMPLETED ? progress?.completedAt : undefined;
+        : isQuizMissed
+          ? ROUND.MISSED
+          : now < Date.parse(assignment.opensAt)
+            ? ROUND.UPCOMING
+            : state === STATE.STARTED
+              ? ROUND.IN_PROGRESS
+              : ROUND.TO_DO;
+    const completedAt = state === STATE.COMPLETED ? finishedAt(progress, quiz) : undefined;
     return [
       {
         id: assignment.id,
@@ -351,7 +405,10 @@ export function learnerVideoRounds(
         closesAt: "",
         dueAt: assignment.dueAt,
         status,
-        ...(completedAt ? { submittedAt: completedAt } : {}),
+        ...(completedAt
+          ? { submittedAt: completedAt, isLate: isFinishedLate(completedAt, assignment.dueAt) }
+          : {}),
+        ...(isQuizMissed ? { isQuizMissed } : {}),
       },
     ];
   });

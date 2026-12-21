@@ -4,17 +4,18 @@
   "stats": {
     "label": "Your figures",
     "toDo": "To do",
-    "handedIn": "Handed in",
+    "handedIn": "Exams handed in",
     "waiting": "Awaiting results",
     "average": "Average (out of 10)",
-    "rounds": "Exams given"
+    "rounds": "Work given",
+    "videosDone": "Videos finished"
   },
   "home": {
     "greeting": "Hello, {name}",
     "title": "Your week at a glance",
-    "meta": "{classes, plural, =0 {No class yet} one {# class} other {# classes}} · {due, plural, =0 {nothing to do} one {# exam to do} other {# exams to do}}",
+    "meta": "{classes, plural, =0 {No class yet} one {# class} other {# classes}} · {due, plural, =0 {nothing to do} one {# thing to do} other {# things to do}}",
     "toDoTitle": "To do",
-    "toDoEmpty": "Nothing to do right now. New exams from your teachers appear here.",
+    "toDoEmpty": "Nothing to do right now. New work from your teachers appears here.",
     "seeAssignments": "All assignments",
     "upcomingTitle": "Coming up",
     "resultsTitle": "Recent results",
@@ -57,8 +58,8 @@
     "teacherNote": "Ask questions about this class in Messages.",
     "classmatesTitle": "Classmates",
     "you": "You",
-    "examsTitle": "Exams in this class",
-    "examsEmpty": "Your teacher has not given this class an exam yet.",
+    "examsTitle": "Work for this class",
+    "examsEmpty": "Your teacher has not given this class any work yet.",
     "unavailable": "Classes appear here in the sample preview.",
     "message": "Message the teacher"
   }

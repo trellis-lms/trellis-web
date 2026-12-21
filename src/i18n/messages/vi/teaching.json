@@ -85,13 +85,12 @@
       "students": "Học sinh",
       "rounds": "Đề đã giao",
       "average": "Điểm TB",
-      "submissionRate": "Tỉ lệ nộp bài"
+      "submissionRate": "Tỉ lệ nộp đề",
+      "videoRate": "Tỉ lệ xong video"
     },
     "memberScore": "Điểm",
     "gradeValue": "{score, number, ::.#}/10",
-    "submissionRate": "Tỉ lệ nộp bài",
     "percent": "{value}%",
-    "noRoundsYet": "Lớp chưa được giao đề nào",
     "more": "+{count}",
     "pendingPapers": "{count} bài chờ chấm",
     "lastActivity": "Nộp bài gần nhất {time}",
@@ -115,13 +114,15 @@
     "students": "Học sinh ({count})",
     "lastSubmitted": "Nộp gần nhất {time}",
     "neverSubmitted": "Chưa nộp bài nào",
-    "handedIn": "Đã nộp {submitted}/{total}",
+    "handedIn": "Đã nộp {submitted}/{total} đề",
     "formerCount": "{count} học sinh đã rời lớp",
     "formerRow": "{name} · rời lớp {date}",
     "roundsTitle": "Đề đã giao cho lớp",
     "noRounds": "Lớp chưa được giao đề. Mở một đề thi và chọn “Giao đề”.",
     "openInvites": "{count} còn hiệu lực",
-    "courseTitle": "Khoá học liên kết"
+    "courseTitle": "Khoá học liên kết",
+    "videosFinished": "Xong {done}/{total} video",
+    "notGiven": "Chưa giao"
   },
   "enrollment": {
     "title": "Tham gia lớp",

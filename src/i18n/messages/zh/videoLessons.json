@@ -286,7 +286,8 @@
     "notStarted": "未打开",
     "started": "进行中",
     "completedLate": "逾期完成",
-    "completed": "已完成"
+    "completed": "已完成",
+    "quizMissed": "缺试卷"
   },
   "detail": {
     "notFoundTitle": "找不到视频课",
@@ -362,7 +363,8 @@
     "untitled": "未命名课程",
     "draftTitle": "这节课还是草稿",
     "draftNote": "检查并保存后即可布置给班级。",
-    "pinnedNote": "这个班使用你修改之前的版本。新版本用于下次布置。"
+    "pinnedNote": "这个班使用你修改之前的版本。新版本用于下次布置。",
+    "quizMissed": "未交试卷"
   },
   "student": {
     "playerLabel": "课程视频",
@@ -439,9 +441,12 @@
       "allGood": "没有难住你的句子。",
       "openQuiz": "做试卷",
       "toAssignments": "返回作业",
-      "redo": "再练较弱的句子"
+      "redo": "再练较弱的句子",
+      "noteQuizMissed": "“{name}”关闭时你还没有交卷，所以这节课记为缺试卷。"
     },
-    "playVideo": "播放视频"
+    "playVideo": "播放视频",
+    "lateBadge": "迟交",
+    "quizMissedBadge": "缺试卷"
   },
   "classSection": {
     "title": "视频课",

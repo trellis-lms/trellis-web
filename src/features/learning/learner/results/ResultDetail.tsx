@@ -9,6 +9,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Clock } from "@/ui/icons/lucide";
 import { ATTEMPT_STATES as S } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
+import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
@@ -57,10 +58,13 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
             {delivery.className ? `${delivery.className} · ` : ""}
             {delivery.title}
           </p>
-          <p className="text-xs text-fg-muted">
+          <p className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             {t("handedInAt", {
               date: formatDateTime(attempt.submittedAt ?? attempt.startedAt ?? "", locale),
             })}
+            {isFinishedLate(attempt.submittedAt, delivery.dueAt) ? (
+              <Badge variant="warning" label={tResults("late")} />
+            ) : null}
           </p>
         </div>
         {status === RESULT.RELEASED && attempt.score !== undefined && attempt.maximum !== undefined ? (

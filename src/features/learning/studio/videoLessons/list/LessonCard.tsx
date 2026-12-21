@@ -1,9 +1,9 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { MoreMenu } from "@astryxdesign/core/MoreMenu";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import {
   VIDEO_LESSON_ACTIONS,
@@ -25,6 +25,11 @@ import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { formatDate, formatLanguage, formatList } from "@/shared/lib/format";
 import { Copy, Pencil, Send } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
+
+// The menu is a second way to do things, so the list does not wait for its code.
+const MoreMenu = dynamic(() => import("@astryxdesign/core/MoreMenu").then((module) => module.MoreMenu), {
+  loading: () => <span className="block size-8" />,
+});
 
 const STATUS_VARIANTS: Record<LessonStatus, "neutral" | "info" | "success" | "warning"> = {
   [LESSON_STATUSES.DRAFT]: "warning",

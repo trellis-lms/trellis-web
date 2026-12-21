@@ -85,13 +85,12 @@
       "students": "学生",
       "rounds": "布置次数",
       "average": "平均分",
-      "submissionRate": "交卷率"
+      "submissionRate": "试卷提交率",
+      "videoRate": "视频完成率"
     },
     "memberScore": "分数",
     "gradeValue": "{score, number, ::.#}/10",
-    "submissionRate": "交卷率",
     "percent": "{value}%",
-    "noRoundsYet": "尚未给本班布置试卷",
     "more": "+{count}",
     "pendingPapers": "{count} 份待批改",
     "lastActivity": "最近交卷 {time}",
@@ -115,13 +114,15 @@
     "students": "学生（{count}）",
     "lastSubmitted": "最近交卷 {time}",
     "neverSubmitted": "尚未交卷",
-    "handedIn": "已交 {submitted}/{total}",
+    "handedIn": "已交 {submitted}/{total} 份试卷",
     "formerCount": "{count} 名已离班学生",
     "formerRow": "{name} · {date} 离班",
     "roundsTitle": "本班的布置",
     "noRounds": "尚未布置试卷。打开一份试卷并选择“布置试卷”。",
     "openInvites": "{count} 个有效",
-    "courseTitle": "关联课程"
+    "courseTitle": "关联课程",
+    "videosFinished": "已完成 {done}/{total} 个视频",
+    "notGiven": "未布置"
   },
   "enrollment": {
     "title": "加入班级",

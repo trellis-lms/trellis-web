@@ -32,7 +32,10 @@
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waiting": "等待成绩",
     "completed": "已完成",
-    "completedAt": "完成于 {date}"
+    "completedAt": "完成于 {date}",
+    "late": "迟交",
+    "quizMissed": "缺试卷",
+    "quizMissedNote": "课后试卷已关闭"
   },
   "detail": {
     "window": "开放 {opens} · 关闭 {closes}",
@@ -82,7 +85,8 @@
     },
     "handedInAt": "提交于 {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waitingBadge": "待公布成绩"
+    "waitingBadge": "待公布成绩",
+    "late": "迟交"
   },
   "result": {
     "score": "分数",

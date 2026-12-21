@@ -50,15 +50,17 @@ export function LearnerRoundRow({
         ? round.opensAt
           ? t("opensAt", { date: at(round.opensAt) })
           : t("notScheduled")
-        : round.status === STATUS.MISSED
-          ? round.closesAt
-            ? t("closedAt", { date: at(round.closesAt) })
-            : t("closed")
-          : round.dueAt
-            ? t("dueAt", { date: at(round.dueAt) })
-            : round.closesAt
-              ? t("closesAt", { date: at(round.closesAt) })
-              : t("noDeadline");
+        : round.isQuizMissed
+          ? t("quizMissedNote")
+          : round.status === STATUS.MISSED
+            ? round.closesAt
+              ? t("closedAt", { date: at(round.closesAt) })
+              : t("closed")
+            : round.dueAt
+              ? t("dueAt", { date: at(round.dueAt) })
+              : round.closesAt
+                ? t("closesAt", { date: at(round.closesAt) })
+                : t("noDeadline");
   const href = isVideo
     ? LEARNING_ROUTES.videoAssignment(round.id)
     : round.attemptId && round.status === STATUS.HANDED_IN
@@ -86,18 +88,21 @@ export function LearnerRoundRow({
           </span>
         </span>
         <span className="col-start-2 text-xs text-fg-muted sm:col-start-auto">{timing}</span>
-        <span className="col-start-2 sm:col-start-auto">
+        <span className="col-start-2 flex flex-wrap items-center gap-1.5 sm:col-start-auto">
           {scored ? (
             <span className={`text-base font-semibold ${scoreTone(result.score ?? 0, result.maximum ?? 0)}`}>
               {t("score", { score: result.score ?? 0, maximum: result.maximum ?? 0 })}
             </span>
           ) : isVideo && round.status === STATUS.HANDED_IN ? (
             <Badge variant="success" label={t("completed")} />
+          ) : round.isQuizMissed ? (
+            <Badge variant="error" label={t("quizMissed")} />
           ) : round.status === STATUS.HANDED_IN ? (
             <Badge variant="warning" label={t("waiting")} />
           ) : (
             <Badge variant={STATUS_BADGES[round.status]} label={t(`status.${round.status}`)} />
           )}
+          {round.isLate ? <Badge variant="warning" label={t("late")} /> : null}
         </span>
         <span className="hidden sm:block">
           <Icon icon={ChevronRight} size="sm" color="secondary" />

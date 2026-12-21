@@ -12,24 +12,29 @@ import { formatMs } from "@/features/learning/learner/video/shared/video.format"
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { CircleUserRound, Info } from "@/ui/icons/lucide";
-import { RESULT_DRAWER_WIDTH, ROSTER_BADGES, SELF_RATING_BADGES } from "./videoLessonDetail.constants";
+import {
+  QUIZ_LABELS,
+  RESULT_DRAWER_WIDTH,
+  ROSTER_BADGES,
+  SELF_RATING_BADGES,
+} from "./videoLessonDetail.constants";
 
 type Props = {
   row: RosterStanding;
   lesson: VideoLesson;
   assignment: VideoAssignment;
-  hasQuiz: boolean;
   onClose: () => void;
 };
 
 /** What one student did, sentence by sentence. Their recordings are not here: they never leave the device. */
-export function StudentResultDrawer({ row, lesson, assignment, hasQuiz, onClose }: Props) {
+export function StudentResultDrawer({ row, lesson, assignment, onClose }: Props) {
   const t = useTranslations("videoLessons.detail"),
     tSteps = useTranslations("videoLessons.steps"),
     tStatus = useTranslations("videoLessons.rosterStatus"),
     tRatings = useTranslations("videoStudy.shadowing.ratings"),
     locale = useLocale() as Locale;
   const { progress } = row;
+  const quizLabel = QUIZ_LABELS[row.quiz];
   const total = lesson.keyCueIndexes.length;
   const savedWords = lesson.vocabulary.filter((word) => progress?.savedWordIds.includes(word.id));
   return (
@@ -48,7 +53,7 @@ export function StudentResultDrawer({ row, lesson, assignment, hasQuiz, onClose 
               ? t("lastActive", { date: formatDateTime(progress.updatedAt, locale) })
               : t("notOpened")}
           </span>
-          {hasQuiz ? <span>{t(row.quizDone ? "quizHandedIn" : "quizPending")}</span> : null}
+          {quizLabel ? <span>{t(quizLabel)}</span> : null}
         </div>
         <dl className="grid grid-cols-3 gap-2">
           {assignment.steps.map((step) => (

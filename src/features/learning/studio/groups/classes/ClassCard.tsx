@@ -15,6 +15,8 @@ import { useInstructorPreview } from "../../shared/preview/InstructorPreviewCont
 import type { ClassInsights } from "./classInsights.utils";
 
 const AVATAR_STACK = 4;
+/** Both always show, so cards side by side line up. */
+const RATES = ["submissionRate", "videoRate"] as const;
 const PERCENT = 100;
 
 /** A class on the list: who is in it, what it was given, and how it is doing. */
@@ -68,24 +70,29 @@ export function ClassCard({ group, insights }: { group: TeachingCohort; insights
       </span>
 
       <span className="mt-auto space-y-2">
-        {insights.submissionRate !== null ? (
-          <>
-            <span className="flex justify-between text-xs text-fg-muted">
-              <span>{t("submissionRate")}</span>
-              <span className="font-medium text-fg">
-                {t("percent", { value: Math.round(insights.submissionRate * PERCENT) })}
+        {RATES.map((key) => {
+          const share = insights[key];
+          return (
+            <span key={key} className="block space-y-1">
+              <span className="flex justify-between text-xs text-fg-muted">
+                <span>{t(`stats.${key}`)}</span>
+                {share === null ? (
+                  <span>{t("notGiven")}</span>
+                ) : (
+                  <span className="font-medium text-fg">
+                    {t("percent", { value: Math.round(share * PERCENT) })}
+                  </span>
+                )}
               </span>
+              <ProgressBar
+                label={t(`stats.${key}`)}
+                isLabelHidden
+                value={(share ?? 0) * PERCENT}
+                variant={share === 1 ? "success" : "accent"}
+              />
             </span>
-            <ProgressBar
-              label={t("submissionRate")}
-              isLabelHidden
-              value={insights.submissionRate * PERCENT}
-              variant={insights.submissionRate === 1 ? "success" : "accent"}
-            />
-          </>
-        ) : (
-          <span className="block text-xs text-fg-muted">{t("noRoundsYet")}</span>
-        )}
+          );
+        })}
         <span className="flex min-w-0 items-center justify-between gap-2">
           <span className="flex items-center gap-1">
             {shown.map((member) => (

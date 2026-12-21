@@ -457,7 +457,7 @@
     },
     "stats": {
       "rounds": "Exam rounds",
-      "handedIn": "Handed in",
+      "handedIn": "Exams handed in",
       "average": "Average (out of 10)",
       "videos": "Video lessons done"
     },
@@ -923,7 +923,8 @@
       "noComment": "No comment yet",
       "openAttempt": "Open the attempt",
       "emptyTitle": "No learners in this round yet",
-      "emptyDescription": "Share the link or assign a class so learners can start."
+      "emptyDescription": "Share the link or assign a class so learners can start.",
+      "late": "Late"
     },
     "nameCheck": "Provide a valid name and mode.",
     "audienceCheck": "Select at least one eligible enrolled learner.",

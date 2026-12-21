@@ -37,6 +37,7 @@ import { SessionParticipants } from "../../participants/SessionParticipants";
 import { AttemptFlags } from "../../results/AttemptFlags";
 import { ReleaseStateBadge } from "../../results/ReleaseStateBadge";
 import { AttemptRecordSection } from "../../grading/AttemptRecordSection";
+import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import { RemindRoundButton } from "./RemindRoundButton";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 
@@ -254,7 +255,12 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                     {done ? (
                       <div className="mt-4 space-y-3">
                         <AttemptFlags attempt={attempt} />
-                        {result ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
+                        <p className="flex flex-wrap items-center gap-1.5 empty:hidden">
+                          {isFinishedLate(attempt?.submittedAt, session.settings.dueAt) ? (
+                            <Badge variant="warning" label={tHub("late")} />
+                          ) : null}
+                          {result ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
+                        </p>
                         <p className="flex items-baseline gap-2">
                           {result && !result.pending ? (
                             <>
