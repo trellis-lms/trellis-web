@@ -1,6 +1,6 @@
 {
   "title": "Ôn tập",
-  "description": "Từ bạn lưu trong bài học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
+  "description": "Từ và câu bạn lưu khi học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
   "unavailable": "Không mở được phần ôn tập",
   "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
   "exams": {
@@ -150,7 +150,7 @@
     "counterRepeat": "Lặp lại {count}"
   },
   "loading": "Đang tải…",
-  "wordsLink": "Từ của tôi",
+  "wordsLink": "Từ và câu",
   "tabs": {
     "cards": "Thẻ từ",
     "exams": "Ôn đề đã làm"
@@ -164,36 +164,36 @@
     "skip": "Bỏ qua",
     "done": "Đã hiểu",
     "emptyTitle": "Ôn tập hoạt động thế nào",
-    "emptyNote": "Bạn chưa có thẻ nào. Lưu từ khi xem bài học video, các từ đó sẽ hiện ở đây.",
+    "emptyNote": "Bạn chưa có thẻ nào. Lưu từ hoặc câu khi học video, chúng sẽ hiện ở đây.",
     "openVideo": "Mở bài học video",
     "steps": {
       "save": {
-        "title": "Lưu từ khi xem video",
-        "body": "Trong bài học video, hãy lưu những từ bạn muốn nhớ. Mỗi từ thành một thẻ, xếp theo bài học đã có từ đó."
+        "title": "Lưu từ và câu khi học video",
+        "body": "Lưu những từ và câu bạn muốn nhớ. Câu bạn làm sai khi luyện cũng tự thành thẻ."
       },
       "today": {
         "title": "Hôm nay cho bạn biết việc cần làm",
-        "body": "Thẻ này cho biết hôm nay có bao nhiêu thẻ cần ôn, bao nhiêu từ mới và khoảng bao lâu."
+        "body": "Thẻ này cho biết hôm nay có bao nhiêu thẻ cần ôn, bao nhiêu thẻ mới và khoảng bao lâu."
       },
       "rate": {
         "title": "Chấm thật lòng",
         "body": "Trong buổi ôn, xem đáp án rồi chọn mức bạn nhớ. Mỗi nút ghi sẵn lần ôn kế tiếp, nên chấm đúng sẽ giúp lịch ôn hợp với bạn."
       },
       "words": {
-        "title": "Mọi từ trong một danh sách",
-        "body": "Từ của tôi chứa tất cả từ bạn đã lưu. Bạn có thể tìm, lọc những từ hay quên và xử lý nhiều từ cùng lúc."
+        "title": "Mọi thẻ trong một danh sách",
+        "body": "Từ và câu chứa mọi thẻ của bạn. Bạn có thể tìm, lọc những thẻ hay quên và xử lý nhiều thẻ cùng lúc."
       }
     }
   },
   "today": {
     "label": "Hôm nay",
-    "title": "Hôm nay: {due} thẻ cần ôn · {fresh} từ mới · khoảng {minutes} phút",
-    "note": "Nhớ lại nghĩa trước khi xem đáp án, rồi chọn mức bạn nhớ.",
+    "title": "Hôm nay: {due} thẻ cần ôn · {fresh} thẻ mới · khoảng {minutes} phút",
+    "note": "Trả lời trước khi xem đáp án, rồi chọn mức bạn nhớ.",
     "doneTitle": "Hôm nay bạn đã ôn xong",
     "nextAt": "Thẻ tiếp theo quay lại lúc {date}.",
     "nothingScheduled": "Chưa có thẻ nào được lên lịch.",
     "start": "Bắt đầu ôn",
-    "moreNew": "Học thêm từ mới"
+    "moreNew": "Học thêm thẻ mới"
   },
   "states": {
     "new": "Mới",
@@ -229,7 +229,7 @@
   "decks": {
     "label": "Bộ thẻ",
     "title": "Thẻ của bạn đến từ đâu",
-    "note": "Mỗi bài học video là một bộ, cùng với từ khoá của các đề bạn đã thêm và những từ bạn tự lưu.",
+    "note": "Mỗi bài học video là một bộ, cùng với từ khoá của các đề bạn đã thêm, những từ bạn tự lưu và các câu từ video của bạn.",
     "own": "Từ tự lưu",
     "counts": "{due} đến hạn · {fresh} mới · tổng {total}",
     "review": "Ôn bộ này",
@@ -238,25 +238,25 @@
     "exam": "Đề: {title}"
   },
   "wordList": {
-    "metaTitle": "Từ của tôi",
+    "metaTitle": "Từ và câu",
     "back": "Về trang Ôn tập",
-    "title": "Từ của tôi",
+    "title": "Từ và câu",
     "description": "Mọi thẻ bạn có: tìm kiếm, lọc và xử lý nhiều thẻ cùng lúc.",
-    "unavailable": "Không mở được danh sách từ",
+    "unavailable": "Không mở được danh sách thẻ",
     "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
-    "emptyTitle": "Chưa có từ nào",
-    "emptyNote": "Lưu từ trong bài học video, các từ đó sẽ hiện ở đây.",
+    "emptyTitle": "Chưa có thẻ nào",
+    "emptyNote": "Lưu từ hoặc câu khi học video, chúng sẽ hiện ở đây.",
     "openVideo": "Mở bài học video",
-    "noMatchTitle": "Không có từ nào khớp",
+    "noMatchTitle": "Không có thẻ nào khớp",
     "noMatchNote": "Thử tìm cách khác hoặc bỏ bớt bộ lọc.",
     "clearFilters": "Bỏ bộ lọc",
-    "listLabel": "Danh sách từ",
+    "listLabel": "Danh sách thẻ",
     "selectPage": "Chọn cả trang này",
-    "selectRow": "Chọn từ {word}",
-    "selectAll": "Chọn cả {count} từ",
-    "count": "{count} từ",
+    "selectRow": "Chọn {word}",
+    "selectAll": "Chọn cả {count} thẻ",
+    "count": "{count} thẻ",
     "search": "Tìm kiếm",
-    "searchPlaceholder": "Từ hoặc nghĩa của từ",
+    "searchPlaceholder": "Từ, câu hoặc nghĩa",
     "stateFilter": "Trạng thái",
     "allStates": "Mọi trạng thái",
     "deckFilter": "Bộ thẻ",
@@ -270,7 +270,7 @@
     "forgetful": "Hay quên",
     "forgetfulNote": "Các thẻ bạn đã quên từ 3 lần trở lên.",
     "columns": {
-      "word": "Từ",
+      "word": "Từ hoặc câu",
       "meaning": "Nghĩa",
       "deck": "Bộ thẻ",
       "state": "Trạng thái",
@@ -282,26 +282,26 @@
     "intervalShort": "Khoảng cách: {interval}",
     "lapsesShort": "quên {count} lần",
     "bulk": {
-      "label": "Thao tác với các từ đã chọn",
-      "selected": "Đã chọn {count} từ",
+      "label": "Thao tác với các thẻ đã chọn",
+      "selected": "Đã chọn {count} thẻ",
       "suspend": "Tạm dừng",
       "resume": "Tiếp tục",
       "reset": "Đặt lại thành mới",
       "move": "Chuyển sang bộ",
       "delete": "Xóa",
       "clear": "Bỏ chọn",
-      "deleteTitle": "Xóa {count} từ?",
+      "deleteTitle": "Xóa {count} thẻ?",
       "deleteNote": "Các thẻ và lịch sử ôn của chúng sẽ bị xóa. Không thể hoàn tác.",
-      "deleteConfirm": "Xóa {count} từ",
+      "deleteConfirm": "Xóa {count} thẻ",
       "cancel": "Hủy"
     }
   },
   "card": {
-    "metaTitle": "Chi tiết từ",
-    "back": "Tất cả từ",
-    "notFoundTitle": "Không có từ này trong danh sách của bạn",
-    "notFoundNote": "Có thể từ này đã bị xóa.",
-    "toList": "Về Từ của tôi",
+    "metaTitle": "Chi tiết thẻ",
+    "back": "Tất cả thẻ",
+    "notFoundTitle": "Không có thẻ này trong danh sách của bạn",
+    "notFoundNote": "Có thể thẻ này đã bị xóa.",
+    "toList": "Về Từ và câu",
     "lapses": "quên {count} lần",
     "suspend": "Tạm dừng",
     "resume": "Tiếp tục",
@@ -328,7 +328,7 @@
     "historyTitle": "{count} lượt trả lời",
     "noHistory": "Thẻ này chưa được trả lời lần nào.",
     "intervalAfter": "ôn lại sau {interval}",
-    "deleteTitle": "Xóa từ này?",
+    "deleteTitle": "Xóa thẻ này?",
     "deleteNote": "Thẻ và {count} lượt trả lời của nó sẽ bị xóa. Không thể hoàn tác.",
     "deleteConfirm": "Xóa",
     "cancel": "Hủy",
@@ -353,5 +353,53 @@
       "mature": "Đã thuộc",
       "suspended": "Tạm dừng"
     }
-  }
+  },
+  "sentence": {
+    "faces": {
+      "listenRepeat": "Nghe rồi nhắc lại câu này",
+      "shadowing": "Nhại theo câu này",
+      "dictation": "Nghe rồi gõ cả câu",
+      "cloze": "Điền từ còn thiếu trong câu"
+    },
+    "gaveUp": "Bạn đã xem đáp án, nên thẻ này sẽ được hỏi lại sớm.",
+    "shortcuts": "Trả lời xong, chọn nút để sang thẻ tiếp theo · Z hoàn tác",
+    "watch": "Xem trong video",
+    "fromVideo": "Từ video: {title}",
+    "noTranslation": "Câu này chưa có bản dịch.",
+    "attemptsTitle": "{count} lần luyện câu này",
+    "noAttempts": "Bạn chưa luyện câu này lần nào.",
+    "inReview": "Trong Ôn tập",
+    "selfStudy": "Trên trang video",
+    "yourAnswer": "Bạn đã gõ: {answer}",
+    "score": "{score}%",
+    "facts": {
+      "label": "Thông tin về câu",
+      "moment": "Vị trí trong video",
+      "range": "{from} - {to}",
+      "mastery": "Mức nắm",
+      "practised": "Đã luyện",
+      "times": "{count} lần",
+      "last": "Lần gần nhất",
+      "never": "Chưa có"
+    }
+  },
+  "settings": {
+    "open": "Cài đặt",
+    "title": "Cài đặt ôn tập",
+    "automatic": "Tự tạo thẻ câu",
+    "automaticNote": "Câu bạn làm sai khi luyện video sẽ thành thẻ. Câu bạn tự lưu luôn thành thẻ.",
+    "newPerDay": "Thẻ câu mới mỗi ngày",
+    "newPerDayNote": "Từ {min} đến {max}. Tính trong {limit} thẻ mới mỗi ngày.",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "saved": "Đã lưu cài đặt ôn tập",
+    "failed": "Chưa lưu được cài đặt. Hãy thử lại."
+  },
+  "types": {
+    "label": "Loại thẻ",
+    "all": "Tất cả",
+    "word": "Từ",
+    "sentence": "Câu"
+  },
+  "videoDecks": "Video của tôi"
 }

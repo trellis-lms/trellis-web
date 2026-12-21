@@ -6,8 +6,9 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { CircleHelp, Library } from "@/ui/icons/lucide";
+import { CircleHelp, Library, Settings } from "@/ui/icons/lucide";
 import { GUIDE_TARGETS } from "./home/reviewHome.constants";
 import { useReviewLearner } from "./shared/useReviewLearner";
 
@@ -20,6 +21,11 @@ const ReviewHomeBody = dynamic(() => import("./home/ReviewHomeBody").then((mod) 
 const ReviewGuide = dynamic(() => import("./home/ReviewGuide").then((mod) => mod.ReviewGuide), {
   ssr: false,
 });
+
+const ReviewSettingsDialog = dynamic(
+  () => import("./home/ReviewSettingsDialog").then((mod) => mod.ReviewSettingsDialog),
+  { ssr: false },
+);
 
 function BodySkeleton() {
   const t = useTranslations("learnerReview");
@@ -34,6 +40,7 @@ export function LearnerReview() {
   const t = useTranslations("learnerReview"),
     learner = useReviewLearner();
   const [tourOpen, setTourOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
 
   const hasCards = learner
@@ -68,6 +75,12 @@ export function LearnerReview() {
                 setTourOpen(true);
               }}
             />
+            <Button
+              variant="ghost"
+              label={t("settings.open")}
+              icon={<Icon icon={Settings} size="sm" />}
+              onClick={() => setSettingsOpen(true)}
+            />
             <span id={GUIDE_TARGETS.WORDS}>
               <Button
                 variant="secondary"
@@ -89,6 +102,13 @@ export function LearnerReview() {
           zone={learner.zone}
         />
       )}
+      {learner && settingsOpen ? (
+        <ReviewSettingsDialog
+          settings={sentenceCardSettings(learner.store, learner.learnerId)}
+          onSave={(settings) => learner.preview.saveSentenceSettings(settings).ok}
+          onClose={() => setSettingsOpen(false)}
+        />
+      ) : null}
       {showTour ? <ReviewGuide step={tourStep} onStepChange={setTourStep} onClose={closeTour} /> : null}
     </div>
   );

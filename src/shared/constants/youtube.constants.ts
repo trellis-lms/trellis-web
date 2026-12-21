@@ -26,6 +26,8 @@ export const VIDEO_STUDY_PATH_SEGMENT = "video";
  * pages load a new document.
  */
 export const VIDEO_LESSON_PATH = "learn/assignments/video";
+/** The review session plays the moment of the video a sentence card came from; the same rule applies. */
+export const REVIEW_SESSION_PATH = "learn/review/session";
 
 /**
  * The player reports its host page through `Referer`; with `no-referrer` it can answer with a

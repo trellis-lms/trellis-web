@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { LOCALES } from "./src/i18n/routing";
 import {
+  REVIEW_SESSION_PATH,
   VIDEO_LESSON_PATH,
   VIDEO_STUDY_PATH_SEGMENT,
   VIDEO_STUDY_PERMISSIONS_POLICY,
@@ -157,6 +158,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },
           { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },
           { key: "Permissions-Policy", value: VIDEO_STUDY_PERMISSIONS_POLICY },
+        ],
+      },
+      {
+        // No microphone here: a review session never records.
+        source: `/:locale(${LOCALES.join("|")})/${REVIEW_SESSION_PATH}`,
+        headers: [
+          { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },
+          { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },
         ],
       },
       {

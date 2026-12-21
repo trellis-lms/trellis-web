@@ -8,9 +8,12 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { CARD_KINDS, isPartOfSpeech } from "@/entities/learning/review/review.constants";
 import { clozeSentence } from "@/entities/learning/review/review.selectors";
 import type { CardKind, ReviewCard } from "@/entities/learning/review/review.types";
+import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { speak } from "@/shared/lib/speech";
 import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
+import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
 import { SOURCE_LINK_KINDS, type SourceLink } from "../shared/sourceLink";
 import { SentenceText } from "../shared/SentenceText";
 import { BLANK } from "./reviewSession.constants";
@@ -47,6 +50,8 @@ export function ReviewCardFace({
 }: Props) {
   const t = useTranslations("learnerReview.session"),
     tCard = useTranslations("learnerReview.card");
+  const [showReadings] = usePronunciation(card.language);
+  const readingsExist = hasReadings(card.pronunciation);
   const cloze = clozeSentence(card);
   // An exam key term may come without an example, so only sources that carry a sentence can be shown as one.
   const sentences = card.sources.filter((source) => source.text);
@@ -127,6 +132,9 @@ export function ReviewCardFace({
               <Badge variant="neutral" label={t(`pos.${pos}`)} />
             </span>
           ) : null}
+          {showReadings && readingsExist ? (
+            <p className="text-base text-fg-muted">{card.pronunciation.join(" ")}</p>
+          ) : null}
           {showMeaning ? <p className="text-lg break-words">{card.meaning}</p> : null}
           {kind !== CARD_KINDS.CLOZE && sentence ? (
             <SentenceText text={sentence} word={card.surface} />
@@ -151,6 +159,7 @@ export function ReviewCardFace({
                 onClick={() => speak(sentence || card.surface, card.language)}
               />
             ) : null}
+            {readingsExist ? <PronunciationSwitch language={card.language} /> : null}
             {links.map((link) =>
               link.kind === SOURCE_LINK_KINDS.VIDEO ? (
                 <Button

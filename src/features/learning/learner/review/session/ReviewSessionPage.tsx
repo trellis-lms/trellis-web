@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, use, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
@@ -13,6 +14,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { cardKindFor } from "@/entities/learning/review/review.selectors";
 import { getScheduler, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
+import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { useRouter } from "@/i18n/navigation";
 import {
@@ -30,8 +32,19 @@ import { useWindowKeys } from "./useWindowKeys";
 import { ReviewCardFace } from "./ReviewCardFace";
 import { ReviewRatingBar } from "./ReviewRatingBar";
 import { ReviewSummary } from "./ReviewSummary";
-import { RATING_KEYS, KEYS } from "./reviewSession.constants";
+import { RATING_KEYS, KEYS, SESSION_ACTIONS_CLASSES } from "./reviewSession.constants";
 import { useReviewSession } from "./useReviewSession";
+
+// Only sentence cards need the exercises, and many sessions are words alone.
+const SentenceCardFace = dynamic(() => import("./SentenceCardFace").then((mod) => mod.SentenceCardFace), {
+  ssr: false,
+  loading: () => <CardSkeleton />,
+});
+
+function CardSkeleton() {
+  const t = useTranslations("learnerReview");
+  return <Skeleton className="h-72 w-full rounded-card" aria-label={t("loading")} />;
+}
 
 /**
  * The review session, outside the app shell: one card at a time, the answer on Space, the rating on
@@ -55,7 +68,8 @@ function SessionLoader() {
 }
 
 function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
-  const t = useTranslations("learnerReview.session");
+  const t = useTranslations("learnerReview.session"),
+    tSentence = useTranslations("learnerReview.sentence");
   const router = useRouter();
   const params = useSearchParams();
   const deckId = params.get(REVIEW_DECK_PARAM);
@@ -77,6 +91,9 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
     if (key === KEYS.UNDO && !typing) {
       event.preventDefault();
       current.undo();
+    } else if (current.card?.sentence && target instanceof HTMLButtonElement && event.key === KEYS.REVEAL) {
+      // The exercise's own buttons are pressed with Space; it must not give the answer away.
+      return;
     } else if (event.key === KEYS.REVEAL && !typing && !current.state.revealed) {
       event.preventDefault();
       current.reveal();
@@ -99,18 +116,31 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
         )
       : [];
 
+  const actions =
+    card && previews ? (
+      <ReviewRatingBar
+        revealed={state.revealed}
+        previews={previews}
+        now={session.now}
+        ratings={session.ratings}
+        isRevealSecondary={card.sentence !== null}
+        onReveal={() => session.reveal(state.typed)}
+        onRate={session.rate}
+      />
+    ) : null;
+
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 py-3">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:gap-x-5">
+          <Button
+            size="sm"
+            variant="ghost"
+            label={t("exit")}
+            icon={<Icon icon={X} size="sm" />}
+            onClick={() => (state.answered > 0 ? setConfirming(true) : leave())}
+          />
           <div className="flex min-w-0 items-center gap-3">
-            <Button
-              size="sm"
-              variant="ghost"
-              label={t("exit")}
-              icon={<Icon icon={X} size="sm" />}
-              onClick={() => (state.answered > 0 ? setConfirming(true) : leave())}
-            />
             <div className="min-w-0 flex-1">
               <ProgressBar
                 label={t("progressLabel")}
@@ -121,14 +151,17 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
             <p className="shrink-0 text-sm font-medium tabular-nums">
               {t("progress", { done: session.done, total: session.total })}
             </p>
-            <IconButton
-              label={t("undoHint")}
-              icon={<Icon icon={RotateCcw} size="sm" />}
-              isDisabled={!state.last}
-              onClick={session.undo}
-            />
           </div>
-          <p aria-label={t("counters")} className="flex flex-wrap gap-x-4 text-xs text-fg-muted">
+          <IconButton
+            label={t("undoHint")}
+            icon={<Icon icon={RotateCcw} size="sm" />}
+            isDisabled={!state.last}
+            onClick={session.undo}
+          />
+          <p
+            aria-label={t("counters")}
+            className="col-span-3 flex min-w-0 flex-wrap gap-x-4 text-xs text-fg-muted md:col-span-1 md:col-start-2"
+          >
             <span>{t("counterNew", { count: session.counts.new })}</span>
             <span>{t("counterLearning", { count: session.counts.learning })}</span>
             <span>{t("counterReview", { count: session.counts.review })}</span>
@@ -137,16 +170,18 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 py-6 pb-40 md:pb-8">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 pt-4 pb-40 md:py-8 lg:pt-16">
         {session.summary ? (
-          <ReviewSummary
-            summary={session.summary}
-            moreToday={session.moreToday}
-            canUndo={Boolean(state.last)}
-            onContinue={session.nextBatch}
-            onUndo={session.undo}
-            homeHref={LEARNING_ROUTES.review}
-          />
+          <div className="mx-auto w-full max-w-2xl">
+            <ReviewSummary
+              summary={session.summary}
+              moreToday={session.moreToday}
+              canUndo={Boolean(state.last)}
+              onContinue={session.nextBatch}
+              onUndo={session.undo}
+              homeHref={LEARNING_ROUTES.review}
+            />
+          </div>
         ) : session.empty || !card || !kind || !previews ? (
           <EmptyState
             title={t("empty.title")}
@@ -155,41 +190,55 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
           />
         ) : (
           <>
-            <ReviewCardFace
-              key={`${card.id}:${state.serial}`}
-              card={card}
-              kind={kind}
-              revealed={state.revealed}
-              canSpeak={canSpeak}
-              typed={state.typed}
-              typedRight={state.typedRight}
-              onTyped={session.setTyped}
-              onSubmitTyped={() => session.reveal(state.typed)}
-              links={links}
-            />
+            {card.sentence ? (
+              <SentenceCardFace
+                key={`${card.id}:${state.serial}`}
+                card={card}
+                revealed={state.revealed}
+                outcome={state.outcome}
+                canSpeak={canSpeak}
+                attempts={
+                  preview
+                    ? sentenceAttempts(
+                        preview.model,
+                        preview.learnerIdentity.id,
+                        card.sentence.videoId,
+                        card.sentence.textKey,
+                      )
+                    : []
+                }
+                now={session.now}
+                actions={actions}
+                onAnswered={session.answerSentence}
+              />
+            ) : (
+              <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+                <ReviewCardFace
+                  key={`${card.id}:${state.serial}`}
+                  card={card}
+                  kind={kind}
+                  revealed={state.revealed}
+                  canSpeak={canSpeak}
+                  typed={state.typed}
+                  typedRight={state.typedRight}
+                  onTyped={session.setTyped}
+                  onSubmitTyped={() => session.reveal(state.typed)}
+                  links={links}
+                />
+                <div className={SESSION_ACTIONS_CLASSES}>{actions}</div>
+              </div>
+            )}
             {state.error ? (
               <p role="alert" className="rounded-control bg-warning-subtle p-3 text-sm">
                 {t(`errors.${videoLessonErrorKey(state.error)}`)}
               </p>
             ) : null}
-            <p className="hidden text-center text-xs text-fg-muted md:block">{t("shortcuts")}</p>
+            <p className="hidden text-center text-xs text-fg-muted md:block">
+              {card.sentence ? tSentence("shortcuts") : t("shortcuts")}
+            </p>
           </>
         )}
       </main>
-
-      {card && kind && previews && !session.summary ? (
-        <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-surface p-3 md:static md:border-0 md:bg-transparent md:p-0">
-          <div className="mx-auto w-full max-w-2xl md:px-4 md:pb-8">
-            <ReviewRatingBar
-              revealed={state.revealed}
-              previews={previews}
-              now={session.now}
-              onReveal={() => session.reveal(state.typed)}
-              onRate={session.rate}
-            />
-          </div>
-        </footer>
-      ) : null}
 
       <AlertDialog
         isOpen={confirming}

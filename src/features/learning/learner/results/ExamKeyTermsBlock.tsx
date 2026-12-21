@@ -8,6 +8,7 @@ import { examTermsFor } from "@/entities/learning/review/review.examTerms";
 import { cardInDeck, learnerCards } from "@/entities/learning/review/review.selectors";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useSessionLink } from "../review/shared/useSessionLink";
 
 /**
  * The words the teacher marked as key terms of this exam, on the result page of a round whose
@@ -15,6 +16,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
  * terms the teacher adds later offer the button again for just the new ones.
  */
 export function ExamKeyTermsBlock({ assessmentId }: { assessmentId: string }) {
+  const sessionLink = useSessionLink();
   const t = useTranslations("learnerRounds.result.keyTerms"),
     tPos = useTranslations("learnerReview.session.pos"),
     preview = useOptionalInstructorPreview();
@@ -66,7 +68,7 @@ export function ExamKeyTermsBlock({ assessmentId }: { assessmentId: string }) {
               <Button
                 variant="secondary"
                 label={t("review")}
-                href={LEARNING_ROUTES.reviewSession(assessmentId)}
+                {...sessionLink(LEARNING_ROUTES.reviewSession(assessmentId))}
               />
             ) : null}
           </div>
@@ -78,7 +80,7 @@ export function ExamKeyTermsBlock({ assessmentId }: { assessmentId: string }) {
             <Button
               variant="secondary"
               label={t("review")}
-              href={LEARNING_ROUTES.reviewSession(assessmentId)}
+              {...sessionLink(LEARNING_ROUTES.reviewSession(assessmentId))}
             />
           ) : null}
         </div>

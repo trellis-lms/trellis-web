@@ -1,6 +1,6 @@
 {
   "title": "Review",
-  "description": "Words you save in video lessons become cards on a review schedule. Papers whose answers were released become games to practise again, next to your teacher's feedback.",
+  "description": "Words and sentences you save while studying a video become cards on a schedule. Exams with released answers become games to practise again, next to your teacher's feedback.",
   "unavailable": "Review is not available",
   "unavailableNote": "Reload the page to see your cards.",
   "exams": {
@@ -150,7 +150,7 @@
     "counterRepeat": "+{count} repeats"
   },
   "loading": "Loading…",
-  "wordsLink": "My words",
+  "wordsLink": "Words and sentences",
   "tabs": {
     "cards": "Cards",
     "exams": "Replay exams"
@@ -164,36 +164,36 @@
     "skip": "Skip",
     "done": "Got it",
     "emptyTitle": "How Review works",
-    "emptyNote": "You have no cards yet. Save words while you watch a video lesson and they turn up here.",
+    "emptyNote": "You have no cards yet. Save words or sentences while you study a video and they show up here.",
     "openVideo": "Open a video lesson",
     "steps": {
       "save": {
-        "title": "Save words while you watch",
-        "body": "In a video lesson, save the words you want to keep. Each one becomes a card, grouped by the lesson it came from."
+        "title": "Save words and sentences from videos",
+        "body": "Save the words and sentences you want to remember. A sentence you get wrong while practising becomes a card by itself."
       },
       "today": {
         "title": "Today tells you what to do",
-        "body": "This card shows how many cards and new words are waiting today and about how long they take."
+        "body": "This card says how many cards are due today, how many are new and about how long it takes."
       },
       "rate": {
         "title": "Rate honestly",
         "body": "In a session, show the answer and say how well you knew it. The next review time is on every button, so a truthful answer makes the schedule fit you."
       },
       "words": {
-        "title": "Every word in one list",
-        "body": "My words holds everything you saved. Search it, find the words you forget, and manage them in bulk."
+        "title": "Every card in one list",
+        "body": "Words and sentences holds all your cards. Search it, filter the ones you often forget and handle many at once."
       }
     }
   },
   "today": {
     "label": "Today",
-    "title": "Today: {due, plural, one {# card} other {# cards}} to review · {fresh, plural, one {# new word} other {# new words}} · about {minutes, plural, one {# minute} other {# minutes}}",
-    "note": "Recall the meaning before you show the answer, then rate how well you knew it.",
+    "title": "Today: {due, plural, one {# card} other {# cards}} to review · {fresh, plural, one {# new card} other {# new cards}} · about {minutes, plural, one {# minute} other {# minutes}}",
+    "note": "Answer before you look, then choose how well you remembered.",
     "doneTitle": "All caught up for today",
     "nextAt": "The next card comes back {date}.",
     "nothingScheduled": "No card is scheduled yet.",
     "start": "Start review",
-    "moreNew": "Learn more new words"
+    "moreNew": "Learn more new cards"
   },
   "states": {
     "new": "New",
@@ -229,7 +229,7 @@
   "decks": {
     "label": "Decks",
     "title": "Where your cards come from",
-    "note": "One deck per video lesson, the key terms of exams you added, and the words you saved yourself.",
+    "note": "One deck per video lesson, the key terms of exams you added, the words you saved yourself, and the sentences of your own videos.",
     "own": "My own words",
     "counts": "{due} due · {fresh} new · {total} in total",
     "review": "Review this deck",
@@ -238,25 +238,25 @@
     "exam": "Exam: {title}"
   },
   "wordList": {
-    "metaTitle": "My words",
+    "metaTitle": "Words and sentences",
     "back": "Back to Review",
-    "title": "My words",
+    "title": "Words and sentences",
     "description": "Every card you have: search, filter, and manage them in bulk.",
-    "unavailable": "The word list is not available",
+    "unavailable": "The card list is not available",
     "unavailableNote": "Reload the page to see your cards.",
-    "emptyTitle": "No words yet",
-    "emptyNote": "Save words in a video lesson and they show up here.",
+    "emptyTitle": "No cards yet",
+    "emptyNote": "Save words or sentences while you study a video and they show up here.",
     "openVideo": "Open a video lesson",
-    "noMatchTitle": "No word matches",
+    "noMatchTitle": "No card matches",
     "noMatchNote": "Try a different search or clear the filters.",
     "clearFilters": "Clear filters",
-    "listLabel": "Words",
+    "listLabel": "Cards",
     "selectPage": "Select this page",
     "selectRow": "Select {word}",
     "selectAll": "Select all {count}",
-    "count": "{count, plural, one {# word} other {# words}}",
+    "count": "{count, plural, one {# card} other {# cards}}",
     "search": "Search",
-    "searchPlaceholder": "A word or its meaning",
+    "searchPlaceholder": "A word, a sentence or its meaning",
     "stateFilter": "State",
     "allStates": "Every state",
     "deckFilter": "Deck",
@@ -270,7 +270,7 @@
     "forgetful": "Often forgotten",
     "forgetfulNote": "Cards you forgot 3 times or more.",
     "columns": {
-      "word": "Word",
+      "word": "Word or sentence",
       "meaning": "Meaning",
       "deck": "Deck",
       "state": "State",
@@ -282,26 +282,26 @@
     "intervalShort": "Interval: {interval}",
     "lapsesShort": "{count, plural, one {forgotten once} other {forgotten # times}}",
     "bulk": {
-      "label": "Actions on selected words",
-      "selected": "{count, plural, one {# word selected} other {# words selected}}",
+      "label": "Actions on selected cards",
+      "selected": "{count, plural, one {# card selected} other {# cards selected}}",
       "suspend": "Suspend",
       "resume": "Resume",
       "reset": "Reset to new",
       "move": "Move to deck",
       "delete": "Delete",
       "clear": "Clear selection",
-      "deleteTitle": "Delete {count, plural, one {# word} other {# words}}?",
+      "deleteTitle": "Delete {count, plural, one {# card} other {# cards}}?",
       "deleteNote": "The cards and their review history are removed. This cannot be undone.",
-      "deleteConfirm": "Delete {count, plural, one {# word} other {# words}}",
+      "deleteConfirm": "Delete {count, plural, one {# card} other {# cards}}",
       "cancel": "Cancel"
     }
   },
   "card": {
-    "metaTitle": "Word",
-    "back": "All words",
-    "notFoundTitle": "This word is not in your list",
+    "metaTitle": "Card",
+    "back": "All cards",
+    "notFoundTitle": "This card is not in your list",
     "notFoundNote": "It may have been deleted.",
-    "toList": "Back to my words",
+    "toList": "Back to words and sentences",
     "lapses": "{count, plural, one {forgotten once} other {forgotten # times}}",
     "suspend": "Suspend",
     "resume": "Resume",
@@ -328,7 +328,7 @@
     "historyTitle": "{count, plural, one {# answer} other {# answers}}",
     "noHistory": "This card has not been answered yet.",
     "intervalAfter": "next in {interval}",
-    "deleteTitle": "Delete this word?",
+    "deleteTitle": "Delete this card?",
     "deleteNote": "The card and its {count, plural, one {# answer} other {# answers}} are removed. This cannot be undone.",
     "deleteConfirm": "Delete",
     "cancel": "Cancel",
@@ -353,5 +353,53 @@
       "mature": "Mature",
       "suspended": "Suspended"
     }
-  }
+  },
+  "sentence": {
+    "faces": {
+      "listenRepeat": "Listen, then repeat this sentence",
+      "shadowing": "Shadow this sentence",
+      "dictation": "Listen and type the sentence",
+      "cloze": "Fill in the missing words"
+    },
+    "gaveUp": "You looked at the answer, so this card comes back soon.",
+    "shortcuts": "After you answer, press the button for the next card · Z takes it back",
+    "watch": "Watch in the video",
+    "fromVideo": "From the video: {title}",
+    "noTranslation": "This sentence has no translation yet.",
+    "attemptsTitle": "{count, plural, one {Practised once} other {Practised # times}}",
+    "noAttempts": "You have not practised this sentence yet.",
+    "inReview": "In Review",
+    "selfStudy": "On the video page",
+    "yourAnswer": "You typed: {answer}",
+    "score": "{score}%",
+    "facts": {
+      "label": "About this sentence",
+      "moment": "Place in the video",
+      "range": "{from} - {to}",
+      "mastery": "How well you know it",
+      "practised": "Practised",
+      "times": "{count, plural, one {# time} other {# times}}",
+      "last": "Last practised",
+      "never": "Not yet"
+    }
+  },
+  "settings": {
+    "open": "Settings",
+    "title": "Review settings",
+    "automatic": "Make sentence cards for me",
+    "automaticNote": "A sentence you miss while practising a video becomes a card. One you save always does.",
+    "newPerDay": "New sentence cards per day",
+    "newPerDayNote": "From {min} to {max}. Part of the {limit} new cards a day.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Review settings saved",
+    "failed": "The settings were not saved. Try again."
+  },
+  "types": {
+    "label": "Card type",
+    "all": "All",
+    "word": "Words",
+    "sentence": "Sentences"
+  },
+  "videoDecks": "My videos"
 }

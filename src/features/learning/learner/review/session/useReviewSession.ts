@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import {
@@ -19,9 +19,15 @@ import {
 } from "@/entities/learning/review/review.selectors";
 import type { ReviewCard, ReviewRating } from "@/entities/learning/review/review.types";
 import { previewAnswers, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
+import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { cardSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
+import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { useInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
-import { MAX_ANSWER_MS } from "./reviewSession.constants";
+import { randomId } from "@/shared/lib/id";
+import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "./reviewSession.constants";
+
+const SESSION_PREFIX = "review-";
 
 type SessionState = {
   /** Card ids still to ask, the first being the one on screen. A card in learning comes back at the end. */
@@ -37,6 +43,8 @@ type SessionState = {
   revealed: boolean;
   typed: string;
   typedRight: boolean | null;
+  /** How the exercise of a sentence card went; null for a word, and when the answer was only looked at. */
+  outcome: ExerciseOutcome | null;
   shownAt: number;
   last: { clientReviewId: string; queueBefore: string[]; cameBack: boolean } | null;
   error: InstructorError | null;
@@ -53,6 +61,7 @@ function freshState(queue: string[], serial: number): SessionState {
     revealed: false,
     typed: "",
     typedRight: null,
+    outcome: null,
     shownAt: Date.now(),
     last: null,
     error: null,
@@ -66,7 +75,8 @@ function freshState(queue: string[], serial: number): SessionState {
  */
 export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null, extraNew = false) {
   const preview = useInstructorPreview();
-  const sessionId = useId();
+  // Random, not useId: that repeats on the next visit, and a repeated client id reads as a retry.
+  const [sessionId] = useState(() => randomId(SESSION_PREFIX));
   const learnerId = preview.learnerIdentity.id;
   const now = preview.classNow;
   const zone = viewerTimeZone();
@@ -85,6 +95,8 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
   const finished = state.queue.length === 0 && state.answered > 0;
   const batchLogs = preview.model.reviewLogs.filter((log) => state.logIds.includes(log.clientReviewId));
 
+  const ratings = card?.sentence ? sentenceRatings(state.outcome) : RATING_ORDER;
+
   function reveal(typed?: string) {
     if (!card || state.revealed) return;
     setState({
@@ -95,12 +107,36 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     });
   }
 
+  /** Checks a sentence card: the exercise is recorded, and what it came to limits the rating. */
+  function answerSentence(result: ExerciseResult) {
+    if (!card?.sentence || state.revealed) return;
+    const { videoTitle, transcriptId, isSpokenInVideo, ...ref } = card.sentence;
+    const recorded = preview.recordExercise({
+      id: `${sessionId}:${state.serial}`,
+      sentence: {
+        ...cardSentenceOf(card),
+        ref,
+        videoTitle,
+        transcriptId,
+        isSpokenInVideo,
+        translation: card.meaning,
+      },
+      context: EXERCISE_CONTEXTS.REVIEW,
+      result,
+    });
+    if (!recorded.ok) {
+      setState({ ...state, error: recorded.error });
+      return;
+    }
+    setState({ ...state, revealed: true, outcome: result.outcome, error: null });
+  }
+
   function setTyped(typed: string) {
     setState((previous) => ({ ...previous, typed }));
   }
 
   function rate(rating: ReviewRating) {
-    if (!card || !previews || !state.revealed) return;
+    if (!card || !previews || !state.revealed || !ratings.includes(rating)) return;
     const after = previews[rating];
     const clientReviewId = `${sessionId}:${state.serial}`;
     const result = preview.answerReview({
@@ -129,6 +165,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
       revealed: false,
       typed: "",
       typedRight: null,
+      outcome: null,
       shownAt: Date.now(),
       last: { clientReviewId, queueBefore: state.queue, cameBack: comesBack },
       error: null,
@@ -151,6 +188,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
       revealed: false,
       typed: "",
       typedRight: null,
+      outcome: null,
       shownAt: Date.now(),
       last: null,
       error: null,
@@ -171,6 +209,8 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     state,
     card,
     previews,
+    ratings,
+    answerSentence,
     counts: queueCounts(remaining),
     // Distinct cards of the batch that are finished: a card that came back counts once, when it leaves.
     done: state.batch.filter((id) => !state.queue.includes(id)).length,

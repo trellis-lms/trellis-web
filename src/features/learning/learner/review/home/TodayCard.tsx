@@ -10,12 +10,14 @@ import { formatDateTime } from "@/shared/lib/format";
 import { CircleCheck, Layers } from "@/ui/icons/lucide";
 import { IconTile } from "@/ui/primitives/IconTile";
 import { GUIDE_TARGETS } from "./reviewHome.constants";
+import { useSessionLink } from "../shared/useSessionLink";
 
 /**
  * What to do today in one card: how many cards and new words, about how long, and the start button.
  * With nothing due it says when the next card comes back and offers new words if any are left.
  */
 export function TodayCard({ overview }: { overview: ReviewOverview }) {
+  const sessionLink = useSessionLink();
   const t = useTranslations("learnerReview.today"),
     locale = useLocale() as Locale;
   const workToday = overview.due + overview.fresh;
@@ -53,13 +55,13 @@ export function TodayCard({ overview }: { overview: ReviewOverview }) {
             variant="primary"
             label={t("start")}
             icon={<Icon icon={Layers} size="sm" />}
-            href={LEARNING_ROUTES.reviewSession()}
+            {...sessionLink(LEARNING_ROUTES.reviewSession())}
           />
         ) : hasNewLeft ? (
           <Button
             variant="primary"
             label={t("moreNew")}
-            href={LEARNING_ROUTES.reviewSession(undefined, { moreNew: true })}
+            {...sessionLink(LEARNING_ROUTES.reviewSession(undefined, { moreNew: true }))}
           />
         ) : null}
       </span>

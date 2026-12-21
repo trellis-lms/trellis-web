@@ -299,6 +299,13 @@ Done when:
 
 ### P3 Video lessons (C3, C4.2, C5.2): Done (uncommitted)
 
+**Voice decision (owner, 2026-12-21).** No pronunciation scoring and no voice upload: a shadowing
+recording stays in the learner's browser only (today the in-memory `recordingCache`, TL-7), never
+on the backend or R2, and nobody else hears it. The learner compares their take with the original
+and rates it themself; the teacher sees only which key sentences were shadowed and the learner's
+own rating, never audio. Voice scoring is not accurate enough to grade; revisit only as its own
+ticket later.
+
 Note: the end-of-lesson quiz (an attached exam) moved to P4; P3 ships the `watch`, `shadow` and `dictation` steps only.
 
 | Task                                                                                                               | Files                      |
@@ -519,6 +526,11 @@ session of 20 cards runs by keyboard and touch with intervals on the buttons, un
 summary is right; ratings move cards between states and the home numbers change; the word list
 pages, filters and bulk-suspends 60 cards; saving "passions" adds to "passion"; the guide shows
 once; 375 px has no horizontal scroll; budget passes without `--update`.
+
+**Open after P7 (owner, 2026-12-21).**
+
+- Not yet tried in the browser: an exam whose key terms all join cards the student already has. The exam deck then holds only joined cards; it rests on the same `cardDeckIds` rule that the tried cases use. Add a fixture exam whose terms all share a base form with existing cards and walk it.
+- Bundle budget: `/learn/review`, `/learn/results/[attemptId]` and the round settings page are at "warning" (not failing). The learner shell alone is already over the old review budget. Ratchet `scripts/budget.json` with `npm run budget:check -- --update` in its own change, after a clean build, and say why in that commit.
 
 Backend: TL-184 (Review today) and TL-182 carry the card state, log and limits; TL-184 is updated to FSRS (D10).
 

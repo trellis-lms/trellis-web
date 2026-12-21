@@ -1,9 +1,14 @@
 "use client";
 import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 import { usePagination } from "@/shared/hooks/usePagination";
+
+// Most lists fit on one page, so the pager loads only for the longer ones, its row kept free meanwhile.
+const Pagination = dynamic(() => import("@astryxdesign/core/Pagination").then((mod) => mod.Pagination), {
+  loading: () => <div className="h-8" />,
+});
 
 /**
  * A list shown one page at a time, with the pager under it only when there is more than one page.

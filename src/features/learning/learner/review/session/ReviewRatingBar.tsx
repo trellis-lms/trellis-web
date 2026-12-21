@@ -12,19 +12,33 @@ type Props = {
   /** What each button would schedule, from the scheduler. */
   previews: Record<ReviewRating, CardSchedule>;
   now: string;
+  /** The ratings on offer: all four for a word, those its check allows for a sentence. */
+  ratings: readonly ReviewRating[];
+  /** The card has its own way to answer, so showing the answer is the way out, not the way on. */
+  isRevealSecondary: boolean;
   onReveal: () => void;
   onRate: (rating: ReviewRating) => void;
 };
 
 const PRIMARY_RATING: ReviewRating = REVIEW_RATINGS.GOOD;
+const ALL_RATINGS_GRID = "grid grid-cols-2 gap-2 md:grid-cols-4";
+const RATING_GRIDS: Readonly<Record<number, string>> = { 1: "grid", 2: "grid grid-cols-2 gap-2" };
 
 /** "Show answer" first, then four ratings each with the time the card comes back. */
-export function ReviewRatingBar({ revealed, previews, now, onReveal, onRate }: Props) {
+export function ReviewRatingBar({
+  revealed,
+  previews,
+  now,
+  ratings,
+  isRevealSecondary,
+  onReveal,
+  onRate,
+}: Props) {
   const t = useTranslations("learnerReview.session");
   if (!revealed)
     return (
       <Button
-        variant="primary"
+        variant={isRevealSecondary ? "ghost" : "primary"}
         size="lg"
         width="100%"
         label={t("reveal")}
@@ -33,20 +47,24 @@ export function ReviewRatingBar({ revealed, previews, now, onReveal, onRate }: P
       />
     );
   return (
-    <div role="group" aria-label={t("ratingGroup")} className="grid grid-cols-2 gap-2 md:grid-cols-4">
-      {RATING_ORDER.map((rating, index) => {
+    <div
+      role="group"
+      aria-label={t("ratingGroup")}
+      className={RATING_GRIDS[ratings.length] ?? ALL_RATINGS_GRID}
+    >
+      {ratings.map((rating) => {
         const interval = intervalLabel(Date.parse(previews[rating].due) - Date.parse(now));
         return (
           <Button
             key={rating}
             size="lg"
             width="100%"
-            variant={rating === PRIMARY_RATING ? "primary" : "secondary"}
+            variant={rating === PRIMARY_RATING || ratings.length === 1 ? "primary" : "secondary"}
             label={t("rating", {
               name: t(`ratings.${rating}`),
               interval: t(`intervals.${interval.unit}`, { count: interval.value }),
             })}
-            tooltip={t("ratingKey", { key: index + 1 })}
+            tooltip={t("ratingKey", { key: RATING_ORDER.indexOf(rating) + 1 })}
             onClick={() => onRate(rating)}
           />
         );

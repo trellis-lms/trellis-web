@@ -11,6 +11,8 @@ import { useDeckLabel } from "../shared/useDeckLabel";
 
 type Props = {
   count: number;
+  /** A sentence stays with its video, so moving needs at least one word. */
+  canMove: boolean;
   decks: readonly ReviewDeck[];
   onAction: (action: ReviewAction) => void;
   onMove: (deckId: string) => void;
@@ -18,7 +20,7 @@ type Props = {
 };
 
 /** What can be done to the selected cards. Deleting also removes their history, so it asks with the count first. */
-export function BulkBar({ count, decks, onAction, onMove, onClear }: Props) {
+export function BulkBar({ count, canMove, decks, onAction, onMove, onClear }: Props) {
   const t = useTranslations("learnerReview.wordList.bulk"),
     deckLabel = useDeckLabel();
   const [confirming, setConfirming] = useState(false);
@@ -54,11 +56,12 @@ export function BulkBar({ count, decks, onAction, onMove, onClear }: Props) {
         isLabelHidden
         size="sm"
         variant="secondary"
+        isDisabled={!canMove}
         placeholder={t("move")}
         onChange={onMove}
         // Cards leave an exam deck by being moved, but nothing is moved into one: a deck of an exam holds only that exam's terms.
         options={decks
-          .filter((deck) => deck.kind !== DECK_KINDS.EXAM)
+          .filter((deck) => deck.kind !== DECK_KINDS.EXAM && deck.kind !== DECK_KINDS.VIDEO)
           .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
       />
       <Button size="sm" variant="destructive" label={t("delete")} onClick={() => setConfirming(true)} />

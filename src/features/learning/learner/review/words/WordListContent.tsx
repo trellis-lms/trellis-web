@@ -6,7 +6,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
-import { DECK_KINDS, OWN_DECK_ID } from "@/entities/learning/review/review.constants";
+import { DECK_KINDS, OWN_DECK_ID, REVIEW_CARD_TYPES } from "@/entities/learning/review/review.constants";
 import { learnerCards } from "@/entities/learning/review/review.selectors";
 import { reviewDecks } from "@/entities/learning/review/review.stats";
 import type { ReviewAction, WordFilter } from "@/entities/learning/review/review.types";
@@ -95,6 +95,9 @@ export function WordListContent() {
           {selected.length ? (
             <BulkBar
               count={selected.length}
+              canMove={matches.some(
+                (card) => selectedSet.has(card.id) && card.cardType === REVIEW_CARD_TYPES.WORD,
+              )}
               decks={
                 decks.length
                   ? decks
