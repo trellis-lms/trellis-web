@@ -1,10 +1,13 @@
 import { useTranslations } from "next-intl";
+import { Icon } from "@astryxdesign/core/Icon";
 import {
   SUBTITLE_VISIBILITY,
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import { EyeOff } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { ReadingText } from "../../practice/pronunciation/ReadingText";
 
 export type CurrentCaptionProps = {
   segment: TranscriptSegment | undefined;
@@ -13,6 +16,10 @@ export type CurrentCaptionProps = {
   isBilingual: boolean;
   /** The sentence is not playing yet (paused before it, or between sentences). */
   isUpcoming: boolean;
+  language: string;
+  showReadings: boolean;
+  /** An exercise is asking for this very sentence, so neither it nor its translation is shown. */
+  isConcealed: boolean;
 };
 
 const VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -28,24 +35,35 @@ export function CurrentCaption({
   visibility,
   isBilingual,
   isUpcoming,
+  language,
+  showReadings,
+  isConcealed,
 }: CurrentCaptionProps) {
-  const t = useTranslations("videoStudy.player");
+  const t = useTranslations("videoStudy.player"),
+    tPractice = useTranslations("videoPractice");
   return (
     <div
       aria-live="off"
       className="flex min-h-24 flex-col items-center justify-center gap-1.5 border-t border-border px-5 py-4 text-center"
     >
-      {segment ? (
+      {isConcealed ? (
+        <p className="flex items-center gap-2 text-sm text-fg-subtle">
+          <Icon icon={EyeOff} size="sm" />
+          {tPractice("concealed")}
+        </p>
+      ) : segment ? (
         <>
-          <p
+          <ReadingText
+            text={segment.text}
+            language={language}
+            pronunciation={segment.pronunciation}
+            showReadings={showReadings}
             className={cn(
               "text-lg leading-snug font-semibold md:text-xl",
               isUpcoming ? "text-fg-subtle" : "text-fg",
               VISIBILITY_CLASSES[visibility],
             )}
-          >
-            {segment.text}
-          </p>
+          />
           {isBilingual && translation ? (
             <p className="text-sm text-fg-muted md:text-base">{translation.text}</p>
           ) : null}

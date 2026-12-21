@@ -4,6 +4,8 @@ import type { Locale } from "@/i18n/routing";
 import { VIDEO_STUDY_QUERY, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
 import { VideoStudyPage } from "@/features/learning/learner/video/pages/VideoStudyPage";
 
+const MS_PER_SECOND = 1000;
+
 type PageProps = {
   params: Promise<{ locale: Locale; videoId: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -31,12 +33,16 @@ export default async function VideoStudyRoute({ params, searchParams }: PageProp
   const stress = Number(firstValue(query[VIDEO_STUDY_QUERY.STRESS]));
   const stressCount =
     process.env.NODE_ENV !== "production" && Number.isInteger(stress) && stress > 0 ? stress : undefined;
+  const startSeconds = Number(firstValue(query[VIDEO_STUDY_QUERY.START]));
+  const startMs =
+    Number.isFinite(startSeconds) && startSeconds > 0 ? startSeconds * MS_PER_SECOND : undefined;
   return (
     <VideoStudyPage
       videoId={decodeURIComponent(videoId)}
       transcriptId={firstValue(query[VIDEO_STUDY_QUERY.TRANSCRIPT])}
       initialTrackId={firstValue(query[VIDEO_STUDY_QUERY.TRACK])}
       initialTranslationId={firstValue(query[VIDEO_STUDY_QUERY.TRANSLATION])}
+      startMs={startMs}
       view={view}
       stressCount={stressCount}
     />

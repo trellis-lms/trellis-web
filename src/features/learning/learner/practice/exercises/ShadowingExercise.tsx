@@ -5,58 +5,44 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
-import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
 import {
-  SELF_RATINGS,
   SHADOWING_STEPS,
   VIDEO_STUDY_LIMITS,
   type SelfRating,
   type ShadowingStep,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { ShadowingAttempt, TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
-import { ChevronLeft, ChevronRight, Mic, Minus, Plus, Square, Trash2, Volume2 } from "@/ui/icons/lucide";
-import { RECORDER_STATUSES, useRecorder } from "../hooks/useRecorder";
-import type { PlayerRange } from "../hooks/useYouTubePlayer";
-import { formatMs } from "../shared/video.format";
+import { Mic, Minus, Plus, Square, Trash2, Volume2 } from "@/ui/icons/lucide";
+import { RECORDER_STATUSES, useRecorder } from "../../video/hooks/useRecorder";
+import { formatMs } from "../../video/shared/video.format";
+import { ReadingText } from "../pronunciation/ReadingText";
+import type { ExerciseProps } from "./exercise.types";
+import { SelfRatingButtons } from "./SelfRatingButtons";
 
-const PERCENT = 100;
 /** Pause between the original and the learner's take when alternating them. */
 const ALTERNATE_GAP_MS = 400;
 const MS_PER_SECOND = 1000;
-
-export type ShadowingPanelProps = {
-  segment: TranscriptSegment | undefined;
-  index: number;
-  total: number;
-  attempts: Record<number, ShadowingAttempt>;
-  rate: number;
-  onPlayRange: (range: PlayerRange) => void;
-  onMove: (delta: number) => void;
-  onRate: (segmentIndex: number, rating: SelfRating, repeats: number) => void;
-  /** Key of this sentence's take in the visit's recording cache (`shared/recordingCache.ts`). */
-  recordingKey: string | undefined;
-};
+const PLAY_ONCE = 1;
 
 /**
  * Listen, repeat, compare. The recording is the learner's own voice kept in memory for this visit; the
  * listen and compare steps work without it, so a refused microphone does not block the exercise.
  */
-export function ShadowingPanel({
-  segment,
-  index,
-  total,
-  attempts,
-  rate,
-  onPlayRange,
-  onMove,
-  onRate,
+export default function ShadowingExercise({
+  item,
+  sentence,
+  audio,
+  onResult,
+  isOneShot = false,
+  showReadings = false,
   recordingKey,
-}: ShadowingPanelProps) {
+}: ExerciseProps<"shadowing">) {
   const t = useTranslations("videoStudy.shadowing");
   const [step, setStep] = useState<ShadowingStep>(SHADOWING_STEPS.LISTEN);
   const [repeats, setRepeats] = useState<number>(VIDEO_STUDY_LIMITS.MIN_REPEATS);
   const recorder = useRecorder(recordingKey);
   const takeAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [rating, setRating] = useState<SelfRating | null>(null);
   const alternateTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(
@@ -66,14 +52,6 @@ export function ShadowingPanel({
     [],
   );
 
-  if (!segment) {
-    return <p className="text-sm text-fg-muted">{t("noSentence")}</p>;
-  }
-
-  const done = Object.keys(attempts).length;
-  const attempt = attempts[index];
-  const durationMs = segment.endMs - segment.startMs;
-  const original: PlayerRange = { startMs: segment.startMs, endMs: segment.endMs, plays: repeats };
   const stepLabels: Record<ShadowingStep, string> = {
     [SHADOWING_STEPS.LISTEN]: t("steps.listen"),
     [SHADOWING_STEPS.REPEAT]: t("steps.repeat"),
@@ -81,52 +59,31 @@ export function ShadowingPanel({
   };
 
   function playMine() {
-    const audio = takeAudioRef.current;
-    if (!audio || !recorder.take) return;
-    audio.currentTime = 0;
-    void audio.play();
+    const take = takeAudioRef.current;
+    if (!take || !recorder.take) return;
+    take.currentTime = 0;
+    void take.play();
   }
 
   function alternate() {
-    onPlayRange({ ...original, plays: 1 });
+    audio.play(PLAY_ONCE);
     if (alternateTimerRef.current !== undefined) window.clearTimeout(alternateTimerRef.current);
     // Waits for the original to finish (slowed or sped by the playback rate), then plays the take.
-    alternateTimerRef.current = window.setTimeout(playMine, durationMs / rate + ALTERNATE_GAP_MS);
+    alternateTimerRef.current = window.setTimeout(
+      playMine,
+      (sentence.endMs - sentence.startMs) / audio.rate + ALTERNATE_GAP_MS,
+    );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <ProgressBar
-          label={t("progressLabel")}
-          isLabelHidden
-          value={Math.round((done / Math.max(total, 1)) * PERCENT)}
-        />
-        <span className="shrink-0 font-mono text-xs text-fg-muted">{t("progress", { done, total })}</span>
-      </div>
-
-      <div className="flex items-start gap-2">
-        <IconButton
-          label={t("previous")}
-          icon={<Icon icon={ChevronLeft} size="sm" />}
-          variant="ghost"
-          size="sm"
-          onClick={() => onMove(-1)}
-        />
-        <p className="min-w-0 flex-1 text-center text-2xl leading-snug font-semibold text-balance text-fg">
-          {segment.text}
-        </p>
-        <IconButton
-          label={t("next")}
-          icon={<Icon icon={ChevronRight} size="sm" />}
-          variant="ghost"
-          size="sm"
-          onClick={() => onMove(1)}
-        />
-      </div>
-      <p className="text-center font-mono text-xs text-fg-subtle">
-        {formatMs(segment.startMs)} - {formatMs(segment.endMs)}
-      </p>
+      <ReadingText
+        text={sentence.text}
+        language={sentence.language}
+        pronunciation={sentence.pronunciation}
+        showReadings={showReadings}
+        className="text-center text-2xl leading-snug font-semibold text-balance text-fg"
+      />
 
       <ol className="grid grid-cols-3 gap-2" aria-label={t("stepsLabel")}>
         {Object.values(SHADOWING_STEPS).map((value, position) => (
@@ -177,7 +134,7 @@ export function ShadowingPanel({
                 variant="primary"
                 label={t("listen")}
                 icon={<Icon icon={Volume2} size="sm" />}
-                onClick={() => onPlayRange(original)}
+                onClick={() => audio.play(repeats)}
               />
             </div>
           </>
@@ -186,7 +143,7 @@ export function ShadowingPanel({
         {step === SHADOWING_STEPS.REPEAT ? (
           <RecordStep
             recorder={recorder}
-            onListen={() => onPlayRange({ ...original, plays: 1 })}
+            onListen={() => audio.play(PLAY_ONCE)}
             onNext={() => setStep(SHADOWING_STEPS.COMPARE)}
           />
         ) : null}
@@ -199,7 +156,7 @@ export function ShadowingPanel({
                 size="sm"
                 label={t("hearOriginal")}
                 icon={<Icon icon={Volume2} size="sm" />}
-                onClick={() => onPlayRange({ ...original, plays: 1 })}
+                onClick={() => audio.play(PLAY_ONCE)}
               />
               <Button
                 variant="secondary"
@@ -223,24 +180,16 @@ export function ShadowingPanel({
             ) : (
               <p className="text-sm text-fg-muted">{t("noTake")}</p>
             )}
-            <div className="flex flex-col gap-2" role="group" aria-label={t("rateLabel")}>
-              <p className="text-sm font-medium text-fg">{t("rateTitle")}</p>
-              <div className="flex flex-wrap gap-2">
-                {Object.values(SELF_RATINGS).map((rating) => (
-                  <Button
-                    key={rating}
-                    size="sm"
-                    variant={attempt?.rating === rating ? "primary" : "secondary"}
-                    label={t(`ratings.${rating}`)}
-                    onClick={() => {
-                      onRate(index, rating, repeats);
-                      // Rating ends the attempt: the take is deleted, not kept (storage policy).
-                      recorder.finish();
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
+            <SelfRatingButtons
+              value={rating}
+              isDisabled={isOneShot && rating !== null}
+              onRate={(value) => {
+                setRating(value);
+                onResult(gradeExercise(item, { typed: [], selfRating: value }));
+                // Rating ends the attempt: the take is deleted, not kept (storage policy).
+                recorder.finish();
+              }}
+            />
           </>
         ) : null}
       </div>

@@ -12,6 +12,8 @@ export type YtPlayer = {
   getPlaybackRate: () => number;
   /** Not in the official reference; used only to read the caption track list, and optional by design. */
   getOption?: (module: string, option: string) => unknown;
+  /** Undocumented like `getOption`; used only to switch the player's own captions off. */
+  setOption?: (module: string, option: string, value: unknown) => void;
   destroy: () => void;
 };
 
@@ -20,6 +22,8 @@ export type YtPlayerOptions = {
     onReady: (event: YtPlayerEvent) => void;
     onStateChange: (event: YtPlayerEvent) => void;
     onError: (event: YtPlayerEvent) => void;
+    /** Fires when a player module, such as captions, has loaded. */
+    onApiChange: (event: YtPlayerEvent) => void;
   };
 };
 

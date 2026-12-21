@@ -6,9 +6,11 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { BookmarkPlus, ChevronLeft, ChevronRight, Trash2 } from "@/ui/icons/lucide";
-import { ClozePanel } from "../components/ClozePanel";
-import type { PlayerRange } from "../hooks/useYouTubePlayer";
+import { ExerciseView } from "../../practice/exercises/ExerciseView";
+import type { SentenceAudio } from "../../practice/exercises/exercise.types";
 import { formatMs } from "../shared/video.format";
 import type { SavedSentence } from "./savedSentences";
 import { LESSON_BLANKS_PER_SENTENCE, buildSentenceLesson } from "./sentenceLesson";
@@ -16,13 +18,10 @@ import { LESSON_BLANKS_PER_SENTENCE, buildSentenceLesson } from "./sentenceLesso
 export type SavedSentencesPanelProps = {
   videoId: string;
   sentences: readonly SavedSentence[];
-  onPlayRange: (range: PlayerRange) => void;
+  audioOf: (sentence: SavedSentence) => SentenceAudio;
   onSeek: (startMs: number) => void;
-  onRemove: (id: string) => void;
-  onAnswered: (
-    sentence: SavedSentence,
-    answer: { answers: string[]; correctCount: number; totalCount: number },
-  ) => void;
+  onRemove: (sentence: SavedSentence) => void;
+  onAnswered: (sentence: SavedSentence, result: ExerciseResult) => void;
 };
 
 /**
@@ -32,7 +31,7 @@ export type SavedSentencesPanelProps = {
 export function SavedSentencesPanel({
   videoId,
   sentences,
-  onPlayRange,
+  audioOf,
   onSeek,
   onRemove,
   onAnswered,
@@ -91,15 +90,13 @@ export function SavedSentencesPanel({
               {exercise.sentence.translation}
             </p>
           ) : null}
-          <ClozePanel
+          <ExerciseView
             key={exercise.id}
-            segment={exercise.sentence}
-            language={exercise.sentence.language}
-            maxBlanks={LESSON_BLANKS_PER_SENTENCE}
-            hasNext={current < total - 1}
-            onPlayRange={onPlayRange}
-            onNext={() => setPosition(current + 1)}
-            onAnswered={(answer) => onAnswered(exercise.sentence, answer)}
+            kind={EXERCISE_KINDS.CLOZE}
+            blanks={LESSON_BLANKS_PER_SENTENCE}
+            sentence={exercise.sentence}
+            audio={audioOf(exercise.sentence)}
+            onResult={(result) => onAnswered(exercise.sentence, result)}
           />
         </section>
       ) : (
@@ -133,7 +130,7 @@ export function SavedSentencesPanel({
                 icon={<Icon icon={Trash2} size="sm" />}
                 variant="ghost"
                 size="sm"
-                onClick={() => onRemove(sentence.id)}
+                onClick={() => onRemove(sentence)}
               />
             </li>
           ))}

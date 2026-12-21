@@ -25,6 +25,8 @@ export type VideoLibrarySyncInput = {
   isPlaying: boolean;
   positionMs: number;
   seekToMs: (positionMs: number) => void;
+  /** A link asked for this moment, so the saved position is not resumed. */
+  startMs: number | undefined;
 };
 
 /**
@@ -42,6 +44,7 @@ export function useVideoLibrarySync({
   isPlaying,
   positionMs,
   seekToMs,
+  startMs,
 }: VideoLibrarySyncInput): void {
   const open = useOpenLibraryVideo();
   const { mutate: openVideo } = open;
@@ -66,9 +69,13 @@ export function useVideoLibrarySync({
     if (!isEnabled || hasResumed.current || !isPlayerReady || !isResumeKnown) return;
     hasResumed.current = true;
     lastSavedMs.current = savedMs;
+    if (startMs !== undefined) {
+      seekToMs(startMs);
+      return;
+    }
     const isFinished = durationMs !== undefined && savedMs >= durationMs - RESUME_END_MARGIN_MS;
     if (savedMs >= RESUME_MIN_MS && !isFinished) seekToMs(savedMs);
-  }, [isEnabled, isPlayerReady, isResumeKnown, savedMs, durationMs, seekToMs]);
+  }, [isEnabled, isPlayerReady, isResumeKnown, savedMs, durationMs, seekToMs, startMs]);
 
   const isOpened = open.isSuccess;
   function flush(keepalive: boolean): void {

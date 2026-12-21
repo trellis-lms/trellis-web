@@ -20,12 +20,13 @@ import type {
   ExerciseSentence,
 } from "./videoPractice.types";
 
+type PracticeWireKind = (typeof PRACTICE_EXERCISE_KINDS)[keyof typeof PRACTICE_EXERCISE_KINDS];
 type Grade = Pick<ExerciseResult, "score" | "correctCount" | "totalCount">;
 type BuildOptions = { blanks: number };
 type ExerciseDefinition<K extends ExerciseKind> = {
   needs: readonly ExerciseNeed[];
   /** The backend's name for the kind, or null while `video-practice/answers` does not know it. */
-  wireKind: (typeof PRACTICE_EXERCISE_KINDS)[keyof typeof PRACTICE_EXERCISE_KINDS] | null;
+  wireKind: PracticeWireKind | null;
   /** Pure: the same sentence always gives the same item, so a retry sees what it saw before. */
   build: (sentence: ExerciseSentence, options: BuildOptions) => Extract<ExerciseItem, { kind: K }>;
   grade: (item: Extract<ExerciseItem, { kind: K }>, answer: ExerciseAnswer) => Grade;
@@ -112,6 +113,11 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
 };
 
 export const EXERCISE_ORDER: readonly ExerciseKind[] = Object.values(EXERCISE_KINDS);
+
+/** The exercise that produced an answer the backend stored under this wire kind. */
+export function exerciseKindOfWire(wireKind: PracticeWireKind): ExerciseKind | undefined {
+  return EXERCISE_ORDER.find((kind) => VIDEO_EXERCISE_KINDS[kind].wireKind === wireKind);
+}
 
 function definitionOf<K extends ExerciseKind>(kind: K): ExerciseDefinition<K> {
   return VIDEO_EXERCISE_KINDS[kind];

@@ -1,0 +1,90 @@
+{
+  "loading": "Opening the exercise…",
+  "notSaved": "This answer was not saved. Try again.",
+  "listenRepeat": {
+    "phases": {
+      "ready": "Hear one sentence, then say it out loud.",
+      "listen": "Playing, listen closely",
+      "speak": "Your turn to speak",
+      "rate": "Compare with the original"
+    },
+    "pause": "Time for you to speak",
+    "start": "Play this sentence",
+    "again": "Play again",
+    "done": "I have said it"
+  },
+  "modes": {
+    "label": "Exercise",
+    "listenRepeat": {
+      "label": "Listen and repeat",
+      "note": "The video waits while you speak, no microphone needed"
+    },
+    "shadowing": {
+      "label": "Shadowing",
+      "note": "Record yourself and compare"
+    },
+    "dictation": {
+      "label": "Dictation",
+      "note": "Listen and type the sentence"
+    },
+    "cloze": {
+      "label": "Fill in the blanks",
+      "note": "Type the hidden words"
+    },
+    "saved": {
+      "label": "Saved sentences",
+      "note": "Practise the sentences you marked"
+    }
+  },
+  "noMicrophone": "This browser cannot record",
+  "concealed": "Captions are hidden while you practise",
+  "nav": {
+    "previous": "Previous sentence",
+    "next": "Next sentence",
+    "position": "Sentence {current}/{total}"
+  },
+  "mastery": {
+    "label": "How well you know this video",
+    "known": "Known",
+    "learning": "Learning",
+    "knownCount": "{count, plural, one {# sentence known} other {# sentences known}}",
+    "learningCount": "{count, plural, one {# in progress} other {# in progress}}",
+    "none": "You have not practised a sentence of this video yet",
+    "new": "Not known yet"
+  },
+  "set": {
+    "title": "Practise what you don't know yet",
+    "start": "Practise what you don't know yet",
+    "stop": "Stop",
+    "progress": "Progress of this round",
+    "skip": "Skip",
+    "next": "Next sentence",
+    "finish": "See the result",
+    "reasons": {
+      "due": "Due for review",
+      "missedToday": "You missed this today",
+      "missedYesterday": "You missed this yesterday",
+      "missedOn": "You missed this on {date}",
+      "learning": "In progress, not sure yet",
+      "new": "Not practised yet"
+    },
+    "doneTitle": "Round finished",
+    "doneNote": "{fine} of {total} right.",
+    "again": "Keep practising",
+    "close": "Back to exercises",
+    "missedTitle": "Worth another try",
+    "allKnownTitle": "You know every sentence of this video",
+    "allKnownNote": "A sentence you miss comes back here."
+  },
+  "result": {
+    "fine": "Correct",
+    "shaky": "Almost",
+    "missed": "Not yet",
+    "inReview": "This sentence is in Review and will be asked again.",
+    "openReview": "Open Review"
+  },
+  "pronunciation": {
+    "label": "Pronunciation"
+  },
+  "readAloud": "The video speaks another language, so your browser's voice reads the sentences."
+}

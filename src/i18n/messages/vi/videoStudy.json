@@ -200,13 +200,10 @@
   },
   "tabs": {
     "transcript": "Transcript",
-    "shadowing": "Nhại theo",
-    "dictation": "Chép chính tả",
-    "cloze": "Điền từ",
     "notes": "Ghi chú",
     "words": "Từ vựng",
     "practice": "Luyện tập",
-    "saved": "Câu đã lưu",
+    "dictation": "Chép chính tả",
     "history": "Lịch sử"
   },
   "transcript": {
@@ -228,11 +225,6 @@
     "replay": "Phát lại câu này"
   },
   "shadowing": {
-    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
-    "progressLabel": "Tiến độ nhại theo",
-    "progress": "{done}/{total} câu",
-    "previous": "Câu trước",
-    "next": "Câu sau",
     "stepsLabel": "Các bước nhại theo",
     "steps": {
       "listen": "Nghe",
@@ -272,7 +264,6 @@
     }
   },
   "dictation": {
-    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
     "hint": "Câu bị ẩn. Phát bao nhiêu lần tuỳ ý, rồi gõ lại những gì bạn nghe.",
     "play": "Phát câu này",
     "answerLabel": "Những gì bạn nghe được",
@@ -289,15 +280,13 @@
     "next": "Câu tiếp"
   },
   "cloze": {
-    "noSentence": "Hãy chọn một câu trong transcript để bắt đầu.",
     "hint": "Điền các từ còn thiếu. Phát câu nếu cần gợi ý.",
     "noBlanks": "Câu này không có từ nào đủ dài để ẩn. Hãy sang câu tiếp.",
     "blankLabel": "Từ còn thiếu số {number}",
     "score": "Đúng {correct}/{total}",
     "play": "Phát câu này",
     "check": "Trả lời",
-    "reveal": "Xem đáp án",
-    "next": "Câu tiếp"
+    "reveal": "Xem đáp án"
   },
   "notes": {
     "label": "Ghi chú",

@@ -54,13 +54,6 @@ export const PRACTICE_EXERCISE_KINDS = {
   SHADOWING: "SHADOWING",
 } as const;
 
-/** The study mode that redoes each kind of exercise. */
-export const PRACTICE_KIND_MODES = {
-  [PRACTICE_EXERCISE_KINDS.FILL_BLANK]: STUDY_MODES.CLOZE,
-  [PRACTICE_EXERCISE_KINDS.DICTATION]: STUDY_MODES.DICTATION,
-  [PRACTICE_EXERCISE_KINDS.SHADOWING]: STUDY_MODES.SHADOWING,
-} as const;
-
 /** Wire values of `TranslationView.engine`. */
 export const TRANSLATION_ENGINES = {
   BROWSER_ON_DEVICE: "BROWSER_ON_DEVICE",
@@ -190,15 +183,3 @@ export const PLAYER_STATES = {
   CUED: 5,
 } as const;
 export type PlayerState = (typeof PLAYER_STATES)[keyof typeof PLAYER_STATES];
-
-export const STUDY_MODES = {
-  TRANSCRIPT: "transcript",
-  SHADOWING: "shadowing",
-  DICTATION: "dictation",
-  CLOZE: "cloze",
-  /** The learner's own lesson, built from the sentences they saved. */
-  SAVED: "saved",
-  NOTES: "notes",
-  WORDS: "words",
-} as const;
-export type StudyMode = (typeof STUDY_MODES)[keyof typeof STUDY_MODES];

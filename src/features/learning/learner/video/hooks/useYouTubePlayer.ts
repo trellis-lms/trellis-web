@@ -12,6 +12,7 @@ import {
   YOUTUBE_HOSTS,
   YOUTUBE_IFRAME_API_URL,
 } from "@/shared/constants/youtube.constants";
+import { useLatest } from "@/shared/hooks/useLatest";
 import type { YtNamespace, YtPlayer } from "./youtubePlayer.types";
 
 const MS_PER_SECOND = 1000;
@@ -66,13 +67,26 @@ const ERROR_CODE_KINDS: Record<number, PlayerErrorKind> = {
   153: PLAYER_ERROR_KINDS.CONFIGURATION,
 };
 
-function embedUrl(videoId: string): string {
+const CAPTIONS_MODULE = "captions";
+const TRACK_OPTION = "track";
+
+/** YouTube turns captions on by itself for viewers who had them on elsewhere, whatever the embed asks for. */
+function hideCaptions(player: YtPlayer | undefined) {
+  try {
+    player?.setOption?.(CAPTIONS_MODULE, TRACK_OPTION, {});
+  } catch {
+    // Undocumented: without it the captions stay, and the exercise still works.
+  }
+}
+
+function embedUrl(videoId: string, startMs: number): string {
   const params = new URLSearchParams({
     enablejsapi: "1",
     origin: window.location.origin,
     rel: "0",
     cc_load_policy: "0",
     playsinline: "1",
+    start: String(Math.floor(startMs / MS_PER_SECOND)),
   });
   return `${YOUTUBE_HOSTS.frame}${YOUTUBE_EMBED_PATH}${encodeURIComponent(videoId)}?${params.toString()}`;
 }
@@ -117,6 +131,15 @@ export function useYouTubePlayer(
   videoId: string | undefined,
   /** Accessible name of the iframe, already translated. */
   frameTitle: string,
+  {
+    hidesCaptions = false,
+    homeRange,
+  }: {
+    /** Keeps YouTube's own captions off, where they would give an answer away. */
+    hidesCaptions?: boolean;
+    /** The only part to play: the player's own button plays it too, and it waits at the start again after. */
+    homeRange?: PlayerRange;
+  } = {},
 ): {
   /** Attach to the empty element the iframe is appended to. */
   containerRef: (element: HTMLDivElement | null) => void;
@@ -140,6 +163,12 @@ export function useYouTubePlayer(
   const [error, setError] = useState<PlayerErrorKind | undefined>(undefined);
   const [range, setRangeState] = useState<PlayerRange | undefined>(undefined);
 
+  const hidesCaptionsRef = useLatest(hidesCaptions);
+  const homeRangeRef = useLatest(homeRange);
+  useEffect(() => {
+    if (hidesCaptions) hideCaptions(playerRef.current);
+  }, [hidesCaptions]);
+
   const stopPolling = useCallback(() => {
     if (pollRef.current !== undefined) window.clearInterval(pollRef.current);
     pollRef.current = undefined;
@@ -149,7 +178,10 @@ export function useYouTubePlayer(
     if (!container || !videoId) return undefined;
     let isCancelled = false;
     const iframe = document.createElement("iframe");
-    iframe.src = embedUrl(videoId);
+    const home = homeRangeRef.current;
+    rangeRef.current = home;
+    remainingPlaysRef.current = home?.plays ?? 0;
+    iframe.src = embedUrl(videoId, home?.startMs ?? 0);
     iframe.title = frameTitle;
     iframe.allow = IFRAME_ALLOW;
     iframe.referrerPolicy = IFRAME_REFERRER_POLICY;
@@ -167,8 +199,12 @@ export function useYouTubePlayer(
           player.seekTo(active.startMs / MS_PER_SECOND, true);
         } else {
           player.pauseVideo();
-          rangeRef.current = undefined;
+          rangeRef.current = home;
           setRangeState(undefined);
+          if (home) {
+            remainingPlaysRef.current = home.plays;
+            player.seekTo(home.startMs / MS_PER_SECOND, true);
+          }
         }
       }
     };
@@ -188,8 +224,12 @@ export function useYouTubePlayer(
               const playing = event.data === PLAYER_STATES.PLAYING;
               setPlaying(playing);
               stopPolling();
+              if (playing && hidesCaptionsRef.current) hideCaptions(event.target);
               if (playing) pollRef.current = window.setInterval(() => poll(event.target), PLAYER_POLL_MS);
               else setPositionMs(Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
+            },
+            onApiChange: (event) => {
+              if (hidesCaptionsRef.current) hideCaptions(event.target);
             },
             onError: (event) => setError(ERROR_CODE_KINDS[event.data] ?? PLAYER_ERROR_KINDS.OTHER),
           },
@@ -208,7 +248,7 @@ export function useYouTubePlayer(
       setReady(false);
       setPlaying(false);
     };
-  }, [container, videoId, frameTitle, stopPolling]);
+  }, [container, videoId, frameTitle, stopPolling, hidesCaptionsRef, homeRangeRef]);
 
   const seekToMs = useCallback((target: number) => {
     playerRef.current?.seekTo(Math.max(0, target) / MS_PER_SECOND, true);

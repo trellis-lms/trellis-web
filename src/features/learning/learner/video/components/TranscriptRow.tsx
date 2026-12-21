@@ -13,9 +13,14 @@ import {
   tokenizeText,
   wordTimings,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
+import { readingParts } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import { MASTERY } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { Mastery } from "@/entities/learning/videoPractice/videoPractice.types";
 import { BookmarkCheck, BookmarkPlus } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { MasteryMark } from "../../practice/MasteryMark";
+import { READING_CLASSES, READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
 import { formatMs } from "../shared/video.format";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -37,8 +42,10 @@ type TokenGroup =
   | { isSpace: false; start: number; items: { token: Token; tokenIndex: number }[] };
 
 const WHITESPACE = /^\s+$/u;
+/** These scripts put no space between words, so a line may break before any word of them. */
+const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
 
-/** Splits tokens at whitespace so each word stays glued to the punctuation around it. */
+/** Splits tokens at whitespace, or between words of an unspaced script, so each word stays glued to the punctuation around it. */
 function groupTokens(tokens: readonly Token[]): TokenGroup[] {
   const groups: TokenGroup[] = [];
   tokens.forEach((token, tokenIndex) => {
@@ -47,7 +54,12 @@ function groupTokens(tokens: readonly Token[]): TokenGroup[] {
       return;
     }
     const last = groups[groups.length - 1];
-    if (last && !last.isSpace) last.items.push({ token, tokenIndex });
+    const startsUnspacedWord =
+      token.isWord &&
+      UNSPACED_SCRIPT.test(token.text) &&
+      last?.isSpace === false &&
+      last.items.some((item) => item.token.isWord);
+    if (last && !last.isSpace && !startsUnspacedWord) last.items.push({ token, tokenIndex });
     else groups.push({ isSpace: false, start: tokenIndex, items: [{ token, tokenIndex }] });
   });
   return groups;
@@ -73,6 +85,8 @@ export type TranscriptRowProps = {
   /** Whether the sentence is saved for practice; the save button shows on hover unless it is. */
   isSaved: boolean;
   onToggleSave: (index: number) => void;
+  mastery: Mastery | undefined;
+  showReadings: boolean;
 };
 
 /**
@@ -96,6 +110,8 @@ export const TranscriptRow = memo(function TranscriptRow({
   onPopoverClose,
   isSaved,
   onToggleSave,
+  mastery,
+  showReadings,
 }: TranscriptRowProps) {
   const t = useTranslations("videoStudy.transcript");
   const tokens = useMemo(() => tokenizeText(segment.text, language), [segment.text, language]);
@@ -105,6 +121,10 @@ export const TranscriptRow = memo(function TranscriptRow({
   );
   const spokenWord =
     isKaraoke && isActive && positionMs !== undefined ? activeWordIndex(timings, positionMs) : -1;
+  const readings = useMemo(
+    () => (showReadings ? readingParts(segment.text, language, segment.pronunciation) : []),
+    [showReadings, segment, language],
+  );
   let wordCounter = -1;
   const isInteractive = visibility !== SUBTITLE_VISIBILITY.HIDDEN;
 
@@ -113,7 +133,7 @@ export const TranscriptRow = memo(function TranscriptRow({
       data-segment-index={index}
       aria-current={isActive ? "true" : undefined}
       className={cn(
-        "group grid grid-cols-[3rem_minmax(0,1fr)_auto] gap-3 rounded-card px-3 py-3 transition-colors duration-fast ease-standard",
+        "group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-3 rounded-card px-3 py-2 transition-colors duration-fast ease-standard",
         isActive ? "bg-info-subtle" : "hover:bg-surface-hover",
       )}
     >
@@ -122,14 +142,20 @@ export const TranscriptRow = memo(function TranscriptRow({
         onClick={() => onSeek(index)}
         aria-label={t("seekTo", { time: formatMs(segment.startMs) })}
         className={cn(
-          "self-start rounded-control py-1 text-left font-mono text-xs leading-5 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-ring",
+          "rounded-control text-left font-mono text-xs leading-5 hover:text-fg-brand focus-visible:outline-2 focus-visible:outline-ring",
           isActive ? "font-semibold text-fg-brand" : "text-fg-subtle",
         )}
       >
         {formatMs(segment.startMs)}
       </button>
       <div className="min-w-0 flex-1">
-        <div className={cn("text-base leading-7 text-fg", TEXT_VISIBILITY_CLASSES[visibility])}>
+        <div
+          className={cn(
+            "text-base text-fg",
+            showReadings ? `leading-loose ${READING_LINE_CLASSES}` : "leading-7",
+            TEXT_VISIBILITY_CLASSES[visibility],
+          )}
+        >
           {groupTokens(tokens).map((group) =>
             group.isSpace ? (
               <span key={group.start}>{group.text}</span>
@@ -152,7 +178,14 @@ export const TranscriptRow = memo(function TranscriptRow({
                         selectedToken === tokenIndex ? "bg-surface-raised text-fg-brand underline" : null,
                       )}
                     >
-                      {token.text}
+                      {readings[tokenIndex]?.reading ? (
+                        <ruby className="whitespace-nowrap">
+                          {token.text}
+                          <rt className={READING_CLASSES}>{readings[tokenIndex].reading}</rt>
+                        </ruby>
+                      ) : (
+                        token.text
+                      )}
                     </button>
                   );
                   return selectedToken === tokenIndex ? (
@@ -180,19 +213,22 @@ export const TranscriptRow = memo(function TranscriptRow({
           <p className="mt-0.5 text-sm leading-6 text-fg-muted">{translation.text}</p>
         ) : null}
       </div>
-      <button
-        type="button"
-        onClick={() => onToggleSave(index)}
-        aria-pressed={isSaved}
-        aria-label={isSaved ? t("unsaveSentence") : t("saveSentence")}
-        title={isSaved ? t("unsaveSentence") : t("saveSentence")}
-        className={cn(
-          "grid size-7 place-items-center self-start rounded-control transition-opacity duration-fast ease-standard hover:bg-surface-sunken focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring",
-          isSaved ? "text-fg-brand" : "text-fg-subtle opacity-0 group-hover:opacity-100",
-        )}
-      >
-        <Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />
-      </button>
+      <div className={cn("flex items-center gap-1 self-start", showReadings ? "pt-1.5" : null)}>
+        <button
+          type="button"
+          onClick={() => onToggleSave(index)}
+          aria-pressed={isSaved}
+          aria-label={isSaved ? t("unsaveSentence") : t("saveSentence")}
+          title={isSaved ? t("unsaveSentence") : t("saveSentence")}
+          className={cn(
+            "grid size-7 place-items-center rounded-control transition-opacity duration-fast ease-standard hover:bg-surface-sunken focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring",
+            isSaved ? "text-fg-brand" : "text-fg-subtle opacity-0 group-hover:opacity-100",
+          )}
+        >
+          <Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />
+        </button>
+        {mastery && mastery !== MASTERY.NEW ? <MasteryMark mastery={mastery} /> : null}
+      </div>
     </li>
   );
 });

@@ -78,7 +78,6 @@ export type SavedWord = {
 };
 
 export type ShadowingAttempt = {
-  repeats?: number;
   segmentIndex: number;
   rating: SelfRating;
 };

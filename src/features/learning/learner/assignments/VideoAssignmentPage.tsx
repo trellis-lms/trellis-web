@@ -28,12 +28,14 @@ import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLess
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { useYouTubePlayer } from "@/features/learning/learner/video/hooks/useYouTubePlayer";
 import { PlayerFrame } from "@/features/learning/learner/video/components/PlayerFrame";
-import { DictationPanel } from "@/features/learning/learner/video/components/DictationPanel";
+import { ExerciseView } from "@/features/learning/learner/practice/exercises/ExerciseView";
+import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 
 const WORDS_TAB = "words";
 type PanelTab = VideoStep | typeof WORDS_TAB;
 const PLAY_ONCE = 1;
+const NORMAL_RATE = 1;
 const MS_PER_SECOND = 1000;
 
 /** A video lesson the teacher gave: watch the key sentences, say them, write them, keep the words. */
@@ -48,8 +50,17 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
   const cohort = preview?.model.teachingCohorts.find(
     (item) => assignment?.cohortIds.includes(item.id) && item.members.some((m) => m.id === learnerId),
   );
-  const player = useYouTubePlayer(cohort ? lesson?.videoId : undefined, t("playerLabel"));
   const [tab, setTab] = useState<PanelTab | null>(null);
+  const progress = preview && assignment ? progressOf(preview.model, assignment.id, learnerId) : undefined;
+  const tabs: PanelTab[] = [...(assignment?.steps ?? []), WORDS_TAB];
+  const active =
+    tab && tabs.includes(tab)
+      ? tab
+      : (assignment?.steps.find((step) => lesson && progress && !isStepDone(step, lesson, progress)) ??
+        WORDS_TAB);
+  const player = useYouTubePlayer(cohort ? lesson?.videoId : undefined, t("playerLabel"), {
+    hidesCaptions: active === VIDEO_STEPS.DICTATION,
+  });
 
   // "Watch in the video" in a review session links here with the second the sentence starts at. The
   // player is an external system, so the seek happens once, when it reports ready. The address is read
@@ -65,7 +76,7 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
   }, [isReady, seekToMs]);
 
   // Another student's lesson reads as missing, as the backend answers.
-  if (!preview || !assignment || !lesson || !cohort)
+  if (!preview || !assignment || !lesson || !cohort || !progress)
     return (
       <EmptyState
         title={t("notFoundTitle")}
@@ -74,12 +85,6 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
       />
     );
 
-  const progress = progressOf(preview.model, assignment.id, learnerId);
-  const tabs: PanelTab[] = [...assignment.steps, WORDS_TAB];
-  const active =
-    tab && tabs.includes(tab)
-      ? tab
-      : (assignment.steps.find((step) => !isStepDone(step, lesson, progress)) ?? WORDS_TAB);
   const isOpen = Date.parse(preview.classNow) >= Date.parse(assignment.opensAt);
   const done = assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length;
   const stepsComplete = isAssignmentComplete(assignment, lesson, progress);
@@ -294,10 +299,12 @@ function DictationStep({
   onPlay: (cue: TranscriptSegment) => void;
   onChecked: (index: number, accuracy: number) => void;
 }) {
-  const t = useTranslations("videoLessons.student");
+  const t = useTranslations("videoLessons.student"),
+    tDictation = useTranslations("videoStudy.dictation");
   const first = lesson.keyCueIndexes.findIndex((index) => progress?.dictation[String(index)] === undefined);
   const [position, setPosition] = useState(Math.max(0, first));
   const cueIndex = lesson.keyCueIndexes[position] ?? 0;
+  const cue = lesson.cues[cueIndex];
   return (
     <>
       <ol className="flex flex-wrap gap-2" aria-label={t("dictationSentences")}>
@@ -319,18 +326,24 @@ function DictationStep({
           );
         })}
       </ol>
-      <DictationPanel
-        key={cueIndex}
-        segment={lesson.cues[cueIndex]}
-        language={lesson.language}
-        hasNext={position < lesson.keyCueIndexes.length - 1}
-        onPlayRange={(range) => {
-          const cue = lesson.cues[cueIndex];
-          if (cue) onPlay({ ...cue, startMs: range.startMs, endMs: range.endMs });
-        }}
-        onChecked={(accuracy) => onChecked(cueIndex, accuracy)}
-        onNext={() => setPosition((value) => value + 1)}
-      />
+      {cue ? (
+        <ExerciseView
+          key={cueIndex}
+          kind={EXERCISE_KINDS.DICTATION}
+          sentence={{ ...cue, language: lesson.language }}
+          audio={{ play: () => onPlay(cue), rate: NORMAL_RATE }}
+          onResult={(result) => onChecked(cueIndex, result.score ?? 0)}
+        />
+      ) : null}
+      {progress?.dictation[String(cueIndex)] !== undefined && position < lesson.keyCueIndexes.length - 1 ? (
+        <div className="flex justify-end">
+          <Button
+            variant="secondary"
+            label={tDictation("next")}
+            onClick={() => setPosition((value) => value + 1)}
+          />
+        </div>
+      ) : null}
     </>
   );
 }

@@ -43,6 +43,8 @@ export type StudyControlBarProps = {
   onVisibility: (value: SubtitleVisibility) => void;
   onBilingual: (value: boolean) => void;
   onAutoScroll: (value: boolean) => void;
+  /** The switch for readings, where the language has any. */
+  readingsSwitch?: ReactNode;
   /** A transcript action (reload) shown with the subtitle settings, on every screen size. */
   transcriptAction?: ReactNode;
 };
@@ -146,6 +148,7 @@ export function StudyControlBar(props: StudyControlBarProps) {
           onChange={props.onBilingual}
           isDisabled={!props.hasTranslation}
         />
+        {props.readingsSwitch}
         <Switch label={t("autoScroll")} value={props.autoScroll} onChange={props.onAutoScroll} />
         {props.transcriptAction}
         <p className="hidden items-center gap-1.5 text-xs text-fg-subtle sm:flex xl:ml-auto">
