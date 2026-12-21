@@ -46,3 +46,4 @@ export const TOPIC_ICONS: Record<WordTopic, LucideIcon> = {
 export const UNSORTED_ID = "unsorted-words";
 export const TILE_WORDS = 4;
 export const UNSORTED_PAGE_SIZE = 4;
+export const NAMED_LANGUAGES = 2;

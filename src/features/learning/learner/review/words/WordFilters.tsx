@@ -21,7 +21,7 @@ type Props = {
 };
 
 const CARD_TYPES = Object.values(REVIEW_CARD_TYPES);
-const SORTS: readonly WordSort[] = [WORD_SORTS.DUE, WORD_SORTS.ADDED, WORD_SORTS.LAPSES];
+const SORTS: readonly WordSort[] = Object.values(WORD_SORTS);
 
 function isSort(value: string): value is WordSort {
   return (SORTS as readonly string[]).includes(value);

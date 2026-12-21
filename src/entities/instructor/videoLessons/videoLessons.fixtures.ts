@@ -197,7 +197,7 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       },
     ),
   );
-  return addReviewStory(addAuthoringLessons(addIeltsLessons(reminded, owner), owner));
+  return addReviewStory(addAuthoringLessons(addIeltsLessons(reminded, owner), owner), owner);
 }
 
 const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";
@@ -236,9 +236,15 @@ function addAuthoringLessons(model: InstructorModel, owner: SampleOwner): Instru
   );
 }
 
-/** The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. */
-function addReviewStory(model: InstructorModel): InstructorModel {
-  const words = addReviewFixtures(model, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
+/**
+ * The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. The
+ * teacher account learns too, so its vocabulary page is not empty either.
+ */
+function addReviewStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  const words = [STUDENTS.MINH_ANH, owner.id].reduce(
+    (current, learnerId) => addReviewFixtures(current, learnerId, CLASS_CLOCKS.INITIAL),
+    model,
+  );
   return addVideoPracticeFixtures(words, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
 }
 

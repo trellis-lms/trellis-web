@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import { lemmaOf } from "@/entities/learning/review/review.preview";
+import { lemmaOf } from "@/entities/learning/review/review.lemma";
 import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { wordsOf } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";

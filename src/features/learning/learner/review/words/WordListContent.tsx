@@ -30,6 +30,7 @@ import { BulkBar } from "./BulkBar";
 import { WORD_PAGE_SIZE } from "./wordList.constants";
 import { useDeckLabel } from "../shared/useDeckLabel";
 import { WordFilters } from "./WordFilters";
+import { WordTotals } from "./WordTotals";
 import { TopicBoard } from "./topics/TopicBoard";
 import { useMoveToTopic } from "./topics/useMoveToTopic";
 import { WordRows, wordRowOf } from "./WordRows";
@@ -46,6 +47,7 @@ export function WordListContent() {
     router = useRouter(),
     params = useSearchParams(),
     learner = useReviewLearner();
+  const [forgetfulOnly, setForgetfulOnly] = useState(false);
   const param = params.get(REVIEW_TOPIC_PARAM);
   const topic = isTopicFilter(param) ? param : "";
   const isList = Boolean(topic) || params.get(REVIEW_VIEW_PARAM) === REVIEW_VIEW_LIST;
@@ -90,6 +92,16 @@ export function WordListContent() {
           ) : null}
         </div>
       </header>
+      {learner && hasCards && !topic ? (
+        <WordTotals
+          learner={learner}
+          isForgetful={isList && forgetfulOnly}
+          onForgetful={() => {
+            setForgetfulOnly(!(isList && forgetfulOnly));
+            if (!isList) router.replace(LEARNING_ROUTES.reviewWordList);
+          }}
+        />
+      ) : null}
       {!learner ? (
         <EmptyState title={t("unavailable")} description={t("unavailableNote")} />
       ) : !hasCards ? (
@@ -99,7 +111,13 @@ export function WordListContent() {
           actions={<Button variant="primary" label={t("openVideo")} href={LEARNING_ROUTES.assignments} />}
         />
       ) : isList ? (
-        <WordTable key={topic} learner={learner} topic={topic} />
+        <WordTable
+          key={topic}
+          learner={learner}
+          topic={topic}
+          forgetfulOnly={forgetfulOnly}
+          onForgetfulOnly={setForgetfulOnly}
+        />
       ) : (
         <TopicBoard learner={learner} />
       )}
@@ -108,7 +126,18 @@ export function WordListContent() {
 }
 
 /** Every card, or one topic's: filters, sort and numbered pages, with bulk actions on the rows ticked. */
-function WordTable({ learner, topic }: { learner: ReviewLearner; topic: TopicFilter | "" }) {
+function WordTable({
+  learner,
+  topic,
+  forgetfulOnly,
+  onForgetfulOnly,
+}: {
+  learner: ReviewLearner;
+  topic: TopicFilter | "";
+  /** Held by the page, because the tile above the list turns it on too. */
+  forgetfulOnly: boolean;
+  onForgetfulOnly: (forgetfulOnly: boolean) => void;
+}) {
   const t = useTranslations("learnerReview.wordList"),
     tDecks = useTranslations("learnerReview.decks"),
     tTopics = useTranslations("learnerReview.topics"),
@@ -118,7 +147,7 @@ function WordTable({ learner, topic }: { learner: ReviewLearner; topic: TopicFil
     deckLabel = useDeckLabel();
   const [ownFilter, setFilter] = useState<WordFilter>(DEFAULT_WORD_FILTER);
   const [picked, setPicked] = useState<readonly string[]>([]);
-  const filter: WordFilter = { ...ownFilter, topic };
+  const filter: WordFilter = { ...ownFilter, topic, forgetfulOnly };
   const { preview, store, learnerId, now, zone } = learner;
   const cards = learnerCards(store, learnerId);
   const decks = reviewDecks(store, learnerId, now, zone);
@@ -147,6 +176,7 @@ function WordTable({ learner, topic }: { learner: ReviewLearner; topic: TopicFil
 
   function changeFilter(next: WordFilter) {
     setFilter(next);
+    onForgetfulOnly(next.forgetfulOnly);
     if (next.topic !== topic)
       router.replace(next.topic ? LEARNING_ROUTES.reviewTopic(next.topic) : LEARNING_ROUTES.reviewWordList);
   }

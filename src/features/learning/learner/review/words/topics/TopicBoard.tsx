@@ -7,56 +7,89 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { ALL_FILTER } from "@/entities/learning/review/review.constants";
+import {
+  ALL_FILTER,
+  REVIEW_CARD_TYPES,
+  TOPIC_SORTS,
+  WORD_SORTS,
+} from "@/entities/learning/review/review.constants";
 import { learnerCards } from "@/entities/learning/review/review.selectors";
 import {
   cardInTopic,
+  sortTopicGroups,
   topicGroups,
   topicMatches,
   wordLanguages,
 } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC } from "@/entities/learning/review/review.topics.constants";
-import { matchesQuery } from "@/entities/learning/review/review.words";
+import type { TopicSort, WordTopic } from "@/entities/learning/review/review.types";
+import { DEFAULT_WORD_FILTER, filterWords } from "@/entities/learning/review/review.words";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import type { Locale } from "@/i18n/routing";
 import { formatLanguage } from "@/shared/lib/format";
-import type { ReviewLearner } from "../../shared/useReviewLearner";
 import { ArrowDown } from "@/ui/icons/lucide";
+import type { ReviewLearner } from "../../shared/useReviewLearner";
 import { TopicTile } from "./TopicTile";
 import { UNSORTED_ID } from "./topics.constants";
 import { UnsortedWords } from "./UnsortedWords";
+import { WordResults } from "./WordResults";
 
-/** The learner's words by what they are about, whatever video or language they came from. */
+const SORTS = Object.values(TOPIC_SORTS);
+
+/**
+ * The learner's words by what they are about, whatever video or language they came from. A search
+ * answers with the words themselves, and with the topics whose name matches.
+ */
 export function TopicBoard({ learner }: { learner: ReviewLearner }) {
   const t = useTranslations("learnerReview.topics"),
     tList = useTranslations("learnerReview.wordList"),
     locale = useLocale() as Locale;
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<string>(ALL_FILTER);
+  const [sort, setSort] = useState<TopicSort>(TOPIC_SORTS.WORDS);
   const { store, learnerId, now, zone } = learner;
   const chosen = language === ALL_FILTER ? null : language;
-  const all = topicGroups(store, learnerId, now, zone, chosen);
   const cards = learnerCards(store, learnerId);
   const languages = wordLanguages(cards);
-  const groups = all.filter(
-    ({ topic, words }) =>
-      topicMatches(t(`names.${topic}`), query) || words.some((card) => matchesQuery(card, query)),
+  const search = query.trim();
+  const nameOf = (topic: WordTopic) => t(`names.${topic}`);
+  const groups = sortTopicGroups(
+    topicGroups(store, learnerId, now, zone, chosen).filter(
+      ({ topic }) => !search || topicMatches(nameOf(topic), search),
+    ),
+    sort,
+    nameOf,
+    locale,
   );
-  const unsorted = cards.filter(
-    (card) =>
-      cardInTopic(card, NO_TOPIC) && (!chosen || card.language === chosen) && matchesQuery(card, query),
-  );
+  const found = search
+    ? filterWords(cards, {
+        ...DEFAULT_WORD_FILTER,
+        query: search,
+        cardType: REVIEW_CARD_TYPES.WORD,
+        language: chosen ?? "",
+        sort: WORD_SORTS.NAME,
+      })
+    : [];
+  const unsorted = search
+    ? []
+    : cards.filter((card) => cardInTopic(card, NO_TOPIC) && (!chosen || card.language === chosen));
+  // Paging restarts from page one whenever the board is narrowed or reordered.
+  const listKey = JSON.stringify([search, language, sort]);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <TextInput
-          type="search"
-          label={tList("search")}
-          placeholder={t("searchPlaceholder")}
-          value={query}
-          onChange={setQuery}
-          autoComplete="off"
-        />
+      <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="col-span-2 min-w-0">
+          <TextInput
+            type="search"
+            label={tList("search")}
+            placeholder={t("searchPlaceholder")}
+            value={query}
+            onChange={setQuery}
+            autoComplete="off"
+          />
+        </div>
         <Selector
           label={t("language")}
           value={language}
@@ -65,6 +98,12 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
             { value: ALL_FILTER, label: t("allLanguages") },
             ...languages.map((code) => ({ value: code, label: formatLanguage(code, locale) })),
           ]}
+        />
+        <Selector
+          label={tList("sort")}
+          value={sort}
+          onChange={(value) => setSort(SORTS.find((item) => item === value) ?? TOPIC_SORTS.WORDS)}
+          options={SORTS.map((item) => ({ value: item, label: t(`sorts.${item}`) }))}
         />
       </div>
       {groups.length ? (
@@ -86,15 +125,20 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
               />
             ) : null}
           </div>
-          <ul className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {groups.map((group) => (
-              <TopicTile key={group.topic} group={group} query={query} language={chosen} />
-            ))}
-          </ul>
+          <PagedList key={listKey} items={groups} pageSize={LIST_PAGE_SIZES.CARDS}>
+            {(page) => (
+              <ul className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {page.map((group) => (
+                  <TopicTile key={group.topic} group={group} language={chosen} />
+                ))}
+              </ul>
+            )}
+          </PagedList>
         </section>
       ) : null}
+      {found.length ? <WordResults key={listKey} words={found} /> : null}
       {unsorted.length ? <UnsortedWords words={unsorted} /> : null}
-      {!groups.length && !unsorted.length ? (
+      {!groups.length && !unsorted.length && !found.length ? (
         <EmptyState
           title={t("noMatchTitle")}
           description={t("noMatchNote")}

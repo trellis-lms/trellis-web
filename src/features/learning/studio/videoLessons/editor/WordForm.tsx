@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { lemmaOf } from "@/entities/learning/review/review.preview";
+import { lemmaOf } from "@/entities/learning/review/review.lemma";
 import { VIDEO_LESSON_LIMITS as LIMITS } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { sentenceWith } from "@/entities/instructor/videoLessons/videoLessons.editing";
 import type {

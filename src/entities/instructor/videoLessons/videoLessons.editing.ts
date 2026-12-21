@@ -1,4 +1,4 @@
-import { lemmaOf } from "@/entities/learning/review/review.preview";
+import { lemmaOf } from "@/entities/learning/review/review.lemma";
 import { ipaOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
 import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { wordsOf } from "@/entities/learning/videoStudy/videoStudy.selectors";

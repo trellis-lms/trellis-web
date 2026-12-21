@@ -2,7 +2,6 @@ import { INSTRUCTOR_ERRORS as E } from "@/entities/instructor/model/instructor.c
 import type { InstructorModel, InstructorResult } from "@/entities/instructor/model/instructor.types";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
-  DEFAULT_REVIEW_LANGUAGE,
   MS_PER_DAY,
   OWN_DECK_ID,
   REVIEW_ACTIONS,
@@ -12,6 +11,7 @@ import {
   REVIEW_STATES,
   SENTENCE_CARD_LIMITS,
 } from "./review.constants";
+import { lemmaOf } from "./review.lemma";
 import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
 import { TOPIC_CHOICES } from "./review.topics.constants";
 import { sampleTopicOf } from "./review.topics.fixtures";
@@ -29,24 +29,6 @@ import type {
 } from "./review.types";
 
 const ELAPSED_DECIMALS = 100;
-const MIN_STEMMED_LENGTH = 3;
-
-/**
- * The base form of a saved word, so "passions" joins the card of "passion". A plain English plural
- * rule is enough for the mock; the backend replaces it with a real lemmatiser, and other languages
- * keep the word as written.
- */
-export function lemmaOf(surface: string, language: string): string {
-  const words = surface.trim().toLowerCase().split(/\s+/);
-  const last = words.pop() ?? "";
-  if (language !== DEFAULT_REVIEW_LANGUAGE || last.length <= MIN_STEMMED_LENGTH)
-    return [...words, last].join(" ");
-  let stem = last;
-  if (/[^aeiou]ies$/.test(last)) stem = `${last.slice(0, -3)}y`;
-  else if (/(ss|x|z|ch|sh)es$/.test(last)) stem = last.slice(0, -2);
-  else if (/[^su]s$/.test(last)) stem = last.slice(0, -1);
-  return [...words, stem].join(" ");
-}
 
 export function cardIdOf(learnerId: string, language: string, lemma: string): string {
   return `${REVIEW_CARD_ID_PREFIX}${learnerId}:${language}:${encodeURIComponent(lemma)}`;

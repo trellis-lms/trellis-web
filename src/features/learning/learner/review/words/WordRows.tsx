@@ -10,8 +10,9 @@ import type { ReviewCard, TopicFilter, WordTopic } from "@/entities/learning/rev
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { formatDate } from "@/shared/lib/format";
+import { formatDate, formatLanguage } from "@/shared/lib/format";
 import { useIntervalText } from "../shared/useIntervalText";
+import { WordReading } from "./WordReading";
 import {
   DUE_COLUMN_WIDTH,
   INTERVAL_COLUMN_WIDTH,
@@ -30,6 +31,8 @@ import {
 export type WordRow = {
   id: string;
   surface: string;
+  language: string;
+  pronunciation: string[];
   meaning: string;
   topic: WordTopic | null;
   deck: string;
@@ -54,6 +57,8 @@ export function wordRowOf(card: ReviewCard, deckTitle: string): WordRow {
   return {
     id: card.id,
     surface: card.surface,
+    language: card.language,
+    pronunciation: card.pronunciation,
     meaning: card.meaning,
     topic: card.topic,
     deck: deckTitle,
@@ -93,12 +98,16 @@ export function WordRows({ rows, selected, topic, onToggle }: Props) {
       header: t("columns.word"),
       width: proportional(1, { minWidth: WORD_MIN_WIDTH }),
       renderCell: (row) => (
-        <Link
-          href={LEARNING_ROUTES.reviewWord(row.id, topic)}
-          className="font-medium break-words text-fg-brand hover:underline"
-        >
-          {row.surface}
-        </Link>
+        <span className="block min-w-0">
+          <Link
+            href={LEARNING_ROUTES.reviewWord(row.id, topic)}
+            lang={row.language}
+            className="font-medium break-words text-fg-brand hover:underline"
+          >
+            {row.surface}
+          </Link>
+          <WordReading pronunciation={row.pronunciation} />
+        </span>
       ),
     },
     {
@@ -118,6 +127,12 @@ export function WordRows({ rows, selected, topic, onToggle }: Props) {
       key: WORD_COLUMNS.DECK,
       header: t("columns.deck"),
       width: proportional(1, { minWidth: DECK_MIN_WIDTH }),
+      renderCell: (row) => (
+        <span className="block min-w-0 break-words">
+          {row.deck}
+          <span className="block text-xs text-fg-muted">{formatLanguage(row.language, locale)}</span>
+        </span>
+      ),
     },
     {
       key: WORD_COLUMNS.STATE,
@@ -158,6 +173,7 @@ export function WordRows({ rows, selected, topic, onToggle }: Props) {
               >
                 {row.surface}
               </Link>
+              <WordReading pronunciation={row.pronunciation} />
               <p className="text-sm break-words text-fg-muted">{row.meaning}</p>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
                 <Badge variant={STATE_BADGES[row.state]} label={tStates(row.state)} />

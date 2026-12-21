@@ -93,7 +93,8 @@ export const DEFAULT_ANSWER_SECONDS = 10;
 export const FORGETFUL_LAPSES = 3;
 export const WEEKDAYS_PER_WEEK = 7;
 
-export const WORD_SORTS = { DUE: "due", ADDED: "added", LAPSES: "lapses" } as const;
+export const WORD_SORTS = { DUE: "due", ADDED: "added", LAPSES: "lapses", NAME: "name" } as const;
+export const TOPIC_SORTS = { WORDS: "words", DUE: "due", RECENT: "recent", NAME: "name" } as const;
 export const ALL_FILTER = "all";
 export const FORGETFUL_FILTER = "forgetful";
 

@@ -7,6 +7,7 @@ import type {
   REVIEW_RATINGS,
   REVIEW_STATES,
   STATE_BUCKETS,
+  TOPIC_SORTS,
   WORD_SORTS,
 } from "./review.constants";
 import type { NO_TOPIC, TOPIC_CHOICES, WORD_TOPICS } from "./review.topics.constants";
@@ -188,11 +189,16 @@ export type WordFilter = {
 };
 
 /** One topic with the learner's words in it. */
+export type TopicSort = (typeof TOPIC_SORTS)[keyof typeof TOPIC_SORTS];
 export type TopicGroup = {
   topic: WordTopic;
   words: ReviewCard[];
   /** How many a review of this topic would ask today, within the day limits. */
   today: number;
+  /** How many are remembered for a long time already. */
+  known: number;
+  /** When its newest word was saved. */
+  latestAt: string;
   languages: string[];
 };
 
