@@ -121,3 +121,13 @@ export function formatNumber(value: number, locale: Locale, options?: Intl.Numbe
 export function formatCompactNumber(value: number, locale: Locale): string {
   return formatNumber(value, locale, { notation: "compact", maximumFractionDigits: 1 });
 }
+
+/** `en` -> "Tiếng Anh" in the reader's language; a code the browser cannot name is shown as it is. */
+export function formatLanguage(code: string, locale: Locale): string {
+  try {
+    const name = new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+  } catch {
+    return code;
+  }
+}

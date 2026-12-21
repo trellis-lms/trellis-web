@@ -13,15 +13,20 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { removeWordSource, saveWordCard } from "@/entities/learning/review/review.preview";
+import { buildExercise, gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { EXERCISE_CONTEXTS, EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { recordExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.preview";
+import { practiceSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { findVideoLesson, isAssignmentComplete, progressOf, quizCandidates } from "./videoLessons.selectors";
 import type {
   VideoLessonCommand,
+  VideoLesson,
   VideoLessonDraft,
   VideoProgress,
   VideoProgressCommand,
 } from "./videoLessons.types";
 
-const MAX_ACCURACY = 100;
 const MS_PER_SECOND = 1000;
 
 function isValidDraft(draft: VideoLessonDraft): boolean {
@@ -131,6 +136,19 @@ export function applyVideoLessonCommand(
 const addIndex = (list: number[], index: number) =>
   list.includes(index) ? list : [...list, index].sort((a, b) => a - b);
 
+function lessonSentence(lesson: VideoLesson, index: number, segment: VideoLesson["cues"][number]) {
+  return practiceSentenceOf({
+    videoId: lesson.videoId,
+    videoTitle: lesson.title,
+    transcriptId: null,
+    isSpokenInVideo: true,
+    language: lesson.language,
+    segment,
+    index,
+    translation: lesson.translations[index] ?? "",
+  });
+}
+
 /** A student's work on an assignment of one of their classes. Opens at `opensAt`; late work still counts. */
 export function applyVideoProgress(
   model: InstructorModel,
@@ -152,8 +170,8 @@ export function applyVideoProgress(
     assignmentId: assignment.id,
     learnerId,
     watchedCueIndexes: [],
-    shadowedCueIndexes: [],
-    dictation: {},
+    spoken: {},
+    written: {},
     savedWordIds: [],
     updatedAt: now,
   };
@@ -191,15 +209,43 @@ export function applyVideoProgress(
     if (!isKeyCue(command.cueIndex)) return { ok: false, error: E.NOT_FOUND };
     if (command.kind === PA.WATCH)
       next = { ...current, watchedCueIndexes: addIndex(current.watchedCueIndexes, command.cueIndex) };
-    else if (command.kind === PA.SHADOW)
-      next = { ...current, shadowedCueIndexes: addIndex(current.shadowedCueIndexes, command.cueIndex) };
     else {
-      const accuracy = Math.max(0, Math.min(MAX_ACCURACY, Math.round(command.accuracy)));
       const key = String(command.cueIndex);
-      next = {
-        ...current,
-        dictation: { ...current.dictation, [key]: Math.max(current.dictation[key] ?? 0, accuracy) },
-      };
+      const cue = lesson.cues[command.cueIndex];
+      if (!cue) return { ok: false, error: E.NOT_FOUND };
+      const sentence = lessonSentence(lesson, command.cueIndex, cue);
+      let result: ExerciseResult;
+      let tries: number;
+      if (command.kind === PA.SHADOW) {
+        result = gradeExercise(buildExercise(EXERCISE_KINDS.SHADOWING, sentence), {
+          typed: [],
+          selfRating: command.rating,
+        });
+        tries = (current.spoken[key]?.tries ?? 0) + 1;
+        next = { ...current, spoken: { ...current.spoken, [key]: { rating: command.rating, tries } } };
+      } else {
+        result = gradeExercise(buildExercise(EXERCISE_KINDS.DICTATION, sentence), {
+          typed: [command.typed],
+          selfRating: null,
+        });
+        tries = (current.written[key]?.tries ?? 0) + 1;
+        const best = Math.max(current.written[key]?.best ?? 0, result.score ?? 0);
+        next = { ...current, written: { ...current.written, [key]: { best, tries } } };
+      }
+      // The same log the student's own videos write to, so a missed sentence comes back in Review by one rule.
+      const logged = recordExerciseAttempt(
+        model,
+        learnerId,
+        {
+          id: `${assignment.id}-${learnerId}-${result.kind}-${key}-${tries}`,
+          sentence,
+          context: EXERCISE_CONTEXTS.LESSON,
+          result,
+        },
+        now,
+      );
+      if (!logged.ok) return logged;
+      reviewed = logged.model;
     }
   }
   next = { ...next, updatedAt: now };

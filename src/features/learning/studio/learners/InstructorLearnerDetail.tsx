@@ -256,7 +256,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
                     <span className="text-xs text-fg-muted">
                       {video.dictation === undefined
                         ? tVideo("detail.noDictation")
-                        : tVideo("detail.dictation", { score: Math.round(video.dictation) })}
+                        : tVideo("detail.dictationLine", { score: Math.round(video.dictation) })}
                     </span>
                     <span className="ml-auto flex items-center gap-2 sm:ml-0 sm:justify-end">
                       <Badge variant={VIDEO_BADGES[video.state]} label={tVideo(`states.${video.state}`)} />

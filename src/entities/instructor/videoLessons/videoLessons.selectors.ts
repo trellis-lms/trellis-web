@@ -3,6 +3,8 @@ import {
   LEARNER_ROUND_KINDS,
   LEARNER_ROUND_STATUSES as ROUND,
 } from "@/entities/learning/assessment/learnerRounds.constants";
+import { EXERCISE_OUTCOME } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { INSTRUCTOR_ERRORS } from "../model/instructor.constants";
 import { SESSION_STATES } from "../sessions/assessmentSession.constants";
 import { SUBMITTED_STATUSES, participationStatus } from "../sessions/assessmentSession.selectors";
@@ -10,14 +12,21 @@ import type { AssessmentSession } from "../sessions/assessmentSession.types";
 import type { InstructorError, InstructorModel } from "../model/instructor.types";
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import {
+  ROSTER_ORDER,
+  ROSTER_STATUSES as ROSTER,
+  STEP_SECONDS_PER_SENTENCE,
   VIDEO_PROGRESS_STATES as STATE,
   VIDEO_STEPS,
+  WEAK_SENTENCE_MIN_STUDENTS,
+  WEAK_SENTENCE_MIN_WEAK,
+  type RosterStatus,
   type VideoProgressState,
   type VideoStep,
 } from "./videoLessons.constants";
 import type { VideoAssignment, VideoLesson, VideoProgress } from "./videoLessons.types";
 
 const PERCENT = 100;
+const SECONDS_PER_MINUTE = 60;
 const QUIZ_EXCLUDED_STATES: ReadonlySet<string> = new Set([
   SESSION_STATES.CANCELLED,
   SESSION_STATES.ARCHIVED,
@@ -46,20 +55,48 @@ export function progressOf(
   );
 }
 
+/** Whether the student has worked through one key sentence in a step. */
+export function isSentenceDone(
+  step: VideoStep,
+  cueIndex: number,
+  progress: VideoProgress | undefined,
+): boolean {
+  if (!progress) return false;
+  if (step === VIDEO_STEPS.WATCH) return progress.watchedCueIndexes.includes(cueIndex);
+  return (step === VIDEO_STEPS.SHADOW ? progress.spoken : progress.written)[String(cueIndex)] !== undefined;
+}
+
+export function sentencesDone(
+  step: VideoStep,
+  lesson: VideoLesson,
+  progress: VideoProgress | undefined,
+): number {
+  return lesson.keyCueIndexes.filter((index) => isSentenceDone(step, index, progress)).length;
+}
+
 /** A step is done once the student has worked through every key sentence in it. */
 export function isStepDone(
   step: VideoStep,
   lesson: VideoLesson,
   progress: VideoProgress | undefined,
 ): boolean {
-  if (!progress) return false;
-  const done =
-    step === VIDEO_STEPS.WATCH
-      ? (index: number) => progress.watchedCueIndexes.includes(index)
-      : step === VIDEO_STEPS.SHADOW
-        ? (index: number) => progress.shadowedCueIndexes.includes(index)
-        : (index: number) => progress.dictation[String(index)] !== undefined;
-  return lesson.keyCueIndexes.every(done);
+  return sentencesDone(step, lesson, progress) === lesson.keyCueIndexes.length;
+}
+
+/** Said with a "hard", or never written down well enough: the sentence did not stick with this student. */
+export function isSentenceWeak(cueIndex: number, progress: VideoProgress | undefined): boolean {
+  const key = String(cueIndex);
+  const written = progress?.written[key];
+  return (
+    progress?.spoken[key]?.rating === SELF_RATINGS.HARD ||
+    (written !== undefined && written.best < EXERCISE_OUTCOME.DICTATION_SHAKY_FROM)
+  );
+}
+
+/** Rounded up to whole minutes; an estimate, and shown as one. */
+export function estimatedMinutes(sentenceCount: number, steps: readonly VideoStep[]): number {
+  const seconds = steps.reduce((sum, step) => sum + STEP_SECONDS_PER_SENTENCE[step], 0) * sentenceCount;
+  return Math.ceil(seconds / SECONDS_PER_MINUTE);
 }
 
 export function isAssignmentComplete(
@@ -72,7 +109,7 @@ export function isAssignmentComplete(
 
 /** Mean of the best dictation score of each key sentence the student wrote, or undefined before any. */
 export function dictationAverage(progress: VideoProgress | undefined): number | undefined {
-  const scores = Object.values(progress?.dictation ?? {});
+  const scores = Object.values(progress?.written ?? {}).map((item) => item.best);
   return scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : undefined;
 }
 
@@ -150,6 +187,72 @@ export function assignmentRoster(
         stepsDone: assignment.steps.filter((step) => isStepDone(step, lesson, progress)).length,
       };
     });
+}
+
+/** The roster's word for a student: their progress against the due date. */
+export function rosterStatus(row: VideoRosterRow, assignment: VideoAssignment, nowIso: string): RosterStatus {
+  if (row.state === STATE.COMPLETED) {
+    const finishedAt = row.progress?.completedAt;
+    return finishedAt && finishedAt > assignment.dueAt ? ROSTER.COMPLETED_LATE : ROSTER.COMPLETED;
+  }
+  if (Date.parse(nowIso) > Date.parse(assignment.dueAt)) return ROSTER.OVERDUE;
+  return row.state === STATE.STARTED ? ROSTER.STARTED : ROSTER.NOT_STARTED;
+}
+
+export type RosterStanding = VideoRosterRow & { status: RosterStatus };
+
+/** The roster with the students to remind first, then by name. */
+export function assignmentStandings(
+  model: InstructorModel,
+  assignment: VideoAssignment,
+  lesson: VideoLesson,
+  nowIso: string,
+): RosterStanding[] {
+  return assignmentRoster(model, assignment, lesson)
+    .map((row) => ({ ...row, status: rosterStatus(row, assignment, nowIso) }))
+    .toSorted(
+      (a, b) =>
+        ROSTER_ORDER.indexOf(a.status) - ROSTER_ORDER.indexOf(b.status) ||
+        a.learner.name.localeCompare(b.learner.name),
+    );
+}
+
+export type SentenceFigures = {
+  cueIndex: number;
+  /** Students who said or wrote the sentence. */
+  practised: number;
+  hard: number;
+  weak: number;
+  /** Mean of the best scores, or undefined before anybody wrote it. */
+  dictation: number | undefined;
+};
+
+/** How the class did on each key sentence, in the order of the video. */
+export function sentenceFigures(lesson: VideoLesson, rows: readonly VideoRosterRow[]): SentenceFigures[] {
+  return lesson.keyCueIndexes.map((cueIndex) => {
+    const key = String(cueIndex);
+    const practised = rows.filter(
+      ({ progress }) => progress?.spoken[key] !== undefined || progress?.written[key] !== undefined,
+    );
+    const scores = practised.flatMap(({ progress }) => progress?.written[key]?.best ?? []);
+    return {
+      cueIndex,
+      practised: practised.length,
+      hard: practised.filter(({ progress }) => progress?.spoken[key]?.rating === SELF_RATINGS.HARD).length,
+      weak: practised.filter(({ progress }) => isSentenceWeak(cueIndex, progress)).length,
+      dictation: scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : undefined,
+    };
+  });
+}
+
+/** The sentences worth teaching again: enough students tried them, and the largest share did badly. */
+export function weakSentences(figures: readonly SentenceFigures[]): SentenceFigures[] {
+  return figures
+    .filter((item) => item.practised >= WEAK_SENTENCE_MIN_STUDENTS && item.weak >= WEAK_SENTENCE_MIN_WEAK)
+    .toSorted(
+      (a, b) =>
+        b.weak / b.practised - a.weak / a.practised || (a.dictation ?? PERCENT) - (b.dictation ?? PERCENT),
+    );
 }
 
 export type VideoLessonFigures = {

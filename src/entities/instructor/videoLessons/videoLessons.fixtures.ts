@@ -6,6 +6,7 @@
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
 import { addVideoPracticeFixtures } from "@/entities/learning/videoPractice/videoPractice.fixtures";
+import { SELF_RATINGS, type SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
@@ -16,7 +17,7 @@ import {
 } from "./videoLessons.constants";
 import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
 import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
-import type { VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
+import type { VideoLesson, VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
 const STORY = {
   TEARS: "R6MlUcmOul8",
@@ -46,6 +47,40 @@ const MINH_ANH_WORDS = 3;
 function unwrap(result: InstructorResult): InstructorModel {
   if (!result.ok) throw new Error(`Sample video step failed: ${result.error}`);
   return result.model;
+}
+
+const { HARD, OK, GOOD } = SELF_RATINGS;
+/** How far a student is: the first `watched` sentences, a rating per sentence said, words left out per sentence written. */
+type Work = { watched: number; said?: readonly SelfRating[]; missed?: readonly number[] };
+
+/** Written through the student's own commands, in the order of the video, so every figure follows from the rules. */
+function workOf(
+  lesson: VideoLesson,
+  assignmentId: string,
+  learnerId: string,
+  { watched, said = [], missed = [] }: Work,
+): [string, VideoProgressCommand][] {
+  const keys = lesson.keyCueIndexes;
+  return [
+    ...keys.slice(0, watched).map((cueIndex) => ({ assignmentId, kind: PA.WATCH, cueIndex })),
+    ...keys.slice(0, said.length).map((cueIndex, order) => ({
+      assignmentId,
+      kind: PA.SHADOW,
+      cueIndex,
+      rating: said[order] ?? GOOD,
+    })),
+    ...keys.slice(0, missed.length).map((cueIndex, order) => ({
+      assignmentId,
+      kind: PA.DICTATE,
+      cueIndex,
+      typed: withoutLastWords(lesson.cues[cueIndex]?.text ?? "", missed[order] ?? 0),
+    })),
+  ].map((command) => [learnerId, command]);
+}
+
+function withoutLastWords(text: string, count: number): string {
+  const words = text.split(" ");
+  return words.slice(0, words.length - count).join(" ");
 }
 
 function lessonFor(
@@ -108,18 +143,20 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
   );
   const assignmentId = next.videoAssignments[0]?.id ?? "";
   const work: [string, VideoProgressCommand][] = [
-    ...TEARS_KEY_CUES.flatMap((cueIndex, order): [string, VideoProgressCommand][] => [
-      [STUDENTS.HANA, { assignmentId, kind: PA.WATCH, cueIndex }],
-      [STUDENTS.HANA, { assignmentId, kind: PA.SHADOW, cueIndex }],
-      [STUDENTS.HANA, { assignmentId, kind: PA.DICTATE, cueIndex, accuracy: 100 - order * 6 }],
-      [STUDENTS.MAI, { assignmentId, kind: PA.WATCH, cueIndex }],
-    ]),
-    [STUDENTS.MAI, { assignmentId, kind: PA.SHADOW, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
-    [STUDENTS.MAI, { assignmentId, kind: PA.DICTATE, cueIndex: TEARS_KEY_CUES[0] ?? 0, accuracy: 75 }],
-    [STUDENTS.KHOA, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
+    ...workOf(tears, assignmentId, STUDENTS.HANA, {
+      watched: 5,
+      said: [GOOD, GOOD, GOOD, OK, HARD],
+      missed: [0, 0, 1, 2, 2],
+    }),
+    ...workOf(tears, assignmentId, STUDENTS.MAI, {
+      watched: 5,
+      said: [GOOD, GOOD, OK, HARD, OK],
+      missed: [1, 0, 0, 2],
+    }),
+    ...workOf(tears, assignmentId, STUDENTS.KHOA, { watched: 5, said: [OK, GOOD, OK, HARD, HARD] }),
+    ...workOf(tears, assignmentId, STUDENTS.MINH_ANH, { watched: 5, said: [GOOD, OK] }),
     [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[0]?.id ?? "" }],
-    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
-    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[1] ?? 0 }],
+    [STUDENTS.MAI, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[1]?.id ?? "" }],
     ...tears.vocabulary
       .slice(0, MINH_ANH_WORDS)
       .map((word): [string, VideoProgressCommand] => [
@@ -148,6 +185,8 @@ const IELTS = {
   FIRST_OPENS_AT: "2026-11-24T01:00:00Z",
   FIRST_DUE_AT: "2026-12-01T16:00:00Z",
   FIRST_WORKED_AT: "2026-11-26T12:00:00Z",
+  /** Past the due date: this student handed the first lesson in late. */
+  FIRST_LATE_AT: "2026-12-02T11:20:00Z",
   SECOND_OPENS_AT: "2026-12-02T01:00:00Z",
   SECOND_DUE_AT: "2026-12-10T16:00:00Z",
   SECOND_WORKED_AT: "2026-12-02T14:00:00Z",
@@ -157,15 +196,6 @@ const SPEAKING_TITLE = "Tears of Steel · hội thoại ngắn";
 const SPEAKING_KEY_CUES = [3, 6, 10, 15];
 const SINTEL_REVISION_KEY_CUES = [1, 3, 5, 9];
 const SINTEL_REVISION_TITLE = "Sintel · luyện nghe từ vựng phiêu lưu";
-
-/** Every step on the given sentences: what a student who finished the lesson has done. */
-function fullWork(assignmentId: string, learnerId: string, cues: number[], accuracy: number) {
-  return cues.flatMap((cueIndex): [string, VideoProgressCommand][] => [
-    [learnerId, { assignmentId, kind: PA.WATCH, cueIndex }],
-    [learnerId, { assignmentId, kind: PA.SHADOW, cueIndex }],
-    [learnerId, { assignmentId, kind: PA.DICTATE, cueIndex, accuracy }],
-  ]);
-}
 
 /**
  * Two more lessons given to the IELTS class, so the lesson pages show every stage: one overdue with
@@ -220,24 +250,37 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
   );
   const withQuiz = next.videoAssignments[0]?.id ?? "";
 
-  const first = (learnerId: string, cues: number[]) =>
-    cues.flatMap((cueIndex): [string, VideoProgressCommand][] => [
-      [learnerId, { assignmentId: overdue, kind: PA.WATCH, cueIndex }],
-    ]);
   const firstWork: [string, VideoProgressCommand][] = [
-    ...fullWork(overdue, IELTS_STUDENTS.NAM, SINTEL_KEY_CUES, 94),
-    ...fullWork(overdue, IELTS_STUDENTS.SAM, SINTEL_KEY_CUES, 81),
-    ...first(IELTS_STUDENTS.TAM, SINTEL_KEY_CUES),
-    ...first(IELTS_STUDENTS.CHAU, SINTEL_KEY_CUES.slice(0, 1)),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.NAM, {
+      watched: 4,
+      said: [GOOD, OK, GOOD, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.TAM, { watched: 4, said: [OK, HARD], missed: [0, 6] }),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.CHAU, { watched: 1 }),
   ];
+  const lateWork = workOf(sintel, overdue, IELTS_STUDENTS.SAM, {
+    watched: 4,
+    said: [GOOD, HARD, OK, GOOD],
+    missed: [0, 5, 1, 2],
+  });
   const secondWork: [string, VideoProgressCommand][] = [
-    ...fullWork(withQuiz, IELTS_STUDENTS.NAM, SPEAKING_KEY_CUES, 90),
-    ...fullWork(withQuiz, IELTS_STUDENTS.TAM, SPEAKING_KEY_CUES, 72),
-    ...fullWork(withQuiz, IELTS_STUDENTS.SAM, SPEAKING_KEY_CUES.slice(0, 2), 85),
-    [IELTS_STUDENTS.CHAU, { assignmentId: withQuiz, kind: PA.WATCH, cueIndex: SPEAKING_KEY_CUES[0] ?? 0 }],
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.NAM, {
+      watched: 4,
+      said: [GOOD, GOOD, GOOD, OK],
+      missed: [0, 1, 0, 1],
+    }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.TAM, {
+      watched: 4,
+      said: [OK, HARD, GOOD, HARD],
+      missed: [2, 4, 0, 3],
+    }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.SAM, { watched: 4, said: [GOOD, HARD, OK, OK] }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.CHAU, { watched: 1 }),
   ];
   const progressed = [
     ...firstWork.map((entry) => [...entry, IELTS.FIRST_WORKED_AT] as const),
+    ...lateWork.map((entry) => [...entry, IELTS.FIRST_LATE_AT] as const),
     ...secondWork.map((entry) => [...entry, IELTS.SECOND_WORKED_AT] as const),
   ].reduce(
     (current, [learnerId, command, at]) => unwrap(applyVideoProgress(current, command, learnerId, at)),

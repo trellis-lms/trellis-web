@@ -1,3 +1,4 @@
+import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { VIDEO_LESSON_ACTIONS, VIDEO_PROGRESS_ACTIONS, VideoStep } from "./videoLessons.constants";
 
@@ -15,6 +16,8 @@ export type VideoLesson = {
   /** The language spoken in the video, a `CONTENT_LANGUAGES` value. */
   language: string;
   cues: TranscriptSegment[];
+  /** What each cue means, in the class's own language and in the order of `cues`; empty when nobody wrote it. */
+  translations: string[];
   /** Indexes into `cues`, in transcript order. Shadowing and dictation work on these sentences. */
   keyCueIndexes: number[];
   vocabulary: VideoLessonWord[];
@@ -35,16 +38,21 @@ export type VideoAssignment = {
   createdAt: string;
 };
 
+/** How a student said one sentence: their own latest verdict. The recording never leaves their device. */
+export type SpokenSentence = { rating: SelfRating; tries: number };
+/** How a student wrote one sentence down: the best accuracy (0–100) over every try. */
+export type WrittenSentence = { best: number; tries: number };
+
 /** One student's work on one assignment. Absent until the student does something. */
 export type VideoProgress = {
   assignmentId: string;
   learnerId: string;
   /** Key sentences the student played. */
   watchedCueIndexes: number[];
-  /** Key sentences the student said along with the video. */
-  shadowedCueIndexes: number[];
-  /** Best dictation accuracy (0–100) per key sentence index. */
-  dictation: Record<string, number>;
+  /** By key sentence index. A sentence is said once the student has rated it. */
+  spoken: Record<string, SpokenSentence>;
+  /** By key sentence index. */
+  written: Record<string, WrittenSentence>;
   savedWordIds: string[];
   updatedAt: string;
   completedAt?: string;
@@ -57,6 +65,7 @@ export type VideoLessonDraft = {
   durationSeconds: number;
   language: string;
   cues: TranscriptSegment[];
+  translations: string[];
   keyCueIndexes: number[];
   vocabulary: VideoLessonWord[];
 };
@@ -75,7 +84,7 @@ export type VideoLessonCommand =
 
 export type VideoProgressCommand = { assignmentId: string } & (
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.WATCH; cueIndex: number }
-  | { kind: typeof VIDEO_PROGRESS_ACTIONS.SHADOW; cueIndex: number }
-  | { kind: typeof VIDEO_PROGRESS_ACTIONS.DICTATE; cueIndex: number; accuracy: number }
+  | { kind: typeof VIDEO_PROGRESS_ACTIONS.SHADOW; cueIndex: number; rating: SelfRating }
+  | { kind: typeof VIDEO_PROGRESS_ACTIONS.DICTATE; cueIndex: number; typed: string }
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.TOGGLE_WORD; wordId: string }
 );

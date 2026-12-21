@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { mockedDomains, MOCK_DOMAIN } from "@/mocks/domains";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
-import { VideoAssignmentPage } from "@/features/learning/learner/assignments/VideoAssignmentPage";
+import { VideoAssignmentPage } from "@/features/learning/learner/assignments/videoLesson/VideoAssignmentPage";
 
 export const generateMetadata = createLocalizedMetadata("videoLessons.meta.studentTitle");
 
