@@ -16,7 +16,6 @@ export type AuthoredRevision = {
 export type AuthoredQuestion = {
   bankId?: string;
   id: string;
-  courseSlug: string | null;
   revision: number;
   creationKey: string | null;
   revisions: AuthoredRevision[];
@@ -28,7 +27,6 @@ export type QuestionFormValue = Omit<QuestionPayload, "points" | "acceptedAnswer
 };
 export type QuestionFormDraft = {
   bankId?: string;
-  courseSlug: string | null;
   value: QuestionFormValue;
   expectedRevision: number;
   creationKey: string;
@@ -36,7 +34,6 @@ export type QuestionFormDraft = {
 export type QuestionUse = {
   id: string;
   title: string;
-  courseSlug?: string;
   kind: (typeof QUESTION_USE_KINDS)[keyof typeof QUESTION_USE_KINDS];
   revisionIds: string[];
   assessmentId?: string;
@@ -46,7 +43,6 @@ export type QuestionCommand =
   | {
       kind: typeof QUESTION_ACTIONS.CREATE;
       bankId?: string;
-      courseSlug: string | null;
       creationKey: string;
       value: QuestionFormValue;
     }
@@ -64,27 +60,7 @@ export type QuestionCommand =
       expectedRevision: number;
       summary: string;
       confirmed: boolean;
-    }
-  | {
-      kind: typeof QUESTION_ACTIONS.PIN;
-      courseSlug: string;
-      draftId: string;
-      assessmentId: string;
-      expectedRevision: number;
-      fromRevisionId: string;
-      toRevisionId: string;
-      confirmed: boolean;
-    }
-  | (QuestionSelectionFields & { kind: typeof QUESTION_ACTIONS.ADD })
-  | (QuestionSelectionFields & { kind: typeof QUESTION_ACTIONS.REMOVE });
-type QuestionSelectionFields = {
-  courseSlug: string;
-  draftId: string;
-  assessmentId: string;
-  expectedRevision: number;
-  revisionId: string;
-  confirmed: boolean;
-};
+    };
 export type QuestionResult =
   | { ok: true; model: InstructorModel; questionId: string; revisionId: string }
   | { ok: false; error: InstructorError };

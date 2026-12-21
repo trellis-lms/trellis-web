@@ -8,9 +8,27 @@ import {
   SESSION_MODES as M,
   SESSION_AUDIENCES as AU,
   SESSION_DISCLOSURES as D,
-  SESSION_TIMEZONE,
+  SESSION_PROCTORING as PR,
+  SESSION_GROUP_ORDER as GO,
+  SESSION_KEYBOARDS as KB,
 } from "./assessmentSession.constants";
-import type { SessionSettings } from "./assessmentSession.types";
+import type { SessionDelivery, SessionSettings } from "./assessmentSession.types";
+export function defaultSessionDelivery(): SessionDelivery {
+  return {
+    computerLab: false,
+    password: "",
+    proctoring: PR.OFF,
+    identityFields: [],
+    appOnly: false,
+    shuffleQuestions: false,
+    shuffleOptions: false,
+    groupOrder: GO.KEEP,
+    hideGroupTitles: false,
+    restartNumbering: false,
+    keyboards: [KB.BASIC],
+    hideAttemptCount: false,
+  };
+}
 export function sessionModePreset(
   mode: SessionSettings["mode"],
 ): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
@@ -40,7 +58,6 @@ export function defaultSessionSettings(name: string): SessionSettings {
     assistance: SESSION_ASSISTANCE.DISABLED,
     opensAt: "",
     closesAt: "",
-    timezone: SESSION_TIMEZONE,
     durationMinutes: DEFAULTS.DURATION,
     maxAttempts: DEFAULTS.ATTEMPTS,
     audience: AU.ALL,
@@ -48,5 +65,8 @@ export function defaultSessionSettings(name: string): SessionSettings {
     disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
     threshold: DEFAULTS.THRESHOLD,
     hideIncorrectAnswers: false,
+    requireFullScreen: false,
+    autoSubmitAfterLeaves: null,
+    delivery: defaultSessionDelivery(),
   };
 }

@@ -61,11 +61,10 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
     revision;
   const uses = allUses.filter(
     (use) =>
-      (use.kind === QUESTION_USE_KINDS.STANDALONE &&
-        preview.model.standaloneAssessments.some(
-          (item) => item.id === use.assessmentId && item.ownerId === preview.userId,
-        )) ||
-      preview.model.courses.some((item) => item.course.slug === use.courseSlug && preview.canRead(item)),
+      use.kind === QUESTION_USE_KINDS.STANDALONE &&
+      preview.model.standaloneAssessments.some(
+        (item) => item.id === use.assessmentId && item.ownerId === preview.userId,
+      ),
   );
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -73,8 +72,7 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioQuestionBank} />
         <h1 className="mt-4 text-2xl font-semibold">{t("detailTitle")}</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name ??
-            preview.model.courses.find((item) => item.course.slug === question.courseSlug)?.course.title}
+          {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name}
         </p>
       </header>
       <section className="min-w-0 rounded-card border border-border bg-surface p-4">
@@ -114,11 +112,7 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
       <section className="min-w-0 rounded-card border border-border bg-surface p-5">
         {revision.importSource ? (
           <p className="mb-4 text-xs break-words text-fg-muted">
-            {tImport("provenance", {
-              id: revision.importSource.localId,
-              location: revision.importSource.location,
-              receipt: revision.importSource.receiptId,
-            })}
+            {tImport("provenance", { location: revision.importSource.location })}
           </p>
         ) : null}
         {writable && !frozen && supported ? (
@@ -146,13 +140,13 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
                   {t(`useKinds.${use.kind}`)}
                   {use.versionNumber ? t("inEdition", { number: use.versionNumber }) : null}
                 </p>
-                {use.kind === QUESTION_USE_KINDS.ASSESSMENT && use.assessmentId ? (
+                {use.assessmentId ? (
                   <Button
                     className="mt-2"
                     size="sm"
                     variant="secondary"
                     label={t("openAssessment")}
-                    href={STUDIO_ROUTES.studioAssessment(use.assessmentId)}
+                    href={STUDIO_ROUTES.studioExam(use.assessmentId)}
                   />
                 ) : null}
               </li>

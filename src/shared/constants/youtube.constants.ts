@@ -20,6 +20,12 @@ export const YOUTUBE_THUMBNAIL_PATH = "/vi/";
 
 /** Path prefix (after the locale) of the routes that need the relaxed headers. */
 export const VIDEO_STUDY_PATH_SEGMENT = "video";
+/**
+ * Path (after the locale) of the video lessons a teacher assigns, which play the same player. A
+ * browser keeps the first document's policy across client-side navigation, so links into these
+ * pages load a new document.
+ */
+export const VIDEO_LESSON_PATH = "learn/assignments/video";
 
 /**
  * The player reports its host page through `Referer`; with `no-referrer` it can answer with a

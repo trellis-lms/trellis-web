@@ -8,7 +8,7 @@ import type { ExamFlashcard } from "@/entities/learning/examText/examText.flashc
 import { LEITNER_INTERVALS, type LeitnerCard } from "@/entities/learning/examText/examText.games";
 import { CalendarClock, Check, CircleCheck, RotateCcw } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { FlipCard } from "../ExamFlashcardDeck";
+import { FlipCard } from "@/features/learning/shared/games/FlipCard";
 
 /**
  * Leitner boxes over the exam's cards: a known card climbs a box and waits longer, a forgotten one

@@ -41,8 +41,8 @@ export function SessionAudienceField({
   const visible = options.filter((o) => o.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const selectedCount = visible.filter((o) => settings.audienceIds.includes(o.id)).length;
   return (
-    <fieldset className="min-w-0 space-y-3 border-t border-border pt-4">
-      <legend className="text-base font-semibold">{t("audience")}</legend>
+    <fieldset className="min-w-0 space-y-3">
+      <legend className="sr-only">{t("audience")}</legend>
       <Selector
         label={t("audience")}
         value={settings.audience}
@@ -74,7 +74,7 @@ export function SessionAudienceField({
             }
           />
           {visible.length ? (
-            <ul className="grid max-h-60 gap-3 overflow-y-auto py-1 sm:grid-cols-2">
+            <ul className="grid max-h-60 gap-3 overflow-y-auto py-1 @md:grid-cols-2">
               {visible.map((o) => (
                 <li key={o.id}>
                   <CheckboxInput

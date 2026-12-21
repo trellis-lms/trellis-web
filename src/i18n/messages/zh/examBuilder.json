@@ -1,5 +1,4 @@
 {
-  "entry": "用文本编写",
   "title": "新建试卷",
   "titleLabel": "试卷名称",
   "titlePlaceholder": "未命名试卷",
@@ -128,11 +127,31 @@
     "points": "总分",
     "issues": "问题",
     "byType": "按题型",
-    "issuesWarning": "还有 {count} 道题需要修改，学员才能作答。可以先保存草稿，稍后再改。",
-    "readyNote": "每道题都有答案。学员看到的试卷与预览一致。",
+    "issuesWarning": "还有 {count} 道题需要修改，才能保存这份试卷。",
+    "readyNote": "每道题都有答案。学生看到的试卷与预览一致。",
     "back": "继续编辑",
-    "save": "保存草稿",
-    "saved": "草稿已保存（预览模式：尚未真正存储）"
+    "save": "保存试卷",
+    "saved": "试卷“{title}”已保存",
+    "saveAndAssign": "保存并布置",
+    "savedRevision": "试卷“{title}”已更新到第 {number} 版",
+    "bank": {
+      "label": "题库",
+      "placeholder": "选择题库",
+      "hint": "试卷的题目会先加入此题库，再据此保存试卷。",
+      "none": "你还没有可写入的题库。请先创建一个。",
+      "create": "新建题库",
+      "name": "题库名称",
+      "createAction": "创建题库",
+      "cancel": "取消"
+    },
+    "blocked": {
+      "title": "这些题目暂时无法存入题库",
+      "unsupported": "此题型没有对应的题库题型。",
+      "invalid": "需要修改：请检查答案、选项和分值。"
+    },
+    "errors": {
+      "examQuestions": "部分题目无法存入题库。请修改后重试。"
+    }
   },
   "syntax": {
     "title": "文本格式",
@@ -150,7 +169,7 @@
     "answerCode": "答案: 北京",
     "answerText": "填空题答案",
     "explanationCode": "解析: …",
-    "explanationText": "评分后向学员显示"
+    "explanationText": "评分后向学生显示"
   },
   "toasts": {
     "notFound": "没有第 {number} 题",
@@ -202,7 +221,7 @@
     "reviewAgain": "再复习 {count} 张",
     "restart": "从头开始",
     "save": "保存为闪卡组",
-    "saved": "已保存 {count} 张闪卡（预览模式：尚未真正存储）"
+    "saved": "已保存 {count} 张闪卡"
   },
   "games": {
     "label": "复习游戏",
@@ -292,7 +311,9 @@
       "tally": "答对 {correct}/{answered}",
       "comboLabel": "连击",
       "comboMax": "最高连击！继续保持。",
-      "comboNext": "再答对 {count} 题提升连击"
+      "comboNext": "再答对 {count} 题提升连击",
+      "recordLabel": "纪录",
+      "go": "开跑！"
     },
     "spaced": {
       "today": "第 {day} 天",
@@ -369,5 +390,13 @@
       "earned": "已解锁！",
       "progress": "{value}/{goal}"
     }
+  },
+  "fromSaved": {
+    "notFound": "找不到这份试卷",
+    "back": "返回试卷列表",
+    "copyTitle": "{title}（副本）",
+    "skipped": "{count, plural, other {# 道连线、排序或问答题暂不能以文本编辑，本版本未包含。}}",
+    "reviseTitle": "编辑试卷新版本",
+    "copyPageTitle": "用这些题目新建试卷"
   }
 }

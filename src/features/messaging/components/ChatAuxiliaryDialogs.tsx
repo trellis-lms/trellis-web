@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Button } from "@astryxdesign/core/Button";
 import { CHAT_PREVIEW_WIDTH, CHAT_PICKER_WIDTH } from "@/entities/messaging/messaging.constants";
-import type { ChatMedia, ChatThread } from "@/entities/messaging/messaging.types";
+import type { ChatContact, ChatMedia } from "@/entities/messaging/messaging.types";
 import { MessageMedia } from "./MessageMedia";
 export function ChatImagePreview({ media, onClose }: { media: ChatMedia; onClose: () => void }) {
   const t = useTranslations("messaging");
@@ -32,13 +32,13 @@ export function ChatImagePreview({ media, onClose }: { media: ChatMedia; onClose
   );
 }
 export function ChatContactPicker({
-  threads,
+  contacts,
   onClose,
-  onOpenThread,
+  onPick,
 }: {
-  threads: ChatThread[];
+  contacts: ChatContact[];
   onClose: () => void;
-  onOpenThread: (id: string) => void;
+  onPick: (contactId: string) => void;
 }) {
   const t = useTranslations("messaging");
   return (
@@ -61,9 +61,17 @@ export function ChatContactPicker({
       />
       <div className="flex flex-col gap-3 p-4">
         <p className="text-sm text-fg-muted">{t("knownContacts")}</p>
-        {threads.map((item) => (
-          <Button key={item.id} label={item.name} onClick={() => onOpenThread(item.id)} />
-        ))}
+        {contacts.length ? (
+          contacts.map((item) => (
+            <Button
+              key={item.id}
+              label={t("contactLabel", { name: item.name, classes: item.classes.join(t("separator")) })}
+              onClick={() => onPick(item.id)}
+            />
+          ))
+        ) : (
+          <p className="text-sm text-fg-subtle">{t("noContacts")}</p>
+        )}
       </div>
     </Dialog>
   );

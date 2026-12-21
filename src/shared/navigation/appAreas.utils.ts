@@ -47,7 +47,6 @@ export function canEnterArea(area: AreaDef, can: NavContext["can"]): boolean {
 
 function isItemVisible(item: NavItemDef, context: NavContext): boolean {
   if (item.mode === NAV_MODES.FIXTURE && !context.isFixtureMode) return false;
-  if (item.mode === NAV_MODES.LIVE && context.isFixtureMode) return false;
   if (item.permission && !context.can(item.permission)) return false;
   return isReleaseRouteAvailable(item.href);
 }
@@ -87,7 +86,11 @@ export function isFocusPath(pathname: string): boolean {
 }
 
 export function isNavItemCurrent(pathname: string, item: NavItemDef): boolean {
-  return pathname === item.href || Boolean(item.matchDescendants && isPathInside(pathname, item.href));
+  return (
+    pathname === item.href ||
+    Boolean(item.matchDescendants && isPathInside(pathname, item.href)) ||
+    Boolean(item.alsoMatches?.some((path) => pathname === path || isPathInside(pathname, path)))
+  );
 }
 
 /** The entry the page belongs to. The longest href wins, so a nested entry beats its parent. */

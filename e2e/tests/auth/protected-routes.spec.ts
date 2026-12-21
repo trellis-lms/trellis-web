@@ -26,12 +26,12 @@ test("all protected areas preserve deep links when redirecting anonymous users",
   for (const locale of ["en", "vi", "zh"]) {
     for (const path of [
       "/learn",
-      "/learn/catalog/example",
-      "/studio/courses/new",
+      "/learn/classes/example",
+      "/studio/cohorts",
       "/account",
       "/admin",
-      "/assessments/example/start",
-      "/search",
+      "/learn/assignments/example",
+      "/video",
     ]) {
       await page.goto(`/${locale}${path}?source=deep-link`);
       await expect(page).toHaveURL(new RegExp(`/${locale}/login\\?`));

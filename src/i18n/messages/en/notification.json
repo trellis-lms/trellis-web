@@ -28,6 +28,126 @@
     "CRITICAL": "Critical"
   },
   "errors": {
-    "notFound": "Notification not found."
+    "notFound": "Notification not found.",
+    "invalidTransition": "This notice is not in a state that allows that change. Reload the list and try again.",
+    "versionMismatch": "Someone else changed this notice while you were editing. Close the form and open it again.",
+    "invalidPrecondition": "The notice version could not be read. Close the form and open it again."
+  },
+  "inbox": {
+    "title": "Notifications",
+    "bellUnread": "Notifications, {count} unread",
+    "markAll": "Mark all read",
+    "seeAll": "See all",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "kinds": {
+      "studentJoined": "{subject} joined the class",
+      "handIn": "{subject} handed in, waiting for grading",
+      "roundOpened": "New assignment: {subject}",
+      "resultReleased": "Result released: {subject}",
+      "newMessage": "{detail, select, direct {{subject} sent you a message} other {{subject} sent a message in {context}}}"
+    },
+    "readLabel": "Read state",
+    "kindLabel": "Kind",
+    "filters": {
+      "all": "All",
+      "unread": "Unread ({count})",
+      "allKinds": "All kinds"
+    },
+    "kindNames": {
+      "studentJoined": "Student joined",
+      "handIn": "Hand-in to grade",
+      "roundOpened": "New assignment",
+      "resultReleased": "Result released",
+      "newMessage": "New message"
+    },
+    "groups": {
+      "today": "Today",
+      "week": "Last 7 days",
+      "earlier": "Earlier"
+    },
+    "noneUnread": "You have read everything.",
+    "emptyNote": "New assignments, results and hand-ins will show up here.",
+    "pageNoteStudent": "Your assignments and results.",
+    "pageNoteTeacher": "Students who joined and hand-ins waiting for grading."
+  },
+  "admin": {
+    "title": "Manage notices",
+    "description": "Write notices, post them to your audience and archive the ones that are no longer needed.",
+    "compose": "Compose notice",
+    "searchLabel": "Search notices",
+    "searchPlaceholder": "Search by title",
+    "listLabel": "Notices",
+    "columns": {
+      "title": "Title",
+      "status": "Status",
+      "severity": "Level",
+      "audience": "Audience",
+      "createdAt": "Created",
+      "publishedAt": "Posted",
+      "actions": "Actions"
+    },
+    "notPosted": "Not posted",
+    "status": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Posted",
+      "ARCHIVED": "Archived"
+    },
+    "audience": {
+      "ALL": "Everyone",
+      "STAFF": "Staff only"
+    },
+    "filters": {
+      "status": "Status",
+      "severity": "Level",
+      "audience": "Audience",
+      "createdAt": "Created",
+      "pageNote": "Status, level and date filters apply to the page you are viewing."
+    },
+    "actions": {
+      "edit": "Edit",
+      "publish": "Post",
+      "archive": "Archive"
+    },
+    "emptyTitle": "No notices yet",
+    "emptyDescription": "Compose your first notice to reach your students.",
+    "emptySearchTitle": "No notices match",
+    "emptySearchDescription": "Try other words or clear the filters.",
+    "errorTitle": "Notices could not be loaded",
+    "noAccessTitle": "You cannot manage notices",
+    "noAccessDescription": "Ask an administrator for access to manage notices.",
+    "form": {
+      "createTitle": "Compose notice",
+      "editTitle": "Edit notice",
+      "titleLabel": "Title",
+      "bodyLabel": "Content",
+      "severityLabel": "Level",
+      "audienceLabel": "Audience",
+      "titleRequired": "Enter a title.",
+      "titleTooLong": "The title can have at most {max} characters.",
+      "titleSingleLine": "The title must be on one line.",
+      "bodyRequired": "Enter the content.",
+      "bodyTooLong": "The content can have at most {max} characters.",
+      "saveDraft": "Save as draft",
+      "save": "Save",
+      "saveAndPublish": "Save and post now",
+      "cancel": "Cancel",
+      "loadFailed": "This notice could not be loaded"
+    },
+    "confirm": {
+      "publishTitle": "Post this notice?",
+      "publishBody": "\"{title}\" will be shown to {audience} right away.",
+      "archiveTitle": "Archive this notice?",
+      "archiveBody": "\"{title}\" will no longer be shown to readers. You can post it again later.",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "created": "Draft saved.",
+      "updated": "Notice saved.",
+      "published": "Notice posted.",
+      "archived": "Notice archived."
+    },
+    "postedOn": "Posted {date}",
+    "writtenOn": "Written {date}"
   }
 }

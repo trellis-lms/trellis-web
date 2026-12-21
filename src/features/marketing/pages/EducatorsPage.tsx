@@ -17,7 +17,6 @@ import {
 import { useTranslations } from "next-intl";
 import { EDUCATOR_PROOF, EDUCATOR_STEPS } from "@/entities/marketing/marketing.fixtures";
 import type { EducatorStep } from "@/entities/marketing/marketing.types";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Button } from "@astryxdesign/core/Button";
 import { CallToAction } from "@/ui/layout/CallToAction";
@@ -36,8 +35,6 @@ const STEP_ICONS = {
   teach: Rocket,
   measure: BarChart3,
 } as const;
-
-const SAMPLE_COURSE_SLUG = "english-everyday-communication";
 
 /** Half the hero column on desktop, full width on a phone. */
 const ASIDE_IMAGE_SIZES = "(min-width: 1024px) 30rem, 100vw";
@@ -116,13 +113,13 @@ export function EducatorsPage() {
               size="lg"
               className="group"
               endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
-              href={STUDIO_ROUTES.studio}
+              href={STUDIO_ROUTES.studioHome}
               label={t("ctaPrimary")}
             />
             <Button
               size="lg"
               variant="secondary"
-              href={LEARNING_ROUTES.catalogCourse(SAMPLE_COURSE_SLUG)}
+              href={STUDIO_ROUTES.studioCohorts}
               label={t("ctaSecondary")}
             />
           </>
@@ -147,7 +144,7 @@ export function EducatorsPage() {
             variant="secondary"
             className="group border-transparent"
             endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
-            href={STUDIO_ROUTES.studioNewCourse}
+            href={STUDIO_ROUTES.studioCohorts}
             label={t("closingCta")}
           />
         }

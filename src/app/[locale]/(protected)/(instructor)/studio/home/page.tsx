@@ -1,5 +1,5 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
-import { TeachingHomePage } from "@/features/learning/studio/course/TeachingHomePage";
+import { TeachingHomePage } from "@/features/learning/studio/home/TeachingHomePage";
 
 export const generateMetadata = createLocalizedMetadata("teaching.home.title");
 

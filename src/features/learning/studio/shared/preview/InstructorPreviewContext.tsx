@@ -1,20 +1,13 @@
 "use client";
+import type { CardEdit, ReviewAction, ReviewAnswerCommand } from "@/entities/learning/review/review.types";
 import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
-import type { RichDocument } from "@/ui/editor/richText.types";
-import type { AssessmentSettingsCommand } from "@/entities/instructor/assessmentReview/assessmentReview.types";
-import type { IntegrationCommand } from "@/entities/instructor/integrations/integration.types";
-import type { MaterialCommand } from "@/entities/instructor/materials/material.types";
 import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
 import { createContext, useContext } from "react";
 import type {
-  InstructorCourse,
   InstructorModel,
-  InstructorOutcome,
   InstructorPersona,
   InstructorResult,
-  LessonEdit,
-  SaveInstructorLesson,
 } from "@/entities/instructor/model/instructor.types";
 import type {
   GradingDraft,
@@ -22,12 +15,11 @@ import type {
   GradingResult,
   GradingSubmission,
 } from "@/entities/instructor/grading/grading.types";
+import type { PersonalClassCommand } from "@/entities/instructor/groups/teachingGroups.types";
 import type {
-  AssignmentInput,
-  PersonalClassCommand,
-  TeachingCommand,
-  TeachingResult,
-} from "@/entities/instructor/groups/teachingGroups.types";
+  VideoLessonCommand,
+  VideoProgressCommand,
+} from "@/entities/instructor/videoLessons/videoLessons.types";
 import type {
   AuthoredQuestion,
   AuthoredRevision,
@@ -35,25 +27,30 @@ import type {
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
-import type { LessonRules, VersionCommand } from "@/entities/instructor/courses/courseVersion.types";
-import type { StudioLessonDraft } from "@/entities/learning/studio/studio.types";
-import type { ScreenState } from "@/ui/layout/PageShell";
-import type { CreateInstructorCourse } from "@/entities/instructor/courses/courseCreation.preview";
-import type { TEACHING_CONTEXTS } from "@/entities/instructor/model/instructor.constants";
-import type { DefinitionCommand } from "@/entities/learning/assessment/assessmentDefinition.types";
+import type { KeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.types";
+import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
+import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
+import type {
+  CopyExamQuestionsCommand,
+  CopyExamQuestionsResult,
+  DefinitionCommand,
+} from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { ContentArea, BankCommand } from "@/entities/instructor/questions/questionBank.types";
 import type { InstructorActor } from "@/entities/instructor/model/instructor.types";
 import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
-type RulesDraft = { value: LessonRules; expectedRevision: number };
-type LessonDraft = { value: LessonEdit; expectedRevision: number };
+import type { ExamLinkJoinResult } from "@/entities/learning/assessment/examLink.preview";
+import type { ChatCommand, ChatResult } from "@/entities/messaging/messaging.types";
 import type { ImportCommand, ImportResult } from "@/entities/learning/contentImport/contentImport.types";
 export type InstructorContextValue = {
   contentGeneration: (area: ContentArea) => string;
   importContent: (command: ImportCommand, generation: string, area: ContentArea) => Promise<ImportResult>;
   publishDefinition: (command: DefinitionCommand, generation: number) => InstructorResult;
+  saveExam: (command: SaveExamCommand, generation: number) => SaveExamResult;
+  copyExamQuestions: (command: CopyExamQuestionsCommand, generation: number) => CopyExamQuestionsResult;
+  /** The teacher's write on an exam's key terms: add, edit or delete one. Never a new exam revision. */
+  applyKeyTerm: (command: KeyTermCommand, generation: number) => InstructorResult;
   userId: string;
   classNow: string;
-  setClassNow: (value: string) => void;
   selectedBanks: Record<ContentArea, string>;
   selectQuestionBank: (bankId: string, area?: ContentArea) => void;
   contentActor: (area?: ContentArea) => InstructorActor;
@@ -64,70 +61,53 @@ export type InstructorContextValue = {
     area?: ContentArea,
   ) => InstructorResult;
   learnerIdentity: { id: string; name: string };
+  /** Marks inbox items read for the viewer whose inbox they are (teacher user id or student member id). */
+  markInboxRead: (recipientId: string, itemIds: readonly string[]) => void;
+  /** One message command from one person on the shared store: the teacher and the students read the same threads. */
+  applyChat: (command: ChatCommand, viewerId: string) => ChatResult;
   joinPersonalClass: (code: string) => InstructorResult;
+  /** Seats the signed-in person on the round an exam link opens, whether or not they are in its class. */
+  joinExamLink: (code: string) => ExamLinkJoinResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
-  context: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS];
-  setContext: (value: (typeof TEACHING_CONTEXTS)[keyof typeof TEACHING_CONTEXTS]) => void;
-  setSessionInProgress: (active: boolean) => void;
+  applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
+  /** The signed-in student's work on a video lesson of one of their classes. */
+  recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
+  /** Records one answer on a card of the signed-in student, with the schedule the session computed. */
+  answerReview: (command: ReviewAnswerCommand) => InstructorResult;
+  /** Takes back the student's last answer. */
+  undoReview: (clientReviewId: string) => InstructorResult;
+  /** Suspend, resume, bury, reset or delete one card of the signed-in student. */
+  actOnCard: (cardId: string, action: ReviewAction) => InstructorResult;
+  /** The same action on several cards of the signed-in student (the word list's bulk bar). */
+  actOnCards: (cardIds: readonly string[], action: ReviewAction) => InstructorResult;
+  moveCards: (cardIds: readonly string[], deckId: string) => InstructorResult;
+  /** The student's own meaning and note on a card. */
+  editCard: (cardId: string, edit: CardEdit) => InstructorResult;
+  /** Remembers that the signed-in student has seen the first-visit guide of Review. */
+  markReviewGuideSeen: () => void;
+  /** Adds the key terms of a released exam the signed-in student does not have yet to their cards. */
+  addExamTerms: (assessmentId: string) => InstructorResult;
+  /** Records a finished race on a released paper, as the signed-in student. */
+  recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
-  createCourse: (command: CreateInstructorCourse, generation: number) => InstructorResult;
-  courseDocumentDraft: (record: InstructorCourse) => { value: RichDocument; expectedRevision: number };
-  updateCourseDocument: (record: InstructorCourse, value: RichDocument) => void;
-  reviewCourseDocument: (record: InstructorCourse) => void;
-  applyCourseDocument: (
-    command: { courseSlug: string; draftId: string; expectedRevision: number; document: RichDocument },
-    generation: number,
-  ) => InstructorResult;
-  setAuthoringAssetsAvailable: (available: boolean) => void;
-  applyIntegration: (command: IntegrationCommand, generation: number) => InstructorResult;
-  applyMaterial: (command: MaterialCommand, generation: number) => InstructorResult;
-  applyAssessment: (command: AssessmentSettingsCommand, generation: number) => InstructorResult;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;
   persona: InstructorPersona;
-  setPersona: (value: InstructorPersona) => void;
-  screen: ScreenState;
-  setScreen: (value: ScreenState) => void;
-  outcome: InstructorOutcome;
-  setOutcome: (value: InstructorOutcome) => void;
   reset: () => void;
   generation: number;
-  canRead: (record: InstructorCourse) => boolean;
-  canEdit: boolean;
-  selectedLesson: (record: InstructorCourse) => string | undefined;
-  selectLesson: (record: InstructorCourse, id: string) => void;
-  draftFor: (record: InstructorCourse, lesson: StudioLessonDraft) => LessonDraft;
-  updateDraft: (record: InstructorCourse, lesson: StudioLessonDraft, value: LessonEdit) => void;
-  reviewDraft: (record: InstructorCourse, lesson: StudioLessonDraft) => void;
-  selectedVersion: (record: InstructorCourse) => string;
-  selectVersion: (record: InstructorCourse, id: string) => void;
-  rulesDraftFor: (record: InstructorCourse, lessonId: string) => RulesDraft;
-  updateRulesDraft: (record: InstructorCourse, lessonId: string, value: LessonRules) => void;
-  reviewRulesDraft: (record: InstructorCourse, lessonId: string) => void;
-  hasUnsaved: (record: InstructorCourse) => boolean;
-  applyVersion: (command: VersionCommand, generation: number) => InstructorResult;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
-  newQuestionDraft: (course?: InstructorCourse, area?: ContentArea) => QuestionFormDraft;
+  newQuestionDraft: (area?: ContentArea) => QuestionFormDraft;
   updateQuestionDraft: (key: string, value: QuestionFormDraft, area?: ContentArea) => void;
   reviewQuestionDraft: (key: string, expectedRevision: number) => void;
   selectedQuestionRevision: (question: AuthoredQuestion) => string;
   selectQuestionRevision: (question: AuthoredQuestion, id: string) => void;
   applyQuestion: (command: QuestionCommand, generation: number, area?: ContentArea) => QuestionResult;
-  assignmentDrafts: Record<string, AssignmentInput>;
-  updateAssignmentDraft: (key: string, input: AssignmentInput) => void;
-  applyTeaching: (command: TeachingCommand, generation: number) => TeachingResult;
-  membershipChanged: () => void;
-  notificationFailed: boolean;
-  setNotificationFailed: (value: boolean) => void;
   gradingDraftFor: (submission: GradingSubmission) => GradingDraft;
   updateGradingDraft: (submissionId: string, draft: GradingDraft) => void;
   savedGradingFeedback: Record<string, string>;
   saveGradingFeedback: (submissionId: string) => void;
   applyGrading: (command: GradingCommand, generation: number) => GradingResult;
   reviewGradingDraft: (submissionId: string) => void;
-  simulateConcurrentGrade: (submissionId: string) => void;
-  revokeGradingDelegations: () => void;
-  save: (command: SaveInstructorLesson, generation: number) => InstructorResult;
 };
 export const InstructorContext = createContext<InstructorContextValue | null>(null);
 export function useOptionalInstructorPreview(): InstructorContextValue | null {

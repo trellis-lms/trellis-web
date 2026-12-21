@@ -6,14 +6,7 @@
     "brandName": "Trellis LMS",
     "videoStudy": "Learn from video",
     "myClasses": "My classes",
-    "studyPacks": "Study packs",
-    "practice": "Practice",
-    "examPrep": "Exam prep",
-    "forEducators": "For educators",
-    "courses": "Courses",
-    "searchPlaceholder": "Search lessons, videos, or saved words…",
-    "searchShortcut": "⌘K",
-    "searchLabel": "Search lessons, videos, and saved words",
+    "forEducators": "For teachers",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "Main",
@@ -24,7 +17,7 @@
   "hero": {
     "badge": "Trellis",
     "title": "Learn languages from the videos you love",
-    "subtitle": "Paste a YouTube link to study it line by line, practise dictation, save words, take mock exams and review at the right time, all in one place.",
+    "subtitle": "Paste a YouTube link to study it line by line, practise dictation, save words, take practice exams and review at the right time, all in one place.",
     "progressTitle": "Your progress",
     "progressCaption": "Course completed",
     "tutorTitle": "AI Tutor",
@@ -58,7 +51,7 @@
       },
       "exam": {
         "title": "Build and take exams",
-        "body": "Set a goal and an exam date, and Trellis spreads the work across your days. Build a mock exam from the question bank, take it timed and see your results."
+        "body": "Set a goal and an exam date, and Trellis spreads the work across your days. Build a practice exam from the question bank, take it timed and see your results."
       },
       "reward": {
         "title": "Practice that rewards you",
@@ -68,7 +61,7 @@
     "art": {
       "captionsReady": "Transcript ready",
       "wordSaved": "Saved “passion”",
-      "mockExam": "Mock exam · question 7/20",
+      "mockExam": "Practice exam · question 7/20",
       "timeLeft": "18:42",
       "milestone": "Milestone: 7 of 10 mistakes fixed",
       "xp": "+{count} XP"
@@ -146,7 +139,7 @@
   "educators": {
     "eyebrow": "For teachers",
     "title": "Hand videos and practice to a whole class",
-    "description": "The same tools, in a teacher’s hands: pick the content, write the questions and follow every learner.",
+    "description": "The same tools, in a teacher’s hands: pick the content, write the questions and follow every student.",
     "cta": "Open Studio",
     "points": {
       "assign": {
@@ -155,7 +148,7 @@
       },
       "exams": {
         "title": "Exams and a question bank",
-        "body": "Write or import questions, build them into tests, then grade and give feedback."
+        "body": "Write or import questions, build them into exams, then grade and give feedback."
       },
       "classes": {
         "title": "Classes and progress",
@@ -177,15 +170,12 @@
     "links": {
       "videoStudy": "Learn from video",
       "myClasses": "My classes",
-      "progress": "My progress",
       "studio": "Studio",
       "questionBank": "Question bank",
-      "analytics": "Cohort analytics",
-      "search": "Search",
       "notifications": "Notifications",
       "signIn": "Sign in"
     },
-    "note": "Trellis LMS — a demo build. Courses, figures and learners on this site are sample data."
+    "note": "Trellis LMS — a demo build. Courses, figures and students on this site are sample data."
   },
   "shelf": {
     "label": "Course categories",

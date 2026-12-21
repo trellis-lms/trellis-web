@@ -2,121 +2,150 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { Button } from "@astryxdesign/core/Button";
-import { Selector } from "@astryxdesign/core/Selector";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
-import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import {
+  EXAM_CATALOG_TABS as TABS,
+  STUDIO_ROUTES,
+  type ExamCatalogTab,
+} from "@/shared/constants/routes/studio.routes";
+import { Library, PenLine } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
-const StandaloneBuilder = dynamic(() =>
-  import("./StandaloneAssessmentBuilder").then((module) => module.StandaloneAssessmentBuilder),
+import { AttentionStrip } from "./catalog/AttentionStrip";
+import { ExamCard } from "./catalog/ExamCard";
+import { ExamRoundsList, ROUND_FOCUS } from "./catalog/ExamRoundsList";
+import { teacherExams } from "./catalog/examCatalog.utils";
+
+const ExamFromBankDialog = dynamic(() =>
+  import("./catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
 );
-const Settings = dynamic(() =>
-  import("./AssessmentSettingsDialog").then((module) => module.AssessmentSettingsDialog),
-);
-export function AssessmentCatalogPage() {
-  const tSessions = useTranslations("instructor.sessions");
-  const tExam = useTranslations("examBuilder");
-  const t = useTranslations("instructor.assessments"),
+const isTab = (value: string): value is ExamCatalogTab => Object.values<string>(TABS).includes(value);
+type Focus = (typeof ROUND_FOCUS)[keyof typeof ROUND_FOCUS];
+
+/** The teacher's exams: what needs attention, each exam as a card, and every round. */
+export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: string; classId?: string }) {
+  const t = useTranslations("instructor.exams"),
     tRoot = useTranslations("instructor"),
     preview = useInstructorPreview();
-  const courses = preview.model.courses.filter(preview.canRead);
-  const [selected, setSelected] = useState(courses[0]?.course.slug ?? "");
-  const [edit, setEdit] = useState<{ courseSlug: string; assessmentId: string | null } | null>(null);
+  const [tab, setTab] = useState<ExamCatalogTab>(initialTab && isTab(initialTab) ? initialTab : TABS.EXAMS),
+    [focus, setFocus] = useState<Focus>(ROUND_FOCUS.ALL),
+    [search, setSearch] = useState(""),
+    [fromBank, setFromBank] = useState(false);
   if (!instructorCan(preview.persona, C.QUESTION_READ))
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
-  const course = courses.find((item) => item.course.slug === selected);
-  const writable = instructorCan(preview.persona, C.ASSESSMENT_WRITE) && Boolean(course?.versioning.draft);
+
+  const exams = teacherExams(preview.model, preview.userId);
+  const rounds = exams.flatMap((exam) => exam.rounds);
+  const counts = {
+    [ROUND_FOCUS.LIVE]: exams.reduce((sum, exam) => sum + exam.live, 0),
+    [ROUND_FOCUS.PENDING]: rounds.reduce((sum, round) => sum + round.progress.pending, 0),
+    [ROUND_FOCUS.READY]: rounds.reduce((sum, round) => sum + round.progress.ready, 0),
+  };
+  const canWrite = instructorCan(preview.persona, C.ASSESSMENT_WRITE);
+  const forClass = preview.model.teachingCohorts.find(
+    (cohort) => cohort.id === classId && cohort.instructorId === preview.userId && !cohort.personal.archived,
+  );
+
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <header className="flex flex-wrap justify-between gap-3">
-        <div>
+    <div className="flex min-w-0 flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl min-w-0">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            variant="secondary"
-            label={tSessions("title")}
-            href={STUDIO_ROUTES.studioSessions}
-          />
-          <Button
-            size="sm"
-            variant="secondary"
-            label={t("reviewAttempts")}
-            href={STUDIO_ROUTES.studioAttemptReviews}
-          />
-          <Button
-            size="sm"
-            variant="secondary"
-            label={tExam("entry")}
-            href={STUDIO_ROUTES.studioAssessmentFromText}
-          />
-          {writable ? (
+        {canWrite ? (
+          <div className="flex flex-wrap gap-2">
             <Button
-              size="sm"
-              variant="primary"
-              label={t("create")}
-              onClick={() => setEdit({ courseSlug: selected, assessmentId: null })}
+              variant="secondary"
+              icon={<Icon icon={Library} size="sm" />}
+              label={t("fromBank")}
+              onClick={() => setFromBank(true)}
             />
-          ) : null}
-        </div>
+            <Button
+              variant="primary"
+              icon={<Icon icon={PenLine} size="sm" />}
+              label={t("compose")}
+              href={STUDIO_ROUTES.studioAssessmentFromText}
+            />
+          </div>
+        ) : null}
       </header>
-      <StandaloneBuilder />
-      {courses.length ? (
-        <Selector
-          label={t("course")}
-          value={selected}
-          onChange={setSelected}
-          options={courses.map((item) => ({ value: item.course.slug, label: item.course.title }))}
-        />
+
+      {forClass ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface-sunken p-4">
+          <div className="min-w-0">
+            <p className="font-semibold break-words">{t("forClassTitle", { name: forClass.name })}</p>
+            <p className="mt-1 text-sm text-fg-muted">{t("forClassNote")}</p>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            label={t("forClassClear")}
+            href={STUDIO_ROUTES.studioAssessments}
+          />
+        </div>
       ) : null}
-      <ul className="divide-y divide-border rounded-card border border-border bg-surface px-5">
-        {course?.versioning.assessments.map((item) => (
-          <li key={item.id} className="flex min-w-0 flex-wrap items-center justify-between gap-4 py-5">
-            <div className="min-w-0 flex-1 basis-48">
-              <h2 className="text-base font-semibold">{item.title}</h2>
-              <p className="mt-2 text-xs text-fg-muted">
-                {t("questionCount", { count: item.questionRevisionIds.length })}
-              </p>
-              <p className="mt-1 text-xs text-fg-muted">
-                {t("durationValue", {
-                  minutes: item.settings?.durationMinutes ?? 30,
-                  attempts: item.settings?.maxAttempts ?? 1,
-                })}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                variant="secondary"
-                label={t("questions")}
-                href={STUDIO_ROUTES.studioAssessment(item.id)}
-              />
-              <Button
-                size="sm"
-                variant="secondary"
-                label={t("preview")}
-                href={STUDIO_ROUTES.studioAssessmentPreview(item.id)}
-              />
-              {writable ? (
+
+      <AttentionStrip
+        counts={counts}
+        onSelect={(next) => {
+          setFocus(next);
+          setTab(TABS.ROUNDS);
+        }}
+      />
+
+      <TabList
+        value={tab}
+        onChange={(value) => {
+          if (isTab(value)) setTab(value);
+        }}
+        hasDivider
+      >
+        <Tab value={TABS.EXAMS} label={t("tabs.exams", { count: exams.length })} />
+        <Tab value={TABS.ROUNDS} label={t("tabs.rounds", { count: rounds.length })} />
+      </TabList>
+
+      {tab === TABS.EXAMS ? (
+        exams.length ? (
+          <PagedList items={exams} pageSize={LIST_PAGE_SIZES.CARDS}>
+            {(pageExams) => (
+              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {pageExams.map((summary) => (
+                  <li key={summary.exam.id} className="min-w-0">
+                    <ExamCard summary={summary} classId={forClass?.id} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </PagedList>
+        ) : (
+          <EmptyState
+            title={t("emptyTitle")}
+            description={t("emptyNote")}
+            actions={
+              canWrite ? (
                 <Button
-                  size="sm"
-                  variant="ghost"
-                  label={t("settings")}
-                  onClick={() => setEdit({ courseSlug: selected, assessmentId: item.id })}
+                  variant="primary"
+                  label={t("compose")}
+                  href={STUDIO_ROUTES.studioAssessmentFromText}
                 />
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
-      {course && !course.versioning.assessments.length ? (
-        <EmptyState title={t("empty")} description={t("emptyNote")} />
+              ) : undefined
+            }
+          />
+        )
       ) : null}
-      {edit ? <Settings {...edit} onClose={() => setEdit(null)} /> : null}
+
+      {tab === TABS.ROUNDS ? (
+        <ExamRoundsList exams={exams} focus={focus} onFocus={setFocus} search={search} onSearch={setSearch} />
+      ) : null}
+
+      {fromBank ? <ExamFromBankDialog onClose={() => setFromBank(false)} /> : null}
     </div>
   );
 }

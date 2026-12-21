@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { BreadcrumbItem, Breadcrumbs } from "@astryxdesign/core/Breadcrumbs";
 import { Button } from "@astryxdesign/core/Button";
@@ -14,8 +15,13 @@ import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
 import type { AreaDef, AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { currentNavItem, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { AppAccountMenu } from "./AppAccountMenu";
-import { AreaSwitch } from "./AreaSwitch";
 import { MOBILE_NAV_ID } from "./shell.constants";
+
+// The inbox reads the whole sample store; every page shares this header, so it loads after the page.
+const InboxBell = dynamic(
+  () => import("@/features/notification/shared/InboxBell").then((mod) => mod.InboxBell),
+  { ssr: false },
+);
 
 /**
  * A row inside the content panel, as tall as the sidebar's brand row so the two line up. The left
@@ -50,17 +56,30 @@ export function AppTopBar({
               {label}
             </Text>
           ) : (
-            <Breadcrumbs label={t("breadcrumbs")}>
-              <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
-              <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
-            </Breadcrumbs>
+            <>
+              {/* At phone width the two-item trail wraps under the bar's fixed height, so only the
+                  way back to the section shows there. */}
+              <span className="block truncate sm:hidden">
+                <Breadcrumbs label={t("breadcrumbs")}>
+                  <BreadcrumbItem href={item.href} isCurrent={false}>
+                    {label}
+                  </BreadcrumbItem>
+                </Breadcrumbs>
+              </span>
+              <span className="hidden sm:block">
+                <Breadcrumbs label={t("breadcrumbs")}>
+                  <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
+                  <BreadcrumbItem isCurrent>{t("breadcrumbDetail")}</BreadcrumbItem>
+                </Breadcrumbs>
+              </span>
+            </>
           )
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <MockUserSwitcherSlot className="hidden md:block" />
-        <AreaSwitch area={area} areas={areas} context={context} />
         <LocaleSwitcher isCompact />
+        <InboxBell area={area} />
         <ThemeToggle />
         <AppAccountMenu area={area} areas={areas} context={context} />
         <div className="shrink-0 xl:hidden">

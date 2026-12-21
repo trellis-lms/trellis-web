@@ -1,0 +1,97 @@
+export const REVIEW_RATINGS = { AGAIN: "again", HARD: "hard", GOOD: "good", EASY: "easy" } as const;
+
+export const REVIEW_STATES = {
+  NEW: "new",
+  LEARNING: "learning",
+  REVIEW: "review",
+  RELEARNING: "relearning",
+  SUSPENDED: "suspended",
+} as const;
+
+/** What a card asks. A card's kind follows from its history, not from a setting (see `cardKindFor`). */
+export const CARD_KINDS = {
+  WORD_TO_MEANING: "wordToMeaning",
+  MEANING_TO_WORD: "meaningToWord",
+  LISTENING: "listening",
+  CLOZE: "cloze",
+} as const;
+
+export const REVIEW_ACTIONS = {
+  SUSPEND: "suspend",
+  RESUME: "resume",
+  BURY: "bury",
+  RESET: "reset",
+  DELETE: "delete",
+} as const;
+
+/** Stored on every log row, so a later change of algorithm can tell which rows it did not schedule. */
+export const REVIEW_ALGORITHM_VERSION = "fsrs-6/ts-fsrs-6.0.1";
+
+/** The deck of words the learner saved outside any lesson. */
+export const OWN_DECK_ID = "own";
+export const DEFAULT_REVIEW_LANGUAGE = "en";
+
+export const DAILY_LIMITS = { NEW_CARDS: 10, REVIEWS: 100 } as const;
+export const SESSION_BATCH_SIZE = 20;
+/** One new card after this many due ones, so a batch is not all new words at the end. */
+export const NEW_CARD_EVERY = 4;
+/** The study day starts at 04:00 viewer time, so a session after midnight still counts for the evening (D10). */
+export const STUDY_DAY_START_HOUR = 4;
+/** A learning card due within this window is shown now, as Anki does, instead of waiting out a one-minute step. */
+export const LEARN_AHEAD_MINUTES = 20;
+
+export const FSRS_SETTINGS = {
+  RETENTION: 0.9,
+  MAXIMUM_INTERVAL_DAYS: 365,
+  LEARNING_STEPS: ["1m", "10m"],
+  RELEARNING_STEPS: ["10m"],
+} as const;
+
+export const MS_PER_MINUTE = 60_000;
+export const MS_PER_HOUR = 3_600_000;
+export const MS_PER_DAY = 86_400_000;
+/** A card whose interval has reached this many days counts as mature, as in Anki's statistics. */
+export const MATURE_INTERVAL_DAYS = 21;
+export const STREAK_LOOKBACK_DAYS = 400;
+export const REVIEW_CARD_ID_PREFIX = "card-";
+
+/** Where an interval switches unit on a rating button: "10 phút", "3 giờ", "5 ngày", "2 tháng", "1 năm". */
+export const INTERVAL_UNITS = {
+  MINUTE: "minute",
+  HOUR: "hour",
+  DAY: "day",
+  MONTH: "month",
+  YEAR: "year",
+} as const;
+export const DAYS_PER_MONTH = 30;
+export const DAYS_PER_YEAR = 365;
+
+/** How the home groups cards into its one stacked bar. Young and mature split at `MATURE_INTERVAL_DAYS`. */
+export const STATE_BUCKETS = {
+  NEW: "new",
+  LEARNING: "learning",
+  YOUNG: "young",
+  MATURE: "mature",
+  SUSPENDED: "suspended",
+} as const;
+
+export const RETENTION_DAYS = 30;
+export const FORECAST_DAYS = 14;
+/** Used for the time estimate of a learner who has not answered yet. */
+export const DEFAULT_ANSWER_SECONDS = 10;
+/** A card with this many lapses or more is "hay quên" (often forgotten) in the word list. */
+export const FORGETFUL_LAPSES = 3;
+export const WEEKDAYS_PER_WEEK = 7;
+
+export const WORD_SORTS = { DUE: "due", ADDED: "added", LAPSES: "lapses" } as const;
+export const ALL_FILTER = "all";
+export const FORGETFUL_FILTER = "forgetful";
+
+/** Where a deck of cards comes from. An exam deck holds the key terms of one released exam; its id is the exam's. */
+export const DECK_KINDS = { LESSON: "lesson", OWN: "own", EXAM: "exam" } as const;
+
+/** The parts of speech a card (and an exam key term) can carry; each value is also an i18n key segment. */
+export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
+export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
+export const isPartOfSpeech = (value: string): value is PartOfSpeech =>
+  (PARTS_OF_SPEECH as readonly string[]).includes(value);

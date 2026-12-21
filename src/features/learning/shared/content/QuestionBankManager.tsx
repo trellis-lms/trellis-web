@@ -29,11 +29,7 @@ export function QuestionBankManager({ area = CONTENT_AREAS.TEACHING }: { area?: 
     canReadQuestionBank(actor.persona, bank, actor.userId),
   );
   const selected = banks.find((bank) => bank.id === preview.selectedBanks[area]);
-  const mayCreate = [
-    INSTRUCTOR_PERSONAS.PERSONAL,
-    INSTRUCTOR_PERSONAS.INSTRUCTOR,
-    INSTRUCTOR_PERSONAS.UNRELATED,
-  ].some((persona) => persona === actor.persona);
+  const mayCreate = actor.persona === INSTRUCTOR_PERSONAS.PERSONAL;
   return (
     <section className="space-y-4 rounded-card border border-border bg-info-subtle p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">

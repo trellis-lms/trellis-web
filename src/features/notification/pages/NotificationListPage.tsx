@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination } from "@astryxdesign/core/Pagination";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { Search, Users } from "@/ui/icons/lucide";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -16,7 +18,6 @@ import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
 import { formatDateTime } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -60,7 +61,8 @@ export function NotificationListPage() {
   });
 
   const notifications = useNotifications({ first: NOTIFICATION_PAGE_SIZE, query: query || undefined });
-  const items = notifications.data?.pages.flatMap((page) => page.items);
+  const pager = useCursorPages(notifications);
+  const items = pager.items;
   const state = screenStateOf(notifications, { isEmpty: items?.length === 0 });
 
   return (
@@ -132,17 +134,16 @@ export function NotificationListPage() {
             ))}
           </ul>
           <div className="flex justify-center">
-            {notifications.hasNextPage ? (
-              <Button
-                variant="secondary"
+            {pager.totalPages > 1 ? (
+              <Pagination
                 size="sm"
-                isLoading={notifications.isFetchingNextPage}
-                onClick={() => void notifications.fetchNextPage()}
-                label={t("loadMore")}
+                label={tAll("shell.pagination")}
+                page={pager.page}
+                totalPages={pager.totalPages}
+                isDisabled={pager.isLoading}
+                onChange={(page) => void pager.goTo(page)}
               />
-            ) : (
-              <p className="text-sm text-fg-muted">{t("endOfList")}</p>
-            )}
+            ) : null}
           </div>
         </div>
       ) : null}

@@ -34,7 +34,6 @@ const COLUMNS: readonly FooterColumn[] = [
     links: [
       { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
       { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
-      { key: "progress", href: LEARNING_ROUTES.learnProgress, visibility: NAV_VISIBILITY.ALWAYS },
     ],
   },
   {
@@ -43,14 +42,12 @@ const COLUMNS: readonly FooterColumn[] = [
     links: [
       { key: "studio", href: STUDIO_ROUTES.studio, visibility: NAV_VISIBILITY.DEMO },
       { key: "questionBank", href: STUDIO_ROUTES.studioQuestionBank, visibility: NAV_VISIBILITY.DEMO },
-      { key: "analytics", href: STUDIO_ROUTES.studioAnalytics, visibility: NAV_VISIBILITY.DEMO },
     ],
   },
   {
     key: "about",
     visibility: NAV_VISIBILITY.ALWAYS,
     links: [
-      { key: "search", href: LEARNING_ROUTES.search, visibility: NAV_VISIBILITY.ALWAYS },
       { key: "notifications", href: NOTIFICATION_ROUTES.notifications, visibility: NAV_VISIBILITY.ALWAYS },
       { key: "signIn", href: AUTH_ROUTES.login, visibility: NAV_VISIBILITY.ALWAYS },
     ],

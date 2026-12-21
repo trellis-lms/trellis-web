@@ -1,44 +1,11 @@
 {
-  "catalog": {
-    "meta": {
-      "title": "Courses"
-    },
-    "eyebrow": "Catalogue",
-    "title": "Find a course that fits the week you actually have",
-    "subtitle": "Every course states its level, its length and what you will be able to do at the end.",
-    "searchLabel": "Search the catalogue",
-    "searchPlaceholder": "Search a course or a skill…",
-    "filterTopic": "Topic",
-    "filterLevel": "Level",
-    "all": "All",
-    "topics": {
-      "language": "Languages",
-      "business": "Business",
-      "academic": "Academic",
-      "data": "Data"
-    },
-    "resultCount": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
-    "emptyTitle": "Nothing matches those filters",
-    "emptyBody": "Clear a filter, or search for something broader.",
-    "clearFilters": "Clear filters"
-  },
-  "card": {
-    "bestseller": "Bestseller",
-    "ratingCount": "({count})",
-    "meta": "{level} • {weeks} weeks",
-    "learnersCount": "{count} learners",
-    "weeksCount": "{count, plural, one {# week} other {# weeks}}",
-    "viewCourse": "View course",
-    "taughtBy": "Taught by {name}",
-    "factsLabel": "Course details"
-  },
   "educators": {
     "meta": {
       "title": "For educators"
     },
     "eyebrow": "For educators",
     "title": "Build a course once, run it every term",
-    "subtitle": "Author in Studio, publish a frozen edition, and see how the cohort actually does.",
+    "subtitle": "Author in Studio, publish a frozen edition, and see how the class actually does.",
     "ctaPrimary": "Open Studio",
     "ctaSecondary": "See a sample course",
     "proofTitle": "What changes for you",
@@ -46,7 +13,7 @@
       "setupTitle": "A course set up in",
       "setupBody": "Start from a template instead of a blank page.",
       "reachTitle": "Learners reached",
-      "reachBody": "One edition serves the whole cohort.",
+      "reachBody": "One edition serves the whole class.",
       "insightTitle": "Submissions summarised in",
       "insightBody": "The grading queue and analytics refresh overnight."
     },
@@ -71,7 +38,7 @@
       "title": "Pricing"
     },
     "eyebrow": "Pricing",
-    "title": "Plans that grow with the cohort",
+    "title": "Plans that grow with the class",
     "subtitle": "Start free. Move up when you need AI practice, authoring or analytics.",
     "perMonth": "/ month",
     "featuredLabel": "Most popular",
@@ -93,7 +60,7 @@
       "aiPractice": "AI practice and feedback",
       "certificates": "Certificates",
       "authoring": "Studio authoring",
-      "analytics": "Cohort analytics",
+      "analytics": "Class analytics",
       "grading": "Grading queue",
       "sso": "SSO and roles",
       "support": "Priority support"
@@ -105,7 +72,7 @@
       "trialQuestion": "Is there a trial?",
       "trialAnswer": "The free plan has no time limit, so it doubles as the trial.",
       "teamQuestion": "What counts as a team?",
-      "teamAnswer": "Anyone who publishes a course. A single instructor on Team gets the same tools as a department."
+      "teamAnswer": "Anyone who publishes a course. A single teacher on Team gets the same tools as a department."
     }
   },
   "resources": {
@@ -131,7 +98,7 @@
       "assessmentDesignBody": "Question revisions, frozen banks, and what to do when an item turns out to be wrong.",
       "aiTutorTitle": "Using the AI tutor honestly",
       "aiTutorBody": "Where generated feedback helps, and where a human still has to look.",
-      "analyticsTitle": "Reading cohort analytics",
+      "analyticsTitle": "Reading class analytics",
       "analyticsBody": "What an at-risk flag means, and what it deliberately does not claim.",
       "accessibilityTitle": "Accessibility checklist",
       "accessibilityBody": "A short list to run over a course before it goes out."

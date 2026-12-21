@@ -1,0 +1,78 @@
+import type { Locale } from "@/i18n/routing";
+import { wordsOf } from "@/entities/learning/videoStudy/videoStudy.selectors";
+import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
+import { VIDEO_LESSON_LIMITS } from "./videoLessons.constants";
+import type { VideoLessonDraft, VideoLessonWord } from "./videoLessons.types";
+
+/** The study track of a known video: the manual track in the spoken language. */
+const STUDY_TRACK_ID = "en";
+const WORD_ID_PREFIX = "word-";
+
+/** A lesson draft from the transcript the mock backend holds for a video. No sentence is picked yet. */
+export function draftFromTranscript(view: TranscriptView): VideoLessonDraft {
+  return {
+    videoId: view.source.videoId,
+    title: view.source.title,
+    channel: view.source.channel,
+    durationSeconds: view.source.durationSeconds,
+    language: view.tracks.find((track) => track.id === STUDY_TRACK_ID)?.language ?? STUDY_TRACK_ID,
+    cues: view.segmentsByTrack[STUDY_TRACK_ID] ?? [],
+    keyCueIndexes: [],
+    vocabulary: [],
+  };
+}
+
+/** A draft from a caption file the teacher uploaded for a video the mock does not know. */
+export function draftFromCaptions(
+  videoId: string,
+  language: string,
+  cues: TranscriptSegment[],
+): VideoLessonDraft {
+  const last = cues.at(-1);
+  return {
+    videoId,
+    title: "",
+    channel: "",
+    durationSeconds: last ? Math.ceil(last.endMs / 1000) : 0,
+    language,
+    cues,
+    keyCueIndexes: [],
+    vocabulary: [],
+  };
+}
+
+export function newWordId(existing: readonly VideoLessonWord[]): string {
+  const taken = new Set(existing.map((word) => word.id));
+  let next = existing.length + 1;
+  while (taken.has(`${WORD_ID_PREFIX}${next}`)) next += 1;
+  return `${WORD_ID_PREFIX}${next}`;
+}
+
+/**
+ * Words of the key sentences that the video's glossary explains, in the teacher's UI language, for
+ * the teacher to keep, edit or drop. Words already in the list are skipped.
+ */
+export function suggestVocabulary(
+  draft: VideoLessonDraft,
+  glossary: TranscriptView["glossary"],
+  locale: Locale,
+): VideoLessonWord[] {
+  const known = new Set(draft.vocabulary.map((word) => word.word.toLocaleLowerCase()));
+  const added: VideoLessonWord[] = [];
+  for (const index of draft.keyCueIndexes) {
+    const sentence = draft.cues[index]?.text ?? "";
+    for (const word of wordsOf(sentence, draft.language)) {
+      const key = word.toLocaleLowerCase();
+      const entry = glossary[key];
+      if (!entry || known.has(key)) continue;
+      known.add(key);
+      added.push({
+        id: newWordId([...draft.vocabulary, ...added]),
+        word: key,
+        meaning: entry[locale],
+        sentence,
+      });
+    }
+  }
+  return added.slice(0, Math.max(0, VIDEO_LESSON_LIMITS.WORDS - draft.vocabulary.length));
+}

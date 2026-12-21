@@ -5,10 +5,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import type { RichAsset } from "@/ui/editor/richText.types";
 import type { SessionSettings } from "@/entities/instructor/sessions/assessmentSession.types";
-import {
-  SESSION_CHANNELS,
-  SESSION_TIMEZONE,
-} from "@/entities/instructor/sessions/assessmentSession.constants";
+import { SESSION_CHANNELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { formatDateTime, DATE_STYLES } from "@/shared/lib/format";
 
 export function SessionSettingsPreview({
@@ -26,9 +23,7 @@ export function SessionSettingsPreview({
     tRich = useTranslations("richText"),
     locale = useLocale();
   const date = (value: string) =>
-    Number.isFinite(Date.parse(value))
-      ? formatDateTime(value, locale, DATE_STYLES.MEDIUM, SESSION_TIMEZONE)
-      : t("noWindow");
+    Number.isFinite(Date.parse(value)) ? formatDateTime(value, locale, DATE_STYLES.MEDIUM) : t("noWindow");
   return (
     <Dialog
       isOpen
@@ -63,9 +58,7 @@ export function SessionSettingsPreview({
           <section>
             <dt className="text-xs text-fg-muted">{t("scheduleSummary")}</dt>
             <dd>
-              {settings.opensAt
-                ? `${date(settings.opensAt)} → ${date(settings.closesAt)} · ${SESSION_TIMEZONE}`
-                : t("noWindow")}
+              {settings.opensAt ? `${date(settings.opensAt)} → ${date(settings.closesAt)}` : t("noWindow")}
             </dd>
           </section>
           {SESSION_CHANNELS.map((channel) => (
@@ -75,6 +68,14 @@ export function SessionSettingsPreview({
             </section>
           ))}
         </dl>
+        {settings.requireFullScreen || settings.autoSubmitAfterLeaves !== null ? (
+          <ul className="list-inside list-disc text-xs text-fg-muted">
+            {settings.requireFullScreen ? <li>{t("requireFullScreenPreview")}</li> : null}
+            {settings.autoSubmitAfterLeaves !== null ? (
+              <li>{t("autoSubmitPreview", { count: settings.autoSubmitAfterLeaves })}</li>
+            ) : null}
+          </ul>
+        ) : null}
         {settings.hideIncorrectAnswers ? (
           <p className="text-xs text-fg-muted">{t("hideIncorrectNote")}</p>
         ) : null}

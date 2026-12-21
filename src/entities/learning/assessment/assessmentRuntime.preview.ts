@@ -1,11 +1,5 @@
-import { classroomRoundAllowed } from "../classroom/classroom.access";
-import type { WorkbookProgress } from "../workbooks/workbook.types";
-import { workbookReadable, validWorkbookProgress } from "../workbooks/workbook.sources";
 import { structuredAnswerCorrect, validStructuredResponse } from "./question.interactions";
-import { PRACTICE_CONFIDENCE } from "../personalization/examPrep.constants";
-import { personalPracticeAllowed } from "../personalization/examPrep.access";
 import { expiredAttempt } from "./assessmentRuntime.lifecycle";
-import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.types";
 import type { GradingSubmission } from "@/entities/instructor/grading/grading.types";
@@ -20,37 +14,37 @@ import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { deliverySnapshot } from "./assessmentDelivery.selectors";
 import { scorePoints } from "./scoring";
+import { attemptOrderFor } from "./attemptOrder.preview";
 import {
   ATTEMPT_STATES as S,
   RUNTIME_ACTIONS as A,
   RUNTIME_ERRORS as E,
   RUNTIME_LIMITS as L,
+  MOCK_NETWORK,
   SESSION_LATE_POLICIES,
+  SUBMIT_KINDS,
+  TIME_UP_GRACE_MS,
 } from "./assessmentRuntime.constants";
-import type { RuntimeActor, RuntimeCommand, RuntimeResponse, RuntimeResult } from "./assessmentRuntime.types";
+import type {
+  NetworkRecord,
+  RuntimeActor,
+  RuntimeCommand,
+  RuntimeResponse,
+  RuntimeResult,
+} from "./assessmentRuntime.types";
 
 export function runtimeParticipant(session: AssessmentSession, actor: RuntimeActor) {
-  const id = session.source.kind === SOURCE.COURSE ? actor.institutionalLearnerId : actor.userId;
-  return session.participants.find((p) => p.userId === id || (!p.userId && p.learnerId === id));
+  return session.participants.find(
+    (p) => p.userId === actor.userId || (actor.memberId !== undefined && p.userId === actor.memberId),
+  );
 }
 export function runtimeOwnsAttempt(attempt: ReviewAttempt, session: AssessmentSession, actor: RuntimeActor) {
-  if (attempt.sessionId)
-    return (
-      attempt.sessionId === session.id &&
-      attempt.actorId === actor.userId &&
-      attempt.assessmentId === session.assessmentId &&
-      JSON.stringify(attempt.source) === JSON.stringify(session.source)
-    );
-  const participant = runtimeParticipant(session, actor);
   return (
-    session.source.kind === SOURCE.COURSE &&
-    Boolean(
-      participant && (participant.attemptId === attempt.id || participant.attemptIds?.includes(attempt.id)),
-    ) &&
-    attempt.learnerUserId === actor.institutionalLearnerId &&
-    attempt.courseSlug === session.source.courseSlug &&
-    attempt.versionId === session.source.versionId &&
-    attempt.assessmentId === session.assessmentId
+    attempt.sessionId === session.id &&
+    (attempt.actorId === actor.userId ||
+      (actor.memberId !== undefined && attempt.actorId === actor.memberId)) &&
+    attempt.assessmentId === session.assessmentId &&
+    JSON.stringify(attempt.source) === JSON.stringify(session.source)
   );
 }
 export function canRuntimeParticipate(
@@ -59,69 +53,19 @@ export function canRuntimeParticipate(
   p: SessionParticipant,
   actor: RuntimeActor,
 ) {
-  if (session.source.kind === SOURCE.CLASSROOM)
-    return Boolean(
-      session.source.parentSessionId &&
-      session.source.roundId &&
-      !p.restricted &&
-      !p.invalidated &&
-      classroomRoundAllowed(model, session.source.parentSessionId, session.source.roundId, actor, session.id),
-    );
-  if (session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
-    return (
-      actor.available &&
-      session.source.practiceOwnerId === actor.userId &&
-      p.userId === actor.userId &&
-      !p.restricted &&
-      !p.invalidated &&
-      workbookReadable(
-        model,
-        session.source.workbookId,
-        session.source.revisionId,
-        actor.userId,
-        session.source.shareId,
-      )
-    );
-  if (session.source.kind === SOURCE.PERSONAL)
-    return (
-      personalPracticeAllowed(model, session.source, actor) &&
-      p.userId === actor.userId &&
-      !p.restricted &&
-      !p.invalidated
-    );
-  if (session.source.kind === SOURCE.PACK) {
-    const source = session.source,
-      pack = model.studyPacks.find((entry) => entry.id === source.packId && !entry.archived);
-    return (
-      actor.available &&
-      p.userId === actor.userId &&
-      !p.restricted &&
-      !p.invalidated &&
-      Boolean(
-        pack &&
-        (pack.ownerId === actor.userId ||
-          model.packShares.some(
-            (share) =>
-              share.id === source.shareId &&
-              share.packId === pack.id &&
-              share.revisionId === source.revisionId &&
-              !share.revoked,
-          )),
-      )
-    );
-  }
   return (
     actor.available &&
     !p.restricted &&
     !p.invalidated &&
-    audienceLearners(
-      model,
-      session,
-      session.settings,
-      session.source.kind === SOURCE.STANDALONE || session.source.kind === SOURCE.WORKBOOK
-        ? INSTRUCTOR_PERSONAS.PERSONAL
-        : INSTRUCTOR_PERSONAS.INSTRUCTOR,
-    ).some((l) => l.id === p.learnerId)
+    // A link taker is not on the class roster: the link, not the audience, let them in.
+    (p.via !== undefined ||
+      audienceLearners(
+        model,
+        session,
+        session.settings,
+        // Teaching is personal: a round is taught from the instructor's own classes.
+        INSTRUCTOR_PERSONAS.PERSONAL,
+      ).some((l) => l.id === p.learnerId))
   );
 }
 function acceptsWork(session: AssessmentSession, now: number) {
@@ -145,6 +89,13 @@ function deadline(session: AssessmentSession, started: number) {
   const at = Math.min(...limits);
   return Number.isFinite(at) ? new Date(at).toISOString() : null;
 }
+/**
+ * The teacher only ever sees the masked address, so the sample keeps nothing more. A real backend
+ * compares the full addresses of the start and the hand-in; the sample address never moves.
+ */
+function mockNetwork(): NetworkRecord {
+  return { ipMasked: `${MOCK_NETWORK.PREFIX}${MOCK_NETWORK.MASK}`, ipChanged: false };
+}
 function replaceAttempt(model: InstructorModel, attempt: ReviewAttempt): InstructorModel {
   return {
     ...model,
@@ -158,18 +109,17 @@ function expire(model: InstructorModel, attempt: ReviewAttempt): RuntimeResult {
     model: replaceAttempt(model, expiredAttempt(attempt)),
   };
 }
-function responseSignature(responses: RuntimeResponse[], workbook?: WorkbookProgress) {
+function responseSignature(responses: RuntimeResponse[]) {
   const answers = JSON.stringify(
     responses.map((r) => [
       r.revisionId,
       [...r.selectedOptionIds].sort(),
       r.text,
-      ...(r.confidence ? [r.confidence] : []),
       ...(r.pairs ? [r.pairs] : []),
       ...(r.orderedIds ? [r.orderedIds] : []),
     ]),
   );
-  return workbook ? JSON.stringify([answers, workbook]) : answers;
+  return answers;
 }
 /** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
 function objectiveUnits(
@@ -211,6 +161,9 @@ export function applyAssessmentRuntime(
   if (command.kind === A.START) {
     if (!canRuntimeParticipate(model, session, p, actor) || !acceptsWork(session, now))
       return { ok: false, error: E.ACCESS };
+    // A new attempt through the link needs the link to be on; a paper already begun can be finished.
+    if (p.via !== undefined && !session.link.enabled && !owned.some((a) => a.state === S.ACTIVE))
+      return { ok: false, error: E.ACCESS };
     const active = owned.find((a) => a.state === S.ACTIVE);
     if (active)
       return active.expiresAt && now >= Date.parse(active.expiresAt)
@@ -226,12 +179,10 @@ export function applyAssessmentRuntime(
       id,
       source: structuredClone(session.source),
       sessionId: session.id,
-      actorId: actor.userId,
-      ...(session.source.kind === SOURCE.COURSE
-        ? { courseSlug: session.source.courseSlug, versionId: session.source.versionId }
-        : {}),
+      // The seat's own id: a class round seats students by member id, a practice round by account id.
+      actorId: p.userId ?? actor.userId,
       assessmentId: session.assessmentId,
-      cohortId: p.cohortId ?? model.managedLearners.find((l) => l.id === p.learnerId)?.cohortId ?? "",
+      cohortId: p.cohortId ?? "",
       learnerUserId: p.userId ?? actor.institutionalLearnerId ?? actor.userId,
       learnerName: p.name ?? actor.name,
       startedAt: actor.now,
@@ -239,7 +190,10 @@ export function applyAssessmentRuntime(
       submittedAt: null,
       revision: 1,
       state: S.ACTIVE,
-      ...(session.source.kind === SOURCE.WORKBOOK ? { workbook: { checks: [], selfReviews: [] } } : {}),
+      ...(actor.client ? { clientStart: actor.client } : {}),
+      networkStart: mockNetwork(),
+      integrityEvents: [],
+      ...attemptOrderFor(model, session, id),
       answers: snapshot.questionRevisionIds.map((revisionId) => ({
         revisionId,
         selectedOptionIds: [],
@@ -283,16 +237,32 @@ export function applyAssessmentRuntime(
   }
   const attempt = owned.find((a) => a.id === command.attemptId);
   if (!attempt) return { ok: false, error: E.ACCESS };
+  if (command.kind === A.RECORD_LEAVE) {
+    if (attempt.state !== S.ACTIVE) return { ok: false, error: E.STATE };
+    const events = attempt.integrityEvents ?? [];
+    // A replay of the same client event must not count twice.
+    if (events.some((event) => event.id === command.event.id))
+      return { ok: true, model, attemptId: attempt.id };
+    // The revision stays: a leave is not an answer, and the open form is keyed on it.
+    return {
+      ok: true,
+      attemptId: attempt.id,
+      model: replaceAttempt(model, {
+        ...attempt,
+        integrityEvents: [
+          ...events,
+          { ...command.event, secondsAway: Math.max(0, Math.round(command.event.secondsAway)) },
+        ],
+      }),
+    };
+  }
   if (command.kind === A.SUBMIT && attempt.receipt) {
     const ordered = snapshot.questionRevisionIds.map((id) =>
       command.responses.find((r) => r.revisionId === id),
     );
     return ordered.every((r) => r !== undefined) &&
       command.responses.length === ordered.length &&
-      responseSignature(
-        ordered.filter((r) => r !== undefined),
-        command.workbook,
-      ) === attempt.receipt.signature
+      responseSignature(ordered.filter((r) => r !== undefined)) === attempt.receipt.signature
       ? { ok: true, model, attemptId: attempt.id, receipt: attempt.receipt.id }
       : { ok: false, error: E.CONFLICT };
   }
@@ -301,8 +271,16 @@ export function applyAssessmentRuntime(
     return command.kind === A.RESUME
       ? { ok: true, model, attemptId: attempt.id }
       : { ok: false, error: E.STATE };
-  if ((attempt.expiresAt && now >= Date.parse(attempt.expiresAt)) || !acceptsWork(session, now))
+  const deadlineMs = attempt.expiresAt ? Date.parse(attempt.expiresAt) : null;
+  const timeUpInGrace =
+    command.kind === A.SUBMIT &&
+    command.submitKind === SUBMIT_KINDS.TIME_UP &&
+    deadlineMs !== null &&
+    now - deadlineMs <= TIME_UP_GRACE_MS;
+  if (!timeUpInGrace && ((deadlineMs !== null && now >= deadlineMs) || !acceptsWork(session, now)))
     return expire(model, attempt);
+  const at =
+    timeUpInGrace && deadlineMs !== null && now > deadlineMs ? new Date(deadlineMs).toISOString() : actor.now;
   if (!canRuntimeParticipate(model, session, p, actor)) return { ok: false, error: E.ACCESS };
   if (command.kind === A.RESUME) return { ok: true, model, attemptId: attempt.id };
   if (command.kind === A.EXPIRE) return { ok: false, error: E.STATE };
@@ -334,20 +312,6 @@ export function applyAssessmentRuntime(
     })
   )
     return { ok: false, error: E.ANSWERS };
-  if (
-    ordered.some(
-      (r) =>
-        r?.confidence &&
-        (!Object.values(PRACTICE_CONFIDENCE).includes(r.confidence) ||
-          !actor.personalization ||
-          (session.source.kind !== SOURCE.PACK && session.source.kind !== SOURCE.PERSONAL)),
-    )
-  )
-    return { ok: false, error: E.ANSWERS };
-  if (session.source.kind === SOURCE.WORKBOOK) {
-    if (!command.workbook || !validWorkbookProgress(model, session.source, command.workbook))
-      return { ok: false, error: E.ANSWERS };
-  } else if (command.workbook) return { ok: false, error: E.ANSWERS };
   const submissions: GradingSubmission[] = [];
   const answers = ordered.flatMap((response) => {
     if (!response) return [];
@@ -355,11 +319,7 @@ export function applyAssessmentRuntime(
     if (!payload) return [];
     const submitting = command.kind === A.SUBMIT;
     const manualSubmissionId =
-      submitting &&
-      payload.kind === QUESTION_KINDS.ESSAY &&
-      session.source.kind !== SOURCE.PACK &&
-      session.source.kind !== SOURCE.PERSONAL &&
-      !(session.source.kind === SOURCE.WORKBOOK && session.source.practiceOwnerId)
+      submitting && payload.kind === QUESTION_KINDS.ESSAY
         ? `${attempt.id}:${response.revisionId}:submission`
         : null;
     if (manualSubmissionId)
@@ -368,17 +328,14 @@ export function applyAssessmentRuntime(
         revision: 1,
         source: structuredClone(session.source),
         sessionId: session.id,
-        actorId: actor.userId,
-        ...(session.source.kind === SOURCE.COURSE
-          ? { courseSlug: session.source.courseSlug, courseVersionId: session.source.versionId }
-          : {}),
+        actorId: attempt.actorId ?? actor.userId,
         learnerUserId: attempt.learnerUserId,
         learnerName: attempt.learnerName,
         cohortId: attempt.cohortId,
         assessmentId: session.assessmentId,
         questionRevisionId: response.revisionId,
         rubricId: snapshot.rubricIds[response.revisionId] ?? "",
-        submittedAt: actor.now,
+        submittedAt: at,
         response: response.text,
         attachments: [],
         grades: [],
@@ -402,20 +359,23 @@ export function applyAssessmentRuntime(
     command.kind === A.SUBMIT
       ? {
           id: `${attempt.id}:receipt`,
-          signature: responseSignature(
-            ordered.filter((r) => r !== undefined),
-            command.workbook,
-          ),
+          signature: responseSignature(ordered.filter((r) => r !== undefined)),
         }
       : undefined;
   const next = replaceAttempt(model, {
     ...attempt,
     revision: (attempt.revision ?? 0) + 1,
     answers,
-    ...(command.workbook ? { workbook: structuredClone(command.workbook) } : {}),
     state: command.kind === A.SUBMIT ? S.SUBMITTED : S.ACTIVE,
-    submittedAt: command.kind === A.SUBMIT ? actor.now : null,
+    submittedAt: command.kind === A.SUBMIT ? at : null,
     receipt,
+    ...(command.kind === A.SUBMIT
+      ? {
+          submitKind: command.submitKind ?? SUBMIT_KINDS.MANUAL,
+          ...(actor.client ? { clientEnd: actor.client } : {}),
+          networkEnd: mockNetwork(),
+        }
+      : {}),
   });
   return {
     ok: true,

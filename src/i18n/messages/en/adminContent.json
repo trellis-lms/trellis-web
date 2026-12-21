@@ -96,7 +96,6 @@
   "updateSearch": "Request search update",
   "reindexScopeNote": "This uses the existing Operations workflow for the organization’s linked search collection. It is not a separate per-document indexing engine.",
   "uploadWorkflowNote": "New uploads and processing remain in the existing document approval workflow. Ask the source owner to submit there.",
-  "documentWorkflow": "Open document workflow",
   "qualityChecks": "Recorded quality checks",
   "qualitySample": "{accepted} of {checked} sample sections passed the recorded checks.",
   "noQualityEvidence": "No quality-check evidence has been recorded.",

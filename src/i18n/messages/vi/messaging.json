@@ -1,15 +1,15 @@
 {
   "eyebrow": "CÙNG NHAU HỌC TẬP",
   "title": "Tin nhắn",
-  "description": "Trao đổi với giảng viên và đội ngũ hỗ trợ học tập.",
-  "previewNotice": "Bản xem thử tương tác · tin nhắn và trạng thái nhận/xem được mô phỏng, tệp chỉ ở trình duyệt này, không gửi cho người khác. Tải lại để đặt lại.",
+  "description": "Trao đổi với giáo viên và các bạn trong lớp.",
+  "previewNotice": "Bản xem thử tương tác · tin nhắn dùng chung giữa tài khoản giáo viên và học sinh mẫu trong trình duyệt này; tệp chỉ ở trình duyệt này.",
   "newConversation": "Cuộc trò chuyện mới",
-  "knownContacts": "Chọn người liên hệ học tập hiện có. Bản xem thử không tìm kiếm hoặc mời người khác.",
+  "knownContacts": "Chọn người bạn muốn nhắn riêng. Chỉ hiện giáo viên và học sinh cùng lớp với bạn.",
   "conversations": "Cuộc trò chuyện",
   "conversation": "Cuộc trò chuyện hiện tại",
   "conversationCount": "{count} cuộc trò chuyện",
   "unreadCount": "{count} chưa đọc",
-  "searchPeople": "Tìm người hoặc khóa học",
+  "searchPeople": "Tìm lớp, người hoặc nội dung",
   "inboxFilter": "Hiển thị cuộc trò chuyện",
   "filters": {
     "all": "Tất cả cuộc trò chuyện",
@@ -28,13 +28,13 @@
   "clearSearchHint": "Thử từ khóa khác hoặc hiển thị tất cả cuộc trò chuyện.",
   "conversationEmptyHint": "Thử từ khóa khác hoặc xem tất cả tin nhắn, rồi bắt đầu bằng văn bản hoặc ảnh.",
   "pickConversation": "Bắt đầu một cuộc trò chuyện",
-  "pickHint": "Chọn giảng viên hoặc người hỗ trợ để xem tin nhắn.",
+  "pickHint": "Chọn một lớp hoặc một tin nhắn riêng để xem.",
   "back": "Quay lại",
   "backToMessages": "Về tin nhắn",
   "conversationMenu": "Tùy chọn cuộc trò chuyện",
   "roles": {
-    "instructor": "Giảng viên",
-    "support": "Hỗ trợ học tập"
+    "teacher": "Giáo viên",
+    "student": "Học sinh"
   },
   "pin": "Ghim cuộc trò chuyện",
   "unpin": "Bỏ ghim cuộc trò chuyện",
@@ -53,8 +53,7 @@
   "transcript": "Lịch sử tin nhắn",
   "olderMessages": "Xem tin nhắn trước",
   "newMessages": "Tin nhắn mới",
-  "typing": "{name} đang nhập · mô phỏng",
-  "offlineNotice": "Đang mô phỏng mất kết nối. Tin mới có thể gửi lỗi; kết nối lại rồi gửi lại tin đó.",
+  "offlineNotice": "Đang mất kết nối. Tin mới có thể gửi lỗi; kết nối lại rồi gửi lại tin đó.",
   "recallPolicy": "Quy tắc minh họa: sửa hoặc thu hồi tin của bạn đã gửi thành công trong 15 phút. Nội dung đã xem có thể đã được sao chép.",
   "you": "Bạn",
   "edited": "Đã chỉnh sửa",
@@ -80,7 +79,7 @@
   },
   "impacts": {
     "edit": "Cập nhật nội dung tin của bạn. Nhãn đã chỉnh sửa vẫn hiển thị. Thao tác minh họa không đổi tin nhắn thật.",
-    "recall": "Gỡ nội dung tin, media, reaction và mục đã lưu khỏi mọi giao diện mô phỏng. Trích dẫn sẽ báo tin gốc không còn hiển thị. Thu hồi không xóa được bản sao đã tạo.",
+    "recall": "Gỡ nội dung tin, media, reaction và mục đã lưu khỏi mọi giao diện. Trích dẫn sẽ báo tin gốc không còn hiển thị. Thu hồi không xóa được bản sao đã tạo.",
     "hide": "Chỉ ẩn tin trong giao diện của bạn. Người khác vẫn có bản của họ. Thao tác này khác với thu hồi tin nhắn với mọi người."
   },
   "cancel": "Hủy",
@@ -117,15 +116,11 @@
     "sticker-study": "Đến giờ học rồi"
   },
   "scenarios": "Kịch bản mô phỏng",
-  "scenarioNote": "Các nút này mô phỏng hoạt động người nhận và kết nối. Đã nhận, đã xem và đang nhập là dữ liệu mẫu, không phải trạng thái trực tiếp.",
+  "scenarioNote": "Các nút này mô phỏng kết nối và trạng thái màn hình. Tin nhắn, lượt đọc và thông báo là dữ liệu thật của bản mẫu, dùng chung giữa các tài khoản.",
   "online": "Mô phỏng có kết nối",
   "failNext": "Lần gửi tiếp theo thất bại",
   "screenState": "Trạng thái màn hình",
-  "simulateDelivered": "Mô phỏng đã nhận",
-  "simulateRead": "Mô phỏng đã xem",
-  "simulateTyping": "Bật/tắt người nhận đang nhập",
-  "simulateIncoming": "Mô phỏng tin nhắn đến",
-  "reset": "Đặt lại mô phỏng",
+  "reset": "Đặt lại mô phỏng kết nối",
   "screens": {
     "ready": "Có dữ liệu",
     "loading": "Đang tải",
@@ -134,7 +129,7 @@
     "notFound": "Cuộc trò chuyện không khả dụng"
   },
   "screenHints": {
-    "empty": "Bắt đầu cuộc trò chuyện với người liên hệ học tập hiện có.",
+    "empty": "Bắt đầu nhắn riêng với giáo viên hoặc học sinh cùng lớp.",
     "error": "Thử tải lại tin nhắn. Bản nháp cục bộ của bạn vẫn được giữ.",
     "notFound": "Cuộc trò chuyện có thể không còn dành cho bạn. Hãy quay về danh sách tin nhắn."
   },
@@ -148,9 +143,16 @@
     "expired": "Chỉ sửa hoặc thu hồi tin của bạn đã gửi thành công trong 15 phút minh họa gần nhất.",
     "busy": "Một tin đang được gửi trong cuộc trò chuyện này. Hãy đợi kết quả.",
     "reply": "Tin gốc không còn hiển thị. Hủy trích dẫn rồi gửi tin mới.",
-    "offline": "Chưa gửi được do đang mô phỏng mất kết nối. Kết nối lại rồi gửi lại tin này.",
-    "failed": "Lần gửi mô phỏng thất bại. Tin vẫn được giữ; gửi lại tin đó để tránh tạo bản trùng.",
+    "offline": "Chưa gửi được do mất kết nối. Kết nối lại rồi gửi lại tin này.",
+    "failed": "Gửi thất bại. Tin vẫn được giữ; gửi lại tin đó để tránh tạo bản trùng.",
     "clipboard": "Không sao chép được. Hãy chọn và sao chép phần văn bản đang hiển thị."
   },
-  "previewShortNotice": "Mô phỏng · không gửi tin thật"
+  "previewShortNotice": "Bản xem thử · không gửi tin thật",
+  "noContacts": "Chưa có ai cùng lớp để nhắn riêng.",
+  "contactLabel": "{name} · {classes}",
+  "memberCount": "{count} thành viên",
+  "kinds": {
+    "class": "Cả lớp · {count} người",
+    "direct": "Nhắn riêng · {context}"
+  }
 }

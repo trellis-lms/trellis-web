@@ -29,7 +29,6 @@ import { ContentImportSource } from "./ContentImportSource";
 import { ContentImportRows } from "./ContentImportRows";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { LEARNER_PREVIEW_ROUTES } from "@/shared/constants/routes/learnerPreview.routes";
 export function ContentImportWorkspace({
   area = CONTENT_AREAS.TEACHING,
   onBack,
@@ -90,8 +89,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
   );
   const safePage = Math.min(page, Math.max(0, Math.ceil(visible.length / L.PAGE_SIZE) - 1));
   const chosen = draft.rows.filter((r) => selected.includes(r.id));
-  const dirtyKey =
-    area === CONTENT_AREAS.TEACHING ? STUDIO_ROUTES.studioQuestionImport : LEARNER_PREVIEW_ROUTES.library;
+  const dirtyKey = STUDIO_ROUTES.studioQuestionImport;
   function edited() {
     attemptKey.settle(true);
     setReview(null);
@@ -370,7 +368,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
             />
             {receipt ? (
               <p role="status" className="text-sm text-success">
-                {t("committed", { count: receipt.questionIds.length, id: receipt.id })}
+                {t("committed", { count: receipt.questionIds.length })}
               </p>
             ) : null}
             {error ? (

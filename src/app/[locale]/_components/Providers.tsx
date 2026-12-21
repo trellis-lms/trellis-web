@@ -3,7 +3,7 @@
 import { LinkProvider } from "@astryxdesign/core/Link";
 import { Theme } from "@astryxdesign/core/theme";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 // Side-effect import: registers the auth adapter with the HTTP client before the first request.
 import { registerLocalDataCleanup } from "@/entities/auth/auth.session";
 import { clearVideoStudyLocalData } from "@/features/learning/learner/video/shared/clearVideoStudyLocalData";
@@ -14,6 +14,7 @@ import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
 import { Link } from "@/i18n/navigation";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
+import { useViewerTimeZoneRoot } from "@/shared/hooks/useViewerTimeZoneRoot";
 import { trellisTheme } from "@/styles/trellis";
 import { PageViewTracker } from "./PageViewTracker";
 
@@ -58,6 +59,7 @@ export function Providers({
 }) {
   const mockReady = useMockBackendReady();
   const mode = useThemeMode();
+  const timeZone = useViewerTimeZoneRoot();
   useLayoutEffect(() => registerLocalDataCleanup(clearVideoStudyLocalData), []);
   return (
     <Theme theme={trellisTheme} mode={mode}>
@@ -67,7 +69,10 @@ export function Providers({
           {mockReady ? (
             // The gate reads the real maintenance state, so it wraps the app against a live backend too.
             <MaintenanceGate server={maintenance}>
-              {MOCK_AUTH ? <MockWorkspaceBoundary>{children}</MockWorkspaceBoundary> : children}
+              {/* Keyed on the zone: once hydrated, a viewer outside the app zone sees every time in theirs. */}
+              <Fragment key={timeZone}>
+                {MOCK_AUTH ? <MockWorkspaceBoundary>{children}</MockWorkspaceBoundary> : children}
+              </Fragment>
               <PageViewTracker />
             </MaintenanceGate>
           ) : null}

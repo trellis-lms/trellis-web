@@ -28,6 +28,126 @@
     "CRITICAL": "紧急"
   },
   "errors": {
-    "notFound": "找不到该通知。"
+    "notFound": "找不到该通知。",
+    "invalidTransition": "该通知当前的状态不允许此更改。请刷新列表后重试。",
+    "versionMismatch": "你编辑期间有人修改了这条通知。请关闭表单后重新打开。",
+    "invalidPrecondition": "无法读取通知的版本。请关闭表单后重新打开。"
+  },
+  "inbox": {
+    "title": "通知",
+    "bellUnread": "通知，{count} 条未读",
+    "markAll": "全部标为已读",
+    "seeAll": "查看全部",
+    "empty": "还没有通知。",
+    "unread": "未读",
+    "kinds": {
+      "studentJoined": "{subject} 加入了班级",
+      "handIn": "{subject} 已提交，等待评分",
+      "roundOpened": "新作业：{subject}",
+      "resultReleased": "成绩已公布：{subject}",
+      "newMessage": "{detail, select, direct {{subject}给你发了一条消息} other {{subject}在{context}发了一条消息}}"
+    },
+    "readLabel": "阅读状态",
+    "kindLabel": "类型",
+    "filters": {
+      "all": "全部",
+      "unread": "未读（{count}）",
+      "allKinds": "所有类型"
+    },
+    "kindNames": {
+      "studentJoined": "学生加入",
+      "handIn": "待评分的提交",
+      "roundOpened": "新作业",
+      "resultReleased": "成绩已公布",
+      "newMessage": "新消息"
+    },
+    "groups": {
+      "today": "今天",
+      "week": "最近 7 天",
+      "earlier": "更早"
+    },
+    "noneUnread": "所有通知都已读。",
+    "emptyNote": "新作业、成绩和提交会显示在这里。",
+    "pageNoteStudent": "你的作业和成绩。",
+    "pageNoteTeacher": "加入班级的学生和待评分的提交。"
+  },
+  "admin": {
+    "title": "管理通知",
+    "description": "撰写通知、发布给目标对象，并归档不再需要的通知。",
+    "compose": "撰写通知",
+    "searchLabel": "搜索通知",
+    "searchPlaceholder": "按标题搜索",
+    "listLabel": "通知列表",
+    "columns": {
+      "title": "标题",
+      "status": "状态",
+      "severity": "级别",
+      "audience": "接收对象",
+      "createdAt": "创建时间",
+      "publishedAt": "发布时间",
+      "actions": "操作"
+    },
+    "notPosted": "未发布",
+    "status": {
+      "DRAFT": "草稿",
+      "PUBLISHED": "已发布",
+      "ARCHIVED": "已归档"
+    },
+    "audience": {
+      "ALL": "所有人",
+      "STAFF": "仅员工"
+    },
+    "filters": {
+      "status": "状态",
+      "severity": "级别",
+      "audience": "接收对象",
+      "createdAt": "创建时间",
+      "pageNote": "状态、级别和日期筛选仅作用于你正在查看的这一页。"
+    },
+    "actions": {
+      "edit": "编辑",
+      "publish": "发布",
+      "archive": "归档"
+    },
+    "emptyTitle": "还没有通知",
+    "emptyDescription": "撰写第一条通知，发送给你的学生。",
+    "emptySearchTitle": "没有匹配的通知",
+    "emptySearchDescription": "请换个关键词，或清除筛选。",
+    "errorTitle": "无法加载通知",
+    "noAccessTitle": "你没有管理通知的权限",
+    "noAccessDescription": "请联系管理员开通管理通知的权限。",
+    "form": {
+      "createTitle": "撰写通知",
+      "editTitle": "编辑通知",
+      "titleLabel": "标题",
+      "bodyLabel": "内容",
+      "severityLabel": "级别",
+      "audienceLabel": "接收对象",
+      "titleRequired": "请输入标题。",
+      "titleTooLong": "标题最多 {max} 个字符。",
+      "titleSingleLine": "标题必须是单行。",
+      "bodyRequired": "请输入内容。",
+      "bodyTooLong": "内容最多 {max} 个字符。",
+      "saveDraft": "保存为草稿",
+      "save": "保存",
+      "saveAndPublish": "保存并立即发布",
+      "cancel": "取消",
+      "loadFailed": "无法加载这条通知"
+    },
+    "confirm": {
+      "publishTitle": "发布这条通知？",
+      "publishBody": "“{title}”将立即显示给{audience}。",
+      "archiveTitle": "归档这条通知？",
+      "archiveBody": "“{title}”将不再向读者显示。你以后可以再次发布。",
+      "cancel": "取消"
+    },
+    "toast": {
+      "created": "草稿已保存。",
+      "updated": "通知已保存。",
+      "published": "通知已发布。",
+      "archived": "通知已归档。"
+    },
+    "postedOn": "发布于 {date}",
+    "writtenOn": "撰写于 {date}"
   }
 }

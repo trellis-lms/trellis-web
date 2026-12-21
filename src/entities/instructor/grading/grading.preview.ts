@@ -1,6 +1,5 @@
 import { revisionRoot } from "@/entities/learning/revisions/revision.selectors";
 import { REVISION_STATES, REVISION_LIMITS } from "@/entities/learning/revisions/revision.types";
-import { workbookRevision } from "@/entities/learning/workbooks/workbook.sources";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { resolveStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
@@ -9,16 +8,8 @@ import { INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { sumScorePoints } from "@/entities/learning/assessment/scoring";
 import { validateGradingScores } from "./grading.validation";
-import {
-  INSTRUCTOR_CAPABILITIES,
-  INSTRUCTOR_ERRORS,
-  INSTRUCTOR_NOW,
-  INSTRUCTOR_OUTCOMES,
-} from "../model/instructor.constants";
-import { instructorCan, instructorCanReadCourse } from "../model/instructor.preview";
-import { canReadTeachingCohort } from "../groups/teachingGroups.preview";
-import { TEACHING_ASSIGNMENT_STATES } from "../groups/teachingGroups.constants";
-import { GRADING_DELEGATION_STATES, GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
+import { INSTRUCTOR_ERRORS, INSTRUCTOR_NOW, INSTRUCTOR_OUTCOMES } from "../model/instructor.constants";
+import { GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
 import type { InstructorModel, InstructorPersona, InstructorActor } from "../model/instructor.types";
 import type { GradingSubmission, GradingCommand, GradingResult, GradeEntry } from "./grading.types";
 export function gradingContext(model: InstructorModel, submission: GradingSubmission): GradingContext {
@@ -32,199 +23,65 @@ export function gradingContext(model: InstructorModel, submission: GradingSubmis
 }
 type GradingContext = ReturnType<typeof rootGradingContext>;
 function rootGradingContext(model: InstructorModel, submission: GradingSubmission) {
-  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
-    const session = model.assessmentSessions.find(
-      (s) => s.id === submission.sessionId && JSON.stringify(s.source) === JSON.stringify(submission.source),
-    );
-    const snapshot = session && deliverySnapshot(model, session);
-    const definition =
-      submission.source.kind === SOURCE.STANDALONE
-        ? resolveStandaloneAssessment(model, submission.source)
-        : workbookRevision(model, submission.source.workbookId, submission.source.revisionId);
-    const root = revisionRoot(model, submission);
-    if (!root || submission.revisionInfo?.state === REVISION_STATES.DRAFT) return null;
-    const cohort = model.teachingCohorts.find(
-      (c) => c.id === submission.cohortId && c.id === session?.classId,
-    );
-    const pinned = session?.participants.some(
-      (p) =>
-        p.userId === submission.learnerUserId &&
-        (p.attemptIds ?? [p.attemptId]).some((id) =>
-          model.assessmentAttempts.some(
-            (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === root.id),
-          ),
+  if (submission.source?.kind !== SOURCE.STANDALONE) return null;
+  const session = model.assessmentSessions.find(
+    (s) => s.id === submission.sessionId && JSON.stringify(s.source) === JSON.stringify(submission.source),
+  );
+  const snapshot = session && deliverySnapshot(model, session);
+  const definition = resolveStandaloneAssessment(model, submission.source);
+  const root = revisionRoot(model, submission);
+  if (!root || submission.revisionInfo?.state === REVISION_STATES.DRAFT) return null;
+  const cohort = model.teachingCohorts.find((c) => c.id === submission.cohortId && c.id === session?.classId);
+  const pinned = session?.participants.some(
+    (p) =>
+      p.userId === submission.learnerUserId &&
+      (p.attemptIds ?? [p.attemptId]).some((id) =>
+        model.assessmentAttempts.some(
+          (a) => a.id === id && a.answers.some((answer) => answer.manualSubmissionId === root.id),
         ),
-    );
-    const entry = resolveQuestionRevision(model, submission.questionRevisionId);
-    const rubric = model.gradingRubrics.find(
-      (r) =>
-        r.id === submission.rubricId &&
-        r.questionRevisionId === submission.questionRevisionId &&
-        snapshot?.rubricIds[submission.questionRevisionId] === r.id,
-    );
-    const units = snapshot?.pointUnits[submission.questionRevisionId];
-    return session && snapshot && definition && cohort && pinned && entry && rubric && units !== undefined
-      ? {
-          kind: SOURCE.STANDALONE,
-          course: null,
-          version: null,
-          title: definition.revision.title,
-          edition: definition.revision.number,
-          maximum: scorePoints(units),
-          assessment: { title: definition.revision.title },
-          cohort,
-          ...entry,
-          rubric,
-          ownerId: snapshot.ownerId,
-        }
-      : null;
-  }
-  if (submission.revisionInfo) return null;
-  const course = model.courses.find((item) => item.course.slug === submission.courseSlug);
-  const version = course?.versioning.history.find((item) => item.id === submission.courseVersionId);
-  const assessment = version?.content.assessments.find(
-    (item) =>
-      item.id === submission.assessmentId && item.questionRevisionIds.includes(submission.questionRevisionId),
+      ),
   );
-  const cohort = model.teachingCohorts.find(
-    (item) =>
-      item.id === submission.cohortId &&
-      item.scope === course?.scope &&
-      item.members.some((member) => member.id === submission.learnerUserId),
-  );
-  const question = model.questionBank.find(
-    (item) =>
-      item.courseSlug === course?.course.slug &&
-      item.revisions.some((revision) => revision.id === submission.questionRevisionId),
-  );
-  const revision = question?.revisions.find((item) => item.id === submission.questionRevisionId);
+  const entry = resolveQuestionRevision(model, submission.questionRevisionId);
   const rubric = model.gradingRubrics.find(
-    (item) =>
-      item.id === submission.rubricId &&
-      item.questionRevisionId === submission.questionRevisionId &&
-      (!assessment?.rubricIds || assessment.rubricIds[submission.questionRevisionId] === item.id),
+    (r) =>
+      r.id === submission.rubricId &&
+      r.questionRevisionId === submission.questionRevisionId &&
+      snapshot?.rubricIds[submission.questionRevisionId] === r.id,
   );
-  return course && version && assessment && cohort && question && revision && rubric
+  const units = snapshot?.pointUnits[submission.questionRevisionId];
+  return session && snapshot && definition && cohort && pinned && entry && rubric && units !== undefined
     ? {
-        kind: SOURCE.COURSE,
-        course,
-        version,
-        assessment,
+        kind: SOURCE.STANDALONE,
+        title: definition.revision.title,
+        edition: definition.revision.number,
+        maximum: scorePoints(units),
+        assessment: { title: definition.revision.title },
         cohort,
-        question,
-        revision,
+        ...entry,
         rubric,
-        title: course.course.title,
-        edition: version.number,
-        maximum: revision.payload.points,
-        ownerId: null,
+        ownerId: snapshot.ownerId,
       }
     : null;
 }
-export function activeSubmissionDelegation(
+/** The teacher who owns the round reads, keys and grades its papers; nobody grades their own. */
+function ownsSubmission(
   model: InstructorModel,
   persona: InstructorPersona,
   submission: GradingSubmission,
-) {
-  return model.submissionDelegations.find(
-    (item) =>
-      item.persona === persona &&
-      item.courseSlug === submission.courseSlug &&
-      item.submissionIds.includes(submission.id) &&
-      item.state === GRADING_DELEGATION_STATES.ACTIVE &&
-      item.from <= INSTRUCTOR_NOW &&
-      item.until > INSTRUCTOR_NOW,
-  );
-}
-function groupSubmissionAccess(
-  model: InstructorModel,
-  persona: InstructorPersona,
-  submission: GradingSubmission,
+  userId?: string,
 ): boolean {
   const context = gradingContext(model, submission);
   return Boolean(
     context &&
-    context.kind === SOURCE.COURSE &&
-    instructorCanReadCourse(persona, context.course) &&
-    canReadTeachingCohort(persona, context.cohort) &&
-    model.courseAssignments.some(
-      (assignment) =>
-        assignment.cohortId === context.cohort.id &&
-        assignment.courseSlug === context.course.course.slug &&
-        assignment.versionId === context.version.id &&
-        assignment.state === TEACHING_ASSIGNMENT_STATES.ASSIGNED,
-    ),
+    context.ownerId === userId &&
+    userId !== submission.learnerUserId &&
+    userId !== submission.actorId &&
+    persona === INSTRUCTOR_PERSONAS.PERSONAL,
   );
 }
-export function canReadSubmission(
-  model: InstructorModel,
-  persona: InstructorPersona,
-  submission: GradingSubmission,
-  userId?: string,
-): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
-    const context = gradingContext(model, submission);
-    return Boolean(
-      context &&
-      context.ownerId === userId &&
-      userId !== submission.learnerUserId &&
-      userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
-    );
-  }
-  return (
-    instructorCan(persona, INSTRUCTOR_CAPABILITIES.SUBMISSION_READ) &&
-    Boolean(gradingContext(model, submission)) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)))
-  );
-}
-export function canReadGradingKey(
-  model: InstructorModel,
-  persona: InstructorPersona,
-  submission: GradingSubmission,
-  userId?: string,
-): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
-    const context = gradingContext(model, submission);
-    return Boolean(
-      context &&
-      context.ownerId === userId &&
-      userId !== submission.learnerUserId &&
-      userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
-    );
-  }
-  return (
-    canReadSubmission(model, persona, submission) &&
-    instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADING_KEY_READ) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)?.canReadKey))
-  );
-}
-export function canGradeSubmission(
-  model: InstructorModel,
-  persona: InstructorPersona,
-  submission: GradingSubmission,
-  userId?: string,
-): boolean {
-  if (submission.source?.kind === SOURCE.STANDALONE || submission.source?.kind === SOURCE.WORKBOOK) {
-    const context = gradingContext(model, submission);
-    return Boolean(
-      context &&
-      context.ownerId === userId &&
-      userId !== submission.learnerUserId &&
-      userId !== submission.actorId &&
-      (persona === INSTRUCTOR_PERSONAS.PERSONAL || persona === INSTRUCTOR_PERSONAS.INSTRUCTOR),
-    );
-  }
-  return (
-    canReadGradingKey(model, persona, submission) &&
-    instructorCan(persona, INSTRUCTOR_CAPABILITIES.GRADE_WRITE) &&
-    (groupSubmissionAccess(model, persona, submission) ||
-      Boolean(activeSubmissionDelegation(model, persona, submission)?.canGrade))
-  );
-}
+export const canReadSubmission = ownsSubmission;
+export const canReadGradingKey = ownsSubmission;
+export const canGradeSubmission = ownsSubmission;
 export function gradeTotal(entry: GradeEntry): number {
   return (
     sumScorePoints(Object.values(entry.scores)) ??
@@ -264,8 +121,11 @@ export function applyGradingCommand(
     command.draft.feedback.length > REVISION_LIMITS.NOTE
   )
     return { ok: false, error: GRADING_ERRORS.REASON };
-  if (!command.draft.reason.trim()) return { ok: false, error: GRADING_ERRORS.REASON };
-  if (!command.confirmed) return { ok: false, error: GRADING_ERRORS.CONFIRM };
+  // A first grade is the teacher's own judgement; only changing a recorded score needs a reason
+  // and an explicit confirmation, because that is what an audit has to reconstruct.
+  const adjusting = submission.grades.length > 0;
+  if (adjusting && !command.draft.reason.trim()) return { ok: false, error: GRADING_ERRORS.REASON };
+  if (adjusting && !command.confirmed) return { ok: false, error: GRADING_ERRORS.CONFIRM };
   if (actor.outcome !== INSTRUCTOR_OUTCOMES.SUCCESS)
     return {
       ok: false,
@@ -274,10 +134,9 @@ export function applyGradingCommand(
           ? INSTRUCTOR_ERRORS.CONFLICT
           : INSTRUCTOR_ERRORS.FAILURE,
     };
-  const delegation = activeSubmissionDelegation(model, actor.persona, submission);
   const entry: GradeEntry = {
     id: `grade-${model.gradeSequence}`,
-    actor: delegation ? "Delegated reviewer" : context.cohort.instructorName || GRADING_AUTHOR,
+    actor: context.cohort.instructorName || GRADING_AUTHOR,
     at: actor.now ?? INSTRUCTOR_NOW,
     rubricId: submission.rubricId,
     scores: Object.fromEntries(criteria.map((item) => [item.id, Number(command.draft.scores[item.id])])),

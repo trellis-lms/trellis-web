@@ -12,20 +12,6 @@ export type LearnerRow = {
   isAtRisk: boolean;
 };
 
-export const SUBMISSION_STATES = { WAITING: "waiting", MARKED: "marked" } as const;
-export type SubmissionState = (typeof SUBMISSION_STATES)[keyof typeof SUBMISSION_STATES];
-
-export type SubmissionRow = {
-  id: string;
-  learnerName: string;
-  assessmentTitle: string;
-  questionPrompt: string;
-  submittedAt: string;
-  state: SubmissionState;
-  pointsPossible: number;
-  pointsAwarded?: number;
-};
-
 export type SkillGapRow = {
   skill: string;
   /** 0-100; the share of learners who met the outcome. */
@@ -33,15 +19,6 @@ export type SkillGapRow = {
   cohortSize: number;
   /** Below this the figure is withheld, because a small group is identifiable. */
   isTooSmallToShow: boolean;
-};
-
-export type AssignmentRow = {
-  id: string;
-  title: string;
-  courseTitle: string;
-  dueAt: string;
-  submitted: number;
-  cohortSize: number;
 };
 
 export type CertificateRow = {

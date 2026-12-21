@@ -1,5 +1,3 @@
-import type { PracticeModeRun } from "@/entities/learning/practiceModes/practiceMode.types";
-import type { ClassroomData } from "@/entities/learning/classroom/classroom.types";
 import type {
   SESSION_LATE_POLICIES,
   SESSION_ASSISTANCE,
@@ -14,11 +12,36 @@ import type {
   SESSION_CHANNELS,
   SESSION_ACTIONS,
   SESSION_ERRORS,
+  SESSION_PROCTORING,
+  SESSION_GROUP_ORDER,
+  SESSION_KEYBOARDS,
+  SESSION_IDENTITY_FIELDS,
+  SESSION_PARTICIPANT_VIA,
 } from "./assessmentSession.constants";
 export type SessionState = (typeof SESSION_STATES)[keyof typeof SESSION_STATES];
 export type SessionError = (typeof SESSION_ERRORS)[keyof typeof SESSION_ERRORS];
 export type SessionAction = (typeof SESSION_ACTIONS)[keyof typeof SESSION_ACTIONS];
 export type SessionChannel = (typeof SESSION_CHANNELS)[number];
+export type SessionKeyboard = (typeof SESSION_KEYBOARDS)[keyof typeof SESSION_KEYBOARDS];
+export type SessionIdentityField = (typeof SESSION_IDENTITY_FIELDS)[keyof typeof SESSION_IDENTITY_FIELDS];
+/** How the paper is delivered and protected; the mock's proposal for the future exam contract. */
+export type SessionParticipantVia = (typeof SESSION_PARTICIPANT_VIA)[keyof typeof SESSION_PARTICIPANT_VIA];
+/** The public address of a round: `/t/<code>`. Turning it off or replacing the code stops the old one. */
+export type SessionLink = { code: string; enabled: boolean };
+export type SessionDelivery = {
+  computerLab: boolean;
+  password: string;
+  proctoring: (typeof SESSION_PROCTORING)[keyof typeof SESSION_PROCTORING];
+  identityFields: SessionIdentityField[];
+  appOnly: boolean;
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  groupOrder: (typeof SESSION_GROUP_ORDER)[keyof typeof SESSION_GROUP_ORDER];
+  hideGroupTitles: boolean;
+  restartNumbering: boolean;
+  keyboards: SessionKeyboard[];
+  hideAttemptCount: boolean;
+};
 export type SessionSettings = {
   name: string;
   mode: (typeof SESSION_MODES)[keyof typeof SESSION_MODES];
@@ -31,7 +54,6 @@ export type SessionSettings = {
   assistance: (typeof SESSION_ASSISTANCE)[keyof typeof SESSION_ASSISTANCE];
   opensAt: string;
   closesAt: string;
-  timezone: string;
   durationMinutes: number | null;
   maxAttempts: number | null;
   audience: (typeof SESSION_AUDIENCES)[keyof typeof SESSION_AUDIENCES];
@@ -39,6 +61,11 @@ export type SessionSettings = {
   disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
   threshold: number;
   hideIncorrectAnswers: boolean;
+  /** The taker must stay in full screen; the exam page asks for it and shows a bar when it is off. */
+  requireFullScreen: boolean;
+  /** Hand the paper in when the taker has left this many times; `null` only records the leaves. */
+  autoSubmitAfterLeaves: number | null;
+  delivery: SessionDelivery;
 };
 export type SessionParticipant = {
   learnerId: string;
@@ -46,6 +73,10 @@ export type SessionParticipant = {
   name?: string;
   cohortId?: string;
   attemptIds?: string[];
+  /** Set when the person came in through the round's link and is not on the class roster. */
+  via?: SessionParticipantVia;
+  /** A guest's optional email, kept only so the teacher can send the result. */
+  email?: string;
   restricted: boolean;
   invalidated: boolean;
   started: boolean;
@@ -62,12 +93,8 @@ export type SessionRelease = {
   channels: Record<SessionChannel, boolean>;
   at: string;
 };
-export type SessionSourceRef =
-  | { source: Extract<AssessmentSource, { kind: "course" }>; courseSlug: string; versionId: string }
-  | { source: Exclude<AssessmentSource, { kind: "course" }>; courseSlug?: never; versionId?: never };
+export type SessionSourceRef = { source: AssessmentSource };
 export type AssessmentSession = SessionSourceRef & {
-  classroom?: ClassroomData;
-  practiceGame?: PracticeModeRun;
   classId?: string;
   publishedAt?: string;
   membershipRevision?: number;
@@ -79,7 +106,7 @@ export type AssessmentSession = SessionSourceRef & {
   settings: SessionSettings;
   participants: SessionParticipant[];
   releases: SessionRelease[];
-  receipts: { packageId: string; attemptId: string; learnerId: string; at: string }[];
+  link: SessionLink;
 };
 export type SessionCommand = {
   sessionId: string;
@@ -92,6 +119,8 @@ export type SessionCommand = {
       source: AssessmentSource;
       classId?: string;
       settings: SessionSettings;
+      /** Assign: open the new round at once (or schedule it when `opensAt` is still ahead). */
+      open?: boolean;
     }
   | { kind: typeof SESSION_ACTIONS.SAVE; settings: SessionSettings }
   | {
@@ -109,6 +138,11 @@ export type SessionCommand = {
     }
   | { kind: typeof SESSION_ACTIONS.RELEASE; learnerIds: string[]; signatures: Record<string, string> }
   | { kind: typeof SESSION_ACTIONS.ALIAS; learnerId: string; alias: string }
-  | { kind: typeof SESSION_ACTIONS.OFFLINE; packageId: string; learnerId: string; pageId: string }
+  | {
+      kind:
+        | typeof SESSION_ACTIONS.LINK_ON
+        | typeof SESSION_ACTIONS.LINK_OFF
+        | typeof SESSION_ACTIONS.LINK_REPLACE;
+    }
 );
-export type SessionSection = "overview" | "settings" | "results" | "offline" | "insights";
+export type SessionSection = "overview" | "settings" | "results" | "insights";

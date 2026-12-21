@@ -1,46 +1,53 @@
 "use client";
-import { ClassroomContext } from "@/features/learning/shared/classroom/ClassroomContext";
-import { PracticeModeContext } from "@/features/learning/shared/practiceModes/PracticeModeContext";
-import { useClassroomWorkspace } from "../workspaces/useClassroomWorkspace";
-import { usePracticeModeWorkspace } from "../workspaces/usePracticeModeWorkspace";
-import { WorkbookContext } from "@/features/learning/shared/workbooks/WorkbookContext";
-import { useWorkbookWorkspace } from "../workspaces/useWorkbookWorkspace";
-import { PersonalPrepContext } from "@/features/learning/shared/personalPrep/PersonalPrepContext";
-import { usePersonalPrepWorkspace } from "../workspaces/usePersonalPrepWorkspace";
-import { StudyPackContext } from "@/features/learning/shared/studyPacks/StudyPackContext";
-import { useStudyPackWorkspace } from "../workspaces/useStudyPackWorkspace";
-import { PACK_IDS } from "@/entities/learning/studyPacks/studyPack.constants";
-import { LEARNER_SOURCE_STATES } from "@/entities/learning/preview/learnerPreview.constants";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
+import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
-import { INSTITUTIONAL_LEARNER_IDS } from "@/entities/learning/assessment/assessmentRuntime.fixtures";
+import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
+import { joinRoundByLink } from "@/entities/learning/assessment/examLink.preview";
+import { RUNTIME_ERRORS } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import { markInboxRead } from "@/entities/instructor/inbox/inbox.preview";
+import { applyChatCommand } from "@/entities/messaging/messaging.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
+import { copyExamQuestions } from "@/entities/learning/assessment/assessmentCopy.preview";
 import type { ReactNode } from "react";
 import { InstructorContext } from "./InstructorPreviewContext";
-import { useInstructorDocumentWorkspace } from "../workspaces/useInstructorDocumentWorkspace";
 import { useInstructorModel } from "./useInstructorModel";
-import { useInstructorCourseWorkspace } from "../workspaces/useInstructorCourseWorkspace";
 import { useInstructorQuestionWorkspace } from "../workspaces/useInstructorQuestionWorkspace";
 import { useInstructorGradingWorkspace } from "../workspaces/useInstructorGradingWorkspace";
-import { useInstructorTeachingWorkspace } from "../workspaces/useInstructorTeachingWorkspace";
 import { instructorResourceCommands } from "./instructorResourceCommands";
 import {
   applyPersonalClassCommand,
   acceptPersonalClassInvitation,
 } from "@/entities/instructor/groups/personalClass.preview";
+import {
+  applyVideoLessonCommand,
+  applyVideoProgress,
+} from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { applyKeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.preview";
+import { addExamKeyTerms } from "@/entities/learning/review/review.examTerms";
+import {
+  applyCardAction,
+  applyCardActions,
+  applyReviewAnswer,
+  editReviewCard,
+  markReviewGuideSeen,
+  moveReviewCards,
+  undoReviewAnswer,
+} from "@/entities/learning/review/review.preview";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
 import {
   LEARNER_PERSONAS,
   LEARNER_IDENTITIES,
   LEARNER_ACCESS,
+  learnerMemberId,
 } from "@/entities/learning/preview/learnerPreview.constants";
 import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import { QUESTION_ERRORS } from "@/entities/instructor/questions/questionAuthoring.constants";
 import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
 import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
-import { INSTRUCTOR_PERSONAS, INSTRUCTOR_OUTCOMES } from "@/entities/instructor/model/instructor.constants";
+import { INSTRUCTOR_OUTCOMES } from "@/entities/instructor/model/instructor.constants";
 import { createQuestionBank, applyBankCommand } from "@/entities/instructor/questions/questionBank.preview";
 export function InstructorPreviewProvider({ children }: { children: ReactNode }) {
   const user = useAuthenticatedUser();
@@ -55,152 +62,37 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
       ? { id: user.id, name: user.displayName }
       : LEARNER_IDENTITIES[persona];
   }
-  const store = useInstructorModel();
-  const packs = useStudyPackWorkspace(
-    store,
-    (area) => {
-      const actor = contentActor(area),
-        nativeId = actor.userId ?? PACK_IDS.GUEST;
-      return {
-        userId: user ? nativeId : PACK_IDS.GUEST,
-        name: actor.displayName ?? "Guest",
-        available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
-        guest: !user,
-        now: store.getNow(),
-        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
-      };
-    },
-    () => {
-      const model = learner.getModel();
-      return {
-        library: model.library.filter(
-          (entry) =>
-            Boolean(entry.personal) ||
-            model.sources.some(
-              (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
-            ),
-        ),
-      };
-    },
-    learner.getGeneration,
-    learner.getNow,
-  );
-  const workbooks = useWorkbookWorkspace(
-    store,
-    (area) => {
-      const actor = contentActor(area),
-        nativeId = actor.userId ?? PACK_IDS.GUEST;
-      return {
-        ...actor,
-        userId: nativeId,
-        name: actor.displayName ?? "Guest",
-        available: Boolean(user) && actor.persona !== INSTRUCTOR_PERSONAS.NONE,
-        guest: !user,
-        now: learner.getNow(),
-        libraryOwnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
-        institutionalLearnerId: INSTITUTIONAL_LEARNER_IDS[nativeId] ?? nativeId,
-      };
-    },
-    () => ({
-      library: learner
-        .getModel()
-        .library.filter(
-          (entry) =>
-            Boolean(entry.personal) ||
-            learner
-              .getModel()
-              .sources.some(
-                (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
-              ),
-        ),
-    }),
-    learner.getGeneration,
-    learner.getNow,
-    packs.sync,
-  );
-  const personalPrep = usePersonalPrepWorkspace(store, learner, packs.api, packs.rights);
-  const classroom = useClassroomWorkspace(
-    store,
-    (area) => {
-      const a = contentActor(area);
-      return {
-        ...a,
-        userId: a.userId ?? "",
-        name: a.displayName ?? "",
-        available: Boolean(user) && a.persona !== INSTRUCTOR_PERSONAS.NONE,
-        now: learner.getNow(),
-      };
-    },
-    () => learner.getGeneration() + learner.getClockGeneration(),
-    learner.getNow,
-    packs.rights,
-  );
-  const practiceModes = usePracticeModeWorkspace(store, learner, packs.api, personalPrep, packs.rights);
-  const runtime = useConnectedAssessmentWorkspace(
-    store,
-    () => {
-      const identity = currentLearnerIdentity();
-      return {
-        userId: identity.id,
-        name: identity.name,
-        now: store.getNow(),
-        available:
-          Boolean(user) &&
-          learner.getPersona() !== LEARNER_PERSONAS.NONE &&
-          learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
-        institutionalLearnerId:
-          learner.getPersona() === LEARNER_PERSONAS.MAIN
-            ? INSTITUTIONAL_LEARNER_IDS[identity.id]
-            : identity.id,
-      };
-    },
-    learner.getGeneration,
-    packs.rights,
-    learner.getNow,
-    () => ({
-      library: learner
-        .getModel()
-        .library.filter(
-          (entry) =>
-            Boolean(entry.personal) ||
-            learner
-              .getModel()
-              .sources.some(
-                (source) => source.id === entry.sourceId && source.state === LEARNER_SOURCE_STATES.AVAILABLE,
-              ),
-        ),
-    }),
-  );
-  const documents = useInstructorDocumentWorkspace(store);
-  const course = useInstructorCourseWorkspace(store, documents),
-    questions = useInstructorQuestionWorkspace(store, contentActor),
-    grading = useInstructorGradingWorkspace(store, learner.getNow),
-    teaching = useInstructorTeachingWorkspace(store);
-  function contentActor(area: ContentArea = CONTENT_AREAS.TEACHING) {
-    return area === CONTENT_AREAS.LEARNING
-      ? {
-          persona:
-            !user ||
-            learner.getPersona() === LEARNER_PERSONAS.NONE ||
-            learner.getAccess() !== LEARNER_ACCESS.AVAILABLE
-              ? INSTRUCTOR_PERSONAS.NONE
-              : INSTRUCTOR_PERSONAS.PERSONAL,
-          userId: currentLearnerIdentity().id,
-          displayName: currentLearnerIdentity().name,
-          now: store.getNow(),
-          outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
-        }
-      : store.getActor();
+  function canActAsLearner() {
+    return learner.getPersona() !== LEARNER_PERSONAS.NONE && learner.getAccess() === LEARNER_ACCESS.AVAILABLE;
   }
-  function contentGeneration(area: ContentArea) {
-    return `${store.getGeneration()}:${area === CONTENT_AREAS.LEARNING ? learner.getGeneration() : 0}`;
+  const store = useInstructorModel();
+  function currentRuntimeActor() {
+    const identity = currentLearnerIdentity();
+    return {
+      userId: identity.id,
+      name: identity.name,
+      now: store.getNow(),
+      available:
+        Boolean(user) &&
+        learner.getPersona() !== LEARNER_PERSONAS.NONE &&
+        learner.getAccess() === LEARNER_ACCESS.AVAILABLE,
+      institutionalLearnerId:
+        learner.getPersona() === LEARNER_PERSONAS.MAIN ? learnerMemberId(identity.id) : identity.id,
+      memberId: learnerMemberId(identity.id),
+    };
+  }
+  const runtime = useConnectedAssessmentWorkspace(store, currentRuntimeActor, learner.getGeneration);
+  const questions = useInstructorQuestionWorkspace(store, contentActor),
+    grading = useInstructorGradingWorkspace(store);
+  function contentActor(_area: ContentArea = CONTENT_AREAS.TEACHING) {
+    return store.getActor();
+  }
+  function contentGeneration(_area: ContentArea) {
+    return `${store.getGeneration()}`;
   }
   function clearWorkspaces() {
-    documents.clear();
-    course.clear();
     questions.clear();
     grading.clear();
-    teaching.clear();
   }
   return (
     <InstructorContext.Provider
@@ -220,6 +112,10 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           command.questionRevisionIds.some(questions.hasUnsavedQuestion)
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
+        copyExamQuestions: (command, generation) => store.run(command, generation, copyExamQuestions),
+        applyKeyTerm: (command, generation) => store.run(command, generation, applyKeyTermCommand),
+        saveExam: (command, generation) =>
+          store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
         selectedBanks: store.selectedBanks,
         selectQuestionBank: (bankId, area = CONTENT_AREAS.TEACHING) => store.selectBank(area, bankId),
@@ -227,20 +123,141 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         applyBank: (command, generation, area) =>
           store.run(command, generation, applyBankCommand, contentActor(area)),
         classNow: store.classNow,
-        setClassNow: store.setClassNow,
         createQuestionBank: (command, generation, area) =>
           store.run(command, generation, createQuestionBank, contentActor(area)),
-        learnerIdentity,
+        learnerIdentity: { ...learnerIdentity, id: learnerMemberId(learnerIdentity.id) },
+        applyVideoLesson: (command, generation) => store.run(command, generation, applyVideoLessonCommand),
+        recordVideoProgress: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyVideoProgress(
+            store.getModel(),
+            command,
+            learnerMemberId(currentLearnerIdentity().id),
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        answerReview: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyReviewAnswer(
+            store.getModel(),
+            command,
+            learnerMemberId(currentLearnerIdentity().id),
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        undoReview: (clientReviewId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = undoReviewAnswer(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            clientReviewId,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        actOnCard: (cardId, action) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyCardAction(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardId,
+            action,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        actOnCards: (cardIds, action) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyCardActions(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            action,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        moveCards: (cardIds, deckId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = moveReviewCards(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            deckId,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        editCard: (cardId, edit) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = editReviewCard(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardId,
+            edit,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        markReviewGuideSeen: () => {
+          if (!canActAsLearner()) return;
+          store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
+        },
+        addExamTerms: (assessmentId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const identity = currentLearnerIdentity();
+          const result = addExamKeyTerms(
+            store.getModel(),
+            learnerMemberId(identity.id),
+            assessmentId,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        recordReviewGame: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyReviewGameRun(
+            store.getModel(),
+            command,
+            currentRuntimeActor(),
+            learnerMemberId(currentLearnerIdentity().id),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        markInboxRead: (recipientId, itemIds) => {
+          store.commit(markInboxRead(store.getModel(), recipientId, itemIds, store.classNow));
+        },
+        applyChat: (command, viewerId) => {
+          const result = applyChatCommand(store.getModel(), command, viewerId, store.getNow());
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
         joinPersonalClass: (code) => {
-          if (
-            learner.getPersona() === LEARNER_PERSONAS.NONE ||
-            learner.getAccess() !== LEARNER_ACCESS.AVAILABLE
-          )
-            return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
           const result = acceptPersonalClassInvitation(
             store.getModel(),
             code,
-            currentLearnerIdentity(),
+            { ...currentLearnerIdentity(), id: learnerMemberId(currentLearnerIdentity().id) },
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        joinExamLink: (code) => {
+          if (!canActAsLearner()) return { ok: false, error: RUNTIME_ERRORS.ACCESS };
+          const identity = currentLearnerIdentity(),
+            memberId = learnerMemberId(identity.id);
+          const result = joinRoundByLink(
+            store.getModel(),
+            { code, taker: { userId: memberId, name: identity.name, guest: false }, memberId },
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);
@@ -248,47 +265,19 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         },
         applyPersonalClass: (command, generation) =>
           store.run(command, generation, applyPersonalClassCommand),
-        context: store.context,
-        setContext: (value) => {
-          clearWorkspaces();
-          store.setContext(value);
-        },
         model: store.model,
         persona: store.persona,
-        outcome: store.outcome,
-        screen: store.screen,
         generation: store.generation,
-        setOutcome: store.setOutcome,
-        setScreen: store.setScreen,
-        setPersona: (value) => {
-          clearWorkspaces();
-          store.setPersona(value);
-        },
         reset: () => {
           clearWorkspaces();
           store.reset();
         },
-        ...documents.api,
-        ...course.api,
         ...questions.api,
         ...grading.api,
-        ...teaching.api,
-        ...instructorResourceCommands(store, learner.getNow),
+        ...instructorResourceCommands(store),
       }}
     >
-      <StudyPackContext.Provider value={packs.api}>
-        <PersonalPrepContext.Provider value={personalPrep}>
-          <ClassroomContext.Provider value={classroom}>
-            <PracticeModeContext.Provider value={practiceModes}>
-              <WorkbookContext.Provider value={workbooks}>
-                <AssessmentRuntimeContext.Provider value={runtime}>
-                  {children}
-                </AssessmentRuntimeContext.Provider>
-              </WorkbookContext.Provider>
-            </PracticeModeContext.Provider>
-          </ClassroomContext.Provider>
-        </PersonalPrepContext.Provider>
-      </StudyPackContext.Provider>
+      <AssessmentRuntimeContext.Provider value={runtime}>{children}</AssessmentRuntimeContext.Provider>
     </InstructorContext.Provider>
   );
 }

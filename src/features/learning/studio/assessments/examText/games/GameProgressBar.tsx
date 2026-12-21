@@ -6,9 +6,9 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { levelOf, type GameStats } from "@/entities/learning/examText/examText.games";
 import { Flame, Star, Trophy } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { GAME_TONES, RANK_KEYS } from "./gameLook";
-import { BACKDROPS, GameBackdrop } from "./GameBackdrop";
-import { TimerRing } from "./TimerRing";
+import { GAME_TONES, RANK_KEYS } from "@/features/learning/shared/games/gameLook";
+import { BACKDROPS, GameBackdrop } from "@/features/learning/shared/games/GameBackdrop";
+import { TimerRing } from "@/features/learning/shared/games/TimerRing";
 
 /** A week of streak dots: enough to show a rhythm without a calendar. */
 const WEEK = 7;

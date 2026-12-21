@@ -1,29 +1,101 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Icon } from "@astryxdesign/core/Icon";
-import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
-import type { ExamDraft } from "@/entities/learning/examText/examText.types";
+import { Selector } from "@astryxdesign/core/Selector";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { INSTRUCTOR_PERSONAS } from "@/entities/instructor/model/instructor.constants";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+import { canWriteQuestionBank } from "@/entities/instructor/questions/questionBank.preview";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import { mapExamToBank } from "@/entities/learning/examText/examText.bank";
+import { EXAM_QUESTION_TYPES as Q, EXAM_SAVE_ERRORS } from "@/entities/learning/examText/examText.constants";
+import type { ExamDraft, ExamInfo } from "@/entities/learning/examText/examText.types";
+import { useRouter } from "@/i18n/navigation";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { CircleCheck, TriangleAlert } from "@/ui/icons/lucide";
 
 const DIALOG_WIDTH = 560;
 
+/** What a builder session remembers about its saved exam, so the next save is a new revision. */
+export type SavedExam = { assessmentId: string; revision: number };
+
 export function ExamSummaryDialog({
   title,
   draft,
+  info,
+  draftId,
+  saved,
   onReveal,
-  onSave,
+  onSaved,
   onClose,
 }: {
   title: string;
   draft: ExamDraft;
+  info: ExamInfo;
+  draftId: string;
+  saved: SavedExam | null;
   onReveal: (line: number) => void;
-  onSave: () => void;
+  onSaved: (saved: SavedExam, message: string) => void;
   onClose: () => void;
 }) {
   const t = useTranslations("examBuilder");
+  const tErrors = useTranslations("instructor.errors");
+  const preview = useInstructorPreview();
+  const router = useRouter();
+  const [newBankName, setNewBankName] = useState<string | null>(null);
+  const [error, setError] = useState<InstructorError | typeof EXAM_SAVE_ERRORS.QUESTIONS | null>(null);
+  const actor = preview.contentActor(CONTENT_AREAS.TEACHING);
+  const banks = preview.model.questionBanks.filter((bank) =>
+    canWriteQuestionBank(actor.persona, bank, actor.userId),
+  );
+  const bank = banks.find((item) => item.id === preview.selectedBanks[CONTENT_AREAS.TEACHING]);
+  const mayCreateBank = actor.persona === INSTRUCTOR_PERSONAS.PERSONAL;
+  const subject = info.subject.trim();
+  const blocked = useMemo(() => mapExamToBank(draft.questions, subject || "-").issues, [draft, subject]);
+  const examTitle = title.trim();
+  const canSave = Boolean(bank && examTitle && draft.questions.length && !blocked.length);
+  function createBank() {
+    const name = (newBankName ?? "").trim();
+    const result = preview.createQuestionBank({ name, subject: subject || name }, preview.generation);
+    if (!result.ok) return setError(result.error);
+    const known = new Set(preview.model.questionBanks.map((item) => item.id));
+    const created = result.model.questionBanks.find((item) => !known.has(item.id));
+    if (created) preview.selectQuestionBank(created.id, CONTENT_AREAS.TEACHING);
+    setNewBankName(null);
+    setError(null);
+  }
+  function save(assign: boolean) {
+    if (!bank) return;
+    const result = preview.saveExam(
+      {
+        draftId,
+        bankId: bank.id,
+        assessmentId: saved?.assessmentId ?? null,
+        expectedRevision: saved?.revision ?? 0,
+        title: examTitle,
+        subject,
+        totalPoints: draft.totalPoints,
+        questions: draft.questions,
+      },
+      preview.generation,
+    );
+    if (!result.ok) return setError(result.error);
+    const revision =
+      result.model.standaloneAssessments.find((item) => item.id === result.assessmentId)?.revision ?? 1;
+    setError(null);
+    onSaved(
+      { assessmentId: result.assessmentId, revision },
+      revision > 1
+        ? t("summary.savedRevision", { title: examTitle, number: revision })
+        : t("summary.saved", { title: examTitle }),
+    );
+    if (assign) router.push(STUDIO_ROUTES.studioNewSessionFor(result.assessmentId));
+  }
   const flagged = draft.questions.filter((question) => question.issues.length);
   const stats = [
     { label: t("summary.parts"), value: draft.sections.length },
@@ -80,9 +152,76 @@ export function ExamSummaryDialog({
             {t("summary.readyNote")}
           </span>
         )}
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" label={t("summary.back")} onClick={onClose} />
-          <Button variant="primary" label={t("summary.save")} onClick={onSave} />
+        {blocked.length ? (
+          <div className="flex flex-col gap-2 rounded-control bg-warning-subtle p-3">
+            <span className="text-sm font-medium text-fg">{t("summary.blocked.title")}</span>
+            <ul className="flex flex-col gap-1 text-sm text-fg-muted">
+              {blocked.map((issue) => (
+                <li key={issue.questionKey}>
+                  {t("question.number", { number: issue.number })}: {t(`summary.blocked.${issue.code}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className="flex flex-col gap-3">
+          <Selector
+            label={t("summary.bank.label")}
+            value={bank?.id ?? ""}
+            options={[
+              { value: "", label: t("summary.bank.placeholder") },
+              ...banks.map((item) => ({ value: item.id, label: item.name })),
+            ]}
+            onChange={(id) => preview.selectQuestionBank(id, CONTENT_AREAS.TEACHING)}
+          />
+          {banks.length ? (
+            <p className="text-xs text-fg-muted">{t("summary.bank.hint")}</p>
+          ) : (
+            <p className="text-sm text-fg-muted">{t("summary.bank.none")}</p>
+          )}
+          {newBankName !== null ? (
+            <div className="flex items-end gap-2">
+              <div className="min-w-0 flex-1">
+                <TextInput label={t("summary.bank.name")} value={newBankName} onChange={setNewBankName} />
+              </div>
+              <Button
+                variant="primary"
+                label={t("summary.bank.createAction")}
+                isDisabled={!newBankName.trim()}
+                onClick={createBank}
+              />
+              <Button variant="ghost" label={t("summary.bank.cancel")} onClick={() => setNewBankName(null)} />
+            </div>
+          ) : mayCreateBank ? (
+            <div>
+              <Button
+                variant="secondary"
+                size="sm"
+                label={t("summary.bank.create")}
+                onClick={() => setNewBankName("")}
+              />
+            </div>
+          ) : null}
+        </div>
+        {error ? (
+          <p role="alert" className="text-sm text-danger">
+            {error === EXAM_SAVE_ERRORS.QUESTIONS ? t("summary.errors.examQuestions") : tErrors(error)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="ghost" label={t("summary.back")} onClick={onClose} />
+          <Button
+            variant="secondary"
+            label={t("summary.save")}
+            isDisabled={!canSave}
+            onClick={() => save(false)}
+          />
+          <Button
+            variant="primary"
+            label={t("summary.saveAndAssign")}
+            isDisabled={!canSave}
+            onClick={() => save(true)}
+          />
         </div>
       </div>
     </Dialog>

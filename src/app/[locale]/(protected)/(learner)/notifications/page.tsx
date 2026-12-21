@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import { Suspense } from "react";
-import { NotificationListPage } from "@/features/notification/pages/NotificationListPage";
+import { NotificationsHome } from "@/features/notification/pages/NotificationsHome";
 import type { Locale } from "@/i18n/routing";
 
 type NotificationsPageProps = { params: Promise<{ locale: Locale }> };
@@ -12,7 +12,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
   setRequestLocale((await params).locale);
   return (
     <Suspense>
-      <NotificationListPage />
+      <NotificationsHome />
     </Suspense>
   );
 }

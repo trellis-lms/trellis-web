@@ -6,16 +6,16 @@ family at the root; grouping is about ownership, not an arbitrary maximum number
 
 ## Current map
 
-| Area                                   | Responsibility folders                                                                                                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/entities/instructor/`             | `model/`, `courses/`, `questions/`, `assessmentReview/`, `sessions/`, `grading/`, `groups/`, `learners/`, `materials/`, `integrations/`                                                                                                          |
-| `src/entities/learning/`               | `assessment/`, `courses/`, `library/`, `preview/`, `progress/`, `personalization/`, `tutor/`, `pronunciation/`, `privacy/`, `search/`, `studio/`, `teaching/`; common `learning.constants.ts` stays at the root                                  |
-| `src/features/learning/studio/`        | Course editing in `course/`; lesson editing in `lessons/`; editions in `versions/`; publication in `publishing/`; question bank in `questions/`; assessment building in `assessments/`; delivery operations in their existing capability folders |
-| `src/features/learning/studio/shared/` | Preview context/provider/model composition in `preview/`; draft/selection workspace hooks in `workspaces/`; the shared rich-field adapter stays at the root                                                                                      |
-| `src/features/learning/learner/`       | `home/`, `courses/`, `progress/`, `personal/`, `resources/`, `search/`, `library/`, `review/`, `tutor/`, `pronunciation/`, `privacy/`, `shared/`                                                                                                 |
-| `src/features/video-study/shared/`     | `StudyScreenDemo`: the silent study-screen loop with its animated transcript, used by the home page and as the `/video` hero; plays only while visible, pauses with the tab, shows the poster when autoplay is refused or motion is reduced      |
-| `src/features/shell/`                  | The signed-in frame: `AppShell`, sidebar, top bar, area switch, account menu, mobile panel; reads `shared/navigation/appAreas.ts`                                                                                                                |
-| `src/features/admin/shared/`           | Context providers in `providers/`; access commands/dialog/table in `access/`; shared preview presentation in `preview/`; collection/workspace dialog remain common root components                                                               |
+| Area                                   | Responsibility folders                                                                                                                                                                                                                                                           |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/entities/instructor/`             | `model/`, `questions/`, `assessmentReview/`, `sessions/`, `grading/`, `groups/`, `learners/`, `videoLessons/`                                                                                                                                                                    |
+| `src/entities/learning/`               | `assessment/`, `contentImport/`, `courses/`, `examText/`, `library/`, `preview/`, `revisions/`, `studio/`, `teaching/`, `videoStudy/`; common `learning.constants.ts` stays at the root                                                                                          |
+| `src/features/learning/studio/`        | The teacher's home in `home/`; classes in `groups/`; question bank in `questions/`; exam building and the exam catalog in `assessments/`; rounds in `sessions/`, `participants/` and `results/`; grading in `grading/`; students in `learners/`; the activity log in `activity/` |
+| `src/features/learning/studio/shared/` | Preview context/provider/model composition in `preview/`; draft/selection workspace hooks in `workspaces/`; the shared rich-field adapter stays at the root                                                                                                                      |
+| `src/features/learning/learner/`       | `home/`, `classes/`, `assignments/`, `results/`, `review/`, `video/`, `shared/`                                                                                                                                                                                                  |
+| `src/features/video-study/shared/`     | `StudyScreenDemo`: the silent study-screen loop with its animated transcript, used by the home page and as the `/video` hero; plays only while visible, pauses with the tab, shows the poster when autoplay is refused or motion is reduced                                      |
+| `src/features/shell/`                  | The signed-in frame: `AppShell`, sidebar, top bar, area switch, account menu, mobile panel; reads `shared/navigation/appAreas.ts`                                                                                                                                                |
+| `src/features/admin/shared/`           | Context providers in `providers/`; access commands/dialog/table in `access/`; shared preview presentation in `preview/`; collection/workspace dialog remain common root components                                                                                               |
 
 For example, `entities/instructor/sessions/assessmentSession.types.ts` sits beside its constants,
 fixtures, selectors and local transitions. Do not create domain-wide `types/` or `fixtures/` folders
@@ -34,10 +34,9 @@ reference the capability types they assemble without moving those types into a c
 | `forms/`, `guards/`, `cards/` | named for what they are, when `components/` would be vague                        | `auth/guards/RequireAuth`                         |
 
 `features/learning` is large, so it groups by who uses the screen: `shell/` (navigation frame),
-`catalog/` (public discovery and enrolment), `learner/` (the signed-in learner's screens),
+`learner/` (the signed-in learner's screens),
 `assessment/` (taking a test), `studio/` (the instructor's screens), `hooks/`, `shared/`. A feature may
-import another feature's `shared/` or `hooks/` (marketing uses `learning/shared/CourseThumbnail`
-and `learning/hooks/useDurationLabel`); it never
+import another feature's `shared/` or `hooks/` (a feature may use `learning/hooks/useDurationLabel`); it never
 reaches into another feature's `pages/` or `studio/`.
 
 ## Adding files

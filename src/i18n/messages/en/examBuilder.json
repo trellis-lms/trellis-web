@@ -1,9 +1,8 @@
 {
-  "entry": "Write as text",
   "title": "New exam",
   "titleLabel": "Exam title",
   "titlePlaceholder": "Untitled exam",
-  "back": "Back to assessments",
+  "back": "Back to exams",
   "cancel": "Cancel",
   "continue": "Continue",
   "stats": "{questions, plural, one {# question} other {# questions}} · {points} pts",
@@ -128,11 +127,31 @@
     "points": "Total points",
     "issues": "Issues",
     "byType": "By type",
-    "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before learners can take this exam. You can save a draft and fix them later.",
-    "readyNote": "Every question has an answer key. Learners will see the exam as in the preview.",
+    "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before this exam can be saved.",
+    "readyNote": "Every question has an answer key. Students will see the exam as in the preview.",
     "back": "Keep editing",
-    "save": "Save draft",
-    "saved": "Draft saved (preview only: nothing is stored yet)"
+    "save": "Save exam",
+    "saved": "Exam saved as “{title}”",
+    "saveAndAssign": "Save and assign",
+    "savedRevision": "Exam updated to version {number} of “{title}”",
+    "bank": {
+      "label": "Question bank",
+      "placeholder": "Choose a bank",
+      "hint": "The exam's questions are added to this bank, then the exam is saved from them.",
+      "none": "You have no bank you can write to yet. Create one to continue.",
+      "create": "New bank",
+      "name": "Bank name",
+      "createAction": "Create bank",
+      "cancel": "Cancel"
+    },
+    "blocked": {
+      "title": "These questions cannot be stored in a bank yet",
+      "unsupported": "This type has no matching bank question kind.",
+      "invalid": "Needs fixing: check the answer key, choices and points."
+    },
+    "errors": {
+      "examQuestions": "Some questions cannot be stored in the question bank. Fix them and try again."
+    }
   },
   "syntax": {
     "title": "Text format",
@@ -150,7 +169,7 @@
     "answerCode": "Answer: Paris",
     "answerText": "Fill-in-the-blank answer",
     "explanationCode": "Explanation: …",
-    "explanationText": "Shown to learners after grading"
+    "explanationText": "Shown to students after grading"
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -202,7 +221,7 @@
     "reviewAgain": "Review {count} again",
     "restart": "Start over",
     "save": "Save as flashcard set",
-    "saved": "Saved a set of {count} flashcards (preview only: nothing is stored yet)"
+    "saved": "Saved a set of {count} flashcards"
   },
   "games": {
     "label": "Review games",
@@ -292,7 +311,9 @@
       "tally": "{correct}/{answered} correct",
       "comboLabel": "Combo",
       "comboMax": "Max combo! Keep it up.",
-      "comboNext": "{count, plural, one {# more right answer} other {# more right answers}} to boost the combo"
+      "comboNext": "{count, plural, one {# more right answer} other {# more right answers}} to boost the combo",
+      "recordLabel": "RECORD",
+      "go": "Go!"
     },
     "spaced": {
       "today": "Day {day}",
@@ -369,5 +390,13 @@
       "earned": "Unlocked!",
       "progress": "{value}/{goal}"
     }
+  },
+  "fromSaved": {
+    "notFound": "This exam was not found",
+    "back": "Back to exams",
+    "copyTitle": "{title} (copy)",
+    "skipped": "{count, plural, one {# matching, ordering or written question cannot be edited as text yet and is left out of this copy.} other {# matching, ordering or written questions cannot be edited as text yet and are left out of this copy.}}",
+    "reviseTitle": "New version of the exam",
+    "copyPageTitle": "New exam from these questions"
   }
 }

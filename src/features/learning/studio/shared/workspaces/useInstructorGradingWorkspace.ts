@@ -7,18 +7,9 @@ import {
   canGradeSubmission,
   gradingContext,
 } from "@/entities/instructor/grading/grading.preview";
-import { GRADING_DELEGATION_STATES } from "@/entities/instructor/grading/grading.constants";
-import {
-  INSTRUCTOR_ERRORS,
-  INSTRUCTOR_OUTCOMES,
-  INSTRUCTOR_NOW,
-} from "@/entities/instructor/model/instructor.constants";
-import type {
-  GradingDraft,
-  GradingSubmission,
-  GradeEntry,
-} from "@/entities/instructor/grading/grading.types";
-export function useInstructorGradingWorkspace(store: InstructorPreviewStore, workbookNow?: () => string) {
+import { INSTRUCTOR_ERRORS, INSTRUCTOR_OUTCOMES } from "@/entities/instructor/model/instructor.constants";
+import type { GradingDraft, GradingSubmission } from "@/entities/instructor/grading/grading.types";
+export function useInstructorGradingWorkspace(store: InstructorPreviewStore) {
   const { model } = store;
   const [gradingDrafts, setGradingDrafts] = useState<Record<string, GradingDraft>>({}),
     [savedGradingFeedback, setSavedGradingFeedback] = useState<Record<string, string>>({});
@@ -49,8 +40,6 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore, wor
     | "saveGradingFeedback"
     | "reviewGradingDraft"
     | "applyGrading"
-    | "simulateConcurrentGrade"
-    | "revokeGradingDelegations"
   > = {
     gradingDraftFor,
     savedGradingFeedback,
@@ -96,12 +85,7 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore, wor
     applyGrading: (command, expectedGeneration) => {
       if (expectedGeneration !== store.getGeneration())
         return { ok: false, error: INSTRUCTOR_ERRORS.CONFLICT };
-      const submission = store.getModel().gradingSubmissions.find((s) => s.id === command.submissionId);
-      const actor =
-        submission?.source?.kind === "workbook" && workbookNow
-          ? { ...store.getActor(), now: workbookNow() }
-          : store.getActor();
-      const result = applyGradingCommand(store.getModel(), command, actor);
+      const result = applyGradingCommand(store.getModel(), command, store.getActor());
       store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
       if (result.ok) {
         store.commit(result.model);
@@ -110,56 +94,6 @@ export function useInstructorGradingWorkspace(store: InstructorPreviewStore, wor
         );
       }
       return result;
-    },
-    simulateConcurrentGrade: (id) => {
-      const submission = store
-        .getModel()
-        .gradingSubmissions.find(
-          (item) =>
-            item.id === id &&
-            canGradeSubmission(store.getModel(), store.getActor().persona, item, store.getActor().userId),
-        );
-      if (!submission) return;
-      const context = gradingContext(store.getModel(), submission);
-      if (!context) return;
-      const entry: GradeEntry = {
-        id: `grade-${store.getModel().gradeSequence}`,
-        actor: "Second reviewer",
-        at: INSTRUCTOR_NOW,
-        rubricId: submission.rubricId,
-        scores: Object.fromEntries(
-          context.rubric.criteria.map((criterion, index) => [
-            criterion.id,
-            index === 0 ? Math.min(1, criterion.max) : 0,
-          ]),
-        ),
-        feedback: "A second sample reviewer completed a review.",
-        reason: "Concurrent review scenario",
-      };
-      const next = {
-        ...store.getModel(),
-        gradeSequence: store.getModel().gradeSequence + 1,
-        gradingSubmissions: store
-          .getModel()
-          .gradingSubmissions.map((item) =>
-            item === submission
-              ? { ...item, revision: item.revision + 1, grades: [...item.grades, entry] }
-              : item,
-          ),
-      };
-
-      store.commit(next);
-    },
-    revokeGradingDelegations: () => {
-      const next = {
-        ...store.getModel(),
-        submissionDelegations: store.getModel().submissionDelegations.map((item) => ({
-          ...item,
-          state: GRADING_DELEGATION_STATES.REVOKED,
-        })),
-      };
-
-      store.commit(next);
     },
   };
   return {

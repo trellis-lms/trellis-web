@@ -5,8 +5,8 @@ import type {
   TaskEvent,
 } from "@/entities/learning/revisions/revision.types";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
-import type { InstructorModel, InstructorError, InstructorPersona } from "../model/instructor.types";
-import type { GRADING_ACTIONS, GRADING_ERRORS, GRADING_DELEGATION_STATES } from "./grading.constants";
+import type { InstructorModel, InstructorError } from "../model/instructor.types";
+import type { GRADING_ACTIONS, GRADING_ERRORS } from "./grading.constants";
 export type GradingError = (typeof GRADING_ERRORS)[keyof typeof GRADING_ERRORS];
 export type GradingRubric = {
   id: string;
@@ -33,8 +33,6 @@ export type GradingSubmission = {
   source?: AssessmentSource;
   sessionId?: string;
   actorId?: string;
-  courseSlug?: string;
-  courseVersionId?: string;
   assessmentId: string;
   questionRevisionId: string;
   rubricId: string;
@@ -45,17 +43,6 @@ export type GradingSubmission = {
   revisionInfo?: RevisionInfo;
   revisionRequests?: RevisionRequest[];
   taskEvents?: TaskEvent[];
-};
-export type SubmissionDelegation = {
-  id: string;
-  persona: InstructorPersona;
-  submissionIds: string[];
-  courseSlug: string;
-  from: string;
-  until: string;
-  state: (typeof GRADING_DELEGATION_STATES)[keyof typeof GRADING_DELEGATION_STATES];
-  canGrade: boolean;
-  canReadKey: boolean;
 };
 export type GradingDraft = {
   expectedRevision: number;

@@ -79,7 +79,7 @@
     "evaluations": "AI 质量评估",
     "analytics": "学习分析",
     "settings": "平台设置",
-    "cohorts": "学习群组",
+    "cohorts": "班级",
     "privacy": "隐私请求",
     "flags": "功能开关",
     "announcements": "平台公告",
@@ -158,7 +158,7 @@
       "description": "负责全平台管理及恢复。此受保护角色在演示中无法分配。"
     },
     "instructor": {
-      "name": "讲师",
+      "name": "教师",
       "description": "在指定范围准备课程内容，不包含管理权限。"
     },
     "auditor": {
@@ -348,17 +348,17 @@
     "settingsNote": "此处变更仅用于演示。恢复旧值会新增历史记录。启用功能不会自动授予用户权限。",
     "organization": "组织",
     "owner": "负责人",
-    "cohorts": "学习群组",
-    "cohort": "学习群组",
+    "cohorts": "班级",
+    "cohort": "班级",
     "course": "课程",
-    "instructor": "讲师",
+    "instructor": "教师",
     "members": "成员",
     "published": "已发布",
     "draft": "草稿",
     "detail": "组织与课程详情",
     "restricted": "受限账户",
     "lifecycleNote": "暂停课程访问会阻止学员继续学习，但保留以往作答。恢复访问需要有效账户和已发布课程。",
-    "cohortAssignments": "群组与讲师分配",
+    "cohortAssignments": "班级与教师分配",
     "noCohort": "尚未分配学习小组。",
     "enrollments": "课程权限与学习历史",
     "noEnrollment": "所选范围内暂无学员获得课程访问。",
@@ -394,15 +394,25 @@
     "audience": "受众",
     "unavailable": "信息暂不可用",
     "severity": "级别",
-    "enrollmentTarget": "{user} · {course}"
+    "enrollmentTarget": "{user} · {course}",
+    "clearFilters": "清除筛选",
+    "module": "模块",
+    "modules": {
+      "access": "账号与权限",
+      "content": "内容",
+      "ai": "AI",
+      "operations": "运维",
+      "settings": "设置"
+    },
+    "filterToggle": "筛选{count, plural, =0 {} other {（#）}}"
   },
   "workspaceViews": {
     "organizations": {
       "title": "组织",
-      "description": "查看组织负责人、学习群组及课程分配。"
+      "description": "查看组织负责人、班级及课程分配。"
     },
     "cohorts": {
-      "title": "学习群组",
+      "title": "班级",
       "description": "查看共同学习的成员、教师及分配的课程。"
     },
     "courses": {
@@ -812,7 +822,7 @@
       "readOnly": "你可以查看此账号的角色，但不能更改。",
       "names": {
         "platform-admin": "平台管理员",
-        "instructor": "讲师",
+        "instructor": "教师",
         "learner": "学员",
         "staff": "员工",
         "notification-reader": "通知阅读者",

@@ -56,6 +56,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
           )}
         >
           <AppSidebar
+            area={area}
             groups={groups}
             isCollapsed={isCollapsed}
             onToggle={() => setCollapsedChoice(!isCollapsed)}
@@ -81,10 +82,8 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
           {hasOpenedMenu ? (
             <AppMobileNav
               id={MOBILE_NAV_ID}
-              groups={groups}
-              areas={areas}
-              context={context}
               area={area}
+              groups={groups}
               isOpen={isMenuOpen}
               onOpenChange={setIsMenuOpen}
             />

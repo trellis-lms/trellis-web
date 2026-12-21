@@ -16,7 +16,6 @@ export function sessionActivity(
   return {
     ok: true,
     model: withActivity(updated, {
-      courseSlug: session.courseSlug,
       action: command.kind,
       at: actor.now,
       actor: actor.displayName ?? SESSION_OPERATOR,

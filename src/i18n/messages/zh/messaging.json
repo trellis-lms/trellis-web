@@ -1,15 +1,15 @@
 {
   "eyebrow": "一起学习",
   "title": "消息",
-  "description": "与教师和学习支持团队保持联系。",
-  "previewNotice": "交互预览 · 消息和回执均为模拟，文件仅留在本浏览器中，不会发送给他人。刷新后重置。",
+  "description": "与老师和班级同学交流。",
+  "previewNotice": "交互式预览 · 消息在此浏览器中的示例老师和学生账号之间共享；文件仅保存在此浏览器。",
   "newConversation": "新对话",
-  "knownContacts": "选择现有学习联系人。此预览不会发现或邀请其他人。",
+  "knownContacts": "选择要私聊的对象。仅列出与你同班的老师和学生。",
   "conversations": "对话",
   "conversation": "当前对话",
   "conversationCount": "{count} 个对话",
   "unreadCount": "{count} 条未读",
-  "searchPeople": "搜索联系人或课程",
+  "searchPeople": "搜索班级、人员或消息",
   "inboxFilter": "显示对话",
   "filters": {
     "all": "所有对话",
@@ -28,13 +28,13 @@
   "clearSearchHint": "请尝试其他关键词或显示所有对话。",
   "conversationEmptyHint": "尝试其他关键词或查看所有消息，然后发送文字或图片。",
   "pickConversation": "从这里开始交流",
-  "pickHint": "选择教师或支持联系人来查看消息。",
+  "pickHint": "选择一个班级或私聊来查看消息。",
   "back": "返回",
   "backToMessages": "返回消息",
   "conversationMenu": "对话选项",
   "roles": {
-    "instructor": "教师",
-    "support": "学习支持"
+    "teacher": "老师",
+    "student": "学生"
   },
   "pin": "置顶对话",
   "unpin": "取消置顶",
@@ -53,8 +53,7 @@
   "transcript": "消息记录",
   "olderMessages": "加载更早消息",
   "newMessages": "新消息",
-  "typing": "{name} 正在输入 · 模拟",
-  "offlineNotice": "离线模拟。新消息可能发送失败；重新连接后重试同一消息。",
+  "offlineNotice": "当前离线。新消息可能发送失败；重新连接后重试同一消息。",
   "recallPolicy": "演示规则：可在 15 分钟内编辑或撤回自己成功发送的消息。已查看的内容可能已被复制。",
   "you": "你",
   "edited": "已编辑",
@@ -80,7 +79,7 @@
   },
   "impacts": {
     "edit": "更新自己的消息文字，保留已编辑标记。演示不会更改真实消息。",
-    "recall": "从所有模拟视图移除此消息、媒体、回应和收藏。引用显示原消息不可用。撤回无法删除已制作的副本。",
+    "recall": "从所有视图移除此消息、媒体、回应和收藏。引用显示原消息不可用。撤回无法删除已制作的副本。",
     "hide": "仅在自己的本地视图隐藏消息。其他人仍保留其副本，与为所有人撤回不同。"
   },
   "cancel": "取消",
@@ -117,26 +116,22 @@
     "sticker-study": "学习时间"
   },
   "scenarios": "预览场景",
-  "scenarioNote": "这些控件模拟对方活动和连接结果。送达、已读和输入指示均为样例，并非实时状态。",
+  "scenarioNote": "这些开关用于模拟连接和页面状态。消息、已读标记和通知是示例的真实数据，在各账号之间共享。",
   "online": "模拟连接可用",
   "failNext": "下次发送失败",
   "screenState": "页面状态",
-  "simulateDelivered": "模拟已送达",
-  "simulateRead": "模拟已读",
-  "simulateTyping": "切换对方输入状态",
-  "simulateIncoming": "模拟收到消息",
-  "reset": "重置预览",
+  "reset": "重置连接模拟",
   "screens": {
     "ready": "就绪",
     "loading": "加载中",
-    "empty": "暂无对话",
+    "empty": "暂无会话",
     "error": "无法加载消息",
     "notFound": "对话不可用"
   },
   "screenHints": {
-    "empty": "与现有学习联系人开始对话。",
+    "empty": "开始与老师或同班学生私聊。",
     "error": "请重试加载消息。本地草稿仍被保留。",
-    "notFound": "此对话可能已对你不可用。请返回消息列表。"
+    "notFound": "此会话可能已不属于你。请返回消息列表。"
   },
   "errors": {
     "required": "请输入文字或添加图片、GIF 或贴纸。",
@@ -148,9 +143,16 @@
     "expired": "只能编辑或撤回最近 15 个演示分钟内自己成功发送的消息。",
     "busy": "此对话已有消息正在发送，请等待结果。",
     "reply": "原消息不可用。请取消引用后发送新消息。",
-    "offline": "离线模拟中未发送。重新连接后请重试此消息。",
-    "failed": "模拟发送失败。消息已保留，请重试同一消息以免重复发送。",
+    "offline": "因离线未发送。重新连接后请重试此消息。",
+    "failed": "发送失败。消息已保留，请重试同一消息以免重复发送。",
     "clipboard": "无法复制文字，请手动选择并复制当前可用文字。"
   },
-  "previewShortNotice": "预览 · 不会发送真实消息"
+  "previewShortNotice": "预览 · 不会发送真实消息",
+  "noContacts": "暂时没有同班的人可以私聊。",
+  "contactLabel": "{name} · {classes}",
+  "memberCount": "{count} 位成员",
+  "kinds": {
+    "class": "全班 · {count} 人",
+    "direct": "私聊 · {context}"
+  }
 }

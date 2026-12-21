@@ -15,10 +15,11 @@ import {
   CHAT_ACTIONS,
   CHAT_HISTORY_BATCH,
   CHAT_VIEWS,
+  CONVERSATION_KINDS,
   MESSAGE_STATES,
 } from "@/entities/messaging/messaging.constants";
 import type { CHAT_PICKERS } from "@/entities/messaging/messaging.constants";
-import { availableMessage, chatTimestamp } from "@/entities/messaging/messaging.preview";
+import { availableMessage } from "@/entities/messaging/messaging.preview";
 import type { ChatDraft, ChatMedia, ChatThread } from "@/entities/messaging/messaging.types";
 import type { MessagingController } from "../hooks/useMessaging";
 import type { MessageDialogAction } from "./MessageActionDialog";
@@ -89,9 +90,9 @@ export function ConversationPane({
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-sm font-semibold">{thread.name}</h2>
           <p className="truncate text-xs text-fg-muted">
-            {t(`roles.${thread.role}`)}
-            {t("separator")}
-            {thread.context}
+            {thread.kind === CONVERSATION_KINDS.CLASS
+              ? t("memberCount", { count: thread.memberCount })
+              : `${t(`roles.${thread.peerRole}`)}${t("separator")}${thread.context}`}
           </p>
         </div>
         <IconButton
@@ -176,11 +177,6 @@ export function ConversationPane({
           density={CHAT_PRESENTATION.DENSITY}
           composer={
             <>
-              {chat.typing === thread.id ? (
-                <p role="status" className="px-4 py-2 text-xs text-fg-muted">
-                  {t("typing", { name: thread.name })}
-                </p>
-              ) : null}
               {chat.error ? (
                 <p
                   role="alert"
@@ -233,7 +229,7 @@ export function ConversationPane({
                         message={message}
                         thread={thread}
                         messages={chat.model.messages}
-                        now={chatTimestamp(chat.model.sequence)}
+                        now={chat.model.now}
                         chat={chat}
                         onReply={(replyToId) => chat.updateDraft(thread.id, { replyToId })}
                         onAction={(kind, messageId) => onAction(kind, messageId)}

@@ -3,18 +3,15 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Switch } from "@astryxdesign/core/Switch";
-import { CHAT_ACTIONS, MESSAGE_STATES } from "@/entities/messaging/messaging.constants";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import type { MessagingController } from "../hooks/useMessaging";
 export function MessagingScenarios({
   chat,
-  threadId,
   screen,
   onScreen,
   onReset,
 }: {
   chat: MessagingController;
-  threadId: string | null;
   screen: ScreenState;
   onScreen: (screen: ScreenState) => void;
   onReset: () => void;
@@ -41,39 +38,6 @@ export function MessagingScenarios({
         />
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button
-          label={t("simulateDelivered")}
-          isDisabled={!threadId}
-          onClick={() => {
-            if (threadId) {
-              chat.execute({ kind: CHAT_ACTIONS.RECEIPT, threadId, state: MESSAGE_STATES.DELIVERED });
-            }
-          }}
-        />
-        <Button
-          label={t("simulateRead")}
-          isDisabled={!threadId}
-          onClick={() => {
-            if (threadId) {
-              chat.execute({ kind: CHAT_ACTIONS.RECEIPT, threadId, state: MESSAGE_STATES.READ });
-            }
-          }}
-        />
-        <Button
-          label={t("simulateTyping")}
-          isDisabled={!threadId}
-          onClick={() => chat.setTyping(chat.typing ? null : threadId)}
-        />
-        <Button
-          label={t("simulateIncoming")}
-          onClick={() => {
-            const target = threadId ?? chat.model.threads[0]?.id;
-            if (target) {
-              chat.execute({ kind: CHAT_ACTIONS.INCOMING, threadId: target, isOpen: target === threadId });
-            }
-            chat.setTyping(null);
-          }}
-        />
         <Button label={t("reset")} onClick={onReset} />
       </div>
     </div>

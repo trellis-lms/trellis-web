@@ -5,7 +5,6 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { Selector } from "@astryxdesign/core/Selector";
 import { PERSONAL_CLASS_ACTIONS as A } from "@/entities/instructor/groups/teachingGroups.constants";
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
@@ -20,7 +19,6 @@ export function PersonalClassEditor({ group, onClose }: { group?: TeachingCohort
   const navigation = useWorkspaceNavigation();
   const [name, setName] = useState(group?.name ?? "");
   const [description, setDescription] = useState(group?.personal?.description ?? "");
-  const [courseSlug, setCourseSlug] = useState(group?.personal?.courseSlug ?? "");
   const [expectedRevision] = useState(group?.revision ?? 0);
   const [generation] = useState(preview.generation);
   const [error, setError] = useState<InstructorError | null>(null);
@@ -47,7 +45,7 @@ export function PersonalClassEditor({ group, onClose }: { group?: TeachingCohort
         className="flex min-w-0 flex-col gap-4 p-5"
         onSubmit={(event) => {
           event.preventDefault();
-          const fields = { name, description, courseSlug: courseSlug || null };
+          const fields = { name, description };
           const result = preview.applyPersonalClass(
             group
               ? { kind: A.EDIT, cohortId: group.id, expectedRevision, ...fields }
@@ -75,20 +73,6 @@ export function PersonalClassEditor({ group, onClose }: { group?: TeachingCohort
             navigation?.markDirty(key, true);
           }}
           rows={3}
-        />
-        <Selector
-          label={t("optionalCourse")}
-          value={courseSlug}
-          onChange={(value) => {
-            setCourseSlug(value);
-            navigation?.markDirty(key, true);
-          }}
-          options={[
-            { value: "", label: t("withoutCourse") },
-            ...preview.model.courses
-              .filter(preview.canRead)
-              .map((course) => ({ value: course.course.slug, label: course.course.title })),
-          ]}
         />
         {error ? (
           <p role="alert" className="text-sm text-danger">

@@ -6,14 +6,7 @@
     "brandName": "Trellis LMS",
     "videoStudy": "视频学习",
     "myClasses": "我的班级",
-    "studyPacks": "复习包",
-    "practice": "练习",
-    "examPrep": "备考",
     "forEducators": "教师专区",
-    "courses": "课程",
-    "searchPlaceholder": "搜索课程内容、视频或已保存的单词…",
-    "searchShortcut": "⌘K",
-    "searchLabel": "搜索课程内容、视频和已保存的单词",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "label": "主导航",
@@ -24,7 +17,7 @@
   "hero": {
     "badge": "Trellis",
     "title": "用你喜欢的视频学语言",
-    "subtitle": "粘贴一个 YouTube 链接，逐句学习、练习听写、收藏生词、参加模拟考试，并在合适的时候复习，一站完成。",
+    "subtitle": "粘贴一个 YouTube 链接，逐句学习、练习听写、收藏生词、参加练习考试，并在合适的时候复习，一站完成。",
     "progressTitle": "Your progress",
     "progressCaption": "Course completed",
     "tutorTitle": "AI Tutor",
@@ -58,7 +51,7 @@
       },
       "exam": {
         "title": "出题与考试",
-        "body": "设定目标和考试日期，Trellis 把任务分到每一天。从题库生成模拟试卷，限时作答并查看结果。"
+        "body": "设定目标和考试日期，Trellis 把任务分到每一天。从题库生成练习试卷，限时作答并查看结果。"
       },
       "reward": {
         "title": "有奖励的复习",
@@ -68,7 +61,7 @@
     "art": {
       "captionsReady": "字幕稿已就绪",
       "wordSaved": "已收藏 “passion”",
-      "mockExam": "模拟考试 · 第 7/20 题",
+      "mockExam": "练习试卷 · 第 7/20 题",
       "timeLeft": "18:42",
       "milestone": "里程碑：已改正 7/10 道错题",
       "xp": "+{count} XP"
@@ -146,7 +139,7 @@
   "educators": {
     "eyebrow": "面向教师",
     "title": "把视频和练习布置给整个班级",
-    "description": "同样的工具交到老师手里：选择内容、编写题目，并跟进每一位学员。",
+    "description": "同样的工具交到老师手里：选择内容、编写题目，并跟进每一位学生。",
     "cta": "打开 Studio",
     "points": {
       "assign": {
@@ -155,7 +148,7 @@
       },
       "exams": {
         "title": "试卷与题库",
-        "body": "编写或导入题目，组成测验，再批改并给出反馈。"
+        "body": "编写或导入题目，组成试卷，再批改并给出反馈。"
       },
       "classes": {
         "title": "班级与进度",
@@ -177,15 +170,12 @@
     "links": {
       "videoStudy": "视频学习",
       "myClasses": "我的班级",
-      "progress": "我的进度",
       "studio": "工作台",
       "questionBank": "题库",
-      "analytics": "班级分析",
-      "search": "搜索",
       "notifications": "通知",
       "signIn": "登录"
     },
-    "note": "Trellis LMS — 演示版本。本站的课程、数据和学员均为示例数据。"
+    "note": "Trellis LMS — 演示版本。本站的课程、数据和学生均为示例数据。"
   },
   "shelf": {
     "label": "课程分类",

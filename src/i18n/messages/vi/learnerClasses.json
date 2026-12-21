@@ -1,0 +1,65 @@
+{
+  "gradeValue": "{score, number, ::.#}",
+  "scoreValue": "{score, number, ::.#}/{maximum, number, ::.#}",
+  "stats": {
+    "label": "Số liệu của bạn",
+    "toDo": "Cần làm",
+    "handedIn": "Đã nộp",
+    "waiting": "Chờ kết quả",
+    "average": "Điểm TB (thang 10)",
+    "rounds": "Đề đã giao"
+  },
+  "home": {
+    "greeting": "Chào {name}",
+    "title": "Tuần này của bạn",
+    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {due, plural, =0 {không có bài cần làm} other {# đề cần làm}}",
+    "toDoTitle": "Cần làm",
+    "toDoEmpty": "Hiện chưa có bài cần làm. Đề mới giáo viên giao sẽ hiện ở đây.",
+    "seeAssignments": "Tất cả bài được giao",
+    "upcomingTitle": "Sắp tới",
+    "resultsTitle": "Kết quả mới",
+    "resultsEmpty": "Chưa có kết quả được công bố. Điểm sẽ hiện ở đây khi giáo viên công bố.",
+    "seeResults": "Tất cả kết quả",
+    "classesTitle": "Lớp của tôi",
+    "seeClasses": "Tất cả lớp",
+    "waiting": "Chờ kết quả"
+  },
+  "list": {
+    "title": "Lớp của tôi",
+    "intro": "Các lớp giáo viên đã mời bạn tham gia. Mở một lớp để xem các đề thi và điểm của bạn.",
+    "meta": "{count} lớp · {teachers} giáo viên",
+    "empty": "Bạn chưa tham gia lớp nào",
+    "emptyHint": "Hỏi giáo viên mã mời rồi nhập vào ô Tham gia lớp.",
+    "archived": "Đã lưu trữ"
+  },
+  "join": {
+    "title": "Tham gia lớp",
+    "hint": "Nhập mã mời giáo viên gửi cho bạn.",
+    "code": "Mã mời",
+    "submit": "Tham gia lớp",
+    "joined": "Bạn đã tham gia lớp. Lớp đã có trong danh sách."
+  },
+  "card": {
+    "teacher": "Giáo viên: {name}",
+    "members": "{count} học sinh",
+    "toDoBadge": "{count} cần làm",
+    "nextDue": "Tiếp theo: {name} · hạn {date}",
+    "nextOpen": "Tiếp theo: {name}",
+    "nothingDue": "Không có bài cần làm ở lớp này",
+    "more": "+{count}"
+  },
+  "detail": {
+    "back": "Lớp của tôi",
+    "notFound": "Không tìm thấy lớp",
+    "notFoundHint": "Lớp có thể đã bị xoá, hoặc bạn không còn là thành viên.",
+    "noDescription": "Giáo viên chưa viết mô tả.",
+    "teacherTitle": "Giáo viên",
+    "teacherNote": "Hỏi về lớp này trong mục Tin nhắn.",
+    "classmatesTitle": "Bạn cùng lớp",
+    "you": "Bạn",
+    "examsTitle": "Các đề thi của lớp",
+    "examsEmpty": "Giáo viên chưa giao đề nào cho lớp này.",
+    "unavailable": "Danh sách lớp hiển thị trong bản xem thử dữ liệu mẫu.",
+    "message": "Nhắn giáo viên"
+  }
+}

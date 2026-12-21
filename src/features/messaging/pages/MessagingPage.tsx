@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -20,7 +20,8 @@ import {
   MESSAGE_SENDERS,
 } from "@/entities/messaging/messaging.constants";
 import { EMPTY_CHAT_DRAFT } from "@/entities/messaging/messaging.fixtures";
-import type { ChatMedia } from "@/entities/messaging/messaging.types";
+import type { ChatMedia, ChatMessage } from "@/entities/messaging/messaging.types";
+import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useMessaging } from "../hooks/useMessaging";
 import { useLocalChatMedia } from "../hooks/useLocalChatMedia";
 import { ConversationInbox } from "../components/ConversationInbox";
@@ -55,14 +56,34 @@ const MessagingInternationalization = dynamic(() =>
 );
 
 type Picker = (typeof CHAT_PICKERS)[keyof typeof CHAT_PICKERS];
-export function MessagingPage({ componentMessages }: { componentMessages: MessagingComponentMessages }) {
-  return <MessagingWorkspace componentMessages={componentMessages} />;
+/** The first message of the thread the viewer had not read, so the transcript can mark where "new" starts. */
+function firstUnreadMessageId(
+  messages: readonly ChatMessage[],
+  threadId: string,
+  unread: number,
+): string | null {
+  return (
+    messages
+      .filter((item) => item.threadId === threadId && item.sender === MESSAGE_SENDERS.PEER && !item.hidden)
+      .slice(-unread)[0]?.id ?? null
+  );
 }
-function MessagingWorkspace({ componentMessages }: { componentMessages: MessagingComponentMessages }) {
+type PageProps = {
+  componentMessages: MessagingComponentMessages;
+  area: AreaId;
+  /** The thread a link points at (the bell, a notification row); a new link remounts the page on it. */
+  initialThreadId: string | null;
+};
+export function MessagingPage(props: PageProps) {
+  return <MessagingWorkspace key={props.initialThreadId ?? ""} {...props} />;
+}
+function MessagingWorkspace({ componentMessages, area, initialThreadId }: PageProps) {
   const t = useTranslations("messaging");
-  const chat = useMessaging();
+  const chat = useMessaging(area);
   const localMedia = useLocalChatMedia();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const linked = chat.model.threads.find((item) => item.id === initialThreadId);
+  const [openId, setOpenId] = useState<string | null>(linked?.id ?? null);
+  const [linkDismissed, setLinkDismissed] = useState(false);
   const [inboxQuery, setInboxQuery] = useState("");
   const [inboxFilter, setInboxFilter] = useState<string>(CHAT_FILTERS.ALL);
   const [screen, setScreen] = useState<ScreenState>(SCREEN_STATES.READY);
@@ -71,22 +92,25 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
   const [action, setAction] = useState<{ kind: MessageDialogAction; messageId: string } | null>(null);
   const [startOpen, setStartOpen] = useState(false);
   const [scenariosOpen, setScenariosOpen] = useState(false);
-  const [unreadFrom, setUnreadFrom] = useState<string | null>(null);
+  const [unreadFrom, setUnreadFrom] = useState<string | null>(() =>
+    linked?.unread ? firstUnreadMessageId(chat.model.messages, linked.id, linked.unread) : null,
+  );
+  // Arriving through a link opens the thread, which is what marks it read.
+  const readLinked = useEffectEvent(() => {
+    if (linked) {
+      chat.execute({ kind: CHAT_ACTIONS.OPEN, threadId: linked.id });
+    }
+  });
+  useEffect(() => {
+    readLinked();
+  }, []);
   const thread = chat.model.threads.find((item) => item.id === openId);
   const draft = (openId ? chat.drafts[openId] : undefined) ?? EMPTY_CHAT_DRAFT;
   const actionMessage = chat.model.messages.find((item) => item.id === action?.messageId && !item.hidden);
   function openThread(id: string) {
     const target = chat.model.threads.find((item) => item.id === id);
-    const unread = target?.unread ?? 0;
-    setUnreadFrom(
-      unread
-        ? (chat.model.messages
-            .filter((item) => item.threadId === id && item.sender === MESSAGE_SENDERS.PEER && !item.hidden)
-            .slice(-unread)[0]?.id ?? null)
-        : null,
-    );
+    setUnreadFrom(target?.unread ? firstUnreadMessageId(chat.model.messages, id, target.unread) : null);
     chat.execute({ kind: CHAT_ACTIONS.OPEN, threadId: id });
-    chat.setTyping(null);
     setOpenId(id);
   }
   function addMedia(media: ChatMedia[]) {
@@ -101,9 +125,16 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
     chat.updateDraft(openId, { media: [...draft.media, ...media] });
     return true;
   }
+  function startConversation(peerId: string) {
+    const result = chat.execute({ kind: CHAT_ACTIONS.START, peerId });
+    if (result.ok && result.threadId) {
+      openThread(result.threadId);
+      setStartOpen(false);
+    }
+  }
   function reset() {
     localMedia.clear();
-    chat.reset();
+    chat.resetSimulation();
     setOpenId(null);
     setInboxQuery("");
     setInboxFilter(CHAT_FILTERS.ALL);
@@ -113,6 +144,14 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
     setPicker(null);
     setUnreadFrom(null);
   }
+  const shown: ScreenState =
+    screen !== SCREEN_STATES.READY
+      ? screen
+      : initialThreadId && !linked && !linkDismissed
+        ? SCREEN_STATES.NOT_FOUND
+        : chat.model.threads.length
+          ? SCREEN_STATES.READY
+          : SCREEN_STATES.EMPTY;
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <header className="flex items-center justify-between gap-3">
@@ -125,6 +164,7 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
             variant="primary"
             size="sm"
             label={t("newConversation")}
+            isDisabled={!chat.contacts.length}
             icon={<Icon icon={MessageSquare} size="sm" />}
             onClick={() => setStartOpen(true)}
           />
@@ -135,6 +175,7 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
             size="sm"
             label={t("newConversation")}
             tooltip={t("newConversation")}
+            isDisabled={!chat.contacts.length}
             icon={<Icon icon={MessageSquare} size="sm" />}
             onClick={() => setStartOpen(true)}
           />
@@ -142,21 +183,33 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
       </header>
       <p className="text-xs text-fg-subtle">{t("previewShortNotice")}</p>
 
-      {screen === SCREEN_STATES.LOADING ? (
+      {shown === SCREEN_STATES.LOADING ? (
         <div aria-busy="true" className="grid gap-4 lg:grid-cols-3">
           <Skeleton className="h-96 rounded-card" />
           <Skeleton className="h-96 rounded-card lg:col-span-2" />
         </div>
-      ) : screen !== SCREEN_STATES.READY ? (
+      ) : shown !== SCREEN_STATES.READY ? (
         <EmptyState
-          title={t(`screens.${screen}`)}
-          description={t(`screenHints.${screen}`)}
+          title={t(`screens.${shown}`)}
+          description={t(`screenHints.${shown}`)}
           actions={
-            <Button
-              variant="primary"
-              label={t(screen === SCREEN_STATES.ERROR ? "retry" : "backToMessages")}
-              onClick={() => setScreen(SCREEN_STATES.READY)}
-            />
+            shown === SCREEN_STATES.EMPTY ? (
+              <Button
+                variant="primary"
+                label={t("newConversation")}
+                isDisabled={!chat.contacts.length}
+                onClick={() => setStartOpen(true)}
+              />
+            ) : (
+              <Button
+                variant="primary"
+                label={t(shown === SCREEN_STATES.ERROR ? "retry" : "backToMessages")}
+                onClick={() => {
+                  setScreen(SCREEN_STATES.READY);
+                  setLinkDismissed(true);
+                }}
+              />
+            )
           }
         />
       ) : (
@@ -217,13 +270,7 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
       >
         <summary className="cursor-pointer text-xs font-medium text-fg-muted">{t("scenarios")}</summary>
         {scenariosOpen ? (
-          <MessagingScenarios
-            chat={chat}
-            threadId={openId}
-            screen={screen}
-            onScreen={setScreen}
-            onReset={reset}
-          />
+          <MessagingScenarios chat={chat} screen={screen} onScreen={setScreen} onReset={reset} />
         ) : null}
       </details>
       {picker || preview || action || startOpen ? (
@@ -262,12 +309,9 @@ function MessagingWorkspace({ componentMessages }: { componentMessages: Messagin
           ) : null}
           {startOpen ? (
             <ChatContactPicker
-              threads={chat.model.threads}
+              contacts={chat.contacts}
               onClose={() => setStartOpen(false)}
-              onOpenThread={(id) => {
-                openThread(id);
-                setStartOpen(false);
-              }}
+              onPick={startConversation}
             />
           ) : null}
         </MessagingInternationalization>

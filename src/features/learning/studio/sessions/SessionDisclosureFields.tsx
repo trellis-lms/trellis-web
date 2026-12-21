@@ -22,10 +22,10 @@ export function SessionDisclosureFields({
 }) {
   const t = useTranslations("instructor.sessions");
   return (
-    <fieldset className="min-w-0 space-y-3 border-t border-border pt-4">
-      <legend className="text-base font-semibold">{t("visibilitySettings")}</legend>
+    <fieldset className="min-w-0 space-y-3">
+      <legend className="sr-only">{t("visibilitySettings")}</legend>
       <p className="text-xs leading-relaxed text-fg-muted">{t("releaseNote")}</p>
-      <section className="grid min-w-0 gap-3 sm:grid-cols-2">
+      <section className="grid min-w-0 gap-3 @md:grid-cols-2">
         {SESSION_CHANNELS.map((channel) => (
           <Selector
             key={channel}

@@ -41,9 +41,7 @@ export function SessionInsights({ session }: { session: AssessmentSession }) {
     scores.filter((s) => s >= MID_PERCENT && s < HIGH_PERCENT).length,
     scores.filter((s) => s >= HIGH_PERCENT).length,
   ];
-  const events = preview.model.activity.filter(
-    (a) => a.courseSlug === session.courseSlug && a.resourceId === session.id,
-  );
+  const events = preview.model.activity.filter((a) => a.resourceId === session.id);
   return (
     <section className="min-w-0 space-y-5">
       <p className="text-xs text-fg-muted">

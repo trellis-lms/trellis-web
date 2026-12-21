@@ -79,7 +79,7 @@
     "evaluations": "Đánh giá chất lượng AI",
     "analytics": "Phân tích học tập",
     "settings": "Cài đặt nền tảng",
-    "cohorts": "Nhóm học",
+    "cohorts": "Lớp",
     "privacy": "Yêu cầu quyền riêng tư",
     "flags": "Bật/tắt tính năng",
     "announcements": "Thông báo nền tảng",
@@ -130,7 +130,7 @@
     "createCourses": "Tạo bản nháp trong scope được cấp; không quản lý mọi khóa học.",
     "readAudit": "Xem bản ghi hoạt động bất biến trong phạm vi được phép.",
     "readOverview": "Xem số liệu snapshot và các mục cần xử lý được phép.",
-    "readGovernance": "Xem tổ chức, nhóm học, khóa và lịch sử enrollment trong scope.",
+    "readGovernance": "Xem tổ chức, lớp, khóa và lịch sử enrollment trong scope.",
     "manageGovernance": "Đình chỉ hoặc khôi phục quyền học theo chính sách.",
     "readPrivacy": "Theo dõi yêu cầu privacy, không xuất hoặc xóa dữ liệu.",
     "readSettings": "Xem cấu hình trong allowlist và mặc định an toàn.",
@@ -158,7 +158,7 @@
       "description": "Quyền khôi phục được bảo vệ. Preview không cho cấp role này."
     },
     "instructor": {
-      "name": "Giảng viên",
+      "name": "Giáo viên",
       "description": "Soạn khóa học trong scope; không tự có quyền admin."
     },
     "auditor": {
@@ -348,18 +348,18 @@
     "settingsNote": "Thay đổi ở đây chỉ để minh họa. Khôi phục giá trị trước đó sẽ thêm một mục lịch sử mới. Bật tính năng không tự cấp quyền sử dụng cho người dùng.",
     "organization": "Tổ chức",
     "owner": "Người phụ trách",
-    "cohorts": "Nhóm học",
-    "cohort": "Nhóm học",
+    "cohorts": "Lớp",
+    "cohort": "Lớp",
     "course": "Khóa học",
-    "instructor": "Giảng viên",
+    "instructor": "Giáo viên",
     "members": "Thành viên",
     "published": "Đã xuất bản",
     "draft": "Bản nháp",
     "detail": "Chi tiết tổ chức và khóa học",
     "restricted": "Tài khoản hạn chế hiển thị",
-    "lifecycleNote": "Tạm dừng quyền học sẽ ngăn học viên tiếp tục khóa học nhưng vẫn giữ bài đã làm. Chỉ có thể khôi phục khi tài khoản hoạt động và khóa học đã xuất bản.",
-    "cohortAssignments": "Phân công nhóm học & giảng viên",
-    "noCohort": "Chưa có nhóm học được gán cho khóa này.",
+    "lifecycleNote": "Tạm dừng quyền học sẽ ngăn học sinh tiếp tục khóa học nhưng vẫn giữ bài đã làm. Chỉ có thể khôi phục khi tài khoản hoạt động và khóa học đã xuất bản.",
+    "cohortAssignments": "Phân công lớp & giáo viên",
+    "noCohort": "Chưa có lớp được gán cho khóa này.",
     "enrollments": "Quyền học & lịch sử học tập",
     "noEnrollment": "Chưa có enrollment trong phạm vi này.",
     "entitlement": "Quyền học",
@@ -394,20 +394,30 @@
     "audience": "Đối tượng",
     "unavailable": "Chưa có thông tin",
     "severity": "Mức độ",
-    "enrollmentTarget": "{user} · {course}"
+    "enrollmentTarget": "{user} · {course}",
+    "clearFilters": "Xoá bộ lọc",
+    "module": "Module",
+    "modules": {
+      "access": "Tài khoản & quyền",
+      "content": "Nội dung",
+      "ai": "AI",
+      "operations": "Vận hành",
+      "settings": "Cài đặt"
+    },
+    "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}"
   },
   "workspaceViews": {
     "organizations": {
       "title": "Tổ chức",
-      "description": "Xem người phụ trách, nhóm học và phân công khóa học của tổ chức."
+      "description": "Xem người phụ trách, lớp và phân công khóa học của tổ chức."
     },
     "cohorts": {
-      "title": "Nhóm học",
-      "description": "Xem thành viên nhóm học, người hướng dẫn và khóa học được phân công."
+      "title": "Lớp",
+      "description": "Xem thành viên lớp, người hướng dẫn và khóa học được phân công."
     },
     "courses": {
       "title": "Quản trị khóa học",
-      "description": "Xem tình trạng khóa học và quản lý quyền học mà vẫn giữ bài đã làm của học viên."
+      "description": "Xem tình trạng khóa học và quản lý quyền học mà vẫn giữ bài đã làm của học sinh."
     }
   },
   "workspaceActions": {
@@ -633,7 +643,7 @@
     },
     "impacts": {
       "search": "Một số nội dung mới có thể chưa xuất hiện trong kết quả tìm kiếm.",
-      "progress": "Học viên có thể thấy tiến độ chưa cập nhật. Bài đã nộp vẫn được giữ.",
+      "progress": "Học sinh có thể thấy tiến độ chưa cập nhật. Bài đã nộp vẫn được giữ.",
       "library": "Một số tài liệu mới có thể chưa xuất hiện trong thư viện.",
       "announcements": "Một số người đọc có thể chưa nhận được thông báo mới nhất."
     },
@@ -667,7 +677,7 @@
   },
   "maintenance": {
     "title": "Chế độ bảo trì",
-    "description": "Tạm dừng truy cập và thông báo rõ tình hình cho học viên, giảng viên.",
+    "description": "Tạm dừng truy cập và thông báo rõ tình hình cho học sinh, giáo viên.",
     "controls": "Truy cập và thông báo",
     "active": "Đang bật bảo trì",
     "inactive": "Hệ thống đang mở",
@@ -675,7 +685,7 @@
     "noticeTitle": "Tiêu đề thông báo",
     "message": "Thông báo cho người truy cập",
     "limits": "Tiêu đề tối đa {title} ký tự. Thông báo tối đa {message} ký tự.",
-    "impact": "Khách, học viên và giảng viên sẽ thấy trang bảo trì. Admin tự nhập URL khu vực quản trị để đăng nhập.",
+    "impact": "Khách, học sinh và giáo viên sẽ thấy trang bảo trì. Admin tự nhập URL khu vực quản trị để đăng nhập.",
     "readOnly": "Chỉ tài khoản có quyền bảo trì mới được áp dụng thay đổi.",
     "save": "Lưu thay đổi",
     "openSite": "Mở website",
@@ -701,7 +711,7 @@
       "failed": "Chưa lưu được thay đổi. Nội dung đã nhập vẫn được giữ; vui lòng thử lại."
     },
     "access": "Quyền truy cập",
-    "recoveryHint": "Hệ thống đang bảo trì. Chỉ tài khoản quản trị được truy cập; tài khoản học viên và giảng viên vẫn sẽ thấy thông báo bảo trì.",
+    "recoveryHint": "Hệ thống đang bảo trì. Chỉ tài khoản quản trị được truy cập; tài khoản học sinh và giáo viên vẫn sẽ thấy thông báo bảo trì.",
     "backToNotice": "Về thông báo bảo trì",
     "verifying": "Đang xác minh quyền truy cập…",
     "unavailable": "Chưa xác minh được cấu hình · tạm chặn truy cập",
@@ -812,8 +822,8 @@
       "readOnly": "Bạn xem được vai trò của tài khoản này nhưng không thể thay đổi.",
       "names": {
         "platform-admin": "Quản trị nền tảng",
-        "instructor": "Giảng viên",
-        "learner": "Học viên",
+        "instructor": "Giáo viên",
+        "learner": "Học sinh",
         "staff": "Nhân sự",
         "notification-reader": "Người đọc thông báo",
         "notification-admin": "Quản trị thông báo"

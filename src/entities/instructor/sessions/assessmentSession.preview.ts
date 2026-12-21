@@ -1,13 +1,17 @@
 import { expireDueSessionAttempts } from "@/entities/learning/assessment/assessmentRuntime.lifecycle";
 import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionSourceFields } from "./assessmentSession.source";
-import { SESSION_OPERATOR } from "./assessmentSession.constants";
-import { applySessionOffline } from "./sessionOffline.preview";
+import { SESSION_LINK_ACTIONS, SESSION_OPERATOR } from "./assessmentSession.constants";
+import { applySessionLink, newLinkCode } from "./sessionLink.preview";
 import { applySessionResults } from "./sessionResults.preview";
 import { sessionActivity } from "./sessionActivity.preview";
 import { applySessionParticipants } from "./sessionParticipants.preview";
 import { withActivity } from "../learners/learnerManagement.preview";
-import { INSTRUCTOR_ERRORS as E, INSTRUCTOR_OUTCOMES as O } from "../model/instructor.constants";
+import {
+  INSTRUCTOR_ERRORS as E,
+  INSTRUCTOR_NOW,
+  INSTRUCTOR_OUTCOMES as O,
+} from "../model/instructor.constants";
 import {
   SESSION_ACTIONS as A,
   SESSION_STATES as S,
@@ -31,7 +35,15 @@ export function applySessionCommand(
   actor: InstructorActor,
 ): InstructorResult {
   if (!canManageSession(actor.persona)) return { ok: false, error: E.FORBIDDEN };
-  if (!command.confirmed || !command.reason.trim()) return { ok: false, error: E.REQUIRED };
+  // A reason explains a change to a live round. Creating a round, or opening one that is still draft
+  // or scheduled, changes nobody's work, so it needs none.
+  const needsReason = !(
+    command.kind === A.CREATE ||
+    command.kind === A.OPEN ||
+    command.kind === A.SCHEDULE ||
+    SESSION_LINK_ACTIONS.has(command.kind)
+  );
+  if (!command.confirmed || (needsReason && !command.reason.trim())) return { ok: false, error: E.REQUIRED };
   if (actor.outcome !== O.SUCCESS)
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   if (command.kind === A.CREATE) {
@@ -46,7 +58,7 @@ export function applySessionCommand(
       settings: structuredClone(command.settings),
       participants: [],
       releases: [],
-      receipts: [],
+      link: { code: newLinkCode(model), enabled: false },
     };
     if (!canReadSession(model, actor.persona, session, actor.userId))
       return { ok: false, error: E.NOT_FOUND };
@@ -65,7 +77,7 @@ export function applySessionCommand(
       alias: "",
       aliasHistory: [],
     }));
-    return {
+    const created: InstructorResult = {
       ok: true,
       model: withActivity(
         {
@@ -74,7 +86,6 @@ export function applySessionCommand(
           assessmentSessions: [...model.assessmentSessions, session],
         },
         {
-          courseSlug: session.courseSlug,
           action: A.CREATE,
           actor: actor.displayName ?? SESSION_OPERATOR,
           at: actor.now,
@@ -85,14 +96,28 @@ export function applySessionCommand(
         },
       ),
     };
+    if (!command.open) return created;
+    const opensLater =
+      Boolean(session.settings.opensAt) &&
+      Date.parse(session.settings.opensAt) > Date.parse(actor.now ?? INSTRUCTOR_NOW);
+    return applySessionCommand(
+      created.model,
+      {
+        kind: opensLater ? A.SCHEDULE : A.OPEN,
+        sessionId: session.id,
+        expectedRevision: session.revision,
+        reason: "",
+        confirmed: true,
+      },
+      actor,
+    );
   }
   const session = model.assessmentSessions.find(
     (s) => s.id === command.sessionId && canReadSession(model, actor.persona, s, actor.userId),
   );
   if (!session) return { ok: false, error: E.NOT_FOUND };
-  if (command.kind === A.OFFLINE && session.receipts.some((r) => r.packageId === command.packageId))
-    return applySessionOffline(model, session, command, actor);
   if (session.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
+  if (SESSION_LINK_ACTIONS.has(command.kind)) return applySessionLink(model, session, command);
   if (
     session.state === S.CANCELLED ||
     (session.state === S.ARCHIVED && command.kind !== A.RELEASE && command.kind !== A.INVALIDATE)
@@ -254,6 +279,5 @@ export function applySessionCommand(
     return applySessionParticipants(model, session, command, actor);
   if (command.kind === A.RELEASE || command.kind === A.INVALIDATE)
     return applySessionResults(model, session, command, actor);
-  if (command.kind === A.OFFLINE) return applySessionOffline(model, session, command, actor);
   return { ok: false, error: E.FORBIDDEN };
 }

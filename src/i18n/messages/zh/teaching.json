@@ -3,10 +3,7 @@
   "accountMenu": "打开账户菜单",
   "learn": "学习模式",
   "teach": "教学模式",
-  "switchMode": "切换学习或教学模式",
-  "currentMode": "当前模式",
   "context": "教学空间",
-  "activeContext": "空间：{context}",
   "contexts": {
     "personal": "个人教学",
     "examples": "机构示例 · 开发场景",
@@ -14,10 +11,9 @@
   },
   "settings": "账户设置",
   "signOut": "退出登录",
-  "sessionOnly": "模拟空间：在当前登录会话内切换页面时保留已保存的数据。刷新页面或退出登录将清除演示数据。",
   "unsaved": {
     "title": "离开未保存的内容？",
-    "description": "此表单有未保存的更改。请留下保存，或放弃此表单后继续。之前保存的数据仍保留在模拟空间中。",
+    "description": "此表单有未保存的更改。请留下保存，或放弃此表单后继续。之前保存的数据仍保留在您的工作区中。",
     "stay": "继续编辑",
     "leave": "放弃并继续"
   },
@@ -26,7 +22,7 @@
     "description": "使用学习时的同一账户进行私人教学。从班级或题目开始，无需先建课程、付费订阅或管理员批准。",
     "class": {
       "title": "创建第一个班级",
-      "description": "邀请学员，集中管理作业和学习进度。",
+      "description": "邀请学生，集中管理作业和学习进度。",
       "action": "我的班级"
     },
     "bank": {
@@ -36,7 +32,7 @@
     },
     "homework": {
       "title": "准备作业",
-      "description": "选择题目并设置学员查看反馈的时间。",
+      "description": "选择题目并设置学生查看反馈的时间。",
       "action": "作业"
     },
     "import": {
@@ -47,13 +43,11 @@
   },
   "classes": {
     "title": "我的班级",
-    "create": "创建私人班级",
+    "create": "创建新班级",
     "edit": "编辑班级",
     "save": "保存班级",
     "name": "班级名称",
     "description": "说明",
-    "optionalCourse": "关联课程（可选）",
-    "withoutCourse": "独立班级 · 无需课程",
     "noCourseRequired": "私人班级属于你的个人教学空间。无需建立机构或发布课程即可开始教学。",
     "cancel": "取消",
     "details": "班级详情",
@@ -61,11 +55,11 @@
     "archived": "已归档",
     "archive": "归档班级",
     "archiveNote": "此班级现在只读。邀请已撤销，学习结果仍保留。",
-    "personal": "个人班级",
-    "invitations": "学员邀请",
+    "personal": "班级",
+    "invitations": "学生邀请码",
     "invite": "创建邀请码",
-    "inviteNote": "模拟邀请码仅适用于本班级，按所示日期到期且只能使用一次。请分享给另一名符合条件的模拟学员；邀请码不会授予教学权限。",
-    "noInvitations": "暂无邀请。创建邀请码邀请第一名学员。",
+    "inviteNote": "邀请码仅适用于本班级，按所示日期到期且只能使用一次。请发给您想邀请的学生；邀请码不会授予教学权限。",
+    "noInvitations": "暂无邀请。创建邀请码邀请第一名学生。",
     "invitationStates": {
       "pending": "待接受",
       "accepted": "已接受",
@@ -76,32 +70,68 @@
     "copyCode": "复制邀请码",
     "copied": "已复制",
     "revoke": "撤销邀请",
-    "members": "学员（{count}）",
-    "noMembers": "暂无学员加入。接受邀请的学员将显示在此处。",
+    "members": "学生（{count}）",
+    "noMembers": "暂无学生加入。接受邀请的学生将显示在此处。",
     "remove": "移出班级",
-    "formerMembers": "曾加入的学员",
-    "retainedHistory": "移出学员或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
+    "formerMembers": "曾加入的学生",
+    "retainedHistory": "移出学生或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
     "confirm": "确认",
     "clock": "邀请日期 · 示例场景",
-    "clockInitial": "初始示例日期",
-    "clockLater": "较晚示例日期 · 邀请已过期",
-    "descriptionIntro": "创建并管理你的私人班级、邀请和学员。",
-    "copyUnavailable": "无法访问剪贴板。请直接选中并复制显示的邀请码。"
+    "descriptionIntro": "管理每个班级的学生、邀请码和作答成绩。",
+    "noDescription": "暂无班级描述",
+    "standalone": "独立班级",
+    "liveRounds": "{count} 次布置进行中",
+    "stats": {
+      "students": "学生",
+      "rounds": "布置次数",
+      "average": "平均分",
+      "submissionRate": "交卷率"
+    },
+    "memberScore": "分数",
+    "gradeValue": "{score, number, ::.#}/10",
+    "submissionRate": "交卷率",
+    "percent": "{value}%",
+    "noRoundsYet": "尚未给本班布置试卷",
+    "more": "+{count}",
+    "pendingPapers": "{count} 份待批改",
+    "lastActivity": "最近交卷 {time}",
+    "totalsLabel": "全部班级概览",
+    "totals": {
+      "students": "在读学生",
+      "pending": "待批改答卷",
+      "invites": "有效邀请码"
+    },
+    "tabs": {
+      "active": "授课中（{count}）",
+      "archived": "已归档（{count}）"
+    },
+    "search": "按班级名称或描述搜索",
+    "noMatches": "没有符合的班级",
+    "noMatchesNote": "换个关键词或查看另一个标签。",
+    "emptyTitle": "你还没有班级",
+    "emptyNote": "创建班级，把邀请码发给学生，再给全班布置试卷。",
+    "teacher": "教师：{name}",
+    "assignExam": "给本班布置试卷",
+    "students": "学生（{count}）",
+    "lastSubmitted": "最近交卷 {time}",
+    "neverSubmitted": "尚未交卷",
+    "handedIn": "已交 {submitted}/{total}",
+    "formerCount": "{count} 名已离班学生",
+    "formerRow": "{name} · {date} 离班",
+    "roundsTitle": "本班的布置",
+    "noRounds": "尚未布置试卷。打开一份试卷并选择“布置试卷”。",
+    "openInvites": "{count} 个有效",
+    "courseTitle": "关联课程"
   },
   "enrollment": {
-    "title": "加入私人班级",
-    "description": "输入导师分享的邀请码。加入仅授予学员访问权限；班级所有者不能以学员身份加入自己的班级。",
+    "title": "加入班级",
+    "description": "输入老师分享的邀请码。加入仅授予学生访问权限；班级所有者不能以学生身份加入自己的班级。",
     "code": "邀请码",
     "join": "加入班级",
-    "joined": "你已加入班级，导师现在可以看到你的成员身份。",
-    "teacher": "导师：{name}",
+    "joined": "你已加入班级，老师现在可以看到你的成员身份。",
+    "teacher": "教师：{name}",
     "archived": "班级已归档，现有学习历史仍保留。"
   },
-  "emptyCourses": {
-    "title": "暂无课程",
-    "description": "需要系统课程时再创建课程。你现在即可创建私人班级，无需先建课程。"
-  },
-  "mockNotice": "个人教学模拟 · 在当前登录会话中切换学习和教学时保留已保存的数据。",
   "banks": {
     "title": "你的题库",
     "description": "为任何学科创建可重复使用的题目。题库无需关联课程。",
@@ -113,7 +143,6 @@
     "questions": "{count} 道题目",
     "empty": "创建你的第一个题库",
     "bank": "题库",
-    "withoutCourse": "不关联课程",
     "topic": "主题（可选）",
     "objective": "学习目标（可选）",
     "noLanguage": "不适用语言学科",
@@ -121,28 +150,22 @@
     "subjectFilter": "按学科筛选",
     "topicFilter": "按主题筛选",
     "allDifficulties": "所有难度",
-    "subjectRequired": "请输入学科或选择语言。",
-    "courseDescription": "为任何学科创建私人课程。语言等级为可选项，仅适用于语言学习。",
-    "courseTitlePlaceholder": "例如：代数基础",
-    "languageStudy": "语言学科（可选）",
     "emptyQuestions": "此题库暂无题目",
     "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
   },
   "overview": "我的概览",
   "home": {
     "title": "教学首页",
-    "description": "在此查看您的课程、待批改作业和课堂安排。",
+    "description": "在此查看您的班级、待批改作业和已布置的试卷。",
     "create": {
-      "course": "创建课程",
       "class": "创建班级",
-      "test": "创建测验"
+      "test": "编写试卷"
     },
     "emptyTitle": "开始您的教学之旅",
-    "emptyDescription": "创建第一个课程、班级或测验，无需管理员审批。",
-    "courses": "我的课程",
+    "emptyDescription": "创建第一个班级或试卷，无需管理员审批。",
     "grading": "待批改",
-    "sessions": "今日课堂",
+    "sessions": "今日开放的试卷",
     "today": "今天",
-    "noSessions": "今天没有安排课堂。"
+    "noSessions": "今天没有按计划开放的试卷。"
   }
 }

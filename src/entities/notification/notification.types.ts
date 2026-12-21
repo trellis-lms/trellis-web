@@ -1,3 +1,5 @@
+import type { NotificationContentRequest } from "@/shared/api/generated/model/notificationContentRequest";
+import type { NotificationView as NotificationViewDto } from "@/shared/api/generated/model/notificationView";
 import type { NotificationPage as NotificationPageDto } from "@/shared/api/generated/model/notificationPage";
 import type { NotificationSummary as NotificationSummaryDto } from "@/shared/api/generated/model/notificationSummary";
 import type { NotificationDetailQuery } from "@/shared/graphql/generated/graphql";
@@ -18,3 +20,9 @@ export type NotificationListParams = {
   query?: string;
   audience?: NotificationAudience;
 };
+
+/** The full notice REST returns, with the `version` that `If-Match` needs. */
+export type NotificationView = NotificationViewDto;
+
+/** What a manager writes: the body of create and update. */
+export type NotificationContent = NotificationContentRequest;

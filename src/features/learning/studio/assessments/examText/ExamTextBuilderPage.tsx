@@ -1,6 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
@@ -75,7 +83,7 @@ import { ExamFlashcardDeck } from "./ExamFlashcardDeck";
 import { ExamGamesHub } from "./games/ExamGamesHub";
 import { ExamQuestionCard } from "./ExamQuestionCard";
 import { ExamInfoDialog, ExamPointsDialog } from "./ExamSettingsDialogs";
-import { ExamSummaryDialog } from "./ExamSummaryDialog";
+import { ExamSummaryDialog, type SavedExam } from "./ExamSummaryDialog";
 import { ExamTextEditor, type ExamEditorHandle } from "./ExamTextEditor";
 
 const PANES = { EXAM: "exam", TEXT: "text" } as const;
@@ -100,7 +108,14 @@ const questionAt = (draft: ExamDraft, line: number | null) =>
   line === null ? undefined : draft.questions.find((item) => line >= item.startLine && line <= item.endLine);
 const cardId = (question: ExamQuestion) => `exam-question-${question.key}`;
 
-export function ExamTextBuilderPage() {
+type ExamTextBuilderProps = {
+  /** A sample exam to open instead of an empty page, so its review games are one click away. */
+  initialExam?: { title: string; subject: string; text: string };
+  /** The saved exam this text revises: saving then makes its next version instead of a new exam. */
+  revising?: SavedExam;
+};
+
+export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderProps) {
   const t = useTranslations("examBuilder");
   const feedback = useMutationFeedback<string>({
     success: (message) => message,
@@ -109,9 +124,13 @@ export function ExamTextBuilderPage() {
   const notify = (message: string) => feedback.onSuccess(message);
   const fail = (message: string) => feedback.onError(message);
 
-  const [text, setText] = useState("");
-  const [title, setTitle] = useState("");
-  const [info, setInfo] = useState(DEFAULT_INFO);
+  const [text, setText] = useState(initialExam?.text ?? "");
+  const [title, setTitle] = useState(initialExam?.title ?? "");
+  const [info, setInfo] = useState<ExamInfo>(
+    initialExam ? { ...DEFAULT_INFO, subject: initialExam.subject } : DEFAULT_INFO,
+  );
+  const [saved, setSaved] = useState<SavedExam | null>(revising ?? null);
+  const draftId = useId();
   const [cursorLine, setCursorLine] = useState<number | null>(null);
   const [dialog, setDialog] = useState<ExamDialog | null>(null);
   const [pane, setPane] = useState<Pane>(PANES.EXAM);
@@ -710,11 +729,15 @@ export function ExamTextBuilderPage() {
         <ExamSummaryDialog
           title={title || t("titlePlaceholder")}
           draft={draft}
+          info={info}
+          draftId={draftId}
+          saved={saved}
           onReveal={reveal}
           onClose={() => setDialog(null)}
-          onSave={() => {
+          onSaved={(next, message) => {
+            setSaved(next);
             setDialog(null);
-            notify(t("summary.saved"));
+            notify(message);
           }}
         />
       ) : null}

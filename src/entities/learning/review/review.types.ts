@@ -1,0 +1,161 @@
+import type {
+  CARD_KINDS,
+  DECK_KINDS,
+  REVIEW_ACTIONS,
+  REVIEW_RATINGS,
+  REVIEW_STATES,
+  STATE_BUCKETS,
+  WORD_SORTS,
+} from "./review.constants";
+
+export type ReviewRating = (typeof REVIEW_RATINGS)[keyof typeof REVIEW_RATINGS];
+export type ReviewState = (typeof REVIEW_STATES)[keyof typeof REVIEW_STATES];
+export type CardKind = (typeof CARD_KINDS)[keyof typeof CARD_KINDS];
+export type ReviewAction = (typeof REVIEW_ACTIONS)[keyof typeof REVIEW_ACTIONS];
+export type StateBucket = (typeof STATE_BUCKETS)[keyof typeof STATE_BUCKETS];
+export type DeckKind = (typeof DECK_KINDS)[keyof typeof DECK_KINDS];
+export type WordSort = (typeof WORD_SORTS)[keyof typeof WORD_SORTS];
+
+/**
+ * A sentence a word was saved from. A card keeps every one, so the same word is met in several contexts.
+ * A video source carries `lessonId`; an exam key term carries `assessmentId` and the term's id, which is
+ * how the result page knows the term is already in the learner's cards.
+ */
+export type ReviewSource = {
+  text: string;
+  lessonId: string | null;
+  assessmentId: string | null;
+  keyTermId: string | null;
+  cueIndex: number | null;
+  startSeconds: number | null;
+};
+
+/** What the scheduler owns: it is the only part of a card an answer changes. */
+export type CardSchedule = {
+  state: ReviewState;
+  /** UTC instant. */
+  due: string;
+  stability: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  lastReviewedAt: string | null;
+  learningStep: number;
+  scheduledDays: number;
+};
+
+export type ReviewCard = CardSchedule & {
+  id: string;
+  learnerId: string;
+  /** The form the learner saved ("passions"). */
+  surface: string;
+  /** The base form ("passion"): one card per learner and lemma. */
+  lemma: string;
+  meaning: string;
+  partOfSpeech: string | null;
+  /** The spoken language, for the voice and the lemma rule. */
+  language: string;
+  deckId: string;
+  sources: ReviewSource[];
+  note: string;
+  createdAt: string;
+  /** The state a suspended card returns to. */
+  resumeState: ReviewState | null;
+  /** Buried cards stay out of the queue until this instant (the next study day). */
+  buriedUntil: string | null;
+  revision: number;
+};
+
+export type ReviewLog = {
+  /** The client's id for this answer, so a retried request is recorded once. */
+  clientReviewId: string;
+  learnerId: string;
+  cardId: string;
+  word: string;
+  stateBefore: ReviewState;
+  rating: ReviewRating;
+  reviewedAt: string;
+  elapsedDays: number;
+  scheduledDays: number;
+  dueAfter: string;
+  durationMs: number;
+  algorithmVersion: string;
+  /** What the card looked like before the answer; what "Undo" puts back. Null for history imported without it. */
+  before: CardSchedule | null;
+};
+
+export type ReviewAnswerCommand = {
+  cardId: string;
+  clientReviewId: string;
+  rating: ReviewRating;
+  expectedRevision: number;
+  durationMs: number;
+  /** Computed by the scheduler in the session; the backend does this itself later. */
+  after: CardSchedule;
+};
+
+export type SavedWordInput = {
+  surface: string;
+  meaning: string;
+  language: string;
+  deckId: string;
+  source: ReviewSource;
+  partOfSpeech?: string | null;
+};
+
+export type DayReviews = {
+  /** `YYYY-MM-DD` of the study day. */
+  day: string;
+  total: number;
+  byRating: Record<ReviewRating, number>;
+  minutes: number;
+};
+
+export type DayDue = { day: string; count: number };
+
+export type BatchSummary = {
+  done: number;
+  again: number;
+  durationMs: number;
+  /** Share of answers on review cards rated good or easy, or null when the batch had none. */
+  retention: number | null;
+  nextDue: string | null;
+  streak: number;
+};
+
+/** The two lists a learner's review lives in; the instructor preview store holds them next to the lessons. */
+export type ReviewStore = { reviewCards: ReviewCard[]; reviewLogs: ReviewLog[] };
+
+/** Where a card comes from, with what is waiting in it. `title` is null for the learner's own deck (the page names it). */
+export type ReviewDeck = {
+  id: string;
+  kind: DeckKind;
+  title: string | null;
+  due: number;
+  fresh: number;
+  total: number;
+};
+
+export type WordFilter = {
+  query: string;
+  /** A card state, or empty for every state. */
+  state: ReviewState | "";
+  deckId: string;
+  forgetfulOnly: boolean;
+  sort: WordSort;
+};
+
+/** What the learner may change on a card by hand. */
+export type CardEdit = { meaning: string; note: string };
+
+/** The home's numbers in one place, so every block reads the same moment. */
+export type ReviewOverview = {
+  due: number;
+  fresh: number;
+  minutes: number;
+  streak: number;
+  retention: number | null;
+  buckets: Record<StateBucket, number>;
+  total: number;
+  nextDue: string | null;
+};

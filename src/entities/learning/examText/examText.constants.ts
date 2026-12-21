@@ -57,3 +57,13 @@ export const EXAM_UPLOAD = {
   TEXT_EXTENSION: ".txt",
   MAX_BYTES: 1_000_000,
 } as const;
+
+/** Why a question cannot go into the question bank; each value is also an i18n key segment. */
+export const EXAM_BANK_ISSUES = {
+  UNSUPPORTED: "unsupported",
+  INVALID: "invalid",
+} as const;
+/** The save-time failure that is not a backend error: some questions cannot be stored yet. */
+export const EXAM_SAVE_ERRORS = { QUESTIONS: "examQuestions" } as const;
+/** Prefix of the idempotency key that tags the bank questions created from one builder session. */
+export const EXAM_CREATION_KEY_PREFIX = "exam-text";

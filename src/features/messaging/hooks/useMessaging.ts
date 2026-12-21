@@ -2,18 +2,31 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CHAT_ACTIONS, CHAT_DELAY_MS, CHAT_ERRORS } from "@/entities/messaging/messaging.constants";
-import { createMessagingModel, EMPTY_CHAT_DRAFT } from "@/entities/messaging/messaging.fixtures";
-import { applyChatCommand } from "@/entities/messaging/messaging.preview";
-import type { ChatCommand, ChatDraft, ChatError, MessagingModel } from "@/entities/messaging/messaging.types";
+import { EMPTY_CHAT_DRAFT } from "@/entities/messaging/messaging.fixtures";
+import { nextChatTime } from "@/entities/messaging/messaging.preview";
+import { contactsOf, messagingView } from "@/entities/messaging/messaging.selectors";
+import type { ChatCommand, ChatDraft, ChatError } from "@/entities/messaging/messaging.types";
+import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
+import type { AreaId } from "@/shared/navigation/appAreas.types";
+import { useInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 
-export function useMessaging() {
-  const [model, setModel] = useState(createMessagingModel);
-  const current = useRef(model);
+/**
+ * The viewer's messages on the shared sample store: the teacher in the teaching area, the signed-in
+ * student in the learning area. Only the draft, the connection switches and the last error are local.
+ */
+export function useMessaging(area: AreaId) {
+  const preview = useInstructorPreview();
+  const viewerId = area === AREA_IDS.INSTRUCTOR ? preview.userId : preview.learnerIdentity.id;
+  const model = messagingView(
+    preview.model,
+    viewerId,
+    nextChatTime(preview.model.messaging, preview.classNow),
+  );
+  const contacts = contactsOf(preview.model, viewerId);
   const [drafts, setDrafts] = useState<Record<string, ChatDraft>>({});
   const [online, setOnline] = useState(true);
   const [failNext, setFailNext] = useState(false);
   const [error, setError] = useState<ChatError | null>(null);
-  const [typing, setTyping] = useState<string | null>(null);
   const generation = useRef(0);
   useEffect(
     () => () => {
@@ -23,14 +36,8 @@ export function useMessaging() {
   );
 
   function execute(command: ChatCommand) {
-    const result = applyChatCommand(current.current, command);
-    if (result.ok) {
-      current.current = result.model;
-      setModel(result.model);
-      setError(null);
-    } else {
-      setError(result.error);
-    }
+    const result = preview.applyChat(command, viewerId);
+    setError(result.ok ? null : result.error);
     return result;
   }
   function updateDraft(threadId: string, change: Partial<ChatDraft>) {
@@ -72,19 +79,14 @@ export function useMessaging() {
       void finish(messageId, success);
     }
   }
-  function reset() {
-    generation.current += 1;
-    const next: MessagingModel = createMessagingModel();
-    current.current = next;
-    setModel(next);
-    setDrafts({});
+  function resetSimulation() {
     setOnline(true);
     setFailNext(false);
-    setTyping(null);
     setError(null);
   }
   return {
     model,
+    contacts,
     drafts,
     updateDraft,
     execute,
@@ -96,9 +98,7 @@ export function useMessaging() {
     setOnline,
     failNext,
     setFailNext,
-    typing,
-    setTyping,
-    reset,
+    resetSimulation,
   };
 }
 export type MessagingController = ReturnType<typeof useMessaging>;
