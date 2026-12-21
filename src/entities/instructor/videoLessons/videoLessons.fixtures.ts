@@ -120,6 +120,10 @@ function lessonFor(
   );
 }
 
+/** After Minh Anh's last practice and before "now", so the bell has one reminder to show. */
+const REMINDED_AT = "2026-12-03T00:30:00Z";
+const REMINDER_TEXT = "Em còn phần nghe chép chưa làm. Nhớ hoàn thành trước hạn nhé.";
+
 export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
   if (!model.teachingCohorts.some((cohort) => cohort.id === STORY.CLASS_READING)) return model;
   let next = lessonFor(model, STORY.SINTEL, SINTEL_KEY_CUES, owner);
@@ -174,7 +178,26 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       unwrap(applyVideoProgress(current, command, learnerId, STORY.WORKED_AT)),
     next,
   );
-  return addReviewStory(addAuthoringLessons(addIeltsLessons(worked, owner), owner));
+  const reminded = unwrap(
+    applyVideoLessonCommand(
+      worked,
+      {
+        kind: A.REMIND,
+        lessonId: tears.id,
+        assignmentId,
+        studentIds: [STUDENTS.MINH_ANH],
+        text: REMINDER_TEXT,
+      },
+      {
+        persona: INSTRUCTOR_PERSONAS.PERSONAL,
+        outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+        userId: owner.id,
+        displayName: owner.name,
+        now: REMINDED_AT,
+      },
+    ),
+  );
+  return addReviewStory(addAuthoringLessons(addIeltsLessons(reminded, owner), owner));
 }
 
 const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";

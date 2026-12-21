@@ -289,12 +289,13 @@
       "title": "Nhắc học sinh làm bài",
       "to": "Gửi cho",
       "text": "Lời nhắn",
-      "message": "Em nhớ làm bài học video “{title}” nhé. Hạn là {due}. Vướng chỗ nào thì nhắn lại cho thầy cô.",
-      "note": "Mỗi em nhận một tin nhắn riêng.",
+      "message": "Em nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
+      "note": "Mỗi em thấy lời nhắc ở chuông thông báo.",
       "cancel": "Huỷ",
       "send": "Gửi cho {count} em",
       "sent": "Đã nhắc {count} em.",
-      "failed": "Chưa gửi được cho {count} em. Hãy thử lại."
+      "failed": "Chưa gửi được cho {count} em. Hãy thử lại.",
+      "last": "Bạn đã nhắc lần gần nhất {at}."
     },
     "weak": {
       "title": "Câu cả lớp còn yếu",

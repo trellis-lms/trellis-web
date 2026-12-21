@@ -54,15 +54,17 @@ export function WordListContent() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex min-w-0 flex-col gap-2">
-        <span className="self-start">
-          <Button
-            size="sm"
-            variant="ghost"
-            label={topic ? tTopics("backToAll") : t("back")}
-            icon={<Icon icon={ArrowLeft} size="sm" />}
-            href={topic ? LEARNING_ROUTES.reviewWords : LEARNING_ROUTES.review}
-          />
-        </span>
+        {topic ? (
+          <span className="self-start">
+            <Button
+              size="sm"
+              variant="ghost"
+              label={tTopics("backToAll")}
+              icon={<Icon icon={ArrowLeft} size="sm" />}
+              href={LEARNING_ROUTES.reviewWords}
+            />
+          </span>
+        ) : null}
         <div className="flex min-w-0 flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold">

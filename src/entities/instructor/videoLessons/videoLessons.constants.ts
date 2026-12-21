@@ -7,6 +7,8 @@ export const VIDEO_LESSON_ACTIONS = {
   /** Drops unsaved edits; a lesson never saved goes away with them. */
   DISCARD: "discard",
   ASSIGN: "assign",
+  /** Nudges students of an assignment who have not finished; it reaches them in the bell. */
+  REMIND: "remind",
 } as const;
 
 /** Why a caption deserves a second look. Each value is also an i18n key segment. */
@@ -44,6 +46,7 @@ export const VIDEO_LESSON_LIMITS = {
   WORDS: 30,
   WORD: 60,
   MEANING: 200,
+  REMINDER: 500,
 } as const;
 
 /** Where a student stands on one assignment, as the teacher's roster shows it. */

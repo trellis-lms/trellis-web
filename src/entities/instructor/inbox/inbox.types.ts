@@ -15,6 +15,8 @@ export type InboxItem = {
   subject: string;
   /** Where it happened: the class, or the round's exam. */
   context?: string;
+  /** What the teacher wrote, on a reminder. */
+  note?: string;
   /** A new message: whether it came in a class thread or a 1:1 thread. */
   detail?: ConversationKind;
 };

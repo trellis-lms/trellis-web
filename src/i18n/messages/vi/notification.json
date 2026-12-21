@@ -45,7 +45,8 @@
       "handIn": "{subject} nộp bài, đang chờ chấm",
       "roundOpened": "Bài mới được giao: {subject}",
       "resultReleased": "Đã có kết quả: {subject}",
-      "newMessage": "{detail, select, direct {{subject} đã gửi tin nhắn cho bạn} other {{subject} đã gửi tin nhắn trong {context}}}"
+      "newMessage": "{detail, select, direct {{subject} đã gửi tin nhắn cho bạn} other {{subject} đã gửi tin nhắn trong {context}}}",
+      "reminder": "Giáo viên nhắc bạn làm bài: {subject}"
     },
     "readLabel": "Trạng thái đọc",
     "kindLabel": "Loại thông báo",
@@ -59,7 +60,8 @@
       "handIn": "Bài nộp chờ chấm",
       "roundOpened": "Bài mới được giao",
       "resultReleased": "Kết quả đã công bố",
-      "newMessage": "Tin nhắn mới"
+      "newMessage": "Tin nhắn mới",
+      "reminder": "Lời nhắc của giáo viên"
     },
     "groups": {
       "today": "Hôm nay",
@@ -68,7 +70,7 @@
     },
     "noneUnread": "Bạn đã đọc hết thông báo.",
     "emptyNote": "Khi có bài mới, kết quả hay bài nộp, thông báo sẽ hiện ở đây.",
-    "pageNoteStudent": "Bài được giao và kết quả của bạn.",
+    "pageNoteStudent": "Bài được giao, kết quả và lời nhắc của giáo viên.",
     "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm."
   },
   "admin": {

@@ -65,7 +65,8 @@
     "adminPrivacy": "隐私请求",
     "adminFlags": "功能开关",
     "adminAnnouncements": "平台公告",
-    "settings": "设置"
+    "settings": "设置",
+    "vocabulary": "单词"
   },
   "groups": {
     "selfStudy": "自主学习",

@@ -48,6 +48,8 @@ export type VideoLesson = VideoLessonDraft & {
   revision: number;
 };
 
+export type VideoReminder = { studentIds: string[]; text: string; at: string };
+
 /** One time the lesson was given to one or more classes. */
 export type VideoAssignment = {
   id: string;
@@ -60,6 +62,8 @@ export type VideoAssignment = {
   quizSessionId?: string;
   /** The content this class works on, kept from the moment the teacher saved a newer version of the lesson. */
   pinned?: VideoLessonDraft;
+  /** Oldest first. */
+  reminders?: VideoReminder[];
   createdAt: string;
 };
 
@@ -88,6 +92,13 @@ export type VideoLessonCommand =
   | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE_DRAFT; lessonId: string; content: VideoLessonDraft }
   | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE; lessonId: string; content: VideoLessonDraft }
   | { kind: typeof VIDEO_LESSON_ACTIONS.DISCARD; lessonId: string }
+  | {
+      kind: typeof VIDEO_LESSON_ACTIONS.REMIND;
+      lessonId: string;
+      assignmentId: string;
+      studentIds: string[];
+      text: string;
+    }
   | {
       kind: typeof VIDEO_LESSON_ACTIONS.ASSIGN;
       lessonId: string;

@@ -26,6 +26,7 @@ export const APP_AREAS: readonly AreaDef[] = [
     entry: null,
     routes: [
       { prefix: LEARNING_ROUTES.learn, feature: "learning" },
+      { prefix: LEARNING_ROUTES.learnMessages, feature: "messaging" },
       { prefix: VIDEO_STUDY_ROUTES.library, feature: "video" },
       { prefix: NOTIFICATION_ROUTES.notifications, feature: null },
       { prefix: AUTH_ROUTES.account, feature: null },
@@ -53,6 +54,12 @@ export const APP_AREAS: readonly AreaDef[] = [
             icon: "listChecks",
             matchDescendants: true,
           },
+          {
+            labelKey: "vocabulary",
+            href: LEARNING_ROUTES.reviewWords,
+            icon: "library",
+            matchDescendants: true,
+          },
           { labelKey: "messages", href: LEARNING_ROUTES.learnMessages, icon: "messageSquare", hasDot: true },
         ],
       },
@@ -74,7 +81,10 @@ export const APP_AREAS: readonly AreaDef[] = [
   {
     id: AREA_IDS.INSTRUCTOR,
     entry: null,
-    routes: [{ prefix: STUDIO_ROUTES.studio, feature: "studio" }],
+    routes: [
+      { prefix: STUDIO_ROUTES.studio, feature: "studio" },
+      { prefix: STUDIO_ROUTES.studioMessages, feature: "messaging" },
+    ],
     groups: [
       {
         titleKey: null,

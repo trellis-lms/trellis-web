@@ -65,7 +65,8 @@
     "adminPrivacy": "Privacy requests",
     "adminFlags": "Feature availability",
     "adminAnnouncements": "Announcements",
-    "settings": "Settings"
+    "settings": "Settings",
+    "vocabulary": "Vocabulary"
   },
   "groups": {
     "selfStudy": "Self-study",

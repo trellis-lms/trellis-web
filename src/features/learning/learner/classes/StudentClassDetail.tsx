@@ -8,6 +8,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { MessageSquare } from "@/ui/icons/lucide";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -94,14 +95,18 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
               <Avatar name={group.instructorName} size="md" />
               <span className="min-w-0 font-medium break-words">{group.instructorName}</span>
             </span>
-            <p className="text-xs text-fg-muted">{t("detail.teacherNote")}</p>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Icon icon={MessageSquare} size="sm" />}
-              label={t("detail.message")}
-              href={LEARNING_ROUTES.learnMessages}
-            />
+            {isReleaseRouteAvailable(LEARNING_ROUTES.learnMessages) ? (
+              <>
+                <p className="text-xs text-fg-muted">{t("detail.teacherNote")}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={<Icon icon={MessageSquare} size="sm" />}
+                  label={t("detail.message")}
+                  href={LEARNING_ROUTES.learnMessages}
+                />
+              </>
+            ) : null}
           </section>
           <section className="space-y-3 rounded-card border border-border bg-surface p-5">
             <h2 className="text-sm font-semibold text-fg-muted">

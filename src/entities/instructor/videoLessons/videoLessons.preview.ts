@@ -110,6 +110,42 @@ function saveLesson(
   );
 }
 
+/** Only students the assignment reaches can be reminded of it. */
+function remind(
+  model: InstructorModel,
+  lesson: VideoLesson,
+  command: Extract<VideoLessonCommand, { kind: typeof A.REMIND }>,
+  now: string,
+): InstructorResult {
+  const assignment = model.videoAssignments.find(
+    (item) => item.id === command.assignmentId && item.lessonId === lesson.id,
+  );
+  if (!assignment) return { ok: false, error: E.NOT_FOUND };
+  const text = command.text.trim();
+  const reachable = new Set(
+    model.teachingCohorts
+      .filter((cohort) => assignment.cohortIds.includes(cohort.id))
+      .flatMap((cohort) => cohort.members.map((member) => member.id)),
+  );
+  if (
+    !text ||
+    text.length > LIMITS.REMINDER ||
+    !command.studentIds.length ||
+    !command.studentIds.every((id) => reachable.has(id))
+  )
+    return { ok: false, error: E.REQUIRED };
+  const reminder = { studentIds: [...new Set(command.studentIds)], text, at: now };
+  return {
+    ok: true,
+    model: {
+      ...model,
+      videoAssignments: model.videoAssignments.map((item) =>
+        item.id === assignment.id ? { ...item, reminders: [...(item.reminders ?? []), reminder] } : item,
+      ),
+    },
+  };
+}
+
 /** The teacher's writes: create a lesson from a transcript, then give it to classes. Owner only. */
 export function applyVideoLessonCommand(
   model: InstructorModel,
@@ -160,6 +196,7 @@ export function applyVideoLessonCommand(
     return withLesson(model, saved);
   }
   if (command.kind === A.SAVE) return saveLesson(model, lesson, command.content, now);
+  if (command.kind === A.REMIND) return remind(model, lesson, command, now);
   if (lesson.isDraft) return { ok: false, error: E.REQUIRED };
   const owned = new Set(
     model.teachingCohorts

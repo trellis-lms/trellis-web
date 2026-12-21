@@ -8,6 +8,8 @@ export const RELEASE_FEATURES = {
   adminPreview: process.env.NEXT_PUBLIC_FEATURE_ADMIN_PREVIEW === "true",
   // Video is integrated end to end: on unless explicitly set to false.
   video: process.env.NEXT_PUBLIC_FEATURE_VIDEO !== "false",
+  // Hidden until after go-live; reminders reach students through the bell instead.
+  messaging: process.env.NEXT_PUBLIC_FEATURE_MESSAGING === "true",
   catalog: process.env.NEXT_PUBLIC_FEATURE_CATALOG === "true",
   registration: process.env.NEXT_PUBLIC_FEATURE_REGISTRATION === "true",
   passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY === "true",
