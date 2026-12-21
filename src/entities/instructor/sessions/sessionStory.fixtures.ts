@@ -12,6 +12,11 @@ import {
   MOCK_NETWORK,
   SUBMIT_KINDS,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import {
+  WEB_KEY_TERMS,
+  WRITING_KEY_TERMS,
+  withKeyTerms,
+} from "@/entities/learning/assessment/examKeyTerms.fixtures";
 import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { CLIENT_DEVICE_TYPES, type ClientLabel } from "@/shared/lib/clientLabel";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
@@ -31,6 +36,7 @@ import {
 } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import type { QuestionPayload } from "@/entities/learning/assessment/question.types";
 import { QUESTION_DIFFICULTIES } from "@/entities/learning/studio/studio.constants";
+import { READING_EXAM, READING_OPTION_LETTERS } from "@/entities/learning/assessment/groupedExam.fixtures";
 import { SAMPLE_EXAMS, type SampleExam } from "@/entities/learning/examText/examText.fixtures";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import {
@@ -41,8 +47,14 @@ import {
 } from "../model/instructor.constants";
 import { applySessionCommand } from "./assessmentSession.preview";
 import { participantResult } from "./assessmentSession.selectors";
+import { attemptOrderFor } from "@/entities/learning/assessment/attemptOrder.preview";
 import { defaultSessionSettings, sessionModePreset } from "./assessmentSession.defaults";
-import { SESSION_ACTIONS as A, SESSION_DEFAULTS, SESSION_MODES } from "./assessmentSession.constants";
+import {
+  SESSION_ACTIONS as A,
+  SESSION_DEFAULTS,
+  SESSION_GROUP_ORDER,
+  SESSION_MODES,
+} from "./assessmentSession.constants";
 import type {
   InstructorActor,
   InstructorModel,
@@ -244,12 +256,90 @@ export function withWritingExam(
   };
 }
 
+/** The one sample exam made of passages: each passage is a group of questions with its skill. */
+export function withReadingExam(
+  model: InstructorModel,
+  bankId: string,
+  actor: InstructorActor,
+): { model: InstructorModel; source: AssessmentSource } {
+  let next = model;
+  const revisionIds: string[] = [];
+  READING_EXAM.passages.forEach((group) => {
+    group.questions.forEach((question, position) => {
+      const options = question.options.map((text, i) => ({ id: READING_OPTION_LETTERS[i] ?? "", text }));
+      const correctOptionId = options[question.correct]?.id ?? "";
+      const created = applyQuestionCommand(
+        next,
+        {
+          kind: QUESTION_ACTIONS.CREATE,
+          bankId,
+          creationKey: `${READING_EXAM.key}:${group.id}:${position}`,
+          value: {
+            kind: QUESTION_KINDS.SINGLE_CHOICE,
+            prompt: question.prompt,
+            // Every question of a passage repeats it and names the group, as the content import does.
+            passage: group.passage,
+            groupId: group.id,
+            skill: group.skill,
+            points: String(READING_EXAM.pointsPerQuestion),
+            difficulty: QUESTION_DIFFICULTIES.MEDIUM,
+            subject: READING_EXAM.subject,
+            options,
+            correctOptionId,
+            acceptedAnswersText: "",
+            nextOptionNumber: options.length + 1,
+            rationale: "",
+          },
+        },
+        actor,
+      );
+      if (!created.ok) throw new Error(`Sample question failed: ${created.error}`);
+      next = created.model;
+      revisionIds.push(created.revisionId);
+    });
+  });
+  const known = next.standaloneAssessments.map((item) => item.id);
+  const published = publishStandaloneAssessment(
+    next,
+    {
+      kind: DEFINITION_ACTIONS.PUBLISH,
+      assessmentId: null,
+      expectedRevision: 0,
+      bankId,
+      title: READING_EXAM.title,
+      questionRevisionIds: revisionIds,
+      totalPoints: revisionIds.length * READING_EXAM.pointsPerQuestion,
+      rubricLabel: READING_EXAM.rubricLabel,
+    },
+    actor,
+  );
+  if (!published.ok) throw new Error(`Sample exam failed: ${published.error}`);
+  const definition = published.model.standaloneAssessments.find((item) => !known.includes(item.id));
+  const revision = definition?.revisions.at(-1);
+  if (!definition || !revision) throw new Error("Missing sample exam revision");
+  return {
+    model: published.model,
+    source: { kind: SOURCE.STANDALONE, assessmentId: definition.id, pinnedRevisionId: revision.id },
+  };
+}
+
 export function settingsFor(
   name: string,
   mode: SessionSettings["mode"],
   window: { opensAt: string; closesAt: string; dueAt?: string },
 ): SessionSettings {
   return { ...defaultSessionSettings(name), ...sessionModePreset(mode), ...window };
+}
+
+/** A round whose paper is shuffled for every student: questions and answers. */
+function shuffledSettings(
+  settings: SessionSettings,
+  groupOrder: SessionSettings["delivery"]["groupOrder"] = settings.delivery.groupOrder,
+): SessionSettings {
+  return {
+    ...settings,
+    delivery: { ...settings.delivery, shuffleQuestions: true, shuffleOptions: true, groupOrder },
+  };
 }
 
 function run(model: InstructorModel, command: SessionCommand, actor: InstructorActor): InstructorModel {
@@ -391,6 +481,8 @@ export function withAttempts(
       learnerUserId: row.userId ?? "",
       learnerName: row.name ?? "",
       revision: 2,
+      // Seeded papers carry the same stored order a started one would, so shuffled rounds read alike.
+      ...attemptOrderFor(model, target, attemptId),
     };
     const record = plan.kind === "submitted" ? (plan.record ?? {}) : {};
     attempts.push(
@@ -556,7 +648,13 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   };
   const web = withExam(model, SAMPLE_EXAMS.WEB, STORY_IDS.WEB_BANK, actor);
   const grammar = withExam(web.model, SAMPLE_EXAMS.GRAMMAR, STORY_IDS.GRAMMAR_BANK, actor);
-  model = grammar.model;
+  model = withKeyTerms(
+    grammar.model,
+    web.source.assessmentId,
+    WEB_KEY_TERMS,
+    // Written before the first round of the exam closes, so a term is never newer than the results it follows.
+    { ...actor, now: "2026-11-20T09:00:00Z" },
+  );
 
   // Class A, midterm: closed, scores in four bands, one learner absent, results released.
   const midterm = create(
@@ -641,15 +739,20 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
 
   // The student chain: Minh Anh has work to do, a result with feedback, and a missed round behind her.
   const writing = withWritingExam(model, STORY_IDS.GRAMMAR_BANK, actor);
-  model = writing.model;
+  model = withKeyTerms(writing.model, writing.source.assessmentId, WRITING_KEY_TERMS, {
+    ...actor,
+    now: "2026-11-24T09:00:00Z",
+  });
   const unitCheck = create(
     model,
     writing.source,
     STORY_IDS.CLASS_FOUNDATIONS,
-    settingsFor("English writing · unit check", SESSION_MODES.EXAM, {
-      opensAt: "2026-11-25T01:00:00Z",
-      closesAt: "2026-11-25T03:00:00Z",
-    }),
+    shuffledSettings(
+      settingsFor("English writing · unit check", SESSION_MODES.EXAM, {
+        opensAt: "2026-11-25T01:00:00Z",
+        closesAt: "2026-11-25T03:00:00Z",
+      }),
+    ),
     actor,
   );
   model = step(unitCheck.model, unitCheck.id, A.OPEN, actor);
@@ -740,11 +843,13 @@ function addReadingClubRounds(
     model,
     grammar,
     STORY_IDS.CLASS_READING,
-    settingsFor("English grammar · Saturday quiz", SESSION_MODES.HOMEWORK, {
-      opensAt: "2026-12-01T01:00:00Z",
-      closesAt: "2026-12-12T15:00:00Z",
-      dueAt: "2026-12-11T15:00:00Z",
-    }),
+    shuffledSettings(
+      settingsFor("English grammar · Saturday quiz", SESSION_MODES.HOMEWORK, {
+        opensAt: "2026-12-01T01:00:00Z",
+        closesAt: "2026-12-12T15:00:00Z",
+        dueAt: "2026-12-11T15:00:00Z",
+      }),
+    ),
     actor,
   );
   model = step(quiz.model, quiz.id, A.OPEN, actor);
@@ -763,5 +868,28 @@ function addReadingClubRounds(
     }),
     actor,
   );
-  return step(term.model, term.id, A.SCHEDULE, actor);
+  model = step(term.model, term.id, A.SCHEDULE, actor);
+
+  // The grouped paper: three passages, shuffled with every group free to move. Minh Anh has not
+  // started it; Hana Kim's released hand-in lets the teacher's paper show the original numbers.
+  const passages = withReadingExam(model, STORY_IDS.GRAMMAR_BANK, actor);
+  const reading = create(
+    passages.model,
+    passages.source,
+    STORY_IDS.CLASS_READING,
+    shuffledSettings(
+      settingsFor("English reading · passages", SESSION_MODES.HOMEWORK, {
+        opensAt: "2026-12-01T01:00:00Z",
+        closesAt: "2026-12-30T15:00:00Z",
+        dueAt: "2026-12-28T15:00:00Z",
+      }),
+      SESSION_GROUP_ORDER.ALL,
+    ),
+    actor,
+  );
+  model = step(reading.model, reading.id, A.OPEN, actor);
+  model = withAttempts(model, reading.id, {
+    "1021": { kind: "submitted", correct: 6, at: "2026-12-02T03:30:00Z" },
+  });
+  return release(model, reading.id, actor);
 }

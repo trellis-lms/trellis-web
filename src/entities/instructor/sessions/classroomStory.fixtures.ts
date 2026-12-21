@@ -2,7 +2,7 @@
  * The rest of the sample teacher's week, added after `sessionStory`: three more classes (one already
  * archived), three more exams, and rounds in every state so each Teaching list shows a spread. Classes
  * and rounds are built here, after the first story, so the ids and the numbers the student walk relies
- * on (Minh Anh's rounds, session-1 to session-10) do not move. Built through the same commands the
+ * on (Minh Anh's rounds, session-1 to session-11) do not move. Built through the same commands the
  * screens use. Replaced by the real contracts when they land.
  */
 import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
@@ -44,7 +44,7 @@ export const CLASSROOM_IDS = {
   VOCABULARY_BANK: "bank-english-vocabulary",
   NETWORKS_BANK: "bank-it-networks",
   /** The one open writing round of the IELTS class: video lessons end with it. */
-  IELTS_WRITING_ROUND: "session-15",
+  IELTS_WRITING_ROUND: "session-16",
 } as const;
 
 const SUSPEND_REASONS = {

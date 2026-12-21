@@ -35,6 +35,7 @@ export type SessionDelivery = {
   identityFields: SessionIdentityField[];
   appOnly: boolean;
   shuffleQuestions: boolean;
+  shuffleOptions: boolean;
   groupOrder: (typeof SESSION_GROUP_ORDER)[keyof typeof SESSION_GROUP_ORDER];
   hideGroupTitles: boolean;
   restartNumbering: boolean;

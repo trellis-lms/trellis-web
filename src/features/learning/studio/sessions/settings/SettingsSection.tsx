@@ -38,12 +38,12 @@ export function SettingsSection({
           {description ? <p className="mt-1 text-sm text-fg-muted">{description}</p> : null}
         </div>
       </header>
-      <div className="min-w-0 space-y-5 px-5 py-5">{children}</div>
+      <div className="@container min-w-0 space-y-5 px-5 py-5">{children}</div>
     </section>
   );
 }
 
-/** One setting row: label and explanation on the left, the control on the right (stacked at 375px). */
+/** One setting row: label and explanation on the left, the control on the right (stacked whenever its section is narrow). */
 export function SettingRow({
   title,
   description,
@@ -56,7 +56,7 @@ export function SettingRow({
   children: ReactNode;
 }) {
   return (
-    <div className="grid min-w-0 gap-3 border-t border-border pt-5 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-6">
+    <div className="grid min-w-0 gap-3 border-t border-border pt-5 first:border-t-0 first:pt-0 @2xl:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] @2xl:gap-6">
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
           {title}
@@ -64,7 +64,7 @@ export function SettingRow({
         </p>
         {description ? <p className="mt-1 text-xs leading-relaxed text-fg-muted">{description}</p> : null}
       </div>
-      <div className="min-w-0 space-y-3">{children}</div>
+      <div className="@container min-w-0 space-y-3">{children}</div>
     </div>
   );
 }

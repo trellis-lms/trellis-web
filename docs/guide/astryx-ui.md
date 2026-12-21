@@ -99,7 +99,7 @@ failed to load, a version conflict that offers a "load current" action).
 ## `src/ui/` (what is ours)
 
 - Grouped by what a component is, one level deep, imported by the full path
-  (`@/ui/layout/PageHero`): `primitives/` (IconTile, Prose), `feedback/` (ErrorState,
+  (`@/ui/layout/PageHero`): `primitives/` (IconTile, Prose), `feedback/` (ErrorState, GuideTour,
   ProgressRing), `layout/` (Container, PageShell, Section, SectionHeader, PageHero, CallToAction),
   `card/` (Card, TintCard), `motion/` (InView, TypedText), `icons/` (`lucide.ts`), `lib/` (`cn`).
   Add a group only when three or more components would share it.

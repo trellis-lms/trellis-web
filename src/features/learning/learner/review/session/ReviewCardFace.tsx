@@ -5,13 +5,15 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { CARD_KINDS } from "@/entities/learning/review/review.constants";
-import { clozeSentence, splitAroundWord } from "@/entities/learning/review/review.selectors";
+import { CARD_KINDS, isPartOfSpeech } from "@/entities/learning/review/review.constants";
+import { clozeSentence } from "@/entities/learning/review/review.selectors";
 import type { CardKind, ReviewCard } from "@/entities/learning/review/review.types";
 import { speak } from "@/shared/lib/speech";
 import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { BLANK, isPartOfSpeech } from "./reviewSession.constants";
+import { SOURCE_LINK_KINDS, type SourceLink } from "../shared/sourceLink";
+import { SentenceText } from "../shared/SentenceText";
+import { BLANK } from "./reviewSession.constants";
 
 type Props = {
   card: ReviewCard;
@@ -22,25 +24,11 @@ type Props = {
   typedRight: boolean | null;
   onTyped: (value: string) => void;
   onSubmitTyped: () => void;
-  /** Where the lesson the word came from opens, when the learner can open it. */
-  videoHref: string | null;
+  /** Where the video or exam the word came from opens, when the learner can open it. */
+  links: readonly SourceLink[];
 };
 
-const SENTENCE_STYLE = "text-base leading-relaxed text-fg";
 const HIGHLIGHT_STYLE = "rounded-control bg-surface-sunken px-1 font-semibold text-fg-brand";
-
-/** The sentence with the saved word picked out, or the plain sentence when the word is not in it. */
-function Sentence({ text, word }: { text: string; word: string }) {
-  const parts = splitAroundWord(text, word);
-  if (!parts) return <p className={SENTENCE_STYLE}>{text}</p>;
-  return (
-    <p className={SENTENCE_STYLE}>
-      {parts.before}
-      <mark className={HIGHLIGHT_STYLE}>{parts.match}</mark>
-      {parts.after}
-    </p>
-  );
-}
 
 /**
  * One card's two sides. The prompt depends on the card's kind; the answer block adds only what the
@@ -55,16 +43,19 @@ export function ReviewCardFace({
   typedRight,
   onTyped,
   onSubmitTyped,
-  videoHref,
+  links,
 }: Props) {
-  const t = useTranslations("learnerReview.session");
+  const t = useTranslations("learnerReview.session"),
+    tCard = useTranslations("learnerReview.card");
   const cloze = clozeSentence(card);
-  const sentence = card.sources[0]?.text ?? "";
+  // An exam key term may come without an example, so only sources that carry a sentence can be shown as one.
+  const sentences = card.sources.filter((source) => source.text);
+  const sentence = sentences[0]?.text ?? "";
   const showWord = kind !== CARD_KINDS.WORD_TO_MEANING;
   const showMeaning = kind !== CARD_KINDS.MEANING_TO_WORD && kind !== CARD_KINDS.CLOZE;
   const pos = card.partOfSpeech && isPartOfSpeech(card.partOfSpeech) ? card.partOfSpeech : null;
   // Sources are shown in full once revealed: the sentence a word was saved from is its best context.
-  const others = card.sources.filter((source) => source.text !== cloze?.text);
+  const others = sentences.filter((source) => source.text !== cloze?.text);
 
   return (
     <article
@@ -137,13 +128,15 @@ export function ReviewCardFace({
             </span>
           ) : null}
           {showMeaning ? <p className="text-lg break-words">{card.meaning}</p> : null}
-          {kind !== CARD_KINDS.CLOZE && sentence ? <Sentence text={sentence} word={card.surface} /> : null}
-          {kind === CARD_KINDS.CLOZE && cloze ? <Sentence text={cloze.text} word={card.surface} /> : null}
+          {kind !== CARD_KINDS.CLOZE && sentence ? (
+            <SentenceText text={sentence} word={card.surface} />
+          ) : null}
+          {kind === CARD_KINDS.CLOZE && cloze ? <SentenceText text={cloze.text} word={card.surface} /> : null}
           {others.length ? (
             <ul className="flex flex-col gap-2 text-sm text-fg-muted">
               {others.slice(kind === CARD_KINDS.CLOZE ? 0 : 1).map((source) => (
-                <li key={`${source.lessonId}:${source.text}`}>
-                  <Sentence text={source.text} word={card.surface} />
+                <li key={`${source.keyTermId ?? source.lessonId}:${source.text}`}>
+                  <SentenceText text={source.text} word={card.surface} />
                 </li>
               ))}
             </ul>
@@ -158,16 +151,34 @@ export function ReviewCardFace({
                 onClick={() => speak(sentence || card.surface, card.language)}
               />
             ) : null}
-            {videoHref ? (
-              <Button
-                size="sm"
-                variant="ghost"
-                label={t("watchInVideo")}
-                href={videoHref}
-                target="_blank"
-                icon={<Icon icon={ExternalLink} size="sm" />}
-              />
-            ) : null}
+            {links.map((link) =>
+              link.kind === SOURCE_LINK_KINDS.VIDEO ? (
+                <Button
+                  key={link.href}
+                  size="sm"
+                  variant="ghost"
+                  label={t("watchInVideo")}
+                  href={link.href}
+                  target="_blank"
+                  icon={<Icon icon={ExternalLink} size="sm" />}
+                />
+              ) : link.href ? (
+                <Button
+                  key={link.href}
+                  size="sm"
+                  variant="ghost"
+                  label={tCard("fromExam", { title: link.title })}
+                  href={link.href}
+                  // The session is kept open: a result page is read, then closed.
+                  target="_blank"
+                  icon={<Icon icon={ExternalLink} size="sm" />}
+                />
+              ) : (
+                <span key={link.title} className="text-sm text-fg-muted">
+                  {tCard("fromExam", { title: link.title })}
+                </span>
+              ),
+            )}
           </div>
         </div>
       ) : null}

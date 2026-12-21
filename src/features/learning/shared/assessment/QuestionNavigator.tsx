@@ -12,7 +12,7 @@ const CURRENT_PAGE = "outline-2 outline-offset-2 outline-brand";
 
 /**
  * The taker's map of the paper: one numbered box per question, filled once answered, flagged in the
- * corner, and outlined when it is on the page in view. A box opens its page and scrolls to it.
+ * corner, and outlined (and explained in the legend) when it is on the page in view. A box opens its page and scrolls to it.
  */
 export function QuestionNavigator({
   revisionIds,
@@ -86,6 +86,13 @@ export function QuestionNavigator({
         <li className="flex items-center gap-2">
           <span aria-hidden className="size-3.5 rounded-control border border-border bg-surface" />
           {t("legendOpen")}
+        </li>
+        <li className="flex items-center gap-2">
+          <span
+            aria-hidden
+            className={`size-3.5 rounded-control border border-border bg-surface ${CURRENT_PAGE}`}
+          />
+          {t("legendCurrentPage")}
         </li>
         <li className="flex items-center gap-2">
           <span

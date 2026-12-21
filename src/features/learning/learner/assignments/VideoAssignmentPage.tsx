@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -7,7 +7,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { LEARNING_ROUTES, VIDEO_START_PARAM } from "@/shared/constants/routes/learning.routes";
 import { BookmarkCheck, BookmarkPlus, CircleCheck, FileText, Lock, Mic, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
@@ -34,6 +34,7 @@ import { formatMs } from "@/features/learning/learner/video/shared/video.format"
 const WORDS_TAB = "words";
 type PanelTab = VideoStep | typeof WORDS_TAB;
 const PLAY_ONCE = 1;
+const MS_PER_SECOND = 1000;
 
 /** A video lesson the teacher gave: watch the key sentences, say them, write them, keep the words. */
 export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) {
@@ -49,6 +50,19 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
   );
   const player = useYouTubePlayer(cohort ? lesson?.videoId : undefined, t("playerLabel"));
   const [tab, setTab] = useState<PanelTab | null>(null);
+
+  // "Watch in the video" in a review session links here with the second the sentence starts at. The
+  // player is an external system, so the seek happens once, when it reports ready. The address is read
+  // directly because useSearchParams would force a Suspense boundary around the whole page.
+  const startApplied = useRef(false);
+  const { isReady } = player.state;
+  const { seekToMs } = player.controls;
+  useEffect(() => {
+    if (!isReady || startApplied.current) return;
+    startApplied.current = true;
+    const seconds = Number(new URLSearchParams(window.location.search).get(VIDEO_START_PARAM));
+    if (Number.isFinite(seconds) && seconds > 0) seekToMs(seconds * MS_PER_SECOND);
+  }, [isReady, seekToMs]);
 
   // Another student's lesson reads as missing, as the backend answers.
   if (!preview || !assignment || !lesson || !cohort)

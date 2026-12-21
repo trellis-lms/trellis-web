@@ -26,6 +26,10 @@ import { MAX_ANSWER_MS } from "./reviewSession.constants";
 type SessionState = {
   /** Card ids still to ask, the first being the one on screen. A card in learning comes back at the end. */
   queue: string[];
+  /** The distinct cards the batch started with: the total of the progress bar, which a repeat never grows. */
+  batch: string[];
+  /** Answers after which a card came back into the same batch (rated "Lại" or still in a learning step). */
+  requeued: number;
   answered: number;
   /** Client ids of this batch's answers, for the summary. */
   logIds: string[];
@@ -34,13 +38,15 @@ type SessionState = {
   typed: string;
   typedRight: boolean | null;
   shownAt: number;
-  last: { clientReviewId: string; queueBefore: string[] } | null;
+  last: { clientReviewId: string; queueBefore: string[]; cameBack: boolean } | null;
   error: InstructorError | null;
 };
 
 function freshState(queue: string[], serial: number): SessionState {
   return {
     queue,
+    batch: queue,
+    requeued: 0,
     answered: 0,
     logIds: [],
     serial,
@@ -58,7 +64,7 @@ function freshState(queue: string[], serial: number): SessionState {
  * answer is scheduled here (the scheduler is only loaded for this page) and recorded through the
  * preview store, which keeps it idempotent by the client id.
  */
-export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null) {
+export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null, extraNew = false) {
   const preview = useInstructorPreview();
   const sessionId = useId();
   const learnerId = preview.learnerIdentity.id;
@@ -66,7 +72,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
   const zone = viewerTimeZone();
   const [state, setState] = useState(() =>
     freshState(
-      buildQueue(preview.model, learnerId, now, { deckId, zone }).map((card) => card.id),
+      buildQueue(preview.model, learnerId, now, { deckId, zone, extraNew }).map((card) => card.id),
       0,
     ),
   );
@@ -116,6 +122,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     setState({
       ...state,
       queue: comesBack ? [...rest, card.id] : rest,
+      requeued: state.requeued + (comesBack ? 1 : 0),
       answered: state.answered + 1,
       logIds: [...state.logIds, clientReviewId],
       serial: state.serial + 1,
@@ -123,7 +130,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
       typed: "",
       typedRight: null,
       shownAt: Date.now(),
-      last: { clientReviewId, queueBefore: state.queue },
+      last: { clientReviewId, queueBefore: state.queue, cameBack: comesBack },
       error: null,
     });
   }
@@ -138,6 +145,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     setState({
       ...state,
       queue: state.last.queueBefore,
+      requeued: state.requeued - (state.last.cameBack ? 1 : 0),
       answered: state.answered - 1,
       logIds: state.logIds.filter((id) => id !== state.last?.clientReviewId),
       revealed: false,
@@ -153,7 +161,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
   function nextBatch() {
     setState(
       freshState(
-        buildQueue(preview.model, learnerId, now, { deckId, zone }).map((next) => next.id),
+        buildQueue(preview.model, learnerId, now, { deckId, zone, extraNew }).map((next) => next.id),
         state.serial,
       ),
     );
@@ -164,7 +172,10 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     card,
     previews,
     counts: queueCounts(remaining),
-    total: state.answered + state.queue.length,
+    // Distinct cards of the batch that are finished: a card that came back counts once, when it leaves.
+    done: state.batch.filter((id) => !state.queue.includes(id)).length,
+    total: state.batch.length,
+    requeued: state.requeued,
     finished,
     empty: state.queue.length === 0 && state.answered === 0,
     summary: finished ? batchSummary(batchLogs, preview.model, learnerId, now, zone) : null,

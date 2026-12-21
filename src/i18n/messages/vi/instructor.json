@@ -92,7 +92,10 @@
     "sessionEligibility": "Học sinh được chọn không còn đủ điều kiện. Nạp lại và kiểm tra đối tượng.",
     "sessionSelection": "Lựa chọn trống, trùng hoặc đã cũ. Kiểm tra lại các dòng đang hiện.",
     "sessionResult": "Kết quả được chọn còn tạm tính, không khả dụng hoặc chưa được phép công bố dữ liệu.",
-    "sessionUnfinished": "Cần chấm xong và công bố kết quả đủ điều kiện trước khi lưu trữ. Mở mục Kết quả để xử lý phần còn lại."
+    "sessionUnfinished": "Cần chấm xong và công bố kết quả đủ điều kiện trước khi lưu trữ. Mở mục Kết quả để xử lý phần còn lại.",
+    "keyTermInvalid": "Nhập từ và nghĩa của từ. Từ tối đa 80 ký tự, nghĩa 200 ký tự, câu ví dụ 300 ký tự.",
+    "keyTermDuplicate": "Từ này đã có trong danh sách.",
+    "keyTermLimit": "Mỗi đề có tối đa 50 từ khoá."
   },
   "cancel": "Hủy",
   "versions": {
@@ -378,6 +381,9 @@
     "totalScore": "{score, number} / {max, number} điểm",
     "pendingCount": "{count, plural, other {Còn # câu chờ chấm}}",
     "questionLabel": "Câu {number} · {max, number} điểm",
+    "shuffledBadge": "Đề đã đảo",
+    "originalNumber": "câu {original} trong đề gốc",
+    "optionLetter": "Đáp án {letter}",
     "pointsOf": "{score, number}/{max, number}",
     "theirAnswer": "Học sinh chọn:",
     "correctAnswer": "Đáp án đúng:",
@@ -748,8 +754,8 @@
           "description": "Giới hạn lượt làm và bảo vệ đề khi thi."
         },
         "shuffle": {
-          "title": "Đảo câu hỏi và đáp án",
-          "description": "Mỗi học sinh nhận một thứ tự khác nhau."
+          "title": "Đảo thứ tự câu hỏi và đáp án",
+          "description": "Mỗi học sinh nhận một thứ tự khác nhau, giữ nguyên khi tải lại trang."
         },
         "input": {
           "title": "Bàn phím nhập liệu",
@@ -811,11 +817,15 @@
         "appOnly": "Chỉ thi trên ứng dụng",
         "appOnlyNote": "Bài thi chỉ làm được trên ứng dụng di động, giúp tăng bảo mật.",
         "appOnlyToggle": "Chỉ cho phép thi qua ứng dụng",
-        "shuffleQuestions": "Đảo câu hỏi và đáp án",
-        "shuffleQuestionsNote": "Mỗi lần vào thi có thứ tự riêng. Đề có nhóm thì chỉ đảo trong từng nhóm.",
-        "shuffleQuestionsToggle": "Đảo thứ tự câu hỏi và đáp án",
+        "shuffleQuestions": "Đảo thứ tự câu hỏi",
+        "shuffleQuestionsNote": "Mỗi học sinh có một thứ tự riêng, chọn khi bắt đầu làm bài. Câu trong cùng một nhóm (ví dụ một đoạn văn) giữ nguyên thứ tự; các nhóm đổi chỗ theo lựa chọn bên dưới. Thay đổi chỉ áp dụng cho bài làm bắt đầu sau khi lưu.",
+        "shuffleQuestionsToggle": "Đảo thứ tự câu hỏi",
+        "shuffleOptions": "Đảo thứ tự đáp án",
+        "shuffleOptionsNote": "Chỉ áp dụng cho câu một đáp án và nhiều đáp án. Câu nối, sắp xếp, điền đáp án và tự luận giữ nguyên.",
+        "shuffleOptionsToggle": "Đảo thứ tự đáp án",
         "groupOrder": "Vị trí các nhóm",
-        "groupOrderNote": "Đổi chỗ nhóm câu hỏi để hạn chế trao đổi đáp án theo thứ tự nhóm.",
+        "groupOrderNote": "Chỉ có tác dụng với đề chia nhóm câu hỏi.",
+        "groupOrderNeedsShuffle": "Bật \"Đảo thứ tự câu hỏi\" để chọn cách đổi chỗ các nhóm.",
         "groupOrders": {
           "keep": {
             "label": "Không đảo",
@@ -827,7 +837,7 @@
           },
           "bySet": {
             "label": "Đảo theo bộ nhóm",
-            "description": "Chỉ đổi chỗ các nhóm trong cùng một bộ."
+            "description": "Chỉ đổi chỗ các nhóm cùng kỹ năng."
           }
         },
         "groupDisplay": "Hiển thị nhóm",
@@ -1044,6 +1054,36 @@
       "teacherGraded": "Giáo viên chấm",
       "showExplanation": "Hiện giải thích",
       "hideExplanation": "Ẩn giải thích"
+    },
+    "keyTerms": {
+      "title": "Từ khoá của đề",
+      "note": "Những từ mà đề này nói tới. Đây là phần học thêm bên cạnh đề: không tính điểm, và sửa chúng không tạo phiên bản mới của đề.",
+      "count": "{count, plural, other {# từ khoá}}",
+      "add": "Thêm từ khoá",
+      "listLabel": "Từ khoá",
+      "emptyTitle": "Chưa có từ khoá",
+      "emptyNote": "Sau khi kết quả được công bố, học sinh có thể thêm các từ này vào phần ôn tập của mình. Hãy thêm những từ mà đề này nói tới.",
+      "edit": "Sửa từ {word}",
+      "remove": "Xóa từ {word}",
+      "addTitle": "Thêm từ khoá",
+      "editTitle": "Sửa từ khoá",
+      "word": "Từ",
+      "meaning": "Nghĩa",
+      "partOfSpeech": "Loại từ",
+      "partOfSpeechNone": "Chưa chọn",
+      "example": "Câu ví dụ (không bắt buộc)",
+      "saveAdd": "Thêm",
+      "saveEdit": "Lưu",
+      "cancel": "Hủy",
+      "removeTitle": "Xóa từ khoá này?",
+      "removeNote": "“{word}” sẽ không còn trong danh sách của đề. Học sinh đã thêm từ này vẫn giữ thẻ của mình.",
+      "removeConfirm": "Xóa",
+      "pos": {
+        "noun": "danh từ",
+        "verb": "động từ",
+        "adj": "tính từ",
+        "adv": "trạng từ"
+      }
     }
   },
   "attemptRecord": {

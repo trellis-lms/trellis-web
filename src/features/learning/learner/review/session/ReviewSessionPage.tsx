@@ -10,37 +10,28 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { cardKindFor } from "@/entities/learning/review/review.selectors";
 import { getScheduler, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { useRouter } from "@/i18n/navigation";
-import { LEARNING_ROUTES, REVIEW_DECK_PARAM } from "@/shared/constants/routes/learning.routes";
+import {
+  LEARNING_ROUTES,
+  REVIEW_DECK_PARAM,
+  REVIEW_MORE_NEW,
+  REVIEW_MORE_PARAM,
+} from "@/shared/constants/routes/learning.routes";
 import { useLatest } from "@/shared/hooks/useLatest";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
 import { stopSpeaking } from "@/shared/lib/speech";
 import { RotateCcw, X } from "@/ui/icons/lucide";
+import { sourceLinkOf } from "../shared/sourceLink";
 import { useWindowKeys } from "./useWindowKeys";
 import { ReviewCardFace } from "./ReviewCardFace";
 import { ReviewRatingBar } from "./ReviewRatingBar";
 import { ReviewSummary } from "./ReviewSummary";
 import { RATING_KEYS, KEYS } from "./reviewSession.constants";
 import { useReviewSession } from "./useReviewSession";
-
-/** The video lesson a card's sentence came from, when one of the learner's classes was given it. */
-function lessonHref(model: InstructorModel, learnerId: string, lessonId: string | null | undefined) {
-  if (!lessonId) return null;
-  const assignment = model.videoAssignments.find(
-    (item) =>
-      item.lessonId === lessonId &&
-      model.teachingCohorts.some(
-        (cohort) =>
-          item.cohortIds.includes(cohort.id) && cohort.members.some((member) => member.id === learnerId),
-      ),
-  );
-  return assignment ? LEARNING_ROUTES.videoAssignment(assignment.id) : null;
-}
 
 /**
  * The review session, outside the app shell: one card at a time, the answer on Space, the rating on
@@ -66,9 +57,11 @@ function SessionLoader() {
 function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   const t = useTranslations("learnerReview.session");
   const router = useRouter();
-  const deckId = useSearchParams().get(REVIEW_DECK_PARAM);
+  const params = useSearchParams();
+  const deckId = params.get(REVIEW_DECK_PARAM);
+  const extraNew = params.get(REVIEW_MORE_PARAM) === REVIEW_MORE_NEW;
   const canSpeak = useSpeechSupport();
-  const session = useReviewSession(scheduler, deckId);
+  const session = useReviewSession(scheduler, deckId, extraNew);
   const preview = useOptionalInstructorPreview();
   const [confirming, setConfirming] = useState(false);
   const { state, card, previews } = session;
@@ -99,8 +92,12 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   }
 
   const kind = card ? cardKindFor(card, canSpeak) : null;
-  const videoHref =
-    card && preview ? lessonHref(preview.model, preview.learnerIdentity.id, card.sources[0]?.lessonId) : null;
+  const links =
+    card && preview
+      ? card.sources.flatMap(
+          (source) => sourceLinkOf(preview.model, preview.learnerIdentity.id, source) ?? [],
+        )
+      : [];
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
@@ -118,11 +115,11 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
               <ProgressBar
                 label={t("progressLabel")}
                 isLabelHidden
-                value={session.total ? (state.answered / session.total) * 100 : 0}
+                value={session.total ? (session.done / session.total) * 100 : 0}
               />
             </div>
             <p className="shrink-0 text-sm font-medium tabular-nums">
-              {t("progress", { done: state.answered, total: session.total })}
+              {t("progress", { done: session.done, total: session.total })}
             </p>
             <IconButton
               label={t("undoHint")}
@@ -135,6 +132,7 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
             <span>{t("counterNew", { count: session.counts.new })}</span>
             <span>{t("counterLearning", { count: session.counts.learning })}</span>
             <span>{t("counterReview", { count: session.counts.review })}</span>
+            {session.requeued > 0 ? <span>{t("counterRepeat", { count: session.requeued })}</span> : null}
           </p>
         </div>
       </header>
@@ -167,7 +165,7 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
               typedRight={state.typedRight}
               onTyped={session.setTyped}
               onSubmitTyped={() => session.reveal(state.typed)}
-              videoHref={videoHref}
+              links={links}
             />
             {state.error ? (
               <p role="alert" className="rounded-control bg-warning-subtle p-3 text-sm">

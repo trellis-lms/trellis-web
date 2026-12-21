@@ -251,7 +251,7 @@ function ExamPaper({
 
           <nav
             aria-label={t("pages")}
-            className="flex min-w-0 items-center justify-between gap-3 rounded-card border border-border bg-surface p-3 sm:p-4"
+            className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface p-3 sm:flex-nowrap sm:p-4"
           >
             <Button
               variant="secondary"
@@ -260,7 +260,8 @@ function ExamPaper({
               isDisabled={page === 0}
               onClick={() => turnPage(page - 1)}
             />
-            <span className="text-sm text-fg-muted tabular-nums">
+            {/* On a phone the count takes its own row, so both buttons keep their full label. */}
+            <span className="order-first w-full text-center text-sm whitespace-nowrap text-fg-muted tabular-nums sm:order-none sm:w-auto">
               {t("pageOf", { page: page + 1, total: pages })}
             </span>
             {isLastPage ? (

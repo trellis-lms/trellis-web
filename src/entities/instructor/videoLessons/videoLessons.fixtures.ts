@@ -142,7 +142,7 @@ function addReviewStory(model: InstructorModel): InstructorModel {
 const IELTS = {
   CLASS: "personal-class-ielts",
   /** The open writing round of the IELTS class: the second lesson ends with it. */
-  QUIZ_ROUND: "session-15",
+  QUIZ_ROUND: "session-16",
   FIRST_OPENS_AT: "2026-11-24T01:00:00Z",
   FIRST_DUE_AT: "2026-12-01T16:00:00Z",
   FIRST_WORKED_AT: "2026-11-26T12:00:00Z",

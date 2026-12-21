@@ -74,7 +74,7 @@ export function SessionAudienceField({
             }
           />
           {visible.length ? (
-            <ul className="grid max-h-60 gap-3 overflow-y-auto py-1 sm:grid-cols-2">
+            <ul className="grid max-h-60 gap-3 overflow-y-auto py-1 @md:grid-cols-2">
               {visible.map((o) => (
                 <li key={o.id}>
                   <CheckboxInput

@@ -146,7 +146,7 @@ export function SessionSettingsForm({
     if (created) router.push(STUDIO_ROUTES.studioSession(created.id));
   }
   const actions = (
-    <div className="flex flex-wrap gap-2 xl:flex-col xl:items-stretch">
+    <div className="flex flex-wrap gap-2 @5xl:flex-col @5xl:items-stretch">
       {isNew ? (
         <>
           <Button
@@ -180,330 +180,334 @@ export function SessionSettingsForm({
     </div>
   );
   return (
-    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <div className="sticky top-0 z-sticky -mx-1 min-w-0 bg-canvas px-1 py-2 xl:hidden">
-        <SettingsToc />
-      </div>
-      <div className="min-w-0 space-y-5">
-        {createError ? (
-          <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
-            {tRoot(`errors.${createError}`)}
-          </p>
-        ) : null}
-        {locked ? <p className="rounded-control bg-info-subtle p-3 text-sm">{t("locked")}</p> : null}
-        {stale ? (
-          <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
-            {t("reviewCurrent")}
-          </p>
-        ) : null}
-
-        <SettingsSection
-          id="mode"
-          icon={SlidersHorizontal}
-          title={tPage("sections.mode.title")}
-          description={tPage("sections.mode.description")}
-        >
-          <RadioList
-            label={t("mode")}
-            isLabelHidden
-            orientation={HORIZONTAL}
-            value={settings.mode}
-            onChange={(value) => {
-              const mode = Object.values(M).find((m) => m === value);
-              if (mode && mode !== settings.mode) setModeChange(mode);
-            }}
-            isDisabled={locked}
-          >
-            {Object.values(M).map((value) => (
-              <RadioListItem
-                key={value}
-                value={value}
-                label={t(value)}
-                description={tPage(`modes.${value}`)}
-              />
-            ))}
-          </RadioList>
-        </SettingsSection>
-
-        <SettingsSection
-          id="general"
-          icon={Settings}
-          title={tPage("sections.general.title")}
-          description={tPage("sections.general.description")}
-        >
-          <SettingRow title={tPage("fields.identity.title")} description={tPage("fields.identity.note")}>
-            <TextInput
-              label={t("name")}
-              value={settings.name}
-              onChange={(v) => update(F.NAME, v)}
-              isDisabled={readOnly}
-            />
-            <TextArea
-              label={t("purpose")}
-              value={settings.purpose}
-              onChange={(v) => update(F.PURPOSE, v)}
-              isDisabled={readOnly}
-            />
-          </SettingRow>
-          <SettingRow title={t("duration")} description={tPage("fields.durationNote")}>
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,12rem)_auto] sm:items-end">
-              <NumberInput
-                label={t("duration")}
-                isLabelHidden
-                value={settings.durationMinutes}
-                onChange={(v) => update(F.DURATION, v)}
-                isDisabled={locked || settings.durationMinutes === null}
-              />
-              <CheckboxInput
-                size="sm"
-                label={t("unlimited")}
-                value={settings.durationMinutes === null}
-                onChange={(v) => update(F.DURATION, v ? null : DEFAULTS.DURATION)}
-                isDisabled={locked}
-              />
-            </div>
-          </SettingRow>
-          <SettingRow title={tPage("fields.window")} description={tPage("fields.windowNote")}>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <DateTimeInput
-                hasClear
-                label={t("opensAt")}
-                value={toInputMinute(settings.opensAt)}
-                onChange={(v) => update(F.OPENS, toApiMinute(v))}
-                isDisabled={locked}
-              />
-              <DateTimeInput
-                hasClear
-                label={t("closesAt")}
-                value={toInputMinute(settings.closesAt)}
-                onChange={(v) => update(F.CLOSES, toApiMinute(v))}
-                isDisabled={locked}
-              />
-              <DateTimeInput
-                hasClear
-                label={tRuntime("dueAt")}
-                value={toInputMinute(settings.dueAt)}
-                onChange={(v) => update(F.DUE, toApiMinute(v))}
-                isDisabled={locked}
-              />
-              <Selector
-                label={tRuntime("latePolicy")}
-                value={settings.lateSubmission}
-                options={[
-                  { value: LP.REJECT, label: tRuntime("reject") },
-                  { value: LP.UNTIL_CLOSE, label: tRuntime("untilClose") },
-                ]}
-                onChange={(value) => update(F.LATE, value === LP.UNTIL_CLOSE ? LP.UNTIL_CLOSE : LP.REJECT)}
-                isDisabled={locked}
-              />
-            </div>
-            <p className="rounded-control bg-warning-subtle p-3 text-xs leading-relaxed">
-              {tPage("fields.windowWarning")}
-            </p>
-            <Button
-              size="sm"
-              variant="ghost"
-              label={tPage("fields.windowReset")}
-              isDisabled={locked || (!settings.opensAt && !settings.closesAt && !settings.dueAt)}
-              onClick={() => change({ ...settings, opensAt: "", closesAt: "", dueAt: "" })}
-            />
-          </SettingRow>
-          <SettingRow title={t("audience")} description={tPage("fields.audienceNote")}>
-            <SessionAudienceField
-              session={session}
-              settings={settings}
-              onChange={change}
-              isReadOnly={locked || Boolean(session.publishedAt)}
-            />
-          </SettingRow>
-          <SettingRow
-            title={tPage("fields.computerLab")}
-            description={tPage("fields.computerLabNote")}
-            badge={<Badge variant="neutral" label={tPage("fields.notEnforced")} />}
-          >
-            <CheckboxInput
-              label={tPage("fields.computerLabToggle")}
-              value={settings.delivery.computerLab}
-              onChange={(computerLab) => update(F.DELIVERY, { ...settings.delivery, computerLab })}
-              isDisabled={readOnly}
-            />
-          </SettingRow>
-        </SettingsSection>
-
-        <SettingsSection
-          id="security"
-          icon={ShieldCheck}
-          title={tPage("sections.security.title")}
-          description={tPage("sections.security.description")}
-        >
-          <SettingRow title={t("attempts")} description={tPage("fields.attemptsNote")}>
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,12rem)_auto] sm:items-end">
-              <NumberInput
-                label={t("attempts")}
-                isLabelHidden
-                value={settings.maxAttempts}
-                onChange={(v) => update(F.ATTEMPTS, v)}
-                isDisabled={locked || settings.maxAttempts === null}
-              />
-              <CheckboxInput
-                size="sm"
-                label={t("unlimited")}
-                value={settings.maxAttempts === null}
-                onChange={(v) => update(F.ATTEMPTS, v ? null : DEFAULTS.ATTEMPTS)}
-                isDisabled={locked}
-              />
-            </div>
-          </SettingRow>
-          <SecurityFields {...fields} />
-        </SettingsSection>
-
-        <SettingsSection
-          id="shuffle"
-          icon={Shuffle}
-          title={tPage("sections.shuffle.title")}
-          description={tPage("sections.shuffle.description")}
-        >
-          <ShuffleFields {...fields} />
-        </SettingsSection>
-
-        <SettingsSection
-          id="input"
-          icon={Keyboard}
-          title={tPage("sections.input.title")}
-          description={tPage("sections.input.description")}
-        >
-          <InputFields {...fields} />
-        </SettingsSection>
-
-        <SettingsSection
-          id="disclosure"
-          icon={Eye}
-          title={tPage("sections.disclosure.title")}
-          description={t("releaseNote")}
-        >
-          <SessionDisclosureFields
-            settings={settings}
-            maximum={sessionMaximum(preview.model, session)}
-            onChange={change}
-            isReadOnly={readOnly}
-          />
-          <VisibilityFields {...fields} />
-        </SettingsSection>
-
-        <SettingsSection
-          id="other"
-          icon={FileText}
-          title={tPage("sections.other.title")}
-          description={tPage("sections.other.description")}
-        >
-          <SettingRow title={t("paperHeader")} description={tPage("fields.paperHeaderNote")}>
-            <TextInput
-              label={t("paperHeader")}
-              isLabelHidden
-              value={settings.paperHeader}
-              onChange={(v) => update(F.HEADER, v)}
-              isDisabled={readOnly}
-            />
-          </SettingRow>
-          <SettingRow title={t("instructions")} description={tPage("fields.instructionsNote")}>
-            <InstructorRichTextField
-              id={`${session.id}-instructions`}
-              label={t("instructions")}
-              value={settings.instructions}
-              onChange={(v) => update(F.INSTRUCTIONS, v)}
-              assets={assets}
-              isReadOnly={readOnly}
-              size="sm"
-            />
-          </SettingRow>
-          <SettingRow title={t("notice")} description={tPage("fields.noticeNote")}>
-            <InstructorRichTextField
-              id={`${session.id}-notice`}
-              label={t("notice")}
-              value={settings.notice}
-              onChange={(v) => update(F.NOTICE, v)}
-              assets={assets}
-              isReadOnly={readOnly}
-              size="sm"
-            />
-          </SettingRow>
-        </SettingsSection>
-      </div>
-
-      <aside className="hidden min-w-0 xl:block">
-        <div className="sticky top-4 space-y-4">
+    // The page sits between the app sidebar and the round rail, so the viewport says nothing about how
+    // much room is left: every breakpoint here is a container query on the form's own width.
+    <div className="@container min-w-0">
+      <div className="grid min-w-0 gap-5 @5xl:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="sticky top-0 z-sticky -mx-1 min-w-0 bg-canvas px-1 py-2 @5xl:hidden">
           <SettingsToc />
-          <section className="space-y-3 rounded-card border border-border bg-surface p-4">
-            <Preflight checks={checks} />
+        </div>
+        <div className="min-w-0 space-y-5">
+          {createError ? (
+            <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
+              {tRoot(`errors.${createError}`)}
+            </p>
+          ) : null}
+          {locked ? <p className="rounded-control bg-info-subtle p-3 text-sm">{t("locked")}</p> : null}
+          {stale ? (
+            <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
+              {t("reviewCurrent")}
+            </p>
+          ) : null}
+
+          <SettingsSection
+            id="mode"
+            icon={SlidersHorizontal}
+            title={tPage("sections.mode.title")}
+            description={tPage("sections.mode.description")}
+          >
+            <RadioList
+              label={t("mode")}
+              isLabelHidden
+              orientation={HORIZONTAL}
+              value={settings.mode}
+              onChange={(value) => {
+                const mode = Object.values(M).find((m) => m === value);
+                if (mode && mode !== settings.mode) setModeChange(mode);
+              }}
+              isDisabled={locked}
+            >
+              {Object.values(M).map((value) => (
+                <RadioListItem
+                  key={value}
+                  value={value}
+                  label={t(value)}
+                  description={tPage(`modes.${value}`)}
+                />
+              ))}
+            </RadioList>
+          </SettingsSection>
+
+          <SettingsSection
+            id="general"
+            icon={Settings}
+            title={tPage("sections.general.title")}
+            description={tPage("sections.general.description")}
+          >
+            <SettingRow title={tPage("fields.identity.title")} description={tPage("fields.identity.note")}>
+              <TextInput
+                label={t("name")}
+                value={settings.name}
+                onChange={(v) => update(F.NAME, v)}
+                isDisabled={readOnly}
+              />
+              <TextArea
+                label={t("purpose")}
+                value={settings.purpose}
+                onChange={(v) => update(F.PURPOSE, v)}
+                isDisabled={readOnly}
+              />
+            </SettingRow>
+            <SettingRow title={t("duration")} description={tPage("fields.durationNote")}>
+              <div className="grid gap-3 @md:grid-cols-[minmax(0,12rem)_auto] @md:items-end">
+                <NumberInput
+                  label={t("duration")}
+                  isLabelHidden
+                  value={settings.durationMinutes}
+                  onChange={(v) => update(F.DURATION, v)}
+                  isDisabled={locked || settings.durationMinutes === null}
+                />
+                <CheckboxInput
+                  size="sm"
+                  label={t("unlimited")}
+                  value={settings.durationMinutes === null}
+                  onChange={(v) => update(F.DURATION, v ? null : DEFAULTS.DURATION)}
+                  isDisabled={locked}
+                />
+              </div>
+            </SettingRow>
+            <SettingRow title={tPage("fields.window")} description={tPage("fields.windowNote")}>
+              <div className="grid gap-3 @md:grid-cols-2">
+                <DateTimeInput
+                  hasClear
+                  label={t("opensAt")}
+                  value={toInputMinute(settings.opensAt)}
+                  onChange={(v) => update(F.OPENS, toApiMinute(v))}
+                  isDisabled={locked}
+                />
+                <DateTimeInput
+                  hasClear
+                  label={t("closesAt")}
+                  value={toInputMinute(settings.closesAt)}
+                  onChange={(v) => update(F.CLOSES, toApiMinute(v))}
+                  isDisabled={locked}
+                />
+                <DateTimeInput
+                  hasClear
+                  label={tRuntime("dueAt")}
+                  value={toInputMinute(settings.dueAt)}
+                  onChange={(v) => update(F.DUE, toApiMinute(v))}
+                  isDisabled={locked}
+                />
+                <Selector
+                  label={tRuntime("latePolicy")}
+                  value={settings.lateSubmission}
+                  options={[
+                    { value: LP.REJECT, label: tRuntime("reject") },
+                    { value: LP.UNTIL_CLOSE, label: tRuntime("untilClose") },
+                  ]}
+                  onChange={(value) => update(F.LATE, value === LP.UNTIL_CLOSE ? LP.UNTIL_CLOSE : LP.REJECT)}
+                  isDisabled={locked}
+                />
+              </div>
+              <p className="rounded-control bg-warning-subtle p-3 text-xs leading-relaxed">
+                {tPage("fields.windowWarning")}
+              </p>
+              <Button
+                size="sm"
+                variant="ghost"
+                label={tPage("fields.windowReset")}
+                isDisabled={locked || (!settings.opensAt && !settings.closesAt && !settings.dueAt)}
+                onClick={() => change({ ...settings, opensAt: "", closesAt: "", dueAt: "" })}
+              />
+            </SettingRow>
+            <SettingRow title={t("audience")} description={tPage("fields.audienceNote")}>
+              <SessionAudienceField
+                session={session}
+                settings={settings}
+                onChange={change}
+                isReadOnly={locked || Boolean(session.publishedAt)}
+              />
+            </SettingRow>
+            <SettingRow
+              title={tPage("fields.computerLab")}
+              description={tPage("fields.computerLabNote")}
+              badge={<Badge variant="neutral" label={tPage("fields.notEnforced")} />}
+            >
+              <CheckboxInput
+                label={tPage("fields.computerLabToggle")}
+                value={settings.delivery.computerLab}
+                onChange={(computerLab) => update(F.DELIVERY, { ...settings.delivery, computerLab })}
+                isDisabled={readOnly}
+              />
+            </SettingRow>
+          </SettingsSection>
+
+          <SettingsSection
+            id="security"
+            icon={ShieldCheck}
+            title={tPage("sections.security.title")}
+            description={tPage("sections.security.description")}
+          >
+            <SettingRow title={t("attempts")} description={tPage("fields.attemptsNote")}>
+              <div className="grid gap-3 @md:grid-cols-[minmax(0,12rem)_auto] @md:items-end">
+                <NumberInput
+                  label={t("attempts")}
+                  isLabelHidden
+                  value={settings.maxAttempts}
+                  onChange={(v) => update(F.ATTEMPTS, v)}
+                  isDisabled={locked || settings.maxAttempts === null}
+                />
+                <CheckboxInput
+                  size="sm"
+                  label={t("unlimited")}
+                  value={settings.maxAttempts === null}
+                  onChange={(v) => update(F.ATTEMPTS, v ? null : DEFAULTS.ATTEMPTS)}
+                  isDisabled={locked}
+                />
+              </div>
+            </SettingRow>
+            <SecurityFields {...fields} />
+          </SettingsSection>
+
+          <SettingsSection
+            id="shuffle"
+            icon={Shuffle}
+            title={tPage("sections.shuffle.title")}
+            description={tPage("sections.shuffle.description")}
+          >
+            <ShuffleFields {...fields} />
+          </SettingsSection>
+
+          <SettingsSection
+            id="input"
+            icon={Keyboard}
+            title={tPage("sections.input.title")}
+            description={tPage("sections.input.description")}
+          >
+            <InputFields {...fields} />
+          </SettingsSection>
+
+          <SettingsSection
+            id="disclosure"
+            icon={Eye}
+            title={tPage("sections.disclosure.title")}
+            description={t("releaseNote")}
+          >
+            <SessionDisclosureFields
+              settings={settings}
+              maximum={sessionMaximum(preview.model, session)}
+              onChange={change}
+              isReadOnly={readOnly}
+            />
+            <VisibilityFields {...fields} />
+          </SettingsSection>
+
+          <SettingsSection
+            id="other"
+            icon={FileText}
+            title={tPage("sections.other.title")}
+            description={tPage("sections.other.description")}
+          >
+            <SettingRow title={t("paperHeader")} description={tPage("fields.paperHeaderNote")}>
+              <TextInput
+                label={t("paperHeader")}
+                isLabelHidden
+                value={settings.paperHeader}
+                onChange={(v) => update(F.HEADER, v)}
+                isDisabled={readOnly}
+              />
+            </SettingRow>
+            <SettingRow title={t("instructions")} description={tPage("fields.instructionsNote")}>
+              <InstructorRichTextField
+                id={`${session.id}-instructions`}
+                label={t("instructions")}
+                value={settings.instructions}
+                onChange={(v) => update(F.INSTRUCTIONS, v)}
+                assets={assets}
+                isReadOnly={readOnly}
+                size="sm"
+              />
+            </SettingRow>
+            <SettingRow title={t("notice")} description={tPage("fields.noticeNote")}>
+              <InstructorRichTextField
+                id={`${session.id}-notice`}
+                label={t("notice")}
+                value={settings.notice}
+                onChange={(v) => update(F.NOTICE, v)}
+                assets={assets}
+                isReadOnly={readOnly}
+                size="sm"
+              />
+            </SettingRow>
+          </SettingsSection>
+        </div>
+
+        <aside className="hidden min-w-0 @5xl:block">
+          <div className="sticky top-4 space-y-4">
+            <SettingsToc />
+            <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+              <Preflight checks={checks} />
+              <p role="status" className="text-xs text-fg-muted">
+                {t(dirty ? "unsavedSettings" : "storedSettings")}
+              </p>
+              {actions}
+            </section>
+          </div>
+        </aside>
+
+        <div className="sticky bottom-0 z-sticky -mx-1 space-y-2 border-t border-border bg-canvas px-1 py-3 @5xl:hidden">
+          <Preflight checks={checks} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p role="status" className="text-xs text-fg-muted">
               {t(dirty ? "unsavedSettings" : "storedSettings")}
             </p>
             {actions}
-          </section>
+          </div>
         </div>
-      </aside>
 
-      <div className="sticky bottom-0 z-sticky -mx-1 space-y-2 border-t border-border bg-canvas px-1 py-3 xl:hidden">
-        <Preflight checks={checks} />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p role="status" className="text-xs text-fg-muted">
-            {t(dirty ? "unsavedSettings" : "storedSettings")}
-          </p>
-          {actions}
-        </div>
+        {showPreview ? (
+          <SessionSettingsPreview
+            settings={settings}
+            assets={assets}
+            participantNames={included.map((l) => l.name)}
+            onClose={() => setShowPreview(false)}
+          />
+        ) : null}
+        {modeChange ? (
+          <Dialog
+            isOpen
+            purpose="form"
+            onOpenChange={(open) => {
+              if (!open) setModeChange(null);
+            }}
+          >
+            <DialogHeader title={t("changeMode")} />
+            <section className="space-y-4 p-5">
+              <p className="text-sm">{t("modeChangeNote", { mode: t(modeChange) })}</p>
+              <p className="text-sm text-fg-muted">{t("modeChangePreserved")}</p>
+              <footer className="flex flex-wrap justify-end gap-2">
+                <Button label={t("cancel")} variant="secondary" onClick={() => setModeChange(null)} />
+                <Button
+                  variant="primary"
+                  label={t("applyPreset")}
+                  onClick={() => {
+                    change({ ...settings, ...sessionModePreset(modeChange) });
+                    setModeChange(null);
+                  }}
+                />
+              </footer>
+            </section>
+          </Dialog>
+        ) : null}
+        {command ? (
+          <SessionCommandDialog
+            command={command}
+            affected={included.map((l) => l.name)}
+            onClose={() => setCommand(null)}
+            onSuccess={(result) => {
+              navigation?.markDirty(
+                isNew ? STUDIO_ROUTES.studioNewSession : STUDIO_ROUTES.studioSession(session.id),
+                false,
+              );
+              setRevision(
+                result.model.assessmentSessions.find((s) => s.id === session.id)?.revision ?? revision,
+              );
+              onDirtyChange?.(false);
+            }}
+          />
+        ) : null}
       </div>
-
-      {showPreview ? (
-        <SessionSettingsPreview
-          settings={settings}
-          assets={assets}
-          participantNames={included.map((l) => l.name)}
-          onClose={() => setShowPreview(false)}
-        />
-      ) : null}
-      {modeChange ? (
-        <Dialog
-          isOpen
-          purpose="form"
-          onOpenChange={(open) => {
-            if (!open) setModeChange(null);
-          }}
-        >
-          <DialogHeader title={t("changeMode")} />
-          <section className="space-y-4 p-5">
-            <p className="text-sm">{t("modeChangeNote", { mode: t(modeChange) })}</p>
-            <p className="text-sm text-fg-muted">{t("modeChangePreserved")}</p>
-            <footer className="flex flex-wrap justify-end gap-2">
-              <Button label={t("cancel")} variant="secondary" onClick={() => setModeChange(null)} />
-              <Button
-                variant="primary"
-                label={t("applyPreset")}
-                onClick={() => {
-                  change({ ...settings, ...sessionModePreset(modeChange) });
-                  setModeChange(null);
-                }}
-              />
-            </footer>
-          </section>
-        </Dialog>
-      ) : null}
-      {command ? (
-        <SessionCommandDialog
-          command={command}
-          affected={included.map((l) => l.name)}
-          onClose={() => setCommand(null)}
-          onSuccess={(result) => {
-            navigation?.markDirty(
-              isNew ? STUDIO_ROUTES.studioNewSession : STUDIO_ROUTES.studioSession(session.id),
-              false,
-            );
-            setRevision(
-              result.model.assessmentSessions.find((s) => s.id === session.id)?.revision ?? revision,
-            );
-            onDirtyChange?.(false);
-          }}
-        />
-      ) : null}
     </div>
   );
 }

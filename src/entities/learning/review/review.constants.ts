@@ -65,3 +65,33 @@ export const INTERVAL_UNITS = {
 } as const;
 export const DAYS_PER_MONTH = 30;
 export const DAYS_PER_YEAR = 365;
+
+/** How the home groups cards into its one stacked bar. Young and mature split at `MATURE_INTERVAL_DAYS`. */
+export const STATE_BUCKETS = {
+  NEW: "new",
+  LEARNING: "learning",
+  YOUNG: "young",
+  MATURE: "mature",
+  SUSPENDED: "suspended",
+} as const;
+
+export const RETENTION_DAYS = 30;
+export const FORECAST_DAYS = 14;
+/** Used for the time estimate of a learner who has not answered yet. */
+export const DEFAULT_ANSWER_SECONDS = 10;
+/** A card with this many lapses or more is "hay quên" (often forgotten) in the word list. */
+export const FORGETFUL_LAPSES = 3;
+export const WEEKDAYS_PER_WEEK = 7;
+
+export const WORD_SORTS = { DUE: "due", ADDED: "added", LAPSES: "lapses" } as const;
+export const ALL_FILTER = "all";
+export const FORGETFUL_FILTER = "forgetful";
+
+/** Where a deck of cards comes from. An exam deck holds the key terms of one released exam; its id is the exam's. */
+export const DECK_KINDS = { LESSON: "lesson", OWN: "own", EXAM: "exam" } as const;
+
+/** The parts of speech a card (and an exam key term) can carry; each value is also an i18n key segment. */
+export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
+export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
+export const isPartOfSpeech = (value: string): value is PartOfSpeech =>
+  (PARTS_OF_SPEECH as readonly string[]).includes(value);

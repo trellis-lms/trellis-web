@@ -19,6 +19,8 @@ import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
 
+// Key terms are a side list below the paper: loaded after it, so the page's first load does not carry them.
+const ExamKeyTerms = dynamic(() => import("./ExamKeyTerms").then((module) => module.ExamKeyTerms));
 const AssignToClassDialog = dynamic(() =>
   import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
 );
@@ -197,6 +199,8 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           className="rounded-card border border-border bg-surface px-5 sm:px-6"
         />
       </section>
+
+      <ExamKeyTerms exam={exam} canWrite={canWrite} />
 
       {assigning ? (
         <AssignToClassDialog

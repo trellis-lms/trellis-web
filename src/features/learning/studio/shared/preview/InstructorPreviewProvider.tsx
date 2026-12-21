@@ -25,9 +25,15 @@ import {
   applyVideoProgress,
 } from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { applyKeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.preview";
+import { addExamKeyTerms } from "@/entities/learning/review/review.examTerms";
 import {
   applyCardAction,
+  applyCardActions,
   applyReviewAnswer,
+  editReviewCard,
+  markReviewGuideSeen,
+  moveReviewCards,
   undoReviewAnswer,
 } from "@/entities/learning/review/review.preview";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
@@ -107,6 +113,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
         copyExamQuestions: (command, generation) => store.run(command, generation, copyExamQuestions),
+        applyKeyTerm: (command, generation) => store.run(command, generation, applyKeyTermCommand),
         saveExam: (command, generation) =>
           store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
@@ -159,6 +166,56 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             learnerMemberId(currentLearnerIdentity().id),
             cardId,
             action,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        actOnCards: (cardIds, action) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = applyCardActions(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            action,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        moveCards: (cardIds, deckId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = moveReviewCards(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            deckId,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        editCard: (cardId, edit) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = editReviewCard(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardId,
+            edit,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        markReviewGuideSeen: () => {
+          if (!canActAsLearner()) return;
+          store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
+        },
+        addExamTerms: (assessmentId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const identity = currentLearnerIdentity();
+          const result = addExamKeyTerms(
+            store.getModel(),
+            learnerMemberId(identity.id),
+            assessmentId,
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);

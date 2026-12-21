@@ -21,6 +21,7 @@ export function defaultSessionDelivery(): SessionDelivery {
     identityFields: [],
     appOnly: false,
     shuffleQuestions: false,
+    shuffleOptions: false,
     groupOrder: GO.KEEP,
     hideGroupTitles: false,
     restartNumbering: false,

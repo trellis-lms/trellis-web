@@ -24,6 +24,12 @@ export type ReviewAttempt = {
   networkStart?: NetworkRecord;
   networkEnd?: NetworkRecord;
   integrityEvents?: IntegrityEvent[];
+  /**
+   * The order this student saw, chosen once at start (see `chooseAttemptOrder`). `null` or absent
+   * means the paper's own order. Answers are stored by id, so grading never depends on it.
+   */
+  questionOrder?: string[] | null;
+  optionOrder?: Record<string, string[]> | null;
   cohortId: string;
   learnerUserId: string;
   learnerName: string;

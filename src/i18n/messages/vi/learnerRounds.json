@@ -95,7 +95,21 @@
     "question": "Câu {number}",
     "outOf": "Tối đa {maximum} điểm",
     "feedback": "Nhận xét của giáo viên",
-    "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án."
+    "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án.",
+    "keyTerms": {
+      "title": "Từ khoá của đề",
+      "note": "Giáo viên chọn các từ này từ đề thi. Bạn quyết định có đưa chúng vào phần ôn tập hay không.",
+      "count": "{count, plural, other {# từ}}",
+      "addAll": "Thêm {count} từ vào ôn tập",
+      "added": "Đã thêm vào ôn tập",
+      "review": "Ôn bộ này",
+      "addedBadge": "Đã thêm",
+      "newTerms": "Đề có từ khoá mới kể từ lần bạn thêm trước.",
+      "failed": "Chưa thêm được các từ. Hãy thử lại."
+    },
+    "choices": "Các lựa chọn",
+    "yourChoice": "Bạn chọn",
+    "correctChoice": "Đáp án đúng"
   },
   "paper": {
     "title": "Làm bài",
@@ -130,6 +144,7 @@
     "jumpTo": "Câu {number}, {answered, select, yes {đã trả lời} other {chưa trả lời}}{flagged, select, yes {, đã cắm cờ} other {}}",
     "legendAnswered": "Đã trả lời",
     "legendOpen": "Chưa trả lời",
+    "legendCurrentPage": "Câu đang hiển thị trên trang",
     "flag": "Cắm cờ",
     "unflag": "Bỏ cờ",
     "pages": "Các trang của đề",

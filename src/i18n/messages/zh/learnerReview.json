@@ -1,47 +1,8 @@
 {
   "title": "复习",
   "description": "你在视频课中保存的词会按复习计划变成卡片。已公布答案的考试会变成游戏，可以配合老师的评语再练一次。",
-  "history": "你的复习历史",
-  "nextDue": "下次复习 {date}",
-  "noHistory": "还没有复习记录。",
-  "emptyLibrary": "还没有可复习的单词",
-  "emptyLibraryNote": "在视频课中打开“单词”标签，收藏想记住的单词。每个收藏的单词都会成为一张卡片。",
-  "noDue": "到期卡片已全部复习",
-  "noDueNote": "下一张卡片将于 {date} 回来。",
-  "startNote": "翻卡之前先回想词义，再选择记得有多牢。每个按钮都会显示卡片何时再出现。",
-  "start": "开始复习",
   "unavailable": "暂时无法复习",
   "unavailableNote": "刷新页面查看你的卡片。",
-  "progress": "已复习卡片",
-  "ratings": {
-    "again": "忘记了 · 再学一次",
-    "hard": "较难 · 需要思考",
-    "good": "记得",
-    "easy": "立即想起"
-  },
-  "statsLabel": "复习概览",
-  "stats": {
-    "due": "到期卡片",
-    "words": "收藏单词",
-    "known": "已掌握",
-    "week": "近 7 天复习次数"
-  },
-  "dueTerms": "到期卡片",
-  "moreDue": "还有 {count} 张",
-  "words": {
-    "title": "视频课收藏的单词",
-    "note": "每个单词附有原句和下次复习时间。打开课程可以再听一遍。",
-    "dueNow": "现在复习",
-    "dueAt": "{date} 复习",
-    "states": {
-      "new": "新卡",
-      "learning": "学习中",
-      "review": "复习",
-      "relearning": "重学",
-      "suspended": "已暂停"
-    },
-    "more": "显示 {total} 张卡片中的 {shown} 张。"
-  },
   "exams": {
     "title": "重读试卷",
     "note": "已公布成绩的试卷，分数最低的排在前面。",
@@ -104,8 +65,6 @@
     "enlarge": "全屏",
     "shrink": "退出全屏"
   },
-  "noDueNone": "你还没有已安排的卡片。",
-  "todayCount": "今天：{due} 张卡片待复习 · {fresh} 个新词",
   "session": {
     "metaTitle": "复习环节",
     "loading": "正在准备你的卡片…",
@@ -187,6 +146,212 @@
       "continue": "继续复习",
       "home": "返回复习",
       "undoLast": "撤销上一个回答"
+    },
+    "counterRepeat": "重复 {count}"
+  },
+  "loading": "加载中…",
+  "wordsLink": "我的单词",
+  "tabs": {
+    "cards": "单词卡",
+    "exams": "重做试卷"
+  },
+  "guide": {
+    "open": "使用指南",
+    "label": "复习使用指南",
+    "count": "{current} / {total}",
+    "next": "下一步",
+    "back": "上一步",
+    "skip": "跳过",
+    "done": "知道了",
+    "emptyTitle": "复习是怎么运作的",
+    "emptyNote": "你还没有单词卡。观看视频课时保存单词，它们就会出现在这里。",
+    "openVideo": "打开视频课",
+    "steps": {
+      "save": {
+        "title": "看视频时保存单词",
+        "body": "在视频课里保存你想记住的单词。每个单词成为一张卡片，按来源课程分组。"
+      },
+      "today": {
+        "title": "“今天”告诉你该做什么",
+        "body": "这张卡片显示今天有多少张卡片要复习、有多少个新词，以及大约需要多久。"
+      },
+      "rate": {
+        "title": "如实评分",
+        "body": "复习时先看答案，再选择你记得的程度。每个按钮上都写着下次复习的时间，如实评分才能让安排更适合你。"
+      },
+      "words": {
+        "title": "所有单词在一个列表里",
+        "body": "“我的单词”收录你保存的全部单词。你可以搜索、找出常忘的词，并批量处理。"
+      }
+    }
+  },
+  "today": {
+    "label": "今天",
+    "title": "今天：{due} 张卡片待复习 · {fresh} 个新词 · 约 {minutes} 分钟",
+    "note": "先回想词义再看答案，然后选择你记得的程度。",
+    "doneTitle": "今天的复习已完成",
+    "nextAt": "下一张卡片将在 {date} 回来。",
+    "nothingScheduled": "还没有安排任何卡片。",
+    "start": "开始复习",
+    "moreNew": "再学一些新词"
+  },
+  "states": {
+    "new": "新卡",
+    "learning": "学习中",
+    "review": "复习",
+    "relearning": "重学",
+    "suspended": "已暂停"
+  },
+  "forecast": {
+    "label": "预测",
+    "title": "未来 {count} 天",
+    "note": "每天到期的卡片数，让你提前看到工作量。",
+    "summary": "这段时间共有 {total} 张卡片到期。{list}",
+    "empty": "接下来几天没有安排卡片。",
+    "todayNote": "第一根柱是今天，已包含逾期的卡片。"
+  },
+  "calendar": {
+    "label": "复习日历",
+    "title": "复习日历",
+    "note": "过去的日子显示你复习了多少张卡片，未来的日子显示有多少张到期。选择某一天可查看清单。",
+    "previous": "上个月",
+    "next": "下个月",
+    "dayDue": "{date}：{count} 张卡片到期",
+    "dayDone": "{date}：复习了 {count} 张卡片（{split}），约 {minutes} 分钟",
+    "dayNone": "{date}：没有复习卡片",
+    "dayTodayDue": "今天还有 {count} 张卡片到期。",
+    "legend": "颜色越深表示复习的卡片越多，格子里的数字就是数量。虚线格是未来的日子，显示到期卡片数。今天带有粗边框。",
+    "answersTitle": "{count} 次作答",
+    "dueTitle": "{count} 张卡片到期",
+    "noAnswers": "这一天你没有复习卡片。",
+    "noDue": "这一天没有卡片到期。"
+  },
+  "decks": {
+    "label": "卡组",
+    "title": "你的卡片来自哪里",
+    "note": "每节视频课是一个卡组,另有你已添加的试卷关键词和你自己保存的单词。",
+    "own": "自己保存的单词",
+    "counts": "{due} 张到期 · {fresh} 张新卡 · 共 {total} 张",
+    "review": "复习这个卡组",
+    "emptyTitle": "还没有卡组",
+    "emptyNote": "在视频课里保存单词后，该课的卡组会出现在这里。",
+    "exam": "试卷:{title}"
+  },
+  "wordList": {
+    "metaTitle": "我的单词",
+    "back": "返回复习",
+    "title": "我的单词",
+    "description": "你所有的卡片：搜索、筛选并批量处理。",
+    "unavailable": "无法打开单词列表",
+    "unavailableNote": "请刷新页面查看你的卡片。",
+    "emptyTitle": "还没有单词",
+    "emptyNote": "在视频课里保存单词后，它们会出现在这里。",
+    "openVideo": "打开视频课",
+    "noMatchTitle": "没有匹配的单词",
+    "noMatchNote": "换个搜索词，或清除筛选条件。",
+    "clearFilters": "清除筛选",
+    "listLabel": "单词列表",
+    "selectPage": "选择本页",
+    "selectRow": "选择 {word}",
+    "selectAll": "选择全部 {count} 个",
+    "count": "{count} 个单词",
+    "search": "搜索",
+    "searchPlaceholder": "单词或词义",
+    "stateFilter": "状态",
+    "allStates": "所有状态",
+    "deckFilter": "卡组",
+    "allDecks": "所有卡组",
+    "sort": "排序",
+    "sorts": {
+      "due": "下次复习",
+      "added": "最新添加",
+      "lapses": "最常忘记"
+    },
+    "forgetful": "常忘记",
+    "forgetfulNote": "忘记 3 次及以上的卡片。",
+    "columns": {
+      "word": "单词",
+      "meaning": "词义",
+      "deck": "卡组",
+      "state": "状态",
+      "due": "下次复习",
+      "interval": "间隔",
+      "lapses": "忘记次数"
+    },
+    "dueShort": "下次：{date}",
+    "intervalShort": "间隔：{interval}",
+    "lapsesShort": "忘记 {count} 次",
+    "bulk": {
+      "label": "对所选单词的操作",
+      "selected": "已选 {count} 个单词",
+      "suspend": "暂停",
+      "resume": "恢复",
+      "reset": "重置为新卡",
+      "move": "移到卡组",
+      "delete": "删除",
+      "clear": "取消选择",
+      "deleteTitle": "删除 {count} 个单词？",
+      "deleteNote": "这些卡片及其复习记录将被删除，无法撤销。",
+      "deleteConfirm": "删除 {count} 个单词",
+      "cancel": "取消"
+    }
+  },
+  "card": {
+    "metaTitle": "单词详情",
+    "back": "全部单词",
+    "notFoundTitle": "你的列表里没有这个单词",
+    "notFoundNote": "它可能已被删除。",
+    "toList": "返回我的单词",
+    "lapses": "忘记 {count} 次",
+    "suspend": "暂停",
+    "resume": "恢复",
+    "reset": "重置为新卡",
+    "delete": "删除",
+    "facesTitle": "卡片的两面",
+    "frontFace": "正面",
+    "backFace": "背面",
+    "editTitle": "词义与备注",
+    "meaning": "词义",
+    "note": "你的备注",
+    "notePlaceholder": "提醒、你自己的例句……",
+    "save": "保存",
+    "saveFailed": "更改未保存，请重试。",
+    "sourcesTitle": "来源句子",
+    "watchInVideo": "在视频中查看",
+    "noSources": "这个单词没有保存句子。",
+    "chartTitle": "间隔随时间的变化",
+    "chartSummary": "最近 {count} 次作答后的间隔，从 {first} 到 {last}。",
+    "chartNote": "每根柱表示一次作答后设定的间隔，最长为 {longest}。",
+    "marksTitle": "每天的作答次数",
+    "marksSummary": "最近 {weeks} 周内，在 {days} 天里作答了 {count} 次。",
+    "marksNote": "每格是一天，最新的一周在右侧；颜色越深表示作答越多。",
+    "historyTitle": "{count} 次作答",
+    "noHistory": "这张卡片还没有作答过。",
+    "intervalAfter": "{interval}后再复习",
+    "deleteTitle": "删除这个单词？",
+    "deleteNote": "这张卡片及其 {count} 次作答记录将被删除，无法撤销。",
+    "deleteConfirm": "删除",
+    "cancel": "取消",
+    "fromExam": "来自试卷:{title}"
+  },
+  "progress": {
+    "label": "进度",
+    "title": "你的进度",
+    "stats": {
+      "streak": "连续天数",
+      "retention": "30 天记住率",
+      "cards": "卡片数"
+    },
+    "days": "{count} 天",
+    "noRetention": "–",
+    "barLabel": "按状态统计的卡片：{parts}",
+    "noCards": "还没有卡片。",
+    "buckets": {
+      "new": "新卡",
+      "learning": "学习中",
+      "young": "初步掌握",
+      "mature": "已掌握",
+      "suspended": "已暂停"
     }
   }
 }

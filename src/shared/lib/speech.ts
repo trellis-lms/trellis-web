@@ -43,7 +43,8 @@ export function speak(text: string, language: string): boolean {
   utterance.rate = SPEECH_RATE;
   const voice = pickVoice(tag);
   if (voice) utterance.voice = voice;
-  window.speechSynthesis.cancel();
+  // Safari can drop an utterance queued straight after cancel(), so cancel only what is still playing.
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);
   return true;
 }

@@ -1,47 +1,8 @@
 {
   "title": "Review",
   "description": "Words you save in video lessons become cards on a review schedule. Papers whose answers were released become games to practise again, next to your teacher's feedback.",
-  "history": "Your review history",
-  "nextDue": "Back on {date}",
-  "noHistory": "No reviews yet.",
-  "emptyLibrary": "Nothing to review yet",
-  "emptyLibraryNote": "In a video lesson, open the Words tab and save the words you want to remember. Each saved word becomes a card.",
-  "noDue": "All caught up",
-  "noDueNote": "The next card comes back on {date}.",
-  "startNote": "Recall the meaning before you flip the card, then rate how well you knew it. Each button shows when the card comes back.",
-  "start": "Start review",
   "unavailable": "Review is not available",
   "unavailableNote": "Reload the page to see your cards.",
-  "progress": "Cards reviewed",
-  "ratings": {
-    "again": "Again · I did not remember",
-    "hard": "Hard · with effort",
-    "good": "Good · I remembered",
-    "easy": "Easy · immediately"
-  },
-  "statsLabel": "Review summary",
-  "stats": {
-    "due": "Cards due",
-    "words": "Saved words",
-    "known": "Words known",
-    "week": "Reviews in 7 days"
-  },
-  "dueTerms": "Cards due",
-  "moreDue": "+{count} more",
-  "words": {
-    "title": "Words from video lessons",
-    "note": "Each word with its sentence and its next review. Open the lesson to hear the sentence again.",
-    "dueNow": "Due now",
-    "dueAt": "Back on {date}",
-    "states": {
-      "new": "New",
-      "learning": "Learning",
-      "review": "Review",
-      "relearning": "Relearning",
-      "suspended": "Suspended"
-    },
-    "more": "Showing {shown} of {total} cards."
-  },
   "exams": {
     "title": "Reread your papers",
     "note": "Released papers, lowest score first.",
@@ -104,8 +65,6 @@
     "enlarge": "Full screen",
     "shrink": "Exit full screen"
   },
-  "noDueNone": "You have no card scheduled yet.",
-  "todayCount": "Today: {due, plural, one {# card to review} other {# cards to review}} · {fresh, plural, one {# new word} other {# new words}}",
   "session": {
     "metaTitle": "Review session",
     "loading": "Preparing your cards…",
@@ -187,6 +146,212 @@
       "continue": "Review more",
       "home": "Back to Review",
       "undoLast": "Undo last answer"
+    },
+    "counterRepeat": "+{count} repeats"
+  },
+  "loading": "Loading…",
+  "wordsLink": "My words",
+  "tabs": {
+    "cards": "Cards",
+    "exams": "Replay exams"
+  },
+  "guide": {
+    "open": "Guide",
+    "label": "Review guide",
+    "count": "{current} / {total}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "done": "Got it",
+    "emptyTitle": "How Review works",
+    "emptyNote": "You have no cards yet. Save words while you watch a video lesson and they turn up here.",
+    "openVideo": "Open a video lesson",
+    "steps": {
+      "save": {
+        "title": "Save words while you watch",
+        "body": "In a video lesson, save the words you want to keep. Each one becomes a card, grouped by the lesson it came from."
+      },
+      "today": {
+        "title": "Today tells you what to do",
+        "body": "This card shows how many cards and new words are waiting today and about how long they take."
+      },
+      "rate": {
+        "title": "Rate honestly",
+        "body": "In a session, show the answer and say how well you knew it. The next review time is on every button, so a truthful answer makes the schedule fit you."
+      },
+      "words": {
+        "title": "Every word in one list",
+        "body": "My words holds everything you saved. Search it, find the words you forget, and manage them in bulk."
+      }
+    }
+  },
+  "today": {
+    "label": "Today",
+    "title": "Today: {due, plural, one {# card} other {# cards}} to review · {fresh, plural, one {# new word} other {# new words}} · about {minutes, plural, one {# minute} other {# minutes}}",
+    "note": "Recall the meaning before you show the answer, then rate how well you knew it.",
+    "doneTitle": "All caught up for today",
+    "nextAt": "The next card comes back {date}.",
+    "nothingScheduled": "No card is scheduled yet.",
+    "start": "Start review",
+    "moreNew": "Learn more new words"
+  },
+  "states": {
+    "new": "New",
+    "learning": "Learning",
+    "review": "Review",
+    "relearning": "Relearning",
+    "suspended": "Suspended"
+  },
+  "forecast": {
+    "label": "Forecast",
+    "title": "Next {count} days",
+    "note": "Cards falling due each day, so you can see the load coming.",
+    "summary": "{total, plural, one {# card} other {# cards}} due over the period. {list}",
+    "empty": "Nothing is scheduled for the next days.",
+    "todayNote": "The first bar is today and also counts cards that are overdue."
+  },
+  "calendar": {
+    "label": "Review calendar",
+    "title": "Review calendar",
+    "note": "Past days show how many cards you answered; coming days show how many fall due. Pick a day to see its list.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "dayDue": "{date}: {count, plural, one {# card} other {# cards}} due",
+    "dayDone": "{date}: {count, plural, one {# card} other {# cards}} reviewed ({split}), about {minutes, plural, one {# minute} other {# minutes}}",
+    "dayNone": "{date}: no cards reviewed",
+    "dayTodayDue": "Today, {count, plural, one {# card} other {# cards}} still due.",
+    "legend": "A darker day means more cards reviewed; the number is the count. Dashed days are still to come and show cards due. Today has a thick outline.",
+    "answersTitle": "{count, plural, one {# answer} other {# answers}}",
+    "dueTitle": "{count, plural, one {# card due} other {# cards due}}",
+    "noAnswers": "You did not answer any card on this day.",
+    "noDue": "No card falls due on this day."
+  },
+  "decks": {
+    "label": "Decks",
+    "title": "Where your cards come from",
+    "note": "One deck per video lesson, the key terms of exams you added, and the words you saved yourself.",
+    "own": "My own words",
+    "counts": "{due} due · {fresh} new · {total} in total",
+    "review": "Review this deck",
+    "emptyTitle": "No decks yet",
+    "emptyNote": "Save words in a video lesson and its deck appears here.",
+    "exam": "Exam: {title}"
+  },
+  "wordList": {
+    "metaTitle": "My words",
+    "back": "Back to Review",
+    "title": "My words",
+    "description": "Every card you have: search, filter, and manage them in bulk.",
+    "unavailable": "The word list is not available",
+    "unavailableNote": "Reload the page to see your cards.",
+    "emptyTitle": "No words yet",
+    "emptyNote": "Save words in a video lesson and they show up here.",
+    "openVideo": "Open a video lesson",
+    "noMatchTitle": "No word matches",
+    "noMatchNote": "Try a different search or clear the filters.",
+    "clearFilters": "Clear filters",
+    "listLabel": "Words",
+    "selectPage": "Select this page",
+    "selectRow": "Select {word}",
+    "selectAll": "Select all {count}",
+    "count": "{count, plural, one {# word} other {# words}}",
+    "search": "Search",
+    "searchPlaceholder": "A word or its meaning",
+    "stateFilter": "State",
+    "allStates": "Every state",
+    "deckFilter": "Deck",
+    "allDecks": "Every deck",
+    "sort": "Sort by",
+    "sorts": {
+      "due": "Next review",
+      "added": "Newest first",
+      "lapses": "Most forgotten"
+    },
+    "forgetful": "Often forgotten",
+    "forgetfulNote": "Cards you forgot 3 times or more.",
+    "columns": {
+      "word": "Word",
+      "meaning": "Meaning",
+      "deck": "Deck",
+      "state": "State",
+      "due": "Next review",
+      "interval": "Interval",
+      "lapses": "Forgotten"
+    },
+    "dueShort": "Next: {date}",
+    "intervalShort": "Interval: {interval}",
+    "lapsesShort": "{count, plural, one {forgotten once} other {forgotten # times}}",
+    "bulk": {
+      "label": "Actions on selected words",
+      "selected": "{count, plural, one {# word selected} other {# words selected}}",
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "reset": "Reset to new",
+      "move": "Move to deck",
+      "delete": "Delete",
+      "clear": "Clear selection",
+      "deleteTitle": "Delete {count, plural, one {# word} other {# words}}?",
+      "deleteNote": "The cards and their review history are removed. This cannot be undone.",
+      "deleteConfirm": "Delete {count, plural, one {# word} other {# words}}",
+      "cancel": "Cancel"
+    }
+  },
+  "card": {
+    "metaTitle": "Word",
+    "back": "All words",
+    "notFoundTitle": "This word is not in your list",
+    "notFoundNote": "It may have been deleted.",
+    "toList": "Back to my words",
+    "lapses": "{count, plural, one {forgotten once} other {forgotten # times}}",
+    "suspend": "Suspend",
+    "resume": "Resume",
+    "reset": "Reset to new",
+    "delete": "Delete",
+    "facesTitle": "Both sides of the card",
+    "frontFace": "Front",
+    "backFace": "Back",
+    "editTitle": "Meaning and note",
+    "meaning": "Meaning",
+    "note": "Your note",
+    "notePlaceholder": "A reminder, an example of your own…",
+    "save": "Save",
+    "saveFailed": "The change was not saved. Try again.",
+    "sourcesTitle": "Sentences it came from",
+    "watchInVideo": "Watch in the video",
+    "noSources": "No sentence is saved with this word.",
+    "chartTitle": "Interval over time",
+    "chartSummary": "Interval after each of the last {count, plural, one {# answer} other {# answers}}, from {first} to {last}.",
+    "chartNote": "Each bar is the interval set after one answer. The longest is {longest}.",
+    "marksTitle": "Answers per day",
+    "marksSummary": "{count, plural, one {# answer} other {# answers}} on {days, plural, one {# day} other {# days}} in the last {weeks} weeks.",
+    "marksNote": "Each square is a day, the latest week at the right; a darker square means more answers.",
+    "historyTitle": "{count, plural, one {# answer} other {# answers}}",
+    "noHistory": "This card has not been answered yet.",
+    "intervalAfter": "next in {interval}",
+    "deleteTitle": "Delete this word?",
+    "deleteNote": "The card and its {count, plural, one {# answer} other {# answers}} are removed. This cannot be undone.",
+    "deleteConfirm": "Delete",
+    "cancel": "Cancel",
+    "fromExam": "From exam: {title}"
+  },
+  "progress": {
+    "label": "Progress",
+    "title": "Your progress",
+    "stats": {
+      "streak": "Streak",
+      "retention": "Remembered, 30 days",
+      "cards": "Cards"
+    },
+    "days": "{count, plural, one {# day} other {# days}}",
+    "noRetention": "–",
+    "barLabel": "Cards by state: {parts}",
+    "noCards": "No cards yet.",
+    "buckets": {
+      "new": "New",
+      "learning": "Learning",
+      "young": "Young",
+      "mature": "Mature",
+      "suspended": "Suspended"
     }
   }
 }

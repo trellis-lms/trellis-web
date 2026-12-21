@@ -14,6 +14,7 @@ import {
   SESSION_ASSISTANCE,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sumScorePoints, scorePoints } from "@/entities/learning/assessment/scoring";
+import { optionsInOrder, questionsInOrder } from "@/entities/learning/assessment/attemptOrder.selectors";
 import { isRichDocument } from "@/ui/editor/richText.document";
 import { SESSION_CHECKS as CHECK } from "./assessmentSession.constants";
 import { INSTRUCTOR_PERSONAS as P } from "../model/instructor.constants";
@@ -283,6 +284,8 @@ export function participantReleaseProjection(
   const result = release?.gradeRefs ? participantResult(model, session, p, release) : current;
   if (!result || !release || result.pending || p.invalidated || p.restricted || session.state === S.CANCELLED)
     return null;
+  // A released paper reads in the order the student saw, so numbers match what they remember.
+  const seen = questionsInOrder(result.attempt, result.attempt.answers);
   // Thresholds use the pinned released score, never a newer private grade.
   const flags = Object.fromEntries(
     SESSION_CHANNELS.map((channel) => {
@@ -323,24 +326,35 @@ export function participantReleaseProjection(
   return {
     score: available("score") ? result.score : undefined,
     responses: available("responses")
-      ? result.attempt.answers.map((a) => ({
-          revisionId: a.revisionId,
-          text: a.manualSubmissionId
-            ? (model.gradingSubmissions.find(
-                (s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId,
-              )?.response ?? a.text)
-            : a.text,
-          structuredText: structuredResponseText(
-            resolveQuestionRevision(model, a.revisionId)?.revision.payload,
-            a,
-          ),
-          ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
-          ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
-          options: [...a.selectedOptionIds],
-        }))
+      ? seen.map((a) => {
+          const payload = resolveQuestionRevision(model, a.revisionId)?.revision.payload;
+          return {
+            revisionId: a.revisionId,
+            // The lettered choices as this student saw them: the result page marks the pick on them.
+            ...(payload ? { kind: payload.kind } : {}),
+            choices: payload
+              ? optionsInOrder(result.attempt, a.revisionId, payload.options).map((o) => ({
+                  id: o.id,
+                  text: o.text,
+                }))
+              : [],
+            text: a.manualSubmissionId
+              ? (model.gradingSubmissions.find(
+                  (s) => s.id === result.gradeRefs[a.manualSubmissionId ?? ""]?.submissionId,
+                )?.response ?? a.text)
+              : a.text,
+            structuredText: structuredResponseText(
+              resolveQuestionRevision(model, a.revisionId)?.revision.payload,
+              a,
+            ),
+            ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
+            ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
+            options: [...a.selectedOptionIds],
+          };
+        })
       : undefined,
     answers: available("answers")
-      ? result.attempt.answers.filter(canRevealAnswer).map((a) => {
+      ? seen.filter(canRevealAnswer).map((a) => {
           const payload = resolveQuestionRevision(model, a.revisionId)?.revision.payload;
           // The question travels with its key, so a released paper can be replayed as review games.
           return {
@@ -349,7 +363,10 @@ export function participantReleaseProjection(
               ? {
                   kind: payload.kind,
                   prompt: payload.prompt,
-                  choices: payload.options.map((o) => ({ id: o.id, text: o.text })),
+                  choices: optionsInOrder(result.attempt, a.revisionId, payload.options).map((o) => ({
+                    id: o.id,
+                    text: o.text,
+                  })),
                 }
               : {}),
             options: [
@@ -368,7 +385,7 @@ export function participantReleaseProjection(
     // What each question earned: the points follow the answer-key rule (they would give the key away),
     // the teacher's written feedback follows the score.
     outcomes: available("score")
-      ? result.attempt.answers.map((a) => {
+      ? seen.map((a) => {
           const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
           const feedback = gradeOf(a)?.feedback;
           return {
@@ -381,7 +398,7 @@ export function participantReleaseProjection(
         })
       : undefined,
     explanations: available("explanations")
-      ? result.attempt.answers.filter(canRevealAnswer).map((a) => ({
+      ? seen.filter(canRevealAnswer).map((a) => ({
           revisionId: a.revisionId,
           text: resolveQuestionRevision(model, a.revisionId)?.revision.payload.rationale ?? "",
         }))

@@ -25,7 +25,7 @@ export function SessionDisclosureFields({
     <fieldset className="min-w-0 space-y-3">
       <legend className="sr-only">{t("visibilitySettings")}</legend>
       <p className="text-xs leading-relaxed text-fg-muted">{t("releaseNote")}</p>
-      <section className="grid min-w-0 gap-3 sm:grid-cols-2">
+      <section className="grid min-w-0 gap-3 @md:grid-cols-2">
         {SESSION_CHANNELS.map((channel) => (
           <Selector
             key={channel}

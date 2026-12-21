@@ -97,6 +97,17 @@ export function daysBetween(from: string, to: string): string[] {
 
 // --- Cards of one learner ---------------------------------------------------------------------
 
+/**
+ * The decks a card is in: its home deck (`deckId`, what "move to deck" changes) and every exam it has
+ * a source from. An exam's deck is therefore the cards that came from it, even when each term joined a
+ * card that already lived in a video's deck.
+ */
+export function cardDeckIds(card: ReviewCard): string[] {
+  const exams = card.sources.flatMap((source) => (source.assessmentId ? [source.assessmentId] : []));
+  return [...new Set([card.deckId, ...exams])];
+}
+export const cardInDeck = (card: ReviewCard, deckId: string) => cardDeckIds(card).includes(deckId);
+
 export function learnerCards(store: ReviewStore, learnerId: string): ReviewCard[] {
   return store.reviewCards.filter((card) => card.learnerId === learnerId);
 }
@@ -118,7 +129,7 @@ export function isBuried(card: ReviewCard, now: string): boolean {
 }
 
 /** When the card is next asked: a buried card is not asked before its burial ends. */
-function effectiveDue(card: ReviewCard): string {
+export function effectiveDue(card: ReviewCard): string {
   return card.buriedUntil !== null && card.buriedUntil > card.due ? card.buriedUntil : card.due;
 }
 
@@ -141,7 +152,12 @@ export function todayCounts(
   };
 }
 
-export type QueueOptions = { deckId?: string | null; zone?: string };
+export type QueueOptions = {
+  deckId?: string | null;
+  zone?: string;
+  /** "Learn more new words": new cards beyond today's limit, one batch of them. */
+  extraNew?: boolean;
+};
 
 /**
  * Today's whole queue: learning cards due (or due within the learn-ahead window), then reviews due
@@ -161,7 +177,7 @@ export function dayQueue(
     (card) =>
       card.state !== REVIEW_STATES.SUSPENDED &&
       !isBuried(card, now) &&
-      (!options.deckId || card.deckId === options.deckId),
+      (!options.deckId || cardInDeck(card, options.deckId)),
   );
   const byDue = (a: ReviewCard, b: ReviewCard) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
   const learning = open
@@ -174,7 +190,7 @@ export function dayQueue(
   const fresh = open
     .filter((card) => card.state === REVIEW_STATES.NEW)
     .toSorted((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-    .slice(0, Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone));
+    .slice(0, options.extraNew ? SESSION_BATCH_SIZE : Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone));
   const queue: ReviewCard[] = [];
   let next = 0;
   [...learning, ...reviews].forEach((card, index) => {

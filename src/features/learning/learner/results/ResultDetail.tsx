@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -9,9 +10,18 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { Clock } from "@/ui/icons/lucide";
 import { ATTEMPT_STATES as S } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
+import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
+import { ResultChoices } from "./ResultChoices";
+
+const CHOICE_KINDS: readonly string[] = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.MULTI_CHOICE];
+
+// Only a released result shows it, and only then is its code worth fetching.
+const ExamKeyTermsBlock = dynamic(() =>
+  import("./ExamKeyTermsBlock").then((module) => module.ExamKeyTermsBlock),
+);
 
 /**
  * One hand-in. Only this student's own attempts are in the runtime, so another student's id is "not
@@ -36,6 +46,10 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
     );
   const status = attempt.score !== undefined ? RESULT.RELEASED : RESULT.WAITING;
   const outcomes = attempt.outcomes ?? [];
+  // Choices come with the "responses" channel, the key with the "answers" channel: each is absent when
+  // the round's release rules withhold it, and the page then shows only what it was given.
+  const responses = new Map((attempt.releasedResponses ?? []).map((item) => [item.revisionId, item]));
+  const keys = new Map((attempt.answers ?? []).map((item) => [item.revisionId, item.options]));
   const showsPoints = outcomes.some((item) => item.points !== undefined);
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -92,6 +106,18 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
                       <span className="text-xs text-fg-muted">{t("outOf", { maximum: item.maximum })}</span>
                     )}
                   </div>
+                  {(() => {
+                    const response = responses.get(item.revisionId);
+                    return response?.kind &&
+                      CHOICE_KINDS.includes(response.kind) &&
+                      response.choices.length ? (
+                      <ResultChoices
+                        choices={response.choices}
+                        chosenIds={response.options}
+                        keyIds={keys.get(item.revisionId)}
+                      />
+                    ) : null;
+                  })()}
                   {item.feedback ? (
                     <div className="rounded-control bg-canvas p-3">
                       <Badge variant="info" label={t("feedback")} />
@@ -105,6 +131,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
           {!showsPoints ? <p className="text-xs text-fg-muted">{t("answersWithheld")}</p> : null}
         </section>
       )}
+      {status === RESULT.RELEASED ? <ExamKeyTermsBlock assessmentId={delivery.assessmentId} /> : null}
     </div>
   );
 }

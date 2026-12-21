@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { AlertDialog } from "@astryxdesign/core/AlertDialog";
+import { Button } from "@astryxdesign/core/Button";
+import { Selector } from "@astryxdesign/core/Selector";
+import { DECK_KINDS, REVIEW_ACTIONS } from "@/entities/learning/review/review.constants";
+import type { ReviewAction, ReviewDeck } from "@/entities/learning/review/review.types";
+import { useDeckLabel } from "../shared/useDeckLabel";
+
+type Props = {
+  count: number;
+  decks: readonly ReviewDeck[];
+  onAction: (action: ReviewAction) => void;
+  onMove: (deckId: string) => void;
+  onClear: () => void;
+};
+
+/** What can be done to the selected cards. Deleting also removes their history, so it asks with the count first. */
+export function BulkBar({ count, decks, onAction, onMove, onClear }: Props) {
+  const t = useTranslations("learnerReview.wordList.bulk"),
+    deckLabel = useDeckLabel();
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div
+      role="region"
+      aria-label={t("label")}
+      className="flex min-w-0 flex-wrap items-center gap-2 rounded-card border border-border bg-info-subtle p-3"
+    >
+      <p role="status" className="mr-2 text-sm font-medium">
+        {t("selected", { count })}
+      </p>
+      <Button
+        size="sm"
+        variant="secondary"
+        label={t("suspend")}
+        onClick={() => onAction(REVIEW_ACTIONS.SUSPEND)}
+      />
+      <Button
+        size="sm"
+        variant="secondary"
+        label={t("resume")}
+        onClick={() => onAction(REVIEW_ACTIONS.RESUME)}
+      />
+      <Button
+        size="sm"
+        variant="secondary"
+        label={t("reset")}
+        onClick={() => onAction(REVIEW_ACTIONS.RESET)}
+      />
+      <Selector
+        label={t("move")}
+        isLabelHidden
+        size="sm"
+        variant="secondary"
+        placeholder={t("move")}
+        onChange={onMove}
+        // Cards leave an exam deck by being moved, but nothing is moved into one: a deck of an exam holds only that exam's terms.
+        options={decks
+          .filter((deck) => deck.kind !== DECK_KINDS.EXAM)
+          .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
+      />
+      <Button size="sm" variant="destructive" label={t("delete")} onClick={() => setConfirming(true)} />
+      <Button size="sm" variant="ghost" label={t("clear")} onClick={onClear} />
+      <AlertDialog
+        isOpen={confirming}
+        onOpenChange={setConfirming}
+        title={t("deleteTitle", { count })}
+        description={t("deleteNote", { count })}
+        actionLabel={t("deleteConfirm", { count })}
+        cancelLabel={t("cancel")}
+        onAction={() => {
+          setConfirming(false);
+          onAction(REVIEW_ACTIONS.DELETE);
+        }}
+      />
+    </div>
+  );
+}

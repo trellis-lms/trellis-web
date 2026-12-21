@@ -14,6 +14,7 @@ import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { deliverySnapshot } from "./assessmentDelivery.selectors";
 import { scorePoints } from "./scoring";
+import { attemptOrderFor } from "./attemptOrder.preview";
 import {
   ATTEMPT_STATES as S,
   RUNTIME_ACTIONS as A,
@@ -192,6 +193,7 @@ export function applyAssessmentRuntime(
       ...(actor.client ? { clientStart: actor.client } : {}),
       networkStart: mockNetwork(),
       integrityEvents: [],
+      ...attemptOrderFor(model, session, id),
       answers: snapshot.questionRevisionIds.map((revisionId) => ({
         revisionId,
         selectedOptionIds: [],

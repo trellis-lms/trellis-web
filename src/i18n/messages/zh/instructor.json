@@ -92,7 +92,10 @@
     "sessionEligibility": "所选学生已不符合条件，请刷新并检查受众。",
     "sessionSelection": "选择为空、重复或已过期，请重新检查可见行。",
     "sessionResult": "所选结果为临时值、不可用或没有可发布的信息。",
-    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。"
+    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。",
+    "keyTermInvalid": "请填写单词和释义。单词最多 80 个字符,释义最多 200 个,例句最多 300 个。",
+    "keyTermDuplicate": "这个单词已在列表中。",
+    "keyTermLimit": "每份试卷最多 50 个关键词。"
   },
   "cancel": "取消",
   "versions": {
@@ -378,6 +381,9 @@
     "totalScore": "{score, number} / {max, number} 分",
     "pendingCount": "{count, plural, other {还有 # 题待批改}}",
     "questionLabel": "第 {number} 题 · {max, number} 分",
+    "shuffledBadge": "已乱序试卷",
+    "originalNumber": "原卷第 {original} 题",
+    "optionLetter": "选项 {letter}",
     "pointsOf": "{score, number}/{max, number}",
     "theirAnswer": "学生的答案：",
     "correctAnswer": "正确答案：",
@@ -749,7 +755,7 @@
         },
         "shuffle": {
           "title": "题目与选项乱序",
-          "description": "让每位学生看到不同顺序。"
+          "description": "每位学生的顺序不同，刷新页面后保持不变。"
         },
         "input": {
           "title": "答题输入",
@@ -811,11 +817,15 @@
         "appOnly": "仅限应用",
         "appOnlyNote": "仅能在移动应用中作答，安全性更高。",
         "appOnlyToggle": "只允许通过应用作答",
-        "shuffleQuestions": "题目与选项乱序",
-        "shuffleQuestionsNote": "每次作答顺序不同；分组试卷只在组内打乱。",
-        "shuffleQuestionsToggle": "打乱顺序",
+        "shuffleQuestions": "题目顺序乱序",
+        "shuffleQuestionsNote": "每位学生在开始作答时得到各自的顺序。同一组内的题目（例如同一篇阅读）保持原顺序；各组按下方选项调换位置。更改只对保存后开始的作答生效。",
+        "shuffleQuestionsToggle": "打乱题目顺序",
+        "shuffleOptions": "选项顺序乱序",
+        "shuffleOptionsNote": "仅适用于单选和多选题；连线、排序、填空和问答题保持原样。",
+        "shuffleOptionsToggle": "打乱选项顺序",
         "groupOrder": "分组顺序",
-        "groupOrderNote": "调换题组位置，减少按组对答案。",
+        "groupOrderNote": "仅对分组试卷有意义。",
+        "groupOrderNeedsShuffle": "开启“题目顺序乱序”后才能选择题组如何调换。",
         "groupOrders": {
           "keep": {
             "label": "不打乱",
@@ -827,7 +837,7 @@
           },
           "bySet": {
             "label": "按组集打乱",
-            "description": "仅在同一组集内互换。"
+            "description": "只在相同技能的题组之间调换位置。"
           }
         },
         "groupDisplay": "分组显示",
@@ -1044,6 +1054,36 @@
       "teacherGraded": "由老师批改",
       "showExplanation": "显示解析",
       "hideExplanation": "隐藏解析"
+    },
+    "keyTerms": {
+      "title": "试卷关键词",
+      "note": "这份试卷涉及的单词。它们是试卷之外的学习辅助:不计分,修改它们也不会生成试卷的新版本。",
+      "count": "{count, plural, other {# 个关键词}}",
+      "add": "添加关键词",
+      "listLabel": "关键词",
+      "emptyTitle": "还没有关键词",
+      "emptyNote": "成绩公布后,学生可以把这些单词加入自己的复习。请添加这份试卷涉及的单词。",
+      "edit": "编辑 {word}",
+      "remove": "删除 {word}",
+      "addTitle": "添加关键词",
+      "editTitle": "编辑关键词",
+      "word": "单词",
+      "meaning": "释义",
+      "partOfSpeech": "词性",
+      "partOfSpeechNone": "未选择",
+      "example": "例句(选填)",
+      "saveAdd": "添加",
+      "saveEdit": "保存",
+      "cancel": "取消",
+      "removeTitle": "删除这个关键词?",
+      "removeNote": "“{word}”将从这份试卷的列表中移除。已添加它的学生仍保留自己的卡片。",
+      "removeConfirm": "删除",
+      "pos": {
+        "noun": "名词",
+        "verb": "动词",
+        "adj": "形容词",
+        "adv": "副词"
+      }
     }
   },
   "attemptRecord": {

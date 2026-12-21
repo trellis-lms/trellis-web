@@ -37,6 +37,7 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     videoProgress: [],
     reviewCards: [],
     reviewLogs: [],
+    reviewGuideSeen: [],
     reviewGameRuns: [],
     inboxReads: [],
     messaging: createEmptyMessagingState(),

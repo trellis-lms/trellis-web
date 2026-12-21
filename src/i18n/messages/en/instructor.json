@@ -92,7 +92,10 @@
     "sessionEligibility": "A selected learner is no longer eligible. Refresh and review the audience.",
     "sessionSelection": "Selection is empty, duplicated or stale. Review the visible rows.",
     "sessionResult": "A selected result is provisional, unavailable or has no permitted disclosure.",
-    "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work."
+    "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work.",
+    "keyTermInvalid": "Enter the word and its meaning. A word can have up to 80 characters, a meaning 200 and an example 300.",
+    "keyTermDuplicate": "This word is already in the list.",
+    "keyTermLimit": "An exam can have at most 50 key terms."
   },
   "cancel": "Cancel",
   "versions": {
@@ -378,6 +381,9 @@
     "totalScore": "{score, number} / {max, number} points",
     "pendingCount": "{count, plural, one {# question to grade} other {# questions to grade}}",
     "questionLabel": "Question {number} · {max, number} points",
+    "shuffledBadge": "Shuffled paper",
+    "originalNumber": "question {original} in the original paper",
+    "optionLetter": "Option {letter}",
     "pointsOf": "{score, number}/{max, number}",
     "theirAnswer": "Student's answer:",
     "correctAnswer": "Correct answer:",
@@ -748,8 +754,8 @@
           "description": "Limit attempts and protect the paper during the session."
         },
         "shuffle": {
-          "title": "Shuffling",
-          "description": "Give each learner a different order."
+          "title": "Shuffle questions and answers",
+          "description": "Each student gets a different order, kept when the page reloads."
         },
         "input": {
           "title": "Answer input",
@@ -811,11 +817,15 @@
         "appOnly": "App only",
         "appOnlyNote": "The session runs only in the mobile app, for stronger security.",
         "appOnlyToggle": "Allow the app only",
-        "shuffleQuestions": "Shuffle questions and options",
-        "shuffleQuestionsNote": "Each attempt gets its own order. In a grouped paper, only within each group.",
-        "shuffleQuestionsToggle": "Shuffle the order",
+        "shuffleQuestions": "Shuffle question order",
+        "shuffleQuestionsNote": "Each student gets their own order, chosen when they start. Questions in one group (a reading passage, say) keep their order; groups move as chosen below. Changes apply only to attempts started after you save.",
+        "shuffleQuestionsToggle": "Shuffle the order of questions",
+        "shuffleOptions": "Shuffle answer order",
+        "shuffleOptionsNote": "Applies to single- and multiple-choice questions. Matching, ordering, fill-in and essay questions stay as written.",
+        "shuffleOptionsToggle": "Shuffle the order of answers",
         "groupOrder": "Group order",
-        "groupOrderNote": "Move whole groups to make swapping answers by group harder.",
+        "groupOrderNote": "Only matters for papers split into groups of questions.",
+        "groupOrderNeedsShuffle": "Turn on \"Shuffle question order\" to choose how groups move.",
         "groupOrders": {
           "keep": {
             "label": "Keep order",
@@ -827,7 +837,7 @@
           },
           "bySet": {
             "label": "Shuffle within sets",
-            "description": "Groups move only within their set."
+            "description": "Only groups of the same skill swap places."
           }
         },
         "groupDisplay": "Group display",
@@ -1044,6 +1054,36 @@
       "teacherGraded": "Graded by the teacher",
       "showExplanation": "Show explanation",
       "hideExplanation": "Hide explanation"
+    },
+    "keyTerms": {
+      "title": "Key terms of this exam",
+      "note": "The words this exam is about. They are a study aid next to the paper: they are not graded, and changing them does not make a new version of the exam.",
+      "count": "{count, plural, one {# key term} other {# key terms}}",
+      "add": "Add a key term",
+      "listLabel": "Key terms",
+      "emptyTitle": "No key terms yet",
+      "emptyNote": "Once results are published, students can add these words to their review. Add the words this exam is about.",
+      "edit": "Edit {word}",
+      "remove": "Delete {word}",
+      "addTitle": "Add a key term",
+      "editTitle": "Edit key term",
+      "word": "Word",
+      "meaning": "Meaning",
+      "partOfSpeech": "Part of speech",
+      "partOfSpeechNone": "Not set",
+      "example": "Example sentence (optional)",
+      "saveAdd": "Add",
+      "saveEdit": "Save",
+      "cancel": "Cancel",
+      "removeTitle": "Delete this key term?",
+      "removeNote": "“{word}” leaves this exam’s list. Students who already added it keep their card.",
+      "removeConfirm": "Delete",
+      "pos": {
+        "noun": "noun",
+        "verb": "verb",
+        "adj": "adjective",
+        "adv": "adverb"
+      }
     }
   },
   "attemptRecord": {

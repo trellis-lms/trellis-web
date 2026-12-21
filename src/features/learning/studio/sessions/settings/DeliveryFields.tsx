@@ -98,7 +98,7 @@ export function SecurityFields(props: FieldsProps) {
         />
       </SettingRow>
       <SettingRow title={t("autoSubmit")} description={t("autoSubmitNote")}>
-        <div className="grid gap-3 sm:grid-cols-[auto_minmax(0,10rem)] sm:items-end">
+        <div className="grid gap-3 @md:grid-cols-[auto_minmax(0,10rem)] @md:items-end">
           <CheckboxInput
             label={t("autoSubmitToggle")}
             value={props.settings.autoSubmitAfterLeaves !== null}
@@ -119,7 +119,7 @@ export function SecurityFields(props: FieldsProps) {
         </div>
       </SettingRow>
       <SettingRow title={t("learnerIdentity")} description={t("learnerIdentityNote")} badge={<NotEnforced />}>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 @md:grid-cols-2">
           {Object.values(IDENTITY).map((field) => (
             <CheckboxInput
               key={field}
@@ -151,11 +151,7 @@ export function ShuffleFields(props: FieldsProps) {
     disabled = props.isReadOnly;
   return (
     <>
-      <SettingRow
-        title={t("shuffleQuestions")}
-        description={t("shuffleQuestionsNote")}
-        badge={<NotEnforced />}
-      >
+      <SettingRow title={t("shuffleQuestions")} description={t("shuffleQuestionsNote")}>
         <CheckboxInput
           label={t("shuffleQuestionsToggle")}
           value={delivery.shuffleQuestions}
@@ -163,7 +159,18 @@ export function ShuffleFields(props: FieldsProps) {
           isDisabled={disabled}
         />
       </SettingRow>
-      <SettingRow title={t("groupOrder")} description={t("groupOrderNote")} badge={<NotEnforced />}>
+      <SettingRow title={t("shuffleOptions")} description={t("shuffleOptionsNote")}>
+        <CheckboxInput
+          label={t("shuffleOptionsToggle")}
+          value={delivery.shuffleOptions}
+          onChange={(on) => set(DF.SHUFFLE_OPTIONS, on)}
+          isDisabled={disabled}
+        />
+      </SettingRow>
+      <SettingRow
+        title={t("groupOrder")}
+        description={delivery.shuffleQuestions ? t("groupOrderNote") : t("groupOrderNeedsShuffle")}
+      >
         <RadioList
           label={t("groupOrder")}
           isLabelHidden
@@ -172,7 +179,7 @@ export function ShuffleFields(props: FieldsProps) {
             const order = Object.values(GO).find((o) => o === value);
             if (order) set(DF.GROUP_ORDER, order);
           }}
-          isDisabled={disabled}
+          isDisabled={disabled || !delivery.shuffleQuestions}
         >
           {Object.values(GO).map((value) => (
             <RadioListItem
@@ -210,7 +217,7 @@ export function InputFields(props: FieldsProps) {
     { delivery } = props.settings;
   return (
     <SettingRow title={t("keyboards")} description={t("keyboardsNote")} badge={<NotEnforced />}>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 @md:grid-cols-3">
         {Object.values(KB).map((keyboard) => {
           const on = delivery.keyboards.includes(keyboard);
           return (

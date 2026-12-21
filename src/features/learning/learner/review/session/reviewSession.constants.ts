@@ -17,8 +17,4 @@ export const RATING_ORDER: readonly ReviewRating[] = [
 export const KEYS = { REVEAL: " ", UNDO: "z" } as const;
 /** An answer that took longer than this was a break, not thinking time; counting it would skew the average. */
 export const MAX_ANSWER_MS = 5 * 60 * 1000;
-export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
-export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
-export const isPartOfSpeech = (value: string): value is PartOfSpeech =>
-  (PARTS_OF_SPEECH as readonly string[]).includes(value);
 export const BLANK = "_____";

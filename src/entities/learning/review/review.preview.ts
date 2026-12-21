@@ -4,6 +4,7 @@ import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
   DEFAULT_REVIEW_LANGUAGE,
   MS_PER_DAY,
+  OWN_DECK_ID,
   REVIEW_ACTIONS,
   REVIEW_ALGORITHM_VERSION,
   REVIEW_CARD_ID_PREFIX,
@@ -11,6 +12,7 @@ import {
 } from "./review.constants";
 import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
 import type {
+  CardEdit,
   CardSchedule,
   ReviewAction,
   ReviewAnswerCommand,
@@ -72,7 +74,11 @@ export function newSchedule(now: string): CardSchedule {
   };
 }
 
-const sameSource = (a: ReviewSource, b: ReviewSource) => a.text === b.text && a.lessonId === b.lessonId;
+/** A key term is one source however its example is later edited, so it is matched by id, not by text. */
+const sameSource = (a: ReviewSource, b: ReviewSource) =>
+  a.keyTermId || b.keyTermId
+    ? a.assessmentId === b.assessmentId && a.keyTermId === b.keyTermId
+    : a.text === b.text && a.lessonId === b.lessonId;
 
 function replaceCard(model: InstructorModel, card: ReviewCard): InstructorModel {
   return { ...model, reviewCards: model.reviewCards.map((item) => (item.id === card.id ? card : item)) };
@@ -267,4 +273,69 @@ export function applyCardAction(
         },
       };
   }
+}
+
+/** One action on several cards, from the word list. A card that is gone by then is skipped, not an error. */
+export function applyCardActions(
+  model: InstructorModel,
+  learnerId: string,
+  cardIds: readonly string[],
+  action: ReviewAction,
+  now: string,
+  zone: string = viewerTimeZone(),
+): InstructorResult {
+  if (!cardIds.length) return { ok: false, error: E.REQUIRED };
+  let next = model;
+  for (const cardId of cardIds) {
+    const result = applyCardAction(next, learnerId, cardId, action, now, zone);
+    if (result.ok) next = result.model;
+  }
+  return { ok: true, model: next };
+}
+
+export function moveReviewCards(
+  model: InstructorModel,
+  learnerId: string,
+  cardIds: readonly string[],
+  deckId: string,
+): InstructorResult {
+  if (!cardIds.length) return { ok: false, error: E.REQUIRED };
+  if (deckId !== OWN_DECK_ID && !model.videoLessons.some((lesson) => lesson.id === deckId))
+    return { ok: false, error: E.NOT_FOUND };
+  const ids = new Set(cardIds);
+  return {
+    ok: true,
+    model: {
+      ...model,
+      reviewCards: model.reviewCards.map((card) =>
+        ids.has(card.id) && card.learnerId === learnerId && card.deckId !== deckId
+          ? { ...card, deckId, revision: card.revision + 1 }
+          : card,
+      ),
+    },
+  };
+}
+
+/** The learner's own meaning and note; the scheduler's fields are not editable. */
+export function editReviewCard(
+  model: InstructorModel,
+  learnerId: string,
+  cardId: string,
+  edit: CardEdit,
+): InstructorResult {
+  const card = findReviewCard(model, learnerId, cardId);
+  if (!card) return { ok: false, error: E.NOT_FOUND };
+  const meaning = edit.meaning.trim();
+  if (!meaning) return { ok: false, error: E.REQUIRED };
+  return {
+    ok: true,
+    model: replaceCard(model, { ...card, meaning, note: edit.note.trim(), revision: card.revision + 1 }),
+  };
+}
+
+/** The first-visit guide is shown once per learner; "Hướng dẫn" in the header opens it again without touching this. */
+export function markReviewGuideSeen(model: InstructorModel, learnerId: string): InstructorModel {
+  return model.reviewGuideSeen.includes(learnerId)
+    ? model
+    : { ...model, reviewGuideSeen: [...model.reviewGuideSeen, learnerId] };
 }

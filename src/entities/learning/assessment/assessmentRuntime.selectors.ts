@@ -6,6 +6,7 @@ import { deliverySnapshot, deliveryMaximum } from "./assessmentDelivery.selector
 import { runtimeParticipant, runtimeOwnsAttempt, canRuntimeParticipate } from "./assessmentRuntime.preview";
 import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { RuntimeActor } from "./assessmentRuntime.types";
+import { optionsInOrder, questionsInOrder } from "./attemptOrder.selectors";
 
 /** Explicit projection: keys, rubrics, grader reasons and other learners never enter this DTO. */
 export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
@@ -51,7 +52,11 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                   ...(a.pairs ? { pairs: structuredClone(a.pairs) } : {}),
                   ...(a.orderedIds ? { orderedIds: [...a.orderedIds] } : {}),
                 })),
-                questions: snapshot.questionRevisionIds.flatMap((id) => {
+                // The order stored at start: numbers, letters, the navigator and the hand-in review follow it.
+                questions: questionsInOrder(
+                  attempt,
+                  snapshot.questionRevisionIds.map((revisionId) => ({ revisionId })),
+                ).flatMap(({ revisionId: id }) => {
                   const payload = resolveQuestionRevision(model, id)?.revision.payload;
                   return payload
                     ? [
@@ -71,7 +76,10 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
                           ...(payload.ordering
                             ? { ordering: { items: structuredClone(payload.ordering.items) } }
                             : {}),
-                          options: payload.options.map((o) => ({ id: o.id, text: o.text })),
+                          options: optionsInOrder(attempt, id, payload.options).map((o) => ({
+                            id: o.id,
+                            text: o.text,
+                          })),
                         },
                       ]
                     : [];
@@ -88,6 +96,7 @@ export function learnerDeliveries(model: InstructorModel, actor: RuntimeActor) {
     return [
       {
         id: session.id,
+        assessmentId: session.assessmentId,
         revision: session.revision,
         name: session.settings.name,
         title: snapshot.title,

@@ -141,6 +141,7 @@ export const SESSION_DELIVERY_FIELDS = {
   IDENTITY_FIELDS: "identityFields",
   APP_ONLY: "appOnly",
   SHUFFLE_QUESTIONS: "shuffleQuestions",
+  SHUFFLE_OPTIONS: "shuffleOptions",
   GROUP_ORDER: "groupOrder",
   HIDE_GROUP_TITLES: "hideGroupTitles",
   RESTART_NUMBERING: "restartNumbering",

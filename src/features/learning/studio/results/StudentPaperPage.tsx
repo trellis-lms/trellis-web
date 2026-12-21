@@ -28,6 +28,11 @@ import {
 import { canGradeSubmission, canReadSubmission } from "@/entities/instructor/grading/grading.preview";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { scorePoints } from "@/entities/learning/assessment/scoring";
+import {
+  isShuffled,
+  optionsInOrder,
+  questionsInOrder,
+} from "@/entities/learning/assessment/attemptOrder.selectors";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
@@ -78,6 +83,9 @@ const OPTION_TONES = {
   OTHER: "border-border",
 } as const;
 const questionAnchor = (index: number) => `question-${index + 1}`;
+// Options are lettered A, B, C… as the student saw them on the exam page.
+const LETTER_A = 65;
+const optionLetter = (index: number) => String.fromCharCode(LETTER_A + index);
 
 /**
  * One student's paper in a round, opened from the round's results: who, how it went, then every
@@ -121,7 +129,9 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
   };
 
   const snapshot = deliverySnapshot(preview.model, session);
-  const questions = attempt.answers.flatMap((answer) => {
+  // The paper as this student saw it; `original` is the question's number in the printed paper.
+  const paperIds = snapshot?.questionRevisionIds ?? [];
+  const questions = questionsInOrder(attempt, attempt.answers).flatMap((answer) => {
     const entry = resolveQuestionRevision(preview.model, answer.revisionId);
     if (!entry) return [];
     const written = answer.manualSubmissionId
@@ -140,7 +150,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
       : answer.points !== null && answer.points >= max
         ? MARKS.RIGHT
         : MARKS.WRONG;
-    return [{ answer, payload, written, mark, max }];
+    return [{ answer, payload, written, mark, max, original: paperIds.indexOf(answer.revisionId) + 1 }];
   });
   const autoScored = questions.filter((q) => !q.written);
   const right = autoScored.filter((q) => q.mark === MARKS.RIGHT).length;
@@ -194,6 +204,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
             <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-muted">
               <ParticipantContact participant={participant} attempt={attempt} />
               <Badge variant={STATUS_BADGES[status] ?? "info"} label={tSessions(`participation.${status}`)} />
+              {isShuffled(attempt) ? <Badge variant="info" label={t("shuffledBadge")} /> : null}
               <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, participant)} />
               <AttemptFlags attempt={attempt} />
             </span>
@@ -287,7 +298,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
       </nav>
 
       <ol className="flex min-w-0 flex-col gap-4">
-        {questions.map(({ answer, payload, written, mark, max }, i) => {
+        {questions.map(({ answer, payload, written, mark, max, original }, i) => {
           const correctIds = payload.correctOptionIds ?? [payload.correctOptionId];
           return (
             <li
@@ -298,6 +309,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-fg-muted">
                   {t("questionLabel", { number: i + 1, max })}
+                  {original && original !== i + 1 ? ` · ${t("originalNumber", { original })}` : ""}
                 </p>
                 {written ? (
                   <Badge variant={mark === MARKS.PENDING ? "warning" : "info"} label={t(`marks.${mark}`)} />
@@ -340,7 +352,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
                 </>
               ) : payload.options.length ? (
                 <ul className="mt-4 flex min-w-0 flex-col gap-2">
-                  {payload.options.map((option) => {
+                  {optionsInOrder(attempt, answer.revisionId, payload.options).map((option, optionIndex) => {
                     const chosen = answer.selectedOptionIds.includes(option.id);
                     const isKey = showKey && correctIds.includes(option.id);
                     const tone = chosen
@@ -355,9 +367,19 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
                         key={option.id}
                         className={`flex min-w-0 items-center justify-between gap-3 rounded-control border px-3 py-2 text-sm ${tone}`}
                       >
-                        <span className="min-w-0 break-words">{option.text}</span>
+                        <span className="min-w-0 break-words">
+                          <span className="sr-only">
+                            {t("optionLetter", { letter: optionLetter(optionIndex) })}.{" "}
+                          </span>
+                          <span aria-hidden className="mr-2 font-semibold text-fg-muted">
+                            {optionLetter(optionIndex)}.
+                          </span>
+                          {option.text}
+                        </span>
                         <span className="shrink-0 text-xs font-medium text-fg-muted">
-                          {chosen ? t("chosen") : isKey ? t("correctOption") : null}
+                          {[chosen ? t("chosen") : null, isKey ? t("correctOption") : null]
+                            .filter(Boolean)
+                            .join(" · ")}
                         </span>
                       </li>
                     );

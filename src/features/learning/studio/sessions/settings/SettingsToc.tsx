@@ -29,10 +29,10 @@ export function SettingsToc() {
   }, []);
   return (
     <nav aria-label={t("toc")} className="min-w-0">
-      <p className="hidden px-3 pb-2 text-xs font-semibold tracking-wide text-fg-muted uppercase xl:block">
+      <p className="hidden px-3 pb-2 text-xs font-semibold tracking-wide text-fg-muted uppercase @5xl:block">
         {t("toc")}
       </p>
-      <ol className="scrollbar-none flex gap-1 overflow-x-auto xl:flex-col xl:overflow-visible">
+      <ol className="scrollbar-none flex gap-1 overflow-x-auto @5xl:flex-col @5xl:overflow-visible">
         {SESSION_SETTINGS_SECTIONS.map((id) => (
           <li key={id} className="shrink-0">
             <a
