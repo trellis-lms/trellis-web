@@ -5,17 +5,10 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { VIDEO_STEPS, type VideoStep } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { isSentenceDone } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
-import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 import { CircleCheck } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { PANEL_CLASS } from "./videoLessonWork.constants";
-
-const RATING_BADGES = {
-  [SELF_RATINGS.HARD]: "error",
-  [SELF_RATINGS.OK]: "warning",
-  [SELF_RATINGS.GOOD]: "success",
-} as const;
+import { PANEL_CLASS, RATING_BADGES } from "./videoLessonWork.constants";
 
 type Props = {
   /** The step being worked on, or null once all are done: then a row shows every result. */

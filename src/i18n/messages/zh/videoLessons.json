@@ -442,7 +442,9 @@
       "openQuiz": "做试卷",
       "toAssignments": "返回作业",
       "redo": "再练较弱的句子",
-      "noteQuizMissed": "“{name}”关闭时你还没有交卷，所以这节课记为缺试卷。"
+      "noteQuizMissed": "“{name}”关闭时你还没有交卷，所以这节课记为缺试卷。",
+      "wordsTitle": "保存单词以便复习",
+      "allWords": "查看全部 {count} 个单词"
     },
     "playVideo": "播放视频",
     "lateBadge": "迟交",

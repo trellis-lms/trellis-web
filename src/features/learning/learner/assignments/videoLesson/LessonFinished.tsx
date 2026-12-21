@@ -1,5 +1,7 @@
 "use client";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
@@ -7,11 +9,15 @@ import { dictationAverage, isSentenceWeak } from "@/entities/instructor/videoLes
 import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { CircleAlert, CircleCheck, FileText, RotateCcw } from "@/ui/icons/lucide";
+import { ChevronRight, CircleAlert, CircleCheck, FileText, RotateCcw } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { ACTION_BAR_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
+import { LessonWords } from "./LessonWords";
+import { ACTION_BAR_CLASS, PANEL_CLASS, RATING_BADGES } from "./videoLessonWork.constants";
 
+const NO_VALUE = "–";
 const RATING_COUNT = 3;
+/** As many as fit beside the video; the rest are one press away in the words tab. */
+const WORDS_SHOWN = 4;
 
 type Props = {
   lesson: VideoLesson;
@@ -22,12 +28,29 @@ type Props = {
   isQuizMissed: boolean;
   /** Opens the first sentence worth another go, at its position in the lesson. */
   onRedo: (position: number) => void;
+  onToggleWord: (wordId: string) => void;
+  onOpenWords: () => void;
 };
 
 /** What the student got done, which sentences come back in Review, and the one thing to do next. */
-export function LessonFinished({ lesson, progress, quiz, isQuizMissed, onRedo }: Props) {
+export function LessonFinished({
+  lesson,
+  progress,
+  quiz,
+  isQuizMissed,
+  onRedo,
+  onToggleWord,
+  onOpenWords,
+}: Props) {
   const t = useTranslations("videoLessons.student.finished"),
     tRatings = useTranslations("videoStudy.shadowing.ratings");
+  const savedIds = progress?.savedWordIds ?? [];
+  // Words not kept yet come first. Decided once, so a row does not jump away when it is saved.
+  const [words] = useState(() =>
+    lesson.vocabulary
+      .toSorted((a, b) => Number(savedIds.includes(a.id)) - Number(savedIds.includes(b.id)))
+      .slice(0, WORDS_SHOWN),
+  );
   const average = dictationAverage(progress);
   const ratings = Object.values(progress?.spoken ?? {}).map((item) => item.rating);
   const weak = lesson.keyCueIndexes.flatMap((cueIndex, position) =>
@@ -38,8 +61,8 @@ export function LessonFinished({ lesson, progress, quiz, isQuizMissed, onRedo }:
       label: tRatings(rating),
       value: String(ratings.filter((item) => item === rating).length),
     })),
-    { label: t("dictation"), value: average === undefined ? "0%" : `${Math.round(average)}%` },
-    { label: t("words"), value: String(progress?.savedWordIds.length ?? 0) },
+    { label: t("dictation"), value: average === undefined ? NO_VALUE : `${Math.round(average)}%` },
+    { label: t("words"), value: `${savedIds.length}/${lesson.vocabulary.length}` },
   ];
   return (
     <section className={cn(PANEL_CLASS, "flex flex-col")} aria-labelledby="lesson-finished">
@@ -75,23 +98,60 @@ export function LessonFinished({ lesson, progress, quiz, isQuizMissed, onRedo }:
           </div>
         ))}
       </dl>
-      <div className="px-4 pb-4">
+      <div className={cn("px-4", weak.length === 0 && "pb-4")}>
         <h3 className="text-sm font-semibold">
           {weak.length ? t("reviewTitle", { count: weak.length }) : t("allGood")}
         </h3>
         {weak.length ? (
           <>
             <p className="mt-1 text-sm text-fg-muted">{t("reviewNote")}</p>
-            <ul className="mt-2 divide-y divide-border">
-              {weak.map(({ cueIndex }) => (
-                <li key={cueIndex} className="py-2 text-sm break-words">
-                  {lesson.cues[cueIndex]?.text}
-                </li>
-              ))}
+            <ul className="-mx-4 mt-2 divide-y divide-border border-t border-border">
+              {weak.map(({ cueIndex, position }) => {
+                const spoken = progress?.spoken[String(cueIndex)];
+                const written = progress?.written[String(cueIndex)];
+                return (
+                  <li key={cueIndex}>
+                    <button
+                      type="button"
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-fast hover:bg-surface-hover"
+                      onClick={() => onRedo(position)}
+                    >
+                      <span className="min-w-0 flex-1 break-words">{lesson.cues[cueIndex]?.text}</span>
+                      {spoken ? (
+                        <Badge variant={RATING_BADGES[spoken.rating]} label={tRatings(spoken.rating)} />
+                      ) : null}
+                      {written ? (
+                        <span className="text-xs font-semibold tabular-nums">{written.best}%</span>
+                      ) : null}
+                      <Icon icon={ChevronRight} size="sm" color="secondary" />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </>
         ) : null}
       </div>
+      {words.length ? (
+        <LessonWords
+          className="rounded-none border-x-0 border-b-0"
+          title={t("wordsTitle")}
+          words={words}
+          language={lesson.language}
+          savedIds={savedIds}
+          onToggle={onToggleWord}
+        />
+      ) : null}
+      {lesson.vocabulary.length > WORDS_SHOWN ? (
+        <div className="border-t border-border px-4 py-2 text-center">
+          <Button
+            size="sm"
+            variant="ghost"
+            label={t("allWords", { count: lesson.vocabulary.length })}
+            onClick={onOpenWords}
+          />
+        </div>
+      ) : null}
       <div className={ACTION_BAR_CLASS}>
         <div className="flex flex-col gap-2 sm:flex-row">
           {quiz && !isQuizMissed ? (

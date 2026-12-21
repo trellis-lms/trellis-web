@@ -442,7 +442,9 @@
       "openQuiz": "Take the exam",
       "toAssignments": "Back to assignments",
       "redo": "Practise the hard ones",
-      "noteQuizMissed": "“{name}” closed before you handed it in, so this lesson is marked as missing its exam."
+      "noteQuizMissed": "“{name}” closed before you handed it in, so this lesson is marked as missing its exam.",
+      "wordsTitle": "Save words to review",
+      "allWords": "See all {count} words"
     },
     "playVideo": "Play the video",
     "lateBadge": "Late",

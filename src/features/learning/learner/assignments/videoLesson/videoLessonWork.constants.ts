@@ -9,6 +9,11 @@ export const RATING_KEYS: Readonly<Record<string, SelfRating>> = {
   "2": SELF_RATINGS.OK,
   "3": SELF_RATINGS.GOOD,
 };
+export const RATING_BADGES = {
+  [SELF_RATINGS.HARD]: "error",
+  [SELF_RATINGS.OK]: "warning",
+  [SELF_RATINGS.GOOD]: "success",
+} as const;
 export const PANEL_CLASS = "min-w-0 rounded-card border border-border bg-surface";
 /**
  * On a phone the one thing to press stays under the thumb while the sentence scrolls; from `lg` the

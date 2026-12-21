@@ -166,7 +166,8 @@ Lớp · tên bài                          hạn 23:00 9/12 · còn 2 ngày
 **Việc cần làm:** thấy mình đã làm được gì và việc tiếp theo.
 
 - Số câu Tốt / Ổn / Khó, điểm chép trung bình, số từ đã lưu.
-- "3 câu còn yếu đã vào Ôn tập, ôn lại từ ngày mai": hiện đúng 3 câu đó.
+- "3 câu sẽ quay lại trong Ôn tập": hiện đúng 3 câu đó kèm tự chấm và điểm chép; bấm câu nào thì luyện lại câu đó.
+- Tối đa 4 từ của bài, từ chưa lưu xếp trước, lưu được ngay tại đây; còn nữa thì có nút xem cả danh sách.
 - Một nút chính: làm đề cuối bài nếu có, nếu không thì về bài được giao tiếp theo. Nút phụ: luyện lại câu yếu.
 
 ## 5. Quy tắc nghiệp vụ backend sẽ theo

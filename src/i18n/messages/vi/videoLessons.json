@@ -442,7 +442,9 @@
       "openQuiz": "Làm đề thi",
       "toAssignments": "Về bài được giao",
       "redo": "Luyện lại câu yếu",
-      "noteQuizMissed": "Đề “{name}” đã đóng khi bạn chưa nộp, nên bài này ghi là thiếu đề."
+      "noteQuizMissed": "Đề “{name}” đã đóng khi bạn chưa nộp, nên bài này ghi là thiếu đề.",
+      "wordsTitle": "Lưu từ để ôn lại",
+      "allWords": "Xem cả {count} từ của bài"
     },
     "playVideo": "Phát video",
     "lateBadge": "Nộp muộn",

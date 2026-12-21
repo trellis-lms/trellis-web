@@ -341,6 +341,8 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
                 quiz={isComplete ? undefined : quiz}
                 isQuizMissed={isQuizMissed}
                 onRedo={(next) => setView({ tab: lastStep, position: next })}
+                onToggleWord={toggleWord}
+                onOpenWords={() => setView({ tab: WORDS_TAB })}
               />
             )}
           </div>
