@@ -9,6 +9,8 @@ export const INBOX_KINDS = {
 } as const;
 export type InboxKind = (typeof INBOX_KINDS)[keyof typeof INBOX_KINDS];
 
+export const INBOX_LIMITS = { REMINDER: 500 } as const;
+
 /** How many items the bell's popover lists; the page lists them all. */
 export const INBOX_LATEST = 8;
 

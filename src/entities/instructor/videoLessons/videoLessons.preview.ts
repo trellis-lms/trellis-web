@@ -1,3 +1,4 @@
+import { INBOX_LIMITS } from "../inbox/inbox.constants";
 import {
   INSTRUCTOR_ERRORS as E,
   INSTRUCTOR_OUTCOMES as O,
@@ -129,7 +130,7 @@ function remind(
   );
   if (
     !text ||
-    text.length > LIMITS.REMINDER ||
+    text.length > INBOX_LIMITS.REMINDER ||
     !command.studentIds.length ||
     !command.studentIds.every((id) => reachable.has(id))
   )

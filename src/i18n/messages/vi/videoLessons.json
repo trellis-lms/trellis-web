@@ -336,19 +336,6 @@
       "audioNote": "Bản ghi âm chỉ nằm trên máy của học sinh. Bạn thấy kết quả các em tự chấm.",
       "toLearner": "Xem hồ sơ học sinh"
     },
-    "remind": {
-      "open": "Nhắc {count} em",
-      "title": "Nhắc học sinh làm bài",
-      "to": "Gửi cho",
-      "text": "Lời nhắn",
-      "message": "Em nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
-      "note": "Mỗi em thấy lời nhắc ở chuông thông báo.",
-      "cancel": "Huỷ",
-      "send": "Gửi cho {count} em",
-      "sent": "Đã nhắc {count} em.",
-      "failed": "Chưa gửi được cho {count} em. Hãy thử lại.",
-      "last": "Bạn đã nhắc lần gần nhất {at}."
-    },
     "weak": {
       "title": "Câu cả lớp còn yếu",
       "note": "Nhiều em tự chấm “Khó” hoặc chép sai nhiều.",

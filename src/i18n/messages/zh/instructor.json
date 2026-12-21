@@ -516,7 +516,8 @@
       "sessionGradeAdjusted": "调整场次评分",
       "sessionLinkOn": "开启做题链接",
       "sessionLinkOff": "关闭做题链接",
-      "sessionLinkReplaced": "更换做题链接"
+      "sessionLinkReplaced": "更换做题链接",
+      "sessionReminded": "提醒学生做试卷"
     },
     "outcomes": {
       "success": "成功",
@@ -703,7 +704,8 @@
       "sessionGradeAdjusted": "调整场次评分",
       "sessionLinkOn": "开启做题链接",
       "sessionLinkOff": "关闭做题链接",
-      "sessionLinkReplaced": "更换做题链接"
+      "sessionLinkReplaced": "更换做题链接",
+      "sessionReminded": "提醒学生做试卷"
     },
     "belowHalf": "低于 50%",
     "middleBand": "50% 至低于 80%",

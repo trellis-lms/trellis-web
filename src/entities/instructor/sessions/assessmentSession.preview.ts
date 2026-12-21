@@ -6,6 +6,8 @@ import { applySessionLink, newLinkCode } from "./sessionLink.preview";
 import { applySessionResults } from "./sessionResults.preview";
 import { sessionActivity } from "./sessionActivity.preview";
 import { applySessionParticipants } from "./sessionParticipants.preview";
+import { remindSession } from "./sessionReminder.preview";
+import { newParticipant } from "./sessionRoster.preview";
 import { withActivity } from "../learners/learnerManagement.preview";
 import {
   INSTRUCTOR_ERRORS as E,
@@ -41,6 +43,7 @@ export function applySessionCommand(
     command.kind === A.CREATE ||
     command.kind === A.OPEN ||
     command.kind === A.SCHEDULE ||
+    command.kind === A.REMIND ||
     SESSION_LINK_ACTIONS.has(command.kind)
   );
   if (!command.confirmed || (needsReason && !command.reason.trim())) return { ok: false, error: E.REQUIRED };
@@ -64,19 +67,9 @@ export function applySessionCommand(
       return { ok: false, error: E.NOT_FOUND };
     if (command.expectedRevision !== 0 || sessionPreflight(model, session, actor.persona).length)
       return { ok: false, error: SE.PREFLIGHT };
-    session.participants = audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
-      learnerId: l.id,
-      userId: l.learnerUserId,
-      name: l.name,
-      cohortId: l.cohortId,
-      attemptIds: [],
-      restricted: false,
-      invalidated: false,
-      started: false,
-      attemptId: null,
-      alias: "",
-      aliasHistory: [],
-    }));
+    session.participants = audienceLearners(model, session, session.settings, actor.persona).map(
+      newParticipant,
+    );
     const created: InstructorResult = {
       ok: true,
       model: withActivity(
@@ -118,6 +111,7 @@ export function applySessionCommand(
   if (!session) return { ok: false, error: E.NOT_FOUND };
   if (session.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
   if (SESSION_LINK_ACTIONS.has(command.kind)) return applySessionLink(model, session, command);
+  if (command.kind === A.REMIND) return remindSession(model, session, command, actor.now ?? INSTRUCTOR_NOW);
   if (
     session.state === S.CANCELLED ||
     (session.state === S.ARCHIVED && command.kind !== A.RELEASE && command.kind !== A.INVALIDATE)
@@ -167,20 +161,7 @@ export function applySessionCommand(
       return { ok: false, error: SE.LOCKED };
     if (!sessionHasAttempts(session) && session.state === S.DRAFT)
       next.participants = audienceLearners(model, next, next.settings, actor.persona).map(
-        (l) =>
-          session.participants.find((p) => p.learnerId === l.id) ?? {
-            learnerId: l.id,
-            userId: l.learnerUserId,
-            name: l.name,
-            cohortId: l.cohortId,
-            attemptIds: [],
-            restricted: false,
-            invalidated: false,
-            started: false,
-            attemptId: null,
-            alias: "",
-            aliasHistory: [],
-          },
+        (l) => session.participants.find((p) => p.learnerId === l.id) ?? newParticipant(l),
       );
     return sessionActivity(model, next, command, actor);
   }
@@ -201,19 +182,7 @@ export function applySessionCommand(
         membershipRevision: model.teachingCohorts.find((c) => c.id === session.classId)?.revision,
         participants: session.publishedAt
           ? session.participants
-          : audienceLearners(model, session, session.settings, actor.persona).map((l) => ({
-              learnerId: l.id,
-              userId: l.learnerUserId,
-              name: l.name,
-              cohortId: l.cohortId,
-              restricted: false,
-              invalidated: false,
-              started: false,
-              attemptId: null,
-              attemptIds: [],
-              alias: "",
-              aliasHistory: [],
-            })),
+          : audienceLearners(model, session, session.settings, actor.persona).map(newParticipant),
       },
       command,
       actor,

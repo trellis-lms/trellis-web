@@ -167,5 +167,20 @@
     "sessions": "Today’s rounds",
     "today": "Today",
     "noSessions": "No rounds scheduled today."
+  },
+  "remind": {
+    "open": "Remind {count, plural, one {# student} other {# students}}",
+    "title": "Remind students",
+    "to": "To",
+    "text": "Message",
+    "note": "Each student sees the reminder in their notifications.",
+    "cancel": "Cancel",
+    "send": "Send to {count, plural, one {# student} other {# students}}",
+    "sent": "Reminded {count, plural, one {# student} other {# students}}.",
+    "failed": "Could not reach {count, plural, one {# student} other {# students}}. Please try again.",
+    "last": "You last reminded them {at}.",
+    "lessonMessage": "Remember to do the video lesson “{title}”. It is due {due}.",
+    "examMessage": "Remember to take “{title}”. It is due {due}.",
+    "examMessageNoDue": "Remember to take “{title}”."
   }
 }

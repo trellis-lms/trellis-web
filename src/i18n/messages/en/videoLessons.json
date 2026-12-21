@@ -336,19 +336,6 @@
       "audioNote": "Recordings stay on the student's device. You see how they rated themselves.",
       "toLearner": "Open student record"
     },
-    "remind": {
-      "open": "Remind {count, plural, one {# student} other {# students}}",
-      "title": "Remind students",
-      "to": "To",
-      "text": "Message",
-      "message": "Remember to do the video lesson “{title}”. It is due {due}.",
-      "note": "Each student sees the reminder in their notifications.",
-      "cancel": "Cancel",
-      "send": "Send to {count, plural, one {# student} other {# students}}",
-      "sent": "Reminded {count, plural, one {# student} other {# students}}.",
-      "failed": "Could not reach {count, plural, one {# student} other {# students}}. Please try again.",
-      "last": "You last reminded them {at}."
-    },
     "weak": {
       "title": "Sentences the class finds hard",
       "note": "Many students rated them hard or wrote them down wrong.",

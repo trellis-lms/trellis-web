@@ -12,7 +12,7 @@ import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { newMessageItems } from "@/entities/messaging/messaging.selectors";
 import { assignedLesson } from "../videoLessons/videoLessons.selectors";
 import { INBOX_DAY_GROUPS, INBOX_KINDS, INBOX_WEEK_DAYS, type InboxDayGroup } from "./inbox.constants";
-import type { InboxItem, InboxRead } from "./inbox.types";
+import type { InboxItem, InboxRead, Reminder } from "./inbox.types";
 
 const itemId = (kind: string, ref: string) => `${kind}:${ref}`;
 const newestFirst = (a: InboxItem, b: InboxItem) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id);
@@ -54,6 +54,24 @@ export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: 
       context: own.find((cohort) => cohort.id === item.cohortId)?.name,
     }));
   return [...joins, ...handIns, ...messageItems(model, teacherId)].sort(newestFirst);
+}
+
+/** The reminders one piece of work sent to this student. */
+function reminderItems(
+  work: { id: string; reminders?: readonly Reminder[] },
+  studentId: string,
+  nowIso: string,
+  target: Pick<InboxItem, "href" | "subject">,
+): InboxItem[] {
+  return (work.reminders ?? [])
+    .filter((reminder) => reminder.studentIds.includes(studentId) && reminder.at <= nowIso)
+    .map((reminder) => ({
+      ...target,
+      id: itemId(INBOX_KINDS.REMINDER, `${work.id}:${reminder.at}`),
+      kind: INBOX_KINDS.REMINDER,
+      at: reminder.at,
+      note: reminder.text,
+    }));
 }
 
 /** The student's inbox: rounds and lessons that opened for them, results the teacher released, reminders, and new messages. */
@@ -100,18 +118,20 @@ export function studentInbox(
         ]
       : [];
   });
-  const reminders = model.videoAssignments.flatMap((assignment) =>
-    (assignment.reminders ?? [])
-      .filter((reminder) => reminder.studentIds.includes(studentId) && reminder.at <= nowIso)
-      .map<InboxItem>((reminder) => ({
-        id: itemId(INBOX_KINDS.REMINDER, `${assignment.id}:${reminder.at}`),
-        kind: INBOX_KINDS.REMINDER,
-        at: reminder.at,
+  const reminders = [
+    ...model.videoAssignments.flatMap((assignment) =>
+      reminderItems(assignment, studentId, nowIso, {
         href: LEARNING_ROUTES.videoAssignment(assignment.id),
         subject: assignedLesson(model, assignment)?.title ?? "",
-        note: reminder.text,
-      })),
-  );
+      }),
+    ),
+    ...model.assessmentSessions.flatMap((session) =>
+      reminderItems(session, studentId, nowIso, {
+        href: LEARNING_ROUTES.assignment(session.id),
+        subject: session.settings.name,
+      }),
+    ),
+  ];
   return [...opened, ...released, ...reminders, ...messageItems(model, studentId)].sort(newestFirst);
 }
 

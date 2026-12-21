@@ -37,6 +37,7 @@ import { SessionParticipants } from "../../participants/SessionParticipants";
 import { AttemptFlags } from "../../results/AttemptFlags";
 import { ReleaseStateBadge } from "../../results/ReleaseStateBadge";
 import { AttemptRecordSection } from "../../grading/AttemptRecordSection";
+import { RemindRoundButton } from "./RemindRoundButton";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
 
 const VIEWS = { GRID: "grid", LIST: "list" } as const;
@@ -128,28 +129,31 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
             {tHub("rosterCount", { submitted, total: rows.length })}
           </p>
         </div>
-        <ToggleButtonGroup
-          label={tHub("view")}
-          type="single"
-          size="sm"
-          value={view}
-          onChange={(value) => {
-            if (typeof value === "string") setView(value);
-          }}
-        >
-          <ToggleButton
-            value={VIEWS.GRID}
-            label={tHub("grid")}
-            icon={<Icon icon={LayoutGrid} size="sm" />}
-            isIconOnly
-          />
-          <ToggleButton
-            value={VIEWS.LIST}
-            label={tHub("list")}
-            icon={<Icon icon={List} size="sm" />}
-            isIconOnly
-          />
-        </ToggleButtonGroup>
+        <div className="flex flex-wrap items-center gap-2">
+          <RemindRoundButton session={session} />
+          <ToggleButtonGroup
+            label={tHub("view")}
+            type="single"
+            size="sm"
+            value={view}
+            onChange={(value) => {
+              if (typeof value === "string") setView(value);
+            }}
+          >
+            <ToggleButton
+              value={VIEWS.GRID}
+              label={tHub("grid")}
+              icon={<Icon icon={LayoutGrid} size="sm" />}
+              isIconOnly
+            />
+            <ToggleButton
+              value={VIEWS.LIST}
+              label={tHub("list")}
+              icon={<Icon icon={List} size="sm" />}
+              isIconOnly
+            />
+          </ToggleButtonGroup>
+        </div>
       </header>
 
       {view === VIEWS.LIST ? (

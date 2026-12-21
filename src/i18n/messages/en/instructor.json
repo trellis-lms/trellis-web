@@ -516,7 +516,8 @@
       "sessionGradeAdjusted": "Session grade adjusted",
       "sessionLinkOn": "Exam link turned on",
       "sessionLinkOff": "Exam link turned off",
-      "sessionLinkReplaced": "Exam link replaced"
+      "sessionLinkReplaced": "Exam link replaced",
+      "sessionReminded": "Students reminded"
     },
     "outcomes": {
       "success": "Completed",
@@ -703,7 +704,8 @@
       "sessionGradeAdjusted": "Session grade adjusted",
       "sessionLinkOn": "Exam link turned on",
       "sessionLinkOff": "Exam link turned off",
-      "sessionLinkReplaced": "Exam link replaced"
+      "sessionLinkReplaced": "Exam link replaced",
+      "sessionReminded": "Students reminded"
     },
     "belowHalf": "Below 50%",
     "middleBand": "50% to below 80%",

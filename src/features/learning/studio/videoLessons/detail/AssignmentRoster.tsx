@@ -13,14 +13,18 @@ import {
   sentencesDone,
   type RosterStanding,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import { VIDEO_STEP_ORDER } from "@/entities/instructor/videoLessons/videoLessons.constants";
+import {
+  VIDEO_LESSON_ACTIONS,
+  VIDEO_STEP_ORDER,
+} from "@/entities/instructor/videoLessons/videoLessons.constants";
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import type { VideoAssignment, VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { formatDate } from "@/shared/lib/format";
+import { formatDate, formatDateTime } from "@/shared/lib/format";
 import { Bell, ChevronRight, FileText } from "@/ui/icons/lucide";
-import { RemindDialog } from "./RemindDialog";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
+import { RemindDialog } from "../../shared/reminders/RemindDialog";
 import { StudentResultDrawer } from "./StudentResultDrawer";
 import {
   PANEL_CLASS,
@@ -46,7 +50,9 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
   const t = useTranslations("videoLessons.detail"),
     tSteps = useTranslations("videoLessons.steps"),
     tStatus = useTranslations("videoLessons.rosterStatus"),
-    locale = useLocale() as Locale;
+    tRemind = useTranslations("teaching.remind"),
+    locale = useLocale() as Locale,
+    preview = useInstructorPreview();
   const [openId, setOpenId] = useState<string | null>(null);
   const [reminding, setReminding] = useState(false);
   const toRemind = rows.filter((row) => REMINDED_STATUSES.has(row.status));
@@ -64,7 +70,7 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
             variant="secondary"
             size="sm"
             icon={<Icon icon={Bell} size="sm" />}
-            label={t("remind.open", { count: toRemind.length })}
+            label={tRemind("open", { count: toRemind.length })}
             onClick={() => setReminding(true)}
           />
         ) : null}
@@ -187,8 +193,22 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
       {reminding ? (
         <RemindDialog
           students={toRemind.map((row) => row.learner)}
-          lesson={lesson}
-          assignment={assignment}
+          message={tRemind("lessonMessage", {
+            title: lesson.title,
+            due: formatDateTime(assignment.dueAt, locale),
+          })}
+          sent={assignment.reminders}
+          onSend={(reminder) =>
+            preview.applyVideoLesson(
+              {
+                kind: VIDEO_LESSON_ACTIONS.REMIND,
+                lessonId: lesson.id,
+                assignmentId: assignment.id,
+                ...reminder,
+              },
+              preview.generation,
+            ).ok
+          }
           onClose={() => setReminding(false)}
         />
       ) : null}

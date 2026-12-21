@@ -21,5 +21,8 @@ export type InboxItem = {
   detail?: ConversationKind;
 };
 
+/** What a teacher wrote to the students who still owe some work, and when. */
+export type Reminder = { studentIds: string[]; text: string; at: string };
+
 /** When one person read one item. */
 export type InboxRead = { recipientId: string; itemId: string; readAt: string };

@@ -46,7 +46,6 @@ export const VIDEO_LESSON_LIMITS = {
   WORDS: 30,
   WORD: 60,
   MEANING: 200,
-  REMINDER: 500,
 } as const;
 
 /** Where a student stands on one assignment, as the teacher's roster shows it. */

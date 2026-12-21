@@ -516,7 +516,8 @@
       "sessionGradeAdjusted": "Điều chỉnh điểm của đề đã giao",
       "sessionLinkOn": "Bật đường dẫn làm bài",
       "sessionLinkOff": "Tắt đường dẫn làm bài",
-      "sessionLinkReplaced": "Đổi đường dẫn làm bài"
+      "sessionLinkReplaced": "Đổi đường dẫn làm bài",
+      "sessionReminded": "Nhắc học sinh làm đề"
     },
     "outcomes": {
       "success": "Thành công",
@@ -703,7 +704,8 @@
       "sessionGradeAdjusted": "Điều chỉnh điểm của đề đã giao",
       "sessionLinkOn": "Bật đường dẫn làm bài",
       "sessionLinkOff": "Tắt đường dẫn làm bài",
-      "sessionLinkReplaced": "Đổi đường dẫn làm bài"
+      "sessionLinkReplaced": "Đổi đường dẫn làm bài",
+      "sessionReminded": "Nhắc học sinh làm đề"
     },
     "belowHalf": "Dưới 50%",
     "middleBand": "Từ 50% đến dưới 80%",

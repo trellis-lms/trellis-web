@@ -32,6 +32,7 @@ export const SESSION_ACTIONS = {
   LINK_ON: "sessionLinkOn",
   LINK_OFF: "sessionLinkOff",
   LINK_REPLACE: "sessionLinkReplaced",
+  REMIND: "sessionReminded",
 } as const;
 /** Link commands change who may enter, not anyone's work, so they need no reason and keep the revision. */
 export const SESSION_LINK_ACTIONS: ReadonlySet<string> = new Set([

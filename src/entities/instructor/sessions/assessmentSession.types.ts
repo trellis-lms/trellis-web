@@ -3,6 +3,7 @@ import type {
   SESSION_ASSISTANCE,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
+import type { Reminder } from "../inbox/inbox.types";
 import type { RichDocument } from "@/ui/editor/richText.types";
 import type {
   SESSION_STATES,
@@ -106,6 +107,8 @@ export type AssessmentSession = SessionSourceRef & {
   settings: SessionSettings;
   participants: SessionParticipant[];
   releases: SessionRelease[];
+  /** Oldest first. */
+  reminders?: Reminder[];
   link: SessionLink;
 };
 export type SessionCommand = {
@@ -137,6 +140,7 @@ export type SessionCommand = {
       learnerIds: string[];
     }
   | { kind: typeof SESSION_ACTIONS.RELEASE; learnerIds: string[]; signatures: Record<string, string> }
+  | { kind: typeof SESSION_ACTIONS.REMIND; studentIds: string[]; text: string }
   | { kind: typeof SESSION_ACTIONS.ALIAS; learnerId: string; alias: string }
   | {
       kind:

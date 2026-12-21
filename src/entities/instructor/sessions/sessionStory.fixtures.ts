@@ -798,6 +798,10 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   return addReadingClubRounds(model, web.source, grammar.source, actor);
 }
 
+/** Shortly before "now", so the bell shows an exam reminder next to the one for the video lesson. */
+const QUIZ_REMINDED_AT = "2026-12-03T01:10:00Z";
+const QUIZ_REMINDER_TEXT = "Các em nhớ làm bài kiểm tra thứ Bảy nhé, cô sẽ chữa bài ngay sau hạn nộp.";
+
 // Minh Anh's second class: a released result, a quiz still to do and a test on the calendar.
 function addReadingClubRounds(
   base: InstructorModel,
@@ -843,6 +847,19 @@ function addReadingClubRounds(
     "1021": { kind: "submitted", correct: 7, at: "2026-12-02T03:15:00Z" },
     "1025": { kind: "submitted", correct: 9, at: "2026-12-02T04:40:00Z" },
   });
+  model = run(
+    model,
+    {
+      sessionId: quiz.id,
+      expectedRevision: session(model, quiz.id).revision,
+      reason: "",
+      confirmed: true,
+      kind: A.REMIND,
+      studentIds: ["1002", "1026", "1027"],
+      text: QUIZ_REMINDER_TEXT,
+    },
+    { ...actor, now: QUIZ_REMINDED_AT },
+  );
 
   const term = create(
     model,

@@ -1,5 +1,6 @@
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import type { Reminder } from "../inbox/inbox.types";
 import type {
   CueFlag,
   ReadingStyle,
@@ -48,8 +49,6 @@ export type VideoLesson = VideoLessonDraft & {
   revision: number;
 };
 
-export type VideoReminder = { studentIds: string[]; text: string; at: string };
-
 /** One time the lesson was given to one or more classes. */
 export type VideoAssignment = {
   id: string;
@@ -63,7 +62,7 @@ export type VideoAssignment = {
   /** The content this class works on, kept from the moment the teacher saved a newer version of the lesson. */
   pinned?: VideoLessonDraft;
   /** Oldest first. */
-  reminders?: VideoReminder[];
+  reminders?: Reminder[];
   createdAt: string;
 };
 

@@ -167,5 +167,20 @@
     "sessions": "Đề mở hôm nay",
     "today": "Hôm nay",
     "noSessions": "Hôm nay không có đề nào mở theo lịch."
+  },
+  "remind": {
+    "open": "Nhắc {count} em",
+    "title": "Nhắc học sinh làm bài",
+    "to": "Gửi cho",
+    "text": "Lời nhắn",
+    "note": "Mỗi em thấy lời nhắc ở chuông thông báo.",
+    "cancel": "Huỷ",
+    "send": "Gửi cho {count} em",
+    "sent": "Đã nhắc {count} em.",
+    "failed": "Chưa gửi được cho {count} em. Hãy thử lại.",
+    "last": "Bạn đã nhắc lần gần nhất {at}.",
+    "lessonMessage": "Em nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
+    "examMessage": "Em nhớ làm đề “{title}” nhé. Hạn là {due}.",
+    "examMessageNoDue": "Em nhớ làm đề “{title}” nhé."
   }
 }

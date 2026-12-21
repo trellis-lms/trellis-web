@@ -4,48 +4,38 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import {
-  VIDEO_LESSON_ACTIONS,
-  VIDEO_LESSON_LIMITS,
-} from "@/entities/instructor/videoLessons/videoLessons.constants";
-import type { VideoAssignment, VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import { INBOX_LIMITS } from "@/entities/instructor/inbox/inbox.constants";
+import type { Reminder } from "@/entities/instructor/inbox/inbox.types";
 import type { Locale } from "@/i18n/routing";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 
 type Props = {
   students: readonly { id: string; name: string }[];
-  lesson: VideoLesson;
-  assignment: VideoAssignment;
+  /** What the message box starts with. */
+  message: string;
+  /** Reminders already sent for the same work, oldest first. */
+  sent: readonly Reminder[] | undefined;
+  /** Sends it; answers whether it went through. */
+  onSend: (reminder: Pick<Reminder, "studentIds" | "text">) => boolean | Promise<boolean>;
   onClose: () => void;
 };
 
-/** One reminder to every student who has not finished; it reaches each of them in the bell. */
-export function RemindDialog({ students, lesson, assignment, onClose }: Props) {
-  const t = useTranslations("videoLessons.detail.remind"),
+/** One reminder to every student who still owes the work; it reaches each of them in the bell. */
+export function RemindDialog({ students, message, sent, onSend, onClose }: Props) {
+  const t = useTranslations("teaching.remind"),
     locale = useLocale() as Locale,
-    preview = useInstructorPreview(),
     showToast = useAppToast();
-  const [text, setText] = useState(() =>
-    t("message", { title: lesson.title, due: formatDateTime(assignment.dueAt, locale) }),
-  );
+  const [text, setText] = useState(message),
+    [isSending, setSending] = useState(false);
+  const lastAt = sent?.at(-1)?.at;
 
-  const lastAt = assignment.reminders?.at(-1)?.at;
-
-  function send() {
-    const result = preview.applyVideoLesson(
-      {
-        kind: VIDEO_LESSON_ACTIONS.REMIND,
-        lessonId: lesson.id,
-        assignmentId: assignment.id,
-        studentIds: students.map((student) => student.id),
-        text,
-      },
-      preview.generation,
-    );
-    if (!result.ok) {
+  async function send() {
+    setSending(true);
+    const isSent = await onSend({ studentIds: students.map((student) => student.id), text });
+    setSending(false);
+    if (!isSent) {
       showToast({ body: t("failed", { count: students.length }), tone: TOAST_TONES.ERROR });
       return;
     }
@@ -69,7 +59,7 @@ export function RemindDialog({ students, lesson, assignment, onClose }: Props) {
           value={text}
           onChange={setText}
           rows={4}
-          maxLength={VIDEO_LESSON_LIMITS.REMINDER}
+          maxLength={INBOX_LIMITS.REMINDER}
           width="100%"
         />
         <p className="text-xs text-fg-muted">
@@ -81,8 +71,9 @@ export function RemindDialog({ students, lesson, assignment, onClose }: Props) {
           <Button
             variant="primary"
             label={t("send", { count: students.length })}
-            isDisabled={!text.trim()}
-            onClick={send}
+            isLoading={isSending}
+            isDisabled={!text.trim() || isSending}
+            onClick={() => void send()}
           />
         </div>
       </div>
