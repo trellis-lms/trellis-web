@@ -183,6 +183,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminOperations", href: P.events, icon: "history", matchDescendants: true },
             { labelKey: "adminProviders", href: P.aiProviders, icon: "sparkles", matchDescendants: true },
             { labelKey: "adminRuns", href: P.aiRuns, icon: "listChecks", matchDescendants: true },
+            { labelKey: "adminCaptions", href: P.captionSources, icon: "clapperboard" },
             { labelKey: "adminQuestions", href: P.questions, icon: "bookOpen", matchDescendants: true },
             { labelKey: "adminDatasets", href: P.datasets, icon: "layers", matchDescendants: true },
           ] satisfies NavItemDef[]

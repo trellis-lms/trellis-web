@@ -1,0 +1,67 @@
+{
+  "title": "Nguồn phụ đề",
+  "description": "Chọn dịch vụ lấy phụ đề cho video học sinh và giáo viên thêm vào. Thay đổi có hiệu lực trong khoảng một phút.",
+  "orderTitle": "Thứ tự sử dụng",
+  "orderHint": "Video mới thử lần lượt từ trên xuống. Nguồn đang tắt, hết hạn mức hoặc tạm nghỉ được bỏ qua. Video đã có phụ đề trong thư viện không gọi lại nguồn nào.",
+  "sources": {
+    "youtube": "Lấy trực tiếp từ YouTube, không mất phí.",
+    "dami": "Chi phí thấp nhất; không tính tiền video không có phụ đề.",
+    "supadata": "Tính theo số lượt gọi trong gói.",
+    "streamers": "Ổn định nhất nhưng đắt hơn, nên đặt sau các nguồn khác.",
+    "deapi": "Tạo phụ đề bằng AI, chỉ dùng khi video không có phụ đề."
+  },
+  "states": {
+    "active": "Đang dùng",
+    "off": "Đang tắt",
+    "noKey": "Chưa có khoá",
+    "resting": "Tạm nghỉ đến {time}",
+    "capped": "Hết hạn mức hôm nay"
+  },
+  "figures": {
+    "calls": "Lượt gọi",
+    "success": "Thành công",
+    "cost": "Chi phí",
+    "none": "Chưa có",
+    "ofCap": "{cost} / {cap}"
+  },
+  "enable": "Sử dụng",
+  "moveUp": "Đưa {name} lên trên",
+  "moveDown": "Đưa {name} xuống dưới",
+  "costCap": "Chi phí tối đa mỗi ngày",
+  "callCap": "Số lượt gọi tối đa mỗi ngày",
+  "noLimit": "Không giới hạn",
+  "dayNote": "Số liệu là của hôm nay và tính lại cùng hạn mức lúc 0 giờ UTC. Khoá dịch vụ do đội vận hành cài đặt trên máy chủ, không nhập ở đây.",
+  "warnings": {
+    "allOff": {
+      "title": "Tất cả nguồn đều đang tắt",
+      "description": "Video mới sẽ không có phụ đề tự động; người dùng phải tải tệp phụ đề lên."
+    },
+    "missingKey": {
+      "title": "Có nguồn đang bật nhưng chưa có khoá",
+      "description": "Nguồn đó được bỏ qua cho đến khi đội vận hành cài khoá."
+    }
+  },
+  "conflict": {
+    "title": "Người khác vừa lưu thay đổi",
+    "description": "Tải thiết lập mới nhất rồi chỉnh lại. Những thay đổi chưa lưu của bạn sẽ mất.",
+    "load": "Tải thiết lập mới nhất"
+  },
+  "errors": {
+    "forbidden": "Bạn không có quyền thay đổi nguồn phụ đề.",
+    "conflict": "Người khác vừa lưu thay đổi.",
+    "failure": "Chưa lưu được. Các thay đổi vẫn còn trên trang, hãy thử lại."
+  },
+  "readOnly": "Bạn chỉ có quyền xem.",
+  "unsaved": "Có thay đổi chưa lưu.",
+  "discard": "Bỏ thay đổi",
+  "save": "Lưu thay đổi",
+  "saved": "Đã lưu nguồn phụ đề.",
+  "historyTitle": "Lịch sử thay đổi",
+  "historyMeta": "{author} · {time}",
+  "changes": {
+    "enabled": "Bật {name}",
+    "disabled": "Tắt {name}",
+    "moved": "Đưa {name} lên trên",
+    "limited": "Đổi hạn mức {name}"
+  }
+}

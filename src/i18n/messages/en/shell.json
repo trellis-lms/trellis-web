@@ -56,6 +56,7 @@
     "adminAudit": "Activity history",
     "adminOperations": "System operations",
     "adminProviders": "AI services & budgets",
+    "adminCaptions": "Caption sources",
     "adminRuns": "AI tasks",
     "adminQuestions": "Review questions",
     "adminDatasets": "Teaching materials",

@@ -15,6 +15,7 @@ import type importFirst from "./messages/en/importFirst.json";
 import type examLink from "./messages/en/examLink.json";
 import type teaching from "./messages/en/teaching.json";
 import type instructor from "./messages/en/instructor.json";
+import type adminCaptions from "./messages/en/adminCaptions.json";
 import type adminContent from "./messages/en/adminContent.json";
 import type messaging from "./messages/en/messaging.json";
 import type auth from "./messages/en/auth.json";
@@ -39,6 +40,7 @@ export type AppMessages = {
   adminAccess: typeof adminAccess;
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
+  adminCaptions: typeof adminCaptions;
   instructor: typeof instructor;
   teaching: typeof teaching;
   workbooks: typeof workbooks;

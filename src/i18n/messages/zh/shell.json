@@ -56,6 +56,7 @@
     "adminAudit": "操作记录",
     "adminOperations": "系统运维",
     "adminProviders": "AI 服务与预算",
+    "adminCaptions": "字幕来源",
     "adminRuns": "AI 任务",
     "adminQuestions": "题目审核",
     "adminDatasets": "教学资料",

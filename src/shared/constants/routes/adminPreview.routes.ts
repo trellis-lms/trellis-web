@@ -21,6 +21,7 @@ export const ADMIN_PREVIEW_ROUTES = {
   events: "/admin-preview/operations/events",
   operations: "/admin-preview/operations",
   ai: "/admin-preview/ai",
+  captionSources: "/admin-preview/caption-sources",
   aiProviders: "/admin-preview/ai/providers",
   aiBudgets: "/admin-preview/ai/budgets",
   aiUsage: "/admin-preview/ai/usage",

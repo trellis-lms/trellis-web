@@ -1,0 +1,67 @@
+{
+  "title": "Caption sources",
+  "description": "Choose the services that fetch captions for the videos students and teachers add. A change takes effect within about a minute.",
+  "orderTitle": "Order of use",
+  "orderHint": "A new video tries the sources from top to bottom. A source that is off, at its limit or resting is skipped. A video whose captions are already in the library calls none of them.",
+  "sources": {
+    "youtube": "Fetched directly from YouTube, free of charge.",
+    "dami": "The lowest cost; videos without captions are not charged.",
+    "supadata": "Counted by the calls in the plan.",
+    "streamers": "The steadiest but more expensive, best placed after the others.",
+    "deapi": "Writes captions with AI, used only when a video has none."
+  },
+  "states": {
+    "active": "In use",
+    "off": "Off",
+    "noKey": "No key",
+    "resting": "Resting until {time}",
+    "capped": "Daily limit reached"
+  },
+  "figures": {
+    "calls": "Calls",
+    "success": "Successful",
+    "cost": "Cost",
+    "none": "None yet",
+    "ofCap": "{cost} / {cap}"
+  },
+  "enable": "Use this source",
+  "moveUp": "Move {name} up",
+  "moveDown": "Move {name} down",
+  "costCap": "Highest cost per day",
+  "callCap": "Most calls per day",
+  "noLimit": "No limit",
+  "dayNote": "Figures are for today and start again with the limits at 00:00 UTC. Service keys are installed on the server by the operations team, not entered here.",
+  "warnings": {
+    "allOff": {
+      "title": "Every source is off",
+      "description": "New videos will get no automatic captions; people will have to upload a caption file."
+    },
+    "missingKey": {
+      "title": "A source is on but has no key",
+      "description": "It is skipped until the operations team installs its key."
+    }
+  },
+  "conflict": {
+    "title": "Someone else has just saved a change",
+    "description": "Load the latest settings and edit them again. Your unsaved changes will be lost.",
+    "load": "Load the latest settings"
+  },
+  "errors": {
+    "forbidden": "You do not have permission to change caption sources.",
+    "conflict": "Someone else has just saved a change.",
+    "failure": "Not saved. Your changes are still on the page; try again."
+  },
+  "readOnly": "You can view only.",
+  "unsaved": "There are unsaved changes.",
+  "discard": "Discard changes",
+  "save": "Save changes",
+  "saved": "Caption sources saved.",
+  "historyTitle": "Change history",
+  "historyMeta": "{author} · {time}",
+  "changes": {
+    "enabled": "Turned on {name}",
+    "disabled": "Turned off {name}",
+    "moved": "Moved {name} up",
+    "limited": "Changed the limit of {name}"
+  }
+}
