@@ -20,6 +20,7 @@ import type {
 export const DEFAULT_WORD_FILTER: WordFilter = {
   query: "",
   state: "",
+  cardType: "",
   deckId: ALL_FILTER,
   forgetfulOnly: false,
   sort: WORD_SORTS.DUE,
@@ -37,6 +38,7 @@ export function filterWords(cards: readonly ReviewCard[], filter: WordFilter): R
   const kept = cards.filter(
     (card) =>
       matchesQuery(card, filter.query) &&
+      (!filter.cardType || card.cardType === filter.cardType) &&
       (!filter.state || card.state === filter.state) &&
       (filter.deckId === ALL_FILTER || cardInDeck(card, filter.deckId)) &&
       (!filter.forgetfulOnly || card.lapses >= FORGETFUL_LAPSES),

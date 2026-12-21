@@ -1,5 +1,14 @@
 "use client";
-import type { CardEdit, ReviewAction, ReviewAnswerCommand } from "@/entities/learning/review/review.types";
+import type {
+  CardEdit,
+  ReviewAction,
+  ReviewAnswerCommand,
+  SentenceCardSettings,
+} from "@/entities/learning/review/review.types";
+import type {
+  PracticeSentence,
+  RecordAttemptCommand,
+} from "@/entities/learning/videoPractice/videoPractice.types";
 import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
 import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
@@ -83,6 +92,11 @@ export type InstructorContextValue = {
   moveCards: (cardIds: readonly string[], deckId: string) => InstructorResult;
   /** The student's own meaning and note on a card. */
   editCard: (cardId: string, edit: CardEdit) => InstructorResult;
+  /** Records one sentence exercise of the signed-in student; a missed sentence may become a card. */
+  recordExercise: (command: RecordAttemptCommand) => InstructorResult;
+  /** Makes or takes back the card of a sentence the student saves or un-saves. */
+  setSentenceSaved: (sentence: PracticeSentence, saved: boolean) => void;
+  saveSentenceSettings: (settings: Omit<SentenceCardSettings, "learnerId">) => InstructorResult;
   /** Remembers that the signed-in student has seen the first-visit guide of Review. */
   markReviewGuideSeen: () => void;
   /** Adds the key terms of a released exam the signed-in student does not have yet to their cards. */

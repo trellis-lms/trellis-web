@@ -8,7 +8,9 @@ import {
   REVIEW_ACTIONS,
   REVIEW_ALGORITHM_VERSION,
   REVIEW_CARD_ID_PREFIX,
+  REVIEW_CARD_TYPES,
   REVIEW_STATES,
+  SENTENCE_CARD_LIMITS,
 } from "./review.constants";
 import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
 import type {
@@ -20,6 +22,7 @@ import type {
   ReviewLog,
   ReviewSource,
   SavedWordInput,
+  SentenceCardSettings,
 } from "./review.types";
 
 const ELAPSED_DECIMALS = 100;
@@ -110,6 +113,9 @@ export function saveWordCard(
     ...newSchedule(now),
     id,
     learnerId,
+    cardType: REVIEW_CARD_TYPES.WORD,
+    sentence: null,
+    pronunciation: [...(input.pronunciation ?? [])],
     surface: input.surface.trim(),
     lemma,
     meaning: input.meaning,
@@ -308,7 +314,11 @@ export function moveReviewCards(
     model: {
       ...model,
       reviewCards: model.reviewCards.map((card) =>
-        ids.has(card.id) && card.learnerId === learnerId && card.deckId !== deckId
+        // A sentence belongs to its video, so it stays in that video's deck.
+        card.cardType === REVIEW_CARD_TYPES.WORD &&
+        ids.has(card.id) &&
+        card.learnerId === learnerId &&
+        card.deckId !== deckId
           ? { ...card, deckId, revision: card.revision + 1 }
           : card,
       ),
@@ -331,6 +341,21 @@ export function editReviewCard(
     ok: true,
     model: replaceCard(model, { ...card, meaning, note: edit.note.trim(), revision: card.revision + 1 }),
   };
+}
+
+export function saveSentenceCardSettings(
+  model: InstructorModel,
+  settings: SentenceCardSettings,
+): InstructorResult {
+  const { newPerDay } = settings;
+  if (
+    !Number.isInteger(newPerDay) ||
+    newPerDay < SENTENCE_CARD_LIMITS.MIN_NEW_PER_DAY ||
+    newPerDay > SENTENCE_CARD_LIMITS.MAX_NEW_PER_DAY
+  )
+    return { ok: false, error: E.REQUIRED };
+  const others = model.sentenceCardSettings.filter((item) => item.learnerId !== settings.learnerId);
+  return { ok: true, model: { ...model, sentenceCardSettings: [...others, settings] } };
 }
 
 /** The first-visit guide is shown once per learner; "Hướng dẫn" in the header opens it again without touching this. */

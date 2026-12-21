@@ -34,8 +34,14 @@ import {
   editReviewCard,
   markReviewGuideSeen,
   moveReviewCards,
+  saveSentenceCardSettings,
   undoReviewAnswer,
 } from "@/entities/learning/review/review.preview";
+import {
+  recordExerciseAttempt,
+  removeSentenceCard,
+  saveSentenceCard,
+} from "@/entities/learning/videoPractice/videoPractice.preview";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
 import {
   LEARNER_PERSONAS,
@@ -202,6 +208,35 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             cardId,
             edit,
           );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        recordExercise: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = recordExerciseAttempt(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            command,
+            store.getNow(),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        setSentenceSaved: (sentence, saved) => {
+          if (!canActAsLearner()) return;
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          store.commit(
+            saved
+              ? saveSentenceCard(store.getModel(), learnerId, sentence, store.getNow())
+              : removeSentenceCard(store.getModel(), learnerId, sentence),
+          );
+        },
+        saveSentenceSettings: (settings) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = saveSentenceCardSettings(store.getModel(), {
+            ...settings,
+            learnerId: learnerMemberId(currentLearnerIdentity().id),
+          });
           if (result.ok) store.commit(result.model);
           return result;
         },

@@ -1,18 +1,14 @@
 /** Every value doubles as an i18n key segment under `videoStudy.*`. */
 
-export const STUDY_MODES = {
+export const STUDY_PANELS = {
   TRANSCRIPT: "transcript",
-  SHADOWING: "shadowing",
-  DICTATION: "dictation",
-  CLOZE: "cloze",
-  /** The learner's own lesson, built from the sentences they saved. */
-  SAVED: "saved",
+  PRACTICE: "practice",
   NOTES: "notes",
   WORDS: "words",
   /** "My practice": the learner's latest answer in each sentence of this video. */
   HISTORY: "history",
 } as const;
-export type StudyMode = (typeof STUDY_MODES)[keyof typeof STUDY_MODES];
+export type StudyPanel = (typeof STUDY_PANELS)[keyof typeof STUDY_PANELS];
 
 export const TRACK_KINDS = {
   MANUAL: "manual",
@@ -92,6 +88,7 @@ export const CONTENT_LANGUAGES = {
   ES: "es",
   VI: "vi",
   ZH: "zh",
+  ZH_TW: "zh-TW",
   JA: "ja",
   KO: "ko",
   RU: "ru",
@@ -193,3 +190,15 @@ export const PLAYER_STATES = {
   CUED: 5,
 } as const;
 export type PlayerState = (typeof PLAYER_STATES)[keyof typeof PLAYER_STATES];
+
+export const STUDY_MODES = {
+  TRANSCRIPT: "transcript",
+  SHADOWING: "shadowing",
+  DICTATION: "dictation",
+  CLOZE: "cloze",
+  /** The learner's own lesson, built from the sentences they saved. */
+  SAVED: "saved",
+  NOTES: "notes",
+  WORDS: "words",
+} as const;
+export type StudyMode = (typeof STUDY_MODES)[keyof typeof STUDY_MODES];

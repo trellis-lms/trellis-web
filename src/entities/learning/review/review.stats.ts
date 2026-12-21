@@ -140,9 +140,10 @@ const DECK_ORDER: Readonly<Record<DeckKind, number>> = {
   [DECK_KINDS.LESSON]: 0,
   [DECK_KINDS.EXAM]: 1,
   [DECK_KINDS.OWN]: 2,
+  [DECK_KINDS.VIDEO]: 3,
 };
 
-/** Every deck the learner has cards in: video lessons first, then exams (each by title), the learner's own deck last. */
+/** Every deck the learner has cards in: video lessons first, then exams (each by title), the learner's own words, and one per video of theirs last. */
 export function reviewDecks(
   store: ReviewStore & {
     videoLessons: readonly { id: string; title: string }[];
@@ -164,17 +165,22 @@ export function reviewDecks(
       const kind =
         deckId === OWN_DECK_ID
           ? DECK_KINDS.OWN
-          : lesson
-            ? DECK_KINDS.LESSON
-            : examTitle !== undefined
-              ? DECK_KINDS.EXAM
-              : DECK_KINDS.OWN;
+          : deckId === card.deckId && card.sentence
+            ? DECK_KINDS.VIDEO
+            : lesson
+              ? DECK_KINDS.LESSON
+              : examTitle !== undefined
+                ? DECK_KINDS.EXAM
+                : DECK_KINDS.OWN;
       // A source's exam that no longer exists makes no deck; only a home deck may fall back to "own".
       if (deckId !== card.deckId && kind !== DECK_KINDS.EXAM) continue;
       const deck = decks.get(deckId) ?? {
         id: deckId,
         kind,
-        title: lesson?.title ?? (kind === DECK_KINDS.EXAM ? (examTitle ?? null) : null),
+        title:
+          kind === DECK_KINDS.VIDEO
+            ? (card.sentence?.videoTitle ?? null)
+            : (lesson?.title ?? (kind === DECK_KINDS.EXAM ? (examTitle ?? null) : null)),
         due: 0,
         fresh: 0,
         total: 0,

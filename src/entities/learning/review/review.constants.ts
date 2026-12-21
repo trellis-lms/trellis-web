@@ -16,6 +16,13 @@ export const CARD_KINDS = {
   CLOZE: "cloze",
 } as const;
 
+/** A word with the sentences it was met in, or one whole sentence of a video. */
+export const REVIEW_CARD_TYPES = { WORD: "word", SENTENCE: "sentence" } as const;
+
+/** A sentence the learner misses while practising a video becomes a card, a few new ones a day. */
+export const SENTENCE_CARD_DEFAULTS = { AUTOMATIC: true, NEW_PER_DAY: 5 } as const;
+export const SENTENCE_CARD_LIMITS = { MIN_NEW_PER_DAY: 0, MAX_NEW_PER_DAY: 20 } as const;
+
 export const REVIEW_ACTIONS = {
   SUSPEND: "suspend",
   RESUME: "resume",
@@ -29,6 +36,9 @@ export const REVIEW_ALGORITHM_VERSION = "fsrs-6/ts-fsrs-6.0.1";
 
 /** The deck of words the learner saved outside any lesson. */
 export const OWN_DECK_ID = "own";
+const VIDEO_DECK_PREFIX = "video-";
+/** The sentence cards of one video live in one deck. */
+export const videoDeckId = (videoId: string): string => `${VIDEO_DECK_PREFIX}${videoId}`;
 export const DEFAULT_REVIEW_LANGUAGE = "en";
 
 export const DAILY_LIMITS = { NEW_CARDS: 10, REVIEWS: 100 } as const;
@@ -88,7 +98,7 @@ export const ALL_FILTER = "all";
 export const FORGETFUL_FILTER = "forgetful";
 
 /** Where a deck of cards comes from. An exam deck holds the key terms of one released exam; its id is the exam's. */
-export const DECK_KINDS = { LESSON: "lesson", OWN: "own", EXAM: "exam" } as const;
+export const DECK_KINDS = { LESSON: "lesson", OWN: "own", EXAM: "exam", VIDEO: "video" } as const;
 
 /** The parts of speech a card (and an exam key term) can carry; each value is also an i18n key segment. */
 export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;

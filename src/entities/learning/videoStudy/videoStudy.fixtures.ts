@@ -44,6 +44,7 @@ import {
   TRANSCRIPT_STATUSES,
   type FailureCode,
 } from "./videoStudy.constants";
+import { SINTEL_ZH, SINTEL_ZH_TW, withIpa } from "./videoStudy.pronunciation.fixtures";
 import type {
   CaptionTrack,
   GlossaryEntry,
@@ -56,7 +57,7 @@ const BLENDER_CHANNEL = "Blender";
 const BLENDER_ATTRIBUTION = "(CC) Blender Foundation";
 const MS_PER_SECOND = 1000;
 
-const TEARS_EN: TranscriptSegment[] = [
+const TEARS_EN: TranscriptSegment[] = withIpa([
   { startMs: 191000, endMs: 192000, text: "Are you ready?" },
   { startMs: 193000, endMs: 195000, text: "Of course you're ready, you're a rockstar." },
   { startMs: 197000, endMs: 198000, text: "How's it looking, Barley?" },
@@ -91,7 +92,7 @@ const TEARS_EN: TranscriptSegment[] = [
     text: "Why don't you just admit that you're freaked out by my robot hand?",
   },
   { startMs: 356000, endMs: 359000, text: "Listen Celia, I was young..." },
-];
+]);
 
 const TEARS_ES: TranscriptSegment[] = [
   { startMs: 191000, endMs: 192000, text: "¿Estás listo?" },
@@ -163,7 +164,7 @@ const TEARS_VI: TranscriptSegment[] = [
   { startMs: 356000, endMs: 359000, text: "Nghe này Celia, hồi đó anh còn trẻ..." },
 ];
 
-const SINTEL_EN: TranscriptSegment[] = [
+const SINTEL_EN: TranscriptSegment[] = withIpa([
   { startMs: 107250, endMs: 110500, text: "This blade has a dark past." },
   { startMs: 111800, endMs: 115800, text: "It has shed much innocent blood." },
   { startMs: 118000, endMs: 121450, text: "You're a fool for traveling alone, so completely unprepared." },
@@ -179,7 +180,7 @@ const SINTEL_EN: TranscriptSegment[] = [
   { startMs: 207250, endMs: 210500, text: "We're almost done. Shhh..." },
   { startMs: 210750, endMs: 213500, text: "Hey, sit still." },
   { startMs: 228250, endMs: 232250, text: "Good night, Scales." },
-];
+]);
 
 const SINTEL_ES: TranscriptSegment[] = [
   { startMs: 107250, endMs: 110500, text: "Esta hoja tiene un pasado oscuro." },
@@ -239,6 +240,7 @@ const TEARS_SOURCE: VideoSource = {
   videoId: "R6MlUcmOul8",
   title: "Tears of Steel - Blender VFX Open Movie",
   channel: BLENDER_CHANNEL,
+  spokenLanguage: CONTENT_LANGUAGES.EN,
   durationSeconds: 734,
   excerptStartMs: 191_000,
   excerptEndMs: 359_000,
@@ -254,6 +256,7 @@ const SINTEL_SOURCE: VideoSource = {
   videoId: "eRsGyueVLvQ",
   title: "Sintel - Open Movie by Blender Foundation",
   channel: BLENDER_CHANNEL,
+  spokenLanguage: CONTENT_LANGUAGES.EN,
   durationSeconds: 888,
   excerptStartMs: 107_250,
   excerptEndMs: 232_250,
@@ -272,6 +275,13 @@ const STUDY_TRACKS: CaptionTrack[] = [
   { id: "vi", language: CONTENT_LANGUAGES.VI, kind: TRACK_KINDS.TRANSLATED },
 ];
 
+/** Sintel also has two Chinese tracks, to show pinyin and zhuyin. */
+const SINTEL_TRACKS: CaptionTrack[] = [
+  ...STUDY_TRACKS,
+  { id: "zh", language: CONTENT_LANGUAGES.ZH, kind: TRACK_KINDS.MANUAL },
+  { id: "zh-TW", language: CONTENT_LANGUAGES.ZH_TW, kind: TRACK_KINDS.MANUAL },
+];
+
 /** The mock backend's answer for each known video. Unknown ids fail, see `failureForVideoId`. */
 export const VIDEO_FIXTURES: readonly TranscriptView[] = [
   {
@@ -284,8 +294,15 @@ export const VIDEO_FIXTURES: readonly TranscriptView[] = [
   {
     status: TRANSCRIPT_STATUSES.READY,
     source: SINTEL_SOURCE,
-    tracks: STUDY_TRACKS,
-    segmentsByTrack: { en: SINTEL_EN, "en-auto": SINTEL_EN, es: SINTEL_ES, vi: SINTEL_VI },
+    tracks: SINTEL_TRACKS,
+    segmentsByTrack: {
+      en: SINTEL_EN,
+      "en-auto": SINTEL_EN,
+      es: SINTEL_ES,
+      vi: SINTEL_VI,
+      zh: SINTEL_ZH,
+      "zh-TW": SINTEL_ZH_TW,
+    },
     glossary: SINTEL_GLOSSARY,
   },
 ];

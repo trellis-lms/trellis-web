@@ -5,6 +5,7 @@
  */
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
+import { addVideoPracticeFixtures } from "@/entities/learning/videoPractice/videoPractice.fixtures";
 import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
@@ -136,7 +137,8 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
 
 /** The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. */
 function addReviewStory(model: InstructorModel): InstructorModel {
-  return addReviewFixtures(model, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
+  const words = addReviewFixtures(model, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
+  return addVideoPracticeFixtures(words, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
 }
 
 const IELTS = {

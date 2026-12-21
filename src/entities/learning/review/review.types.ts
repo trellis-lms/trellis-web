@@ -1,7 +1,9 @@
+import type { ExerciseAttempt, SentenceRef } from "../videoPractice/videoPractice.types";
 import type {
   CARD_KINDS,
   DECK_KINDS,
   REVIEW_ACTIONS,
+  REVIEW_CARD_TYPES,
   REVIEW_RATINGS,
   REVIEW_STATES,
   STATE_BUCKETS,
@@ -11,6 +13,7 @@ import type {
 export type ReviewRating = (typeof REVIEW_RATINGS)[keyof typeof REVIEW_RATINGS];
 export type ReviewState = (typeof REVIEW_STATES)[keyof typeof REVIEW_STATES];
 export type CardKind = (typeof CARD_KINDS)[keyof typeof CARD_KINDS];
+export type ReviewCardType = (typeof REVIEW_CARD_TYPES)[keyof typeof REVIEW_CARD_TYPES];
 export type ReviewAction = (typeof REVIEW_ACTIONS)[keyof typeof REVIEW_ACTIONS];
 export type StateBucket = (typeof STATE_BUCKETS)[keyof typeof STATE_BUCKETS];
 export type DeckKind = (typeof DECK_KINDS)[keyof typeof DECK_KINDS];
@@ -44,9 +47,23 @@ export type CardSchedule = {
   scheduledDays: number;
 };
 
+/** The title is copied, so the card still names its video after the learner removes it from the library. */
+export type CardSentence = SentenceRef & {
+  videoTitle: string;
+  /** The stored transcript the sentence was read in; null for the samples and uploads. */
+  transcriptId: string | null;
+  /** False when the transcript is a translation, so the video's sound is not this sentence. */
+  isSpokenInVideo: boolean;
+};
+
 export type ReviewCard = CardSchedule & {
   id: string;
   learnerId: string;
+  cardType: ReviewCardType;
+  /** Where a sentence card comes from; null on a word card. */
+  sentence: CardSentence | null;
+  /** How it is said, one reading per word; empty when nobody knows. */
+  pronunciation: string[];
   /** The form the learner saved ("passions"). */
   surface: string;
   /** The base form ("passion"): one card per learner and lemma. */
@@ -101,6 +118,7 @@ export type SavedWordInput = {
   deckId: string;
   source: ReviewSource;
   partOfSpeech?: string | null;
+  pronunciation?: readonly string[];
 };
 
 export type DayReviews = {
@@ -123,8 +141,21 @@ export type BatchSummary = {
   streak: number;
 };
 
-/** The two lists a learner's review lives in; the instructor preview store holds them next to the lessons. */
-export type ReviewStore = { reviewCards: ReviewCard[]; reviewLogs: ReviewLog[] };
+/** What a learner's review is made of; the instructor preview store holds it next to the lessons. */
+export type ReviewStore = {
+  reviewCards: ReviewCard[];
+  reviewLogs: ReviewLog[];
+  /** Append-only: mastery is always computed from it, never stored. */
+  exerciseAttempts: ExerciseAttempt[];
+  sentenceCardSettings: SentenceCardSettings[];
+};
+
+export type SentenceCardSettings = {
+  learnerId: string;
+  /** A missed sentence becomes a card by itself; one the learner saves always does. */
+  automatic: boolean;
+  newPerDay: number;
+};
 
 /** Where a card comes from, with what is waiting in it. `title` is null for the learner's own deck (the page names it). */
 export type ReviewDeck = {
@@ -140,6 +171,8 @@ export type WordFilter = {
   query: string;
   /** A card state, or empty for every state. */
   state: ReviewState | "";
+  /** Words, sentences, or both when empty. */
+  cardType: ReviewCardType | "";
   deckId: string;
   forgetfulOnly: boolean;
   sort: WordSort;

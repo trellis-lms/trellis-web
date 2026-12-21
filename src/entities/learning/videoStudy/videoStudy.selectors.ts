@@ -51,6 +51,14 @@ function segmenterFor(language: string): Intl.Segmenter {
  * word boundaries in languages written without spaces. Punctuation and spaces stay as non-word tokens
  * so the sentence can be rendered back exactly.
  */
+/** The part of a language tag before the region: "zh" of "zh-TW". */
+const baseLanguage = (tag: string) => tag.split("-")[0];
+
+/** Whether the video says what a transcript in `language` shows; taken as true when nobody knows. */
+export function isSpokenIn(source: { spokenLanguage?: string } | undefined, language: string): boolean {
+  return !source?.spokenLanguage || baseLanguage(source.spokenLanguage) === baseLanguage(language);
+}
+
 export function tokenizeText(text: string, language: string): TextToken[] {
   const tokens: TextToken[] = [];
   for (const part of segmenterFor(language).segment(text)) {

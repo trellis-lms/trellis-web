@@ -11,8 +11,10 @@ import {
   MS_PER_HOUR,
   MS_PER_MINUTE,
   NEW_CARD_EVERY,
+  REVIEW_CARD_TYPES,
   REVIEW_RATINGS,
   REVIEW_STATES,
+  SENTENCE_CARD_DEFAULTS,
   SESSION_BATCH_SIZE,
   STREAK_LOOKBACK_DAYS,
   STUDY_DAY_START_HOUR,
@@ -27,6 +29,7 @@ import type {
   ReviewRating,
   ReviewState,
   ReviewStore,
+  SentenceCardSettings,
 } from "./review.types";
 
 const OFFSET_LOCALE = "en-US";
@@ -135,7 +138,18 @@ export function effectiveDue(card: ReviewCard): string {
 
 // --- Queue ------------------------------------------------------------------------------------
 
-export type TodayCounts = { newDone: number; reviewsDone: number };
+/** The learner's own choice, or the defaults until they make one. */
+export function sentenceCardSettings(store: ReviewStore, learnerId: string): SentenceCardSettings {
+  return (
+    store.sentenceCardSettings.find((item) => item.learnerId === learnerId) ?? {
+      learnerId,
+      automatic: SENTENCE_CARD_DEFAULTS.AUTOMATIC,
+      newPerDay: SENTENCE_CARD_DEFAULTS.NEW_PER_DAY,
+    }
+  );
+}
+
+export type TodayCounts = { newDone: number; newSentencesDone: number; reviewsDone: number };
 
 /** What the learner has already answered in the current study day, against the day limits. */
 export function todayCounts(
@@ -146,8 +160,13 @@ export function todayCounts(
 ): TodayCounts {
   const today = studyDayOf(now, zone);
   const logs = learnerLogs(store, learnerId).filter((log) => studyDayOf(log.reviewedAt, zone) === today);
+  const firstAnswers = logs.filter((log) => log.stateBefore === REVIEW_STATES.NEW);
+  const sentenceIds = new Set(
+    store.reviewCards.flatMap((card) => (card.cardType === REVIEW_CARD_TYPES.SENTENCE ? [card.id] : [])),
+  );
   return {
-    newDone: logs.filter((log) => log.stateBefore === REVIEW_STATES.NEW).length,
+    newDone: firstAnswers.length,
+    newSentencesDone: firstAnswers.filter((log) => sentenceIds.has(log.cardId)).length,
     reviewsDone: logs.filter((log) => log.stateBefore === REVIEW_STATES.REVIEW).length,
   };
 }
@@ -162,6 +181,8 @@ export type QueueOptions = {
 /**
  * Today's whole queue: learning cards due (or due within the learn-ahead window), then reviews due
  * today with the most overdue first, with new cards mixed in, capped by what is left of the day limits.
+ * New sentences have a smaller limit of their own inside the one for new cards, and are picked first:
+ * a line missed today would otherwise wait behind every word saved before it.
  */
 export function dayQueue(
   store: ReviewStore,
@@ -187,10 +208,22 @@ export function dayQueue(
     .filter((card) => card.state === REVIEW_STATES.REVIEW && card.due < dayEnd)
     .toSorted(byDue)
     .slice(0, Math.max(0, DAILY_LIMITS.REVIEWS - counts.reviewsDone));
-  const fresh = open
-    .filter((card) => card.state === REVIEW_STATES.NEW)
-    .toSorted((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-    .slice(0, options.extraNew ? SESSION_BATCH_SIZE : Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone));
+  const byAge = (a: ReviewCard, b: ReviewCard) =>
+    a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id);
+  const newCards = open.filter((card) => card.state === REVIEW_STATES.NEW).toSorted(byAge);
+  const newLeft = options.extraNew
+    ? SESSION_BATCH_SIZE
+    : Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone);
+  const sentencesLeft = options.extraNew
+    ? SESSION_BATCH_SIZE
+    : Math.max(0, sentenceCardSettings(store, learnerId).newPerDay - counts.newSentencesDone);
+  const sentences = newCards
+    .filter((card) => card.cardType === REVIEW_CARD_TYPES.SENTENCE)
+    .slice(0, Math.min(newLeft, sentencesLeft));
+  const words = newCards
+    .filter((card) => card.cardType === REVIEW_CARD_TYPES.WORD)
+    .slice(0, newLeft - sentences.length);
+  const fresh = [...sentences, ...words].toSorted(byAge);
   const queue: ReviewCard[] = [];
   let next = 0;
   [...learning, ...reviews].forEach((card, index) => {

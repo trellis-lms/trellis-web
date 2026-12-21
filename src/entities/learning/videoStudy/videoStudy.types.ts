@@ -22,6 +22,8 @@ export type VideoSource = {
   videoId: string;
   title: string;
   channel: string;
+  /** The language spoken in the video, when known: a transcript in another language is a translation of it. */
+  spokenLanguage?: ContentLanguage;
   durationSeconds: number;
   /** Length of the transcript excerpt held in the fixture, which is shorter than the video. */
   excerptStartMs: number;
@@ -45,6 +47,8 @@ export type TranscriptSegment = {
   text: string;
   /** Present when the track has word timings; otherwise the selectors estimate them. */
   words?: TimedWord[];
+  /** One reading per Chinese character, or per word elsewhere. Absent when nobody knows: it is never guessed. */
+  pronunciation?: readonly string[] | undefined;
 };
 
 export type GlossaryEntry = Record<Locale, string>;
@@ -74,9 +78,9 @@ export type SavedWord = {
 };
 
 export type ShadowingAttempt = {
+  repeats?: number;
   segmentIndex: number;
   rating: SelfRating;
-  repeats: number;
 };
 
 export type DictationToken = { text: string; state: DictationTokenState };

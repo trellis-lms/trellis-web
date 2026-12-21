@@ -11,6 +11,7 @@ const SPEECH_LANGUAGES: Readonly<Record<string, string>> = {
   es: "es-ES",
   vi: "vi-VN",
   zh: "zh-CN",
+  "zh-TW": "zh-TW",
   ja: "ja-JP",
   ko: "ko-KR",
 };
@@ -33,19 +34,21 @@ function pickVoice(tag: string): SpeechSynthesisVoice | undefined {
 
 /**
  * Speaks `text`, replacing whatever is being said. Call it only from a press or a key: iOS refuses
- * speech that no user gesture started. Returns false when the browser cannot speak.
+ * speech that no user gesture started. `rate` is on top of the slightly slow reading pace. Returns false when the browser cannot speak.
  */
-export function speak(text: string, language: string): boolean {
+export function speak(text: string, language: string, { plays = 1, rate = 1 } = {}): boolean {
   if (!isSpeechSupported() || !text.trim()) return false;
   const tag = SPEECH_LANGUAGES[language] ?? language;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = tag;
-  utterance.rate = SPEECH_RATE;
   const voice = pickVoice(tag);
-  if (voice) utterance.voice = voice;
   // Safari can drop an utterance queued straight after cancel(), so cancel only what is still playing.
   if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
+  for (let play = 0; play < plays; play += 1) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = tag;
+    utterance.rate = SPEECH_RATE * rate;
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  }
   return true;
 }
 

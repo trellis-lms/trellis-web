@@ -1,6 +1,7 @@
 import type { InboxRead } from "../inbox/inbox.types";
 import type { MessagingState } from "@/entities/messaging/messaging.types";
-import type { ReviewCard, ReviewLog } from "@/entities/learning/review/review.types";
+import type { ExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.types";
+import type { ReviewCard, ReviewLog, SentenceCardSettings } from "@/entities/learning/review/review.types";
 import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
@@ -61,6 +62,9 @@ export type InstructorModel = {
   videoProgress: VideoProgress[];
   reviewCards: ReviewCard[];
   reviewLogs: ReviewLog[];
+  /** Every sentence exercise a learner answered, on a video page or in review. */
+  exerciseAttempts: ExerciseAttempt[];
+  sentenceCardSettings: SentenceCardSettings[];
   /** Learners who have seen the first-visit guide of Review (a backend setting later). */
   reviewGuideSeen: string[];
   reviewGameRuns: ReviewGameRun[];

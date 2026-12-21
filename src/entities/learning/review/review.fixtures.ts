@@ -12,10 +12,12 @@ import {
   MS_PER_MINUTE,
   OWN_DECK_ID,
   REVIEW_ALGORITHM_VERSION,
+  REVIEW_CARD_TYPES,
   REVIEW_RATINGS,
   REVIEW_STATES,
 } from "./review.constants";
 import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
+import { ipaOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
 import { examTermSource } from "./review.examTerms";
 import { cardIdOf, lemmaOf, saveWordCard } from "./review.preview";
 import { addDays, studyDayOf, studyDayStart } from "./review.selectors";
@@ -169,6 +171,9 @@ export function addReviewFixtures(model: InstructorModel, learnerId: string, now
     const base = {
       id,
       learnerId,
+      cardType: REVIEW_CARD_TYPES.WORD,
+      sentence: null,
+      pronunciation: ipaOf(surface),
       surface,
       lemma,
       meaning,
