@@ -16,6 +16,7 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { Prose } from "@/ui/primitives/Prose";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { NotificationSeverityBadge } from "../components/NotificationSeverityBadge";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 /** Detail screen over the GraphQL read model (notification + publication stats in one request). */
 export function NotificationDetailPage({ notificationCode }: { notificationCode: string }) {
@@ -65,6 +66,7 @@ export function NotificationDetailPage({ notificationCode }: { notificationCode:
     >
       {notification.data ? (
         <article className="flex max-w-3xl flex-col gap-4">
+          <TrailName name={notification.data.title} />
           <h1 className="text-2xl font-semibold text-fg">{notification.data.title}</h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-fg-muted">
             <NotificationSeverityBadge severity={notification.data.severity} />

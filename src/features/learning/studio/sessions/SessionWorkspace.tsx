@@ -20,6 +20,7 @@ import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext
 import { SessionCommandDialog } from "./SessionCommandDialog";
 import { SessionRail } from "./hub/SessionRail";
 import { ResultsRoster } from "./hub/ResultsRoster";
+import { TrailName } from "@/shared/navigation/TrailName";
 const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm));
 const Results = dynamic(() => import("../results/SessionResults").then((m) => m.SessionResults));
 const Insights = dynamic(() => import("./SessionInsights").then((m) => m.SessionInsights));
@@ -69,6 +70,7 @@ export function SessionWorkspace({
   const sections = [...SESSION_SECTIONS];
   return (
     <div className="grid min-w-0 gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <TrailName name={session.settings.name} />
       <SessionRail
         session={session}
         section={section}

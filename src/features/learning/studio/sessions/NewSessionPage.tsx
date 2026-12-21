@@ -15,6 +15,7 @@ import { canManageSession } from "@/entities/instructor/sessions/assessmentSessi
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionSettingsForm } from "./SessionSettingsForm";
+import { TrailName } from "@/shared/navigation/TrailName";
 /** `assessmentId` preselects that exam (its latest revision) and `classId` that class, when they arrive from the exam or class page. */
 export function NewSessionPage({
   assessmentId,
@@ -73,6 +74,7 @@ export function NewSessionPage({
   return (
     <section className="min-w-0 space-y-5">
       <Button variant="ghost" size="sm" label={tExams("title")} href={STUDIO_ROUTES.studioAssessments} />
+      <TrailName name={t("create")} />
       <h1 className="text-2xl font-semibold">{t("create")}</h1>
       <Selector
         label={t("source")}

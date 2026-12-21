@@ -26,6 +26,7 @@ import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { WorkspaceActionDialog } from "../shared/WorkspaceActionDialog";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 export function AdminGovernanceDetail({ view, resourceId }: { view: WorkspaceView; resourceId: string }) {
   const t = useTranslations("adminAccess");
@@ -166,6 +167,7 @@ export function AdminGovernanceDetail({ view, resourceId }: { view: WorkspaceVie
       >
         {exists ? (
           <div className="flex flex-col gap-6">
+            <TrailName name={course?.title ?? organization?.name ?? cohort?.name ?? t("workspace.detail")} />
             <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">
               {t("workspace.lifecycleNote")}
             </p>

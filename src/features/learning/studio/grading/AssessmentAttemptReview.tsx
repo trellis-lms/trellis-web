@@ -18,6 +18,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { AttemptRecordSection } from "./AttemptRecordSection";
 import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
+import { TrailName } from "@/shared/navigation/TrailName";
 export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const t = useTranslations("instructor.assessments"),
     tRoot = useTranslations("instructor"),
@@ -82,6 +83,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         href={STUDIO_ROUTES.studioAttemptReviews}
       />
       <header className="rounded-card border border-border bg-info-subtle p-5">
+        <TrailName name={attempt.learnerName} />
         <h1 className="text-2xl font-semibold">{attempt.learnerName}</h1>
         <p className="mt-2 text-sm">{assessment?.title}</p>
         <p className="mt-1 text-xs text-fg-muted">

@@ -27,6 +27,7 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { ROSTER_BADGES } from "../videoLessons/detail/videoLessonDetail.constants";
 import { PARTICIPATION_BADGES, learnerRecord } from "./learnerRecord.utils";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const ActionDialog = dynamic(() =>
   import("./LearnerActionDialog").then((module) => module.LearnerActionDialog),
@@ -95,6 +96,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
         <div className="flex min-w-0 items-start gap-4">
           <Avatar name={row.name} size="lg" />
           <div className="min-w-0 space-y-2">
+            <TrailName name={row.name} />
             <h1 className="text-2xl font-semibold break-words">{row.name}</h1>
             <p className="text-sm break-words text-fg-muted">{row.email}</p>
             <div className="flex flex-wrap gap-2">

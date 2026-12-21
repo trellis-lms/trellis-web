@@ -27,6 +27,7 @@ import { LessonSentences, LessonVocabulary } from "./LessonContent";
 import { LessonHeaderCard } from "./LessonHeaderCard";
 import { PANEL_CLASS } from "./videoLessonDetail.constants";
 import { WeakSentencesPanel } from "./WeakSentencesPanel";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 // Loaded on its own so pages that never need it stay light.
 const AssignVideoDialog = dynamic(() =>
@@ -61,6 +62,7 @@ export function VideoLessonDetail({
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
+      <TrailName name={lesson.title || t("untitled")} />
       <LessonHeaderCard lesson={lesson} onAssign={() => setAssigning(true)} />
       {current ? (
         <AssignmentView

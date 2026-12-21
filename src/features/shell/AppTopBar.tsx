@@ -13,6 +13,7 @@ import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { usePathname } from "@/i18n/navigation";
 import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
 import type { AreaDef, AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
+import { useTrailName } from "@/shared/navigation/trailName.store";
 import { currentNavItem, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { AppAccountMenu } from "./AppAccountMenu";
 import { MOBILE_NAV_ID, NAMED_PAGES } from "./shell.constants";
@@ -47,6 +48,7 @@ export function AppTopBar({
   const item = currentNavItem([...groups, { titleKey: null, items: [ACCOUNT_NAV_ITEM] }], pathname);
   const label = item ? t(`nav.${item.labelKey}`) : undefined;
   const pageName = NAMED_PAGES[pathname];
+  const trailName = useTrailName();
 
   return (
     <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4 sm:gap-3 md:px-6">
@@ -67,11 +69,14 @@ export function AppTopBar({
                   </BreadcrumbItem>
                 </Breadcrumbs>
               </span>
-              <span className="hidden sm:block">
+              {/* Astryx crumbs default to min-width auto, so a long name would push the controls instead of truncating. */}
+              <span className="hidden sm:block [&_li:last-child]:min-w-0 [&_li:last-child>span]:min-w-0 [&_li:not(:last-child)]:shrink-0 [&_li:not(:last-child)]:whitespace-nowrap [&_ol]:flex-nowrap">
                 <Breadcrumbs label={t("breadcrumbs")}>
                   <BreadcrumbItem href={item.href}>{label}</BreadcrumbItem>
                   <BreadcrumbItem isCurrent>
-                    {pageName ? t(`pages.${pageName}`) : t("breadcrumbDetail")}
+                    <span className="block truncate">
+                      {trailName ?? (pageName ? t(`pages.${pageName}`) : t("breadcrumbDetail"))}
+                    </span>
                   </BreadcrumbItem>
                 </Breadcrumbs>
               </span>

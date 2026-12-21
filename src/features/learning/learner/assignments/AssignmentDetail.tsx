@@ -16,6 +16,7 @@ import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { useLearnerRounds } from "./useLearnerRounds";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const Runtime = dynamic(() =>
   import("@/features/learning/shared/assessment/LearnerAssessmentRuntime").then(
@@ -101,6 +102,7 @@ export function AssignmentDetail({ roundId, from }: { roundId: string; from?: st
             <Badge variant={STATUS_BADGES[round.status]} label={t(`round.status.${round.status}`)} />
             <Badge variant="neutral" label={t(`detail.modes.${delivery.mode}`)} />
           </div>
+          <TrailName name={round.name} />
           <h1 className="text-2xl font-semibold break-words">{round.name}</h1>
           <p className="text-sm text-fg-muted">
             {[delivery.title, round.className].filter(Boolean).join(" · ")}

@@ -32,6 +32,7 @@ import { LessonSourceCard } from "./LessonSourceCard";
 import { TranscriptTab } from "./TranscriptTab";
 import { useLessonDraft } from "./useLessonDraft";
 import { VocabularyTab } from "./VocabularyTab";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const PLAY_ONCE = 1;
 const BANNER_STATUS = "info";
@@ -50,7 +51,12 @@ export function VideoLessonEditor({ lessonId }: { lessonId: string }) {
         actions={<Button variant="secondary" label={t("toList")} href={STUDIO_ROUTES.studioVideoLessons} />}
       />
     );
-  return <Editor key={lesson.id} lesson={lesson} />;
+  return (
+    <>
+      <TrailName name={lesson.title || t("untitled")} />
+      <Editor key={lesson.id} lesson={lesson} />
+    </>
+  );
 }
 
 function Editor({ lesson }: { lesson: VideoLesson }) {

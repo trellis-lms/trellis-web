@@ -74,6 +74,7 @@ import { TranslationStatusLine } from "../translation/TranslationStatusLine";
 import { HistoryTab } from "./HistoryTab";
 import { NotesTab } from "./NotesTab";
 import { PlayerErrorScreen } from "./PlayerErrorScreen";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 // The exercises load when the learner opens the tab: watching a video needs none of them.
 const PracticeTab = dynamic(() => import("../practice/PracticeTab").then((mod) => mod.PracticeTab), {
@@ -454,6 +455,7 @@ export function StudyScreen({
         <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-5">
           <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              {source?.title ? <TrailName name={source.title} /> : null}
               <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
             </div>
             {source?.channel ? (

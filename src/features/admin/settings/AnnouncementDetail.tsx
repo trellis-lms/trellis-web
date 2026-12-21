@@ -29,6 +29,7 @@ import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { cn } from "@/ui/lib/cn";
 import { useAdminWorkspace } from "../shared/providers/AdminWorkspaceProvider";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const STATUS_VARIANTS: Record<NotificationStatus, BadgeVariant> = {
   DRAFT: "neutral",
@@ -57,6 +58,7 @@ export function AnnouncementDetail({ announcement }: { announcement: AdminAnnoun
 
   return (
     <div className="flex flex-col gap-6">
+      <TrailName name={announcement.title} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={ADMIN_PREVIEW_ROUTES.announcements}

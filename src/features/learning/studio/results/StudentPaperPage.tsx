@@ -51,6 +51,7 @@ import { AttemptFlags } from "./AttemptFlags";
 import { ReleaseStateBadge } from "./ReleaseStateBadge";
 import { AttemptRecordSection } from "../grading/AttemptRecordSection";
 import { EssayScore } from "../grading/EssayScore";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const BYTES_PER_KB = 1024;
 const MS_PER_MINUTE = 60_000;
@@ -158,6 +159,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
 
   return (
     <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-4">
+      <TrailName name={learner.name} />
       <nav aria-label={t("paperNav")} className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <Button
           size="sm"

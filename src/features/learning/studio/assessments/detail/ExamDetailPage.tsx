@@ -18,6 +18,7 @@ import { ExamPaperQuestions } from "./ExamPaperQuestions";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 // Key terms are a side list below the paper: loaded after it, so the page's first load does not carry them.
 const AssignToClassDialog = dynamic(() =>
@@ -94,6 +95,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
             <Icon icon={games ? Gamepad2 : ClipboardCheck} size="lg" color="primary" />
           </span>
           <div className="min-w-0">
+            <TrailName name={latest.title} />
             <h1 className="text-2xl font-semibold break-words">{latest.title}</h1>
             <p className="mt-1 text-sm text-fg-muted">
               {t("meta", {

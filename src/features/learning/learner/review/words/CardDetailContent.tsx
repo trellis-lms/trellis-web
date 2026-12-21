@@ -42,6 +42,7 @@ import { useMoveToTopic } from "./topics/useMoveToTopic";
 import { SentenceCardSections } from "./SentenceCardSections";
 import { IntervalChart } from "./IntervalChart";
 import { CONFIRM_DIALOG_WIDTH, STATE_BADGES } from "./wordList.constants";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const HISTORY_PAGE_SIZE = 8;
 
@@ -135,6 +136,7 @@ function CardDetail({
       {back}
       <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
+          <TrailName name={card.surface} />
           <h1 className="text-2xl font-semibold break-words">{card.surface}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
             <Badge variant={STATE_BADGES[card.state]} label={tStates(card.state)} />

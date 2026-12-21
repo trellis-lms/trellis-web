@@ -16,6 +16,7 @@ import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
 import { StudentStatTiles } from "./StudentStatTiles";
 import { resultForRound } from "./studentClasses.utils";
 import { useStudentClasses } from "./useStudentClasses";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 /** One class as its student sees it: the teacher, the classmates, and every exam given to it with the student's score. */
 export function StudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
@@ -47,6 +48,7 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
           {group.name.slice(0, 2).toLocaleUpperCase()}
         </span>
         <span className="min-w-0">
+          <TrailName name={group.name} />
           <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
           <p className="mt-1 text-sm text-fg-muted">
             {t("card.teacher", { name: group.instructorName })} ·{" "}

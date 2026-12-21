@@ -21,6 +21,7 @@ import { useVideoImport, videoImport } from "../import/videoImport.store";
 import { AddVideoPanel } from "./AddVideoPanel";
 import { ImportProgress } from "./ImportProgress";
 import { VideoShelf } from "./VideoShelf";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 /** Bring a video in: paste a link, drop a file, or pick one whose captions are already here. */
 export function NewVideoLessonPage() {
@@ -59,6 +60,7 @@ export function NewVideoLessonPage() {
           label={t("toList")}
           href={STUDIO_ROUTES.studioVideoLessons}
         />
+        <TrailName name={t("title")} />
         <h1 className="mt-2 text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 max-w-3xl text-sm text-fg-muted">{t("description")}</p>
       </header>

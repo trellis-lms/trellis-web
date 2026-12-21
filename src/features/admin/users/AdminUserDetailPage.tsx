@@ -24,6 +24,7 @@ import { AdminUserSessions } from "./AdminUserSessions";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { GrantRoleDialog, RevokeGrantDialog } from "./RoleGrantDialogs";
 import { UserActionDialog, type UserActionRequest } from "./UserActionDialog";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const TABS = { OVERVIEW: "overview", ACCESS: "access", SESSIONS: "sessions" } as const;
 type Tab = (typeof TABS)[keyof typeof TABS];
@@ -122,6 +123,7 @@ function UserDetail({ userId }: { userId: string }) {
       >
         {user ? (
           <div className="flex flex-col gap-6">
+            <TrailName name={user.displayName} />
             <BackLink />
             <div className="flex flex-wrap items-center gap-3">
               <AdminUserStatusBadge status={user.status} />

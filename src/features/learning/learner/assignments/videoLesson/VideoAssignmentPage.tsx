@@ -45,6 +45,7 @@ import { useLessonAudio } from "./useLessonAudio";
 import { VideoLossNotice } from "./VideoLossNotice";
 import { PANEL_CLASS, PLAY_ONCE } from "./videoLessonWork.constants";
 import { WatchPanel } from "./WatchPanel";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const PanelSkeleton = () => <Skeleton className="h-80 w-full rounded-card" />;
 // The later steps load when the student reaches them; the video and the first step come first.
@@ -199,6 +200,7 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
         />
         <div className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0">
+            <TrailName name={lesson.title} />
             <h1 className="line-clamp-2 text-lg leading-snug font-semibold break-words sm:text-2xl">
               {lesson.title}
             </h1>

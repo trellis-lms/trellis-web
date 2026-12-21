@@ -15,6 +15,7 @@ import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { GrantTable } from "../shared/access/GrantTable";
 import { AccessActionDialog } from "../shared/access/AccessActionDialog";
 import { previewCommand } from "../shared/access/adminPreview.commands";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 export function AdminRoleDetailPage({ roleId }: { roleId: string }) {
   const t = useTranslations("adminAccess");
@@ -46,6 +47,7 @@ export function AdminRoleDetailPage({ roleId }: { roleId: string }) {
       >
         {role ? (
           <div className="flex flex-col gap-6">
+            <TrailName name={t(`roles.${role.id}.name`)} />
             <Link href={ADMIN_PREVIEW_ROUTES.roles} className="text-sm text-fg-brand">
               {t("access.back")}
             </Link>

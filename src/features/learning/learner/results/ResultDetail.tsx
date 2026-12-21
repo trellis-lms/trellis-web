@@ -15,6 +15,7 @@ import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { ResultChoices } from "./ResultChoices";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const CHOICE_KINDS: readonly string[] = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.MULTI_CHOICE];
 
@@ -53,6 +54,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
       {back}
       <header className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-2">
+          <TrailName name={delivery.name} />
           <h1 className="text-2xl font-semibold break-words">{delivery.name}</h1>
           <p className="text-sm text-fg-muted">
             {delivery.className ? `${delivery.className} · ` : ""}

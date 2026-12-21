@@ -29,6 +29,7 @@ import { ContentImportSource } from "./ContentImportSource";
 import { ContentImportRows } from "./ContentImportRows";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { TrailName } from "@/shared/navigation/TrailName";
 export function ContentImportWorkspace({
   area = CONTENT_AREAS.TEACHING,
   onBack,
@@ -178,6 +179,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
         }
       />
       <header>
+        <TrailName name={t("title")} />
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
       </header>

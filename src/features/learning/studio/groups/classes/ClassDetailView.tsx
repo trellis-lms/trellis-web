@@ -25,6 +25,7 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { classInsights } from "./classInsights.utils";
 import { ClassVideoLessons } from "../../videoLessons/ClassVideoLessons";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const PERCENT = 100;
 
@@ -77,6 +78,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             {group.name.slice(0, 2).toLocaleUpperCase()}
           </span>
           <div className="min-w-0 space-y-2">
+            <TrailName name={group.name} />
             <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
             {personal.description ? <p className="text-sm text-fg-muted">{personal.description}</p> : null}
             <div className="flex flex-wrap gap-2">
