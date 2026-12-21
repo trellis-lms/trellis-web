@@ -1,25 +1,62 @@
 import {
   CAPTION_CHANGE_KINDS,
+  CAPTION_KEY_STATES,
+  CAPTION_PROVIDERS,
+  CAPTION_SOURCE_IDS,
   CAPTION_SOURCE_STATES as STATES,
   CAPTION_WARNINGS,
 } from "./captionSources.constants";
 import type {
-  CaptionChange,
+  CaptionKeyState,
+  CaptionPolicyChange,
+  CaptionProviderId,
+  CaptionProviderKey,
   CaptionSourceActivity,
+  CaptionSourceId,
   CaptionSourceSetting,
   CaptionSourceState,
   CaptionWarning,
   MoveDirection,
 } from "./captionSources.types";
 
+/** Null: YouTube is read directly and needs no account. */
+const SOURCE_PROVIDERS: Record<CaptionSourceId, CaptionProviderId | null> = {
+  [CAPTION_SOURCE_IDS.YOUTUBE]: null,
+  [CAPTION_SOURCE_IDS.DAMI]: CAPTION_PROVIDERS.APIFY,
+  [CAPTION_SOURCE_IDS.SUPADATA]: CAPTION_PROVIDERS.SUPADATA,
+  [CAPTION_SOURCE_IDS.STREAMERS]: CAPTION_PROVIDERS.APIFY,
+  [CAPTION_SOURCE_IDS.DEAPI]: CAPTION_PROVIDERS.APIFY,
+};
+
+export function sourcesOfProvider(
+  settings: readonly CaptionSourceSetting[],
+  provider: CaptionProviderId,
+): CaptionSourceSetting[] {
+  return settings.filter((setting) => SOURCE_PROVIDERS[setting.id] === provider);
+}
+
+export function captionKeyState(key: CaptionProviderKey | undefined): CaptionKeyState {
+  if (!key?.saved) return CAPTION_KEY_STATES.MISSING;
+  return key.isRejected ? CAPTION_KEY_STATES.REJECTED : CAPTION_KEY_STATES.SAVED;
+}
+
+/** The state of the key a source depends on; a source without an account is never short of one. */
+export function sourceKeyState(id: CaptionSourceId, keys: readonly CaptionProviderKey[]): CaptionKeyState {
+  const provider = SOURCE_PROVIDERS[id];
+  if (!provider) return CAPTION_KEY_STATES.SAVED;
+  return captionKeyState(keys.find((key) => key.provider === provider));
+}
+
 /** Off wins over every other reason: the admin chose it, so nothing else needs attention. */
 export function captionSourceState(
   setting: CaptionSourceSetting,
   activity: CaptionSourceActivity,
+  keyState: CaptionKeyState,
   now: string,
 ): CaptionSourceState {
   if (!setting.enabled) return STATES.OFF;
-  if (!activity.hasKey) return STATES.NO_KEY;
+  if (keyState === CAPTION_KEY_STATES.MISSING) return STATES.NO_KEY;
+  if (keyState === CAPTION_KEY_STATES.REJECTED) return STATES.KEY_REJECTED;
   if (setting.dailyCallCap !== null && activity.calls >= setting.dailyCallCap) return STATES.CAPPED;
   if (setting.dailyCostCapMicros !== null && activity.costMicros >= setting.dailyCostCapMicros)
     return STATES.CAPPED;
@@ -29,12 +66,15 @@ export function captionSourceState(
 
 export function captionWarnings(
   settings: readonly CaptionSourceSetting[],
-  activity: readonly CaptionSourceActivity[],
+  keys: readonly CaptionProviderKey[],
 ): CaptionWarning[] {
   const on = settings.filter((setting) => setting.enabled);
   if (!on.length) return [CAPTION_WARNINGS.ALL_OFF];
-  const missing = on.some((setting) => !activity.find((item) => item.id === setting.id)?.hasKey);
-  return missing ? [CAPTION_WARNINGS.MISSING_KEY] : [];
+  const states = new Set(on.map((setting) => sourceKeyState(setting.id, keys)));
+  const warnings: CaptionWarning[] = [];
+  if (states.has(CAPTION_KEY_STATES.MISSING)) warnings.push(CAPTION_WARNINGS.MISSING_KEY);
+  if (states.has(CAPTION_KEY_STATES.REJECTED)) warnings.push(CAPTION_WARNINGS.REJECTED_KEY);
+  return warnings;
 }
 
 /** Share of today's calls that returned captions, or null when there were none. */
@@ -59,12 +99,12 @@ export function moveCaptionSource(
 export function captionChanges(
   before: readonly CaptionSourceSetting[],
   after: readonly CaptionSourceSetting[],
-): CaptionChange[] {
+): CaptionPolicyChange[] {
   return after.flatMap((setting, index) => {
     const previousIndex = before.findIndex((item) => item.id === setting.id);
     const previous = before[previousIndex];
     if (!previous) return [];
-    const changes: CaptionChange[] = [];
+    const changes: CaptionPolicyChange[] = [];
     if (previous.enabled !== setting.enabled)
       changes.push({
         kind: setting.enabled ? CAPTION_CHANGE_KINDS.ENABLED : CAPTION_CHANGE_KINDS.DISABLED,

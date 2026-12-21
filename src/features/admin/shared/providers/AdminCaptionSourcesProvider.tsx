@@ -2,8 +2,10 @@
 
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { createCaptionSourcesModel } from "@/entities/adminCaptionSources/captionSources.fixtures";
-import { saveCaptionPolicy } from "@/entities/adminCaptionSources/captionSources.preview";
+import { saveCaptionKey, saveCaptionPolicy } from "@/entities/adminCaptionSources/captionSources.preview";
 import type {
+  CaptionKeyResult,
+  CaptionKeySave,
   CaptionPolicyResult,
   CaptionPolicySave,
   CaptionSourcesModel,
@@ -14,6 +16,7 @@ import { useAdminPreview } from "./AdminPreviewProvider";
 type CaptionSourcesContextValue = {
   model: CaptionSourcesModel;
   save: (command: CaptionPolicySave) => CaptionPolicyResult;
+  saveKey: (command: CaptionKeySave) => CaptionKeyResult;
 };
 const CaptionSourcesContext = createContext<CaptionSourcesContextValue | null>(null);
 
@@ -33,7 +36,23 @@ export function AdminCaptionSourcesProvider({ children }: { children: ReactNode 
     }
     return result;
   }
-  return <CaptionSourcesContext.Provider value={{ model, save }}>{children}</CaptionSourcesContext.Provider>;
+
+  function saveKey(command: CaptionKeySave): CaptionKeyResult {
+    const result = saveCaptionKey(modelRef.current, command, {
+      canWrite: preview.can(CAPABILITIES.CAPTION_KEYS_WRITE),
+      outcome: preview.takeOutcome(),
+    });
+    if (result.ok) {
+      modelRef.current = result.model;
+      setModel(result.model);
+    }
+    return result;
+  }
+  return (
+    <CaptionSourcesContext.Provider value={{ model, save, saveKey }}>
+      {children}
+    </CaptionSourcesContext.Provider>
+  );
 }
 
 export function useAdminCaptionSources(): CaptionSourcesContextValue {

@@ -14,6 +14,7 @@
     "active": "Đang dùng",
     "off": "Đang tắt",
     "noKey": "Chưa có khoá",
+    "keyRejected": "Khoá bị từ chối",
     "resting": "Tạm nghỉ đến {time}",
     "capped": "Hết hạn mức hôm nay"
   },
@@ -30,7 +31,7 @@
   "costCap": "Chi phí tối đa mỗi ngày",
   "callCap": "Số lượt gọi tối đa mỗi ngày",
   "noLimit": "Không giới hạn",
-  "dayNote": "Số liệu là của hôm nay và tính lại cùng hạn mức lúc 0 giờ UTC. Khoá dịch vụ do đội vận hành cài đặt trên máy chủ, không nhập ở đây.",
+  "dayNote": "Số liệu là của hôm nay và tính lại cùng hạn mức lúc 0 giờ UTC.",
   "warnings": {
     "allOff": {
       "title": "Tất cả nguồn đều đang tắt",
@@ -38,7 +39,11 @@
     },
     "missingKey": {
       "title": "Có nguồn đang bật nhưng chưa có khoá",
-      "description": "Nguồn đó được bỏ qua cho đến khi đội vận hành cài khoá."
+      "description": "Nguồn đó được bỏ qua cho đến khi có khoá. Nhập khoá ở mục Khoá dịch vụ bên dưới."
+    },
+    "rejectedKey": {
+      "title": "Có nguồn đang bật nhưng khoá bị từ chối",
+      "description": "Nguồn đó được bỏ qua cho đến khi có khoá mới. Thay khoá ở mục Khoá dịch vụ bên dưới."
     }
   },
   "conflict": {
@@ -56,12 +61,56 @@
   "discard": "Bỏ thay đổi",
   "save": "Lưu thay đổi",
   "saved": "Đã lưu nguồn phụ đề.",
+  "keys": {
+    "title": "Khoá dịch vụ",
+    "description": "Khoá cho phép Trellis gọi các dịch vụ trả phí bằng tài khoản của bạn. Khoá mới có hiệu lực trong khoảng một phút.",
+    "states": {
+      "saved": "Đã lưu",
+      "missing": "Chưa có khoá",
+      "rejected": "Khoá bị từ chối"
+    },
+    "usedBy": "Dùng cho {sources}",
+    "endsWith": "Khoá kết thúc bằng {lastFour}",
+    "savedMeta": "{author} lưu lúc {time}",
+    "rejectedHint": "{name} không chấp nhận khoá này. Hãy lấy khoá mới rồi thay ở đây.",
+    "enter": "Nhập khoá",
+    "replace": "Thay khoá",
+    "remove": "Xoá khoá",
+    "enterFor": "Nhập khoá {name}",
+    "replaceFor": "Thay khoá {name}",
+    "removeFor": "Xoá khoá {name}",
+    "enterTitle": "Nhập khoá {name}",
+    "replaceTitle": "Thay khoá {name}",
+    "field": "Khoá API {name}",
+    "fieldHints": {
+      "apify": "Lấy trong tài khoản Apify, mục Settings, API & Integrations.",
+      "supadata": "Lấy trong bảng điều khiển của tài khoản Supadata."
+    },
+    "enterNote": "Sau khi lưu, trang này chỉ hiện 4 ký tự cuối của khoá.",
+    "replaceNote": "Khoá cũ ngừng được dùng ngay khi khoá mới có hiệu lực. Sau khi lưu, trang này chỉ hiện 4 ký tự cuối.",
+    "sampleNote": "Đây là bản xem trước: hãy nhập một chuỗi thử, đừng dùng khoá thật.",
+    "cancel": "Huỷ",
+    "save": "Lưu khoá",
+    "saved": "Đã lưu khoá {name}.",
+    "removed": "Đã xoá khoá {name}.",
+    "removeTitle": "Xoá khoá {name}?",
+    "removeStops": "Các nguồn đang bật sẽ ngừng hoạt động: {sources}. Muốn dùng lại, bạn phải nhập khoá mới.",
+    "removeStopsNothing": "Không có nguồn nào đang bật dùng khoá này. Muốn dùng lại, bạn phải nhập khoá mới.",
+    "readOnly": "Bạn không có quyền thay đổi khoá dịch vụ.",
+    "errors": {
+      "forbidden": "Bạn không có quyền thay đổi khoá dịch vụ.",
+      "invalid": "Khoá chưa đúng dạng. Hãy sao chép lại toàn bộ khoá, không có khoảng trắng.",
+      "failure": "Chưa lưu được khoá. Hãy thử lại."
+    }
+  },
   "historyTitle": "Lịch sử thay đổi",
   "historyMeta": "{author} · {time}",
   "changes": {
     "enabled": "Bật {name}",
     "disabled": "Tắt {name}",
     "moved": "Đưa {name} lên trên",
-    "limited": "Đổi hạn mức {name}"
+    "limited": "Đổi hạn mức {name}",
+    "keySaved": "Lưu khoá {name}",
+    "keyRemoved": "Xoá khoá {name}"
   }
 }

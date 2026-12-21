@@ -19,6 +19,7 @@ import {
   captionSuccessRate,
 } from "@/entities/adminCaptionSources/captionSources.selectors";
 import type {
+  CaptionKeyState,
   CaptionSourceActivity,
   CaptionSourceSetting,
   CaptionSourceState,
@@ -33,6 +34,7 @@ const STATE_VARIANTS: Record<CaptionSourceState, BadgeVariant> = {
   [CAPTION_SOURCE_STATES.ACTIVE]: "success",
   [CAPTION_SOURCE_STATES.OFF]: "neutral",
   [CAPTION_SOURCE_STATES.NO_KEY]: "error",
+  [CAPTION_SOURCE_STATES.KEY_REJECTED]: "error",
   [CAPTION_SOURCE_STATES.RESTING]: "warning",
   [CAPTION_SOURCE_STATES.CAPPED]: "warning",
 };
@@ -40,6 +42,7 @@ const STATE_VARIANTS: Record<CaptionSourceState, BadgeVariant> = {
 export function CaptionSourceRow({
   setting,
   activity,
+  keyState,
   position,
   total,
   writable,
@@ -48,6 +51,7 @@ export function CaptionSourceRow({
 }: {
   setting: CaptionSourceSetting;
   activity: CaptionSourceActivity;
+  keyState: CaptionKeyState;
   position: number;
   total: number;
   writable: boolean;
@@ -57,7 +61,7 @@ export function CaptionSourceRow({
   const t = useTranslations("adminCaptions");
   const locale = useLocale();
   const name = CAPTION_SOURCE_NAMES[setting.id];
-  const state = captionSourceState(setting, activity, PREVIEW_NOW);
+  const state = captionSourceState(setting, activity, keyState, PREVIEW_NOW);
   const rate = captionSuccessRate(activity);
   const cost = formatCaptionCost(activity.costMicros, locale);
   const figures = [

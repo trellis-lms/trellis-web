@@ -14,6 +14,7 @@
     "active": "使用中",
     "off": "已关闭",
     "noKey": "没有密钥",
+    "keyRejected": "密钥被拒绝",
     "resting": "暂停至 {time}",
     "capped": "已达今日限额"
   },
@@ -30,7 +31,7 @@
   "costCap": "每日最高费用",
   "callCap": "每日最多调用次数",
   "noLimit": "不限",
-  "dayNote": "数据为今日数据，与限额一同在 UTC 0 点重新计算。服务密钥由运维团队在服务器上配置，不在此处输入。",
+  "dayNote": "数据为今日数据，与限额一同在 UTC 0 点重新计算。",
   "warnings": {
     "allOff": {
       "title": "所有来源均已关闭",
@@ -38,7 +39,11 @@
     },
     "missingKey": {
       "title": "有来源已启用但没有密钥",
-      "description": "在运维团队配置密钥之前，该来源会被跳过。"
+      "description": "在有密钥之前，该来源会被跳过。请在下方“服务密钥”中输入。"
+    },
+    "rejectedKey": {
+      "title": "有来源已启用但密钥被拒绝",
+      "description": "在更换密钥之前，该来源会被跳过。请在下方“服务密钥”中更换。"
     }
   },
   "conflict": {
@@ -56,12 +61,56 @@
   "discard": "放弃更改",
   "save": "保存更改",
   "saved": "字幕来源已保存。",
+  "keys": {
+    "title": "服务密钥",
+    "description": "密钥让 Trellis 使用您的账户调用付费服务。新密钥约一分钟内生效。",
+    "states": {
+      "saved": "已保存",
+      "missing": "没有密钥",
+      "rejected": "密钥被拒绝"
+    },
+    "usedBy": "用于 {sources}",
+    "endsWith": "密钥末尾为 {lastFour}",
+    "savedMeta": "{author} 保存于 {time}",
+    "rejectedHint": "{name} 不接受此密钥。请获取新密钥并在此更换。",
+    "enter": "输入密钥",
+    "replace": "更换密钥",
+    "remove": "移除密钥",
+    "enterFor": "输入 {name} 密钥",
+    "replaceFor": "更换 {name} 密钥",
+    "removeFor": "移除 {name} 密钥",
+    "enterTitle": "输入 {name} 密钥",
+    "replaceTitle": "更换 {name} 密钥",
+    "field": "{name} API 密钥",
+    "fieldHints": {
+      "apify": "在 Apify 账户的 Settings、API & Integrations 中获取。",
+      "supadata": "在 Supadata 账户的控制台中获取。"
+    },
+    "enterNote": "保存后，此页面只显示密钥的最后 4 个字符。",
+    "replaceNote": "新密钥生效后，旧密钥立即停用。保存后，此页面只显示最后 4 个字符。",
+    "sampleNote": "这是预览版：请输入测试内容，不要使用真实密钥。",
+    "cancel": "取消",
+    "save": "保存密钥",
+    "saved": "{name} 密钥已保存。",
+    "removed": "{name} 密钥已移除。",
+    "removeTitle": "移除 {name} 密钥？",
+    "removeStops": "以下已启用的来源将停止工作：{sources}。如需再次使用，必须输入新密钥。",
+    "removeStopsNothing": "没有已启用的来源使用此密钥。如需再次使用，必须输入新密钥。",
+    "readOnly": "您无权更改服务密钥。",
+    "errors": {
+      "forbidden": "您无权更改服务密钥。",
+      "invalid": "密钥格式不正确。请重新复制完整密钥，不要包含空格。",
+      "failure": "密钥未能保存。请重试。"
+    }
+  },
   "historyTitle": "更改历史",
   "historyMeta": "{author} · {time}",
   "changes": {
     "enabled": "启用 {name}",
     "disabled": "关闭 {name}",
     "moved": "上移 {name}",
-    "limited": "更改 {name} 的限额"
+    "limited": "更改 {name} 的限额",
+    "keySaved": "保存 {name} 密钥",
+    "keyRemoved": "移除 {name} 密钥"
   }
 }

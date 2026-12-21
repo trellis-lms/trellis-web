@@ -30,6 +30,7 @@ export const CAPABILITIES = {
   PRIVACY_READ: "readPrivacy",
   SETTINGS_READ: "readSettings",
   SETTINGS_WRITE: "manageSettings",
+  CAPTION_KEYS_WRITE: "manageCaptionKeys",
   ANNOUNCEMENTS_READ: "readAnnouncements",
   ANNOUNCEMENTS_WRITE: "manageAnnouncements",
   OPERATIONS_READ: "readOperations",

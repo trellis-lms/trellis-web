@@ -5,11 +5,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { CAPTION_ERRORS } from "@/entities/adminCaptionSources/captionSources.constants";
-import { CAPTION_SOURCE_NAMES } from "@/entities/adminCaptionSources/captionSources.fixtures";
+import {
+  CAPTION_PROVIDER_NAMES,
+  CAPTION_SOURCE_NAMES,
+} from "@/entities/adminCaptionSources/captionSources.fixtures";
 import {
   captionChanges,
   captionWarnings,
   moveCaptionSource,
+  sourceKeyState,
 } from "@/entities/adminCaptionSources/captionSources.selectors";
 import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
 import { useAppToast } from "@/shared/hooks/useAppToast";
@@ -19,6 +23,7 @@ import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
 import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { useAdminCaptionSources } from "../shared/providers/AdminCaptionSourcesProvider";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
+import { CaptionKeysSection } from "./CaptionKeysSection";
 import { CaptionSourceRow } from "./CaptionSourceRow";
 
 const BANNER_TONES = { WARNING: "warning", ERROR: "error" } as const;
@@ -33,6 +38,7 @@ export function AdminCaptionSourcesPage() {
     >
       <div className="flex min-w-0 flex-col gap-8">
         <CaptionPolicyForm />
+        <CaptionKeysSection />
         <CaptionPolicyHistory />
       </div>
     </AdminPreviewScreen>
@@ -49,7 +55,7 @@ function CaptionPolicyForm() {
   const writable = can(CAPABILITIES.SETTINGS_WRITE);
   const stale = version !== model.version;
   const dirty = captionChanges(model.settings, draft).length > 0;
-  const warnings = captionWarnings(draft, model.activity);
+  const warnings = captionWarnings(draft, model.keys);
 
   function apply() {
     const result = save({ expectedVersion: version, settings: draft });
@@ -87,6 +93,7 @@ function CaptionPolicyForm() {
               key={setting.id}
               setting={setting}
               activity={activity}
+              keyState={sourceKeyState(setting.id, model.keys)}
               position={index + 1}
               total={draft.length}
               writable={writable}
@@ -145,15 +152,17 @@ function CaptionPolicyHistory() {
       <ol className="mt-3 divide-y divide-border">
         {model.history.map((entry) => (
           <li
-            key={entry.version}
+            key={entry.id}
             className="grid min-w-0 gap-1 py-3 text-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4"
           >
             <ul className="min-w-0">
-              {entry.changes.map((change) => (
-                <li key={`${change.kind}-${change.sourceId}`}>
-                  {t(`changes.${change.kind}`, { name: CAPTION_SOURCE_NAMES[change.sourceId] })}
-                </li>
-              ))}
+              {entry.changes.map((change) => {
+                const name =
+                  "provider" in change
+                    ? CAPTION_PROVIDER_NAMES[change.provider]
+                    : CAPTION_SOURCE_NAMES[change.sourceId];
+                return <li key={`${change.kind}-${name}`}>{t(`changes.${change.kind}`, { name })}</li>;
+              })}
             </ul>
             <p className="text-fg-muted">
               {t("historyMeta", { author: entry.author, time: formatDateTime(entry.at, locale) })}

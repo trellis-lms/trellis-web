@@ -108,6 +108,11 @@ export function formatRelativeTime(iso: IsoDateTime, locale: Locale, now: Date =
   return format.format(Math.round(diffSeconds / seconds), unit);
 }
 
+/** Joins names the way the language does: "A, B and C", "A, B và C", "A、B和C". */
+export function formatList(items: readonly string[], locale: Locale): string {
+  return new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(items);
+}
+
 export function formatNumber(value: number, locale: Locale, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(intlLocale(locale), options).format(value);
 }

@@ -14,6 +14,7 @@
     "active": "In use",
     "off": "Off",
     "noKey": "No key",
+    "keyRejected": "Key refused",
     "resting": "Resting until {time}",
     "capped": "Daily limit reached"
   },
@@ -30,7 +31,7 @@
   "costCap": "Highest cost per day",
   "callCap": "Most calls per day",
   "noLimit": "No limit",
-  "dayNote": "Figures are for today and start again with the limits at 00:00 UTC. Service keys are installed on the server by the operations team, not entered here.",
+  "dayNote": "Figures are for today and start again with the limits at 00:00 UTC.",
   "warnings": {
     "allOff": {
       "title": "Every source is off",
@@ -38,7 +39,11 @@
     },
     "missingKey": {
       "title": "A source is on but has no key",
-      "description": "It is skipped until the operations team installs its key."
+      "description": "It is skipped until it has a key. Enter one under Service keys below."
+    },
+    "rejectedKey": {
+      "title": "A source is on but its key was refused",
+      "description": "It is skipped until it has a new key. Replace it under Service keys below."
     }
   },
   "conflict": {
@@ -56,12 +61,56 @@
   "discard": "Discard changes",
   "save": "Save changes",
   "saved": "Caption sources saved.",
+  "keys": {
+    "title": "Service keys",
+    "description": "A key lets Trellis call a paid service with your account. A new key is used within about a minute.",
+    "states": {
+      "saved": "Saved",
+      "missing": "No key",
+      "rejected": "Key refused"
+    },
+    "usedBy": "Used by {sources}",
+    "endsWith": "Key ends with {lastFour}",
+    "savedMeta": "Saved by {author}, {time}",
+    "rejectedHint": "{name} does not accept this key. Get a new one and replace it here.",
+    "enter": "Enter key",
+    "replace": "Replace key",
+    "remove": "Remove key",
+    "enterFor": "Enter the {name} key",
+    "replaceFor": "Replace the {name} key",
+    "removeFor": "Remove the {name} key",
+    "enterTitle": "Enter the {name} key",
+    "replaceTitle": "Replace the {name} key",
+    "field": "{name} API key",
+    "fieldHints": {
+      "apify": "Find it in your Apify account under Settings, API & Integrations.",
+      "supadata": "Find it in the dashboard of your Supadata account."
+    },
+    "enterNote": "Once saved, this page shows only the last 4 characters of the key.",
+    "replaceNote": "The old key stops being used as soon as the new one takes effect. Once saved, this page shows only the last 4 characters.",
+    "sampleNote": "This is a preview: enter a test value, not a real key.",
+    "cancel": "Cancel",
+    "save": "Save key",
+    "saved": "{name} key saved.",
+    "removed": "{name} key removed.",
+    "removeTitle": "Remove the {name} key?",
+    "removeStops": "These sources are on and will stop working: {sources}. To use them again you must enter a new key.",
+    "removeStopsNothing": "No source that is on uses this key. To use it again you must enter a new key.",
+    "readOnly": "You do not have permission to change service keys.",
+    "errors": {
+      "forbidden": "You do not have permission to change service keys.",
+      "invalid": "This does not look like a key. Copy the whole key again, without spaces.",
+      "failure": "The key was not saved. Try again."
+    }
+  },
   "historyTitle": "Change history",
   "historyMeta": "{author} · {time}",
   "changes": {
     "enabled": "Turned on {name}",
     "disabled": "Turned off {name}",
     "moved": "Moved {name} up",
-    "limited": "Changed the limit of {name}"
+    "limited": "Changed the limit of {name}",
+    "keySaved": "Saved the {name} key",
+    "keyRemoved": "Removed the {name} key"
   }
 }
