@@ -293,7 +293,8 @@
       "deleteTitle": "Xóa {count} thẻ?",
       "deleteNote": "Các thẻ và lịch sử ôn của chúng sẽ bị xóa. Không thể hoàn tác.",
       "deleteConfirm": "Xóa {count} thẻ",
-      "cancel": "Hủy"
+      "cancel": "Hủy",
+      "topic": "Đổi chủ đề"
     }
   },
   "card": {
@@ -402,5 +403,60 @@
     "word": "Từ",
     "sentence": "Câu"
   },
-  "videoDecks": "Video của tôi"
+  "videoDecks": "Video của tôi",
+  "topics": {
+    "label": "Chủ đề",
+    "all": "Mọi chủ đề",
+    "none": "Chưa có chủ đề",
+    "viewLabel": "Cách xem",
+    "viewTopics": "Theo chủ đề",
+    "viewList": "Danh sách",
+    "description": "Từ bạn lưu ở mọi video, xếp theo nội dung. Các thứ tiếng nằm chung một chủ đề.",
+    "topicNote": "Mở một từ để xem câu gốc, hoặc chọn nhiều từ để đổi chủ đề cùng lúc.",
+    "backToAll": "Tất cả chủ đề",
+    "searchPlaceholder": "Chủ đề, từ hoặc nghĩa",
+    "language": "Ngôn ngữ",
+    "allLanguages": "Mọi ngôn ngữ",
+    "listLabel": "Các chủ đề",
+    "overview": "{words} từ trong {topics} chủ đề",
+    "wordCount": "{count} từ",
+    "reviewCount": "Ôn {count} từ",
+    "reviewTopic": "Ôn {count} từ về {topic}",
+    "doneToday": "Hôm nay không có từ cần ôn",
+    "open": "Xem từ",
+    "openTopic": "Xem các từ về {topic}",
+    "unsortedTitle": "{count} từ chưa có chủ đề",
+    "unsortedNote": "Những từ này chưa đủ rõ để tự xếp. Chọn cho mỗi từ một chủ đề để dễ tìm lại.",
+    "putIn": "Xếp {word} vào {topic}",
+    "choose": "Chọn chủ đề",
+    "chooseOther": "Chủ đề khác",
+    "chooseFor": "Chọn chủ đề cho {word}",
+    "moved": "Đã xếp {count} từ vào {topic}",
+    "moveFailed": "Chưa đổi được chủ đề. Hãy thử lại.",
+    "noMatchTitle": "Không tìm thấy từ hay chủ đề nào",
+    "noMatchNote": "Thử một từ khác hoặc chọn mọi ngôn ngữ.",
+    "notSorted": "Từ này chưa có chủ đề.",
+    "sortedForYou": "Được xếp tự động theo nghĩa và câu gốc. Bạn có thể đổi.",
+    "chosenByYou": "Bạn đã chọn chủ đề này.",
+    "names": {
+      "feelings": "Cảm xúc",
+      "character": "Tính cách",
+      "people": "Gia đình và mọi người",
+      "home": "Nhà cửa",
+      "food": "Ăn uống",
+      "clothes": "Quần áo",
+      "health": "Sức khỏe",
+      "school": "Trường học",
+      "work": "Công việc",
+      "money": "Tiền và mua sắm",
+      "travel": "Du lịch và đi lại",
+      "nature": "Thiên nhiên và thời tiết",
+      "animals": "Động vật",
+      "arts": "Nghệ thuật và giải trí",
+      "sports": "Thể thao",
+      "technology": "Công nghệ",
+      "law": "Luật và an ninh",
+      "culture": "Văn hóa và lịch sử"
+    }
+  }
 }

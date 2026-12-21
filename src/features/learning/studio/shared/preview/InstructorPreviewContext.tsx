@@ -4,6 +4,7 @@ import type {
   ReviewAction,
   ReviewAnswerCommand,
   SentenceCardSettings,
+  WordTopic,
 } from "@/entities/learning/review/review.types";
 import type {
   PracticeSentence,
@@ -90,6 +91,7 @@ export type InstructorContextValue = {
   /** The same action on several cards of the signed-in student (the word list's bulk bar). */
   actOnCards: (cardIds: readonly string[], action: ReviewAction) => InstructorResult;
   moveCards: (cardIds: readonly string[], deckId: string) => InstructorResult;
+  setCardsTopic: (cardIds: readonly string[], topic: WordTopic | null) => InstructorResult;
   /** The student's own meaning and note on a card. */
   editCard: (cardId: string, edit: CardEdit) => InstructorResult;
   /** Records one sentence exercise of the signed-in student; a missed sentence may become a card. */

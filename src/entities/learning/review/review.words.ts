@@ -8,6 +8,7 @@ import {
   WORD_SORTS,
 } from "./review.constants";
 import { cardInDeck, effectiveDue, learnerLogs, normalizeAnswer, studyDayOf } from "./review.selectors";
+import { cardInTopic } from "./review.topics";
 import type {
   DayReviews,
   ReviewCard,
@@ -22,12 +23,14 @@ export const DEFAULT_WORD_FILTER: WordFilter = {
   state: "",
   cardType: "",
   deckId: ALL_FILTER,
+  topic: "",
+  language: "",
   forgetfulOnly: false,
   sort: WORD_SORTS.DUE,
 };
 
 /** Search ignores case and accents, so "ngan" finds "ngăn". Word or meaning. */
-function matchesQuery(card: ReviewCard, query: string): boolean {
+export function matchesQuery(card: ReviewCard, query: string): boolean {
   const needle = normalizeAnswer(query);
   if (!needle) return true;
   return [card.surface, card.lemma, card.meaning].some((text) => normalizeAnswer(text).includes(needle));
@@ -41,6 +44,8 @@ export function filterWords(cards: readonly ReviewCard[], filter: WordFilter): R
       (!filter.cardType || card.cardType === filter.cardType) &&
       (!filter.state || card.state === filter.state) &&
       (filter.deckId === ALL_FILTER || cardInDeck(card, filter.deckId)) &&
+      (!filter.topic || cardInTopic(card, filter.topic)) &&
+      (!filter.language || card.language === filter.language) &&
       (!filter.forgetfulOnly || card.lapses >= FORGETFUL_LAPSES),
   );
   const byId = (a: ReviewCard, b: ReviewCard) => a.id.localeCompare(b.id);

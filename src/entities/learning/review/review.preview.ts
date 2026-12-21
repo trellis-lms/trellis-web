@@ -13,6 +13,8 @@ import {
   SENTENCE_CARD_LIMITS,
 } from "./review.constants";
 import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
+import { TOPIC_CHOICES } from "./review.topics.constants";
+import { sampleTopicOf } from "./review.topics.fixtures";
 import type {
   CardEdit,
   CardSchedule,
@@ -23,6 +25,7 @@ import type {
   ReviewSource,
   SavedWordInput,
   SentenceCardSettings,
+  WordTopic,
 } from "./review.types";
 
 const ELAPSED_DECIMALS = 100;
@@ -121,6 +124,7 @@ export function saveWordCard(
     meaning: input.meaning,
     partOfSpeech: input.partOfSpeech ?? null,
     language: input.language,
+    ...sampleTopicOf(lemma, input.language),
     deckId: input.deckId,
     sources: [input.source],
     note: "",
@@ -320,6 +324,31 @@ export function moveReviewCards(
         card.learnerId === learnerId &&
         card.deckId !== deckId
           ? { ...card, deckId, revision: card.revision + 1 }
+          : card,
+      ),
+    },
+  };
+}
+
+/** The learner's own choice of topic for some words, or none again. Sentences have no topic. */
+export function setCardsTopic(
+  model: InstructorModel,
+  learnerId: string,
+  cardIds: readonly string[],
+  topic: WordTopic | null,
+): InstructorResult {
+  if (!cardIds.length) return { ok: false, error: E.REQUIRED };
+  const ids = new Set(cardIds);
+  return {
+    ok: true,
+    model: {
+      ...model,
+      reviewCards: model.reviewCards.map((card) =>
+        card.cardType === REVIEW_CARD_TYPES.WORD &&
+        ids.has(card.id) &&
+        card.learnerId === learnerId &&
+        card.topic !== topic
+          ? { ...card, topic, topicChoice: TOPIC_CHOICES.LEARNER, revision: card.revision + 1 }
           : card,
       ),
     },

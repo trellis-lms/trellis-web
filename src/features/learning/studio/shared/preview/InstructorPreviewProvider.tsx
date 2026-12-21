@@ -34,6 +34,7 @@ import {
   editReviewCard,
   markReviewGuideSeen,
   moveReviewCards,
+  setCardsTopic,
   saveSentenceCardSettings,
   undoReviewAnswer,
 } from "@/entities/learning/review/review.preview";
@@ -196,6 +197,17 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             learnerMemberId(currentLearnerIdentity().id),
             cardIds,
             deckId,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        setCardsTopic: (cardIds, topic) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = setCardsTopic(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            topic,
           );
           if (result.ok) store.commit(result.model);
           return result;

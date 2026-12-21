@@ -30,6 +30,7 @@ import type {
   ReviewState,
   ReviewStore,
   SentenceCardSettings,
+  WordTopic,
 } from "./review.types";
 
 const OFFSET_LOCALE = "en-US";
@@ -173,6 +174,8 @@ export function todayCounts(
 
 export type QueueOptions = {
   deckId?: string | null;
+  topic?: WordTopic | null;
+  language?: string | null;
   zone?: string;
   /** "Learn more new words": new cards beyond today's limit, one batch of them. */
   extraNew?: boolean;
@@ -198,7 +201,9 @@ export function dayQueue(
     (card) =>
       card.state !== REVIEW_STATES.SUSPENDED &&
       !isBuried(card, now) &&
-      (!options.deckId || cardInDeck(card, options.deckId)),
+      (!options.deckId || cardInDeck(card, options.deckId)) &&
+      (!options.topic || card.topic === options.topic) &&
+      (!options.language || card.language === options.language),
   );
   const byDue = (a: ReviewCard, b: ReviewCard) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
   const learning = open

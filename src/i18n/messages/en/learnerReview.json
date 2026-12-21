@@ -293,7 +293,8 @@
       "deleteTitle": "Delete {count, plural, one {# card} other {# cards}}?",
       "deleteNote": "The cards and their review history are removed. This cannot be undone.",
       "deleteConfirm": "Delete {count, plural, one {# card} other {# cards}}",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "topic": "Change topic"
     }
   },
   "card": {
@@ -402,5 +403,60 @@
     "word": "Words",
     "sentence": "Sentences"
   },
-  "videoDecks": "My videos"
+  "videoDecks": "My videos",
+  "topics": {
+    "label": "Topic",
+    "all": "All topics",
+    "none": "No topic yet",
+    "viewLabel": "View",
+    "viewTopics": "By topic",
+    "viewList": "List",
+    "description": "Words from every video, grouped by what they are about. All languages share the topics.",
+    "topicNote": "Open a word to see its sentence, or select several to change their topic together.",
+    "backToAll": "All topics",
+    "searchPlaceholder": "A topic, a word or its meaning",
+    "language": "Language",
+    "allLanguages": "All languages",
+    "listLabel": "Topics",
+    "overview": "{words, plural, one {# word} other {# words}} in {topics, plural, one {# topic} other {# topics}}",
+    "wordCount": "{count, plural, one {# word} other {# words}}",
+    "reviewCount": "Review {count, plural, one {# word} other {# words}}",
+    "reviewTopic": "Review {count, plural, one {# word} other {# words}} about {topic}",
+    "doneToday": "Nothing to review today",
+    "open": "See words",
+    "openTopic": "See the words about {topic}",
+    "unsortedTitle": "{count, plural, one {# word has} other {# words have}} no topic yet",
+    "unsortedNote": "These words were not clear enough to sort. Pick a topic for each so it is easy to find again.",
+    "putIn": "Put {word} in {topic}",
+    "choose": "Choose a topic",
+    "chooseOther": "Another topic",
+    "chooseFor": "Choose a topic for {word}",
+    "moved": "{count, plural, one {# word} other {# words}} moved to {topic}",
+    "moveFailed": "The topic was not changed. Try again.",
+    "noMatchTitle": "No word or topic found",
+    "noMatchNote": "Try another word, or choose all languages.",
+    "notSorted": "This word has no topic yet.",
+    "sortedForYou": "Sorted for you by its meaning and sentence. You can change it.",
+    "chosenByYou": "You chose this topic.",
+    "names": {
+      "feelings": "Feelings",
+      "character": "Character",
+      "people": "Family and people",
+      "home": "Home",
+      "food": "Food and drink",
+      "clothes": "Clothes",
+      "health": "Health",
+      "school": "School",
+      "work": "Work",
+      "money": "Money and shopping",
+      "travel": "Travel and transport",
+      "nature": "Nature and weather",
+      "animals": "Animals",
+      "arts": "Arts and entertainment",
+      "sports": "Sports",
+      "technology": "Technology",
+      "law": "Law and safety",
+      "culture": "Culture and history"
+    }
+  }
 }

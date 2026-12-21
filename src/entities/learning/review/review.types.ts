@@ -9,6 +9,7 @@ import type {
   STATE_BUCKETS,
   WORD_SORTS,
 } from "./review.constants";
+import type { NO_TOPIC, TOPIC_CHOICES, WORD_TOPICS } from "./review.topics.constants";
 
 export type ReviewRating = (typeof REVIEW_RATINGS)[keyof typeof REVIEW_RATINGS];
 export type ReviewState = (typeof REVIEW_STATES)[keyof typeof REVIEW_STATES];
@@ -17,6 +18,9 @@ export type ReviewCardType = (typeof REVIEW_CARD_TYPES)[keyof typeof REVIEW_CARD
 export type ReviewAction = (typeof REVIEW_ACTIONS)[keyof typeof REVIEW_ACTIONS];
 export type StateBucket = (typeof STATE_BUCKETS)[keyof typeof STATE_BUCKETS];
 export type DeckKind = (typeof DECK_KINDS)[keyof typeof DECK_KINDS];
+export type WordTopic = (typeof WORD_TOPICS)[keyof typeof WORD_TOPICS];
+export type TopicChoice = (typeof TOPIC_CHOICES)[keyof typeof TOPIC_CHOICES];
+export type TopicFilter = WordTopic | typeof NO_TOPIC;
 export type WordSort = (typeof WORD_SORTS)[keyof typeof WORD_SORTS];
 
 /**
@@ -72,6 +76,11 @@ export type ReviewCard = CardSchedule & {
   partOfSpeech: string | null;
   /** The spoken language, for the voice and the lemma rule. */
   language: string;
+  /** What the word is about; null on a sentence and on a word that is not sorted yet. */
+  topic: WordTopic | null;
+  topicChoice: TopicChoice;
+  /** The likeliest topics of a word that was not clear enough to sort by itself, best first. */
+  topicSuggestions: WordTopic[];
   deckId: string;
   sources: ReviewSource[];
   note: string;
@@ -174,8 +183,21 @@ export type WordFilter = {
   /** Words, sentences, or both when empty. */
   cardType: ReviewCardType | "";
   deckId: string;
+  /** One topic, the words without one, or empty for every card. */
+  topic: TopicFilter | "";
+  /** A language code, or empty for every language. */
+  language: string;
   forgetfulOnly: boolean;
   sort: WordSort;
+};
+
+/** One topic with the learner's words in it. */
+export type TopicGroup = {
+  topic: WordTopic;
+  words: ReviewCard[];
+  /** How many a review of this topic would ask today, within the day limits. */
+  today: number;
+  languages: string[];
 };
 
 /** What the learner may change on a card by hand. */

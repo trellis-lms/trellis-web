@@ -6,7 +6,7 @@ import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { proportional, pixel, Table, type TableColumn } from "@astryxdesign/core/Table";
 import { MS_PER_DAY, REVIEW_STATES } from "@/entities/learning/review/review.constants";
 import { effectiveDue } from "@/entities/learning/review/review.selectors";
-import type { ReviewCard } from "@/entities/learning/review/review.types";
+import type { ReviewCard, TopicFilter, WordTopic } from "@/entities/learning/review/review.types";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -31,6 +31,7 @@ export type WordRow = {
   id: string;
   surface: string;
   meaning: string;
+  topic: WordTopic | null;
   deck: string;
   state: ReviewCard["state"];
   due: string | null;
@@ -41,6 +42,8 @@ export type WordRow = {
 type Props = {
   rows: readonly WordRow[];
   selected: ReadonlySet<string>;
+  /** The topic whose page this is, so a card opened here comes back to it. */
+  topic: TopicFilter | "";
   onToggle: (id: string, checked: boolean) => void;
 };
 
@@ -52,6 +55,7 @@ export function wordRowOf(card: ReviewCard, deckTitle: string): WordRow {
     id: card.id,
     surface: card.surface,
     meaning: card.meaning,
+    topic: card.topic,
     deck: deckTitle,
     state: card.state,
     due: scheduled ? effectiveDue(card) : null,
@@ -61,8 +65,9 @@ export function wordRowOf(card: ReviewCard, deckTitle: string): WordRow {
 }
 
 /** A table from the tablet width up, one block per card on a phone where seven columns cannot fit. */
-export function WordRows({ rows, selected, onToggle }: Props) {
+export function WordRows({ rows, selected, topic, onToggle }: Props) {
   const t = useTranslations("learnerReview.wordList"),
+    tTopics = useTranslations("learnerReview.topics.names"),
     tStates = useTranslations("learnerReview.states"),
     locale = useLocale() as Locale,
     intervalText = useIntervalText();
@@ -89,7 +94,7 @@ export function WordRows({ rows, selected, onToggle }: Props) {
       width: proportional(1, { minWidth: WORD_MIN_WIDTH }),
       renderCell: (row) => (
         <Link
-          href={LEARNING_ROUTES.reviewWord(row.id)}
+          href={LEARNING_ROUTES.reviewWord(row.id, topic)}
           className="font-medium break-words text-fg-brand hover:underline"
         >
           {row.surface}
@@ -100,6 +105,14 @@ export function WordRows({ rows, selected, onToggle }: Props) {
       key: WORD_COLUMNS.MEANING,
       header: t("columns.meaning"),
       width: proportional(1, { minWidth: MEANING_MIN_WIDTH }),
+      renderCell: (row) => (
+        <span className="block min-w-0 break-words">
+          {row.meaning}
+          {row.topic && !topic ? (
+            <span className="block text-xs text-fg-muted">{tTopics(row.topic)}</span>
+          ) : null}
+        </span>
+      ),
     },
     {
       key: WORD_COLUMNS.DECK,
@@ -140,7 +153,7 @@ export function WordRows({ rows, selected, onToggle }: Props) {
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Link
-                href={LEARNING_ROUTES.reviewWord(row.id)}
+                href={LEARNING_ROUTES.reviewWord(row.id, topic)}
                 className="font-medium break-words text-fg-brand hover:underline"
               >
                 {row.surface}
@@ -152,7 +165,9 @@ export function WordRows({ rows, selected, onToggle }: Props) {
                 <span>{t("intervalShort", { interval: intervalOf(row) })}</span>
                 <span>{t("lapsesShort", { count: row.lapses })}</span>
               </p>
-              <p className="text-xs text-fg-subtle">{row.deck}</p>
+              <p className="text-xs text-fg-subtle">
+                {row.topic && !topic ? `${tTopics(row.topic)} · ${row.deck}` : row.deck}
+              </p>
             </div>
           </li>
         ))}

@@ -293,7 +293,8 @@
       "deleteTitle": "删除 {count} 张卡片？",
       "deleteNote": "这些卡片及其复习记录将被删除，无法撤销。",
       "deleteConfirm": "删除 {count} 张卡片",
-      "cancel": "取消"
+      "cancel": "取消",
+      "topic": "更改主题"
     }
   },
   "card": {
@@ -402,5 +403,60 @@
     "word": "单词",
     "sentence": "句子"
   },
-  "videoDecks": "我的视频"
+  "videoDecks": "我的视频",
+  "topics": {
+    "label": "主题",
+    "all": "所有主题",
+    "none": "尚无主题",
+    "viewLabel": "查看方式",
+    "viewTopics": "按主题",
+    "viewList": "列表",
+    "description": "来自所有视频的单词，按内容分组。各种语言共用同一套主题。",
+    "topicNote": "打开单词查看原句，或选择多个单词一起更改主题。",
+    "backToAll": "全部主题",
+    "searchPlaceholder": "主题、单词或含义",
+    "language": "语言",
+    "allLanguages": "所有语言",
+    "listLabel": "主题列表",
+    "overview": "{topics} 个主题，共 {words} 个单词",
+    "wordCount": "{count} 个单词",
+    "reviewCount": "复习 {count} 个单词",
+    "reviewTopic": "复习 {count} 个关于{topic}的单词",
+    "doneToday": "今天没有要复习的单词",
+    "open": "查看单词",
+    "openTopic": "查看关于{topic}的单词",
+    "unsortedTitle": "{count} 个单词尚无主题",
+    "unsortedNote": "这些单词不够明确，无法自动归类。请为每个单词选择主题，方便以后查找。",
+    "putIn": "将 {word} 归入{topic}",
+    "choose": "选择主题",
+    "chooseOther": "其他主题",
+    "chooseFor": "为 {word} 选择主题",
+    "moved": "已将 {count} 个单词归入{topic}",
+    "moveFailed": "主题未能更改，请重试。",
+    "noMatchTitle": "没有找到单词或主题",
+    "noMatchNote": "换个单词试试，或选择所有语言。",
+    "notSorted": "这个单词还没有主题。",
+    "sortedForYou": "已根据含义和原句自动归类，你可以更改。",
+    "chosenByYou": "你选择了这个主题。",
+    "names": {
+      "feelings": "情绪",
+      "character": "性格",
+      "people": "家庭与人际",
+      "home": "家居",
+      "food": "饮食",
+      "clothes": "服装",
+      "health": "健康",
+      "school": "学校",
+      "work": "工作",
+      "money": "金钱与购物",
+      "travel": "旅行与交通",
+      "nature": "自然与天气",
+      "animals": "动物",
+      "arts": "艺术与娱乐",
+      "sports": "体育",
+      "technology": "科技",
+      "law": "法律与安全",
+      "culture": "文化与历史"
+    }
+  }
 }

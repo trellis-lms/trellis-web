@@ -13,6 +13,7 @@ import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { cardKindFor } from "@/entities/learning/review/review.selectors";
+import { isWordTopic } from "@/entities/learning/review/review.topics";
 import { getScheduler, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
@@ -20,8 +21,10 @@ import { useRouter } from "@/i18n/navigation";
 import {
   LEARNING_ROUTES,
   REVIEW_DECK_PARAM,
+  REVIEW_LANGUAGE_PARAM,
   REVIEW_MORE_NEW,
   REVIEW_MORE_PARAM,
+  REVIEW_TOPIC_PARAM,
 } from "@/shared/constants/routes/learning.routes";
 import { useLatest } from "@/shared/hooks/useLatest";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
@@ -73,9 +76,15 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
   const router = useRouter();
   const params = useSearchParams();
   const deckId = params.get(REVIEW_DECK_PARAM);
+  const topic = params.get(REVIEW_TOPIC_PARAM);
   const extraNew = params.get(REVIEW_MORE_PARAM) === REVIEW_MORE_NEW;
   const canSpeak = useSpeechSupport();
-  const session = useReviewSession(scheduler, deckId, extraNew);
+  const session = useReviewSession(scheduler, {
+    deckId,
+    topic: isWordTopic(topic) ? topic : null,
+    language: params.get(REVIEW_LANGUAGE_PARAM),
+    extraNew,
+  });
   const preview = useOptionalInstructorPreview();
   const [confirming, setConfirming] = useState(false);
   const { state, card, previews } = session;
@@ -103,9 +112,10 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
     }
   });
 
+  const homeHref = isWordTopic(topic) ? LEARNING_ROUTES.reviewTopic(topic) : LEARNING_ROUTES.review;
   function leave() {
     stopSpeaking();
-    router.push(LEARNING_ROUTES.review);
+    router.push(homeHref);
   }
 
   const kind = card ? cardKindFor(card, canSpeak) : null;
@@ -179,14 +189,14 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
               canUndo={Boolean(state.last)}
               onContinue={session.nextBatch}
               onUndo={session.undo}
-              homeHref={LEARNING_ROUTES.review}
+              homeHref={homeHref}
             />
           </div>
         ) : session.empty || !card || !kind || !previews ? (
           <EmptyState
             title={t("empty.title")}
             description={t("empty.note")}
-            actions={<Button variant="primary" label={t("empty.back")} href={LEARNING_ROUTES.review} />}
+            actions={<Button variant="primary" label={t("empty.back")} href={homeHref} />}
           />
         ) : (
           <>

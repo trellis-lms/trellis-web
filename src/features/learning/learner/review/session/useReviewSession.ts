@@ -17,7 +17,7 @@ import {
   isTypedAnswerRight,
   queueCounts,
 } from "@/entities/learning/review/review.selectors";
-import type { ReviewCard, ReviewRating } from "@/entities/learning/review/review.types";
+import type { ReviewCard, ReviewRating, WordTopic } from "@/entities/learning/review/review.types";
 import { previewAnswers, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPractice.constants";
 import { cardSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
@@ -68,12 +68,20 @@ function freshState(queue: string[], serial: number): SessionState {
   };
 }
 
+/** What the session asks: everything, one deck or one topic (of one language), and whether it goes past today's new words. */
+export type SessionScope = {
+  deckId: string | null;
+  topic: WordTopic | null;
+  language: string | null;
+  extraNew: boolean;
+};
+
 /**
  * One review session: which card is on screen, what answering does and how it is taken back. The
  * answer is scheduled here (the scheduler is only loaded for this page) and recorded through the
  * preview store, which keeps it idempotent by the client id.
  */
-export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null, extraNew = false) {
+export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) {
   const preview = useInstructorPreview();
   // Random, not useId: that repeats on the next visit, and a repeated client id reads as a retry.
   const [sessionId] = useState(() => randomId(SESSION_PREFIX));
@@ -82,7 +90,7 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
   const zone = viewerTimeZone();
   const [state, setState] = useState(() =>
     freshState(
-      buildQueue(preview.model, learnerId, now, { deckId, zone, extraNew }).map((card) => card.id),
+      buildQueue(preview.model, learnerId, now, { ...scope, zone }).map((card) => card.id),
       0,
     ),
   );
@@ -195,11 +203,11 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     });
   }
 
-  /** The next batch of the same deck, after the summary. */
+  /** The next batch of the same deck or topic, after the summary. */
   function nextBatch() {
     setState(
       freshState(
-        buildQueue(preview.model, learnerId, now, { deckId, zone, extraNew }).map((next) => next.id),
+        buildQueue(preview.model, learnerId, now, { ...scope, zone }).map((next) => next.id),
         state.serial,
       ),
     );
@@ -219,7 +227,9 @@ export function useReviewSession(scheduler: FsrsScheduler, deckId: string | null
     finished,
     empty: state.queue.length === 0 && state.answered === 0,
     summary: finished ? batchSummary(batchLogs, preview.model, learnerId, now, zone) : null,
-    moreToday: finished ? dayQueue(preview.model, learnerId, now, { deckId, zone }).length : 0,
+    moreToday: finished
+      ? dayQueue(preview.model, learnerId, now, { ...scope, extraNew: false, zone }).length
+      : 0,
     reveal,
     setTyped,
     rate,

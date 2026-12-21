@@ -15,3 +15,5 @@ export function useReviewLearner() {
     zone: viewerTimeZone(),
   };
 }
+
+export type ReviewLearner = NonNullable<ReturnType<typeof useReviewLearner>>;

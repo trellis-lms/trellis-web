@@ -2,6 +2,7 @@ import type { InstructorModel, InstructorResult } from "@/entities/instructor/mo
 import { REVIEW_CARD_TYPES, videoDeckId } from "../review/review.constants";
 import { cardIdOf, newSchedule } from "../review/review.preview";
 import { sentenceCardSettings } from "../review/review.selectors";
+import { TOPIC_CHOICES } from "../review/review.topics.constants";
 import type { ReviewCard } from "../review/review.types";
 import { needsSentenceCard, sentenceAttempts } from "./videoPractice.selectors";
 import type { ExerciseAttempt, PracticeSentence, RecordAttemptCommand } from "./videoPractice.types";
@@ -47,6 +48,9 @@ export function saveSentenceCard(
     meaning: sentence.translation,
     partOfSpeech: null,
     language: sentence.language,
+    topic: null,
+    topicChoice: TOPIC_CHOICES.AUTOMATIC,
+    topicSuggestions: [],
     deckId: videoDeckId(sentence.ref.videoId),
     sources: [],
     note: "",

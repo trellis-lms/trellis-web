@@ -6,8 +6,9 @@ import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { DECK_KINDS, REVIEW_ACTIONS } from "@/entities/learning/review/review.constants";
-import type { ReviewAction, ReviewDeck } from "@/entities/learning/review/review.types";
+import type { ReviewAction, ReviewDeck, WordTopic } from "@/entities/learning/review/review.types";
 import { useDeckLabel } from "../shared/useDeckLabel";
+import { TopicSelector } from "./topics/TopicSelector";
 
 type Props = {
   count: number;
@@ -16,11 +17,12 @@ type Props = {
   decks: readonly ReviewDeck[];
   onAction: (action: ReviewAction) => void;
   onMove: (deckId: string) => void;
+  onTopic: (topic: WordTopic) => void;
   onClear: () => void;
 };
 
 /** What can be done to the selected cards. Deleting also removes their history, so it asks with the count first. */
-export function BulkBar({ count, canMove, decks, onAction, onMove, onClear }: Props) {
+export function BulkBar({ count, canMove, decks, onAction, onMove, onTopic, onClear }: Props) {
   const t = useTranslations("learnerReview.wordList.bulk"),
     deckLabel = useDeckLabel();
   const [confirming, setConfirming] = useState(false);
@@ -63,6 +65,14 @@ export function BulkBar({ count, canMove, decks, onAction, onMove, onClear }: Pr
         options={decks
           .filter((deck) => deck.kind !== DECK_KINDS.EXAM && deck.kind !== DECK_KINDS.VIDEO)
           .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
+      />
+      <TopicSelector
+        variant="secondary"
+        isLabelHidden
+        isDisabled={!canMove}
+        label={t("topic")}
+        placeholder={t("topic")}
+        onChange={onTopic}
       />
       <Button size="sm" variant="destructive" label={t("delete")} onClick={() => setConfirming(true)} />
       <Button size="sm" variant="ghost" label={t("clear")} onClick={onClear} />
