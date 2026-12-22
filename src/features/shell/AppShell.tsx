@@ -12,6 +12,7 @@ import { areaById, enterableAreas, isFocusPath, visibleGroups } from "@/shared/n
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { TOAST_POSITION } from "@/shared/constants/toast";
 import { useToastInset } from "@/shared/hooks/useToastInset";
+import { SessionNoticeToast } from "@/features/auth/shared/SessionNoticeToast";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
 import { AppSidebar } from "./AppSidebar";
@@ -46,6 +47,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
   return (
     <InternationalizationProvider locale={locale} messages={COMPONENT_MESSAGES}>
       <ToastViewport position={TOAST_POSITION} inset={toastInset}>
+        <SessionNoticeToast />
         <div
           className={cn(
             "flex flex-1 gap-3 bg-canvas p-3",
