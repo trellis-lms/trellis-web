@@ -1,7 +1,11 @@
 "use client";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { FirstUse } from "@/features/learning/shared/onboarding/FirstUse";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { Button } from "@astryxdesign/core/Button";
@@ -25,6 +29,7 @@ import { teacherExams } from "./catalog/examCatalog.utils";
 const ExamFromBankDialog = dynamic(() =>
   import("./catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
 );
+const FIRST_STEPS = ["write", "check", "assign"] as const;
 const isTab = (value: string): value is ExamCatalogTab => Object.values<string>(TABS).includes(value);
 type Focus = (typeof ROUND_FOCUS)[keyof typeof ROUND_FOCUS];
 
@@ -59,7 +64,7 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         </div>
-        {canWrite ? (
+        {canWrite && exams.length ? (
           <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
@@ -67,12 +72,14 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
               label={t("fromBank")}
               onClick={() => setFromBank(true)}
             />
-            <Button
-              variant="primary"
-              icon={<Icon icon={PenLine} size="sm" />}
-              label={t("compose")}
-              href={STUDIO_ROUTES.studioAssessmentFromText}
-            />
+            <span id={TOUR_TARGETS.EXAM}>
+              <Button
+                variant="primary"
+                icon={<Icon icon={PenLine} size="sm" />}
+                label={t("compose")}
+                href={STUDIO_ROUTES.studioAssessmentFromText}
+              />
+            </span>
           </div>
         ) : null}
       </header>
@@ -92,58 +99,83 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
         </div>
       ) : null}
 
-      <AttentionStrip
-        counts={counts}
-        onSelect={(next) => {
-          setFocus(next);
-          setTab(TABS.ROUNDS);
-        }}
-      />
-
-      <TabList
-        value={tab}
-        onChange={(value) => {
-          if (isTab(value)) setTab(value);
-        }}
-        hasDivider
-      >
-        <Tab value={TABS.EXAMS} label={t("tabs.exams", { count: exams.length })} />
-        <Tab value={TABS.ROUNDS} label={t("tabs.rounds", { count: rounds.length })} />
-      </TabList>
-
-      {tab === TABS.EXAMS ? (
-        exams.length ? (
-          <PagedList items={exams} pageSize={LIST_PAGE_SIZES.CARDS}>
-            {(pageExams) => (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {pageExams.map((summary) => (
-                  <li key={summary.exam.id} className="min-w-0">
-                    <ExamCard summary={summary} classId={forClass?.id} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </PagedList>
-        ) : (
-          <EmptyState
-            title={t("emptyTitle")}
-            description={t("emptyNote")}
-            actions={
-              canWrite ? (
-                <Button
-                  variant="primary"
-                  label={t("compose")}
-                  href={STUDIO_ROUTES.studioAssessmentFromText}
-                />
-              ) : undefined
-            }
+      {exams.length ? (
+        <>
+          <AttentionStrip
+            counts={counts}
+            onSelect={(next) => {
+              setFocus(next);
+              setTab(TABS.ROUNDS);
+            }}
           />
-        )
-      ) : null}
 
-      {tab === TABS.ROUNDS ? (
-        <ExamRoundsList exams={exams} focus={focus} onFocus={setFocus} search={search} onSearch={setSearch} />
-      ) : null}
+          <TabList
+            value={tab}
+            onChange={(value) => {
+              if (isTab(value)) setTab(value);
+            }}
+            hasDivider
+          >
+            <Tab value={TABS.EXAMS} label={t("tabs.exams", { count: exams.length })} />
+            <Tab value={TABS.ROUNDS} label={t("tabs.rounds", { count: rounds.length })} />
+          </TabList>
+
+          {tab === TABS.EXAMS ? (
+            <PagedList items={exams} pageSize={LIST_PAGE_SIZES.CARDS}>
+              {(pageExams) => (
+                <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {pageExams.map((summary) => (
+                    <li key={summary.exam.id} className="min-w-0">
+                      <ExamCard summary={summary} classId={forClass?.id} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </PagedList>
+          ) : null}
+
+          {tab === TABS.ROUNDS ? (
+            <ExamRoundsList
+              exams={exams}
+              focus={focus}
+              onFocus={setFocus}
+              search={search}
+              onSearch={setSearch}
+            />
+          ) : null}
+        </>
+      ) : (
+        <FirstUse
+          title={t("emptyTitle")}
+          description={t("emptyNote")}
+          action={
+            canWrite ? (
+              <span className="flex flex-wrap justify-center gap-2">
+                <span id={TOUR_TARGETS.EXAM}>
+                  <Button
+                    variant="primary"
+                    icon={<Icon icon={PenLine} size="sm" />}
+                    label={t("compose")}
+                    href={STUDIO_ROUTES.studioAssessmentFromText}
+                  />
+                </span>
+                <Button
+                  variant="secondary"
+                  icon={<Icon icon={Library} size="sm" />}
+                  label={t("fromBank")}
+                  onClick={() => setFromBank(true)}
+                />
+                <TourLink role={START_GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.EXAM} />
+              </span>
+            ) : undefined
+          }
+          steps={FIRST_STEPS.map((step) => ({
+            key: step,
+            title: t(`firstSteps.${step}.title`),
+            note: t(`firstSteps.${step}.note`),
+          }))}
+        />
+      )}
 
       {fromBank ? <ExamFromBankDialog onClose={() => setFromBank(false)} /> : null}
     </div>

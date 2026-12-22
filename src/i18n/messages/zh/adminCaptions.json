@@ -1,0 +1,140 @@
+{
+  "title": "字幕来源",
+  "description": "选择为学生和教师添加的视频获取字幕的服务。更改约一分钟内生效。",
+  "orderTitle": "使用顺序",
+  "orderHint": "新视频从上到下依次尝试各来源。已关闭、达到限额或暂停中的来源会被跳过。字幕已在库中的视频不会再调用任何来源。",
+  "sources": {
+    "youtube": "直接从 YouTube 获取，免费。",
+    "dami": "费用最低；没有字幕的视频不收费。",
+    "supadata": "按套餐内的调用次数计算。",
+    "streamers": "最稳定但价格较高，建议放在其他来源之后。",
+    "deapi": "用 AI 生成字幕，仅在视频没有字幕时使用。"
+  },
+  "states": {
+    "active": "使用中",
+    "off": "已关闭",
+    "noKey": "未连接",
+    "keyRejected": "连接被拒绝",
+    "resting": "暂停至 {time}",
+    "capped": "已达今日限额"
+  },
+  "figures": {
+    "calls": "调用",
+    "success": "成功率",
+    "cost": "费用",
+    "none": "暂无",
+    "ofCap": "{cost} / {cap}"
+  },
+  "enable": "启用",
+  "moveUp": "上移 {name}",
+  "moveDown": "下移 {name}",
+  "costCap": "每日最高费用",
+  "callCap": "每日最多调用次数",
+  "noLimit": "不限",
+  "dayNote": "数据为今日数据，与限额一同在 UTC 0 点重新计算。",
+  "warnings": {
+    "allOff": {
+      "title": "所有来源均已关闭",
+      "description": "新视频将没有自动字幕；用户需要上传字幕文件。"
+    },
+    "missingKey": {
+      "title": "有来源已启用但未连接",
+      "description": "在下方“已连接账户”中连接之前，该来源会被跳过。"
+    },
+    "rejectedKey": {
+      "title": "有来源已启用但连接被拒绝",
+      "description": "在下方“已连接账户”中重新连接之前，该来源会被跳过。"
+    }
+  },
+  "conflict": {
+    "title": "其他人刚刚保存了更改",
+    "description": "请加载最新设置后重新编辑。您未保存的更改将丢失。",
+    "load": "加载最新设置"
+  },
+  "errors": {
+    "forbidden": "您无权更改字幕来源。",
+    "conflict": "其他人刚刚保存了更改。",
+    "failure": "未能保存。您的更改仍在页面上，请重试。"
+  },
+  "readOnly": "您只有查看权限。",
+  "unsaved": "有未保存的更改。",
+  "discard": "放弃更改",
+  "save": "保存更改",
+  "saved": "字幕来源已保存。",
+  "keys": {
+    "title": "已连接账户",
+    "description": "Trellis 用来获取字幕的付费账户。更改约一分钟内生效。",
+    "states": {
+      "saved": "已连接",
+      "missing": "未连接",
+      "rejected": "被拒绝"
+    },
+    "usedBy": "用于 {sources}",
+    "endsWith": "密钥末尾为 {lastFour}",
+    "savedMeta": "{author} 连接于 {time}",
+    "rejectedHint": "{name} 不再接受此密钥。请获取新密钥并重新连接。",
+    "enter": "连接",
+    "replace": "更换密钥",
+    "remove": "断开连接",
+    "enterFor": "连接 {name}",
+    "replaceFor": "更换 {name} 密钥",
+    "removeFor": "断开 {name}",
+    "enterTitle": "连接 {name}",
+    "replaceTitle": "更换 {name} 密钥",
+    "field": "{name} API 密钥",
+    "fieldHints": {
+      "apify": "在 Apify 账户的 Settings、API & Integrations 中获取。",
+      "supadata": "在 Supadata 账户的控制台中获取。"
+    },
+    "enterNote": "保存后，此页面只显示密钥的最后 4 个字符。",
+    "replaceNote": "新密钥生效后，旧密钥立即停用。保存后，此页面只显示最后 4 个字符。",
+    "sampleNote": "这是预览版：请输入测试内容，不要使用真实密钥。",
+    "cancel": "取消",
+    "save": "保存",
+    "saved": "{name} 已连接。",
+    "removed": "{name} 已断开连接。",
+    "removeTitle": "断开 {name}？",
+    "removeStops": "以下已启用的来源将停止工作：{sources}。如需再次使用，必须输入新密钥。",
+    "removeStopsNothing": "没有已启用的来源使用此账户。如需再次使用，必须输入新密钥。",
+    "readOnly": "您无权更改已连接账户。",
+    "errors": {
+      "forbidden": "您无权更改已连接账户。",
+      "invalid": "密钥格式不正确。请重新复制完整密钥，不要包含空格。",
+      "failure": "未能保存。请重试。"
+    }
+  },
+  "usage": {
+    "title": "用量",
+    "description": "每个账户按 UTC 日期统计的用量。",
+    "periodLabel": "时间范围",
+    "period": "{days} 天",
+    "metrics": {
+      "cost": "每日费用",
+      "calls": "每日调用次数"
+    },
+    "total": "过去 {days} 天",
+    "today": "{day}（今天）",
+    "calls": "{count, number} 次调用",
+    "success": "成功率 {rate}",
+    "noCalls": "没有调用",
+    "chartLabel": "{name} 过去 {days} 天的{metric}：总计 {total}，最高 {peak}（{day}）。",
+    "empty": "过去 {days} 天没有调用。",
+    "table": "以表格查看",
+    "columns": {
+      "day": "日期",
+      "calls": "调用次数",
+      "success": "成功率",
+      "cost": "费用"
+    }
+  },
+  "historyTitle": "更改历史",
+  "historyMeta": "{author} · {time}",
+  "changes": {
+    "enabled": "启用 {name}",
+    "disabled": "关闭 {name}",
+    "moved": "上移 {name}",
+    "limited": "更改 {name} 的限额",
+    "keySaved": "连接 {name}",
+    "keyRemoved": "断开 {name}"
+  }
+}

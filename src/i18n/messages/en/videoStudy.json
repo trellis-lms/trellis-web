@@ -94,6 +94,7 @@
     "es": "Spanish",
     "vi": "Vietnamese",
     "zh": "Chinese",
+    "zh-TW": "Chinese (Traditional)",
     "ja": "Japanese",
     "ko": "Korean",
     "ru": "Russian",
@@ -199,13 +200,10 @@
   },
   "tabs": {
     "transcript": "Transcript",
-    "shadowing": "Shadowing",
-    "dictation": "Dictation",
-    "cloze": "Fill in",
     "notes": "Notes",
     "words": "Words",
     "practice": "Practice",
-    "saved": "Saved",
+    "dictation": "Dictation",
     "history": "History"
   },
   "transcript": {
@@ -227,11 +225,6 @@
     "replay": "Replay sentence"
   },
   "shadowing": {
-    "noSentence": "Choose a sentence in the transcript to start.",
-    "progressLabel": "Shadowing progress",
-    "progress": "{done}/{total} sentences",
-    "previous": "Previous sentence",
-    "next": "Next sentence",
     "stepsLabel": "Shadowing steps",
     "steps": {
       "listen": "Listen",
@@ -271,7 +264,6 @@
     }
   },
   "dictation": {
-    "noSentence": "Choose a sentence in the transcript to start.",
     "hint": "The sentence is hidden. Play it as often as you need, then type what you hear.",
     "play": "Play sentence",
     "answerLabel": "What you heard",
@@ -288,15 +280,13 @@
     "next": "Next sentence"
   },
   "cloze": {
-    "noSentence": "Choose a sentence in the transcript to start.",
     "hint": "Fill in the missing words. Play the sentence if you need help.",
     "noBlanks": "This sentence has no word long enough to hide. Go to the next one.",
     "blankLabel": "Missing word {number}",
     "score": "{correct} of {total} correct",
     "play": "Play sentence",
     "check": "Answer",
-    "reveal": "Show answers",
-    "next": "Next sentence"
+    "reveal": "Show answers"
   },
   "notes": {
     "label": "Note",
@@ -323,7 +313,7 @@
     "emptyTitle": "No saved words yet",
     "emptyDescription": "Click a word in the transcript and choose Save word. It is kept with its sentence and timestamp while this page is open.",
     "count": "{count, plural, one {# word} other {# words}}",
-    "review": "Review",
+    "review": "Flashcard review",
     "noMeaning": "No meaning written",
     "seekTo": "Jump to {time}",
     "remove": "Remove word",

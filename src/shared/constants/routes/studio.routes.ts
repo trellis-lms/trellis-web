@@ -13,6 +13,10 @@ export type ExamCatalogTab = (typeof EXAM_CATALOG_TABS)[keyof typeof EXAM_CATALO
 export const EXAM_SAMPLE_PARAM = "sample";
 
 /** The instructor area under /studio (LMS mock). */
+/** Opens the class list with its "new class" form already open. */
+export const NEW_CLASS_PARAM = "new";
+export const ASSIGN_LESSON_PARAM = "assign";
+
 export const STUDIO_ROUTES = {
   studio: "/studio",
   studioHome: "/studio/home",
@@ -35,6 +39,7 @@ export const STUDIO_ROUTES = {
   studioNewQuestion: "/studio/question-bank/new",
   studioQuestion: (questionId: string) => `/studio/question-bank/${encodeURIComponent(questionId)}`,
   studioCohorts: "/studio/cohorts",
+  studioNewCohort: `/studio/cohorts?${NEW_CLASS_PARAM}=1`,
   studioCohort: (id: string) => `/studio/cohorts/${encodeURIComponent(id)}`,
   studioAssessments: "/studio/assessments",
   studioAssessmentFromText: "/studio/assessments/new/text",
@@ -49,6 +54,10 @@ export const STUDIO_ROUTES = {
   studioVideoLessons: "/studio/video-lessons",
   studioNewVideoLesson: "/studio/video-lessons/new",
   studioVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}`,
+  studioEditVideoLesson: (id: string) => `/studio/video-lessons/${encodeURIComponent(id)}/edit`,
+  /** The lesson with its assign dialog already open. */
+  studioAssignVideoLesson: (id: string) =>
+    `/studio/video-lessons/${encodeURIComponent(id)}?${ASSIGN_LESSON_PARAM}=1`,
   studioMessages: "/studio/messages",
   studioMessageThread: (threadId: string) =>
     `/studio/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,

@@ -1,8 +1,9 @@
 import { AUTH_ERRORS, type Permission } from "@/entities/auth/auth.constants";
 import type { AuthUser } from "@/entities/auth/auth.types";
 import { HTTP_STATUS } from "@/shared/constants/http";
-import { SEED_USERS, type SeedUser } from "./auth.seed";
+import type { SeedUser } from "./auth.seed";
 import { readMockSession } from "./mockSession";
+import { mockUsers } from "./registeredUsers";
 import { problem } from "./router";
 
 export function publicUser({ password: _password, ...user }: SeedUser): AuthUser {
@@ -14,8 +15,9 @@ type SessionCheck = { user: SeedUser } | { errorCode: string };
 /** Reads the mock session (the cookie stand-in), never a header: no token travels in mock mode either. */
 function checkSession(): SessionCheck {
   const session = readMockSession();
-  const user = SEED_USERS.find((candidate) => candidate.id === session?.userId);
+  const user = mockUsers().find((candidate) => candidate.id === session?.userId);
   if (!session || !user) return { errorCode: AUTH_ERRORS.UNAUTHENTICATED };
+  if (session.replaced) return { errorCode: AUTH_ERRORS.SESSION_REPLACED };
   if (session.accessExpiresAt < Date.now()) return { errorCode: AUTH_ERRORS.TOKEN_EXPIRED };
   return { user };
 }

@@ -20,7 +20,6 @@ import {
 } from "@/entities/notification/notification.constants";
 import { PREVIEW_DELAY_MS } from "@/entities/identityAdmin/identityAdmin.constants";
 import { ADMIN_SCOPES } from "@/entities/identityAdmin/identityAdmin.fixtures";
-import { useAdminPreview } from "./providers/AdminPreviewProvider";
 import { useAdminWorkspace } from "./providers/AdminWorkspaceProvider";
 
 const DIALOG_WIDTH = "36rem";
@@ -34,7 +33,6 @@ export function WorkspaceActionDialog({
 }) {
   const t = useTranslations("adminAccess");
   const workspace = useAdminWorkspace();
-  const preview = useAdminPreview();
   const [command, setCommand] = useState(initial);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<WorkspaceError | null>(null);
@@ -45,22 +43,9 @@ export function WorkspaceActionDialog({
   const editAnnouncement = command.kind === WORKSPACE_ACTIONS.SAVE_ANNOUNCEMENT;
   const saveSetting = command.kind === WORKSPACE_ACTIONS.SAVE_SETTING;
   const rollback = command.kind === WORKSPACE_ACTIONS.ROLLBACK_SETTING;
-  const enrollment = workspace.model.enrollments.find((item) => item.id === command.target);
-  const enrollmentLabel = enrollment
-    ? t("workspace.enrollmentTarget", {
-        user: preview.model.users.find((item) => item.id === enrollment.userId)?.name ?? enrollment.userId,
-        course:
-          workspace.model.courses.find((item) => item.id === enrollment.courseId)?.title ??
-          enrollment.courseId,
-      })
-    : undefined;
-  const targetLabel = setting
-    ? t(`settingLabels.${setting.id}`)
-    : (announcement?.title ?? enrollmentLabel ?? command.target);
+  const targetLabel = setting ? t(`settingLabels.${setting.id}`) : (announcement?.title ?? command.target);
   const proposed = rollback ? setting?.history.at(-2)?.value : command.value;
-  const destructive =
-    command.kind === WORKSPACE_ACTIONS.SUSPEND_ENROLLMENT ||
-    command.kind === WORKSPACE_ACTIONS.ARCHIVE_ANNOUNCEMENT;
+  const destructive = command.kind === WORKSPACE_ACTIONS.ARCHIVE_ANNOUNCEMENT;
 
   function change(values: Partial<WorkspaceCommand>) {
     setCommand((current) => ({ ...current, ...values }));
@@ -108,13 +93,7 @@ export function WorkspaceActionDialog({
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-4 p-4">
           <p className="rounded-control bg-info-subtle p-4 text-sm text-fg-brand">
-            {t(
-              setting
-                ? "product.settingImpact"
-                : enrollment
-                  ? "workspace.lifecycleNote"
-                  : "product.announcementImpact",
-            )}
+            {t(setting ? "product.settingImpact" : "product.announcementImpact")}
           </p>
           {saveSetting && setting ? (
             setting.kind === SETTING_KINDS.BOOLEAN ? (

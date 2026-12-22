@@ -86,7 +86,10 @@ export function QuestionBankWorkspace({
   const writable =
     instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) &&
     instructorCan(actor.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ) &&
-    Boolean(selectedBank && canWriteQuestionBank(actor.persona, selectedBank, actor.userId));
+    // With no bank at all, the first question makes one.
+    (selectedBank
+      ? canWriteQuestionBank(actor.persona, selectedBank, actor.userId)
+      : !banks.some((bank) => canWriteQuestionBank(actor.persona, bank, actor.userId)));
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -99,7 +102,7 @@ export function QuestionBankWorkspace({
             label={tImport("title")}
             href={onImport ? undefined : STUDIO_ROUTES.studioQuestionImport}
             onClick={onImport}
-            isDisabled={!writable}
+            isDisabled={!writable || !selectedBank}
           />
           <p className="mt-1 text-sm text-fg-muted">{t("description")}</p>
         </div>

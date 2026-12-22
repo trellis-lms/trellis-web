@@ -1,3 +1,4 @@
+import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { dayKey } from "@/shared/lib/format";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
@@ -11,8 +12,10 @@ import {
   MS_PER_HOUR,
   MS_PER_MINUTE,
   NEW_CARD_EVERY,
+  REVIEW_CARD_TYPES,
   REVIEW_RATINGS,
   REVIEW_STATES,
+  SENTENCE_CARD_DEFAULTS,
   SESSION_BATCH_SIZE,
   STREAK_LOOKBACK_DAYS,
   STUDY_DAY_START_HOUR,
@@ -27,6 +30,8 @@ import type {
   ReviewRating,
   ReviewState,
   ReviewStore,
+  SentenceCardSettings,
+  WordTopic,
 } from "./review.types";
 
 const OFFSET_LOCALE = "en-US";
@@ -97,16 +102,7 @@ export function daysBetween(from: string, to: string): string[] {
 
 // --- Cards of one learner ---------------------------------------------------------------------
 
-/**
- * The decks a card is in: its home deck (`deckId`, what "move to deck" changes) and every exam it has
- * a source from. An exam's deck is therefore the cards that came from it, even when each term joined a
- * card that already lived in a video's deck.
- */
-export function cardDeckIds(card: ReviewCard): string[] {
-  const exams = card.sources.flatMap((source) => (source.assessmentId ? [source.assessmentId] : []));
-  return [...new Set([card.deckId, ...exams])];
-}
-export const cardInDeck = (card: ReviewCard, deckId: string) => cardDeckIds(card).includes(deckId);
+export const cardInDeck = (card: ReviewCard, deckId: string) => card.deckId === deckId;
 
 export function learnerCards(store: ReviewStore, learnerId: string): ReviewCard[] {
   return store.reviewCards.filter((card) => card.learnerId === learnerId);
@@ -135,7 +131,18 @@ export function effectiveDue(card: ReviewCard): string {
 
 // --- Queue ------------------------------------------------------------------------------------
 
-export type TodayCounts = { newDone: number; reviewsDone: number };
+/** The learner's own choice, or the defaults until they make one. */
+export function sentenceCardSettings(store: ReviewStore, learnerId: string): SentenceCardSettings {
+  return (
+    store.sentenceCardSettings.find((item) => item.learnerId === learnerId) ?? {
+      learnerId,
+      automatic: SENTENCE_CARD_DEFAULTS.AUTOMATIC,
+      newPerDay: SENTENCE_CARD_DEFAULTS.NEW_PER_DAY,
+    }
+  );
+}
+
+export type TodayCounts = { newDone: number; newSentencesDone: number; reviewsDone: number };
 
 /** What the learner has already answered in the current study day, against the day limits. */
 export function todayCounts(
@@ -146,14 +153,23 @@ export function todayCounts(
 ): TodayCounts {
   const today = studyDayOf(now, zone);
   const logs = learnerLogs(store, learnerId).filter((log) => studyDayOf(log.reviewedAt, zone) === today);
+  const firstAnswers = logs.filter((log) => log.stateBefore === REVIEW_STATES.NEW);
+  const sentenceIds = new Set(
+    store.reviewCards.flatMap((card) => (card.cardType === REVIEW_CARD_TYPES.SENTENCE ? [card.id] : [])),
+  );
   return {
-    newDone: logs.filter((log) => log.stateBefore === REVIEW_STATES.NEW).length,
+    newDone: firstAnswers.length,
+    newSentencesDone: firstAnswers.filter(
+      (log) => log.cardType === REVIEW_CARD_TYPES.SENTENCE || sentenceIds.has(log.cardId),
+    ).length,
     reviewsDone: logs.filter((log) => log.stateBefore === REVIEW_STATES.REVIEW).length,
   };
 }
 
 export type QueueOptions = {
   deckId?: string | null;
+  topic?: WordTopic | null;
+  language?: string | null;
   zone?: string;
   /** "Learn more new words": new cards beyond today's limit, one batch of them. */
   extraNew?: boolean;
@@ -162,6 +178,8 @@ export type QueueOptions = {
 /**
  * Today's whole queue: learning cards due (or due within the learn-ahead window), then reviews due
  * today with the most overdue first, with new cards mixed in, capped by what is left of the day limits.
+ * New sentences have a smaller limit of their own inside the one for new cards, and are picked first:
+ * a line missed today would otherwise wait behind every word saved before it.
  */
 export function dayQueue(
   store: ReviewStore,
@@ -177,7 +195,9 @@ export function dayQueue(
     (card) =>
       card.state !== REVIEW_STATES.SUSPENDED &&
       !isBuried(card, now) &&
-      (!options.deckId || cardInDeck(card, options.deckId)),
+      (!options.deckId || cardInDeck(card, options.deckId)) &&
+      (!options.topic || card.topic === options.topic) &&
+      (!options.language || card.language === options.language),
   );
   const byDue = (a: ReviewCard, b: ReviewCard) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
   const learning = open
@@ -187,10 +207,22 @@ export function dayQueue(
     .filter((card) => card.state === REVIEW_STATES.REVIEW && card.due < dayEnd)
     .toSorted(byDue)
     .slice(0, Math.max(0, DAILY_LIMITS.REVIEWS - counts.reviewsDone));
-  const fresh = open
-    .filter((card) => card.state === REVIEW_STATES.NEW)
-    .toSorted((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-    .slice(0, options.extraNew ? SESSION_BATCH_SIZE : Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone));
+  const byAge = (a: ReviewCard, b: ReviewCard) =>
+    a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id);
+  const newCards = open.filter((card) => card.state === REVIEW_STATES.NEW).toSorted(byAge);
+  const newLeft = options.extraNew
+    ? SESSION_BATCH_SIZE
+    : Math.max(0, DAILY_LIMITS.NEW_CARDS - counts.newDone);
+  const sentencesLeft = options.extraNew
+    ? SESSION_BATCH_SIZE
+    : Math.max(0, sentenceCardSettings(store, learnerId).newPerDay - counts.newSentencesDone);
+  const sentences = newCards
+    .filter((card) => card.cardType === REVIEW_CARD_TYPES.SENTENCE)
+    .slice(0, Math.min(newLeft, sentencesLeft));
+  const words = newCards
+    .filter((card) => card.cardType === REVIEW_CARD_TYPES.WORD)
+    .slice(0, newLeft - sentences.length);
+  const fresh = [...sentences, ...words].toSorted(byAge);
   const queue: ReviewCard[] = [];
   let next = 0;
   [...learning, ...reviews].forEach((card, index) => {
@@ -282,14 +314,22 @@ export function dueByDay(
 
 // --- Summary and streak -----------------------------------------------------------------------
 
-/** Consecutive study days with at least one answer, ending today (or yesterday, while today is still open). */
+/**
+ * Consecutive study days with at least one card answered, one video sentence practised or one own set practised, ending today (or yesterday, while today is still open).
+ */
 export function streakDays(
   store: ReviewStore,
   learnerId: string,
   now: string,
   zone: string = viewerTimeZone(),
 ): number {
-  const active = new Set(learnerLogs(store, learnerId).map((log) => studyDayOf(log.reviewedAt, zone)));
+  const active = new Set(
+    [
+      ...learnerLogs(store, learnerId).map((log) => log.reviewedAt),
+      ...store.exerciseAttempts.filter((item) => item.learnerId === learnerId).map((item) => item.at),
+      ...store.selfStudyRuns.filter((run) => run.learnerId === learnerId).map((run) => run.at),
+    ].map((at) => studyDayOf(at, zone)),
+  );
   const today = studyDayOf(now, zone);
   let day = active.has(today) ? today : addDays(today, -1);
   let streak = 0;
@@ -370,20 +410,6 @@ export function cardKindFor(card: ReviewCard, canSpeak: boolean): CardKind {
   if (kind === CARD_KINDS.CLOZE && !clozeSentence(card)) return CARD_KINDS.MEANING_TO_WORD;
   if (kind === CARD_KINDS.LISTENING && !canSpeak) return CARD_KINDS.MEANING_TO_WORD;
   return kind;
-}
-
-const COMBINING_MARKS = /\p{M}/gu;
-const WHITESPACE = /\s+/g;
-
-/** Lower case, no accents (Vietnamese đ included), single spaces: what "same answer" means for typing. */
-export function normalizeAnswer(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(COMBINING_MARKS, "")
-    .replace(/đ/gi, "d")
-    .toLowerCase()
-    .replace(WHITESPACE, " ")
-    .trim();
 }
 
 export function isTypedAnswerRight(typed: string, card: ReviewCard): boolean {

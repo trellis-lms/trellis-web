@@ -76,11 +76,15 @@
     },
     "userManage": {
       "label": "Quản lý người dùng",
-      "description": "Khoá, mở khoá, đăng xuất người dùng và đặt lại quyền truy cập."
+      "description": "Khóa, mở khóa, đăng xuất người dùng và đặt lại quyền truy cập."
     },
     "roleGrantsManage": {
       "label": "Phân công vai trò",
       "description": "Cấp và thu hồi vai trò của người dùng."
+    },
+    "teach": {
+      "label": "Dạy học",
+      "description": "Tạo lớp, soạn đề, giao bài và chấm bài của học sinh trong lớp bạn."
     }
   },
   "help": {
@@ -88,7 +92,7 @@
     "description": "Quyền sử dụng do quản trị viên phân công. Nếu chưa có chức năng cần dùng, hãy nhờ quản trị viên kiểm tra tài khoản và phạm vi công việc của bạn."
   },
   "backToLearning": "Về trang học tập",
-  "previewNote": "Hồ sơ xem thử · thông tin tổ chức, bảo mật và quyền Admin bên dưới là dữ liệu minh họa. Quyền đăng nhập hiện tại được giữ nguyên.",
+  "previewNote": "Hồ sơ xem thử · thông tin tổ chức, bảo mật và quyền bên dưới là dữ liệu minh họa. Quyền đăng nhập hiện tại được giữ nguyên.",
   "unavailable": "Chưa có thông tin",
   "roles": {
     "admin": "Quản trị hệ thống",
@@ -127,7 +131,7 @@
     "workspace": "Tổng quan quản trị",
     "users": "Tài khoản người dùng",
     "access": "Vai trò & phân quyền",
-    "courses": "Tổ chức & khóa học",
+    "content": "Nội dung giảng dạy",
     "privacy": "Lịch sử & quyền riêng tư",
     "operations": "Vận hành hệ thống",
     "ai": "Dịch vụ & ngân sách AI",

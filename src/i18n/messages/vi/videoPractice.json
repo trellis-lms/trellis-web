@@ -1,0 +1,90 @@
+{
+  "loading": "Đang mở bài luyện…",
+  "notSaved": "Chưa lưu được kết quả của câu này. Hãy thử lại.",
+  "listenRepeat": {
+    "phases": {
+      "ready": "Nghe một câu, rồi nhắc lại thành tiếng.",
+      "listen": "Đang phát, hãy nghe kỹ",
+      "speak": "Đến lượt bạn nói",
+      "rate": "So với câu gốc"
+    },
+    "pause": "Thời gian để bạn nói",
+    "start": "Nghe câu này",
+    "again": "Nghe lại",
+    "done": "Tôi nói xong rồi"
+  },
+  "modes": {
+    "label": "Kiểu luyện",
+    "listenRepeat": {
+      "label": "Nghe và nhắc lại",
+      "note": "Video dừng để bạn nói lại, không cần micro"
+    },
+    "shadowing": {
+      "label": "Nói theo",
+      "note": "Ghi âm rồi so với bản gốc"
+    },
+    "dictation": {
+      "label": "Chép chính tả",
+      "note": "Nghe rồi gõ cả câu"
+    },
+    "cloze": {
+      "label": "Điền từ",
+      "note": "Điền các từ bị ẩn"
+    },
+    "saved": {
+      "label": "Câu đã lưu",
+      "note": "Luyện những câu bạn đã đánh dấu"
+    }
+  },
+  "noMicrophone": "Trình duyệt này không ghi âm được",
+  "concealed": "Phụ đề được ẩn trong lúc bạn luyện",
+  "nav": {
+    "previous": "Câu trước",
+    "next": "Câu tiếp",
+    "position": "Câu {current}/{total}"
+  },
+  "mastery": {
+    "label": "Mức nắm câu của video này",
+    "known": "Đã nắm",
+    "learning": "Đang luyện",
+    "knownCount": "{count} câu đã nắm",
+    "learningCount": "{count} câu đang luyện",
+    "none": "Bạn chưa luyện câu nào của video này",
+    "new": "Chưa nắm"
+  },
+  "set": {
+    "title": "Luyện câu chưa nắm",
+    "start": "Luyện câu chưa nắm",
+    "stop": "Dừng",
+    "progress": "Tiến độ lượt luyện",
+    "skip": "Bỏ qua",
+    "next": "Câu tiếp",
+    "finish": "Xem kết quả",
+    "reasons": {
+      "due": "Đến hạn ôn",
+      "missedToday": "Bạn sai câu này hôm nay",
+      "missedYesterday": "Bạn sai câu này hôm qua",
+      "missedOn": "Bạn sai câu này ngày {date}",
+      "learning": "Đang luyện, chưa chắc",
+      "new": "Câu chưa luyện"
+    },
+    "doneTitle": "Xong lượt luyện",
+    "doneNote": "{fine} trên {total} câu đã đúng.",
+    "again": "Luyện tiếp",
+    "close": "Về bài luyện",
+    "missedTitle": "Câu cần luyện thêm",
+    "allKnownTitle": "Bạn đã nắm mọi câu của video này",
+    "allKnownNote": "Làm sai một câu, câu đó sẽ quay lại đây."
+  },
+  "result": {
+    "fine": "Đúng rồi",
+    "shaky": "Gần đúng",
+    "missed": "Chưa đúng",
+    "inReview": "Câu này có trong Ôn theo flashcard và sẽ được hỏi lại.",
+    "openReview": "Mở Ôn theo flashcard"
+  },
+  "pronunciation": {
+    "label": "Phiên âm"
+  },
+  "readAloud": "Video nói ngôn ngữ khác, nên câu được đọc bằng giọng của trình duyệt."
+}

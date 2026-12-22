@@ -32,6 +32,7 @@ export const SESSION_ACTIONS = {
   LINK_ON: "sessionLinkOn",
   LINK_OFF: "sessionLinkOff",
   LINK_REPLACE: "sessionLinkReplaced",
+  REMIND: "sessionReminded",
 } as const;
 /** Link commands change who may enter, not anyone's work, so they need no reason and keep the revision. */
 export const SESSION_LINK_ACTIONS: ReadonlySet<string> = new Set([
@@ -65,6 +66,8 @@ export const PARTICIPATION = {
   PENDING: "pending",
   READY: "ready",
   RELEASED: "released",
+  /** Regraded since the release: the student still sees the old result until it is released again. */
+  CHANGED: "changed",
   RESTRICTED: "restricted",
   ABSENT: "absent",
   INVALIDATED: "invalidated",
@@ -111,8 +114,6 @@ export const SESSION_CHECKS = {
   RESOURCES: "resources",
   DELIVERY: "delivery",
 } as const;
-
-export const SESSION_OPERATOR = "Noor Ali";
 
 export const SESSION_PROCTORING = { OFF: "off", SCREEN_EXIT: "screenExit" } as const;
 export const SESSION_GROUP_ORDER = { KEEP: "keep", ALL: "all", BY_SET: "bySet" } as const;

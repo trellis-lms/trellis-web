@@ -4,12 +4,20 @@ export const INBOX_KINDS = {
   HAND_IN: "handIn",
   ROUND_OPENED: "roundOpened",
   RESULT_RELEASED: "resultReleased",
+  REMINDER: "reminder",
   NEW_MESSAGE: "newMessage",
+  /** A notice the platform admins posted to everyone (or to staff). */
+  NOTICE: "notice",
 } as const;
 export type InboxKind = (typeof INBOX_KINDS)[keyof typeof INBOX_KINDS];
 
+export const INBOX_LIMITS = { REMINDER: 500 } as const;
+
 /** How many items the bell's popover lists; the page lists them all. */
 export const INBOX_LATEST = 8;
+
+/** Posted notices the bell asks for: recent ones only, the notices page keeps the rest. */
+export const INBOX_NOTICES = 20;
 
 /** The page groups items by how long ago they happened; each value is also an i18n key segment. */
 export const INBOX_DAY_GROUPS = { TODAY: "today", WEEK: "week", EARLIER: "earlier" } as const;

@@ -5,6 +5,7 @@ import { ApiError } from "@/shared/api/apiError";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { configureAuth } from "@/shared/api/http";
 import { authApi } from "./auth.api";
+import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
 import {
   AUTH_ERRORS,
   REFRESHABLE_AUTH_CODES,
@@ -110,8 +111,12 @@ export function startSession(accessExpiresAt: string): void {
   emit({ signedIn: true, accessExpiresAt: expiresAt, hydrated: true });
 }
 
-/** The session is over (sign-out, revoked, expired): forget it and every cached server answer. */
-export function endSession(): void {
+/**
+ * The session is over (sign-out, revoked, expired): forget it and every cached server answer.
+ * `code` is the backend's reason when it ended the session itself.
+ */
+export function endSession(code?: string): void {
+  if (code === AUTH_ERRORS.SESSION_REPLACED) setSessionNotice(SESSION_NOTICES.REPLACED);
   try {
     window.localStorage.removeItem(SESSION_HINT_STORAGE_KEY);
   } catch {
@@ -163,5 +168,5 @@ configureAuth({
   },
   // Clearing the session is enough: RequireAuth sees it end and sends the user to the login page
   // with a redirect back, and public pages simply render signed out.
-  onSessionEnd: endSession,
+  onSessionEnd: (code) => endSession(code),
 });

@@ -108,6 +108,19 @@ export function formatRelativeTime(iso: IsoDateTime, locale: Locale, now: Date =
   return format.format(Math.round(diffSeconds / seconds), unit);
 }
 
+/**
+ * For something that already happened. An event can be stamped a little after `now` (a skewed clock, or
+ * the sample's still class clock against a running attempt clock) and must not read as "in 33 seconds".
+ */
+export function formatTimeAgo(iso: IsoDateTime, locale: Locale, now: Date = new Date()): string {
+  return formatRelativeTime(iso, locale, new Date(Math.max(now.getTime(), new Date(iso).getTime())));
+}
+
+/** Joins names the way the language does: "A, B and C", "A, B và C", "A、B和C". */
+export function formatList(items: readonly string[], locale: Locale): string {
+  return new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(items);
+}
+
 export function formatNumber(value: number, locale: Locale, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(intlLocale(locale), options).format(value);
 }
@@ -115,4 +128,14 @@ export function formatNumber(value: number, locale: Locale, options?: Intl.Numbe
 /** 1.2K, 3.4M (or the locale's own compact form, e.g. 1,2 N in Vietnamese). */
 export function formatCompactNumber(value: number, locale: Locale): string {
   return formatNumber(value, locale, { notation: "compact", maximumFractionDigits: 1 });
+}
+
+/** `en` -> "Tiếng Anh" in the reader's language; a code the browser cannot name is shown as it is. */
+export function formatLanguage(code: string, locale: Locale): string {
+  try {
+    const name = new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+  } catch {
+    return code;
+  }
 }

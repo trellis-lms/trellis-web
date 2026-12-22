@@ -60,7 +60,7 @@
     },
     "art": {
       "captionsReady": "Transcript ready",
-      "wordSaved": "Saved “passion”",
+      "wordSaved": "Saved “peppermint”",
       "mockExam": "Practice exam · question 7/20",
       "timeLeft": "18:42",
       "milestone": "Milestone: 7 of 10 mistakes fixed",
@@ -68,7 +68,7 @@
     }
   },
   "features": {
-    "title": "Everything a course needs, in one place",
+    "title": "Everything a class needs, in one place",
     "subtitle": "Plan it, teach it, practise it and measure it — without stitching four tools together.",
     "structuredTitle": "Structured learning",
     "structuredBody": "Clear learning paths from beginner to advanced.",
@@ -77,7 +77,7 @@
     "progressTitle": "Track your progress",
     "progressBody": "See real improvement with detailed insights.",
     "teachTitle": "Teach and create",
-    "teachBody": "Build and publish courses with powerful tools.",
+    "teachBody": "Write exams, give them to a class and follow each student.",
     "explore": "Learn more"
   },
   "featured": {
@@ -108,13 +108,13 @@
       "open": "Study this video",
       "credit": "Video: {channel} · {license}",
       "translationLanguage": "Vietnamese",
-      "meaning": "gentle and caring",
+      "meaning": "mint (the herb)",
       "saved": "Saved “{word}”",
-      "line1": "Bạn yêu cô ấy.",
-      "line2": "Cô ấy là đam mê của bạn!",
-      "line3": "Hãy dịu dàng với cô ấy.",
-      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
-      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+      "line1": "Tôi xuống ngay đây.",
+      "line2": "Các bạn có muốn dùng chút trà bạc hà không?",
+      "line3": "Các cậu là gì vậy?",
+      "line4": "Chúng tôi là Tinh Linh.",
+      "line5": "Chúng tôi chăm sóc muông thú, cây cỏ, chim chóc, rêu..."
     },
     "library": "Browse the video library"
   },
@@ -175,10 +175,10 @@
       "notifications": "Notifications",
       "signIn": "Sign in"
     },
-    "note": "Trellis LMS — a demo build. Courses, figures and students on this site are sample data."
+    "note": "Trellis LMS — demo. The classes, figures and students on this site are sample data."
   },
   "shelf": {
-    "label": "Course categories",
+    "label": "Sample classes",
     "prev": "Scroll left",
     "next": "Scroll right"
   }

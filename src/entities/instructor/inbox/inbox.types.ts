@@ -15,9 +15,14 @@ export type InboxItem = {
   subject: string;
   /** Where it happened: the class, or the round's exam. */
   context?: string;
+  /** What the teacher wrote, on a reminder. */
+  note?: string;
   /** A new message: whether it came in a class thread or a 1:1 thread. */
   detail?: ConversationKind;
 };
+
+/** What a teacher wrote to the students who still owe some work, and when. */
+export type Reminder = { studentIds: string[]; text: string; at: string };
 
 /** When one person read one item. */
 export type InboxRead = { recipientId: string; itemId: string; readAt: string };

@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -19,6 +20,10 @@ import {
 } from "@/ui/icons/lucide";
 import {
   canReadSession,
+  countedPaper,
+  hasHandedIn,
+  paperToOpen,
+  participantPapers,
   participantReleasedAt,
   participantResult,
   participationStatus,
@@ -26,8 +31,12 @@ import {
   sessionParticipantProfile,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { canGradeSubmission, canReadSubmission } from "@/entities/instructor/grading/grading.preview";
-import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
-import { scorePoints } from "@/entities/learning/assessment/scoring";
+import {
+  deliverySnapshot,
+  questionMaximum,
+} from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
+import { Link } from "@/i18n/navigation";
 import {
   isShuffled,
   optionsInOrder,
@@ -51,6 +60,7 @@ import { AttemptFlags } from "./AttemptFlags";
 import { ReleaseStateBadge } from "./ReleaseStateBadge";
 import { AttemptRecordSection } from "../grading/AttemptRecordSection";
 import { EssayScore } from "../grading/EssayScore";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const BYTES_PER_KB = 1024;
 const MS_PER_MINUTE = 60_000;
@@ -58,12 +68,12 @@ const PERCENT = 100;
 // The same bands as the score colour (`scoreTone`), in percent.
 const GOOD_SHARE = 80;
 const FAIR_SHARE = 50;
-const HANDED_IN = new Set<string>([P.SUBMITTED, P.PENDING, P.READY, P.RELEASED]);
 const STATUS_BADGES: Record<string, "info" | "success" | "warning"> = {
   [P.SUBMITTED]: "info",
   [P.PENDING]: "warning",
   [P.READY]: "info",
   [P.RELEASED]: "success",
+  [P.CHANGED]: "warning",
 };
 /** How one answer stands, which colours its card and its square in the question strip. */
 const MARKS = { RIGHT: "right", WRONG: "wrong", PENDING: "pending", GRADED: "graded" } as const;
@@ -100,11 +110,11 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
   const session = preview.model.assessmentSessions.find(
     (item) => item.id === sessionId && canReadSession(preview.model, preview.persona, item, preview.userId),
   );
-  const handedIn = session
-    ? session.participants.filter((p) => HANDED_IN.has(participationStatus(preview.model, session, p)))
-    : [];
+  const handedIn = session ? session.participants.filter((p) => hasHandedIn(preview.model, session, p)) : [];
   const index = handedIn.findIndex((p) => (p.attemptIds ?? [p.attemptId]).includes(attemptId));
-  const participant = handedIn[index];
+  const seat = handedIn[index];
+  // The page reads as of the attempt in its address, not the seat's latest one.
+  const participant = seat ? { ...seat, attemptId } : undefined;
   const result = session && participant ? participantResult(preview.model, session, participant) : null;
   const learner =
     session && participant ? sessionParticipantProfile(preview.model, session, participant) : null;
@@ -123,8 +133,10 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
           Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / MS_PER_MINUTE),
         )
       : null;
+  const papers = participantPapers(preview.model, session, participant);
+  const countedId = countedPaper(preview.model, session, participant)?.attempt.id;
   const paperHref = (p: (typeof handedIn)[number] | undefined) => {
-    const id = p ? (p.attemptIds?.at(-1) ?? p.attemptId) : undefined;
+    const id = p ? paperToOpen(preview.model, session, p)?.attempt.id : undefined;
     return id ? STUDIO_ROUTES.studioSessionPaper(session.id, id) : undefined;
   };
 
@@ -142,7 +154,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
         )
       : undefined;
     const payload = entry.revision.payload;
-    const max = scorePoints(snapshot?.pointUnits[answer.revisionId] ?? 0);
+    const max = questionMaximum(preview.model, snapshot, answer.revisionId);
     const mark: Mark = written
       ? written.grades.length
         ? MARKS.GRADED
@@ -158,6 +170,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
 
   return (
     <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-4">
+      <TrailName name={learner.name} />
       <nav aria-label={t("paperNav")} className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <Button
           size="sm"
@@ -194,20 +207,14 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
       </nav>
 
       <header className="min-w-0 rounded-card border border-border bg-surface">
-        <div className="flex min-w-0 items-start gap-3 p-4 sm:items-center sm:gap-4">
+        {/* The status labels are long: they take a row of their own under the name and the score. */}
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 p-4 sm:gap-x-4">
           <Avatar name={learner.name} size="md" />
           <div className="min-w-0 flex-1">
             <p className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="text-lg font-semibold break-words">{learner.name}</span>
               <ParticipantViaBadge via={learner.via} />
             </p>
-            <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-muted">
-              <ParticipantContact participant={participant} attempt={attempt} />
-              <Badge variant={STATUS_BADGES[status] ?? "info"} label={tSessions(`participation.${status}`)} />
-              {isShuffled(attempt) ? <Badge variant="info" label={t("shuffledBadge")} /> : null}
-              <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, participant)} />
-              <AttemptFlags attempt={attempt} />
-            </span>
           </div>
           <div className="shrink-0 text-right">
             <p className="flex items-baseline justify-end gap-1">
@@ -241,6 +248,13 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
               </p>
             ) : null}
           </div>
+          <span className="order-last flex min-w-0 basis-full flex-wrap items-center gap-2 text-xs text-fg-muted">
+            <ParticipantContact participant={participant} attempt={attempt} />
+            <Badge variant={STATUS_BADGES[status] ?? "info"} label={tSessions(`participation.${status}`)} />
+            {isShuffled(attempt) ? <Badge variant="info" label={t("shuffledBadge")} /> : null}
+            <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, participant)} />
+            <AttemptFlags attempt={attempt} />
+          </span>
         </div>
         <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 border-t border-border px-4 py-3 sm:grid-cols-4">
           {[
@@ -284,6 +298,43 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
         </dl>
       </header>
 
+      {papers.length > 1 ? (
+        <nav
+          aria-label={t("attemptsTitle")}
+          className="min-w-0 overflow-hidden rounded-card border border-border bg-surface"
+        >
+          <h2 className="px-4 pt-3 text-sm font-semibold">{t("attemptsTitle")}</h2>
+          <ul className="divide-y divide-border">
+            {papers.map((paper, i) => (
+              <li key={paper.attempt.id}>
+                <Link
+                  href={STUDIO_ROUTES.studioSessionPaper(session.id, paper.attempt.id)}
+                  aria-current={paper.attempt.id === attempt.id ? "page" : undefined}
+                  className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm transition-colors duration-fast hover:bg-surface-hover focus-visible:-outline-offset-2 aria-[current=page]:bg-info-subtle"
+                >
+                  <span className="min-w-0">
+                    {t("attemptNumber", { number: i + 1 })}
+                    {paper.attempt.submittedAt
+                      ? ` · ${formatDateTime(paper.attempt.submittedAt, locale)}`
+                      : ""}
+                  </span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    {paper.attempt.id === countedId ? <CountedScoreBadge /> : null}
+                    {paper.pending ? (
+                      <Badge variant="warning" label={t("marks.pending")} />
+                    ) : (
+                      <span className="font-semibold tabular-nums">
+                        {formatNumber(paper.score, locale)} / {formatNumber(maximum, locale)}
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
       <nav aria-label={t("questionStrip")} className="flex min-w-0 flex-wrap gap-2">
         {questions.map((q, i) => (
           <a
@@ -322,7 +373,9 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-base leading-relaxed font-medium">{payload.prompt}</p>
+              <p className="mt-2 text-base leading-relaxed font-medium">
+                <MathText text={payload.prompt} />
+              </p>
 
               {written ? (
                 <>

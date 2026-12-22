@@ -81,6 +81,10 @@
     "roleGrantsManage": {
       "label": "分配角色",
       "description": "为用户授予和撤销角色。"
+    },
+    "teach": {
+      "label": "教学",
+      "description": "创建班级、编写试卷、布置任务并批改学生的作业。"
     }
   },
   "help": {
@@ -88,7 +92,7 @@
     "description": "权限由管理员分配。如果缺少工作所需的功能，请联系管理员检查您的账户及职责范围。"
   },
   "backToLearning": "返回学习平台",
-  "previewNote": "账户预览 · 下方的组织、安全信息及管理员权限均为示例数据。当前登录权限保持不变。",
+  "previewNote": "账户预览 · 下方的组织、安全信息及权限均为示例数据。当前登录权限保持不变。",
   "unavailable": "尚未提供",
   "roles": {
     "admin": "系统管理员",
@@ -127,7 +131,7 @@
     "workspace": "管理总览",
     "users": "用户账户",
     "access": "角色与权限",
-    "courses": "组织与课程",
+    "content": "教学内容",
     "privacy": "活动与隐私",
     "operations": "系统运维",
     "ai": "AI 服务与预算",

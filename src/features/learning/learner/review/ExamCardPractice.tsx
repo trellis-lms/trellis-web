@@ -91,7 +91,7 @@ export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
           />
         </div>
       ) : (
-        <p className="text-center text-xs text-fg-subtle">{t("flipFirst")}</p>
+        <p className="text-center text-xs text-fg-muted">{t("flipFirst")}</p>
       )}
     </div>
   );

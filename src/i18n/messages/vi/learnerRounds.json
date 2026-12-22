@@ -32,7 +32,10 @@
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waiting": "Chờ kết quả",
     "completed": "Đã hoàn thành",
-    "completedAt": "Hoàn thành lúc {date}"
+    "completedAt": "Hoàn thành lúc {date}",
+    "late": "Nộp muộn",
+    "quizMissed": "Thiếu đề",
+    "quizMissedNote": "Đề cuối bài đã đóng"
   },
   "detail": {
     "window": "Mở {opens} · đóng {closes}",
@@ -82,7 +85,9 @@
     },
     "handedInAt": "Nộp lúc {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
-    "waitingBadge": "Chờ công bố kết quả"
+    "waitingBadge": "Chờ công bố kết quả",
+    "late": "Nộp muộn",
+    "counted": "Điểm được tính"
   },
   "result": {
     "score": "Điểm",
@@ -96,20 +101,10 @@
     "outOf": "Tối đa {maximum} điểm",
     "feedback": "Nhận xét của giáo viên",
     "answersWithheld": "Giáo viên chưa công bố điểm từng câu và đáp án.",
-    "keyTerms": {
-      "title": "Từ khoá của đề",
-      "note": "Giáo viên chọn các từ này từ đề thi. Bạn quyết định có đưa chúng vào phần ôn tập hay không.",
-      "count": "{count, plural, other {# từ}}",
-      "addAll": "Thêm {count} từ vào ôn tập",
-      "added": "Đã thêm vào ôn tập",
-      "review": "Ôn bộ này",
-      "addedBadge": "Đã thêm",
-      "newTerms": "Đề có từ khoá mới kể từ lần bạn thêm trước.",
-      "failed": "Chưa thêm được các từ. Hãy thử lại."
-    },
     "choices": "Các lựa chọn",
     "yourChoice": "Bạn chọn",
-    "correctChoice": "Đáp án đúng"
+    "correctChoice": "Đáp án đúng",
+    "releasedAttempts": "Các lần làm đã công bố"
   },
   "paper": {
     "title": "Làm bài",

@@ -8,6 +8,7 @@ import {
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
+import type { Mastery } from "@/entities/learning/videoPractice/videoPractice.types";
 import { TranscriptRow } from "./TranscriptRow";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -53,6 +54,9 @@ export type TranscriptPanelProps = {
    * the active line is placed under this, not under the top of the window.
    */
   pinnedTopRef?: RefObject<HTMLElement | null>;
+  /** How well each sentence is known, in the order of `segments`; empty while nothing is tracked. */
+  mastery: readonly Mastery[];
+  showReadings: boolean;
 };
 
 /** Whether the list scrolls inside itself (desktop) rather than with the page (phone, tablet). */
@@ -84,6 +88,8 @@ export function TranscriptPanel({
   savedStartMs,
   onToggleSave,
   pinnedTopRef,
+  mastery,
+  showReadings,
 }: TranscriptPanelProps) {
   const t = useTranslations("videoStudy.transcript");
   const containerRef = useRef<HTMLUListElement>(null);
@@ -151,7 +157,7 @@ export function TranscriptPanel({
     const measured = (last.offsetTop + last.offsetHeight - first.offsetTop) / rows.length;
     if (Math.abs(measured - rowHeight) > ROW_HEIGHT_TOLERANCE_PX) setRowHeight(measured);
     // Rows change height with the sentences shown and with a translation line under each.
-  }, [isWindowed, rowHeight, from, to, segments, translations, isBilingual]);
+  }, [isWindowed, rowHeight, from, to, segments, translations, isBilingual, showReadings]);
 
   function handleScroll(event: UIEvent<HTMLUListElement>) {
     if (!isWindowed) return;
@@ -192,6 +198,8 @@ export function TranscriptPanel({
             onPopoverClose={onPopoverClose}
             isSaved={savedStartMs.has(segment.startMs)}
             onToggleSave={onToggleSave}
+            mastery={mastery[index]}
+            showReadings={showReadings}
           />
         );
       })}

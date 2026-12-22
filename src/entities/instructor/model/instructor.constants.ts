@@ -9,7 +9,6 @@ export const INSTRUCTOR_CAPABILITIES = {
   DOCUMENT_WRITE: "writeDocuments",
   DOCUMENT_REVIEW: "reviewDocuments",
   LEARNER_READ: "readLearners",
-  LEARNER_MANAGE: "manageLearners",
   ACTIVITY_READ: "readActivity",
   SUBMISSION_READ: "readSubmissions",
   GRADE_WRITE: "gradeSubmissions",

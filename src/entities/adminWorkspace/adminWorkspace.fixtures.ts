@@ -5,101 +5,13 @@ import {
   NOTIFICATION_STATUSES,
 } from "@/entities/notification/notification.constants";
 import { DEFAULT_FEATURE_FLAGS } from "@/shared/lib/featureFlags";
-import {
-  ENROLLMENT_STATES,
-  PRIVACY_STATES,
-  SETTING_IDS,
-  SETTING_KINDS,
-  WORKSPACE_ACTIONS,
-} from "./adminWorkspace.constants";
+import { PRIVACY_STATES, SETTING_IDS, SETTING_KINDS, WORKSPACE_ACTIONS } from "./adminWorkspace.constants";
 import type { WorkspaceModel } from "./adminWorkspace.types";
 
-// Composed UI fixtures until governance, privacy and configuration read contracts are available.
+// Composed UI fixtures until privacy and configuration read contracts are available.
 // They reference the identity preview IDs and preserve the existing notification wire vocabulary.
 export function createWorkspaceModel(): WorkspaceModel {
   return {
-    organizations: [
-      { id: "org-academy", name: "Academy", scope: SCOPE_IDS.ACADEMY, ownerId: "1001" },
-      { id: "org-lab", name: "Learning Lab", scope: SCOPE_IDS.LAB, ownerId: "1003" },
-    ],
-    cohorts: [
-      {
-        id: "cohort-foundations",
-        name: "Foundations · Winter",
-        organizationId: "org-academy",
-        courseId: "course-foundations",
-        instructorId: "1006",
-        scope: SCOPE_IDS.ACADEMY,
-        memberIds: [RECIPIENT_ID, "1004", "1005"],
-      },
-      {
-        id: "cohort-lab",
-        name: "Research Circle",
-        organizationId: "org-lab",
-        courseId: "course-research",
-        instructorId: "1003",
-        scope: SCOPE_IDS.LAB,
-        memberIds: ["1007"],
-      },
-    ],
-    courses: [
-      {
-        id: "course-foundations",
-        title: "Language Foundations",
-        scope: SCOPE_IDS.ACADEMY,
-        published: true,
-        version: 3,
-        instructorId: "1006",
-      },
-      {
-        id: "course-workshop",
-        title: "Conversation Workshop",
-        scope: SCOPE_IDS.ACADEMY,
-        published: false,
-        version: 1,
-        instructorId: "1006",
-      },
-      {
-        id: "course-research",
-        title: "Research Reading",
-        scope: SCOPE_IDS.LAB,
-        published: true,
-        version: 2,
-        instructorId: "1003",
-      },
-    ],
-    enrollments: [
-      {
-        id: "enrollment-1",
-        userId: RECIPIENT_ID,
-        courseId: "course-foundations",
-        cohortId: "cohort-foundations",
-        scope: SCOPE_IDS.ACADEMY,
-        state: ENROLLMENT_STATES.ACTIVE,
-        attempts: 2,
-        pinnedVersion: 2,
-      },
-      {
-        id: "enrollment-2",
-        userId: "1005",
-        courseId: "course-foundations",
-        cohortId: "cohort-foundations",
-        scope: SCOPE_IDS.ACADEMY,
-        state: ENROLLMENT_STATES.SUSPENDED,
-        attempts: 1,
-        pinnedVersion: 3,
-      },
-      {
-        id: "enrollment-3",
-        userId: "1007",
-        courseId: "course-research",
-        cohortId: "cohort-lab",
-        scope: SCOPE_IDS.LAB,
-        state: ENROLLMENT_STATES.ACTIVE,
-        attempts: 4,
-        pinnedVersion: 2,
-      },
-    ],
     privacy: [
       {
         id: "privacy-1",
@@ -178,8 +90,8 @@ export function createWorkspaceModel(): WorkspaceModel {
       {
         id: "announcement-1",
         code: "announcement-1",
-        title: "Welcome to the winter cohort",
-        body: "Please review your course schedule before the first workshop.",
+        title: "Welcome to the winter term",
+        body: "Please check the opening hours before the first week.",
         scope: SCOPE_IDS.ACADEMY,
         revision: 1,
         status: NOTIFICATION_STATUSES.DRAFT,

@@ -33,7 +33,7 @@ const FEATURE_ICONS = {
   workspace: LayoutDashboard,
   users: Users,
   access: LockKeyhole,
-  courses: BookOpen,
+  content: BookOpen,
   privacy: History,
   operations: Settings,
   ai: Sparkles,

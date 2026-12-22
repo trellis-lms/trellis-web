@@ -26,9 +26,10 @@ import type {
 import { useInstructorPreview } from "../../studio/shared/preview/InstructorPreviewContext";
 import { QuestionBankManager } from "./QuestionBankManager";
 import { ContentImportSource } from "./ContentImportSource";
-import { ContentImportRows } from "./ContentImportRows";
+import { ContentImportRows, useImportLocation } from "./ContentImportRows";
 import { useWorkspaceNavigation } from "../WorkspaceNavigationContext";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { TrailName } from "@/shared/navigation/TrailName";
 export function ContentImportWorkspace({
   area = CONTENT_AREAS.TEACHING,
   onBack,
@@ -67,6 +68,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
     [pending, setPending] = useState(false),
     [discard, setDiscard] = useState(false);
   const attemptKey = useAttemptKey(`${area}:${sourceRevision}:${selected.join(",")}`, "content-import");
+  const locationLabel = useImportLocation();
   const busy = useRef(false),
     actor = preview.contentActor(area);
   const bank = preview.model.questionBanks.find(
@@ -178,6 +180,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
         }
       />
       <header>
+        <TrailName name={t("title")} />
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
       </header>
@@ -187,9 +190,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
           {t("selectBank")}
         </p>
       ) : (
-        <p className="text-sm font-medium">
-          {t("destination", { name: bank.name, revision: bank.revision })}
-        </p>
+        <p className="text-sm font-medium">{t("destination", { name: bank.name })}</p>
       )}
       <ContentImportSource
         source={source}
@@ -211,7 +212,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
           <ul role="alert" className="space-y-2 text-sm text-danger">
             {draft.issues.map((issue, i) => (
               <li key={i}>
-                {t(`errors.${issue.code}`)} · {issue.location}
+                {t(`errors.${issue.code}`)} · {locationLabel(issue.location)}
               </li>
             ))}
           </ul>
@@ -342,9 +343,7 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
         >
           <DialogHeader title={t("reviewTitle")} />
           <section className="min-w-0 space-y-4 p-5">
-            <p className="font-semibold">
-              {t("destination", { name: review.bankName, revision: review.command.expectedBankRevision })}
-            </p>
+            <p className="font-semibold">{t("destination", { name: review.bankName })}</p>
             <p className="text-sm">
               {t("reviewCount", { count: review.rows.length, excluded: review.excluded })}
             </p>
@@ -387,15 +386,17 @@ function ImportEditor({ area, onBack }: { area: ContentArea; onBack?: () => void
                   setError(null);
                 }}
               />
-              <Button
-                variant="primary"
-                label={t(receipt ? "retry" : "commit")}
-                isLoading={pending}
-                isDisabled={!confirmed || !currentReview}
-                onClick={() => {
-                  void commit();
-                }}
-              />
+              {receipt ? null : (
+                <Button
+                  variant="primary"
+                  label={t("commit")}
+                  isLoading={pending}
+                  isDisabled={!confirmed || !currentReview}
+                  onClick={() => {
+                    void commit();
+                  }}
+                />
+              )}
             </footer>
           </section>
         </Dialog>

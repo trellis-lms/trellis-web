@@ -153,7 +153,7 @@ export function EducatorsPage() {
   );
 }
 
-/** A still from Studio over the three figures an educator asks about first. */
+/** A still from Studio over what an educator asks about first. */
 function ProofPanel() {
   const t = useTranslations("marketing.educators");
   return (
@@ -185,18 +185,17 @@ function ProofPanel() {
             ))}
           </ul>
         </div>
-        <dl className="divide-y divide-border">
+        <ul className="divide-y divide-border">
           {EDUCATOR_PROOF.map((proof) => (
-            <div key={proof.key} className="flex items-center gap-4 px-5 py-4">
+            <li key={proof.key} className="flex items-center gap-4 px-5 py-4">
               <IconTile icon={PROOF_ICONS[proof.key]} />
-              <dt className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-fg">{t(`proof.${proof.key}Title`)}</span>
-                <span className="block text-xs text-fg-subtle">{t(`proof.${proof.key}Body`)}</span>
-              </dt>
-              <dd className="shrink-0 text-xl font-bold tracking-tight text-fg-brand">{proof.value}</dd>
-            </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-fg">{t(`proof.${proof.key}Title`)}</p>
+                <p className="text-xs text-fg-subtle">{t(`proof.${proof.key}Body`)}</p>
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Card>
       <ul aria-hidden className="pointer-events-none absolute inset-0 z-dropdown hidden xl:block">
         {EDUCATOR_OUTER_STICKERS.map(({ icon, tile, position, motion, delay }) => (

@@ -2,16 +2,22 @@
 
 import { useTranslations } from "next-intl";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
-import { BookOpen, CircleUserRound, GraduationCap, LogOut, ShieldCheck } from "@/ui/icons/lucide";
+import { BookOpen, CircleHelp, CircleUserRound, GraduationCap, LogOut, ShieldCheck } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { usePathname } from "@/i18n/navigation";
 import { useLogout } from "@/entities/auth/auth.queries";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
 import type { AreaDef, AreaId } from "@/shared/navigation/appAreas.types";
 import { landingOfArea, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { useGuardedNavigate } from "./navigation";
 
+/** The guide walks the teaching or learning screens of the sample. */
+const GUIDED_ROUTES = [STUDIO_ROUTES.studioCohorts, LEARNING_ROUTES.myClasses];
 const MENU_ALIGNMENT = "end";
 const MENU_DIVIDER = { type: "divider" } as const;
 const AREA_ICONS: Record<AreaId, LucideIcon> = {
@@ -33,6 +39,7 @@ export function AppAccountMenu({
   const me = useAuthenticatedUser();
   const logout = useLogout();
   const navigate = useGuardedNavigate();
+  const pathname = usePathname();
   const name = me?.displayName ?? t("nav.account");
   const initials = name
     .trim()
@@ -77,6 +84,18 @@ export function AppAccountMenu({
         })),
         ...(areas.length > 0 ? [MENU_DIVIDER] : []),
         { label: t("nav.account"), icon: CircleUserRound, onClick: () => navigate(AUTH_ROUTES.account) },
+        ...(context.isFixtureMode && GUIDED_ROUTES.some(isReleaseRouteAvailable)
+          ? [
+              {
+                label: t("guide"),
+                icon: CircleHelp,
+                onClick: () =>
+                  void import("@/features/onboarding/shared/openRoleTour").then((module) =>
+                    module.openRoleTour(pathname, context),
+                  ),
+              },
+            ]
+          : []),
         { label: t("signOut"), icon: LogOut, isDisabled: logout.isPending, onClick: () => logout.mutate() },
       ]}
     />

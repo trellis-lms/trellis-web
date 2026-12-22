@@ -20,14 +20,14 @@
     "recipientHint": "为 Minh Anh 授予或撤销角色。收到事件后，此个人工作区重新读取当前权限。",
     "revision": "来源 v{current} · 已接收 v{seen} · {count} 条消息",
     "noAccess": "尚未分配权限",
-    "createDraft": "创建课程草稿（模拟）",
+    "createDraft": "创建内容草稿（测试）",
     "checkAccess": "检查当前权限",
     "reconnect": "重新连接 / 刷新权限",
     "duplicate": "重复最近事件",
     "stale": "发送旧事件",
     "feedback": "{count, plural, =0 {尚无个人权限变更消息。} other {已收到 # 条个人权限变更消息。}}",
-    "allowed": "当前示例允许创建课程。未创建实际课程。",
-    "denied": "当前示例拒绝创建课程，即使显示的权限快照已过期。",
+    "allowed": "当前示例数据允许创建教学内容。实际并未创建。",
+    "denied": "当前示例数据拒绝创建教学内容，即使界面仍显示旧权限。",
     "personalUpdate": "您的示例权限已更改，角色与导航已刷新。"
   },
   "personas": {
@@ -68,8 +68,6 @@
     "permissions": "权限",
     "grants": "角色分配",
     "dashboard": "总览",
-    "organizations": "组织",
-    "courses": "课程治理",
     "audit": "操作记录",
     "operations": "系统运维",
     "providers": "AI 服务与预算",
@@ -79,7 +77,6 @@
     "evaluations": "AI 质量评估",
     "analytics": "学习分析",
     "settings": "平台设置",
-    "cohorts": "班级",
     "privacy": "隐私请求",
     "flags": "功能开关",
     "announcements": "平台公告",
@@ -96,14 +93,13 @@
     "manageUsers": "管理用户与登录会话",
     "readAccess": "查看角色与分配",
     "manageAccess": "分配及移除角色",
-    "createCourses": "创建课程草稿",
+    "createCourses": "创建教学内容",
     "readAudit": "查看活动历史",
     "readOverview": "查看平台概况",
-    "readGovernance": "查看课程与组织",
-    "manageGovernance": "管理学员课程访问",
     "readPrivacy": "查看隐私请求",
     "readSettings": "查看平台设置",
     "manageSettings": "管理平台设置",
+    "manageCaptionKeys": "管理字幕服务账户",
     "readAnnouncements": "查看公告管理",
     "manageAnnouncements": "管理公告",
     "readOperations": "查看服务状态及失败任务",
@@ -127,14 +123,13 @@
     "manageUsers": "创建账户、暂停登录权限并退出指定设备。",
     "readAccess": "查看角色职责及其分配用户。",
     "manageAccess": "在您获授权的管理范围内分配受支持角色。",
-    "createCourses": "在指定范围创建课程草稿，不包含管理所有课程。",
+    "createCourses": "在授权范围内创建草稿；不管理他人的内容。",
     "readAudit": "查看管理范围内已记录的变更，历史不可编辑。",
     "readOverview": "查看所选范围的信息及待处理事项。",
-    "readGovernance": "查看指定范围的组织、学习小组、课程及访问变更。",
-    "manageGovernance": "暂停或恢复学员课程访问，同时保留其作答。",
     "readPrivacy": "监控隐私请求，不导出或删除数据。",
     "readSettings": "查看受支持的平台设置及建议默认值。",
     "manageSettings": "更改受支持设置并恢复旧值，同时记录原因。",
+    "manageCaptionKeys": "连接、更换或断开付费字幕服务的账户；已保存的密钥无法再次查看。",
     "readAnnouncements": "查看公告草稿、受众及发布状态。",
     "manageAnnouncements": "为允许的受众编写、发布或归档公告。",
     "readOperations": "查看受影响功能、待更新数据及处理进度。",
@@ -159,7 +154,7 @@
     },
     "instructor": {
       "name": "教师",
-      "description": "在指定范围准备课程内容，不包含管理权限。"
+      "description": "在范围内编写教学内容；不自动获得管理员权限。"
     },
     "auditor": {
       "name": "审计员",
@@ -300,7 +295,6 @@
     "conflict": "信息在保存前已变更。请关闭表单，检查最新值后重试。",
     "invalidSetting": "请输入所示范围内的有效值。尚未保存任何变更。",
     "locked": "当前阶段无法编辑此项目。请先检查状态。",
-    "enrollmentPolicy": "仅在学员账户有效且课程已发布时才能恢复课程访问。",
     "lastAuthMethod": "请至少保持一种登录方式处于启用状态，以免用户和管理员无法登录。",
     "passwordRequired": "必须保持密码登录处于启用状态。",
     "providerNotConfigured": "请先配置 Google 身份提供方，再启用 Google 登录。"
@@ -338,7 +332,6 @@
     "setting": "设置",
     "currentValue": "当前值",
     "safeDefault": "建议默认值",
-    "version": "变更次数",
     "history": "变更历史",
     "edit": "编辑",
     "versionValue": "第 {version} 次变更 · {value}",
@@ -346,28 +339,10 @@
     "settingsTitle": "平台设置",
     "settingsDescription": "调整平台面向用户的行为，并在更新设置前查看历史变更。",
     "settingsNote": "此处变更仅用于演示。恢复旧值会新增历史记录。启用功能不会自动授予用户权限。",
-    "organization": "组织",
-    "owner": "负责人",
-    "cohorts": "班级",
-    "cohort": "班级",
-    "course": "课程",
-    "instructor": "教师",
-    "members": "成员",
-    "published": "已发布",
-    "draft": "草稿",
-    "detail": "组织与课程详情",
     "restricted": "受限账户",
-    "lifecycleNote": "暂停课程访问会阻止学员继续学习，但保留以往作答。恢复访问需要有效账户和已发布课程。",
-    "cohortAssignments": "班级与教师分配",
-    "noCohort": "尚未分配学习小组。",
-    "enrollments": "课程权限与学习历史",
-    "noEnrollment": "所选范围内暂无学员获得课程访问。",
-    "entitlement": "学习访问权限",
-    "attempts": "已保存作答次数",
-    "pinned": "学习内容版本",
     "auditTitle": "操作记录",
     "auditDescription": "查看谁在何时更改了哪些内容及其原因。",
-    "auditNote": "历史记录只读。用户、课程访问、设置、公告及恢复变更均记录于此，敏感信息已隐藏。",
+    "auditNote": "历史记录只读。用户、设置、公告及恢复变更均记录于此，敏感信息已隐藏。",
     "time": "时间",
     "actor": "操作人",
     "action": "操作",
@@ -394,7 +369,6 @@
     "audience": "受众",
     "unavailable": "信息暂不可用",
     "severity": "级别",
-    "enrollmentTarget": "{user} · {course}",
     "clearFilters": "清除筛选",
     "module": "模块",
     "modules": {
@@ -404,34 +378,15 @@
       "operations": "运维",
       "settings": "设置"
     },
-    "filterToggle": "筛选{count, plural, =0 {} other {（#）}}"
-  },
-  "workspaceViews": {
-    "organizations": {
-      "title": "组织",
-      "description": "查看组织负责人、班级及课程分配。"
-    },
-    "cohorts": {
-      "title": "班级",
-      "description": "查看共同学习的成员、教师及分配的课程。"
-    },
-    "courses": {
-      "title": "课程治理",
-      "description": "查看课程状态并管理学员访问，同时保留以往作答。"
-    }
+    "filterToggle": "筛选{count, plural, =0 {} other {（#）}}",
+    "version": "变更次数"
   },
   "workspaceActions": {
-    "suspendEnrollment": "暂停课程访问",
-    "restoreEnrollment": "恢复课程访问",
     "saveSetting": "保存变更",
     "rollbackSetting": "恢复上一个值",
     "saveAnnouncement": "保存草稿",
     "publishAnnouncement": "发布公告",
     "archiveAnnouncement": "归档公告"
-  },
-  "enrollmentStates": {
-    "active": "允许访问",
-    "suspended": "访问已暂停"
   },
   "privacyTypes": {
     "export": "数据导出",
@@ -488,13 +443,11 @@
     "sourcesTitle": "各领域信息",
     "metrics": {
       "users": "账户",
-      "courses": "课程",
-      "suspended": "已暂停课程访问",
       "privacy": "未关闭隐私请求"
     },
     "sources": {
       "identity": "用户账户",
-      "content": "课程与学习访问",
+      "content": "教学内容",
       "ai": "AI 资源使用量",
       "jobs": "处理与恢复",
       "reviews": "内容审核"
@@ -605,7 +558,7 @@
     "heartbeat": "最近心跳",
     "consumers": "各功能状态",
     "healthNote": "这些是演示状态报告。缺失信息不能证明服务正常，恢复完成也不代表所有受影响服务均已正常。",
-    "impact": "此演示请求通过后台处理流程更新显示信息，原课程内容和已提交作答保持不变。接收请求不保证恢复成功。",
+    "impact": "此演示请求通过后台处理流程更新显示信息，原内容和已提交作答保持不变。接收请求不保证恢复成功。",
     "confirm": "我已检查资源、范围及恢复影响。",
     "accepted": "请求已在演示中记录。请跟踪状态以了解结果。",
     "openJob": "跟踪此请求",
@@ -739,13 +692,33 @@
       "count": "{count, plural, other {已显示 # 位用户}}",
       "columns": {
         "name": "名称",
+        "roles": "角色",
         "status": "状态",
-        "type": "类型",
+        "signedIn": "最近登录",
         "created": "创建时间",
         "actions": "操作"
       },
       "rowActions": "{name} 的操作",
-      "viewDetails": "查看详情"
+      "viewDetails": "查看详情",
+      "role": "角色",
+      "allRoles": "所有角色",
+      "created": "创建时间",
+      "anyCreated": "任何时间创建",
+      "signedIn": "最近登录",
+      "anySignIn": "任何时间登录",
+      "noRole": "暂无角色",
+      "neverSignedIn": "从未登录",
+      "createdWindows": {
+        "7d": "最近 7 天创建",
+        "30d": "最近 30 天创建",
+        "90d": "最近 90 天创建"
+      },
+      "signInWindows": {
+        "7d": "7 天内登录过",
+        "30d": "30 天内登录过",
+        "idle": "超过 30 天未登录",
+        "never": "从未登录"
+      }
     },
     "status": {
       "PENDING_VERIFICATION": "待验证",

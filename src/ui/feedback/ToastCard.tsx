@@ -16,9 +16,10 @@ const LOOK: Record<ToastTone, { icon: typeof Info; badge: string; bar: string }>
 };
 
 /**
- * The content of every app toast: a tone icon, the message, a close button and a bar that runs
- * out with the auto-hide timer. The card around it (surface, border, stacking, the timer itself)
- * belongs to the Astryx viewport; this only lays out what is inside.
+ * The content of every app toast: a tone icon, the message, a close button and, from `sm` up, a bar
+ * that runs out with the auto-hide timer; on a phone the card stays as low as it can. The card
+ * around it (surface, border, stacking, the timer itself) belongs to the Astryx viewport; this only
+ * lays out what is inside.
  */
 export function ToastCard({
   body,
@@ -87,7 +88,7 @@ export function ToastCard({
       <span className="flex items-center gap-3">
         <span
           className={cn(
-            "flex size-9 shrink-0 animate-scale-in items-center justify-center rounded-full",
+            "flex size-7 shrink-0 animate-scale-in items-center justify-center rounded-full sm:size-9",
             look.badge,
           )}
         >
@@ -103,7 +104,7 @@ export function ToastCard({
         />
       </span>
       {durationMs === null ? null : (
-        <span className="block h-1 overflow-hidden rounded-control bg-surface-sunken">
+        <span className="hidden h-1 overflow-hidden rounded-control bg-surface-sunken sm:block">
           <span ref={bar} className={cn("block h-full w-full origin-left", look.bar)} />
         </span>
       )}

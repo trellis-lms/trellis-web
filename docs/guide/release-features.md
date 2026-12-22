@@ -12,7 +12,7 @@ Set these variables before building. Only the literal `true` enables a group, ex
 | STUDIO                                 | `/studio`, `/educators`                       | Authoring and preview still include fixture-backed workflows                                      |
 | ADMIN_PREVIEW                          | `/admin-preview` except users and maintenance | Mock governance, audit, AI and operations screens                                                 |
 | VIDEO                                  | `/video`                                      | Default true: integrated end to end. Set false to hide the library, study pages and home showcase |
-| CATALOG                                | `/pricing`, `/resources`                      | Sample marketing data                                                                             |
+| MESSAGING                              | `/learn/messages`, `/studio/messages`         | Not part of go-live; also hides message notifications and the "message teacher" button            |
 | REGISTRATION                           | `/register`, `/verify-email`                  | Full current end-to-end delivery not verified in the sign-in evidence                             |
 | PASSWORD_RECOVERY                      | `/forgot-password`, `/reset-password`         | Full current end-to-end delivery not verified in the sign-in evidence                             |
 

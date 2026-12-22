@@ -5,6 +5,13 @@
  */
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
+import { addVideoPracticeFixtures } from "@/entities/learning/videoPractice/videoPractice.fixtures";
+import {
+  CONTENT_LANGUAGES,
+  SELF_RATINGS,
+  type SelfRating,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { CLOSED_QUIZ_NAMES } from "../sessions/classroomStory.fixtures";
 import { CLASS_CLOCKS } from "../groups/teachingGroups.constants";
 import { INSTRUCTOR_OUTCOMES, INSTRUCTOR_PERSONAS } from "../model/instructor.constants";
 import type { InstructorModel, InstructorResult, SampleOwner } from "../model/instructor.types";
@@ -14,11 +21,12 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
+import { lessonFromUpload, lessonFromView } from "./videoLessons.lookup";
 import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
-import type { VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
+import type { VideoLesson, VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
 const STORY = {
-  TEARS: "R6MlUcmOul8",
+  SPRITE: "_cMxraX_5RE",
   SINTEL: "eRsGyueVLvQ",
   CLASS_READING: "personal-class-reading",
   CREATED_AT: "2026-12-01T09:00:00Z",
@@ -26,17 +34,21 @@ const STORY = {
   DUE_AT: "2026-12-09T16:00:00Z",
   WORKED_AT: "2026-12-02T13:30:00Z",
 } as const;
-const TEARS_KEY_CUES = [1, 8, 13, 14, 22];
+const SPRITE_KEY_CUES = [6, 10, 14, 19, 25];
 const SINTEL_KEY_CUES = [0, 2, 8, 11];
 const SAMPLE_LOCALE = "vi";
 /** Words the glossary has no entry for, written by the teacher. */
-const TEARS_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
+const SPRITE_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
   {
-    word: "rockstar",
-    meaning: "ngôi sao nhạc rock; người rất giỏi",
-    sentence: "Of course you're ready, you're a rockstar.",
+    word: "wagtail",
+    meaning: "chim chìa vôi",
+    sentence: "Shush! That’s a yellow wagtail. And she’s in distress!",
   },
-  { word: "worry", meaning: "lo lắng", sentence: "Nothing to worry about." },
+  {
+    word: "catch",
+    meaning: "bắt được",
+    sentence: "And I bet we’ll make a fortune if we catch one of those things.",
+  },
 ];
 const STUDENTS = { MINH_ANH: "1002", HANA: "1021", MAI: "1025", KHOA: "1026" } as const;
 /** Minh Anh keeps three words from the lesson she is working on; the review fixtures add the rest of her deck. */
@@ -45,6 +57,40 @@ const MINH_ANH_WORDS = 3;
 function unwrap(result: InstructorResult): InstructorModel {
   if (!result.ok) throw new Error(`Sample video step failed: ${result.error}`);
   return result.model;
+}
+
+const { HARD, OK, GOOD } = SELF_RATINGS;
+/** How far a student is: the first `watched` sentences, a rating per sentence said, words left out per sentence written. */
+type Work = { watched: number; said?: readonly SelfRating[]; missed?: readonly number[] };
+
+/** Written through the student's own commands, in the order of the video, so every figure follows from the rules. */
+function workOf(
+  lesson: VideoLesson,
+  assignmentId: string,
+  learnerId: string,
+  { watched, said = [], missed = [] }: Work,
+): [string, VideoProgressCommand][] {
+  const keys = lesson.keyCueIndexes;
+  return [
+    ...keys.slice(0, watched).map((cueIndex) => ({ assignmentId, kind: PA.WATCH, cueIndex })),
+    ...keys.slice(0, said.length).map((cueIndex, order) => ({
+      assignmentId,
+      kind: PA.SHADOW,
+      cueIndex,
+      rating: said[order] ?? GOOD,
+    })),
+    ...keys.slice(0, missed.length).map((cueIndex, order) => ({
+      assignmentId,
+      kind: PA.DICTATE,
+      cueIndex,
+      typed: withoutLastWords(lesson.cues[cueIndex]?.text ?? "", missed[order] ?? 0),
+    })),
+  ].map((command) => [learnerId, command]);
+}
+
+function withoutLastWords(text: string, count: number): string {
+  const words = text.split(" ");
+  return words.slice(0, words.length - count).join(" ");
 }
 
 function lessonFor(
@@ -59,7 +105,7 @@ function lessonFor(
   const base = draftFromTranscript(view);
   const draft = { ...base, title: title ?? base.title, keyCueIndexes };
   const suggested = suggestVocabulary(draft, view.glossary, SAMPLE_LOCALE);
-  const extra = videoId === STORY.TEARS ? TEARS_EXTRA_WORDS : [];
+  const extra = videoId === STORY.SPRITE ? SPRITE_EXTRA_WORDS : [];
   const vocabulary = [
     ...suggested,
     ...extra.map((word, index) => ({ ...word, id: `word-${suggested.length + index + 1}` })),
@@ -67,7 +113,7 @@ function lessonFor(
   return unwrap(
     applyVideoLessonCommand(
       model,
-      { kind: A.CREATE, ...draft, vocabulary },
+      { kind: A.CREATE, isDraft: false, content: { ...draft, vocabulary } },
       {
         persona: INSTRUCTOR_PERSONAS.PERSONAL,
         outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
@@ -79,18 +125,22 @@ function lessonFor(
   );
 }
 
+/** After Minh Anh's last practice and before "now", so the bell has one reminder to show. */
+const REMINDED_AT = "2026-12-03T00:30:00Z";
+const REMINDER_TEXT = "Bạn còn phần nghe chép chưa làm. Nhớ hoàn thành trước hạn nhé.";
+
 export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
   if (!model.teachingCohorts.some((cohort) => cohort.id === STORY.CLASS_READING)) return model;
   let next = lessonFor(model, STORY.SINTEL, SINTEL_KEY_CUES, owner);
-  next = lessonFor(next, STORY.TEARS, TEARS_KEY_CUES, owner);
-  const tears = next.videoLessons.find((lesson) => lesson.videoId === STORY.TEARS);
-  if (!tears) return next;
+  next = lessonFor(next, STORY.SPRITE, SPRITE_KEY_CUES, owner);
+  const sprite = next.videoLessons.find((lesson) => lesson.videoId === STORY.SPRITE);
+  if (!sprite) return next;
   next = unwrap(
     applyVideoLessonCommand(
       next,
       {
         kind: A.ASSIGN,
-        lessonId: tears.id,
+        lessonId: sprite.id,
         cohortIds: [STORY.CLASS_READING],
         opensAt: STORY.OPENS_AT,
         dueAt: STORY.DUE_AT,
@@ -107,19 +157,21 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
   );
   const assignmentId = next.videoAssignments[0]?.id ?? "";
   const work: [string, VideoProgressCommand][] = [
-    ...TEARS_KEY_CUES.flatMap((cueIndex, order): [string, VideoProgressCommand][] => [
-      [STUDENTS.HANA, { assignmentId, kind: PA.WATCH, cueIndex }],
-      [STUDENTS.HANA, { assignmentId, kind: PA.SHADOW, cueIndex }],
-      [STUDENTS.HANA, { assignmentId, kind: PA.DICTATE, cueIndex, accuracy: 100 - order * 6 }],
-      [STUDENTS.MAI, { assignmentId, kind: PA.WATCH, cueIndex }],
-    ]),
-    [STUDENTS.MAI, { assignmentId, kind: PA.SHADOW, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
-    [STUDENTS.MAI, { assignmentId, kind: PA.DICTATE, cueIndex: TEARS_KEY_CUES[0] ?? 0, accuracy: 75 }],
-    [STUDENTS.KHOA, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
-    [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[0]?.id ?? "" }],
-    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[0] ?? 0 }],
-    [STUDENTS.MINH_ANH, { assignmentId, kind: PA.WATCH, cueIndex: TEARS_KEY_CUES[1] ?? 0 }],
-    ...tears.vocabulary
+    ...workOf(sprite, assignmentId, STUDENTS.HANA, {
+      watched: 5,
+      said: [GOOD, GOOD, GOOD, OK, HARD],
+      missed: [0, 0, 1, 2, 2],
+    }),
+    ...workOf(sprite, assignmentId, STUDENTS.MAI, {
+      watched: 5,
+      said: [GOOD, GOOD, OK, HARD, OK],
+      missed: [1, 0, 0, 2],
+    }),
+    ...workOf(sprite, assignmentId, STUDENTS.KHOA, { watched: 5, said: [OK, GOOD, OK, HARD, HARD] }),
+    ...workOf(sprite, assignmentId, STUDENTS.MINH_ANH, { watched: 5, said: [GOOD, OK] }),
+    [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: sprite.vocabulary[0]?.id ?? "" }],
+    [STUDENTS.MAI, { assignmentId, kind: PA.TOGGLE_WORD, wordId: sprite.vocabulary[1]?.id ?? "" }],
+    ...sprite.vocabulary
       .slice(0, MINH_ANH_WORDS)
       .map((word): [string, VideoProgressCommand] => [
         STUDENTS.MINH_ANH,
@@ -131,12 +183,150 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       unwrap(applyVideoProgress(current, command, learnerId, STORY.WORKED_AT)),
     next,
   );
-  return addReviewStory(addIeltsLessons(worked, owner));
+  const reminded = unwrap(
+    applyVideoLessonCommand(
+      worked,
+      {
+        kind: A.REMIND,
+        lessonId: sprite.id,
+        assignmentId,
+        studentIds: [STUDENTS.MINH_ANH],
+        text: REMINDER_TEXT,
+      },
+      {
+        persona: INSTRUCTOR_PERSONAS.PERSONAL,
+        outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+        userId: owner.id,
+        displayName: owner.name,
+        now: REMINDED_AT,
+      },
+    ),
+  );
+  return addReviewStory(
+    addAuthoringLessons(addFinishedLesson(addIeltsLessons(reminded, owner), owner), owner),
+    owner,
+  );
 }
 
-/** The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. */
-function addReviewStory(model: InstructorModel): InstructorModel {
-  return addReviewFixtures(model, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
+const FINISHED = {
+  OPENS_AT: "2026-11-24T01:00:00Z",
+  DUE_AT: "2026-11-30T16:00:00Z",
+  WORKED_AT: "2026-11-27T12:40:00Z",
+} as const;
+
+/**
+ * Last week's lesson of the reading club, over by now. Two students finished it with its exam, Minh Anh
+ * did every step but missed the exam, one stopped half way and one never opened it.
+ */
+function addFinishedLesson(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  // Newest first: the last match is the original lesson, not its revision, which stays unassigned.
+  const sintel = model.videoLessons.findLast((lesson) => lesson.videoId === STORY.SINTEL);
+  if (!sintel) return model;
+  const assigned = unwrap(
+    applyVideoLessonCommand(
+      model,
+      {
+        kind: A.ASSIGN,
+        lessonId: sintel.id,
+        cohortIds: [STORY.CLASS_READING],
+        opensAt: FINISHED.OPENS_AT,
+        dueAt: FINISHED.DUE_AT,
+        steps: [...VIDEO_STEP_ORDER],
+      },
+      {
+        persona: INSTRUCTOR_PERSONAS.PERSONAL,
+        outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+        userId: owner.id,
+        displayName: owner.name,
+        now: FINISHED.OPENS_AT,
+      },
+    ),
+  );
+  const assignmentId = assigned.videoAssignments[0]?.id ?? "";
+  const next = withClosedQuiz(assigned, assignmentId, CLOSED_QUIZ_NAMES.READING);
+  const work = [
+    ...workOf(sintel, assignmentId, STUDENTS.HANA, {
+      watched: 4,
+      said: [GOOD, GOOD, OK, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.MAI, {
+      watched: 4,
+      said: [OK, GOOD, GOOD, OK],
+      missed: [1, 0, 0, 1],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.MINH_ANH, {
+      watched: 4,
+      said: [GOOD, OK, GOOD, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, assignmentId, STUDENTS.KHOA, { watched: 2, said: [OK] }),
+  ];
+  return work.reduce(
+    (current, [learnerId, command]) =>
+      unwrap(applyVideoProgress(current, command, learnerId, FINISHED.WORKED_AT)),
+    next,
+  );
+}
+
+/** A lesson can only be given with an exam that still takes papers; this one closed since. */
+function withClosedQuiz(model: InstructorModel, assignmentId: string, quizName: string): InstructorModel {
+  const quiz = model.assessmentSessions.find((session) => session.settings.name === quizName);
+  if (!quiz) throw new Error("Missing sample exam");
+  return {
+    ...model,
+    videoAssignments: model.videoAssignments.map((assignment) =>
+      assignment.id === assignmentId ? { ...assignment, quizSessionId: quiz.id } : assignment,
+    ),
+  };
+}
+
+const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";
+const DRAFT_TITLE = "Sintel · tự giới thiệu và hỏi thăm";
+const UPLOAD_NAME = "Hoi thoai trong rung.mp4";
+const AUTHORED_AT = "2026-12-02T08:40:00Z";
+const DRAFTED_AT = "2026-12-03T01:20:00Z";
+
+/** What the editor needs to show: a Chinese lesson, one from an uploaded file, and one not finished. */
+function addAuthoringLessons(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  const sintel = findVideoFixture(STORY.SINTEL);
+  if (!sintel) return model;
+  const chinese = lessonFromView(sintel, CONTENT_LANGUAGES.ZH, SAMPLE_LOCALE);
+  const upload = lessonFromUpload(UPLOAD_NAME, CONTENT_LANGUAGES.EN, undefined, SAMPLE_LOCALE);
+  const draft = lessonFromView(sintel, CONTENT_LANGUAGES.EN, SAMPLE_LOCALE);
+  return [
+    { content: { ...chinese, title: CHINESE_TITLE }, isDraft: false, now: AUTHORED_AT },
+    { content: { ...upload, title: "Hội thoại trong rừng" }, isDraft: false, now: AUTHORED_AT },
+    { content: { ...draft, title: DRAFT_TITLE }, isDraft: true, now: DRAFTED_AT },
+  ].reduce(
+    (current, { content, isDraft, now }) =>
+      unwrap(
+        applyVideoLessonCommand(
+          current,
+          { kind: A.CREATE, content, isDraft },
+          {
+            persona: INSTRUCTOR_PERSONAS.PERSONAL,
+            outcome: INSTRUCTOR_OUTCOMES.SUCCESS,
+            userId: owner.id,
+            displayName: owner.name,
+            now,
+          },
+        ),
+      ),
+    model,
+  );
+}
+
+/**
+ * The rest of Minh Anh's review deck, spread over the first three lessons and her own saved words. The
+ * teacher account learns too, so its vocabulary page is not empty either.
+ */
+function addReviewStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
+  const words = [STUDENTS.MINH_ANH, owner.id].reduce(
+    (current, learnerId) => addReviewFixtures(current, learnerId, CLASS_CLOCKS.INITIAL),
+    model,
+  );
+  return addVideoPracticeFixtures(words, STUDENTS.MINH_ANH, CLASS_CLOCKS.INITIAL);
 }
 
 const IELTS = {
@@ -146,24 +336,24 @@ const IELTS = {
   FIRST_OPENS_AT: "2026-11-24T01:00:00Z",
   FIRST_DUE_AT: "2026-12-01T16:00:00Z",
   FIRST_WORKED_AT: "2026-11-26T12:00:00Z",
+  /** Past the due date: this student handed the first lesson in late. */
+  FIRST_LATE_AT: "2026-12-02T11:20:00Z",
   SECOND_OPENS_AT: "2026-12-02T01:00:00Z",
   SECOND_DUE_AT: "2026-12-10T16:00:00Z",
   SECOND_WORKED_AT: "2026-12-02T14:00:00Z",
 } as const;
-const IELTS_STUDENTS = { NAM: "1041", TAM: "1042", CHAU: "1043", TUAN: "1044", SAM: "1005" } as const;
-const SPEAKING_TITLE = "Tears of Steel · hội thoại ngắn";
-const SPEAKING_KEY_CUES = [3, 6, 10, 15];
+const IELTS_STUDENTS = {
+  NAM: "1041",
+  TAM: "1042",
+  CHAU: "1043",
+  TUAN: "1044",
+  SAM: "1005",
+  PRIYA: "1012",
+} as const;
+const SPEAKING_TITLE = "Sprite Fright · hội thoại ngắn";
+const SPEAKING_KEY_CUES = [9, 13, 19, 24];
 const SINTEL_REVISION_KEY_CUES = [1, 3, 5, 9];
 const SINTEL_REVISION_TITLE = "Sintel · luyện nghe từ vựng phiêu lưu";
-
-/** Every step on the given sentences: what a student who finished the lesson has done. */
-function fullWork(assignmentId: string, learnerId: string, cues: number[], accuracy: number) {
-  return cues.flatMap((cueIndex): [string, VideoProgressCommand][] => [
-    [learnerId, { assignmentId, kind: PA.WATCH, cueIndex }],
-    [learnerId, { assignmentId, kind: PA.SHADOW, cueIndex }],
-    [learnerId, { assignmentId, kind: PA.DICTATE, cueIndex, accuracy }],
-  ]);
-}
 
 /**
  * Two more lessons given to the IELTS class, so the lesson pages show every stage: one overdue with
@@ -181,7 +371,7 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
   };
   const sintel = model.videoLessons.find((lesson) => lesson.videoId === STORY.SINTEL);
   if (!sintel) return model;
-  let next = lessonFor(model, STORY.TEARS, SPEAKING_KEY_CUES, owner, SPEAKING_TITLE);
+  let next = lessonFor(model, STORY.SPRITE, SPEAKING_KEY_CUES, owner, SPEAKING_TITLE);
   const speaking = next.videoLessons.find((lesson) => lesson.title === SPEAKING_TITLE);
   next = lessonFor(next, STORY.SINTEL, SINTEL_REVISION_KEY_CUES, owner, SINTEL_REVISION_TITLE);
   if (!speaking) return next;
@@ -201,6 +391,7 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
     ),
   );
   const overdue = next.videoAssignments[0]?.id ?? "";
+  next = withClosedQuiz(next, overdue, CLOSED_QUIZ_NAMES.IELTS);
   next = unwrap(
     applyVideoLessonCommand(
       next,
@@ -218,24 +409,43 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
   );
   const withQuiz = next.videoAssignments[0]?.id ?? "";
 
-  const first = (learnerId: string, cues: number[]) =>
-    cues.flatMap((cueIndex): [string, VideoProgressCommand][] => [
-      [learnerId, { assignmentId: overdue, kind: PA.WATCH, cueIndex }],
-    ]);
   const firstWork: [string, VideoProgressCommand][] = [
-    ...fullWork(overdue, IELTS_STUDENTS.NAM, SINTEL_KEY_CUES, 94),
-    ...fullWork(overdue, IELTS_STUDENTS.SAM, SINTEL_KEY_CUES, 81),
-    ...first(IELTS_STUDENTS.TAM, SINTEL_KEY_CUES),
-    ...first(IELTS_STUDENTS.CHAU, SINTEL_KEY_CUES.slice(0, 1)),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.NAM, {
+      watched: 4,
+      said: [GOOD, OK, GOOD, GOOD],
+      missed: [0, 1, 0, 0],
+    }),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.TAM, { watched: 4, said: [OK, HARD], missed: [0, 6] }),
+    ...workOf(sintel, overdue, IELTS_STUDENTS.CHAU, { watched: 1 }),
+    // Did every step but was absent from the exam the lesson ends with.
+    ...workOf(sintel, overdue, IELTS_STUDENTS.PRIYA, {
+      watched: 4,
+      said: [GOOD, GOOD, OK, OK],
+      missed: [0, 0, 2, 1],
+    }),
   ];
+  const lateWork = workOf(sintel, overdue, IELTS_STUDENTS.SAM, {
+    watched: 4,
+    said: [GOOD, HARD, OK, GOOD],
+    missed: [0, 5, 1, 2],
+  });
   const secondWork: [string, VideoProgressCommand][] = [
-    ...fullWork(withQuiz, IELTS_STUDENTS.NAM, SPEAKING_KEY_CUES, 90),
-    ...fullWork(withQuiz, IELTS_STUDENTS.TAM, SPEAKING_KEY_CUES, 72),
-    ...fullWork(withQuiz, IELTS_STUDENTS.SAM, SPEAKING_KEY_CUES.slice(0, 2), 85),
-    [IELTS_STUDENTS.CHAU, { assignmentId: withQuiz, kind: PA.WATCH, cueIndex: SPEAKING_KEY_CUES[0] ?? 0 }],
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.NAM, {
+      watched: 4,
+      said: [GOOD, GOOD, GOOD, OK],
+      missed: [0, 1, 0, 1],
+    }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.TAM, {
+      watched: 4,
+      said: [OK, HARD, GOOD, HARD],
+      missed: [2, 4, 0, 3],
+    }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.SAM, { watched: 4, said: [GOOD, HARD, OK, OK] }),
+    ...workOf(speaking, withQuiz, IELTS_STUDENTS.CHAU, { watched: 1 }),
   ];
   const progressed = [
     ...firstWork.map((entry) => [...entry, IELTS.FIRST_WORKED_AT] as const),
+    ...lateWork.map((entry) => [...entry, IELTS.FIRST_LATE_AT] as const),
     ...secondWork.map((entry) => [...entry, IELTS.SECOND_WORKED_AT] as const),
   ].reduce(
     (current, [learnerId, command, at]) => unwrap(applyVideoProgress(current, command, learnerId, at)),

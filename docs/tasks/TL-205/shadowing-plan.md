@@ -11,8 +11,9 @@ tools. Rejected ideas are not listed.
   choose, no required text to paste. The teacher sees one message: "Transcript ready · N lines worth
   checking"; fixing a line is optional.
 - **The chain:** the teacher turns a video into a shadowing video lesson and assigns it to a class;
-  the student repeats line by line; the recordings and scores per line are the hand-in; the teacher
-  listens to weak lines and comments; lines the student missed become cards in the review games (P4
+  the student repeats line by line and rates each line themself; the recordings stay in the
+  student's browser and are never uploaded, and the teacher sees only which lines were shadowed and
+  the student's own rating (owner, 2026-12-21; TL-215 §3); lines the student missed become cards in the review games (P4
   of TL-203), next to exam questions.
 - **Learning from films:** official clips, trailers and scenes from studio and platform channels on
   YouTube or Bilibili, through the pasted-link path. The teacher picks a 2–3 minute scene, labelled
@@ -64,6 +65,22 @@ until research finds one, their links still embed, and the teacher is offered th
 
 Both paths end in one backend transcript: lines with times, original script, pronunciation standard,
 the teacher's edits, and a version. The student side and the review set never know the source.
+
+**Translation and pronunciation (owner, 2026-12-21).**
+
+- The browser's built-in translator stays the default. It runs on the device for free, on Chrome
+  desktop 138+ and Chrome Android 161+ on supported devices; there is none on iOS or Firefox.
+- Where it is missing, the server translates with Gemini Flash-Lite in trellis-ai, the
+  existing server fallback of `machineTranslationOptions`. It runs once per transcript version and
+  target language, and the result is stored with the transcript.
+  - Input: numbered lines; output: JSON with one translation per line. A count mismatch is retried.
+  - Paid tier only, thinking off, a daily spend cap.
+  - Estimate: about $25–75 a month for 100 learners × 3 ten-minute videos a day, every line
+    translated (2026-12-21 prices).
+  - DeepL (~$2,000) and Azure (~$800) for the same load were rejected on cost.
+- Pinyin, zhuyin and English IPA come from open libraries in trellis-ai (`pypinyin`, CMUdict), with
+  no paid service.
+- Question generation from a transcript, for teachers, waits until after go-live.
 
 ## 3. Shared video library
 
@@ -118,8 +135,8 @@ For embedded videos the same controls drive the platform's iframe player API.
 
 - Keep the video's original script; the other script is a derived copy, converted by phrase with
   regional vocabulary (OpenCC s2twp / tw2sp profiles), marked as converted.
-- Each lesson states its pronunciation standard (zh-TW or zh-CN: 垃圾, 和, 星期), used for display and
-  for scoring.
+- Each lesson states its pronunciation standard (zh-TW or zh-CN: 垃圾, 和, 星期), used for display
+  (no scoring: TL-215 §3).
 - Polyphonic characters by context (g2pW, pypinyin), overridable by the teacher; tone sandhi shown as
   citation or spoken tone, the student's choice. Cantonese (jyutping) is its own language.
 
@@ -132,7 +149,7 @@ For embedded videos the same controls drive the platform's iframe player API.
 | P0    | Transcript model, shared library, error codes, source metrics                                                                                                                                                | trellis-backend |
 | P0    | Source registry: library first, `youtube-transcript-api`, Dami, Streamers, deAPI for videos without captions; Apify free plan with a daily cap; `TRELLIS_APIFY_TOKEN`                                        | trellis-ai      |
 | P1    | Upload path: storage, ASR worker, sentence splitting, script and pronunciation; SRT/VTT import                                                                                                               | all three       |
-| P2    | Pronunciation scoring per syllable and tone; film-scene picker                                                                                                                                               | all three       |
+| P2    | Film-scene picker (pronunciation scoring dropped: owner, 2026-12-21, TL-215 §3)                                                                                                                              | all three       |
 
 ## 9. Model licences to check before use
 

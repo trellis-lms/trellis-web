@@ -16,6 +16,7 @@ import type { RoundSummary } from "./examCatalog.utils";
 export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?: string }) {
   const t = useTranslations("instructor.exams"),
     tSessions = useTranslations("instructor.sessions"),
+    tStatNotes = useTranslations("instructor.management.statNotes"),
     locale = useLocale() as Locale;
   const { session, progress } = round;
   const { opensAt, closesAt } = session.settings;
@@ -34,7 +35,7 @@ export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?
             <span className="font-semibold break-words">{session.settings.name}</span>
           </span>
           <span className="block text-xs text-fg-muted">
-            {examTitle ? `${examTitle} · ` : ""}
+            {examTitle && examTitle !== session.settings.name ? `${examTitle} · ` : ""}
             {opensAt || closesAt
               ? t("window", {
                   opens: opensAt ? formatDateTime(opensAt, locale) : "…",
@@ -63,6 +64,7 @@ export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?
           ) : (
             <span className={`font-semibold ${scoreTone(progress.average, progress.maximum)}`}>
               {t("average", { score: progress.average, maximum: progress.maximum })}
+              <span className="block text-xs font-normal text-fg-muted">{tStatNotes("average")}</span>
             </span>
           )}
           {progress.pending ? (

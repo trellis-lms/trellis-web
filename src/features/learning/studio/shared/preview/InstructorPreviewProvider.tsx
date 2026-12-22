@@ -1,4 +1,14 @@
 "use client";
+import {
+  hideStartGuide,
+  markWelcomeSeen,
+  START_GUIDE_ROLES,
+} from "@/entities/instructor/model/startGuide.preview";
+import {
+  deleteSelfStudySet,
+  recordSelfStudyRun,
+  saveSelfStudySet,
+} from "@/entities/learning/selfStudy/selfStudy.preview";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
@@ -25,8 +35,6 @@ import {
   applyVideoProgress,
 } from "@/entities/instructor/videoLessons/videoLessons.preview";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { applyKeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.preview";
-import { addExamKeyTerms } from "@/entities/learning/review/review.examTerms";
 import {
   applyCardAction,
   applyCardActions,
@@ -34,8 +42,15 @@ import {
   editReviewCard,
   markReviewGuideSeen,
   moveReviewCards,
+  setCardsTopic,
+  saveSentenceCardSettings,
   undoReviewAnswer,
 } from "@/entities/learning/review/review.preview";
+import {
+  recordExerciseAttempt,
+  removeSentenceCard,
+  saveSentenceCard,
+} from "@/entities/learning/videoPractice/videoPractice.preview";
 import { useLearnerPreview } from "@/features/learning/learner/shared/LearnerPreviewContext";
 import {
   LEARNER_PERSONAS,
@@ -113,7 +128,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             ? { ok: false, error: QUESTION_ERRORS.UNSAVED }
             : store.run(command, generation, publishStandaloneAssessment),
         copyExamQuestions: (command, generation) => store.run(command, generation, copyExamQuestions),
-        applyKeyTerm: (command, generation) => store.run(command, generation, applyKeyTermCommand),
         saveExam: (command, generation) =>
           store.run(command, generation, saveExamAssessment, contentActor(CONTENT_AREAS.TEACHING)),
         userId: store.getActor().userId ?? "",
@@ -194,6 +208,17 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           if (result.ok) store.commit(result.model);
           return result;
         },
+        setCardsTopic: (cardIds, topic) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = setCardsTopic(
+            store.getModel(),
+            learnerMemberId(currentLearnerIdentity().id),
+            cardIds,
+            topic,
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
         editCard: (cardId, edit) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
           const result = editReviewCard(
@@ -205,21 +230,38 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           if (result.ok) store.commit(result.model);
           return result;
         },
-        markReviewGuideSeen: () => {
-          if (!canActAsLearner()) return;
-          store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
-        },
-        addExamTerms: (assessmentId) => {
+        recordExercise: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const identity = currentLearnerIdentity();
-          const result = addExamKeyTerms(
+          const result = recordExerciseAttempt(
             store.getModel(),
-            learnerMemberId(identity.id),
-            assessmentId,
+            learnerMemberId(currentLearnerIdentity().id),
+            command,
             store.getNow(),
           );
           if (result.ok) store.commit(result.model);
           return result;
+        },
+        setSentenceSaved: (sentence, saved) => {
+          if (!canActAsLearner()) return;
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          store.commit(
+            saved
+              ? saveSentenceCard(store.getModel(), learnerId, sentence, store.getNow())
+              : removeSentenceCard(store.getModel(), learnerId, sentence),
+          );
+        },
+        saveSentenceSettings: (settings) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = saveSentenceCardSettings(store.getModel(), {
+            ...settings,
+            learnerId: learnerMemberId(currentLearnerIdentity().id),
+          });
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        markReviewGuideSeen: () => {
+          if (!canActAsLearner()) return;
+          store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
         },
         recordReviewGame: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
@@ -229,6 +271,30 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             currentRuntimeActor(),
             learnerMemberId(currentLearnerIdentity().id),
           );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        saveSelfStudySet: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          const result = saveSelfStudySet(store.getModel(), command, learnerId, store.classNow);
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        deleteSelfStudySet: (setId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = deleteSelfStudySet(
+            store.getModel(),
+            setId,
+            learnerMemberId(currentLearnerIdentity().id),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        recordSelfStudyRun: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          const result = recordSelfStudyRun(store.getModel(), command, learnerId, store.classNow);
           if (result.ok) store.commit(result.model);
           return result;
         },
@@ -271,6 +337,20 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         reset: () => {
           clearWorkspaces();
           store.reset();
+        },
+        startBlank: () => {
+          clearWorkspaces();
+          store.startBlank();
+        },
+        hideStartGuide: (role) => {
+          const ownerId =
+            role === START_GUIDE_ROLES.TEACHER
+              ? (store.getActor().userId ?? "")
+              : learnerMemberId(currentLearnerIdentity().id);
+          if (ownerId) store.commit(hideStartGuide(store.getModel(), role, ownerId));
+        },
+        markWelcomeSeen: (role) => {
+          if (user) store.commit(markWelcomeSeen(store.getModel(), role, user.id));
         },
         ...questions.api,
         ...grading.api,

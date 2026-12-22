@@ -1,6 +1,9 @@
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
-import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
+import {
+  LEARNER_ROUND_KINDS as KIND,
+  LEARNER_ROUND_STATUSES as STATUS,
+} from "@/entities/learning/assessment/learnerRounds.constants";
 import type { LearnerResult, LearnerRound } from "@/entities/learning/assessment/learnerRounds.selectors";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 
@@ -9,7 +12,9 @@ export const isOpenRound = (round: LearnerRound) => OPEN_STATUSES.has(round.stat
 
 export type StudentFigures = {
   toDo: number;
+  /** Exams handed in; video lessons are counted apart, since only exams are marked. */
   handedIn: number;
+  videosDone: number;
   waiting: number;
   released: number;
   /** Mean of the released papers on the 10-point scale, so papers of different totals compare. */
@@ -34,13 +39,18 @@ export function studentFigures(
     (result): result is LearnerResult & { score: number; maximum: number } =>
       result.score !== undefined && result.maximum !== undefined && result.maximum > 0,
   );
+  // Every paper is counted as waiting or released; the average takes one attempt per round.
+  const counted = scored.filter((result) => result.isCounted);
+  const finished = rounds.filter((round) => round.status === STATUS.HANDED_IN);
   return {
     toDo: rounds.filter(isOpenRound).length,
-    handedIn: rounds.filter((round) => round.status === STATUS.HANDED_IN).length,
+    handedIn: finished.filter((round) => round.kind === KIND.EXAM).length,
+    videosDone: finished.filter((round) => round.kind === KIND.VIDEO).length,
     waiting: results.length - scored.length,
     released: scored.length,
-    average: scored.length
-      ? (scored.reduce((sum, result) => sum + result.score / result.maximum, 0) / scored.length) * GRADE_SCALE
+    average: counted.length
+      ? (counted.reduce((sum, result) => sum + result.score / result.maximum, 0) / counted.length) *
+        GRADE_SCALE
       : null,
   };
 }
@@ -70,7 +80,10 @@ export function studentClasses(
     );
 }
 
-/** The released result of a round, newest hand-in first, so a row can show the score in place of a status. */
+/** A round's counted result, else its newest hand-in, so a row can show the score in place of a status. */
 export function resultForRound(results: readonly LearnerResult[], roundId: string) {
-  return results.find((result) => result.roundId === roundId);
+  return (
+    results.find((result) => result.roundId === roundId && result.isCounted) ??
+    results.find((result) => result.roundId === roundId)
+  );
 }

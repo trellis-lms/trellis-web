@@ -1,8 +1,10 @@
+import type onboarding from "./messages/en/onboarding.json";
 import type examBuilder from "./messages/en/examBuilder.json";
 import type shell from "./messages/en/shell.json";
 import type workbooks from "./messages/en/workbooks.json";
 import type richText from "./messages/en/richText.json";
 import type learnerReview from "./messages/en/learnerReview.json";
+import type selfStudy from "./messages/en/selfStudy.json";
 import type { MessageKeys, NestedKeyOf } from "next-intl";
 import type account from "./messages/en/account.json";
 import type admin from "./messages/en/admin.json";
@@ -15,12 +17,14 @@ import type importFirst from "./messages/en/importFirst.json";
 import type examLink from "./messages/en/examLink.json";
 import type teaching from "./messages/en/teaching.json";
 import type instructor from "./messages/en/instructor.json";
+import type adminCaptions from "./messages/en/adminCaptions.json";
 import type adminContent from "./messages/en/adminContent.json";
 import type messaging from "./messages/en/messaging.json";
 import type auth from "./messages/en/auth.json";
 import type learning from "./messages/en/learning.json";
 import type marketing from "./messages/en/marketing.json";
 import type videoStudy from "./messages/en/videoStudy.json";
+import type videoPractice from "./messages/en/videoPractice.json";
 import type common from "./messages/en/common.json";
 import type home from "./messages/en/home.json";
 import type errors from "./messages/en/errors.json";
@@ -29,6 +33,7 @@ import type { Locale } from "./routing";
 
 /** English is the reference shape; the parity script holds vi and zh to it. */
 export type AppMessages = {
+  onboarding: typeof onboarding;
   examBuilder: typeof examBuilder;
   shell: typeof shell;
   common: typeof common;
@@ -39,6 +44,7 @@ export type AppMessages = {
   adminAccess: typeof adminAccess;
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
+  adminCaptions: typeof adminCaptions;
   instructor: typeof instructor;
   teaching: typeof teaching;
   workbooks: typeof workbooks;
@@ -49,12 +55,14 @@ export type AppMessages = {
   learnerClasses: typeof learnerClasses;
   videoLessons: typeof videoLessons;
   learnerReview: typeof learnerReview;
+  selfStudy: typeof selfStudy;
   messaging: typeof messaging;
   notification: typeof notification;
   learning: typeof learning;
   home: typeof home;
   marketing: typeof marketing;
   videoStudy: typeof videoStudy;
+  videoPractice: typeof videoPractice;
 };
 
 /** Any full message key, `namespace.path.to.key`. Used where a key is chosen as data (error maps). */

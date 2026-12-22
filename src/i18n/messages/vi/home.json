@@ -43,7 +43,7 @@
     "steps": {
       "content": {
         "title": "Chọn nội dung",
-        "body": "Dán link YouTube bạn thích, hoặc mở bài giáo viên đã giao trong lớp. Trellis dựng transcript song ngữ từng câu."
+        "body": "Dán link YouTube bạn thích, hoặc mở bài giáo viên đã giao trong lớp. Trellis dựng lời thoại song ngữ từng câu."
       },
       "practice": {
         "title": "Luyện tập",
@@ -59,8 +59,8 @@
       }
     },
     "art": {
-      "captionsReady": "Transcript đã sẵn sàng",
-      "wordSaved": "Đã lưu “passion”",
+      "captionsReady": "Lời thoại đã sẵn sàng",
+      "wordSaved": "Đã lưu “peppermint”",
       "mockExam": "Đề thi thử · câu 7/20",
       "timeLeft": "18:42",
       "milestone": "Cột mốc 7/10 câu đã sửa",
@@ -68,7 +68,7 @@
     }
   },
   "features": {
-    "title": "Mọi thứ một khoá học cần, trong cùng một chỗ",
+    "title": "Mọi thứ một lớp học cần, trong cùng một chỗ",
     "subtitle": "Soạn, dạy, luyện tập và đo kết quả — không phải ghép bốn công cụ lại với nhau.",
     "structuredTitle": "Structured learning",
     "structuredBody": "Clear learning paths from beginner to advanced.",
@@ -77,7 +77,7 @@
     "progressTitle": "Track your progress",
     "progressBody": "See real improvement with detailed insights.",
     "teachTitle": "Teach and create",
-    "teachBody": "Build and publish courses with powerful tools.",
+    "teachBody": "Soạn đề thi, giao bài cho lớp và theo dõi từng học sinh.",
     "explore": "Tìm hiểu thêm"
   },
   "featured": {
@@ -91,7 +91,7 @@
   "videoShowcase": {
     "eyebrow": "Học từ video thật",
     "title": "Dán link YouTube, học từng câu một",
-    "description": "Xem video với transcript bấm được, chép chính tả những gì nghe được và lưu từ mới ngay từ chính câu bạn vừa nghe.",
+    "description": "Xem video với lời thoại bấm được, chép chính tả những gì nghe được và lưu từ mới ngay từ chính câu bạn vừa nghe.",
     "cta": "Thử với một video",
     "languages": "Dùng được với video tiếng Anh, Tây Ban Nha, Việt, Trung, Nhật, Hàn, Nga, Pháp, Đức, Bồ Đào Nha và Ý.",
     "modes": {
@@ -108,13 +108,13 @@
       "open": "Học với video này",
       "credit": "Video: {channel} · {license}",
       "translationLanguage": "Tiếng Việt",
-      "meaning": "dịu dàng, nhẹ nhàng",
+      "meaning": "bạc hà",
       "saved": "Đã lưu “{word}”",
-      "line1": "Bạn yêu cô ấy.",
-      "line2": "Cô ấy là đam mê của bạn!",
-      "line3": "Hãy dịu dàng với cô ấy.",
-      "line4": "Hãy thành thật! Ơ... hãy dịu dàng.",
-      "line5": "Hãy nhắc cô ấy tình yêu là gì."
+      "line1": "Tôi xuống ngay đây.",
+      "line2": "Các bạn có muốn dùng chút trà bạc hà không?",
+      "line3": "Các cậu là gì vậy?",
+      "line4": "Chúng tôi là Tinh Linh.",
+      "line5": "Chúng tôi chăm sóc muông thú, cây cỏ, chim chóc, rêu..."
     },
     "library": "Xem thư viện video"
   },
@@ -175,10 +175,10 @@
       "notifications": "Thông báo",
       "signIn": "Đăng nhập"
     },
-    "note": "Trellis LMS — bản demo. Khoá học, số liệu và học sinh trên trang này là dữ liệu mẫu."
+    "note": "Trellis LMS — bản demo. Lớp học, số liệu và học sinh trên trang này là dữ liệu mẫu."
   },
   "shelf": {
-    "label": "Danh mục khoá học",
+    "label": "Lớp học mẫu",
     "prev": "Cuộn sang trái",
     "next": "Cuộn sang phải"
   }

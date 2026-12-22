@@ -1,5 +1,5 @@
 import { CJK_LANGUAGES, VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
-import { tokenizeText } from "./videoStudy.selectors";
+import { foldApostrophes, tokenizeText } from "./videoStudy.selectors";
 import type { ClozePart } from "./videoStudy.types";
 
 /**
@@ -76,7 +76,8 @@ export function buildCloze(
   return parts;
 }
 
-/** Whether a typed answer matches, ignoring case and composed-versus-decomposed accents. */
+/** Whether a typed answer matches, ignoring case, apostrophe style and composed-versus-decomposed accents. */
 export function isClozeAnswerCorrect(typed: string, answer: string): boolean {
-  return typed.trim().normalize("NFC").toLocaleLowerCase() === answer.normalize("NFC").toLocaleLowerCase();
+  const fold = (word: string) => foldApostrophes(word.normalize("NFC")).toLocaleLowerCase();
+  return fold(typed.trim()) === fold(answer);
 }

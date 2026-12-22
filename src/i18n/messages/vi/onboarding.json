@@ -1,0 +1,58 @@
+{
+  "showStep": "Xem cách làm",
+  "welcome": {
+    "title": "Chào mừng bạn, {name}",
+    "value": {
+      "teacher": "Soạn đề, giao cho cả lớp, chấm và công bố điểm, tất cả ở một nơi.",
+      "student": "Làm đề giáo viên giao, xem điểm và ôn lại từ mới, tất cả ở một nơi."
+    },
+    "start": "Xem hướng dẫn nhanh",
+    "later": "Để sau"
+  },
+  "tour": {
+    "label": "Hướng dẫn nhanh",
+    "count": "Bước {current}/{total}",
+    "next": "Tiếp",
+    "back": "Quay lại",
+    "skip": "Bỏ qua",
+    "done": "Xong"
+  },
+  "steps": {
+    "class": {
+      "title": "Tạo lớp",
+      "body": "Bấm “Tạo lớp mới” và đặt tên lớp để bắt đầu."
+    },
+    "invite": {
+      "title": "Chia sẻ mã mời",
+      "body": "Bấm “Tạo mã mời” rồi gửi mã cho học sinh để các bạn ấy vào lớp."
+    },
+    "exam": {
+      "title": "Soạn đề thi",
+      "body": "Gõ hoặc dán câu hỏi, hệ thống tự tách thành đề thi."
+    },
+    "assign": {
+      "title": "Giao đề cho lớp",
+      "body": "Bấm “Giao đề” để chọn lớp, hạn nộp và thời gian làm bài."
+    },
+    "grade": {
+      "title": "Chấm và công bố điểm",
+      "body": "Chấm xong, chọn học sinh rồi công bố để các bạn ấy xem điểm."
+    },
+    "join": {
+      "title": "Tham gia lớp bằng mã mời",
+      "body": "Nhập mã mời giáo viên gửi cho bạn vào ô này."
+    },
+    "take": {
+      "title": "Làm đề thi",
+      "body": "Đề giáo viên giao nằm ở trang này; mở một đề để làm bài."
+    },
+    "result": {
+      "title": "Xem kết quả",
+      "body": "Điểm và nhận xét hiện ở đây sau khi giáo viên công bố."
+    },
+    "words": {
+      "title": "Ôn lại từ vựng",
+      "body": "Mở “Từ vựng” để xem và ôn các từ bạn đã lưu."
+    }
+  }
+}

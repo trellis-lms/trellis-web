@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "{name}，这是你的教学空间",
-    "description": "使用学习时的同一账户进行私人教学。从班级或题目开始，无需先建课程、付费订阅或管理员批准。",
+    "description": "用学习的同一个账号授课。从一个班级或一组题目开始；无需付费套餐，也无需管理员批准。",
     "class": {
       "title": "创建第一个班级",
       "description": "邀请学生，集中管理作业和学习进度。",
@@ -48,13 +48,13 @@
     "save": "保存班级",
     "name": "班级名称",
     "description": "说明",
-    "noCourseRequired": "私人班级属于你的个人教学空间。无需建立机构或发布课程即可开始教学。",
+    "noCourseRequired": "取一个学生认得出的名称。班级创建后，把邀请码发给学生。",
     "cancel": "取消",
     "details": "班级详情",
     "active": "进行中",
     "archived": "已归档",
     "archive": "归档班级",
-    "archiveNote": "此班级现在只读。邀请已撤销，学习结果仍保留。",
+    "archiveNote": "该班级仅可查看。学习成绩会保留。",
     "personal": "班级",
     "invitations": "学生邀请码",
     "invite": "创建邀请码",
@@ -74,7 +74,6 @@
     "noMembers": "暂无学生加入。接受邀请的学生将显示在此处。",
     "remove": "移出班级",
     "formerMembers": "曾加入的学生",
-    "retainedHistory": "移出学生或归档班级将阻止新的参与。已有提交、成绩和学习历史将予以保留。",
     "confirm": "确认",
     "clock": "邀请日期 · 示例场景",
     "descriptionIntro": "管理每个班级的学生、邀请码和作答成绩。",
@@ -85,13 +84,12 @@
       "students": "学生",
       "rounds": "布置次数",
       "average": "平均分",
-      "submissionRate": "交卷率"
+      "submissionRate": "试卷提交率",
+      "videoRate": "视频完成率"
     },
     "memberScore": "分数",
     "gradeValue": "{score, number, ::.#}/10",
-    "submissionRate": "交卷率",
     "percent": "{value}%",
-    "noRoundsYet": "尚未给本班布置试卷",
     "more": "+{count}",
     "pendingPapers": "{count} 份待批改",
     "lastActivity": "最近交卷 {time}",
@@ -115,13 +113,37 @@
     "students": "学生（{count}）",
     "lastSubmitted": "最近交卷 {time}",
     "neverSubmitted": "尚未交卷",
-    "handedIn": "已交 {submitted}/{total}",
+    "handedIn": "已交 {submitted}/{total} 份试卷",
     "formerCount": "{count} 名已离班学生",
     "formerRow": "{name} · {date} 离班",
     "roundsTitle": "本班的布置",
     "noRounds": "尚未布置试卷。打开一份试卷并选择“布置试卷”。",
     "openInvites": "{count} 个有效",
-    "courseTitle": "关联课程"
+    "courseTitle": "关联课程",
+    "videosFinished": "已完成 {done}/{total} 个视频",
+    "notGiven": "未布置",
+    "firstSteps": {
+      "create": {
+        "title": "创建班级",
+        "note": "填写班级名称、科目和上课时间。"
+      },
+      "invite": {
+        "title": "发送邀请码",
+        "note": "学生输入简短邀请码即可自行加入。"
+      },
+      "assign": {
+        "title": "布置任务",
+        "note": "给全班布置试卷或视频课。"
+      }
+    },
+    "archiveConfirm": "班级将变为只读，待接受的邀请会被撤销。已提交的作答和成绩会保留。之后可以恢复班级。",
+    "removeConfirm": "该学生将无法继续完成本班的作业。已提交的作答和成绩会保留。",
+    "restore": "恢复班级",
+    "restoreConfirm": "班级重新启用，可以继续布置任务。已撤销的邀请码不会恢复，需要时请新建。",
+    "archiveBlocked": "班级还有未结束的任务，暂时不能归档。请结束或取消以下考试，并等视频课到截止时间。",
+    "blockerRound": "进行中或已安排的考试",
+    "blockerVideo": "视频课 · 截止 {date}",
+    "close": "关闭"
   },
   "enrollment": {
     "title": "加入班级",
@@ -134,14 +156,14 @@
   },
   "banks": {
     "title": "你的题库",
-    "description": "为任何学科创建可重复使用的题目。题库无需关联课程。",
+    "description": "编写可用于任何科目、反复使用的题目。",
     "create": "创建题库",
     "name": "题库名称",
     "subject": "学科",
     "subjectNote": "输入自己的学科名称，例如数学、物理或操作系统。这些仅为示例，并非固定目录。",
     "cancel": "取消",
     "questions": "{count} 道题目",
-    "empty": "创建你的第一个题库",
+    "empty": "还没有题库。你的第一道题会放进自动创建的“{name}”题库。",
     "bank": "题库",
     "topic": "主题（可选）",
     "objective": "学习目标（可选）",
@@ -151,21 +173,91 @@
     "topicFilter": "按主题筛选",
     "allDifficulties": "所有难度",
     "emptyQuestions": "此题库暂无题目",
-    "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
+    "emptyQuestionsNote": "在题库中编写题目，出试卷时可反复使用。",
+    "defaultName": "我的题目",
+    "defaultSubject": "通用"
   },
   "overview": "我的概览",
   "home": {
-    "title": "教学首页",
-    "description": "在此查看您的班级、待批改作业和已布置的试卷。",
+    "greeting": "你好，{name}",
+    "title": "教学主页",
+    "meta": "{classes, plural, =0 {还没有班级} other {# 个班级}} · {students, plural, =0 {还没有学生} other {# 名学生}}",
     "create": {
       "class": "创建班级",
       "test": "编写试卷"
     },
-    "emptyTitle": "开始您的教学之旅",
-    "emptyDescription": "创建第一个班级或试卷，无需管理员审批。",
-    "grading": "待批改",
-    "sessions": "今日开放的试卷",
-    "today": "今天",
-    "noSessions": "今天没有按计划开放的试卷。"
+    "emptyDescription": "暂时无法打开教学空间。",
+    "stats": {
+      "label": "待你处理",
+      "pending": "待批改试卷",
+      "live": "进行中的考试",
+      "lessons": "已布置的视频课",
+      "overdue": "视频课逾期人数"
+    },
+    "roundsTitle": "需要你处理的考试",
+    "seeRounds": "所有已布置的考试",
+    "roundsEmpty": "没有进行中或待批改的考试。给班级布置考试即可开始。",
+    "lessonsTitle": "已布置的视频课",
+    "seeLessons": "所有视频课",
+    "lessonsEmpty": "还没有布置视频课。给班级布置视频后，可在这里查看进度。",
+    "lessonDue": "截止 {at}",
+    "lessonDone": "{done}/{total} 人完成",
+    "lessonOverdue": "{count} 人逾期",
+    "lessonProgress": "已完成的学生",
+    "classesTitle": "我的班级",
+    "seeClasses": "所有班级",
+    "classesEmpty": "还没有班级。创建班级并把邀请码发给学生。",
+    "classStudents": "{count} 名学生",
+    "classPending": "{count} 份待批改",
+    "loading": "正在加载主页",
+    "start": {
+      "title": "开始在 Trellis 上教学",
+      "description": "五步让第一个班级运转起来。完成后每一步会自动打勾。",
+      "progress": "已完成 {done}/{total} 步",
+      "done": "已完成",
+      "hide": "隐藏指南",
+      "steps": {
+        "class": {
+          "title": "创建班级",
+          "description": "填写班级名称、科目和上课时间。",
+          "action": "创建班级"
+        },
+        "invite": {
+          "title": "邀请学生",
+          "description": "发送简短的邀请码，学生可自行加入。",
+          "action": "获取邀请码"
+        },
+        "exam": {
+          "title": "编写试卷",
+          "description": "粘贴或输入试题，Trellis 会拆分成题目。",
+          "action": "编写试卷"
+        },
+        "assign": {
+          "title": "布置给班级",
+          "description": "设置开放时间、截止时间和成绩公布方式。",
+          "action": "布置试卷"
+        },
+        "video": {
+          "title": "添加视频课",
+          "description": "粘贴 YouTube 链接，选择重点句子和词语。",
+          "action": "添加视频"
+        }
+      }
+    }
+  },
+  "remind": {
+    "open": "提醒 {count} 人",
+    "title": "提醒学生",
+    "to": "发送给",
+    "text": "留言",
+    "note": "每名学生会在通知中看到提醒。",
+    "cancel": "取消",
+    "send": "发送给 {count} 人",
+    "sent": "已提醒 {count} 人。",
+    "failed": "有 {count} 人没有发送成功，请重试。",
+    "last": "你上次提醒是在 {at}。",
+    "lessonMessage": "记得完成视频课“{title}”，截止时间为 {due}。",
+    "examMessage": "记得完成试卷“{title}”，截止时间为 {due}。",
+    "examMessageNoDue": "记得完成试卷“{title}”。"
   }
 }

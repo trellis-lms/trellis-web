@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -9,41 +10,60 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { REVIEW_ACTIONS, REVIEW_STATES, isPartOfSpeech } from "@/entities/learning/review/review.constants";
+import {
+  REVIEW_ACTIONS,
+  REVIEW_CARD_TYPES,
+  REVIEW_STATES,
+  isPartOfSpeech,
+} from "@/entities/learning/review/review.constants";
 import { findReviewCard, studyDayOf } from "@/entities/learning/review/review.selectors";
 import { reviewDecks } from "@/entities/learning/review/review.stats";
+import { isTopicFilter } from "@/entities/learning/review/review.topics";
+import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import { cardDayMarks, cardLogs } from "@/entities/learning/review/review.words";
-import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
+import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { LEARNING_ROUTES, REVIEW_TOPIC_PARAM } from "@/shared/constants/routes/learning.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { ArrowLeft, ExternalLink } from "@/ui/icons/lucide";
 import { RATING_BADGES } from "../home/reviewHome.constants";
-import { SOURCE_LINK_KINDS, sourceLinkOf } from "../shared/sourceLink";
+import { sentenceVideoHref } from "../shared/sentenceVideoHref";
+import { lessonHref } from "../shared/lessonHref";
 import { SentenceText } from "../shared/SentenceText";
 import { useDeckLabel } from "../shared/useDeckLabel";
 import { useIntervalText } from "../shared/useIntervalText";
 import { useReviewLearner } from "../shared/useReviewLearner";
 import { CardDayMarks } from "./CardDayMarks";
+import { TopicSelector } from "./topics/TopicSelector";
+import { useMoveToTopic } from "./topics/useMoveToTopic";
+import { SentenceCardSections } from "./SentenceCardSections";
 import { IntervalChart } from "./IntervalChart";
 import { CONFIRM_DIALOG_WIDTH, STATE_BADGES } from "./wordList.constants";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const HISTORY_PAGE_SIZE = 8;
 
 /** One card: both faces, its meaning and note to edit, the sentences it came from and every answer given. */
 export function CardDetailContent({ cardId }: { cardId: string }) {
   const t = useTranslations("learnerReview.card"),
+    tTopics = useTranslations("learnerReview.topics"),
+    params = useSearchParams(),
     learner = useReviewLearner();
+  const topic = params.get(REVIEW_TOPIC_PARAM);
+  const listHref = isTopicFilter(topic) ? LEARNING_ROUTES.reviewTopic(topic) : LEARNING_ROUTES.reviewWords;
   const back = (
     <span className="self-start">
       <Button
         size="sm"
         variant="ghost"
-        label={t("back")}
+        label={
+          !isTopicFilter(topic) ? t("back") : topic === NO_TOPIC ? tTopics("none") : tTopics(`names.${topic}`)
+        }
         icon={<Icon icon={ArrowLeft} size="sm" />}
-        href={LEARNING_ROUTES.reviewWords}
+        href={listHref}
       />
     </span>
   );
@@ -60,16 +80,26 @@ export function CardDetailContent({ cardId }: { cardId: string }) {
         />
       </div>
     );
-  return <CardDetail key={`${card.id}:${card.revision}`} cardId={cardId} back={back} learner={learner} />;
+  return (
+    <CardDetail
+      key={`${card.id}:${card.revision}`}
+      cardId={cardId}
+      back={back}
+      listHref={listHref}
+      learner={learner}
+    />
+  );
 }
 
 function CardDetail({
   cardId,
   back,
+  listHref,
   learner,
 }: {
   cardId: string;
   back: ReactNode;
+  listHref: string;
   learner: NonNullable<ReturnType<typeof useReviewLearner>>;
 }) {
   const t = useTranslations("learnerReview.card"),
@@ -81,7 +111,8 @@ function CardDetail({
     locale = useLocale() as Locale,
     router = useRouter(),
     intervalText = useIntervalText(),
-    linkBack = useReturnLink();
+    tTopics = useTranslations("learnerReview.topics"),
+    moveToTopic = useMoveToTopic();
   const { preview, store, learnerId, now, zone } = learner;
   const card = findReviewCard(store, learnerId, cardId);
   const [meaning, setMeaning] = useState(card?.meaning ?? "");
@@ -105,6 +136,7 @@ function CardDetail({
       {back}
       <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
+          <TrailName name={card.surface} />
           <h1 className="text-2xl font-semibold break-words">{card.surface}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
             <Badge variant={STATE_BADGES[card.state]} label={tStates(card.state)} />
@@ -137,6 +169,9 @@ function CardDetail({
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("frontFace")}</p>
               <p className="text-xl font-semibold break-words">{card.surface}</p>
+              {hasReadings(card.pronunciation) ? (
+                <p className="text-sm text-fg-muted">{card.pronunciation.join(" ")}</p>
+              ) : null}
             </div>
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("backFace")}</p>
@@ -152,6 +187,24 @@ function CardDetail({
             className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
           >
             <h2 className="text-lg font-semibold">{t("editTitle")}</h2>
+            {card.cardType === REVIEW_CARD_TYPES.WORD ? (
+              <div className="flex min-w-0 flex-col gap-1">
+                <TopicSelector
+                  size="md"
+                  label={tTopics("label")}
+                  placeholder={tTopics("choose")}
+                  value={card.topic}
+                  onChange={(topic) => moveToTopic([card.id], topic)}
+                />
+                <p className="text-xs text-fg-muted">
+                  {!card.topic
+                    ? tTopics("notSorted")
+                    : card.topicChoice === TOPIC_CHOICES.LEARNER
+                      ? tTopics("chosenByYou")
+                      : tTopics("sortedForYou")}
+                </p>
+              </div>
+            ) : null}
             <TextInput
               label={t("meaning")}
               value={meaning}
@@ -181,56 +234,47 @@ function CardDetail({
             </span>
           </section>
 
-          <section
-            aria-label={t("sourcesTitle")}
-            className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
-          >
-            <h2 className="text-lg font-semibold">{t("sourcesTitle")}</h2>
-            {card.sources.length ? (
-              <ul className="flex flex-col gap-3">
-                {card.sources.map((source) => {
-                  const link = sourceLinkOf(store, learnerId, source);
-                  return (
-                    <li
-                      key={`${source.keyTermId ?? source.lessonId}:${source.text}`}
-                      className="flex min-w-0 flex-col gap-1"
-                    >
-                      {source.text ? <SentenceText text={source.text} word={card.surface} /> : null}
-                      {link?.kind === SOURCE_LINK_KINDS.VIDEO ? (
-                        <span className="self-start">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            label={t("watchInVideo")}
-                            href={link.href}
-                            // The lesson page carries the video player's security headers, which only a new document picks up.
-                            target="_blank"
-                            icon={<Icon icon={ExternalLink} size="sm" />}
-                          />
-                        </span>
-                      ) : null}
-                      {link?.kind === SOURCE_LINK_KINDS.EXAM ? (
-                        link.href ? (
+          {card.sentence ? (
+            <SentenceCardSections
+              sentence={card.sentence}
+              href={sentenceVideoHref(card)}
+              attempts={sentenceAttempts(store, learnerId, card.sentence.videoId, card.sentence.textKey)}
+            />
+          ) : (
+            <section
+              aria-label={t("sourcesTitle")}
+              className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
+            >
+              <h2 className="text-lg font-semibold">{t("sourcesTitle")}</h2>
+              {card.sources.length ? (
+                <ul className="flex flex-col gap-3">
+                  {card.sources.map((source) => {
+                    const href = lessonHref(store, learnerId, source);
+                    return (
+                      <li key={`${source.lessonId}:${source.text}`} className="flex min-w-0 flex-col gap-1">
+                        {source.text ? <SentenceText text={source.text} word={card.surface} /> : null}
+                        {href ? (
                           <span className="self-start">
                             <Button
                               size="sm"
                               variant="ghost"
-                              label={t("fromExam", { title: link.title })}
-                              href={linkBack(link.href)}
+                              label={t("watchInVideo")}
+                              href={href}
+                              // The lesson page carries the video player's security headers, which only a new document picks up.
+                              target="_blank"
+                              icon={<Icon icon={ExternalLink} size="sm" />}
                             />
                           </span>
-                        ) : (
-                          <p className="text-sm text-fg-muted">{t("fromExam", { title: link.title })}</p>
-                        )
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="text-sm text-fg-muted">{t("noSources")}</p>
-            )}
-          </section>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="text-sm text-fg-muted">{t("noSources")}</p>
+              )}
+            </section>
+          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
@@ -296,7 +340,7 @@ function CardDetail({
         onAction={() => {
           setConfirming(false);
           preview.actOnCards([card.id], REVIEW_ACTIONS.DELETE);
-          router.push(LEARNING_ROUTES.reviewWords);
+          router.push(listHref);
         }}
       />
     </div>

@@ -67,3 +67,5 @@ Unified workflow continuation — owner authorized 2026-12-05: the same branch n
 TL-147 implementation checkpoint. See [business workflow refinement](../TL-147/business-workflow-refinement.md)
 for the saved brief, current source changes, verification and exact remaining phases. The earlier
 assessment operations checkpoint remains unchanged; connected personal homework is not yet delivered.
+
+**2026-12-22 — historical.** The assessment screens were reorganised around exams and rounds by TL-203 (from `a016853`); offline packages and several operations screens described here are no longer routed. Read [TL-203](../TL-203/business-flows-plan.md) for the current screens before using this document.

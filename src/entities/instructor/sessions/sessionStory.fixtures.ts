@@ -10,17 +10,13 @@ import type { AssessmentSource } from "@/entities/learning/assessment/assessment
 import {
   ATTEMPT_STATES,
   MOCK_NETWORK,
+  SESSION_LATE_POLICIES,
   SUBMIT_KINDS,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
-import {
-  WEB_KEY_TERMS,
-  WRITING_KEY_TERMS,
-  withKeyTerms,
-} from "@/entities/learning/assessment/examKeyTerms.fixtures";
 import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { CLIENT_DEVICE_TYPES, type ClientLabel } from "@/shared/lib/clientLabel";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
-import { scorePoints } from "@/entities/learning/assessment/scoring";
+import { allocateScorePoints, scorePoints } from "@/entities/learning/assessment/scoring";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { resolveQuestionRevision } from "../questions/questionAuthoring.selectors";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
@@ -75,7 +71,7 @@ export const STORY_IDS = {
   CLASS_READING: "personal-class-reading",
 } as const;
 
-export const SAMPLE_REASON = "Sample data";
+export const SAMPLE_REASON = "Dữ liệu mẫu";
 const EVENING_MEMBERS = [
   { id: "1021", name: "Hana Kim" },
   { id: "1022", name: "Diego Alvarez" },
@@ -151,6 +147,8 @@ export function withExam(
   actor: InstructorActor,
 ): { model: InstructorModel; source: AssessmentSource } {
   const draft = parseExamText(exam.text);
+  // The sample texts set no total, so it is shared out evenly, as the builder's points dialog does.
+  const shares = allocateScorePoints(exam.totalPoints, draft.questions.length) ?? [];
   const result = saveExamAssessment(
     model,
     {
@@ -160,8 +158,7 @@ export function withExam(
       expectedRevision: 0,
       title: exam.title,
       subject: exam.subject,
-      totalPoints: exam.totalPoints,
-      questions: draft.questions,
+      questions: draft.questions.map((question, index) => ({ ...question, points: shares[index] ?? 0 })),
     },
     actor,
   );
@@ -326,7 +323,8 @@ export function withReadingExam(
 export function settingsFor(
   name: string,
   mode: SessionSettings["mode"],
-  window: { opensAt: string; closesAt: string; dueAt?: string },
+  window: Pick<SessionSettings, "opensAt" | "closesAt"> &
+    Partial<Pick<SessionSettings, "dueAt" | "lateSubmission">>,
 ): SessionSettings {
   return { ...defaultSessionSettings(name), ...sessionModePreset(mode), ...window };
 }
@@ -648,13 +646,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   };
   const web = withExam(model, SAMPLE_EXAMS.WEB, STORY_IDS.WEB_BANK, actor);
   const grammar = withExam(web.model, SAMPLE_EXAMS.GRAMMAR, STORY_IDS.GRAMMAR_BANK, actor);
-  model = withKeyTerms(
-    grammar.model,
-    web.source.assessmentId,
-    WEB_KEY_TERMS,
-    // Written before the first round of the exam closes, so a term is never newer than the results it follows.
-    { ...actor, now: "2026-11-20T09:00:00Z" },
-  );
+  model = grammar.model;
 
   // Class A, midterm: closed, scores in four bands, one learner absent, results released.
   const midterm = create(
@@ -739,10 +731,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
 
   // The student chain: Minh Anh has work to do, a result with feedback, and a missed round behind her.
   const writing = withWritingExam(model, STORY_IDS.GRAMMAR_BANK, actor);
-  model = withKeyTerms(writing.model, writing.source.assessmentId, WRITING_KEY_TERMS, {
-    ...actor,
-    now: "2026-11-24T09:00:00Z",
-  });
+  model = writing.model;
   const unitCheck = create(
     model,
     writing.source,
@@ -812,6 +801,10 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   return addReadingClubRounds(model, web.source, grammar.source, actor);
 }
 
+/** Shortly before "now", so the bell shows an exam reminder next to the one for the video lesson. */
+const QUIZ_REMINDED_AT = "2026-12-03T01:10:00Z";
+const QUIZ_REMINDER_TEXT = "Cả lớp nhớ làm đề thứ Bảy nhé, mình sẽ chữa bài ngay sau hạn nộp.";
+
 // Minh Anh's second class: a released result, a quiz still to do and a test on the calendar.
 function addReadingClubRounds(
   base: InstructorModel,
@@ -826,12 +819,15 @@ function addReadingClubRounds(
     settingsFor("Web fundamentals · reading check", SESSION_MODES.EXAM, {
       opensAt: "2026-11-21T02:00:00Z",
       closesAt: "2026-11-21T04:00:00Z",
+      // Minh Anh and two classmates hand in after this, so both sides show a late paper.
+      dueAt: "2026-11-21T03:00:00Z",
+      lateSubmission: SESSION_LATE_POLICIES.UNTIL_CLOSE,
     }),
     actor,
   );
   let model = step(check.model, check.id, A.OPEN, actor);
   model = withAttempts(model, check.id, {
-    "1002": { kind: "submitted", correct: 12, at: "2026-11-21T02:50:00Z" },
+    "1002": { kind: "submitted", correct: 12, at: "2026-11-21T03:10:00Z" },
     "1021": { kind: "submitted", correct: 10, at: "2026-11-21T02:55:00Z" },
     "1025": { kind: "submitted", correct: 15, at: "2026-11-21T03:05:00Z" },
     "1026": { kind: "submitted", correct: 7, at: "2026-11-21T03:20:00Z" },
@@ -857,6 +853,19 @@ function addReadingClubRounds(
     "1021": { kind: "submitted", correct: 7, at: "2026-12-02T03:15:00Z" },
     "1025": { kind: "submitted", correct: 9, at: "2026-12-02T04:40:00Z" },
   });
+  model = run(
+    model,
+    {
+      sessionId: quiz.id,
+      expectedRevision: session(model, quiz.id).revision,
+      reason: "",
+      confirmed: true,
+      kind: A.REMIND,
+      studentIds: ["1002", "1026", "1027"],
+      text: QUIZ_REMINDER_TEXT,
+    },
+    { ...actor, now: QUIZ_REMINDED_AT },
+  );
 
   const term = create(
     model,

@@ -1,0 +1,58 @@
+{
+  "showStep": "Show me how",
+  "welcome": {
+    "title": "Welcome, {name}",
+    "value": {
+      "teacher": "Write an exam, assign it to a class, grade it and release the scores, all in one place.",
+      "student": "Take the exams your teacher gives you, see your scores and review new words, all in one place."
+    },
+    "start": "Take the quick tour",
+    "later": "Later"
+  },
+  "tour": {
+    "label": "Quick tour",
+    "count": "Step {current} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "done": "Done"
+  },
+  "steps": {
+    "class": {
+      "title": "Create a class",
+      "body": "Choose “Create new class” and give the class a name to get started."
+    },
+    "invite": {
+      "title": "Share the invite code",
+      "body": "Choose “Create invite code” and send the code to your students so they can join."
+    },
+    "exam": {
+      "title": "Write an exam",
+      "body": "Type or paste your questions and they are turned into an exam."
+    },
+    "assign": {
+      "title": "Assign it to a class",
+      "body": "Choose “Assign” to pick the class, the due date and the time limit."
+    },
+    "grade": {
+      "title": "Grade and release",
+      "body": "After grading, select students and release so they can see their scores."
+    },
+    "join": {
+      "title": "Join with an invite code",
+      "body": "Enter the invite code your teacher sent you here."
+    },
+    "take": {
+      "title": "Take the exam",
+      "body": "Exams from your teacher are on this page; open one to start."
+    },
+    "result": {
+      "title": "See your result",
+      "body": "Your score and feedback appear here once your teacher releases them."
+    },
+    "words": {
+      "title": "Review your words",
+      "body": "Open “Vocabulary” to see and review the words you saved."
+    }
+  }
+}

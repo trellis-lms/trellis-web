@@ -72,11 +72,23 @@ export function publishStandaloneAssessment(
   if (
     entries.some(
       (item) =>
-        !item || item.question.bankId !== bank.id || validateQuestionPayload(item.revision.payload) !== null,
+        !item ||
+        // An exam is filed in one bank but may use any question its author can write.
+        !model.questionBanks.some(
+          (from) =>
+            from.id === item.question.bankId && canWriteQuestionBank(actor.persona, from, actor.userId),
+        ) ||
+        validateQuestionPayload(item.revision.payload) !== null,
     )
   )
     return { ok: false, error: E.REQUIRED };
-  const allocation = allocateScorePoints(command.totalPoints, entries.length);
+  // Points set question by question are kept as they are; only a bare total is split.
+  const allocation = command.questionPoints
+    ? command.questionPoints.length === entries.length &&
+      command.questionPoints.every((points) => (scoreUnits(points) ?? 0) > 0)
+      ? command.questionPoints
+      : null
+    : allocateScorePoints(command.totalPoints, entries.length);
   if (!allocation) return { ok: false, error: E.REQUIRED };
   if (
     entries.some((item) => item?.revision.payload.kind === QUESTION_KINDS.ESSAY) &&
@@ -112,8 +124,6 @@ export function publishStandaloneAssessment(
     ownerId: actor.userId,
     scope: bank.scope,
     revision: number,
-    keyTerms: current?.keyTerms ?? [],
-    keyTermSequence: current?.keyTermSequence ?? 0,
     revisions: [
       ...(current?.revisions ?? []),
       {

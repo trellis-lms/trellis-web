@@ -7,4 +7,3 @@ export const GRADING_ERRORS = {
 } as const;
 export const GRADING_MIN_SCORE = 0;
 export const GRADING_MANUAL_ASSESSMENT_ID = "chinese-manual-writing";
-export const GRADING_AUTHOR = "Noor Ali";

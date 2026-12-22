@@ -6,14 +6,15 @@
  * screens use. Replaced by the real contracts when they land.
  */
 import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
-import { INTEGRITY_KINDS, SUBMIT_KINDS } from "@/entities/learning/assessment/assessmentRuntime.constants";
-import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
+import {
+  INTEGRITY_KINDS,
+  SESSION_LATE_POLICIES,
+  SUBMIT_KINDS,
+} from "@/entities/learning/assessment/assessmentRuntime.constants";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { applyPersonalClassCommand } from "../groups/personalClass.preview";
 import { CLASS_INVITATION_STATES, PERSONAL_CLASS_ACTIONS } from "../groups/teachingGroups.constants";
-import { LEARNER_ACTIONS } from "../learners/learnerManagement.constants";
-import { withActivity } from "../learners/learnerManagement.preview";
 import {
   INSTRUCTOR_NOW,
   INSTRUCTOR_OUTCOMES,
@@ -23,6 +24,7 @@ import {
 import type { InstructorActor, InstructorModel, SampleOwner } from "../model/instructor.types";
 import type { ClassInvitation, TeachingCohort } from "../groups/teachingGroups.types";
 import { SESSION_ACTIONS as A, SESSION_MODES } from "./assessmentSession.constants";
+import { seatInOpenRounds } from "./sessionRoster.preview";
 import {
   STORY_IDS,
   WRITING_EXAM,
@@ -40,6 +42,7 @@ export const CLASSROOM_IDS = {
   CLASS_IT: "personal-class-it10",
   CLASS_IELTS: "personal-class-ielts",
   CLASS_MATH: "personal-class-math9",
+  CLASS_READING: STORY_IDS.CLASS_READING,
   MATH_BANK: "bank-math-9",
   VOCABULARY_BANK: "bank-english-vocabulary",
   NETWORKS_BANK: "bank-it-networks",
@@ -47,9 +50,10 @@ export const CLASSROOM_IDS = {
   IELTS_WRITING_ROUND: "session-16",
 } as const;
 
-const SUSPEND_REASONS = {
-  OMAR: "Nghỉ ốm dài ngày, phụ huynh xin tạm dừng.",
-  TUAN: "Tạm dừng đến khi hoàn tất học phí kỳ này.",
+/** Closed rounds that video lessons end with, so a lesson can show a student who missed its exam. */
+export const CLOSED_QUIZ_NAMES = {
+  IELTS: "English vocabulary · Unit 5 quiz",
+  READING: "English vocabulary · Sintel quiz",
 } as const;
 /** A student who sits a second class: the same person must read as one row on the Students page. */
 const SHARED_MEMBERS = {
@@ -126,19 +130,6 @@ function writingSource(model: InstructorModel): AssessmentSource {
   const revision = definition?.revisions.at(-1);
   if (!definition || !revision) throw new Error("Missing sample writing exam");
   return { kind: SOURCE.STANDALONE, assessmentId: definition.id, pinnedRevisionId: revision.id };
-}
-
-function suspend(model: InstructorModel, id: string, name: string, reason: string): InstructorModel {
-  return withActivity(
-    { ...model, suspendedLearners: [...model.suspendedLearners, { id, reason }] },
-    {
-      action: LEARNER_ACTIONS.SUSPEND,
-      actor: EXAMPLE_TEACHER.name,
-      target: name,
-      reason,
-      outcome: "success",
-    },
-  );
 }
 
 export function addClassroomStory(base: InstructorModel, owner: SampleOwner): InstructorModel {
@@ -347,10 +338,12 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
     model,
     vocabulary.source,
     CLASSROOM_IDS.CLASS_IELTS,
-    settingsFor("English vocabulary · Unit 5 quiz", SESSION_MODES.HOMEWORK, {
+    settingsFor(CLOSED_QUIZ_NAMES.IELTS, SESSION_MODES.HOMEWORK, {
       opensAt: "2026-11-27T01:00:00Z",
       closesAt: "2026-12-01T15:00:00Z",
-      dueAt: "2026-12-01T15:00:00Z",
+      // Two students hand in after this, so the round shows a late paper.
+      dueAt: "2026-11-28T15:00:00Z",
+      lateSubmission: SESSION_LATE_POLICIES.UNTIL_CLOSE,
     }),
     actor,
   );
@@ -439,12 +432,33 @@ export function addClassroomStory(base: InstructorModel, owner: SampleOwner): In
     ),
   );
 
+  // The exam of a finished video lesson in the reading club: Minh Anh did the lesson but missed this.
+  const sintelQuiz = create(
+    model,
+    vocabulary.source,
+    CLASSROOM_IDS.CLASS_READING,
+    settingsFor(CLOSED_QUIZ_NAMES.READING, SESSION_MODES.HOMEWORK, {
+      opensAt: "2026-11-24T01:00:00Z",
+      closesAt: "2026-11-30T15:00:00Z",
+    }),
+    actor,
+  );
+  model = step(sintelQuiz.model, sintelQuiz.id, A.OPEN, actor);
+  model = withAttempts(model, sintelQuiz.id, {
+    "1002": { kind: "absent" },
+    "1021": { kind: "submitted", correct: 9, at: "2026-11-27T13:10:00Z" },
+    "1025": { kind: "submitted", correct: 7, at: "2026-11-28T09:30:00Z" },
+    "1026": { kind: "absent" },
+    "1027": { kind: "absent" },
+  });
+  model = step(model, sintelQuiz.id, A.CLOSE, actor);
+
   return withRosterChanges(model, actor);
 }
 
 /** Late joiners, a student who left and two suspended students, after the rounds so no old roster shifts. */
 function withRosterChanges(base: InstructorModel, actor: InstructorActor): InstructorModel {
-  let model: InstructorModel = {
+  const joined: InstructorModel = {
     ...base,
     teachingCohorts: base.teachingCohorts.map((cohort) =>
       cohort.id === STORY_IDS.CLASS_FOUNDATIONS
@@ -452,6 +466,7 @@ function withRosterChanges(base: InstructorModel, actor: InstructorActor): Instr
         : cohort,
     ),
   };
+  let model = seatInOpenRounds(joined, STORY_IDS.CLASS_FOUNDATIONS, LATE_JOINER.id, INSTRUCTOR_NOW);
   const evening = model.teachingCohorts.find((item) => item.id === STORY_IDS.CLASS_EVENING);
   if (!evening) throw new Error("Missing sample class");
   model = unwrap(
@@ -466,7 +481,5 @@ function withRosterChanges(base: InstructorModel, actor: InstructorActor): Instr
       actor,
     ),
   );
-  model = suspend(model, SHARED_MEMBERS.OMAR.id, SHARED_MEMBERS.OMAR.name, SUSPEND_REASONS.OMAR);
-  model = suspend(model, "1044", "Đỗ Anh Tuấn", SUSPEND_REASONS.TUAN);
   return model;
 }

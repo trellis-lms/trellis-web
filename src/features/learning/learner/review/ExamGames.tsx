@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -21,9 +21,10 @@ import { learnerMemberId } from "@/entities/learning/preview/learnerPreview.cons
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
-import { Gamepad2, Layers, ListChecks, Maximize, Minimize, Timer, Trophy, X } from "@/ui/icons/lucide";
+import { Gamepad2, ListChecks, Trophy } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { ColorBlocks } from "@/features/learning/shared/games/ColorBlocks";
+import { GamePanel } from "@/features/learning/shared/games/GamePanel";
+import { PANEL_LOOK } from "@/features/learning/shared/games/panelLook";
 
 // The games and their motion library load when a student starts one, not with the review page.
 const TimeAttackGame = dynamic(
@@ -36,11 +37,11 @@ const ExamCardPractice = dynamic(() => import("./ExamCardPractice").then((mod) =
   ssr: false,
 });
 
-/** Each game keeps the colour it has in the exam builder, so a teacher and a student see the same game. */
 const GAME_LOOK = {
-  [REVIEW_GAMES.RACE]: { icon: Timer, tile: "bg-tint-amber", ink: "text-warning" },
-  [REVIEW_GAMES.CARDS]: { icon: Layers, tile: "bg-tint-mint", ink: "text-success" },
+  [REVIEW_GAMES.RACE]: PANEL_LOOK.RACE,
+  [REVIEW_GAMES.CARDS]: PANEL_LOOK.CARDS,
 } as const;
+const PICKER_LOOK = { icon: ListChecks, tile: "bg-surface", ink: "text-fg-muted" } as const;
 
 type Panel = { roundId: string; game: ReviewGame | null; keys: string[] };
 
@@ -59,40 +60,12 @@ export function ExamGames() {
   // Kept per paper while the student stays on the page, so "play again" and coming back reuse it.
   const [selections, setSelections] = useState<ReadonlyMap<string, ReviewSelection>>(new Map());
   const [error, setError] = useState<InstructorError | null>(null);
-  const [isFull, setIsFull] = useState(false);
-  // Esc leaves the browser's full screen; the panel follows it back to its place on the page.
-  useEffect(() => {
-    const sync = () => {
-      if (!document.fullscreenElement) setIsFull(false);
-    };
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
   if (!runtime || !preview) return null;
   const decks = examReviewDecks(runtime.deliveries);
   const best = bestRaceScores(preview.model.reviewGameRuns, learnerMemberId(preview.learnerIdentity.id));
   const deck = panel ? decks.find((item) => item.roundId === panel.roundId) : undefined;
 
-  /**
-   * The whole page goes full screen and the panel covers it, rather than the panel alone: confetti
-   * draws on the page, and a full-screen element would hide it.
-   */
-  function toggleFull() {
-    if (isFull) {
-      setIsFull(false);
-      if (document.fullscreenElement) void document.exitFullscreen();
-      return;
-    }
-    setIsFull(true);
-    // Embedded frames may refuse full screen; the panel still covers the page then.
-    document.documentElement.requestFullscreen?.().catch(() => undefined);
-  }
-
   function show(next: Panel | null) {
-    if (!next) {
-      setIsFull(false);
-      if (document.fullscreenElement) void document.exitFullscreen();
-    }
     setPanel(next);
     setError(null);
     // The panel replaces the deck list in place; bring its top into view on a long review page.
@@ -109,7 +82,7 @@ export function ExamGames() {
   }
 
   const playing = panel?.game && deck ? { game: panel.game, deck: narrowDeck(deck, panel.keys) } : null;
-  const look = playing ? GAME_LOOK[playing.game] : null;
+  const look = playing ? GAME_LOOK[playing.game] : PICKER_LOOK;
 
   return (
     <section ref={section} className="min-w-0 scroll-mt-4 space-y-3">
@@ -119,90 +92,40 @@ export function ExamGames() {
       </div>
 
       {panel && deck ? (
-        <div
-          className={cn(
-            "relative isolate min-w-0 bg-canvas",
-            isFull
-              ? "fixed inset-0 z-dialog overflow-y-auto"
-              : "overflow-hidden rounded-card border border-border",
-          )}
+        <GamePanel
+          look={look}
+          title={playing ? t(`${playing.game}.name`) : t("picker.title")}
+          note={playing ? t("playingCount", { name: deck.name, count: panel.keys.length }) : deck.name}
+          closeLabel={playing ? t("leave") : t("picker.close")}
+          onClose={() => show(playing ? { ...panel, game: null } : null)}
         >
-          <ColorBlocks />
-          <div
-            className={cn(
-              "relative flex min-w-0 flex-col gap-4 p-4 lg:p-6",
-              // Enlarged, the board sits in a readable column in the middle of the screen.
-              isFull && "mx-auto min-h-full w-full max-w-5xl justify-center py-10",
-            )}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="flex min-w-0 items-center gap-3">
-                <span
-                  className={cn(
-                    "flex size-10 shrink-0 items-center justify-center rounded-control",
-                    look ? look.tile : "bg-surface",
-                  )}
-                >
-                  <Icon
-                    icon={look ? look.icon : ListChecks}
-                    size="md"
-                    className={look ? look.ink : "text-fg-muted"}
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-semibold break-words">
-                    {playing ? t(`${playing.game}.name`) : t("picker.title")}
-                  </span>
-                  <span className="block text-xs break-words text-fg-muted">
-                    {playing ? t("playingCount", { name: deck.name, count: panel.keys.length }) : deck.name}
-                  </span>
-                </span>
-              </span>
-              <span className="flex gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  label={isFull ? t("shrink") : t("enlarge")}
-                  icon={<Icon icon={isFull ? Minimize : Maximize} size="sm" />}
-                  onClick={toggleFull}
-                />
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  label={playing ? t("leave") : t("picker.close")}
-                  icon={<Icon icon={X} size="sm" />}
-                  onClick={() => show(playing ? { ...panel, game: null } : null)}
-                />
-              </span>
-            </div>
-            {error ? (
-              <p className="text-sm text-danger">
-                {t(error === INSTRUCTOR_ERRORS.NOT_FOUND ? "errors.notFound" : "errors.failure")}
-              </p>
-            ) : null}
-            {playing ? (
-              playing.game === REVIEW_GAMES.RACE ? (
-                <TimeAttackGame
-                  key={panel.keys.join()}
-                  items={playing.deck.items}
-                  best={best.get(deck.roundId) ?? 0}
-                  onFinish={(score) => {
-                    void record(deck.roundId, score);
-                  }}
-                />
-              ) : (
-                <ExamCardPractice key={panel.keys.join()} cards={playing.deck.cards} />
-              )
-            ) : (
-              <ReviewPicker
-                deck={deck}
-                selection={selections.get(deck.roundId) ?? initialSelection(deck)}
-                onChange={(selection) => setSelections(new Map(selections).set(deck.roundId, selection))}
-                onPlay={(game, keys) => show({ roundId: deck.roundId, game, keys })}
+          {error ? (
+            <p className="text-sm text-danger">
+              {t(error === INSTRUCTOR_ERRORS.NOT_FOUND ? "errors.notFound" : "errors.failure")}
+            </p>
+          ) : null}
+          {playing ? (
+            playing.game === REVIEW_GAMES.RACE ? (
+              <TimeAttackGame
+                key={panel.keys.join()}
+                items={playing.deck.items}
+                best={best.get(deck.roundId) ?? 0}
+                onFinish={(score) => {
+                  void record(deck.roundId, score);
+                }}
               />
-            )}
-          </div>
-        </div>
+            ) : (
+              <ExamCardPractice key={panel.keys.join()} cards={playing.deck.cards} />
+            )
+          ) : (
+            <ReviewPicker
+              deck={deck}
+              selection={selections.get(deck.roundId) ?? initialSelection(deck)}
+              onChange={(selection) => setSelections(new Map(selections).set(deck.roundId, selection))}
+              onPlay={(game, keys) => show({ roundId: deck.roundId, game, keys })}
+            />
+          )}
+        </GamePanel>
       ) : decks.length ? (
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {decks.map((item) => {

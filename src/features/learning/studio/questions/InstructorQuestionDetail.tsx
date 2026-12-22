@@ -24,6 +24,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { QuestionAuthoringForm } from "@/features/learning/shared/content/QuestionAuthoringForm";
 import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
+import { TrailName } from "@/shared/navigation/TrailName";
 const ActionDialog = dynamic(() =>
   import("./QuestionActionDialog").then((module) => module.QuestionActionDialog),
 );
@@ -70,6 +71,7 @@ export function InstructorQuestionDetail({ questionId }: { questionId: string })
     <div className="flex min-w-0 flex-col gap-5">
       <header>
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioQuestionBank} />
+        <TrailName name={t("detailTitle")} />
         <h1 className="mt-4 text-2xl font-semibold">{t("detailTitle")}</h1>
         <p className="mt-1 text-sm text-fg-muted">
           {preview.model.questionBanks.find((bank) => bank.id === question.bankId)?.name}
@@ -218,8 +220,11 @@ export function InstructorNewQuestion() {
       item.id === preview.selectedBanks.teaching &&
       canWriteQuestionBank(preview.persona, item, preview.userId),
   );
+  const hasBank = preview.model.questionBanks.some((item) =>
+    canWriteQuestionBank(preview.persona, item, preview.userId),
+  );
   if (
-    !bank ||
+    (!bank && hasBank) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
   )
@@ -236,6 +241,7 @@ export function InstructorNewQuestion() {
     <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5">
       <header>
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioQuestionBank} />
+        <TrailName name={t("createTitle")} />
         <h1 className="mt-4 text-2xl font-semibold">{t("createTitle")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{t("subsetNote")}</p>
       </header>

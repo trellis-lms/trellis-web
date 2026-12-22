@@ -10,9 +10,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   roles: "/admin-preview/roles",
   permissions: "/admin-preview/permissions",
   grants: "/admin-preview/grants",
-  organizations: "/admin-preview/organizations",
-  cohorts: "/admin-preview/cohorts",
-  courses: "/admin-preview/courses",
   audit: "/admin-preview/audit",
   privacy: "/admin-preview/privacy-requests",
   settings: "/admin-preview/settings",
@@ -21,6 +18,7 @@ export const ADMIN_PREVIEW_ROUTES = {
   events: "/admin-preview/operations/events",
   operations: "/admin-preview/operations",
   ai: "/admin-preview/ai",
+  captionSources: "/admin-preview/caption-sources",
   aiProviders: "/admin-preview/ai/providers",
   aiBudgets: "/admin-preview/ai/budgets",
   aiUsage: "/admin-preview/ai/usage",
@@ -33,9 +31,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   projections: "/admin-preview/operations/projections",
   event: (eventId: string) => fillPath("/admin-preview/operations/events/:eventId", { eventId }),
   job: (jobId: string) => fillPath("/admin-preview/operations/jobs/:jobId", { jobId }),
-  organization: (resourceId: string) => fillPath("/admin-preview/organizations/:resourceId", { resourceId }),
-  cohort: (resourceId: string) => fillPath("/admin-preview/cohorts/:resourceId", { resourceId }),
-  course: (resourceId: string) => fillPath("/admin-preview/courses/:resourceId", { resourceId }),
   privacyRequest: (requestId: string) =>
     fillPath("/admin-preview/privacy-requests/:requestId", { requestId }),
   announcement: (announcementId: string) =>

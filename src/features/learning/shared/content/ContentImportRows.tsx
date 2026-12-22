@@ -5,6 +5,17 @@ import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Button } from "@astryxdesign/core/Button";
 import type { ImportCandidate, ImportRepair } from "@/entities/learning/contentImport/contentImport.types";
+/** The text parser names a place "line 7/answer"; JSON paths are the author's own and stay as written. */
+const TEXT_LINE_LOCATION = /^line (\d+)/;
+
+export function useImportLocation() {
+  const t = useTranslations("importFirst.import");
+  return (location: string) => {
+    const line = TEXT_LINE_LOCATION.exec(location)?.[1];
+    return line ? t("atLine", { line: Number(line) }) : location;
+  };
+}
+
 export function ContentImportRows({
   rows,
   selected,
@@ -21,7 +32,8 @@ export function ContentImportRows({
   sourceRevision: number;
 }) {
   const t = useTranslations("importFirst.import"),
-    tQuestions = useTranslations("instructor.questions");
+    tQuestions = useTranslations("instructor.questions"),
+    locationLabel = useImportLocation();
   return (
     <ol className="min-w-0 divide-y divide-border">
       {rows.map((row) => (
@@ -32,7 +44,8 @@ export function ContentImportRows({
             onChange={(checked) => onSelect(row.id, Boolean(checked))}
           />
           <p className="text-xs break-all text-fg-muted">
-            {row.location} · {row.payload ? tQuestions(`kinds.${row.payload.kind}`) : t("unknownKind")}
+            {locationLabel(row.location)} ·{" "}
+            {row.payload ? tQuestions(`kinds.${row.payload.kind}`) : t("unknownKind")}
           </p>
           {row.payload?.passage ? (
             <blockquote className="rounded-control bg-canvas p-3 text-sm whitespace-pre-wrap">
@@ -44,12 +57,14 @@ export function ContentImportRows({
           </p>
           {row.payload ? (
             <p className="text-xs text-fg-muted">
-              {t("rowMeta", {
-                points: row.payload.points,
-                subject: row.payload.subject ?? "",
-                topic: row.payload.topic ?? "",
-                language: row.payload.contentLanguage ?? "",
-              })}
+              {[
+                t("rowPoints", { points: row.payload.points }),
+                row.payload.subject,
+                row.payload.topic,
+                row.payload.contentLanguage,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
           ) : null}
           {row.answerSources.length ? (
@@ -66,7 +81,7 @@ export function ContentImportRows({
             <ul className="space-y-1 text-xs text-danger">
               {row.issues.map((issue, i) => (
                 <li key={i}>
-                  {t(`errors.${issue.code}`)} · {issue.location}
+                  {t(`errors.${issue.code}`)} · {locationLabel(issue.location)}
                 </li>
               ))}
             </ul>

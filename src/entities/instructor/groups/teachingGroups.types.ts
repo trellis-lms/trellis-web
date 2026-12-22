@@ -1,7 +1,9 @@
-import type { Cohort } from "@/entities/adminWorkspace/adminWorkspace.types";
 import type { InstructorScope } from "../model/instructor.types";
 import type { PERSONAL_CLASS_ACTIONS, CLASS_INVITATION_STATES } from "./teachingGroups.constants";
-export type TeachingCohort = Pick<Cohort, "id" | "name" | "instructorId"> & {
+export type TeachingCohort = {
+  id: string;
+  name: string;
+  instructorId: string;
   scope: InstructorScope;
   personal: {
     description: string;
@@ -35,6 +37,7 @@ export type PersonalClassCommand =
           description: string;
         }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.ARCHIVE }
+      | { kind: typeof PERSONAL_CLASS_ACTIONS.RESTORE }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.INVITE }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.REVOKE_INVITE; invitationId: string }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.REMOVE_MEMBER; memberId: string }

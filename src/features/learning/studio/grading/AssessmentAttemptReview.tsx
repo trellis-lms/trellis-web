@@ -7,7 +7,13 @@ import {
   canReadReviewAttempt,
   attemptScore,
 } from "@/entities/instructor/assessmentReview/assessmentReview.preview";
-import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import {
+  deliverySnapshot,
+  questionMaximum,
+} from "@/entities/learning/assessment/assessmentDelivery.selectors";
+import { countedAttempt } from "@/entities/learning/assessment/countedAttempt.selectors";
+import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
 import { resolveStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import { canReadSubmission, gradeTotal } from "@/entities/instructor/grading/grading.preview";
 import { instructorCan } from "@/entities/instructor/model/instructor.preview";
@@ -18,6 +24,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { AttemptRecordSection } from "./AttemptRecordSection";
 import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
+import { TrailName } from "@/shared/navigation/TrailName";
 export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const t = useTranslations("instructor.assessments"),
     tRoot = useTranslations("instructor"),
@@ -26,6 +33,20 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
   const own = preview.model.assessmentAttempts.filter((item) =>
     canReadReviewAttempt(preview.model, preview.persona, item),
   );
+  /** Only worth marking where the student has more than one paper in the round. */
+  const isCounted = (item: (typeof own)[number]) => {
+    const papers = preview.model.assessmentAttempts.filter(
+      (other) =>
+        other.sessionId === item.sessionId &&
+        other.learnerUserId === item.learnerUserId &&
+        (other.state ?? ATTEMPT_STATES.SUBMITTED) === ATTEMPT_STATES.SUBMITTED,
+    );
+    const counted = countedAttempt(papers, (paper) => {
+      const result = attemptScore(preview.model, paper);
+      return result.pending ? null : result.score;
+    });
+    return papers.length > 1 && counted?.id === item.id;
+  };
   const attempt = own.find((item) => item.id === attemptId);
   if (!attemptId)
     return (
@@ -40,7 +61,10 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={item.learnerName} size="md" />
                   <div>
-                    <h2 className="font-semibold">{item.learnerName}</h2>
+                    <h2 className="flex flex-wrap items-center gap-2 font-semibold">
+                      {item.learnerName}
+                      {isCounted(item) ? <CountedScoreBadge /> : null}
+                    </h2>
                     <p className="mt-1 text-xs text-fg-muted">
                       {formatDateTime(item.submittedAt ?? "", locale)}
                     </p>
@@ -69,7 +93,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
     return <EmptyState title={tRoot("states.notFound")} description={tRoot("states.notFoundDescription")} />;
   const result = attemptScore(preview.model, attempt);
   const session = preview.model.assessmentSessions.find((item) => item.id === attempt.sessionId);
-  const assessment = session ? deliverySnapshot(preview.model, session) : null;
+  const snapshot = session ? deliverySnapshot(preview.model, session) : null;
   const edition = session
     ? resolveStandaloneAssessment(preview.model, session.source)?.revision.number
     : null;
@@ -82,8 +106,9 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
         href={STUDIO_ROUTES.studioAttemptReviews}
       />
       <header className="rounded-card border border-border bg-info-subtle p-5">
+        <TrailName name={attempt.learnerName} />
         <h1 className="text-2xl font-semibold">{attempt.learnerName}</h1>
-        <p className="mt-2 text-sm">{assessment?.title}</p>
+        <p className="mt-2 text-sm">{snapshot?.title}</p>
         <p className="mt-1 text-xs text-fg-muted">
           {t("pinnedVersion", { number: edition ?? 1 })} · {formatDateTime(attempt.submittedAt ?? "", locale)}
         </p>
@@ -93,6 +118,11 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
             count: result.pending,
           })}
         </p>
+        {isCounted(attempt) ? (
+          <p className="mt-2">
+            <CountedScoreBadge />
+          </p>
+        ) : null}
         <p className="mt-2 text-xs text-fg-muted">{t("reviewNote")}</p>
       </header>
       <AttemptRecordSection attempt={attempt} />
@@ -107,13 +137,15 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
           );
           const grade = manual?.grades.at(-1);
           const points = manual ? (grade ? gradeTotal(grade) : null) : answer.points;
+          const max = questionMaximum(preview.model, snapshot, answer.revisionId);
           return (
             <li key={answer.revisionId} className="min-w-0 rounded-card border border-border bg-surface p-5">
               <p className="mb-3 text-xs font-semibold text-fg-brand">
-                {t("questionNumber", { number: index + 1, points: entry.revision.payload.points })}
+                {t("questionNumber", { number: index + 1, points: max })}
               </p>
               <QuestionPayloadView
                 payload={entry.revision.payload}
+                points={max}
                 showAnswers={instructorCan(preview.persona, C.ANSWER_READ)}
               />
               <h3 className="mt-5 text-sm font-semibold">{t("learnerAnswer")}</h3>
@@ -129,9 +161,7 @@ export function AssessmentAttemptReview({ attemptId }: { attemptId?: string }) {
                   t("unanswered")}
               </p>
               <p className="mt-3 text-sm font-semibold">
-                {points === null
-                  ? t("manualPending")
-                  : t("scoreValue", { score: points, max: entry.revision.payload.points })}
+                {points === null ? t("manualPending") : t("scoreValue", { score: points, max })}
               </p>
               {manual ? (
                 <Button

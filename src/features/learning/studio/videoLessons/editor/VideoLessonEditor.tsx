@@ -1,184 +1,223 @@
 "use client";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { AlertDialog } from "@astryxdesign/core/AlertDialog";
+import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
-import { FileInput } from "@astryxdesign/core/FileInput";
-import { Selector } from "@astryxdesign/core/Selector";
-import { TextInput } from "@astryxdesign/core/TextInput";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
+import type { Locale } from "@/i18n/routing";
 import { useRouter } from "@/i18n/navigation";
-import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
-import { EXAMPLE_VIDEO_IDS, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
-import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
-import { parseCaptionFile } from "@/entities/learning/videoStudy/videoStudy.vtt";
+import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import { VIDEO_LESSON_ACTIONS } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
-  draftFromCaptions,
-  draftFromTranscript,
-} from "@/entities/instructor/videoLessons/videoLessons.drafts";
-import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
-import type { InstructorError } from "@/entities/instructor/model/instructor.types";
+  findVideoLesson,
+  studentsWorkingOn,
+  videoLessonErrorKey,
+} from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import {
+  PLAYER_ERROR_KINDS,
+  useYouTubePlayer,
+} from "@/features/learning/learner/video/hooks/useYouTubePlayer";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { formatTime } from "@/shared/lib/format";
+import { ArrowLeft, Send } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
-import { LessonContentForm } from "./LessonContentForm";
+import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
+import { EDITOR_TABS, isEditorTab, type EditorTab } from "./lessonEditor.constants";
+import { LessonSourceCard } from "./LessonSourceCard";
+import { TranscriptTab } from "./TranscriptTab";
+import { useLessonDraft } from "./useLessonDraft";
+import { VocabularyTab } from "./VocabularyTab";
+import { TrailName } from "@/shared/navigation/TrailName";
 
-const FIELD_ERROR = "error" as const;
-const CAPTION_ACCEPT = ".vtt,.srt";
-/** Spoken languages a teacher can pick for an uploaded caption file. */
-const UPLOAD_LANGUAGES = [
-  CONTENT_LANGUAGES.EN,
-  CONTENT_LANGUAGES.ZH,
-  CONTENT_LANGUAGES.JA,
-  CONTENT_LANGUAGES.VI,
-];
-const SOURCE_ISSUES = {
-  INVALID: "invalidUrl",
-  NO_TRANSCRIPT: "noTranscript",
-  UNREADABLE: "uploadFailed",
-} as const;
-type SourceIssue = (typeof SOURCE_ISSUES)[keyof typeof SOURCE_ISSUES];
+const PLAY_ONCE = 1;
+const BANNER_STATUS = "info";
+const PANEL_ID = "lesson-editor-panel";
 
-/**
- * Two steps: a YouTube link becomes a transcript, then the teacher picks the key sentences and the
- * words. The mock knows the transcript of its sample videos; any other video needs a caption file.
- */
-export function VideoLessonEditor() {
-  const t = useTranslations("videoLessons.editor"),
-    tLanguages = useTranslations("videoStudy.languages"),
-    tErrors = useTranslations("videoLessons.errors");
-  const preview = useInstructorPreview(),
-    router = useRouter();
-  const [url, setUrl] = useState(""),
-    [issue, setIssue] = useState<SourceIssue | null>(null),
-    [pendingId, setPendingId] = useState<string | null>(null),
-    [language, setLanguage] = useState<string>(CONTENT_LANGUAGES.EN),
-    [file, setFile] = useState<File | null>(null),
-    [draft, setDraft] = useState<VideoLessonDraft | null>(null),
-    [generation] = useState(preview.generation),
-    [error, setError] = useState<InstructorError | null>(null);
-
-  function fetchTranscript(input: string) {
-    const videoId = parseYoutubeVideoId(input.trim());
-    setFile(null);
-    if (!videoId) {
-      setIssue(SOURCE_ISSUES.INVALID);
-      setPendingId(null);
-      return;
-    }
-    const view = findVideoFixture(videoId);
-    if (view) {
-      setIssue(null);
-      setDraft(draftFromTranscript(view));
-      return;
-    }
-    setIssue(SOURCE_ISSUES.NO_TRANSCRIPT);
-    setPendingId(videoId);
-  }
-
-  async function readCaptions(selected: File | File[] | null) {
-    const one = Array.isArray(selected) ? (selected[0] ?? null) : selected;
-    setFile(one);
-    if (!one || !pendingId) return;
-    const cues = parseCaptionFile(await one.text());
-    if (!cues.length) {
-      setIssue(SOURCE_ISSUES.UNREADABLE);
-      return;
-    }
-    setIssue(null);
-    setDraft(draftFromCaptions(pendingId, language, cues));
-  }
-
-  if (draft)
+/** Check what was picked for you, change a few things, then give it to a class. */
+export function VideoLessonEditor({ lessonId }: { lessonId: string }) {
+  const t = useTranslations("videoLessons.detail"),
+    preview = useInstructorPreview();
+  const lesson = findVideoLesson(preview.model, lessonId);
+  if (!lesson || lesson.ownerId !== preview.userId)
     return (
-      <LessonContentForm
-        draft={draft}
-        onChange={setDraft}
-        onChangeVideo={() => {
-          setDraft(null);
-          setError(null);
-        }}
-        error={error ? tErrors(videoLessonErrorKey(error)) : null}
-        onSave={() => {
-          const result = preview.applyVideoLesson(
-            { kind: VIDEO_LESSON_ACTIONS.CREATE, ...draft },
-            generation,
-          );
-          if (!result.ok) {
-            setError(result.error);
-            return;
-          }
-          const created = result.model.videoLessons[0];
-          router.push(
-            created ? STUDIO_ROUTES.studioVideoLesson(created.id) : STUDIO_ROUTES.studioVideoLessons,
-          );
-        }}
+      <EmptyState
+        title={t("notFoundTitle")}
+        description={t("notFoundNote")}
+        actions={<Button variant="secondary" label={t("toList")} href={STUDIO_ROUTES.studioVideoLessons} />}
       />
     );
+  return (
+    <>
+      <TrailName name={lesson.title || t("untitled")} />
+      <Editor key={lesson.id} lesson={lesson} />
+    </>
+  );
+}
+
+function Editor({ lesson }: { lesson: VideoLesson }) {
+  const t = useTranslations("videoLessons.editor"),
+    tErrors = useTranslations("videoLessons.errors"),
+    locale = useLocale() as Locale,
+    preview = useInstructorPreview(),
+    router = useRouter(),
+    showToast = useAppToast();
+  const { content, change, cancel, isDirty } = useLessonDraft(lesson);
+  const [tab, setTab] = useState<EditorTab>(EDITOR_TABS.TRANSCRIPT),
+    [isDiscarding, setDiscarding] = useState(false),
+    [error, setError] = useState<InstructorError | null>(null);
+  const player = useYouTubePlayer(content.videoId, t("playerLabel"));
+  const { isPlaying, positionMs } = player.state;
+  const working = lesson.isDraft ? 0 : studentsWorkingOn(preview.model, lesson, preview.classNow);
+  const savedAt = lesson.isDraft ? lesson.updatedAt : lesson.pending?.at;
+  const isBlocked = player.state.error === PLAYER_ERROR_KINDS.NOT_EMBEDDABLE;
+  const missing = !content.title.trim()
+    ? t("missing.title")
+    : !content.keyCueIndexes.length
+      ? t("missing.keys")
+      : null;
+  const canSave = !missing && !isBlocked;
+  const backHref = lesson.isDraft
+    ? STUDIO_ROUTES.studioVideoLessons
+    : STUDIO_ROUTES.studioVideoLesson(lesson.id);
+
+  function save(next: string) {
+    cancel();
+    const result = preview.applyVideoLesson(
+      { kind: VIDEO_LESSON_ACTIONS.SAVE, lessonId: lesson.id, content },
+      preview.generation,
+    );
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    if (next === STUDIO_ROUTES.studioVideoLesson(lesson.id)) showToast({ body: t("saved") });
+    router.push(next);
+  }
+
+  function discard() {
+    cancel();
+    preview.applyVideoLesson({ kind: VIDEO_LESSON_ACTIONS.DISCARD, lessonId: lesson.id }, preview.generation);
+    showToast({ body: t(lesson.isDraft ? "draftDeleted" : "changesDropped") });
+    router.push(backHref);
+  }
+
+  const playCue = (index: number) => {
+    const cue = content.cues[index];
+    if (cue) player.controls.playRange({ startMs: cue.startMs, endMs: cue.endMs, plays: PLAY_ONCE });
+  };
+  const nowPlaying = isPlaying
+    ? content.cues.findIndex((cue) => positionMs >= cue.startMs && positionMs < cue.endMs)
+    : -1;
 
   return (
-    <div className="flex max-w-2xl min-w-0 flex-col gap-6">
-      <header className="min-w-0">
-        <p className="text-xs font-semibold text-fg-muted">{t("stepSource")}</p>
-        <h1 className="mt-1 text-2xl font-semibold">{t("title")}</h1>
-        <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
-      </header>
-      <form
-        className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5"
-        onSubmit={(event) => {
-          event.preventDefault();
-          fetchTranscript(url);
-        }}
-      >
-        <TextInput
-          label={t("url")}
-          description={t("urlHint")}
-          value={url}
-          onChange={(value) => {
-            setUrl(value);
-            setIssue(null);
-          }}
-          status={issue === SOURCE_ISSUES.INVALID ? { type: FIELD_ERROR, message: t(issue) } : undefined}
+    <div className="flex min-w-0 flex-col gap-4">
+      <header className="flex min-w-0 flex-col items-start gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-ml-2"
+          icon={<Icon icon={ArrowLeft} size="sm" />}
+          label={t(lesson.isDraft ? "toList" : "toLesson")}
+          href={backHref}
         />
-        <span>
-          <Button type="submit" variant="primary" label={t("fetch")} />
-        </span>
-        <p className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
-          {t("samples")}
-          {EXAMPLE_VIDEO_IDS.map((videoId) => (
-            <Button
-              key={videoId}
-              size="sm"
-              variant="secondary"
-              label={findVideoFixture(videoId)?.source.title ?? videoId}
-              onClick={() => {
-                const link = `https://www.youtube.com/watch?v=${videoId}`;
-                setUrl(link);
-                fetchTranscript(link);
-              }}
-            />
-          ))}
-        </p>
-      </form>
-
-      {pendingId && issue !== SOURCE_ISSUES.INVALID ? (
-        <section className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5">
-          <p className="text-sm">{t("noTranscript")}</p>
-          <Selector
-            label={t("language")}
-            value={language}
-            onChange={setLanguage}
-            options={UPLOAD_LANGUAGES.map((value) => ({ value, label: tLanguages(value) }))}
-          />
-          <FileInput
-            label={t("upload")}
-            description={t("uploadHint")}
-            accept={CAPTION_ACCEPT}
-            value={file}
-            onChange={(selected) => void readCaptions(selected)}
-            status={issue === SOURCE_ISSUES.UNREADABLE ? { type: FIELD_ERROR, message: t(issue) } : undefined}
-          />
-        </section>
+        <h1 className="text-2xl font-semibold">{t(lesson.isDraft ? "titleNew" : "titleEdit")}</h1>
+        <p className="text-sm text-fg-muted">{t(lesson.isDraft ? "noteNew" : "noteEdit")}</p>
+      </header>
+      {working ? (
+        <Banner
+          status={BANNER_STATUS}
+          title={t("workingTitle", { count: working })}
+          description={t("workingNote")}
+        />
       ) : null}
+
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+        <LessonSourceCard content={content} onChange={change} player={player} />
+        <section className={PANEL_CLASS}>
+          <div className="px-4 pt-2">
+            <TabList
+              role="tablist"
+              hasDivider
+              value={tab}
+              onChange={(value) => {
+                if (isEditorTab(value)) setTab(value);
+              }}
+            >
+              <Tab
+                value={EDITOR_TABS.TRANSCRIPT}
+                label={t("tabs.transcript", { count: content.cues.length })}
+                panelId={PANEL_ID}
+              />
+              <Tab
+                value={EDITOR_TABS.WORDS}
+                label={t("tabs.words", { count: content.vocabulary.length })}
+                panelId={PANEL_ID}
+              />
+            </TabList>
+          </div>
+          <div id={PANEL_ID} role="tabpanel">
+            {tab === EDITOR_TABS.TRANSCRIPT ? (
+              <TranscriptTab content={content} onChange={change} nowPlaying={nowPlaying} onPlay={playCue} />
+            ) : (
+              <VocabularyTab content={content} onChange={change} onPlay={playCue} />
+            )}
+          </div>
+        </section>
+      </div>
+
+      <footer className="sticky bottom-0 z-sticky flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span aria-live="polite" className="text-fg-muted">
+            {isDirty
+              ? t("saving")
+              : savedAt
+                ? t("savedAt", { time: formatTime(savedAt, locale) })
+                : t("noChanges")}
+          </span>
+          {savedAt ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              label={t(lesson.isDraft ? "deleteDraft" : "dropChanges")}
+              onClick={() => setDiscarding(true)}
+            />
+          ) : null}
+          {error || missing || isBlocked ? (
+            <span role={error ? "alert" : undefined} className="text-danger">
+              {error ? tErrors(videoLessonErrorKey(error)) : (missing ?? t("blocked"))}
+            </span>
+          ) : null}
+        </div>
+        <span className="flex shrink-0 gap-2 *:grow sm:*:grow-0">
+          <Button
+            variant="secondary"
+            label={t("save")}
+            isDisabled={!canSave}
+            onClick={() => save(STUDIO_ROUTES.studioVideoLesson(lesson.id))}
+          />
+          <Button
+            variant="primary"
+            icon={<Icon icon={Send} size="sm" />}
+            label={t("saveAndAssign")}
+            isDisabled={!canSave}
+            onClick={() => save(STUDIO_ROUTES.studioAssignVideoLesson(lesson.id))}
+          />
+        </span>
+      </footer>
+      <AlertDialog
+        isOpen={isDiscarding}
+        onOpenChange={setDiscarding}
+        title={t(lesson.isDraft ? "deleteDraft" : "dropChanges")}
+        description={t(lesson.isDraft ? "deleteDraftNote" : "dropChangesNote")}
+        actionLabel={t(lesson.isDraft ? "deleteDraft" : "dropChanges")}
+        cancelLabel={t("cancel")}
+        onAction={discard}
+      />
     </div>
   );
 }

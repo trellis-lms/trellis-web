@@ -1,3 +1,4 @@
+import type { CreateQuestionBank } from "./questionBank.types";
 import type { InstructorModel, InstructorError } from "../model/instructor.types";
 import type { QUESTION_ACTIONS, QUESTION_ERRORS, QUESTION_USE_KINDS } from "./questionAuthoring.constants";
 export type QuestionAuthoringError = (typeof QUESTION_ERRORS)[keyof typeof QUESTION_ERRORS];
@@ -43,6 +44,8 @@ export type QuestionCommand =
   | {
       kind: typeof QUESTION_ACTIONS.CREATE;
       bankId?: string;
+      /** The bank to make for a teacher who has none yet, so their first question needs no setup. */
+      newBank?: CreateQuestionBank;
       creationKey: string;
       value: QuestionFormValue;
     }

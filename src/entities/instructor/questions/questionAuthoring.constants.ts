@@ -26,4 +26,3 @@ export const newQuestionDraftKey = (bankId: string | undefined) =>
   `${NEW_QUESTION_DRAFT_KEY}:${bankId ?? ""}`;
 
 /** Who the sample attributes a question edit to when no teacher name is known. */
-export const QUESTION_AUTHOR = "Noor Ali";

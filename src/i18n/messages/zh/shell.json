@@ -5,6 +5,7 @@
   "navLabel": "学习",
   "collapse": "收起侧边栏",
   "expand": "展开侧边栏",
+  "guide": "使用指南",
   "signOut": "退出登录",
   "currentArea": "当前模式",
   "areas": {
@@ -32,7 +33,8 @@
     "cohorts": "我的班级",
     "activity": "活动记录",
     "practiceLibrary": "词汇与语法",
-    "practiceReview": "复习",
+    "practiceReview": "卡片复习",
+    "selfStudy": "自主复习",
     "aiTutor": "AI Tutor",
     "pronunciation": "发音练习",
     "privacy": "数据选择",
@@ -51,20 +53,19 @@
     "adminRoles": "角色",
     "adminPermissions": "权限",
     "adminGrants": "角色分配",
-    "adminOrganizations": "组织",
-    "adminCourses": "课程治理",
     "adminAudit": "操作记录",
     "adminOperations": "系统运维",
     "adminProviders": "AI 服务与预算",
+    "adminCaptions": "字幕来源",
     "adminRuns": "AI 任务",
     "adminQuestions": "题目审核",
     "adminDatasets": "教学资料",
     "adminSettings": "平台设置",
-    "adminCohorts": "班级",
     "adminPrivacy": "隐私请求",
     "adminFlags": "功能开关",
     "adminAnnouncements": "平台公告",
-    "settings": "设置"
+    "settings": "设置",
+    "vocabulary": "单词"
   },
   "groups": {
     "selfStudy": "自主学习",
@@ -75,5 +76,9 @@
   },
   "back": "返回",
   "pagination": "分页",
-  "unreadDot": "有未读消息"
+  "unreadDot": "有未读消息",
+  "pages": {
+    "notifications": "通知",
+    "reviewSession": "复习卡片"
+  }
 }

@@ -8,10 +8,10 @@ import type {
 } from "@/entities/auth/auth.types";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { SESSION_ERRORS } from "@/shared/session/session.constants";
-import { SEED_USERS } from "./auth.seed";
 import { MOCK_APP_CONFIG } from "./config.handlers";
 import { guard, publicUser } from "./guard";
 import { clearMockSession, readMockSession, writeMockSession } from "./mockSession";
+import { mockUsers, registerMockUser } from "./registeredUsers";
 import { json, noContent, problem, type MockRoute } from "./router";
 
 /**
@@ -30,10 +30,11 @@ export const authRoutes: MockRoute[] = [
     pattern: AUTH_API.REGISTER,
     handler: async ({ request, path }) => {
       if (passwordDisabled()) return methodDisabled(path);
-      const { email } = (await request.json()) as RegisterPayload;
-      if (SEED_USERS.some((user) => user.email === email.trim().toLowerCase())) {
+      const payload = (await request.json()) as RegisterPayload;
+      if (mockUsers().some((user) => user.email === payload.email.trim().toLowerCase())) {
         return problem(path, HTTP_STATUS.CONFLICT, AUTH_ERRORS.USER_ALREADY_EXISTS, "User already exists.");
       }
+      registerMockUser(payload);
       return noContent();
     },
   },
@@ -81,7 +82,7 @@ export const authRoutes: MockRoute[] = [
     handler: async ({ request, path }) => {
       if (passwordDisabled()) return methodDisabled(path);
       const { email, password } = (await request.json()) as LoginPayload;
-      const user = SEED_USERS.find(
+      const user = mockUsers().find(
         (candidate) => candidate.email === email.trim().toLowerCase() && candidate.password === password,
       );
       // Same answer for unknown email and wrong password: a difference would confirm which emails exist.
@@ -93,10 +94,12 @@ export const authRoutes: MockRoute[] = [
           "Invalid credentials.",
         );
       }
+      // A closed session of the same account still counts as "the other device" this sign-in replaces.
+      const previous = readMockSession();
       const view: SessionView = {
         user: publicUser(user),
         accessExpiresAt: writeMockSession(user.id),
-        previousSessionReplaced: false,
+        previousSessionReplaced: previous?.userId === user.id && previous.replaced === true,
       };
       return json(view);
     },
@@ -106,7 +109,10 @@ export const authRoutes: MockRoute[] = [
     pattern: AUTH_API.REFRESH,
     handler: ({ path }) => {
       const session = readMockSession();
-      const user = SEED_USERS.find((candidate) => candidate.id === session?.userId);
+      const user = mockUsers().find((candidate) => candidate.id === session?.userId);
+      if (session?.replaced) {
+        return problem(path, HTTP_STATUS.UNAUTHORIZED, AUTH_ERRORS.SESSION_REPLACED, "Session replaced.");
+      }
       if (!user) {
         clearMockSession();
         return problem(path, HTTP_STATUS.UNAUTHORIZED, SESSION_ERRORS.NO_SESSION, "No session.");

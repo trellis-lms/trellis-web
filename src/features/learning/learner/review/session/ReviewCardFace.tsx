@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -8,180 +9,246 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { CARD_KINDS, isPartOfSpeech } from "@/entities/learning/review/review.constants";
 import { clozeSentence } from "@/entities/learning/review/review.selectors";
 import type { CardKind, ReviewCard } from "@/entities/learning/review/review.types";
+import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "@/features/learning/shared/games/panelLook";
+import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { speak } from "@/shared/lib/speech";
 import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
-import { SOURCE_LINK_KINDS, type SourceLink } from "../shared/sourceLink";
+import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
+import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
 import { SentenceText } from "../shared/SentenceText";
+import { STATE_BADGES } from "../words/wordList.constants";
 import { BLANK } from "./reviewSession.constants";
 
 type Props = {
   card: ReviewCard;
   kind: CardKind;
+  /** The card's place in the batch, for the label in its corner. */
+  number: number;
   revealed: boolean;
   canSpeak: boolean;
   typed: string;
   typedRight: boolean | null;
   onTyped: (value: string) => void;
-  onSubmitTyped: () => void;
-  /** Where the video or exam the word came from opens, when the learner can open it. */
-  links: readonly SourceLink[];
+  onReveal: () => void;
+  /** Lesson pages where the sentences of this card can be watched. */
+  links: readonly string[];
 };
 
-const HIGHLIGHT_STYLE = "rounded-control bg-surface-sunken px-1 font-semibold text-fg-brand";
+/** Below the word and its meaning, more sentences only push the buttons away. */
+const MAX_SENTENCES = 2;
+const FACE_CLASS =
+  "relative col-start-1 row-start-1 flex min-h-80 md:tall:min-h-board-card min-w-0 flex-col gap-5 rounded-card border p-5 backface-hidden md:p-8";
 
 /**
- * One card's two sides. The prompt depends on the card's kind; the answer block adds only what the
- * prompt did not already show. Keyed by the caller so each new card slides in.
+ * One word card, turned over in 3D like the cards of an exam: the question in front, the answer behind.
+ * Both sides share one cell, so the buttons below stay where they are when it turns.
  */
 export function ReviewCardFace({
   card,
   kind,
+  number,
   revealed,
   canSpeak,
   typed,
   typedRight,
   onTyped,
-  onSubmitTyped,
+  onReveal,
   links,
 }: Props) {
   const t = useTranslations("learnerReview.session"),
-    tCard = useTranslations("learnerReview.card");
+    tStates = useTranslations("learnerReview.states");
+  const [showReadings] = usePronunciation(card.language);
+  const readingsExist = hasReadings(card.pronunciation);
+  const reading = showReadings && readingsExist ? card.pronunciation.join(" ") : null;
   const cloze = clozeSentence(card);
-  // An exam key term may come without an example, so only sources that carry a sentence can be shown as one.
+  // A word can be saved without a sentence, so only sources that carry a sentence can be shown as one.
   const sentences = card.sources.filter((source) => source.text);
   const sentence = sentences[0]?.text ?? "";
-  const showWord = kind !== CARD_KINDS.WORD_TO_MEANING;
-  const showMeaning = kind !== CARD_KINDS.MEANING_TO_WORD && kind !== CARD_KINDS.CLOZE;
   const pos = card.partOfSpeech && isPartOfSpeech(card.partOfSpeech) ? card.partOfSpeech : null;
-  // Sources are shown in full once revealed: the sentence a word was saved from is its best context.
-  const others = sentences.filter((source) => source.text !== cloze?.text);
+  const listen = () => speak(card.surface, card.language);
 
   return (
-    <article
-      aria-live="polite"
-      className="flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-5 motion-safe:animate-slide-in md:p-8"
-    >
-      <p className="text-xs font-medium text-fg-muted">{t(`faces.${kind}`)}</p>
-
-      <div className="flex min-w-0 flex-col items-center gap-4 text-center">
-        {kind === CARD_KINDS.WORD_TO_MEANING ? (
-          <h1 className="text-3xl leading-snug font-semibold break-words">{card.surface}</h1>
-        ) : null}
-        {kind === CARD_KINDS.MEANING_TO_WORD ? (
-          <>
-            <h1 className="text-2xl leading-snug font-semibold break-words">{card.meaning}</h1>
-            {!revealed ? (
-              <div className="w-full max-w-sm text-left">
-                <TextInput
-                  label={t("typedLabel")}
-                  placeholder={t("typedPlaceholder")}
-                  value={typed}
-                  onChange={onTyped}
-                  onEnter={onSubmitTyped}
-                  isOptional
-                  autoComplete="off"
+    <article aria-live="polite" className="min-w-0 perspective-distant motion-safe:animate-slide-in">
+      <div
+        className={cn(
+          "grid transition-transform duration-slow transform-3d motion-reduce:transition-none",
+          revealed && "rotate-y-180",
+        )}
+      >
+        <div
+          inert={revealed}
+          className={cn(FACE_CLASS, BOARD_CARD_CLASS, BOARD_CARD_BORDER, "hover:border-border-strong")}
+        >
+          {/* The whole card turns on a press; the button under it is the one for the keyboard. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            onClick={onReveal}
+            className="absolute inset-0 cursor-pointer rounded-card"
+          />
+          <FaceHeader number={number} aside={t(`faces.${kind}`)}>
+            <Badge variant={STATE_BADGES[card.state]} label={tStates(card.state)} />
+          </FaceHeader>
+          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-4 text-center">
+            {kind === CARD_KINDS.WORD_TO_MEANING ? (
+              <>
+                <h2
+                  lang={card.language}
+                  className="text-4xl leading-snug font-semibold break-words md:tall:text-5xl"
+                >
+                  {card.surface}
+                </h2>
+                {reading ? <p className="text-base text-fg-muted">{reading}</p> : null}
+                {pos ? <Badge variant="neutral" label={t(`pos.${pos}`)} /> : null}
+                {canSpeak ? (
+                  <span className="relative">
+                    <ListenButton onListen={listen} />
+                  </span>
+                ) : null}
+              </>
+            ) : null}
+            {kind === CARD_KINDS.MEANING_TO_WORD ? (
+              <>
+                <h2 className="text-3xl leading-snug font-semibold break-words">{card.meaning}</h2>
+                {pos ? <Badge variant="neutral" label={t(`pos.${pos}`)} /> : null}
+                <div className="relative w-full max-w-sm text-left">
+                  <TextInput
+                    label={t("typedLabel")}
+                    placeholder={t("typedPlaceholder")}
+                    value={typed}
+                    onChange={onTyped}
+                    onEnter={onReveal}
+                    isOptional
+                    autoComplete="off"
+                  />
+                </div>
+              </>
+            ) : null}
+            {kind === CARD_KINDS.LISTENING ? (
+              <span className="relative">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  label={t("listen")}
+                  icon={<Icon icon={Volume2} size="md" />}
+                  onClick={() => speak(sentence || card.surface, card.language)}
                 />
+              </span>
+            ) : null}
+            {kind === CARD_KINDS.CLOZE && cloze ? (
+              <>
+                <p lang={card.language} className="text-2xl leading-relaxed font-semibold break-words">
+                  {cloze.parts.before}
+                  <span aria-label={t("blank")}>{BLANK}</span>
+                  {cloze.parts.after}
+                </p>
+                <p className="rounded-control bg-surface-sunken px-4 py-2 text-sm">{card.meaning}</p>
+              </>
+            ) : null}
+          </div>
+          <p className="text-center text-xs text-fg-muted">{t("flipHint")}</p>
+        </div>
+
+        <div inert={!revealed} className={cn(FACE_CLASS, BOARD_CARD_CLASS, "rotate-y-180 border-success")}>
+          <FaceHeader number={number} aside={t("answer")} isAnswer>
+            {pos ? <Badge variant="neutral" label={t(`pos.${pos}`)} /> : null}
+          </FaceHeader>
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-4">
+            <div className="flex min-w-0 flex-col items-center gap-1 text-center">
+              <p
+                lang={card.language}
+                className="text-3xl leading-snug font-semibold break-words md:tall:text-4xl"
+              >
+                {card.surface}
+              </p>
+              {reading ? <p className="text-base text-fg-muted">{reading}</p> : null}
+            </div>
+            <p className="rounded-control bg-success-subtle px-4 py-3 text-center text-lg font-semibold break-words text-success">
+              {card.meaning}
+            </p>
+            {typedRight !== null ? (
+              <span className="self-center">
+                <Badge
+                  variant={typedRight ? "success" : "warning"}
+                  label={typedRight ? t("typedRight") : t("typedWrong", { typed })}
+                />
+              </span>
+            ) : null}
+            {sentences.length ? (
+              <div lang={card.language} className="rounded-control bg-surface-sunken px-4 py-3">
+                <p className="mb-1 text-xs font-semibold text-fg-muted">
+                  {t("fromSentence", { count: Math.min(sentences.length, MAX_SENTENCES) })}
+                </p>
+                {sentences.slice(0, MAX_SENTENCES).map((source) => (
+                  <SentenceText
+                    key={`${source.lessonId}:${source.text}`}
+                    text={source.text}
+                    word={card.surface}
+                  />
+                ))}
               </div>
             ) : null}
-          </>
-        ) : null}
-        {kind === CARD_KINDS.LISTENING ? (
-          <Button
-            variant="primary"
-            size="lg"
-            label={t("listen")}
-            icon={<Icon icon={Volume2} size="md" />}
-            onClick={() => speak(sentence || card.surface, card.language)}
-          />
-        ) : null}
-        {kind === CARD_KINDS.CLOZE && cloze ? (
-          <>
-            <p className="text-xl leading-relaxed break-words">
-              {cloze.parts.before}
-              {revealed ? (
-                <mark className={HIGHLIGHT_STYLE}>{cloze.parts.match}</mark>
-              ) : (
-                <span aria-label={t("blank")}>{BLANK}</span>
-              )}
-              {cloze.parts.after}
-            </p>
-            <p className="text-sm text-fg-muted">{card.meaning}</p>
-          </>
-        ) : null}
-      </div>
-
-      {revealed ? (
-        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-5 motion-safe:animate-fade-in">
-          {typedRight !== null ? (
-            <span className="self-start">
-              <Badge
-                variant={typedRight ? "success" : "warning"}
-                label={typedRight ? t("typedRight") : t("typedWrong", { typed })}
-              />
-            </span>
-          ) : null}
-          {showWord ? <p className="text-2xl font-semibold break-words">{card.surface}</p> : null}
-          {pos ? (
-            <span className="self-start">
-              <Badge variant="neutral" label={t(`pos.${pos}`)} />
-            </span>
-          ) : null}
-          {showMeaning ? <p className="text-lg break-words">{card.meaning}</p> : null}
-          {kind !== CARD_KINDS.CLOZE && sentence ? (
-            <SentenceText text={sentence} word={card.surface} />
-          ) : null}
-          {kind === CARD_KINDS.CLOZE && cloze ? <SentenceText text={cloze.text} word={card.surface} /> : null}
-          {others.length ? (
-            <ul className="flex flex-col gap-2 text-sm text-fg-muted">
-              {others.slice(kind === CARD_KINDS.CLOZE ? 0 : 1).map((source) => (
-                <li key={`${source.keyTermId ?? source.lessonId}:${source.text}`}>
-                  <SentenceText text={source.text} word={card.surface} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <div className={cn("flex flex-wrap items-center gap-2")}>
-            {canSpeak ? (
-              <Button
-                size="sm"
-                variant="secondary"
-                label={t("listen")}
-                icon={<Icon icon={Volume2} size="sm" />}
-                onClick={() => speak(sentence || card.surface, card.language)}
-              />
+            {card.note ? (
+              <p className="text-sm break-words text-fg-muted">{t("note", { note: card.note })}</p>
             ) : null}
-            {links.map((link) =>
-              link.kind === SOURCE_LINK_KINDS.VIDEO ? (
-                <Button
-                  key={link.href}
-                  size="sm"
-                  variant="ghost"
-                  label={t("watchInVideo")}
-                  href={link.href}
-                  target="_blank"
-                  icon={<Icon icon={ExternalLink} size="sm" />}
-                />
-              ) : link.href ? (
-                <Button
-                  key={link.href}
-                  size="sm"
-                  variant="ghost"
-                  label={tCard("fromExam", { title: link.title })}
-                  href={link.href}
-                  // The session is kept open: a result page is read, then closed.
-                  target="_blank"
-                  icon={<Icon icon={ExternalLink} size="sm" />}
-                />
-              ) : (
-                <span key={link.title} className="text-sm text-fg-muted">
-                  {tCard("fromExam", { title: link.title })}
-                </span>
-              ),
-            )}
+          </div>
+          <div className="flex min-w-0 flex-wrap items-center justify-center gap-2">
+            {canSpeak ? <ListenButton onListen={listen} /> : null}
+            {readingsExist ? <PronunciationSwitch language={card.language} /> : null}
+            {links.map((href) => (
+              <Button
+                key={href}
+                size="sm"
+                variant="ghost"
+                label={t("watchInVideo")}
+                href={href}
+                target="_blank"
+                icon={<Icon icon={ExternalLink} size="sm" />}
+              />
+            ))}
           </div>
         </div>
-      ) : null}
+      </div>
     </article>
+  );
+}
+
+function FaceHeader({
+  number,
+  aside,
+  isAnswer = false,
+  children,
+}: {
+  number: number;
+  aside: string;
+  isAnswer?: boolean;
+  children: ReactNode;
+}) {
+  const t = useTranslations("learnerReview.session");
+  return (
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
+      <span className="flex min-w-0 items-center gap-2">
+        <span className="rounded-control bg-surface-sunken px-2 py-1 font-semibold text-fg">
+          {t("cardNumber", { number })}
+        </span>
+        {children}
+      </span>
+      <span className={isAnswer ? "font-semibold text-success" : "font-medium"}>{aside}</span>
+    </div>
+  );
+}
+
+function ListenButton({ onListen }: { onListen: () => void }) {
+  const t = useTranslations("learnerReview.session");
+  return (
+    <Button
+      size="sm"
+      variant="secondary"
+      label={t("listen")}
+      icon={<Icon icon={Volume2} size="sm" />}
+      onClick={onListen}
+    />
   );
 }

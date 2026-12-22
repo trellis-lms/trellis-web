@@ -52,8 +52,11 @@ export type AuthAdapter = {
    * session cannot continue, and returns normally when a sibling window already rotated it.
    */
   refresh: () => Promise<void>;
-  /** Called once when the session is over for good: drop local state and send the user to sign in. */
-  onSessionEnd: () => void;
+  /**
+   * Called once when the session is over for good: drop local state and send the user to sign in.
+   * `code` is the error code that ended it, when the backend gave one.
+   */
+  onSessionEnd: (code?: string) => void;
 };
 
 let auth: AuthAdapter | null = null;
@@ -215,7 +218,7 @@ function refreshSession(adapter: AuthAdapter, staleExpiry: number | null): Promi
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
       if (error.status === HTTP_STATUS.UNAUTHORIZED || error.status === HTTP_STATUS.FORBIDDEN) {
-        adapter.onSessionEnd();
+        adapter.onSessionEnd(error.code);
       }
       throw error;
     }
@@ -240,7 +243,7 @@ export async function request<T>(req: FullRequest): Promise<T> {
   const code = asErrorBody(body)?.code ?? "";
   signalMaintenance(response, code);
   if (adapter && response.status === HTTP_STATUS.UNAUTHORIZED && adapter.endsSession(code)) {
-    adapter.onSessionEnd();
+    adapter.onSessionEnd(code);
   }
   if (!adapter || response.status !== HTTP_STATUS.UNAUTHORIZED || !adapter.isRefreshable(code)) {
     throw toApiError(response, body);
@@ -252,8 +255,9 @@ export async function request<T>(req: FullRequest): Promise<T> {
 
   // Still refused with a fresh token: this session is over, not merely stale.
   const retryBody = await parseBody(response);
-  signalMaintenance(response, asErrorBody(retryBody)?.code ?? "");
-  if (response.status === HTTP_STATUS.UNAUTHORIZED) adapter.onSessionEnd();
+  const retryCode = asErrorBody(retryBody)?.code ?? "";
+  signalMaintenance(response, retryCode);
+  if (response.status === HTTP_STATUS.UNAUTHORIZED) adapter.onSessionEnd(retryCode);
   throw toApiError(response, retryBody);
 }
 

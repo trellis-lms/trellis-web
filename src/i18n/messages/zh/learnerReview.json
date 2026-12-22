@@ -1,6 +1,6 @@
 {
-  "title": "复习",
-  "description": "你在视频课中保存的词会按复习计划变成卡片。已公布答案的考试会变成游戏，可以配合老师的评语再练一次。",
+  "title": "卡片复习",
+  "description": "学习视频时保存的单词和句子会变成按计划复习的卡片。做过的试卷和自己编写的题目都在“自主复习”里。",
   "unavailable": "暂时无法复习",
   "unavailableNote": "刷新页面查看你的卡片。",
   "exams": {
@@ -66,21 +66,12 @@
     "shrink": "退出全屏"
   },
   "session": {
-    "metaTitle": "复习环节",
+    "metaTitle": "复习卡片",
     "loading": "正在准备你的卡片…",
     "unavailable": "暂时无法打开复习",
     "unavailableNote": "刷新页面以查看你的卡片。",
-    "exit": "退出",
-    "exitTitle": "退出本次复习？",
-    "exitNote": "你已回答的 {count} 张卡片已保存。尚未回答的卡片仍然到期。",
-    "exitStay": "继续复习",
-    "exitLeave": "退出",
     "progressLabel": "已复习的卡片",
-    "progress": "{done} / {total}",
-    "counters": "本批剩余卡片",
-    "counterNew": "新卡 {count}",
-    "counterLearning": "学习中 {count}",
-    "counterReview": "复习 {count}",
+    "progress": "已复习 {done} / {total} 张",
     "undoHint": "撤销上一个回答 (Z)",
     "reveal": "显示答案",
     "revealHint": "空格键",
@@ -91,7 +82,6 @@
       "good": "良好",
       "easy": "简单"
     },
-    "rating": "{name} · {interval}",
     "ratingKey": "按键 {key}",
     "intervals": {
       "minute": "{count} 分钟",
@@ -131,69 +121,76 @@
     "empty": {
       "title": "现在没有需要复习的卡片",
       "note": "今天到期的卡片都已完成。新卡片和下一次复习准备好后会出现在这里。",
-      "back": "返回复习"
+      "scopedNote": "这里今天没有到期的卡片，但其他卡片还有。",
+      "back": "返回卡片复习"
     },
     "summary": {
       "title": "本批已完成",
       "streak": "连续 {count} 天",
       "done": "已回答的卡片",
-      "again": "选择“重来”",
+      "again": "没记住的次数",
       "time": "用时",
       "retention": "记住的比例",
-      "retentionNone": "没有复习卡",
-      "nextDue": "下一张卡片出现",
+      "nextDue": "下一张卡片将于 {at} 再次出现",
       "nextNone": "没有已安排的卡片",
-      "continue": "继续复习",
-      "home": "返回复习",
+      "continue": "再复习 {count} 张",
+      "continueDay": "继续复习今天到期的 {count} 张",
       "undoLast": "撤销上一个回答"
     },
-    "counterRepeat": "重复 {count}"
+    "scopeToday": "今日卡片",
+    "cardNumber": "卡片 {number}",
+    "answer": "答案",
+    "flipHint": "先在心里回想，再点卡片翻面",
+    "fromSentence": "{count, plural, other {你保存的句子}}",
+    "note": "备注：{note}",
+    "comesBack": "{interval}后再问",
+    "backToTopic": "返回{topic}",
+    "undo": "撤销",
+    "scopeTopic": "复习：{topic}",
+    "leave": "退出",
+    "cardCount": "本轮 {count} 张卡片"
   },
   "loading": "加载中…",
-  "wordsLink": "我的单词",
-  "tabs": {
-    "cards": "单词卡",
-    "exams": "重做试卷"
-  },
+  "wordsLink": "单词",
   "guide": {
     "open": "使用指南",
-    "label": "复习使用指南",
+    "label": "卡片复习使用指南",
     "count": "{current} / {total}",
     "next": "下一步",
     "back": "上一步",
     "skip": "跳过",
     "done": "知道了",
     "emptyTitle": "复习是怎么运作的",
-    "emptyNote": "你还没有单词卡。观看视频课时保存单词，它们就会出现在这里。",
+    "emptyNote": "你还没有卡片。学习视频时保存单词或句子，它们会出现在这里。",
     "openVideo": "打开视频课",
     "steps": {
       "save": {
-        "title": "看视频时保存单词",
-        "body": "在视频课里保存你想记住的单词。每个单词成为一张卡片，按来源课程分组。"
+        "title": "学习视频时保存单词和句子",
+        "body": "保存你想记住的单词和句子。练习时答错的句子也会自动变成卡片。"
       },
       "today": {
         "title": "“今天”告诉你该做什么",
-        "body": "这张卡片显示今天有多少张卡片要复习、有多少个新词，以及大约需要多久。"
+        "body": "这张卡片显示今天有多少张要复习、多少张新卡片，以及大约需要多久。"
       },
       "rate": {
         "title": "如实评分",
         "body": "复习时先看答案，再选择你记得的程度。每个按钮上都写着下次复习的时间，如实评分才能让安排更适合你。"
       },
       "words": {
-        "title": "所有单词在一个列表里",
-        "body": "“我的单词”收录你保存的全部单词。你可以搜索、找出常忘的词，并批量处理。"
+        "title": "所有卡片在一个列表里",
+        "body": "“单词和句子”里有你的全部卡片。你可以搜索、筛选常忘的卡片，并一次处理多张。"
       }
     }
   },
   "today": {
     "label": "今天",
-    "title": "今天：{due} 张卡片待复习 · {fresh} 个新词 · 约 {minutes} 分钟",
-    "note": "先回想词义再看答案，然后选择你记得的程度。",
+    "title": "今天：{due} 张卡片待复习 · {fresh} 张新卡片 · 约 {minutes} 分钟",
+    "note": "先回答再看答案，然后选择你记得的程度。",
     "doneTitle": "今天的复习已完成",
     "nextAt": "下一张卡片将在 {date} 回来。",
     "nothingScheduled": "还没有安排任何卡片。",
     "start": "开始复习",
-    "moreNew": "再学一些新词"
+    "moreNew": "学习更多新卡片"
   },
   "states": {
     "new": "新卡",
@@ -229,34 +226,33 @@
   "decks": {
     "label": "卡组",
     "title": "你的卡片来自哪里",
-    "note": "每节视频课是一个卡组,另有你已添加的试卷关键词和你自己保存的单词。",
+    "note": "每节视频课是一个卡组，另有你自己保存的单词和视频中的句子。",
     "own": "自己保存的单词",
     "counts": "{due} 张到期 · {fresh} 张新卡 · 共 {total} 张",
     "review": "复习这个卡组",
     "emptyTitle": "还没有卡组",
-    "emptyNote": "在视频课里保存单词后，该课的卡组会出现在这里。",
-    "exam": "试卷:{title}"
+    "emptyNote": "在视频课里保存单词后，该课的卡组会出现在这里。"
   },
   "wordList": {
-    "metaTitle": "我的单词",
-    "back": "返回复习",
-    "title": "我的单词",
+    "metaTitle": "单词",
+    "back": "返回卡片复习",
+    "title": "单词",
     "description": "你所有的卡片：搜索、筛选并批量处理。",
-    "unavailable": "无法打开单词列表",
+    "unavailable": "无法打开卡片列表",
     "unavailableNote": "请刷新页面查看你的卡片。",
-    "emptyTitle": "还没有单词",
-    "emptyNote": "在视频课里保存单词后，它们会出现在这里。",
+    "emptyTitle": "还没有卡片",
+    "emptyNote": "学习视频时保存单词或句子，它们会出现在这里。",
     "openVideo": "打开视频课",
-    "noMatchTitle": "没有匹配的单词",
+    "noMatchTitle": "没有匹配的卡片",
     "noMatchNote": "换个搜索词，或清除筛选条件。",
     "clearFilters": "清除筛选",
-    "listLabel": "单词列表",
+    "listLabel": "卡片列表",
     "selectPage": "选择本页",
     "selectRow": "选择 {word}",
-    "selectAll": "选择全部 {count} 个",
-    "count": "{count} 个单词",
+    "selectAll": "选择全部 {count} 张",
+    "count": "{count} 张卡片",
     "search": "搜索",
-    "searchPlaceholder": "单词或词义",
+    "searchPlaceholder": "单词、读音或含义",
     "stateFilter": "状态",
     "allStates": "所有状态",
     "deckFilter": "卡组",
@@ -265,12 +261,13 @@
     "sorts": {
       "due": "下次复习",
       "added": "最新添加",
-      "lapses": "最常忘记"
+      "lapses": "最常忘记",
+      "name": "名称 A–Z"
     },
     "forgetful": "常忘记",
     "forgetfulNote": "忘记 3 次及以上的卡片。",
     "columns": {
-      "word": "单词",
+      "word": "单词或句子",
       "meaning": "词义",
       "deck": "卡组",
       "state": "状态",
@@ -282,26 +279,34 @@
     "intervalShort": "间隔：{interval}",
     "lapsesShort": "忘记 {count} 次",
     "bulk": {
-      "label": "对所选单词的操作",
-      "selected": "已选 {count} 个单词",
+      "label": "对所选卡片的操作",
+      "selected": "已选 {count} 张卡片",
       "suspend": "暂停",
       "resume": "恢复",
       "reset": "重置为新卡",
       "move": "移到卡组",
       "delete": "删除",
       "clear": "取消选择",
-      "deleteTitle": "删除 {count} 个单词？",
-      "deleteNote": "这些卡片及其复习记录将被删除，无法撤销。",
-      "deleteConfirm": "删除 {count} 个单词",
-      "cancel": "取消"
+      "deleteTitle": "删除 {count} 张卡片？",
+      "deleteNote": "卡片将被删除。复习记录会保留，连续天数和记忆率不变。此操作无法撤销。",
+      "deleteConfirm": "删除 {count} 张卡片",
+      "cancel": "取消",
+      "topic": "更改主题"
+    },
+    "totals": {
+      "label": "词汇概览",
+      "all": "已保存的单词和句子",
+      "due": "今天要复习",
+      "known": "已掌握（{percent}%）",
+      "forgetful": "经常忘记"
     }
   },
   "card": {
-    "metaTitle": "单词详情",
-    "back": "全部单词",
-    "notFoundTitle": "你的列表里没有这个单词",
+    "metaTitle": "卡片详情",
+    "back": "全部卡片",
+    "notFoundTitle": "你的列表里没有这张卡片",
     "notFoundNote": "它可能已被删除。",
-    "toList": "返回我的单词",
+    "toList": "返回单词",
     "lapses": "忘记 {count} 次",
     "suspend": "暂停",
     "resume": "恢复",
@@ -328,11 +333,10 @@
     "historyTitle": "{count} 次作答",
     "noHistory": "这张卡片还没有作答过。",
     "intervalAfter": "{interval}后再复习",
-    "deleteTitle": "删除这个单词？",
-    "deleteNote": "这张卡片及其 {count} 次作答记录将被删除，无法撤销。",
+    "deleteTitle": "删除这张卡片？",
+    "deleteNote": "卡片将被删除，它的 {count} 次作答仍保留在复习记录中。此操作无法撤销。",
     "deleteConfirm": "删除",
-    "cancel": "取消",
-    "fromExam": "来自试卷:{title}"
+    "cancel": "取消"
   },
   "progress": {
     "label": "进度",
@@ -353,5 +357,118 @@
       "mature": "已掌握",
       "suspended": "已暂停"
     }
+  },
+  "sentence": {
+    "faces": {
+      "listenRepeat": "听后复述这句话",
+      "shadowing": "跟读这句话",
+      "dictation": "听完输入整句",
+      "cloze": "填写句子里缺少的词"
+    },
+    "gaveUp": "你看了答案，这张卡片很快会再出现。",
+    "shortcuts": "答完后点按钮进入下一张 · Z 撤销",
+    "watch": "在视频中查看",
+    "fromVideo": "来自视频：{title}",
+    "noTranslation": "这句话还没有翻译。",
+    "attemptsTitle": "练习过 {count} 次",
+    "noAttempts": "你还没有练习过这句话。",
+    "inReview": "在复习中",
+    "inLesson": "在老师布置的课里",
+    "selfStudy": "在视频页",
+    "yourAnswer": "你输入了：{answer}",
+    "score": "{score}%",
+    "facts": {
+      "label": "关于这个句子",
+      "moment": "视频中的位置",
+      "range": "{from} - {to}",
+      "mastery": "掌握程度",
+      "practised": "已练习",
+      "times": "{count} 次",
+      "last": "上次练习",
+      "never": "还没有"
+    }
+  },
+  "settings": {
+    "open": "设置",
+    "title": "复习设置",
+    "automatic": "自动创建句子卡片",
+    "automaticNote": "练习视频时答错的句子会变成卡片。你自己保存的句子总会成为卡片。",
+    "newPerDay": "每天的新句子卡片",
+    "newPerDayNote": "{min} 到 {max}，计入每天 {limit} 张新卡片。",
+    "save": "保存",
+    "cancel": "取消",
+    "saved": "复习设置已保存",
+    "failed": "设置未保存，请重试。"
+  },
+  "types": {
+    "label": "卡片类型",
+    "all": "全部",
+    "word": "单词",
+    "sentence": "句子"
+  },
+  "videoDecks": "按视频分类的句子卡",
+  "topics": {
+    "label": "主题",
+    "all": "所有主题",
+    "none": "尚无主题",
+    "viewLabel": "查看方式",
+    "viewTopics": "按主题",
+    "viewList": "列表",
+    "description": "来自所有视频的单词，按内容分组。各种语言共用同一套主题。",
+    "topicNote": "打开单词查看原句，或选择多个单词一起更改主题。",
+    "backToAll": "全部主题",
+    "searchPlaceholder": "主题、单词、读音或含义",
+    "language": "语言",
+    "allLanguages": "所有语言",
+    "listLabel": "主题列表",
+    "overview": "{topics} 个主题，共 {words} 个单词",
+    "wordCount": "{count} 个单词",
+    "reviewCount": "复习 {count} 个单词",
+    "reviewTopic": "复习 {count} 个关于{topic}的单词",
+    "doneToday": "今天没有要复习的单词",
+    "open": "查看单词",
+    "openTopic": "查看关于{topic}的单词",
+    "unsortedTitle": "{count} 个单词尚无主题",
+    "unsortedNote": "这些单词不够明确，无法自动归类。请为每个单词选择主题，方便以后查找。",
+    "putIn": "将 {word} 归入{topic}",
+    "choose": "选择主题",
+    "chooseOther": "其他主题",
+    "chooseFor": "为 {word} 选择主题",
+    "moved": "已将 {count} 个单词归入{topic}",
+    "moveFailed": "主题未能更改，请重试。",
+    "noMatchTitle": "没有找到单词或主题",
+    "noMatchNote": "换个单词试试，或选择所有语言。",
+    "notSorted": "这个单词还没有主题。",
+    "sortedForYou": "已根据含义和原句自动归类，你可以更改。",
+    "chosenByYou": "你选择了这个主题。",
+    "names": {
+      "feelings": "情绪",
+      "character": "性格",
+      "people": "家庭与人际",
+      "home": "家居",
+      "food": "饮食",
+      "clothes": "服装",
+      "health": "健康",
+      "school": "学校",
+      "work": "工作",
+      "money": "金钱与购物",
+      "travel": "旅行与交通",
+      "nature": "自然与天气",
+      "animals": "动物",
+      "arts": "艺术与娱乐",
+      "sports": "体育",
+      "technology": "科技",
+      "law": "法律与安全",
+      "culture": "文化与历史"
+    },
+    "sorts": {
+      "words": "单词最多",
+      "due": "待复习最多",
+      "recent": "最近添加",
+      "name": "主题名称 A–Z"
+    },
+    "knownCount": "已掌握 {known}/{total} 个",
+    "foundWords": "找到 {count} 个单词",
+    "languageCount": "{count} 种语言"
   }
 }

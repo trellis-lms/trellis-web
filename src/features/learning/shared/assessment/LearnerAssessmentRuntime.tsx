@@ -1,4 +1,6 @@
 "use client";
+import { CountedScoreBadge } from "./CountedScoreBadge";
+import { countedResult } from "@/entities/learning/assessment/learnerRounds.selectors";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -45,6 +47,7 @@ export function LearnerAssessmentRuntime({ roundId, takeHref }: { roundId: strin
       {!shown.length ? <EmptyState title={t("empty")} /> : null}
       {shown.map((session) => {
         const active = session.history.find((attempt) => attempt.state === S.ACTIVE);
+        const countedId = session.history.length > 1 ? countedResult(session)?.id : undefined;
         const outOfAttempts =
           !active && session.maxAttempts != null && session.history.length >= session.maxAttempts;
         const startLabel = active
@@ -64,7 +67,7 @@ export function LearnerAssessmentRuntime({ roundId, takeHref }: { roundId: strin
                       ? tPaper("noAttemptsLeft")
                       : active
                         ? tPaper("inProgressNote")
-                        : t("saveNote")}
+                        : t("startNote")}
                 </p>
                 {!outOfAttempts && !session.restricted && session.requireFullScreen ? (
                   <p className="mt-1 text-xs text-fg-muted">{tPaper("fullScreenRequired")}</p>
@@ -122,6 +125,7 @@ export function LearnerAssessmentRuntime({ roundId, takeHref }: { roundId: strin
                             <p className="flex flex-wrap items-center gap-2 font-semibold">
                               {t("attempt", { number })}
                               <Badge variant={attemptBadge(attempt.state)} label={t(attempt.state)} />
+                              {attempt.id === countedId ? <CountedScoreBadge /> : null}
                               {attempt.state === S.ACTIVE && attempt.leaveCount > 0 ? (
                                 <Badge
                                   variant="warning"

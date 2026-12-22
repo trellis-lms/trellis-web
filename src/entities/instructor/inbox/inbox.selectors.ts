@@ -8,12 +8,18 @@ import {
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { dayKey } from "@/shared/lib/format";
+import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { newMessageItems } from "@/entities/messaging/messaging.selectors";
+import { assignedLesson } from "../videoLessons/videoLessons.selectors";
 import { INBOX_DAY_GROUPS, INBOX_KINDS, INBOX_WEEK_DAYS, type InboxDayGroup } from "./inbox.constants";
-import type { InboxItem, InboxRead } from "./inbox.types";
+import type { InboxItem, InboxRead, Reminder } from "./inbox.types";
 
 const itemId = (kind: string, ref: string) => `${kind}:${ref}`;
 const newestFirst = (a: InboxItem, b: InboxItem) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id);
+
+/** A message nobody can open must not ring the bell either. */
+const messageItems = (model: InstructorModel, personId: string) =>
+  RELEASE_FEATURES.messaging ? newMessageItems(model, personId) : [];
 
 /** The teacher's inbox: students who joined a class with a code, hand-ins waiting for a grade, and new messages. */
 export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: string): InboxItem[] {
@@ -47,10 +53,28 @@ export function teacherInbox(model: InstructorModel, teacherId: string, nowIso: 
       subject: item.learnerName,
       context: own.find((cohort) => cohort.id === item.cohortId)?.name,
     }));
-  return [...joins, ...handIns, ...newMessageItems(model, teacherId)].sort(newestFirst);
+  return [...joins, ...handIns, ...messageItems(model, teacherId)].sort(newestFirst);
 }
 
-/** The student's inbox: rounds and lessons that opened for them, results the teacher released, and new messages. */
+/** The reminders one piece of work sent to this student. */
+function reminderItems(
+  work: { id: string; reminders?: readonly Reminder[] },
+  studentId: string,
+  nowIso: string,
+  target: Pick<InboxItem, "href" | "subject">,
+): InboxItem[] {
+  return (work.reminders ?? [])
+    .filter((reminder) => reminder.studentIds.includes(studentId) && reminder.at <= nowIso)
+    .map((reminder) => ({
+      ...target,
+      id: itemId(INBOX_KINDS.REMINDER, `${work.id}:${reminder.at}`),
+      kind: INBOX_KINDS.REMINDER,
+      at: reminder.at,
+      note: reminder.text,
+    }));
+}
+
+/** The student's inbox: rounds and lessons that opened for them, results the teacher released, reminders, and new messages. */
 export function studentInbox(
   model: InstructorModel,
   studentId: string,
@@ -79,22 +103,42 @@ export function studentInbox(
       ),
     ),
   );
-  const released = results.flatMap((result) => {
-    const at = releases.get(result.attemptId);
-    return result.status === RESULT.RELEASED && at && at <= nowIso
-      ? [
-          {
-            id: itemId(INBOX_KINDS.RESULT_RELEASED, result.attemptId),
-            kind: INBOX_KINDS.RESULT_RELEASED,
-            at,
-            href: LEARNING_ROUTES.result(result.attemptId),
-            subject: result.name,
-            context: result.className,
-          },
-        ]
-      : [];
+  // One release action stamps every attempt it publishes with the same time, so a student hears once
+  // per round per release, and lands on the attempt whose score counts.
+  const releasedAt = new Map(
+    results.flatMap((result) => {
+      const at = releases.get(result.attemptId);
+      return result.status === RESULT.RELEASED && at && at <= nowIso
+        ? [[`${result.roundId}:${at}`, { result, at }] as const]
+        : [];
+    }),
+  );
+  const released = [...releasedAt].map<InboxItem>(([ref, { result, at }]) => {
+    const counted = results.find((item) => item.roundId === result.roundId && item.isCounted) ?? result;
+    return {
+      id: itemId(INBOX_KINDS.RESULT_RELEASED, ref),
+      kind: INBOX_KINDS.RESULT_RELEASED,
+      at,
+      href: LEARNING_ROUTES.result(counted.attemptId),
+      subject: result.name,
+      context: result.className,
+    };
   });
-  return [...opened, ...released, ...newMessageItems(model, studentId)].sort(newestFirst);
+  const reminders = [
+    ...model.videoAssignments.flatMap((assignment) =>
+      reminderItems(assignment, studentId, nowIso, {
+        href: LEARNING_ROUTES.videoAssignment(assignment.id),
+        subject: assignedLesson(model, assignment)?.title ?? "",
+      }),
+    ),
+    ...model.assessmentSessions.flatMap((session) =>
+      reminderItems(session, studentId, nowIso, {
+        href: LEARNING_ROUTES.assignment(session.id),
+        subject: session.settings.name,
+      }),
+    ),
+  ];
+  return [...opened, ...released, ...reminders, ...messageItems(model, studentId)].sort(newestFirst);
 }
 
 export function unreadIds(

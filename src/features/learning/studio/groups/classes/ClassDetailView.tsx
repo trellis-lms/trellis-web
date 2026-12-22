@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -7,14 +8,16 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { formatDateTime, formatRelativeTime } from "@/shared/lib/format";
+import { formatDateTime, formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { Archive, ArrowLeft, PenLine, Send, UserPlus } from "@/ui/icons/lucide";
+import { Archive, RotateCcw, ArrowLeft, PenLine, Send, UserPlus } from "@/ui/icons/lucide";
 import {
   CLASS_INVITATION_STATES as I,
   PERSONAL_CLASS_ACTIONS as A,
 } from "@/entities/instructor/groups/teachingGroups.constants";
+import { classArchiveBlockers } from "@/entities/instructor/groups/classArchive.selectors";
 import { formatInviteCode } from "@/entities/instructor/groups/inviteCode.utils";
 import type { PersonalClassCommand, TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
@@ -25,12 +28,21 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { classInsights } from "./classInsights.utils";
 import { ClassVideoLessons } from "../../videoLessons/ClassVideoLessons";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 const PERCENT = 100;
+
+/** The actions that ask before they happen: what each is called and what it says. */
+const CONFIRM_DIALOGS = {
+  [A.ARCHIVE]: { title: "archive", body: "archiveConfirm" },
+  [A.RESTORE]: { title: "restore", body: "restoreConfirm" },
+  [A.REMOVE_MEMBER]: { title: "remove", body: "removeConfirm" },
+} as const;
 
 /** One class: who is in it, how each student is doing, what it was given, and how to bring people in. */
 export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEdit: () => void }) {
   const t = useTranslations("teaching.classes"),
+    tStatNotes = useTranslations("instructor.management.statNotes"),
     tErrors = useTranslations("instructor.errors"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
@@ -41,6 +53,10 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
   const insights = classInsights(preview.model, group, preview.classNow);
   const fields = { cohortId: group.id, expectedRevision: group.revision };
   const average = insights.share === null ? null : insights.share * GRADE_SCALE;
+  // Read only while the archive dialog is up.
+  const blockers =
+    confirm?.kind === A.ARCHIVE ? classArchiveBlockers(preview.model, group.id, preview.classNow) : null;
+  const dialog = confirm ? CONFIRM_DIALOGS[confirm.kind as keyof typeof CONFIRM_DIALOGS] : null;
   function run(command: PersonalClassCommand) {
     const result = preview.applyPersonalClass(command, preview.generation);
     if (result.ok) {
@@ -48,16 +64,13 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
       setConfirm(null);
     } else setError(result.error);
   }
+  const percent = (share: number | null) =>
+    share === null ? "—" : t("percent", { value: Math.round(share * PERCENT) });
   const stats = [
     { key: "students", value: String(group.members.length) },
     { key: "rounds", value: String(insights.rounds.length) },
-    {
-      key: "submissionRate",
-      value:
-        insights.submissionRate === null
-          ? "—"
-          : t("percent", { value: Math.round(insights.submissionRate * PERCENT) }),
-    },
+    { key: "submissionRate", value: percent(insights.submissionRate) },
+    { key: "videoRate", value: percent(insights.videoRate) },
   ] as const;
 
   return (
@@ -80,6 +93,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             {group.name.slice(0, 2).toLocaleUpperCase()}
           </span>
           <div className="min-w-0 space-y-2">
+            <TrailName name={group.name} />
             <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
             {personal.description ? <p className="text-sm text-fg-muted">{personal.description}</p> : null}
             <div className="flex flex-wrap gap-2">
@@ -94,7 +108,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             <p className="text-xs text-fg-muted">
               {t("teacher", { name: group.instructorName })}
               {insights.lastActivity
-                ? ` · ${t("lastActivity", { time: formatRelativeTime(insights.lastActivity, locale, new Date(preview.classNow)) })}`
+                ? ` · ${t("lastActivity", { time: formatTimeAgo(insights.lastActivity, locale, new Date(preview.classNow)) })}`
                 : ""}
             </p>
           </div>
@@ -129,20 +143,21 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         </p>
       ) : null}
 
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {stats.map((stat) => (
           <div key={stat.key} className="rounded-card border border-border bg-surface p-4">
             <dt className="text-xs text-fg-muted">{t(`stats.${stat.key}`)}</dt>
             <dd className="mt-1 text-2xl font-semibold">{stat.value}</dd>
           </div>
         ))}
-        <div className="rounded-card border border-border bg-surface p-4">
+        <div className="col-span-2 rounded-card border border-border bg-surface p-4 md:col-span-1">
           <dt className="text-xs text-fg-muted">{t("stats.average")}</dt>
           <dd
             className={`mt-1 text-2xl font-semibold ${average === null ? "text-fg-muted" : scoreTone(average, GRADE_SCALE)}`}
           >
             {average === null ? "—" : t("gradeValue", { score: average })}
           </dd>
+          {average === null ? null : <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>}
         </div>
       </dl>
 
@@ -164,16 +179,21 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                   return (
                     <li
                       key={member.id}
-                      className="grid min-w-0 gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_9rem_5rem_auto] sm:items-center"
+                      className="grid min-w-0 gap-3 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_10rem_5rem_auto] sm:items-center"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <Avatar name={member.name} size="sm" />
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-medium">{member.name}</span>
+                          <Link
+                            href={STUDIO_ROUTES.studioLearner(member.id)}
+                            className="block truncate text-sm font-medium text-fg-brand hover:underline"
+                          >
+                            {member.name}
+                          </Link>
                           <span className="block text-xs text-fg-muted">
                             {member.lastSubmittedAt
                               ? t("lastSubmitted", {
-                                  time: formatRelativeTime(
+                                  time: formatTimeAgo(
                                     member.lastSubmittedAt,
                                     locale,
                                     new Date(preview.classNow),
@@ -196,6 +216,11 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                             member.assigned && member.submitted === member.assigned ? "success" : "accent"
                           }
                         />
+                        {member.videosAssigned ? (
+                          <span className="block text-xs text-fg-muted">
+                            {t("videosFinished", { done: member.videosDone, total: member.videosAssigned })}
+                          </span>
+                        ) : null}
                       </span>
                       <span
                         className={`text-sm font-semibold ${grade === null ? "text-fg-muted" : scoreTone(grade, GRADE_SCALE)}`}
@@ -271,7 +296,10 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         </div>
 
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+          <section
+            id={TOUR_TARGETS.INVITE}
+            className="space-y-3 rounded-card border border-border bg-surface p-4"
+          >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-semibold">{t("invitations")}</h2>
               <Badge variant="neutral" label={t("openInvites", { count: insights.openInvites })} />
@@ -339,7 +367,16 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
               onClick={() => setConfirm({ kind: A.ARCHIVE, ...fields })}
             />
           ) : (
-            <p className="text-xs text-fg-muted">{t("archiveNote")}</p>
+            <div className="space-y-3 rounded-card border border-border bg-surface p-4">
+              <p className="text-xs text-fg-muted">{t("archiveNote")}</p>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<Icon icon={RotateCcw} size="sm" />}
+                label={t("restore")}
+                onClick={() => setConfirm({ kind: A.RESTORE, ...fields })}
+              />
+            </div>
           )}
         </aside>
       </div>
@@ -351,20 +388,61 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         }}
         purpose="required"
       >
-        <DialogHeader title={t(confirm?.kind === A.ARCHIVE ? "archive" : "remove")} />
-        <div className="space-y-4 p-5">
-          <p className="text-sm text-fg-muted">{t("retainedHistory")}</p>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" label={t("cancel")} onClick={() => setConfirm(null)} />
-            <Button
-              variant="destructive"
-              label={t("confirm")}
-              onClick={() => {
-                if (confirm) run(confirm);
-              }}
-            />
-          </div>
-        </div>
+        {dialog ? (
+          <>
+            <DialogHeader title={t(dialog.title)} />
+            <div className="space-y-4 p-5">
+              {blockers?.isBlocked ? (
+                <>
+                  <p className="text-sm text-fg-muted">{t("archiveBlocked")}</p>
+                  <ul className="max-h-60 divide-y divide-border overflow-y-auto rounded-card border border-border">
+                    {[
+                      ...blockers.rounds.map((round) => ({
+                        key: round.id,
+                        kind: t("blockerRound"),
+                        name: round.settings.name,
+                        href: STUDIO_ROUTES.studioSession(round.id),
+                      })),
+                      ...blockers.videos.map(({ assignment, lesson }) => ({
+                        key: assignment.id,
+                        kind: t("blockerVideo", { date: formatDateTime(assignment.dueAt, locale) }),
+                        name: lesson.title,
+                        href: STUDIO_ROUTES.studioVideoLesson(lesson.id),
+                      })),
+                    ].map((item) => (
+                      <li key={item.key}>
+                        <Link href={item.href} className="block px-3 py-2 hover:bg-surface-hover">
+                          <span className="block text-sm font-medium break-words text-fg-brand">
+                            {item.name}
+                          </span>
+                          <span className="block text-xs text-fg-muted">{item.kind}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="text-sm text-fg-muted">{t(dialog.body)}</p>
+              )}
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button
+                  variant="secondary"
+                  label={t(blockers?.isBlocked ? "close" : "cancel")}
+                  onClick={() => setConfirm(null)}
+                />
+                {blockers?.isBlocked ? null : (
+                  <Button
+                    variant={confirm?.kind === A.RESTORE ? "primary" : "destructive"}
+                    label={t(dialog.title)}
+                    onClick={() => {
+                      if (confirm) run(confirm);
+                    }}
+                  />
+                )}
+              </div>
+            </div>
+          </>
+        ) : null}
       </Dialog>
     </div>
   );

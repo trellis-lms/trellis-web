@@ -4,7 +4,6 @@ import type {
   InstructorScope,
 } from "@/entities/instructor/model/instructor.types";
 import type { ASSESSMENT_SOURCE_KINDS, DEFINITION_ACTIONS } from "./assessmentDefinition.constants";
-import type { ExamKeyTerm } from "./examKeyTerms.types";
 import type { SCORING_POLICIES } from "./scoring.constants";
 export type StandaloneAssessmentSource = {
   kind: typeof ASSESSMENT_SOURCE_KINDS.STANDALONE;
@@ -30,10 +29,6 @@ export type StandaloneAssessment = {
   scope: InstructorScope;
   revision: number;
   revisions: StandaloneAssessmentRevision[];
-  /** A study aid next to the paper: editing it does not raise `revision` or add to `revisions`. */
-  keyTerms: ExamKeyTerm[];
-  /** Counts every term ever added, so a removed term's id is never given to a new one. */
-  keyTermSequence: number;
 };
 export type DefinitionCommand = {
   kind: typeof DEFINITION_ACTIONS.PUBLISH;
@@ -42,9 +37,12 @@ export type DefinitionCommand = {
   bankId: string;
   title: string;
   questionRevisionIds: string[];
-  totalPoints: number;
   rubricLabel: string;
-};
+} & ScoreAllocation;
+/** A total shared out evenly, or each question's own points in the order of `questionRevisionIds`. */
+export type ScoreAllocation =
+  | { totalPoints: number; questionPoints?: never }
+  | { questionPoints: readonly number[]; totalPoints?: never };
 /** Takes questions of one exam into another exam of the same owner (a new revision) or into a new exam. */
 export type CopyExamQuestionsCommand = {
   kind: typeof DEFINITION_ACTIONS.COPY_QUESTIONS;

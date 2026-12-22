@@ -26,6 +26,7 @@ export const APP_AREAS: readonly AreaDef[] = [
     entry: null,
     routes: [
       { prefix: LEARNING_ROUTES.learn, feature: "learning" },
+      { prefix: LEARNING_ROUTES.learnMessages, feature: "messaging" },
       { prefix: VIDEO_STUDY_ROUTES.library, feature: "video" },
       { prefix: NOTIFICATION_ROUTES.notifications, feature: null },
       { prefix: AUTH_ROUTES.account, feature: null },
@@ -53,6 +54,12 @@ export const APP_AREAS: readonly AreaDef[] = [
             icon: "listChecks",
             matchDescendants: true,
           },
+          {
+            labelKey: "vocabulary",
+            href: LEARNING_ROUTES.reviewWords,
+            icon: "library",
+            matchDescendants: true,
+          },
           { labelKey: "messages", href: LEARNING_ROUTES.learnMessages, icon: "messageSquare", hasDot: true },
         ],
       },
@@ -60,7 +67,18 @@ export const APP_AREAS: readonly AreaDef[] = [
         titleKey: "selfStudy",
         foldable: true,
         items: [
-          { labelKey: "practiceReview", href: LEARNING_ROUTES.review, icon: "rotateCcw" },
+          {
+            labelKey: "practiceReview",
+            href: LEARNING_ROUTES.review,
+            icon: "rotateCcw",
+            alsoMatches: [LEARNING_ROUTES.reviewSession()],
+          },
+          {
+            labelKey: "selfStudy",
+            href: LEARNING_ROUTES.practice,
+            icon: "notebookPen",
+            matchDescendants: true,
+          },
           {
             labelKey: "video",
             href: VIDEO_STUDY_ROUTES.library,
@@ -73,8 +91,12 @@ export const APP_AREAS: readonly AreaDef[] = [
   },
   {
     id: AREA_IDS.INSTRUCTOR,
-    entry: null,
-    routes: [{ prefix: STUDIO_ROUTES.studio, feature: "studio" }],
+    entry: [PERMISSIONS.TEACH],
+    landsFirst: true,
+    routes: [
+      { prefix: STUDIO_ROUTES.studio, feature: "studio" },
+      { prefix: STUDIO_ROUTES.studioMessages, feature: "messaging" },
+    ],
     groups: [
       {
         titleKey: null,
@@ -172,9 +194,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminRoles", href: P.roles, icon: "shieldCheck", matchDescendants: true },
             { labelKey: "adminPermissions", href: P.permissions, icon: "lockKeyhole" },
             { labelKey: "adminGrants", href: P.grants, icon: "listChecks" },
-            { labelKey: "adminOrganizations", href: P.organizations, icon: "layers", matchDescendants: true },
-            { labelKey: "adminCohorts", href: P.cohorts, icon: "users", matchDescendants: true },
-            { labelKey: "adminCourses", href: P.courses, icon: "bookOpen", matchDescendants: true },
             { labelKey: "adminAudit", href: P.audit, icon: "history" },
             { labelKey: "adminPrivacy", href: P.privacy, icon: "lockKeyhole", matchDescendants: true },
             { labelKey: "adminSettings", href: P.settings, icon: "settings" },
@@ -183,6 +202,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminOperations", href: P.events, icon: "history", matchDescendants: true },
             { labelKey: "adminProviders", href: P.aiProviders, icon: "sparkles", matchDescendants: true },
             { labelKey: "adminRuns", href: P.aiRuns, icon: "listChecks", matchDescendants: true },
+            { labelKey: "adminCaptions", href: P.captionSources, icon: "clapperboard" },
             { labelKey: "adminQuestions", href: P.questions, icon: "bookOpen", matchDescendants: true },
             { labelKey: "adminDatasets", href: P.datasets, icon: "layers", matchDescendants: true },
           ] satisfies NavItemDef[]
@@ -201,9 +221,7 @@ export const ACCOUNT_NAV_ITEM: NavItemDef = {
 
 /** Gated routes that belong to no sidebar: the public site, shared links and the auth flows. */
 export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
-  { prefix: "/pricing", feature: "catalog" },
   { prefix: "/educators", feature: "studio" },
-  { prefix: "/resources", feature: "catalog" },
   { prefix: AUTH_ROUTES.register, feature: "registration" },
   { prefix: AUTH_ROUTES.verifyEmail, feature: "registration" },
   { prefix: AUTH_ROUTES.forgotPassword, feature: "passwordRecovery" },
@@ -217,4 +235,5 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
 export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
   `${VIDEO_STUDY_ROUTES.library}/`,
   STUDIO_ROUTES.studioAssessmentFromText,
+  `${LEARNING_ROUTES.practice}/`,
 ];

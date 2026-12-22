@@ -1,7 +1,22 @@
 "use client";
-import type { CardEdit, ReviewAction, ReviewAnswerCommand } from "@/entities/learning/review/review.types";
+import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
+
+import type {
+  SaveSelfStudySetCommand,
+  SelfStudyRunCommand,
+} from "@/entities/learning/selfStudy/selfStudy.types";
+import type {
+  CardEdit,
+  ReviewAction,
+  ReviewAnswerCommand,
+  SentenceCardSettings,
+  WordTopic,
+} from "@/entities/learning/review/review.types";
+import type {
+  PracticeSentence,
+  RecordAttemptCommand,
+} from "@/entities/learning/videoPractice/videoPractice.types";
 import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
-import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
 import { createContext, useContext } from "react";
 import type {
@@ -27,7 +42,6 @@ import type {
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
-import type { KeyTermCommand } from "@/entities/learning/assessment/examKeyTerms.types";
 import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type {
@@ -48,7 +62,6 @@ export type InstructorContextValue = {
   saveExam: (command: SaveExamCommand, generation: number) => SaveExamResult;
   copyExamQuestions: (command: CopyExamQuestionsCommand, generation: number) => CopyExamQuestionsResult;
   /** The teacher's write on an exam's key terms: add, edit or delete one. Never a new exam revision. */
-  applyKeyTerm: (command: KeyTermCommand, generation: number) => InstructorResult;
   userId: string;
   classNow: string;
   selectedBanks: Record<ContentArea, string>;
@@ -81,19 +94,30 @@ export type InstructorContextValue = {
   /** The same action on several cards of the signed-in student (the word list's bulk bar). */
   actOnCards: (cardIds: readonly string[], action: ReviewAction) => InstructorResult;
   moveCards: (cardIds: readonly string[], deckId: string) => InstructorResult;
+  setCardsTopic: (cardIds: readonly string[], topic: WordTopic | null) => InstructorResult;
   /** The student's own meaning and note on a card. */
   editCard: (cardId: string, edit: CardEdit) => InstructorResult;
+  /** Records one sentence exercise of the signed-in student; a missed sentence may become a card. */
+  recordExercise: (command: RecordAttemptCommand) => InstructorResult;
+  /** Makes or takes back the card of a sentence the student saves or un-saves. */
+  setSentenceSaved: (sentence: PracticeSentence, saved: boolean) => void;
+  saveSentenceSettings: (settings: Omit<SentenceCardSettings, "learnerId">) => InstructorResult;
   /** Remembers that the signed-in student has seen the first-visit guide of Review. */
   markReviewGuideSeen: () => void;
-  /** Adds the key terms of a released exam the signed-in student does not have yet to their cards. */
-  addExamTerms: (assessmentId: string) => InstructorResult;
   /** Records a finished race on a released paper, as the signed-in student. */
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
+  saveSelfStudySet: (command: SaveSelfStudySetCommand) => InstructorResult;
+  deleteSelfStudySet: (setId: string) => InstructorResult;
+  recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
-  applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;
   persona: InstructorPersona;
   reset: () => void;
+  /** Empties the sample, so the screens show what a brand-new teacher and student see. */
+  startBlank: () => void;
+  /** Hides the home's getting-started card for the signed-in person in that role. */
+  hideStartGuide: (role: StartGuideRole) => void;
+  markWelcomeSeen: (role: StartGuideRole) => void;
   generation: number;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
   newQuestionDraft: (area?: ContentArea) => QuestionFormDraft;

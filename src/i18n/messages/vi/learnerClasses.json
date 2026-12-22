@@ -4,17 +4,18 @@
   "stats": {
     "label": "Số liệu của bạn",
     "toDo": "Cần làm",
-    "handedIn": "Đã nộp",
+    "handedIn": "Đề đã nộp",
     "waiting": "Chờ kết quả",
     "average": "Điểm TB (thang 10)",
-    "rounds": "Đề đã giao"
+    "rounds": "Bài đã giao",
+    "videosDone": "Video đã xong"
   },
   "home": {
     "greeting": "Chào {name}",
     "title": "Tuần này của bạn",
-    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {due, plural, =0 {không có bài cần làm} other {# đề cần làm}}",
+    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {due, plural, =0 {không có bài cần làm} other {# bài cần làm}}",
     "toDoTitle": "Cần làm",
-    "toDoEmpty": "Hiện chưa có bài cần làm. Đề mới giáo viên giao sẽ hiện ở đây.",
+    "toDoEmpty": "Hiện chưa có bài cần làm. Bài mới giáo viên giao sẽ hiện ở đây.",
     "seeAssignments": "Tất cả bài được giao",
     "upcomingTitle": "Sắp tới",
     "resultsTitle": "Kết quả mới",
@@ -22,7 +23,36 @@
     "seeResults": "Tất cả kết quả",
     "classesTitle": "Lớp của tôi",
     "seeClasses": "Tất cả lớp",
-    "waiting": "Chờ kết quả"
+    "waiting": "Chờ kết quả",
+    "start": {
+      "title": "Bắt đầu học trên Trellis",
+      "description": "Bạn có thể tự học ngay, kể cả khi chưa có lớp. Mỗi bước tự đánh dấu khi bạn làm xong.",
+      "progress": "Xong {done}/{total} bước",
+      "done": "Đã xong",
+      "hide": "Ẩn hướng dẫn",
+      "steps": {
+        "join": {
+          "title": "Vào lớp của giáo viên",
+          "description": "Nhập mã mời giáo viên gửi cho bạn.",
+          "action": "Nhập mã mời"
+        },
+        "video": {
+          "title": "Học một video",
+          "description": "Dán link YouTube để nghe, đọc phụ đề và luyện nói.",
+          "action": "Mở video"
+        },
+        "words": {
+          "title": "Lưu từ để ôn",
+          "description": "Từ lưu khi xem video thành thẻ ôn theo lịch.",
+          "action": "Xem thẻ ôn"
+        },
+        "practice": {
+          "title": "Tự soạn bài ôn",
+          "description": "Gõ câu hỏi của riêng bạn rồi luyện bằng thẻ và trò chơi.",
+          "action": "Soạn bài ôn"
+        }
+      }
+    }
   },
   "list": {
     "title": "Lớp của tôi",
@@ -51,14 +81,14 @@
   "detail": {
     "back": "Lớp của tôi",
     "notFound": "Không tìm thấy lớp",
-    "notFoundHint": "Lớp có thể đã bị xoá, hoặc bạn không còn là thành viên.",
+    "notFoundHint": "Lớp có thể đã bị xóa, hoặc bạn không còn là thành viên.",
     "noDescription": "Giáo viên chưa viết mô tả.",
     "teacherTitle": "Giáo viên",
     "teacherNote": "Hỏi về lớp này trong mục Tin nhắn.",
     "classmatesTitle": "Bạn cùng lớp",
     "you": "Bạn",
-    "examsTitle": "Các đề thi của lớp",
-    "examsEmpty": "Giáo viên chưa giao đề nào cho lớp này.",
+    "examsTitle": "Bài được giao của lớp",
+    "examsEmpty": "Giáo viên chưa giao bài nào cho lớp này.",
     "unavailable": "Danh sách lớp hiển thị trong bản xem thử dữ liệu mẫu.",
     "message": "Nhắn giáo viên"
   }

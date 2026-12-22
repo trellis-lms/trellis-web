@@ -7,7 +7,6 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Link } from "@/i18n/navigation";
 import { ACCOUNT_STATES, CAPABILITIES, PREVIEW_NOW } from "@/entities/identityAdmin/identityAdmin.constants";
 import {
-  ENROLLMENT_STATES,
   PRIVACY_STATES,
   SOURCE_STATES,
   TIME_WINDOWS,
@@ -56,9 +55,7 @@ export function AdminOverviewPage() {
   );
   const [window, setWindow] = useState<string>(TIME_WINDOWS.ALL);
   const users = preview.model.users.filter((row) => workspace.inScope(row.scope));
-  const courses = workspace.model.courses.filter((row) => workspace.inScope(row.scope));
   const privacy = workspace.model.privacy.filter((row) => workspace.inScope(row.scope));
-  const enrollments = workspace.model.enrollments.filter((row) => workspace.inScope(row.scope));
   const available = workspace.source !== SOURCE_STATES.UNAVAILABLE;
   const cards = [
     {
@@ -66,18 +63,6 @@ export function AdminOverviewPage() {
       count: users.length,
       capability: CAPABILITIES.USERS_READ,
       href: ADMIN_ROUTES.users,
-    },
-    {
-      key: "courses",
-      count: courses.length,
-      capability: CAPABILITIES.GOVERNANCE_READ,
-      href: ADMIN_PREVIEW_ROUTES.courses,
-    },
-    {
-      key: "suspended",
-      count: enrollments.filter((row) => row.state === ENROLLMENT_STATES.SUSPENDED).length,
-      capability: CAPABILITIES.GOVERNANCE_READ,
-      href: ADMIN_PREVIEW_ROUTES.courses,
     },
     {
       key: "privacy",
@@ -165,7 +150,7 @@ export function AdminOverviewPage() {
             </div>
           ) : null}
         </dl>
-        <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <dl className="grid gap-4 sm:grid-cols-2">
           {cards
             .filter((card) => preview.can(card.capability))
             .map((card) => (

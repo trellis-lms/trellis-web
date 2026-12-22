@@ -6,6 +6,7 @@ import { ApiError } from "@/shared/api/apiError";
 import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
+import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
 import { endSession, forgetLocalData, startSession, useSession } from "./auth.session";
 import type { LoginPayload, SessionView } from "./auth.types";
 
@@ -38,7 +39,9 @@ export function useLogin() {
         await queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
       }
     },
-    onSuccess: async ({ user, accessExpiresAt }: SessionView) => {
+    onSuccess: async ({ user, accessExpiresAt, previousSessionReplaced }: SessionView) => {
+      // Either way the sign-in page's "closed elsewhere" note has done its job.
+      setSessionNotice(previousSessionReplaced ? SESSION_NOTICES.REPLACED_OTHER : null);
       await queryClient.cancelQueries();
       queryClient.removeQueries();
       // The login answer already carries the user, so `useMe()` starts with it instead of asking again.

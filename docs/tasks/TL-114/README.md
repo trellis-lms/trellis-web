@@ -2,7 +2,7 @@
 
 Jira: [TL-114](https://tama-nguyen.atlassian.net/browse/TL-114). Jira was not updated by this work.
 QA companion: TL-115 (verification evidence, not part of this change). Builds on TL-112.
-Repository status: implemented on `feat/TL-114-native-session-bff` (from `main` after PR #19), not pushed; gate green. TL-115 verification and the TL-112 closing docs are separate.
+Repository status: merged to `main` (`1b64ede`); gate was green. TL-115 verification and the TL-112 closing docs are separate.
 The owner authorized the implementation on 2026-12-15.
 
 | Document                                                | Purpose / current status                                                                 | Affected areas                                                                      | Relevant commit             |

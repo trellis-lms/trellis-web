@@ -44,6 +44,7 @@ export function ExamSummaryDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("examBuilder");
+  const tBank = useTranslations("teaching.banks");
   const tErrors = useTranslations("instructor.errors");
   const preview = useInstructorPreview();
   const router = useRouter();
@@ -58,7 +59,8 @@ export function ExamSummaryDialog({
   const subject = info.subject.trim();
   const blocked = useMemo(() => mapExamToBank(draft.questions, subject || "-").issues, [draft, subject]);
   const examTitle = title.trim();
-  const canSave = Boolean(bank && examTitle && draft.questions.length && !blocked.length);
+  const isFirstBank = mayCreateBank && !banks.length;
+  const canSave = Boolean((bank || isFirstBank) && examTitle && draft.questions.length && !blocked.length);
   function createBank() {
     const name = (newBankName ?? "").trim();
     const result = preview.createQuestionBank({ name, subject: subject || name }, preview.generation);
@@ -70,16 +72,19 @@ export function ExamSummaryDialog({
     setError(null);
   }
   function save(assign: boolean) {
-    if (!bank) return;
+    if (!bank && !isFirstBank) return;
     const result = preview.saveExam(
       {
         draftId,
-        bankId: bank.id,
+        bankId: bank?.id ?? "",
+        newBank: isFirstBank
+          ? { name: tBank("defaultName"), subject: subject || tBank("defaultSubject") }
+          : undefined,
+        rubricLabel: t("summary.essayRubric"),
         assessmentId: saved?.assessmentId ?? null,
         expectedRevision: saved?.revision ?? 0,
         title: examTitle,
         subject,
-        totalPoints: draft.totalPoints,
         questions: draft.questions,
       },
       preview.generation,
@@ -87,6 +92,10 @@ export function ExamSummaryDialog({
     if (!result.ok) return setError(result.error);
     const revision =
       result.model.standaloneAssessments.find((item) => item.id === result.assessmentId)?.revision ?? 1;
+    const savedBankId = result.model.standaloneAssessments
+      .find((item) => item.id === result.assessmentId)
+      ?.revisions.at(-1)?.bankId;
+    if (savedBankId) preview.selectQuestionBank(savedBankId, CONTENT_AREAS.TEACHING);
     setError(null);
     onSaved(
       { assessmentId: result.assessmentId, revision },
@@ -164,45 +173,49 @@ export function ExamSummaryDialog({
             </ul>
           </div>
         ) : null}
-        <div className="flex flex-col gap-3">
-          <Selector
-            label={t("summary.bank.label")}
-            value={bank?.id ?? ""}
-            options={[
-              { value: "", label: t("summary.bank.placeholder") },
-              ...banks.map((item) => ({ value: item.id, label: item.name })),
-            ]}
-            onChange={(id) => preview.selectQuestionBank(id, CONTENT_AREAS.TEACHING)}
-          />
-          {banks.length ? (
+        {isFirstBank ? (
+          <p className="text-sm text-fg-muted">{t("summary.bank.first", { name: tBank("defaultName") })}</p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <Selector
+              label={t("summary.bank.label")}
+              value={bank?.id ?? ""}
+              options={[
+                { value: "", label: t("summary.bank.placeholder") },
+                ...banks.map((item) => ({ value: item.id, label: item.name })),
+              ]}
+              onChange={(id) => preview.selectQuestionBank(id, CONTENT_AREAS.TEACHING)}
+            />
             <p className="text-xs text-fg-muted">{t("summary.bank.hint")}</p>
-          ) : (
-            <p className="text-sm text-fg-muted">{t("summary.bank.none")}</p>
-          )}
-          {newBankName !== null ? (
-            <div className="flex items-end gap-2">
-              <div className="min-w-0 flex-1">
-                <TextInput label={t("summary.bank.name")} value={newBankName} onChange={setNewBankName} />
+            {newBankName !== null ? (
+              <div className="flex items-end gap-2">
+                <div className="min-w-0 flex-1">
+                  <TextInput label={t("summary.bank.name")} value={newBankName} onChange={setNewBankName} />
+                </div>
+                <Button
+                  variant="primary"
+                  label={t("summary.bank.createAction")}
+                  isDisabled={!newBankName.trim()}
+                  onClick={createBank}
+                />
+                <Button
+                  variant="ghost"
+                  label={t("summary.bank.cancel")}
+                  onClick={() => setNewBankName(null)}
+                />
               </div>
-              <Button
-                variant="primary"
-                label={t("summary.bank.createAction")}
-                isDisabled={!newBankName.trim()}
-                onClick={createBank}
-              />
-              <Button variant="ghost" label={t("summary.bank.cancel")} onClick={() => setNewBankName(null)} />
-            </div>
-          ) : mayCreateBank ? (
-            <div>
-              <Button
-                variant="secondary"
-                size="sm"
-                label={t("summary.bank.create")}
-                onClick={() => setNewBankName("")}
-              />
-            </div>
-          ) : null}
-        </div>
+            ) : mayCreateBank ? (
+              <div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  label={t("summary.bank.create")}
+                  onClick={() => setNewBankName("")}
+                />
+              </div>
+            ) : null}
+          </div>
+        )}
         {error ? (
           <p role="alert" className="text-sm text-danger">
             {error === EXAM_SAVE_ERRORS.QUESTIONS ? t("summary.errors.examQuestions") : tErrors(error)}

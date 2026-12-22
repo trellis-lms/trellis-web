@@ -1,0 +1,725 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
+import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { ExerciseKind, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import type { PracticeEntry } from "@/entities/learning/videoStudy/practice/videoPractice.api";
+import {
+  CONTENT_LANGUAGES,
+  STUDY_PANELS,
+  SUBTITLE_VISIBILITY,
+  TRACK_KINDS,
+  type StudyPanel,
+  type SubtitleVisibility,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import {
+  findActiveSegmentIndex,
+  findSegmentAtOrAfter,
+  isSpokenIn,
+  tokenizeText,
+} from "@/entities/learning/videoStudy/videoStudy.selectors";
+import type {
+  CaptionTrack,
+  TranscriptSegment,
+  TranscriptView,
+} from "@/entities/learning/videoStudy/videoStudy.types";
+import { useRouter } from "@/i18n/navigation";
+import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { useLatest } from "@/shared/hooks/useLatest";
+import { speak, stopSpeaking } from "@/shared/lib/speech";
+import { ArrowRight, BookOpen, ExternalLink, Languages } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
+import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
+import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
+import { CAPTURE_TRACK_ID } from "../capture/capture.constants";
+import { CapturePanel } from "../capture/CapturePanel";
+import type { CapturedTranscript } from "../capture/capturedTranscripts";
+import { LiveRows } from "../capture/LiveFeedback";
+import { useTabTranscription } from "../capture/useTabTranscription";
+import { BackToLibrary } from "../components/BackToLibrary";
+import { CurrentCaption } from "../components/CurrentCaption";
+import { PlayerFrame } from "../components/PlayerFrame";
+import { ReloadTranscriptButton } from "../components/ReloadTranscriptButton";
+import { SessionSummary } from "../components/SessionSummary";
+import { StudyControlBar, type AbLoop } from "../components/StudyControlBar";
+import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPanel";
+import { WordPopoverContent } from "../components/WordPopoverContent";
+import { WordsPanel } from "../components/WordsPanel";
+import { useCaptionTracks } from "../hooks/useCaptionTracks";
+import { useStudyShortcuts } from "../hooks/useStudyShortcuts";
+import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslation";
+import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
+import { useVideoStudySession } from "../hooks/useVideoStudySession";
+import { LOOP_FOREVER, useYouTubePlayer, type PlayerRange } from "../hooks/useYouTubePlayer";
+import { useSavedSentences } from "../lesson/useSavedSentences";
+import type { VideoStudyPageProps } from "../pages/VideoStudyPage";
+import type { PracticeChoice, PracticeRound } from "../practice/practice.types";
+import { useSentencePractice } from "../practice/useSentencePractice";
+import { clearRecordings } from "../shared/recordingCache";
+import { formatMs } from "../shared/video.format";
+import { machineTranslationOptions } from "../translation/machineTranslationOptions";
+import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
+import { machineTranslationTarget } from "../translation/translation.constants";
+import { TranslationStatusLine } from "../translation/TranslationStatusLine";
+import { HistoryTab } from "./HistoryTab";
+import { NotesTab } from "./NotesTab";
+import { PlayerErrorScreen } from "./PlayerErrorScreen";
+import { TrailName } from "@/shared/navigation/TrailName";
+
+// The exercises load when the learner opens the tab: watching a video needs none of them.
+const PracticeTab = dynamic(() => import("../practice/PracticeTab").then((mod) => mod.PracticeTab), {
+  ssr: false,
+  loading: () => <PracticeSkeleton />,
+});
+
+function PracticeSkeleton() {
+  const t = useTranslations("videoPractice");
+  return <Skeleton className="h-72 w-full rounded-card" aria-label={t("loading")} />;
+}
+
+const AB_POINTS = { START: "startMs", END: "endMs" } as const satisfies Record<string, keyof AbLoop>;
+const META_CHIP_CLASSES = "rounded-control bg-surface-sunken px-2 py-0.5";
+const PANEL_ORDER = Object.values(STUDY_PANELS);
+
+type StudyScreenProps = VideoStudyPageProps & {
+  video: TranscriptView | undefined;
+  captured: CapturedTranscript | undefined;
+  isWatchOnly: boolean;
+  onRetry: () => void;
+};
+
+/** One video under study: the player and its controls, and the panel of transcript, practice, notes and words. */
+export function StudyScreen({
+  videoId,
+  transcriptId,
+  initialTrackId,
+  initialTranslationId,
+  startMs,
+  video,
+  captured,
+  isWatchOnly,
+  onRetry,
+}: StudyScreenProps) {
+  const t = useTranslations("videoStudy");
+  const currentLocale = useLocale();
+  const locale = LOCALES.find((candidate) => candidate === currentLocale) ?? DEFAULT_LOCALE;
+  const [panel, setPanel] = useState<StudyPanel>(STUDY_PANELS.TRANSCRIPT);
+  const player = useYouTubePlayer(videoId, t("player.label"), {
+    hidesCaptions: panel === STUDY_PANELS.PRACTICE,
+  });
+  const { state: playback, controls } = player;
+
+  const transcription = useTabTranscription({
+    videoId,
+    initial: captured,
+    samplePlayback: player.samplePlayback,
+  });
+  const fixtureTracks = useMemo(() => video?.tracks ?? [], [video]);
+  const { tracks: playerTracks } = useCaptionTracks(playback.isReady, player.getOption, fixtureTracks);
+  // The listened track's language is whatever the learner picks for Whisper.
+  const tracks = playerTracks.map((candidate) =>
+    candidate.id === CAPTURE_TRACK_ID ? { ...candidate, language: transcription.language } : candidate,
+  );
+  const studyTracks = tracks.filter((track) => track.kind !== TRACK_KINDS.TRANSLATED);
+  const [trackId, setTrackId] = useState(
+    () => studyTracks.find((track) => track.id === initialTrackId)?.id ?? studyTracks[0]?.id ?? "",
+  );
+  const [translationId, setTranslationId] = useState(() =>
+    tracks.some((track) => track.id === initialTranslationId && track.id !== trackId) ||
+    (initialTranslationId !== undefined && machineTranslationTarget(initialTranslationId) !== undefined)
+      ? (initialTranslationId ?? NO_TRANSLATION)
+      : NO_TRANSLATION,
+  );
+  const track: CaptionTrack | undefined = tracks.find((candidate) => candidate.id === trackId);
+  const isCaptureTrack = trackId === CAPTURE_TRACK_ID;
+  const fixtureSegments = useMemo(() => video?.segmentsByTrack[trackId] ?? [], [video, trackId]);
+  const segments: readonly TranscriptSegment[] = isCaptureTrack ? transcription.segments : fixtureSegments;
+  const language = track?.language ?? CONTENT_LANGUAGES.UNKNOWN;
+  const isSpokenInVideo = isSpokenIn(video?.source, language);
+  const translation = useStudyTranslation({
+    video,
+    transcriptId,
+    segments,
+    language,
+    translationId,
+    isCaptureTrack,
+  });
+  const { translations, machineTarget } = translation;
+  // The player pinned over the page on smaller screens; the transcript scrolls its lines below it.
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const { session, ...actions } = useVideoStudySession();
+  const practice = useSentencePractice({
+    videoId,
+    videoTitle: video?.source.title || videoId,
+    transcriptId,
+    isSpokenInVideo,
+    language,
+    segments,
+    translations,
+  });
+  const saved = useSavedSentences(videoId);
+  const savedStartMs = useMemo(
+    () => new Set(saved.sentences.map((sentence) => sentence.startMs)),
+    [saved.sentences],
+  );
+  // Read through refs so the callback stays the same object: every transcript row is memoised and
+  // the page re-renders on each player poll.
+  const saveContextRef = useLatest({ segments, translations, language, practice, saved });
+  const toggleSavedSentence = useCallback(
+    (index: number) => {
+      const context = saveContextRef.current;
+      const segment = context.segments[index];
+      if (!segment) return;
+      const isSaved = context.saved.isSaved(segment.startMs);
+      context.saved.toggle(segment, context.language, context.translations?.[index]?.text);
+      context.practice.setCard(context.practice.toSentence(segment, index), !isSaved);
+    },
+    [saveContextRef],
+  );
+  const [practiceChoice, setPracticeChoice] = useState<PracticeChoice>(EXERCISE_KINDS.LISTEN_REPEAT);
+  const [round, setRound] = useState<PracticeRound | null>(null);
+  const [areReadingsOn] = usePronunciation(language);
+  const [visibility, setVisibility] = useState<SubtitleVisibility>(SUBTITLE_VISIBILITY.SHOWN);
+  // From the choice, not the data: a saved translation is still loading on the first render.
+  const [isBilingual, setBilingual] = useState(translationId !== NO_TRANSLATION);
+  const [autoScroll, setAutoScroll] = useState(true);
+  const [isLooping, setLooping] = useState(false);
+  const [abLoop, setAbLoop] = useState<AbLoop>({ startMs: undefined, endMs: undefined });
+  const [selectedIndex, setSelectedIndex] = useState(() =>
+    startMs === undefined ? 0 : findSegmentAtOrAfter(segments, startMs),
+  );
+  const [selectedWord, setSelectedWord] = useState<SelectedWord | undefined>(undefined);
+  const [noteSeed, setNoteSeed] = useState("");
+
+  const activeIndex = findActiveSegmentIndex(segments, playback.positionMs);
+  const [lastActive, setLastActive] = useState(-1);
+  if (activeIndex !== lastActive) {
+    // The sentence under study follows playback; set during render so no extra frame shows the old one.
+    setLastActive(activeIndex);
+    // An exercise keeps its sentence: moving on by itself would throw away what is being typed.
+    if (activeIndex >= 0 && !isLooping && panel !== STUDY_PANELS.PRACTICE) setSelectedIndex(activeIndex);
+  }
+  const currentIndex = Math.min(selectedIndex, Math.max(segments.length - 1, 0));
+  const currentSegment = segments[currentIndex];
+
+  const playRange = useCallback((range: PlayerRange) => controls.playRange(range), [controls]);
+
+  function playSentence({ text, startMs: from, endMs }: TranscriptSegment, plays: number) {
+    if (isSpokenInVideo) {
+      playRange({ startMs: from, endMs, plays });
+      return;
+    }
+    controls.pause();
+    speak(text, language, { plays, rate: playback.rate });
+  }
+
+  function goTo(index: number, options: { keepLoop: boolean }) {
+    const next = Math.min(Math.max(index, 0), segments.length - 1);
+    const target = segments[next];
+    if (!target) return;
+    setSelectedIndex(next);
+    setSelectedWord(undefined);
+    if (options.keepLoop && isLooping) {
+      playRange({ startMs: target.startMs, endMs: target.endMs, plays: LOOP_FOREVER });
+    } else {
+      controls.clearRange();
+      controls.seekToMs(target.startMs);
+    }
+  }
+
+  function toggleLoop() {
+    if (isLooping) {
+      setLooping(false);
+      controls.clearRange();
+      return;
+    }
+    if (!currentSegment) return;
+    setAbLoop({ startMs: undefined, endMs: undefined });
+    setLooping(true);
+    playRange({ startMs: currentSegment.startMs, endMs: currentSegment.endMs, plays: LOOP_FOREVER });
+  }
+
+  function setPoint(point: keyof AbLoop) {
+    const next = { ...abLoop, [point]: playback.positionMs };
+    setAbLoop(next);
+    if (next.startMs !== undefined && next.endMs !== undefined && next.endMs > next.startMs) {
+      setLooping(false);
+      playRange({ startMs: next.startMs, endMs: next.endMs, plays: LOOP_FOREVER });
+    }
+  }
+
+  function clearAb() {
+    setAbLoop({ startMs: undefined, endMs: undefined });
+    controls.clearRange();
+  }
+
+  function openWord(segmentIndex: number, tokenIndex: number) {
+    controls.pause();
+    setSelectedIndex(segmentIndex);
+    setSelectedWord({ segmentIndex, tokenIndex });
+  }
+
+  const router = useRouter();
+  const openBackendTranscript = useCallback(
+    (id: string) => router.replace(VIDEO_STUDY_ROUTES.study(videoId, { transcript: id })),
+    [router, videoId],
+  );
+
+  // The library on the backend lists what the learner opened and where they stopped; this opens the
+  // video there, resumes it and saves the position while it plays.
+  useVideoLibrarySync({
+    videoId,
+    isEnabled: !isWatchOnly,
+    details: {
+      title: video?.source.title || videoId,
+      channelName: video?.source.channel || undefined,
+      durationSeconds:
+        video && video.source.durationSeconds > 0 ? Math.round(video.source.durationSeconds) : undefined,
+      language: language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
+      transcriptId,
+    },
+    isPlayerReady: playback.isReady,
+    isPlaying: playback.isPlaying,
+    positionMs: playback.positionMs,
+    seekToMs: controls.seekToMs,
+    startMs,
+  });
+
+  // Takes are cached only for this visit of this video (shared/recordingCache.ts); leaving deletes them.
+  useEffect(() => () => clearRecordings(videoId), [videoId]);
+  useEffect(() => stopSpeaking, []);
+
+  useStudyShortcuts({
+    isEnabled: !isWatchOnly,
+    onToggle: controls.toggle,
+    onMove: (delta) => goTo(currentIndex + delta, { keepLoop: true }),
+    onToggleLoop: toggleLoop,
+  });
+
+  if (playback.error) return <PlayerErrorScreen videoId={videoId} error={playback.error} onRetry={onRetry} />;
+
+  const source = video?.source;
+  const isGenerated = track?.kind === TRACK_KINDS.GENERATED;
+  const dictationScores = Object.values(session.dictation);
+  const dictationAverage =
+    dictationScores.length === 0
+      ? undefined
+      : Math.round(dictationScores.reduce((sum, value) => sum + value, 0) / dictationScores.length);
+  const selectedToken = selectedWord
+    ? tokenizeText(segments[selectedWord.segmentIndex]?.text ?? "", language)[selectedWord.tokenIndex]
+    : undefined;
+  const popoverSegment = selectedWord ? segments[selectedWord.segmentIndex] : undefined;
+  const glossaryMeaning = selectedToken
+    ? video?.glossary[selectedToken.text.toLocaleLowerCase()]?.[locale]
+    : undefined;
+  const wordsState = session.words.some(
+    (word) => word.word === selectedToken?.text && word.startMs === popoverSegment?.startMs,
+  );
+
+  const popoverContent =
+    selectedToken && popoverSegment ? (
+      <WordPopoverContent
+        key={`${selectedWord?.segmentIndex}:${selectedWord?.tokenIndex}`}
+        word={selectedToken.text}
+        sentence={popoverSegment.text}
+        glossaryMeaning={glossaryMeaning}
+        isSaved={wordsState}
+        onSave={(meaning) =>
+          actions.saveWord({
+            word: selectedToken.text,
+            meaning,
+            sentence: popoverSegment.text,
+            startMs: popoverSegment.startMs,
+            endMs: popoverSegment.endMs,
+          })
+        }
+        onNote={() => {
+          setNoteSeed(selectedToken.text);
+          setSelectedWord(undefined);
+          setPanel(STUDY_PANELS.NOTES);
+        }}
+        onReplay={() => playRange({ startMs: popoverSegment.startMs, endMs: popoverSegment.endMs, plays: 1 })}
+      />
+    ) : null;
+
+  const trackOptions = studyTracks.map((candidate) => ({
+    value: candidate.id,
+    label: t(`languages.${candidate.language}`),
+    description: t(`trackKinds.${candidate.kind}`),
+  }));
+  const translationOptions = [
+    { value: NO_TRANSLATION, label: t("ready.noTranslation") },
+    ...tracks
+      .filter((candidate) => candidate.id !== trackId && candidate.kind !== TRACK_KINDS.GENERATED)
+      .map((candidate) => ({ value: candidate.id, label: t(`languages.${candidate.language}`) })),
+    // The browser can translate any study language into these, on the device.
+    ...machineTranslationOptions(
+      language,
+      locale,
+      { onDevice: t("translation.onDevice"), saved: t("translation.saved"), server: t("translation.server") },
+      isCaptureTrack ? [] : translation.storedTargets,
+      translation.capabilities.translation,
+      translation.canTranslateOnServer,
+    ),
+  ];
+
+  const languageSelectors = (
+    // Side by side, a phone cuts both language names down to their first word.
+    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <Selector
+        label={t("ready.studyLanguage")}
+        isLabelHidden
+        size="sm"
+        variant="secondary"
+        startIcon={BookOpen}
+        value={trackId}
+        onChange={(value) => {
+          setTrackId(value);
+          setRound(null);
+          setSelectedIndex(0);
+          setSelectedWord(undefined);
+          if (value === translationId) setTranslationId(NO_TRANSLATION);
+        }}
+        options={trackOptions}
+        width="100%"
+      />
+      <span className="hidden sm:block">
+        <Icon icon={ArrowRight} size="sm" color="tertiary" />
+      </span>
+      <Selector
+        label={t("ready.translationLanguage")}
+        isLabelHidden
+        size="sm"
+        variant="secondary"
+        startIcon={Languages}
+        value={translationId}
+        onChange={(value) => {
+          setTranslationId(value);
+          setBilingual(value !== NO_TRANSLATION);
+        }}
+        options={translationOptions}
+        width="100%"
+      />
+    </div>
+  );
+  const scrollsItself = panel === STUDY_PANELS.TRANSCRIPT && (segments.length > 0 || isCaptureTrack);
+  const isListening = panel === STUDY_PANELS.TRANSCRIPT && isCaptureTrack;
+  const readingsExist = segments.some((segment) => hasReadings(segment.pronunciation));
+  const showReadings = readingsExist && areReadingsOn;
+  // The big caption would give the answer away to an exercise that is about hearing it.
+  const isConcealed =
+    panel === STUDY_PANELS.PRACTICE &&
+    segments.length > 0 &&
+    (round !== null || practiceChoice !== EXERCISE_KINDS.SHADOWING);
+
+  function seekTo(atMs: number) {
+    setSelectedIndex(findSegmentAtOrAfter(segments, atMs));
+    controls.clearRange();
+    controls.seekToMs(atMs);
+  }
+
+  /** Seeks to the answered sentence and opens the exercise it was answered in. */
+  function practiseAgain(entry: PracticeEntry, kind: ExerciseKind | undefined) {
+    const exact = segments.findIndex((segment) => segment.startMs === entry.segmentStartMs);
+    goTo(exact >= 0 ? exact : findSegmentAtOrAfter(segments, entry.segmentStartMs), { keepLoop: false });
+    setRound(null);
+    if (kind) setPracticeChoice(kind);
+    setPanel(STUDY_PANELS.PRACTICE);
+  }
+
+  function openRound(next: PracticeRound | null) {
+    setRound(next);
+    const target = next?.items[next.position];
+    if (target) goTo(target.index, { keepLoop: false });
+  }
+
+  function countAnswer(segmentIndex: number, result: ExerciseResult) {
+    if (result.kind === EXERCISE_KINDS.SHADOWING && result.selfRating)
+      actions.recordShadowing({ segmentIndex, rating: result.selfRating });
+    if (result.kind === EXERCISE_KINDS.DICTATION && result.score !== null)
+      actions.recordDictation(segmentIndex, result.score);
+  }
+
+  return (
+    <div className="flex flex-col px-3 py-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:px-5 lg:py-4">
+      {/* One workspace fills the viewport: a header row, then the stage and the study panel side by side. */}
+      <div className="flex flex-col overflow-clip rounded-card border border-border bg-surface lg:min-h-0 lg:flex-1">
+        <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-5">
+          <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              {source?.title ? <TrailName name={source.title} /> : null}
+              <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
+            </div>
+            {source?.channel ? (
+              <ul className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-fg-muted">
+                <li className={META_CHIP_CLASSES}>{source.channel}</li>
+                {source.license.name ? <li className={META_CHIP_CLASSES}>{source.license.name}</li> : null}
+                {source.excerptEndMs > 0 ? (
+                  <li className={cn(META_CHIP_CLASSES, "bg-info-subtle text-fg-brand")}>
+                    {t("study.excerpt", {
+                      from: formatMs(source.excerptStartMs),
+                      to: formatMs(source.excerptEndMs),
+                    })}
+                  </li>
+                ) : null}
+                {isGenerated ? (
+                  <li>
+                    <Badge variant="warning" label={t("ready.auto")} />
+                  </li>
+                ) : null}
+              </ul>
+            ) : null}
+          </div>
+          {isWatchOnly ? null : (
+            <SessionSummary
+              shadowed={Object.keys(session.attempts).length}
+              total={segments.length}
+              dictationAccuracy={dictationAverage}
+              savedWords={session.words.length}
+              watchedMs={playback.watchedMs}
+            />
+          )}
+        </header>
+
+        <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_28rem]">
+          <div className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:border-r lg:border-border">
+            <div
+              ref={stageRef}
+              className="sticky top-0 z-sticky bg-surface lg:static lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+            >
+              <PlayerFrame
+                containerRef={player.containerRef}
+                isReady={playback.isReady}
+                className="lg:aspect-auto lg:min-h-0 lg:flex-1"
+              />
+              {isWatchOnly ? null : (
+                <CurrentCaption
+                  // Between sentences (or before play) the sentence under study shows, muted, so the
+                  // stage never sits empty.
+                  segment={activeIndex >= 0 ? segments[activeIndex] : currentSegment}
+                  translation={translations?.[activeIndex >= 0 ? activeIndex : currentIndex]}
+                  isUpcoming={activeIndex < 0}
+                  visibility={visibility}
+                  isBilingual={isBilingual}
+                  language={language}
+                  showReadings={showReadings}
+                  isConcealed={isConcealed}
+                />
+              )}
+            </div>
+            {isWatchOnly ? null : (
+              <StudyControlBar
+                isPlaying={playback.isPlaying}
+                isReady={playback.isReady}
+                rate={playback.rate}
+                isLooping={isLooping}
+                abLoop={abLoop}
+                positionMs={playback.positionMs}
+                visibility={visibility}
+                isBilingual={isBilingual}
+                hasTranslation={translations !== undefined}
+                autoScroll={autoScroll}
+                onToggle={controls.toggle}
+                onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
+                onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
+                onRate={controls.setRate}
+                onToggleLoop={toggleLoop}
+                onSetA={() => setPoint(AB_POINTS.START)}
+                onSetB={() => setPoint(AB_POINTS.END)}
+                onClearAb={clearAb}
+                onVisibility={setVisibility}
+                onBilingual={setBilingual}
+                onAutoScroll={setAutoScroll}
+                readingsSwitch={readingsExist ? <PronunciationSwitch language={language} /> : undefined}
+                transcriptAction={
+                  language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
+                    <ReloadTranscriptButton
+                      videoId={videoId}
+                      language={language}
+                      onReady={openBackendTranscript}
+                    />
+                  )
+                }
+              />
+            )}
+          </div>
+
+          {isWatchOnly ? (
+            <section className="m-4 flex flex-col gap-4 rounded-card bg-surface-warm p-6 lg:self-start">
+              <span className="grid size-10 place-items-center rounded-control bg-surface text-fg">
+                <Icon icon={ExternalLink} size="sm" />
+              </span>
+              <h2 className="text-xl font-semibold text-fg">{t("watchOnly.title")}</h2>
+              <p className="text-sm text-fg-muted">{t("watchOnly.description")}</p>
+              <div>
+                <BackToLibrary />
+              </div>
+            </section>
+          ) : (
+            <section
+              aria-label={t("panel.label")}
+              className="flex min-w-0 flex-col border-t border-border lg:min-h-0 lg:border-t-0"
+            >
+              <div className="flex flex-col gap-3 border-b border-border px-4 pt-3">
+                {languageSelectors}
+                {machineTarget !== undefined && !translation.isStored ? (
+                  translation.isOnServer ? (
+                    <ServerTranslationStatus
+                      request={translation.server.data}
+                      isError={translation.server.isError || translation.retryServer.isError}
+                      isRetrying={translation.retryServer.isPending}
+                      onRetry={() => {
+                        if (transcriptId)
+                          translation.retryServer.mutate({ id: transcriptId, language: machineTarget });
+                      }}
+                    />
+                  ) : (
+                    <TranslationStatusLine translation={translation.machine} total={segments.length} />
+                  )
+                ) : null}
+                <TabList
+                  value={panel}
+                  onChange={(value) =>
+                    setPanel(PANEL_ORDER.find((candidate) => candidate === value) ?? STUDY_PANELS.TRANSCRIPT)
+                  }
+                  size="sm"
+                  role="tablist"
+                >
+                  {PANEL_ORDER.map((value) => (
+                    <Tab
+                      key={value}
+                      value={value}
+                      label={t(`tabs.${value}`)}
+                      panelId={`video-panel-${value}`}
+                      endContent={
+                        value === STUDY_PANELS.WORDS && session.words.length > 0 ? (
+                          <Badge variant="info" label={String(session.words.length)} />
+                        ) : undefined
+                      }
+                    />
+                  ))}
+                </TabList>
+              </div>
+
+              <div
+                role="tabpanel"
+                id={`video-panel-${panel}`}
+                aria-label={t(`tabs.${panel}`)}
+                tabIndex={0}
+                className={cn(
+                  "min-w-0 focus-visible:outline-2 focus-visible:outline-ring lg:min-h-0 lg:flex-1",
+                  scrollsItself ? "flex flex-col" : "overflow-y-auto p-4",
+                )}
+              >
+                {isListening ? (
+                  <CapturePanel
+                    transcription={transcription}
+                    hasSegments={segments.length > 0}
+                    className={segments.length > 0 ? "border-b border-border" : undefined}
+                  />
+                ) : null}
+                {segments.length === 0 &&
+                !isListening &&
+                (panel === STUDY_PANELS.TRANSCRIPT || panel === STUDY_PANELS.PRACTICE) ? (
+                  <EmptyState
+                    isCompact
+                    title={t("transcript.emptyTitle")}
+                    description={t("transcript.emptyDescription")}
+                  />
+                ) : null}
+                {panel === STUDY_PANELS.TRANSCRIPT && segments.length > 0 ? (
+                  <TranscriptPanel
+                    segments={segments}
+                    translations={isBilingual ? translations : undefined}
+                    language={language}
+                    activeIndex={activeIndex}
+                    positionMs={playback.positionMs}
+                    isKaraoke={isGenerated}
+                    visibility={visibility}
+                    isBilingual={isBilingual}
+                    autoScroll={autoScroll}
+                    selectedWord={selectedWord}
+                    popoverContent={popoverContent}
+                    onSeek={(index) => goTo(index, { keepLoop: false })}
+                    onWord={openWord}
+                    onPopoverClose={() => setSelectedWord(undefined)}
+                    savedStartMs={savedStartMs}
+                    onToggleSave={toggleSavedSentence}
+                    mastery={practice.mastery}
+                    showReadings={showReadings}
+                    pinnedTopRef={stageRef}
+                    footer={
+                      isCaptureTrack ? (
+                        <LiveRows pending={transcription.pendingSpans} live={transcription.live} />
+                      ) : undefined
+                    }
+                  />
+                ) : null}
+                {panel === STUDY_PANELS.PRACTICE && segments.length > 0 ? (
+                  <PracticeTab
+                    videoId={videoId}
+                    practice={practice}
+                    segments={segments}
+                    index={currentIndex}
+                    rate={playback.rate}
+                    showReadings={showReadings}
+                    choice={practiceChoice}
+                    round={round}
+                    savedSentences={saved.sentences}
+                    isSaved={currentSegment !== undefined && savedStartMs.has(currentSegment.startMs)}
+                    onChoice={setPracticeChoice}
+                    onRound={openRound}
+                    onMove={(delta) => goTo(currentIndex + delta, { keepLoop: false })}
+                    onToggleSave={() => toggleSavedSentence(currentIndex)}
+                    onRemoveSaved={(sentence) => {
+                      saved.remove(sentence.id);
+                      practice.setCard(practice.toSentence(sentence, 0), false);
+                    }}
+                    onSeek={seekTo}
+                    isSpokenInVideo={isSpokenInVideo}
+                    onPlaySentence={playSentence}
+                    onAnswered={countAnswer}
+                  />
+                ) : null}
+                {panel === STUDY_PANELS.NOTES ? (
+                  <NotesTab
+                    key={noteSeed}
+                    videoId={videoId}
+                    positionMs={playback.positionMs}
+                    draftSeed={noteSeed}
+                    onSeek={seekTo}
+                  />
+                ) : null}
+                {panel === STUDY_PANELS.HISTORY ? (
+                  <HistoryTab videoId={videoId} onPractise={practiseAgain} />
+                ) : null}
+                {panel === STUDY_PANELS.WORDS ? (
+                  <WordsPanel
+                    words={session.words}
+                    onRemove={actions.removeWord}
+                    onSeek={(startMs) => {
+                      controls.clearRange();
+                      controls.seekToMs(startMs);
+                    }}
+                    onPlayRange={playRange}
+                  />
+                ) : null}
+              </div>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import { INBOX_LIMITS } from "../inbox/inbox.constants";
 import {
   INSTRUCTOR_ERRORS as E,
   INSTRUCTOR_OUTCOMES as O,
@@ -13,15 +14,27 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { removeWordSource, saveWordCard } from "@/entities/learning/review/review.preview";
-import { findVideoLesson, isAssignmentComplete, progressOf, quizCandidates } from "./videoLessons.selectors";
+import { buildExercise, gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { EXERCISE_CONTEXTS, EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { recordExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.preview";
+import { practiceSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import {
+  assignedLesson,
+  contentOf,
+  findVideoLesson,
+  isAssignmentComplete,
+  progressOf,
+  quizCandidates,
+} from "./videoLessons.selectors";
 import type {
   VideoLessonCommand,
+  VideoLesson,
   VideoLessonDraft,
   VideoProgress,
   VideoProgressCommand,
 } from "./videoLessons.types";
 
-const MAX_ACCURACY = 100;
 const MS_PER_SECOND = 1000;
 
 function isValidDraft(draft: VideoLessonDraft): boolean {
@@ -47,6 +60,93 @@ function isValidDraft(draft: VideoLessonDraft): boolean {
   );
 }
 
+const tidy = (content: VideoLessonDraft): VideoLessonDraft => ({
+  ...content,
+  title: content.title.trim(),
+  keyCueIndexes: [...new Set(content.keyCueIndexes)].sort((a, b) => a - b),
+  vocabulary: content.vocabulary.map((word) => ({
+    ...word,
+    word: word.word.trim(),
+    meaning: word.meaning.trim(),
+  })),
+});
+
+/** The lesson's own fields around new content; optional content the new version dropped does not linger. */
+function replaceContent(lesson: VideoLesson, content: VideoLessonDraft): VideoLesson {
+  const { id, ownerId, isDraft, createdAt, updatedAt, revision } = lesson;
+  return { ...content, id, ownerId, isDraft, createdAt, updatedAt, revision };
+}
+
+const withLesson = (model: InstructorModel, lesson: VideoLesson): InstructorResult => ({
+  ok: true,
+  model: {
+    ...model,
+    videoLessons: model.videoLessons.map((item) => (item.id === lesson.id ? lesson : item)),
+  },
+});
+
+/** Classes already working on the lesson keep the version they were given; the next ones get the new one. */
+function saveLesson(
+  model: InstructorModel,
+  lesson: VideoLesson,
+  content: VideoLessonDraft,
+  now: string,
+): InstructorResult {
+  if (!isValidDraft(content)) return { ok: false, error: E.REQUIRED };
+  const next: VideoLesson = {
+    ...replaceContent(lesson, tidy(content)),
+    isDraft: false,
+    updatedAt: now,
+    revision: lesson.revision + 1,
+  };
+  const pinned = contentOf(lesson);
+  return withLesson(
+    {
+      ...model,
+      videoAssignments: model.videoAssignments.map((item) =>
+        item.lessonId === lesson.id && !item.pinned ? { ...item, pinned } : item,
+      ),
+    },
+    next,
+  );
+}
+
+/** Only students the assignment reaches can be reminded of it. */
+function remind(
+  model: InstructorModel,
+  lesson: VideoLesson,
+  command: Extract<VideoLessonCommand, { kind: typeof A.REMIND }>,
+  now: string,
+): InstructorResult {
+  const assignment = model.videoAssignments.find(
+    (item) => item.id === command.assignmentId && item.lessonId === lesson.id,
+  );
+  if (!assignment) return { ok: false, error: E.NOT_FOUND };
+  const text = command.text.trim();
+  const reachable = new Set(
+    model.teachingCohorts
+      .filter((cohort) => assignment.cohortIds.includes(cohort.id))
+      .flatMap((cohort) => cohort.members.map((member) => member.id)),
+  );
+  if (
+    !text ||
+    text.length > INBOX_LIMITS.REMINDER ||
+    !command.studentIds.length ||
+    !command.studentIds.every((id) => reachable.has(id))
+  )
+    return { ok: false, error: E.REQUIRED };
+  const reminder = { studentIds: [...new Set(command.studentIds)], text, at: now };
+  return {
+    ok: true,
+    model: {
+      ...model,
+      videoAssignments: model.videoAssignments.map((item) =>
+        item.id === assignment.id ? { ...item, reminders: [...(item.reminders ?? []), reminder] } : item,
+      ),
+    },
+  };
+}
+
 /** The teacher's writes: create a lesson from a transcript, then give it to classes. Owner only. */
 export function applyVideoLessonCommand(
   model: InstructorModel,
@@ -58,20 +158,14 @@ export function applyVideoLessonCommand(
     return { ok: false, error: actor.outcome === O.CONFLICT ? E.CONFLICT : E.FAILURE };
   const now = actor.now ?? "";
   if (command.kind === A.CREATE) {
-    const { kind: _kind, ...draft } = command;
-    if (!isValidDraft(draft)) return { ok: false, error: E.REQUIRED };
-    const lesson = {
-      ...draft,
+    if (!command.isDraft && !isValidDraft(command.content)) return { ok: false, error: E.REQUIRED };
+    const lesson: VideoLesson = {
+      ...(command.isDraft ? command.content : tidy(command.content)),
       id: `${VIDEO_LESSON_ID_PREFIX}${model.videoSequence}`,
       ownerId: actor.userId,
-      title: draft.title.trim(),
-      keyCueIndexes: [...new Set(draft.keyCueIndexes)].sort((a, b) => a - b),
-      vocabulary: draft.vocabulary.map((word) => ({
-        ...word,
-        word: word.word.trim(),
-        meaning: word.meaning.trim(),
-      })),
+      isDraft: command.isDraft,
       createdAt: now,
+      updatedAt: now,
       revision: 1,
     };
     return {
@@ -86,6 +180,25 @@ export function applyVideoLessonCommand(
   const lesson = findVideoLesson(model, command.lessonId);
   if (!lesson) return { ok: false, error: E.NOT_FOUND };
   if (lesson.ownerId !== actor.userId) return { ok: false, error: E.FORBIDDEN };
+  if (command.kind === A.SAVE_DRAFT)
+    return withLesson(
+      model,
+      lesson.isDraft
+        ? { ...replaceContent(lesson, command.content), updatedAt: now }
+        : { ...lesson, pending: { content: command.content, at: now } },
+    );
+  if (command.kind === A.DISCARD) {
+    if (lesson.isDraft)
+      return {
+        ok: true,
+        model: { ...model, videoLessons: model.videoLessons.filter((item) => item.id !== lesson.id) },
+      };
+    const { pending: _pending, ...saved } = lesson;
+    return withLesson(model, saved);
+  }
+  if (command.kind === A.SAVE) return saveLesson(model, lesson, command.content, now);
+  if (command.kind === A.REMIND) return remind(model, lesson, command, now);
+  if (lesson.isDraft) return { ok: false, error: E.REQUIRED };
   const owned = new Set(
     model.teachingCohorts
       .filter((cohort) => cohort.instructorId === actor.userId && !cohort.personal.archived)
@@ -131,6 +244,19 @@ export function applyVideoLessonCommand(
 const addIndex = (list: number[], index: number) =>
   list.includes(index) ? list : [...list, index].sort((a, b) => a - b);
 
+function lessonSentence(lesson: VideoLesson, index: number, segment: VideoLesson["cues"][number]) {
+  return practiceSentenceOf({
+    videoId: lesson.videoId,
+    videoTitle: lesson.title,
+    transcriptId: null,
+    isSpokenInVideo: true,
+    language: lesson.language,
+    segment,
+    index,
+    translation: lesson.translations[index] ?? "",
+  });
+}
+
 /** A student's work on an assignment of one of their classes. Opens at `opensAt`; late work still counts. */
 export function applyVideoProgress(
   model: InstructorModel,
@@ -139,7 +265,7 @@ export function applyVideoProgress(
   now: string,
 ): InstructorResult {
   const assignment = model.videoAssignments.find((item) => item.id === command.assignmentId);
-  const lesson = assignment ? findVideoLesson(model, assignment.lessonId) : undefined;
+  const lesson = assignment ? assignedLesson(model, assignment) : undefined;
   if (!assignment || !lesson) return { ok: false, error: E.NOT_FOUND };
   const member = model.teachingCohorts.some(
     (cohort) => assignment.cohortIds.includes(cohort.id) && cohort.members.some((m) => m.id === learnerId),
@@ -152,8 +278,8 @@ export function applyVideoProgress(
     assignmentId: assignment.id,
     learnerId,
     watchedCueIndexes: [],
-    shadowedCueIndexes: [],
-    dictation: {},
+    spoken: {},
+    written: {},
     savedWordIds: [],
     updatedAt: now,
   };
@@ -168,8 +294,6 @@ export function applyVideoProgress(
     const source = {
       text: word.sentence,
       lessonId: lesson.id,
-      assessmentId: null,
-      keyTermId: null,
       cueIndex: cue ? cueIndex : null,
       startSeconds: cue ? cue.startMs / MS_PER_SECOND : null,
     };
@@ -191,15 +315,43 @@ export function applyVideoProgress(
     if (!isKeyCue(command.cueIndex)) return { ok: false, error: E.NOT_FOUND };
     if (command.kind === PA.WATCH)
       next = { ...current, watchedCueIndexes: addIndex(current.watchedCueIndexes, command.cueIndex) };
-    else if (command.kind === PA.SHADOW)
-      next = { ...current, shadowedCueIndexes: addIndex(current.shadowedCueIndexes, command.cueIndex) };
     else {
-      const accuracy = Math.max(0, Math.min(MAX_ACCURACY, Math.round(command.accuracy)));
       const key = String(command.cueIndex);
-      next = {
-        ...current,
-        dictation: { ...current.dictation, [key]: Math.max(current.dictation[key] ?? 0, accuracy) },
-      };
+      const cue = lesson.cues[command.cueIndex];
+      if (!cue) return { ok: false, error: E.NOT_FOUND };
+      const sentence = lessonSentence(lesson, command.cueIndex, cue);
+      let result: ExerciseResult;
+      let tries: number;
+      if (command.kind === PA.SHADOW) {
+        result = gradeExercise(buildExercise(EXERCISE_KINDS.SHADOWING, sentence), {
+          typed: [],
+          selfRating: command.rating,
+        });
+        tries = (current.spoken[key]?.tries ?? 0) + 1;
+        next = { ...current, spoken: { ...current.spoken, [key]: { rating: command.rating, tries } } };
+      } else {
+        result = gradeExercise(buildExercise(EXERCISE_KINDS.DICTATION, sentence), {
+          typed: [command.typed],
+          selfRating: null,
+        });
+        tries = (current.written[key]?.tries ?? 0) + 1;
+        const best = Math.max(current.written[key]?.best ?? 0, result.score ?? 0);
+        next = { ...current, written: { ...current.written, [key]: { best, tries } } };
+      }
+      // The same log the student's own videos write to, so a missed sentence comes back in Review by one rule.
+      const logged = recordExerciseAttempt(
+        model,
+        learnerId,
+        {
+          id: `${assignment.id}-${learnerId}-${result.kind}-${key}-${tries}`,
+          sentence,
+          context: EXERCISE_CONTEXTS.LESSON,
+          result,
+        },
+        now,
+      );
+      if (!logged.ok) return logged;
+      reviewed = logged.model;
     }
   }
   next = { ...next, updatedAt: now };

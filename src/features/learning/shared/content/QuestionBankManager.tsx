@@ -35,7 +35,7 @@ export function QuestionBankManager({ area = CONTENT_AREAS.TEACHING }: { area?: 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-semibold">{t("title")}</h2>
-          <p className="mt-1 text-sm text-fg-muted">{tFoundation("explicitBank")}</p>
+          {banks.length ? <p className="mt-1 text-sm text-fg-muted">{tFoundation("explicitBank")}</p> : null}
         </div>
         {mayCreate ? (
           <Button
@@ -49,18 +49,20 @@ export function QuestionBankManager({ area = CONTENT_AREAS.TEACHING }: { area?: 
           />
         ) : null}
       </div>
-      <Selector
-        label={t("bank")}
-        value={selected?.id ?? ""}
-        options={[
-          { value: "", label: tFoundation("selectBank") },
-          ...banks.map((bank) => ({
-            value: bank.id,
-            label: bank.archived ? tFoundation("archivedName", { name: bank.name }) : bank.name,
-          })),
-        ]}
-        onChange={(id) => preview.selectQuestionBank(id, area)}
-      />
+      {banks.length ? (
+        <Selector
+          label={t("bank")}
+          value={selected?.id ?? ""}
+          options={[
+            { value: "", label: tFoundation("selectBank") },
+            ...banks.map((bank) => ({
+              value: bank.id,
+              label: bank.archived ? tFoundation("archivedName", { name: bank.name }) : bank.name,
+            })),
+          ]}
+          onChange={(id) => preview.selectQuestionBank(id, area)}
+        />
+      ) : null}
       {selected?.archived ? (
         <p role="status" className="text-sm text-fg-muted">
           {tFoundation("archivedNote")}
@@ -119,7 +121,7 @@ export function QuestionBankManager({ area = CONTENT_AREAS.TEACHING }: { area?: 
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-fg-muted">{t("empty")}</p>
+        <p className="text-sm text-fg-muted">{t("empty", { name: t("defaultName") })}</p>
       )}
       {edit ? (
         <Dialog

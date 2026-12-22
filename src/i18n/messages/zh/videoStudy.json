@@ -94,6 +94,7 @@
     "es": "西班牙语",
     "vi": "越南语",
     "zh": "中文",
+    "zh-TW": "中文(繁体)",
     "ja": "日语",
     "ko": "韩语",
     "ru": "俄语",
@@ -199,13 +200,10 @@
   },
   "tabs": {
     "transcript": "字幕",
-    "shadowing": "跟读",
-    "dictation": "听写",
-    "cloze": "填空",
     "notes": "笔记",
     "words": "生词",
     "practice": "练习",
-    "saved": "已保存",
+    "dictation": "听写",
     "history": "历史"
   },
   "transcript": {
@@ -227,11 +225,6 @@
     "replay": "重播本句"
   },
   "shadowing": {
-    "noSentence": "请先在字幕中选择一句。",
-    "progressLabel": "跟读进度",
-    "progress": "{done}/{total} 句",
-    "previous": "上一句",
-    "next": "下一句",
     "stepsLabel": "跟读步骤",
     "steps": {
       "listen": "听",
@@ -271,7 +264,6 @@
     }
   },
   "dictation": {
-    "noSentence": "请先在字幕中选择一句。",
     "hint": "句子已隐藏。可以随意重播，然后写下你听到的内容。",
     "play": "播放本句",
     "answerLabel": "你听到的内容",
@@ -288,15 +280,13 @@
     "next": "下一句"
   },
   "cloze": {
-    "noSentence": "请先在字幕中选择一句。",
     "hint": "填写缺失的单词。需要提示时可以播放本句。",
     "noBlanks": "这句话没有足够长的词可以隐藏，请看下一句。",
     "blankLabel": "第 {number} 个缺失的词",
     "score": "答对 {correct}/{total}",
     "play": "播放本句",
     "check": "回答",
-    "reveal": "显示答案",
-    "next": "下一句"
+    "reveal": "显示答案"
   },
   "notes": {
     "label": "笔记",
@@ -323,7 +313,7 @@
     "emptyTitle": "还没有保存的生词",
     "emptyDescription": "点击字幕中的单词并选择保存。页面打开期间，它会连同句子和时间点一起保留。",
     "count": "{count} 个单词",
-    "review": "复习",
+    "review": "卡片复习",
     "noMeaning": "未填写释义",
     "seekTo": "跳到 {time}",
     "remove": "移除单词",

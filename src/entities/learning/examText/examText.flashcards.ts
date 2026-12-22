@@ -28,7 +28,7 @@ export function examToFlashcards(draft: ExamDraft): { cards: ExamFlashcard[]; sk
       section: draft.sections[question.sectionIndex]?.title ?? null,
       type: question.type,
       prompt: question.prompt,
-      choices: question.type === Q.FILL_BLANK ? [] : question.choices,
+      choices: question.type === Q.FILL_BLANK || question.type === Q.ESSAY ? [] : question.choices,
       answer: question.answer,
       explanation: question.explanation,
     });

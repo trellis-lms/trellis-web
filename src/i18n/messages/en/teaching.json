@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "Your teaching space, {name}",
-    "description": "Teach privately using the same account you use to learn. Start with a class or your questions; a course, subscription or administrator approval is not required.",
+    "description": "Teach with the same account you learn with. Start with a class or a set of questions; no paid plan or administrator approval is needed.",
     "class": {
       "title": "Create your first class",
       "description": "Invite your students and keep homework and progress together.",
@@ -48,13 +48,13 @@
     "save": "Save class",
     "name": "Class name",
     "description": "Description",
-    "noCourseRequired": "Your private classes belong to your personal teaching space. Start teaching without creating an organization or publishing a course.",
+    "noCourseRequired": "Name it so your students recognise it. Once it is created, you send them an invite code.",
     "cancel": "Cancel",
     "details": "Class details",
     "active": "Active",
     "archived": "Archived",
     "archive": "Archive class",
-    "archiveNote": "This class is read-only. Invitations are revoked; learning results remain available.",
+    "archiveNote": "This class is read-only. Results are kept.",
     "personal": "Class",
     "invitations": "Student invite codes",
     "invite": "Create invite code",
@@ -74,7 +74,6 @@
     "noMembers": "No students have joined yet. Accepted invitations will appear here.",
     "remove": "Remove from class",
     "formerMembers": "Former students",
-    "retainedHistory": "Removing a student or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
     "confirm": "Confirm",
     "clock": "Invitation date · sample scenario",
     "descriptionIntro": "Manage students, invite codes and exam results for each class.",
@@ -85,13 +84,12 @@
       "students": "Students",
       "rounds": "Rounds",
       "average": "Average",
-      "submissionRate": "Hand-in rate"
+      "submissionRate": "Exam hand-in rate",
+      "videoRate": "Videos finished"
     },
     "memberScore": "Score",
     "gradeValue": "{score, number, ::.#}/10",
-    "submissionRate": "Hand-in rate",
     "percent": "{value}%",
-    "noRoundsYet": "No exam assigned to this class yet",
     "more": "+{count}",
     "pendingPapers": "{count} papers to grade",
     "lastActivity": "Last hand-in {time}",
@@ -115,13 +113,37 @@
     "students": "Students ({count})",
     "lastSubmitted": "Last hand-in {time}",
     "neverSubmitted": "Nothing handed in yet",
-    "handedIn": "Handed in {submitted}/{total}",
+    "handedIn": "{submitted}/{total} exams handed in",
     "formerCount": "{count} former students",
     "formerRow": "{name} · left {date}",
     "roundsTitle": "Rounds assigned to this class",
     "noRounds": "No exam assigned yet. Open an exam and choose “Assign”.",
     "openInvites": "{count} valid",
-    "courseTitle": "Linked course"
+    "courseTitle": "Linked course",
+    "videosFinished": "{done}/{total} videos finished",
+    "notGiven": "None given",
+    "firstSteps": {
+      "create": {
+        "title": "Create a class",
+        "note": "Give it a name, a subject and a schedule."
+      },
+      "invite": {
+        "title": "Send the invite code",
+        "note": "Students enter the short code to join by themselves."
+      },
+      "assign": {
+        "title": "Assign work",
+        "note": "Give the class an exam or a video lesson."
+      }
+    },
+    "archiveConfirm": "The class becomes read-only and pending invitations are revoked. Submitted work and scores are kept. You can restore the class later.",
+    "removeConfirm": "This student can no longer work on this class's assignments. Submitted work and scores are kept.",
+    "restore": "Restore class",
+    "restoreConfirm": "The class is active again and you can give it work. Revoked invite codes stay revoked, so create a new one when you need it.",
+    "archiveBlocked": "This class still has open work, so it cannot be archived yet. Close or cancel these rounds, and wait for video lessons to reach their due date.",
+    "blockerRound": "Exam round, open or scheduled",
+    "blockerVideo": "Video lesson · due {date}",
+    "close": "Close"
   },
   "enrollment": {
     "title": "Join a class",
@@ -134,14 +156,14 @@
   },
   "banks": {
     "title": "Your question banks",
-    "description": "Create reusable questions for any subject. A bank does not need a course.",
+    "description": "Write questions you can reuse for any subject.",
     "create": "Create question bank",
     "name": "Bank name",
     "subject": "Subject",
     "subjectNote": "Use your own subject name, such as Mathematics, Physics or Operating Systems. These are examples, not a fixed catalogue.",
     "cancel": "Cancel",
     "questions": "{count} questions",
-    "empty": "Create your first question bank",
+    "empty": "No bank yet. Your first question goes into a “{name}” bank, made for you.",
     "bank": "Question bank",
     "topic": "Topic (optional)",
     "objective": "Learning objective (optional)",
@@ -151,21 +173,91 @@
     "topicFilter": "Filter by topic",
     "allDifficulties": "All difficulties",
     "emptyQuestions": "No questions in this bank yet",
-    "emptyQuestionsNote": "Create a question in your bank. You can add a course association later."
+    "emptyQuestionsNote": "Write questions in your bank and reuse them in your exams.",
+    "defaultName": "My questions",
+    "defaultSubject": "General"
   },
   "overview": "My overview",
   "home": {
+    "greeting": "Hello {name}",
     "title": "Teaching home",
-    "description": "Your classes, grading queue and rounds in one place.",
+    "meta": "{classes, plural, =0 {No classes yet} one {# class} other {# classes}} · {students, plural, =0 {no students yet} one {# student} other {# students}}",
     "create": {
-      "class": "Create a class",
+      "class": "Create class",
       "test": "Write an exam"
     },
-    "emptyTitle": "Start teaching your way",
-    "emptyDescription": "Create your first class or exam. No administrator approval is needed.",
-    "grading": "Waiting for grading",
-    "sessions": "Today’s rounds",
-    "today": "Today",
-    "noSessions": "No rounds scheduled today."
+    "emptyDescription": "Your teaching space cannot be opened right now.",
+    "stats": {
+      "label": "What needs you",
+      "pending": "Papers to mark",
+      "live": "Exams running",
+      "lessons": "Video lessons assigned",
+      "overdue": "Late on a video lesson"
+    },
+    "roundsTitle": "Exams that need you",
+    "seeRounds": "All assigned exams",
+    "roundsEmpty": "No exam is open or waiting to be marked. Assign an exam to a class to start.",
+    "lessonsTitle": "Video lessons assigned",
+    "seeLessons": "All video lessons",
+    "lessonsEmpty": "No video lesson assigned yet. Assign a video to a class to follow its progress here.",
+    "lessonDue": "Due {at}",
+    "lessonDone": "{done}/{total} finished",
+    "lessonOverdue": "{count} overdue",
+    "lessonProgress": "Students who finished",
+    "classesTitle": "My classes",
+    "seeClasses": "All classes",
+    "classesEmpty": "No classes yet. Create one and send students the invite code.",
+    "classStudents": "{count, plural, one {# student} other {# students}}",
+    "classPending": "{count} to mark",
+    "loading": "Loading your home",
+    "start": {
+      "title": "Start teaching on Trellis",
+      "description": "Five steps to get your first class running. Each step ticks itself off when you finish it.",
+      "progress": "{done}/{total} steps done",
+      "done": "Done",
+      "hide": "Hide guide",
+      "steps": {
+        "class": {
+          "title": "Create a class",
+          "description": "Give it a name, a subject and a schedule.",
+          "action": "Create class"
+        },
+        "invite": {
+          "title": "Invite students",
+          "description": "Send a short invite code so students join by themselves.",
+          "action": "Get invite code"
+        },
+        "exam": {
+          "title": "Write an exam",
+          "description": "Paste or type it; Trellis splits it into questions.",
+          "action": "Write exam"
+        },
+        "assign": {
+          "title": "Assign it to a class",
+          "description": "Pick when it opens, the due date and how scores are released.",
+          "action": "Assign exam"
+        },
+        "video": {
+          "title": "Add a video lesson",
+          "description": "Paste a YouTube link, pick key sentences and words.",
+          "action": "Add video"
+        }
+      }
+    }
+  },
+  "remind": {
+    "open": "Remind {count, plural, one {# student} other {# students}}",
+    "title": "Remind students",
+    "to": "To",
+    "text": "Message",
+    "note": "Each student sees the reminder in their notifications.",
+    "cancel": "Cancel",
+    "send": "Send to {count, plural, one {# student} other {# students}}",
+    "sent": "Reminded {count, plural, one {# student} other {# students}}.",
+    "failed": "Could not reach {count, plural, one {# student} other {# students}}. Please try again.",
+    "last": "You last reminded them {at}.",
+    "lessonMessage": "Remember to do the video lesson “{title}”. It is due {due}.",
+    "examMessage": "Remember to take “{title}”. It is due {due}.",
+    "examMessageNoDue": "Remember to take “{title}”."
   }
 }

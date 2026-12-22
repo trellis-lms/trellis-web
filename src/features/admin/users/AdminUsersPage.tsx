@@ -16,20 +16,24 @@ import { Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { GRANTABLE_ROLES } from "@/entities/identityAdmin/grants/roleGrants.constants";
 import {
+  ADMIN_USER_CREATED_WINDOWS,
   ADMIN_USER_FILTER_ALL,
   ADMIN_USER_SEARCH_DEBOUNCE_MS,
+  ADMIN_USER_SIGN_IN_WINDOWS,
   ADMIN_USER_STATUSES,
   ADMIN_USER_TYPES,
 } from "@/entities/identityAdmin/users/adminUsers.constants";
 import { useAdminUsers } from "@/entities/identityAdmin/users/adminUsers.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { useRouter } from "@/i18n/navigation";
-import type { AdminUserSummary } from "@/entities/identityAdmin/users/adminUsers.types";
+import type { AdminUserListItem } from "@/entities/identityAdmin/users/adminUsers.types";
+import type { Locale } from "@/i18n/routing";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
-import { formatDate, formatNumber } from "@/shared/lib/format";
+import { formatDate, formatNumber, formatTimeAgo } from "@/shared/lib/format";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Search } from "@/ui/icons/lucide";
@@ -45,7 +49,8 @@ const TRUNCATE_CELLS = "truncate";
 const MENU_ALIGNMENT = "end";
 const NAME_COLUMN_MIN_WIDTH_PX = 220;
 const STATUS_COLUMN_WIDTH_PX = 150;
-const TYPE_COLUMN_WIDTH_PX = 140;
+const ROLES_COLUMN_WIDTH_PX = 180;
+const SIGNED_IN_COLUMN_WIDTH_PX = 160;
 const CREATED_COLUMN_WIDTH_PX = 140;
 const ACTIONS_COLUMN_WIDTH_PX = 56;
 
@@ -72,9 +77,10 @@ export function AdminUsersPage() {
 function UserDirectory() {
   const t = useTranslations("adminAccess.userDirectory");
   const tAll = useTranslations();
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const router = useRouter();
-  const { filters, isFiltered, setSearch, setStatus, setType, clear } = useAdminUserFilters();
+  const { filters, isFiltered, setSearch, setStatus, setType, setRole, setCreated, setSignedIn, clear } =
+    useAdminUserFilters();
 
   // The input follows every keystroke; only the URL (and so the request) waits for a pause.
   const [searchInput, setSearchInput] = useState(filters.q ?? "");
@@ -88,8 +94,9 @@ function UserDirectory() {
   // Every state renders the same fragment shape with the toolbar first, so React keeps the search
   // box (and its focus) mounted while the list below it loads, empties or fails.
   const toolbar = (
-    <HStack gap={2} wrap="wrap" vAlign="center" hAlign="between" className="mb-4">
-      <HStack gap={2} wrap="wrap" vAlign="center" className="min-w-0 flex-1">
+    // The count sits on its own line: beside the filters it squeezed them into truncated stubs on a phone.
+    <VStack gap={2} className="mb-4">
+      <HStack gap={2} wrap="wrap" vAlign="center" className="min-w-0">
         <div className="w-full min-w-0 sm:w-72">
           <TextInput
             label={t("list.search")}
@@ -128,6 +135,45 @@ function UserDirectory() {
           ]}
           onChange={(value) => setType(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
         />
+        <Selector
+          label={t("list.role")}
+          isLabelHidden
+          size="sm"
+          value={filters.role ?? ADMIN_USER_FILTER_ALL}
+          options={[
+            { value: ADMIN_USER_FILTER_ALL, label: t("list.allRoles") },
+            ...Object.values(GRANTABLE_ROLES).map((value) => ({ value, label: t(`roles.names.${value}`) })),
+          ]}
+          onChange={(value) => setRole(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
+        />
+        <Selector
+          label={t("list.created")}
+          isLabelHidden
+          size="sm"
+          value={filters.created ?? ADMIN_USER_FILTER_ALL}
+          options={[
+            { value: ADMIN_USER_FILTER_ALL, label: t("list.anyCreated") },
+            ...Object.values(ADMIN_USER_CREATED_WINDOWS).map((value) => ({
+              value,
+              label: t(`list.createdWindows.${value}`),
+            })),
+          ]}
+          onChange={(value) => setCreated(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
+        />
+        <Selector
+          label={t("list.signedIn")}
+          isLabelHidden
+          size="sm"
+          value={filters.signedIn ?? ADMIN_USER_FILTER_ALL}
+          options={[
+            { value: ADMIN_USER_FILTER_ALL, label: t("list.anySignIn") },
+            ...Object.values(ADMIN_USER_SIGN_IN_WINDOWS).map((value) => ({
+              value,
+              label: t(`list.signInWindows.${value}`),
+            })),
+          ]}
+          onChange={(value) => setSignedIn(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
+        />
         {isFiltered ? (
           <Button variant="ghost" size="sm" label={t("list.clear")} onClick={resetFilters} />
         ) : null}
@@ -135,10 +181,10 @@ function UserDirectory() {
       {items ? (
         <Text type="supporting">{t("list.count", { count: formatNumber(items.length, locale) })}</Text>
       ) : null}
-    </HStack>
+    </VStack>
   );
 
-  const columns: TableColumn<AdminUserSummary>[] = [
+  const columns: TableColumn<AdminUserListItem>[] = [
     {
       key: "name",
       header: t("list.columns.name"),
@@ -157,10 +203,23 @@ function UserDirectory() {
       renderCell: (user) => <AdminUserStatusBadge status={user.status} />,
     },
     {
-      key: "type",
-      header: t("list.columns.type"),
-      width: pixel(TYPE_COLUMN_WIDTH_PX),
-      renderCell: (user) => t(`type.${user.type}`),
+      key: "roles",
+      header: t("list.columns.roles"),
+      width: pixel(ROLES_COLUMN_WIDTH_PX),
+      // A service account carries a worker role an admin cannot grant, so its kind says more.
+      renderCell: (user) =>
+        user.type === ADMIN_USER_TYPES.SERVICE
+          ? t(`type.${user.type}`)
+          : user.globalRoles?.length
+            ? user.globalRoles.map((role) => roleName(role)).join(", ")
+            : t("list.noRole"),
+    },
+    {
+      key: "signedIn",
+      header: t("list.columns.signedIn"),
+      width: pixel(SIGNED_IN_COLUMN_WIDTH_PX),
+      renderCell: (user) =>
+        user.lastSignInAt ? formatTimeAgo(user.lastSignInAt, locale) : t("list.neverSignedIn"),
     },
     {
       key: "createdAt",
@@ -234,7 +293,7 @@ function UserDirectory() {
               hasHover
               textOverflow={TRUNCATE_CELLS}
               plugins={{
-                rowLink: userRowLink((user: AdminUserSummary) => router.push(ADMIN_ROUTES.user(user.id))),
+                rowLink: userRowLink((user: AdminUserListItem) => router.push(ADMIN_ROUTES.user(user.id))),
               }}
             />
           </div>
@@ -254,6 +313,11 @@ function UserDirectory() {
       ) : null}
     </PageShell>
   );
+
+  function roleName(role: string) {
+    const known = Object.values(GRANTABLE_ROLES).find((value) => value === role);
+    return known ? t(`roles.names.${known}`) : role;
+  }
 
   function resetFilters() {
     setSearchInput("");

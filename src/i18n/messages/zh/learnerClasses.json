@@ -4,17 +4,18 @@
   "stats": {
     "label": "你的数据",
     "toDo": "待完成",
-    "handedIn": "已提交",
+    "handedIn": "已交试卷",
     "waiting": "等待成绩",
     "average": "平均分（满分 10）",
-    "rounds": "已布置试卷"
+    "rounds": "已布置任务",
+    "videosDone": "已完成视频"
   },
   "home": {
     "greeting": "你好，{name}",
     "title": "本周概览",
-    "meta": "{classes, plural, =0 {尚未加入班级} other {# 个班级}} · {due, plural, =0 {暂无待完成} other {# 份试卷待完成}}",
+    "meta": "{classes, plural, =0 {尚未加入班级} other {# 个班级}} · {due, plural, =0 {暂无待完成} other {# 项待完成}}",
     "toDoTitle": "待完成",
-    "toDoEmpty": "目前没有待完成的任务。老师布置的新试卷会显示在这里。",
+    "toDoEmpty": "目前没有待完成的任务。老师布置的新任务会显示在这里。",
     "seeAssignments": "全部作业",
     "upcomingTitle": "即将开始",
     "resultsTitle": "最新成绩",
@@ -22,7 +23,36 @@
     "seeResults": "全部成绩",
     "classesTitle": "我的班级",
     "seeClasses": "全部班级",
-    "waiting": "等待成绩"
+    "waiting": "等待成绩",
+    "start": {
+      "title": "开始在 Trellis 上学习",
+      "description": "即使还没有班级，你也可以马上自学。完成后每一步会自动打勾。",
+      "progress": "已完成 {done}/{total} 步",
+      "done": "已完成",
+      "hide": "隐藏指南",
+      "steps": {
+        "join": {
+          "title": "加入老师的班级",
+          "description": "输入老师发给你的邀请码。",
+          "action": "输入邀请码"
+        },
+        "video": {
+          "title": "学习一个视频",
+          "description": "粘贴 YouTube 链接，听、读字幕并练习口语。",
+          "action": "打开视频"
+        },
+        "words": {
+          "title": "保存词语来复习",
+          "description": "看视频时保存的词会按计划变成复习卡片。",
+          "action": "查看复习卡片"
+        },
+        "practice": {
+          "title": "自己编写练习",
+          "description": "输入你自己的问题，再用卡片和游戏练习。",
+          "action": "编写练习"
+        }
+      }
+    }
   },
   "list": {
     "title": "我的班级",
@@ -57,8 +87,8 @@
     "teacherNote": "关于本班的问题请在消息中提问。",
     "classmatesTitle": "同学",
     "you": "你",
-    "examsTitle": "本班试卷",
-    "examsEmpty": "老师还没有给本班布置试卷。",
+    "examsTitle": "本班的任务",
+    "examsEmpty": "老师还没有给本班布置任务。",
     "unavailable": "班级会在示例预览中显示。",
     "message": "给老师发消息"
   }

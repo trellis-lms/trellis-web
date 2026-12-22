@@ -52,6 +52,7 @@
       "admin": "Admin",
       "staff": "Staff",
       "member": "Member"
-    }
+    },
+    "elsewhere": "Sign in on another device"
   }
 }

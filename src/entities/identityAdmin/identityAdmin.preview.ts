@@ -66,6 +66,7 @@ export function personaCapabilities(
         (capability) =>
           capability !== CAPABILITIES.SETTINGS_READ &&
           capability !== CAPABILITIES.SETTINGS_WRITE &&
+          capability !== CAPABILITIES.CAPTION_KEYS_WRITE &&
           capability !== CAPABILITIES.OPERATIONS_REPLAY &&
           capability !== CAPABILITIES.OPERATIONS_REBUILD &&
           capability !== CAPABILITIES.DIAGNOSTICS_READ &&
@@ -134,7 +135,6 @@ export function personaCapabilities(
         CAPABILITIES.ACCESS_READ,
         CAPABILITIES.AUDIT_READ,
         CAPABILITIES.OVERVIEW_READ,
-        CAPABILITIES.GOVERNANCE_READ,
         CAPABILITIES.PRIVACY_READ,
         CAPABILITIES.SETTINGS_READ,
         CAPABILITIES.ANNOUNCEMENTS_READ,

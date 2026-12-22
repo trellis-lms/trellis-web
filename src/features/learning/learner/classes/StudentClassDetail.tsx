@@ -8,6 +8,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { MessageSquare } from "@/ui/icons/lucide";
+import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -15,6 +16,7 @@ import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
 import { StudentStatTiles } from "./StudentStatTiles";
 import { resultForRound } from "./studentClasses.utils";
 import { useStudentClasses } from "./useStudentClasses";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 /** One class as its student sees it: the teacher, the classmates, and every exam given to it with the student's score. */
 export function StudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
@@ -46,6 +48,7 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
           {group.name.slice(0, 2).toLocaleUpperCase()}
         </span>
         <span className="min-w-0">
+          <TrailName name={group.name} />
           <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
           <p className="mt-1 text-sm text-fg-muted">
             {t("card.teacher", { name: group.instructorName })} ·{" "}
@@ -94,14 +97,18 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
               <Avatar name={group.instructorName} size="md" />
               <span className="min-w-0 font-medium break-words">{group.instructorName}</span>
             </span>
-            <p className="text-xs text-fg-muted">{t("detail.teacherNote")}</p>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Icon icon={MessageSquare} size="sm" />}
-              label={t("detail.message")}
-              href={LEARNING_ROUTES.learnMessages}
-            />
+            {isReleaseRouteAvailable(LEARNING_ROUTES.learnMessages) ? (
+              <>
+                <p className="text-xs text-fg-muted">{t("detail.teacherNote")}</p>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={<Icon icon={MessageSquare} size="sm" />}
+                  label={t("detail.message")}
+                  href={LEARNING_ROUTES.learnMessages}
+                />
+              </>
+            ) : null}
           </section>
           <section className="space-y-3 rounded-card border border-border bg-surface p-5">
             <h2 className="text-sm font-semibold text-fg-muted">

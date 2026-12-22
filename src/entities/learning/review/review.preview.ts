@@ -2,15 +2,19 @@ import { INSTRUCTOR_ERRORS as E } from "@/entities/instructor/model/instructor.c
 import type { InstructorModel, InstructorResult } from "@/entities/instructor/model/instructor.types";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
-  DEFAULT_REVIEW_LANGUAGE,
   MS_PER_DAY,
   OWN_DECK_ID,
   REVIEW_ACTIONS,
   REVIEW_ALGORITHM_VERSION,
   REVIEW_CARD_ID_PREFIX,
+  REVIEW_CARD_TYPES,
   REVIEW_STATES,
+  SENTENCE_CARD_LIMITS,
 } from "./review.constants";
+import { lemmaOf } from "./review.lemma";
 import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
+import { TOPIC_CHOICES } from "./review.topics.constants";
+import { sampleTopicOf } from "./review.topics.fixtures";
 import type {
   CardEdit,
   CardSchedule,
@@ -20,27 +24,11 @@ import type {
   ReviewLog,
   ReviewSource,
   SavedWordInput,
+  SentenceCardSettings,
+  WordTopic,
 } from "./review.types";
 
 const ELAPSED_DECIMALS = 100;
-const MIN_STEMMED_LENGTH = 3;
-
-/**
- * The base form of a saved word, so "passions" joins the card of "passion". A plain English plural
- * rule is enough for the mock; the backend replaces it with a real lemmatiser, and other languages
- * keep the word as written.
- */
-export function lemmaOf(surface: string, language: string): string {
-  const words = surface.trim().toLowerCase().split(/\s+/);
-  const last = words.pop() ?? "";
-  if (language !== DEFAULT_REVIEW_LANGUAGE || last.length <= MIN_STEMMED_LENGTH)
-    return [...words, last].join(" ");
-  let stem = last;
-  if (/[^aeiou]ies$/.test(last)) stem = `${last.slice(0, -3)}y`;
-  else if (/(ss|x|z|ch|sh)es$/.test(last)) stem = last.slice(0, -2);
-  else if (/[^su]s$/.test(last)) stem = last.slice(0, -1);
-  return [...words, stem].join(" ");
-}
 
 export function cardIdOf(learnerId: string, language: string, lemma: string): string {
   return `${REVIEW_CARD_ID_PREFIX}${learnerId}:${language}:${encodeURIComponent(lemma)}`;
@@ -74,11 +62,7 @@ export function newSchedule(now: string): CardSchedule {
   };
 }
 
-/** A key term is one source however its example is later edited, so it is matched by id, not by text. */
-const sameSource = (a: ReviewSource, b: ReviewSource) =>
-  a.keyTermId || b.keyTermId
-    ? a.assessmentId === b.assessmentId && a.keyTermId === b.keyTermId
-    : a.text === b.text && a.lessonId === b.lessonId;
+const sameSource = (a: ReviewSource, b: ReviewSource) => a.text === b.text && a.lessonId === b.lessonId;
 
 function replaceCard(model: InstructorModel, card: ReviewCard): InstructorModel {
   return { ...model, reviewCards: model.reviewCards.map((item) => (item.id === card.id ? card : item)) };
@@ -110,11 +94,15 @@ export function saveWordCard(
     ...newSchedule(now),
     id,
     learnerId,
+    cardType: REVIEW_CARD_TYPES.WORD,
+    sentence: null,
+    pronunciation: [...(input.pronunciation ?? [])],
     surface: input.surface.trim(),
     lemma,
     meaning: input.meaning,
     partOfSpeech: input.partOfSpeech ?? null,
     language: input.language,
+    ...sampleTopicOf(lemma, input.language),
     deckId: input.deckId,
     sources: [input.source],
     note: "",
@@ -173,6 +161,7 @@ export function applyReviewAnswer(
     clientReviewId: command.clientReviewId,
     learnerId,
     cardId: card.id,
+    cardType: card.cardType,
     word: card.surface,
     stateBefore: card.state,
     rating: command.rating,
@@ -268,8 +257,8 @@ export function applyCardAction(
         ok: true,
         model: {
           ...model,
+          // The log stays: the answers were given, so the streak, today's count and recall keep them.
           reviewCards: model.reviewCards.filter((item) => item.id !== card.id),
-          reviewLogs: model.reviewLogs.filter((log) => log.cardId !== card.id),
         },
       };
   }
@@ -308,8 +297,37 @@ export function moveReviewCards(
     model: {
       ...model,
       reviewCards: model.reviewCards.map((card) =>
-        ids.has(card.id) && card.learnerId === learnerId && card.deckId !== deckId
+        // A sentence belongs to its video, so it stays in that video's deck.
+        card.cardType === REVIEW_CARD_TYPES.WORD &&
+        ids.has(card.id) &&
+        card.learnerId === learnerId &&
+        card.deckId !== deckId
           ? { ...card, deckId, revision: card.revision + 1 }
+          : card,
+      ),
+    },
+  };
+}
+
+/** The learner's own choice of topic for some words, or none again. Sentences have no topic. */
+export function setCardsTopic(
+  model: InstructorModel,
+  learnerId: string,
+  cardIds: readonly string[],
+  topic: WordTopic | null,
+): InstructorResult {
+  if (!cardIds.length) return { ok: false, error: E.REQUIRED };
+  const ids = new Set(cardIds);
+  return {
+    ok: true,
+    model: {
+      ...model,
+      reviewCards: model.reviewCards.map((card) =>
+        card.cardType === REVIEW_CARD_TYPES.WORD &&
+        ids.has(card.id) &&
+        card.learnerId === learnerId &&
+        card.topic !== topic
+          ? { ...card, topic, topicChoice: TOPIC_CHOICES.LEARNER, revision: card.revision + 1 }
           : card,
       ),
     },
@@ -331,6 +349,21 @@ export function editReviewCard(
     ok: true,
     model: replaceCard(model, { ...card, meaning, note: edit.note.trim(), revision: card.revision + 1 }),
   };
+}
+
+export function saveSentenceCardSettings(
+  model: InstructorModel,
+  settings: SentenceCardSettings,
+): InstructorResult {
+  const { newPerDay } = settings;
+  if (
+    !Number.isInteger(newPerDay) ||
+    newPerDay < SENTENCE_CARD_LIMITS.MIN_NEW_PER_DAY ||
+    newPerDay > SENTENCE_CARD_LIMITS.MAX_NEW_PER_DAY
+  )
+    return { ok: false, error: E.REQUIRED };
+  const others = model.sentenceCardSettings.filter((item) => item.learnerId !== settings.learnerId);
+  return { ok: true, model: { ...model, sentenceCardSettings: [...others, settings] } };
 }
 
 /** The first-visit guide is shown once per learner; "Hướng dẫn" in the header opens it again without touching this. */

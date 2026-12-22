@@ -5,6 +5,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { REVIEW_RATINGS } from "@/entities/learning/review/review.constants";
 import { intervalLabel } from "@/entities/learning/review/review.selectors";
 import type { CardSchedule, ReviewRating } from "@/entities/learning/review/review.types";
+import { cn } from "@/ui/lib/cn";
 import { RATING_ORDER } from "./reviewSession.constants";
 
 type Props = {
@@ -12,19 +13,41 @@ type Props = {
   /** What each button would schedule, from the scheduler. */
   previews: Record<ReviewRating, CardSchedule>;
   now: string;
+  /** The ratings on offer: all four for a word, those its check allows for a sentence. */
+  ratings: readonly ReviewRating[];
+  /** The card has its own way to answer, so showing the answer is the way out, not the way on. */
+  isRevealSecondary: boolean;
   onReveal: () => void;
   onRate: (rating: ReviewRating) => void;
 };
 
-const PRIMARY_RATING: ReviewRating = REVIEW_RATINGS.GOOD;
+const RATING_CLASS =
+  "flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-control border px-2 py-2 outline-none transition-colors duration-fast hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring";
+/** Red to forget, green to know. */
+const RATING_TONES: Record<ReviewRating, string> = {
+  [REVIEW_RATINGS.AGAIN]: "border-danger bg-danger-subtle",
+  [REVIEW_RATINGS.HARD]: "border-warning bg-warning-subtle",
+  [REVIEW_RATINGS.GOOD]: "border-success bg-success-subtle",
+  [REVIEW_RATINGS.EASY]: "border-info bg-info-subtle",
+};
+const ALL_RATINGS_GRID = "grid grid-cols-2 gap-2 md:grid-cols-4";
+const RATING_GRIDS: Readonly<Record<number, string>> = { 1: "grid", 2: "grid grid-cols-2 gap-2" };
 
 /** "Show answer" first, then four ratings each with the time the card comes back. */
-export function ReviewRatingBar({ revealed, previews, now, onReveal, onRate }: Props) {
+export function ReviewRatingBar({
+  revealed,
+  previews,
+  now,
+  ratings,
+  isRevealSecondary,
+  onReveal,
+  onRate,
+}: Props) {
   const t = useTranslations("learnerReview.session");
   if (!revealed)
     return (
       <Button
-        variant="primary"
+        variant={isRevealSecondary ? "ghost" : "primary"}
         size="lg"
         width="100%"
         label={t("reveal")}
@@ -33,22 +56,35 @@ export function ReviewRatingBar({ revealed, previews, now, onReveal, onRate }: P
       />
     );
   return (
-    <div role="group" aria-label={t("ratingGroup")} className="grid grid-cols-2 gap-2 md:grid-cols-4">
-      {RATING_ORDER.map((rating, index) => {
+    <div
+      role="group"
+      aria-label={t("ratingGroup")}
+      className={RATING_GRIDS[ratings.length] ?? ALL_RATINGS_GRID}
+    >
+      {ratings.map((rating) => {
         const interval = intervalLabel(Date.parse(previews[rating].due) - Date.parse(now));
+        const key = RATING_ORDER.indexOf(rating) + 1;
         return (
-          <Button
+          <button
             key={rating}
-            size="lg"
-            width="100%"
-            variant={rating === PRIMARY_RATING ? "primary" : "secondary"}
-            label={t("rating", {
-              name: t(`ratings.${rating}`),
-              interval: t(`intervals.${interval.unit}`, { count: interval.value }),
-            })}
-            tooltip={t("ratingKey", { key: index + 1 })}
+            type="button"
+            title={t("ratingKey", { key })}
             onClick={() => onRate(rating)}
-          />
+            className={cn(RATING_CLASS, RATING_TONES[rating])}
+          >
+            <span className="flex items-center gap-2 text-sm font-semibold">
+              <span
+                aria-hidden
+                className="hidden size-5 items-center justify-center rounded-control bg-surface text-xs text-fg-muted md:flex"
+              >
+                {key}
+              </span>
+              {t(`ratings.${rating}`)}
+            </span>
+            <span className="text-xs text-fg-muted">
+              {t("comesBack", { interval: t(`intervals.${interval.unit}`, { count: interval.value }) })}
+            </span>
+          </button>
         );
       })}
     </div>

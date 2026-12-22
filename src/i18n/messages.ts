@@ -7,6 +7,7 @@ import type { Locale } from "./routing";
  */
 export const NAMESPACES = [
   "shell",
+  "onboarding",
   "common",
   "errors",
   "auth",
@@ -15,6 +16,7 @@ export const NAMESPACES = [
   "adminAccess",
   "adminAi",
   "adminContent",
+  "adminCaptions",
   "messaging",
   "instructor",
   "examBuilder",
@@ -24,6 +26,7 @@ export const NAMESPACES = [
   "workbooks",
   "richText",
   "learnerReview",
+  "selfStudy",
   "learnerRounds",
   "learnerClasses",
   "videoLessons",
@@ -32,6 +35,7 @@ export const NAMESPACES = [
   "home",
   "marketing",
   "videoStudy",
+  "videoPractice",
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

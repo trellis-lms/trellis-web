@@ -15,6 +15,7 @@ import { canManageSession } from "@/entities/instructor/sessions/assessmentSessi
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionSettingsForm } from "./SessionSettingsForm";
+import { TrailName } from "@/shared/navigation/TrailName";
 /** `assessmentId` preselects that exam (its latest revision) and `classId` that class, when they arrive from the exam or class page. */
 export function NewSessionPage({
   assessmentId,
@@ -27,7 +28,13 @@ export function NewSessionPage({
     tExams = useTranslations("instructor.exams"),
     tRuntime = useTranslations("importFirst.runtime"),
     preview = useInstructorPreview();
-  const sources: { source: AssessmentSource; instructions: undefined; key: string; label: string }[] = [];
+  const sources: {
+    source: AssessmentSource;
+    instructions: undefined;
+    key: string;
+    label: string;
+    title: string;
+  }[] = [];
   sources.push(
     ...preview.model.standaloneAssessments.flatMap((definition) =>
       definition.revisions.flatMap((revision) => {
@@ -43,6 +50,7 @@ export function NewSessionPage({
                 instructions: undefined,
                 key: revision.id,
                 label: `${revision.title} · v${revision.number}`,
+                title: revision.title,
               },
             ]
           : [];
@@ -59,10 +67,21 @@ export function NewSessionPage({
     [dirty, setDirty] = useState(false),
     [nextSource, setNextSource] = useState<string | null>(null);
   const source = sources.find((s) => s.key === selected);
-  if (!canManageSession(preview.persona) || !source) return <EmptyState title={t("empty")} />;
+  if (!canManageSession(preview.persona)) return <EmptyState title={t("empty")} />;
+  if (!source)
+    return (
+      <EmptyState
+        title={tExams("emptyTitle")}
+        description={tExams("emptyNote")}
+        actions={
+          <Button variant="primary" label={tExams("compose")} href={STUDIO_ROUTES.studioAssessmentFromText} />
+        }
+      />
+    );
   return (
     <section className="min-w-0 space-y-5">
       <Button variant="ghost" size="sm" label={tExams("title")} href={STUDIO_ROUTES.studioAssessments} />
+      <TrailName name={t("create")} />
       <h1 className="text-2xl font-semibold">{t("create")}</h1>
       <Selector
         label={t("source")}
@@ -92,7 +111,14 @@ export function NewSessionPage({
         />
       ) : null}
       {source.source.kind === "standalone" && !classes.some((c) => c.id === classId) ? (
-        <p className="text-sm text-fg-muted">{tRuntime("classRequired")}</p>
+        classes.length ? (
+          <p className="text-sm text-fg-muted">{tRuntime("classRequired")}</p>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-fg-muted">{tRuntime("noClass")}</p>
+            <Button variant="primary" label={tRuntime("createClass")} href={STUDIO_ROUTES.studioCohorts} />
+          </div>
+        )
       ) : (
         <SessionSettingsForm
           key={`${source.key}:${classId}`}
@@ -107,7 +133,8 @@ export function NewSessionPage({
             policyRevision: 1,
             state: SESSION_STATES.DRAFT,
             settings: {
-              ...defaultSessionSettings(""),
+              // Most rounds are named after the exam; the teacher only renames the odd one.
+              ...defaultSessionSettings(source.title),
               ...(source.instructions ? { instructions: source.instructions } : {}),
             },
             participants: [],

@@ -9,7 +9,7 @@ import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/Segme
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { POINT_SPLITS, type PointSplit } from "@/entities/learning/examText/examText.edits";
 import { roundPoints } from "@/entities/learning/examText/examText.parser";
-import { EXAM_PRESENTATION } from "./examBuilder.constants";
+import { EXAM_PRESENTATION } from "@/features/learning/shared/examText/examBuilder.constants";
 import type { ExamDraft, ExamInfo } from "@/entities/learning/examText/examText.types";
 
 const SPLITS: readonly PointSplit[] = POINT_SPLITS;

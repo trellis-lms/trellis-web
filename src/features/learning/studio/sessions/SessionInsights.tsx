@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   participationStatus,
-  participantResult,
+  countedPaper,
   sessionMaximum,
   canManageSession,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -32,8 +32,8 @@ export function SessionInsights({ session }: { session: AssessmentSession }) {
     ? session.participants
         .filter((p) => !p.invalidated && !p.restricted)
         .flatMap((p) => {
-          const result = participantResult(preview.model, session, p);
-          return result && !result.pending && maximum > 0 ? [(result.score / maximum) * 100] : [];
+          const paper = countedPaper(preview.model, session, p);
+          return paper && maximum > 0 ? [(paper.score / maximum) * 100] : [];
         })
     : [];
   const distribution = [

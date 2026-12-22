@@ -78,6 +78,7 @@ export function RegisterForm() {
         size="lg"
         label={t("register.submit")}
         isLoading={registration.isPending}
+        isDisabled={!email.trim() || !displayName.trim() || !password}
         className="w-full"
       />
     </form>

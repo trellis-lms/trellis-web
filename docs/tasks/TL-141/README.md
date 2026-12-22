@@ -17,3 +17,5 @@ Course creation, legacy read-only details, rehearsal and independent learner ins
 Current completion validation and shared bundle optimization: [TL-140 gate record](../TL-140/README.md).
 Engine/adapters `7f4bfa8`; completion integration is cross-indexed there. Jira remains To Do
 (re-read 2026-12-05); no runtime story is closed by this mock.
+
+**2026-12-22 — historical.** Course and lesson editing was removed with courses (TL-203 D1); only the parts of the shared editor used by exam and round instructions remain in the product.

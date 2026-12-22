@@ -1,31 +1,36 @@
+import type { SelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.types";
+import type { ExerciseAttempt, SentenceRef } from "../videoPractice/videoPractice.types";
 import type {
   CARD_KINDS,
   DECK_KINDS,
   REVIEW_ACTIONS,
+  REVIEW_CARD_TYPES,
   REVIEW_RATINGS,
   REVIEW_STATES,
   STATE_BUCKETS,
+  TOPIC_SORTS,
   WORD_SORTS,
 } from "./review.constants";
+import type { NO_TOPIC, TOPIC_CHOICES, WORD_TOPICS } from "./review.topics.constants";
 
 export type ReviewRating = (typeof REVIEW_RATINGS)[keyof typeof REVIEW_RATINGS];
 export type ReviewState = (typeof REVIEW_STATES)[keyof typeof REVIEW_STATES];
 export type CardKind = (typeof CARD_KINDS)[keyof typeof CARD_KINDS];
+export type ReviewCardType = (typeof REVIEW_CARD_TYPES)[keyof typeof REVIEW_CARD_TYPES];
 export type ReviewAction = (typeof REVIEW_ACTIONS)[keyof typeof REVIEW_ACTIONS];
 export type StateBucket = (typeof STATE_BUCKETS)[keyof typeof STATE_BUCKETS];
 export type DeckKind = (typeof DECK_KINDS)[keyof typeof DECK_KINDS];
+export type WordTopic = (typeof WORD_TOPICS)[keyof typeof WORD_TOPICS];
+export type TopicChoice = (typeof TOPIC_CHOICES)[keyof typeof TOPIC_CHOICES];
+export type TopicFilter = WordTopic | typeof NO_TOPIC;
 export type WordSort = (typeof WORD_SORTS)[keyof typeof WORD_SORTS];
 
 /**
  * A sentence a word was saved from. A card keeps every one, so the same word is met in several contexts.
- * A video source carries `lessonId`; an exam key term carries `assessmentId` and the term's id, which is
- * how the result page knows the term is already in the learner's cards.
  */
 export type ReviewSource = {
   text: string;
   lessonId: string | null;
-  assessmentId: string | null;
-  keyTermId: string | null;
   cueIndex: number | null;
   startSeconds: number | null;
 };
@@ -44,9 +49,23 @@ export type CardSchedule = {
   scheduledDays: number;
 };
 
+/** The title is copied, so the card still names its video after the learner removes it from the library. */
+export type CardSentence = SentenceRef & {
+  videoTitle: string;
+  /** The stored transcript the sentence was read in; null for the samples and uploads. */
+  transcriptId: string | null;
+  /** False when the transcript is a translation, so the video's sound is not this sentence. */
+  isSpokenInVideo: boolean;
+};
+
 export type ReviewCard = CardSchedule & {
   id: string;
   learnerId: string;
+  cardType: ReviewCardType;
+  /** Where a sentence card comes from; null on a word card. */
+  sentence: CardSentence | null;
+  /** How it is said, one reading per word; empty when nobody knows. */
+  pronunciation: string[];
   /** The form the learner saved ("passions"). */
   surface: string;
   /** The base form ("passion"): one card per learner and lemma. */
@@ -55,6 +74,11 @@ export type ReviewCard = CardSchedule & {
   partOfSpeech: string | null;
   /** The spoken language, for the voice and the lemma rule. */
   language: string;
+  /** What the word is about; null on a sentence and on a word that is not sorted yet. */
+  topic: WordTopic | null;
+  topicChoice: TopicChoice;
+  /** The likeliest topics of a word that was not clear enough to sort by itself, best first. */
+  topicSuggestions: WordTopic[];
   deckId: string;
   sources: ReviewSource[];
   note: string;
@@ -71,6 +95,8 @@ export type ReviewLog = {
   clientReviewId: string;
   learnerId: string;
   cardId: string;
+  /** Kept on the answer, so today's count holds after the card is deleted. */
+  cardType?: ReviewCard["cardType"];
   word: string;
   stateBefore: ReviewState;
   rating: ReviewRating;
@@ -101,6 +127,7 @@ export type SavedWordInput = {
   deckId: string;
   source: ReviewSource;
   partOfSpeech?: string | null;
+  pronunciation?: readonly string[];
 };
 
 export type DayReviews = {
@@ -123,8 +150,23 @@ export type BatchSummary = {
   streak: number;
 };
 
-/** The two lists a learner's review lives in; the instructor preview store holds them next to the lessons. */
-export type ReviewStore = { reviewCards: ReviewCard[]; reviewLogs: ReviewLog[] };
+/** What a learner's review is made of; the instructor preview store holds it next to the lessons. */
+export type ReviewStore = {
+  reviewCards: ReviewCard[];
+  reviewLogs: ReviewLog[];
+  /** Append-only: mastery is always computed from it, never stored. */
+  exerciseAttempts: ExerciseAttempt[];
+  sentenceCardSettings: SentenceCardSettings[];
+  /** Practice of a student's own sets: it keeps the study streak too. */
+  selfStudyRuns: SelfStudyRun[];
+};
+
+export type SentenceCardSettings = {
+  learnerId: string;
+  /** A missed sentence becomes a card by itself; one the learner saves always does. */
+  automatic: boolean;
+  newPerDay: number;
+};
 
 /** Where a card comes from, with what is waiting in it. `title` is null for the learner's own deck (the page names it). */
 export type ReviewDeck = {
@@ -140,9 +182,29 @@ export type WordFilter = {
   query: string;
   /** A card state, or empty for every state. */
   state: ReviewState | "";
+  /** Words, sentences, or both when empty. */
+  cardType: ReviewCardType | "";
   deckId: string;
+  /** One topic, the words without one, or empty for every card. */
+  topic: TopicFilter | "";
+  /** A language code, or empty for every language. */
+  language: string;
   forgetfulOnly: boolean;
   sort: WordSort;
+};
+
+/** One topic with the learner's words in it. */
+export type TopicSort = (typeof TOPIC_SORTS)[keyof typeof TOPIC_SORTS];
+export type TopicGroup = {
+  topic: WordTopic;
+  words: ReviewCard[];
+  /** How many a review of this topic would ask today, within the day limits. */
+  today: number;
+  /** How many are remembered for a long time already. */
+  known: number;
+  /** When its newest word was saved. */
+  latestAt: string;
+  languages: string[];
 };
 
 /** What the learner may change on a card by hand. */

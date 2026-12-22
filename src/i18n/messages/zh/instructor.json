@@ -3,6 +3,7 @@
   "screen": "页面状态",
   "outcome": "下一次保存结果",
   "resetSample": "重置示例数据",
+  "startBlank": "以新账号查看",
   "retry": "重试",
   "personas": {
     "instructor": "教师 · Academy",
@@ -84,18 +85,13 @@
     "gradingReason": "请说明记录或调整此分数的原因。",
     "gradingConfirm": "请审核方案并明确确认此评分记录。",
     "gradingGraph": "固定的题目与评分指南不匹配，请先检查引用后再记录分数。",
-    "learnerState": "参与状态已变更，请核对最新记录。",
-    "learnerReason": "请填写原因并确认影响后继续。",
     "sessionState": "无法进行此状态更改，或仍有作答正在进行。",
     "sessionPreflight": "继续前请解决开放检查中的问题。",
     "sessionLocked": "影响作答的设置已锁定，请创建新场次。",
     "sessionEligibility": "所选学生已不符合条件，请刷新并检查受众。",
     "sessionSelection": "选择为空、重复或已过期，请重新检查可见行。",
     "sessionResult": "所选结果为临时值、不可用或没有可发布的信息。",
-    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。",
-    "keyTermInvalid": "请填写单词和释义。单词最多 80 个字符,释义最多 200 个,例句最多 300 个。",
-    "keyTermDuplicate": "这个单词已在列表中。",
-    "keyTermLimit": "每份试卷最多 50 个关键词。"
+    "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。"
   },
   "cancel": "取消",
   "versions": {
@@ -211,7 +207,7 @@
     "denied": "暂无题目编写权限",
     "deniedNote": "请联系管理员检查您的教学与题目审核职责。",
     "noMatches": "没有匹配的题目",
-    "noMatchesNote": "请更改搜索词、课程、题型或使用状态。",
+    "noMatchesNote": "请更换关键词、题型或使用状态筛选。",
     "empty": "负责范围内尚无题目",
     "emptyNote": "请打开已分配的教学课程，或联系管理员确认职责范围。",
     "selectedRevision": "当前查看的题目版本",
@@ -416,21 +412,16 @@
       "graded": "已批改"
     },
     "chosen": "学生所选",
-    "correctOption": "正确答案"
+    "correctOption": "正确答案",
+    "attemptsTitle": "作答记录",
+    "attemptNumber": "第 {number} 次"
   },
   "management": {
     "title": "学生",
-    "description": "您所教班级中的学生：班级、状态和学习进度。",
+    "description": "你所教班级的学生：班级与学习进度。",
     "activity": "活动记录",
     "group": "班级",
-    "reason": "原因",
-    "confirm": "我已核对学生及此操作的影响。",
-    "confirmAction": "确认",
-    "policy": "此操作仅更改学生在班级中的学习权限，不会删除数据。",
-    "suspendImpact": "暂停该学生在本班的学习权限。账号、班级成员身份和已记录的成绩保持不变。",
-    "historyImpact": "保留历史并记录本次变更原因。",
     "search": "按学生姓名或邮箱搜索",
-    "state": "状态",
     "all": "全部",
     "progress": "学习进度",
     "profile": "查看档案",
@@ -443,26 +434,14 @@
     "ungraded": "尚未评分",
     "noResults": "该学生还没有作业提交。",
     "reviewWork": "查看作业",
-    "latestReason": "最近一次变更的原因",
-    "actions": {
-      "suspendLearner": "暂停学习权限",
-      "restoreLearner": "恢复学习权限"
-    },
-    "states": {
-      "active": "在学",
-      "suspended": "学习权限已暂停"
-    },
-    "totalsLabel": "学生概览",
-    "totals": {
-      "total": "学生",
-      "active": "在学",
-      "suspended": "已暂停"
-    },
     "stats": {
       "rounds": "考试场次",
-      "handedIn": "已提交",
+      "handedIn": "已交试卷",
       "average": "平均分（10 分制）",
       "videos": "已完成视频课"
+    },
+    "statNotes": {
+      "average": "包括已批改但尚未公布的试卷"
     },
     "ofTotal": "{done}/{total}",
     "grade": "{value, number, ::.0}",
@@ -478,7 +457,26 @@
     "noRoundsNote": "给该学生所在班级布置考试后，作答会显示在这里。",
     "videosTitle": "视频课",
     "noVideos": "尚未布置视频课",
-    "noVideosNote": "给该学生所在班级布置视频课后，可在这里跟进进度。"
+    "noVideosNote": "给该学生所在班级布置视频课后，可在这里跟进进度。",
+    "firstUse": {
+      "title": "还没有学生",
+      "note": "学生用你的邀请码加入班级后会显示在这里。",
+      "action": "前往我的班级",
+      "steps": {
+        "class": {
+          "title": "创建班级",
+          "note": "每个班级都有自己的邀请码。"
+        },
+        "invite": {
+          "title": "发送邀请码",
+          "note": "学生输入邀请码即可加入，无需你批准。"
+        },
+        "follow": {
+          "title": "跟进",
+          "note": "查看每个学生的作答、成绩和视频进度。"
+        }
+      }
+    }
   },
   "activity": {
     "title": "教学活动记录",
@@ -492,8 +490,6 @@
     "emptyNote": "调整筛选条件或执行允许的预览操作。",
     "more": "加载更多活动",
     "actions": {
-      "suspendLearner": "暂停学习权限",
-      "restoreLearner": "恢复学习权限",
       "workspaceOpened": "示例工作区",
       "lessonSaved": "保存课时",
       "courseChanged": "更新课程",
@@ -519,7 +515,8 @@
       "sessionGradeAdjusted": "调整场次评分",
       "sessionLinkOn": "开启做题链接",
       "sessionLinkOff": "关闭做题链接",
-      "sessionLinkReplaced": "更换做题链接"
+      "sessionLinkReplaced": "更换做题链接",
+      "sessionReminded": "提醒学生做试卷"
     },
     "outcomes": {
       "success": "成功",
@@ -564,7 +561,7 @@
   },
   "integrations": {
     "back": "返回题库",
-    "importTitle": "导入示例题目包",
+    "importTitle": "导入题目",
     "course": "教学课程",
     "package": "题目包场景",
     "mapping": "审核题目映射",
@@ -613,14 +610,14 @@
     "saved": "已应用示例更改。",
     "reviewCurrent": "加载当前值并重新检查",
     "revision": "修订 {number}",
-    "locked": "首次作答后时间和模式将锁定。已发布的参与者快照固定，如需更改请创建新场次。",
+    "locked": "首次作答后时间和模式将锁定。已发布的参与者快照固定，如需更改请创建新布置。",
     "preflight": "开放前检查",
     "preflightReady": "已通过全部开放检查。",
     "overview": "学生",
     "settings": "设置",
     "results": "结果",
     "insights": "统计与活动",
-    "section": "场次页面",
+    "section": "页面",
     "empty": "没有匹配的已布置试卷或学生。",
     "search": "按姓名、邮箱或准考别名搜索",
     "filter": "参与状态",
@@ -646,7 +643,7 @@
     "explanations": "解析",
     "never": "隐藏",
     "final": "最终评分后",
-    "closed": "场次结束后",
+    "closed": "布置结束后",
     "threshold": "达到分数门槛后",
     "thresholdValue": "分数门槛（原始分）",
     "releaseNote": "分数、已交答卷、正确答案与解析分别设置。符合条件的结果仍需教师发布。考试答案与解析在考试关闭后才可显示；未完成评分的结果不可发布。",
@@ -665,8 +662,8 @@
     "denominator": "已分配 {count} 人；缺席及受限参与者不计为零分。",
     "distribution": "最终分数分布",
     "insufficient": "最终结果不足，无法显示分布。",
-    "activity": "已记录的场次活动",
-    "noActivity": "暂无场次更改。",
+    "activity": "已记录的布置活动",
+    "noActivity": "暂无布置更改。",
     "policyNote": "示例规则：显式切换状态；存在进行中的作答时，禁止关闭、取消或归档。不自动排名、监控或永久删除。",
     "resetSelection": "清除选择",
     "eligibilityNote": "所选班级或已发布课程版本中的有效学生可参与。发布时固定名单；移除成员后无法开始新作答。",
@@ -688,31 +685,33 @@
       "restricted": "受限",
       "absent": "缺席",
       "invalidated": "已失效",
-      "expired": "已过期"
+      "expired": "已过期",
+      "changed": "分数已改，尚未重新发布"
     },
     "actions": {
-      "sessionCreated": "创建场次",
-      "sessionSaved": "保存场次设置",
-      "sessionScheduled": "安排场次",
-      "sessionOpened": "开放场次",
-      "sessionClosed": "结束场次",
-      "sessionCancelled": "取消场次",
-      "sessionArchived": "归档场次",
+      "sessionCreated": "布置试卷",
+      "sessionSaved": "保存布置设置",
+      "sessionScheduled": "安排布置",
+      "sessionOpened": "开放布置",
+      "sessionClosed": "结束布置",
+      "sessionCancelled": "取消布置",
+      "sessionArchived": "归档布置",
       "sessionRestricted": "限制参与",
       "sessionRestored": "恢复参与",
       "sessionAliasChanged": "更改准考别名",
       "sessionReleased": "发布结果",
       "sessionInvalidated": "使结果失效",
-      "sessionGradeAdjusted": "调整场次评分",
+      "sessionGradeAdjusted": "调整布置评分",
       "sessionLinkOn": "开启做题链接",
       "sessionLinkOff": "关闭做题链接",
-      "sessionLinkReplaced": "更换做题链接"
+      "sessionLinkReplaced": "更换做题链接",
+      "sessionReminded": "提醒学生做试卷"
     },
     "belowHalf": "低于 50%",
     "middleBand": "50% 至低于 80%",
     "upperBand": "80% 及以上",
     "count": "人数",
-    "scorePolicy": "分布使用每位有效提交者最新的最终量规总分，不含缺席、失效或受限结果。",
+    "scorePolicy": "分布使用每位已提交者已评分的最高分，不含缺席、失效或受限结果。",
     "manualAnswer": "此回答使用量规评分，没有唯一的自动答案。",
     "reviewSubmission": "查看提交",
     "visibilitySettings": "分数与答案显示",
@@ -772,8 +771,8 @@
       },
       "modes": {
         "exam": "正式考试：结束前不公开试卷和答案。",
-        "practice": "练习：不限次数，立即查看答案。",
-        "homework": "家庭作业：有截止时间，提交后查看结果。"
+        "practice": "练习：不限次数。没有论述题的作答在提交后立即显示分数和答案；含论述题的需等你批改并发布。",
+        "homework": "家庭作业：有截止时间，公布成绩后查看结果。"
       },
       "fields": {
         "identity": {
@@ -880,6 +879,7 @@
     },
     "hub": {
       "window": "{opens} → {closes}",
+      "due": "截止 {at}",
       "noWindow": "不限开放时间",
       "untimed": "不计时",
       "minutes": "{count} 分钟",
@@ -924,15 +924,16 @@
       "noComment": "暂无评语",
       "openAttempt": "查看答卷",
       "emptyTitle": "本次考试暂无学生",
-      "emptyDescription": "分享链接或分配班级，学生即可开始作答。"
+      "emptyDescription": "分享链接或分配班级，学生即可开始作答。",
+      "late": "迟交"
     },
-    "nameCheck": "请输入有效名称和模式。",
+    "nameCheck": "请填写布置名称。",
     "audienceCheck": "请至少选择一名已加入且符合条件的学生。",
     "sourceCheck": "固定的题目、试卷版本和必需评分指南必须可用。",
     "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限；离开 1–10 次后自动提交。",
     "windowCheck": "请按时间顺序提供两个时间，或同时留空。",
     "disclosureCheck": "请检查发布规则和分数门槛。",
-    "resourcesCheck": "说明图片必须在本课程中仍然可用。",
+    "resourcesCheck": "说明图片必须仍然可用。",
     "deliveryCheck": "请至少选择一种键盘，并确保密码不超过长度限制。",
     "shareSwitch": "允许通过链接做题",
     "shareOn": "已开启。考试开放期间，任何有链接的人都可以做题。",
@@ -951,7 +952,11 @@
     "requireFullScreenPreview": "要求全屏",
     "autoSubmitPreview": "离开 {count} 次后自动提交",
     "openPaper": "查看答卷",
-    "startedAtTime": "开始于 {time}"
+    "startedAtTime": "开始于 {time}",
+    "releaseImpact": "所选学生将按本次作业的发布规则看到结果，作答内容保持不变。",
+    "closeImpact": "学生将无法再开始或提交，本次布置无法重新开放。仍有学生作答时无法结束。",
+    "cancelImpact": "学生将无法再作答，也看不到成绩。本次布置无法重新开放；已提交的作答会保留。",
+    "archiveImpact": "本次布置将移入归档，之后无法修改。已提交的作答和已发布的成绩会保留。"
   },
   "exams": {
     "title": "试卷",
@@ -1055,34 +1060,18 @@
       "showExplanation": "显示解析",
       "hideExplanation": "隐藏解析"
     },
-    "keyTerms": {
-      "title": "试卷关键词",
-      "note": "这份试卷涉及的单词。它们是试卷之外的学习辅助:不计分,修改它们也不会生成试卷的新版本。",
-      "count": "{count, plural, other {# 个关键词}}",
-      "add": "添加关键词",
-      "listLabel": "关键词",
-      "emptyTitle": "还没有关键词",
-      "emptyNote": "成绩公布后,学生可以把这些单词加入自己的复习。请添加这份试卷涉及的单词。",
-      "edit": "编辑 {word}",
-      "remove": "删除 {word}",
-      "addTitle": "添加关键词",
-      "editTitle": "编辑关键词",
-      "word": "单词",
-      "meaning": "释义",
-      "partOfSpeech": "词性",
-      "partOfSpeechNone": "未选择",
-      "example": "例句(选填)",
-      "saveAdd": "添加",
-      "saveEdit": "保存",
-      "cancel": "取消",
-      "removeTitle": "删除这个关键词?",
-      "removeNote": "“{word}”将从这份试卷的列表中移除。已添加它的学生仍保留自己的卡片。",
-      "removeConfirm": "删除",
-      "pos": {
-        "noun": "名词",
-        "verb": "动词",
-        "adj": "形容词",
-        "adv": "副词"
+    "firstSteps": {
+      "write": {
+        "title": "编写试卷",
+        "note": "粘贴或输入试题，Trellis 会拆分题目并计分。"
+      },
+      "check": {
+        "title": "检查",
+        "note": "修改答案和分值，并以学生身份试做。"
+      },
+      "assign": {
+        "title": "布置给班级",
+        "note": "设置开放时间、截止时间和成绩公布方式。"
       }
     }
   },

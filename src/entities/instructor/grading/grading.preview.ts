@@ -9,7 +9,7 @@ import { scorePoints } from "@/entities/learning/assessment/scoring";
 import { sumScorePoints } from "@/entities/learning/assessment/scoring";
 import { validateGradingScores } from "./grading.validation";
 import { INSTRUCTOR_ERRORS, INSTRUCTOR_NOW, INSTRUCTOR_OUTCOMES } from "../model/instructor.constants";
-import { GRADING_ERRORS, GRADING_AUTHOR } from "./grading.constants";
+import { GRADING_ERRORS } from "./grading.constants";
 import type { InstructorModel, InstructorPersona, InstructorActor } from "../model/instructor.types";
 import type { GradingSubmission, GradingCommand, GradingResult, GradeEntry } from "./grading.types";
 export function gradingContext(model: InstructorModel, submission: GradingSubmission): GradingContext {
@@ -136,7 +136,7 @@ export function applyGradingCommand(
     };
   const entry: GradeEntry = {
     id: `grade-${model.gradeSequence}`,
-    actor: context.cohort.instructorName || GRADING_AUTHOR,
+    actor: actor.displayName ?? context.cohort.instructorName,
     at: actor.now ?? INSTRUCTOR_NOW,
     rubricId: submission.rubricId,
     scores: Object.fromEntries(criteria.map((item) => [item.id, Number(command.draft.scores[item.id])])),

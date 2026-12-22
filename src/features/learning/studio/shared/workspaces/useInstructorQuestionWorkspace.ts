@@ -43,6 +43,10 @@ export function useInstructorQuestionWorkspace(
     store.setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
     if (result.ok) {
       store.commit(result.model, commandActor);
+      if (command.kind === QUESTION_ACTIONS.CREATE && command.newBank) {
+        const created = result.model.questionBank.find((question) => question.id === result.questionId);
+        if (created?.bankId) store.selectBank(area, created.bankId);
+      }
       setQuestionVersions((previous) => ({ ...previous, [result.questionId]: result.revisionId }));
       if (command.kind === QUESTION_ACTIONS.CREATE || command.kind === QUESTION_ACTIONS.SAVE) {
         const target =

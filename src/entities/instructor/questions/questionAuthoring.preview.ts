@@ -5,7 +5,7 @@ import {
   INSTRUCTOR_OUTCOMES,
 } from "../model/instructor.constants";
 import { instructorCan } from "../model/instructor.preview";
-import { QUESTION_ACTIONS, QUESTION_ERRORS, QUESTION_AUTHOR } from "./questionAuthoring.constants";
+import { QUESTION_ACTIONS, QUESTION_ERRORS } from "./questionAuthoring.constants";
 import { canReadQuestion, questionRevisionFrozen } from "./questionAuthoring.selectors";
 import {
   editableQuestionKind,
@@ -14,7 +14,7 @@ import {
 } from "./questionAuthoring.validation";
 import type { InstructorActor, InstructorModel } from "../model/instructor.types";
 import type { AuthoredQuestion, QuestionCommand, QuestionResult } from "./questionAuthoring.types";
-import { canWriteQuestionBank } from "./questionBank.preview";
+import { canWriteQuestionBank, createFirstBank } from "./questionBank.preview";
 function applyQuestionTransition(
   model: InstructorModel,
   command: QuestionCommand,
@@ -60,7 +60,7 @@ function applyQuestionTransition(
           id: revisionId,
           number: 1,
           at: INSTRUCTOR_NOW,
-          author: actor.displayName ?? QUESTION_AUTHOR,
+          author: actor.displayName ?? "",
           summary: "Created a question draft",
           payload,
         },
@@ -104,7 +104,7 @@ function applyQuestionTransition(
       id: revisionId,
       number,
       at: INSTRUCTOR_NOW,
-      author: actor.displayName ?? QUESTION_AUTHOR,
+      author: actor.displayName ?? "",
       summary: command.summary.trim(),
       payload: structuredClone(source.payload),
     };
@@ -156,7 +156,15 @@ export function applyQuestionCommand(
   command: QuestionCommand,
   actor: InstructorActor,
 ): QuestionResult {
-  const result = applyQuestionTransition(model, command, actor);
+  const first =
+    command.kind === QUESTION_ACTIONS.CREATE && !command.bankId && command.newBank
+      ? createFirstBank(model, command.newBank, actor)
+      : null;
+  const result = applyQuestionTransition(
+    first?.model ?? model,
+    first && command.kind === QUESTION_ACTIONS.CREATE ? { ...command, bankId: first.bankId } : command,
+    actor,
+  );
   if (
     !result.ok ||
     result.model === model ||

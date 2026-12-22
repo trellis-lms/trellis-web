@@ -6,8 +6,10 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardingOverlay";
+import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { CircleHelp, Library } from "@/ui/icons/lucide";
+import { CircleHelp, Library, Settings } from "@/ui/icons/lucide";
 import { GUIDE_TARGETS } from "./home/reviewHome.constants";
 import { useReviewLearner } from "./shared/useReviewLearner";
 
@@ -21,6 +23,11 @@ const ReviewGuide = dynamic(() => import("./home/ReviewGuide").then((mod) => mod
   ssr: false,
 });
 
+const ReviewSettingsDialog = dynamic(
+  () => import("./home/ReviewSettingsDialog").then((mod) => mod.ReviewSettingsDialog),
+  { ssr: false },
+);
+
 function BodySkeleton() {
   const t = useTranslations("learnerReview");
   return <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />;
@@ -28,21 +35,27 @@ function BodySkeleton() {
 
 /**
  * Review home: what to do today, how it is going, where the cards come from. No card is answered here;
- * the session and the word list are their own pages. Released papers to replay sit on their own tab.
+ * the session and the word list are their own pages. Released papers to replay live on the Practice page.
  */
 export function LearnerReview() {
   const t = useTranslations("learnerReview"),
     learner = useReviewLearner();
   const [tourOpen, setTourOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
+  const hadOnboarding = useHadOnboardingOverlay();
 
   const hasCards = learner
     ? learner.store.reviewCards.some((card) => card.learnerId === learner.learnerId)
     : false;
   const seen = learner ? learner.store.reviewGuideSeen.includes(learner.learnerId) : true;
-  // The first visit opens the tour by itself; "Hướng dẫn" opens it on demand. A learner with no cards
+  const hasReviewed = learner
+    ? learner.store.reviewLogs.some((log) => log.learnerId === learner.learnerId)
+    : false;
+  // The tour opens by itself once, for someone who has never reviewed; anyone who has knows the page
+  // and would only be interrupted. "Hướng dẫn" opens it on demand. A learner with no cards
   // also sees the steps written out under the tabs, because there is nothing to point at yet.
-  const showTour = tourOpen || (hasCards && !seen);
+  const showTour = tourOpen || (hasCards && !hasReviewed && !seen && !hadOnboarding);
 
   function closeTour() {
     setTourOpen(false);
@@ -68,6 +81,12 @@ export function LearnerReview() {
                 setTourOpen(true);
               }}
             />
+            <Button
+              variant="ghost"
+              label={t("settings.open")}
+              icon={<Icon icon={Settings} size="sm" />}
+              onClick={() => setSettingsOpen(true)}
+            />
             <span id={GUIDE_TARGETS.WORDS}>
               <Button
                 variant="secondary"
@@ -89,6 +108,13 @@ export function LearnerReview() {
           zone={learner.zone}
         />
       )}
+      {learner && settingsOpen ? (
+        <ReviewSettingsDialog
+          settings={sentenceCardSettings(learner.store, learner.learnerId)}
+          onSave={(settings) => learner.preview.saveSentenceSettings(settings).ok}
+          onClose={() => setSettingsOpen(false)}
+        />
+      ) : null}
       {showTour ? <ReviewGuide step={tourStep} onStepChange={setTourStep} onClose={closeTour} /> : null}
     </div>
   );

@@ -5,6 +5,7 @@
   "navLabel": "Learning",
   "collapse": "Collapse sidebar",
   "expand": "Expand sidebar",
+  "guide": "Guide",
   "signOut": "Sign out",
   "currentArea": "Current mode",
   "areas": {
@@ -32,7 +33,8 @@
     "cohorts": "My classes",
     "activity": "Activity history",
     "practiceLibrary": "Words & grammar",
-    "practiceReview": "Review",
+    "practiceReview": "Flashcard review",
+    "selfStudy": "Practice",
     "aiTutor": "AI Tutor",
     "pronunciation": "Pronunciation",
     "privacy": "Data choices",
@@ -51,20 +53,19 @@
     "adminRoles": "Roles",
     "adminPermissions": "Permissions",
     "adminGrants": "Role assignments",
-    "adminOrganizations": "Organizations",
-    "adminCourses": "Course governance",
     "adminAudit": "Activity history",
     "adminOperations": "System operations",
     "adminProviders": "AI services & budgets",
+    "adminCaptions": "Caption sources",
     "adminRuns": "AI tasks",
     "adminQuestions": "Review questions",
     "adminDatasets": "Teaching materials",
     "adminSettings": "Platform settings",
-    "adminCohorts": "Classes",
     "adminPrivacy": "Privacy requests",
     "adminFlags": "Feature availability",
     "adminAnnouncements": "Announcements",
-    "settings": "Settings"
+    "settings": "Settings",
+    "vocabulary": "Vocabulary"
   },
   "groups": {
     "selfStudy": "Self-study",
@@ -75,5 +76,9 @@
   },
   "back": "Back",
   "pagination": "Pages",
-  "unreadDot": "You have unread messages"
+  "unreadDot": "You have unread messages",
+  "pages": {
+    "notifications": "Notifications",
+    "reviewSession": "Review cards"
+  }
 }

@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useTranslations } from "next-intl";
@@ -11,6 +14,7 @@ import {
   LEARNER_ROUND_STATUSES as STATUS,
   type LearnerRoundStatus,
 } from "@/entities/learning/assessment/learnerRounds.constants";
+import { resultForRound } from "../classes/studentClasses.utils";
 import { LearnerRoundRow } from "./LearnerRoundRow";
 import { useLearnerRounds } from "./useLearnerRounds";
 
@@ -29,7 +33,7 @@ const SECTIONS = [
 /** Everything the teacher gave this student, soonest due first, grouped by what to do about it. */
 export function AssignmentsBoard() {
   const t = useTranslations("learnerRounds.assignments"),
-    { available, rounds } = useLearnerRounds();
+    { available, rounds, results } = useLearnerRounds();
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="max-w-2xl min-w-0">
@@ -37,24 +41,31 @@ export function AssignmentsBoard() {
         <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
       </header>
       {!available || !rounds.length ? (
-        <EmptyState
-          title={t("emptyTitle")}
-          description={t("emptyNote")}
-          actions={
-            available ? (
-              <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.myClasses} />
-            ) : undefined
-          }
-        />
+        <div id={TOUR_TARGETS.TAKE} className="rounded-card">
+          <EmptyState
+            title={t("emptyTitle")}
+            description={t("emptyNote")}
+            actions={
+              available ? (
+                <span className="flex flex-wrap justify-center gap-2">
+                  <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.myClasses} />
+                  <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
+                </span>
+              ) : undefined
+            }
+          />
+        </div>
       ) : (
         <>
-          <section aria-label={t("summary")} className="grid grid-cols-3 gap-3">
+          <section id={TOUR_TARGETS.TAKE} aria-label={t("summary")} className="grid grid-cols-3 gap-3">
             {SECTIONS.map(({ key, statuses, icon, tone }) => (
               <div
                 key={key}
                 className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4"
               >
-                <span className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tone}`}>
+                <span
+                  className={`hidden size-10 shrink-0 items-center justify-center rounded-control sm:flex ${tone}`}
+                >
                   <Icon icon={icon} size="md" color="primary" />
                 </span>
                 <span className="min-w-0">
@@ -75,7 +86,11 @@ export function AssignmentsBoard() {
                   {(page) => (
                     <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                       {page.map((round) => (
-                        <LearnerRoundRow key={round.id} round={round} />
+                        <LearnerRoundRow
+                          key={round.id}
+                          round={round}
+                          result={resultForRound(results, round.id)}
+                        />
                       ))}
                     </ul>
                   )}

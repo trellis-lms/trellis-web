@@ -1,6 +1,5 @@
 import { EXAM_QUESTION_TYPES as Q } from "./examText.constants";
-import { parseExamText } from "./examText.parser";
-import type { ExamBankEntry, ExamQuestionType } from "./examText.types";
+import type { ExamQuestionType } from "./examText.types";
 
 /*
  * Sample exams and question-bank entries for the exam builder mock. There is no endpoint yet: when
@@ -184,88 +183,11 @@ export const EXAM_TEMPLATES: Readonly<Record<ExamQuestionType | "full", string>>
   [Q.FILL_BLANK]: `Câu 1. Câu có chỗ trống cần điền là ...
 Đáp án: từ cần điền
 Lời giải: Giải thích ngắn cho học sinh.`,
+  [Q.ESSAY]: `Câu 1. Trình bày quan điểm của bạn về ...
+Tự luận
+Lời giải: Gợi ý các ý cần có khi chấm.`,
   full: EXAM_SAMPLE_FULL,
 };
-
-const BANK_SOURCE: readonly { id: string; subject: string; topic: string; text: string }[] = [
-  {
-    id: "bank-html-semantic",
-    subject: "Web",
-    topic: "HTML",
-    text: `Câu 1. Thẻ nào là thẻ ngữ nghĩa trong HTML5?
-    A. <div>   *B. <article>   C. <span>   D. <b>`,
-  },
-  {
-    id: "bank-html-form",
-    subject: "Web",
-    topic: "HTML",
-    text: `Câu 1. Thuộc tính nào bắt buộc người dùng nhập một trường trong form?
-    A. checked   B. readonly   *C. required   D. disabled`,
-  },
-  {
-    id: "bank-css-box",
-    subject: "Web",
-    topic: "CSS",
-    text: `Câu 1. Những thuộc tính nào thuộc mô hình hộp (box model)?
-    *A. margin   *B. padding   *C. border   D. color`,
-  },
-  {
-    id: "bank-css-flex",
-    subject: "Web",
-    topic: "CSS",
-    text: `Câu 1. Thuộc tính căn các phần tử theo trục chính của flexbox là
-Đáp án: justify-content`,
-  },
-  {
-    id: "bank-js-types",
-    subject: "Web",
-    topic: "JavaScript",
-    text: `Câu 1. Về kiểu dữ liệu trong JavaScript
-    *a) typeof null trả về "object"   b) NaN bằng chính nó
-    *c) let có phạm vi khối   d) const không thể chứa object`,
-  },
-  {
-    id: "bank-js-array",
-    subject: "Web",
-    topic: "JavaScript",
-    text: `Câu 1. Phương thức nào trả về một mảng mới mà không sửa mảng gốc?
-    A. push   B. splice   *C. map   D. sort`,
-  },
-  {
-    id: "bank-sql-group",
-    subject: "Cơ sở dữ liệu",
-    topic: "SQL",
-    text: `Câu 1. Mệnh đề dùng để lọc kết quả sau GROUP BY là
-Đáp án: HAVING`,
-  },
-  {
-    id: "bank-sql-key",
-    subject: "Cơ sở dữ liệu",
-    topic: "SQL",
-    text: `Câu 1. Về khóa chính (PRIMARY KEY)
-    *a) Không được chứa giá trị NULL   b) Một bảng có thể có nhiều khóa chính
-    *c) Giá trị phải là duy nhất   d) Bắt buộc là kiểu số`,
-  },
-  {
-    id: "bank-sql-join",
-    subject: "Cơ sở dữ liệu",
-    topic: "SQL",
-    text: `Câu 1. JOIN nào trả về mọi dòng của bảng bên trái?
-    A. INNER JOIN   *B. LEFT JOIN   C. CROSS JOIN   D. SELF JOIN`,
-  },
-  {
-    id: "bank-git-branch",
-    subject: "Công cụ",
-    topic: "Git",
-    text: `Câu 1. Lệnh nào tạo nhánh mới và chuyển sang nhánh đó?
-    *A. git switch -c   B. git merge   C. git push   D. git log`,
-  },
-];
-
-export const EXAM_BANK: readonly ExamBankEntry[] = BANK_SOURCE.flatMap((entry) => {
-  const question = parseExamText(entry.text).questions[0];
-  return question ? [{ id: entry.id, subject: entry.subject, topic: entry.topic, question }] : [];
-});
 
 /** Simulated classmates for the live class round: a name and how often they answer correctly. */
 export const ARENA_PLAYERS: readonly { name: string; accuracy: number }[] = [

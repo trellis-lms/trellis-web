@@ -1,3 +1,4 @@
+import { createSelfStudyStory } from "@/entities/learning/selfStudy/selfStudy.fixtures";
 import { INITIAL_ACTIVITY } from "../learners/learnerManagement.fixtures";
 import { createTeachingCohorts } from "../groups/teachingGroups.fixtures";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
@@ -21,7 +22,6 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     assessmentSessions: [],
     sessionSequence: 1,
     assessmentAttempts: [],
-    suspendedLearners: [],
     activity: [INITIAL_ACTIVITY],
     activitySequence: 2,
     gradingSubmissions: [],
@@ -37,8 +37,13 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     videoProgress: [],
     reviewCards: [],
     reviewLogs: [],
+    exerciseAttempts: [],
+    sentenceCardSettings: [],
     reviewGuideSeen: [],
+    startGuideHidden: [],
     reviewGameRuns: [],
+    selfStudySets: [],
+    selfStudyRuns: [],
     inboxReads: [],
     messaging: createEmptyMessagingState(),
     videoSequence: 1,
@@ -52,7 +57,12 @@ export function createInstructorModel(
   const base = emptyInstructorModel(contentNamespace);
   const taught = addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
   const story = addVideoLessonStory(addClassroomStory(taught, owner), owner);
-  return { ...story, messaging: createMessagingState(story.teachingCohorts) };
+  return { ...story, ...createSelfStudyStory(), messaging: createMessagingState(story.teachingCohorts) };
+}
+
+/** A store with no sample at all: what a brand-new teacher and their students start from. */
+export function createBlankInstructorModel(contentNamespace: string): InstructorModel {
+  return emptyInstructorModel(contentNamespace);
 }
 
 export function createGuestInstructorModel(): InstructorModel {

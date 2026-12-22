@@ -81,6 +81,10 @@
     "roleGrantsManage": {
       "label": "Assign roles",
       "description": "Grant and revoke roles for users."
+    },
+    "teach": {
+      "label": "Teaching",
+      "description": "Create classes, write exams, set work and grade your students."
     }
   },
   "help": {
@@ -88,7 +92,7 @@
     "description": "Access is assigned by your administrator. If a feature you need is unavailable, ask your administrator to review your account and responsibilities."
   },
   "backToLearning": "Back to learning",
-  "previewNote": "Account preview · organization, security details and Admin access below use illustrative data. Your sign-in permissions are unchanged.",
+  "previewNote": "Account preview · organization, security details and access below use illustrative data. Your sign-in permissions are unchanged.",
   "unavailable": "Not provided",
   "roles": {
     "admin": "System administrator",
@@ -127,7 +131,7 @@
     "workspace": "Administration overview",
     "users": "User accounts",
     "access": "Roles & permissions",
-    "courses": "Organizations & courses",
+    "content": "Teaching content",
     "privacy": "Activity & privacy",
     "operations": "System operations",
     "ai": "AI services & budgets",

@@ -1,0 +1,90 @@
+{
+  "loading": "正在打开练习…",
+  "notSaved": "这句的结果未保存，请重试。",
+  "listenRepeat": {
+    "phases": {
+      "ready": "先听一句，然后大声跟着说。",
+      "listen": "正在播放，请仔细听",
+      "speak": "轮到你说了",
+      "rate": "和原句对比"
+    },
+    "pause": "留给你说话的时间",
+    "start": "播放这一句",
+    "again": "再听一次",
+    "done": "我说完了"
+  },
+  "modes": {
+    "label": "练习方式",
+    "listenRepeat": {
+      "label": "听后复述",
+      "note": "视频会暂停等你说，不需要麦克风"
+    },
+    "shadowing": {
+      "label": "跟读",
+      "note": "录音并与原声对比"
+    },
+    "dictation": {
+      "label": "听写",
+      "note": "听完输入整句"
+    },
+    "cloze": {
+      "label": "填空",
+      "note": "填写隐藏的单词"
+    },
+    "saved": {
+      "label": "已保存的句子",
+      "note": "练习你标记的句子"
+    }
+  },
+  "noMicrophone": "此浏览器无法录音",
+  "concealed": "练习时字幕会隐藏",
+  "nav": {
+    "previous": "上一句",
+    "next": "下一句",
+    "position": "第 {current}/{total} 句"
+  },
+  "mastery": {
+    "label": "你对这个视频的掌握程度",
+    "known": "已掌握",
+    "learning": "练习中",
+    "knownCount": "已掌握 {count} 句",
+    "learningCount": "练习中 {count} 句",
+    "none": "你还没有练习过这个视频的句子",
+    "new": "未掌握"
+  },
+  "set": {
+    "title": "练习未掌握的句子",
+    "start": "练习未掌握的句子",
+    "stop": "停止",
+    "progress": "本轮进度",
+    "skip": "跳过",
+    "next": "下一句",
+    "finish": "查看结果",
+    "reasons": {
+      "due": "到期复习",
+      "missedToday": "你今天答错了这句",
+      "missedYesterday": "你昨天答错了这句",
+      "missedOn": "你在 {date} 答错了这句",
+      "learning": "练习中，还不熟",
+      "new": "还没练过"
+    },
+    "doneTitle": "本轮完成",
+    "doneNote": "共 {total} 句，答对 {fine} 句。",
+    "again": "继续练习",
+    "close": "返回练习",
+    "missedTitle": "需要多练的句子",
+    "allKnownTitle": "这个视频的句子你都掌握了",
+    "allKnownNote": "答错的句子会回到这里。"
+  },
+  "result": {
+    "fine": "答对了",
+    "shaky": "差一点",
+    "missed": "还不对",
+    "inReview": "这句已在卡片复习中，之后会再问你。",
+    "openReview": "打开卡片复习"
+  },
+  "pronunciation": {
+    "label": "注音"
+  },
+  "readAloud": "视频说的是另一种语言，所以句子由浏览器朗读。"
+}

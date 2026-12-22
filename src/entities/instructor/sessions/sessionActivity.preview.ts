@@ -1,4 +1,3 @@
-import { SESSION_OPERATOR } from "./assessmentSession.constants";
 import { withActivity } from "../learners/learnerManagement.preview";
 import type { AssessmentSession, SessionCommand } from "./assessmentSession.types";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
@@ -18,7 +17,7 @@ export function sessionActivity(
     model: withActivity(updated, {
       action: command.kind,
       at: actor.now,
-      actor: actor.displayName ?? SESSION_OPERATOR,
+      actor: actor.displayName ?? "",
       resourceId: session.id,
       target: session.settings.name,
       reason: command.reason.trim(),

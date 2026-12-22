@@ -25,7 +25,8 @@ export function formatQuestion(question: ExamQuestion, number = question.number)
   const points = question.points === EXAM_DEFAULT_POINTS ? "" : ` [${question.points}]`;
   const [first = "", ...rest] = question.prompt.split("\n");
   const out = [`${words.question} ${number}${points}. ${first}`.trimEnd(), ...rest];
-  if (question.type === Q.FILL_BLANK) out.push(`${words.answer}: ${question.answer ?? ""}`.trimEnd());
+  if (question.type === Q.ESSAY) out.push(words.essay);
+  else if (question.type === Q.FILL_BLANK) out.push(`${words.answer}: ${question.answer ?? ""}`.trimEnd());
   else
     for (const choice of question.choices)
       out.push(
@@ -187,6 +188,7 @@ export function changeQuestionType(question: ExamQuestion, type: ExamQuestionTyp
         { letter: "", text: "", isCorrect: false },
       ]
     : question.choices;
+  if (type === Q.ESSAY) return { ...question, type, choiceKind: null, choices: [], answer: null };
   if (type === Q.FILL_BLANK)
     return {
       ...question,

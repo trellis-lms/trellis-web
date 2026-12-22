@@ -5,6 +5,8 @@ export const VIDEO_STUDY_QUERY = {
   VIEW: "view",
   /** Backend transcript id; absent for the samples, uploads and listening mode. */
   TRANSCRIPT: "transcript",
+  /** Second of the video to start at. */
+  START: "t",
   /** Development only: study a synthetic transcript of this many sentences. */
   STRESS: "stress",
 } as const;
@@ -18,13 +20,21 @@ export const VIDEO_STUDY_ROUTES = {
   library: "/video",
   study: (
     videoId: string,
-    query?: { track?: string; translation?: string; view?: VideoStudyView; transcript?: string },
+    query?: {
+      track?: string;
+      translation?: string;
+      view?: VideoStudyView;
+      transcript?: string;
+      startSeconds?: number;
+    },
   ) => {
     const params = new URLSearchParams();
     if (query?.transcript) params.set(VIDEO_STUDY_QUERY.TRANSCRIPT, query.transcript);
     if (query?.track) params.set(VIDEO_STUDY_QUERY.TRACK, query.track);
     if (query?.translation) params.set(VIDEO_STUDY_QUERY.TRANSLATION, query.translation);
     if (query?.view) params.set(VIDEO_STUDY_QUERY.VIEW, query.view);
+    if (query?.startSeconds !== undefined)
+      params.set(VIDEO_STUDY_QUERY.START, String(Math.max(0, Math.floor(query.startSeconds))));
     const suffix = params.size > 0 ? `?${params.toString()}` : "";
     return `/video/${encodeURIComponent(videoId)}${suffix}`;
   },

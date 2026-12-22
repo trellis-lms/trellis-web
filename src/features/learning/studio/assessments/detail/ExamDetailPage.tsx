@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -16,11 +17,12 @@ import { useInstructorPreview } from "../../shared/preview/InstructorPreviewCont
 import { RoundRow } from "../catalog/RoundRow";
 import { ExamPaperQuestions } from "./ExamPaperQuestions";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
+import { averageShare } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
+import { TrailName } from "@/shared/navigation/TrailName";
 
 // Key terms are a side list below the paper: loaded after it, so the page's first load does not carry them.
-const ExamKeyTerms = dynamic(() => import("./ExamKeyTerms").then((module) => module.ExamKeyTerms));
 const AssignToClassDialog = dynamic(() =>
   import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
 );
@@ -30,6 +32,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
   const t = useTranslations("instructor.exams"),
     tDetail = useTranslations("instructor.exams.detail"),
     tPaper = useTranslations("instructor.exams.paper"),
+    tStatNotes = useTranslations("instructor.management.statNotes"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview(),
     router = useRouter();
@@ -74,10 +77,9 @@ export function ExamDetailPage({ examId }: { examId: string }) {
   ) : (
     <Button variant="secondary" label={tDetail("createClass")} href={STUDIO_ROUTES.studioCohorts} />
   );
-  const scored = rounds.filter((round) => round.progress.average !== null);
-  const average = scored.length
-    ? scored.reduce((sum, round) => sum + (round.progress.average ?? 0), 0) / scored.length
-    : null;
+  // Rounds may pin older versions with other totals, so shares are averaged and read on this version's total.
+  const share = averageShare(rounds.flatMap((round) => round.progress.papers));
+  const average = share === null ? null : share * summary.points;
   const stats = [
     { key: "rounds", value: String(rounds.length) },
     { key: "handedIn", value: `${summary.submitted}/${summary.participants}` },
@@ -95,6 +97,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
             <Icon icon={games ? Gamepad2 : ClipboardCheck} size="lg" color="primary" />
           </span>
           <div className="min-w-0">
+            <TrailName name={latest.title} />
             <h1 className="text-2xl font-semibold break-words">{latest.title}</h1>
             <p className="mt-1 text-sm text-fg-muted">
               {t("meta", {
@@ -139,7 +142,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
               }}
             />
           ) : null}
-          {canWrite ? assignAction : null}
+          {canWrite ? <span id={TOUR_TARGETS.ASSIGN}>{assignAction}</span> : null}
         </div>
         {canWrite && !classes.length ? (
           <p className="text-sm text-fg-muted md:basis-full">{tDetail("noClass")}</p>
@@ -160,6 +163,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           >
             {average === null ? "—" : tDetail("averageValue", { score: average, maximum: summary.points })}
           </dd>
+          <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>
         </div>
       </dl>
 
@@ -199,8 +203,6 @@ export function ExamDetailPage({ examId }: { examId: string }) {
           className="rounded-card border border-border bg-surface px-5 sm:px-6"
         />
       </section>
-
-      <ExamKeyTerms exam={exam} canWrite={canWrite} />
 
       {assigning ? (
         <AssignToClassDialog

@@ -8,6 +8,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
 import { useLogin, useMe } from "@/entities/auth/auth.queries";
 import { useSession } from "@/entities/auth/auth.session";
+import { SESSION_NOTICES, useSessionNotice } from "@/entities/auth/auth.notice";
 import { useRouter } from "@/i18n/navigation";
 import { CircleAlert } from "@/ui/icons/lucide";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -35,6 +36,7 @@ export function LoginForm() {
   const { signedIn, hydrated } = useSession();
   const me = useMe();
   const landing = useLandingHref();
+  const notice = useSessionNotice();
 
   // Already signed in (or just signed in): the page has nothing to offer, so move on. Done here and
   // not in the proxy: the cookie can outlive a session the backend ended, which would loop between
@@ -90,6 +92,18 @@ export function LoginForm() {
 
   return (
     <div className="flex flex-col gap-5">
+      {notice === SESSION_NOTICES.REPLACED ? (
+        <div
+          role="status"
+          className="flex items-start gap-2 rounded-control bg-warning-subtle px-3 py-2.5 text-sm text-fg"
+        >
+          <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
+          <span className="flex flex-col gap-1">
+            <span className="font-semibold">{tAll("auth.session.replacedTitle")}</span>
+            <span>{tAll("auth.session.replacedBody")}</span>
+          </span>
+        </div>
+      ) : null}
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         <TextInput
           label={t("email")}
@@ -154,9 +168,12 @@ export function LoginForm() {
         </div>
       ) : null}
 
-      <p className="pt-3 text-center text-sm text-fg-muted">
-        {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
-      </p>
+      {/* The link renders nothing when sign-up is closed, so the question must go with it. */}
+      {isReleaseRouteAvailable(AUTH_ROUTES.register) ? (
+        <p className="pt-3 text-center text-sm text-fg-muted">
+          {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
+        </p>
+      ) : null}
     </div>
   );
 }

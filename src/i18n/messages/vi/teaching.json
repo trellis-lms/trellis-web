@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "Không gian dạy của bạn, {name}",
-    "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay chấp nhận từ quản trị viên.",
+    "description": "Dạy bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không cần gói trả phí hay chờ quản trị viên chấp nhận.",
     "class": {
       "title": "Tạo lớp đầu tiên",
       "description": "Mời học sinh và quản lý bài tập cùng tiến độ học.",
@@ -48,13 +48,13 @@
     "save": "Lưu lớp",
     "name": "Tên lớp",
     "description": "Mô tả",
-    "noCourseRequired": "Lớp riêng thuộc không gian giảng dạy cá nhân của bạn. Bắt đầu dạy mà không cần tạo tổ chức hay xuất bản khóa học.",
+    "noCourseRequired": "Đặt tên để học sinh nhận ra lớp của bạn. Tạo lớp xong, bạn gửi mã mời cho học sinh.",
     "cancel": "Hủy",
     "details": "Thông tin lớp",
     "active": "Đang hoạt động",
     "archived": "Đã lưu trữ",
     "archive": "Lưu trữ lớp",
-    "archiveNote": "Lớp này chỉ còn được xem. Lời mời đã thu hồi; kết quả học vẫn được giữ.",
+    "archiveNote": "Lớp này chỉ còn được xem. Kết quả học vẫn được giữ.",
     "personal": "Lớp",
     "invitations": "Mã mời học sinh",
     "invite": "Tạo mã mời",
@@ -74,7 +74,6 @@
     "noMembers": "Chưa có học sinh tham gia. Người chấp nhận lời mời sẽ xuất hiện tại đây.",
     "remove": "Xóa khỏi lớp",
     "formerMembers": "Học sinh từng tham gia",
-    "retainedHistory": "Xóa học sinh khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
     "confirm": "Xác nhận",
     "clock": "Ngày nhận lời mời · kịch bản mẫu",
     "descriptionIntro": "Quản lý học sinh, mã mời và kết quả làm bài của từng lớp.",
@@ -85,13 +84,12 @@
       "students": "Học sinh",
       "rounds": "Đề đã giao",
       "average": "Điểm TB",
-      "submissionRate": "Tỉ lệ nộp bài"
+      "submissionRate": "Tỉ lệ nộp đề",
+      "videoRate": "Tỉ lệ xong video"
     },
     "memberScore": "Điểm",
     "gradeValue": "{score, number, ::.#}/10",
-    "submissionRate": "Tỉ lệ nộp bài",
     "percent": "{value}%",
-    "noRoundsYet": "Lớp chưa được giao đề nào",
     "more": "+{count}",
     "pendingPapers": "{count} bài chờ chấm",
     "lastActivity": "Nộp bài gần nhất {time}",
@@ -107,7 +105,7 @@
     },
     "search": "Tìm theo tên hoặc mô tả lớp",
     "noMatches": "Không có lớp phù hợp",
-    "noMatchesNote": "Thử từ khoá khác hoặc xem tab còn lại.",
+    "noMatchesNote": "Thử từ khóa khác hoặc xem tab còn lại.",
     "emptyTitle": "Bạn chưa có lớp nào",
     "emptyNote": "Tạo lớp, gửi mã mời cho học sinh rồi giao đề cho cả lớp.",
     "teacher": "Giáo viên: {name}",
@@ -115,13 +113,37 @@
     "students": "Học sinh ({count})",
     "lastSubmitted": "Nộp gần nhất {time}",
     "neverSubmitted": "Chưa nộp bài nào",
-    "handedIn": "Đã nộp {submitted}/{total}",
+    "handedIn": "Đã nộp {submitted}/{total} đề",
     "formerCount": "{count} học sinh đã rời lớp",
     "formerRow": "{name} · rời lớp {date}",
     "roundsTitle": "Đề đã giao cho lớp",
     "noRounds": "Lớp chưa được giao đề. Mở một đề thi và chọn “Giao đề”.",
     "openInvites": "{count} còn hiệu lực",
-    "courseTitle": "Khoá học liên kết"
+    "courseTitle": "Khóa học liên kết",
+    "videosFinished": "Xong {done}/{total} video",
+    "notGiven": "Chưa giao",
+    "firstSteps": {
+      "create": {
+        "title": "Tạo lớp",
+        "note": "Đặt tên, môn và lịch học cho lớp."
+      },
+      "invite": {
+        "title": "Gửi mã mời",
+        "note": "Học sinh nhập mã ngắn để tự vào lớp."
+      },
+      "assign": {
+        "title": "Giao bài",
+        "note": "Giao đề hoặc bài học video cho cả lớp."
+      }
+    },
+    "archiveConfirm": "Lớp chuyển sang chỉ xem và lời mời đang chờ bị thu hồi. Bài đã nộp và điểm vẫn được giữ. Bạn có thể khôi phục lớp sau.",
+    "removeConfirm": "Học sinh này không làm tiếp được bài của lớp. Bài đã nộp và điểm vẫn được giữ.",
+    "restore": "Khôi phục lớp",
+    "restoreConfirm": "Lớp hoạt động trở lại và bạn giao bài tiếp được. Mã mời đã thu hồi không dùng lại được, hãy tạo mã mới khi cần.",
+    "archiveBlocked": "Chưa lưu trữ được vì lớp còn việc đang mở. Đóng hoặc hủy các đề đã giao, và chờ bài học video đến hạn.",
+    "blockerRound": "Đề đã giao đang mở hoặc đã lên lịch",
+    "blockerVideo": "Bài học video · hạn nộp {date}",
+    "close": "Đóng"
   },
   "enrollment": {
     "title": "Tham gia lớp",
@@ -134,14 +156,14 @@
   },
   "banks": {
     "title": "Ngân hàng câu hỏi của bạn",
-    "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào. Ngân hàng không cần liên kết khóa học.",
+    "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào.",
     "create": "Tạo ngân hàng câu hỏi",
     "name": "Tên ngân hàng",
     "subject": "Môn học",
     "subjectNote": "Nhập tên môn của bạn, chẳng hạn Toán, Vật lý hoặc Hệ điều hành. Đây là ví dụ, không phải danh mục cố định.",
     "cancel": "Hủy",
     "questions": "{count} câu hỏi",
-    "empty": "Tạo ngân hàng câu hỏi đầu tiên",
+    "empty": "Chưa có ngân hàng nào. Câu hỏi đầu tiên của bạn sẽ nằm trong ngân hàng “{name}”, được tạo sẵn.",
     "bank": "Ngân hàng câu hỏi",
     "topic": "Chủ đề (không bắt buộc)",
     "objective": "Mục tiêu học tập (không bắt buộc)",
@@ -151,21 +173,91 @@
     "topicFilter": "Lọc theo chủ đề",
     "allDifficulties": "Mọi mức độ",
     "emptyQuestions": "Ngân hàng chưa có câu hỏi",
-    "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn. Bạn có thể liên kết khóa học sau."
+    "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn để dùng lại khi soạn đề.",
+    "defaultName": "Câu hỏi của tôi",
+    "defaultSubject": "Chung"
   },
   "overview": "Tổng quan",
   "home": {
+    "greeting": "Chào {name}",
     "title": "Trang chủ giảng dạy",
-    "description": "Lớp học, bài chờ chấm và đề đã giao của bạn.",
+    "meta": "{classes, plural, =0 {Chưa có lớp} other {# lớp}} · {students, plural, =0 {chưa có học sinh} other {# học sinh}}",
     "create": {
       "class": "Tạo lớp",
-      "test": "Soạn đề thi"
+      "test": "Soạn đề mới"
     },
-    "emptyTitle": "Bắt đầu giảng dạy theo cách của bạn",
-    "emptyDescription": "Tạo lớp học hoặc đề thi đầu tiên. Không cần quản trị viên chấp nhận.",
-    "grading": "Bài chờ chấm",
-    "sessions": "Đề mở hôm nay",
-    "today": "Hôm nay",
-    "noSessions": "Hôm nay không có đề nào mở theo lịch."
+    "emptyDescription": "Không mở được không gian giảng dạy lúc này.",
+    "stats": {
+      "label": "Việc cần bạn",
+      "pending": "Bài chờ chấm",
+      "live": "Đề đang giao",
+      "lessons": "Bài học video đang giao",
+      "overdue": "Học sinh quá hạn bài video"
+    },
+    "roundsTitle": "Đề cần bạn xem",
+    "seeRounds": "Tất cả đề đã giao",
+    "roundsEmpty": "Không có đề nào đang mở hay chờ chấm. Giao đề cho lớp để bắt đầu.",
+    "lessonsTitle": "Bài học video đang giao",
+    "seeLessons": "Tất cả bài học video",
+    "lessonsEmpty": "Chưa giao bài học video nào. Giao một video cho lớp để theo dõi tiến độ ở đây.",
+    "lessonDue": "Hạn {at}",
+    "lessonDone": "{done}/{total} học sinh đã xong",
+    "lessonOverdue": "{count} học sinh quá hạn",
+    "lessonProgress": "Số học sinh đã xong",
+    "classesTitle": "Lớp của tôi",
+    "seeClasses": "Tất cả lớp",
+    "classesEmpty": "Chưa có lớp nào. Tạo lớp rồi gửi mã mời cho học sinh.",
+    "classStudents": "{count} học sinh",
+    "classPending": "{count} bài chờ chấm",
+    "loading": "Đang tải trang chủ",
+    "start": {
+      "title": "Bắt đầu dạy trên Trellis",
+      "description": "Năm bước để lớp đầu tiên chạy được. Mỗi bước tự đánh dấu khi bạn làm xong.",
+      "progress": "Xong {done}/{total} bước",
+      "done": "Đã xong",
+      "hide": "Ẩn hướng dẫn",
+      "steps": {
+        "class": {
+          "title": "Tạo lớp",
+          "description": "Đặt tên lớp, môn và lịch học.",
+          "action": "Tạo lớp"
+        },
+        "invite": {
+          "title": "Mời học sinh",
+          "description": "Gửi mã mời ngắn để học sinh tự vào lớp.",
+          "action": "Lấy mã mời"
+        },
+        "exam": {
+          "title": "Soạn đề thi",
+          "description": "Dán hoặc gõ đề, Trellis tách thành từng câu.",
+          "action": "Soạn đề"
+        },
+        "assign": {
+          "title": "Giao đề cho lớp",
+          "description": "Chọn giờ mở, hạn nộp và cách công bố điểm.",
+          "action": "Giao đề"
+        },
+        "video": {
+          "title": "Thêm bài học video",
+          "description": "Dán link YouTube, chọn câu và từ quan trọng.",
+          "action": "Thêm video"
+        }
+      }
+    }
+  },
+  "remind": {
+    "open": "Nhắc {count} học sinh",
+    "title": "Nhắc học sinh làm bài",
+    "to": "Gửi cho",
+    "text": "Lời nhắn",
+    "note": "Mỗi bạn thấy lời nhắc ở chuông thông báo.",
+    "cancel": "Hủy",
+    "send": "Gửi cho {count} học sinh",
+    "sent": "Đã nhắc {count} học sinh.",
+    "failed": "Chưa gửi được cho {count} học sinh. Hãy thử lại.",
+    "last": "Bạn đã nhắc lần gần nhất {at}.",
+    "lessonMessage": "Bạn nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
+    "examMessage": "Bạn nhớ làm đề “{title}” nhé. Hạn là {due}.",
+    "examMessageNoDue": "Bạn nhớ làm đề “{title}” nhé."
   }
 }

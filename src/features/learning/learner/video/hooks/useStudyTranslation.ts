@@ -1,0 +1,107 @@
+"use client";
+
+import { useMemo } from "react";
+import { CONTENT_LANGUAGES, TRANSLATION_ENGINES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  useRetryServerTranslation,
+  useSaveTranslation,
+  useServerTranslation,
+  useStoredTranslation,
+} from "@/entities/learning/videoStudy/videoStudy.queries";
+import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
+import { machineTranslationTarget } from "../translation/translation.constants";
+import { useBrowserTranslation } from "../translation/useBrowserTranslation";
+import { useStudyCapabilities } from "./useStudyCapabilities";
+
+/** The translation choice that shows none. */
+export const NO_TRANSLATION = "none";
+
+type Input = {
+  video: TranscriptView | undefined;
+  transcriptId: string | undefined;
+  segments: readonly TranscriptSegment[];
+  language: string;
+  translationId: string;
+  isCaptureTrack: boolean;
+};
+
+/**
+ * The lines shown under the transcript, wherever they come from: a track of the video, a translation
+ * already stored, the browser's own translator, or the server.
+ */
+export function useStudyTranslation({
+  video,
+  transcriptId,
+  segments,
+  language,
+  translationId,
+  isCaptureTrack,
+}: Input) {
+  const machineTarget = machineTranslationTarget(translationId);
+  // A backend transcript may already have this translation saved by an earlier learner; then it is
+  // read, not translated again, and works in browsers without a translator.
+  const storedTargets = video?.storedTranslations ?? [];
+  const isStored = machineTarget !== undefined && !isCaptureTrack && storedTargets.includes(machineTarget);
+  const stored = useStoredTranslation(transcriptId, machineTarget, isStored);
+  // Browsers without an on-device translator (Safari, every iOS browser, Firefox) ask the server,
+  // which translates a backend transcript once for every learner.
+  const canTranslateOnServer = transcriptId !== undefined && !isCaptureTrack;
+  const capabilities = useStudyCapabilities();
+  const isOnServer =
+    machineTarget !== undefined &&
+    !isStored &&
+    canTranslateOnServer &&
+    capabilities.isDetected &&
+    capabilities.translation === TRANSLATION_SOURCES.SERVER;
+  const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
+  const retryServer = useRetryServerTranslation();
+  const saveTranslation = useSaveTranslation();
+  const machine = useBrowserTranslation(
+    segments,
+    language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
+    isStored || isOnServer ? undefined : machineTarget,
+    (translated) => {
+      // Only a backend transcript can be shared; listening mode's transcript stays in this browser.
+      if (!transcriptId || !machineTarget || isCaptureTrack) return;
+      if (translated.some((segment) => segment.text.length === 0)) return;
+      saveTranslation.mutate({
+        id: transcriptId,
+        language: machineTarget,
+        body: { engine: TRANSLATION_ENGINES.BROWSER_ON_DEVICE, segments: [...translated] },
+      });
+    },
+  );
+  const storedSegments = useMemo(
+    () =>
+      stored.data
+        ? segments.map((segment, index) => ({
+            startMs: segment.startMs,
+            endMs: segment.endMs,
+            text: stored.data.segments[index]?.text ?? "",
+          }))
+        : undefined,
+    [stored.data, segments],
+  );
+  const translations =
+    machineTarget !== undefined
+      ? isStored
+        ? storedSegments
+        : machine.segments
+      : translationId === NO_TRANSLATION
+        ? undefined
+        : video?.segmentsByTrack[translationId];
+
+  return {
+    translations,
+    machineTarget,
+    machine,
+    isStored,
+    isOnServer,
+    server,
+    retryServer,
+    storedTargets,
+    canTranslateOnServer,
+    capabilities,
+  };
+}

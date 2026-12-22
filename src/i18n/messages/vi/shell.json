@@ -5,6 +5,7 @@
   "navLabel": "Học tập",
   "collapse": "Thu gọn thanh bên",
   "expand": "Mở rộng thanh bên",
+  "guide": "Hướng dẫn",
   "signOut": "Đăng xuất",
   "currentArea": "Chế độ hiện tại",
   "areas": {
@@ -32,14 +33,15 @@
     "cohorts": "Lớp của tôi",
     "activity": "Nhật ký hoạt động",
     "practiceLibrary": "Từ vựng & ngữ pháp",
-    "practiceReview": "Ôn tập",
+    "practiceReview": "Ôn theo flashcard",
+    "selfStudy": "Ôn bài",
     "aiTutor": "AI Tutor",
     "pronunciation": "Luyện phát âm",
     "privacy": "Lựa chọn dữ liệu",
     "myClasses": "Lớp của tôi",
     "workbooks": "Workbook",
     "revisions": "Phản hồi và bài sửa",
-    "classroom": "Phiên lớp",
+    "classroom": "Buổi học trên lớp",
     "assignmentsAndTests": "Bài được giao",
     "results": "Kết quả",
     "video": "Học qua video",
@@ -51,20 +53,19 @@
     "adminRoles": "Vai trò",
     "adminPermissions": "Quyền hạn",
     "adminGrants": "Phân công vai trò",
-    "adminOrganizations": "Tổ chức",
-    "adminCourses": "Quản trị khóa học",
     "adminAudit": "Lịch sử hoạt động",
     "adminOperations": "Vận hành hệ thống",
     "adminProviders": "Dịch vụ AI & ngân sách",
+    "adminCaptions": "Nguồn phụ đề",
     "adminRuns": "Tác vụ AI",
     "adminQuestions": "Duyệt câu hỏi",
     "adminDatasets": "Tài liệu giảng dạy",
     "adminSettings": "Cài đặt nền tảng",
-    "adminCohorts": "Lớp",
     "adminPrivacy": "Yêu cầu quyền riêng tư",
     "adminFlags": "Bật/tắt tính năng",
     "adminAnnouncements": "Thông báo nền tảng",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "vocabulary": "Từ vựng"
   },
   "groups": {
     "selfStudy": "Tự học",
@@ -75,5 +76,9 @@
   },
   "back": "Quay lại",
   "pagination": "Phân trang",
-  "unreadDot": "Có tin nhắn chưa đọc"
+  "unreadDot": "Có tin nhắn chưa đọc",
+  "pages": {
+    "notifications": "Thông báo",
+    "reviewSession": "Ôn thẻ"
+  }
 }

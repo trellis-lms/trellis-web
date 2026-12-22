@@ -115,12 +115,12 @@
     "sticker-thanks": "Cảm ơn bạn",
     "sticker-study": "Đến giờ học rồi"
   },
-  "scenarios": "Kịch bản mô phỏng",
-  "scenarioNote": "Các nút này mô phỏng kết nối và trạng thái màn hình. Tin nhắn, lượt đọc và thông báo là dữ liệu thật của bản mẫu, dùng chung giữa các tài khoản.",
-  "online": "Mô phỏng có kết nối",
+  "scenarios": "Tình huống thử",
+  "scenarioNote": "Các nút này giả lập kết nối và trạng thái màn hình. Tin nhắn, lượt đọc và thông báo là dữ liệu thật của bản mẫu, dùng chung giữa các tài khoản.",
+  "online": "Thử khi có kết nối",
   "failNext": "Lần gửi tiếp theo thất bại",
   "screenState": "Trạng thái màn hình",
-  "reset": "Đặt lại mô phỏng kết nối",
+  "reset": "Đặt lại kết nối thử",
   "screens": {
     "ready": "Có dữ liệu",
     "loading": "Đang tải",

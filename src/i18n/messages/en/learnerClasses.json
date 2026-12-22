@@ -4,17 +4,18 @@
   "stats": {
     "label": "Your figures",
     "toDo": "To do",
-    "handedIn": "Handed in",
+    "handedIn": "Exams handed in",
     "waiting": "Awaiting results",
     "average": "Average (out of 10)",
-    "rounds": "Exams given"
+    "rounds": "Work given",
+    "videosDone": "Videos finished"
   },
   "home": {
     "greeting": "Hello, {name}",
     "title": "Your week at a glance",
-    "meta": "{classes, plural, =0 {No class yet} one {# class} other {# classes}} · {due, plural, =0 {nothing to do} one {# exam to do} other {# exams to do}}",
+    "meta": "{classes, plural, =0 {No class yet} one {# class} other {# classes}} · {due, plural, =0 {nothing to do} one {# thing to do} other {# things to do}}",
     "toDoTitle": "To do",
-    "toDoEmpty": "Nothing to do right now. New exams from your teachers appear here.",
+    "toDoEmpty": "Nothing to do right now. New work from your teachers appears here.",
     "seeAssignments": "All assignments",
     "upcomingTitle": "Coming up",
     "resultsTitle": "Recent results",
@@ -22,7 +23,36 @@
     "seeResults": "All results",
     "classesTitle": "My classes",
     "seeClasses": "All classes",
-    "waiting": "Awaiting result"
+    "waiting": "Awaiting result",
+    "start": {
+      "title": "Start learning on Trellis",
+      "description": "You can study on your own right away, even without a class. Each step ticks itself off when you finish it.",
+      "progress": "{done}/{total} steps done",
+      "done": "Done",
+      "hide": "Hide guide",
+      "steps": {
+        "join": {
+          "title": "Join your teacher's class",
+          "description": "Enter the invite code your teacher sent you.",
+          "action": "Enter invite code"
+        },
+        "video": {
+          "title": "Study a video",
+          "description": "Paste a YouTube link to listen, read captions and practise speaking.",
+          "action": "Open videos"
+        },
+        "words": {
+          "title": "Save words to review",
+          "description": "Words saved while watching become review cards on a schedule.",
+          "action": "See review cards"
+        },
+        "practice": {
+          "title": "Write your own practice set",
+          "description": "Type your own questions, then practise with cards and games.",
+          "action": "Write a set"
+        }
+      }
+    }
   },
   "list": {
     "title": "My classes",
@@ -57,8 +87,8 @@
     "teacherNote": "Ask questions about this class in Messages.",
     "classmatesTitle": "Classmates",
     "you": "You",
-    "examsTitle": "Exams in this class",
-    "examsEmpty": "Your teacher has not given this class an exam yet.",
+    "examsTitle": "Work for this class",
+    "examsEmpty": "Your teacher has not given this class any work yet.",
     "unavailable": "Classes appear here in the sample preview.",
     "message": "Message the teacher"
   }

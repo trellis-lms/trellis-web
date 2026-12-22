@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -10,6 +11,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
@@ -17,6 +19,10 @@ import { JoinClassForm } from "../classes/JoinClassForm";
 import { StudentStatTiles } from "../classes/StudentStatTiles";
 import { isOpenRound } from "../classes/studentClasses.utils";
 import { useStudentClasses } from "../classes/useStudentClasses";
+import { isStudentGuideOpen } from "./studentStartGuide.steps";
+
+// Only a student with steps left sees it.
+const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide));
 
 const TO_DO_LIMIT = 5;
 const UPCOMING_LIMIT = 3;
@@ -35,6 +41,9 @@ export function StudentHome() {
   const open = rounds.filter(isOpenRound);
   const upcoming = rounds.filter((round) => round.status === STATUS.UPCOMING);
   const recent = results.slice(0, RESULTS_LIMIT);
+  const guideOpen = isStudentGuideOpen(preview, classes.length);
+  // A student with no class and no hand-in has only zeros to count; the guide stands in for them.
+  const showTiles = !guideOpen || classes.length > 0 || results.length > 0;
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -49,7 +58,9 @@ export function StudentHome() {
         </span>
       </header>
 
-      <StudentStatTiles figures={figures} />
+      {guideOpen ? <StudentStartGuide preview={preview} classCount={classes.length} /> : null}
+
+      {showTiles ? <StudentStatTiles figures={figures} /> : null}
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -122,6 +133,11 @@ export function StudentHome() {
                             </span>
                           )}
                         </span>
+                        {result.isCounted && result.hasRetakes ? (
+                          <span className="self-start">
+                            <CountedScoreBadge />
+                          </span>
+                        ) : null}
                       </Link>
                     </li>
                   );
@@ -161,7 +177,7 @@ export function StudentHome() {
                       {item.group.name.slice(0, 2).toLocaleUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{item.group.name}</span>
+                      <span className="block text-sm font-medium break-words">{item.group.name}</span>
                       <span className="block truncate text-xs text-fg-muted">
                         {t("card.teacher", { name: item.group.instructorName })}
                       </span>

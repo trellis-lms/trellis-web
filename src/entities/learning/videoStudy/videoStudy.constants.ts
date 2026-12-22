@@ -1,18 +1,14 @@
 /** Every value doubles as an i18n key segment under `videoStudy.*`. */
 
-export const STUDY_MODES = {
+export const STUDY_PANELS = {
   TRANSCRIPT: "transcript",
-  SHADOWING: "shadowing",
-  DICTATION: "dictation",
-  CLOZE: "cloze",
-  /** The learner's own lesson, built from the sentences they saved. */
-  SAVED: "saved",
+  PRACTICE: "practice",
   NOTES: "notes",
   WORDS: "words",
   /** "My practice": the learner's latest answer in each sentence of this video. */
   HISTORY: "history",
 } as const;
-export type StudyMode = (typeof STUDY_MODES)[keyof typeof STUDY_MODES];
+export type StudyPanel = (typeof STUDY_PANELS)[keyof typeof STUDY_PANELS];
 
 export const TRACK_KINDS = {
   MANUAL: "manual",
@@ -58,13 +54,6 @@ export const PRACTICE_EXERCISE_KINDS = {
   SHADOWING: "SHADOWING",
 } as const;
 
-/** The study mode that redoes each kind of exercise. */
-export const PRACTICE_KIND_MODES = {
-  [PRACTICE_EXERCISE_KINDS.FILL_BLANK]: STUDY_MODES.CLOZE,
-  [PRACTICE_EXERCISE_KINDS.DICTATION]: STUDY_MODES.DICTATION,
-  [PRACTICE_EXERCISE_KINDS.SHADOWING]: STUDY_MODES.SHADOWING,
-} as const;
-
 /** Wire values of `TranslationView.engine`. */
 export const TRANSLATION_ENGINES = {
   BROWSER_ON_DEVICE: "BROWSER_ON_DEVICE",
@@ -92,6 +81,7 @@ export const CONTENT_LANGUAGES = {
   ES: "es",
   VI: "vi",
   ZH: "zh",
+  ZH_TW: "zh-TW",
   JA: "ja",
   KO: "ko",
   RU: "ru",
@@ -140,7 +130,7 @@ export const DICTATION_TOKEN_STATES = {
 } as const;
 export type DictationTokenState = (typeof DICTATION_TOKEN_STATES)[keyof typeof DICTATION_TOKEN_STATES];
 
-export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25] as const;
+export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5] as const;
 export const DEFAULT_PLAYBACK_RATE = 1;
 
 /** Default learner profile settings matching `VideoLearner` on the backend. */

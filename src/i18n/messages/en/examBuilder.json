@@ -3,9 +3,11 @@
   "titleLabel": "Exam title",
   "titlePlaceholder": "Untitled exam",
   "back": "Back to exams",
+  "backToExam": "Back to the exam",
   "cancel": "Cancel",
   "continue": "Continue",
   "stats": "{questions, plural, one {# question} other {# questions}} · {points} pts",
+  "statsQuestions": "{questions, plural, one {# question} other {# questions}}",
   "issueCount": "{count, plural, one {# issue} other {# issues}}",
   "issueNext": "Go to the next issue",
   "ready": "No issues",
@@ -17,12 +19,12 @@
     "go": "Go",
     "upload": "Upload",
     "bank": "Question bank",
-    "formula": "Formula",
-    "syntax": "Syntax"
+    "syntax": "Syntax",
+    "image": "Image"
   },
   "tabs": {
     "label": "View",
-    "exam": "Exam",
+    "exam": "Questions",
     "text": "Text"
   },
   "split": "Resize the panes",
@@ -39,13 +41,15 @@
     "multiple": "Multiple answers",
     "trueFalse": "True / false",
     "fillBlank": "Fill in the blank",
-    "full": "Full sample exam"
+    "full": "Full sample exam",
+    "essay": "Essay"
   },
   "outline": {
     "label": "Exam preview",
     "title": "Exam",
     "untitledSection": "Questions",
     "sectionMeta": "{questions, plural, one {# question} other {# questions}} · {points} pts",
+    "sectionQuestions": "{questions, plural, one {# question} other {# questions}}",
     "emptyTitle": "Start your exam",
     "emptyDescription": "Type or paste questions in the text pane. Each one starts with \"Question 1.\", and * marks the correct answer. The structured exam appears here as you type.",
     "sample": "Use the sample exam",
@@ -71,24 +75,27 @@
     "correct": "Correct answer",
     "markHint": "Click a choice to mark it correct.",
     "singleHint": "One correct answer",
-    "multipleHint": "{count} correct answers"
+    "multipleHint": "{count} correct answers",
+    "essayHint": "Students write an answer and you grade it."
   },
   "types": {
     "single": "Single answer",
     "multiple": "Multiple answers",
     "trueFalse": "True / false",
-    "fillBlank": "Fill in the blank"
+    "fillBlank": "Fill in the blank",
+    "essay": "Essay"
   },
   "issues": {
     "at": "Line {line}",
     "noCorrect": "Mark the correct answer: put * before its letter.",
-    "noAnswer": "Add choices (A. …) or an answer line (Answer: …).",
+    "noAnswer": "Add options (A. …), an answer line (Answer: …), or an \"Essay\" line.",
     "fewChoices": "Add at least two choices.",
     "duplicateLetter": "Two choices use the same letter.",
     "emptyChoice": "A choice has no text.",
     "emptyPrompt": "Write the question text after the number.",
     "mixedChoices": "Use either A. choices or a) statements, not both.",
-    "strayLine": "This line is not part of a question."
+    "strayLine": "This line is not part of a question.",
+    "essayMixed": "An essay question has no options or answer. Remove them, or remove the \"Essay\" line."
   },
   "pointsDialog": {
     "title": "Spread points",
@@ -118,7 +125,11 @@
     "selected": "{count, plural, =0 {Nothing selected} one {# selected} other {# selected}}",
     "insert": "Add to exam",
     "empty": "No question matches your search.",
-    "inserted": "Added {count, plural, one {# question} other {# questions}}"
+    "inserted": "Added {count, plural, one {# question} other {# questions}}",
+    "bank": "Bank",
+    "allBanks": "All banks",
+    "none": "You have no questions yet. An exam’s questions are added to your bank when you save it.",
+    "showAll": "Show all banks"
   },
   "summary": {
     "title": "Review before saving",
@@ -138,11 +149,11 @@
       "label": "Question bank",
       "placeholder": "Choose a bank",
       "hint": "The exam's questions are added to this bank, then the exam is saved from them.",
-      "none": "You have no bank you can write to yet. Create one to continue.",
       "create": "New bank",
       "name": "Bank name",
       "createAction": "Create bank",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "first": "The exam’s questions are added to the â{name}â bank, created when you save."
     },
     "blocked": {
       "title": "These questions cannot be stored in a bank yet",
@@ -151,7 +162,8 @@
     },
     "errors": {
       "examQuestions": "Some questions cannot be stored in the question bank. Fix them and try again."
-    }
+    },
+    "essayRubric": "Content of the answer"
   },
   "syntax": {
     "title": "Text format",
@@ -169,7 +181,13 @@
     "answerCode": "Answer: Paris",
     "answerText": "Fill-in-the-blank answer",
     "explanationCode": "Explanation: …",
-    "explanationText": "Shown to students after grading"
+    "explanationText": "Shown to students after grading",
+    "formulaCode": "Work out $x^2 + \\sqrt 2$",
+    "formulaText": "Maths (LaTeX) between two $ signs",
+    "imageCode": "![figure 1](img:…)",
+    "imageText": "Paste a picture (Ctrl+V), drop it, or press Image: a line like this holds its place, in a question, a choice or an explanation.",
+    "essayCode": "Essay",
+    "essayText": "Free writing with no options; you grade it"
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -177,14 +195,18 @@
     "docxLater": "Word files are coming later. Paste the text, or save it as .txt.",
     "tooLarge": "The file is larger than 1 MB",
     "unreadable": "The file could not be read",
-    "formula": "Write the formula between $$ and $$",
     "swapped": "Swapped in a question from the bank",
     "noSwap": "The bank has no other question of this type",
     "multipleNeedsTwo": "Mark a second correct answer to make it a multiple-answer question",
     "deleted": "Question deleted",
     "duplicated": "Question duplicated",
     "sample": "Sample exam loaded",
-    "template": "Template inserted"
+    "template": "Template inserted",
+    "imageAdded": "Picture added to the exam.",
+    "imageNotImage": "That file is not a picture.",
+    "imageTooLarge": "The picture is too large (15 MB at most).",
+    "imageUnreadable": "This picture could not be read.",
+    "imageFull": "This device has no room left for sample pictures. Remove an exam with pictures and try again."
   },
   "modes": {
     "label": "View",
@@ -221,7 +243,8 @@
     "reviewAgain": "Review {count} again",
     "restart": "Start over",
     "save": "Save as flashcard set",
-    "saved": "Saved a set of {count} flashcards"
+    "saved": "Saved a set of {count} flashcards",
+    "essayHint": "Answer in your head, then flip the card."
   },
   "games": {
     "label": "Review games",
@@ -254,7 +277,7 @@
     "hub": {
       "timeAttack": "60-second race",
       "timeAttackDescription": "One minute, as many answers as you can. Keep the streak going to multiply your points up to x3!",
-      "timeAttackMeta": "{count, plural, one {# question} other {# questions}} · Record {best}",
+      "timeAttackMeta": "{count, plural, one {# prompt} other {# prompts}} · Record {best}",
       "spaced": "Memory box",
       "spacedDescription": "Cards you know come back later, cards you forget come back tomorrow. Remember more without the grind.",
       "spacedMeta": "{due} cards waiting for you",
@@ -395,8 +418,39 @@
     "notFound": "This exam was not found",
     "back": "Back to exams",
     "copyTitle": "{title} (copy)",
-    "skipped": "{count, plural, one {# matching, ordering or written question cannot be edited as text yet and is left out of this copy.} other {# matching, ordering or written questions cannot be edited as text yet and are left out of this copy.}}",
+    "skipped": "{count, plural, one {# matching or ordering question cannot be written as text yet and is not in this version.} other {# matching or ordering questions cannot be written as text yet and are not in this version.}}",
     "reviseTitle": "New version of the exam",
     "copyPageTitle": "New exam from these questions"
+  },
+  "formula": {
+    "open": "Formula",
+    "title": "Insert a formula",
+    "hint": "Click to insert at the caret. Formulas go between two $ signs, in LaTeX; the preview shows what students see.",
+    "items": {
+      "fraction": "Fraction",
+      "root": "Square root",
+      "nthRoot": "nth root",
+      "power": "Power",
+      "index": "Subscript",
+      "integral": "Integral",
+      "sum": "Sum",
+      "limit": "Limit",
+      "vector": "Vector",
+      "degree": "Degree",
+      "pi": "Pi",
+      "infinity": "Infinity",
+      "lessEqual": "Less than or equal",
+      "greaterEqual": "Greater than or equal",
+      "notEqual": "Not equal",
+      "plusMinus": "Plus or minus",
+      "times": "Times",
+      "divide": "Divide",
+      "alpha": "Alpha",
+      "delta": "Delta"
+    }
+  },
+  "image": {
+    "missing": "The picture “{alt}” is not on this device.",
+    "alt": "figure {number}"
   }
 }

@@ -16,7 +16,27 @@ export const ADMIN_USER_QUERY = {
   SEARCH: "q",
   STATUS: "status",
   TYPE: "type",
+  ROLE: "role",
+  CREATED: "created",
+  SIGNED_IN: "signedIn",
 } as const;
+
+/**
+ * How recently an account was created; each value is also an i18n key segment. Relative windows,
+ * not dates, because "who joined this week" is the question an admin actually asks.
+ */
+export const ADMIN_USER_CREATED_WINDOWS = { WEEK: "7d", MONTH: "30d", QUARTER: "90d" } as const;
+
+/** When an account last signed in; `idle` is "not for a month", `never` has no sign-in at all. */
+export const ADMIN_USER_SIGN_IN_WINDOWS = {
+  WEEK: "7d",
+  MONTH: "30d",
+  IDLE: "idle",
+  NEVER: "never",
+} as const;
+
+/** Days each window spans; `idle` reuses the month, from the other side. */
+export const ADMIN_USER_WINDOW_DAYS = { WEEK: 7, MONTH: 30, QUARTER: 90 } as const;
 
 /** Values come from the contract: a changed enum breaks the build here instead of drifting. */
 export const ADMIN_USER_STATUSES = {

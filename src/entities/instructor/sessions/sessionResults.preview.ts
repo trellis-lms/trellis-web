@@ -5,7 +5,7 @@ import {
   SESSION_CHANNELS,
   SESSION_STATES as S,
 } from "./assessmentSession.constants";
-import { participantResult, allowedDisclosures } from "./assessmentSession.selectors";
+import { participantPapers, participantResult, allowedDisclosures } from "./assessmentSession.selectors";
 import { sessionActivity } from "./sessionActivity.preview";
 import { INSTRUCTOR_NOW, INSTRUCTOR_ERRORS } from "../model/instructor.constants";
 import type { AssessmentSession, SessionCommand } from "./assessmentSession.types";
@@ -66,21 +66,31 @@ export function applySessionResults(
     })
   )
     return { ok: false, error: E.RESULT };
-  const releases = rows.flatMap((p) => {
-    const result = participantResult(model, session, p);
-    return result
-      ? [
-          {
-            learnerId: p.learnerId,
-            signature: result.signature,
-            attemptId: result.attempt.id,
-            gradeRefs: result.gradeRefs,
-            policyRevision: session.policyRevision,
-            channels: allowedDisclosures(model, session, p),
-            at: actor.now ?? INSTRUCTOR_NOW,
-          },
-        ]
-      : [];
-  });
+  // An earlier attempt may be the one that counts, so releasing a student also publishes their
+  // marked attempts that never were; those already released keep the grade they were released with.
+  const releases = rows.flatMap((p) =>
+    participantPapers(model, session, p).flatMap((paper) => {
+      const earlier = paper.attempt.id !== p.attemptId;
+      const published = session.releases.some(
+        (r) =>
+          r.learnerId === p.learnerId &&
+          (r.attemptId ? r.attemptId === paper.attempt.id : r.signature === paper.signature),
+      );
+      const channels = allowedDisclosures(model, session, { ...p, attemptId: paper.attempt.id });
+      if (earlier && (published || paper.pending || !SESSION_CHANNELS.some((c) => channels[c]))) return [];
+      return [
+        {
+          learnerId: p.learnerId,
+          signature: paper.signature,
+          attemptId: paper.attempt.id,
+          gradeRefs: paper.gradeRefs,
+          policyRevision: session.policyRevision,
+          channels,
+          hideIncorrectAnswers: session.settings.hideIncorrectAnswers,
+          at: actor.now ?? INSTRUCTOR_NOW,
+        },
+      ];
+    }),
+  );
   return sessionActivity(model, { ...session, releases: [...session.releases, ...releases] }, command, actor);
 }

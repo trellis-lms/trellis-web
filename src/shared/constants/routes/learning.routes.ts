@@ -3,6 +3,14 @@ import { MESSAGE_THREAD_PARAM } from "./studio.routes";
 /** The query parameter that names a deck on the review session page. */
 export const REVIEW_DECK_PARAM = "deck";
 
+/** `?topic=` on the session limits it to one topic; on the word page it opens that topic's words. */
+export const REVIEW_TOPIC_PARAM = "topic";
+/** A language code on the session page, next to a topic: only that language's words. */
+export const REVIEW_LANGUAGE_PARAM = "lang";
+/** `?view=list` on the word page: every card in one table instead of the topics. */
+export const REVIEW_VIEW_PARAM = "view";
+export const REVIEW_VIEW_LIST = "list";
+
 /** `?more=new` on the session page asks for new words beyond today's limit. */
 export const REVIEW_MORE_PARAM = "more";
 export const REVIEW_MORE_NEW = "new";
@@ -30,15 +38,31 @@ export const LEARNING_ROUTES = {
   result: (attemptId: string) => `/learn/results/${encodeURIComponent(attemptId)}`,
   review: "/learn/review",
   /** One card at a time, full screen, no app shell. `deckId` limits it to one deck. */
-  reviewSession: (deckId?: string, options: { moreNew?: boolean } = {}) => {
+  reviewSession: (
+    deckId?: string,
+    options: { moreNew?: boolean; topic?: string; language?: string } = {},
+  ) => {
     const params = new URLSearchParams();
     if (deckId) params.set(REVIEW_DECK_PARAM, deckId);
+    if (options.topic) params.set(REVIEW_TOPIC_PARAM, options.topic);
+    if (options.language) params.set(REVIEW_LANGUAGE_PARAM, options.language);
     if (options.moreNew) params.set(REVIEW_MORE_PARAM, REVIEW_MORE_NEW);
     const query = params.toString();
     return query ? `/learn/review/session?${query}` : "/learn/review/session";
   },
+  /** A student's own question sets, written and practised alone. */
+  practice: "/learn/practice",
+  /** The writer: no app shell, like the teacher's exam writer it shares. */
+  practiceNew: "/learn/practice/new",
+  practiceSet: (setId: string) => `/learn/practice/${encodeURIComponent(setId)}`,
   reviewWords: "/learn/review/words",
-  reviewWord: (cardId: string) => `/learn/review/words/${encodeURIComponent(cardId)}`,
+  reviewWordList: `/learn/review/words?${REVIEW_VIEW_PARAM}=${REVIEW_VIEW_LIST}`,
+  reviewTopic: (topic: string) => `/learn/review/words?${REVIEW_TOPIC_PARAM}=${encodeURIComponent(topic)}`,
+  /** `topic` is the one the card was opened from, so its back button returns there. */
+  reviewWord: (cardId: string, topic?: string) =>
+    `/learn/review/words/${encodeURIComponent(cardId)}${
+      topic ? `?${REVIEW_TOPIC_PARAM}=${encodeURIComponent(topic)}` : ""
+    }`,
   learnMessages: "/learn/messages",
   learnMessageThread: (threadId: string) =>
     `/learn/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,

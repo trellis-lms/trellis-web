@@ -24,7 +24,8 @@ import type {
  * The teacher-facing exam format: "Phần" starts a section, "Câu 1." a question ("Câu 1 [2]." gives
  * it 2 points), "A." to "F." are choices and "a)" to "f)" true/false statements, several of them may
  * share a line, and "*" marks what is correct. "Đáp án:" makes a fill-in-the-blank question and
- * "Lời giải" starts the explanation. Unlike contentImport's strict import grammar this one is
+ * "Lời giải" starts the explanation. A line that only says "Tự luận" makes an essay question, which
+ * has no choices and is graded by hand. Unlike contentImport's strict import grammar this one is
  * forgiving, because a person types it live: a line it cannot place becomes an issue on that line,
  * never a lost question.
  */
@@ -47,6 +48,7 @@ const EXPLANATION = new RegExp(
   `^(${alternatives(all("explanation", EXAM_KEYWORD_ALIASES.explanation))})\\s*:?\\s*(.*)$`,
   "iu",
 );
+const ESSAY = new RegExp(`^(${alternatives(all("essay", EXAM_KEYWORD_ALIASES.essay))})\\s*[.:：]?$`, "iu");
 const MARK = escape(EXAM_CORRECT_MARK);
 const LETTER_START = new RegExp(`^${MARK}?[A-F]\\.(?=\\s)`);
 const STATEMENT_START = new RegExp(`^${MARK}?[a-f]\\)`);
@@ -99,6 +101,7 @@ export function tokenizeExamLine(line: string): ExamToken[] {
   const indent: ExamToken[] = lead ? [{ text: line.slice(0, lead), tone: T.PLAIN }] : [];
   const body = line.slice(lead);
   if (SECTION.test(body)) return [...indent, { text: body, tone: T.SECTION }];
+  if (ESSAY.test(body)) return [...indent, { text: body, tone: T.KEYWORD }];
   const question = QUESTION.exec(body);
   if (question) {
     const rest = question[4] ?? "";
@@ -145,7 +148,9 @@ function finishQuestion(question: ExamQuestion): ExamQuestion {
     question.issues.push({ code, line, questionKey: question.key });
   if (!question.prompt.trim()) issue(I.EMPTY_PROMPT);
   const correct = question.choices.filter((choice) => choice.isCorrect).length;
-  if (question.choiceKind === "letter") {
+  if (question.type === Q.ESSAY) {
+    if (question.choiceKind || question.answer !== null) issue(I.ESSAY_MIXED);
+  } else if (question.choiceKind === "letter") {
     question.type = correct > 1 ? Q.MULTIPLE : Q.SINGLE;
     if (!correct) issue(I.NO_CORRECT);
   } else if (question.choiceKind === "statement") question.type = Q.TRUE_FALSE;
@@ -219,6 +224,10 @@ export function parseExamText(source: string): ExamDraft {
       continue;
     }
     question.endLine = line;
+    if (mode !== "explanation" && ESSAY.test(text)) {
+      question.type = Q.ESSAY;
+      continue;
+    }
     const answer = ANSWER.exec(text);
     if (answer) {
       question.answer = answer[2] ?? "";

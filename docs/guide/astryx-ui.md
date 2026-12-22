@@ -74,9 +74,10 @@ The result of an action (a save, a grant, a suspension, a failed request) is a t
 corner, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
 pass its `onSuccess` and `onError` to the mutation; failures are mapped by `getApiErrorMessage`, so
 the server's text appears only for validation problems. The position is set once, on the
-`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. Any other toast goes through
+`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. On a phone it
+starts below the top bar, and at the screen's edge once that bar has scrolled away (`useToastInset`). Any other toast goes through
 `useAppToast` (`shared/hooks`), never Astryx `useToast` directly (lint enforces it): it renders the
-light `ui/feedback/ToastCard` (tone icon, close button, a bar that runs out) and hides after
+light `ui/feedback/ToastCard` (tone icon, close button and, from `sm` up, a bar that runs out) and hides after
 `TOAST_AUTO_HIDE_MS` (3 s), errors included. The card's surface and border come from the `toast`
 override in `styles/trellisTheme.ts`. Inline text is only for field
 validation (`status={fieldError(...)}` at the field) and for a screen's own state (loading, empty,
@@ -140,8 +141,8 @@ One shared recipe for public pages, with the homepage's Astryx-inspired showcase
   `Link` with `tintCardVariants` when the whole card navigates.
 - Time-based motion that must wait until a block is seen (a chat that types, bars that rise) goes
   through `ui/motion/InView` (arms on mount, `visible` on first sight) with the `IN_VIEW_*` classes, and
-  `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Content is only hidden after the
-  browser has mounted the observer, so with no JavaScript everything shows. Never pass a function
+  `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Blocks are never faded out while
+  they wait (only moved or scaled), so a full-page capture shows everything. Never pass a function
   as a child of `InView`: it is a client component and its parent may be a server one.
 - Motion: the hero's parts `animate-rise` with `stagger-1..4` (built into `PageHero`); grid items
   below get `reveal` on their `li`; arrows in buttons nudge with `group-hover:translate-x-0.5`.

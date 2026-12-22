@@ -37,6 +37,7 @@ import {
   writeFlags,
 } from "./examPaging";
 
+const LEAVE_TOAST_ID = "exam-leave-warning";
 // Handing in is the normal end of a paper, not a destructive act.
 const SUBMIT_VARIANT = "primary";
 
@@ -133,7 +134,12 @@ function ExamPaper({
         await handIn(SUBMIT_KINDS.LEAVE_LIMIT);
         return;
       }
-      showToast({ tone: TOAST_TONES.INFO, body: tPaper("leftWarning", { count: leaves.current }) });
+      showToast({
+        tone: TOAST_TONES.INFO,
+        body: tPaper("leftWarning", { count: leaves.current }),
+        // The newest count replaces the last warning instead of stacking over the paper.
+        uniqueID: LEAVE_TOAST_ID,
+      });
     },
   });
   // Read once: the countdown then runs on real time from this instant of the attempt clock.
@@ -287,7 +293,13 @@ function ExamPaper({
               role="status"
               className={`text-xs ${work.error ? "text-danger" : work.saved ? "text-success" : "text-fg-muted"}`}
             >
-              {work.error ? tRuntime(work.error) : work.saved ? tRuntime("saved") : tRuntime("saveNote")}
+              {work.error
+                ? tRuntime(work.error)
+                : work.unsaved
+                  ? tRuntime("unsaved")
+                  : work.saved
+                    ? tRuntime("saved")
+                    : tRuntime("saveNote")}
             </p>
             <Button
               size="sm"

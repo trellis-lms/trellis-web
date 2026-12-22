@@ -8,7 +8,7 @@ import type { ContentArea } from "@/entities/instructor/questions/questionBank.t
  * students of the sample read and write the same rounds, hand-ins and results. Bump the version whenever a fixture or the model shape changes: a snapshot
  * of another version is dropped and the sample is seeded again.
  */
-export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 25, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
+export const INSTRUCTOR_PREVIEW_STORAGE = { VERSION: 43, KEY_PREFIX: "trellis.instructorPreview.v" } as const;
 const STORAGE_KEY = `${INSTRUCTOR_PREVIEW_STORAGE.KEY_PREFIX}${INSTRUCTOR_PREVIEW_STORAGE.VERSION}`;
 
 export type InstructorPreviewSnapshot = {
@@ -32,8 +32,13 @@ function isSnapshot(value: unknown): value is InstructorPreviewSnapshot {
     Array.isArray(value.model.videoLessons) &&
     Array.isArray(value.model.reviewCards) &&
     Array.isArray(value.model.reviewLogs) &&
+    Array.isArray(value.model.exerciseAttempts) &&
+    Array.isArray(value.model.sentenceCardSettings) &&
     Array.isArray(value.model.reviewGuideSeen) &&
+    Array.isArray(value.model.startGuideHidden) &&
     Array.isArray(value.model.reviewGameRuns) &&
+    Array.isArray(value.model.selfStudySets) &&
+    Array.isArray(value.model.selfStudyRuns) &&
     Array.isArray(value.model.inboxReads) &&
     isRecord(value.model.messaging) &&
     Array.isArray(value.model.messaging.conversations) &&

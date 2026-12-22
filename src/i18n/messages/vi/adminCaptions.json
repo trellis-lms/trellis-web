@@ -1,0 +1,140 @@
+{
+  "title": "Nguồn phụ đề",
+  "description": "Chọn dịch vụ lấy phụ đề cho video học sinh và giáo viên thêm vào. Thay đổi có hiệu lực trong khoảng một phút.",
+  "orderTitle": "Thứ tự sử dụng",
+  "orderHint": "Video mới thử lần lượt từ trên xuống. Nguồn đang tắt, hết hạn mức hoặc tạm nghỉ được bỏ qua. Video đã có phụ đề trong thư viện không gọi lại nguồn nào.",
+  "sources": {
+    "youtube": "Lấy trực tiếp từ YouTube, không mất phí.",
+    "dami": "Chi phí thấp nhất; không tính tiền video không có phụ đề.",
+    "supadata": "Tính theo số lượt gọi trong gói.",
+    "streamers": "Ổn định nhất nhưng đắt hơn, nên đặt sau các nguồn khác.",
+    "deapi": "Tạo phụ đề bằng AI, chỉ dùng khi video không có phụ đề."
+  },
+  "states": {
+    "active": "Đang dùng",
+    "off": "Đang tắt",
+    "noKey": "Chưa kết nối",
+    "keyRejected": "Kết nối bị từ chối",
+    "resting": "Tạm nghỉ đến {time}",
+    "capped": "Hết hạn mức hôm nay"
+  },
+  "figures": {
+    "calls": "Lượt gọi",
+    "success": "Thành công",
+    "cost": "Chi phí",
+    "none": "Chưa có",
+    "ofCap": "{cost} / {cap}"
+  },
+  "enable": "Sử dụng",
+  "moveUp": "Đưa {name} lên trên",
+  "moveDown": "Đưa {name} xuống dưới",
+  "costCap": "Chi phí tối đa mỗi ngày",
+  "callCap": "Số lượt gọi tối đa mỗi ngày",
+  "noLimit": "Không giới hạn",
+  "dayNote": "Số liệu là của hôm nay và tính lại cùng hạn mức lúc 0 giờ UTC.",
+  "warnings": {
+    "allOff": {
+      "title": "Tất cả nguồn đều đang tắt",
+      "description": "Video mới sẽ không có phụ đề tự động; người dùng phải tải tệp phụ đề lên."
+    },
+    "missingKey": {
+      "title": "Có nguồn đang bật nhưng chưa kết nối",
+      "description": "Nguồn đó được bỏ qua cho đến khi bạn kết nối ở mục Tài khoản kết nối bên dưới."
+    },
+    "rejectedKey": {
+      "title": "Có nguồn đang bật nhưng kết nối bị từ chối",
+      "description": "Nguồn đó được bỏ qua cho đến khi bạn kết nối lại ở mục Tài khoản kết nối bên dưới."
+    }
+  },
+  "conflict": {
+    "title": "Người khác vừa lưu thay đổi",
+    "description": "Tải thiết lập mới nhất rồi chỉnh lại. Những thay đổi chưa lưu của bạn sẽ mất.",
+    "load": "Tải thiết lập mới nhất"
+  },
+  "errors": {
+    "forbidden": "Bạn không có quyền thay đổi nguồn phụ đề.",
+    "conflict": "Người khác vừa lưu thay đổi.",
+    "failure": "Chưa lưu được. Các thay đổi vẫn còn trên trang, hãy thử lại."
+  },
+  "readOnly": "Bạn chỉ có quyền xem.",
+  "unsaved": "Có thay đổi chưa lưu.",
+  "discard": "Bỏ thay đổi",
+  "save": "Lưu thay đổi",
+  "saved": "Đã lưu nguồn phụ đề.",
+  "keys": {
+    "title": "Tài khoản kết nối",
+    "description": "Các tài khoản trả phí mà Trellis dùng để lấy phụ đề. Thay đổi có hiệu lực trong khoảng một phút.",
+    "states": {
+      "saved": "Đã kết nối",
+      "missing": "Chưa kết nối",
+      "rejected": "Bị từ chối"
+    },
+    "usedBy": "Dùng cho {sources}",
+    "endsWith": "Mã kết thúc bằng {lastFour}",
+    "savedMeta": "{author} kết nối lúc {time}",
+    "rejectedHint": "{name} không chấp nhận mã này nữa. Hãy lấy mã mới rồi kết nối lại.",
+    "enter": "Kết nối",
+    "replace": "Đổi mã",
+    "remove": "Ngắt kết nối",
+    "enterFor": "Kết nối {name}",
+    "replaceFor": "Đổi mã {name}",
+    "removeFor": "Ngắt kết nối {name}",
+    "enterTitle": "Kết nối {name}",
+    "replaceTitle": "Đổi mã {name}",
+    "field": "Mã API của {name}",
+    "fieldHints": {
+      "apify": "Lấy trong tài khoản Apify, mục Settings, API & Integrations.",
+      "supadata": "Lấy trong bảng điều khiển của tài khoản Supadata."
+    },
+    "enterNote": "Sau khi lưu, trang này chỉ hiện 4 ký tự cuối của mã.",
+    "replaceNote": "Mã cũ ngừng được dùng ngay khi mã mới có hiệu lực. Sau khi lưu, trang này chỉ hiện 4 ký tự cuối.",
+    "sampleNote": "Đây là bản xem trước: hãy nhập một chuỗi thử, đừng dùng mã thật.",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "saved": "Đã kết nối {name}.",
+    "removed": "Đã ngắt kết nối {name}.",
+    "removeTitle": "Ngắt kết nối {name}?",
+    "removeStops": "Các nguồn đang bật sẽ ngừng hoạt động: {sources}. Muốn dùng lại, bạn cần nhập mã mới.",
+    "removeStopsNothing": "Không có nguồn nào đang bật dùng tài khoản này. Muốn dùng lại, bạn cần nhập mã mới.",
+    "readOnly": "Bạn không có quyền thay đổi tài khoản kết nối.",
+    "errors": {
+      "forbidden": "Bạn không có quyền thay đổi tài khoản kết nối.",
+      "invalid": "Mã chưa đúng dạng. Hãy sao chép lại toàn bộ mã, không có khoảng trắng.",
+      "failure": "Chưa lưu được. Hãy thử lại."
+    }
+  },
+  "usage": {
+    "title": "Mức dùng",
+    "description": "Mỗi tài khoản đã dùng bao nhiêu, tính theo ngày UTC.",
+    "periodLabel": "Khoảng thời gian",
+    "period": "{days} ngày",
+    "metrics": {
+      "cost": "Chi phí mỗi ngày",
+      "calls": "Lượt gọi mỗi ngày"
+    },
+    "total": "{days} ngày qua",
+    "today": "{day} (hôm nay)",
+    "calls": "{count, number} lượt gọi",
+    "success": "{rate} thành công",
+    "noCalls": "Không có lượt gọi",
+    "chartLabel": "{metric} của {name}, {days} ngày qua: tổng {total}, cao nhất {peak} ngày {day}.",
+    "empty": "Chưa có lượt gọi nào trong {days} ngày qua.",
+    "table": "Xem dạng bảng",
+    "columns": {
+      "day": "Ngày",
+      "calls": "Lượt gọi",
+      "success": "Thành công",
+      "cost": "Chi phí"
+    }
+  },
+  "historyTitle": "Lịch sử thay đổi",
+  "historyMeta": "{author} · {time}",
+  "changes": {
+    "enabled": "Bật {name}",
+    "disabled": "Tắt {name}",
+    "moved": "Đưa {name} lên trên",
+    "limited": "Đổi hạn mức {name}",
+    "keySaved": "Kết nối {name}",
+    "keyRemoved": "Ngắt kết nối {name}"
+  }
+}

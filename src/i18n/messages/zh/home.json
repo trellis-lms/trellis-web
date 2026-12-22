@@ -60,7 +60,7 @@
     },
     "art": {
       "captionsReady": "字幕稿已就绪",
-      "wordSaved": "已收藏 “passion”",
+      "wordSaved": "已收藏 “peppermint”",
       "mockExam": "练习试卷 · 第 7/20 题",
       "timeLeft": "18:42",
       "milestone": "里程碑：已改正 7/10 道错题",
@@ -68,7 +68,7 @@
     }
   },
   "features": {
-    "title": "一门课程所需的一切，都在同一处",
+    "title": "一个班级所需的一切，尽在一处",
     "subtitle": "备课、授课、练习与评估——无需拼凑四种工具。",
     "structuredTitle": "Structured learning",
     "structuredBody": "Clear learning paths from beginner to advanced.",
@@ -77,7 +77,7 @@
     "progressTitle": "Track your progress",
     "progressBody": "See real improvement with detailed insights.",
     "teachTitle": "Teach and create",
-    "teachBody": "Build and publish courses with powerful tools.",
+    "teachBody": "编写试卷、布置给班级，并跟进每位学生。",
     "explore": "了解更多"
   },
   "featured": {
@@ -108,13 +108,13 @@
       "open": "用这个视频学习",
       "credit": "视频：{channel} · {license}",
       "translationLanguage": "中文",
-      "meaning": "温柔的",
+      "meaning": "薄荷",
       "saved": "已收藏“{word}”",
-      "line1": "你爱她。",
-      "line2": "她是你的热爱！",
-      "line3": "对她要温柔。",
-      "line4": "要诚实！呃……要温柔。",
-      "line5": "提醒她什么是爱。"
+      "line1": "我马上下来。",
+      "line2": "要不要来点薄荷茶？",
+      "line3": "你们是什么？",
+      "line4": "我们是精灵。",
+      "line5": "我们照顾动物、植物、鸟儿、苔藓……"
     },
     "library": "浏览视频库"
   },
@@ -175,10 +175,10 @@
       "notifications": "通知",
       "signIn": "登录"
     },
-    "note": "Trellis LMS — 演示版本。本站的课程、数据和学生均为示例数据。"
+    "note": "Trellis LMS 演示版。本网站上的班级、数据和学生均为示例数据。"
   },
   "shelf": {
-    "label": "课程分类",
+    "label": "示例班级",
     "prev": "向左滚动",
     "next": "向右滚动"
   }

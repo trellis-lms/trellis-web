@@ -70,6 +70,8 @@ export const PERMISSIONS = {
   NOTIFICATION_READ_STAFF: "notification:read-staff",
   NOTIFICATION_MANAGE: "notification:manage",
   VIDEO_STUDY_USE: "video-study:use",
+  // What the backend's instructor role carries: an account holding it teaches.
+  TEACH: "course:create",
   SETTINGS_READ: "settings:read",
   SETTINGS_WRITE: "settings:write",
   MAINTENANCE_MANAGE: "platform.maintenance:manage",

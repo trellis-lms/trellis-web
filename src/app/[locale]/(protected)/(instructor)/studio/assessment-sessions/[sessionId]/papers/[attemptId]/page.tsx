@@ -1,9 +1,19 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { createLocalizedMetadata } from "@/i18n/metadata";
 import { StudentPaperPage } from "@/features/learning/studio/results/StudentPaperPage";
 import type { Locale } from "@/i18n/routing";
-export const generateMetadata = createLocalizedMetadata("instructor.grading.paperTitle");
+// The sessions layout above sets a plain title, which drops the locale template for this deeper page.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return { title: { absolute: `${t("instructor.grading.paperTitle")} | ${t("common.metadata.siteName")}` } };
+}
+
 export default async function Page({
   params,
 }: {

@@ -40,10 +40,7 @@ export const ACCOUNT_ADMIN_GROUPS = [
   { key: "workspace", capabilities: [CAPABILITIES.PORTAL, CAPABILITIES.OVERVIEW_READ] },
   { key: "users", capabilities: [CAPABILITIES.USERS_READ, CAPABILITIES.USERS_WRITE] },
   { key: "access", capabilities: [CAPABILITIES.ACCESS_READ, CAPABILITIES.ACCESS_WRITE] },
-  {
-    key: "courses",
-    capabilities: [CAPABILITIES.COURSE_CREATE, CAPABILITIES.GOVERNANCE_READ, CAPABILITIES.GOVERNANCE_WRITE],
-  },
+  { key: "content", capabilities: [CAPABILITIES.COURSE_CREATE] },
   { key: "privacy", capabilities: [CAPABILITIES.AUDIT_READ, CAPABILITIES.PRIVACY_READ] },
   {
     key: "operations",
@@ -64,6 +61,9 @@ export const ACCOUNT_ADMIN_GROUPS = [
     capabilities: [CAPABILITIES.QUESTIONS_READ, CAPABILITIES.QUESTIONS_REVIEW, CAPABILITIES.QUESTION_ANSWERS],
   },
   { key: "sources", capabilities: [CAPABILITIES.DATASETS_READ, CAPABILITIES.DATASETS_WRITE] },
-  { key: "platform", capabilities: [CAPABILITIES.SETTINGS_READ, CAPABILITIES.SETTINGS_WRITE] },
+  {
+    key: "platform",
+    capabilities: [CAPABILITIES.SETTINGS_READ, CAPABILITIES.SETTINGS_WRITE, CAPABILITIES.CAPTION_KEYS_WRITE],
+  },
   { key: "announcements", capabilities: [CAPABILITIES.ANNOUNCEMENTS_READ, CAPABILITIES.ANNOUNCEMENTS_WRITE] },
 ] as const;

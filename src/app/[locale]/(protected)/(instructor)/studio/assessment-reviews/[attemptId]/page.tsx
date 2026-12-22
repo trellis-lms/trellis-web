@@ -9,5 +9,12 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
   const values = await params;
   setRequestLocale(values.locale);
   if (!mockedDomains().has(MOCK_DOMAIN.AUTH)) notFound();
-  return <AssessmentAttemptReview attemptId={values.attemptId} />;
+  // Attempt ids carry ":" separators, which this runtime leaves encoded in route params.
+  let attemptId: string;
+  try {
+    attemptId = decodeURIComponent(values.attemptId);
+  } catch {
+    notFound();
+  }
+  return <AssessmentAttemptReview attemptId={attemptId} />;
 }

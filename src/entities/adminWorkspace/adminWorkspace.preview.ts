@@ -1,5 +1,4 @@
 import {
-  ACCOUNT_STATES,
   CAPABILITIES,
   OUTCOMES,
   PREVIEW_ERRORS,
@@ -20,7 +19,6 @@ import {
 } from "@/entities/notification/notification.constants";
 import {
   BOOLEAN_VALUES,
-  ENROLLMENT_STATES,
   SETTING_KINDS,
   WORKSPACE_ACTIONS,
   WORKSPACE_ERRORS,
@@ -42,9 +40,6 @@ type WorkspaceActor = {
 
 export function requiredWorkspaceCapability(command: WorkspaceCommand): Capability {
   switch (command.kind) {
-    case WORKSPACE_ACTIONS.SUSPEND_ENROLLMENT:
-    case WORKSPACE_ACTIONS.RESTORE_ENROLLMENT:
-      return CAPABILITIES.GOVERNANCE_WRITE;
     case WORKSPACE_ACTIONS.SAVE_SETTING:
     case WORKSPACE_ACTIONS.ROLLBACK_SETTING:
       return CAPABILITIES.SETTINGS_WRITE;
@@ -74,30 +69,6 @@ function validateWorkspaceCommand(
   }
   if (!visibleScope(command.scope, actor.persona)) {
     return PREVIEW_ERRORS.OUT_OF_SCOPE;
-  }
-
-  if (
-    command.kind === WORKSPACE_ACTIONS.SUSPEND_ENROLLMENT ||
-    command.kind === WORKSPACE_ACTIONS.RESTORE_ENROLLMENT
-  ) {
-    const enrollment = model.enrollments.find((item) => item.id === command.target);
-    if (!enrollment || enrollment.scope !== command.scope) {
-      return PREVIEW_ERRORS.INVALID_TARGET;
-    }
-    if (command.kind === WORKSPACE_ACTIONS.RESTORE_ENROLLMENT) {
-      const user = actor.identity.users.find((item) => item.id === enrollment.userId);
-      const course = model.courses.find((item) => item.id === enrollment.courseId);
-      if (
-        user?.state !== ACCOUNT_STATES.ACTIVE ||
-        !course?.published ||
-        enrollment.state !== ENROLLMENT_STATES.SUSPENDED
-      ) {
-        return WORKSPACE_ERRORS.ENROLLMENT_POLICY;
-      }
-    } else if (enrollment.state !== ENROLLMENT_STATES.ACTIVE) {
-      return PREVIEW_ERRORS.INVALID_TARGET;
-    }
-    return null;
   }
 
   if (
@@ -185,20 +156,6 @@ export function applyWorkspaceCommand(
   };
 
   switch (command.kind) {
-    case WORKSPACE_ACTIONS.SUSPEND_ENROLLMENT:
-    case WORKSPACE_ACTIONS.RESTORE_ENROLLMENT:
-      next.enrollments = model.enrollments.map((item) =>
-        item.id === target
-          ? {
-              ...item,
-              state:
-                command.kind === WORKSPACE_ACTIONS.SUSPEND_ENROLLMENT
-                  ? ENROLLMENT_STATES.SUSPENDED
-                  : ENROLLMENT_STATES.ACTIVE,
-            }
-          : item,
-      );
-      break;
     case WORKSPACE_ACTIONS.SAVE_SETTING:
     case WORKSPACE_ACTIONS.ROLLBACK_SETTING:
       next.settings = model.settings.map((item) => {

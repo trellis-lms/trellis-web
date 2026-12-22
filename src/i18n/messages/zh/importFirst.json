@@ -16,7 +16,6 @@
     "name": "试卷名称",
     "total": "总分",
     "savedTextOnly": "仅包含已保存的题目内容。发布后将固定所选题目版本和评分规则。",
-    "selectAll": "选择此题库的全部题目",
     "rubric": "论述题评分标准",
     "allocation": "分值分配",
     "allocated": "{prompt} — {points, number} 分",
@@ -24,12 +23,25 @@
     "allocationHelp": "选择题目并输入有效的正数总分。分值最多保留两位小数。",
     "publish": "发布试卷版本",
     "publishVersion": "发布新版本",
-    "cancel": "取消"
+    "cancel": "取消",
+    "search": "搜索题目内容",
+    "bank": "题库",
+    "allBanks": "全部题库",
+    "selected": "{count, plural, =0 {尚未选择题目} other {已选 # 题}}",
+    "selectShown": "选择当前显示的题目",
+    "noMatch": "没有匹配的题目",
+    "showAll": "查看全部题库",
+    "filedIn": "试卷归入题库“{name}”。",
+    "noQuestions": "还没有题目",
+    "noQuestionsNote": "先编写第一份试卷，题目会存入你的题库以便复用。",
+    "writeExam": "编写试卷"
   },
   "runtime": {
     "personalClass": "班级",
     "chooseClass": "选择班级",
-    "classRequired": "请选择有成员的有效班级。请先创建班级并邀请学生。",
+    "classRequired": "请选择要参加考试的班级，然后设置时间和成绩公布方式。",
+    "noClass": "你还没有班级。先创建班级并邀请学生，再回来布置试卷。",
+    "createClass": "前往我的班级",
     "dueAt": "提交截止时间（可选）",
     "latePolicy": "迟交政策",
     "reject": "截止后拒绝",
@@ -49,7 +61,8 @@
     "explanations": "已发布的解析",
     "manual": "人工评阅的回答",
     "response": "回答 {number}",
-    "saveNote": "离开前请保存回答。提交后无法修改；获准重考将生成独立记录。",
+    "startNote": "提交后答案即锁定。如允许重做，每次作答单独记录。",
+    "saveNote": "答案会自动保存。交卷后即为最终答案。",
     "save": "保存回答",
     "resume": "检查／继续作答",
     "submit": "提交最终答案",
@@ -65,14 +78,15 @@
     "runtimeAnswers": "部分回答与已发布题目不符。",
     "runtimeLimit": "已达到作答次数限制。",
     "assign": "分配已发布的测评",
-    "history": "作答历史"
+    "history": "作答历史",
+    "unsaved": "正在保存答案…"
   },
   "import": {
     "back": "返回题库",
     "title": "导入题目",
     "description": "在本机解析文本或 JSON，修复草稿并审核写入目标题库的确切内容。无需 AI 服务。",
     "selectBank": "请明确选择可写入的目标题库。已归档题库不接受导入。",
-    "destination": "目标：{name} · 版本 {revision}",
+    "destination": "目标题库：{name}",
     "sourceTitle": "来源与格式",
     "limits": "每次最多 500 题、每份来源 10 MB；每个账号累计导入来源最多 100 MB。",
     "file": "读取 UTF-8 文本或 JSON 文件",
@@ -137,7 +151,6 @@
     "missingId": "缺少本地编号",
     "unknownKind": "不支持的题型",
     "invalidRow": "无效题目",
-    "rowMeta": "{points} 分 · {subject} · {topic} · {language}",
     "repair": "修复第 {number} 行",
     "repairNote": "编辑题目对象以修复文字、题型、选项、分值或元数据。分组材料需在来源中修改。请在下方明确解决答案冲突。",
     "rowJson": "第 {number} 行的题目 JSON",
@@ -157,9 +170,8 @@
     "confirmImport": "我已审核目标题库和每个所选行。将这些有效题目一次性导入。",
     "commit": "导入已确认题目",
     "committed": "已导入 {count} 道题",
-    "done": "关闭回执",
+    "done": "完成",
     "reload": "重新加载目标并审核",
-    "retry": "重试同一导入回执",
     "discardTitle": "离开此导入草稿？",
     "discardNote": "来源和修复内容尚未导入。离开将丢弃此本地草稿。",
     "stay": "继续编辑",
@@ -177,6 +189,8 @@
       "valid": "有效行"
     },
     "contentLanguage": "内容语言",
-    "provenance": "导入自 {location}"
+    "provenance": "导入自 {location}",
+    "atLine": "第 {line, number} 行",
+    "rowPoints": "{points, number} 分"
   }
 }

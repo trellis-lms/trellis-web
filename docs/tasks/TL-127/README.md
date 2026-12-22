@@ -1,6 +1,6 @@
 # TL-127 — [ADM-003] Manage user directory and session lifecycle
 
-Jira: [TL-127](https://tama-nguyen.atlassian.net/browse/TL-127). Web part, branch `feat/TL-127-admin-user-directory` (worktree, one local commit, not pushed). Jira was not written. Backend part: merged on `main` (`/api/admin/users*`, `/api/platform/role-grants`).
+Jira: [TL-127](https://tama-nguyen.atlassian.net/browse/TL-127). Web part, merged to `main` (`2f2b3d0`, PR #24); checked 2026-12-22. Jira was not written. Backend part: merged on `main` (`/api/admin/users*`, `/api/platform/role-grants`).
 
 | Document    | Purpose and status                           | Affected                                                                                                                                                                | Commits       |
 | ----------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |

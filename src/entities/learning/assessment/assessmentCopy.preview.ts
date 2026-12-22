@@ -11,7 +11,7 @@ import type {
 import { scorePoints } from "./scoring";
 
 const pointsOf = (revision: StandaloneAssessmentRevision, ids: readonly string[]) =>
-  scorePoints(ids.reduce((sum, id) => sum + (revision.pointUnits[id] ?? 0), 0));
+  ids.map((id) => scorePoints(revision.pointUnits[id] ?? 0));
 
 function rubricLabelOf(
   model: InstructorModel,
@@ -28,8 +28,8 @@ function rubricLabelOf(
 
 /**
  * Copies chosen questions of one exam into another exam (its next revision, so rounds already given
- * keep what they used) or into a new exam. The source exam is never changed. Both exams must draw on
- * the same question bank, because an exam's questions all come from one bank.
+ * keep what they used) or into a new exam. The source exam is never changed, and the target stays
+ * filed in its own bank whichever bank a copied question belongs to.
  */
 export function copyExamQuestions(
   model: InstructorModel,
@@ -52,7 +52,6 @@ export function copyExamQuestions(
   const into = target?.revisions.at(-1);
   if (command.targetAssessmentId && (!target || !into)) return { ok: false, error: E.NOT_FOUND };
   if (target?.id === source.id) return { ok: false, error: E.REQUIRED };
-  if (into && into.bankId !== from.bankId) return { ok: false, error: E.REQUIRED };
   const added = chosen.filter((id) => !into?.questionRevisionIds.includes(id));
   if (!added.length) return { ok: false, error: E.REQUIRED };
   const result = publishStandaloneAssessment(
@@ -61,11 +60,11 @@ export function copyExamQuestions(
       kind: DEFINITION_ACTIONS.PUBLISH,
       assessmentId: target?.id ?? null,
       expectedRevision: target?.revision ?? 0,
-      bankId: from.bankId,
+      bankId: into?.bankId ?? from.bankId,
       title: into?.title ?? command.newTitle,
       questionRevisionIds: [...(into?.questionRevisionIds ?? []), ...added],
-      // Points carry over: the target keeps what it had and gains what the copied questions were worth.
-      totalPoints: (into ? pointsOf(into, into.questionRevisionIds) : 0) + pointsOf(from, added),
+      // Each question keeps its points, both the target's own and the copied ones.
+      questionPoints: [...(into ? pointsOf(into, into.questionRevisionIds) : []), ...pointsOf(from, added)],
       rubricLabel: rubricLabelOf(model, from, chosen),
     },
     actor,
