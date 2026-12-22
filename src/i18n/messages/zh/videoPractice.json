@@ -80,8 +80,8 @@
     "fine": "答对了",
     "shaky": "差一点",
     "missed": "还不对",
-    "inReview": "这句已在复习中，之后会再问你。",
-    "openReview": "打开复习"
+    "inReview": "这句已在卡片复习中，之后会再问你。",
+    "openReview": "打开卡片复习"
   },
   "pronunciation": {
     "label": "注音"

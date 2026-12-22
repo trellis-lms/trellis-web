@@ -423,7 +423,7 @@
       "again": "Write it again"
     },
     "wordsHere": "Words in this sentence",
-    "wordsNote": "Words of this lesson. The ones you save show up in Review.",
+    "wordsNote": "Words of this lesson. The ones you save show up in Flashcard review.",
     "wordsAhead": "Words to look at first",
     "noWords": "This lesson has no words yet.",
     "sayWord": "Hear {word}",
@@ -436,7 +436,7 @@
       "noteQuiz": "Hand in “{name}” to finish the lesson.",
       "dictation": "Dictation",
       "words": "Saved words",
-      "reviewTitle": "{count, plural, one {# sentence} other {# sentences}} will come back in Review",
+      "reviewTitle": "{count, plural, one {# sentence} other {# sentences}} will come back in Flashcard review",
       "reviewNote": "These are the ones you found hard or wrote down wrong.",
       "allGood": "No sentence gave you trouble.",
       "openQuiz": "Take the exam",

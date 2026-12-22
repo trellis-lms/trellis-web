@@ -423,7 +423,7 @@
       "again": "Chép lại"
     },
     "wordsHere": "Từ trong câu này",
-    "wordsNote": "Từ vựng của bài. Lưu từ nào, từ đó sẽ có trong Ôn tập.",
+    "wordsNote": "Từ vựng của bài. Lưu từ nào, từ đó sẽ có trong Ôn theo flashcard.",
     "wordsAhead": "Từ vựng xem trước",
     "noWords": "Bài học này chưa có từ vựng.",
     "sayWord": "Nghe từ {word}",
@@ -436,7 +436,7 @@
       "noteQuiz": "Còn đề “{name}” là hoàn thành bài học.",
       "dictation": "Nghe chép",
       "words": "Từ đã lưu",
-      "reviewTitle": "{count} câu sẽ quay lại trong Ôn tập",
+      "reviewTitle": "{count} câu sẽ quay lại trong Ôn theo flashcard",
       "reviewNote": "Đây là những câu bạn thấy khó hoặc chép chưa đúng.",
       "allGood": "Bạn không vướng câu nào.",
       "openQuiz": "Làm đề thi",

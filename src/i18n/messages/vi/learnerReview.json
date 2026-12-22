@@ -1,7 +1,7 @@
 {
-  "title": "Ôn tập",
+  "title": "Ôn theo flashcard",
   "description": "Từ và câu bạn lưu khi học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
-  "unavailable": "Không mở được phần ôn tập",
+  "unavailable": "Không mở được phần ôn theo flashcard",
   "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
   "exams": {
     "title": "Đọc lại bài thi",
@@ -68,7 +68,7 @@
   "session": {
     "metaTitle": "Ôn thẻ",
     "loading": "Đang chuẩn bị thẻ của bạn…",
-    "unavailable": "Không mở được phần ôn tập",
+    "unavailable": "Không mở được phần ôn theo flashcard",
     "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
     "progressLabel": "Số thẻ đã ôn",
     "progress": "Đã ôn {done} / {total} thẻ",
@@ -122,7 +122,7 @@
       "title": "Hiện chưa có thẻ cần ôn",
       "note": "Bạn đã ôn hết thẻ đến hạn hôm nay. Thẻ mới và lượt ôn tiếp theo sẽ hiện ở đây khi đến hạn.",
       "scopedNote": "Phần này không còn thẻ nào đến hạn hôm nay, nhưng các phần khác vẫn còn.",
-      "back": "Về trang Ôn tập"
+      "back": "Về trang Ôn theo flashcard"
     },
     "summary": {
       "title": "Bạn đã xong lượt này",
@@ -158,13 +158,13 @@
   },
   "guide": {
     "open": "Hướng dẫn",
-    "label": "Hướng dẫn phần Ôn tập",
+    "label": "Hướng dẫn phần Ôn theo flashcard",
     "count": "{current} / {total}",
     "next": "Tiếp",
     "back": "Quay lại",
     "skip": "Bỏ qua",
     "done": "Đã hiểu",
-    "emptyTitle": "Ôn tập hoạt động thế nào",
+    "emptyTitle": "Ôn theo flashcard hoạt động thế nào",
     "emptyNote": "Bạn chưa có thẻ nào. Lưu từ hoặc câu khi học video, chúng sẽ hiện ở đây.",
     "openVideo": "Mở bài học video",
     "steps": {
@@ -239,7 +239,7 @@
   },
   "wordList": {
     "metaTitle": "Từ vựng",
-    "back": "Về trang Ôn tập",
+    "back": "Về trang Ôn theo flashcard",
     "title": "Từ vựng",
     "description": "Mọi thẻ bạn có: tìm kiếm, lọc và xử lý nhiều thẻ cùng lúc.",
     "unavailable": "Không mở được danh sách thẻ",
@@ -376,7 +376,7 @@
     "noTranslation": "Câu này chưa có bản dịch.",
     "attemptsTitle": "{count} lần luyện câu này",
     "noAttempts": "Bạn chưa luyện câu này lần nào.",
-    "inReview": "Trong Ôn tập",
+    "inReview": "Trong Ôn theo flashcard",
     "inLesson": "Trong bài giáo viên giao",
     "selfStudy": "Trên trang video",
     "yourAnswer": "Bạn đã gõ: {answer}",
@@ -394,14 +394,14 @@
   },
   "settings": {
     "open": "Cài đặt",
-    "title": "Cài đặt ôn tập",
+    "title": "Cài đặt ôn theo flashcard",
     "automatic": "Tự tạo thẻ câu",
     "automaticNote": "Câu bạn làm sai khi luyện video sẽ thành thẻ. Câu bạn tự lưu luôn thành thẻ.",
     "newPerDay": "Thẻ câu mới mỗi ngày",
     "newPerDayNote": "Từ {min} đến {max}. Tính trong {limit} thẻ mới mỗi ngày.",
     "save": "Lưu",
     "cancel": "Hủy",
-    "saved": "Đã lưu cài đặt ôn tập",
+    "saved": "Đã lưu cài đặt ôn theo flashcard",
     "failed": "Chưa lưu được cài đặt. Hãy thử lại."
   },
   "types": {

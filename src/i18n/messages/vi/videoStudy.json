@@ -313,7 +313,7 @@
     "emptyTitle": "Chưa lưu từ nào",
     "emptyDescription": "Bấm vào một từ trong transcript rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian khi trang này còn mở.",
     "count": "{count} từ",
-    "review": "Ôn tập",
+    "review": "Ôn theo flashcard",
     "noMeaning": "Chưa ghi nghĩa",
     "seekTo": "Nhảy tới {time}",
     "remove": "Xóa từ",

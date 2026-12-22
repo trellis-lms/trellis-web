@@ -80,8 +80,8 @@
     "fine": "Correct",
     "shaky": "Almost",
     "missed": "Not yet",
-    "inReview": "This sentence is in Review and will be asked again.",
-    "openReview": "Open Review"
+    "inReview": "This sentence is in Flashcard review and will be asked again.",
+    "openReview": "Open Flashcard review"
   },
   "pronunciation": {
     "label": "Pronunciation"

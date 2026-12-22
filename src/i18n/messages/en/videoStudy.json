@@ -313,7 +313,7 @@
     "emptyTitle": "No saved words yet",
     "emptyDescription": "Click a word in the transcript and choose Save word. It is kept with its sentence and timestamp while this page is open.",
     "count": "{count, plural, one {# word} other {# words}}",
-    "review": "Review",
+    "review": "Flashcard review",
     "noMeaning": "No meaning written",
     "seekTo": "Jump to {time}",
     "remove": "Remove word",

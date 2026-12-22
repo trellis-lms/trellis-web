@@ -80,8 +80,8 @@
     "fine": "Đúng rồi",
     "shaky": "Gần đúng",
     "missed": "Chưa đúng",
-    "inReview": "Câu này có trong Ôn tập và sẽ được hỏi lại.",
-    "openReview": "Mở Ôn tập"
+    "inReview": "Câu này có trong Ôn theo flashcard và sẽ được hỏi lại.",
+    "openReview": "Mở Ôn theo flashcard"
   },
   "pronunciation": {
     "label": "Phiên âm"

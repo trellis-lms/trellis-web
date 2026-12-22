@@ -423,7 +423,7 @@
       "again": "再写一次"
     },
     "wordsHere": "这一句里的词",
-    "wordsNote": "本课词汇。收藏的词会出现在复习里。",
+    "wordsNote": "本课词汇。收藏的词会出现在卡片复习里。",
     "wordsAhead": "先看看词汇",
     "noWords": "这节课还没有词汇。",
     "sayWord": "听 {word}",
@@ -436,7 +436,7 @@
       "noteQuiz": "交上“{name}”就完成这节课了。",
       "dictation": "听写",
       "words": "收藏的词",
-      "reviewTitle": "{count} 句会回到复习里",
+      "reviewTitle": "{count} 句会回到卡片复习里",
       "reviewNote": "这些是你觉得难或听写不对的句子。",
       "allGood": "没有难住你的句子。",
       "openQuiz": "做试卷",

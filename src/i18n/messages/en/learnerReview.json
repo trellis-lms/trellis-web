@@ -1,5 +1,5 @@
 {
-  "title": "Review",
+  "title": "Flashcard review",
   "description": "Words and sentences you save while studying a video become cards on a schedule. Exams with released answers become games to practise again, next to your teacher's feedback.",
   "unavailable": "Review is not available",
   "unavailableNote": "Reload the page to see your cards.",
@@ -122,7 +122,7 @@
       "title": "Nothing to review right now",
       "note": "Every card due today is done. New cards and the next reviews will show up here when they are ready.",
       "scopedNote": "Nothing here is due today, but other cards are.",
-      "back": "Back to Review"
+      "back": "Back to Flashcard review"
     },
     "summary": {
       "title": "This batch is done",
@@ -158,7 +158,7 @@
   },
   "guide": {
     "open": "Guide",
-    "label": "Review guide",
+    "label": "Flashcard review guide",
     "count": "{current} / {total}",
     "next": "Next",
     "back": "Back",
@@ -239,7 +239,7 @@
   },
   "wordList": {
     "metaTitle": "Vocabulary",
-    "back": "Back to Review",
+    "back": "Back to Flashcard review",
     "title": "Vocabulary",
     "description": "Every card you have: search, filter, and manage them in bulk.",
     "unavailable": "The card list is not available",
@@ -394,14 +394,14 @@
   },
   "settings": {
     "open": "Settings",
-    "title": "Review settings",
+    "title": "Flashcard review settings",
     "automatic": "Make sentence cards for me",
     "automaticNote": "A sentence you miss while practising a video becomes a card. One you save always does.",
     "newPerDay": "New sentence cards per day",
     "newPerDayNote": "From {min} to {max}. Part of the {limit} new cards a day.",
     "save": "Save",
     "cancel": "Cancel",
-    "saved": "Review settings saved",
+    "saved": "Flashcard review settings saved",
     "failed": "The settings were not saved. Try again."
   },
   "types": {

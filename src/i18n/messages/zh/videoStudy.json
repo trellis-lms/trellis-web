@@ -313,7 +313,7 @@
     "emptyTitle": "还没有保存的生词",
     "emptyDescription": "点击字幕中的单词并选择保存。页面打开期间，它会连同句子和时间点一起保留。",
     "count": "{count} 个单词",
-    "review": "复习",
+    "review": "卡片复习",
     "noMeaning": "未填写释义",
     "seekTo": "跳到 {time}",
     "remove": "移除单词",
