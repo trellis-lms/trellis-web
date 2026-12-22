@@ -1,38 +1,34 @@
-import { structuredAnswerCorrect, validStructuredResponse } from "./question.interactions";
-import { expiredAttempt } from "./assessmentRuntime.lifecycle";
+import { validStructuredResponse } from "./question.interactions";
+import { isPastDeadline } from "./assessmentDeadline";
+import {
+  handInDueAttempts,
+  mockNetwork,
+  replaceAttempt,
+  responseSignature,
+  writeAnswers,
+} from "./assessmentHandIn.preview";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { ReviewAttempt } from "@/entities/instructor/assessmentReview/assessmentReview.types";
-import type { GradingSubmission } from "@/entities/instructor/grading/grading.types";
 import type {
   AssessmentSession,
   SessionParticipant,
 } from "@/entities/instructor/sessions/assessmentSession.types";
-import { isLearnerSuspended } from "@/entities/instructor/learners/learnerManagement.selectors";
 import { audienceLearners } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { INSTRUCTOR_PERSONAS } from "@/entities/instructor/model/instructor.constants";
 import { SESSION_STATES } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { deliverySnapshot } from "./assessmentDelivery.selectors";
-import { scorePoints } from "./scoring";
 import { attemptOrderFor } from "./attemptOrder.preview";
 import {
   ATTEMPT_STATES as S,
   RUNTIME_ACTIONS as A,
   RUNTIME_ERRORS as E,
   RUNTIME_LIMITS as L,
-  MOCK_NETWORK,
   SESSION_LATE_POLICIES,
   SUBMIT_KINDS,
-  TIME_UP_GRACE_MS,
 } from "./assessmentRuntime.constants";
-import type {
-  NetworkRecord,
-  RuntimeActor,
-  RuntimeCommand,
-  RuntimeResponse,
-  RuntimeResult,
-} from "./assessmentRuntime.types";
+import type { RuntimeActor, RuntimeCommand, RuntimeResult } from "./assessmentRuntime.types";
 
 export function runtimeParticipant(session: AssessmentSession, actor: RuntimeActor) {
   return session.participants.find(
@@ -90,65 +86,6 @@ function deadline(session: AssessmentSession, started: number) {
   const at = Math.min(...limits);
   return Number.isFinite(at) ? new Date(at).toISOString() : null;
 }
-/**
- * The teacher only ever sees the masked address, so the sample keeps nothing more. A real backend
- * compares the full addresses of the start and the hand-in; the sample address never moves.
- */
-function mockNetwork(): NetworkRecord {
-  return { ipMasked: `${MOCK_NETWORK.PREFIX}${MOCK_NETWORK.MASK}`, ipChanged: false };
-}
-function replaceAttempt(model: InstructorModel, attempt: ReviewAttempt): InstructorModel {
-  return {
-    ...model,
-    assessmentAttempts: model.assessmentAttempts.map((a) => (a.id === attempt.id ? attempt : a)),
-  };
-}
-function expire(model: InstructorModel, attempt: ReviewAttempt): RuntimeResult {
-  return {
-    ok: true,
-    attemptId: attempt.id,
-    model: replaceAttempt(model, expiredAttempt(attempt)),
-  };
-}
-function responseSignature(responses: RuntimeResponse[]) {
-  const answers = JSON.stringify(
-    responses.map((r) => [
-      r.revisionId,
-      [...r.selectedOptionIds].sort(),
-      r.text,
-      ...(r.pairs ? [r.pairs] : []),
-      ...(r.orderedIds ? [r.orderedIds] : []),
-    ]),
-  );
-  return answers;
-}
-/** Case and spacing are not part of a short answer; accents are (Vietnamese and pinyin differ by them). */
-const normaliseShortAnswer = (value: string) =>
-  value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-/** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
-function objectiveUnits(
-  payload: NonNullable<ReturnType<typeof resolveQuestionRevision>>["revision"]["payload"],
-  response: RuntimeResponse,
-  maximum: number,
-) {
-  if (payload.kind === QUESTION_KINDS.MATCHING || payload.kind === QUESTION_KINDS.ORDERING)
-    return structuredAnswerCorrect(payload, response) ? maximum : 0;
-  if (payload.kind === QUESTION_KINDS.ESSAY) return null;
-  if (payload.kind === QUESTION_KINDS.SHORT_ANSWER)
-    return payload.acceptedAnswers.some(
-      (answer) => normaliseShortAnswer(answer) === normaliseShortAnswer(response.text),
-    )
-      ? maximum
-      : 0;
-  const expected =
-    payload.kind === QUESTION_KINDS.MULTI_CHOICE
-      ? (payload.correctOptionIds ?? [])
-      : [payload.correctOptionId];
-  return expected.length === response.selectedOptionIds.length &&
-    expected.every((id) => response.selectedOptionIds.includes(id))
-    ? maximum
-    : 0;
-}
 export function applyAssessmentRuntime(
   model: InstructorModel,
   command: RuntimeCommand,
@@ -163,19 +100,15 @@ export function applyAssessmentRuntime(
   if (!snapshot) return { ok: false, error: E.ACCESS };
   const owned = model.assessmentAttempts.filter((a) => runtimeOwnsAttempt(a, session, actor));
   if (command.kind === A.START) {
-    if (
-      isLearnerSuspended(model, p.userId) ||
-      !canRuntimeParticipate(model, session, p, actor) ||
-      !acceptsWork(session, now)
-    )
+    if (!canRuntimeParticipate(model, session, p, actor) || !acceptsWork(session, now))
       return { ok: false, error: E.ACCESS };
     // A new attempt through the link needs the link to be on; a paper already begun can be finished.
     if (p.via !== undefined && !session.link.enabled && !owned.some((a) => a.state === S.ACTIVE))
       return { ok: false, error: E.ACCESS };
     const active = owned.find((a) => a.state === S.ACTIVE);
     if (active)
-      return active.expiresAt && now >= Date.parse(active.expiresAt)
-        ? expire(model, active)
+      return isPastDeadline(active, () => actor.now)
+        ? { ok: true, attemptId: active.id, model: handInDueAttempts(model, () => actor.now, session.id) }
         : { ok: true, model, attemptId: active.id };
     if (session.revision !== command.expectedSessionRevision) return { ok: false, error: E.CONFLICT };
     if (session.settings.maxAttempts !== null && owned.length >= session.settings.maxAttempts)
@@ -279,19 +212,15 @@ export function applyAssessmentRuntime(
     return command.kind === A.RESUME
       ? { ok: true, model, attemptId: attempt.id }
       : { ok: false, error: E.STATE };
+  // Past the deadline and its grace, the paper goes in with what was saved: this command is too late.
+  if (isPastDeadline(attempt, () => actor.now))
+    return { ok: true, attemptId: attempt.id, model: handInDueAttempts(model, () => actor.now, session.id) };
   const deadlineMs = attempt.expiresAt ? Date.parse(attempt.expiresAt) : null;
-  const timeUpInGrace =
-    command.kind === A.SUBMIT &&
-    command.submitKind === SUBMIT_KINDS.TIME_UP &&
-    deadlineMs !== null &&
-    now - deadlineMs <= TIME_UP_GRACE_MS;
-  if (!timeUpInGrace && ((deadlineMs !== null && now >= deadlineMs) || !acceptsWork(session, now)))
-    return expire(model, attempt);
-  const at =
-    timeUpInGrace && deadlineMs !== null && now > deadlineMs ? new Date(deadlineMs).toISOString() : actor.now;
+  // Within the grace an answer still counts, stamped at the deadline it was written against.
+  const late = deadlineMs !== null && now >= deadlineMs;
+  if (!acceptsWork(session, late ? deadlineMs - 1 : now)) return { ok: false, error: E.STATE };
+  const at = late ? new Date(deadlineMs).toISOString() : actor.now;
   if (!canRuntimeParticipate(model, session, p, actor)) return { ok: false, error: E.ACCESS };
-  // A suspended student cannot hand in; the paper and everything already recorded stay.
-  if (command.kind === A.SUBMIT && isLearnerSuspended(model, p.userId)) return { ok: false, error: E.ACCESS };
   if (command.kind === A.RESUME) return { ok: true, model, attemptId: attempt.id };
   if (command.kind === A.EXPIRE) return { ok: false, error: E.STATE };
   if (!("responses" in command)) return { ok: false, error: E.STATE };
@@ -322,75 +251,21 @@ export function applyAssessmentRuntime(
     })
   )
     return { ok: false, error: E.ANSWERS };
-  const submissions: GradingSubmission[] = [];
-  const answers = ordered.flatMap((response) => {
-    if (!response) return [];
-    const payload = resolveQuestionRevision(model, response.revisionId)?.revision.payload;
-    if (!payload) return [];
-    const submitting = command.kind === A.SUBMIT;
-    const manualSubmissionId =
-      submitting && payload.kind === QUESTION_KINDS.ESSAY
-        ? `${attempt.id}:${response.revisionId}:submission`
-        : null;
-    if (manualSubmissionId)
-      submissions.push({
-        id: manualSubmissionId,
-        revision: 1,
-        source: structuredClone(session.source),
-        sessionId: session.id,
-        actorId: attempt.actorId ?? actor.userId,
-        learnerUserId: attempt.learnerUserId,
-        learnerName: attempt.learnerName,
-        cohortId: attempt.cohortId,
-        assessmentId: session.assessmentId,
-        questionRevisionId: response.revisionId,
-        rubricId: snapshot.rubricIds[response.revisionId] ?? "",
-        submittedAt: at,
-        response: response.text,
-        attachments: [],
-        grades: [],
-      });
-    return [
-      {
-        ...response,
-        selectedOptionIds: [...response.selectedOptionIds],
-        points: submitting
-          ? (() => {
-              const units = objectiveUnits(payload, response, snapshot.pointUnits[response.revisionId] ?? 0);
-              return units === null ? null : scorePoints(units);
-            })()
-          : null,
-        manualSubmissionId,
-      },
-    ];
-  });
-  if (submissions.some((sub) => !sub.rubricId)) return { ok: false, error: E.ANSWERS };
-  const receipt =
-    command.kind === A.SUBMIT
-      ? {
-          id: `${attempt.id}:receipt`,
-          signature: responseSignature(ordered.filter((r) => r !== undefined)),
-        }
-      : undefined;
-  const next = replaceAttempt(model, {
-    ...attempt,
-    revision: (attempt.revision ?? 0) + 1,
-    answers,
-    state: command.kind === A.SUBMIT ? S.SUBMITTED : S.ACTIVE,
-    submittedAt: command.kind === A.SUBMIT ? at : null,
-    receipt,
+  const written = writeAnswers(model, {
+    session,
+    seat: p,
+    attempt,
+    responses: ordered.filter((r) => r !== undefined),
+    actorId: actor.userId,
     ...(command.kind === A.SUBMIT
-      ? {
-          submitKind: command.submitKind ?? SUBMIT_KINDS.MANUAL,
-          ...(actor.client ? { clientEnd: actor.client } : {}),
-          networkEnd: mockNetwork(),
-        }
+      ? { submit: { at, kind: command.submitKind ?? SUBMIT_KINDS.MANUAL, client: actor.client } }
       : {}),
   });
+  if (!written) return { ok: false, error: E.ANSWERS };
   return {
     ok: true,
     attemptId: attempt.id,
-    ...(receipt ? { receipt: receipt.id } : {}),
-    model: { ...next, gradingSubmissions: [...next.gradingSubmissions, ...submissions] },
+    ...(written.receipt ? { receipt: written.receipt } : {}),
+    model: written.model,
   };
 }

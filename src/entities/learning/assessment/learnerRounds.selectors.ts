@@ -1,3 +1,4 @@
+import { countedAttempt } from "./countedAttempt.selectors";
 import { isFinishedLate } from "./lateness.utils";
 import { ATTEMPT_STATES as S } from "./assessmentRuntime.constants";
 import type { LearnerDelivery } from "./assessmentRuntime.selectors";
@@ -36,6 +37,10 @@ export type LearnerRound = {
 export type LearnerResult = {
   attemptId: string;
   roundId: string;
+  /** The released attempt whose score counts for its round. */
+  isCounted: boolean;
+  /** The round holds more than one hand-in, so the counted one is worth pointing out. */
+  hasRetakes: boolean;
   name: string;
   examTitle: string;
   classId: string | undefined;
@@ -66,13 +71,24 @@ function statusOf(delivery: LearnerDelivery, now: number): LearnerRoundStatus {
   return delivery.history.some((attempt) => attempt.state === S.ACTIVE) ? STATUS.IN_PROGRESS : STATUS.TO_DO;
 }
 
+/** The student's hand-ins of one round, oldest first. */
+export function submittedAttempts(delivery: LearnerDelivery) {
+  return delivery.history.filter((attempt) => attempt.state === S.SUBMITTED);
+}
+/** The released attempt whose score counts for the student. */
+export function countedResult(delivery: LearnerDelivery) {
+  return countedAttempt(submittedAttempts(delivery), (attempt) => attempt.score);
+}
+
 /** The exams assigned to this student's classes, soonest due first. */
 export function learnerRounds(deliveries: readonly LearnerDelivery[], nowIso: string): LearnerRound[] {
   const now = Date.parse(nowIso);
   return deliveries
     .filter((delivery) => delivery.state !== SESSION_STATES.CANCELLED)
     .map((delivery): LearnerRound => {
-      const submitted = delivery.history.findLast((attempt) => attempt.state === S.SUBMITTED);
+      const handIns = submittedAttempts(delivery);
+      // The released score that counts leads the round; before any release, the latest hand-in.
+      const submitted = countedResult(delivery) ?? handIns.at(-1);
       return {
         id: delivery.id,
         kind: KIND.EXAM,
@@ -105,24 +121,26 @@ export function byDue(a: LearnerRound, b: LearnerRound): number {
 /** Every hand-in of the student's class rounds, newest first, with the score only once it is published. */
 export function learnerResults(deliveries: readonly LearnerDelivery[]): LearnerResult[] {
   return deliveries
-    .flatMap((delivery) =>
-      delivery.history
-        .filter((attempt) => attempt.state === S.SUBMITTED)
-        .map((attempt): LearnerResult => {
-          const released = attempt.score !== undefined;
-          return {
-            attemptId: attempt.id,
-            roundId: delivery.id,
-            name: delivery.name,
-            examTitle: delivery.title,
-            classId: delivery.classId,
-            className: delivery.className,
-            submittedAt: attempt.submittedAt ?? attempt.startedAt ?? "",
-            isLate: isFinishedLate(attempt.submittedAt, delivery.dueAt),
-            status: released ? RESULT.RELEASED : RESULT.WAITING,
-            ...(released ? { score: attempt.score, maximum: attempt.maximum } : {}),
-          };
-        }),
-    )
+    .flatMap((delivery) => {
+      const handIns = submittedAttempts(delivery),
+        counted = countedResult(delivery)?.id;
+      return handIns.map((attempt): LearnerResult => {
+        const released = attempt.score !== undefined;
+        return {
+          attemptId: attempt.id,
+          isCounted: attempt.id === counted,
+          hasRetakes: handIns.length > 1,
+          roundId: delivery.id,
+          name: delivery.name,
+          examTitle: delivery.title,
+          classId: delivery.classId,
+          className: delivery.className,
+          submittedAt: attempt.submittedAt ?? attempt.startedAt ?? "",
+          isLate: isFinishedLate(attempt.submittedAt, delivery.dueAt),
+          status: released ? RESULT.RELEASED : RESULT.WAITING,
+          ...(released ? { score: attempt.score, maximum: attempt.maximum } : {}),
+        };
+      });
+    })
     .sort((a, b) => Date.parse(b.submittedAt) - Date.parse(a.submittedAt));
 }

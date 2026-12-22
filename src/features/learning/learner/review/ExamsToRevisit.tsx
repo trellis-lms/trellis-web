@@ -23,7 +23,7 @@ export function ExamsToRevisit() {
   const linkBack = useReturnLink();
   const released = results
     .flatMap((item) =>
-      item.status === RESULT.RELEASED && item.score !== undefined && item.maximum
+      item.isCounted && item.status === RESULT.RELEASED && item.score !== undefined && item.maximum
         ? [{ ...item, score: item.score, maximum: item.maximum }]
         : [],
     )

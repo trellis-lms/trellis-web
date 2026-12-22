@@ -32,14 +32,106 @@ the web working tree (a getting-started card, `startGuideHidden`); it is not cou
 | backend TL-3, TL-9, TL-147 notes                 | Correct                                                                                                                                                                                                                                    | Left                                                                                      |
 | backend TL-176 (another writer, not edited)      | Sprint plan says SM-2 flashcards (the mock uses FSRS), classes in sprint 08 after exams, and courses with publish and enrolment in sprints 10 to 12 (the product has no courses, D1); no video lessons, caption sources, inbox or "Ôn bài" | Listed only                                                                               |
 
-## Open owner questions (not decided here)
+## Decisions (2026-12-22)
 
-1. A separate `trellis-classroom` module with an ADR, or classes inside `trellis-assessment`?
-2. Merge the inbox event (TL-209 commit 1) on its own first?
-3. Jira keys for: teacher home, review games, topic-sorting worker, "Ôn bài".
-4. Continue on PR 21 as a small foundation, then TL-27 as its own PR?
-5. Does a student still need the `question-set:*` grant now that "Ôn bài" is separate?
-6. Question bank: a named object as on the mock, or a search over all the teacher's questions?
-7. Remove the admin-preview course and cohort fixtures, or keep them as historical screens?
-8. The other roadmap and ticket-plan questions (two tracks, FSRS on the server, TL-197 Jira text,
-   TL-176 update, caption first policy, inbox retention, tests).
+The owner asked for these to be decided on real use, user experience and business rules rather than
+asked back. They apply when backend work starts; the mock comes first.
+
+1. **Classes:** a new `trellis-classroom` module with a short ADR. Exams, video lessons and the inbox
+   all need the roster and "member since", so classes inside `trellis-assessment` would make video
+   lessons depend on the exam module.
+2. **Inbox event first:** yes. It is small and unblocks both tracks.
+3. **Jira keys** created on 2026-12-22: teacher home TL-216, "Ôn bài" own sets TL-217, review games
+   TL-218, topic-sorting worker TL-219.
+4. **PR 21:** continue it as a small foundation, then TL-27 as its own PR. Smaller reviews.
+5. **`question-set:*` for learners:** removed. A real student is not an instructor. "Ôn bài" gets its
+   own permission, limited to the owner's own sets.
+6. **Question bank:** keep the named bank as a folder: a question belongs to one bank, and banks keep
+   IELTS apart from HSK. The question picker searches all of the teacher's questions, filtered to the
+   exam's bank by default. The "copy only within one bank" limit is dropped. Mock change: TL-201
+   phase 3.
+7. **Admin-preview courses and cohorts:** removed from the code. The product has neither (D1); dead
+   screens cost bundle size and read as spec. Git keeps the history.
+8. Other questions:
+   - **One ticket at a time** (owner, 2026-12-22): backend tickets go one after another, each tested
+     thoroughly before the next starts; no parallel tracks.
+   - **FSRS on the server**, with the browser's result kept equal through shared vectors: yes, so
+     review works the same on every device.
+   - **TL-197 Jira text** becomes the whole teacher video-lesson chain: yes.
+   - **TL-176:** marked superseded by the backend roadmap instead of being rewritten.
+   - **Caption first policy:** the free YouTube source first, then Dami Studio (owner's choice),
+     capped at $0.16 a day. Supadata stays on at 3 calls a day, its free plan. Streamers and deAPI stay
+     off until the metrics show captions are missing.
+   - **Inbox retention:**
+     - a reminder disappears when its work closes or is done;
+     - other items are kept 90 days after they are read;
+     - nothing is kept for guests.
+   - **Backend tests:** tests for authorization, score visibility (released only), attempt limits,
+     grading and the shared FSRS and attempt-order vectors, because a regression there is costly and
+     silent. No UI feature tests.
+
+Open decisions from the handoff:
+
+- **Which attempt counts:** the highest score, with ties going to the earlier attempt.
+  - Teacher figures use the highest graded attempt; the student's own view uses the highest released
+    attempt.
+  - Every released attempt stays visible to the student, and the counted one is labelled.
+  - Why: a teacher who allows several attempts wants practice, and "last counts" would punish trying
+    again.
+- **Exam timers:** the browser shows the countdown, saves answers as they are written and hands in at
+  zero; the server is the authority. Answers saved after the closing time plus a 30-second grace
+  period are refused, and the paper is handed in with what was saved before it.
+- **Invite and link codes:** the backend draws them from a secure random source (6 characters from
+  the invite alphabet), checks they are unique, and rate-limits look-ups so codes cannot be guessed.
+  The mock may stay predictable for its fixtures.
+- **Guest ids:** the server issues a random opaque id when a guest starts, and the browser keeps it
+  for that link. The id is the guest's only key to their result: it is never shown and never sent by
+  email. A lost id means a lost view; the teacher still sees the hand-in.
+- **Bundle budget:**
+  - no `--update`;
+  - the two failing routes are shrunk in code;
+  - the warnings get one performance pass after the mock is finished, before the backend switch.
+
+## SRS v0.5 open questions (decided 2026-12-22)
+
+Review of `Trellis_LMS_SRS_v0.5.md` and its review note against the decisions above and the mock as it
+stands today. The SRS file itself is the owner's; these answers are for its next version.
+
+| Question                              | Decision                                                                                                                                                                | Mock today                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Q-03 expired attempt                  | The server hands the paper in with the answers saved before the deadline plus the 30 s grace; it is graded, not dropped.                                                | Marked expired and not graded: change.                       |
+| Q-14 per-question points              | Kept as the teacher set them; only a bare total is split.                                                                                                               | Done.                                                        |
+| Q-15 autosave                         | Save each answer shortly after it changes (about 1 s after typing stops), plus the "Lưu" button; warn before leaving with unsaved answers.                              | Button only: change.                                         |
+| Q-16 short answer                     | Case and extra spaces ignored, accents kept (they change meaning in Vietnamese and pinyin). Several accepted answers allowed.                                           | Case and spaces ignored.                                     |
+| Q-17 regrade after release            | The released result stays visible until the teacher releases again; the teacher sees "điểm đã đổi, chưa công bố lại".                                                   | Hidden at once: change.                                      |
+| Q-18 averages                         | One formula everywhere: the mean of score / maximum over counted graded papers. Class and student pages show it out of 10; an exam page shows it in that exam's points. | One shared function, averaged per paper.                     |
+| Q-19 daily card limits                | Fixed at 10 new and 100 reviews in Release 1; "Học thêm từ mới" covers the rest.                                                                                        | Matches.                                                     |
+| Q-20 deleting a card                  | Keeps its review log, so the streak and today's count do not change.                                                                                                    | Deletes the log: change.                                     |
+| Q-21 editing a question in an own set | Progress is keyed by a stable question id; editing the text resets only that question.                                                                                  | Keyed by content: change.                                    |
+| Q-22 hand-in notices                  | One notice per hand-in that needs grading, not one per question. Fully auto-graded hand-ins send none; they show as "sẵn sàng công bố".                                 | Check during the walk.                                       |
+| Q-24 which attempt counts             | Highest score, ties to the earlier one (see above).                                                                                                                     | Done.                                                        |
+| Q-25 "tạm dừng học sinh"              | Removed until it has a real effect.                                                                                                                                     | A button with no effect and a hard-coded actor name: remove. |
+| Q-26 late joiners and removed members | A new member gets every open round and video lesson of the class. A removed member cannot continue; work handed in stays.                                               | Check during the walk.                                       |
+| Q-11 guest data                       | Guest name, email and network address are kept with the paper while the round exists; deleting the round deletes them.                                                  | Not applicable.                                              |
+
+**Accounts (owner, 2026-12-22):** registration is turned on for Release 1. A student registers, then
+enters the teacher's invite code. The registration flag defaults to on in the mock and the release
+configuration.
+
+## Second walk questions (decided 2026-12-22)
+
+From the second walk in [walkthrough.md](walkthrough.md):
+
+1. **Teacher landing:** an account that can enter the teaching area lands on the teacher home after
+   sign-in, so a teacher sees the teacher welcome first. `landingFor` in the area registry decides it.
+2. **First exam on a blank account:** a default bank "Câu hỏi của tôi" is created with the first
+   question or exam. A new teacher never has to make a bank first.
+3. **Releasing results:** no reason asked. Reasons stay for changing a started round, a score that was
+   already graded, and actions on one student.
+4. **Practice rounds:** a hand-in with no essay is released at once, with score and answers. Essays
+   still wait for grading. Exam and homework rounds keep the teacher's release.
+5. **Bank menu in the text editor:** lists the teacher's own banks, not a fixed sample set.
+6. **Essay in the text editor:** the text format gets an essay question type (keywords "Tự luận",
+   "Essay" and "论述"), so a blank account can reach essay grading without importing.
+7. **Fully auto-scored hand-ins:** no notice to the teacher, as Q-22 above says. They show as ready
+   to release.

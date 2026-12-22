@@ -86,7 +86,8 @@
     "handedInAt": "提交于 {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waitingBadge": "待公布成绩",
-    "late": "迟交"
+    "late": "迟交",
+    "counted": "计入成绩"
   },
   "result": {
     "score": "分数",
@@ -102,7 +103,8 @@
     "answersWithheld": "老师暂未公布各题得分和答案。",
     "choices": "选项",
     "yourChoice": "你的选择",
-    "correctChoice": "正确答案"
+    "correctChoice": "正确答案",
+    "releasedAttempts": "已公布的作答"
   },
   "paper": {
     "title": "作答",

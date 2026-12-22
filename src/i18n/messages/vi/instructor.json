@@ -85,8 +85,6 @@
     "gradingReason": "Hãy nêu lý do ghi điểm hoặc điều chỉnh lần này.",
     "gradingConfirm": "Hãy kiểm tra đề xuất và xác nhận bản ghi điểm này.",
     "gradingGraph": "Câu hỏi và mẫu chấm đang giữ chưa khớp. Chưa ghi điểm cho đến khi thông tin liên kết được kiểm tra.",
-    "learnerState": "Trạng thái tham gia đã thay đổi. Hãy kiểm tra bản đang lưu.",
-    "learnerReason": "Nhập lý do và xác nhận ảnh hưởng trước khi tiếp tục.",
     "sessionState": "Không thể chuyển trạng thái này hoặc vẫn có lượt làm đang diễn ra.",
     "sessionPreflight": "Khắc phục các mục kiểm tra trước khi tiếp tục.",
     "sessionLocked": "Các thiết lập ảnh hưởng lượt làm đã bị khóa. Hãy giao đề mới.",
@@ -209,7 +207,7 @@
     "denied": "Chưa có quyền biên soạn câu hỏi",
     "deniedNote": "Hãy nhờ quản trị viên kiểm tra trách nhiệm giảng dạy và xác nhận câu hỏi của bạn.",
     "noMatches": "Không tìm thấy câu hỏi phù hợp",
-    "noMatchesNote": "Hãy đổi từ khóa hoặc bộ lọc khóa học, dạng câu hỏi và trạng thái sử dụng.",
+    "noMatchesNote": "Hãy đổi từ khóa hoặc bộ lọc dạng câu hỏi và trạng thái sử dụng.",
     "empty": "Chưa có câu hỏi trong phạm vi phụ trách",
     "emptyNote": "Hãy mở khóa học được phân công hoặc nhờ quản trị viên kiểm tra phạm vi phụ trách.",
     "selectedRevision": "Phiên bản câu hỏi đang xem",
@@ -414,21 +412,16 @@
       "graded": "Đã chấm"
     },
     "chosen": "Học sinh chọn",
-    "correctOption": "Đáp án đúng"
+    "correctOption": "Đáp án đúng",
+    "attemptsTitle": "Các lần làm bài",
+    "attemptNumber": "Lần {number}"
   },
   "management": {
     "title": "Học sinh",
-    "description": "Học sinh trong các lớp bạn dạy: lớp, trạng thái và tiến độ học.",
+    "description": "Học sinh trong các lớp bạn dạy: lớp và tiến độ học.",
     "activity": "Nhật ký hoạt động",
     "group": "Lớp",
-    "reason": "Lý do",
-    "confirm": "Tôi đã kiểm tra học sinh và ảnh hưởng của thao tác.",
-    "confirmAction": "Xác nhận",
-    "policy": "Thao tác này chỉ đổi quyền học của học sinh trong lớp, không xóa dữ liệu.",
-    "suspendImpact": "Tạm dừng quyền học của học sinh trong lớp này. Giữ tài khoản, tư cách thành viên và kết quả đã ghi.",
-    "historyImpact": "Giữ lịch sử trước đó và ghi lý do thay đổi.",
     "search": "Tìm theo tên hoặc email học sinh",
-    "state": "Trạng thái",
     "all": "Tất cả",
     "progress": "Tiến độ học tập",
     "profile": "Xem hồ sơ",
@@ -441,21 +434,6 @@
     "ungraded": "Chưa có điểm",
     "noResults": "Học sinh này chưa có bài làm nào.",
     "reviewWork": "Xem bài làm",
-    "latestReason": "Lý do thay đổi gần nhất",
-    "actions": {
-      "suspendLearner": "Tạm dừng quyền học",
-      "restoreLearner": "Khôi phục quyền học"
-    },
-    "states": {
-      "active": "Đang học",
-      "suspended": "Tạm dừng quyền học"
-    },
-    "totalsLabel": "Tổng quan học sinh",
-    "totals": {
-      "total": "Học sinh",
-      "active": "Đang học",
-      "suspended": "Tạm dừng"
-    },
     "stats": {
       "rounds": "Đề đã giao",
       "handedIn": "Đề đã nộp",
@@ -482,7 +460,7 @@
     "noVideosNote": "Giao một bài học video cho lớp của học sinh để theo dõi tiến độ ở đây.",
     "firstUse": {
       "title": "Chưa có học sinh nào",
-      "note": "Học sinh hiện ở đây khi các em vào lớp bằng mã mời của bạn.",
+      "note": "Học sinh hiện ở đây khi vào lớp bằng mã mời của bạn.",
       "action": "Tới lớp của tôi",
       "steps": {
         "class": {
@@ -491,11 +469,11 @@
         },
         "invite": {
           "title": "Gửi mã mời",
-          "note": "Học sinh nhập mã để vào lớp, không cần bạn duyệt."
+          "note": "Học sinh nhập mã là vào lớp ngay, bạn không cần xác nhận."
         },
         "follow": {
           "title": "Theo dõi",
-          "note": "Xem bài làm, điểm và tiến độ video của từng em."
+          "note": "Xem bài làm, điểm và tiến độ video của từng bạn."
         }
       }
     }
@@ -512,8 +490,6 @@
     "emptyNote": "Đổi bộ lọc hoặc thực hiện thao tác khác.",
     "more": "Xem thêm hoạt động",
     "actions": {
-      "suspendLearner": "Tạm dừng quyền học",
-      "restoreLearner": "Khôi phục quyền học",
       "workspaceOpened": "Mở không gian mẫu",
       "lessonSaved": "Lưu bài học",
       "courseChanged": "Cập nhật khóa học",
@@ -683,14 +659,14 @@
     "scoreValue": "{score} / {maximum}",
     "report": "Báo cáo kết quả",
     "freshness": "Cập nhật {at}",
-    "denominator": "{count} học sinh được giao đề. Em vắng mặt hoặc bị hạn chế không bị tính 0 điểm.",
+    "denominator": "{count} học sinh được giao đề. Học sinh vắng mặt hoặc bị hạn chế không bị tính 0 điểm.",
     "distribution": "Phân bố điểm cuối",
     "insufficient": "Chưa đủ kết quả cuối để lập phân bố.",
     "activity": "Hoạt động đã ghi nhận",
     "noActivity": "Chưa có thay đổi nào.",
-    "policyNote": "Đề chỉ đổi trạng thái khi bạn bấm. Khi còn em đang làm bài thì chưa đóng, hủy hay lưu trữ được. Hệ thống không tự xếp hạng, giám sát hay xóa vĩnh viễn.",
+    "policyNote": "Đề chỉ đổi trạng thái khi bạn bấm. Khi còn học sinh đang làm bài thì chưa đóng, hủy hay lưu trữ được. Hệ thống không tự xếp hạng, giám sát hay xóa vĩnh viễn.",
     "resetSelection": "Bỏ chọn",
-    "eligibilityNote": "Học sinh đang học trong lớp đã chọn được làm bài. Danh sách chốt khi giao đề; em đã rời lớp không mở được lượt mới.",
+    "eligibilityNote": "Học sinh đang học trong lớp đã chọn được làm bài. Danh sách chốt khi giao đề; học sinh đã rời lớp không mở được lượt mới.",
     "states": {
       "draft": "Bản nháp",
       "scheduled": "Đã lên lịch",
@@ -709,7 +685,8 @@
       "restricted": "Bị hạn chế",
       "absent": "Vắng mặt",
       "invalidated": "Đã hủy kết quả",
-      "expired": "Đã hết hạn"
+      "expired": "Đã hết hạn",
+      "changed": "Điểm đã đổi, chưa công bố lại"
     },
     "actions": {
       "sessionCreated": "Giao đề",
@@ -734,14 +711,14 @@
     "middleBand": "Từ 50% đến dưới 80%",
     "upperBand": "Từ 80% trở lên",
     "count": "Số người",
-    "scorePolicy": "Phân bố dùng điểm mới nhất của mỗi em đã nộp; không tính em vắng mặt, bị hủy kết quả hoặc bị hạn chế.",
+    "scorePolicy": "Phân bố dùng điểm cao nhất đã chấm của mỗi học sinh đã nộp; không tính học sinh vắng mặt, bị hủy kết quả hoặc bị hạn chế.",
     "manualAnswer": "Câu trả lời này dùng rubric, không có một đáp án tự động duy nhất.",
     "reviewSubmission": "Xem bài nộp",
     "visibilitySettings": "Hiển thị điểm và đáp án",
     "hideIncorrectAnswers": "Ẩn đáp án cho câu trả lời chưa đúng",
     "hideIncorrectNote": "Với câu chưa đạt điểm tối đa, ẩn đáp án đúng và lời giải. Điểm đã chấm và câu trả lời đã nộp được giữ nguyên.",
     "audienceSearch": "Tìm lớp hoặc học sinh",
-    "changeMode": "Kiểm tra thay đổi chế độ",
+    "changeMode": "Đổi chế độ?",
     "modeChangeNote": "Áp dụng thiết lập {mode}? Thao tác này thay thời lượng, số lượt làm và cả bốn quy tắc hiển thị kết quả.",
     "modeChangePreserved": "Giữ nguyên tên, lịch thi, học sinh đã chọn và hướng dẫn đã soạn. Thay đổi chỉ áp dụng sau khi lưu.",
     "applyPreset": "Áp dụng thiết lập",
@@ -794,8 +771,8 @@
       },
       "modes": {
         "exam": "Thi nghiêm túc: giữ kín đề và đáp án tới khi kết thúc.",
-        "practice": "Luyện tập: không giới hạn lượt, xem đáp án ngay.",
-        "homework": "Bài tập về nhà: có hạn nộp, xem kết quả sau khi nộp."
+        "practice": "Luyện tập: không giới hạn lượt. Bài không có câu tự luận hiện điểm và đáp án ngay khi nộp; bài có câu tự luận chờ bạn chấm rồi công bố.",
+        "homework": "Bài tập về nhà: có hạn nộp, xem kết quả khi bạn công bố."
       },
       "fields": {
         "identity": {
@@ -956,11 +933,11 @@
     "limitsCheck": "Thời lượng 1–480 phút; 1–20 lượt làm hoặc chọn không giới hạn; tự nộp sau 1–10 lần rời.",
     "windowCheck": "Nhập cả hai mốc thời gian theo đúng thứ tự hoặc để trống cả hai.",
     "disclosureCheck": "Kiểm tra quy tắc công bố và ngưỡng điểm.",
-    "resourcesCheck": "Ảnh hướng dẫn phải còn khả dụng trong khóa học này.",
+    "resourcesCheck": "Ảnh hướng dẫn phải còn khả dụng.",
     "deliveryCheck": "Chọn ít nhất một bàn phím và giữ mật khẩu trong giới hạn ký tự.",
     "shareSwitch": "Cho phép làm bài bằng đường dẫn",
     "shareOn": "Đang bật. Ai có đường dẫn đều vào làm bài được trong thời gian mở đề.",
-    "shareOff": "Đang tắt. Đường dẫn không mở được cho đến khi bạn bật lại.",
+    "shareOff": "Đang tắt. Đường dẫn chỉ mở được khi bạn bật.",
     "shareLink": "Đường dẫn làm bài",
     "shareCode": "Mã: {code}",
     "shareReplace": "Đổi đường dẫn",
@@ -975,11 +952,12 @@
     "requireFullScreenPreview": "Bắt buộc toàn màn hình",
     "autoSubmitPreview": "Tự nộp bài sau {count} lần rời",
     "openPaper": "Xem bài làm",
-    "startedAtTime": "Vào làm lúc {time}"
+    "startedAtTime": "Vào làm lúc {time}",
+    "releaseImpact": "Học sinh được chọn sẽ xem được kết quả theo quy tắc công bố của đề. Bài làm được giữ nguyên."
   },
   "exams": {
     "title": "Đề thi",
-    "description": "Soạn đề, giao cho lớp và theo dõi bài làm của học sinh của từng đề đã giao.",
+    "description": "Soạn đề, giao cho lớp và theo dõi bài làm của từng đề đã giao.",
     "compose": "Soạn đề mới",
     "fromBank": "Tạo từ ngân hàng câu hỏi",
     "assign": "Giao đề",

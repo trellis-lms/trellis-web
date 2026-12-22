@@ -86,7 +86,8 @@
     "handedInAt": "Handed in {date}",
     "score": "{score, number, ::.#}/{maximum, number, ::.#}",
     "waitingBadge": "Waiting for result",
-    "late": "Late"
+    "late": "Late",
+    "counted": "Counted score"
   },
   "result": {
     "score": "Score",
@@ -102,7 +103,8 @@
     "answersWithheld": "Your teacher has not published the points and answers per question.",
     "choices": "Choices",
     "yourChoice": "Your answer",
-    "correctChoice": "Correct answer"
+    "correctChoice": "Correct answer",
+    "releasedAttempts": "Published attempts"
   },
   "paper": {
     "title": "Your paper",

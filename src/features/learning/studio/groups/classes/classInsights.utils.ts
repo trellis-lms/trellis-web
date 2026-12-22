@@ -3,8 +3,8 @@ import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups
 import { CLASS_INVITATION_STATES } from "@/entities/instructor/groups/teachingGroups.constants";
 import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
-  SUBMITTED_STATUSES,
-  participantAttempt,
+  hasHandedIn,
+  participantPapers,
   averageShare,
   gradedPaper,
   participationStatus,
@@ -55,13 +55,14 @@ export function classInsights(model: InstructorModel, group: TeachingCohort, now
       const p = session.participants.find((row) => row.cohortId === group.id && row.userId === member.id);
       if (!p) return [];
       const status = participationStatus(model, session, p);
-      const done = SUBMITTED_STATUSES.has(status);
+      const done = hasHandedIn(model, session, p);
       return [
         {
           done,
           pending: status === PARTICIPATION.PENDING,
           paper: gradedPaper(model, session, p),
-          at: done ? (participantAttempt(model, session, p)?.submittedAt ?? null) : null,
+          // Activity is when they last handed anything in, whichever attempt counts.
+          at: latest(participantPapers(model, session, p).map((paper) => paper.attempt.submittedAt ?? null)),
         },
       ];
     });

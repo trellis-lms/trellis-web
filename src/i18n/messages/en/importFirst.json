@@ -29,7 +29,9 @@
   "runtime": {
     "personalClass": "Class",
     "chooseClass": "Choose a class",
-    "classRequired": "Choose an active class with members. Create a class and invite a student first.",
+    "classRequired": "Choose the class that takes the exam to set the time window and how scores are released.",
+    "noClass": "You have no class yet. Create one and invite students, then come back to assign the exam.",
+    "createClass": "Go to My classes",
     "dueAt": "Submission deadline (optional)",
     "latePolicy": "Late submissions",
     "reject": "Reject after deadline",
@@ -49,7 +51,8 @@
     "explanations": "Released explanations",
     "manual": "Manually assessed response",
     "response": "Response {number}",
-    "saveNote": "Save responses before leaving. Submission is final; a permitted retake creates a separate attempt.",
+    "startNote": "Submitting locks your answers. Each retake is a separate attempt.",
+    "saveNote": "Your answers are saved automatically. Handing in makes them final.",
     "save": "Save responses",
     "resume": "Check / resume attempt",
     "submit": "Submit final answers",
@@ -65,7 +68,8 @@
     "runtimeAnswers": "Some responses do not match the published questions.",
     "runtimeLimit": "You have reached the attempt limit.",
     "assign": "Assign a published exam",
-    "history": "Attempt history"
+    "history": "Attempt history",
+    "unsaved": "Saving your answers…"
   },
   "import": {
     "back": "Back to question banks",

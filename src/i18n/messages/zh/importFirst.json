@@ -29,7 +29,9 @@
   "runtime": {
     "personalClass": "班级",
     "chooseClass": "选择班级",
-    "classRequired": "请选择有成员的有效班级。请先创建班级并邀请学生。",
+    "classRequired": "请选择要参加考试的班级，然后设置时间和成绩公布方式。",
+    "noClass": "你还没有班级。先创建班级并邀请学生，再回来布置试卷。",
+    "createClass": "前往我的班级",
     "dueAt": "提交截止时间（可选）",
     "latePolicy": "迟交政策",
     "reject": "截止后拒绝",
@@ -49,7 +51,8 @@
     "explanations": "已发布的解析",
     "manual": "人工评阅的回答",
     "response": "回答 {number}",
-    "saveNote": "离开前请保存回答。提交后无法修改；获准重考将生成独立记录。",
+    "startNote": "提交后答案即锁定。如允许重做，每次作答单独记录。",
+    "saveNote": "答案会自动保存。交卷后即为最终答案。",
     "save": "保存回答",
     "resume": "检查／继续作答",
     "submit": "提交最终答案",
@@ -65,7 +68,8 @@
     "runtimeAnswers": "部分回答与已发布题目不符。",
     "runtimeLimit": "已达到作答次数限制。",
     "assign": "分配已发布的测评",
-    "history": "作答历史"
+    "history": "作答历史",
+    "unsaved": "正在保存答案…"
   },
   "import": {
     "back": "返回题库",

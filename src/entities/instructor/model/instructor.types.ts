@@ -8,11 +8,7 @@ import type { ImportReceipt } from "@/entities/learning/contentImport/contentImp
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
 import type { ReviewAttempt } from "../assessmentReview/assessmentReview.types";
-import type {
-  SuspendedLearner,
-  InstructorActivity,
-  ManagementError,
-} from "../learners/learnerManagement.types";
+import type { InstructorActivity } from "../learners/learnerManagement.types";
 import type { GradingSubmission, GradingRubric, GradingError } from "../grading/grading.types";
 import type { TeachingCohort } from "../groups/teachingGroups.types";
 import type { AuthoredQuestion, QuestionAuthoringError } from "../questions/questionAuthoring.types";
@@ -31,7 +27,6 @@ export type InstructorError =
   | (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS]
   | QuestionAuthoringError
   | GradingError
-  | ManagementError
   | SessionError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
@@ -47,7 +42,6 @@ export type InstructorModel = {
   assessmentSessions: AssessmentSession[];
   sessionSequence: number;
   assessmentAttempts: ReviewAttempt[];
-  suspendedLearners: SuspendedLearner[];
   activity: InstructorActivity[];
   activitySequence: number;
   questionBank: AuthoredQuestion[];

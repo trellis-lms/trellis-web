@@ -2,9 +2,11 @@ import { structuredResponseText } from "@/entities/learning/assessment/question.
 import { latestSubmitted } from "@/entities/learning/revisions/revision.selectors";
 import type { SessionRelease } from "./assessmentSession.types";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
+import { countedAttempt } from "@/entities/learning/assessment/countedAttempt.selectors";
 import {
   deliverySnapshot,
   deliveryMaximum,
+  questionMaximum,
   personalAudience,
 } from "@/entities/learning/assessment/assessmentDelivery.selectors";
 import { canReadStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
@@ -175,14 +177,11 @@ export function participationStatus(
   const result = participantResult(model, session, p);
   if (result) {
     if (result.pending) return PS.PENDING;
-    return session.releases.some(
-      (r) =>
-        r.learnerId === p.learnerId &&
-        r.signature === result.signature &&
-        r.policyRevision === session.policyRevision,
-    )
-      ? PS.RELEASED
-      : PS.READY;
+    const own = session.releases.filter((r) => r.learnerId === p.learnerId);
+    if (own.some((r) => r.signature === result.signature && r.policyRevision === session.policyRevision))
+      return PS.RELEASED;
+    const standing = standingRelease(session, p, result);
+    return standing && standing.signature !== result.signature ? PS.CHANGED : PS.READY;
   }
   if (
     p.attemptId &&
@@ -197,6 +196,36 @@ export function participationStatus(
     ? PS.ABSENT
     : PS.NOT_STARTED;
 }
+/** Every paper this seat has handed in and that still stands, oldest first. */
+export function participantPapers(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
+  const ids = new Set([...(p.attemptIds ?? []), ...(p.attemptId ? [p.attemptId] : [])]);
+  return [...ids].flatMap((attemptId) => {
+    const result = participantResult(model, session, { ...p, attemptId });
+    return result && result.attempt.state !== ATTEMPT_STATES.INVALIDATED ? [result] : [];
+  });
+}
+/** The paper whose score counts for this seat, among those fully graded. */
+export function countedPaper(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
+  if (p.invalidated || p.restricted) return null;
+  return (
+    countedAttempt(participantPapers(model, session, p), (paper) => (paper.pending ? null : paper.score)) ??
+    null
+  );
+}
+/** A seat with a paper in, including one whose holder has since started another attempt. */
+export function hasHandedIn(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
+  const status = participationStatus(model, session, p);
+  if (status === PS.INVALIDATED || status === PS.RESTRICTED) return false;
+  return SUBMITTED_STATUSES.has(status) || participantPapers(model, session, p).length > 0;
+}
+/**
+ * The paper a seat's summary leads with: the latest while it waits for marking, else the counted one.
+ */
+export function paperToOpen(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
+  const latest = participantResult(model, session, p);
+  if (latest?.pending) return latest;
+  return countedPaper(model, session, p) ?? latest ?? participantPapers(model, session, p).at(-1) ?? null;
+}
 export function sessionMaximum(model: InstructorModel, session: AssessmentSession) {
   return deliveryMaximum(model, session);
 }
@@ -206,14 +235,13 @@ export const SUBMITTED_STATUSES: ReadonlySet<string> = new Set([
   PS.PENDING,
   PS.READY,
   PS.RELEASED,
+  PS.CHANGED,
 ]);
 
-/** A fully marked hand-in as the teacher counts it, released or not; null while there is none. */
+/** A seat's score as the teacher counts it, released or not; null while nothing is fully marked. */
 export function gradedPaper(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
-  const status = participationStatus(model, session, p);
-  if (!SUBMITTED_STATUSES.has(status) || status === PS.PENDING) return null;
-  const result = participantResult(model, session, p);
-  return result ? { score: result.score, maximum: sessionMaximum(model, session) } : null;
+  const paper = countedPaper(model, session, p);
+  return paper ? { score: paper.score, maximum: sessionMaximum(model, session) } : null;
 }
 export type GradedPaper = NonNullable<ReturnType<typeof gradedPaper>>;
 /**
@@ -233,10 +261,10 @@ export function sessionProgress(model: InstructorModel, session: AssessmentSessi
   const papers: GradedPaper[] = [];
   for (const p of session.participants) {
     const status = participationStatus(model, session, p);
-    if (!SUBMITTED_STATUSES.has(status)) continue;
+    if (!hasHandedIn(model, session, p)) continue;
     submitted += 1;
     if (status === PS.PENDING) pending += 1;
-    if (status === PS.READY) ready += 1;
+    if (status === PS.READY || status === PS.CHANGED) ready += 1;
     const paper = gradedPaper(model, session, p);
     if (paper) papers.push(paper);
   }
@@ -319,10 +347,10 @@ export function participantReleaseProjection(
   };
   const canRevealAnswer = (a: (typeof result.attempt.answers)[number]) => {
     if (!(release.hideIncorrectAnswers ?? session.settings.hideIncorrectAnswers)) return true;
-    const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
-    const maximum = units === undefined ? undefined : scorePoints(units);
     const points = pointsOf(a);
-    return maximum !== undefined && points !== null && points >= maximum;
+    return (
+      points !== null && points >= questionMaximum(model, deliverySnapshot(model, session), a.revisionId)
+    );
   };
   return {
     score: available("score") ? result.score : undefined,
@@ -387,12 +415,11 @@ export function participantReleaseProjection(
     // the teacher's written feedback follows the score.
     outcomes: available("score")
       ? seen.map((a) => {
-          const units = deliverySnapshot(model, session)?.pointUnits[a.revisionId];
           const feedback = gradeOf(a)?.feedback;
           return {
             revisionId: a.revisionId,
             prompt: resolveQuestionRevision(model, a.revisionId)?.revision.payload.prompt ?? "",
-            maximum: units === undefined ? 0 : scorePoints(units),
+            maximum: questionMaximum(model, deliverySnapshot(model, session), a.revisionId),
             ...(available("answers") && canRevealAnswer(a) ? { points: pointsOf(a) ?? 0 } : {}),
             ...(feedback ? { feedback } : {}),
           };

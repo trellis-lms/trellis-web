@@ -25,6 +25,8 @@ import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.cons
 import type { ContentArea } from "@/entities/instructor/questions/questionBank.types";
 import { CLASS_CLOCKS } from "@/entities/instructor/groups/teachingGroups.constants";
 import { randomId } from "@/shared/lib/id";
+import { isPastDeadline } from "@/entities/learning/assessment/assessmentDeadline";
+import { attemptClockNow } from "@/features/learning/shared/assessment/attemptClock";
 import {
   INSTRUCTOR_PREVIEW_STORAGE,
   clearInstructorSnapshot,
@@ -35,6 +37,9 @@ type FailedGeneration = { ok: false; error: typeof INSTRUCTOR_ERRORS.CONFLICT };
 const EMPTY_BANKS: Record<ContentArea, string> = {
   [CONTENT_AREAS.TEACHING]: "",
 };
+
+/** How often open papers are checked against their deadlines. */
+const SETTLE_EVERY_MS = 5_000;
 
 export function useInstructorModel() {
   const user = useAuthenticatedUser();
@@ -70,6 +75,23 @@ export function useInstructorModel() {
     actor = useRef<InstructorPersona>(persona),
     nextOutcome = useRef(outcome),
     epoch = useRef(generation);
+  // A paper whose time has run out is handed in even if nobody is on it. A timer is an external
+  // system, so an effect drives it; the grading code loads only once there is something to hand in.
+  useEffect(() => {
+    if (!user) return;
+    const nowFor = (attemptId: string) => attemptClockNow(attemptId, clock.current);
+    const settle = async () => {
+      if (!current.current.assessmentAttempts.some((attempt) => isPastDeadline(attempt, nowFor))) return;
+      const { handInDueAttempts } = await import("@/entities/learning/assessment/assessmentHandIn.preview");
+      const next = handInDueAttempts(current.current, nowFor);
+      if (next === current.current) return;
+      current.current = next;
+      setModelState(next);
+    };
+    void settle();
+    const timer = setInterval(() => void settle(), SETTLE_EVERY_MS);
+    return () => clearInterval(timer);
+  }, [user]);
   function invalidate() {
     epoch.current += 1;
     setGeneration(epoch.current);

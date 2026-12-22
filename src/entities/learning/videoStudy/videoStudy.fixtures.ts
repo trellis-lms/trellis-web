@@ -57,7 +57,7 @@ const BLENDER_ATTRIBUTION = "(CC) Blender Foundation";
 const MS_PER_SECOND = 1000;
 
 const SPRITE_EN: TranscriptSegment[] = withIpa([
-  { startMs: 17375, endMs: 19458, text: "Hello, Mr.Snail!" },
+  { startMs: 17375, endMs: 19458, text: "Hello, Mr. Snail!" },
   { startMs: 19458, endMs: 22333, text: "Aw, you cute little cornu aspersum." },
   { startMs: 22333, endMs: 25125, text: "Latin name bonus-points!" },
   {
@@ -139,11 +139,11 @@ const SPRITE_ES: TranscriptSegment[] = [
     endMs: 231542,
     text: "Eh, pequeño abuelo seta, ¿te parece bien que acampemos aquí esta noche?",
   },
-  { startMs: 231542, endMs: 236333, text: "Por supuesto. Un amigo del bosque es un amigo de los sprites." },
+  { startMs: 231542, endMs: 236333, text: "Por supuesto. Un amigo del bosque es un amigo de los Sprites." },
 ];
 
 const SPRITE_VI: TranscriptSegment[] = [
-  { startMs: 17375, endMs: 19458, text: "Chào bạn, Ốc Sên!" },
+  { startMs: 17375, endMs: 19458, text: "Chào ông Ốc Sên!" },
   { startMs: 19458, endMs: 22333, text: "Ôi, bạn Cornu aspersum bé nhỏ dễ thương quá." },
   { startMs: 22333, endMs: 25125, text: "Được cộng điểm vì gọi tên Latinh!" },
   {
@@ -156,7 +156,11 @@ const SPRITE_VI: TranscriptSegment[] = [
     endMs: 53667,
     text: "Tớ đang nghĩ bài tập nhóm của mình nên đặt tên là “Fungis trong rừng!”",
   },
-  { startMs: 53667, endMs: 56167, text: "Hiểu không? Vì tụi mình là một nhóm “fun guys” vui tính mà." },
+  {
+    startMs: 53667,
+    endMs: 56167,
+    text: "Hiểu không? Vì tụi mình là một nhóm “fun guys”, toàn người vui nhộn.",
+  },
   { startMs: 57667, endMs: 62458, text: "Suỵt! Đó là chim chìa vôi vàng. Nó đang gặp nạn!" },
   { startMs: 62750, endMs: 66333, text: "Không sao, không sao đâu, bé Motacilla flava của tớ." },
   { startMs: 67792, endMs: 70042, text: "Ồ! Nhìn nó bay kìa!" },
@@ -165,16 +169,16 @@ const SPRITE_VI: TranscriptSegment[] = [
   { startMs: 185625, endMs: 186958, text: "Tụi mình sẽ nổi tiếng!" },
   { startMs: 186958, endMs: 188292, text: "Được lên MTV luôn." },
   { startMs: 188292, endMs: 189875, text: "Không biết ăn chúng có vị gì nhỉ." },
-  { startMs: 189875, endMs: 192500, text: "Thật sự là tụi mình không nên phá môi trường sống của chúng." },
-  { startMs: 192500, endMs: 195917, text: "Ừ. Được rồi, được rồi." },
+  { startMs: 189875, endMs: 192500, text: "Tụi mình thật sự không nên phá môi trường sống của chúng." },
+  { startMs: 192500, endMs: 195917, text: "Ừ. Biết rồi, biết rồi." },
   { startMs: 195917, endMs: 197500, text: "Xin chào." },
   { startMs: 197500, endMs: 199000, text: "Chào mừng các bạn." },
   { startMs: 199000, endMs: 201208, text: "Ta xuống ngay đây." },
   { startMs: 206250, endMs: 208750, text: "Ta mời các bạn một chút trà bạc hà nhé?" },
   { startMs: 208750, endMs: 210667, text: "Các người là gì vậy?" },
-  { startMs: 210667, endMs: 214417, text: "Chúng ta là Sprite. Chúng ta giữ cân bằng cho khu rừng." },
-  { startMs: 214417, endMs: 219667, text: "Chúng ta chăm sóc muông thú, cây cỏ, chim chóc, rêu..." },
-  { startMs: 221000, endMs: 223917, text: "Mấy cậu? Này, tớ..." },
+  { startMs: 210667, endMs: 214417, text: "Bọn ta là Sprite. Bọn ta giữ cân bằng cho khu rừng." },
+  { startMs: 214417, endMs: 219667, text: "Bọn ta chăm sóc muông thú, cây cỏ, chim chóc, rêu..." },
+  { startMs: 221000, endMs: 223917, text: "Mấy cậu ơi? Mấy cậu, tớ..." },
   {
     startMs: 226583,
     endMs: 231542,

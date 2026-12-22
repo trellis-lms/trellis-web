@@ -1,4 +1,4 @@
-import { normalizeAnswer } from "@/entities/learning/review/review.selectors";
+import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import type { InstructorModel } from "../model/instructor.types";
 import { ROSTER_STATUSES } from "./videoLessons.constants";
 import { assignedLesson, assignmentStandings, lessonFigures } from "./videoLessons.selectors";

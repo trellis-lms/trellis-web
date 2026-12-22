@@ -85,8 +85,6 @@
     "gradingReason": "Explain why this score or adjustment should be recorded.",
     "gradingConfirm": "Review the proposal and explicitly confirm this grade entry.",
     "gradingGraph": "The pinned question and grading guide do not match. Do not record a score until the reference is reviewed.",
-    "learnerState": "The participation status has changed. Review the current record.",
-    "learnerReason": "Provide a reason and confirm the impact before continuing.",
     "sessionState": "This lifecycle change is unavailable, or an attempt is still in progress.",
     "sessionPreflight": "Resolve the publish checks before continuing.",
     "sessionLocked": "Attempt-affecting settings are locked. Create a new session.",
@@ -209,7 +207,7 @@
     "denied": "Question authoring is unavailable",
     "deniedNote": "Ask your administrator to review your teaching and question-review responsibilities.",
     "noMatches": "No matching questions",
-    "noMatchesNote": "Try another search or change your course, format or usage filters.",
+    "noMatchesNote": "Try another search, question type or usage filter.",
     "empty": "No questions assigned here",
     "emptyNote": "Open an assigned teaching course or ask your administrator to review your responsibilities.",
     "selectedRevision": "Question edition to view",
@@ -414,21 +412,16 @@
       "graded": "Graded"
     },
     "chosen": "Chosen",
-    "correctOption": "Correct answer"
+    "correctOption": "Correct answer",
+    "attemptsTitle": "Attempts",
+    "attemptNumber": "Attempt {number}"
   },
   "management": {
     "title": "Students",
-    "description": "Students in the classes you teach: class, status and progress.",
+    "description": "Students in the classes you teach: their class and progress.",
     "activity": "Activity history",
     "group": "Class",
-    "reason": "Reason",
-    "confirm": "I have checked the student and what this action does.",
-    "confirmAction": "Confirm",
-    "policy": "This only changes the student's access within the class and deletes no data.",
-    "suspendImpact": "Pauses the student's access in this class. The account, membership and recorded results stay.",
-    "historyImpact": "Keep earlier records and record the reason for this change.",
     "search": "Search by student name or email",
-    "state": "Status",
     "all": "All",
     "progress": "Learning progress",
     "profile": "View profile",
@@ -441,21 +434,6 @@
     "ungraded": "Not graded yet",
     "noResults": "This student has no hand-ins yet.",
     "reviewWork": "Review submitted work",
-    "latestReason": "Latest reason for a change",
-    "actions": {
-      "suspendLearner": "Pause access",
-      "restoreLearner": "Restore access"
-    },
-    "states": {
-      "active": "Active",
-      "suspended": "Access paused"
-    },
-    "totalsLabel": "Students overview",
-    "totals": {
-      "total": "Students",
-      "active": "Active",
-      "suspended": "Paused"
-    },
     "stats": {
       "rounds": "Exam rounds",
       "handedIn": "Exams handed in",
@@ -512,8 +490,6 @@
     "emptyNote": "Try another filter or perform a permitted preview action.",
     "more": "Load more activity",
     "actions": {
-      "suspendLearner": "Pause learning access",
-      "restoreLearner": "Restore learning access",
       "workspaceOpened": "Workspace sample",
       "lessonSaved": "Lesson saved",
       "courseChanged": "Course content updated",
@@ -709,7 +685,8 @@
       "restricted": "Restricted",
       "absent": "Absent",
       "invalidated": "Invalidated",
-      "expired": "Expired"
+      "expired": "Expired",
+      "changed": "Score changed, not re-released"
     },
     "actions": {
       "sessionCreated": "Session created",
@@ -734,7 +711,7 @@
     "middleBand": "50% to below 80%",
     "upperBand": "80% or above",
     "count": "Participants",
-    "scorePolicy": "Distribution uses the latest final rubric total for each valid submitted participant; it does not include absent, invalidated or restricted results.",
+    "scorePolicy": "Distribution uses each submitted participant's highest graded score; it does not include absent, invalidated or restricted results.",
     "manualAnswer": "This response uses a rubric, with no single automatic answer.",
     "reviewSubmission": "Review submission",
     "visibilitySettings": "Scores and answer visibility",
@@ -794,8 +771,8 @@
       },
       "modes": {
         "exam": "Formal exam: paper and answers stay hidden until it ends.",
-        "practice": "Practice: unlimited attempts, answers right away.",
-        "homework": "Homework: a due date, results after submitting."
+        "practice": "Practice: unlimited attempts. A paper with no essay shows its score and answers as soon as it is handed in; one with an essay waits for you to grade and release it.",
+        "homework": "Homework: a due date, results once you release them."
       },
       "fields": {
         "identity": {
@@ -956,11 +933,11 @@
     "limitsCheck": "Duration: 1–480 minutes; attempts: 1–20, or explicitly unlimited; automatic hand-in after 1–10 leaves.",
     "windowCheck": "Provide both dates in chronological order, or leave both empty.",
     "disclosureCheck": "Check release rules and the score threshold.",
-    "resourcesCheck": "Instruction images must remain available in this course.",
+    "resourcesCheck": "Instruction images must still be available.",
     "deliveryCheck": "Pick at least one keyboard and keep the password within the limit.",
     "shareSwitch": "Let people take the exam with the link",
     "shareOn": "On. Anyone with the link can take the exam while it is open.",
-    "shareOff": "Off. The link does not open until you turn it on again.",
+    "shareOff": "Off. The link does not open until you turn it on.",
     "shareLink": "Exam link",
     "shareCode": "Code: {code}",
     "shareReplace": "Replace link",
@@ -975,7 +952,8 @@
     "requireFullScreenPreview": "Full screen required",
     "autoSubmitPreview": "Handed in automatically after {count, plural, one {# leave} other {# leaves}}",
     "openPaper": "Open paper",
-    "startedAtTime": "Started {time}"
+    "startedAtTime": "Started {time}",
+    "releaseImpact": "The selected students will see their results as this round’s release rules allow. Their work is kept as it is."
   },
   "exams": {
     "title": "Exams",

@@ -85,8 +85,6 @@
     "gradingReason": "请说明记录或调整此分数的原因。",
     "gradingConfirm": "请审核方案并明确确认此评分记录。",
     "gradingGraph": "固定的题目与评分指南不匹配，请先检查引用后再记录分数。",
-    "learnerState": "参与状态已变更，请核对最新记录。",
-    "learnerReason": "请填写原因并确认影响后继续。",
     "sessionState": "无法进行此状态更改，或仍有作答正在进行。",
     "sessionPreflight": "继续前请解决开放检查中的问题。",
     "sessionLocked": "影响作答的设置已锁定，请创建新场次。",
@@ -209,7 +207,7 @@
     "denied": "暂无题目编写权限",
     "deniedNote": "请联系管理员检查您的教学与题目审核职责。",
     "noMatches": "没有匹配的题目",
-    "noMatchesNote": "请更改搜索词、课程、题型或使用状态。",
+    "noMatchesNote": "请更换关键词、题型或使用状态筛选。",
     "empty": "负责范围内尚无题目",
     "emptyNote": "请打开已分配的教学课程，或联系管理员确认职责范围。",
     "selectedRevision": "当前查看的题目版本",
@@ -414,21 +412,16 @@
       "graded": "已批改"
     },
     "chosen": "学生所选",
-    "correctOption": "正确答案"
+    "correctOption": "正确答案",
+    "attemptsTitle": "作答记录",
+    "attemptNumber": "第 {number} 次"
   },
   "management": {
     "title": "学生",
-    "description": "您所教班级中的学生：班级、状态和学习进度。",
+    "description": "你所教班级的学生：班级与学习进度。",
     "activity": "活动记录",
     "group": "班级",
-    "reason": "原因",
-    "confirm": "我已核对学生及此操作的影响。",
-    "confirmAction": "确认",
-    "policy": "此操作仅更改学生在班级中的学习权限，不会删除数据。",
-    "suspendImpact": "暂停该学生在本班的学习权限。账号、班级成员身份和已记录的成绩保持不变。",
-    "historyImpact": "保留历史并记录本次变更原因。",
     "search": "按学生姓名或邮箱搜索",
-    "state": "状态",
     "all": "全部",
     "progress": "学习进度",
     "profile": "查看档案",
@@ -441,21 +434,6 @@
     "ungraded": "尚未评分",
     "noResults": "该学生还没有作业提交。",
     "reviewWork": "查看作业",
-    "latestReason": "最近一次变更的原因",
-    "actions": {
-      "suspendLearner": "暂停学习权限",
-      "restoreLearner": "恢复学习权限"
-    },
-    "states": {
-      "active": "在学",
-      "suspended": "学习权限已暂停"
-    },
-    "totalsLabel": "学生概览",
-    "totals": {
-      "total": "学生",
-      "active": "在学",
-      "suspended": "已暂停"
-    },
     "stats": {
       "rounds": "考试场次",
       "handedIn": "已交试卷",
@@ -512,8 +490,6 @@
     "emptyNote": "调整筛选条件或执行允许的预览操作。",
     "more": "加载更多活动",
     "actions": {
-      "suspendLearner": "暂停学习权限",
-      "restoreLearner": "恢复学习权限",
       "workspaceOpened": "示例工作区",
       "lessonSaved": "保存课时",
       "courseChanged": "更新课程",
@@ -709,7 +685,8 @@
       "restricted": "受限",
       "absent": "缺席",
       "invalidated": "已失效",
-      "expired": "已过期"
+      "expired": "已过期",
+      "changed": "分数已改，尚未重新发布"
     },
     "actions": {
       "sessionCreated": "创建场次",
@@ -734,7 +711,7 @@
     "middleBand": "50% 至低于 80%",
     "upperBand": "80% 及以上",
     "count": "人数",
-    "scorePolicy": "分布使用每位有效提交者最新的最终量规总分，不含缺席、失效或受限结果。",
+    "scorePolicy": "分布使用每位已提交者已评分的最高分，不含缺席、失效或受限结果。",
     "manualAnswer": "此回答使用量规评分，没有唯一的自动答案。",
     "reviewSubmission": "查看提交",
     "visibilitySettings": "分数与答案显示",
@@ -794,8 +771,8 @@
       },
       "modes": {
         "exam": "正式考试：结束前不公开试卷和答案。",
-        "practice": "练习：不限次数，立即查看答案。",
-        "homework": "家庭作业：有截止时间，提交后查看结果。"
+        "practice": "练习：不限次数。没有论述题的作答在提交后立即显示分数和答案；含论述题的需等你批改并发布。",
+        "homework": "家庭作业：有截止时间，公布成绩后查看结果。"
       },
       "fields": {
         "identity": {
@@ -956,7 +933,7 @@
     "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限；离开 1–10 次后自动提交。",
     "windowCheck": "请按时间顺序提供两个时间，或同时留空。",
     "disclosureCheck": "请检查发布规则和分数门槛。",
-    "resourcesCheck": "说明图片必须在本课程中仍然可用。",
+    "resourcesCheck": "说明图片必须仍然可用。",
     "deliveryCheck": "请至少选择一种键盘，并确保密码不超过长度限制。",
     "shareSwitch": "允许通过链接做题",
     "shareOn": "已开启。考试开放期间，任何有链接的人都可以做题。",
@@ -975,7 +952,8 @@
     "requireFullScreenPreview": "要求全屏",
     "autoSubmitPreview": "离开 {count} 次后自动提交",
     "openPaper": "查看答卷",
-    "startedAtTime": "开始于 {time}"
+    "startedAtTime": "开始于 {time}",
+    "releaseImpact": "所选学生将按本次作业的发布规则看到结果，作答内容保持不变。"
   },
   "exams": {
     "title": "试卷",

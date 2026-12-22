@@ -95,6 +95,8 @@ export type ReviewLog = {
   clientReviewId: string;
   learnerId: string;
   cardId: string;
+  /** Kept on the answer, so today's count holds after the card is deleted. */
+  cardType?: ReviewCard["cardType"];
   word: string;
   stateBefore: ReviewState;
   rating: ReviewRating;

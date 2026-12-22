@@ -11,13 +11,10 @@ import {
   SESSION_LATE_POLICIES,
   SUBMIT_KINDS,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
-import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
 import type { AssessmentSource } from "@/entities/learning/assessment/assessmentDefinition.types";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { applyPersonalClassCommand } from "../groups/personalClass.preview";
 import { CLASS_INVITATION_STATES, PERSONAL_CLASS_ACTIONS } from "../groups/teachingGroups.constants";
-import { LEARNER_ACTIONS } from "../learners/learnerManagement.constants";
-import { withActivity } from "../learners/learnerManagement.preview";
 import {
   INSTRUCTOR_NOW,
   INSTRUCTOR_OUTCOMES,
@@ -57,11 +54,6 @@ export const CLASSROOM_IDS = {
 export const CLOSED_QUIZ_NAMES = {
   IELTS: "English vocabulary · Unit 5 quiz",
   READING: "English vocabulary · Sintel quiz",
-} as const;
-
-const SUSPEND_REASONS = {
-  OMAR: "Nghỉ ốm dài ngày, phụ huynh xin tạm dừng.",
-  TUAN: "Tạm dừng đến khi hoàn tất học phí kỳ này.",
 } as const;
 /** A student who sits a second class: the same person must read as one row on the Students page. */
 const SHARED_MEMBERS = {
@@ -138,19 +130,6 @@ function writingSource(model: InstructorModel): AssessmentSource {
   const revision = definition?.revisions.at(-1);
   if (!definition || !revision) throw new Error("Missing sample writing exam");
   return { kind: SOURCE.STANDALONE, assessmentId: definition.id, pinnedRevisionId: revision.id };
-}
-
-function suspend(model: InstructorModel, id: string, name: string, reason: string): InstructorModel {
-  return withActivity(
-    { ...model, suspendedLearners: [...model.suspendedLearners, { id, reason }] },
-    {
-      action: LEARNER_ACTIONS.SUSPEND,
-      actor: EXAMPLE_TEACHER.name,
-      target: name,
-      reason,
-      outcome: "success",
-    },
-  );
 }
 
 export function addClassroomStory(base: InstructorModel, owner: SampleOwner): InstructorModel {
@@ -502,7 +481,5 @@ function withRosterChanges(base: InstructorModel, actor: InstructorActor): Instr
       actor,
     ),
   );
-  model = suspend(model, SHARED_MEMBERS.OMAR.id, SHARED_MEMBERS.OMAR.name, SUSPEND_REASONS.OMAR);
-  model = suspend(model, "1044", "Đỗ Anh Tuấn", SUSPEND_REASONS.TUAN);
   return model;
 }

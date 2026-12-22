@@ -1,5 +1,5 @@
 "use client";
-import { MathText } from "@/features/learning/shared/math/MathText";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -11,16 +11,14 @@ import { Clock } from "@/ui/icons/lucide";
 import { ATTEMPT_STATES as S } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
 import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
-import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
-import { ResultChoices } from "./ResultChoices";
 import { TrailName } from "@/shared/navigation/TrailName";
 
-const CHOICE_KINDS: readonly string[] = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.MULTI_CHOICE];
-
-// Only a released result shows it, and only then is its code worth fetching.
+// Only a released result or a retaken round shows these, so their code is fetched only then.
+const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown));
+const ReleasedAttempts = dynamic(() => import("./ReleasedAttempts").then((m) => m.ReleasedAttempts));
 
 /**
  * One hand-in. Only this student's own attempts are in the runtime, so another student's id is "not
@@ -44,12 +42,6 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
       </div>
     );
   const status = attempt.score !== undefined ? RESULT.RELEASED : RESULT.WAITING;
-  const outcomes = attempt.outcomes ?? [];
-  // Choices come with the "responses" channel, the key with the "answers" channel: each is absent when
-  // the round's release rules withhold it, and the page then shows only what it was given.
-  const responses = new Map((attempt.releasedResponses ?? []).map((item) => [item.revisionId, item]));
-  const keys = new Map((attempt.answers ?? []).map((item) => [item.revisionId, item.options]));
-  const showsPoints = outcomes.some((item) => item.points !== undefined);
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {back}
@@ -58,8 +50,9 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
           <TrailName name={delivery.name} />
           <h1 className="text-2xl font-semibold break-words">{delivery.name}</h1>
           <p className="text-sm text-fg-muted">
-            {delivery.className ? `${delivery.className} · ` : ""}
-            {delivery.title}
+            {[delivery.className, delivery.title === delivery.name ? "" : delivery.title]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           <p className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             {t("handedInAt", {
@@ -80,6 +73,10 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
         ) : null}
       </header>
 
+      {delivery.history.length > 1 ? (
+        <ReleasedAttempts delivery={delivery} currentId={attempt.id} from={from} />
+      ) : null}
+
       {status === RESULT.WAITING ? (
         <section className="flex min-w-0 items-start gap-3 rounded-card border border-border bg-surface p-5">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-warning-subtle">
@@ -91,48 +88,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
           </div>
         </section>
       ) : (
-        <section className="min-w-0 space-y-3">
-          <h2 className="text-lg font-semibold">{t("byQuestion")}</h2>
-          {outcomes.length ? (
-            <ol className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-              {outcomes.map((item, index) => (
-                <li key={item.revisionId} className="min-w-0 space-y-2 px-4 py-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="min-w-0 font-medium break-words whitespace-pre-wrap">
-                      {t("question", { number: index + 1 })} · <MathText text={item.prompt} />
-                    </p>
-                    {item.points !== undefined ? (
-                      <span className={`text-sm font-semibold ${scoreTone(item.points, item.maximum)}`}>
-                        {tResults("score", { score: item.points, maximum: item.maximum })}
-                      </span>
-                    ) : (
-                      <span className="text-xs text-fg-muted">{t("outOf", { maximum: item.maximum })}</span>
-                    )}
-                  </div>
-                  {(() => {
-                    const response = responses.get(item.revisionId);
-                    return response?.kind &&
-                      CHOICE_KINDS.includes(response.kind) &&
-                      response.choices.length ? (
-                      <ResultChoices
-                        choices={response.choices}
-                        chosenIds={response.options}
-                        keyIds={keys.get(item.revisionId)}
-                      />
-                    ) : null;
-                  })()}
-                  {item.feedback ? (
-                    <div className="rounded-control bg-canvas p-3">
-                      <Badge variant="info" label={t("feedback")} />
-                      <p className="mt-2 text-sm whitespace-pre-wrap">{item.feedback}</p>
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          ) : null}
-          {!showsPoints ? <p className="text-xs text-fg-muted">{t("answersWithheld")}</p> : null}
-        </section>
+        <ResultBreakdown attempt={attempt} />
       )}
     </div>
   );

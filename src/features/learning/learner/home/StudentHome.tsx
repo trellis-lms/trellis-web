@@ -10,6 +10,7 @@ import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
@@ -128,6 +129,11 @@ export function StudentHome() {
                             </span>
                           )}
                         </span>
+                        {result.isCounted && result.hasRetakes ? (
+                          <span className="self-start">
+                            <CountedScoreBadge />
+                          </span>
+                        ) : null}
                       </Link>
                     </li>
                   );
@@ -167,7 +173,7 @@ export function StudentHome() {
                       {item.group.name.slice(0, 2).toLocaleUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{item.group.name}</span>
+                      <span className="block text-sm font-medium break-words">{item.group.name}</span>
                       <span className="block truncate text-xs text-fg-muted">
                         {t("card.teacher", { name: item.group.instructorName })}
                       </span>

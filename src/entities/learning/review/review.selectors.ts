@@ -1,3 +1,4 @@
+import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { dayKey } from "@/shared/lib/format";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
@@ -158,7 +159,9 @@ export function todayCounts(
   );
   return {
     newDone: firstAnswers.length,
-    newSentencesDone: firstAnswers.filter((log) => sentenceIds.has(log.cardId)).length,
+    newSentencesDone: firstAnswers.filter(
+      (log) => log.cardType === REVIEW_CARD_TYPES.SENTENCE || sentenceIds.has(log.cardId),
+    ).length,
     reviewsDone: logs.filter((log) => log.stateBefore === REVIEW_STATES.REVIEW).length,
   };
 }
@@ -407,20 +410,6 @@ export function cardKindFor(card: ReviewCard, canSpeak: boolean): CardKind {
   if (kind === CARD_KINDS.CLOZE && !clozeSentence(card)) return CARD_KINDS.MEANING_TO_WORD;
   if (kind === CARD_KINDS.LISTENING && !canSpeak) return CARD_KINDS.MEANING_TO_WORD;
   return kind;
-}
-
-const COMBINING_MARKS = /\p{M}/gu;
-const WHITESPACE = /\s+/g;
-
-/** Lower case, no accents (Vietnamese đ included), single spaces: what "same answer" means for typing. */
-export function normalizeAnswer(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(COMBINING_MARKS, "")
-    .replace(/đ/gi, "d")
-    .toLowerCase()
-    .replace(WHITESPACE, " ")
-    .trim();
 }
 
 export function isTypedAnswerRight(typed: string, card: ReviewCard): boolean {

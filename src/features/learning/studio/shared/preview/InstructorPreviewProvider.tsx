@@ -1,5 +1,9 @@
 "use client";
-import { hideStartGuide, START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import {
+  hideStartGuide,
+  markWelcomeSeen,
+  START_GUIDE_ROLES,
+} from "@/entities/instructor/model/startGuide.preview";
 import {
   deleteSelfStudySet,
   recordSelfStudyRun,
@@ -344,6 +348,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
               ? (store.getActor().userId ?? "")
               : learnerMemberId(currentLearnerIdentity().id);
           if (ownerId) store.commit(hideStartGuide(store.getModel(), role, ownerId));
+        },
+        markWelcomeSeen: (role) => {
+          if (user) store.commit(markWelcomeSeen(store.getModel(), role, user.id));
         },
         ...questions.api,
         ...grading.api,

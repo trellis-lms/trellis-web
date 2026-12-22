@@ -161,6 +161,7 @@ export function applyReviewAnswer(
     clientReviewId: command.clientReviewId,
     learnerId,
     cardId: card.id,
+    cardType: card.cardType,
     word: card.surface,
     stateBefore: card.state,
     rating: command.rating,
@@ -256,8 +257,8 @@ export function applyCardAction(
         ok: true,
         model: {
           ...model,
+          // The log stays: the answers were given, so the streak, today's count and recall keep them.
           reviewCards: model.reviewCards.filter((item) => item.id !== card.id),
-          reviewLogs: model.reviewLogs.filter((log) => log.cardId !== card.id),
         },
       };
   }

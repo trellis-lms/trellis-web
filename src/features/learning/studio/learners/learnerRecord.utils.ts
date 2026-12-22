@@ -2,8 +2,8 @@ import type { InstructorModel } from "@/entities/instructor/model/instructor.typ
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import { PARTICIPATION as PS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
-  SUBMITTED_STATUSES,
-  participantAttempt,
+  hasHandedIn,
+  paperToOpen,
   averageShare,
   gradedPaper,
   participationStatus,
@@ -31,6 +31,7 @@ export const PARTICIPATION_BADGES = {
   [PS.PENDING]: "warning",
   [PS.READY]: "warning",
   [PS.RELEASED]: "success",
+  [PS.CHANGED]: "warning",
   [PS.RESTRICTED]: "neutral",
   [PS.ABSENT]: "error",
   [PS.INVALIDATED]: "neutral",
@@ -44,6 +45,8 @@ export type LearnerRoundRecord = {
   status: Participation;
   submittedAt: string | null;
   isLate: boolean;
+  /** A paper is in, even if the student has since started another attempt. */
+  handedIn: boolean;
   /** Present once every answer is scored, released or not: the teacher sees it before the student. */
   score: number | null;
   maximum: number;
@@ -70,9 +73,10 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
       const p = session.participants.find((row) => row.userId === learnerId);
       if (!p) return [];
       const status = participationStatus(model, session, p);
-      const done = SUBMITTED_STATUSES.has(status);
       const paper = gradedPaper(model, session, p);
-      const submittedAt = done ? (participantAttempt(model, session, p)?.submittedAt ?? null) : null;
+      const submittedAt = hasHandedIn(model, session, p)
+        ? (paperToOpen(model, session, p)?.attempt.submittedAt ?? null)
+        : null;
       return [
         {
           session,
@@ -81,6 +85,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
             ?.revisions.at(-1)?.title,
           className: cohortName(p.cohortId),
           status,
+          handedIn: hasHandedIn(model, session, p),
           submittedAt,
           isLate: isFinishedLate(submittedAt, session.settings.dueAt),
           score: paper ? paper.score : null,
@@ -118,7 +123,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
     })
     .sort((a, b) => b.assignment.opensAt.localeCompare(a.assignment.opensAt));
 
-  const handedIn = rounds.filter((r) => SUBMITTED_STATUSES.has(r.status));
+  const handedIn = rounds.filter((r) => r.handedIn);
   return {
     rounds,
     videos,

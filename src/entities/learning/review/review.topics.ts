@@ -1,5 +1,6 @@
 import { REVIEW_CARD_TYPES, STATE_BUCKETS, TOPIC_SORTS } from "./review.constants";
-import { dayQueue, learnerCards, normalizeAnswer } from "./review.selectors";
+import { dayQueue, learnerCards } from "./review.selectors";
+import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { bucketCounts } from "./review.stats";
 import { NO_TOPIC, WORD_TOPIC_ORDER } from "./review.topics.constants";
 import type { ReviewCard, ReviewStore, TopicFilter, TopicGroup, TopicSort, WordTopic } from "./review.types";

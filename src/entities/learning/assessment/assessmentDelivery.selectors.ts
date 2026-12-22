@@ -1,4 +1,5 @@
 import { resolveStandaloneAssessment } from "./assessmentDefinition.preview";
+import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import { scorePoints } from "./scoring";
@@ -16,6 +17,19 @@ export function deliverySnapshot(model: InstructorModel, session: AssessmentSess
     ownerId: resolved.definition.ownerId,
     scope: resolved.definition.scope,
   };
+}
+/**
+ * What a question is worth on a delivered paper: the points the teacher set on the exam, and the
+ * question bank's own only where the exam sets none.
+ */
+export function questionMaximum(
+  model: InstructorModel,
+  snapshot: ReturnType<typeof deliverySnapshot>,
+  revisionId: string,
+): number {
+  const units = snapshot?.pointUnits[revisionId];
+  if (units !== undefined) return scorePoints(units);
+  return resolveQuestionRevision(model, revisionId)?.revision.payload.points ?? 0;
 }
 export function deliveryMaximum(model: InstructorModel, session: AssessmentSession) {
   const snapshot = deliverySnapshot(model, session);

@@ -1,7 +1,7 @@
-import { expireDueSessionAttempts } from "@/entities/learning/assessment/assessmentRuntime.lifecycle";
+import type { handInDueAttempts } from "@/entities/learning/assessment/assessmentHandIn.preview";
 import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionSourceFields } from "./assessmentSession.source";
-import { SESSION_LINK_ACTIONS, SESSION_OPERATOR } from "./assessmentSession.constants";
+import { SESSION_LINK_ACTIONS } from "./assessmentSession.constants";
 import { applySessionLink, newLinkCode } from "./sessionLink.preview";
 import { applySessionResults } from "./sessionResults.preview";
 import { sessionActivity } from "./sessionActivity.preview";
@@ -35,15 +35,18 @@ export function applySessionCommand(
   model: InstructorModel,
   command: SessionCommand,
   actor: InstructorActor,
+  /** Grading is loaded only where a round is closed by hand; without it an open paper blocks closing. */
+  handInDue?: typeof handInDueAttempts,
 ): InstructorResult {
   if (!canManageSession(actor.persona)) return { ok: false, error: E.FORBIDDEN };
   // A reason explains a change to a live round. Creating a round, or opening one that is still draft
-  // or scheduled, changes nobody's work, so it needs none.
+  // or scheduled, changes nobody's work, and releasing results changes no grade: none of them needs one.
   const needsReason = !(
     command.kind === A.CREATE ||
     command.kind === A.OPEN ||
     command.kind === A.SCHEDULE ||
     command.kind === A.REMIND ||
+    command.kind === A.RELEASE ||
     SESSION_LINK_ACTIONS.has(command.kind)
   );
   if (!command.confirmed || (needsReason && !command.reason.trim())) return { ok: false, error: E.REQUIRED };
@@ -80,7 +83,7 @@ export function applySessionCommand(
         },
         {
           action: A.CREATE,
-          actor: actor.displayName ?? SESSION_OPERATOR,
+          actor: actor.displayName ?? "",
           at: actor.now,
           resourceId: session.id,
           target: session.settings.name,
@@ -189,9 +192,11 @@ export function applySessionCommand(
     );
   }
   if (command.kind === A.CLOSE || command.kind === A.CANCEL || command.kind === A.ARCHIVE) {
-    const settled = expireDueSessionAttempts(model, session, actor.now);
+    const settled = handInDue?.(model, () => actor.now ?? INSTRUCTOR_NOW, session.id) ?? model;
+    // Handing those papers in may release some, so the round is read again.
+    const round = settled.assessmentSessions.find((item) => item.id === session.id) ?? session;
     if (
-      session.participants.some(
+      round.participants.some(
         (p) =>
           (p.started && !p.attemptId) ||
           settled.assessmentAttempts.some(
@@ -202,7 +207,7 @@ export function applySessionCommand(
       return { ok: false, error: SE.STATE };
     if (
       command.kind === A.ARCHIVE &&
-      session.participants.some((p) => {
+      round.participants.some((p) => {
         if (
           !p.attemptId ||
           p.invalidated ||
@@ -210,17 +215,17 @@ export function applySessionCommand(
             ATTEMPT_STATES.EXPIRED
         )
           return false;
-        const result = participantResult(model, session, p);
+        const result = participantResult(settled, round, p);
         if (!result || result.pending) return true;
-        const allowed = allowedDisclosures(model, session, p);
+        const allowed = allowedDisclosures(settled, round, p);
         return SESSION_CHANNELS.some(
           (channel) =>
             allowed[channel] &&
-            !session.releases.some(
+            !round.releases.some(
               (r) =>
                 r.learnerId === p.learnerId &&
                 r.signature === result.signature &&
-                r.policyRevision === session.policyRevision &&
+                r.policyRevision === round.policyRevision &&
                 r.channels[channel],
             ),
         );
@@ -229,15 +234,15 @@ export function applySessionCommand(
       return { ok: false, error: SE.UNFINISHED };
     const allowed =
       command.kind === A.CLOSE
-        ? session.state === S.OPEN
+        ? round.state === S.OPEN
         : command.kind === A.ARCHIVE
-          ? session.state === S.CLOSED
-          : session.state === S.DRAFT || session.state === S.SCHEDULED || session.state === S.OPEN;
+          ? round.state === S.CLOSED
+          : round.state === S.DRAFT || round.state === S.SCHEDULED || round.state === S.OPEN;
     if (!allowed) return { ok: false, error: SE.STATE };
     return sessionActivity(
       settled,
       {
-        ...session,
+        ...round,
         state: command.kind === A.CLOSE ? S.CLOSED : command.kind === A.ARCHIVE ? S.ARCHIVED : S.CANCELLED,
       },
       command,

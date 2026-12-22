@@ -2,6 +2,40 @@ import { DICTATION_TOKEN_STATES } from "./videoStudy.constants";
 import { foldApostrophes, wordsOf } from "./videoStudy.selectors";
 import type { DictationResult, DictationToken } from "./videoStudy.types";
 
+/**
+ * Anything that is not a letter, a mark, a digit or an apostrophe ends a dictation word. The word
+ * segmenter alone keeps "Mr.Snail" as one word, which no learner types that way.
+ */
+const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}'\u2019]+/gu;
+const WORD_SEPARATOR = " ";
+
+/** The words both sides are compared by, so the sentence and the answer split the same way. */
+function dictationWords(text: string, language: string): string[] {
+  return wordsOf(text.normalize("NFC").replace(WORD_SEPARATORS, WORD_SEPARATOR), language);
+}
+
+/**
+ * Each word with the punctuation written around it, for showing the sentence back as it was written.
+ * What follows a word up to the last space belongs to it; the rest opens the next one.
+ */
+function asWritten(sentence: string, words: readonly string[]): string[] {
+  const starts: number[] = [];
+  let from = 0;
+  for (const word of words) {
+    const start = sentence.indexOf(word, from);
+    starts.push(start);
+    from = start + word.length;
+  }
+  let lead = sentence.slice(0, starts[0]).trim();
+  return words.map((word, i) => {
+    const gap = sentence.slice((starts[i] ?? 0) + word.length, starts[i + 1] ?? sentence.length);
+    const space = i + 1 < words.length ? gap.search(/\s\S*$/u) : -1;
+    const shown = `${lead}${word}${(space < 0 ? gap : gap.slice(0, space)).trim()}`;
+    lead = space < 0 ? "" : gap.slice(space + 1);
+    return shown;
+  });
+}
+
 /** NFC and lower case, so a composed and a decomposed accent, a capital, or either apostrophe, is the same word. */
 function normalize(word: string): string {
   return foldApostrophes(word.normalize("NFC")).toLocaleLowerCase();
@@ -13,8 +47,9 @@ function normalize(word: string): string {
  * does not mark every later word wrong.
  */
 export function compareDictation(typed: string, original: string, language: string): DictationResult {
-  const expected = wordsOf(original, language);
-  const given = wordsOf(typed, language);
+  const expected = dictationWords(original, language);
+  const given = dictationWords(typed, language);
+  const written = asWritten(original.normalize("NFC"), expected);
   const a = expected.map(normalize);
   const b = given.map(normalize);
 
@@ -35,7 +70,7 @@ export function compareDictation(typed: string, original: string, language: stri
   let j = 0;
   while (i < a.length || j < b.length) {
     if (i < a.length && j < b.length && a[i] === b[j]) {
-      tokens.push({ text: expected[i] ?? "", state: DICTATION_TOKEN_STATES.CORRECT });
+      tokens.push({ text: written[i] ?? "", state: DICTATION_TOKEN_STATES.CORRECT });
       i += 1;
       j += 1;
       continue;
@@ -45,12 +80,12 @@ export function compareDictation(typed: string, original: string, language: stri
     const bothLeft = i < a.length && j < b.length;
     if (bothLeft && skipExpected === skipGiven) {
       // Same slot, different word: the learner typed something else here.
-      tokens.push({ text: expected[i] ?? "", state: DICTATION_TOKEN_STATES.WRONG });
+      tokens.push({ text: written[i] ?? "", state: DICTATION_TOKEN_STATES.WRONG });
       tokens.push({ text: given[j] ?? "", state: DICTATION_TOKEN_STATES.EXTRA });
       i += 1;
       j += 1;
     } else if (i < a.length && (j >= b.length || skipExpected >= skipGiven)) {
-      tokens.push({ text: expected[i] ?? "", state: DICTATION_TOKEN_STATES.MISSING });
+      tokens.push({ text: written[i] ?? "", state: DICTATION_TOKEN_STATES.MISSING });
       i += 1;
     } else {
       tokens.push({ text: given[j] ?? "", state: DICTATION_TOKEN_STATES.EXTRA });

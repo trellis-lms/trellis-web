@@ -22,7 +22,6 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     assessmentSessions: [],
     sessionSequence: 1,
     assessmentAttempts: [],
-    suspendedLearners: [],
     activity: [INITIAL_ACTIVITY],
     activitySequence: 2,
     gradingSubmissions: [],

@@ -20,9 +20,10 @@ import {
   SESSION_PROCTORING as PROCTORING,
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
+  hasHandedIn,
+  paperToOpen,
   participantAttempt,
   participantReleasedAt,
-  participantResult,
   participationStatus,
   sessionMaximum,
   sessionParticipantProfile,
@@ -48,7 +49,6 @@ const MS_PER_MINUTE = 60_000;
 // Score bands for the card colour, as a share of the paper's maximum.
 const SCORE_BANDS = { GOOD: 0.8, FAIR: 0.5 } as const;
 
-const DONE = new Set<string>([P.SUBMITTED, P.PENDING, P.READY, P.RELEASED]);
 const STATUS_BADGES: Record<string, "neutral" | "info" | "success" | "warning" | "error"> = {
   [P.NOT_STARTED]: "neutral",
   [P.IN_PROGRESS]: "info",
@@ -56,6 +56,7 @@ const STATUS_BADGES: Record<string, "neutral" | "info" | "success" | "warning" |
   [P.PENDING]: "warning",
   [P.READY]: "success",
   [P.RELEASED]: "success",
+  [P.CHANGED]: "warning",
   [P.RESTRICTED]: "error",
   [P.ABSENT]: "neutral",
   [P.EXPIRED]: "warning",
@@ -94,18 +95,25 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
     const learner = sessionParticipantProfile(preview.model, session, p);
     if (!learner) return [];
     const status = participationStatus(preview.model, session, p);
+    const done = hasHandedIn(preview.model, session, p);
+    // After a retake the card keeps showing the paper that counts, not the unfinished one.
+    const result = done ? paperToOpen(preview.model, session, p) : null;
     return [
       {
         participant: p,
         learner,
         status,
-        attempt: participantAttempt(preview.model, session, p),
-        result: DONE.has(status) ? participantResult(preview.model, session, p) : null,
-        releasedAt: participantReleasedAt(preview.model, session, p),
+        done,
+        attempt: result?.attempt ?? participantAttempt(preview.model, session, p),
+        result,
+        releasedAt: participantReleasedAt(preview.model, session, {
+          ...p,
+          attemptId: result?.attempt.id ?? p.attemptId,
+        }),
       },
     ];
   });
-  const submitted = rows.filter((r) => DONE.has(r.status)).length;
+  const submitted = rows.filter((r) => r.done).length;
   const visible = rows
     .filter(
       (r) =>
@@ -114,11 +122,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
         `${r.learner.name} ${r.learner.email}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
     )
     // Submitted first, so the cards worth opening are on top.
-    .sort(
-      (a, b) =>
-        Number(DONE.has(b.status)) - Number(DONE.has(a.status)) ||
-        a.learner.name.localeCompare(b.learner.name),
-    );
+    .sort((a, b) => Number(b.done) - Number(a.done) || a.learner.name.localeCompare(b.learner.name));
   const flagged = rows.filter((r) => r.attempt && attemptIntegrity(r.attempt).needsReview).length;
   const cohorts = preview.model.teachingCohorts.filter((c) => rows.some((r) => r.learner.cohortId === c.id));
   return (
@@ -212,8 +216,7 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
 
           {visible.length ? (
             <ul className="grid min-w-0 items-start gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-              {visible.map(({ participant, learner, status, attempt, result, releasedAt }) => {
-                const done = DONE.has(status);
+              {visible.map(({ participant, learner, status, done, attempt, result, releasedAt }) => {
                 const minutes =
                   attempt?.startedAt && attempt.submittedAt
                     ? Math.max(
@@ -232,11 +235,12 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                         : "border-transparent bg-surface-sunken"
                     }`}
                   >
-                    <div className="flex min-w-0 items-start gap-3">
+                    {/* The status wraps below rather than cutting the name short on a phone. */}
+                    <div className="flex min-w-0 flex-wrap items-start gap-3">
                       <Avatar name={learner.name} size="md" />
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 basis-40">
                         <p className="flex min-w-0 items-center gap-2 font-semibold">
-                          <span className="truncate">{learner.name}</span>
+                          <span className="break-words">{learner.name}</span>
                           <ParticipantViaBadge via={learner.via} />
                         </p>
                         <p className="truncate text-xs text-fg-muted">
@@ -259,20 +263,19 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                           {isFinishedLate(attempt?.submittedAt, session.settings.dueAt) ? (
                             <Badge variant="warning" label={tHub("late")} />
                           ) : null}
-                          {result ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
+                          {/* The status badge above already says a paper is not released yet. */}
+                          {result && releasedAt ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
                         </p>
-                        <p className="flex items-baseline gap-2">
-                          {result && !result.pending ? (
-                            <>
-                              <span className={`text-2xl font-semibold ${scoreTone(result.score, maximum)}`}>
-                                {result.score}
-                              </span>
-                              <span className="text-sm text-fg-muted">/ {maximum}</span>
-                            </>
-                          ) : (
-                            <span className="text-sm text-fg-muted">{t("pending")}</span>
-                          )}
-                        </p>
+                        {result && !result.pending ? (
+                          <p className="flex items-baseline gap-2">
+                            <span className={`text-2xl font-semibold ${scoreTone(result.score, maximum)}`}>
+                              {result.score}
+                            </span>
+                            <span className="text-sm text-fg-muted">/ {maximum}</span>
+                          </p>
+                        ) : status === P.PENDING ? null : (
+                          <p className="text-sm text-fg-muted">{t("pending")}</p>
+                        )}
                         {fields.includes(CARD_FIELDS.TIMING) ? (
                           <dl className="grid grid-cols-2 gap-2 text-xs">
                             <div>

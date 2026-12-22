@@ -7,9 +7,12 @@ import type { QuestionPayload } from "@/entities/instructor/questions/questionAu
 export function QuestionPayloadView({
   payload,
   showAnswers,
+  points = payload.points,
 }: {
   payload: QuestionPayload;
   showAnswers: boolean;
+  /** What the question is worth where it is shown; the bank's own points outside an exam. */
+  points?: number;
 }) {
   const t = useTranslations("instructor.questions");
   const tLearning = useTranslations("learning");
@@ -42,7 +45,7 @@ export function QuestionPayloadView({
         </div>
         <div>
           <dt className="text-fg-muted">{t("points")}</dt>
-          <dd className="mt-1 font-medium">{t("pointsValue", { count: payload.points })}</dd>
+          <dd className="mt-1 font-medium">{t("pointsValue", { count: points })}</dd>
         </div>
         <div>
           <dt className="text-fg-muted">{t("difficulty")}</dt>

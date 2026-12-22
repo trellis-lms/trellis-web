@@ -29,7 +29,9 @@
   "runtime": {
     "personalClass": "Lớp",
     "chooseClass": "Chọn lớp",
-    "classRequired": "Chọn lớp đang hoạt động có thành viên. Hãy tạo lớp và mời học sinh trước.",
+    "classRequired": "Chọn lớp nhận đề để đặt thời gian và cách công bố điểm.",
+    "noClass": "Bạn chưa có lớp nào. Tạo lớp và mời học sinh rồi quay lại giao đề.",
+    "createClass": "Đến trang lớp của tôi",
     "dueAt": "Hạn nộp (tùy chọn)",
     "latePolicy": "Nộp muộn",
     "reject": "Từ chối sau hạn nộp",
@@ -49,7 +51,8 @@
     "explanations": "Giải thích đã công bố",
     "manual": "Câu trả lời được chấm thủ công",
     "response": "Câu trả lời {number}",
-    "saveNote": "Lưu câu trả lời trước khi rời trang. Nộp bài là chốt đáp án; làm lại được phép sẽ tạo lượt riêng.",
+    "startNote": "Nộp bài là chốt đáp án. Nếu được làm lại, mỗi lần là một lượt riêng.",
+    "saveNote": "Câu trả lời được lưu tự động. Nộp bài là chốt đáp án.",
     "save": "Lưu câu trả lời",
     "resume": "Kiểm tra / tiếp tục bài",
     "submit": "Nộp đáp án cuối cùng",
@@ -65,7 +68,8 @@
     "runtimeAnswers": "Một số câu trả lời không khớp câu hỏi đã công bố.",
     "runtimeLimit": "Đã đạt giới hạn số lượt làm.",
     "assign": "Giao đề đã công bố",
-    "history": "Lịch sử bài làm"
+    "history": "Lịch sử bài làm",
+    "unsaved": "Đang lưu câu trả lời…"
   },
   "import": {
     "back": "Về ngân hàng câu hỏi",

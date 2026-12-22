@@ -803,7 +803,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
 
 /** Shortly before "now", so the bell shows an exam reminder next to the one for the video lesson. */
 const QUIZ_REMINDED_AT = "2026-12-03T01:10:00Z";
-const QUIZ_REMINDER_TEXT = "Các em nhớ làm bài kiểm tra thứ Bảy nhé, cô sẽ chữa bài ngay sau hạn nộp.";
+const QUIZ_REMINDER_TEXT = "Cả lớp nhớ làm đề thứ Bảy nhé, mình sẽ chữa bài ngay sau hạn nộp.";
 
 // Minh Anh's second class: a released result, a quiz still to do and a test on the calendar.
 function addReadingClubRounds(

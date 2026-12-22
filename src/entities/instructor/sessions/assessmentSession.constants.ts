@@ -66,6 +66,8 @@ export const PARTICIPATION = {
   PENDING: "pending",
   READY: "ready",
   RELEASED: "released",
+  /** Regraded since the release: the student still sees the old result until it is released again. */
+  CHANGED: "changed",
   RESTRICTED: "restricted",
   ABSENT: "absent",
   INVALIDATED: "invalidated",
@@ -112,8 +114,6 @@ export const SESSION_CHECKS = {
   RESOURCES: "resources",
   DELIVERY: "delivery",
 } as const;
-
-export const SESSION_OPERATOR = "Noor Ali";
 
 export const SESSION_PROCTORING = { OFF: "off", SCREEN_EXIT: "screenExit" } as const;
 export const SESSION_GROUP_ORDER = { KEEP: "keep", ALL: "all", BY_SET: "bySet" } as const;

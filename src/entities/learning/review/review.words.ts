@@ -7,7 +7,8 @@ import {
   REVIEW_STATES,
   WORD_SORTS,
 } from "./review.constants";
-import { cardInDeck, effectiveDue, learnerLogs, normalizeAnswer, studyDayOf } from "./review.selectors";
+import { cardInDeck, effectiveDue, learnerLogs, studyDayOf } from "./review.selectors";
+import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { cardInTopic } from "./review.topics";
 import type {
   DayReviews,

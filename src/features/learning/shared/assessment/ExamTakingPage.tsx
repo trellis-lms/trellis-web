@@ -287,7 +287,13 @@ function ExamPaper({
               role="status"
               className={`text-xs ${work.error ? "text-danger" : work.saved ? "text-success" : "text-fg-muted"}`}
             >
-              {work.error ? tRuntime(work.error) : work.saved ? tRuntime("saved") : tRuntime("saveNote")}
+              {work.error
+                ? tRuntime(work.error)
+                : work.unsaved
+                  ? tRuntime("unsaved")
+                  : work.saved
+                    ? tRuntime("saved")
+                    : tRuntime("saveNote")}
             </p>
             <Button
               size="sm"

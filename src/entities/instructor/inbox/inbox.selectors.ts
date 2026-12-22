@@ -103,20 +103,26 @@ export function studentInbox(
       ),
     ),
   );
-  const released = results.flatMap((result) => {
-    const at = releases.get(result.attemptId);
-    return result.status === RESULT.RELEASED && at && at <= nowIso
-      ? [
-          {
-            id: itemId(INBOX_KINDS.RESULT_RELEASED, result.attemptId),
-            kind: INBOX_KINDS.RESULT_RELEASED,
-            at,
-            href: LEARNING_ROUTES.result(result.attemptId),
-            subject: result.name,
-            context: result.className,
-          },
-        ]
-      : [];
+  // One release action stamps every attempt it publishes with the same time, so a student hears once
+  // per round per release, and lands on the attempt whose score counts.
+  const releasedAt = new Map(
+    results.flatMap((result) => {
+      const at = releases.get(result.attemptId);
+      return result.status === RESULT.RELEASED && at && at <= nowIso
+        ? [[`${result.roundId}:${at}`, { result, at }] as const]
+        : [];
+    }),
+  );
+  const released = [...releasedAt].map<InboxItem>(([ref, { result, at }]) => {
+    const counted = results.find((item) => item.roundId === result.roundId && item.isCounted) ?? result;
+    return {
+      id: itemId(INBOX_KINDS.RESULT_RELEASED, ref),
+      kind: INBOX_KINDS.RESULT_RELEASED,
+      at,
+      href: LEARNING_ROUTES.result(counted.attemptId),
+      subject: result.name,
+      context: result.className,
+    };
   });
   const reminders = [
     ...model.videoAssignments.flatMap((assignment) =>

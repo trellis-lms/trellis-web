@@ -20,14 +20,14 @@
   "library": {
     "eyebrow": "Học từ video thật",
     "title": "Dán link YouTube và học từng câu",
-    "description": "Xem video kèm transcript bấm được, rồi nhại theo, chép chính tả và lưu từ ngay từ những câu bạn vừa nghe.",
+    "description": "Xem video kèm lời thoại bấm được, rồi nói theo, chép chính tả và lưu từ ngay từ những câu bạn vừa nghe.",
     "linkLabel": "Link YouTube",
     "linkPlaceholder": "https://www.youtube.com/watch?v=...",
     "start": "Bắt đầu học",
     "formats": "Nhận link watch, youtu.be, Shorts, embed hoặc mã video 11 ký tự.",
     "highlights": {
-      "transcript": "Transcript bấm được",
-      "shadowing": "Nhại theo và ghi âm",
+      "transcript": "Lời thoại bấm được",
+      "shadowing": "Nói theo và ghi âm",
       "dictation": "Chép chính tả có chấm"
     },
     "languageLabel": "Ngôn ngữ nói trong video",
@@ -75,8 +75,8 @@
     "title": "Ba cách luyện một câu",
     "shadowing": {
       "tag": "Nói",
-      "title": "Nhại theo (shadowing)",
-      "body": "Nghe một câu, nhại lại ngay sau đó, ghi âm giọng mình rồi so với bản gốc."
+      "title": "Nói theo (shadowing)",
+      "body": "Nghe một câu, nói lại ngay sau đó, ghi âm giọng mình rồi so với bản gốc."
     },
     "dictation": {
       "tag": "Nghe",
@@ -126,7 +126,7 @@
     "upstreamBlocked": {
       "title": "YouTube đang giới hạn yêu cầu",
       "description": "Lần này chưa lấy được phụ đề. Hãy thử lại sau, hoặc chọn một cách bên dưới.",
-      "useComputer": "Không lấy được transcript trên thiết bị này. Vui lòng dùng PC/Laptop cho chức năng này."
+      "useComputer": "Không lấy được lời thoại trên thiết bị này. Vui lòng dùng PC/Laptop cho chức năng này."
     },
     "upload": "Tải phụ đề lên (.vtt hoặc .srt)",
     "watchOnly": "Xem với phụ đề YouTube",
@@ -179,17 +179,17 @@
   "study": {
     "credit": "{channel} · {license} · {attribution}",
     "excerpt": "Đoạn mẫu {from} - {to}",
-    "reload": "Tải lại transcript",
-    "reloading": "Đang tải transcript…"
+    "reload": "Tải lại lời thoại",
+    "reloading": "Đang tải lời thoại…"
   },
   "watchOnly": {
     "title": "Chế độ chỉ xem",
-    "description": "Bạn đang xem với phụ đề của chính YouTube. Transcript, nhại theo, chép chính tả và công cụ từ vựng cần phụ đề trong ứng dụng, nên được tắt cho video này."
+    "description": "Bạn đang xem với phụ đề của chính YouTube. Lời thoại, nói theo, chép chính tả và công cụ từ vựng cần phụ đề trong ứng dụng, nên được tắt cho video này."
   },
   "summary": {
-    "title": "Phiên học này",
+    "title": "Lượt học này",
     "labels": {
-      "shadowed": "Đã nhại",
+      "shadowed": "Đã nói theo",
       "dictation": "Chính tả",
       "words": "Từ đã lưu",
       "time": "Thời gian"
@@ -199,7 +199,7 @@
     "percent": "{percent}%"
   },
   "tabs": {
-    "transcript": "Transcript",
+    "transcript": "Lời thoại",
     "notes": "Ghi chú",
     "words": "Từ vựng",
     "practice": "Luyện tập",
@@ -207,7 +207,7 @@
     "history": "Lịch sử"
   },
   "transcript": {
-    "label": "Transcript",
+    "label": "Lời thoại",
     "seekTo": "Nhảy tới {time}",
     "wordPopover": "Từ: {word}",
     "emptyTitle": "Track này chưa có phụ đề",
@@ -225,10 +225,10 @@
     "replay": "Phát lại câu này"
   },
   "shadowing": {
-    "stepsLabel": "Các bước nhại theo",
+    "stepsLabel": "Các bước nói theo",
     "steps": {
       "listen": "Nghe",
-      "repeat": "Nhại",
+      "repeat": "Nói theo",
       "compare": "So sánh"
     },
     "listenHint": "Nghe kỹ nhịp điệu và trọng âm. Chọn số lần muốn nghe.",
@@ -248,8 +248,8 @@
     "recorder": {
       "denied": "Micro đang bị chặn cho trang này. Hãy cho phép trong cài đặt trình duyệt, hoặc tiếp tục mà không ghi âm.",
       "noDevice": "Không tìm thấy micro. Hãy cắm micro, hoặc tiếp tục mà không ghi âm.",
-      "failed": "Không bắt đầu ghi được. Bạn vẫn có thể nghe và nhại mà không ghi âm.",
-      "unsupported": "Trình duyệt này không ghi âm được, nhưng bạn vẫn nghe và nhại như bình thường."
+      "failed": "Không bắt đầu ghi được. Bạn vẫn có thể nghe và nói theo mà không ghi âm.",
+      "unsupported": "Trình duyệt này không ghi âm được, nhưng bạn vẫn nghe và nói theo như bình thường."
     },
     "hearOriginal": "Nghe bản gốc",
     "hearMine": "Nghe bản của tôi",
@@ -311,7 +311,7 @@
   },
   "words": {
     "emptyTitle": "Chưa lưu từ nào",
-    "emptyDescription": "Bấm vào một từ trong transcript rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian khi trang này còn mở.",
+    "emptyDescription": "Bấm vào một từ trong lời thoại rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian khi trang này còn mở.",
     "count": "{count} từ",
     "review": "Ôn theo flashcard",
     "noMeaning": "Chưa ghi nghĩa",
@@ -395,7 +395,7 @@
     "saved": "Đã có bản dịch lưu sẵn",
     "server": "Dịch trên máy chủ",
     "serverStatus": {
-      "pending": "Máy chủ đang dịch transcript, chỉ mất ít phút…",
+      "pending": "Máy chủ đang dịch lời thoại, chỉ mất ít phút…",
       "requestError": "Không gửi được yêu cầu dịch. Hãy thử lại.",
       "retry": "Thử lại",
       "failed": {
@@ -417,14 +417,14 @@
     "seekTo": "Tua đến {time}",
     "remove": "Bỏ lưu",
     "emptyTitle": "Chưa có câu nào được lưu",
-    "emptyDescription": "Lưu câu từ transcript (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây."
+    "emptyDescription": "Lưu câu từ lời thoại (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây."
   },
   "practiceHistory": {
     "loading": "Đang tải bài đã luyện",
     "errorTitle": "Không tải được bài đã luyện của bạn",
     "retry": "Thử lại",
     "emptyTitle": "Chưa có bài luyện nào",
-    "emptyDescription": "Làm một bài nhại giọng, nghe chép hoặc điền từ, câu trả lời gần nhất của mỗi câu sẽ hiện ở đây.",
+    "emptyDescription": "Làm một bài nói theo, nghe chép hoặc điền từ, câu trả lời gần nhất của mỗi câu sẽ hiện ở đây.",
     "recentEmptyDescription": "Làm một bài tập trong bất kỳ video nào, các câu trả lời gần đây sẽ hiện ở đây.",
     "recentTitle": "Luyện tập gần đây",
     "count": "{count, plural, other {Đã luyện # câu}}",
@@ -435,7 +435,7 @@
     "kinds": {
       "FILL_BLANK": "Điền từ",
       "DICTATION": "Nghe chép",
-      "SHADOWING": "Nhại giọng"
+      "SHADOWING": "Nói theo"
     },
     "title": "Bài đã luyện của tôi"
   }

@@ -17,7 +17,6 @@ import type {
   RecordAttemptCommand,
 } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSession.types";
-import type { LearnerCommand } from "@/entities/instructor/learners/learnerManagement.types";
 
 import { createContext, useContext } from "react";
 import type {
@@ -111,7 +110,6 @@ export type InstructorContextValue = {
   deleteSelfStudySet: (setId: string) => InstructorResult;
   recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
-  applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;
   persona: InstructorPersona;
   reset: () => void;
@@ -119,6 +117,7 @@ export type InstructorContextValue = {
   startBlank: () => void;
   /** Hides the home's getting-started card for the signed-in person in that role. */
   hideStartGuide: (role: StartGuideRole) => void;
+  markWelcomeSeen: (role: StartGuideRole) => void;
   generation: number;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
   newQuestionDraft: (area?: ContentArea) => QuestionFormDraft;
