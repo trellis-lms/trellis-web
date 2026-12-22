@@ -122,7 +122,21 @@
     "openInvites": "{count} 个有效",
     "courseTitle": "关联课程",
     "videosFinished": "已完成 {done}/{total} 个视频",
-    "notGiven": "未布置"
+    "notGiven": "未布置",
+    "firstSteps": {
+      "create": {
+        "title": "创建班级",
+        "note": "填写班级名称、科目和上课时间。"
+      },
+      "invite": {
+        "title": "发送邀请码",
+        "note": "学生输入简短邀请码即可自行加入。"
+      },
+      "assign": {
+        "title": "布置任务",
+        "note": "给全班布置试卷或视频课。"
+      }
+    }
   },
   "enrollment": {
     "title": "加入班级",
@@ -186,7 +200,41 @@
     "classesEmpty": "还没有班级。创建班级并把邀请码发给学生。",
     "classStudents": "{count} 名学生",
     "classPending": "{count} 份待批改",
-    "loading": "正在加载主页"
+    "loading": "正在加载主页",
+    "start": {
+      "title": "开始在 Trellis 上教学",
+      "description": "五步让第一个班级运转起来。完成后每一步会自动打勾。",
+      "progress": "已完成 {done}/{total} 步",
+      "done": "已完成",
+      "hide": "隐藏指南",
+      "steps": {
+        "class": {
+          "title": "创建班级",
+          "description": "填写班级名称、科目和上课时间。",
+          "action": "创建班级"
+        },
+        "invite": {
+          "title": "邀请学生",
+          "description": "发送简短的邀请码，学生可自行加入。",
+          "action": "获取邀请码"
+        },
+        "exam": {
+          "title": "编写试卷",
+          "description": "粘贴或输入试题，Trellis 会拆分成题目。",
+          "action": "编写试卷"
+        },
+        "assign": {
+          "title": "布置给班级",
+          "description": "设置开放时间、截止时间和成绩公布方式。",
+          "action": "布置试卷"
+        },
+        "video": {
+          "title": "添加视频课",
+          "description": "粘贴 YouTube 链接，选择重点句子和词语。",
+          "action": "添加视频"
+        }
+      }
+    }
   },
   "remind": {
     "open": "提醒 {count} 人",

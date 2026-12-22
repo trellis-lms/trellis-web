@@ -41,6 +41,7 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     exerciseAttempts: [],
     sentenceCardSettings: [],
     reviewGuideSeen: [],
+    startGuideHidden: [],
     reviewGameRuns: [],
     selfStudySets: [],
     selfStudyRuns: [],
@@ -58,6 +59,11 @@ export function createInstructorModel(
   const taught = addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
   const story = addVideoLessonStory(addClassroomStory(taught, owner), owner);
   return { ...story, ...createSelfStudyStory(), messaging: createMessagingState(story.teachingCohorts) };
+}
+
+/** A store with no sample at all: what a brand-new teacher and their students start from. */
+export function createBlankInstructorModel(contentNamespace: string): InstructorModel {
+  return emptyInstructorModel(contentNamespace);
 }
 
 export function createGuestInstructorModel(): InstructorModel {

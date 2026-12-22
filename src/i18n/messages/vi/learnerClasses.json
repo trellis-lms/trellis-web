@@ -23,7 +23,36 @@
     "seeResults": "Tất cả kết quả",
     "classesTitle": "Lớp của tôi",
     "seeClasses": "Tất cả lớp",
-    "waiting": "Chờ kết quả"
+    "waiting": "Chờ kết quả",
+    "start": {
+      "title": "Bắt đầu học trên Trellis",
+      "description": "Bạn có thể tự học ngay, kể cả khi chưa có lớp. Mỗi bước tự đánh dấu khi bạn làm xong.",
+      "progress": "Xong {done}/{total} bước",
+      "done": "Đã xong",
+      "hide": "Ẩn hướng dẫn",
+      "steps": {
+        "join": {
+          "title": "Vào lớp của giáo viên",
+          "description": "Nhập mã mời giáo viên gửi cho bạn.",
+          "action": "Nhập mã mời"
+        },
+        "video": {
+          "title": "Học một video",
+          "description": "Dán link YouTube để nghe, đọc phụ đề và luyện nói.",
+          "action": "Mở video"
+        },
+        "words": {
+          "title": "Lưu từ để ôn",
+          "description": "Từ lưu khi xem video thành thẻ ôn theo lịch.",
+          "action": "Xem thẻ ôn"
+        },
+        "practice": {
+          "title": "Tự soạn bài ôn",
+          "description": "Gõ câu hỏi của riêng bạn rồi luyện bằng thẻ và trò chơi.",
+          "action": "Soạn bài ôn"
+        }
+      }
+    }
   },
   "list": {
     "title": "Lớp của tôi",

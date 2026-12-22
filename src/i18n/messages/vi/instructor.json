@@ -3,6 +3,7 @@
   "screen": "Trạng thái màn hình",
   "outcome": "Kết quả lưu tiếp theo",
   "resetSample": "Đặt lại dữ liệu mẫu",
+  "startBlank": "Xem như tài khoản mới",
   "retry": "Thử lại",
   "personas": {
     "instructor": "Giáo viên · Academy",
@@ -478,7 +479,26 @@
     "noRoundsNote": "Giao một đề thi cho lớp của học sinh, bài làm sẽ hiện ở đây.",
     "videosTitle": "Bài học video",
     "noVideos": "Chưa được giao bài học video nào",
-    "noVideosNote": "Giao một bài học video cho lớp của học sinh để theo dõi tiến độ ở đây."
+    "noVideosNote": "Giao một bài học video cho lớp của học sinh để theo dõi tiến độ ở đây.",
+    "firstUse": {
+      "title": "Chưa có học sinh nào",
+      "note": "Học sinh hiện ở đây khi các em vào lớp bằng mã mời của bạn.",
+      "action": "Tới lớp của tôi",
+      "steps": {
+        "class": {
+          "title": "Tạo lớp",
+          "note": "Mỗi lớp có mã mời riêng."
+        },
+        "invite": {
+          "title": "Gửi mã mời",
+          "note": "Học sinh nhập mã để vào lớp, không cần bạn duyệt."
+        },
+        "follow": {
+          "title": "Theo dõi",
+          "note": "Xem bài làm, điểm và tiến độ video của từng em."
+        }
+      }
+    }
   },
   "activity": {
     "title": "Nhật ký giảng dạy",
@@ -1058,6 +1078,20 @@
       "teacherGraded": "Giáo viên chấm",
       "showExplanation": "Hiện giải thích",
       "hideExplanation": "Ẩn giải thích"
+    },
+    "firstSteps": {
+      "write": {
+        "title": "Soạn đề",
+        "note": "Dán hoặc gõ đề, Trellis tách thành từng câu và tính điểm."
+      },
+      "check": {
+        "title": "Xem lại",
+        "note": "Sửa đáp án, điểm từng câu và thử làm như học sinh."
+      },
+      "assign": {
+        "title": "Giao cho lớp",
+        "note": "Chọn giờ mở, hạn nộp và cách công bố điểm."
+      }
     }
   },
   "attemptRecord": {

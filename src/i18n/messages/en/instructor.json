@@ -3,6 +3,7 @@
   "screen": "Page state",
   "outcome": "Next save result",
   "resetSample": "Reset sample data",
+  "startBlank": "View as a new account",
   "retry": "Try again",
   "personas": {
     "instructor": "Teacher · Academy",
@@ -478,7 +479,26 @@
     "noRoundsNote": "Assign an exam to one of this student's classes and their work shows here.",
     "videosTitle": "Video lessons",
     "noVideos": "No video lessons yet",
-    "noVideosNote": "Assign a video lesson to one of this student's classes to follow their progress here."
+    "noVideosNote": "Assign a video lesson to one of this student's classes to follow their progress here.",
+    "firstUse": {
+      "title": "No students yet",
+      "note": "Students show here once they join a class with your invite code.",
+      "action": "Go to my classes",
+      "steps": {
+        "class": {
+          "title": "Create a class",
+          "note": "Each class has its own invite code."
+        },
+        "invite": {
+          "title": "Send the invite code",
+          "note": "Students enter it to join, with no approval needed."
+        },
+        "follow": {
+          "title": "Follow them",
+          "note": "See each student's hand-ins, scores and video progress."
+        }
+      }
+    }
   },
   "activity": {
     "title": "Teaching activity",
@@ -1058,6 +1078,20 @@
       "teacherGraded": "Graded by the teacher",
       "showExplanation": "Show explanation",
       "hideExplanation": "Hide explanation"
+    },
+    "firstSteps": {
+      "write": {
+        "title": "Write the exam",
+        "note": "Paste or type it; Trellis splits it into questions and points."
+      },
+      "check": {
+        "title": "Check it",
+        "note": "Fix answers and points, and try it as a student."
+      },
+      "assign": {
+        "title": "Assign it to a class",
+        "note": "Pick when it opens, the due date and how scores are released."
+      }
     }
   },
   "attemptRecord": {

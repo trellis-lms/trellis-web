@@ -122,7 +122,21 @@
     "openInvites": "{count} valid",
     "courseTitle": "Linked course",
     "videosFinished": "{done}/{total} videos finished",
-    "notGiven": "None given"
+    "notGiven": "None given",
+    "firstSteps": {
+      "create": {
+        "title": "Create a class",
+        "note": "Give it a name, a subject and a schedule."
+      },
+      "invite": {
+        "title": "Send the invite code",
+        "note": "Students enter the short code to join by themselves."
+      },
+      "assign": {
+        "title": "Assign work",
+        "note": "Give the class an exam or a video lesson."
+      }
+    }
   },
   "enrollment": {
     "title": "Join a class",
@@ -186,7 +200,41 @@
     "classesEmpty": "No classes yet. Create one and send students the invite code.",
     "classStudents": "{count, plural, one {# student} other {# students}}",
     "classPending": "{count} to mark",
-    "loading": "Loading your home"
+    "loading": "Loading your home",
+    "start": {
+      "title": "Start teaching on Trellis",
+      "description": "Five steps to get your first class running. Each step ticks itself off when you finish it.",
+      "progress": "{done}/{total} steps done",
+      "done": "Done",
+      "hide": "Hide guide",
+      "steps": {
+        "class": {
+          "title": "Create a class",
+          "description": "Give it a name, a subject and a schedule.",
+          "action": "Create class"
+        },
+        "invite": {
+          "title": "Invite students",
+          "description": "Send a short invite code so students join by themselves.",
+          "action": "Get invite code"
+        },
+        "exam": {
+          "title": "Write an exam",
+          "description": "Paste or type it; Trellis splits it into questions.",
+          "action": "Write exam"
+        },
+        "assign": {
+          "title": "Assign it to a class",
+          "description": "Pick when it opens, the due date and how scores are released.",
+          "action": "Assign exam"
+        },
+        "video": {
+          "title": "Add a video lesson",
+          "description": "Paste a YouTube link, pick key sentences and words.",
+          "action": "Add video"
+        }
+      }
+    }
   },
   "remind": {
     "open": "Remind {count, plural, one {# student} other {# students}}",

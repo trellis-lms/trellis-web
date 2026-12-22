@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { FirstUse } from "@/features/learning/shared/onboarding/FirstUse";
 import { Icon } from "@astryxdesign/core/Icon";
 import {
   DEFAULT_LESSON_FILTER,
@@ -92,22 +93,16 @@ export function VideoLessonsPage() {
           </section>
         </>
       ) : (
-        <div className="flex min-w-0 flex-col gap-6">
-          <EmptyState title={t("emptyTitle")} description={t("emptyNote")} actions={create} />
-          <ol className="grid gap-3 md:grid-cols-3">
-            {FIRST_STEPS.map((step, index) => (
-              <li key={step} className="flex gap-3 rounded-card border border-border bg-surface p-4">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-info-subtle text-sm font-semibold">
-                  {index + 1}
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-semibold">{t(`steps.${step}.title`)}</span>
-                  <span className="mt-1 block text-sm text-fg-muted">{t(`steps.${step}.note`)}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <FirstUse
+          title={t("emptyTitle")}
+          description={t("emptyNote")}
+          action={create}
+          steps={FIRST_STEPS.map((step) => ({
+            key: step,
+            title: t(`steps.${step}.title`),
+            note: t(`steps.${step}.note`),
+          }))}
+        />
       )}
     </div>
   );

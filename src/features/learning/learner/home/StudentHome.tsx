@@ -17,6 +17,7 @@ import { JoinClassForm } from "../classes/JoinClassForm";
 import { StudentStatTiles } from "../classes/StudentStatTiles";
 import { isOpenRound } from "../classes/studentClasses.utils";
 import { useStudentClasses } from "../classes/useStudentClasses";
+import { isStudentGuideOpen, StudentStartGuide } from "./StudentStartGuide";
 
 const TO_DO_LIMIT = 5;
 const UPCOMING_LIMIT = 3;
@@ -35,6 +36,9 @@ export function StudentHome() {
   const open = rounds.filter(isOpenRound);
   const upcoming = rounds.filter((round) => round.status === STATUS.UPCOMING);
   const recent = results.slice(0, RESULTS_LIMIT);
+  const guideOpen = isStudentGuideOpen(preview, classes.length);
+  // A student with no class and no hand-in has only zeros to count; the guide stands in for them.
+  const showTiles = !guideOpen || classes.length > 0 || results.length > 0;
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -49,7 +53,9 @@ export function StudentHome() {
         </span>
       </header>
 
-      <StudentStatTiles figures={figures} />
+      {guideOpen ? <StudentStartGuide preview={preview} classCount={classes.length} /> : null}
+
+      {showTiles ? <StudentStatTiles figures={figures} /> : null}
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">

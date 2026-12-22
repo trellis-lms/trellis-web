@@ -23,7 +23,36 @@
     "seeResults": "全部成绩",
     "classesTitle": "我的班级",
     "seeClasses": "全部班级",
-    "waiting": "等待成绩"
+    "waiting": "等待成绩",
+    "start": {
+      "title": "开始在 Trellis 上学习",
+      "description": "即使还没有班级，你也可以马上自学。完成后每一步会自动打勾。",
+      "progress": "已完成 {done}/{total} 步",
+      "done": "已完成",
+      "hide": "隐藏指南",
+      "steps": {
+        "join": {
+          "title": "加入老师的班级",
+          "description": "输入老师发给你的邀请码。",
+          "action": "输入邀请码"
+        },
+        "video": {
+          "title": "学习一个视频",
+          "description": "粘贴 YouTube 链接，听、读字幕并练习口语。",
+          "action": "打开视频"
+        },
+        "words": {
+          "title": "保存词语来复习",
+          "description": "看视频时保存的词会按计划变成复习卡片。",
+          "action": "查看复习卡片"
+        },
+        "practice": {
+          "title": "自己编写练习",
+          "description": "输入你自己的问题，再用卡片和游戏练习。",
+          "action": "编写练习"
+        }
+      }
+    }
   },
   "list": {
     "title": "我的班级",

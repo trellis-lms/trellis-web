@@ -29,7 +29,8 @@ export function InstructorPreviewEnvironment({ children, messages }: Environment
 }
 /**
  * The sample opens with the most data and full manage rights, so there is nothing to switch: the one
- * control left is a quiet reset, because the sample is saved in this browser and edits persist.
+ * controls left are a quiet reset, because the sample is saved in this browser and edits persist, and an
+ * empty start, to see the screens a brand-new teacher and student meet.
  */
 function Workspace({ children }: { children: ReactNode }) {
   const t = useTranslations("instructor");
@@ -50,7 +51,8 @@ function Workspace({ children }: { children: ReactNode }) {
         {children}
       </div>
       {isFocus ? null : (
-        <div className="flex justify-end">
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button size="sm" variant="ghost" label={t("startBlank")} onClick={preview.startBlank} />
           <Button size="sm" variant="ghost" label={t("resetSample")} onClick={preview.reset} />
         </div>
       )}

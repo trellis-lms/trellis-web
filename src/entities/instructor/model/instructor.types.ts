@@ -66,6 +66,8 @@ export type InstructorModel = {
   sentenceCardSettings: SentenceCardSettings[];
   /** Learners who have seen the first-visit guide of Review (a backend setting later). */
   reviewGuideSeen: string[];
+  /** Start-guide keys (`<role>:<id>`) whose owner hid the home's getting-started card. */
+  startGuideHidden: string[];
   reviewGameRuns: ReviewGameRun[];
   /** Sets students wrote to practise alone; private to their author, never in a gradebook. */
   selfStudySets: SelfStudySet[];

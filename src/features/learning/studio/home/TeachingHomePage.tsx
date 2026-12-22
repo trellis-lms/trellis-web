@@ -23,6 +23,7 @@ import { RoundRow } from "../assessments/catalog/RoundRow";
 import { isLiveRound, teacherExams, type RoundSummary } from "../assessments/catalog/examCatalog.utils";
 import { classInsights } from "../groups/classes/classInsights.utils";
 import { useOptionalInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { isTeacherGuideOpen, TeacherStartGuide } from "./TeacherStartGuide";
 
 const ROUNDS_LIMIT = 5;
 const LESSONS_LIMIT = 4;
@@ -72,6 +73,9 @@ export function TeachingHomePage() {
     overdue: lessons.reduce((sum, item) => sum + item.overdue, 0),
   };
   const name = user?.displayName;
+  const guideOpen = isTeacherGuideOpen(preview);
+  // A brand-new teacher has only zeros to count, so the guide takes the tiles' place until something moves.
+  const showTiles = !guideOpen || Object.values(values).some(Boolean);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -102,25 +106,29 @@ export function TeachingHomePage() {
         </span>
       </header>
 
-      <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {TILES.map((tile) => (
-          <Link
-            key={tile.key}
-            href={tile.href}
-            className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-fast hover:border-border-strong"
-          >
-            <span
-              className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tile.tone}`}
+      {guideOpen ? <TeacherStartGuide preview={preview} /> : null}
+
+      {showTiles ? (
+        <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {TILES.map((tile) => (
+            <Link
+              key={tile.key}
+              href={tile.href}
+              className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-fast hover:border-border-strong"
             >
-              <Icon icon={tile.icon} size="sm" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-xl leading-tight font-semibold">{values[tile.key]}</span>
-              <span className="block text-xs leading-snug text-fg-muted">{t(`stats.${tile.key}`)}</span>
-            </span>
-          </Link>
-        ))}
-      </section>
+              <span
+                className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tile.tone}`}
+              >
+                <Icon icon={tile.icon} size="sm" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xl leading-tight font-semibold">{values[tile.key]}</span>
+                <span className="block text-xs leading-snug text-fg-muted">{t(`stats.${tile.key}`)}</span>
+              </span>
+            </Link>
+          ))}
+        </section>
+      ) : null}
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">

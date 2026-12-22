@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   createInstructorModel,
   createGuestInstructorModel,
+  createBlankInstructorModel,
 } from "@/entities/instructor/model/instructor.fixtures";
 import { recordModelActivity } from "@/entities/instructor/learners/learnerManagement.preview";
 import {
@@ -108,6 +109,16 @@ export function useInstructorModel() {
     if (result.ok && result.model) commit(result.model, commandActor);
     return result;
   }
+  /** Swaps the whole sample, the saved copy included, as the reset and "new account" controls do. */
+  function replace(next: InstructorModel) {
+    clearInstructorSnapshot();
+    setClassNow(CLASS_CLOCKS.INITIAL);
+    setSelectedBanks(EMPTY_BANKS);
+    current.current = next;
+    setModelState(next);
+    setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
+    invalidate();
+  }
   return {
     classNow,
     setClassNow,
@@ -126,16 +137,8 @@ export function useInstructorModel() {
     getNow: () => clock.current,
     getActor,
     getGeneration: () => epoch.current,
-    reset: () => {
-      clearInstructorSnapshot();
-      setClassNow(CLASS_CLOCKS.INITIAL);
-      const next = createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX));
-      setSelectedBanks(EMPTY_BANKS);
-      current.current = next;
-      setModelState(next);
-      setOutcome(INSTRUCTOR_OUTCOMES.SUCCESS);
-      invalidate();
-    },
+    reset: () => replace(createInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX))),
+    startBlank: () => replace(createBlankInstructorModel(randomId(MOCK_CONTENT_NAMESPACE_PREFIX))),
   };
 }
 export type InstructorPreviewStore = ReturnType<typeof useInstructorModel>;

@@ -122,7 +122,21 @@
     "openInvites": "{count} còn hiệu lực",
     "courseTitle": "Khóa học liên kết",
     "videosFinished": "Xong {done}/{total} video",
-    "notGiven": "Chưa giao"
+    "notGiven": "Chưa giao",
+    "firstSteps": {
+      "create": {
+        "title": "Tạo lớp",
+        "note": "Đặt tên, môn và lịch học cho lớp."
+      },
+      "invite": {
+        "title": "Gửi mã mời",
+        "note": "Học sinh nhập mã ngắn để tự vào lớp."
+      },
+      "assign": {
+        "title": "Giao bài",
+        "note": "Giao đề hoặc bài học video cho cả lớp."
+      }
+    }
   },
   "enrollment": {
     "title": "Tham gia lớp",
@@ -186,7 +200,41 @@
     "classesEmpty": "Chưa có lớp nào. Tạo lớp rồi gửi mã mời cho học sinh.",
     "classStudents": "{count} học sinh",
     "classPending": "{count} bài chờ chấm",
-    "loading": "Đang tải trang chủ"
+    "loading": "Đang tải trang chủ",
+    "start": {
+      "title": "Bắt đầu dạy trên Trellis",
+      "description": "Năm bước để lớp đầu tiên chạy được. Mỗi bước tự đánh dấu khi bạn làm xong.",
+      "progress": "Xong {done}/{total} bước",
+      "done": "Đã xong",
+      "hide": "Ẩn hướng dẫn",
+      "steps": {
+        "class": {
+          "title": "Tạo lớp",
+          "description": "Đặt tên lớp, môn và lịch học.",
+          "action": "Tạo lớp"
+        },
+        "invite": {
+          "title": "Mời học sinh",
+          "description": "Gửi mã mời ngắn để học sinh tự vào lớp.",
+          "action": "Lấy mã mời"
+        },
+        "exam": {
+          "title": "Soạn đề thi",
+          "description": "Dán hoặc gõ đề, Trellis tách thành từng câu.",
+          "action": "Soạn đề"
+        },
+        "assign": {
+          "title": "Giao đề cho lớp",
+          "description": "Chọn giờ mở, hạn nộp và cách công bố điểm.",
+          "action": "Giao đề"
+        },
+        "video": {
+          "title": "Thêm bài học video",
+          "description": "Dán link YouTube, chọn câu và từ quan trọng.",
+          "action": "Thêm video"
+        }
+      }
+    }
   },
   "remind": {
     "open": "Nhắc {count} em",

@@ -3,6 +3,7 @@
   "screen": "页面状态",
   "outcome": "下一次保存结果",
   "resetSample": "重置示例数据",
+  "startBlank": "以新账号查看",
   "retry": "重试",
   "personas": {
     "instructor": "教师 · Academy",
@@ -478,7 +479,26 @@
     "noRoundsNote": "给该学生所在班级布置考试后，作答会显示在这里。",
     "videosTitle": "视频课",
     "noVideos": "尚未布置视频课",
-    "noVideosNote": "给该学生所在班级布置视频课后，可在这里跟进进度。"
+    "noVideosNote": "给该学生所在班级布置视频课后，可在这里跟进进度。",
+    "firstUse": {
+      "title": "还没有学生",
+      "note": "学生用你的邀请码加入班级后会显示在这里。",
+      "action": "前往我的班级",
+      "steps": {
+        "class": {
+          "title": "创建班级",
+          "note": "每个班级都有自己的邀请码。"
+        },
+        "invite": {
+          "title": "发送邀请码",
+          "note": "学生输入邀请码即可加入，无需你批准。"
+        },
+        "follow": {
+          "title": "跟进",
+          "note": "查看每个学生的作答、成绩和视频进度。"
+        }
+      }
+    }
   },
   "activity": {
     "title": "教学活动记录",
@@ -1058,6 +1078,20 @@
       "teacherGraded": "由老师批改",
       "showExplanation": "显示解析",
       "hideExplanation": "隐藏解析"
+    },
+    "firstSteps": {
+      "write": {
+        "title": "编写试卷",
+        "note": "粘贴或输入试题，Trellis 会拆分题目并计分。"
+      },
+      "check": {
+        "title": "检查",
+        "note": "修改答案和分值，并以学生身份试做。"
+      },
+      "assign": {
+        "title": "布置给班级",
+        "note": "设置开放时间、截止时间和成绩公布方式。"
+      }
     }
   },
   "attemptRecord": {

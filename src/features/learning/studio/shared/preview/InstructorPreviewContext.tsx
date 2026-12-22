@@ -1,4 +1,5 @@
 "use client";
+import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
 
 import type {
   SaveSelfStudySetCommand,
@@ -114,6 +115,10 @@ export type InstructorContextValue = {
   model: InstructorModel;
   persona: InstructorPersona;
   reset: () => void;
+  /** Empties the sample, so the screens show what a brand-new teacher and student see. */
+  startBlank: () => void;
+  /** Hides the home's getting-started card for the signed-in person in that role. */
+  hideStartGuide: (role: StartGuideRole) => void;
   generation: number;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
   newQuestionDraft: (area?: ContentArea) => QuestionFormDraft;

@@ -23,7 +23,36 @@
     "seeResults": "All results",
     "classesTitle": "My classes",
     "seeClasses": "All classes",
-    "waiting": "Awaiting result"
+    "waiting": "Awaiting result",
+    "start": {
+      "title": "Start learning on Trellis",
+      "description": "You can study on your own right away, even without a class. Each step ticks itself off when you finish it.",
+      "progress": "{done}/{total} steps done",
+      "done": "Done",
+      "hide": "Hide guide",
+      "steps": {
+        "join": {
+          "title": "Join your teacher's class",
+          "description": "Enter the invite code your teacher sent you.",
+          "action": "Enter invite code"
+        },
+        "video": {
+          "title": "Study a video",
+          "description": "Paste a YouTube link to listen, read captions and practise speaking.",
+          "action": "Open videos"
+        },
+        "words": {
+          "title": "Save words to review",
+          "description": "Words saved while watching become review cards on a schedule.",
+          "action": "See review cards"
+        },
+        "practice": {
+          "title": "Write your own practice set",
+          "description": "Type your own questions, then practise with cards and games.",
+          "action": "Write a set"
+        }
+      }
+    }
   },
   "list": {
     "title": "My classes",
