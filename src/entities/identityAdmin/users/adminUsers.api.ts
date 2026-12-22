@@ -5,7 +5,7 @@ import { ADMIN_USERS_API } from "./adminUsers.constants";
 import type {
   AdminUserDetail,
   AdminUserFilters,
-  AdminUserPage,
+  AdminUserListPage,
   AdminUserSessionPage,
   RevokedSessions,
   UserAdminReasonRequest,
@@ -16,7 +16,7 @@ const idempotent = (key: string) => ({ headers: { [HTTP_HEADERS.IDEMPOTENCY_KEY]
 
 export const adminUsersApi = {
   list: (filters: AdminUserFilters, first: number, after: string | undefined, signal?: AbortSignal) =>
-    get<AdminUserPage>(ADMIN_USERS_API.LIST, {
+    get<AdminUserListPage>(ADMIN_USERS_API.LIST, {
       params: { ...filters, [CURSOR_QUERY.FIRST]: first, [CURSOR_QUERY.AFTER]: after },
       signal,
     }),

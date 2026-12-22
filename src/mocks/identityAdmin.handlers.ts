@@ -12,8 +12,11 @@ import type {
   RoleGrantRequest,
 } from "@/entities/identityAdmin/grants/roleGrants.types";
 import {
+  ADMIN_USER_CREATED_WINDOWS,
   ADMIN_USER_ERRORS,
   ADMIN_USER_QUERY,
+  ADMIN_USER_SIGN_IN_WINDOWS,
+  ADMIN_USER_WINDOW_DAYS,
   ADMIN_USER_REASON_MAX_LENGTH,
   ADMIN_USER_STATUSES,
   ADMIN_USER_TYPES,
@@ -22,11 +25,13 @@ import {
 } from "@/entities/identityAdmin/users/adminUsers.constants";
 import type {
   AdminUserDetail,
-  AdminUserPage,
+  AdminUserListItem,
+  AdminUserListPage,
   AdminUserSession,
   AdminUserSessionPage,
   AdminUserSummary,
 } from "@/entities/identityAdmin/users/adminUsers.types";
+import { parseCreatedWindow, parseSignInWindow } from "@/entities/identityAdmin/users/adminUsers.utils";
 import { HTTP_HEADERS, HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
 import { guard } from "./guard";
@@ -347,13 +352,42 @@ function toSummary(user: StoredUser): AdminUserSummary {
   };
 }
 
+const globalRoles = (user: StoredUser) => user.grants.filter(isGlobal).map((grant) => grant.role);
+
+function toListItem(user: StoredUser): AdminUserListItem {
+  return { ...toSummary(user), globalRoles: globalRoles(user), lastSignInAt: user.lastSignInAt };
+}
+
+const CREATED_DAYS = {
+  [ADMIN_USER_CREATED_WINDOWS.WEEK]: ADMIN_USER_WINDOW_DAYS.WEEK,
+  [ADMIN_USER_CREATED_WINDOWS.MONTH]: ADMIN_USER_WINDOW_DAYS.MONTH,
+  [ADMIN_USER_CREATED_WINDOWS.QUARTER]: ADMIN_USER_WINDOW_DAYS.QUARTER,
+} as const;
+
+function createdWithin(user: StoredUser, raw: string | null): boolean {
+  const window = parseCreatedWindow(raw);
+  return !window || Date.parse(user.createdAt) >= Date.parse(daysAgo(CREATED_DAYS[window]));
+}
+
+function signedInWithin(user: StoredUser, raw: string | null): boolean {
+  const window = parseSignInWindow(raw);
+  if (!window) return true;
+  if (window === ADMIN_USER_SIGN_IN_WINDOWS.NEVER) return !user.lastSignInAt;
+  if (!user.lastSignInAt) return false;
+  const at = Date.parse(user.lastSignInAt);
+  const month = Date.parse(daysAgo(ADMIN_USER_WINDOW_DAYS.MONTH));
+  if (window === ADMIN_USER_SIGN_IN_WINDOWS.IDLE) return at < month;
+  if (window === ADMIN_USER_SIGN_IN_WINDOWS.MONTH) return at >= month;
+  return at >= Date.parse(daysAgo(ADMIN_USER_WINDOW_DAYS.WEEK));
+}
+
 function toDetail(user: StoredUser): AdminUserDetail {
   return {
     ...toSummary(user),
     updatedAt: user.updatedAt,
     lastSignInAt: user.lastSignInAt,
     activeSessionCount: activeSessions(user).length,
-    globalRoles: user.grants.filter(isGlobal).map((grant) => grant.role),
+    globalRoles: globalRoles(user),
   };
 }
 
@@ -463,16 +497,20 @@ export const identityAdminRoutes: MockRoute[] = [
       const search = query.get(ADMIN_USER_QUERY.SEARCH)?.trim().toLowerCase() ?? "";
       const status = query.get(ADMIN_USER_QUERY.STATUS);
       const type = query.get(ADMIN_USER_QUERY.TYPE);
+      const role = query.get(ADMIN_USER_QUERY.ROLE);
       const matches = directory
         .filter(
           (user) =>
             (!status || user.status === status) &&
             (!type || user.type === type) &&
+            (!role || globalRoles(user).includes(role)) &&
+            createdWithin(user, query.get(ADMIN_USER_QUERY.CREATED)) &&
+            signedInWithin(user, query.get(ADMIN_USER_QUERY.SIGNED_IN)) &&
             (!search || `${user.displayName} ${user.email ?? ""}`.toLowerCase().includes(search)),
         )
         .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt) || Number(b.id) - Number(a.id));
       const page = pageOfItems(matches, query);
-      const body: AdminUserPage = { ...page, items: page.items.map(toSummary) };
+      const body: AdminUserListPage = { ...page, items: page.items.map(toListItem) };
       return json(body);
     },
   },

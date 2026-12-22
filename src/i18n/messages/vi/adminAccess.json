@@ -741,13 +741,33 @@
       "count": "{count, plural, other {Đang hiển thị # người dùng}}",
       "columns": {
         "name": "Tên",
+        "roles": "Vai trò",
         "status": "Trạng thái",
-        "type": "Loại",
+        "signedIn": "Đăng nhập gần nhất",
         "created": "Ngày tạo",
         "actions": "Thao tác"
       },
       "rowActions": "Thao tác cho {name}",
-      "viewDetails": "Xem chi tiết"
+      "viewDetails": "Xem chi tiết",
+      "role": "Vai trò",
+      "allRoles": "Mọi vai trò",
+      "created": "Ngày tạo",
+      "anyCreated": "Tạo bất cứ lúc nào",
+      "signedIn": "Lần đăng nhập cuối",
+      "anySignIn": "Đăng nhập bất cứ lúc nào",
+      "noRole": "Chưa có vai trò",
+      "neverSignedIn": "Chưa đăng nhập",
+      "createdWindows": {
+        "7d": "Tạo trong 7 ngày",
+        "30d": "Tạo trong 30 ngày",
+        "90d": "Tạo trong 90 ngày"
+      },
+      "signInWindows": {
+        "7d": "Đăng nhập trong 7 ngày",
+        "30d": "Đăng nhập trong 30 ngày",
+        "idle": "Hơn 30 ngày chưa đăng nhập",
+        "never": "Chưa đăng nhập lần nào"
+      }
     },
     "status": {
       "PENDING_VERIFICATION": "Chờ xác minh",

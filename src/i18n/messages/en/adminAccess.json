@@ -741,13 +741,33 @@
       "count": "{count, plural, one {# user shown} other {# users shown}}",
       "columns": {
         "name": "Name",
+        "roles": "Roles",
         "status": "Status",
-        "type": "Type",
+        "signedIn": "Last sign-in",
         "created": "Created",
         "actions": "Actions"
       },
       "rowActions": "Actions for {name}",
-      "viewDetails": "View details"
+      "viewDetails": "View details",
+      "role": "Role",
+      "allRoles": "All roles",
+      "created": "Created",
+      "anyCreated": "Created any time",
+      "signedIn": "Last sign-in",
+      "anySignIn": "Signed in any time",
+      "noRole": "No role",
+      "neverSignedIn": "Never signed in",
+      "createdWindows": {
+        "7d": "Created in the last 7 days",
+        "30d": "Created in the last 30 days",
+        "90d": "Created in the last 90 days"
+      },
+      "signInWindows": {
+        "7d": "Signed in within 7 days",
+        "30d": "Signed in within 30 days",
+        "idle": "Not signed in for 30+ days",
+        "never": "Never signed in"
+      }
     },
     "status": {
       "PENDING_VERIFICATION": "Pending verification",

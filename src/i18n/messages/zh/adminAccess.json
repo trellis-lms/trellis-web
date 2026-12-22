@@ -741,13 +741,33 @@
       "count": "{count, plural, other {已显示 # 位用户}}",
       "columns": {
         "name": "名称",
+        "roles": "角色",
         "status": "状态",
-        "type": "类型",
+        "signedIn": "最近登录",
         "created": "创建时间",
         "actions": "操作"
       },
       "rowActions": "{name} 的操作",
-      "viewDetails": "查看详情"
+      "viewDetails": "查看详情",
+      "role": "角色",
+      "allRoles": "所有角色",
+      "created": "创建时间",
+      "anyCreated": "任何时间创建",
+      "signedIn": "最近登录",
+      "anySignIn": "任何时间登录",
+      "noRole": "暂无角色",
+      "neverSignedIn": "从未登录",
+      "createdWindows": {
+        "7d": "最近 7 天创建",
+        "30d": "最近 30 天创建",
+        "90d": "最近 90 天创建"
+      },
+      "signInWindows": {
+        "7d": "7 天内登录过",
+        "30d": "30 天内登录过",
+        "idle": "超过 30 天未登录",
+        "never": "从未登录"
+      }
     },
     "status": {
       "PENDING_VERIFICATION": "待验证",
