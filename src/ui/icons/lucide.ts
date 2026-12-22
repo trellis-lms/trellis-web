@@ -27,6 +27,7 @@ export {
   Brain,
   Briefcase,
   Calendar,
+  CalendarCheck,
   CalendarClock,
   CalendarDays,
   CalendarPlus,

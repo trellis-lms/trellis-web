@@ -166,7 +166,7 @@
     "setB": "Đặt B",
     "aAt": "A {time}",
     "bAt": "B {time}",
-    "clearAb": "Xoá lặp A-B",
+    "clearAb": "Xóa lặp A-B",
     "subtitles": "Phụ đề",
     "show": "Hiện",
     "blur": "Làm mờ",
@@ -243,7 +243,7 @@
     "stop": "Dừng",
     "recording": "Đang ghi {time}",
     "recorded": "Đã ghi {seconds} giây",
-    "discard": "Xoá bản ghi",
+    "discard": "Xóa bản ghi",
     "toCompare": "Sang bước so sánh",
     "recorder": {
       "denied": "Micro đang bị chặn cho trang này. Hãy cho phép trong cài đặt trình duyệt, hoặc tiếp tục mà không ghi âm.",
@@ -264,7 +264,7 @@
     }
   },
   "dictation": {
-    "hint": "Câu bị ẩn. Phát bao nhiêu lần tuỳ ý, rồi gõ lại những gì bạn nghe.",
+    "hint": "Câu bị ẩn. Phát bao nhiêu lần tùy ý, rồi gõ lại những gì bạn nghe.",
     "play": "Phát câu này",
     "answerLabel": "Những gì bạn nghe được",
     "placeholder": "Gõ câu vào đây",
@@ -293,7 +293,7 @@
     "placeholder": "Viết điều cần nhớ tại thời điểm này",
     "addAt": "Thêm ghi chú tại {time}",
     "seekTo": "Nhảy tới {time}",
-    "remove": "Xoá ghi chú",
+    "remove": "Xóa ghi chú",
     "emptyTitle": "Chưa có ghi chú",
     "emptyDescription": "Ghi chú gắn với một thời điểm trong video và được lưu vào tài khoản của bạn.",
     "loading": "Đang tải ghi chú",
@@ -303,7 +303,7 @@
     "editLabel": "Sửa ghi chú",
     "edit": "Sửa ghi chú",
     "save": "Lưu",
-    "cancel": "Huỷ",
+    "cancel": "Hủy",
     "errors": {
       "gone": "Ghi chú này không còn nữa.",
       "changed": "Ghi chú này đã được sửa ở nơi khác. Bản mới nhất đang hiển thị, hãy sửa lại."
@@ -316,7 +316,7 @@
     "review": "Ôn tập",
     "noMeaning": "Chưa ghi nghĩa",
     "seekTo": "Nhảy tới {time}",
-    "remove": "Xoá từ",
+    "remove": "Xóa từ",
     "flashcardTitle": "Ôn các từ đã lưu",
     "flashcardCount": "Thẻ {current}/{total}",
     "showAnswer": "Xem đáp án",
@@ -362,7 +362,7 @@
     "start": "Bắt đầu nghe",
     "resume": "Nghe tiếp",
     "stop": "Dừng",
-    "clear": "Xoá bản chép lời",
+    "clear": "Xóa bản chép lời",
     "loadingModel": "Đang chuẩn bị mô hình nhận dạng giọng nói...",
     "modelProgress": "Tải mô hình nhận dạng giọng nói",
     "megabytes": "{loaded} / {total} MB",
@@ -371,7 +371,7 @@
     "unsupportedTitle": "Chưa dùng được chế độ nghe ở đây",
     "errors": {
       "unsupported": "Trình duyệt này không ghi được âm thanh của tab. Hãy dùng Chrome hoặc Edge trên máy tính.",
-      "denied": "Đã huỷ chia sẻ nên chưa ghi được gì. Hãy bắt đầu lại và chọn tab này.",
+      "denied": "Đã hủy chia sẻ nên chưa ghi được gì. Hãy bắt đầu lại và chọn tab này.",
       "noAudio": "Phần chia sẻ không có âm thanh. Hãy chọn tab này và bật \"Chia sẻ cả âm thanh của thẻ\".",
       "model": "Không tải được mô hình nhận dạng giọng nói. Kiểm tra kết nối rồi thử lại."
     },

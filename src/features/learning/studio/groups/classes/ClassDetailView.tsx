@@ -7,6 +7,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime, formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -168,7 +169,12 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                       <span className="flex min-w-0 items-center gap-3">
                         <Avatar name={member.name} size="sm" />
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-medium">{member.name}</span>
+                          <Link
+                            href={STUDIO_ROUTES.studioLearner(member.id)}
+                            className="block truncate text-sm font-medium text-fg-brand hover:underline"
+                          >
+                            {member.name}
+                          </Link>
                           <span className="block text-xs text-fg-muted">
                             {member.lastSubmittedAt
                               ? t("lastSubmitted", {

@@ -197,7 +197,7 @@
     "alreadyEnrolled": "You were already enrolled — this did not create a second enrolment.",
     "editionClosed": "This edition is closed. Pick another edition.",
     "editionFull": "This edition is full.",
-    "policyNote": "Enrolment is free for this edition; payment is out of scope for now."
+    "policyNote": "此版本报名免费，暂不支持付款。"
   },
   "complete": {
     "action": "Mark as complete",

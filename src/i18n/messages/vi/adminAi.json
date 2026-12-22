@@ -57,10 +57,10 @@
     "resumeAi": "Cho phép tác vụ AI mới",
     "retryRun": "Thử lại tác vụ này",
     "cancelRun": "Dừng tác vụ này",
-    "startRun": "Mô phỏng bắt đầu xử lý",
-    "completeRun": "Mô phỏng tạo bản nháp xong",
-    "failRun": "Mô phỏng xử lý thất bại",
-    "reconcileUsage": "Mô phỏng xác nhận chi phí"
+    "startRun": "Thử bắt đầu xử lý",
+    "completeRun": "Thử tạo bản nháp xong",
+    "failRun": "Thử xử lý thất bại",
+    "reconcileUsage": "Thử xác nhận chi phí"
   },
   "impacts": {
     "savePolicy": "Thay đổi áp dụng cho yêu cầu sau này. Tác vụ hiện có giữ mô hình đã ghi nhận. Tắt một mô hình có thể chặn tác vụ chưa bắt đầu. Không tự chuyển sang dịch vụ khác.",

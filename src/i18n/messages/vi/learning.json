@@ -65,15 +65,15 @@
     }
   },
   "catalog": {
-    "title": "Danh mục khoá học",
-    "description": "Khám phá các khoá tiếng Anh và tiếng Trung cho mọi mục tiêu, từ giao tiếp hằng ngày tới học thuật.",
-    "searchLabel": "Tìm khoá học",
-    "searchPlaceholder": "Tìm khoá học (ví dụ: tiếng Anh thương mại, HSK, luyện nói)",
-    "resultCount": "{count} khoá học",
+    "title": "Danh mục khóa học",
+    "description": "Khám phá các khóa tiếng Anh và tiếng Trung cho mọi mục tiêu, từ giao tiếp hằng ngày tới học thuật.",
+    "searchLabel": "Tìm khóa học",
+    "searchPlaceholder": "Tìm khóa học (ví dụ: tiếng Anh thương mại, HSK, luyện nói)",
+    "resultCount": "{count} khóa học",
     "enrol": "Đăng ký",
-    "save": "Lưu khoá học",
+    "save": "Lưu khóa học",
     "unsave": "Bỏ lưu",
-    "emptyTitle": "Không có khoá học nào khớp bộ lọc",
+    "emptyTitle": "Không có khóa học nào khớp bộ lọc",
     "emptyDescription": "Bỏ bớt một bộ lọc hoặc tìm chủ đề khác.",
     "allStatuses": "Tất cả trạng thái",
     "statuses": {
@@ -86,9 +86,9 @@
     "percentComplete": "Hoàn thành {percent}%",
     "goals": {
       "completeAllLessons": "Hoàn thành toàn bộ bài học",
-      "buildVocabulary": "Tích luỹ 200 từ vựng",
+      "buildVocabulary": "Tích lũy 200 từ vựng",
       "holdConversation": "Nói được hội thoại hằng ngày đơn giản",
-      "takeQuiz": "Làm đề thi cuối khoá"
+      "takeQuiz": "Làm đề thi cuối khóa"
     },
     "bookmark": "Lưu bài học này",
     "tabs": {
@@ -107,7 +107,7 @@
     }
   },
   "studio": {
-    "back": "Khoá học của tôi",
+    "back": "Khóa học của tôi",
     "preview": "Xem thử",
     "publish": "Xuất bản",
     "tabs": {
@@ -178,12 +178,12 @@
     "title": "This lesson is not open yet"
   },
   "landing": {
-    "title": "Khoá học",
-    "eyebrow": "Khoá học mở",
+    "title": "Khóa học",
+    "eyebrow": "Khóa học mở",
     "editionClosed": "Đã đóng",
     "enrol": "Ghi danh",
-    "alreadyEnrolled": "Bạn đã ghi danh khoá học này.",
-    "previewLabel": "Xem trước khoá học",
+    "alreadyEnrolled": "Bạn đã ghi danh khóa học này.",
+    "previewLabel": "Xem trước khóa học",
     "faqTitle": "Câu hỏi thường gặp",
     "updated": "Cập nhật lần cuối {date}"
   },
@@ -197,7 +197,7 @@
     "alreadyEnrolled": "You were already enrolled — this did not create a second enrolment.",
     "editionClosed": "This edition is closed. Pick another edition.",
     "editionFull": "This edition is full.",
-    "policyNote": "Enrolment is free for this edition; payment is out of scope for now."
+    "policyNote": "Bản này ghi danh miễn phí; chưa có thanh toán."
   },
   "complete": {
     "action": "Mark as complete",

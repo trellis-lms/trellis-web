@@ -52,7 +52,7 @@
   "detail": {
     "back": "Lớp của tôi",
     "notFound": "Không tìm thấy lớp",
-    "notFoundHint": "Lớp có thể đã bị xoá, hoặc bạn không còn là thành viên.",
+    "notFoundHint": "Lớp có thể đã bị xóa, hoặc bạn không còn là thành viên.",
     "noDescription": "Giáo viên chưa viết mô tả.",
     "teacherTitle": "Giáo viên",
     "teacherNote": "Hỏi về lớp này trong mục Tin nhắn.",

@@ -68,7 +68,7 @@
     }
   },
   "features": {
-    "title": "Mọi thứ một khoá học cần, trong cùng một chỗ",
+    "title": "Mọi thứ một khóa học cần, trong cùng một chỗ",
     "subtitle": "Soạn, dạy, luyện tập và đo kết quả — không phải ghép bốn công cụ lại với nhau.",
     "structuredTitle": "Structured learning",
     "structuredBody": "Clear learning paths from beginner to advanced.",
@@ -175,10 +175,10 @@
       "notifications": "Thông báo",
       "signIn": "Đăng nhập"
     },
-    "note": "Trellis LMS — bản demo. Khoá học, số liệu và học sinh trên trang này là dữ liệu mẫu."
+    "note": "Trellis LMS — bản demo. Khóa học, số liệu và học sinh trên trang này là dữ liệu mẫu."
   },
   "shelf": {
-    "label": "Danh mục khoá học",
+    "label": "Danh mục khóa học",
     "prev": "Cuộn sang trái",
     "next": "Cuộn sang phải"
   }

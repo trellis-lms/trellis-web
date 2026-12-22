@@ -461,6 +461,9 @@
       "average": "平均分（10 分制）",
       "videos": "已完成视频课"
     },
+    "statNotes": {
+      "average": "包括已批改但尚未公布的试卷"
+    },
     "ofTotal": "{done}/{total}",
     "grade": "{value, number, ::.0}",
     "toGrade": "{count} 份待批改",
@@ -879,6 +882,7 @@
     },
     "hub": {
       "window": "{opens} → {closes}",
+      "due": "截止 {at}",
       "noWindow": "不限开放时间",
       "untimed": "不计时",
       "minutes": "{count} 分钟",
@@ -926,7 +930,7 @@
       "emptyDescription": "分享链接或分配班级，学生即可开始作答。",
       "late": "迟交"
     },
-    "nameCheck": "请输入有效名称和模式。",
+    "nameCheck": "请填写布置名称。",
     "audienceCheck": "请至少选择一名已加入且符合条件的学生。",
     "sourceCheck": "固定的题目、试卷版本和必需评分指南必须可用。",
     "limitsCheck": "时长为 1–480 分钟，次数为 1–20，或明确选择不限；离开 1–10 次后自动提交。",

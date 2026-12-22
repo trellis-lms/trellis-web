@@ -114,8 +114,8 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
                         <span className="flex min-w-0 items-center gap-3">
                           <Avatar name={row.learner.name} size="sm" />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium">{row.learner.name}</span>
-                            <span className="block truncate text-xs text-fg-muted">
+                            <span className="block text-sm font-medium break-words">{row.learner.name}</span>
+                            <span className="block text-xs break-words text-fg-muted">
                               {row.progress
                                 ? t("lastActive", {
                                     date: formatDate(

@@ -17,9 +17,9 @@
     "approveQuestions": "Duyệt toàn bộ bản nháp trong danh sách sau khi xác minh đáp án và nguồn. Không xuất bản khóa học, đổi điểm hoặc thay phiên bản đã dùng trong lượt làm bài.",
     "rejectQuestions": "Từ chối các bản nháp trong danh sách và ghi lý do. Câu hỏi đã duyệt và lượt làm bài vẫn được giữ trong lịch sử.",
     "approveRights": "Ghi nhận giấy phép và bằng chứng đã kiểm tra cho nguồn này. Duyệt quyền không đồng nghĩa đã xử lý tài liệu, cập nhật tìm kiếm hoặc duyệt câu hỏi AI tạo ra.",
-    "revokeRights": "Chặn ngay nguồn này khỏi công việc AI mới và nội dung trả về trong mô phỏng, kể cả khi tìm kiếm còn bản cũ. Câu hỏi và sản phẩm liên quan cần xem lại; lịch sử được giữ."
+    "revokeRights": "Chặn ngay nguồn này khỏi công việc AI mới và nội dung trả về trong bản thử, kể cả khi tìm kiếm còn bản cũ. Câu hỏi và sản phẩm liên quan cần xem lại; lịch sử được giữ."
   },
-  "saved": "Đã ghi nhận quyết định trong bản mô phỏng. Kiểm tra nguồn, câu hỏi, tác vụ AI và lịch sử hoạt động để xem ảnh hưởng.",
+  "saved": "Đã ghi nhận quyết định trong bản thử. Kiểm tra nguồn, câu hỏi, tác vụ AI và lịch sử hoạt động để xem ảnh hưởng.",
   "confirm": "Tôi đã kiểm tra các mục trong danh sách, quyền nguồn và ảnh hưởng của quyết định.",
   "question": "Câu hỏi",
   "dataset": "Tài liệu giảng dạy",
@@ -120,7 +120,7 @@
     "answer": "Xác minh đáp án và nguồn của từng câu hỏi đã chọn trước khi duyệt.",
     "rights": "Nguồn chưa được duyệt, đã thu hồi hoặc chưa sẵn sàng sử dụng. Nhờ người quản trị dữ liệu kiểm tra trước.",
     "license": "Chọn quyền sử dụng rõ ràng và ghi bằng chứng đã kiểm tra trước khi duyệt.",
-    "failure": "Quyết định mô phỏng thất bại. Nội dung nhập được giữ lại; thử lại khi sẵn sàng."
+    "failure": "Không lưu được quyết định. Nội dung nhập được giữ lại; thử lại khi sẵn sàng."
   },
   "nextStep": "Việc cần làm",
   "reviewQuestion": "Kiểm tra câu hỏi",

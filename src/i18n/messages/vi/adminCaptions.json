@@ -89,7 +89,7 @@
     "enterNote": "Sau khi lưu, trang này chỉ hiện 4 ký tự cuối của mã.",
     "replaceNote": "Mã cũ ngừng được dùng ngay khi mã mới có hiệu lực. Sau khi lưu, trang này chỉ hiện 4 ký tự cuối.",
     "sampleNote": "Đây là bản xem trước: hãy nhập một chuỗi thử, đừng dùng mã thật.",
-    "cancel": "Huỷ",
+    "cancel": "Hủy",
     "save": "Lưu",
     "saved": "Đã kết nối {name}.",
     "removed": "Đã ngắt kết nối {name}.",

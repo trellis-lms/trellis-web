@@ -70,21 +70,25 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
   const average = record.share === null ? null : record.share * GRADE_SCALE;
   const actions = row.state === S.ACTIVE ? [A.SUSPEND] : [A.RESTORE];
   const stats = [
-    { key: "rounds", value: String(record.rounds.length), tone: "" },
+    { key: "rounds", value: String(record.rounds.length), tone: "", hasNote: false },
     {
       key: "handedIn",
       value: t("ofTotal", { done: record.handedIn, total: record.rounds.length }),
       tone: "",
+      hasNote: false,
     },
     {
       key: "average",
       value: average === null ? "—" : t("grade", { value: average }),
       tone: average === null ? "" : scoreTone(average, GRADE_SCALE),
+      // The student sees published results only, so the two figures differ until results are released.
+      hasNote: true,
     },
     {
       key: "videos",
       value: t("ofTotal", { done: record.videosDone, total: record.videos.length }),
       tone: "",
+      hasNote: false,
     },
   ] as const;
 
@@ -143,6 +147,9 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
           <div key={stat.key} className="rounded-card border border-border bg-surface p-4">
             <dt className="text-xs text-fg-muted">{t(`stats.${stat.key}`)}</dt>
             <dd className={`mt-1 text-2xl font-semibold ${stat.tone}`}>{stat.value}</dd>
+            {stat.hasNote ? (
+              <dd className="mt-1 text-xs text-fg-muted">{t(`statNotes.${stat.key}`)}</dd>
+            ) : null}
           </div>
         ))}
       </dl>

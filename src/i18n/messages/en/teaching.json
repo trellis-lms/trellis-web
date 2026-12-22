@@ -156,18 +156,36 @@
   },
   "overview": "My overview",
   "home": {
+    "greeting": "Hello {name}",
     "title": "Teaching home",
-    "description": "Your classes, grading queue and rounds in one place.",
+    "meta": "{classes, plural, =0 {No classes yet} one {# class} other {# classes}} · {students, plural, =0 {no students yet} one {# student} other {# students}}",
     "create": {
-      "class": "Create a class",
-      "test": "Write a new exam"
+      "class": "Create class",
+      "test": "Write an exam"
     },
-    "emptyTitle": "Start teaching your way",
-    "emptyDescription": "Create your first class or exam. No administrator approval is needed.",
-    "grading": "Waiting for grading",
-    "sessions": "Today’s rounds",
-    "today": "Today",
-    "noSessions": "No rounds scheduled today."
+    "emptyDescription": "Your teaching space cannot be opened right now.",
+    "stats": {
+      "label": "What needs you",
+      "pending": "Papers to mark",
+      "live": "Exams running",
+      "lessons": "Video lessons assigned",
+      "overdue": "Late on a video lesson"
+    },
+    "roundsTitle": "Exams that need you",
+    "seeRounds": "All assigned exams",
+    "roundsEmpty": "No exam is open or waiting to be marked. Assign an exam to a class to start.",
+    "lessonsTitle": "Video lessons assigned",
+    "seeLessons": "All video lessons",
+    "lessonsEmpty": "No video lesson assigned yet. Assign a video to a class to follow its progress here.",
+    "lessonDue": "Due {at}",
+    "lessonDone": "{done}/{total} finished",
+    "lessonOverdue": "{count} overdue",
+    "lessonProgress": "Students who finished",
+    "classesTitle": "My classes",
+    "seeClasses": "All classes",
+    "classesEmpty": "No classes yet. Create one and send students the invite code.",
+    "classStudents": "{count, plural, one {# student} other {# students}}",
+    "classPending": "{count} to mark"
   },
   "remind": {
     "open": "Remind {count, plural, one {# student} other {# students}}",

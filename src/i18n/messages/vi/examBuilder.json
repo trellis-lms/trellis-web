@@ -142,7 +142,7 @@
       "create": "Ngân hàng mới",
       "name": "Tên ngân hàng",
       "createAction": "Tạo ngân hàng",
-      "cancel": "Huỷ"
+      "cancel": "Hủy"
     },
     "blocked": {
       "title": "Những câu này chưa thể lưu vào ngân hàng",

@@ -7,17 +7,17 @@
     "title": "Soạn một lần, dạy lại mỗi kỳ",
     "subtitle": "Soạn trong Studio, phát hành một phiên bản đóng băng, và nhìn thấy lớp học thực sự tiến tới đâu.",
     "ctaPrimary": "Mở Studio",
-    "ctaSecondary": "Xem khoá học mẫu",
+    "ctaSecondary": "Xem khóa học mẫu",
     "proofTitle": "Bạn được gì",
     "proof": {
-      "setupTitle": "Dựng xong một khoá trong",
+      "setupTitle": "Dựng xong một khóa trong",
       "setupBody": "Bắt đầu từ mẫu có sẵn thay vì một trang trắng.",
       "reachTitle": "Học sinh tiếp cận",
       "reachBody": "Một phiên bản phục vụ cả lớp.",
       "insightTitle": "Bài nộp được tổng hợp trong",
       "insightBody": "Hàng chờ chấm và báo cáo phân tích cập nhật qua đêm."
     },
-    "stepsTitle": "Một khoá học ra mắt thế nào",
+    "stepsTitle": "Một khóa học ra mắt thế nào",
     "stepsSubtitle": "Bốn bước, mỗi bước có một cửa kiểm tra bạn nhìn thấy trước khi nội dung tới tay học sinh.",
     "steps": {
       "designTitle": "Thiết kế đề cương",
@@ -29,8 +29,8 @@
       "measureTitle": "Đọc tín hiệu",
       "measureBody": "Tiến độ, lượt làm bài và cảnh báo nguy cơ, mỗi con số đều ghi rõ thời điểm tính."
     },
-    "closingTitle": "Đưa khoá học đầu tiên của bạn lên",
-    "closingBody": "Nhập đề cương có sẵn, hoặc bắt đầu từ khoá mẫu rồi sửa dần.",
+    "closingTitle": "Đưa khóa học đầu tiên của bạn lên",
+    "closingBody": "Nhập đề cương có sẵn, hoặc bắt đầu từ khóa mẫu rồi sửa dần.",
     "closingCta": "Bắt đầu trong Studio"
   },
   "pricing": {
@@ -45,7 +45,7 @@
     "includedTitle": "Bạn nhận được",
     "plans": {
       "freeName": "Miễn phí",
-      "freeBody": "Đủ mọi thứ để học sinh hoàn thành khoá học đầu tiên.",
+      "freeBody": "Đủ mọi thứ để học sinh hoàn thành khóa học đầu tiên.",
       "freeCta": "Bắt đầu học",
       "proName": "Pro",
       "proBody": "Cho người luyện tập mỗi ngày và cần bằng chứng về tiến bộ.",
@@ -55,7 +55,7 @@
       "teamCta": "Chọn gói Team"
     },
     "features": {
-      "catalogue": "Toàn bộ danh mục khoá học",
+      "catalogue": "Toàn bộ danh mục khóa học",
       "progress": "Theo dõi tiến độ",
       "aiPractice": "Luyện tập và nhận xét bằng AI",
       "certificates": "Chứng nhận hoàn thành",
@@ -72,7 +72,7 @@
       "trialQuestion": "Có bản dùng thử không?",
       "trialAnswer": "Gói miễn phí không giới hạn thời gian, nên nó đóng luôn vai trò bản dùng thử.",
       "teamQuestion": "Thế nào thì tính là Team?",
-      "teamAnswer": "Bất kỳ ai phát hành khoá học. Một giáo viên dùng gói Team có đủ công cụ như cả bộ môn."
+      "teamAnswer": "Bất kỳ ai phát hành khóa học. Một giáo viên dùng gói Team có đủ công cụ như cả bộ môn."
     }
   },
   "resources": {
@@ -81,7 +81,7 @@
     },
     "eyebrow": "Tài nguyên",
     "title": "Hướng dẫn cho những chỗ dễ làm sai nhất",
-    "subtitle": "Các bài ngắn, thực dụng về thiết kế, đánh giá và vận hành một khoá học.",
+    "subtitle": "Các bài ngắn, thực dụng về thiết kế, đánh giá và vận hành một khóa học.",
     "kinds": {
       "guide": "Hướng dẫn",
       "article": "Bài viết",
@@ -91,8 +91,8 @@
     "readTime": "{minutes} phút",
     "items": {
       "gettingStartedTitle": "Bắt đầu với Trellis",
-      "gettingStartedBody": "Dựng khoá học đầu tiên, từ đề cương tới học sinh ghi danh đầu tiên.",
-      "courseDesignTitle": "Thiết kế khoá học để học sinh học hết",
+      "gettingStartedBody": "Dựng khóa học đầu tiên, từ đề cương tới học sinh ghi danh đầu tiên.",
+      "courseDesignTitle": "Thiết kế khóa học để học sinh học hết",
       "courseDesignBody": "Chia chương vừa sức, để nếu có bỏ ngang thì rơi vào tuần một chứ không phải tuần năm.",
       "assessmentDesignTitle": "Ra đề đáng để chấm",
       "assessmentDesignBody": "Phiên bản câu hỏi, ngân hàng đóng băng, và xử lý thế nào khi phát hiện một câu sai.",
@@ -101,11 +101,11 @@
       "analyticsTitle": "Đọc báo cáo phân tích lớp học",
       "analyticsBody": "Cảnh báo nguy cơ nghĩa là gì, và nó cố tình không khẳng định điều gì.",
       "accessibilityTitle": "Danh sách kiểm tra khả năng tiếp cận",
-      "accessibilityBody": "Một danh sách ngắn nên rà qua trước khi khoá học ra mắt."
+      "accessibilityBody": "Một danh sách ngắn nên rà qua trước khi khóa học ra mắt."
     },
     "helpTitle": "Vẫn chưa gỡ được?",
-    "helpBody": "Tìm trong toàn bộ sản phẩm, hoặc mở khoá học mẫu và xem nó được dựng thế nào.",
+    "helpBody": "Tìm trong toàn bộ sản phẩm, hoặc mở khóa học mẫu và xem nó được dựng thế nào.",
     "helpSearch": "Tìm trong Trellis",
-    "helpSample": "Mở khoá học mẫu"
+    "helpSample": "Mở khóa học mẫu"
   }
 }

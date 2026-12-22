@@ -156,18 +156,36 @@
   },
   "overview": "我的概览",
   "home": {
-    "title": "教学首页",
-    "description": "在此查看您的班级、待批改作业和已布置的试卷。",
+    "greeting": "你好，{name}",
+    "title": "教学主页",
+    "meta": "{classes, plural, =0 {还没有班级} other {# 个班级}} · {students, plural, =0 {还没有学生} other {# 名学生}}",
     "create": {
       "class": "创建班级",
-      "test": "编写新试卷"
+      "test": "编写试卷"
     },
-    "emptyTitle": "开始您的教学之旅",
-    "emptyDescription": "创建第一个班级或试卷，无需管理员审批。",
-    "grading": "待批改",
-    "sessions": "今日开放的试卷",
-    "today": "今天",
-    "noSessions": "今天没有按计划开放的试卷。"
+    "emptyDescription": "暂时无法打开教学空间。",
+    "stats": {
+      "label": "待你处理",
+      "pending": "待批改试卷",
+      "live": "进行中的考试",
+      "lessons": "已布置的视频课",
+      "overdue": "视频课逾期人数"
+    },
+    "roundsTitle": "需要你处理的考试",
+    "seeRounds": "所有已布置的考试",
+    "roundsEmpty": "没有进行中或待批改的考试。给班级布置考试即可开始。",
+    "lessonsTitle": "已布置的视频课",
+    "seeLessons": "所有视频课",
+    "lessonsEmpty": "还没有布置视频课。给班级布置视频后，可在这里查看进度。",
+    "lessonDue": "截止 {at}",
+    "lessonDone": "{done}/{total} 人完成",
+    "lessonOverdue": "{count} 人逾期",
+    "lessonProgress": "已完成的学生",
+    "classesTitle": "我的班级",
+    "seeClasses": "所有班级",
+    "classesEmpty": "还没有班级。创建班级并把邀请码发给学生。",
+    "classStudents": "{count} 名学生",
+    "classPending": "{count} 份待批改"
   },
   "remind": {
     "open": "提醒 {count} 人",

@@ -14,6 +14,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import {
   ArrowLeft,
   BarChart3,
+  CalendarCheck,
   CalendarClock,
   FileText,
   Link2,
@@ -111,6 +112,15 @@ export function SessionRail({
                 : tHub("noWindow")}
             </dd>
           </div>
+          {settings.dueAt ? (
+            <div className="flex items-start gap-2">
+              <Icon icon={CalendarCheck} size="sm" color="secondary" />
+              {/* Late work is still taken until the close, so the due date is what students are told. */}
+              <dd className="min-w-0 font-medium">
+                {tHub("due", { at: formatDateTime(settings.dueAt, locale) })}
+              </dd>
+            </div>
+          ) : null}
           <div className="flex items-start gap-2">
             <Icon icon={Timer} size="sm" color="secondary" />
             <dd>

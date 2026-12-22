@@ -76,7 +76,7 @@
     },
     "userManage": {
       "label": "Quản lý người dùng",
-      "description": "Khoá, mở khoá, đăng xuất người dùng và đặt lại quyền truy cập."
+      "description": "Khóa, mở khóa, đăng xuất người dùng và đặt lại quyền truy cập."
     },
     "roleGrantsManage": {
       "label": "Phân công vai trò",

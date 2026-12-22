@@ -28,7 +28,13 @@ export function NewSessionPage({
     tExams = useTranslations("instructor.exams"),
     tRuntime = useTranslations("importFirst.runtime"),
     preview = useInstructorPreview();
-  const sources: { source: AssessmentSource; instructions: undefined; key: string; label: string }[] = [];
+  const sources: {
+    source: AssessmentSource;
+    instructions: undefined;
+    key: string;
+    label: string;
+    title: string;
+  }[] = [];
   sources.push(
     ...preview.model.standaloneAssessments.flatMap((definition) =>
       definition.revisions.flatMap((revision) => {
@@ -44,6 +50,7 @@ export function NewSessionPage({
                 instructions: undefined,
                 key: revision.id,
                 label: `${revision.title} · v${revision.number}`,
+                title: revision.title,
               },
             ]
           : [];
@@ -119,7 +126,8 @@ export function NewSessionPage({
             policyRevision: 1,
             state: SESSION_STATES.DRAFT,
             settings: {
-              ...defaultSessionSettings(""),
+              // Most rounds are named after the exam; the teacher only renames the odd one.
+              ...defaultSessionSettings(source.title),
               ...(source.instructions ? { instructions: source.instructions } : {}),
             },
             participants: [],
