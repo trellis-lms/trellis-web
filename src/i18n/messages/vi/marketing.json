@@ -4,33 +4,33 @@
       "title": "Dành cho giáo viên"
     },
     "eyebrow": "Dành cho giáo viên",
-    "title": "Soạn một lần, dạy lại mỗi kỳ",
-    "subtitle": "Soạn trong Studio, phát hành một phiên bản đóng băng, và nhìn thấy lớp học thực sự tiến tới đâu.",
+    "title": "Soạn một lần, giao cho mọi lớp",
+    "subtitle": "Soạn đề thi và bài học video, giao cho lớp kèm hạn nộp, rồi xem từng học sinh đã làm tới đâu.",
     "ctaPrimary": "Mở Studio",
-    "ctaSecondary": "Xem khóa học mẫu",
+    "ctaSecondary": "Xem lớp học",
     "proofTitle": "Bạn được gì",
     "proof": {
-      "setupTitle": "Dựng xong một khóa trong",
-      "setupBody": "Bắt đầu từ mẫu có sẵn thay vì một trang trắng.",
+      "setupTitle": "Tạo xong một đề thi trong",
+      "setupBody": "Gõ hoặc dán đề vào ô soạn, câu hỏi hiện ra ngay.",
       "reachTitle": "Học sinh tiếp cận",
-      "reachBody": "Một phiên bản phục vụ cả lớp.",
-      "insightTitle": "Bài nộp được tổng hợp trong",
-      "insightBody": "Hàng chờ chấm và báo cáo phân tích cập nhật qua đêm."
+      "reachBody": "Học sinh vào lớp bằng mã mời.",
+      "insightTitle": "Theo dõi bài làm trong",
+      "insightBody": "Ai đã nộp, ai cần chấm, câu nào nhiều bạn sai."
     },
-    "stepsTitle": "Một khóa học ra mắt thế nào",
-    "stepsSubtitle": "Bốn bước, mỗi bước có một cửa kiểm tra bạn nhìn thấy trước khi nội dung tới tay học sinh.",
+    "stepsTitle": "Một đề thi đến tay học sinh thế nào",
+    "stepsSubtitle": "Bốn bước, bạn kiểm tra được từng bước trước khi học sinh nhìn thấy.",
     "steps": {
-      "designTitle": "Thiết kế đề cương",
-      "designBody": "Chương, bài và mục tiêu đầu ra, soạn ở bản nháp mà không động tới phiên bản đã phát hành.",
-      "publishTitle": "Qua vòng kiểm tra",
-      "publishBody": "Thiếu mục tiêu, chương rỗng hay link hỏng sẽ chặn phát hành và nói rõ lý do.",
-      "teachTitle": "Dạy theo phiên bản",
-      "teachBody": "Học sinh ghi danh vào một phiên bản đóng băng, nên nội dung không đổi giữa kỳ.",
-      "measureTitle": "Đọc tín hiệu",
-      "measureBody": "Tiến độ, lượt làm bài và cảnh báo nguy cơ, mỗi con số đều ghi rõ thời điểm tính."
+      "designTitle": "Soạn đề",
+      "designBody": "Gõ đề dạng văn bản hoặc lấy câu từ ngân hàng câu hỏi của bạn.",
+      "publishTitle": "Xem lại",
+      "publishBody": "Câu thiếu đáp án được báo ngay và phải sửa trước khi giao.",
+      "teachTitle": "Giao cho lớp",
+      "teachBody": "Chọn lớp, giờ mở, hạn nộp và cách tính lượt làm.",
+      "measureTitle": "Chấm và công bố",
+      "measureBody": "Câu trắc nghiệm được chấm ngay; câu tự luận bạn chấm rồi công bố."
     },
-    "closingTitle": "Đưa khóa học đầu tiên của bạn lên",
-    "closingBody": "Nhập đề cương có sẵn, hoặc bắt đầu từ khóa mẫu rồi sửa dần.",
+    "closingTitle": "Giao đề đầu tiên cho lớp của bạn",
+    "closingBody": "Tạo lớp, gửi mã mời, rồi soạn đề ngay trong Studio.",
     "closingCta": "Bắt đầu trong Studio"
   },
   "pricing": {
@@ -45,7 +45,7 @@
     "includedTitle": "Bạn nhận được",
     "plans": {
       "freeName": "Miễn phí",
-      "freeBody": "Đủ mọi thứ để học sinh hoàn thành khóa học đầu tiên.",
+      "freeBody": "Đủ mọi thứ để bắt đầu học và luyện tập.",
       "freeCta": "Bắt đầu học",
       "proName": "Pro",
       "proBody": "Cho người luyện tập mỗi ngày và cần bằng chứng về tiến bộ.",
@@ -55,7 +55,7 @@
       "teamCta": "Chọn gói Team"
     },
     "features": {
-      "catalogue": "Toàn bộ danh mục khóa học",
+      "catalogue": "Toàn bộ thư viện video",
       "progress": "Theo dõi tiến độ",
       "aiPractice": "Luyện tập và nhận xét bằng AI",
       "certificates": "Chứng nhận hoàn thành",
@@ -72,7 +72,7 @@
       "trialQuestion": "Có bản dùng thử không?",
       "trialAnswer": "Gói miễn phí không giới hạn thời gian, nên nó đóng luôn vai trò bản dùng thử.",
       "teamQuestion": "Thế nào thì tính là Team?",
-      "teamAnswer": "Bất kỳ ai phát hành khóa học. Một giáo viên dùng gói Team có đủ công cụ như cả bộ môn."
+      "teamAnswer": "Bất kỳ ai dạy một lớp. Một giáo viên dùng gói Team có đủ công cụ như cả bộ môn."
     }
   },
   "resources": {
@@ -81,7 +81,7 @@
     },
     "eyebrow": "Tài nguyên",
     "title": "Hướng dẫn cho những chỗ dễ làm sai nhất",
-    "subtitle": "Các bài ngắn, thực dụng về thiết kế, đánh giá và vận hành một khóa học.",
+    "subtitle": "Các bài ngắn, thực dụng về soạn đề, đánh giá và dạy một lớp.",
     "kinds": {
       "guide": "Hướng dẫn",
       "article": "Bài viết",
@@ -91,9 +91,9 @@
     "readTime": "{minutes} phút",
     "items": {
       "gettingStartedTitle": "Bắt đầu với Trellis",
-      "gettingStartedBody": "Dựng khóa học đầu tiên, từ đề cương tới học sinh ghi danh đầu tiên.",
-      "courseDesignTitle": "Thiết kế khóa học để học sinh học hết",
-      "courseDesignBody": "Chia chương vừa sức, để nếu có bỏ ngang thì rơi vào tuần một chứ không phải tuần năm.",
+      "gettingStartedBody": "Tạo lớp đầu tiên, gửi mã mời và giao đề đầu tiên.",
+      "courseDesignTitle": "Giao bài vừa sức để học sinh làm hết",
+      "courseDesignBody": "Chia bài nhỏ và đặt hạn hợp lý để không ai bỏ ngang.",
       "assessmentDesignTitle": "Ra đề đáng để chấm",
       "assessmentDesignBody": "Phiên bản câu hỏi, ngân hàng đóng băng, và xử lý thế nào khi phát hiện một câu sai.",
       "aiTutorTitle": "Dùng trợ giảng AI một cách trung thực",
@@ -101,11 +101,11 @@
       "analyticsTitle": "Đọc báo cáo phân tích lớp học",
       "analyticsBody": "Cảnh báo nguy cơ nghĩa là gì, và nó cố tình không khẳng định điều gì.",
       "accessibilityTitle": "Danh sách kiểm tra khả năng tiếp cận",
-      "accessibilityBody": "Một danh sách ngắn nên rà qua trước khi khóa học ra mắt."
+      "accessibilityBody": "Một danh sách ngắn nên rà qua trước khi giao bài cho lớp."
     },
     "helpTitle": "Vẫn chưa gỡ được?",
-    "helpBody": "Tìm trong toàn bộ sản phẩm, hoặc mở khóa học mẫu và xem nó được dựng thế nào.",
+    "helpBody": "Tìm trong toàn bộ sản phẩm, hoặc mở lớp học của bạn và xem.",
     "helpSearch": "Tìm trong Trellis",
-    "helpSample": "Mở khóa học mẫu"
+    "helpSample": "Mở lớp học"
   }
 }

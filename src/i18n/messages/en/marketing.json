@@ -4,33 +4,33 @@
       "title": "For educators"
     },
     "eyebrow": "For educators",
-    "title": "Build a course once, run it every term",
-    "subtitle": "Author in Studio, publish a frozen edition, and see how the class actually does.",
+    "title": "Write once, give it to every class",
+    "subtitle": "Write exams and video lessons, give them to a class with a due date, and see how far each student has got.",
     "ctaPrimary": "Open Studio",
-    "ctaSecondary": "See a sample course",
+    "ctaSecondary": "See your classes",
     "proofTitle": "What changes for you",
     "proof": {
-      "setupTitle": "A course set up in",
-      "setupBody": "Start from a template instead of a blank page.",
-      "reachTitle": "Learners reached",
-      "reachBody": "One edition serves the whole class.",
-      "insightTitle": "Submissions summarised in",
-      "insightBody": "The grading queue and analytics refresh overnight."
+      "setupTitle": "An exam is ready in",
+      "setupBody": "Type or paste it in; the questions appear at once.",
+      "reachTitle": "Students reached",
+      "reachBody": "Students join a class with an invite code.",
+      "insightTitle": "Work followed within",
+      "insightBody": "Who handed in, what needs grading, which questions were missed."
     },
-    "stepsTitle": "How a course goes out",
-    "stepsSubtitle": "Four steps, each with a gate you can see before anything reaches a learner.",
+    "stepsTitle": "How an exam reaches your students",
+    "stepsSubtitle": "Four steps, each one you can check before students see it.",
     "steps": {
-      "designTitle": "Design the outline",
-      "designBody": "Modules, lessons and outcomes, drafted without touching a published edition.",
-      "publishTitle": "Pass the preflight",
-      "publishBody": "Missing outcomes, empty modules and broken links block the publish, and say why.",
-      "teachTitle": "Teach the edition",
-      "teachBody": "Learners enrol into a frozen edition, so content cannot shift under them mid-term.",
-      "measureTitle": "Read the signals",
-      "measureBody": "Progress, attempts and at-risk prompts, each stamped with the time it was computed."
+      "designTitle": "Write the exam",
+      "designBody": "Type it as text, or take questions from your own bank.",
+      "publishTitle": "Check it",
+      "publishBody": "A question without an answer is flagged and must be fixed first.",
+      "teachTitle": "Give it to a class",
+      "teachBody": "Choose the class, opening time, due date and attempts.",
+      "measureTitle": "Grade and release",
+      "measureBody": "Choice questions are marked at once; you grade essays and release."
     },
-    "closingTitle": "Bring your first course across",
-    "closingBody": "Import an outline, or start from the sample course and edit it into shape.",
+    "closingTitle": "Give your class its first exam",
+    "closingBody": "Create a class, share the invite code, then write the exam in Studio.",
     "closingCta": "Start in Studio"
   },
   "pricing": {
@@ -45,7 +45,7 @@
     "includedTitle": "What you get",
     "plans": {
       "freeName": "Free",
-      "freeBody": "Everything a learner needs to finish a first course.",
+      "freeBody": "Everything you need to start learning and practising.",
       "freeCta": "Start learning",
       "proName": "Pro",
       "proBody": "For learners who practise daily and want proof of progress.",
@@ -55,7 +55,7 @@
       "teamCta": "Choose Team"
     },
     "features": {
-      "catalogue": "Full course catalogue",
+      "catalogue": "The whole video library",
       "progress": "Progress tracking",
       "aiPractice": "AI practice and feedback",
       "certificates": "Certificates",
@@ -72,7 +72,7 @@
       "trialQuestion": "Is there a trial?",
       "trialAnswer": "The free plan has no time limit, so it doubles as the trial.",
       "teamQuestion": "What counts as a team?",
-      "teamAnswer": "Anyone who publishes a course. A single teacher on Team gets the same tools as a department."
+      "teamAnswer": "Anyone who teaches a class. One teacher on Team has the same tools as a whole department."
     }
   },
   "resources": {
@@ -81,7 +81,7 @@
     },
     "eyebrow": "Resources",
     "title": "Guides for the parts that are easy to get wrong",
-    "subtitle": "Short, practical pieces on designing, assessing and running a course.",
+    "subtitle": "Short, practical pieces on writing exams, assessing and running a class.",
     "kinds": {
       "guide": "Guide",
       "article": "Article",
@@ -91,9 +91,9 @@
     "readTime": "{minutes} min",
     "items": {
       "gettingStartedTitle": "Getting started with Trellis",
-      "gettingStartedBody": "Set up your first course, from the outline to the first enrolled learner.",
-      "courseDesignTitle": "Designing a course that finishes",
-      "courseDesignBody": "Sizing modules so the drop-off happens in week one, not week five.",
+      "gettingStartedBody": "Create your first class, share its invite code and give the first exam.",
+      "courseDesignTitle": "Set work your students will finish",
+      "courseDesignBody": "Keep tasks small and due dates fair so nobody drops off.",
       "assessmentDesignTitle": "Writing assessments worth grading",
       "assessmentDesignBody": "Question revisions, frozen banks, and what to do when an item turns out to be wrong.",
       "aiTutorTitle": "Using the AI tutor honestly",
@@ -101,11 +101,11 @@
       "analyticsTitle": "Reading class analytics",
       "analyticsBody": "What an at-risk flag means, and what it deliberately does not claim.",
       "accessibilityTitle": "Accessibility checklist",
-      "accessibilityBody": "A short list to run over a course before it goes out."
+      "accessibilityBody": "A short list to go through before giving work to a class."
     },
     "helpTitle": "Still stuck?",
-    "helpBody": "Search the whole product, or open the sample course and look at how it is put together.",
+    "helpBody": "Search the whole product, or open your classes and look around.",
     "helpSearch": "Search Trellis",
-    "helpSample": "Open the sample course"
+    "helpSample": "Open classes"
   }
 }

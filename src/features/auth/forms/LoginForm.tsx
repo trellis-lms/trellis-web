@@ -168,9 +168,12 @@ export function LoginForm() {
         </div>
       ) : null}
 
-      <p className="pt-3 text-center text-sm text-fg-muted">
-        {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
-      </p>
+      {/* The link renders nothing when sign-up is closed, so the question must go with it. */}
+      {isReleaseRouteAvailable(AUTH_ROUTES.register) ? (
+        <p className="pt-3 text-center text-sm text-fg-muted">
+          {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
+        </p>
+      ) : null}
     </div>
   );
 }

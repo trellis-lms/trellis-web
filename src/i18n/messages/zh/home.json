@@ -68,7 +68,7 @@
     }
   },
   "features": {
-    "title": "一门课程所需的一切，都在同一处",
+    "title": "一个班级所需的一切，尽在一处",
     "subtitle": "备课、授课、练习与评估——无需拼凑四种工具。",
     "structuredTitle": "Structured learning",
     "structuredBody": "Clear learning paths from beginner to advanced.",
@@ -77,7 +77,7 @@
     "progressTitle": "Track your progress",
     "progressBody": "See real improvement with detailed insights.",
     "teachTitle": "Teach and create",
-    "teachBody": "Build and publish courses with powerful tools.",
+    "teachBody": "编写试卷、布置给班级，并跟进每位学生。",
     "explore": "了解更多"
   },
   "featured": {
@@ -175,10 +175,10 @@
       "notifications": "通知",
       "signIn": "登录"
     },
-    "note": "Trellis LMS — 演示版本。本站的课程、数据和学生均为示例数据。"
+    "note": "Trellis LMS 演示版。本网站上的班级、数据和学生均为示例数据。"
   },
   "shelf": {
-    "label": "课程分类",
+    "label": "示例班级",
     "prev": "向左滚动",
     "next": "向右滚动"
   }
