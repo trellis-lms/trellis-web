@@ -127,7 +127,7 @@ function lessonFor(
 
 /** After Minh Anh's last practice and before "now", so the bell has one reminder to show. */
 const REMINDED_AT = "2026-12-03T00:30:00Z";
-const REMINDER_TEXT = "Em còn phần nghe chép chưa làm. Nhớ hoàn thành trước hạn nhé.";
+const REMINDER_TEXT = "Bạn còn phần nghe chép chưa làm. Nhớ hoàn thành trước hạn nhé.";
 
 export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
   if (!model.teachingCohorts.some((cohort) => cohort.id === STORY.CLASS_READING)) return model;

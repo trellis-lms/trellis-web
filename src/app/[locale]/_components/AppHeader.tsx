@@ -66,7 +66,8 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           {/* Not in the design, but without them neither theme nor language is reachable here. */}
           {/* Below `sm` these move into the menu: a phone row has room for the main action only. */}
           <div className="hidden items-center gap-2 sm:flex">
-            <MockUserSwitcherSlot className="hidden lg:block" />
+            {/* From `xl` the navigation takes this room; the mock-only picker stays on the sign-in pages. */}
+            <MockUserSwitcherSlot className="hidden lg:block xl:hidden" />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>

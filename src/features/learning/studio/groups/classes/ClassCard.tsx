@@ -67,7 +67,9 @@ export function ClassCard({ group, insights }: { group: TeachingCohort; insights
             {average === null ? "—" : t("gradeValue", { score: average })}
           </span>
           <span className="block text-xs text-fg-muted">{t("stats.average")}</span>
-          <span className="block text-xs text-fg-muted">{tStatNotes("average")}</span>
+          {average === null ? null : (
+            <span className="block text-xs text-fg-muted">{tStatNotes("average")}</span>
+          )}
         </span>
       </span>
 

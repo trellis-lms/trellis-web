@@ -7,11 +7,7 @@ import { FileInput } from "@astryxdesign/core/FileInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import type { Locale } from "@/i18n/routing";
-import {
-  LESSON_LANGUAGES,
-  LOOKUP_FAILURES,
-  lessonFromCaptions,
-} from "@/entities/instructor/videoLessons/videoLessons.lookup";
+import { LESSON_LANGUAGES, LOOKUP_FAILURES } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import { parseCaptionFile } from "@/entities/learning/videoStudy/videoStudy.vtt";
@@ -78,6 +74,8 @@ export function AddVideoPanel({ failed, onReady }: Props) {
       setFileIssue(FILE_ISSUES.NEEDS_VIDEO);
       return;
     }
+    // Loaded on use: the module carries the sample transcripts.
+    const { lessonFromCaptions } = await import("@/entities/instructor/videoLessons/videoLessons.lookup");
     onReady(lessonFromCaptions(videoId, language, cues, locale));
   }
 

@@ -1,39 +1,17 @@
-import {
-  CONTENT_LANGUAGES,
-  FAILURE_CODES,
-  TRACK_KINDS,
-} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { CONTENT_LANGUAGES, TRACK_KINDS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { VIDEO_FIXTURES, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { Locale } from "@/i18n/routing";
 import { isChineseLesson, defaultReading } from "./videoLessons.chinese";
 import { draftFromCaptions, draftFromTranscript } from "./videoLessons.drafts";
 import { withSuggestions } from "./videoLessons.editing";
+import { LOOKUP_FAILURES, type LookupFailure } from "./videoLessons.constants";
 import type { VideoLessonDraft } from "./videoLessons.types";
-
-/** Why a pasted link did not become a lesson. Each value is also an i18n key segment. */
-export const LOOKUP_FAILURES = {
-  NO_CAPTIONS: FAILURE_CODES.NO_CAPTIONS,
-  LANGUAGE_MISSING: FAILURE_CODES.LANGUAGE_UNAVAILABLE,
-  UNAVAILABLE: FAILURE_CODES.VIDEO_UNAVAILABLE,
-  NOT_EMBEDDABLE: "notEmbeddable",
-} as const;
-export type LookupFailure = (typeof LOOKUP_FAILURES)[keyof typeof LOOKUP_FAILURES];
 
 export type VideoFacts = { title: string; channel: string; durationSeconds: number };
 export type LookupResult = { facts?: VideoFacts } & (
   { ok: true; view: TranscriptView } | { ok: false; failure: LookupFailure; languages?: readonly string[] }
 );
-
-/** Languages a teacher can make a lesson in. */
-export const LESSON_LANGUAGES: readonly string[] = [
-  CONTENT_LANGUAGES.EN,
-  CONTENT_LANGUAGES.ZH,
-  CONTENT_LANGUAGES.JA,
-  CONTENT_LANGUAGES.KO,
-  CONTENT_LANGUAGES.ES,
-  CONTENT_LANGUAGES.FR,
-];
 
 /** The sample film an uploaded file borrows its picture and transcript from: the mock recognises no speech. */
 const UPLOAD_SAMPLE_ID = "_cMxraX_5RE";

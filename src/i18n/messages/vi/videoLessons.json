@@ -15,12 +15,12 @@
       "lessons": "Bài học",
       "active": "Đang giao",
       "completed": "Học sinh hoàn thành",
-      "overdue": "Em quá hạn"
+      "overdue": "Học sinh quá hạn"
     },
     "emptyTitle": "Chưa có bài học video",
     "emptyNote": "Dán một link YouTube để tạo bài học đầu tiên.",
     "meta": "{sentences} câu chính · {words} từ",
-    "completion": "{done}/{total} em",
+    "completion": "{done}/{total} học sinh",
     "untitled": "Bài chưa đặt tên",
     "search": "Tìm kiếm",
     "searchPlaceholder": "Tên bài, kênh hoặc lớp",
@@ -42,9 +42,9 @@
     "copySuffix": "(bản sao)",
     "copied": "Đã tạo bản sao của “{title}”.",
     "copyFailed": "Chưa tạo được bản sao. Hãy thử lại.",
-    "overdueCount": "{count} em quá hạn",
+    "overdueCount": "{count} học sinh quá hạn",
     "due": "Hạn {date}",
-    "progressLabel": "Số em đã hoàn thành",
+    "progressLabel": "Số học sinh đã hoàn thành",
     "draftNote": "Chưa soạn xong",
     "unassignedNote": "Chưa có lớp nào học bài này",
     "resume": "Soạn tiếp",
@@ -54,7 +54,7 @@
       "unassigned": "Chưa giao",
       "active": "Đang giao",
       "ended": "Đã hết hạn",
-      "overdue": "Có em quá hạn"
+      "overdue": "Có học sinh quá hạn"
     },
     "sorts": {
       "updated": "Mới sửa",
@@ -72,7 +72,7 @@
       },
       "assign": {
         "title": "Giao lớp",
-        "note": "Đặt hạn rồi theo dõi từng em."
+        "note": "Đặt hạn rồi theo dõi từng bạn."
       }
     }
   },
@@ -147,7 +147,7 @@
     "playerLabel": "Video của bài học",
     "sourceLabel": "Video và thông tin bài",
     "workingTitle": "{count} học sinh đang làm bài này",
-    "workingNote": "Các em giữ nguyên bản đã được giao. Bản bạn lưu ở đây dùng cho lần giao sau.",
+    "workingNote": "Lớp đã được giao vẫn giữ nguyên bản cũ. Bản bạn lưu ở đây dùng cho lần giao sau.",
     "tabs": {
       "transcript": "Lời thoại ({count})",
       "words": "Từ vựng ({count})"
@@ -190,7 +190,7 @@
     "twin": "Đã có “{word}” trong danh sách.",
     "editWord": "Sửa từ {word}",
     "removeWord": "Xóa từ {word}",
-    "noWords": "Chưa có từ nào. Học sinh vẫn luyện câu được; thêm từ nếu bạn muốn các em ôn.",
+    "noWords": "Chưa có từ nào. Học sinh vẫn luyện câu được; thêm từ nếu bạn muốn cả lớp ôn.",
     "lessonTitle": "Tên bài",
     "uploaded": "Video tải lên",
     "facts": {
@@ -199,7 +199,7 @@
       "language": "Ngôn ngữ",
       "keys": "Câu chính",
       "words": "Từ vựng",
-      "time": "Mỗi em khoảng"
+      "time": "Mỗi học sinh khoảng"
     },
     "keysOf": "{count}/{max}",
     "minutes": "{count} phút",
@@ -259,7 +259,7 @@
     "quizNone": "Không có đề thi",
     "quizEmpty": "Chưa có đề nào đang mở cho tất cả các lớp đã chọn.",
     "done": "Đã giao bài cho {students} học sinh.",
-    "outcome": "Giao {sentences} câu cho {students} học sinh · mỗi em khoảng {minutes} phút · hạn {due}",
+    "outcome": "Giao {sentences} câu cho {students} học sinh · mỗi bạn khoảng {minutes} phút · hạn {due}",
     "outcomeMissing": "Chọn lớp, hạn và ít nhất một bước để giao bài."
   },
   "steps": {
@@ -304,7 +304,7 @@
       "updated": "Sửa lần cuối"
     },
     "noAssignmentsTitle": "Chưa giao cho lớp nào",
-    "noAssignmentsNote": "Giao xong, bạn sẽ thấy ở đây em nào cần nhắc và câu nào cả lớp còn yếu.",
+    "noAssignmentsNote": "Giao xong, bạn sẽ thấy ở đây học sinh nào cần nhắc và câu nào cả lớp còn yếu.",
     "pickAssignment": "Lần giao",
     "assignmentOption": "{name} · hạn {due}",
     "window": "Mở {opens} · hạn {due} ({left})",
@@ -334,26 +334,26 @@
       "written": "Nghe chép {score}% · {tries} lần",
       "untouched": "Chưa luyện",
       "savedWords": "Từ đã lưu:",
-      "audioNote": "Bản ghi âm chỉ nằm trên máy của học sinh. Bạn thấy kết quả các em tự chấm.",
+      "audioNote": "Bản ghi âm chỉ nằm trên máy của học sinh. Bạn thấy kết quả học sinh tự chấm.",
       "toLearner": "Xem hồ sơ học sinh"
     },
     "weak": {
       "title": "Câu cả lớp còn yếu",
-      "note": "Nhiều em tự chấm “Khó” hoặc chép sai nhiều.",
-      "share": "{weak}/{total} em còn yếu",
+      "note": "Nhiều học sinh tự chấm “Khó” hoặc chép sai nhiều.",
+      "share": "{weak}/{total} học sinh còn yếu",
       "dictation": "nghe chép {score}%",
-      "none": "Các em đang làm tốt, chưa có câu nào cần dạy lại.",
-      "tooFew": "Hiện khi có ít nhất {count} em luyện xong cùng một câu."
+      "none": "Cả lớp đang làm tốt, chưa có câu nào cần dạy lại.",
+      "tooFew": "Hiện khi có ít nhất {count} học sinh luyện xong cùng một câu."
     },
     "sentencesTitle": "Câu chính",
     "sentence": {
-      "practised": "{count} em đã luyện",
-      "hard": "{count} em thấy khó"
+      "practised": "{count} học sinh đã luyện",
+      "hard": "{count} học sinh thấy khó"
     },
     "dictation": "nghe chép {score}%",
     "wordsTitle": "Từ vựng",
     "noWords": "Bài học này chưa có từ vựng.",
-    "wordSaved": "{count} em đã lưu",
+    "wordSaved": "{count} học sinh đã lưu",
     "steps": "{done}/{total} bước",
     "noDictation": "Chưa nghe chép",
     "dictationLine": "Nghe chép {score}%",

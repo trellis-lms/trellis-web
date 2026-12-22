@@ -1,15 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import type { Locale } from "@/i18n/routing";
 import { VIDEO_LESSON_ACTIONS } from "@/entities/instructor/videoLessons/videoLessons.constants";
-import {
-  lessonFromView,
-  libraryVideos,
-  type LibraryVideo,
-} from "@/entities/instructor/videoLessons/videoLessons.lookup";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
@@ -19,14 +14,16 @@ import { ArrowLeft } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { useVideoImport, videoImport } from "../import/videoImport.store";
 import { AddVideoPanel } from "./AddVideoPanel";
-import { ImportProgress } from "./ImportProgress";
-import { VideoShelf } from "./VideoShelf";
 import { TrailName } from "@/shared/navigation/TrailName";
+
+// Only shown once an import is running, so the first paint of the form does not carry it.
+const ImportProgress = dynamic(() => import("./ImportProgress").then((m) => m.ImportProgress));
+
+const LibraryShelf = dynamic(() => import("./LibraryShelf").then((m) => m.LibraryShelf));
 
 /** Bring a video in: paste a link, drop a file, or pick one whose captions are already here. */
 export function NewVideoLessonPage() {
   const t = useTranslations("videoLessons.create"),
-    locale = useLocale() as Locale,
     preview = useInstructorPreview(),
     { open: openDocument } = useOpenDocument(),
     showToast = useAppToast(),
@@ -71,13 +68,12 @@ export function NewVideoLessonPage() {
           // A new failure or a finished job starts the form again with what the teacher pasted.
           <AddVideoPanel failed={job} onReady={open} />
         )}
-        <VideoShelf
-          videos={libraryVideos()}
+        <LibraryShelf
           drafts={preview.model.videoLessons.filter(
             (lesson) => lesson.ownerId === preview.userId && lesson.isDraft,
           )}
           isBusy={isOpening || Boolean(job && !job.failure)}
-          onPick={(video: LibraryVideo) => open(lessonFromView(video.view, video.language, locale))}
+          onReady={open}
         />
       </div>
     </div>

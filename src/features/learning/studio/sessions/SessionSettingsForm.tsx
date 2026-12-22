@@ -56,7 +56,6 @@ import { SettingRow, SettingsSection } from "./settings/SettingsSection";
 import { SettingsToc } from "./settings/SettingsToc";
 import { InputFields, SecurityFields, ShuffleFields, VisibilityFields } from "./settings/DeliveryFields";
 
-const HORIZONTAL = "horizontal" as const;
 // The pickers show and edit wall-clock time in the app zone; the store keeps the UTC instant.
 const toApiMinute = (value: string | undefined) => (value ? (localWallClockToUtc(value) ?? "") : "");
 const toInputMinute = (value: string) => (value ? (toLocalWallClock(value) as ISODateTimeString) : undefined);
@@ -209,7 +208,6 @@ export function SessionSettingsForm({
             <RadioList
               label={t("mode")}
               isLabelHidden
-              orientation={HORIZONTAL}
               value={settings.mode}
               onChange={(value) => {
                 const mode = Object.values(M).find((m) => m === value);

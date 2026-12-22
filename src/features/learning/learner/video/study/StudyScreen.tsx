@@ -375,7 +375,8 @@ export function StudyScreen({
   ];
 
   const languageSelectors = (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
+    // Side by side, a phone cuts both language names down to their first word.
+    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
       <Selector
         label={t("ready.studyLanguage")}
         isLabelHidden
@@ -393,7 +394,9 @@ export function StudyScreen({
         options={trackOptions}
         width="100%"
       />
-      <Icon icon={ArrowRight} size="sm" color="tertiary" />
+      <span className="hidden sm:block">
+        <Icon icon={ArrowRight} size="sm" color="tertiary" />
+      </span>
       <Selector
         label={t("ready.translationLanguage")}
         isLabelHidden

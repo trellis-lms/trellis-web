@@ -169,7 +169,11 @@ export function AssignVideoDialog({ lesson, onClose }: { lesson: VideoLesson; on
               options={quizzes.map((session) => ({
                 value: session.id,
                 label: session.settings.name,
-                description: examTitle(session.assessmentId),
+                // A round is usually named after its exam: the second line only when it says more.
+                description:
+                  examTitle(session.assessmentId) === session.settings.name
+                    ? undefined
+                    : examTitle(session.assessmentId),
               }))}
               value={quiz?.id ?? null}
               onChange={(value: string | null) => setQuizId(value)}

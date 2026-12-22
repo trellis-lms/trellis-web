@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { LookupFailure } from "@/entities/instructor/videoLessons/videoLessons.lookup";
+import type { LookupFailure } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 
 export const IMPORT_SOURCES = { LINK: "link", UPLOAD: "upload" } as const;

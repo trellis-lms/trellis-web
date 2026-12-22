@@ -105,7 +105,9 @@ export function AssignmentDetail({ roundId, from }: { roundId: string; from?: st
           <TrailName name={round.name} />
           <h1 className="text-2xl font-semibold break-words">{round.name}</h1>
           <p className="text-sm text-fg-muted">
-            {[delivery.title, round.className].filter(Boolean).join(" · ")}
+            {[delivery.title === round.name ? "" : delivery.title, round.className]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           {delivery.teacherName ? (
             <p className="text-xs text-fg-muted">{t("detail.teacher", { name: delivery.teacherName })}</p>

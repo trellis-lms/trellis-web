@@ -1,3 +1,4 @@
+import { CONTENT_LANGUAGES, FAILURE_CODES } from "@/entities/learning/videoStudy/videoStudy.constants";
 /** What the teacher can do to a video lesson. */
 export const VIDEO_LESSON_ACTIONS = {
   CREATE: "create",
@@ -95,3 +96,22 @@ export const STEP_SECONDS_PER_SENTENCE: Record<VideoStep, number> = { watch: 15,
 
 export const VIDEO_LESSON_ID_PREFIX = "video-lesson-";
 export const VIDEO_ASSIGNMENT_ID_PREFIX = "video-assignment-";
+
+/** Why a pasted link did not become a lesson. Each value is also an i18n key segment. */
+export const LOOKUP_FAILURES = {
+  NO_CAPTIONS: FAILURE_CODES.NO_CAPTIONS,
+  LANGUAGE_MISSING: FAILURE_CODES.LANGUAGE_UNAVAILABLE,
+  UNAVAILABLE: FAILURE_CODES.VIDEO_UNAVAILABLE,
+  NOT_EMBEDDABLE: "notEmbeddable",
+} as const;
+export type LookupFailure = (typeof LOOKUP_FAILURES)[keyof typeof LOOKUP_FAILURES];
+
+/** Languages a teacher can make a lesson in. */
+export const LESSON_LANGUAGES: readonly string[] = [
+  CONTENT_LANGUAGES.EN,
+  CONTENT_LANGUAGES.ZH,
+  CONTENT_LANGUAGES.JA,
+  CONTENT_LANGUAGES.KO,
+  CONTENT_LANGUAGES.ES,
+  CONTENT_LANGUAGES.FR,
+];

@@ -6,11 +6,11 @@ import type { Locale } from "@/i18n/routing";
 import { Link, usePathname } from "@/i18n/navigation";
 import { VIDEO_LESSON_ACTIONS } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
-  LOOKUP_FAILURES,
   lessonFromUpload,
   lessonFromView,
   lookUpVideo,
 } from "@/entities/instructor/videoLessons/videoLessons.lookup";
+import { LOOKUP_FAILURES } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";

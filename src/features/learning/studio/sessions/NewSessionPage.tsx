@@ -111,7 +111,14 @@ export function NewSessionPage({
         />
       ) : null}
       {source.source.kind === "standalone" && !classes.some((c) => c.id === classId) ? (
-        <p className="text-sm text-fg-muted">{tRuntime("classRequired")}</p>
+        classes.length ? (
+          <p className="text-sm text-fg-muted">{tRuntime("classRequired")}</p>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-fg-muted">{tRuntime("noClass")}</p>
+            <Button variant="primary" label={tRuntime("createClass")} href={STUDIO_ROUTES.studioCohorts} />
+          </div>
+        )
       ) : (
         <SessionSettingsForm
           key={`${source.key}:${classId}`}

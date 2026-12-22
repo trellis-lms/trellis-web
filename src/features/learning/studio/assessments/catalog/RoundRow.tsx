@@ -35,7 +35,7 @@ export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?
             <span className="font-semibold break-words">{session.settings.name}</span>
           </span>
           <span className="block text-xs text-fg-muted">
-            {examTitle ? `${examTitle} · ` : ""}
+            {examTitle && examTitle !== session.settings.name ? `${examTitle} · ` : ""}
             {opensAt || closesAt
               ? t("window", {
                   opens: opensAt ? formatDateTime(opensAt, locale) : "…",

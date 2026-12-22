@@ -124,7 +124,7 @@ function RoundHeader({ view }: { view: ExamLinkView }) {
       <div className="min-w-0 space-y-2">
         <Badge variant="neutral" label={t("badge")} />
         <h1 className="text-2xl font-semibold break-words">{view.name}</h1>
-        <p className="text-sm text-fg-muted">{view.title}</p>
+        {view.title === view.name ? null : <p className="text-sm text-fg-muted">{view.title}</p>}
         {view.teacherName ? (
           <p className="text-xs text-fg-muted">{t("teacher", { name: view.teacherName })}</p>
         ) : null}

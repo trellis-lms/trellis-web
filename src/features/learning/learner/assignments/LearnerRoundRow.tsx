@@ -84,7 +84,9 @@ export function LearnerRoundRow({
           <span className="block font-semibold break-words">{round.name}</span>
           <span className="block text-xs break-words text-fg-muted">
             {/* An uploaded video has no channel, so only the parts that exist are joined. */}
-            {[hideClass ? "" : round.className, round.examTitle].filter(Boolean).join(" · ")}
+            {[hideClass ? "" : round.className, round.examTitle === round.name ? "" : round.examTitle]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
         </span>
         <span className="col-start-2 text-xs text-fg-muted sm:col-start-auto">{timing}</span>

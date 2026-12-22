@@ -83,22 +83,27 @@ export function SessionRail({
       ? preview.model.teachingCohorts.filter((c) => settings.audienceIds.includes(c.id))
       : [];
   return (
-    <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
+    // On a phone the rail dissolves into the page's grid so the chosen tab's content comes right
+    // under the tabs, ahead of the round's side cards.
+    <aside className="contents min-w-0 lg:sticky lg:top-4 lg:block lg:space-y-4 lg:self-start">
       <Button
         size="sm"
         variant="ghost"
+        className="justify-self-start"
         icon={<Icon icon={ArrowLeft} size="sm" />}
         label={exam ? sourceTitle : tExams("allRounds")}
         href={exam ? STUDIO_ROUTES.studioExam(exam.id) : STUDIO_ROUTES.studioExamRounds}
       />
-      <section className="space-y-4 rounded-card border border-border bg-surface p-4">
+      <section className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-4">
         <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={SESSION_STATE_BADGES[session.state]} label={t(`states.${session.state}`)} />
             <Badge variant="blue" label={t(settings.mode)} />
           </div>
           <h1 className="text-lg leading-snug font-semibold break-words">{settings.name}</h1>
-          <p className="text-xs break-words text-fg-muted">{sourceTitle}</p>
+          {sourceTitle === settings.name ? null : (
+            <p className="text-xs break-words text-fg-muted">{sourceTitle}</p>
+          )}
         </header>
         <dl className="space-y-2 text-xs">
           <div className="flex items-start gap-2">
@@ -143,7 +148,7 @@ export function SessionRail({
         />
       </section>
 
-      <nav aria-label={t("section")} className="rounded-card border border-border bg-surface p-2">
+      <nav aria-label={t("section")} className="min-w-0 rounded-card border border-border bg-surface p-2">
         <ul className="scrollbar-none flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
           {sections.map((value) => (
             <li key={value} className="shrink-0">
@@ -164,70 +169,74 @@ export function SessionRail({
         </ul>
       </nav>
 
-      {actions.length ? (
-        <section className="space-y-2 rounded-card border border-border bg-surface p-4">
-          <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">{tHub("lifecycle")}</h2>
-          <div className="flex flex-wrap gap-2">
-            {actions.map((kind) => (
-              <Button
-                key={kind}
-                size="sm"
-                variant="secondary"
-                label={t(`actions.${kind}`)}
-                onClick={() => onAction(kind)}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="space-y-3 rounded-card border border-border bg-surface p-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">
-            {tHub("assignedTo")}
-          </h2>
-          <Link
-            href={`${STUDIO_ROUTES.studioSession(session.id, "settings")}#${settingsAnchor("general")}`}
-            className="text-xs font-medium text-fg-brand hover:underline"
-          >
-            {tHub("edit")}
-          </Link>
-        </div>
-        {cohorts.length ? (
-          <ul className="flex flex-wrap gap-2">
-            {cohorts.map((c) => (
-              <li key={c.id} className="rounded-control bg-surface-sunken px-2.5 py-1 text-xs">
-                {c.name}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm">{t(settings.audience)}</p>
-        )}
-        <p className="text-xs text-fg-muted">
-          {tHub("participants", { count: session.participants.length })}
-        </p>
-      </section>
-
-      <section className="space-y-3 rounded-card border border-border bg-surface p-4">
-        <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">{tHub("content")}</h2>
-        <p className="text-sm break-words">{sourceTitle}</p>
-        <Button
-          size="sm"
-          variant="ghost"
-          icon={<Icon icon={FileText} size="sm" />}
-          label={tHub("viewContent")}
-          onClick={() => setPaperOpen(true)}
-        />
-        {paperOpen && snapshot ? (
-          <ExamPaperDialog
-            title={snapshot.title}
-            questionRevisionIds={snapshot.questionRevisionIds}
-            pointUnits={snapshot.pointUnits}
-            onClose={() => setPaperOpen(false)}
-          />
+      <div className="min-w-0 space-y-4 max-lg:order-last">
+        {actions.length ? (
+          <section className="space-y-2 rounded-card border border-border bg-surface p-4">
+            <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">
+              {tHub("lifecycle")}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {actions.map((kind) => (
+                <Button
+                  key={kind}
+                  size="sm"
+                  variant="secondary"
+                  label={t(`actions.${kind}`)}
+                  onClick={() => onAction(kind)}
+                />
+              ))}
+            </div>
+          </section>
         ) : null}
-      </section>
+
+        <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">
+              {tHub("assignedTo")}
+            </h2>
+            <Link
+              href={`${STUDIO_ROUTES.studioSession(session.id, "settings")}#${settingsAnchor("general")}`}
+              className="text-xs font-medium text-fg-brand hover:underline"
+            >
+              {tHub("edit")}
+            </Link>
+          </div>
+          {cohorts.length ? (
+            <ul className="flex flex-wrap gap-2">
+              {cohorts.map((c) => (
+                <li key={c.id} className="rounded-control bg-surface-sunken px-2.5 py-1 text-xs">
+                  {c.name}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm">{t(settings.audience)}</p>
+          )}
+          <p className="text-xs text-fg-muted">
+            {tHub("participants", { count: session.participants.length })}
+          </p>
+        </section>
+
+        <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+          <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">{tHub("content")}</h2>
+          <p className="text-sm break-words">{sourceTitle}</p>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={<Icon icon={FileText} size="sm" />}
+            label={tHub("viewContent")}
+            onClick={() => setPaperOpen(true)}
+          />
+          {paperOpen && snapshot ? (
+            <ExamPaperDialog
+              title={snapshot.title}
+              questionRevisionIds={snapshot.questionRevisionIds}
+              pointUnits={snapshot.pointUnits}
+              onClose={() => setPaperOpen(false)}
+            />
+          ) : null}
+        </section>
+      </div>
     </aside>
   );
 }
