@@ -30,6 +30,8 @@ type ExamTextBuilderProps = {
   initialExam?: { title: string; subject: string; text: string };
   /** The saved exam this text revises: saving then makes its next version instead of a new exam. */
   revising?: SavedExam;
+  /** The bank of the saved exam this text came from. */
+  bankId?: string;
   /** Where "back" and "cancel" return to when the text came from a saved exam. */
   returnHref?: string;
 };
@@ -38,6 +40,7 @@ type ExamTextBuilderProps = {
 export function ExamTextBuilderPage({
   initialExam,
   revising,
+  bankId,
   returnHref = STUDIO_ROUTES.studioAssessments,
 }: ExamTextBuilderProps) {
   const t = useTranslations("examBuilder");
@@ -145,6 +148,7 @@ export function ExamTextBuilderPage({
         <ExamBankDialog
           all={bankQuestions}
           usedPrompts={new Set(draft.questions.map((question) => question.prompt))}
+          defaultBankId={bankId ?? preview.selectedBanks[CONTENT_AREAS.TEACHING]}
           onClose={() => setDialog(null)}
           onInsert={(entries) => {
             setText(

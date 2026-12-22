@@ -369,12 +369,14 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
       >
         <DialogHeader title={t(confirm?.kind === A.ARCHIVE ? "archive" : "remove")} />
         <div className="space-y-4 p-5">
-          <p className="text-sm text-fg-muted">{t("retainedHistory")}</p>
+          <p className="text-sm text-fg-muted">
+            {t(confirm?.kind === A.ARCHIVE ? "archiveConfirm" : "removeConfirm")}
+          </p>
           <div className="flex flex-wrap justify-end gap-2">
             <Button variant="secondary" label={t("cancel")} onClick={() => setConfirm(null)} />
             <Button
               variant="destructive"
-              label={t("confirm")}
+              label={t(confirm?.kind === A.ARCHIVE ? "archive" : "remove")}
               onClick={() => {
                 if (confirm) run(confirm);
               }}

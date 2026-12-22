@@ -12,7 +12,7 @@ import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.rou
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import {
   ArrowRight,
-  BookOpen,
+  Clapperboard,
   History,
   ListChecks,
   Settings,
@@ -26,7 +26,7 @@ import { cn } from "@/ui/lib/cn";
 const AREAS = [
   { key: "users", href: ADMIN_ROUTES.users, icon: Users, tile: "bg-tint-amber" },
   { key: "roles", href: ADMIN_PREVIEW_ROUTES.roles, icon: ShieldCheck, tile: "bg-tint-mint" },
-  { key: "courses", href: ADMIN_PREVIEW_ROUTES.courses, icon: BookOpen, tile: "bg-tint-rose" },
+  { key: "captions", href: ADMIN_PREVIEW_ROUTES.captionSources, icon: Clapperboard, tile: "bg-tint-rose" },
   { key: "questions", href: ADMIN_PREVIEW_ROUTES.questions, icon: ListChecks, tile: "bg-info-subtle" },
   { key: "ai", href: ADMIN_PREVIEW_ROUTES.aiProviders, icon: Sparkles, tile: "bg-tint-mint" },
   { key: "operations", href: ADMIN_PREVIEW_ROUTES.health, icon: Signal, tile: "bg-info-subtle" },

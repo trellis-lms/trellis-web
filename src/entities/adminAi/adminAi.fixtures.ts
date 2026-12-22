@@ -76,7 +76,7 @@ export function createAiModel(): AiModel {
     {
       ...common,
       id: "ai-run-103",
-      title: "Course document summary",
+      title: "Class document summary",
       scope: SCOPE_IDS.ACADEMY,
       workload: AI_WORKLOADS.SUMMARY,
       budgetId: "ai-budget-academy",

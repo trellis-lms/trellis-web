@@ -195,8 +195,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminPermissions", href: P.permissions, icon: "lockKeyhole" },
             { labelKey: "adminGrants", href: P.grants, icon: "listChecks" },
             { labelKey: "adminOrganizations", href: P.organizations, icon: "layers", matchDescendants: true },
-            { labelKey: "adminCohorts", href: P.cohorts, icon: "users", matchDescendants: true },
-            { labelKey: "adminCourses", href: P.courses, icon: "bookOpen", matchDescendants: true },
             { labelKey: "adminAudit", href: P.audit, icon: "history" },
             { labelKey: "adminPrivacy", href: P.privacy, icon: "lockKeyhole", matchDescendants: true },
             { labelKey: "adminSettings", href: P.settings, icon: "settings" },

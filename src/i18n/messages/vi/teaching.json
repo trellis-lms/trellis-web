@@ -74,7 +74,6 @@
     "noMembers": "Chưa có học sinh tham gia. Người chấp nhận lời mời sẽ xuất hiện tại đây.",
     "remove": "Xóa khỏi lớp",
     "formerMembers": "Học sinh từng tham gia",
-    "retainedHistory": "Xóa học sinh khỏi lớp hoặc lưu trữ lớp sẽ ngăn lượt tham gia mới. Bài nộp, điểm và lịch sử học hiện có vẫn được giữ.",
     "confirm": "Xác nhận",
     "clock": "Ngày nhận lời mời · kịch bản mẫu",
     "descriptionIntro": "Quản lý học sinh, mã mời và kết quả làm bài của từng lớp.",
@@ -136,7 +135,9 @@
         "title": "Giao bài",
         "note": "Giao đề hoặc bài học video cho cả lớp."
       }
-    }
+    },
+    "archiveConfirm": "Lớp chuyển sang chỉ xem và không mở lại được. Lời mời đang chờ bị thu hồi, không ai tham gia thêm được. Bài đã nộp và điểm vẫn được giữ.",
+    "removeConfirm": "Học sinh này không làm tiếp được bài của lớp. Bài đã nộp và điểm vẫn được giữ."
   },
   "enrollment": {
     "title": "Tham gia lớp",

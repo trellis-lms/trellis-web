@@ -83,15 +83,12 @@ export function AdminAuditPage() {
     const user = preview.model.users.find((item) => item.id === id);
     const setting = workspace.model.settings.find((item) => item.id === id);
     const announcement = workspace.model.announcements.find((item) => item.id === id);
-    const enrollment = workspace.model.enrollments.find((item) => item.id === id);
-    const course = workspace.model.courses.find((item) => item.id === enrollment?.courseId);
     const job = operations.model.jobs.find((item) => item.id === id);
     return (
       user?.name ??
       (setting
         ? t(`settingLabels.${setting.id}`)
         : (announcement?.title ??
-          course?.title ??
           (job ? t(`operations.features.${job.feature}`) : t("workspace.restricted"))))
     );
   }

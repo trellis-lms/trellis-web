@@ -17,10 +17,6 @@
         "title": "Vai trò",
         "body": "Vai trò và quyền đi kèm"
       },
-      "courses": {
-        "title": "Khóa học",
-        "body": "Quyền phụ trách và xuất bản"
-      },
       "questions": {
         "title": "Ngân hàng câu hỏi",
         "body": "Rà soát và duyệt câu hỏi"
@@ -40,6 +36,10 @@
       "settings": {
         "title": "Cài đặt",
         "body": "Cờ tính năng và bảo trì"
+      },
+      "captions": {
+        "title": "Nguồn phụ đề",
+        "body": "Thứ tự, khóa truy cập và mức dùng"
       }
     }
   }

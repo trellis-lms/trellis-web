@@ -20,14 +20,14 @@
     "recipientHint": "Grant or revoke a role for Minh Anh. This recipient workspace refreshes its access snapshot when an event arrives.",
     "revision": "Source v{current} · received v{seen} · messages {count}",
     "noAccess": "No assigned capabilities",
-    "createDraft": "Create course draft (simulated)",
+    "createDraft": "Create a content draft (test)",
     "checkAccess": "Check current access",
     "reconnect": "Reconnect / refresh access",
     "duplicate": "Repeat latest event",
     "stale": "Send old event",
     "feedback": "{count, plural, =0 {No personal access messages yet.} one {# personal access change received.} other {# personal access changes received.}}",
-    "allowed": "Current fixture allows course creation. No course was created.",
-    "denied": "Current fixture denies course creation, even if the visible snapshot is stale.",
+    "allowed": "The current fixture allows creating teaching content. Nothing was actually created.",
+    "denied": "The current fixture refuses creating teaching content, even if the UI still shows an old permission.",
     "personalUpdate": "Your sample access changed. Roles and navigation have been refreshed."
   },
   "personas": {
@@ -69,7 +69,6 @@
     "grants": "Role assignments",
     "dashboard": "Overview",
     "organizations": "Organizations",
-    "courses": "Course governance",
     "audit": "Activity history",
     "operations": "System operations",
     "providers": "AI services & budgets",
@@ -79,7 +78,6 @@
     "evaluations": "AI quality checks",
     "analytics": "Learning analytics",
     "settings": "Platform settings",
-    "cohorts": "Classes",
     "privacy": "Privacy requests",
     "flags": "Feature availability",
     "announcements": "Announcements",
@@ -96,11 +94,10 @@
     "manageUsers": "Manage users and sign-in sessions",
     "readAccess": "View roles and assignments",
     "manageAccess": "Assign and remove roles",
-    "createCourses": "Create course drafts",
+    "createCourses": "Create teaching content",
     "readAudit": "View activity history",
     "readOverview": "View the platform overview",
-    "readGovernance": "View courses and organizations",
-    "manageGovernance": "Manage learner course access",
+    "readGovernance": "View organizations",
     "readPrivacy": "Read privacy requests",
     "readSettings": "Read platform settings",
     "manageSettings": "Manage platform settings",
@@ -128,11 +125,10 @@
     "manageUsers": "Create accounts, pause sign-in access and sign users out of selected devices.",
     "readAccess": "View role responsibilities and who has been assigned to them.",
     "manageAccess": "Assign supported roles within the area you are authorized to manage.",
-    "createCourses": "Create a new course draft in your assigned area; this does not include managing all courses.",
+    "createCourses": "Create drafts within the granted scope; does not manage other people's content.",
     "readAudit": "Review recorded changes within your management area. History cannot be edited.",
     "readOverview": "View the selected area's current information and items needing attention.",
-    "readGovernance": "View organizations, learning groups, courses and past access changes in the assigned area.",
-    "manageGovernance": "Pause or restore a learner's course access while keeping their work.",
+    "readGovernance": "View organizations and their owners within the scope.",
     "readPrivacy": "Monitor privacy requests without exporting or deleting data.",
     "readSettings": "View supported platform settings and their recommended defaults.",
     "manageSettings": "Change supported settings and restore previous values with a recorded reason.",
@@ -161,7 +157,7 @@
     },
     "instructor": {
       "name": "Teacher",
-      "description": "Prepare course content in an assigned area. This role does not include administration."
+      "description": "Writes teaching content within the scope; gets no admin rights."
     },
     "auditor": {
       "name": "Auditor",
@@ -302,7 +298,6 @@
     "conflict": "This information changed before you saved. Close this form, review the latest values and try again.",
     "invalidSetting": "Enter a supported value within the shown range. Nothing was saved.",
     "locked": "This item cannot be edited at its current stage. Review its status before continuing.",
-    "enrollmentPolicy": "Course access can be restored only when the learner's account is active and the course is published.",
     "lastAuthMethod": "Keep at least one sign-in method enabled so users and administrators are not locked out.",
     "passwordRequired": "Password sign-in must remain enabled.",
     "providerNotConfigured": "Configure the Google provider before enabling Google sign-in."
@@ -340,7 +335,6 @@
     "setting": "Setting",
     "currentValue": "Current value",
     "safeDefault": "Recommended default",
-    "version": "Change number",
     "history": "Change history",
     "edit": "Edit",
     "versionValue": "Change {version} · {value}",
@@ -350,26 +344,11 @@
     "settingsNote": "Changes here are demonstrations. Restoring a previous value adds a new history entry. Enabling a feature does not give users permission to use it.",
     "organization": "Organization",
     "owner": "Owner",
-    "cohorts": "Classes",
-    "cohort": "Class",
-    "course": "Course",
-    "instructor": "Teacher",
-    "members": "Members",
-    "published": "Published",
-    "draft": "Draft",
-    "detail": "Organization and course details",
+    "detail": "Organization details",
     "restricted": "Restricted account",
-    "lifecycleNote": "Pausing course access stops this learner from continuing the course. Their past work is kept. Restoring access requires an active account and a published course.",
-    "cohortAssignments": "Class & teacher assignments",
-    "noCohort": "No learning group has been assigned yet.",
-    "enrollments": "Course access & learning history",
-    "noEnrollment": "No learners have course access in the selected area yet.",
-    "entitlement": "Learning access",
-    "attempts": "Previous attempts",
-    "pinned": "Learning content version",
     "auditTitle": "Activity history",
     "auditDescription": "Find out who changed what, when it happened and why.",
-    "auditNote": "This history is read-only. Changes to people, course access, settings, announcements and recovery appear here; sensitive information is hidden.",
+    "auditNote": "This history is read-only. Changes to people, settings, announcements and recovery appear here; sensitive information is hidden.",
     "time": "Time",
     "actor": "Changed by",
     "action": "Action",
@@ -396,7 +375,6 @@
     "audience": "Audience",
     "unavailable": "Information unavailable",
     "severity": "Severity",
-    "enrollmentTarget": "{user} · {course}",
     "clearFilters": "Clear filters",
     "module": "Module",
     "modules": {
@@ -406,34 +384,21 @@
       "operations": "Operations",
       "settings": "Settings"
     },
-    "filterToggle": "Filters{count, plural, =0 {} other { (#)}}"
+    "filterToggle": "Filters{count, plural, =0 {} other { (#)}}",
+    "version": "Change number"
   },
   "workspaceViews": {
     "organizations": {
       "title": "Organizations",
-      "description": "Explore organization ownership, cohorts and course assignments."
-    },
-    "cohorts": {
-      "title": "Classes",
-      "description": "See who is learning together, their teacher and their assigned courses."
-    },
-    "courses": {
-      "title": "Course governance",
-      "description": "Review available courses and manage learners' access while keeping their past work."
+      "description": "See who is responsible for each organization."
     }
   },
   "workspaceActions": {
-    "suspendEnrollment": "Pause course access",
-    "restoreEnrollment": "Restore course access",
     "saveSetting": "Save changes",
     "rollbackSetting": "Restore previous value",
     "saveAnnouncement": "Save draft",
     "publishAnnouncement": "Publish announcement",
     "archiveAnnouncement": "Archive announcement"
-  },
-  "enrollmentStates": {
-    "active": "Access active",
-    "suspended": "Access suspended"
   },
   "privacyTypes": {
     "export": "Data export",
@@ -490,13 +455,11 @@
     "sourcesTitle": "Information by area",
     "metrics": {
       "users": "Accounts",
-      "courses": "Courses",
-      "suspended": "Paused course access",
       "privacy": "Open privacy requests"
     },
     "sources": {
       "identity": "User accounts",
-      "content": "Courses and learning access",
+      "content": "Teaching content",
       "ai": "AI resource usage",
       "jobs": "Processing and recovery",
       "reviews": "Content review"
@@ -607,7 +570,7 @@
     "heartbeat": "Last heartbeat",
     "consumers": "Affected features",
     "healthNote": "These are demonstration status reports. Missing information cannot confirm a service is healthy. Recovery results do not prove that every affected service is working normally.",
-    "impact": "This request updates displayed information in the background demonstration. Original course content and submitted learning work stay unchanged. Completion is not guaranteed when a request is accepted.",
+    "impact": "This request updates displayed information in the background demonstration. Original content and submitted learning work stay unchanged. Completion is not guaranteed when a request is accepted.",
     "confirm": "I have reviewed the resource, scope and recovery impact.",
     "accepted": "The request was recorded in this demonstration. Follow its status to see the outcome.",
     "openJob": "Follow this request",

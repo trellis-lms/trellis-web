@@ -128,7 +128,8 @@
     "inserted": "Added {count, plural, one {# question} other {# questions}}",
     "bank": "Bank",
     "allBanks": "All banks",
-    "none": "You have no questions yet. An exam’s questions are added to your bank when you save it."
+    "none": "You have no questions yet. An exam’s questions are added to your bank when you save it.",
+    "showAll": "Show all banks"
   },
   "summary": {
     "title": "Review before saving",

@@ -26,7 +26,6 @@ export const CAPABILITIES = {
   AUDIT_READ: "readAudit",
   OVERVIEW_READ: "readOverview",
   GOVERNANCE_READ: "readGovernance",
-  GOVERNANCE_WRITE: "manageGovernance",
   PRIVACY_READ: "readPrivacy",
   SETTINGS_READ: "readSettings",
   SETTINGS_WRITE: "manageSettings",

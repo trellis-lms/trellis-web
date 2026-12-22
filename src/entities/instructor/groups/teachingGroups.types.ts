@@ -1,7 +1,9 @@
-import type { Cohort } from "@/entities/adminWorkspace/adminWorkspace.types";
 import type { InstructorScope } from "../model/instructor.types";
 import type { PERSONAL_CLASS_ACTIONS, CLASS_INVITATION_STATES } from "./teachingGroups.constants";
-export type TeachingCohort = Pick<Cohort, "id" | "name" | "instructorId"> & {
+export type TeachingCohort = {
+  id: string;
+  name: string;
+  instructorId: string;
   scope: InstructorScope;
   personal: {
     description: string;

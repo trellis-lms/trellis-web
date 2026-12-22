@@ -610,14 +610,14 @@
     "saved": "Sample changes applied.",
     "reviewCurrent": "Reload current values and review again",
     "revision": "Revision {number}",
-    "locked": "Timing and mode are locked after the first attempt. The published audience is fixed; create another session to change it.",
+    "locked": "Timing and mode are locked after the first attempt. The published audience is fixed; create another round to change it.",
     "preflight": "Publish checks",
     "preflightReady": "All publish checks passed.",
     "overview": "Students",
     "settings": "Settings",
     "results": "Results",
     "insights": "Insights & activity",
-    "section": "Session section",
+    "section": "Round section",
     "empty": "No matching rounds or students.",
     "search": "Search name, email or admission alias",
     "filter": "Participation status",
@@ -643,10 +643,10 @@
     "explanations": "Explanations",
     "never": "Hidden",
     "final": "After final grading",
-    "closed": "After session closes",
+    "closed": "After the round closes",
     "threshold": "At score threshold",
     "thresholdValue": "Score threshold (points)",
-    "releaseNote": "Scores, responses, correct answers and explanations have separate rules. An eligible result still needs teacher release. Exam answers and explanations wait until the session closes; unfinished grading cannot be released.",
+    "releaseNote": "Scores, responses, correct answers and explanations have separate rules. An eligible result still needs teacher release. Exam answers and explanations wait until the round closes; unfinished grading cannot be released.",
     "pending": "Awaiting manual grading",
     "withheld": "Withheld or awaiting a new release.",
     "releasedAt": "Released {time}",
@@ -662,11 +662,11 @@
     "denominator": "{count} assigned students; absent and restricted students are not scored as zero.",
     "distribution": "Final-score distribution",
     "insufficient": "Not enough final results for a distribution.",
-    "activity": "Committed session activity",
-    "noActivity": "No session changes yet.",
+    "activity": "Committed round activity",
+    "noActivity": "No round changes yet.",
     "policyNote": "Sample policies: lifecycle changes are explicit; close, cancel and archive are blocked while attempts are in progress. No automatic ranking, monitoring or irreversible deletion.",
     "resetSelection": "Clear selection",
-    "eligibilityNote": "Active learners in the selected class or published course version are eligible. Publication fixes the participant snapshot; removed members cannot start new attempts.",
+    "eligibilityNote": "Active students in the selected class are eligible. The list is fixed when you assign; removed students cannot start new attempts.",
     "states": {
       "draft": "Draft",
       "scheduled": "Scheduled",
@@ -689,23 +689,23 @@
       "changed": "Score changed, not re-released"
     },
     "actions": {
-      "sessionCreated": "Session created",
-      "sessionSaved": "Session settings saved",
-      "sessionScheduled": "Session scheduled",
-      "sessionOpened": "Session opened",
-      "sessionClosed": "Session closed",
-      "sessionCancelled": "Session cancelled",
-      "sessionArchived": "Session archived",
-      "sessionRestricted": "Participation restricted",
-      "sessionRestored": "Participation restored",
-      "sessionAliasChanged": "Admission alias changed",
-      "sessionReleased": "Results released",
-      "sessionInvalidated": "Result invalidated",
-      "sessionGradeAdjusted": "Session grade adjusted",
-      "sessionLinkOn": "Exam link turned on",
-      "sessionLinkOff": "Exam link turned off",
-      "sessionLinkReplaced": "Exam link replaced",
-      "sessionReminded": "Students reminded"
+      "sessionCreated": "Assign exam",
+      "sessionSaved": "Save round settings",
+      "sessionScheduled": "Schedule opening",
+      "sessionOpened": "Open now",
+      "sessionClosed": "Close round",
+      "sessionCancelled": "Cancel round",
+      "sessionArchived": "Archive round",
+      "sessionRestricted": "Restrict participation",
+      "sessionRestored": "Restore participation",
+      "sessionAliasChanged": "Change admission code",
+      "sessionReleased": "Release results",
+      "sessionInvalidated": "Invalidate result",
+      "sessionGradeAdjusted": "Adjust round grade",
+      "sessionLinkOn": "Turn exam link on",
+      "sessionLinkOff": "Turn exam link off",
+      "sessionLinkReplaced": "Replace exam link",
+      "sessionReminded": "Remind students"
     },
     "belowHalf": "Below 50%",
     "middleBand": "50% to below 80%",
@@ -717,10 +717,10 @@
     "visibilitySettings": "Scores and answer visibility",
     "hideIncorrectAnswers": "Hide answers for incorrect responses",
     "hideIncorrectNote": "For responses without full credit, hide the correct answer and explanation. Recorded points and submitted responses remain unchanged.",
-    "audienceSearch": "Find a class or learner",
+    "audienceSearch": "Find a class or student",
     "changeMode": "Review mode change",
     "modeChangeNote": "Apply the {mode} preset? It replaces the time limit, attempt limit and all four visibility rules.",
-    "modeChangePreserved": "The title, schedule, selected learners and written instructions are preserved. Changes apply only after saving.",
+    "modeChangePreserved": "The title, schedule, selected students and written instructions are preserved. Changes apply only after saving.",
     "applyPreset": "Apply preset",
     "unsavedSettings": "Unsaved settings",
     "storedSettings": "No unsaved changes",
@@ -734,23 +734,23 @@
     "noWindow": "No availability window",
     "closePreview": "Close preview",
     "questionsHidden": "Questions and answers are not included in this configuration preview.",
-    "archivedResultsNote": "This session is archived. Settings and participants stay fixed; authorized score corrections and result release remain available with history.",
+    "archivedResultsNote": "This round is archived. Settings and participants stay fixed; authorized score corrections and result release remain available with history.",
     "homework": "Homework",
     "settingsPage": {
       "toc": "On this page",
       "discard": "Discard changes",
       "sections": {
         "mode": {
-          "title": "Session type",
+          "title": "Round type",
           "description": "Pick how the exam runs; we suggest matching settings."
         },
         "general": {
           "title": "General",
-          "description": "The session's duration and attempts override the paper's own. Set when it is open and who may take it."
+          "description": "The round's duration and attempts override the paper's own. Set when it is open and who may take it."
         },
         "security": {
           "title": "Security",
-          "description": "Limit attempts and protect the paper during the session."
+          "description": "Limit attempts and protect the paper during the round."
         },
         "shuffle": {
           "title": "Shuffle questions and answers",
@@ -758,7 +758,7 @@
         },
         "input": {
           "title": "Answer input",
-          "description": "Tools learners use for written and fill-in answers."
+          "description": "Tools students use for written and fill-in answers."
         },
         "disclosure": {
           "title": "Scores and answers",
@@ -766,7 +766,7 @@
         },
         "other": {
           "title": "Other",
-          "description": "What learners see before and during the session."
+          "description": "What students see before and during the round."
         }
       },
       "modes": {
@@ -779,18 +779,18 @@
           "title": "About the paper",
           "note": "Name, grade and purpose help you find it later."
         },
-        "durationNote": "Turn off the limit to let learners work untimed.",
+        "durationNote": "Turn off the limit to let students work untimed.",
         "window": "Availability",
         "windowNote": "Leave empty for no time window.",
-        "windowWarning": "Once learners have started, only extend the window. Moving it earlier can lose their work.",
+        "windowWarning": "Once students have started, only extend the window. Moving it earlier can lose their work.",
         "windowReset": "Clear the window",
-        "audienceNote": "Only learners in this audience can open the session.",
+        "audienceNote": "Only students in this audience can open the round.",
         "computerLab": "Computer lab",
-        "computerLabNote": "Sign out after submitting, so the next learner on a shared computer starts clean.",
+        "computerLabNote": "Sign out after submitting, so the next student on a shared computer starts clean.",
         "computerLabToggle": "Sign out after submitting",
         "attemptsNote": "Turn off the limit for unlimited attempts.",
-        "password": "Session password",
-        "passwordNote": "Learners enter it before starting. Leave empty if not needed.",
+        "password": "Round password",
+        "passwordNote": "Students enter it before starting. Leave empty if not needed.",
         "passwordPlaceholder": "No password",
         "passwordTooLong": "At most {max} characters.",
         "proctoring": "Automatic proctoring",
@@ -802,11 +802,11 @@
           },
           "screenExit": {
             "label": "Track leaving the screen",
-            "description": "Record each time a learner leaves the tab or window."
+            "description": "Record each time a student leaves the tab or window."
           }
         },
-        "learnerIdentity": "Learner details",
-        "learnerIdentityNote": "Learners fill these in before starting.",
+        "learnerIdentity": "Student details",
+        "learnerIdentityNote": "Students fill these in before starting.",
         "identityFields": {
           "studentCode": "Student ID",
           "className": "Class",
@@ -814,7 +814,7 @@
           "phone": "Phone number"
         },
         "appOnly": "App only",
-        "appOnlyNote": "The session runs only in the mobile app, for stronger security.",
+        "appOnlyNote": "The round runs only in the mobile app, for stronger security.",
         "appOnlyToggle": "Allow the app only",
         "shuffleQuestions": "Shuffle question order",
         "shuffleQuestionsNote": "Each student gets their own order, chosen when they start. Questions in one group (a reading passage, say) keep their order; groups move as chosen below. Changes apply only to attempts started after you save.",
@@ -861,12 +861,12 @@
             "description": "Formatted text; not for fill-in answers."
           }
         },
-        "learnerView": "What learners see",
+        "learnerView": "What students see",
         "learnerViewNote": "Hide how many times the paper was taken.",
         "hideAttemptCount": "Hide how many times it was taken",
-        "paperHeaderNote": "Added to the paper's title when learners start.",
-        "instructionsNote": "Shown throughout the session.",
-        "noticeNote": "Learners read this before starting.",
+        "paperHeaderNote": "Added to the paper's title when students start.",
+        "instructionsNote": "Shown throughout the round.",
+        "noticeNote": "Students read this before starting.",
         "notEnforced": "Not enforced yet",
         "requireFullScreen": "Require full screen",
         "requireFullScreenNote": "The exam page asks the student to turn on full screen, and each exit from full screen counts as a leave. Phones without full screen still get their leaves recorded.",
@@ -894,17 +894,17 @@
       "intro": {
         "overview": "",
         "settings": "Changes take effect when you save.",
-        "results": "Grade, release or invalidate each learner's result.",
+        "results": "Grade, release or invalidate each student's result.",
         "insights": "Scores and the hardest questions in this round."
       },
       "lifecycle": "Status",
       "assignedTo": "Assigned to",
       "edit": "Edit",
-      "participants": "{count, plural, one {# learner} other {# learners}}",
+      "participants": "{count, plural, one {# student} other {# students}}",
       "content": "Content",
       "viewContent": "View the paper",
       "rosterTitle": "Submissions",
-      "rosterCount": "{submitted} of {total} learners submitted",
+      "rosterCount": "{submitted} of {total} students submitted",
       "view": "View",
       "grid": "Cards",
       "list": "List",
@@ -923,12 +923,12 @@
       "screenExits": "{count, plural, one {Left the screen # time} other {Left the screen # times}}",
       "noComment": "No comment yet",
       "openAttempt": "Open the attempt",
-      "emptyTitle": "No learners in this round yet",
-      "emptyDescription": "Share the link or assign a class so learners can start.",
+      "emptyTitle": "No students in this round yet",
+      "emptyDescription": "Share the link or assign a class so students can start.",
       "late": "Late"
     },
     "nameCheck": "Give the assignment a name.",
-    "audienceCheck": "Select at least one eligible enrolled learner.",
+    "audienceCheck": "Select at least one eligible enrolled student.",
     "sourceCheck": "Pinned questions, exam version and required grading guides must be available.",
     "limitsCheck": "Duration: 1–480 minutes; attempts: 1–20, or explicitly unlimited; automatic hand-in after 1–10 leaves.",
     "windowCheck": "Provide both dates in chronological order, or leave both empty.",
@@ -953,7 +953,10 @@
     "autoSubmitPreview": "Handed in automatically after {count, plural, one {# leave} other {# leaves}}",
     "openPaper": "Open paper",
     "startedAtTime": "Started {time}",
-    "releaseImpact": "The selected students will see their results as this round’s release rules allow. Their work is kept as it is."
+    "releaseImpact": "The selected students will see their results as this round’s release rules allow. Their work is kept as it is.",
+    "closeImpact": "Students can no longer start or hand in, and this round cannot be reopened. It cannot be closed while someone is still working on it.",
+    "cancelImpact": "Students can no longer take it or see results. This round cannot be reopened; submitted work is kept.",
+    "archiveImpact": "The round moves to the archive and can no longer be changed. Submitted work and released results are kept."
   },
   "exams": {
     "title": "Exams",
@@ -982,7 +985,7 @@
     "pendingCount": "{count, plural, one {# paper to grade} other {# papers to grade}}",
     "readyCount": "{count, plural, one {# paper to release} other {# papers to release}}",
     "window": "{opens} – {closes}",
-    "noWindow": "Open with no time window",
+    "noWindow": "No time window",
     "average": "Avg {score, number, ::.#}/{maximum, number, ::.##}",
     "noAverage": "No scores yet",
     "searchRounds": "Search by exam or round",

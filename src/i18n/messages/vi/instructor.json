@@ -953,7 +953,10 @@
     "autoSubmitPreview": "Tự nộp bài sau {count} lần rời",
     "openPaper": "Xem bài làm",
     "startedAtTime": "Vào làm lúc {time}",
-    "releaseImpact": "Học sinh được chọn sẽ xem được kết quả theo quy tắc công bố của đề. Bài làm được giữ nguyên."
+    "releaseImpact": "Học sinh được chọn sẽ xem được kết quả theo quy tắc công bố của đề. Bài làm được giữ nguyên.",
+    "closeImpact": "Học sinh không bắt đầu hay nộp thêm được, và đề đã giao này không mở lại được. Khi còn người đang làm bài thì chưa đóng được.",
+    "cancelImpact": "Học sinh không làm đề này nữa và không xem được kết quả. Đề đã giao này không mở lại được; bài làm vẫn được giữ.",
+    "archiveImpact": "Đề đã giao chuyển vào lưu trữ và không sửa được nữa. Bài làm và kết quả đã công bố vẫn được giữ."
   },
   "exams": {
     "title": "Đề thi",

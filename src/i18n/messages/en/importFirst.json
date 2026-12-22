@@ -16,7 +16,6 @@
     "name": "Exam name",
     "total": "Total points",
     "savedTextOnly": "Only saved question content is included. Publishing freezes the selected question versions and scoring rules.",
-    "selectAll": "Select all questions in this bank",
     "rubric": "Essay grading criterion",
     "allocation": "Point allocation",
     "allocated": "{prompt} — {points, number} points",
@@ -24,7 +23,18 @@
     "allocationHelp": "Choose questions and a valid positive total. Points use two decimal places.",
     "publish": "Publish exam version",
     "publishVersion": "Publish new version",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "search": "Search question text",
+    "bank": "Question bank",
+    "allBanks": "All banks",
+    "selected": "{count, plural, =0 {No questions chosen} one {# question chosen} other {# questions chosen}}",
+    "selectShown": "Select the ones shown",
+    "noMatch": "No matching questions",
+    "showAll": "Show all banks",
+    "filedIn": "The exam is filed in the bank “{name}”.",
+    "noQuestions": "No questions yet",
+    "noQuestionsNote": "Write your first exam; its questions are saved to your bank so you can reuse them.",
+    "writeExam": "Write an exam"
   },
   "runtime": {
     "personalClass": "Class",
@@ -76,7 +86,7 @@
     "title": "Import questions",
     "description": "Parse text or JSON locally, repair the draft and confirm exactly what enters the selected bank. No AI service is used.",
     "selectBank": "Select a writable destination bank explicitly. Archived banks cannot receive imports.",
-    "destination": "Destination: {name} · revision {revision}",
+    "destination": "Destination: {name}",
     "sourceTitle": "Source and format",
     "limits": "Up to 500 questions, 10 MB per source and 100 MB of imported sources per account.",
     "file": "Read a UTF-8 text or JSON file",
@@ -141,7 +151,6 @@
     "missingId": "missing local ID",
     "unknownKind": "Unsupported format",
     "invalidRow": "Invalid question",
-    "rowMeta": "{points} points · {subject} · {topic} · {language}",
     "repair": "Repair row {number}",
     "repairNote": "Edit the question object to repair wording, kind, choices, points or metadata. Group passages are repaired in the source. Explicitly resolve an answer conflict below.",
     "rowJson": "Question JSON for row {number}",
@@ -161,9 +170,8 @@
     "confirmImport": "I reviewed the destination and every selected row. Import these valid questions atomically.",
     "commit": "Import confirmed questions",
     "committed": "Imported {count} questions",
-    "done": "Close receipt",
+    "done": "Done",
     "reload": "Reload destination and review",
-    "retry": "Retry same import receipt",
     "discardTitle": "Leave this import draft?",
     "discardNote": "The source and row repairs have not been imported. Leaving discards this local draft.",
     "stay": "Keep editing",
@@ -181,6 +189,8 @@
       "valid": "Valid rows"
     },
     "contentLanguage": "Content language",
-    "provenance": "Imported from {location}"
+    "provenance": "Imported from {location}",
+    "atLine": "line {line, number}",
+    "rowPoints": "{points, plural, one {# point} other {# points}}"
   }
 }

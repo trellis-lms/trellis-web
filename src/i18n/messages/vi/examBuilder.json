@@ -128,7 +128,8 @@
     "inserted": "Đã thêm {count} câu",
     "bank": "Ngân hàng",
     "allBanks": "Mọi ngân hàng",
-    "none": "Bạn chưa có câu hỏi nào. Câu hỏi của đề được thêm vào ngân hàng khi bạn lưu đề."
+    "none": "Bạn chưa có câu hỏi nào. Câu hỏi của đề được thêm vào ngân hàng khi bạn lưu đề.",
+    "showAll": "Xem tất cả ngân hàng"
   },
   "summary": {
     "title": "Kiểm tra trước khi lưu",

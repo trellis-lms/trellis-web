@@ -17,10 +17,6 @@
         "title": "角色",
         "body": "角色及其权限"
       },
-      "courses": {
-        "title": "课程",
-        "body": "课程归属与发布"
-      },
       "questions": {
         "title": "题库",
         "body": "审核并批准题目"
@@ -40,6 +36,10 @@
       "settings": {
         "title": "设置",
         "body": "功能开关与维护"
+      },
+      "captions": {
+        "title": "字幕来源",
+        "body": "顺序、访问密钥和用量"
       }
     }
   }

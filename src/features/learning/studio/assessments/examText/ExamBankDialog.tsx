@@ -19,12 +19,15 @@ const DIALOG_WIDTH = 720;
 export function ExamBankDialog({
   all,
   usedPrompts,
+  defaultBankId,
   onInsert,
   onClose,
 }: {
   /** The teacher's own bank questions. */
   all: readonly ExamBankEntry[];
   usedPrompts: ReadonlySet<string>;
+  /** The bank the exam is filed in: the list opens on it when it has questions. */
+  defaultBankId?: string;
   onInsert: (entries: ExamBankEntry[]) => void;
   onClose: () => void;
 }) {
@@ -32,7 +35,9 @@ export function ExamBankDialog({
   const [search, setSearch] = useState("");
   const [type, setType] = useState<string>(ALL);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
-  const [bankId, setBankId] = useState<string>(ALL);
+  const [bankId, setBankId] = useState<string>(
+    all.some((entry) => entry.bankId === defaultBankId) ? (defaultBankId ?? ALL) : ALL,
+  );
   const banks = [...new Map(all.map((entry) => [entry.bankId, entry.bank]))];
   const needle = search.trim().toLowerCase();
   const entries = all.filter(
@@ -123,9 +128,23 @@ export function ExamBankDialog({
             })}
           </ul>
         ) : (
-          <p className="py-8 text-center text-sm text-fg-muted">
-            {t(all.length ? "bankDialog.empty" : "bankDialog.none")}
-          </p>
+          <div className="flex flex-col items-center gap-3 py-8">
+            <p className="text-center text-sm text-fg-muted">
+              {t(all.length ? "bankDialog.empty" : "bankDialog.none")}
+            </p>
+            {all.length ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                label={t("bankDialog.showAll")}
+                onClick={() => {
+                  setSearch("");
+                  setType(ALL);
+                  setBankId(ALL);
+                }}
+              />
+            ) : null}
+          </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <span className="text-sm text-fg-muted">{t("bankDialog.selected", { count: picked.size })}</span>

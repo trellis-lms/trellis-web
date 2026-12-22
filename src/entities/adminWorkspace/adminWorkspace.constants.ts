@@ -1,22 +1,9 @@
 export const WORKSPACE_ACTIONS = {
-  SUSPEND_ENROLLMENT: "suspendEnrollment",
-  RESTORE_ENROLLMENT: "restoreEnrollment",
   SAVE_SETTING: "saveSetting",
   ROLLBACK_SETTING: "rollbackSetting",
   SAVE_ANNOUNCEMENT: "saveAnnouncement",
   PUBLISH_ANNOUNCEMENT: "publishAnnouncement",
   ARCHIVE_ANNOUNCEMENT: "archiveAnnouncement",
-} as const;
-
-export const WORKSPACE_VIEWS = {
-  ORGANIZATIONS: "organizations",
-  COHORTS: "cohorts",
-  COURSES: "courses",
-} as const;
-
-export const ENROLLMENT_STATES = {
-  ACTIVE: "active",
-  SUSPENDED: "suspended",
 } as const;
 
 export const PRIVACY_STATES = {
@@ -56,5 +43,4 @@ export const TIME_WINDOWS = {
 export const WORKSPACE_ERRORS = {
   INVALID_SETTING: "invalidSetting",
   LOCKED: "locked",
-  ENROLLMENT_POLICY: "enrollmentPolicy",
 } as const;

@@ -92,7 +92,7 @@
     "description": "Access is assigned by your administrator. If a feature you need is unavailable, ask your administrator to review your account and responsibilities."
   },
   "backToLearning": "Back to learning",
-  "previewNote": "Account preview · organization, security details and Admin access below use illustrative data. Your sign-in permissions are unchanged.",
+  "previewNote": "Account preview · organization, security details and access below use illustrative data. Your sign-in permissions are unchanged.",
   "unavailable": "Not provided",
   "roles": {
     "admin": "System administrator",
@@ -131,7 +131,7 @@
     "workspace": "Administration overview",
     "users": "User accounts",
     "access": "Roles & permissions",
-    "courses": "Organizations & courses",
+    "courses": "Organizations",
     "privacy": "Activity & privacy",
     "operations": "System operations",
     "ai": "AI services & budgets",

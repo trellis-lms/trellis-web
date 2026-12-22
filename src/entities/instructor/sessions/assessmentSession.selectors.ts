@@ -192,9 +192,8 @@ export function participationStatus(
     return PS.EXPIRED;
   if (p.attemptId) return PS.SUBMITTED;
   if (p.started) return PS.IN_PROGRESS;
-  return session.state === S.CLOSED || session.state === S.ARCHIVED || session.state === S.CANCELLED
-    ? PS.ABSENT
-    : PS.NOT_STARTED;
+  // A cancelled round was called off, so nobody missed it.
+  return session.state === S.CLOSED || session.state === S.ARCHIVED ? PS.ABSENT : PS.NOT_STARTED;
 }
 /** Every paper this seat has handed in and that still stands, oldest first. */
 export function participantPapers(model: InstructorModel, session: AssessmentSession, p: SessionParticipant) {
@@ -259,12 +258,14 @@ export function sessionProgress(model: InstructorModel, session: AssessmentSessi
     pending = 0,
     ready = 0;
   const papers: GradedPaper[] = [];
+  // Nothing of a cancelled round can be graded or released any more, so none of it is waiting.
+  const cancelled = session.state === S.CANCELLED;
   for (const p of session.participants) {
     const status = participationStatus(model, session, p);
     if (!hasHandedIn(model, session, p)) continue;
     submitted += 1;
-    if (status === PS.PENDING) pending += 1;
-    if (status === PS.READY || status === PS.CHANGED) ready += 1;
+    if (!cancelled && status === PS.PENDING) pending += 1;
+    if (!cancelled && (status === PS.READY || status === PS.CHANGED)) ready += 1;
     const paper = gradedPaper(model, session, p);
     if (paper) papers.push(paper);
   }

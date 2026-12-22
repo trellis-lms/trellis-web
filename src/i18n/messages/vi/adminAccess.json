@@ -20,14 +20,14 @@
     "recipientHint": "Cấp hoặc thu hồi vai trò cho Minh Anh. Khung cá nhân này đọc lại quyền hiện tại khi nhận sự kiện.",
     "revision": "Nguồn v{current} · đã nhận v{seen} · {count} thông báo",
     "noAccess": "Chưa được cấp quyền",
-    "createDraft": "Tạo bản nháp khóa học (thử)",
+    "createDraft": "Tạo bản nháp nội dung (thử)",
     "checkAccess": "Kiểm tra quyền hiện tại",
     "reconnect": "Kết nối lại / đọc lại quyền",
     "duplicate": "Gửi lại sự kiện gần nhất",
     "stale": "Gửi sự kiện cũ",
     "feedback": "{count, plural, =0 {Chưa có thông báo thay đổi quyền cá nhân.} other {Đã nhận # thông báo thay đổi quyền cá nhân.}}",
-    "allowed": "Fixture hiện tại cho phép tạo khóa học. Chưa tạo khóa học thật.",
-    "denied": "Fixture hiện tại từ chối tạo khóa học, kể cả khi UI còn hiển thị quyền cũ.",
+    "allowed": "Fixture hiện tại cho phép tạo nội dung giảng dạy. Chưa tạo nội dung thật.",
+    "denied": "Fixture hiện tại từ chối tạo nội dung giảng dạy, kể cả khi UI còn hiển thị quyền cũ.",
     "personalUpdate": "Quyền thử của bạn đã thay đổi. Vai trò và menu đã được cập nhật."
   },
   "personas": {
@@ -69,7 +69,6 @@
     "grants": "Phân công vai trò",
     "dashboard": "Tổng quan",
     "organizations": "Tổ chức",
-    "courses": "Quản trị khóa học",
     "audit": "Lịch sử hoạt động",
     "operations": "Vận hành hệ thống",
     "providers": "Dịch vụ AI & ngân sách",
@@ -79,7 +78,6 @@
     "evaluations": "Đánh giá chất lượng AI",
     "analytics": "Phân tích học tập",
     "settings": "Cài đặt nền tảng",
-    "cohorts": "Lớp",
     "privacy": "Yêu cầu quyền riêng tư",
     "flags": "Bật/tắt tính năng",
     "announcements": "Thông báo nền tảng",
@@ -96,11 +94,10 @@
     "manageUsers": "Quản lý người dùng và phiên đăng nhập",
     "readAccess": "Xem vai trò và phân công",
     "manageAccess": "Cấp và thu hồi vai trò",
-    "createCourses": "Tạo bản nháp khóa học",
+    "createCourses": "Tạo nội dung giảng dạy",
     "readAudit": "Xem lịch sử hoạt động",
     "readOverview": "Xem tổng quan nền tảng",
-    "readGovernance": "Xem khóa học và tổ chức",
-    "manageGovernance": "Quản lý quyền học khóa học",
+    "readGovernance": "Xem tổ chức",
     "readPrivacy": "Xem yêu cầu quyền riêng tư",
     "readSettings": "Xem cài đặt nền tảng",
     "manageSettings": "Quản lý cài đặt nền tảng",
@@ -128,12 +125,11 @@
     "manageUsers": "Tạo tài khoản, tạm khóa đăng nhập và đăng xuất người dùng trên thiết bị được chọn.",
     "readAccess": "Xem định nghĩa vai trò và các phân quyền theo phạm vi.",
     "manageAccess": "Cấp vai trò được phép với lý do và kiểm tra phạm vi.",
-    "createCourses": "Tạo bản nháp trong phạm vi được cấp; không quản lý mọi khóa học.",
+    "createCourses": "Tạo bản nháp trong phạm vi được cấp; không quản lý nội dung của người khác.",
     "readAudit": "Xem bản ghi hoạt động bất biến trong phạm vi được phép.",
     "readOverview": "Xem số liệu snapshot và các mục cần xử lý được phép.",
-    "readGovernance": "Xem tổ chức, lớp, khóa và lịch sử ghi danh trong phạm vi.",
-    "manageGovernance": "Đình chỉ hoặc khôi phục quyền học theo chính sách.",
-    "readPrivacy": "Theo dõi yêu cầu privacy, không xuất hoặc xóa dữ liệu.",
+    "readGovernance": "Xem tổ chức và người phụ trách trong phạm vi.",
+    "readPrivacy": "Theo dõi yêu cầu quyền riêng tư, không xuất hoặc xóa dữ liệu.",
     "readSettings": "Xem cấu hình trong allowlist và mặc định an toàn.",
     "manageSettings": "Đổi cấu hình được phép có phiên bản, audit và rollback.",
     "manageCaptionKeys": "Kết nối, đổi mã hoặc ngắt tài khoản dịch vụ phụ đề trả phí; không ai xem lại được mã đã lưu.",
@@ -161,7 +157,7 @@
     },
     "instructor": {
       "name": "Giáo viên",
-      "description": "Soạn khóa học trong phạm vi; không tự có quyền admin."
+      "description": "Soạn nội dung giảng dạy trong phạm vi; không tự có quyền admin."
     },
     "auditor": {
       "name": "Kiểm toán viên",
@@ -302,7 +298,6 @@
     "conflict": "Thông tin đã thay đổi trước khi bạn lưu. Hãy đóng biểu mẫu, kiểm tra giá trị mới nhất rồi thử lại.",
     "invalidSetting": "Nhập giá trị hợp lệ trong khoảng cho phép. Chưa có thay đổi nào được lưu.",
     "locked": "Không thể chỉnh sửa ở trạng thái hiện tại. Hãy kiểm tra trạng thái trước khi tiếp tục.",
-    "enrollmentPolicy": "Khôi phục cần tài khoản đang hoạt động, khóa học đã xuất bản và quyền học đang bị đình chỉ.",
     "lastAuthMethod": "Phải giữ bật ít nhất một phương thức đăng nhập để tránh khóa người dùng và quản trị viên.",
     "passwordRequired": "Phải giữ bật phương thức đăng nhập bằng mật khẩu.",
     "providerNotConfigured": "Hãy cấu hình nhà cung cấp Google trước khi bật đăng nhập bằng Google."
@@ -340,7 +335,6 @@
     "setting": "Cấu hình",
     "currentValue": "Giá trị hiện tại",
     "safeDefault": "Giá trị mặc định đề xuất",
-    "version": "Phiên bản",
     "history": "Lịch sử thay đổi",
     "edit": "Chỉnh sửa",
     "versionValue": "Phiên bản {version} · {value}",
@@ -350,26 +344,11 @@
     "settingsNote": "Thay đổi ở đây chỉ để minh họa. Khôi phục giá trị trước đó sẽ thêm một mục lịch sử mới. Bật tính năng không tự cấp quyền sử dụng cho người dùng.",
     "organization": "Tổ chức",
     "owner": "Người phụ trách",
-    "cohorts": "Lớp",
-    "cohort": "Lớp",
-    "course": "Khóa học",
-    "instructor": "Giáo viên",
-    "members": "Thành viên",
-    "published": "Đã xuất bản",
-    "draft": "Bản nháp",
-    "detail": "Chi tiết tổ chức và khóa học",
+    "detail": "Chi tiết tổ chức",
     "restricted": "Tài khoản hạn chế hiển thị",
-    "lifecycleNote": "Tạm dừng quyền học sẽ ngăn học sinh tiếp tục khóa học nhưng vẫn giữ bài đã làm. Chỉ có thể khôi phục khi tài khoản hoạt động và khóa học đã xuất bản.",
-    "cohortAssignments": "Phân công lớp & giáo viên",
-    "noCohort": "Chưa có lớp được gán cho khóa này.",
-    "enrollments": "Quyền học & lịch sử học tập",
-    "noEnrollment": "Chưa có enrollment trong phạm vi này.",
-    "entitlement": "Quyền học",
-    "attempts": "Lượt làm bài đã lưu",
-    "pinned": "Phiên bản nội dung học",
     "auditTitle": "Lịch sử hoạt động",
     "auditDescription": "Tìm hiểu ai đã thay đổi thông tin gì, vào lúc nào và vì sao.",
-    "auditNote": "Lịch sử chỉ cho phép xem. Thay đổi về người dùng, quyền học, cài đặt, thông báo và khôi phục được ghi tại đây; thông tin nhạy cảm được ẩn.",
+    "auditNote": "Lịch sử chỉ cho phép xem. Thay đổi về người dùng, cài đặt, thông báo và khôi phục được ghi tại đây; thông tin nhạy cảm được ẩn.",
     "time": "Thời gian",
     "actor": "Người thực hiện",
     "action": "Hành động",
@@ -396,7 +375,6 @@
     "audience": "Đối tượng",
     "unavailable": "Chưa có thông tin",
     "severity": "Mức độ",
-    "enrollmentTarget": "{user} · {course}",
     "clearFilters": "Xóa bộ lọc",
     "module": "Module",
     "modules": {
@@ -406,34 +384,21 @@
       "operations": "Vận hành",
       "settings": "Cài đặt"
     },
-    "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}"
+    "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}",
+    "version": "Phiên bản"
   },
   "workspaceViews": {
     "organizations": {
       "title": "Tổ chức",
-      "description": "Xem người phụ trách, lớp và phân công khóa học của tổ chức."
-    },
-    "cohorts": {
-      "title": "Lớp",
-      "description": "Xem thành viên lớp, người hướng dẫn và khóa học được phân công."
-    },
-    "courses": {
-      "title": "Quản trị khóa học",
-      "description": "Xem tình trạng khóa học và quản lý quyền học mà vẫn giữ bài đã làm của học sinh."
+      "description": "Xem người phụ trách của từng tổ chức."
     }
   },
   "workspaceActions": {
-    "suspendEnrollment": "Tạm dừng quyền học",
-    "restoreEnrollment": "Khôi phục quyền học",
     "saveSetting": "Lưu thay đổi",
     "rollbackSetting": "Khôi phục giá trị trước",
     "saveAnnouncement": "Lưu bản nháp",
     "publishAnnouncement": "Xuất bản thông báo",
     "archiveAnnouncement": "Lưu trữ thông báo"
-  },
-  "enrollmentStates": {
-    "active": "Được phép học",
-    "suspended": "Đã đình chỉ quyền học"
   },
   "privacyTypes": {
     "export": "Xuất dữ liệu",
@@ -490,9 +455,7 @@
     "sourcesTitle": "Tình trạng nguồn dữ liệu",
     "metrics": {
       "users": "Tài khoản",
-      "courses": "Khóa học",
-      "suspended": "Quyền học bị đình chỉ",
-      "privacy": "Yêu cầu privacy đang mở"
+      "privacy": "Yêu cầu quyền riêng tư đang mở"
     },
     "sources": {
       "identity": "Nguồn identity mẫu",

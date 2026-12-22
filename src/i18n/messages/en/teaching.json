@@ -74,7 +74,6 @@
     "noMembers": "No students have joined yet. Accepted invitations will appear here.",
     "remove": "Remove from class",
     "formerMembers": "Former students",
-    "retainedHistory": "Removing a student or archiving the class prevents new participation. Existing submissions, grades and learning history are retained.",
     "confirm": "Confirm",
     "clock": "Invitation date · sample scenario",
     "descriptionIntro": "Manage students, invite codes and exam results for each class.",
@@ -136,7 +135,9 @@
         "title": "Assign work",
         "note": "Give the class an exam or a video lesson."
       }
-    }
+    },
+    "archiveConfirm": "The class becomes read-only and cannot be reopened. Pending invites are revoked and nobody else can join. Submitted work and scores are kept.",
+    "removeConfirm": "This student can no longer work on this class's assignments. Submitted work and scores are kept."
   },
   "enrollment": {
     "title": "Join a class",

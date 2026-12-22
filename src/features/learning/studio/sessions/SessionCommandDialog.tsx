@@ -9,6 +9,14 @@ import type { SessionCommand } from "@/entities/instructor/sessions/assessmentSe
 import type { InstructorError, InstructorResult } from "@/entities/instructor/model/instructor.types";
 import { INSTRUCTOR_ACTION_DELAY } from "@/entities/instructor/model/instructor.constants";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+/** The actions that end something say what ends; every other one shares the general warning. */
+const IMPACT_KEYS = {
+  [SESSION_ACTIONS.CLOSE]: "closeImpact",
+  [SESSION_ACTIONS.CANCEL]: "cancelImpact",
+  [SESSION_ACTIONS.ARCHIVE]: "archiveImpact",
+  [SESSION_ACTIONS.RELEASE]: "releaseImpact",
+} as const;
+
 export function SessionCommandDialog({
   command,
   affected = [],
@@ -61,7 +69,9 @@ export function SessionCommandDialog({
         }}
       />
       <div className="flex min-w-0 flex-col gap-4 p-5">
-        <p className="text-sm text-fg-muted">{t(asksReason ? "impact" : "releaseImpact")}</p>
+        <p className="text-sm text-fg-muted">
+          {t(command.kind in IMPACT_KEYS ? IMPACT_KEYS[command.kind as keyof typeof IMPACT_KEYS] : "impact")}
+        </p>
         {affected.length ? (
           <ul className="max-h-48 list-inside list-disc overflow-y-auto text-sm">
             {affected.map((name, i) => (
@@ -82,8 +92,8 @@ export function SessionCommandDialog({
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="secondary" label={t("cancel")} isDisabled={pending} onClick={onClose} />
           <Button
-            variant="primary"
-            label={t("confirm")}
+            variant={command.kind === SESSION_ACTIONS.CANCEL ? "destructive" : "primary"}
+            label={command.kind in IMPACT_KEYS ? t(`actions.${command.kind}`) : t("confirm")}
             isDisabled={asksReason && !reason.trim()}
             isLoading={pending}
             onClick={() => {

@@ -63,6 +63,7 @@ export function ExamFromSavedBuilder({ examId, mode }: { examId: string; mode: E
           text,
         }}
         returnHref={STUDIO_ROUTES.studioExam(exam.id)}
+        bankId={revision.bankId}
         revising={revise ? { assessmentId: exam.id, revision: exam.revision } : undefined}
       />
     </>

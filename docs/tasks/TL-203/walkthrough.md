@@ -88,6 +88,32 @@ Paths are under `src/`; i18n means `i18n/messages/{vi,en,zh}` (some wording only
 - Registration is on in the mock. Sign-in and reachable public pages speak of classes, not courses.
   Unrouted course screens and admin pages keep their old wording.
 
+## Gap walk (2026-12-22)
+
+375 px, mock dev server. Covers the items under "Not walked" above.
+
+- Leave and full-screen counting: ok; the third leave hands the paper in and the teacher sees it.
+  The warning toast covered the timer and hand-in button (fixed).
+- Import: `.txt` ok; question import refuses `.docx`, which is not supported yet. Raw row locations
+  and stiff wording fixed.
+- Class archive: ok. The confirm dialog did not say what would happen (fixed).
+- Round cancel and archive: ok. A cancelled round showed students as absent, counted papers as
+  waiting for release and still offered sharing and editing (fixed). The confirm dialogs now say
+  what ends.
+- Account: ok for teacher and student.
+- `en` and `zh` on teacher home, exam page, round results, student home and review: text fits.
+  "Session" and "learner" wording replaced, and the round tabs keep the chosen tab in view.
+- "Tạo từ ngân hàng câu hỏi" searches every bank, starting at the current one. A new exam is filed
+  in the bank of its first question; a question from another bank is referenced, not copied.
+- Removed the admin course and cohort screens and the sample figures on the educators page.
+
+### Needs owner
+
+- An archived class can keep an open round, and a class cannot be unarchived.
+- With courses gone, the Organizations screens list only owners, and the product has no org space.
+- The pricing page (hidden) shows sample prices, certificates and SSO; the resources page (hidden)
+  labels items as webinars.
+
 # TL-203 walk, C1–C8 (2026-12-20)
 
 Walked on the mock dev server as Lan Chi (teacher) and Minh Anh (student), 1280 px, after "Reset

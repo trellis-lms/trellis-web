@@ -14,7 +14,7 @@
     "revokeRights": "Thu hồi quyền sử dụng nguồn"
   },
   "impacts": {
-    "approveQuestions": "Duyệt toàn bộ bản nháp trong danh sách sau khi xác minh đáp án và nguồn. Không xuất bản khóa học, đổi điểm hoặc thay phiên bản đã dùng trong lượt làm bài.",
+    "approveQuestions": "Duyệt toàn bộ bản nháp trong danh sách sau khi xác minh đáp án và nguồn. Không xuất bản đề thi, đổi điểm hoặc thay phiên bản đã dùng trong lượt làm bài.",
     "rejectQuestions": "Từ chối các bản nháp trong danh sách và ghi lý do. Câu hỏi đã duyệt và lượt làm bài vẫn được giữ trong lịch sử.",
     "approveRights": "Ghi nhận giấy phép và bằng chứng đã kiểm tra cho nguồn này. Duyệt quyền không đồng nghĩa đã xử lý tài liệu, cập nhật tìm kiếm hoặc duyệt câu hỏi AI tạo ra.",
     "revokeRights": "Chặn ngay nguồn này khỏi công việc AI mới và nội dung trả về trong bản thử, kể cả khi tìm kiếm còn bản cũ. Câu hỏi và sản phẩm liên quan cần xem lại; lịch sử được giữ."

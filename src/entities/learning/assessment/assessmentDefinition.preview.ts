@@ -72,7 +72,13 @@ export function publishStandaloneAssessment(
   if (
     entries.some(
       (item) =>
-        !item || item.question.bankId !== bank.id || validateQuestionPayload(item.revision.payload) !== null,
+        !item ||
+        // An exam is filed in one bank but may use any question its author can write.
+        !model.questionBanks.some(
+          (from) =>
+            from.id === item.question.bankId && canWriteQuestionBank(actor.persona, from, actor.userId),
+        ) ||
+        validateQuestionPayload(item.revision.payload) !== null,
     )
   )
     return { ok: false, error: E.REQUIRED };

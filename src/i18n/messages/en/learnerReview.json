@@ -343,7 +343,7 @@
     "title": "Your progress",
     "stats": {
       "streak": "Streak",
-      "retention": "Remembered, 30 days",
+      "retention": "30-day recall",
       "cards": "Cards"
     },
     "days": "{count, plural, one {# day} other {# days}}",

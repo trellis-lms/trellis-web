@@ -17,10 +17,6 @@
         "title": "Roles",
         "body": "Roles and the permissions they hold"
       },
-      "courses": {
-        "title": "Courses",
-        "body": "Catalogue ownership and publication"
-      },
       "questions": {
         "title": "Question bank",
         "body": "Review and approve questions"
@@ -40,6 +36,10 @@
       "settings": {
         "title": "Settings",
         "body": "Feature flags and maintenance"
+      },
+      "captions": {
+        "title": "Caption sources",
+        "body": "Order, access keys and usage"
       }
     }
   }

@@ -51,6 +51,14 @@ export const SESSION_STATE_BADGES = {
 } as const;
 
 /** The session hub's left column: what this session is, where to go, and its lifecycle. */
+/** Keeps the chosen tab on screen where the tabs scroll sideways, without scrolling the page. */
+function revealInRow(tab: HTMLAnchorElement | null) {
+  const row = tab?.closest("ul");
+  if (!tab || !row) return;
+  const hidden = tab.getBoundingClientRect().right - row.getBoundingClientRect().right;
+  if (hidden > 0) row.scrollLeft += hidden;
+}
+
 export function SessionRail({
   session,
   section,
@@ -75,6 +83,8 @@ export function SessionRail({
     preview = useInstructorPreview();
   const { settings } = session;
   const [paperOpen, setPaperOpen] = useState(false);
+  // A round that is over for good has nothing left to share or change.
+  const isFinal = session.state === S.CANCELLED || session.state === S.ARCHIVED;
   // The round's own copy of the paper: what its students received, even if the exam changed since.
   const snapshot = deliverySnapshot(preview.model, session);
   const exam = preview.model.standaloneAssessments.find((item) => item.id === session.assessmentId);
@@ -139,13 +149,15 @@ export function SessionRail({
             </dd>
           </div>
         </dl>
-        <Button
-          size="sm"
-          variant="secondary"
-          icon={<Icon icon={Link2} size="sm" />}
-          label={t("share")}
-          onClick={onShare}
-        />
+        {isFinal ? null : (
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={<Icon icon={Link2} size="sm" />}
+            label={t("share")}
+            onClick={onShare}
+          />
+        )}
       </section>
 
       <nav aria-label={t("section")} className="min-w-0 rounded-card border border-border bg-surface p-2">
@@ -155,6 +167,7 @@ export function SessionRail({
               <Link
                 href={STUDIO_ROUTES.studioSession(session.id, value)}
                 aria-current={value === section ? "page" : undefined}
+                ref={value === section ? revealInRow : undefined}
                 className={`flex items-center gap-3 rounded-control px-3 py-2 text-sm whitespace-nowrap transition-colors duration-fast ${
                   value === section
                     ? "bg-info-subtle font-medium text-fg-brand"
@@ -194,12 +207,14 @@ export function SessionRail({
             <h2 className="text-xs font-semibold tracking-wide text-fg-muted uppercase">
               {tHub("assignedTo")}
             </h2>
-            <Link
-              href={`${STUDIO_ROUTES.studioSession(session.id, "settings")}#${settingsAnchor("general")}`}
-              className="text-xs font-medium text-fg-brand hover:underline"
-            >
-              {tHub("edit")}
-            </Link>
+            {isFinal ? null : (
+              <Link
+                href={`${STUDIO_ROUTES.studioSession(session.id, "settings")}#${settingsAnchor("general")}`}
+                className="text-xs font-medium text-fg-brand hover:underline"
+              >
+                {tHub("edit")}
+              </Link>
+            )}
           </div>
           {cohorts.length ? (
             <ul className="flex flex-wrap gap-2">

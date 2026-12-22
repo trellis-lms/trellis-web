@@ -14,7 +14,7 @@
     "revokeRights": "Withdraw source usage rights"
   },
   "impacts": {
-    "approveQuestions": "Approve every listed draft as one decision after verifying its answer and source. This does not publish a course, change grades or replace a revision already used in an attempt.",
+    "approveQuestions": "Approve every listed draft as one decision after verifying its answer and source. This does not publish an exam, change grades or replace a revision already used in an attempt.",
     "rejectQuestions": "Reject the listed drafts with a recorded reason. Existing approved questions and learner attempts remain in history.",
     "approveRights": "Record the reviewed license and evidence for this source. Rights approval does not complete document processing, update search results or approve generated questions.",
     "revokeRights": "Immediately block this source from new AI work and result display in the preview, even if search still holds an older copy. Linked questions and artifacts need review; their history is retained."
