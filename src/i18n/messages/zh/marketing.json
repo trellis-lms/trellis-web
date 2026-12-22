@@ -8,13 +8,12 @@
     "subtitle": "编写试卷和视频课，设定截止时间后布置给班级，再查看每位学生的完成情况。",
     "ctaPrimary": "打开工作台",
     "ctaSecondary": "查看班级",
-    "proofTitle": "你会得到什么",
     "proof": {
-      "setupTitle": "创建一份试卷仅需",
-      "setupBody": "输入或粘贴内容，题目即刻生成。",
-      "reachTitle": "覆盖学生",
-      "reachBody": "学生凭邀请码加入班级。",
-      "insightTitle": "作答跟进周期",
+      "setupTitle": "输入或粘贴即可出题",
+      "setupBody": "题目立即显示在预览中。",
+      "reachTitle": "学生凭邀请码加入班级",
+      "reachBody": "发一次邀请码，学生自行加入。",
+      "insightTitle": "掌握全班作答情况",
       "insightBody": "谁已提交、哪些待批改、哪些题错得多。"
     },
     "stepsTitle": "试卷如何到达学生手中",
@@ -88,7 +87,6 @@
       "webinar": "线上讲座",
       "template": "模板"
     },
-    "readTime": "{minutes} 分钟",
     "items": {
       "gettingStartedTitle": "Trellis 入门",
       "gettingStartedBody": "创建第一个班级、分享邀请码并布置第一份试卷。",

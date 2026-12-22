@@ -263,12 +263,12 @@ export const PRICING_PLANS: readonly PricingPlan[] = [
 ];
 
 export const RESOURCE_ITEMS: readonly ResourceItem[] = [
-  { key: "gettingStarted", kind: "guide", readMinutes: 6 },
-  { key: "courseDesign", kind: "guide", readMinutes: 12 },
-  { key: "assessmentDesign", kind: "article", readMinutes: 9 },
-  { key: "aiTutor", kind: "webinar", readMinutes: 35 },
-  { key: "analytics", kind: "article", readMinutes: 7 },
-  { key: "accessibility", kind: "template", readMinutes: 4 },
+  { key: "gettingStarted", kind: "guide" },
+  { key: "courseDesign", kind: "guide" },
+  { key: "assessmentDesign", kind: "article" },
+  { key: "aiTutor", kind: "webinar" },
+  { key: "analytics", kind: "article" },
+  { key: "accessibility", kind: "template" },
 ];
 
 export const EDUCATOR_STEPS: readonly EducatorStep[] = [
@@ -279,7 +279,7 @@ export const EDUCATOR_STEPS: readonly EducatorStep[] = [
 ];
 
 export const EDUCATOR_PROOF: readonly EducatorProof[] = [
-  { key: "setup", value: "< 1 giờ" },
-  { key: "reach", value: "10.000+" },
-  { key: "insight", value: "24h" },
+  { key: "setup" },
+  { key: "reach" },
+  { key: "insight" },
 ];

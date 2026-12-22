@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BookOpen,
-  Clock3,
   FileText,
   LayoutTemplate,
   PlayCircle,
@@ -173,16 +172,12 @@ function ResourceCard({ item }: { item: ResourceItem }) {
     >
       <TintCardContent
         media={
-          <div className="flex items-center justify-between gap-3 p-6 pb-0 md:p-7 md:pb-0">
+          <div className="flex p-6 pb-0 md:p-7 md:pb-0">
             <Badge
               variant={RESOURCE_KIND_TONE}
               icon={<Icon icon={KIND_ICONS[item.kind]} size="sm" />}
               label={t(`kinds.${item.kind}`)}
             />
-            <span className="flex items-center gap-1.5 text-xs">
-              <Icon icon={Clock3} size="sm" />
-              {t("readTime", { minutes: item.readMinutes })}
-            </span>
           </div>
         }
         title={t(`items.${item.key}Title`)}

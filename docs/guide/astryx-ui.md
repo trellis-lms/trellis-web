@@ -141,8 +141,8 @@ One shared recipe for public pages, with the homepage's Astryx-inspired showcase
   `Link` with `tintCardVariants` when the whole card navigates.
 - Time-based motion that must wait until a block is seen (a chat that types, bars that rise) goes
   through `ui/motion/InView` (arms on mount, `visible` on first sight) with the `IN_VIEW_*` classes, and
-  `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Content is only hidden after the
-  browser has mounted the observer, so with no JavaScript everything shows. Never pass a function
+  `ui/motion/TypedText` / `features/home/components/CountUp` for text and numbers. Blocks are never faded out while
+  they wait (only moved or scaled), so a full-page capture shows everything. Never pass a function
   as a child of `InView`: it is a client component and its parent may be a server one.
 - Motion: the hero's parts `animate-rise` with `stagger-1..4` (built into `PageHero`); grid items
   below get `reveal` on their `li`; arrows in buttons nudge with `group-hover:translate-x-0.5`.

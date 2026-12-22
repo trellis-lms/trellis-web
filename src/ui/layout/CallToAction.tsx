@@ -5,7 +5,7 @@ import { Container } from "./Container";
 export type CallToActionProps = {
   title: ReactNode;
   description?: ReactNode;
-  /** One or two buttons. On the brand fill, use `variant="secondary"` so they stay readable. */
+  /** One or two buttons, `secondary` for the main one, which the band gives a solid surface. */
   actions: ReactNode;
   className?: string;
 };
@@ -27,8 +27,10 @@ export function CallToAction({ title, description, actions, className }: CallToA
             <h2 className="text-3xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
               {title}
             </h2>
-            {description ? <p className="mt-4 text-lg leading-relaxed opacity-90">{description}</p> : null}
-            <div className="mt-8 flex flex-wrap justify-center gap-3 [&_a]:rounded-full [&_button]:rounded-full">
+            {description ? (
+              <p className="mt-4 text-lg leading-relaxed text-on-brand opacity-90">{description}</p>
+            ) : null}
+            <div className="mt-8 flex flex-wrap justify-center gap-3 [&_[data-variant=secondary]]:bg-surface [&_a]:rounded-full [&_button]:rounded-full">
               {actions}
             </div>
           </div>

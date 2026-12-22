@@ -142,6 +142,13 @@
   /* The text cursor after typed text, and the three dots of "someone is typing". */
   --animate-caret: caret var(--duration-caret) steps(2, jump-none) infinite;
   --animate-typing-dot: typing-dot var(--duration-caret) ease-in-out infinite;
+  /*
+   * The same entrances without the fade, for content that waits to be scrolled to: it is on the page
+   * and readable before it moves, so a full-page capture or a tall window never shows a blank block.
+   */
+  --animate-settle: settle var(--duration-entrance) var(--ease-emphasized) both;
+  --animate-settle-pop: settle-pop var(--duration-entrance) var(--ease-emphasized) both;
+  --animate-settle-scale: settle-scale var(--duration-entrance) var(--ease-emphasized) both;
   /* A mock panel arriving: fades in while settling from slightly smaller. */
   --animate-scale-up: scale-up var(--duration-entrance) var(--ease-emphasized) both;
   /* A small icon tile shaking once after its card pops in. */
@@ -221,6 +228,27 @@
       translate: 0 3rem;
       scale: 0.9;
       rotate: -3deg;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      translate: 0 1rem;
+    }
+  }
+
+  /* A shorter move than pop-in: the waiting pose is on screen, so it must not cover a neighbour. */
+  @keyframes settle-pop {
+    from {
+      translate: 0 0.75rem;
+      scale: 0.95;
+      rotate: -2deg;
+    }
+  }
+
+  @keyframes settle-scale {
+    from {
+      scale: 0.96;
     }
   }
 
@@ -411,15 +439,15 @@
 /*
  * Rises into place as it scrolls into view, driven by the scroll position instead of JavaScript.
  *
- * Both conditions are load-bearing. Without scroll-driven animation support the element simply
- * shows, and with reduced motion it never starts hidden: a reveal must never be the reason content
- * is invisible. Put it on a wrapper, not on an element that also moves on hover, because the
+ * It moves and never fades: an element not yet scrolled to is held at the start of this animation,
+ * so a fade would leave blank space in a full-page capture or a tall window. Without scroll-driven
+ * animation support, or with reduced motion, it does not move at all. Put it on a wrapper, not on an element that also moves on hover, because the
  * animation owns `translate` for as long as it fills.
  */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      animation: rise linear both;
+      animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }

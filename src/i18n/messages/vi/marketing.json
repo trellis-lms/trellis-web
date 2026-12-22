@@ -8,13 +8,12 @@
     "subtitle": "Soạn đề thi và bài học video, giao cho lớp kèm hạn nộp, rồi xem từng học sinh đã làm tới đâu.",
     "ctaPrimary": "Mở Studio",
     "ctaSecondary": "Xem lớp học",
-    "proofTitle": "Bạn được gì",
     "proof": {
-      "setupTitle": "Tạo xong một đề thi trong",
-      "setupBody": "Gõ hoặc dán đề vào ô soạn, câu hỏi hiện ra ngay.",
-      "reachTitle": "Học sinh tiếp cận",
-      "reachBody": "Học sinh vào lớp bằng mã mời.",
-      "insightTitle": "Theo dõi bài làm trong",
+      "setupTitle": "Soạn đề bằng cách gõ hoặc dán",
+      "setupBody": "Câu hỏi hiện ra ngay trong ô xem trước.",
+      "reachTitle": "Học sinh vào lớp bằng mã mời",
+      "reachBody": "Gửi mã một lần, học sinh tự vào lớp.",
+      "insightTitle": "Theo dõi bài làm của cả lớp",
       "insightBody": "Ai đã nộp, ai cần chấm, câu nào nhiều bạn sai."
     },
     "stepsTitle": "Một đề thi đến tay học sinh thế nào",
@@ -88,7 +87,6 @@
       "webinar": "Hội thảo trực tuyến",
       "template": "Mẫu"
     },
-    "readTime": "{minutes} phút",
     "items": {
       "gettingStartedTitle": "Bắt đầu với Trellis",
       "gettingStartedBody": "Tạo lớp đầu tiên, gửi mã mời và giao đề đầu tiên.",

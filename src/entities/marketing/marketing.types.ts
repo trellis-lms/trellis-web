@@ -86,10 +86,9 @@ export type ResourceKind = "guide" | "article" | "webinar" | "template";
 export type ResourceItem = {
   key: "gettingStarted" | "courseDesign" | "assessmentDesign" | "aiTutor" | "analytics" | "accessibility";
   kind: ResourceKind;
-  readMinutes: number;
 };
 
 /** The four steps the educators page walks through, in order. */
 export type EducatorStep = { key: "design" | "publish" | "teach" | "measure" };
 
-export type EducatorProof = { key: "setup" | "reach" | "insight"; value: string };
+export type EducatorProof = { key: "setup" | "reach" | "insight" };

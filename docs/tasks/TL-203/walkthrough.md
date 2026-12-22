@@ -103,6 +103,10 @@ Paths are under `src/`; i18n means `i18n/messages/{vi,en,zh}` (some wording only
 - Account: ok for teacher and student.
 - `en` and `zh` on teacher home, exam page, round results, student home and review: text fits.
   "Session" and "learner" wording replaced, and the round tabs keep the chosen tab in view.
+- Public pages showed blank bands in a full-page view: scroll reveals faded from nothing, so
+  content not yet scrolled to was invisible. Reveals now move without fading. The closing band's
+  dark-on-blue paragraph and button are fixed. Home, educators, pricing and resources checked at
+  375 and 1280 px, light and dark.
 - "Tạo từ ngân hàng câu hỏi" searches every bank, starting at the current one. A new exam is filed
   in the bank of its first question; a question from another bank is referenced, not copied.
 - Removed the admin course and cohort screens and the sample figures on the educators page.

@@ -8,13 +8,12 @@
     "subtitle": "Write exams and video lessons, give them to a class with a due date, and see how far each student has got.",
     "ctaPrimary": "Open Studio",
     "ctaSecondary": "See your classes",
-    "proofTitle": "What changes for you",
     "proof": {
-      "setupTitle": "An exam is ready in",
-      "setupBody": "Type or paste it in; the questions appear at once.",
-      "reachTitle": "Students reached",
-      "reachBody": "Students join a class with an invite code.",
-      "insightTitle": "Work followed within",
+      "setupTitle": "Write an exam by typing or pasting",
+      "setupBody": "The questions appear in the preview at once.",
+      "reachTitle": "Students join with an invite code",
+      "reachBody": "Share the code once; students join by themselves.",
+      "insightTitle": "Follow the whole class",
       "insightBody": "Who handed in, what needs grading, which questions were missed."
     },
     "stepsTitle": "How an exam reaches your students",
@@ -88,7 +87,6 @@
       "webinar": "Webinar",
       "template": "Template"
     },
-    "readTime": "{minutes} min",
     "items": {
       "gettingStartedTitle": "Getting started with Trellis",
       "gettingStartedBody": "Create your first class, share its invite code and give the first exam.",
