@@ -37,6 +37,7 @@ export type PersonalClassCommand =
           description: string;
         }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.ARCHIVE }
+      | { kind: typeof PERSONAL_CLASS_ACTIONS.RESTORE }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.INVITE }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.REVOKE_INVITE; invitationId: string }
       | { kind: typeof PERSONAL_CLASS_ACTIONS.REMOVE_MEMBER; memberId: string }

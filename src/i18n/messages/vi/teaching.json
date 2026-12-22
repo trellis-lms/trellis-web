@@ -54,7 +54,7 @@
     "active": "Đang hoạt động",
     "archived": "Đã lưu trữ",
     "archive": "Lưu trữ lớp",
-    "archiveNote": "Lớp này chỉ còn được xem. Lời mời đã thu hồi; kết quả học vẫn được giữ.",
+    "archiveNote": "Lớp này chỉ còn được xem. Kết quả học vẫn được giữ.",
     "personal": "Lớp",
     "invitations": "Mã mời học sinh",
     "invite": "Tạo mã mời",
@@ -136,8 +136,14 @@
         "note": "Giao đề hoặc bài học video cho cả lớp."
       }
     },
-    "archiveConfirm": "Lớp chuyển sang chỉ xem và không mở lại được. Lời mời đang chờ bị thu hồi, không ai tham gia thêm được. Bài đã nộp và điểm vẫn được giữ.",
-    "removeConfirm": "Học sinh này không làm tiếp được bài của lớp. Bài đã nộp và điểm vẫn được giữ."
+    "archiveConfirm": "Lớp chuyển sang chỉ xem và lời mời đang chờ bị thu hồi. Bài đã nộp và điểm vẫn được giữ. Bạn có thể khôi phục lớp sau.",
+    "removeConfirm": "Học sinh này không làm tiếp được bài của lớp. Bài đã nộp và điểm vẫn được giữ.",
+    "restore": "Khôi phục lớp",
+    "restoreConfirm": "Lớp hoạt động trở lại và bạn giao bài tiếp được. Mã mời đã thu hồi không dùng lại được, hãy tạo mã mới khi cần.",
+    "archiveBlocked": "Chưa lưu trữ được vì lớp còn việc đang mở. Đóng hoặc hủy các đề đã giao, và chờ bài học video đến hạn.",
+    "blockerRound": "Đề đã giao đang mở hoặc đã lên lịch",
+    "blockerVideo": "Bài học video · hạn nộp {date}",
+    "close": "Đóng"
   },
   "enrollment": {
     "title": "Tham gia lớp",

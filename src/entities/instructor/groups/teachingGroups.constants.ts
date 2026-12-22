@@ -2,6 +2,7 @@ export const PERSONAL_CLASS_ACTIONS = {
   CREATE: "create",
   EDIT: "edit",
   ARCHIVE: "archive",
+  RESTORE: "restore",
   INVITE: "invite",
   REVOKE_INVITE: "revokeInvite",
   REMOVE_MEMBER: "removeMember",

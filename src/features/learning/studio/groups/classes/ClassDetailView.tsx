@@ -12,11 +12,12 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime, formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { Archive, ArrowLeft, PenLine, Send, UserPlus } from "@/ui/icons/lucide";
+import { Archive, RotateCcw, ArrowLeft, PenLine, Send, UserPlus } from "@/ui/icons/lucide";
 import {
   CLASS_INVITATION_STATES as I,
   PERSONAL_CLASS_ACTIONS as A,
 } from "@/entities/instructor/groups/teachingGroups.constants";
+import { classArchiveBlockers } from "@/entities/instructor/groups/classArchive.selectors";
 import { formatInviteCode } from "@/entities/instructor/groups/inviteCode.utils";
 import type { PersonalClassCommand, TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
@@ -30,6 +31,13 @@ import { ClassVideoLessons } from "../../videoLessons/ClassVideoLessons";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 const PERCENT = 100;
+
+/** The actions that ask before they happen: what each is called and what it says. */
+const CONFIRM_DIALOGS = {
+  [A.ARCHIVE]: { title: "archive", body: "archiveConfirm" },
+  [A.RESTORE]: { title: "restore", body: "restoreConfirm" },
+  [A.REMOVE_MEMBER]: { title: "remove", body: "removeConfirm" },
+} as const;
 
 /** One class: who is in it, how each student is doing, what it was given, and how to bring people in. */
 export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEdit: () => void }) {
@@ -45,6 +53,10 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
   const insights = classInsights(preview.model, group, preview.classNow);
   const fields = { cohortId: group.id, expectedRevision: group.revision };
   const average = insights.share === null ? null : insights.share * GRADE_SCALE;
+  // Read only while the archive dialog is up.
+  const blockers =
+    confirm?.kind === A.ARCHIVE ? classArchiveBlockers(preview.model, group.id, preview.classNow) : null;
+  const dialog = confirm ? CONFIRM_DIALOGS[confirm.kind as keyof typeof CONFIRM_DIALOGS] : null;
   function run(command: PersonalClassCommand) {
     const result = preview.applyPersonalClass(command, preview.generation);
     if (result.ok) {
@@ -355,7 +367,16 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
               onClick={() => setConfirm({ kind: A.ARCHIVE, ...fields })}
             />
           ) : (
-            <p className="text-xs text-fg-muted">{t("archiveNote")}</p>
+            <div className="space-y-3 rounded-card border border-border bg-surface p-4">
+              <p className="text-xs text-fg-muted">{t("archiveNote")}</p>
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={<Icon icon={RotateCcw} size="sm" />}
+                label={t("restore")}
+                onClick={() => setConfirm({ kind: A.RESTORE, ...fields })}
+              />
+            </div>
           )}
         </aside>
       </div>
@@ -367,22 +388,61 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         }}
         purpose="required"
       >
-        <DialogHeader title={t(confirm?.kind === A.ARCHIVE ? "archive" : "remove")} />
-        <div className="space-y-4 p-5">
-          <p className="text-sm text-fg-muted">
-            {t(confirm?.kind === A.ARCHIVE ? "archiveConfirm" : "removeConfirm")}
-          </p>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" label={t("cancel")} onClick={() => setConfirm(null)} />
-            <Button
-              variant="destructive"
-              label={t(confirm?.kind === A.ARCHIVE ? "archive" : "remove")}
-              onClick={() => {
-                if (confirm) run(confirm);
-              }}
-            />
-          </div>
-        </div>
+        {dialog ? (
+          <>
+            <DialogHeader title={t(dialog.title)} />
+            <div className="space-y-4 p-5">
+              {blockers?.isBlocked ? (
+                <>
+                  <p className="text-sm text-fg-muted">{t("archiveBlocked")}</p>
+                  <ul className="max-h-60 divide-y divide-border overflow-y-auto rounded-card border border-border">
+                    {[
+                      ...blockers.rounds.map((round) => ({
+                        key: round.id,
+                        kind: t("blockerRound"),
+                        name: round.settings.name,
+                        href: STUDIO_ROUTES.studioSession(round.id),
+                      })),
+                      ...blockers.videos.map(({ assignment, lesson }) => ({
+                        key: assignment.id,
+                        kind: t("blockerVideo", { date: formatDateTime(assignment.dueAt, locale) }),
+                        name: lesson.title,
+                        href: STUDIO_ROUTES.studioVideoLesson(lesson.id),
+                      })),
+                    ].map((item) => (
+                      <li key={item.key}>
+                        <Link href={item.href} className="block px-3 py-2 hover:bg-surface-hover">
+                          <span className="block text-sm font-medium break-words text-fg-brand">
+                            {item.name}
+                          </span>
+                          <span className="block text-xs text-fg-muted">{item.kind}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="text-sm text-fg-muted">{t(dialog.body)}</p>
+              )}
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button
+                  variant="secondary"
+                  label={t(blockers?.isBlocked ? "close" : "cancel")}
+                  onClick={() => setConfirm(null)}
+                />
+                {blockers?.isBlocked ? null : (
+                  <Button
+                    variant={confirm?.kind === A.RESTORE ? "primary" : "destructive"}
+                    label={t(dialog.title)}
+                    onClick={() => {
+                      if (confirm) run(confirm);
+                    }}
+                  />
+                )}
+              </div>
+            </div>
+          </>
+        ) : null}
       </Dialog>
     </div>
   );

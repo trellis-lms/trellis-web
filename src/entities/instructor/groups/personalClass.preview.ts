@@ -12,6 +12,7 @@ import {
   MILLISECONDS_PER_DAY,
   PERSONAL_CLASS_LIMITS,
 } from "./teachingGroups.constants";
+import { classArchiveBlockers } from "./classArchive.selectors";
 import { seatInOpenRounds } from "../sessions/sessionRoster.preview";
 import { nextInviteCode, normalizeInviteCode } from "./inviteCode.utils";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
@@ -64,7 +65,13 @@ export function applyPersonalClassCommand(
   );
   if (!group?.personal) return { ok: false, error: E.NOT_FOUND };
   if (group.revision !== command.expectedRevision) return { ok: false, error: E.CONFLICT };
-  if (group.personal.archived) return { ok: false, error: E.FORBIDDEN };
+  // An archived class is read-only until it is restored.
+  if (group.personal.archived !== (command.kind === A.RESTORE)) return { ok: false, error: E.FORBIDDEN };
+  if (
+    command.kind === A.ARCHIVE &&
+    classArchiveBlockers(model, group.id, actor.now ?? INSTRUCTOR_NOW).isBlocked
+  )
+    return { ok: false, error: E.FORBIDDEN };
   let next = { ...group, revision: group.revision + 1, personal: { ...group.personal } };
   if (command.kind === A.EDIT)
     next = {
@@ -80,6 +87,8 @@ export function applyPersonalClassCommand(
         invite.state === I.PENDING ? { ...invite, state: I.REVOKED } : invite,
       ),
     };
+  // The codes revoked on archiving stay revoked.
+  if (command.kind === A.RESTORE) next.personal.archived = false;
   if (command.kind === A.INVITE) {
     const id = `${group.id}-invite-${group.personal.invitations.length + 1}`;
     const taken = new Set(

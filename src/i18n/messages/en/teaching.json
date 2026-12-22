@@ -54,7 +54,7 @@
     "active": "Active",
     "archived": "Archived",
     "archive": "Archive class",
-    "archiveNote": "This class is read-only. Invitations are revoked; learning results remain available.",
+    "archiveNote": "This class is read-only. Results are kept.",
     "personal": "Class",
     "invitations": "Student invite codes",
     "invite": "Create invite code",
@@ -136,8 +136,14 @@
         "note": "Give the class an exam or a video lesson."
       }
     },
-    "archiveConfirm": "The class becomes read-only and cannot be reopened. Pending invites are revoked and nobody else can join. Submitted work and scores are kept.",
-    "removeConfirm": "This student can no longer work on this class's assignments. Submitted work and scores are kept."
+    "archiveConfirm": "The class becomes read-only and pending invitations are revoked. Submitted work and scores are kept. You can restore the class later.",
+    "removeConfirm": "This student can no longer work on this class's assignments. Submitted work and scores are kept.",
+    "restore": "Restore class",
+    "restoreConfirm": "The class is active again and you can give it work. Revoked invite codes stay revoked, so create a new one when you need it.",
+    "archiveBlocked": "This class still has open work, so it cannot be archived yet. Close or cancel these rounds, and wait for video lessons to reach their due date.",
+    "blockerRound": "Exam round, open or scheduled",
+    "blockerVideo": "Video lesson · due {date}",
+    "close": "Close"
   },
   "enrollment": {
     "title": "Join a class",
