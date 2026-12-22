@@ -46,7 +46,8 @@
       "roundOpened": "New assignment: {subject}",
       "resultReleased": "Result released: {subject}",
       "newMessage": "{detail, select, direct {{subject} sent you a message} other {{subject} sent a message in {context}}}",
-      "reminder": "Your teacher reminds you to do: {subject}"
+      "reminder": "Your teacher reminds you to do: {subject}",
+      "notice": "Announcement: {subject}"
     },
     "readLabel": "Read state",
     "kindLabel": "Kind",
@@ -61,7 +62,8 @@
       "roundOpened": "New assignment",
       "resultReleased": "Result released",
       "newMessage": "New message",
-      "reminder": "Reminders from teachers"
+      "reminder": "Reminders from teachers",
+      "notice": "Announcements"
     },
     "groups": {
       "today": "Today",

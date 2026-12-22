@@ -46,7 +46,8 @@
       "roundOpened": "新作业：{subject}",
       "resultReleased": "成绩已公布：{subject}",
       "newMessage": "{detail, select, direct {{subject}给你发了一条消息} other {{subject}在{context}发了一条消息}}",
-      "reminder": "老师提醒你完成：{subject}"
+      "reminder": "老师提醒你完成：{subject}",
+      "notice": "公告：{subject}"
     },
     "readLabel": "阅读状态",
     "kindLabel": "类型",
@@ -61,7 +62,8 @@
       "roundOpened": "新作业",
       "resultReleased": "成绩已公布",
       "newMessage": "新消息",
-      "reminder": "老师的提醒"
+      "reminder": "老师的提醒",
+      "notice": "公告"
     },
     "groups": {
       "today": "今天",

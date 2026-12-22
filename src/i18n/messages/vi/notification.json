@@ -46,7 +46,8 @@
       "roundOpened": "Bài mới được giao: {subject}",
       "resultReleased": "Đã có kết quả: {subject}",
       "newMessage": "{detail, select, direct {{subject} đã gửi tin nhắn cho bạn} other {{subject} đã gửi tin nhắn trong {context}}}",
-      "reminder": "Giáo viên nhắc bạn làm bài: {subject}"
+      "reminder": "Giáo viên nhắc bạn làm bài: {subject}",
+      "notice": "Thông báo chung: {subject}"
     },
     "readLabel": "Trạng thái đọc",
     "kindLabel": "Loại thông báo",
@@ -61,7 +62,8 @@
       "roundOpened": "Bài mới được giao",
       "resultReleased": "Kết quả đã công bố",
       "newMessage": "Tin nhắn mới",
-      "reminder": "Lời nhắc của giáo viên"
+      "reminder": "Lời nhắc của giáo viên",
+      "notice": "Thông báo chung"
     },
     "groups": {
       "today": "Hôm nay",

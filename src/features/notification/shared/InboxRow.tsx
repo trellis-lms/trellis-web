@@ -6,7 +6,15 @@ import type { Locale } from "@/i18n/routing";
 import { INBOX_KINDS, type InboxKind } from "@/entities/instructor/inbox/inbox.constants";
 import type { InboxItem } from "@/entities/instructor/inbox/inbox.types";
 import { formatTimeAgo } from "@/shared/lib/format";
-import { Bell, CircleCheck, FileText, Inbox as InboxIcon, MessageSquare, UserPlus } from "@/ui/icons/lucide";
+import {
+  Bell,
+  CircleCheck,
+  FileText,
+  Inbox as InboxIcon,
+  Megaphone,
+  MessageSquare,
+  UserPlus,
+} from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
 /** Each kind keeps one icon and tile colour, in the bell and on the page alike. */
@@ -17,6 +25,7 @@ const KIND_LOOK: Record<InboxKind, { icon: typeof FileText; tile: string; ink: s
   [INBOX_KINDS.RESULT_RELEASED]: { icon: CircleCheck, tile: "bg-tint-mint", ink: "text-success" },
   [INBOX_KINDS.REMINDER]: { icon: Bell, tile: "bg-tint-amber", ink: "text-warning" },
   [INBOX_KINDS.NEW_MESSAGE]: { icon: MessageSquare, tile: "bg-info-subtle", ink: "text-info" },
+  [INBOX_KINDS.NOTICE]: { icon: Megaphone, tile: "bg-tint-rose", ink: "text-fg" },
 };
 
 /** One notification: what happened, to what, and when; opening it marks it read. */
