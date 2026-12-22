@@ -78,12 +78,11 @@ import { ExamGamesHub } from "./games/ExamGamesHub";
 import { ExamQuestionCard } from "./ExamQuestionCard";
 import { ExamTextEditor, type ExamEditorHandle } from "./ExamTextEditor";
 import type { ExamText } from "./useExamText";
-import type { SelfStudyOutcome } from "@/entities/learning/selfStudy/selfStudy.types";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 const PANES = { EXAM: "exam", TEXT: "text" } as const;
 type Pane = (typeof PANES)[keyof typeof PANES];
-const TEMPLATE_ORDER = [Q.SINGLE, Q.MULTIPLE, Q.TRUE_FALSE, Q.FILL_BLANK, FULL_TEMPLATE] as const;
+const TEMPLATE_ORDER = [Q.SINGLE, Q.MULTIPLE, Q.TRUE_FALSE, Q.FILL_BLANK, Q.ESSAY, FULL_TEMPLATE] as const;
 const SYNTAX_ROWS = [
   "section",
   "question",
@@ -91,6 +90,7 @@ const SYNTAX_ROWS = [
   "choice",
   "statement",
   "answer",
+  "essay",
   "explanation",
   "formula",
   "image",
@@ -116,7 +116,8 @@ export type ExamWorkspaceHandle = {
 };
 
 /** One practice the learner finished, so the page can record when the set was last used and the best race. */
-export type ExamPractice = { score: number | null; outcomes: SelfStudyOutcome[] };
+/** `key` is the parsed question's key, so the page can tell which saved question it was. */
+export type ExamPractice = { score: number | null; outcomes: { key: string; isKnown: boolean }[] };
 
 type ExamTextWorkspaceProps = {
   exam: ExamText;
@@ -260,7 +261,6 @@ export function ExamTextWorkspace({
     setMode(EXAM_MODES.FLASHCARDS);
   };
   useImperativeHandle(handleRef, () => ({ reveal, activeQuestion: () => active, practise }));
-  const promptOf = (key: string) => deck.cards.find((card) => card.key === key)?.prompt;
   const focusCards = focus ? deck.cards.filter((card) => focus.includes(card.prompt)) : deck.cards;
 
   const nextIssue = () => {
@@ -720,8 +720,7 @@ export function ExamTextWorkspace({
           onSave={(count) => notify(t("flashcards.saved", { count }))}
           onKnown={() => award(GAME_XP.CARD_KNOWN)}
           onRate={(key, isKnown) => {
-            const prompt = promptOf(key);
-            if (prompt) onPractice?.({ score: null, outcomes: [{ prompt, isKnown }] });
+            onPractice?.({ score: null, outcomes: [{ key, isKnown }] });
           }}
         />
       ) : (
@@ -746,8 +745,7 @@ export function ExamTextWorkspace({
             if (hasRewards) notify(t("games.progress.earned", { xp: score }));
           }}
           onReview={(card, isKnown) => {
-            const prompt = promptOf(card.key);
-            if (prompt) onPractice?.({ score: null, outcomes: [{ prompt, isKnown }] });
+            onPractice?.({ score: null, outcomes: [{ key: card.key, isKnown }] });
             setSchedule(new Map(schedule).set(card.key, reviewCard(card, isKnown, today)));
             award(isKnown ? GAME_XP.CARD_KNOWN : 0, {
               reviewedToday: progress.reviewedToday + 1,

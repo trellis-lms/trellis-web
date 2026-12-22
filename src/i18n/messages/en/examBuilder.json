@@ -3,6 +3,7 @@
   "titleLabel": "Exam title",
   "titlePlaceholder": "Untitled exam",
   "back": "Back to exams",
+  "backToExam": "Back to the exam",
   "cancel": "Cancel",
   "continue": "Continue",
   "stats": "{questions, plural, one {# question} other {# questions}} · {points} pts",
@@ -23,7 +24,7 @@
   },
   "tabs": {
     "label": "View",
-    "exam": "Exam",
+    "exam": "Questions",
     "text": "Text"
   },
   "split": "Resize the panes",
@@ -40,7 +41,8 @@
     "multiple": "Multiple answers",
     "trueFalse": "True / false",
     "fillBlank": "Fill in the blank",
-    "full": "Full sample exam"
+    "full": "Full sample exam",
+    "essay": "Essay"
   },
   "outline": {
     "label": "Exam preview",
@@ -73,24 +75,27 @@
     "correct": "Correct answer",
     "markHint": "Click a choice to mark it correct.",
     "singleHint": "One correct answer",
-    "multipleHint": "{count} correct answers"
+    "multipleHint": "{count} correct answers",
+    "essayHint": "Students write an answer and you grade it."
   },
   "types": {
     "single": "Single answer",
     "multiple": "Multiple answers",
     "trueFalse": "True / false",
-    "fillBlank": "Fill in the blank"
+    "fillBlank": "Fill in the blank",
+    "essay": "Essay"
   },
   "issues": {
     "at": "Line {line}",
     "noCorrect": "Mark the correct answer: put * before its letter.",
-    "noAnswer": "Add choices (A. …) or an answer line (Answer: …).",
+    "noAnswer": "Add options (A. …), an answer line (Answer: …), or an \"Essay\" line.",
     "fewChoices": "Add at least two choices.",
     "duplicateLetter": "Two choices use the same letter.",
     "emptyChoice": "A choice has no text.",
     "emptyPrompt": "Write the question text after the number.",
     "mixedChoices": "Use either A. choices or a) statements, not both.",
-    "strayLine": "This line is not part of a question."
+    "strayLine": "This line is not part of a question.",
+    "essayMixed": "An essay question has no options or answer. Remove them, or remove the \"Essay\" line."
   },
   "pointsDialog": {
     "title": "Spread points",
@@ -120,7 +125,10 @@
     "selected": "{count, plural, =0 {Nothing selected} one {# selected} other {# selected}}",
     "insert": "Add to exam",
     "empty": "No question matches your search.",
-    "inserted": "Added {count, plural, one {# question} other {# questions}}"
+    "inserted": "Added {count, plural, one {# question} other {# questions}}",
+    "bank": "Bank",
+    "allBanks": "All banks",
+    "none": "You have no questions yet. An exam’s questions are added to your bank when you save it."
   },
   "summary": {
     "title": "Review before saving",
@@ -140,11 +148,11 @@
       "label": "Question bank",
       "placeholder": "Choose a bank",
       "hint": "The exam's questions are added to this bank, then the exam is saved from them.",
-      "none": "You have no bank you can write to yet. Create one to continue.",
       "create": "New bank",
       "name": "Bank name",
       "createAction": "Create bank",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "first": "The exam’s questions are added to the â{name}â bank, created when you save."
     },
     "blocked": {
       "title": "These questions cannot be stored in a bank yet",
@@ -153,7 +161,8 @@
     },
     "errors": {
       "examQuestions": "Some questions cannot be stored in the question bank. Fix them and try again."
-    }
+    },
+    "essayRubric": "Content of the answer"
   },
   "syntax": {
     "title": "Text format",
@@ -175,7 +184,9 @@
     "formulaCode": "Work out $x^2 + \\sqrt 2$",
     "formulaText": "Maths (LaTeX) between two $ signs",
     "imageCode": "![figure 1](img:…)",
-    "imageText": "Paste a picture (Ctrl+V), drop it, or press Image: a line like this holds its place, in a question, a choice or an explanation."
+    "imageText": "Paste a picture (Ctrl+V), drop it, or press Image: a line like this holds its place, in a question, a choice or an explanation.",
+    "essayCode": "Essay",
+    "essayText": "Free writing with no options; you grade it"
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -231,7 +242,8 @@
     "reviewAgain": "Review {count} again",
     "restart": "Start over",
     "save": "Save as flashcard set",
-    "saved": "Saved a set of {count} flashcards"
+    "saved": "Saved a set of {count} flashcards",
+    "essayHint": "Answer in your head, then flip the card."
   },
   "games": {
     "label": "Review games",
@@ -264,7 +276,7 @@
     "hub": {
       "timeAttack": "60-second race",
       "timeAttackDescription": "One minute, as many answers as you can. Keep the streak going to multiply your points up to x3!",
-      "timeAttackMeta": "{count, plural, one {# question} other {# questions}} · Record {best}",
+      "timeAttackMeta": "{count, plural, one {# prompt} other {# prompts}} · Record {best}",
       "spaced": "Memory box",
       "spacedDescription": "Cards you know come back later, cards you forget come back tomorrow. Remember more without the grind.",
       "spacedMeta": "{due} cards waiting for you",
@@ -405,7 +417,7 @@
     "notFound": "This exam was not found",
     "back": "Back to exams",
     "copyTitle": "{title} (copy)",
-    "skipped": "{count, plural, one {# matching, ordering or written question cannot be edited as text yet and is left out of this copy.} other {# matching, ordering or written questions cannot be edited as text yet and are left out of this copy.}}",
+    "skipped": "{count, plural, one {# matching or ordering question cannot be written as text yet and is not in this version.} other {# matching or ordering questions cannot be written as text yet and are not in this version.}}",
     "reviseTitle": "New version of the exam",
     "copyPageTitle": "New exam from these questions"
   },

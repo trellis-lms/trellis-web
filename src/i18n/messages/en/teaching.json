@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "Your teaching space, {name}",
-    "description": "Teach privately using the same account you use to learn. Start with a class or your questions; a course, subscription or administrator approval is not required.",
+    "description": "Teach with the same account you learn with. Start with a class or a set of questions; no paid plan or administrator approval is needed.",
     "class": {
       "title": "Create your first class",
       "description": "Invite your students and keep homework and progress together.",
@@ -48,7 +48,7 @@
     "save": "Save class",
     "name": "Class name",
     "description": "Description",
-    "noCourseRequired": "Your private classes belong to your personal teaching space. Start teaching without creating an organization or publishing a course.",
+    "noCourseRequired": "Name it so your students recognise it. Once it is created, you send them an invite code.",
     "cancel": "Cancel",
     "details": "Class details",
     "active": "Active",
@@ -149,14 +149,14 @@
   },
   "banks": {
     "title": "Your question banks",
-    "description": "Create reusable questions for any subject. A bank does not need a course.",
+    "description": "Write questions you can reuse for any subject.",
     "create": "Create question bank",
     "name": "Bank name",
     "subject": "Subject",
     "subjectNote": "Use your own subject name, such as Mathematics, Physics or Operating Systems. These are examples, not a fixed catalogue.",
     "cancel": "Cancel",
     "questions": "{count} questions",
-    "empty": "Create your first question bank",
+    "empty": "No bank yet. Your first question goes into a “{name}” bank, made for you.",
     "bank": "Question bank",
     "topic": "Topic (optional)",
     "objective": "Learning objective (optional)",
@@ -166,7 +166,9 @@
     "topicFilter": "Filter by topic",
     "allDifficulties": "All difficulties",
     "emptyQuestions": "No questions in this bank yet",
-    "emptyQuestionsNote": "Create a question in your bank. You can add a course association later."
+    "emptyQuestionsNote": "Write questions in your bank and reuse them in your exams.",
+    "defaultName": "My questions",
+    "defaultSubject": "General"
   },
   "overview": "My overview",
   "home": {

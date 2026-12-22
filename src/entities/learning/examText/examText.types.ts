@@ -56,7 +56,13 @@ export type ExamToken = { text: string; tone: ExamTokenTone };
 
 export type ExamInfo = { durationMinutes: number; attempts: number; subject: string };
 
-export type ExamBankEntry = { id: string; subject: string; topic: string; question: ExamQuestion };
+export type ExamBankEntry = {
+  id: string;
+  bankId: string;
+  bank: string;
+  topic: string;
+  question: ExamQuestion;
+};
 
 export type ExamBankIssueCode = (typeof EXAM_BANK_ISSUES)[keyof typeof EXAM_BANK_ISSUES];
 export type ExamBankIssue = { questionKey: string; number: number; code: ExamBankIssueCode };

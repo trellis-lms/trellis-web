@@ -91,7 +91,8 @@ export const APP_AREAS: readonly AreaDef[] = [
   },
   {
     id: AREA_IDS.INSTRUCTOR,
-    entry: null,
+    entry: [PERMISSIONS.TEACH],
+    landsFirst: true,
     routes: [
       { prefix: STUDIO_ROUTES.studio, feature: "studio" },
       { prefix: STUDIO_ROUTES.studioMessages, feature: "messaging" },

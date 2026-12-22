@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "{name}，这是你的教学空间",
-    "description": "使用学习时的同一账户进行私人教学。从班级或题目开始，无需先建课程、付费订阅或管理员批准。",
+    "description": "用学习的同一个账号授课。从一个班级或一组题目开始；无需付费套餐，也无需管理员批准。",
     "class": {
       "title": "创建第一个班级",
       "description": "邀请学生，集中管理作业和学习进度。",
@@ -48,7 +48,7 @@
     "save": "保存班级",
     "name": "班级名称",
     "description": "说明",
-    "noCourseRequired": "私人班级属于你的个人教学空间。无需建立机构或发布课程即可开始教学。",
+    "noCourseRequired": "取一个学生认得出的名称。班级创建后，把邀请码发给学生。",
     "cancel": "取消",
     "details": "班级详情",
     "active": "进行中",
@@ -149,14 +149,14 @@
   },
   "banks": {
     "title": "你的题库",
-    "description": "为任何学科创建可重复使用的题目。题库无需关联课程。",
+    "description": "编写可用于任何科目、反复使用的题目。",
     "create": "创建题库",
     "name": "题库名称",
     "subject": "学科",
     "subjectNote": "输入自己的学科名称，例如数学、物理或操作系统。这些仅为示例，并非固定目录。",
     "cancel": "取消",
     "questions": "{count} 道题目",
-    "empty": "创建你的第一个题库",
+    "empty": "还没有题库。你的第一道题会放进自动创建的“{name}”题库。",
     "bank": "题库",
     "topic": "主题（可选）",
     "objective": "学习目标（可选）",
@@ -166,7 +166,9 @@
     "topicFilter": "按主题筛选",
     "allDifficulties": "所有难度",
     "emptyQuestions": "此题库暂无题目",
-    "emptyQuestionsNote": "在你的题库中创建题目，之后可关联课程。"
+    "emptyQuestionsNote": "在题库中编写题目，出试卷时可反复使用。",
+    "defaultName": "我的题目",
+    "defaultSubject": "通用"
   },
   "overview": "我的概览",
   "home": {

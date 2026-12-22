@@ -81,6 +81,10 @@
     "roleGrantsManage": {
       "label": "Assign roles",
       "description": "Grant and revoke roles for users."
+    },
+    "teach": {
+      "label": "Teaching",
+      "description": "Create classes, write exams, set work and grade your students."
     }
   },
   "help": {

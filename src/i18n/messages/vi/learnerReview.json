@@ -288,7 +288,7 @@
       "delete": "Xóa",
       "clear": "Bỏ chọn",
       "deleteTitle": "Xóa {count} thẻ?",
-      "deleteNote": "Các thẻ và lịch sử ôn của chúng sẽ bị xóa. Không thể hoàn tác.",
+      "deleteNote": "Các thẻ sẽ bị xóa. Lịch sử ôn vẫn được giữ, nên chuỗi ngày và tỉ lệ nhớ không đổi. Không thể hoàn tác.",
       "deleteConfirm": "Xóa {count} thẻ",
       "cancel": "Hủy",
       "topic": "Đổi chủ đề"
@@ -307,7 +307,7 @@
     "notFoundTitle": "Không có thẻ này trong danh sách của bạn",
     "notFoundNote": "Có thể thẻ này đã bị xóa.",
     "toList": "Về Từ vựng",
-    "lapses": "quên {count} lần",
+    "lapses": "Quên {count} lần",
     "suspend": "Tạm dừng",
     "resume": "Tiếp tục",
     "reset": "Đặt lại thành mới",
@@ -334,7 +334,7 @@
     "noHistory": "Thẻ này chưa được trả lời lần nào.",
     "intervalAfter": "ôn lại sau {interval}",
     "deleteTitle": "Xóa thẻ này?",
-    "deleteNote": "Thẻ và {count} lượt trả lời của nó sẽ bị xóa. Không thể hoàn tác.",
+    "deleteNote": "Thẻ sẽ bị xóa. {count} lượt trả lời của nó vẫn nằm trong lịch sử ôn. Không thể hoàn tác.",
     "deleteConfirm": "Xóa",
     "cancel": "Hủy"
   },
@@ -361,7 +361,7 @@
   "sentence": {
     "faces": {
       "listenRepeat": "Nghe rồi nhắc lại câu này",
-      "shadowing": "Nhại theo câu này",
+      "shadowing": "Nói theo câu này",
       "dictation": "Nghe rồi gõ cả câu",
       "cloze": "Điền từ còn thiếu trong câu"
     },
@@ -406,7 +406,7 @@
     "word": "Từ",
     "sentence": "Câu"
   },
-  "videoDecks": "Video của tôi",
+  "videoDecks": "Thẻ câu theo video",
   "topics": {
     "label": "Chủ đề",
     "all": "Mọi chủ đề",

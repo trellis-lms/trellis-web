@@ -38,7 +38,7 @@ export function selfStudyProgress(
   store: SelfStudyStore,
   learnerId: string,
   setId: string,
-  prompts: readonly string[],
+  asked: readonly { id: string; prompt: string }[],
 ): SelfStudyProgress {
   const runs = store.selfStudyRuns
     .filter((run) => run.setId === setId && run.learnerId === learnerId)
@@ -47,27 +47,28 @@ export function selfStudyProgress(
   const latest = new Map<string, boolean>();
   const misses = new Map<string, number>();
   for (const outcome of runs.flatMap((run) => run.outcomes)) {
-    latest.set(outcome.prompt, outcome.isKnown);
-    if (!outcome.isKnown) misses.set(outcome.prompt, (misses.get(outcome.prompt) ?? 0) + 1);
+    latest.set(outcome.questionId, outcome.isKnown);
+    if (!outcome.isKnown) misses.set(outcome.questionId, (misses.get(outcome.questionId) ?? 0) + 1);
   }
   const last = races.at(-1);
   const before = races.at(-2);
   return {
     best: races.length ? Math.max(...races) : null,
     lastChange: last !== undefined && before !== undefined ? last - before : null,
-    mastered: prompts.filter((prompt) => latest.get(prompt) === true).length,
-    questions: prompts.map((prompt) => {
-      const known = latest.get(prompt);
+    mastered: asked.filter(({ id }) => latest.get(id) === true).length,
+    questions: asked.map(({ id, prompt }) => {
+      const known = latest.get(id);
       return {
+        id,
         prompt,
         state:
           known === undefined ? QUESTION_STATES.NEW : known ? QUESTION_STATES.KNOWN : QUESTION_STATES.MISSED,
       };
     }),
-    total: prompts.length,
-    weak: prompts
-      .filter((prompt) => latest.get(prompt) === false)
-      .map((prompt) => ({ prompt, misses: misses.get(prompt) ?? 0 }))
+    total: asked.length,
+    weak: asked
+      .filter(({ id }) => latest.get(id) === false)
+      .map(({ id, prompt }) => ({ id, prompt, misses: misses.get(id) ?? 0 }))
       .toSorted((a, b) => b.misses - a.misses),
   };
 }

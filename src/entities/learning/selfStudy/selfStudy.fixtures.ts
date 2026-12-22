@@ -1,6 +1,7 @@
 import { SAMPLE_EXAMS } from "@/entities/learning/examText/examText.fixtures";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import { LEARNER_IDENTITIES, LEARNER_MEMBER_IDS } from "@/entities/learning/preview/learnerPreview.constants";
+import { identifyQuestions } from "./selfStudy.questions";
 import { SELF_STUDY_ID_PREFIX } from "./selfStudy.constants";
 import type { SelfStudyOutcome, SelfStudyRun, SelfStudySet } from "./selfStudy.types";
 
@@ -38,11 +39,11 @@ const SAMPLE_SETS: readonly {
   { key: "networks", exam: SAMPLE_EXAMS.NETWORKS, createdAt: "2026-12-02T15:30:00Z", runs: [] },
 ];
 
-function outcomesOf(prompts: readonly string[], run: SampleRun): SelfStudyOutcome[] {
+function outcomesOf(questions: readonly { id: string }[], run: SampleRun): SelfStudyOutcome[] {
   const pick = (positions: readonly number[] = [], isKnown: boolean) =>
     positions.flatMap((at) => {
-      const prompt = prompts[at];
-      return prompt ? [{ prompt, isKnown }] : [];
+      const question = questions[at];
+      return question ? [{ questionId: question.id, isKnown }] : [];
     });
   return [...pick(run.known, true), ...pick(run.missed, false)];
 }
@@ -51,6 +52,12 @@ function outcomesOf(prompts: readonly string[], run: SampleRun): SelfStudyOutcom
 export function createSelfStudyStory(): { selfStudySets: SelfStudySet[]; selfStudyRuns: SelfStudyRun[] } {
   const learners = [...new Set([LEARNER_IDENTITIES.learner.id, ...Object.values(LEARNER_MEMBER_IDS)])];
   const setId = (learnerId: string, key: string) => `${SELF_STUDY_ID_PREFIX}-${learnerId}-${key}`;
+  const questionsOf = (learnerId: string, sample: (typeof SAMPLE_SETS)[number]) =>
+    identifyQuestions(
+      parseExamText(sample.exam.text).questions,
+      [],
+      (index) => `${setId(learnerId, sample.key)}-q${index}`,
+    );
   const sets = learners.flatMap((learnerId) =>
     SAMPLE_SETS.map((sample) => ({
       id: setId(learnerId, sample.key),
@@ -58,19 +65,20 @@ export function createSelfStudyStory(): { selfStudySets: SelfStudySet[]; selfStu
       title: sample.exam.title,
       subject: sample.exam.subject,
       text: sample.exam.text,
+      questions: questionsOf(learnerId, sample).map(({ id, content }) => ({ id, content })),
       createdAt: sample.createdAt,
       updatedAt: sample.createdAt,
     })),
   );
   const runs = learners.flatMap((learnerId) =>
     SAMPLE_SETS.flatMap((sample) => {
-      const prompts = parseExamText(sample.exam.text).questions.map((question) => question.prompt);
+      const questions = questionsOf(learnerId, sample);
       return sample.runs.map((run, index) => ({
         id: `${SELF_STUDY_ID_PREFIX}-run-${learnerId}-${sample.key}-${index}`,
         learnerId,
         setId: setId(learnerId, sample.key),
         score: run.score,
-        outcomes: outcomesOf(prompts, run),
+        outcomes: outcomesOf(questions, run),
         at: run.at,
       }));
     }),

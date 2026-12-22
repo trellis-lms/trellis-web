@@ -11,6 +11,7 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.NOTIFICATION_READ]: { key: "notificationRead", area: AREA_IDS.LEARNER },
   [PERMISSIONS.NOTIFICATION_READ_STAFF]: { key: "notificationReadStaff", area: AREA_IDS.LEARNER },
   [PERMISSIONS.VIDEO_STUDY_USE]: { key: "videoStudyUse", area: AREA_IDS.LEARNER },
+  [PERMISSIONS.TEACH]: { key: "teach", area: AREA_IDS.INSTRUCTOR },
   [PERMISSIONS.NOTIFICATION_MANAGE]: { key: "notificationManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.SETTINGS_READ]: { key: "settingsRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.SETTINGS_WRITE]: { key: "settingsWrite", area: AREA_IDS.ADMIN },

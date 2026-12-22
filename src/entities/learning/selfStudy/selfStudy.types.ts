@@ -9,12 +9,16 @@ export type SelfStudySet = {
   title: string;
   subject: string;
   text: string;
+  /** The stable id of each question as last saved; progress is kept against these. */
+  questions: SelfStudyQuestion[];
   createdAt: string;
   updatedAt: string;
 };
 
-/** How a question went once: turned and known, or missed. Matched by prompt, so it survives edits around it. */
-export type SelfStudyOutcome = { prompt: string; isKnown: boolean };
+export type SelfStudyQuestion = { id: string; content: string };
+
+/** How a question went once: turned and known, or missed. */
+export type SelfStudyOutcome = { questionId: string; isKnown: boolean };
 
 /** One practice of a set: a race with its score, or cards the student rated. */
 export type SelfStudyRun = {
@@ -45,9 +49,9 @@ export type SelfStudyProgress = {
   mastered: number;
   total: number;
   /** Every question in the set's order, with where it stands. */
-  questions: { prompt: string; state: QuestionState }[];
+  questions: { id: string; prompt: string; state: QuestionState }[];
   /** Questions still missed on their latest turn, the most missed first. */
-  weak: { prompt: string; misses: number }[];
+  weak: { id: string; prompt: string; misses: number }[];
 };
 
 export type SaveSelfStudySetCommand = {

@@ -4,6 +4,7 @@ export const EXAM_QUESTION_TYPES = {
   MULTIPLE: "multiple",
   TRUE_FALSE: "trueFalse",
   FILL_BLANK: "fillBlank",
+  ESSAY: "essay",
 } as const;
 
 /** Problems the parser reports; each value is also an i18n key segment. */
@@ -16,6 +17,7 @@ export const EXAM_ISSUES = {
   EMPTY_PROMPT: "emptyPrompt",
   MIXED_CHOICES: "mixedChoices",
   STRAY_LINE: "strayLine",
+  ESSAY_MIXED: "essayMixed",
 } as const;
 
 /** How a line is coloured in the editor. */
@@ -34,13 +36,13 @@ export const EXAM_TOKEN_TONES = {
  * in any of them; new text written by the app uses the set of the question it is editing.
  */
 export const EXAM_KEYWORD_SETS = {
-  vi: { section: "Phần", question: "Câu", answer: "Đáp án", explanation: "Lời giải" },
-  en: { section: "Part", question: "Question", answer: "Answer", explanation: "Explanation" },
-  zh: { section: "部分", question: "题", answer: "答案", explanation: "解析" },
+  vi: { section: "Phần", question: "Câu", answer: "Đáp án", explanation: "Lời giải", essay: "Tự luận" },
+  en: { section: "Part", question: "Question", answer: "Answer", explanation: "Explanation", essay: "Essay" },
+  zh: { section: "部分", question: "题", answer: "答案", explanation: "解析", essay: "论述" },
 } as const;
 
 /** Extra spellings teachers use, accepted on read only. */
-export const EXAM_KEYWORD_ALIASES = { explanation: ["Giải thích"] } as const;
+export const EXAM_KEYWORD_ALIASES = { explanation: ["Giải thích"], essay: ["论述题"] } as const;
 
 export const EXAM_CORRECT_MARK = "*";
 /** Choices are written indented under their question; the parser ignores the indent. */

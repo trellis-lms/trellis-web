@@ -220,8 +220,11 @@ export function InstructorNewQuestion() {
       item.id === preview.selectedBanks.teaching &&
       canWriteQuestionBank(preview.persona, item, preview.userId),
   );
+  const hasBank = preview.model.questionBanks.some((item) =>
+    canWriteQuestionBank(preview.persona, item, preview.userId),
+  );
   if (
-    !bank ||
+    (!bank && hasBank) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.QUESTION_WRITE) ||
     !instructorCan(preview.persona, INSTRUCTOR_CAPABILITIES.ANSWER_READ)
   )

@@ -71,7 +71,8 @@ export function landingOfArea(area: AreaDef, context: NavContext): string {
 
 /** Where a signed-in user starts: the first open entry of the first area they may enter. */
 export function landingFor(context: NavContext): string {
-  const area = enterableAreas(context)[0];
+  const areas = enterableAreas(context);
+  const area = areas.find((candidate) => candidate.landsFirst) ?? areas[0];
   return area ? landingOfArea(area, context) : SITE_ROUTES.home;
 }
 

@@ -81,6 +81,10 @@
     "roleGrantsManage": {
       "label": "Phân công vai trò",
       "description": "Cấp và thu hồi vai trò của người dùng."
+    },
+    "teach": {
+      "label": "Dạy học",
+      "description": "Tạo lớp, soạn đề, giao bài và chấm bài của học sinh trong lớp bạn."
     }
   },
   "help": {

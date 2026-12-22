@@ -576,11 +576,19 @@ once; 375 px has no horizontal scroll; budget passes without `--update`.
 
 Backend: TL-184 (Review today) and TL-182 carry the card state, log and limits; TL-184 is updated to FSRS (D10).
 
-### P8 Introduction for new users (owner, 2026-12-20): Not finished
+### P8 Introduction for new users (owner, 2026-12-20): built except the videos (TL-214)
 
-On 2026-12-22 nothing of P8 is committed (no welcome, videos or role tours). Only the review tour
-(P7.5, `ui/feedback/GuideTour`) exists. A getting-started card on the home pages is being written in
-the working tree (uncommitted, `startGuideHidden`).
+Status on 2026-12-22:
+
+- The getting-started card shipped in `d947cd6`.
+- Built on 2026-12-22 (uncommitted):
+  - a welcome per area, shown once per user: the teacher welcome on the first visit to `/studio`, the
+    student welcome on the first visit to `/learn`;
+  - a guided tour per area on the real pages; steps with no data are left out;
+  - "Hướng dẫn" in the account menu runs the current area's tour;
+  - "Xem cách làm" links from the empty states and the getting-started cards.
+- The welcome has no video until TL-214 (Sprint 09) records the role videos from the real screens.
+- The public landing videos come with TL-214.
 
 Reference the owner sent: a two-minute product video (an agent-browser tool shared in a developer
 group). What works in it, and what we take: it opens on one sentence of value, then shows the real

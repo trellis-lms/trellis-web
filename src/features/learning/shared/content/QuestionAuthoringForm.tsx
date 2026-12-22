@@ -89,6 +89,7 @@ export function QuestionAuthoringForm({
     setPending(true);
     setError(null);
     const generation = preview.generation;
+    const firstSubject = input.subject?.trim() || tBank("defaultSubject");
     const command =
       question && revision
         ? {
@@ -101,8 +102,10 @@ export function QuestionAuthoringForm({
         : {
             kind: QUESTION_ACTIONS.CREATE,
             bankId: draft.bankId,
+            newBank: banks.length ? undefined : { name: tBank("defaultName"), subject: firstSubject },
             creationKey: draft.creationKey,
-            value: input,
+            // A first question needs no subject either: the bank made for it lends its own.
+            value: banks.length || input.language ? input : { ...input, subject: firstSubject },
           };
     await new Promise<void>((resolve) => setTimeout(resolve, INSTRUCTOR_ACTION_DELAY));
     const result = preview.applyQuestion(command, generation, area);
@@ -131,7 +134,7 @@ export function QuestionAuthoringForm({
           ) : null}
         </>
       ) : null}
-      {draft.bankId ? (
+      {draft.bankId || !banks.length ? (
         <div className="grid gap-3 sm:grid-cols-2">
           <TextInput
             label={tBank("subject")}

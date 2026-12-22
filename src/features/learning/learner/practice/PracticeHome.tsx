@@ -21,6 +21,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatTimeAgo } from "@/shared/lib/format";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { ChevronRight, CircleCheck, Flame, NotebookPen, Plus, Trophy } from "@/ui/icons/lucide";
+import { identifyQuestions } from "@/entities/learning/selfStudy/selfStudy.questions";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 
 // Replaying released papers brings the game code; it loads after the student's own list.
@@ -71,8 +72,12 @@ export function PracticeHome() {
 
   const learnerId = learnerMemberId(preview.learnerIdentity.id);
   const rows = selfStudyList(preview.model, learnerId).map((item) => {
-    const prompts = parseExamText(item.set.text).questions.map((question) => question.prompt);
-    return { ...item, progress: selfStudyProgress(preview.model, learnerId, item.set.id, prompts) };
+    const questions = identifyQuestions(
+      parseExamText(item.set.text).questions,
+      item.set.questions,
+      (index) => `unsaved-${index}`,
+    );
+    return { ...item, progress: selfStudyProgress(preview.model, learnerId, item.set.id, questions) };
   });
   const needle = query.trim().toLocaleLowerCase(locale);
   const shown = needle
@@ -115,7 +120,7 @@ export function PracticeHome() {
             {stats.map(({ key, icon, tone, value }) => (
               <div
                 key={key}
-                className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4"
+                className="flex min-w-0 flex-col items-start gap-2 rounded-card border border-border bg-surface p-3 sm:flex-row sm:items-center sm:gap-3 sm:p-4"
               >
                 <span className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tone}`}>
                   <Icon icon={icon} size="md" color="primary" />

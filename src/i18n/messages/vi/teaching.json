@@ -19,7 +19,7 @@
   },
   "welcome": {
     "title": "Không gian dạy của bạn, {name}",
-    "description": "Dạy riêng bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không bắt buộc có khóa học, gói trả phí hay chấp nhận từ quản trị viên.",
+    "description": "Dạy bằng chính tài khoản bạn dùng để học. Bắt đầu với một lớp hoặc bộ câu hỏi; không cần gói trả phí hay chờ quản trị viên chấp nhận.",
     "class": {
       "title": "Tạo lớp đầu tiên",
       "description": "Mời học sinh và quản lý bài tập cùng tiến độ học.",
@@ -48,7 +48,7 @@
     "save": "Lưu lớp",
     "name": "Tên lớp",
     "description": "Mô tả",
-    "noCourseRequired": "Lớp riêng thuộc không gian giảng dạy cá nhân của bạn. Bắt đầu dạy mà không cần tạo tổ chức hay xuất bản khóa học.",
+    "noCourseRequired": "Đặt tên để học sinh nhận ra lớp của bạn. Tạo lớp xong, bạn gửi mã mời cho học sinh.",
     "cancel": "Hủy",
     "details": "Thông tin lớp",
     "active": "Đang hoạt động",
@@ -149,14 +149,14 @@
   },
   "banks": {
     "title": "Ngân hàng câu hỏi của bạn",
-    "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào. Ngân hàng không cần liên kết khóa học.",
+    "description": "Tạo câu hỏi dùng lại cho bất kỳ môn học nào.",
     "create": "Tạo ngân hàng câu hỏi",
     "name": "Tên ngân hàng",
     "subject": "Môn học",
     "subjectNote": "Nhập tên môn của bạn, chẳng hạn Toán, Vật lý hoặc Hệ điều hành. Đây là ví dụ, không phải danh mục cố định.",
     "cancel": "Hủy",
     "questions": "{count} câu hỏi",
-    "empty": "Tạo ngân hàng câu hỏi đầu tiên",
+    "empty": "Chưa có ngân hàng nào. Câu hỏi đầu tiên của bạn sẽ nằm trong ngân hàng “{name}”, được tạo sẵn.",
     "bank": "Ngân hàng câu hỏi",
     "topic": "Chủ đề (không bắt buộc)",
     "objective": "Mục tiêu học tập (không bắt buộc)",
@@ -166,7 +166,9 @@
     "topicFilter": "Lọc theo chủ đề",
     "allDifficulties": "Mọi mức độ",
     "emptyQuestions": "Ngân hàng chưa có câu hỏi",
-    "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn. Bạn có thể liên kết khóa học sau."
+    "emptyQuestionsNote": "Tạo câu hỏi trong ngân hàng của bạn để dùng lại khi soạn đề.",
+    "defaultName": "Câu hỏi của tôi",
+    "defaultSubject": "Chung"
   },
   "overview": "Tổng quan",
   "home": {
@@ -183,7 +185,7 @@
       "pending": "Bài chờ chấm",
       "live": "Đề đang giao",
       "lessons": "Bài học video đang giao",
-      "overdue": "Em quá hạn bài video"
+      "overdue": "Học sinh quá hạn bài video"
     },
     "roundsTitle": "Đề cần bạn xem",
     "seeRounds": "Tất cả đề đã giao",
@@ -192,9 +194,9 @@
     "seeLessons": "Tất cả bài học video",
     "lessonsEmpty": "Chưa giao bài học video nào. Giao một video cho lớp để theo dõi tiến độ ở đây.",
     "lessonDue": "Hạn {at}",
-    "lessonDone": "{done}/{total} em đã xong",
-    "lessonOverdue": "{count} em quá hạn",
-    "lessonProgress": "Số em đã xong",
+    "lessonDone": "{done}/{total} học sinh đã xong",
+    "lessonOverdue": "{count} học sinh quá hạn",
+    "lessonProgress": "Số học sinh đã xong",
     "classesTitle": "Lớp của tôi",
     "seeClasses": "Tất cả lớp",
     "classesEmpty": "Chưa có lớp nào. Tạo lớp rồi gửi mã mời cho học sinh.",
@@ -237,18 +239,18 @@
     }
   },
   "remind": {
-    "open": "Nhắc {count} em",
+    "open": "Nhắc {count} học sinh",
     "title": "Nhắc học sinh làm bài",
     "to": "Gửi cho",
     "text": "Lời nhắn",
-    "note": "Mỗi em thấy lời nhắc ở chuông thông báo.",
+    "note": "Mỗi bạn thấy lời nhắc ở chuông thông báo.",
     "cancel": "Hủy",
-    "send": "Gửi cho {count} em",
-    "sent": "Đã nhắc {count} em.",
-    "failed": "Chưa gửi được cho {count} em. Hãy thử lại.",
+    "send": "Gửi cho {count} học sinh",
+    "sent": "Đã nhắc {count} học sinh.",
+    "failed": "Chưa gửi được cho {count} học sinh. Hãy thử lại.",
     "last": "Bạn đã nhắc lần gần nhất {at}.",
-    "lessonMessage": "Em nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
-    "examMessage": "Em nhớ làm đề “{title}” nhé. Hạn là {due}.",
-    "examMessageNoDue": "Em nhớ làm đề “{title}” nhé."
+    "lessonMessage": "Bạn nhớ làm bài học video “{title}” nhé. Hạn là {due}.",
+    "examMessage": "Bạn nhớ làm đề “{title}” nhé. Hạn là {due}.",
+    "examMessageNoDue": "Bạn nhớ làm đề “{title}” nhé."
   }
 }

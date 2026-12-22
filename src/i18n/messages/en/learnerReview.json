@@ -288,7 +288,7 @@
       "delete": "Delete",
       "clear": "Clear selection",
       "deleteTitle": "Delete {count, plural, one {# card} other {# cards}}?",
-      "deleteNote": "The cards and their review history are removed. This cannot be undone.",
+      "deleteNote": "The cards are deleted. Your review history is kept, so your streak and recall do not change. This cannot be undone.",
       "deleteConfirm": "Delete {count, plural, one {# card} other {# cards}}",
       "cancel": "Cancel",
       "topic": "Change topic"
@@ -334,7 +334,7 @@
     "noHistory": "This card has not been answered yet.",
     "intervalAfter": "next in {interval}",
     "deleteTitle": "Delete this card?",
-    "deleteNote": "The card and its {count, plural, one {# answer} other {# answers}} are removed. This cannot be undone.",
+    "deleteNote": "The card is deleted. Its {count, plural, one {# answer stays} other {# answers stay}} in your review history. This cannot be undone.",
     "deleteConfirm": "Delete",
     "cancel": "Cancel"
   },
@@ -406,7 +406,7 @@
     "word": "Words",
     "sentence": "Sentences"
   },
-  "videoDecks": "My videos",
+  "videoDecks": "Sentence cards by video",
   "topics": {
     "label": "Topic",
     "all": "All topics",

@@ -35,6 +35,15 @@ function answerShape(question: ExamQuestion) {
         correctOptionIds: undefined,
         acceptedAnswers: [(question.answer ?? "").trim()],
       };
+    case Q.ESSAY:
+      return {
+        kind: QUESTION_KINDS.ESSAY,
+        options: [],
+        correctOptionId: "",
+        correctOptionIds: undefined,
+        acceptedAnswers: [],
+        manualGrading: true,
+      };
     default:
       return null;
   }

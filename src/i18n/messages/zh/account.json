@@ -81,6 +81,10 @@
     "roleGrantsManage": {
       "label": "分配角色",
       "description": "为用户授予和撤销角色。"
+    },
+    "teach": {
+      "label": "教学",
+      "description": "创建班级、编写试卷、布置任务并批改学生的作业。"
     }
   },
   "help": {

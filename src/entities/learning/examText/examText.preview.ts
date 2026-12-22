@@ -6,6 +6,8 @@ import type {
   InstructorError,
   InstructorModel,
 } from "@/entities/instructor/model/instructor.types";
+import { createFirstBank } from "@/entities/instructor/questions/questionBank.preview";
+import type { CreateQuestionBank } from "@/entities/instructor/questions/questionBank.types";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import { DEFINITION_ACTIONS } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { mapExamToBank } from "./examText.bank";
@@ -16,6 +18,10 @@ export type SaveExamCommand = {
   /** Identifies one builder session, so saving the same text twice does not copy its questions. */
   draftId: string;
   bankId: string;
+  /** The bank to make for a teacher who has none yet. */
+  newBank?: CreateQuestionBank;
+  /** Criterion an essay is graded on. */
+  rubricLabel?: string;
   assessmentId: string | null;
   expectedRevision: number;
   title: string;
@@ -43,12 +49,14 @@ export function saveExamAssessment(
   command: SaveExamCommand,
   actor: InstructorActor,
 ): SaveExamResult {
-  const bank = model.questionBanks.find((item) => item.id === command.bankId);
+  const first = !command.bankId && command.newBank ? createFirstBank(model, command.newBank, actor) : null;
+  const start = first?.model ?? model;
+  const bank = start.questionBanks.find((item) => item.id === (first?.bankId ?? command.bankId));
   if (!bank) return { ok: false, error: E.NOT_FOUND };
   const mapping = mapExamToBank(command.questions, command.subject.trim() || bank.subject);
   if (mapping.issues.length || !mapping.items.length)
     return { ok: false, error: EXAM_SAVE_ERRORS.QUESTIONS, issues: mapping.issues };
-  let next = model;
+  let next = start;
   const revisionIds: string[] = [];
   for (const { question, payload } of mapping.items) {
     const created = applyQuestionCommand(
@@ -80,8 +88,7 @@ export function saveExamAssessment(
       title: command.title,
       questionRevisionIds: revisionIds,
       questionPoints: mapping.items.map((item) => item.question.points),
-      // The text format has no essay type, so no rubric is ever needed.
-      rubricLabel: "",
+      rubricLabel: command.rubricLabel ?? "",
     },
     actor,
   );

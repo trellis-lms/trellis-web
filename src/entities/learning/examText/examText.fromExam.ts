@@ -19,6 +19,8 @@ function typeOf(payload: QuestionPayload) {
       return Q.MULTIPLE;
     case K.SHORT_ANSWER:
       return Q.FILL_BLANK;
+    case K.ESSAY:
+      return Q.ESSAY;
     default:
       return null;
   }
@@ -26,7 +28,7 @@ function typeOf(payload: QuestionPayload) {
 
 /**
  * Writes a saved paper back as exam text, so a teacher revises it in the same editor it was
- * written in. Matching, ordering and essay questions have no text form yet: they are counted, not
+ * written in. Matching and ordering questions have no text form yet: they are counted, not
  * dropped silently, so the editor can say what the new version would leave out.
  */
 export function examRevisionToText(
@@ -45,6 +47,7 @@ export function examRevisionToText(
       continue;
     }
     const correct = new Set(payload.correctOptionIds ?? [payload.correctOptionId]);
+    const hasOptions = type !== Q.FILL_BLANK && type !== Q.ESSAY;
     const question: ExamQuestion = {
       key: id,
       index: blocks.length,
@@ -52,15 +55,14 @@ export function examRevisionToText(
       points: scorePoints(pointUnits[id] ?? 0),
       prompt: payload.prompt,
       type,
-      choiceKind: type === Q.FILL_BLANK ? null : "letter",
-      choices:
-        type === Q.FILL_BLANK
-          ? []
-          : payload.options.map((option, i) => ({
-              letter: EXAM_CHOICE_LETTERS[i] ?? "",
-              text: option.text,
-              isCorrect: correct.has(option.id),
-            })),
+      choiceKind: hasOptions ? "letter" : null,
+      choices: !hasOptions
+        ? []
+        : payload.options.map((option, i) => ({
+            letter: EXAM_CHOICE_LETTERS[i] ?? "",
+            text: option.text,
+            isCorrect: correct.has(option.id),
+          })),
       answer: type === Q.FILL_BLANK ? (payload.acceptedAnswers[0] ?? "") : null,
       explanation: payload.rationale.trim() ? payload.rationale : null,
       keywords,

@@ -56,6 +56,22 @@ export function createQuestionBank(
   return { ok: true, model: { ...model, questionBanks: [...model.questionBanks, bank] } };
 }
 
+/**
+ * The model with a first bank in it, when the teacher has none they can write to. Null when they
+ * already have one, or cannot make one.
+ */
+export function createFirstBank(
+  model: InstructorModel,
+  value: CreateQuestionBank,
+  actor: InstructorActor,
+): { model: InstructorModel; bankId: string } | null {
+  if (model.questionBanks.some((bank) => canWriteQuestionBank(actor.persona, bank, actor.userId)))
+    return null;
+  const created = createQuestionBank(model, value, actor);
+  const bankId = created.ok ? created.model.questionBanks.at(-1)?.id : undefined;
+  return created.ok && bankId ? { model: created.model, bankId } : null;
+}
+
 export function applyBankCommand(
   model: InstructorModel,
   command: BankCommand,

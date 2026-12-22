@@ -1,12 +1,14 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { insertQuestions, setQuestionPoints, splitPoints } from "@/entities/learning/examText/examText.edits";
-import { EXAM_BANK } from "@/entities/learning/examText/examText.fixtures";
-import type { ExamInfo, ExamQuestion } from "@/entities/learning/examText/examText.types";
+import { EXAM_KEYWORD_SETS } from "@/entities/learning/examText/examText.constants";
+import { ownBankEntries } from "@/entities/learning/examText/examText.ownBank";
+import { CONTENT_AREAS } from "@/entities/instructor/questions/questionBank.constants";
+import type { ExamInfo, ExamKeywordLocale, ExamQuestion } from "@/entities/learning/examText/examText.types";
 import {
   ExamTextWorkspace,
   type ExamWorkspaceHandle,
@@ -15,6 +17,7 @@ import { useExamText } from "@/features/learning/shared/examText/useExamText";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { Info, Library, SlidersHorizontal } from "@/ui/icons/lucide";
+import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ExamBankDialog } from "./ExamBankDialog";
 import { ExamInfoDialog, ExamPointsDialog } from "./ExamSettingsDialogs";
 import { ExamSummaryDialog, type SavedExam } from "./ExamSummaryDialog";
@@ -22,27 +25,38 @@ import { EXAM_DIALOGS, type ExamDialog } from "./examStudio.constants";
 
 const DEFAULT_INFO: ExamInfo = { durationMinutes: 45, attempts: 1, subject: "" };
 
-/** The bank's first unused question of the same type. */
-function bankSwap(question: ExamQuestion, used: ReadonlySet<string>): ExamQuestion | undefined {
-  return EXAM_BANK.find((entry) => entry.question.type === question.type && !used.has(entry.question.prompt))
-    ?.question;
-}
-
 type ExamTextBuilderProps = {
   /** A sample exam to open instead of an empty page, so its review games are one click away. */
   initialExam?: { title: string; subject: string; text: string };
   /** The saved exam this text revises: saving then makes its next version instead of a new exam. */
   revising?: SavedExam;
+  /** Where "back" and "cancel" return to when the text came from a saved exam. */
+  returnHref?: string;
 };
 
 /** The teacher's exam writer: the shared workspace plus points, details, the question bank and saving as an exam. */
-export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderProps) {
+export function ExamTextBuilderPage({
+  initialExam,
+  revising,
+  returnHref = STUDIO_ROUTES.studioAssessments,
+}: ExamTextBuilderProps) {
   const t = useTranslations("examBuilder");
   const feedback = useMutationFeedback<string>({
     success: (message) => message,
     errorMessage: (message) => (typeof message === "string" ? message : t("toasts.unreadable")),
   });
   const notify = (message: string) => feedback.onSuccess(message);
+  const locale = useLocale();
+  const preview = useInstructorPreview();
+  const bankQuestions = ownBankEntries(
+    preview.model,
+    preview.contentActor(CONTENT_AREAS.TEACHING),
+    locale in EXAM_KEYWORD_SETS ? (locale as ExamKeywordLocale) : "vi",
+  );
+  // The bank's first unused question of the same type.
+  const bankSwap = (question: ExamQuestion, used: ReadonlySet<string>) =>
+    bankQuestions.find((entry) => entry.question.type === question.type && !used.has(entry.question.prompt))
+      ?.question;
   const exam = useExamText(initialExam);
   const { text, setText, title, draft } = exam;
   const [info, setInfo] = useState<ExamInfo>(
@@ -61,8 +75,8 @@ export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderPr
     <ExamTextWorkspace
       exam={exam}
       handleRef={workspace}
-      backHref={STUDIO_ROUTES.studioAssessments}
-      backLabel={t("back")}
+      backHref={returnHref}
+      backLabel={returnHref === STUDIO_ROUTES.studioAssessments ? t("back") : t("backToExam")}
       trailName={revising && initialExam ? initialExam.title : t("title")}
       titlePlaceholder={t("titlePlaceholder")}
       swapFor={bankSwap}
@@ -94,7 +108,7 @@ export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderPr
       }
       actions={
         <>
-          <Button variant="secondary" size="sm" label={t("cancel")} href={STUDIO_ROUTES.studioAssessments} />
+          <Button variant="secondary" size="sm" label={t("cancel")} href={returnHref} />
           <Button
             variant="primary"
             size="sm"
@@ -129,6 +143,7 @@ export function ExamTextBuilderPage({ initialExam, revising }: ExamTextBuilderPr
       ) : null}
       {dialog === EXAM_DIALOGS.BANK ? (
         <ExamBankDialog
+          all={bankQuestions}
           usedPrompts={new Set(draft.questions.map((question) => question.prompt))}
           onClose={() => setDialog(null)}
           onInsert={(entries) => {

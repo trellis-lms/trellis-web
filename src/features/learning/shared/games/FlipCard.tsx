@@ -67,7 +67,11 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
         <MathText text={card.prompt} />
       </span>
 
-      {card.type === Q.FILL_BLANK ? (
+      {card.type === Q.ESSAY ? (
+        isBack ? null : (
+          <span className="text-sm text-fg-muted">{t("flashcards.essayHint")}</span>
+        )
+      ) : card.type === Q.FILL_BLANK ? (
         isBack ? (
           <span className="rounded-control bg-success-subtle px-4 py-3 text-lg font-semibold text-success">
             {card.answer}

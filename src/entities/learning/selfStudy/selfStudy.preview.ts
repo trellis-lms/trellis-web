@@ -1,5 +1,7 @@
 import { INSTRUCTOR_ERRORS as E } from "@/entities/instructor/model/instructor.constants";
 import type { InstructorModel, InstructorResult } from "@/entities/instructor/model/instructor.types";
+import { parseExamText } from "@/entities/learning/examText/examText.parser";
+import { identifyQuestions } from "./selfStudy.questions";
 import { SELF_STUDY_LIMITS as L } from "./selfStudy.constants";
 import type { SaveSelfStudySetCommand, SelfStudyRun, SelfStudyRunCommand } from "./selfStudy.types";
 
@@ -26,9 +28,12 @@ export function saveSelfStudySet(
   if (command.setId && !prior) return { ok: false, error: E.NOT_FOUND };
   // Another student's set with this id is not theirs to change, and must not read as missing either.
   if (!prior && model.selfStudySets.some((set) => set.id === id)) return { ok: false, error: E.CONFLICT };
+  const questions = identifyQuestions(parseExamText(command.text).questions, prior?.questions ?? [], () =>
+    crypto.randomUUID(),
+  ).map((question) => ({ id: question.id, content: question.content }));
   const next = prior
-    ? { ...prior, title, subject, text: command.text, updatedAt: now }
-    : { id, learnerId, title, subject, text: command.text, createdAt: now, updatedAt: now };
+    ? { ...prior, title, subject, text: command.text, questions, updatedAt: now }
+    : { id, learnerId, title, subject, text: command.text, questions, createdAt: now, updatedAt: now };
   return {
     ok: true,
     model: {

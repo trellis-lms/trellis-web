@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatTime } from "@/shared/lib/format";
-import { studyDayOf } from "@/entities/learning/review/review.selectors";
+import { studyDayOf, findReviewCard } from "@/entities/learning/review/review.selectors";
 import { formatDayKey } from "../shared/formatDayKey";
 import { DAY_PANEL_PAGE_SIZE, DAY_PANEL_WIDTH, RATING_BADGES } from "./reviewHome.constants";
 
@@ -65,12 +65,17 @@ export function DayPanel({ day, store, learnerId, now, zone, isOpen, onClose }: 
                   <ul className="divide-y divide-border">
                     {page.map((log) => (
                       <li key={log.clientReviewId} className={ROW_STYLE}>
-                        <Link
-                          href={LEARNING_ROUTES.reviewWord(log.cardId)}
-                          className="min-w-0 truncate font-medium text-fg-brand hover:underline"
-                        >
-                          {log.word}
-                        </Link>
+                        {findReviewCard(store, learnerId, log.cardId) ? (
+                          <Link
+                            href={LEARNING_ROUTES.reviewWord(log.cardId)}
+                            className="min-w-0 truncate font-medium text-fg-brand hover:underline"
+                          >
+                            {log.word}
+                          </Link>
+                        ) : (
+                          // A deleted card's answers stay in the history, with nothing to open.
+                          <span className="min-w-0 truncate font-medium">{log.word}</span>
+                        )}
                         <span className="flex shrink-0 items-center gap-2 text-xs text-fg-muted">
                           <Badge variant={RATING_BADGES[log.rating]} label={tRatings(log.rating)} />
                           {formatTime(log.reviewedAt, locale, zone)}

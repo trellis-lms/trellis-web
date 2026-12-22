@@ -3,6 +3,7 @@
   "titleLabel": "Tên đề thi",
   "titlePlaceholder": "Đề thi chưa đặt tên",
   "back": "Về danh sách đề thi",
+  "backToExam": "Về đề thi",
   "cancel": "Hủy",
   "continue": "Tiếp tục",
   "stats": "{questions} câu · {points} điểm",
@@ -23,7 +24,7 @@
   },
   "tabs": {
     "label": "Chế độ xem",
-    "exam": "Đề thi",
+    "exam": "Câu hỏi",
     "text": "Văn bản"
   },
   "split": "Đổi độ rộng hai khung",
@@ -40,7 +41,8 @@
     "multiple": "Nhiều đáp án đúng",
     "trueFalse": "Đúng / Sai",
     "fillBlank": "Điền từ",
-    "full": "Đề mẫu đầy đủ"
+    "full": "Đề mẫu đầy đủ",
+    "essay": "Tự luận"
   },
   "outline": {
     "label": "Xem trước đề thi",
@@ -73,24 +75,27 @@
     "correct": "Đáp án đúng",
     "markHint": "Bấm vào một lựa chọn để đánh dấu đúng.",
     "singleHint": "Một đáp án đúng",
-    "multipleHint": "{count} đáp án đúng"
+    "multipleHint": "{count} đáp án đúng",
+    "essayHint": "Học sinh viết câu trả lời, bạn chấm tay."
   },
   "types": {
     "single": "Một đáp án đúng",
     "multiple": "Nhiều đáp án đúng",
     "trueFalse": "Đúng / Sai",
-    "fillBlank": "Điền từ"
+    "fillBlank": "Điền từ",
+    "essay": "Tự luận"
   },
   "issues": {
     "at": "Dòng {line}",
     "noCorrect": "Chưa có đáp án đúng: đặt dấu * trước chữ cái của đáp án.",
-    "noAnswer": "Thêm lựa chọn (A. …) hoặc dòng đáp án (Đáp án: …).",
+    "noAnswer": "Thêm lựa chọn (A. …), dòng đáp án (Đáp án: …), hoặc dòng \"Tự luận\".",
     "fewChoices": "Cần ít nhất hai lựa chọn.",
     "duplicateLetter": "Có hai lựa chọn trùng chữ cái.",
     "emptyChoice": "Có lựa chọn chưa có nội dung.",
     "emptyPrompt": "Viết nội dung câu hỏi sau số câu.",
     "mixedChoices": "Chỉ dùng một kiểu: lựa chọn A. hoặc nhận định a).",
-    "strayLine": "Dòng này không thuộc câu hỏi nào."
+    "strayLine": "Dòng này không thuộc câu hỏi nào.",
+    "essayMixed": "Câu tự luận không có lựa chọn hay đáp án. Xóa chúng, hoặc bỏ dòng \"Tự luận\"."
   },
   "pointsDialog": {
     "title": "Chia điểm",
@@ -120,7 +125,10 @@
     "selected": "{count, plural, =0 {Chưa chọn câu nào} other {Đã chọn # câu}}",
     "insert": "Thêm vào đề",
     "empty": "Không có câu hỏi nào khớp.",
-    "inserted": "Đã thêm {count} câu"
+    "inserted": "Đã thêm {count} câu",
+    "bank": "Ngân hàng",
+    "allBanks": "Mọi ngân hàng",
+    "none": "Bạn chưa có câu hỏi nào. Câu hỏi của đề được thêm vào ngân hàng khi bạn lưu đề."
   },
   "summary": {
     "title": "Kiểm tra trước khi lưu",
@@ -140,11 +148,11 @@
       "label": "Ngân hàng câu hỏi",
       "placeholder": "Chọn ngân hàng",
       "hint": "Các câu hỏi của đề được thêm vào ngân hàng này, rồi đề thi được lưu từ chúng.",
-      "none": "Bạn chưa có ngân hàng nào được ghi. Hãy tạo một ngân hàng để tiếp tục.",
       "create": "Ngân hàng mới",
       "name": "Tên ngân hàng",
       "createAction": "Tạo ngân hàng",
-      "cancel": "Hủy"
+      "cancel": "Hủy",
+      "first": "Các câu hỏi của đề được thêm vào ngân hàng “{name}”, tạo cùng lúc bạn lưu đề."
     },
     "blocked": {
       "title": "Những câu này chưa thể lưu vào ngân hàng",
@@ -153,7 +161,8 @@
     },
     "errors": {
       "examQuestions": "Một số câu hỏi không thể lưu vào ngân hàng câu hỏi. Hãy sửa rồi thử lại."
-    }
+    },
+    "essayRubric": "Nội dung câu trả lời"
   },
   "syntax": {
     "title": "Cú pháp soạn đề",
@@ -175,7 +184,9 @@
     "formulaCode": "Tính $x^2 + \\sqrt 2$",
     "formulaText": "Công thức toán (LaTeX) viết giữa hai dấu $",
     "imageCode": "![hình 1](img:…)",
-    "imageText": "Dán ảnh (Ctrl+V), kéo thả hoặc bấm Ảnh: một dòng như thế này giữ chỗ cho ảnh, đặt ở đề bài, đáp án hay lời giải."
+    "imageText": "Dán ảnh (Ctrl+V), kéo thả hoặc bấm Ảnh: một dòng như thế này giữ chỗ cho ảnh, đặt ở đề bài, đáp án hay lời giải.",
+    "essayCode": "Tự luận",
+    "essayText": "Câu viết tự do, không có lựa chọn; bạn chấm tay"
   },
   "toasts": {
     "notFound": "Không có câu {number}",
@@ -231,7 +242,8 @@
     "reviewAgain": "Ôn lại {count} thẻ chưa nhớ",
     "restart": "Ôn lại từ đầu",
     "save": "Lưu thành bộ flashcard",
-    "saved": "Đã lưu bộ {count} flashcard"
+    "saved": "Đã lưu bộ {count} flashcard",
+    "essayHint": "Tự trả lời trong đầu rồi lật thẻ."
   },
   "games": {
     "label": "Trò chơi ôn tập",
@@ -264,7 +276,7 @@
     "hub": {
       "timeAttack": "Chạy đua 60 giây",
       "timeAttackDescription": "Một phút, trả lời được bao nhiêu câu tùy bạn. Đúng liền tay để nhân điểm lên tới x3!",
-      "timeAttackMeta": "{count} câu · Kỷ lục {best}",
+      "timeAttackMeta": "{count} lượt hỏi · Kỷ lục {best}",
       "spaced": "Hộp trí nhớ",
       "spacedDescription": "Thẻ nào nhớ rồi thì hẹn gặp lại sau, thẻ nào quên thì ôn tiếp ngày mai. Nhớ lâu mà không mệt.",
       "spacedMeta": "{due} thẻ đang chờ bạn",
@@ -405,7 +417,7 @@
     "notFound": "Không tìm thấy đề này",
     "back": "Về danh sách đề",
     "copyTitle": "{title} (bản sao)",
-    "skipped": "{count, plural, other {# câu nối cặp, sắp xếp hoặc tự luận chưa soạn được bằng văn bản và không có trong bản này.}}",
+    "skipped": "{count, plural, other {# câu nối cặp hoặc sắp xếp chưa soạn được bằng văn bản và không có trong bản này.}}",
     "reviseTitle": "Soạn phiên bản mới của đề",
     "copyPageTitle": "Đề mới từ câu hỏi có sẵn"
   },

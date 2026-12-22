@@ -29,7 +29,7 @@ import { cn } from "@/ui/lib/cn";
 import { EXAM_PRESENTATION, QUESTION_ACTIONS, type QuestionAction } from "./examBuilder.constants";
 
 const TRUE_FALSE = { TRUE: "true", FALSE: "false" } as const;
-const TYPE_ORDER: readonly ExamQuestionType[] = [Q.SINGLE, Q.MULTIPLE, Q.TRUE_FALSE, Q.FILL_BLANK];
+const TYPE_ORDER: readonly ExamQuestionType[] = [Q.SINGLE, Q.MULTIPLE, Q.TRUE_FALSE, Q.FILL_BLANK, Q.ESSAY];
 /** Controls inside the card handle their own clicks; only a click on the card itself reveals the text. */
 const INTERACTIVE =
   "button, input, textarea, a, label, summary, [role='button'], [role='radio'], [role='combobox']";
@@ -261,6 +261,10 @@ export function ExamQuestionCard({
             onChange={(answer) => onChange({ ...question, answer })}
           />
         </div>
+      ) : null}
+
+      {question.type === Q.ESSAY ? (
+        <p className="mt-4 text-sm text-fg-muted">{t("question.essayHint")}</p>
       ) : null}
 
       {question.explanation !== null ? (

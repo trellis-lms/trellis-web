@@ -9,7 +9,6 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
-import { EXAM_BANK } from "@/entities/learning/examText/examText.fixtures";
 import type { ExamBankEntry } from "@/entities/learning/examText/examText.types";
 import { Check, Search } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -18,10 +17,13 @@ const ALL = "all";
 const DIALOG_WIDTH = 720;
 
 export function ExamBankDialog({
+  all,
   usedPrompts,
   onInsert,
   onClose,
 }: {
+  /** The teacher's own bank questions. */
+  all: readonly ExamBankEntry[];
   usedPrompts: ReadonlySet<string>;
   onInsert: (entries: ExamBankEntry[]) => void;
   onClose: () => void;
@@ -30,11 +32,14 @@ export function ExamBankDialog({
   const [search, setSearch] = useState("");
   const [type, setType] = useState<string>(ALL);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
+  const [bankId, setBankId] = useState<string>(ALL);
+  const banks = [...new Map(all.map((entry) => [entry.bankId, entry.bank]))];
   const needle = search.trim().toLowerCase();
-  const entries = EXAM_BANK.filter(
+  const entries = all.filter(
     (entry) =>
+      (bankId === ALL || entry.bankId === bankId) &&
       (type === ALL || entry.question.type === type) &&
-      (!needle || `${entry.question.prompt} ${entry.topic} ${entry.subject}`.toLowerCase().includes(needle)),
+      (!needle || `${entry.question.prompt} ${entry.topic} ${entry.bank}`.toLowerCase().includes(needle)),
   );
   const toggle = (id: string) => {
     const next = new Set(picked);
@@ -46,7 +51,7 @@ export function ExamBankDialog({
     <Dialog isOpen purpose="form" width={DIALOG_WIDTH} onOpenChange={(open) => !open && onClose()}>
       <DialogHeader title={t("bankDialog.title")} onOpenChange={() => onClose()} />
       <div className="flex flex-col gap-4 p-5">
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem]">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem_11rem]">
           <TextInput
             type="search"
             label={t("bankDialog.search")}
@@ -55,6 +60,16 @@ export function ExamBankDialog({
             startIcon={Search}
             value={search}
             onChange={setSearch}
+          />
+          <Selector
+            label={t("bankDialog.bank")}
+            isLabelHidden
+            value={bankId}
+            onChange={setBankId}
+            options={[
+              { value: ALL, label: t("bankDialog.allBanks") },
+              ...banks.map(([value, label]) => ({ value, label })),
+            ]}
           />
           <Selector
             label={t("bankDialog.type")}
@@ -99,7 +114,7 @@ export function ExamBankDialog({
                       </span>
                       <span className="text-xs text-fg-muted">
                         {entry.question.type ? t(`types.${entry.question.type}`) : null}
-                        {` · ${entry.subject} · ${entry.topic}`}
+                        {` · ${[entry.bank, entry.topic].filter(Boolean).join(" · ")}`}
                       </span>
                     </span>
                   </button>
@@ -108,7 +123,9 @@ export function ExamBankDialog({
             })}
           </ul>
         ) : (
-          <p className="py-8 text-center text-sm text-fg-muted">{t("bankDialog.empty")}</p>
+          <p className="py-8 text-center text-sm text-fg-muted">
+            {t(all.length ? "bankDialog.empty" : "bankDialog.none")}
+          </p>
         )}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <span className="text-sm text-fg-muted">{t("bankDialog.selected", { count: picked.size })}</span>
@@ -118,7 +135,7 @@ export function ExamBankDialog({
               variant="primary"
               label={t("bankDialog.insert")}
               isDisabled={!picked.size}
-              onClick={() => onInsert(EXAM_BANK.filter((entry) => picked.has(entry.id)))}
+              onClick={() => onInsert(all.filter((entry) => picked.has(entry.id)))}
             />
           </span>
         </div>

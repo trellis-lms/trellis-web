@@ -45,6 +45,8 @@ export type AreaDef = {
   id: AreaId;
   /** Holding any of these opens the area; `null` means every signed-in user. */
   entry: readonly Permission[] | null;
+  /** An account that may enter this area starts here, ahead of the order of the sidebar. */
+  landsFirst?: boolean;
   routes: readonly RouteRule[];
   groups: readonly NavGroupDef[];
 };

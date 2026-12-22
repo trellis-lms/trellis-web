@@ -45,7 +45,7 @@ export function QuestionMap({
         </span>
         <ol className="grid grid-cols-6 gap-2">
           {progress.questions.map((item, index) => (
-            <li key={item.prompt}>
+            <li key={item.id}>
               <button
                 type="button"
                 title={item.prompt}
@@ -85,7 +85,7 @@ export function QuestionMap({
         {progress.weak.length ? (
           <ul className="flex flex-col divide-y divide-border">
             {progress.weak.slice(0, WEAK_SHOWN).map((item) => (
-              <li key={item.prompt}>
+              <li key={item.id}>
                 <button
                   type="button"
                   onClick={() => onPractise([item.prompt])}
