@@ -111,12 +111,21 @@ Paths are under `src/`; i18n means `i18n/messages/{vi,en,zh}` (some wording only
   in the bank of its first question; a question from another bank is referenced, not copied.
 - Removed the admin course and cohort screens and the sample figures on the educators page.
 
+### Decided by the owner
+
+- A class is not archived while it has an open or scheduled round, or a video lesson that is not past
+  its due date and not finished by every student of the class. The dialog lists them with links. An
+  archived class can be restored; revoked invite codes stay revoked.
+- The Organizations screens are removed from the admin preview.
+- The pricing and resources pages are removed, with the CATALOG release flag, until there is real
+  content.
+
+Checked at 375 px in `vi`: the refusal and its links, restore, archive again.
+
 ### Needs owner
 
-- An archived class can keep an open round, and a class cannot be unarchived.
-- With courses gone, the Organizations screens list only owners, and the product has no org space.
-- The pricing page (hidden) shows sample prices, certificates and SSO; the resources page (hidden)
-  labels items as webinars.
+- A video lesson has no "close" action: a teacher who wants to archive a class waits for the due date.
+- An open round with no closing time has to be closed by hand before its class can be archived.
 
 # TL-203 walk, C1–C8 (2026-12-20)
 

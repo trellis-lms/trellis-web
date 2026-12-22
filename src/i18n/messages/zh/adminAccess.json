@@ -68,7 +68,6 @@
     "permissions": "权限",
     "grants": "角色分配",
     "dashboard": "总览",
-    "organizations": "组织",
     "audit": "操作记录",
     "operations": "系统运维",
     "providers": "AI 服务与预算",
@@ -97,7 +96,6 @@
     "createCourses": "创建教学内容",
     "readAudit": "查看活动历史",
     "readOverview": "查看平台概况",
-    "readGovernance": "查看组织",
     "readPrivacy": "查看隐私请求",
     "readSettings": "查看平台设置",
     "manageSettings": "管理平台设置",
@@ -128,7 +126,6 @@
     "createCourses": "在授权范围内创建草稿；不管理他人的内容。",
     "readAudit": "查看管理范围内已记录的变更，历史不可编辑。",
     "readOverview": "查看所选范围的信息及待处理事项。",
-    "readGovernance": "查看范围内的组织及其负责人。",
     "readPrivacy": "监控隐私请求，不导出或删除数据。",
     "readSettings": "查看受支持的平台设置及建议默认值。",
     "manageSettings": "更改受支持设置并恢复旧值，同时记录原因。",
@@ -342,9 +339,6 @@
     "settingsTitle": "平台设置",
     "settingsDescription": "调整平台面向用户的行为，并在更新设置前查看历史变更。",
     "settingsNote": "此处变更仅用于演示。恢复旧值会新增历史记录。启用功能不会自动授予用户权限。",
-    "organization": "组织",
-    "owner": "负责人",
-    "detail": "组织详情",
     "restricted": "受限账户",
     "auditTitle": "操作记录",
     "auditDescription": "查看谁在何时更改了哪些内容及其原因。",
@@ -386,12 +380,6 @@
     },
     "filterToggle": "筛选{count, plural, =0 {} other {（#）}}",
     "version": "变更次数"
-  },
-  "workspaceViews": {
-    "organizations": {
-      "title": "组织",
-      "description": "查看每个组织的负责人。"
-    }
   },
   "workspaceActions": {
     "saveSetting": "保存变更",

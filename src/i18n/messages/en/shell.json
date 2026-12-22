@@ -53,7 +53,6 @@
     "adminRoles": "Roles",
     "adminPermissions": "Permissions",
     "adminGrants": "Role assignments",
-    "adminOrganizations": "Organizations",
     "adminAudit": "Activity history",
     "adminOperations": "System operations",
     "adminProviders": "AI services & budgets",

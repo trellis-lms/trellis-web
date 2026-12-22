@@ -194,7 +194,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminRoles", href: P.roles, icon: "shieldCheck", matchDescendants: true },
             { labelKey: "adminPermissions", href: P.permissions, icon: "lockKeyhole" },
             { labelKey: "adminGrants", href: P.grants, icon: "listChecks" },
-            { labelKey: "adminOrganizations", href: P.organizations, icon: "layers", matchDescendants: true },
             { labelKey: "adminAudit", href: P.audit, icon: "history" },
             { labelKey: "adminPrivacy", href: P.privacy, icon: "lockKeyhole", matchDescendants: true },
             { labelKey: "adminSettings", href: P.settings, icon: "settings" },
@@ -222,9 +221,7 @@ export const ACCOUNT_NAV_ITEM: NavItemDef = {
 
 /** Gated routes that belong to no sidebar: the public site, shared links and the auth flows. */
 export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
-  { prefix: "/pricing", feature: "catalog" },
   { prefix: "/educators", feature: "studio" },
-  { prefix: "/resources", feature: "catalog" },
   { prefix: AUTH_ROUTES.register, feature: "registration" },
   { prefix: AUTH_ROUTES.verifyEmail, feature: "registration" },
   { prefix: AUTH_ROUTES.forgotPassword, feature: "passwordRecovery" },

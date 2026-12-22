@@ -40,10 +40,7 @@ export const ACCOUNT_ADMIN_GROUPS = [
   { key: "workspace", capabilities: [CAPABILITIES.PORTAL, CAPABILITIES.OVERVIEW_READ] },
   { key: "users", capabilities: [CAPABILITIES.USERS_READ, CAPABILITIES.USERS_WRITE] },
   { key: "access", capabilities: [CAPABILITIES.ACCESS_READ, CAPABILITIES.ACCESS_WRITE] },
-  {
-    key: "courses",
-    capabilities: [CAPABILITIES.COURSE_CREATE, CAPABILITIES.GOVERNANCE_READ],
-  },
+  { key: "content", capabilities: [CAPABILITIES.COURSE_CREATE] },
   { key: "privacy", capabilities: [CAPABILITIES.AUDIT_READ, CAPABILITIES.PRIVACY_READ] },
   {
     key: "operations",

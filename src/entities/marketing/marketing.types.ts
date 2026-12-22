@@ -59,35 +59,6 @@ export type CatalogCourse = FeaturedCourse & {
   learners: string;
 };
 
-/** What a plan grants. The label for each lives in `marketing.pricing.features`. */
-export type PricingFeature =
-  | "catalogue"
-  | "progress"
-  | "aiPractice"
-  | "certificates"
-  | "authoring"
-  | "analytics"
-  | "grading"
-  | "sso"
-  | "support";
-
-export type PricingPlan = {
-  key: "free" | "pro" | "team";
-  /** Formatted for display; the mock does not do currency maths. */
-  price: string;
-  /** False for the free plan, which has no billing period to show. */
-  hasPeriod: boolean;
-  isFeatured: boolean;
-  features: readonly PricingFeature[];
-};
-
-export type ResourceKind = "guide" | "article" | "webinar" | "template";
-
-export type ResourceItem = {
-  key: "gettingStarted" | "courseDesign" | "assessmentDesign" | "aiTutor" | "analytics" | "accessibility";
-  kind: ResourceKind;
-};
-
 /** The four steps the educators page walks through, in order. */
 export type EducatorStep = { key: "design" | "publish" | "teach" | "measure" };
 

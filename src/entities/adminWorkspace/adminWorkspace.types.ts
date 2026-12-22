@@ -18,7 +18,6 @@ export type PrivacyState = (typeof PRIVACY_STATES)[keyof typeof PRIVACY_STATES];
 export type SettingId = (typeof SETTING_IDS)[keyof typeof SETTING_IDS];
 export type SourceState = (typeof SOURCE_STATES)[keyof typeof SOURCE_STATES];
 export type WorkspaceError = PreviewError | (typeof WORKSPACE_ERRORS)[keyof typeof WORKSPACE_ERRORS];
-export type Organization = { id: string; name: string; scope: ScopeId; ownerId: string };
 export type PrivacyRequest = {
   id: string;
   userId: string;
@@ -57,7 +56,6 @@ export type WorkspaceAudit = {
   correlationId: string;
 };
 export type WorkspaceModel = {
-  organizations: Organization[];
   privacy: PrivacyRequest[];
   settings: PlatformSetting[];
   announcements: AdminAnnouncement[];

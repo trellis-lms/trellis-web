@@ -10,7 +10,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   roles: "/admin-preview/roles",
   permissions: "/admin-preview/permissions",
   grants: "/admin-preview/grants",
-  organizations: "/admin-preview/organizations",
   audit: "/admin-preview/audit",
   privacy: "/admin-preview/privacy-requests",
   settings: "/admin-preview/settings",
@@ -32,7 +31,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   projections: "/admin-preview/operations/projections",
   event: (eventId: string) => fillPath("/admin-preview/operations/events/:eventId", { eventId }),
   job: (jobId: string) => fillPath("/admin-preview/operations/jobs/:jobId", { jobId }),
-  organization: (resourceId: string) => fillPath("/admin-preview/organizations/:resourceId", { resourceId }),
   privacyRequest: (requestId: string) =>
     fillPath("/admin-preview/privacy-requests/:requestId", { requestId }),
   announcement: (announcementId: string) =>

@@ -25,7 +25,6 @@ export const CAPABILITIES = {
   COURSE_CREATE: "createCourses",
   AUDIT_READ: "readAudit",
   OVERVIEW_READ: "readOverview",
-  GOVERNANCE_READ: "readGovernance",
   PRIVACY_READ: "readPrivacy",
   SETTINGS_READ: "readSettings",
   SETTINGS_WRITE: "manageSettings",

@@ -6,8 +6,6 @@ import type {
   FeaturedCourse,
   MarketingFeature,
   MarketingStat,
-  PricingPlan,
-  ResourceItem,
 } from "./marketing.types";
 
 /** Figures the landing page claims. They are marketing copy with numbers in, not live counts. */
@@ -236,39 +234,6 @@ export const CATALOG_COURSES: readonly CatalogCourse[] = [
     topic: "language",
     learners: "2.7k",
   },
-];
-
-export const PRICING_PLANS: readonly PricingPlan[] = [
-  {
-    key: "free",
-    price: "0₫",
-    hasPeriod: false,
-    isFeatured: false,
-    features: ["catalogue", "progress"],
-  },
-  {
-    key: "pro",
-    price: "199.000₫",
-    hasPeriod: true,
-    isFeatured: true,
-    features: ["catalogue", "progress", "aiPractice", "certificates", "support"],
-  },
-  {
-    key: "team",
-    price: "499.000₫",
-    hasPeriod: true,
-    isFeatured: false,
-    features: ["catalogue", "progress", "aiPractice", "authoring", "analytics", "grading", "sso"],
-  },
-];
-
-export const RESOURCE_ITEMS: readonly ResourceItem[] = [
-  { key: "gettingStarted", kind: "guide" },
-  { key: "courseDesign", kind: "guide" },
-  { key: "assessmentDesign", kind: "article" },
-  { key: "aiTutor", kind: "webinar" },
-  { key: "analytics", kind: "article" },
-  { key: "accessibility", kind: "template" },
 ];
 
 export const EDUCATOR_STEPS: readonly EducatorStep[] = [

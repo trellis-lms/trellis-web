@@ -10,7 +10,6 @@ export const RELEASE_FEATURES = {
   video: process.env.NEXT_PUBLIC_FEATURE_VIDEO !== "false",
   // Hidden until after go-live; reminders reach students through the bell instead.
   messaging: process.env.NEXT_PUBLIC_FEATURE_MESSAGING === "true",
-  catalog: process.env.NEXT_PUBLIC_FEATURE_CATALOG === "true",
   // Students sign up themselves, then join a class by code: on unless explicitly set to false.
   registration: process.env.NEXT_PUBLIC_FEATURE_REGISTRATION !== "false",
   passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY === "true",

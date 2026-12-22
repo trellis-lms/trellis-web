@@ -135,3 +135,23 @@ From the second walk in [walkthrough.md](walkthrough.md):
    "Essay" and "论述"), so a blank account can reach essay grading without importing.
 7. **Fully auto-scored hand-ins:** no notice to the teacher, as Q-22 above says. They show as ready
    to release.
+
+Settled while writing SRS v0.6:
+
+- A change of release policy after release works like a regrade: the released result stays until
+  the teacher releases again.
+- Guest name, email and network address are removed 12 months after the round closes; the paper
+  stays in the figures as an anonymous "Khách" entry.
+- A practice hand-in with no essay shows the score, the student's paper, the answers and the
+  explanations at once.
+- Onboarding (UC-080) is P1 and in the first release; only the role videos come later.
+
+Settled after the last mock pass (2026-12-22):
+
+- **Archiving a class** is refused while the class still has an open round or video lesson; the
+  teacher closes them first. An archived class can be restored.
+- **Organizations screens** are removed from the admin preview: the product is one teacher's tool
+  and has no organization space.
+- **Pricing and resources pages** (hidden) are removed: their prices, certificates, SSO and webinars
+  are not true. They come back when there is real content.
+- **.docx import** stays a backend item: the server converts the file (TL-201); the mock accepts .txt.

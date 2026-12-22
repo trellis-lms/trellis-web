@@ -8,14 +8,10 @@ import { DEFAULT_FEATURE_FLAGS } from "@/shared/lib/featureFlags";
 import { PRIVACY_STATES, SETTING_IDS, SETTING_KINDS, WORKSPACE_ACTIONS } from "./adminWorkspace.constants";
 import type { WorkspaceModel } from "./adminWorkspace.types";
 
-// Composed UI fixtures until governance, privacy and configuration read contracts are available.
+// Composed UI fixtures until privacy and configuration read contracts are available.
 // They reference the identity preview IDs and preserve the existing notification wire vocabulary.
 export function createWorkspaceModel(): WorkspaceModel {
   return {
-    organizations: [
-      { id: "org-academy", name: "Academy", scope: SCOPE_IDS.ACADEMY, ownerId: "1001" },
-      { id: "org-lab", name: "Learning Lab", scope: SCOPE_IDS.LAB, ownerId: "1003" },
-    ],
     privacy: [
       {
         id: "privacy-1",

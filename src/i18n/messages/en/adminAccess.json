@@ -68,7 +68,6 @@
     "permissions": "Permissions",
     "grants": "Role assignments",
     "dashboard": "Overview",
-    "organizations": "Organizations",
     "audit": "Activity history",
     "operations": "System operations",
     "providers": "AI services & budgets",
@@ -97,7 +96,6 @@
     "createCourses": "Create teaching content",
     "readAudit": "View activity history",
     "readOverview": "View the platform overview",
-    "readGovernance": "View organizations",
     "readPrivacy": "Read privacy requests",
     "readSettings": "Read platform settings",
     "manageSettings": "Manage platform settings",
@@ -128,7 +126,6 @@
     "createCourses": "Create drafts within the granted scope; does not manage other people's content.",
     "readAudit": "Review recorded changes within your management area. History cannot be edited.",
     "readOverview": "View the selected area's current information and items needing attention.",
-    "readGovernance": "View organizations and their owners within the scope.",
     "readPrivacy": "Monitor privacy requests without exporting or deleting data.",
     "readSettings": "View supported platform settings and their recommended defaults.",
     "manageSettings": "Change supported settings and restore previous values with a recorded reason.",
@@ -342,9 +339,6 @@
     "settingsTitle": "Platform settings",
     "settingsDescription": "Choose how the platform works for users and review previous changes before updating a setting.",
     "settingsNote": "Changes here are demonstrations. Restoring a previous value adds a new history entry. Enabling a feature does not give users permission to use it.",
-    "organization": "Organization",
-    "owner": "Owner",
-    "detail": "Organization details",
     "restricted": "Restricted account",
     "auditTitle": "Activity history",
     "auditDescription": "Find out who changed what, when it happened and why.",
@@ -386,12 +380,6 @@
     },
     "filterToggle": "Filters{count, plural, =0 {} other { (#)}}",
     "version": "Change number"
-  },
-  "workspaceViews": {
-    "organizations": {
-      "title": "Organizations",
-      "description": "See who is responsible for each organization."
-    }
   },
   "workspaceActions": {
     "saveSetting": "Save changes",

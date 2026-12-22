@@ -68,7 +68,6 @@
     "permissions": "Quyền hạn",
     "grants": "Phân công vai trò",
     "dashboard": "Tổng quan",
-    "organizations": "Tổ chức",
     "audit": "Lịch sử hoạt động",
     "operations": "Vận hành hệ thống",
     "providers": "Dịch vụ AI & ngân sách",
@@ -97,7 +96,6 @@
     "createCourses": "Tạo nội dung giảng dạy",
     "readAudit": "Xem lịch sử hoạt động",
     "readOverview": "Xem tổng quan nền tảng",
-    "readGovernance": "Xem tổ chức",
     "readPrivacy": "Xem yêu cầu quyền riêng tư",
     "readSettings": "Xem cài đặt nền tảng",
     "manageSettings": "Quản lý cài đặt nền tảng",
@@ -128,7 +126,6 @@
     "createCourses": "Tạo bản nháp trong phạm vi được cấp; không quản lý nội dung của người khác.",
     "readAudit": "Xem bản ghi hoạt động bất biến trong phạm vi được phép.",
     "readOverview": "Xem số liệu snapshot và các mục cần xử lý được phép.",
-    "readGovernance": "Xem tổ chức và người phụ trách trong phạm vi.",
     "readPrivacy": "Theo dõi yêu cầu quyền riêng tư, không xuất hoặc xóa dữ liệu.",
     "readSettings": "Xem cấu hình trong allowlist và mặc định an toàn.",
     "manageSettings": "Đổi cấu hình được phép có phiên bản, audit và rollback.",
@@ -342,9 +339,6 @@
     "settingsTitle": "Cài đặt nền tảng",
     "settingsDescription": "Điều chỉnh cách nền tảng phục vụ người dùng; xem lại thay đổi trước khi cập nhật cài đặt.",
     "settingsNote": "Thay đổi ở đây chỉ để minh họa. Khôi phục giá trị trước đó sẽ thêm một mục lịch sử mới. Bật tính năng không tự cấp quyền sử dụng cho người dùng.",
-    "organization": "Tổ chức",
-    "owner": "Người phụ trách",
-    "detail": "Chi tiết tổ chức",
     "restricted": "Tài khoản hạn chế hiển thị",
     "auditTitle": "Lịch sử hoạt động",
     "auditDescription": "Tìm hiểu ai đã thay đổi thông tin gì, vào lúc nào và vì sao.",
@@ -386,12 +380,6 @@
     },
     "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}",
     "version": "Phiên bản"
-  },
-  "workspaceViews": {
-    "organizations": {
-      "title": "Tổ chức",
-      "description": "Xem người phụ trách của từng tổ chức."
-    }
   },
   "workspaceActions": {
     "saveSetting": "Lưu thay đổi",
