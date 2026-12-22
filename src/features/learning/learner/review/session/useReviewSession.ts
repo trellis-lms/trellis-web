@@ -76,6 +76,12 @@ export type SessionScope = {
   extraNew: boolean;
 };
 
+const WHOLE_DAY: SessionScope = { deckId: null, topic: null, language: null, extraNew: false };
+
+function isScoped(scope: SessionScope): boolean {
+  return Boolean(scope.deckId || scope.topic || scope.language);
+}
+
 /**
  * One review session: which card is on screen, what answering does and how it is taken back. The
  * answer is scheduled here (the scheduler is only loaded for this page) and recorded through the
@@ -230,6 +236,11 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) 
     moreToday: finished
       ? dayQueue(preview.model, learnerId, now, { ...scope, extraNew: false, zone }).length
       : 0,
+    // A topic or deck that is done for today hands on to the rest of the day, never to extra new words.
+    moreElsewhere:
+      state.queue.length === 0 && isScoped(scope)
+        ? dayQueue(preview.model, learnerId, now, { ...WHOLE_DAY, zone }).length
+        : 0,
     reveal,
     setTyped,
     rate,

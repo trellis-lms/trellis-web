@@ -121,6 +121,7 @@
     "empty": {
       "title": "现在没有需要复习的卡片",
       "note": "今天到期的卡片都已完成。新卡片和下一次复习准备好后会出现在这里。",
+      "scopedNote": "这里今天没有到期的卡片，但其他卡片还有。",
       "back": "返回复习"
     },
     "summary": {
@@ -133,6 +134,7 @@
       "nextDue": "下一张卡片将于 {at} 再次出现",
       "nextNone": "没有已安排的卡片",
       "continue": "再复习 {count} 张",
+      "continueDay": "继续复习今天到期的 {count} 张",
       "undoLast": "撤销上一个回答"
     },
     "scopeToday": "今日卡片",

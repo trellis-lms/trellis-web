@@ -79,8 +79,13 @@ export function SentenceCardFace({
       )}
     >
       {audio.usesVideo ? (
-        // YouTube asks for a player at least 200 pixels tall.
-        <PlayerFrame containerRef={audio.containerRef} isReady={audio.isReady} className="min-h-50" />
+        // YouTube asks for a player at least 200 pixels tall. In one column it follows the exercise, so the
+        // question is not pushed below the fold; it only has to be there to be heard.
+        <PlayerFrame
+          containerRef={audio.containerRef}
+          isReady={audio.isReady}
+          className="order-last min-h-50 lg:order-none"
+        />
       ) : null}
       <div
         className={cn(

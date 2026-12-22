@@ -23,6 +23,9 @@
 /* Class-based dark mode: .dark on <html>, set before paint (see shared/lib/theme.ts). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Screens tall enough for a board to fill the panel and still show a whole card with its answer buttons. */
+@custom-variant tall (@media (min-height: 50rem));
+
 /*
  * Drop Tailwind's default palette so `bg-gray-800` and friends do not exist at all.
  * Only the semantic names below generate colour utilities. The lint rule
@@ -168,6 +171,15 @@
   --z-tooltip: 70;
 
   /* Tailwind's defaults, declared so the scale is visible and owned here. */
+  /*
+   * What sits around a page in the shell: the shell's padding, the top bar and the page gutter. A board
+   * that fills the panel is the screen minus this; the card on it keeps the rest of the board's chrome.
+   */
+  --board-offset: 9rem;
+  --board-chrome: 27rem;
+  --board-card-min: 20rem;
+  --board-card-max: 32rem;
+
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -455,6 +467,12 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+@utility min-h-board {
+  min-height: calc(100dvh - var(--board-offset));
+}
+@utility min-h-board-card {
+  min-height: clamp(var(--board-card-min), calc(100dvh - var(--board-chrome)), var(--board-card-max));
 }
 @utility z-base {
   z-index: var(--z-base);

@@ -69,8 +69,10 @@ function SessionLoader() {
   const t = useTranslations("learnerReview.session");
   const preview = useOptionalInstructorPreview();
   const scheduler = use(getScheduler());
+  // A new scope (a topic handing on to the whole day) is a new session, so its queue is built again.
+  const scopeKey = useSearchParams().toString();
   if (!preview) return <EmptyState title={t("unavailable")} description={t("unavailableNote")} />;
-  return <ActiveSession scheduler={scheduler} />;
+  return <ActiveSession key={scopeKey} scheduler={scheduler} />;
 }
 
 function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
@@ -180,6 +182,8 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
       <ReviewSummary
         summary={session.summary}
         moreToday={session.moreToday}
+        moreElsewhere={session.moreElsewhere}
+        wholeDayHref={LEARNING_ROUTES.reviewSession()}
         canUndo={Boolean(state.last)}
         onContinue={session.nextBatch}
         onUndo={session.undo}
@@ -193,8 +197,23 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
         <EmptyState
           icon={<Icon icon={CircleCheck} size="lg" />}
           title={t("empty.title")}
-          description={t("empty.note")}
-          actions={<Button variant="primary" label={homeLabel} href={homeHref} />}
+          description={session.moreElsewhere > 0 ? t("empty.scopedNote") : t("empty.note")}
+          actions={
+            <>
+              {session.moreElsewhere > 0 ? (
+                <Button
+                  variant="primary"
+                  label={t("summary.continueDay", { count: session.moreElsewhere })}
+                  href={LEARNING_ROUTES.reviewSession()}
+                />
+              ) : null}
+              <Button
+                variant={session.moreElsewhere > 0 ? "secondary" : "primary"}
+                label={homeLabel}
+                href={homeHref}
+              />
+            </>
+          }
         />
       </div>
     );
@@ -252,6 +271,7 @@ function ActiveSession({ scheduler }: { scheduler: FsrsScheduler }) {
     <div className="min-w-0 pb-24 md:pb-0">
       <GamePanel
         isPage
+        fillsHeight
         look={PANEL_LOOK.CARDS}
         title={scopeName}
         note={session.total ? t("cardCount", { count: session.total }) : undefined}

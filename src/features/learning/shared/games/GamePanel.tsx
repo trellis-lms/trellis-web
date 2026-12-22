@@ -16,6 +16,8 @@ type Props = {
   note?: string | undefined;
   /** The panel is the whole page, so its title is the page's heading. */
   isPage?: boolean;
+  /** On a tall screen the board reaches the bottom of the panel and its content sits in the middle. */
+  fillsHeight?: boolean;
   closeLabel: string;
   onClose: () => void;
   children: ReactNode;
@@ -25,7 +27,16 @@ type Props = {
  * The board every way of practising is played on, exam games and word cards alike: colour blocks
  * behind, what is being played on top, and buttons to fill the screen or leave.
  */
-export function GamePanel({ look, title, note, isPage = false, closeLabel, onClose, children }: Props) {
+export function GamePanel({
+  look,
+  title,
+  note,
+  isPage = false,
+  fillsHeight = false,
+  closeLabel,
+  onClose,
+  children,
+}: Props) {
   const t = useTranslations("learnerReview.games");
   const [isFull, setIsFull] = useState(false);
   // Esc leaves the browser's full screen; the panel follows it back to its place on the page.
@@ -63,12 +74,14 @@ export function GamePanel({ look, title, note, isPage = false, closeLabel, onClo
         isFull
           ? "fixed inset-0 z-dialog overflow-y-auto"
           : "overflow-hidden rounded-card border border-border",
+        fillsHeight && !isFull && "md:tall:flex md:tall:min-h-board md:tall:flex-col",
       )}
     >
       <ColorBlocks />
       <div
         className={cn(
           "relative flex min-w-0 flex-col gap-4 p-4 lg:p-6",
+          fillsHeight && "md:tall:flex-1",
           // Enlarged, the board sits in a readable column in the middle of the screen.
           isFull && "mx-auto min-h-full w-full max-w-5xl justify-center py-10",
         )}
@@ -102,7 +115,11 @@ export function GamePanel({ look, title, note, isPage = false, closeLabel, onClo
             />
           </span>
         </div>
-        {children}
+        {fillsHeight ? (
+          <div className="flex min-w-0 flex-col gap-4 md:tall:flex-1 md:tall:justify-center">{children}</div>
+        ) : (
+          children
+        )}
       </div>
     </div>
   );

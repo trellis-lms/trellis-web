@@ -121,6 +121,7 @@
     "empty": {
       "title": "Hiện chưa có thẻ cần ôn",
       "note": "Bạn đã ôn hết thẻ đến hạn hôm nay. Thẻ mới và lượt ôn tiếp theo sẽ hiện ở đây khi đến hạn.",
+      "scopedNote": "Phần này không còn thẻ nào đến hạn hôm nay, nhưng các phần khác vẫn còn.",
       "back": "Về trang Ôn tập"
     },
     "summary": {
@@ -133,6 +134,7 @@
       "nextDue": "Thẻ tiếp theo quay lại lúc {at}",
       "nextNone": "Chưa có thẻ nào được lên lịch",
       "continue": "Ôn tiếp {count} thẻ",
+      "continueDay": "Ôn tiếp {count} thẻ đến hạn hôm nay",
       "undoLast": "Hoàn tác câu vừa trả lời"
     },
     "scopeToday": "Ôn thẻ hôm nay",

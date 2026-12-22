@@ -21,6 +21,9 @@ type Props = {
   summary: BatchSummary;
   /** Cards still waiting today; the next batch is offered only when there are some. */
   moreToday: number;
+  /** Cards due today outside this deck or topic, offered once this one has nothing left. */
+  moreElsewhere: number;
+  wholeDayHref: string;
   canUndo: boolean;
   onContinue: () => void;
   onUndo: () => void;
@@ -32,6 +35,8 @@ type Props = {
 export function ReviewSummary({
   summary,
   moreToday,
+  moreElsewhere,
+  wholeDayHref,
   canUndo,
   onContinue,
   onUndo,
@@ -57,6 +62,7 @@ export function ReviewSummary({
           : formatNumber(summary.retention, locale, { style: "percent", maximumFractionDigits: 0 }),
     },
   ] as const;
+  const leadsOn = moreToday > 0 || moreElsewhere > 0;
   return (
     <section className="flex min-w-0 flex-col items-center gap-6 rounded-card bg-tint-mint px-5 py-10 text-center motion-safe:animate-slide-in md:px-8">
       <span className="flex size-16 items-center justify-center rounded-card bg-success text-on-brand">
@@ -89,7 +95,14 @@ export function ReviewSummary({
         {moreToday > 0 ? (
           <Button variant="primary" label={t("continue", { count: moreToday })} onClick={onContinue} />
         ) : null}
-        <Button variant={moreToday > 0 ? "secondary" : "primary"} label={homeLabel} href={homeHref} />
+        {moreElsewhere > 0 ? (
+          <Button
+            variant={moreToday > 0 ? "secondary" : "primary"}
+            label={t("continueDay", { count: moreElsewhere })}
+            href={wholeDayHref}
+          />
+        ) : null}
+        <Button variant={leadsOn ? "secondary" : "primary"} label={homeLabel} href={homeHref} />
         {canUndo ? <Button variant="ghost" label={t("undoLast")} onClick={onUndo} /> : null}
       </div>
     </section>

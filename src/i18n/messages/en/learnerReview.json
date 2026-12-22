@@ -121,6 +121,7 @@
     "empty": {
       "title": "Nothing to review right now",
       "note": "Every card due today is done. New cards and the next reviews will show up here when they are ready.",
+      "scopedNote": "Nothing here is due today, but other cards are.",
       "back": "Back to Review"
     },
     "summary": {
@@ -133,6 +134,7 @@
       "nextDue": "The next card comes back at {at}",
       "nextNone": "No card scheduled",
       "continue": "Review {count} more",
+      "continueDay": "{count, plural, one {Review # more card due today} other {Review # more cards due today}}",
       "undoLast": "Undo last answer"
     },
     "scopeToday": "Today's cards",

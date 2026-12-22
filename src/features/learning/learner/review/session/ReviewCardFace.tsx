@@ -38,7 +38,7 @@ type Props = {
 /** Below the word and its meaning, more sentences only push the buttons away. */
 const MAX_SENTENCES = 2;
 const FACE_CLASS =
-  "relative col-start-1 row-start-1 flex min-h-80 min-w-0 flex-col gap-5 rounded-card border p-5 backface-hidden md:p-8";
+  "relative col-start-1 row-start-1 flex min-h-80 md:tall:min-h-board-card min-w-0 flex-col gap-5 rounded-card border p-5 backface-hidden md:p-8";
 
 /**
  * One word card, turned over in 3D like the cards of an exam: the question in front, the answer behind.
@@ -94,7 +94,10 @@ export function ReviewCardFace({
           <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-4 text-center">
             {kind === CARD_KINDS.WORD_TO_MEANING ? (
               <>
-                <h2 lang={card.language} className="text-4xl leading-snug font-semibold break-words">
+                <h2
+                  lang={card.language}
+                  className="text-4xl leading-snug font-semibold break-words md:tall:text-5xl"
+                >
                   {card.surface}
                 </h2>
                 {reading ? <p className="text-base text-fg-muted">{reading}</p> : null}
@@ -154,7 +157,10 @@ export function ReviewCardFace({
           </FaceHeader>
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-4">
             <div className="flex min-w-0 flex-col items-center gap-1 text-center">
-              <p lang={card.language} className="text-3xl leading-snug font-semibold break-words">
+              <p
+                lang={card.language}
+                className="text-3xl leading-snug font-semibold break-words md:tall:text-4xl"
+              >
                 {card.surface}
               </p>
               {reading ? <p className="text-base text-fg-muted">{reading}</p> : null}
