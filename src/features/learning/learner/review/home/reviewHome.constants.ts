@@ -1,9 +1,6 @@
 import { REVIEW_RATINGS, STATE_BUCKETS } from "@/entities/learning/review/review.constants";
 import type { ReviewRating, StateBucket } from "@/entities/learning/review/review.types";
 
-export const HOME_TABS = { CARDS: "cards", EXAMS: "exams" } as const;
-export type HomeTab = (typeof HOME_TABS)[keyof typeof HOME_TABS];
-
 /** Element ids the first-visit guide points at. */
 export const GUIDE_TARGETS = {
   DECKS: "review-guide-decks",

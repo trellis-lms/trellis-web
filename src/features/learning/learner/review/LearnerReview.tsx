@@ -34,7 +34,7 @@ function BodySkeleton() {
 
 /**
  * Review home: what to do today, how it is going, where the cards come from. No card is answered here;
- * the session and the word list are their own pages. Released papers to replay sit on their own tab.
+ * the session and the word list are their own pages. Released papers to replay live on the Practice page.
  */
 export function LearnerReview() {
   const t = useTranslations("learnerReview"),

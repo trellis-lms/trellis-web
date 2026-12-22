@@ -1,3 +1,4 @@
+import type { SelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.types";
 import type { ExerciseAttempt, SentenceRef } from "../videoPractice/videoPractice.types";
 import type {
   CARD_KINDS,
@@ -154,6 +155,8 @@ export type ReviewStore = {
   /** Append-only: mastery is always computed from it, never stored. */
   exerciseAttempts: ExerciseAttempt[];
   sentenceCardSettings: SentenceCardSettings[];
+  /** Practice of a student's own sets: it keeps the study streak too. */
+  selfStudyRuns: SelfStudyRun[];
 };
 
 export type SentenceCardSettings = {

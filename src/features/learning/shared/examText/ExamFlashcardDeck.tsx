@@ -28,6 +28,7 @@ export function ExamFlashcardDeck({
   onSave,
   onBack,
   onKnown,
+  onRate,
 }: {
   cards: ExamFlashcard[];
   skipped: number;
@@ -35,6 +36,8 @@ export function ExamFlashcardDeck({
   onSave: (count: number) => void;
   onBack: () => void;
   onKnown?: () => void;
+  /** Every rating as it is given, so a student's own practice can remember which questions they know. */
+  onRate?: (key: string, isKnown: boolean) => void;
 }) {
   const t = useTranslations("examBuilder.flashcards");
   const [order, setOrder] = useState(() => cards.map((card) => card.key));
@@ -58,6 +61,7 @@ export function ExamFlashcardDeck({
     if (!card || !isFlipped) return;
     const next = new Map(ratings).set(card.key, rating);
     if (rating === R.KNOWN && ratings.get(card.key) !== R.KNOWN) onKnown?.();
+    onRate?.(card.key, rating === R.KNOWN);
     setRatings(next);
     const upcoming = deck.findIndex((item, at) => at > index && !next.has(item.key));
     const wrapped = upcoming >= 0 ? upcoming : deck.findIndex((item) => !next.has(item.key));

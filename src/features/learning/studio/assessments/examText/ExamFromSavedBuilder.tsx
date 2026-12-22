@@ -11,7 +11,7 @@ import { EXAM_KEYWORD_SETS } from "@/entities/learning/examText/examText.constan
 import type { ExamKeywordLocale } from "@/entities/learning/examText/examText.types";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ExamTextBuilderPage } from "./ExamTextBuilderPage";
-import { EXAM_FROM_SAVED, type ExamFromSavedMode } from "./examBuilder.constants";
+import { EXAM_FROM_SAVED, type ExamFromSavedMode } from "./examStudio.constants";
 
 const SKIPPED_STATUS = "warning";
 

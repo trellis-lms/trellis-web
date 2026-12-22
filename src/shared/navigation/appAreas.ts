@@ -74,6 +74,12 @@ export const APP_AREAS: readonly AreaDef[] = [
             alsoMatches: [LEARNING_ROUTES.reviewSession()],
           },
           {
+            labelKey: "selfStudy",
+            href: LEARNING_ROUTES.practice,
+            icon: "notebookPen",
+            matchDescendants: true,
+          },
+          {
             labelKey: "video",
             href: VIDEO_STUDY_ROUTES.library,
             icon: "clapperboard",
@@ -233,4 +239,5 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
 export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
   `${VIDEO_STUDY_ROUTES.library}/`,
   STUDIO_ROUTES.studioAssessmentFromText,
+  `${LEARNING_ROUTES.practice}/`,
 ];

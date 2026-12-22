@@ -39,6 +39,8 @@ export function ExamQuestionCard({
   canMoveUp,
   canMoveDown,
   canSwap,
+  hasPoints = true,
+  hasSwap = true,
   onChange,
   onAction,
   onReveal,
@@ -48,6 +50,10 @@ export function ExamQuestionCard({
   canMoveUp: boolean;
   canMoveDown: boolean;
   canSwap: boolean;
+  /** Off for a student's own set, which is for practice and has no marks. */
+  hasPoints?: boolean;
+  /** Off where there is no bank to swap a question from. */
+  hasSwap?: boolean;
   onChange: (next: ExamQuestion) => void;
   onAction: (action: QuestionAction) => void;
   onReveal: (line: number) => void;
@@ -96,18 +102,20 @@ export function ExamQuestionCard({
             }}
           />
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-20">
-            <NumberInput
-              label={t("question.points")}
-              isLabelHidden
-              size="sm"
-              value={question.points}
-              onChange={(points) => onChange({ ...question, points: Math.max(0, points) })}
-            />
+        {hasPoints ? (
+          <span className="flex items-center gap-1.5">
+            <span className="w-20">
+              <NumberInput
+                label={t("question.points")}
+                isLabelHidden
+                size="sm"
+                value={question.points}
+                onChange={(points) => onChange({ ...question, points: Math.max(0, points) })}
+              />
+            </span>
+            <span className="text-sm text-fg-muted">{t("question.pointsUnit")}</span>
           </span>
-          <span className="text-sm text-fg-muted">{t("question.pointsUnit")}</span>
-        </span>
+        ) : null}
         <span className="ml-auto flex items-center gap-1">
           <IconButton
             variant="ghost"
@@ -117,15 +125,17 @@ export function ExamQuestionCard({
             icon={<Icon icon={PenLine} size="sm" />}
             onClick={() => onReveal(question.startLine)}
           />
-          <IconButton
-            variant="ghost"
-            size="sm"
-            label={t("question.swap")}
-            tooltip={t("question.swap")}
-            isDisabled={!canSwap}
-            icon={<Icon icon={Shuffle} size="sm" />}
-            onClick={() => onAction(QUESTION_ACTIONS.SWAP)}
-          />
+          {hasSwap ? (
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={t("question.swap")}
+              tooltip={t("question.swap")}
+              isDisabled={!canSwap}
+              icon={<Icon icon={Shuffle} size="sm" />}
+              onClick={() => onAction(QUESTION_ACTIONS.SWAP)}
+            />
+          ) : null}
           <DropdownMenu
             hasChevron={false}
             alignment={EXAM_PRESENTATION.MENU_ALIGNMENT}

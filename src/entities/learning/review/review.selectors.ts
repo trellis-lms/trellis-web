@@ -312,7 +312,7 @@ export function dueByDay(
 // --- Summary and streak -----------------------------------------------------------------------
 
 /**
- * Consecutive study days with at least one card answered or one video sentence practised, ending today (or yesterday, while today is still open).
+ * Consecutive study days with at least one card answered, one video sentence practised or one own set practised, ending today (or yesterday, while today is still open).
  */
 export function streakDays(
   store: ReviewStore,
@@ -324,6 +324,7 @@ export function streakDays(
     [
       ...learnerLogs(store, learnerId).map((log) => log.reviewedAt),
       ...store.exerciseAttempts.filter((item) => item.learnerId === learnerId).map((item) => item.at),
+      ...store.selfStudyRuns.filter((run) => run.learnerId === learnerId).map((run) => run.at),
     ].map((at) => studyDayOf(at, zone)),
   );
   const today = studyDayOf(now, zone);

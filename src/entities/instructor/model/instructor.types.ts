@@ -1,3 +1,4 @@
+import type { SelfStudyRun, SelfStudySet } from "@/entities/learning/selfStudy/selfStudy.types";
 import type { InboxRead } from "../inbox/inbox.types";
 import type { MessagingState } from "@/entities/messaging/messaging.types";
 import type { ExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.types";
@@ -66,6 +67,9 @@ export type InstructorModel = {
   /** Learners who have seen the first-visit guide of Review (a backend setting later). */
   reviewGuideSeen: string[];
   reviewGameRuns: ReviewGameRun[];
+  /** Sets students wrote to practise alone; private to their author, never in a gradebook. */
+  selfStudySets: SelfStudySet[];
+  selfStudyRuns: SelfStudyRun[];
   inboxReads: InboxRead[];
   messaging: MessagingState;
   videoSequence: number;

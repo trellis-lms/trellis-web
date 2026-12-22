@@ -1,3 +1,4 @@
+import { createSelfStudyStory } from "@/entities/learning/selfStudy/selfStudy.fixtures";
 import { INITIAL_ACTIVITY } from "../learners/learnerManagement.fixtures";
 import { createTeachingCohorts } from "../groups/teachingGroups.fixtures";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
@@ -41,6 +42,8 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     sentenceCardSettings: [],
     reviewGuideSeen: [],
     reviewGameRuns: [],
+    selfStudySets: [],
+    selfStudyRuns: [],
     inboxReads: [],
     messaging: createEmptyMessagingState(),
     videoSequence: 1,
@@ -54,7 +57,7 @@ export function createInstructorModel(
   const base = emptyInstructorModel(contentNamespace);
   const taught = addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
   const story = addVideoLessonStory(addClassroomStory(taught, owner), owner);
-  return { ...story, messaging: createMessagingState(story.teachingCohorts) };
+  return { ...story, ...createSelfStudyStory(), messaging: createMessagingState(story.teachingCohorts) };
 }
 
 export function createGuestInstructorModel(): InstructorModel {

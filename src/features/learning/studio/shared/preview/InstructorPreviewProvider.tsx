@@ -1,4 +1,9 @@
 "use client";
+import {
+  deleteSelfStudySet,
+  recordSelfStudyRun,
+  saveSelfStudySet,
+} from "@/entities/learning/selfStudy/selfStudy.preview";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
@@ -261,6 +266,30 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             currentRuntimeActor(),
             learnerMemberId(currentLearnerIdentity().id),
           );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        saveSelfStudySet: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          const result = saveSelfStudySet(store.getModel(), command, learnerId, store.classNow);
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        deleteSelfStudySet: (setId) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const result = deleteSelfStudySet(
+            store.getModel(),
+            setId,
+            learnerMemberId(currentLearnerIdentity().id),
+          );
+          if (result.ok) store.commit(result.model);
+          return result;
+        },
+        recordSelfStudyRun: (command) => {
+          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
+          const learnerId = learnerMemberId(currentLearnerIdentity().id);
+          const result = recordSelfStudyRun(store.getModel(), command, learnerId, store.classNow);
           if (result.ok) store.commit(result.model);
           return result;
         },

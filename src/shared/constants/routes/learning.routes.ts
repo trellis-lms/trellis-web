@@ -50,6 +50,11 @@ export const LEARNING_ROUTES = {
     const query = params.toString();
     return query ? `/learn/review/session?${query}` : "/learn/review/session";
   },
+  /** A student's own question sets, written and practised alone. */
+  practice: "/learn/practice",
+  /** The writer: no app shell, like the teacher's exam writer it shares. */
+  practiceNew: "/learn/practice/new",
+  practiceSet: (setId: string) => `/learn/practice/${encodeURIComponent(setId)}`,
   reviewWords: "/learn/review/words",
   reviewWordList: `/learn/review/words?${REVIEW_VIEW_PARAM}=${REVIEW_VIEW_LIST}`,
   reviewTopic: (topic: string) => `/learn/review/words?${REVIEW_TOPIC_PARAM}=${encodeURIComponent(topic)}`,

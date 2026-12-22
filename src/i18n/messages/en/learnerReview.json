@@ -1,6 +1,6 @@
 {
   "title": "Flashcard review",
-  "description": "Words and sentences you save while studying a video become cards on a schedule. Exams with released answers become games to practise again, next to your teacher's feedback.",
+  "description": "Words and sentences you save while studying a video become cards on a schedule. Exams you took and sets you wrote are under Practice.",
   "unavailable": "Review is not available",
   "unavailableNote": "Reload the page to see your cards.",
   "exams": {
@@ -152,10 +152,6 @@
   },
   "loading": "Loading…",
   "wordsLink": "Vocabulary",
-  "tabs": {
-    "cards": "Cards",
-    "exams": "Replay exams"
-  },
   "guide": {
     "open": "Guide",
     "label": "Flashcard review guide",

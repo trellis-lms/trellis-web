@@ -1,4 +1,9 @@
 "use client";
+
+import type {
+  SaveSelfStudySetCommand,
+  SelfStudyRunCommand,
+} from "@/entities/learning/selfStudy/selfStudy.types";
 import type {
   CardEdit,
   ReviewAction,
@@ -101,6 +106,9 @@ export type InstructorContextValue = {
   markReviewGuideSeen: () => void;
   /** Records a finished race on a released paper, as the signed-in student. */
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
+  saveSelfStudySet: (command: SaveSelfStudySetCommand) => InstructorResult;
+  deleteSelfStudySet: (setId: string) => InstructorResult;
+  recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   applyLearner: (command: LearnerCommand, generation: number) => InstructorResult;
   model: InstructorModel;

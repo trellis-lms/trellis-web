@@ -26,6 +26,7 @@ export const NAV_ICON_KEYS = [
   "listChecks",
   "lockKeyhole",
   "megaphone",
+  "notebookPen",
   "messageSquare",
   "rotateCcw",
   "settings",

@@ -176,8 +176,15 @@ Format: **actor, screen**: action → what is written → where it shows next.
    `entities/learning/assessment/assessmentCopy.preview.ts`.
 4. A move is not needed in this model: an exam is owned by its teacher, not by a class, so assigning it is
    the move.
-5. Open: whether a student (with no teacher) may write exams for self-study, and copying between different
-   banks.
+5. Settled (owner, 2026-12-22): a student writes question sets for self-study on "Ôn bài"
+   (`/learn/practice`), in the same text editor teachers use. A set is private to its author: no teacher
+   reads it, it never reaches a gradebook, and it has no points, experience, quests or badges. Practice
+   records which questions the student knows (by prompt) and race scores; the page shows a question map,
+   the questions missed most, the best race against the previous one, and the shared study streak, which
+   own-set practice now keeps too. Released papers to replay moved from the flashcard home to this page.
+   Built in `entities/learning/selfStudy/` and `features/learning/learner/practice/`; the editor is
+   `features/learning/shared/examText/ExamTextWorkspace.tsx`, wrapped by the teacher's builder.
+   Copying between different banks stays open.
 
 ### C10 Take an exam from a link (owner, 2026-12-20; built in the mock)
 
@@ -224,10 +231,10 @@ Removed:
 
 ### Learning sidebar (one list in mock mode; the LIVE/FIXTURE split goes)
 
-| Group      | Entries                                              |
-| ---------- | ---------------------------------------------------- |
-| —          | Home · My classes · Assignments · Results · Messages |
-| Self-study | Review · Video self-study `/video`                   |
+| Group      | Entries                                                                   |
+| ---------- | ------------------------------------------------------------------------- |
+| —          | Home · My classes · Assignments · Results · Messages                      |
+| Self-study | Flashcard review · Practice `/learn/practice` · Video self-study `/video` |
 
 Removed:
 
@@ -495,7 +502,7 @@ Five screen states for every block. 375 px: one column, the Today card first.
 | Layout         | No app shell: top bar with "Thoát" (asks to confirm only if an answer was given), progress "{done} / {total}" as a thin bar, counters new / learning / review; the card in the middle at reading width; the rating row fixed at the bottom on phones.                                                                                                               |
 | Card faces     | Front: the word (or, for a listening card, the audio clip of the sentence from the video segment); back: meaning, part of speech, the sentence it was saved from with the word highlighted, "Nghe" (sentence audio), "Xem trong video" (jumps to the segment). Card kinds: word → meaning, meaning → word, listening, sentence gap (cloze from the saved sentence). |
 | Answering      | "Xem đáp án" (Space), then four ratings (1–4) with their next interval. Optional typed answer for meaning → word, checked ignoring case and accents, then the learner still rates. Undo (Z).                                                                                                                                                                        |
-| End of a batch | Summary: cards done, again count, time spent, retention of this batch, next due time, streak kept; buttons "Ôn tiếp" (next batch, if any is due) and "Về trang Ôn theo flashcard".                                                                                                                                                                                             |
+| End of a batch | Summary: cards done, again count, time spent, retention of this batch, next due time, streak kept; buttons "Ôn tiếp" (next batch, if any is due) and "Về trang Ôn theo flashcard".                                                                                                                                                                                  |
 | Motion         | Card flip and slide within the motion tokens; respects reduced motion.                                                                                                                                                                                                                                                                                              |
 
 #### P7.4 Word list `/learn/review/words`

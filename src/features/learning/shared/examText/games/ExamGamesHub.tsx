@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -90,6 +90,8 @@ const QUEST_LOOK: Record<QuestId, { icon: typeof Timer; game: ExamGame }> = {
   [QUEST_IDS.ARENA]: { icon: Users, game: EXAM_GAMES.ARENA },
 };
 
+const ALL_GAMES: readonly ExamGame[] = Object.values(EXAM_GAMES);
+
 const BADGE_ICONS: Record<BadgeId, typeof Timer> = {
   [BADGE_IDS.FIRST_GAME]: Rocket,
   [BADGE_IDS.STREAK]: Flame,
@@ -110,6 +112,10 @@ export function ExamGamesHub({
   onReview,
   onNextDay,
   onArenaDone,
+  games = ALL_GAMES,
+  hasRewards = true,
+  lead,
+  aside,
 }: {
   items: QuizItem[];
   cards: ExamFlashcard[];
@@ -121,6 +127,17 @@ export function ExamGamesHub({
   onReview: (card: LeitnerCard, isKnown: boolean) => void;
   onNextDay: () => void;
   onArenaDone: () => void;
+  /** The games on offer; a student practising alone has no class to host a live round for. */
+  games?: readonly ExamGame[];
+  /**
+   * Experience, levels, daily quests and badges. A student practising their own material sets
+   * their own goals, so their hub shows the games and their best score only.
+   */
+  hasRewards?: boolean;
+  /** What heads the games instead of the level banner. */
+  lead?: ReactNode;
+  /** What stands beside the games instead of quests and badges. */
+  aside?: ReactNode;
 }) {
   const t = useTranslations("examBuilder.games");
   const [game, setGame] = useState<ExamGame | null>(null);
@@ -172,7 +189,7 @@ export function ExamGamesHub({
               </span>
               <span className="text-base font-semibold text-fg">{t(`hub.${game}`)}</span>
             </span>
-            <GameProgressStrip stats={stats} />
+            {hasRewards ? <GameProgressStrip stats={stats} /> : null}
           </div>
           {game === EXAM_GAMES.TIME_ATTACK ? (
             <TimeAttackGame items={items} best={stats.best} onFinish={onTimeAttackDone} />
@@ -202,12 +219,17 @@ export function ExamGamesHub({
       aria-label={t("label")}
       className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-surface-sunken"
     >
-      <div className="grid flex-1 content-start gap-4 p-4 lg:p-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div
+        className={cn(
+          "grid flex-1 content-start gap-4 p-4 lg:p-6",
+          (hasRewards || aside) && "xl:grid-cols-[minmax(0,1fr)_22rem]",
+        )}
+      >
         <div className="flex min-w-0 flex-col gap-4">
-          <PlayerBanner stats={stats} name={playerName} />
+          {hasRewards ? <PlayerBanner stats={stats} name={playerName} /> : lead}
           <span className="text-lg font-semibold text-fg">{t("hub.choose")}</span>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {Object.values(EXAM_GAMES).map((value) => {
+          <ul className={cn("grid gap-4", games.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+            {games.map((value) => {
               const look = GAME_LOOK[value];
               return (
                 <li key={value} className="flex">
@@ -278,101 +300,107 @@ export function ExamGamesHub({
           </ul>
         </div>
 
-        <aside className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-            <span className="flex items-center justify-between">
-              <span className="text-base font-semibold text-fg">{t("quests.title")}</span>
-              <span className="text-xs text-fg-muted">{t("quests.resets")}</span>
-            </span>
-            <ul className="flex flex-col gap-2">
-              {DAILY_QUESTS.map((quest) => {
-                const value = Math.min(quest.goal, questProgress(quest.id, stats));
-                const isDone = value >= quest.goal;
-                const look = QUEST_LOOK[quest.id];
-                return (
-                  <li key={quest.id}>
-                    <button
-                      type="button"
-                      onClick={() => setGame(look.game)}
-                      className={cn(
-                        "flex w-full items-center gap-3 rounded-control border p-3 text-left transition-colors duration-fast",
-                        isDone ? "border-success bg-tint-mint" : "border-border hover:bg-surface-hover",
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "flex size-9 shrink-0 items-center justify-center rounded-control",
-                          isDone ? "bg-success text-on-brand" : "bg-surface-sunken text-fg-muted",
-                        )}
-                      >
-                        <Icon icon={isDone ? Check : look.icon} size="sm" />
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                        <span className="text-sm font-medium text-fg">
-                          {t(`quests.${quest.id}`, { goal: quest.goal })}
-                        </span>
-                        <QuestBar value={value} goal={quest.goal} isDone={isDone} />
-                      </span>
-                      <span
-                        className={cn(
-                          "shrink-0 text-xs font-semibold tabular-nums",
-                          isDone ? "text-success" : "text-warning",
-                        )}
-                      >
-                        {t("quests.reward", { xp: quest.xp })}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-            <span className="flex items-center justify-between">
-              <span className="text-base font-semibold text-fg">{t("badges.title")}</span>
-              <span className="text-xs text-fg-muted tabular-nums">
-                {t("badges.count", {
-                  earned: BADGES.filter((badge) => badge.value(stats) >= badge.goal).length,
-                  total: BADGES.length,
-                })}
+        {hasRewards ? (
+          <aside className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
+              <span className="flex items-center justify-between">
+                <span className="text-base font-semibold text-fg">{t("quests.title")}</span>
+                <span className="text-xs text-fg-muted">{t("quests.resets")}</span>
               </span>
-            </span>
-            <ul className="grid grid-cols-3 gap-2">
-              {BADGES.map((badge) => {
-                const value = Math.min(badge.goal, badge.value(stats));
-                const isEarned = value >= badge.goal;
-                return (
-                  <li
-                    key={badge.id}
-                    title={t(`badges.${badge.id}Hint`, { goal: badge.goal })}
-                    className={cn(
-                      "flex flex-col items-center gap-1.5 rounded-control border-2 px-2 py-3 text-center",
-                      isEarned
-                        ? "border-warning bg-tint-amber"
-                        : "border-dashed border-border bg-surface-sunken",
-                    )}
-                  >
-                    <span
+              <ul className="flex flex-col gap-2">
+                {DAILY_QUESTS.map((quest) => {
+                  const value = Math.min(quest.goal, questProgress(quest.id, stats));
+                  const isDone = value >= quest.goal;
+                  const look = QUEST_LOOK[quest.id];
+                  return (
+                    <li key={quest.id}>
+                      <button
+                        type="button"
+                        onClick={() => setGame(look.game)}
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-control border p-3 text-left transition-colors duration-fast",
+                          isDone ? "border-success bg-tint-mint" : "border-border hover:bg-surface-hover",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "flex size-9 shrink-0 items-center justify-center rounded-control",
+                            isDone ? "bg-success text-on-brand" : "bg-surface-sunken text-fg-muted",
+                          )}
+                        >
+                          <Icon icon={isDone ? Check : look.icon} size="sm" />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                          <span className="text-sm font-medium text-fg">
+                            {t(`quests.${quest.id}`, { goal: quest.goal })}
+                          </span>
+                          <QuestBar value={value} goal={quest.goal} isDone={isDone} />
+                        </span>
+                        <span
+                          className={cn(
+                            "shrink-0 text-xs font-semibold tabular-nums",
+                            isDone ? "text-success" : "text-warning",
+                          )}
+                        >
+                          {t("quests.reward", { xp: quest.xp })}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
+              <span className="flex items-center justify-between">
+                <span className="text-base font-semibold text-fg">{t("badges.title")}</span>
+                <span className="text-xs text-fg-muted tabular-nums">
+                  {t("badges.count", {
+                    earned: BADGES.filter((badge) => badge.value(stats) >= badge.goal).length,
+                    total: BADGES.length,
+                  })}
+                </span>
+              </span>
+              <ul className="grid grid-cols-3 gap-2">
+                {BADGES.map((badge) => {
+                  const value = Math.min(badge.goal, badge.value(stats));
+                  const isEarned = value >= badge.goal;
+                  return (
+                    <li
+                      key={badge.id}
+                      title={t(`badges.${badge.id}Hint`, { goal: badge.goal })}
                       className={cn(
-                        "flex size-11 items-center justify-center rounded-full",
-                        isEarned ? "animate-scale-in bg-warning text-on-brand" : "bg-surface text-fg-subtle",
+                        "flex flex-col items-center gap-1.5 rounded-control border-2 px-2 py-3 text-center",
+                        isEarned
+                          ? "border-warning bg-tint-amber"
+                          : "border-dashed border-border bg-surface-sunken",
                       )}
                     >
-                      <Icon icon={isEarned ? BADGE_ICONS[badge.id] : Lock} size="md" />
-                    </span>
-                    <span className={cn("text-xs font-semibold", isEarned ? "text-fg" : "text-fg-muted")}>
-                      {t(`badges.${badge.id}`)}
-                    </span>
-                    <span className="text-xs text-fg-muted tabular-nums">
-                      {isEarned ? t("badges.earned") : t("badges.progress", { value, goal: badge.goal })}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </aside>
+                      <span
+                        className={cn(
+                          "flex size-11 items-center justify-center rounded-full",
+                          isEarned
+                            ? "animate-scale-in bg-warning text-on-brand"
+                            : "bg-surface text-fg-subtle",
+                        )}
+                      >
+                        <Icon icon={isEarned ? BADGE_ICONS[badge.id] : Lock} size="md" />
+                      </span>
+                      <span className={cn("text-xs font-semibold", isEarned ? "text-fg" : "text-fg-muted")}>
+                        {t(`badges.${badge.id}`)}
+                      </span>
+                      <span className="text-xs text-fg-muted tabular-nums">
+                        {isEarned ? t("badges.earned") : t("badges.progress", { value, goal: badge.goal })}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </aside>
+        ) : (
+          aside
+        )}
       </div>
     </section>
   );

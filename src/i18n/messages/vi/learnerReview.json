@@ -1,6 +1,6 @@
 {
   "title": "Ôn theo flashcard",
-  "description": "Từ và câu bạn lưu khi học video trở thành thẻ ôn theo lịch. Các đề đã công bố đáp án trở thành trò chơi để luyện lại, bên cạnh nhận xét của giáo viên.",
+  "description": "Từ và câu bạn lưu khi học video trở thành thẻ ôn theo lịch. Đề đã làm và bài tự soạn nằm ở mục Ôn bài.",
   "unavailable": "Không mở được phần ôn theo flashcard",
   "unavailableNote": "Tải lại trang để xem các thẻ của bạn.",
   "exams": {
@@ -152,10 +152,6 @@
   },
   "loading": "Đang tải…",
   "wordsLink": "Từ vựng",
-  "tabs": {
-    "cards": "Thẻ từ",
-    "exams": "Ôn đề đã làm"
-  },
   "guide": {
     "open": "Hướng dẫn",
     "label": "Hướng dẫn phần Ôn theo flashcard",

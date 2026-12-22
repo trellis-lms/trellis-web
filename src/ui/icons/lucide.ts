@@ -123,6 +123,7 @@ export {
   Repeat,
   Rocket,
   RotateCcw,
+  Save,
   Scale,
   Search,
   SearchX,
