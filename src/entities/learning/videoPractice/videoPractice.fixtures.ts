@@ -20,7 +20,7 @@ import { recordExerciseAttempt, saveSentenceCard, sentenceCardId } from "./video
 import { practiceSentenceOf } from "./videoPractice.selectors";
 import type { ExerciseKind, PracticeSentence } from "./videoPractice.types";
 
-const VIDEOS = { TEARS: "R6MlUcmOul8", SINTEL: "eRsGyueVLvQ" } as const;
+const VIDEOS = { SPRITE: "_cMxraX_5RE", SINTEL: "eRsGyueVLvQ" } as const;
 const TRACKS = { EN: "en", ZH: "zh", ZH_TW: "zh-TW" } as const;
 const TRANSLATION_TRACK = "vi";
 const ANSWER_MS = 14_000;
@@ -37,9 +37,9 @@ type Attempt = {
   inReview?: boolean;
 };
 
-const KNOWN_CUES = [0, 1, 2, 3, 4, 7, 8, 10, 12, 13, 14, 16] as const;
-const tears = (cue: number, daysAgo: number, rest: Pick<Attempt, "kind"> & Partial<Attempt>): Attempt => ({
-  video: VIDEOS.TEARS,
+const KNOWN_CUES = [2, 3, 5, 8, 9, 11, 12, 13, 15, 16, 17, 20] as const;
+const sprite = (cue: number, daysAgo: number, rest: Pick<Attempt, "kind"> & Partial<Attempt>): Attempt => ({
+  video: VIDEOS.SPRITE,
   track: TRACKS.EN,
   cue,
   daysAgo,
@@ -48,21 +48,27 @@ const tears = (cue: number, daysAgo: number, rest: Pick<Attempt, "kind"> & Parti
 
 const ATTEMPTS: readonly Attempt[] = [
   ...KNOWN_CUES.flatMap((cue, index) => [
-    tears(cue, 6 + (index % 3), { kind: EXERCISE_KINDS.DICTATION, typed: null }),
-    tears(cue, 2 + (index % 3), {
+    sprite(cue, 6 + (index % 3), { kind: EXERCISE_KINDS.DICTATION, typed: null }),
+    sprite(cue, 2 + (index % 3), {
       kind: index % 2 ? EXERCISE_KINDS.SHADOWING : EXERCISE_KINDS.LISTEN_REPEAT,
       rating: SELF_RATINGS.GOOD,
     }),
   ]),
-  tears(22, 8, { kind: EXERCISE_KINDS.DICTATION, typed: ["we have follow passion"] }),
-  tears(22, 5, { kind: EXERCISE_KINDS.CLOZE, typed: ["passions"], inReview: true }),
-  tears(28, 5, { kind: EXERCISE_KINDS.DICTATION, typed: ["why you just admit you freak out my hand"] }),
-  tears(28, 4, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK, inReview: true }),
-  tears(18, 4, { kind: EXERCISE_KINDS.DICTATION, typed: ["memory override in progress"] }),
-  tears(18, 2, { kind: EXERCISE_KINDS.DICTATION, typed: ["memory over write in progress"] }),
-  tears(5, 1, { kind: EXERCISE_KINDS.DICTATION, typed: ["we are on one all system go"] }),
-  tears(28, 1, { kind: EXERCISE_KINDS.DICTATION, typed: ["why don't you admit freaked"], inReview: true }),
-  tears(24, 1, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK }),
+  sprite(14, 8, { kind: EXERCISE_KINDS.DICTATION, typed: ["we should disrupt their habit"] }),
+  sprite(14, 5, { kind: EXERCISE_KINDS.CLOZE, typed: ["disrupted"], inReview: true }),
+  sprite(10, 5, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: ["and i bet we make fortune if we catch this things"],
+  }),
+  sprite(10, 4, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK, inReview: true }),
+  sprite(19, 4, { kind: EXERCISE_KINDS.DICTATION, typed: ["can i interest you in some paper mint tea"] }),
+  sprite(19, 2, { kind: EXERCISE_KINDS.DICTATION, typed: ["could i interest you in some pepper mint tea"] }),
+  sprite(21, 1, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: ["we are sprites we spread balance to the forest"],
+  }),
+  sprite(10, 1, { kind: EXERCISE_KINDS.DICTATION, typed: ["i bet we'll make a four tune"], inReview: true }),
+  sprite(25, 1, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK }),
   {
     video: VIDEOS.SINTEL,
     track: TRACKS.EN,
@@ -75,8 +81,8 @@ const ATTEMPTS: readonly Attempt[] = [
 
 /** Lines she saved herself, with the day she did it. */
 const SAVED: readonly { video: string; track: string; cue: number; daysAgo: number }[] = [
-  { video: VIDEOS.TEARS, track: TRACKS.EN, cue: 16, daysAgo: 20 },
-  { video: VIDEOS.TEARS, track: TRACKS.EN, cue: 1, daysAgo: 12 },
+  { video: VIDEOS.SPRITE, track: TRACKS.EN, cue: 9, daysAgo: 20 },
+  { video: VIDEOS.SPRITE, track: TRACKS.EN, cue: 3, daysAgo: 12 },
   { video: VIDEOS.SINTEL, track: TRACKS.EN, cue: 11, daysAgo: 2 },
   { video: VIDEOS.SINTEL, track: TRACKS.ZH, cue: 2, daysAgo: 1 },
   { video: VIDEOS.SINTEL, track: TRACKS.ZH_TW, cue: 0, daysAgo: 1 },
@@ -96,9 +102,9 @@ const R = REVIEW_RATINGS;
 const S = REVIEW_STATES;
 const STORIES: readonly Story[] = [
   {
-    video: VIDEOS.TEARS,
+    video: VIDEOS.SPRITE,
     track: TRACKS.EN,
-    cue: 22,
+    cue: 14,
     state: S.REVIEW,
     steps: [
       [7.9, S.NEW, R.GOOD, 0],
@@ -107,9 +113,9 @@ const STORIES: readonly Story[] = [
     ],
   },
   {
-    video: VIDEOS.TEARS,
+    video: VIDEOS.SPRITE,
     track: TRACKS.EN,
-    cue: 28,
+    cue: 10,
     state: S.RELEARNING,
     steps: [
       [4, S.NEW, R.HARD, 0],
@@ -118,9 +124,9 @@ const STORIES: readonly Story[] = [
     ],
   },
   {
-    video: VIDEOS.TEARS,
+    video: VIDEOS.SPRITE,
     track: TRACKS.EN,
-    cue: 16,
+    cue: 9,
     state: S.REVIEW,
     steps: [
       [19, S.NEW, R.GOOD, 0],
@@ -130,9 +136,9 @@ const STORIES: readonly Story[] = [
     ],
   },
   {
-    video: VIDEOS.TEARS,
+    video: VIDEOS.SPRITE,
     track: TRACKS.EN,
-    cue: 1,
+    cue: 3,
     state: S.SUSPENDED,
     resumeState: S.REVIEW,
     steps: [

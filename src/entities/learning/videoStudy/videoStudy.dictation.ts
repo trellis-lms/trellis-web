@@ -1,10 +1,10 @@
 import { DICTATION_TOKEN_STATES } from "./videoStudy.constants";
-import { wordsOf } from "./videoStudy.selectors";
+import { foldApostrophes, wordsOf } from "./videoStudy.selectors";
 import type { DictationResult, DictationToken } from "./videoStudy.types";
 
-/** NFC and lower case, so a composed and a decomposed accent, or a capital, are the same word. */
+/** NFC and lower case, so a composed and a decomposed accent, a capital, or either apostrophe, is the same word. */
 function normalize(word: string): string {
-  return word.normalize("NFC").toLocaleLowerCase();
+  return foldApostrophes(word.normalize("NFC")).toLocaleLowerCase();
 }
 
 /**

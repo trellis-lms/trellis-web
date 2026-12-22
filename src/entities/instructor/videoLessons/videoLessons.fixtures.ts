@@ -26,7 +26,7 @@ import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.prev
 import type { VideoLesson, VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
 
 const STORY = {
-  TEARS: "R6MlUcmOul8",
+  SPRITE: "_cMxraX_5RE",
   SINTEL: "eRsGyueVLvQ",
   CLASS_READING: "personal-class-reading",
   CREATED_AT: "2026-12-01T09:00:00Z",
@@ -34,17 +34,21 @@ const STORY = {
   DUE_AT: "2026-12-09T16:00:00Z",
   WORKED_AT: "2026-12-02T13:30:00Z",
 } as const;
-const TEARS_KEY_CUES = [1, 8, 13, 14, 22];
+const SPRITE_KEY_CUES = [6, 10, 14, 19, 25];
 const SINTEL_KEY_CUES = [0, 2, 8, 11];
 const SAMPLE_LOCALE = "vi";
 /** Words the glossary has no entry for, written by the teacher. */
-const TEARS_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
+const SPRITE_EXTRA_WORDS: Omit<VideoLessonWord, "id">[] = [
   {
-    word: "rockstar",
-    meaning: "ngôi sao nhạc rock; người rất giỏi",
-    sentence: "Of course you're ready, you're a rockstar.",
+    word: "wagtail",
+    meaning: "chim chìa vôi",
+    sentence: "Shush! That’s a yellow wagtail. And she’s in distress!",
   },
-  { word: "worry", meaning: "lo lắng", sentence: "Nothing to worry about." },
+  {
+    word: "catch",
+    meaning: "bắt được",
+    sentence: "And I bet we’ll make a fortune if we catch one of those things.",
+  },
 ];
 const STUDENTS = { MINH_ANH: "1002", HANA: "1021", MAI: "1025", KHOA: "1026" } as const;
 /** Minh Anh keeps three words from the lesson she is working on; the review fixtures add the rest of her deck. */
@@ -101,7 +105,7 @@ function lessonFor(
   const base = draftFromTranscript(view);
   const draft = { ...base, title: title ?? base.title, keyCueIndexes };
   const suggested = suggestVocabulary(draft, view.glossary, SAMPLE_LOCALE);
-  const extra = videoId === STORY.TEARS ? TEARS_EXTRA_WORDS : [];
+  const extra = videoId === STORY.SPRITE ? SPRITE_EXTRA_WORDS : [];
   const vocabulary = [
     ...suggested,
     ...extra.map((word, index) => ({ ...word, id: `word-${suggested.length + index + 1}` })),
@@ -128,15 +132,15 @@ const REMINDER_TEXT = "Em còn phần nghe chép chưa làm. Nhớ hoàn thành 
 export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner): InstructorModel {
   if (!model.teachingCohorts.some((cohort) => cohort.id === STORY.CLASS_READING)) return model;
   let next = lessonFor(model, STORY.SINTEL, SINTEL_KEY_CUES, owner);
-  next = lessonFor(next, STORY.TEARS, TEARS_KEY_CUES, owner);
-  const tears = next.videoLessons.find((lesson) => lesson.videoId === STORY.TEARS);
-  if (!tears) return next;
+  next = lessonFor(next, STORY.SPRITE, SPRITE_KEY_CUES, owner);
+  const sprite = next.videoLessons.find((lesson) => lesson.videoId === STORY.SPRITE);
+  if (!sprite) return next;
   next = unwrap(
     applyVideoLessonCommand(
       next,
       {
         kind: A.ASSIGN,
-        lessonId: tears.id,
+        lessonId: sprite.id,
         cohortIds: [STORY.CLASS_READING],
         opensAt: STORY.OPENS_AT,
         dueAt: STORY.DUE_AT,
@@ -153,21 +157,21 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
   );
   const assignmentId = next.videoAssignments[0]?.id ?? "";
   const work: [string, VideoProgressCommand][] = [
-    ...workOf(tears, assignmentId, STUDENTS.HANA, {
+    ...workOf(sprite, assignmentId, STUDENTS.HANA, {
       watched: 5,
       said: [GOOD, GOOD, GOOD, OK, HARD],
       missed: [0, 0, 1, 2, 2],
     }),
-    ...workOf(tears, assignmentId, STUDENTS.MAI, {
+    ...workOf(sprite, assignmentId, STUDENTS.MAI, {
       watched: 5,
       said: [GOOD, GOOD, OK, HARD, OK],
       missed: [1, 0, 0, 2],
     }),
-    ...workOf(tears, assignmentId, STUDENTS.KHOA, { watched: 5, said: [OK, GOOD, OK, HARD, HARD] }),
-    ...workOf(tears, assignmentId, STUDENTS.MINH_ANH, { watched: 5, said: [GOOD, OK] }),
-    [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[0]?.id ?? "" }],
-    [STUDENTS.MAI, { assignmentId, kind: PA.TOGGLE_WORD, wordId: tears.vocabulary[1]?.id ?? "" }],
-    ...tears.vocabulary
+    ...workOf(sprite, assignmentId, STUDENTS.KHOA, { watched: 5, said: [OK, GOOD, OK, HARD, HARD] }),
+    ...workOf(sprite, assignmentId, STUDENTS.MINH_ANH, { watched: 5, said: [GOOD, OK] }),
+    [STUDENTS.HANA, { assignmentId, kind: PA.TOGGLE_WORD, wordId: sprite.vocabulary[0]?.id ?? "" }],
+    [STUDENTS.MAI, { assignmentId, kind: PA.TOGGLE_WORD, wordId: sprite.vocabulary[1]?.id ?? "" }],
+    ...sprite.vocabulary
       .slice(0, MINH_ANH_WORDS)
       .map((word): [string, VideoProgressCommand] => [
         STUDENTS.MINH_ANH,
@@ -184,7 +188,7 @@ export function addVideoLessonStory(model: InstructorModel, owner: SampleOwner):
       worked,
       {
         kind: A.REMIND,
-        lessonId: tears.id,
+        lessonId: sprite.id,
         assignmentId,
         studentIds: [STUDENTS.MINH_ANH],
         text: REMINDER_TEXT,
@@ -279,7 +283,7 @@ function withClosedQuiz(model: InstructorModel, assignmentId: string, quizName: 
 
 const CHINESE_TITLE = "Sintel · luyện đọc tiếng Trung";
 const DRAFT_TITLE = "Sintel · tự giới thiệu và hỏi thăm";
-const UPLOAD_NAME = "Hoi thoai phim truong.mp4";
+const UPLOAD_NAME = "Hoi thoai trong rung.mp4";
 const AUTHORED_AT = "2026-12-02T08:40:00Z";
 const DRAFTED_AT = "2026-12-03T01:20:00Z";
 
@@ -292,7 +296,7 @@ function addAuthoringLessons(model: InstructorModel, owner: SampleOwner): Instru
   const draft = lessonFromView(sintel, CONTENT_LANGUAGES.EN, SAMPLE_LOCALE);
   return [
     { content: { ...chinese, title: CHINESE_TITLE }, isDraft: false, now: AUTHORED_AT },
-    { content: { ...upload, title: "Hội thoại ở phim trường" }, isDraft: false, now: AUTHORED_AT },
+    { content: { ...upload, title: "Hội thoại trong rừng" }, isDraft: false, now: AUTHORED_AT },
     { content: { ...draft, title: DRAFT_TITLE }, isDraft: true, now: DRAFTED_AT },
   ].reduce(
     (current, { content, isDraft, now }) =>
@@ -346,8 +350,8 @@ const IELTS_STUDENTS = {
   SAM: "1005",
   PRIYA: "1012",
 } as const;
-const SPEAKING_TITLE = "Tears of Steel · hội thoại ngắn";
-const SPEAKING_KEY_CUES = [3, 6, 10, 15];
+const SPEAKING_TITLE = "Sprite Fright · hội thoại ngắn";
+const SPEAKING_KEY_CUES = [9, 13, 19, 24];
 const SINTEL_REVISION_KEY_CUES = [1, 3, 5, 9];
 const SINTEL_REVISION_TITLE = "Sintel · luyện nghe từ vựng phiêu lưu";
 
@@ -367,7 +371,7 @@ function addIeltsLessons(model: InstructorModel, owner: SampleOwner): Instructor
   };
   const sintel = model.videoLessons.find((lesson) => lesson.videoId === STORY.SINTEL);
   if (!sintel) return model;
-  let next = lessonFor(model, STORY.TEARS, SPEAKING_KEY_CUES, owner, SPEAKING_TITLE);
+  let next = lessonFor(model, STORY.SPRITE, SPEAKING_KEY_CUES, owner, SPEAKING_TITLE);
   const speaking = next.videoLessons.find((lesson) => lesson.title === SPEAKING_TITLE);
   next = lessonFor(next, STORY.SINTEL, SINTEL_REVISION_KEY_CUES, owner, SINTEL_REVISION_TITLE);
   if (!speaking) return next;

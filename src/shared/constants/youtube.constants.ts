@@ -16,7 +16,15 @@ export const YOUTUBE_IFRAME_API_URL = `${YOUTUBE_HOSTS.script}/iframe_api`;
 export const YOUTUBE_EMBED_PATH = "/embed/";
 export const YOUTUBE_WATCH_URL = `${YOUTUBE_HOSTS.script}/watch?v=`;
 export const YOUTUBE_VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
-export const YOUTUBE_THUMBNAIL_FILE = "hqdefault.jpg";
+/**
+ * Thumbnail files, sharpest first. `maxresdefault` (1280x720) exists only for HD uploads; for the
+ * others YouTube answers with a 120x90 grey placeholder instead of an error, so the tile checks the
+ * width it got and falls back to `hqdefault` (480x360, always there).
+ */
+export const YOUTUBE_THUMBNAIL_FILES = { SHARP: "maxresdefault.jpg", FALLBACK: "hqdefault.jpg" } as const;
+export type YoutubeThumbnailFile = (typeof YOUTUBE_THUMBNAIL_FILES)[keyof typeof YOUTUBE_THUMBNAIL_FILES];
+/** Width of the placeholder YouTube serves for a missing thumbnail size. */
+export const YOUTUBE_PLACEHOLDER_WIDTH = 120;
 export const YOUTUBE_THUMBNAIL_PATH = "/vi/";
 
 /** Path prefix (after the locale) of the routes that need the relaxed headers. */

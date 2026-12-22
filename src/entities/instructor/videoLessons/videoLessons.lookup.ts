@@ -36,7 +36,7 @@ export const LESSON_LANGUAGES: readonly string[] = [
 ];
 
 /** The sample film an uploaded file borrows its picture and transcript from: the mock recognises no speech. */
-const UPLOAD_SAMPLE_ID = "R6MlUcmOul8";
+const UPLOAD_SAMPLE_ID = "_cMxraX_5RE";
 /** Links that show a failure; neither is a real video. */
 const SAMPLE_FAILURES: Readonly<Record<string, LookupFailure>> = {
   privateVid1: LOOKUP_FAILURES.UNAVAILABLE,
@@ -44,7 +44,7 @@ const SAMPLE_FAILURES: Readonly<Record<string, LookupFailure>> = {
 };
 /** Captions a speech service was unsure of, by the time they start. */
 const UNCLEAR_STARTS: Readonly<Record<string, readonly number[]>> = {
-  R6MlUcmOul8: [241_500, 302_500, 345_000],
+  _cMxraX_5RE: [22_333, 186_958, 210_667],
   eRsGyueVLvQ: [207_250],
 };
 

@@ -67,6 +67,14 @@ export function tokenizeText(text: string, language: string): TextToken[] {
   return tokens;
 }
 
+const TYPOGRAPHIC_APOSTROPHE = /\u2019/g;
+const TYPED_APOSTROPHE = "'";
+
+/** Caption files often write "they\u2019re"; a keyboard writes "they're", and both are the same word. */
+export function foldApostrophes(text: string): string {
+  return text.replace(TYPOGRAPHIC_APOSTROPHE, TYPED_APOSTROPHE);
+}
+
 /** Words of a sentence only, in order. */
 export function wordsOf(text: string, language: string): string[] {
   return tokenizeText(text, language)
