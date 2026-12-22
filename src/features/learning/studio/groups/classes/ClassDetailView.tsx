@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -144,7 +145,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
           >
             {average === null ? "—" : t("gradeValue", { score: average })}
           </dd>
-          <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>
+          {average === null ? null : <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>}
         </div>
       </dl>
 
@@ -283,7 +284,10 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
         </div>
 
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <section className="space-y-3 rounded-card border border-border bg-surface p-4">
+          <section
+            id={TOUR_TARGETS.INVITE}
+            className="space-y-3 rounded-card border border-border bg-surface p-4"
+          >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-semibold">{t("invitations")}</h2>
               <Badge variant="neutral" label={t("openInvites", { count: insights.openInvites })} />

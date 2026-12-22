@@ -5,6 +5,7 @@
   "navLabel": "Learning",
   "collapse": "Collapse sidebar",
   "expand": "Expand sidebar",
+  "guide": "Guide",
   "signOut": "Sign out",
   "currentArea": "Current mode",
   "areas": {
@@ -80,6 +81,7 @@
   "pagination": "Pages",
   "unreadDot": "You have unread messages",
   "pages": {
+    "notifications": "Notifications",
     "reviewSession": "Review cards"
   }
 }

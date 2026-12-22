@@ -6,6 +6,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardingOverlay";
 import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { CircleHelp, Library, Settings } from "@/ui/icons/lucide";
@@ -42,6 +43,7 @@ export function LearnerReview() {
   const [tourOpen, setTourOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
+  const hadOnboarding = useHadOnboardingOverlay();
 
   const hasCards = learner
     ? learner.store.reviewCards.some((card) => card.learnerId === learner.learnerId)
@@ -53,7 +55,7 @@ export function LearnerReview() {
   // The tour opens by itself once, for someone who has never reviewed; anyone who has knows the page
   // and would only be interrupted. "Hướng dẫn" opens it on demand. A learner with no cards
   // also sees the steps written out under the tabs, because there is nothing to point at yet.
-  const showTour = tourOpen || (hasCards && !hasReviewed && !seen);
+  const showTour = tourOpen || (hasCards && !hasReviewed && !seen && !hadOnboarding);
 
   function closeTour() {
     setTourOpen(false);

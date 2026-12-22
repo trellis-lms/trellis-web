@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -31,8 +34,9 @@ export function ReviewGuideEmpty() {
           </li>
         ))}
       </ol>
-      <span className="self-start">
+      <span className="flex flex-wrap gap-2 self-start">
         <Button variant="primary" label={t("openVideo")} href={LEARNING_ROUTES.assignments} />
+        <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.WORDS} />
       </span>
     </section>
   );

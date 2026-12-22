@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -43,7 +46,8 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
       key: "students",
       icon: Users,
       tone: "bg-info-subtle",
-      value: active.reduce((s, r) => s + r.group.members.length, 0),
+      // Someone in two classes is one student, as on the home and students pages.
+      value: new Set(active.flatMap((r) => r.group.members.map((member) => member.id))).size,
     },
     {
       key: "pending",
@@ -68,12 +72,14 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
           <p className="mt-2 text-sm text-fg-muted">{t("descriptionIntro")}</p>
         </div>
         {groups.length ? (
-          <Button
-            variant="primary"
-            icon={<Icon icon={Plus} size="sm" />}
-            label={t("create")}
-            onClick={onCreate}
-          />
+          <span id={TOUR_TARGETS.CLASS}>
+            <Button
+              variant="primary"
+              icon={<Icon icon={Plus} size="sm" />}
+              label={t("create")}
+              onClick={onCreate}
+            />
+          </span>
         ) : null}
       </header>
 
@@ -143,12 +149,17 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
           title={t("emptyTitle")}
           description={t("emptyNote")}
           action={
-            <Button
-              variant="primary"
-              icon={<Icon icon={Plus} size="sm" />}
-              label={t("create")}
-              onClick={onCreate}
-            />
+            <span className="flex flex-wrap justify-center gap-2">
+              <span id={TOUR_TARGETS.CLASS}>
+                <Button
+                  variant="primary"
+                  icon={<Icon icon={Plus} size="sm" />}
+                  label={t("create")}
+                  onClick={onCreate}
+                />
+              </span>
+              <TourLink role={START_GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.CLASS} />
+            </span>
           }
           steps={FIRST_STEPS.map((step) => ({
             key: step,

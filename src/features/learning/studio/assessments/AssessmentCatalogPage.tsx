@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -69,12 +72,14 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
               label={t("fromBank")}
               onClick={() => setFromBank(true)}
             />
-            <Button
-              variant="primary"
-              icon={<Icon icon={PenLine} size="sm" />}
-              label={t("compose")}
-              href={STUDIO_ROUTES.studioAssessmentFromText}
-            />
+            <span id={TOUR_TARGETS.EXAM}>
+              <Button
+                variant="primary"
+                icon={<Icon icon={PenLine} size="sm" />}
+                label={t("compose")}
+                href={STUDIO_ROUTES.studioAssessmentFromText}
+              />
+            </span>
           </div>
         ) : null}
       </header>
@@ -146,18 +151,21 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
           action={
             canWrite ? (
               <span className="flex flex-wrap justify-center gap-2">
-                <Button
-                  variant="primary"
-                  icon={<Icon icon={PenLine} size="sm" />}
-                  label={t("compose")}
-                  href={STUDIO_ROUTES.studioAssessmentFromText}
-                />
+                <span id={TOUR_TARGETS.EXAM}>
+                  <Button
+                    variant="primary"
+                    icon={<Icon icon={PenLine} size="sm" />}
+                    label={t("compose")}
+                    href={STUDIO_ROUTES.studioAssessmentFromText}
+                  />
+                </span>
                 <Button
                   variant="secondary"
                   icon={<Icon icon={Library} size="sm" />}
                   label={t("fromBank")}
                   onClick={() => setFromBank(true)}
                 />
+                <TourLink role={START_GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.EXAM} />
               </span>
             ) : undefined
           }

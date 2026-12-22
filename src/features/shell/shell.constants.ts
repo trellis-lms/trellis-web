@@ -1,8 +1,15 @@
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 /** Links the top bar's menu button to the panel it opens. */
 export const MOBILE_NAV_ID = "app-mobile-nav";
 
-/** Pages under a menu entry that have a name of their own for the trail; the rest read "details". */
-export const NAMED_PAGES: Readonly<Record<string, "reviewSession" | undefined>> = {
+/**
+ * Pages with a name of their own: under a menu entry it ends the trail (the rest read "details"),
+ * and a page with no entry, like the inbox the bell opens, shows it as its title.
+ */
+export const NAMED_PAGES: Readonly<Record<string, "reviewSession" | "notifications" | undefined>> = {
+  [NOTIFICATION_ROUTES.notifications]: "notifications",
+  [STUDIO_ROUTES.studioNotifications]: "notifications",
   [LEARNING_ROUTES.reviewSession()]: "reviewSession",
 };

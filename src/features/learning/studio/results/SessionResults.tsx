@@ -1,11 +1,14 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { useState } from "react";
 import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
 import { ParticipantContact } from "../participants/ParticipantContact";
 import { AttemptFlags } from "./AttemptFlags";
 import { ReleaseStateBadge } from "./ReleaseStateBadge";
 import { attemptIntegrity } from "@/entities/learning/assessment/attemptIntegrity.selectors";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime } from "@/shared/lib/format";
 import { ASSESSMENT_SOURCE_KINDS as SOURCE } from "@/entities/learning/assessment/assessmentDefinition.constants";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
@@ -17,6 +20,7 @@ import {
 } from "@/entities/instructor/sessions/assessmentSession.constants";
 import {
   sessionParticipantProfile,
+  paperToOpen,
   participantResult,
   releasedParticipantView,
   participantReleasedAt,
@@ -33,6 +37,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { SessionCommandDialog } from "../sessions/SessionCommandDialog";
 export function SessionResults({ session }: { session: AssessmentSession }) {
+  const locale = useLocale() as Locale;
   const t = useTranslations("instructor.sessions"),
     tRecord = useTranslations("instructor.attemptRecord"),
     preview = useInstructorPreview();
@@ -94,7 +99,7 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
         <p className="text-sm text-fg-muted">{t("archivedResultsNote")}</p>
       ) : null}
       {writable ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div id={TOUR_TARGETS.GRADE} className="flex flex-wrap items-center gap-2">
           <p className="text-sm">{t("selection", { count: selected.length })}</p>
           <Button
             variant="primary"
@@ -133,6 +138,8 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
         {shown.map((p) => {
           const learner = sessionParticipantProfile(preview.model, session, p),
             result = participantResult(preview.model, session, p),
+            // The score shown is the one that counts; releasing still acts on the latest attempt.
+            paper = paperToOpen(preview.model, session, p),
             released = manage
               ? releasedParticipantView(preview.model, preview.persona, session, p, preview.userId)
               : null,
@@ -160,15 +167,20 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
                     <ParticipantViaBadge via={p.via} />
                     <ParticipantContact participant={p} attempt={result?.attempt} />
+                    {!p.via && paper?.attempt.submittedAt ? (
+                      <span>
+                        {t("handedInAt", { time: formatDateTime(paper.attempt.submittedAt, locale) })}
+                      </span>
+                    ) : null}
                     <AttemptFlags attempt={result?.attempt} />
                     {result ? (
                       <ReleaseStateBadge releasedAt={participantReleasedAt(preview.model, session, p)} />
                     ) : null}
-                    {result
-                      ? result.pending
+                    {paper
+                      ? paper.pending
                         ? t("pending")
                         : manage
-                          ? t("scoreValue", { score: result.score, maximum })
+                          ? t("scoreValue", { score: paper.score, maximum })
                           : t("withheld")
                       : t("noScore")}
                   </p>
@@ -177,15 +189,15 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
                   ) : null}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {result ? (
+                  {paper ? (
                     <Button
                       variant="secondary"
                       size="sm"
                       label={t("openPaper")}
                       href={
                         session.source.kind === SOURCE.STANDALONE
-                          ? STUDIO_ROUTES.studioSessionPaper(session.id, result.attempt.id)
-                          : STUDIO_ROUTES.studioAttemptReview(result.attempt.id)
+                          ? STUDIO_ROUTES.studioSessionPaper(session.id, paper.attempt.id)
+                          : STUDIO_ROUTES.studioAttemptReview(paper.attempt.id)
                       }
                     />
                   ) : null}

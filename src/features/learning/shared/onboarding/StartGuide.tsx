@@ -1,5 +1,6 @@
 "use client";
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
@@ -24,6 +25,8 @@ type StartGuideProps = {
   hideLabel: string;
   steps: readonly StartStep[];
   onHide: () => void;
+  /** Opens the guided tour of the same chain. */
+  tourLink?: ReactNode;
 };
 
 /**
@@ -38,6 +41,7 @@ export function StartGuide({
   hideLabel,
   steps,
   onHide,
+  tourLink,
 }: StartGuideProps) {
   const done = steps.filter((step) => step.done).length;
   const next = steps.find((step) => !step.done)?.key;
@@ -48,7 +52,8 @@ export function StartGuide({
           <h2 className="text-lg font-semibold">{title}</h2>
           <span className="mt-1 block text-sm text-fg-muted">{description}</span>
         </span>
-        <span className="flex items-center gap-3">
+        <span className="flex flex-wrap items-center gap-3">
+          {tourLink}
           <span className="w-32 space-y-1">
             <span className="block text-right text-xs text-fg-muted">{progressLabel}</span>
             <ProgressBar

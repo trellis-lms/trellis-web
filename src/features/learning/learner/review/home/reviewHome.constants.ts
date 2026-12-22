@@ -1,3 +1,4 @@
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { REVIEW_RATINGS, STATE_BUCKETS } from "@/entities/learning/review/review.constants";
 import type { ReviewRating, StateBucket } from "@/entities/learning/review/review.types";
 
@@ -6,7 +7,7 @@ export const GUIDE_TARGETS = {
   DECKS: "review-guide-decks",
   TODAY: "review-guide-today",
   START: "review-guide-start",
-  WORDS: "review-guide-words",
+  WORDS: TOUR_TARGETS.WORDS,
 } as const;
 
 export const GUIDE_STEP_IDS = ["save", "today", "rate", "words"] as const;

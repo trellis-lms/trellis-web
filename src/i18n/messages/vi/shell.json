@@ -5,6 +5,7 @@
   "navLabel": "Học tập",
   "collapse": "Thu gọn thanh bên",
   "expand": "Mở rộng thanh bên",
+  "guide": "Hướng dẫn",
   "signOut": "Đăng xuất",
   "currentArea": "Chế độ hiện tại",
   "areas": {
@@ -40,7 +41,7 @@
     "myClasses": "Lớp của tôi",
     "workbooks": "Workbook",
     "revisions": "Phản hồi và bài sửa",
-    "classroom": "Phiên lớp",
+    "classroom": "Buổi học trên lớp",
     "assignmentsAndTests": "Bài được giao",
     "results": "Kết quả",
     "video": "Học qua video",
@@ -80,6 +81,7 @@
   "pagination": "Phân trang",
   "unreadDot": "Có tin nhắn chưa đọc",
   "pages": {
+    "notifications": "Thông báo",
     "reviewSession": "Ôn thẻ"
   }
 }

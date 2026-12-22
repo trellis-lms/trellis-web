@@ -8,7 +8,13 @@ import chinese from "@astryxdesign/core/locales/zh-CN.generated.js";
 import { ToastViewport } from "@astryxdesign/core/Toast";
 import dynamic from "next/dynamic";
 import { usePathname } from "@/i18n/navigation";
-import { areaById, enterableAreas, isFocusPath, visibleGroups } from "@/shared/navigation/appAreas.utils";
+import {
+  areaById,
+  canEnterArea,
+  enterableAreas,
+  isFocusPath,
+  visibleGroups,
+} from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { TOAST_POSITION } from "@/shared/constants/toast";
 import { useToastInset } from "@/shared/hooks/useToastInset";
@@ -21,6 +27,17 @@ import { AppTopBar } from "./AppTopBar";
 import { useNavContext } from "./useNavContext";
 
 const AppMobileNav = dynamic(() => import("./AppMobileNav").then((module) => module.AppMobileNav));
+
+// Its seen-state check and everything it shows stay out of every signed-in route's first load.
+const OnboardingGate = dynamic(
+  () => import("@/features/onboarding/shared/OnboardingGate").then((module) => module.OnboardingGate),
+  { ssr: false },
+);
+
+// Loaded only for someone who may not be here.
+const RequirePermission = dynamic(() =>
+  import("@/features/auth/guards/RequirePermission").then((module) => module.RequirePermission),
+);
 
 const COMPONENT_MESSAGES = { vi: vietnamese, zh: chinese };
 
@@ -35,7 +52,8 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
   const toastInset = useToastInset();
   const pathname = usePathname();
   const context = useNavContext();
-  const groups = visibleGroups(areaById(area), context);
+  const current = areaById(area);
+  const groups = visibleGroups(current, context);
   const areas = enterableAreas(context);
   const isFocus = isFocusPath(pathname);
   // `null` until the user toggles: a focus screen starts collapsed, with no effect syncing it.
@@ -48,6 +66,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
     <InternationalizationProvider locale={locale} messages={COMPONENT_MESSAGES}>
       <ToastViewport position={TOAST_POSITION} inset={toastInset}>
         <SessionNoticeToast />
+        <OnboardingGate />
         <div
           className={cn(
             "flex flex-1 gap-3 bg-canvas p-3",
@@ -76,7 +95,12 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
               />
             }
           >
-            {children}
+            {/* An area with an entry permission refuses the rest here, so no page of it can forget to. */}
+            {current.entry && !canEnterArea(current, context.can) ? (
+              <RequirePermission permission={current.entry}>{children}</RequirePermission>
+            ) : (
+              children
+            )}
           </ContentPanel>
           {hasOpenedMenu ? (
             <AppMobileNav

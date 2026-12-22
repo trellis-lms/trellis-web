@@ -1,4 +1,5 @@
 "use client";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useTranslations } from "next-intl";
 import { isStartGuideHidden, START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import { learnerMemberId } from "@/entities/learning/preview/learnerPreview.constants";
@@ -68,6 +69,7 @@ export function StudentStartGuide({
       hideLabel={t("hide")}
       steps={steps}
       onHide={() => preview.hideStartGuide(START_GUIDE_ROLES.STUDENT)}
+      tourLink={<TourLink role={START_GUIDE_ROLES.STUDENT} />}
     />
   );
 }

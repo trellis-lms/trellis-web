@@ -1,4 +1,5 @@
 "use client";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useTranslations } from "next-intl";
 import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
 import { isStartGuideHidden, START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
@@ -71,6 +72,7 @@ export function TeacherStartGuide({ preview }: { preview: InstructorContextValue
       hideLabel={t("hide")}
       steps={steps}
       onHide={() => preview.hideStartGuide(START_GUIDE_ROLES.TEACHER)}
+      tourLink={<TourLink role={START_GUIDE_ROLES.TEACHER} />}
     />
   );
 }

@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -108,7 +111,12 @@ export function WordListContent() {
         <EmptyState
           title={t("emptyTitle")}
           description={t("emptyNote")}
-          actions={<Button variant="primary" label={t("openVideo")} href={LEARNING_ROUTES.assignments} />}
+          actions={
+            <span className="flex flex-wrap justify-center gap-2">
+              <Button variant="primary" label={t("openVideo")} href={LEARNING_ROUTES.assignments} />
+              <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.WORDS} />
+            </span>
+          }
         />
       ) : isList ? (
         <WordTable

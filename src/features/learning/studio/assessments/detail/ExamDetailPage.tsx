@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -141,7 +142,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
               }}
             />
           ) : null}
-          {canWrite ? assignAction : null}
+          {canWrite ? <span id={TOUR_TARGETS.ASSIGN}>{assignAction}</span> : null}
         </div>
         {canWrite && !classes.length ? (
           <p className="text-sm text-fg-muted md:basis-full">{tDetail("noClass")}</p>

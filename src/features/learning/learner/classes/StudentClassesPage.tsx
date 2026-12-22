@@ -1,4 +1,7 @@
 "use client";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
+import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { JoinClassForm } from "./JoinClassForm";
@@ -35,9 +38,15 @@ export function StudentClassesPage() {
             ))}
           </ul>
         ) : (
-          <EmptyState title={t("list.empty")} description={t("list.emptyHint")} />
+          <EmptyState
+            title={t("list.empty")}
+            description={t("list.emptyHint")}
+            actions={<TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.JOIN} />}
+          />
         )}
-        <JoinClassForm />
+        <div id={TOUR_TARGETS.JOIN} className="min-w-0 rounded-card">
+          <JoinClassForm />
+        </div>
       </div>
     </div>
   );

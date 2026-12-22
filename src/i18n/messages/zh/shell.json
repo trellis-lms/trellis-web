@@ -5,6 +5,7 @@
   "navLabel": "学习",
   "collapse": "收起侧边栏",
   "expand": "展开侧边栏",
+  "guide": "使用指南",
   "signOut": "退出登录",
   "currentArea": "当前模式",
   "areas": {
@@ -80,6 +81,7 @@
   "pagination": "分页",
   "unreadDot": "有未读消息",
   "pages": {
+    "notifications": "通知",
     "reviewSession": "复习卡片"
   }
 }

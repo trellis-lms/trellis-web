@@ -55,14 +55,15 @@ export function AppTopBar({
       <div className="min-w-0 flex-1">
         {item && label ? (
           pathname === item.href ? (
-            <Text type="large" weight="semibold" maxLines={1}>
+            // A phone's bar has room for about half a long page name; two lines fit its height.
+            <Text type="large" weight="semibold" maxLines={2}>
               {label}
             </Text>
           ) : (
             <>
               {/* At phone width the two-item trail wraps under the bar's fixed height, so only the
                   way back to the section shows there. */}
-              <span className="block truncate sm:hidden">
+              <span className="block min-w-0 sm:hidden [&_a]:block [&_a]:truncate [&_li]:min-w-0 [&_ol]:flex-nowrap">
                 <Breadcrumbs label={t("breadcrumbs")}>
                   <BreadcrumbItem href={item.href} isCurrent={false}>
                     {label}
@@ -82,6 +83,10 @@ export function AppTopBar({
               </span>
             </>
           )
+        ) : pageName ? (
+          <Text type="large" weight="semibold" maxLines={2}>
+            {t(`pages.${pageName}`)}
+          </Text>
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">

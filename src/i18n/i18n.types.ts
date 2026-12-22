@@ -1,3 +1,4 @@
+import type onboarding from "./messages/en/onboarding.json";
 import type examBuilder from "./messages/en/examBuilder.json";
 import type shell from "./messages/en/shell.json";
 import type workbooks from "./messages/en/workbooks.json";
@@ -32,6 +33,7 @@ import type { Locale } from "./routing";
 
 /** English is the reference shape; the parity script holds vi and zh to it. */
 export type AppMessages = {
+  onboarding: typeof onboarding;
   examBuilder: typeof examBuilder;
   shell: typeof shell;
   common: typeof common;
