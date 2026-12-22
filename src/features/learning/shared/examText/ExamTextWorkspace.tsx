@@ -23,7 +23,14 @@ import { FormulaPalette } from "./FormulaPalette";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Toolbar } from "@astryxdesign/core/Toolbar";
-import { EXAM_QUESTION_TYPES as Q, EXAM_UPLOAD } from "@/entities/learning/examText/examText.constants";
+import {
+  EXAM_IMAGE,
+  EXAM_QUESTION_TYPES as Q,
+  EXAM_UPLOAD,
+} from "@/entities/learning/examText/examText.constants";
+import { countExamImages, examImageTag } from "@/entities/learning/examText/examImage";
+import { saveExamImage } from "@/entities/learning/examText/examImages.preview";
+import { IMAGE_FILE_ERRORS, shrinkImage } from "./examImageFile";
 import {
   duplicateQuestion,
   insertText,
@@ -53,6 +60,7 @@ import {
   LayoutTemplate,
   TriangleAlert,
   Upload,
+  ImagePlus,
 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import {
@@ -85,6 +93,7 @@ const SYNTAX_ROWS = [
   "answer",
   "explanation",
   "formula",
+  "image",
 ] as const;
 /** The exam pane's share of the width, in percent: wide enough for two columns of choices. */
 const SPLIT = { DEFAULT: 55, MIN: 30, MAX: 70, STEP: 5 } as const;
@@ -193,6 +202,7 @@ export function ExamTextWorkspace({
   const [target, setTarget] = useState(1);
   const editor = useRef<ExamEditorHandle>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const imageInput = useRef<HTMLInputElement>(null);
   const splitRef = useRef<HTMLDivElement>(null);
 
   const deck = useMemo(() => examToFlashcards(draft), [draft]);
@@ -323,6 +333,30 @@ export function ExamTextWorkspace({
     }
   };
 
+  // A picture goes on a line of its own where the caret is, so it never splits a choice's letter.
+  const addImage = async (file: File | undefined) => {
+    if (!file) return;
+    const shrunk = await shrinkImage(file);
+    if (!shrunk.ok)
+      return fail(
+        t(
+          shrunk.error === IMAGE_FILE_ERRORS.NOT_IMAGE
+            ? "toasts.imageNotImage"
+            : shrunk.error === IMAGE_FILE_ERRORS.TOO_LARGE
+              ? "toasts.imageTooLarge"
+              : "toasts.imageUnreadable",
+        ),
+      );
+    const saved = saveExamImage(shrunk.image);
+    if (!saved.ok) return fail(t("toasts.imageFull"));
+    if (pane !== PANES.TEXT) setPane(PANES.TEXT);
+    const caret = editor.current?.caret() ?? text.length;
+    const atLineStart = caret === 0 || text[caret - 1] === "\n";
+    const tag = examImageTag(saved.id, t("image.alt", { number: countExamImages(text) + 1 }));
+    editor.current?.insertInline(`${atLineStart ? "" : "\n"}${tag}\n`);
+    notify(t("toasts.imageAdded"));
+  };
+
   const resize = (clientX: number) => {
     const box = splitRef.current?.getBoundingClientRect();
     if (!box) return;
@@ -411,6 +445,16 @@ export function ExamTextWorkspace({
           event.target.value = "";
         }}
       />
+      <input
+        ref={imageInput}
+        type="file"
+        accept={EXAM_IMAGE.ACCEPT}
+        className="hidden"
+        onChange={(event) => {
+          void addImage(event.target.files?.[0]);
+          event.target.value = "";
+        }}
+      />
       {mode === EXAM_MODES.EDIT ? (
         <>
           <div className="scrollbar-none overflow-x-auto border-b border-border">
@@ -445,6 +489,13 @@ export function ExamTextWorkspace({
                     label={t("toolbar.upload")}
                     icon={<Icon icon={Upload} size="sm" />}
                     onClick={() => fileInput.current?.click()}
+                  />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    label={t("toolbar.image")}
+                    icon={<Icon icon={ImagePlus} size="sm" />}
+                    onClick={() => imageInput.current?.click()}
                   />
                   <FormulaPalette
                     onInsert={(text, caretBack) => {
@@ -638,6 +689,7 @@ export function ExamTextWorkspace({
                 activeRange={active ? { start: active.startLine, end: active.endLine } : null}
                 cursorLine={cursorLine}
                 onCursorLine={onCursorLine}
+                onImage={(file) => void addImage(file)}
               />
               <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-t border-border px-3 text-xs text-fg-muted">
                 <span className="tabular-nums">

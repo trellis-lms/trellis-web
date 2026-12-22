@@ -2,8 +2,8 @@
 
 Jira: [TL-195](https://tama-nguyen.atlassian.net/browse/TL-195) (Sprint 01). Web part, merged to `main` (`f0d8482`, PR #22); checked 2026-12-22. Backend part: `docs/tasks/TL-195/` in trellis-backend.
 
-| Document    | Purpose and status                           | Affected                                                                                                     | Commits  |
-| ----------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------- |
+| Document    | Purpose and status                           | Affected                                                                                                     | Commits   |
+| ----------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------- |
 | This README | Web change summary, deviations, E2E evidence | `entities/maintenance`, `MaintenanceGate`, admin maintenance page, `http.ts`, mocks, `e2e/tests/maintenance` | `f0d8482` |
 
 ## What changed

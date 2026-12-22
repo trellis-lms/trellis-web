@@ -71,6 +71,7 @@ export {
   History,
   Home,
   ImageOff,
+  ImagePlus,
   Inbox,
   Info,
   Italic,

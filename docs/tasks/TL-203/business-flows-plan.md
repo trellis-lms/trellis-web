@@ -481,7 +481,6 @@ sentence below is superseded; word cards are grouped by topic (`99262f7`, TL-206
 sentence cards and their settings were added (`8bd79e0`, TL-215); the "Ôn đề đã làm" tab moved to
 `/learn/practice` (`e8d1b36`); the area is named "Ôn theo flashcard" (`88d27f3`).
 
-
 **Why.** `/learn/review` puts the overview, the card session, the history and the exam games on one
 page. The card is answered inline next to the side panel; the history is the last few rating logs;
 due dates come from fixed intervals (`RECALL_INTERVAL_MINUTES`: 10 min, 1, 3, 7 days) with no card
@@ -582,7 +581,6 @@ Backend: TL-184 (Review today) and TL-182 carry the card state, log and limits; 
 On 2026-12-22 nothing of P8 is committed (no welcome, videos or role tours). Only the review tour
 (P7.5, `ui/feedback/GuideTour`) exists. A getting-started card on the home pages is being written in
 the working tree (uncommitted, `startGuideHidden`).
-
 
 Reference the owner sent: a two-minute product video (an agent-browser tool shared in a developer
 group). What works in it, and what we take: it opens on one sentence of value, then shows the real

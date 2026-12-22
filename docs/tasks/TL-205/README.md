@@ -4,8 +4,8 @@ Jira: [TL-205](https://tama-nguyen.atlassian.net/browse/TL-205). Status: To Do, 
 Repository: the plan is committed on the web branches; no research branch (phase R is not recorded as done).
 Follow-up tickets (phase P0): [TL-206](https://tama-nguyen.atlassian.net/browse/TL-206) web mock, [TL-207](https://tama-nguyen.atlassian.net/browse/TL-207) backend, [TL-208](https://tama-nguyen.atlassian.net/browse/TL-208) trellis-ai.
 
-| Document                               | Purpose / status                                                     | Affected areas                                                                                    | Commits |
-| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------- |
+| Document                               | Purpose / status                                                     | Affected areas                                                                                    | Commits                            |
+| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | [shadowing-plan.md](shadowing-plan.md) | Current plan, 2026-12-20: decisions, sources, errors, phases, checks | web video lessons and review; trellis-ai transcript workers; backend transcript model and library | see `git log -- docs/tasks/TL-205` |
 
 Since the plan was written (2026-12-22): teacher edits, script and pronunciation belong to the video

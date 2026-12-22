@@ -18,7 +18,8 @@
     "go": "跳转",
     "upload": "上传",
     "bank": "题库",
-    "syntax": "语法"
+    "syntax": "语法",
+    "image": "图片"
   },
   "tabs": {
     "label": "视图",
@@ -172,7 +173,9 @@
     "explanationCode": "解析: …",
     "explanationText": "评分后向学生显示",
     "formulaCode": "计算 $x^2 + \\sqrt 2$",
-    "formulaText": "数学公式（LaTeX）写在两个 $ 之间"
+    "formulaText": "数学公式（LaTeX）写在两个 $ 之间",
+    "imageCode": "![图 1](img:…)",
+    "imageText": "粘贴图片（Ctrl+V）、拖入或点“图片”：这样一行占住图片的位置，可放在题干、选项或解析中。"
   },
   "toasts": {
     "notFound": "没有第 {number} 题",
@@ -186,7 +189,12 @@
     "deleted": "已删除题目",
     "duplicated": "已复制题目",
     "sample": "已载入示例试卷",
-    "template": "已插入模板"
+    "template": "已插入模板",
+    "imageAdded": "图片已插入试卷。",
+    "imageNotImage": "该文件不是图片。",
+    "imageTooLarge": "图片太大（最大 15 MB）。",
+    "imageUnreadable": "无法读取此图片。",
+    "imageFull": "此设备的示例图片存储已满。请删除一份含图片的试卷后再试。"
   },
   "modes": {
     "label": "视图",
@@ -427,5 +435,9 @@
       "alpha": "Alpha",
       "delta": "Delta"
     }
+  },
+  "image": {
+    "missing": "此设备上找不到图片“{alt}”。",
+    "alt": "图 {number}"
   }
 }

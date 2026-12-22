@@ -5,6 +5,7 @@ import { EXAM_TOKEN_TONES as T } from "@/entities/learning/examText/examText.con
 import { tokenizeExamLine } from "@/entities/learning/examText/examText.parser";
 import type { ExamTokenTone } from "@/entities/learning/examText/examText.types";
 import { cn } from "@/ui/lib/cn";
+import { firstImage } from "./examImageFile";
 
 export type ExamEditorHandle = {
   /** Puts the caret at the start of a line and scrolls it into view. */
@@ -26,6 +27,8 @@ const TONE_CLASS: Readonly<Record<ExamTokenTone, string>> = {
 };
 /** An empty line still needs a glyph, or its overlay row collapses and the lines drift apart. */
 const EMPTY_LINE = "​";
+/** What a drag carrying files from the desktop announces in `dataTransfer.types`. */
+const DRAGGED_FILES = "Files";
 /** The revealed line lands a third of the way down, so the lines above it stay readable. */
 const REVEAL_OFFSET_RATIO = 3;
 
@@ -49,6 +52,7 @@ export function ExamTextEditor({
   activeRange,
   cursorLine,
   onCursorLine,
+  onImage,
   ref,
 }: {
   value: string;
@@ -59,6 +63,8 @@ export function ExamTextEditor({
   activeRange: { start: number; end: number } | null;
   cursorLine: number | null;
   onCursorLine: (line: number) => void;
+  /** A picture was pasted or dropped; text pastes go to the textarea as usual. */
+  onImage?: (file: File) => void;
   ref?: Ref<ExamEditorHandle>;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -177,6 +183,21 @@ export function ExamTextEditor({
             onCursorLine(lineAt(event.target.value, event.target.selectionStart));
           }}
           onKeyDown={keepIndent}
+          onPaste={(event) => {
+            const image = onImage && firstImage(event.clipboardData.files);
+            if (!image) return;
+            event.preventDefault();
+            onImage(image);
+          }}
+          onDragOver={(event) => {
+            if (onImage && event.dataTransfer.types.includes(DRAGGED_FILES)) event.preventDefault();
+          }}
+          onDrop={(event) => {
+            const image = onImage && firstImage(event.dataTransfer.files);
+            if (!image) return;
+            event.preventDefault();
+            onImage(image);
+          }}
           onSelect={reportCursor}
           onClick={reportCursor}
           className="absolute inset-0 h-full w-full resize-none overflow-hidden bg-transparent py-3 pr-6 pl-15 font-mono text-sm leading-6 whitespace-pre text-transparent caret-fg outline-none selection:bg-info-subtle placeholder:text-fg-subtle"

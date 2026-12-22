@@ -18,7 +18,8 @@
     "go": "Đến",
     "upload": "Tải lên",
     "bank": "Ngân hàng câu hỏi",
-    "syntax": "Cú pháp"
+    "syntax": "Cú pháp",
+    "image": "Ảnh"
   },
   "tabs": {
     "label": "Chế độ xem",
@@ -172,7 +173,9 @@
     "explanationCode": "Lời giải: …",
     "explanationText": "Hiện cho học sinh sau khi chấm",
     "formulaCode": "Tính $x^2 + \\sqrt 2$",
-    "formulaText": "Công thức toán (LaTeX) viết giữa hai dấu $"
+    "formulaText": "Công thức toán (LaTeX) viết giữa hai dấu $",
+    "imageCode": "![hình 1](img:…)",
+    "imageText": "Dán ảnh (Ctrl+V), kéo thả hoặc bấm Ảnh: một dòng như thế này giữ chỗ cho ảnh, đặt ở đề bài, đáp án hay lời giải."
   },
   "toasts": {
     "notFound": "Không có câu {number}",
@@ -186,7 +189,12 @@
     "deleted": "Đã xóa câu hỏi",
     "duplicated": "Đã nhân bản câu hỏi",
     "sample": "Đã nạp đề mẫu",
-    "template": "Đã chèn mẫu"
+    "template": "Đã chèn mẫu",
+    "imageAdded": "Đã chèn ảnh vào đề.",
+    "imageNotImage": "Tệp này không phải ảnh.",
+    "imageTooLarge": "Ảnh quá lớn (tối đa 15 MB).",
+    "imageUnreadable": "Không đọc được ảnh này.",
+    "imageFull": "Máy này đã đầy chỗ lưu ảnh mẫu. Hãy xóa bớt đề có ảnh rồi thử lại."
   },
   "modes": {
     "label": "Chế độ",
@@ -427,5 +435,9 @@
       "alpha": "Alpha",
       "delta": "Delta"
     }
+  },
+  "image": {
+    "missing": "Không tìm thấy ảnh “{alt}” trên máy này.",
+    "alt": "hình {number}"
   }
 }

@@ -18,7 +18,8 @@
     "go": "Go",
     "upload": "Upload",
     "bank": "Question bank",
-    "syntax": "Syntax"
+    "syntax": "Syntax",
+    "image": "Image"
   },
   "tabs": {
     "label": "View",
@@ -172,7 +173,9 @@
     "explanationCode": "Explanation: …",
     "explanationText": "Shown to students after grading",
     "formulaCode": "Work out $x^2 + \\sqrt 2$",
-    "formulaText": "Maths (LaTeX) between two $ signs"
+    "formulaText": "Maths (LaTeX) between two $ signs",
+    "imageCode": "![figure 1](img:…)",
+    "imageText": "Paste a picture (Ctrl+V), drop it, or press Image: a line like this holds its place, in a question, a choice or an explanation."
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -186,7 +189,12 @@
     "deleted": "Question deleted",
     "duplicated": "Question duplicated",
     "sample": "Sample exam loaded",
-    "template": "Template inserted"
+    "template": "Template inserted",
+    "imageAdded": "Picture added to the exam.",
+    "imageNotImage": "That file is not a picture.",
+    "imageTooLarge": "The picture is too large (15 MB at most).",
+    "imageUnreadable": "This picture could not be read.",
+    "imageFull": "This device has no room left for sample pictures. Remove an exam with pictures and try again."
   },
   "modes": {
     "label": "View",
@@ -427,5 +435,9 @@
       "alpha": "Alpha",
       "delta": "Delta"
     }
+  },
+  "image": {
+    "missing": "The picture “{alt}” is not on this device.",
+    "alt": "figure {number}"
   }
 }

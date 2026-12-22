@@ -51,6 +51,20 @@ export const EXAM_MIN_CHOICES = 2;
 export const EXAM_DEFAULT_POINTS = 1;
 /** Points are kept to two decimals so an even split of 10 over 3 questions stays readable. */
 export const EXAM_POINT_DECIMALS = 2;
+/**
+ * Pasted pictures are shrunk before they are kept: a phone photo of a worksheet is several
+ * megabytes, and a picture on an exam paper never needs more than this edge.
+ */
+export const EXAM_IMAGE = {
+  ACCEPT: "image/png,image/jpeg,image/webp,image/gif",
+  TYPE_PREFIX: "image/",
+  /** Larger than any screenshot or photo a teacher means to paste; past it the file is refused unread. */
+  MAX_INPUT_BYTES: 15_000_000,
+  MAX_EDGE: 1280,
+  OUTPUT_TYPE: "image/webp",
+  OUTPUT_QUALITY: 0.82,
+} as const;
+
 export const EXAM_UPLOAD = {
   ACCEPT: ".txt,.docx,text/plain",
   TEXT_EXTENSION: ".txt",

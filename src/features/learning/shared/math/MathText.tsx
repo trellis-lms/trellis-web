@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { splitMath } from "@/entities/learning/examText/examMath";
+import { splitMath, type MathPart } from "@/entities/learning/examText/examMath";
+import { splitImages, type ImagePart } from "@/entities/learning/examText/examImage";
+
+type Piece = MathPart | Extract<ImagePart, { kind: "image" }>;
+import { ExamImage } from "./ExamImage";
 
 type Renderer = (tex: string) => string;
 
@@ -23,10 +27,16 @@ function loadRenderer(): Promise<Renderer> {
   return loading;
 }
 
-/** Text that may carry `$…$` formulas. Plain text renders as is and never loads the renderer. */
+/**
+ * Exam text: plain words, `$…$` formulas and pasted pictures (`![caption](img:id)`). Plain text
+ * renders as is and never loads the math renderer.
+ */
 export function MathText({ text, className }: { text: string; className?: string }) {
-  const parts = splitMath(text);
-  const needsMath = parts.some((part) => part.kind === "math");
+  const pieces = splitImages(text).flatMap((piece): Piece[] =>
+    piece.kind === "image" ? [piece] : splitMath(piece.text),
+  );
+  const needsMath = pieces.some((part) => part.kind === "math");
+  const hasImage = pieces.some((part) => part.kind === "image");
   const [render, setRender] = useState<Renderer | null>(() => loaded);
 
   // The renderer is a separate chunk: loading it is the external system this effect waits on.
@@ -41,11 +51,13 @@ export function MathText({ text, className }: { text: string; className?: string
     };
   }, [needsMath, render]);
 
-  if (!needsMath) return <span className={className}>{text}</span>;
+  if (!needsMath && !hasImage) return <span className={className}>{text}</span>;
   return (
     <span className={className}>
-      {parts.map((part, index) =>
-        part.kind === "text" ? (
+      {pieces.map((part, index) =>
+        part.kind === "image" ? (
+          <ExamImage key={index} id={part.id} alt={part.alt} />
+        ) : part.kind === "text" ? (
           <span key={index}>{part.text}</span>
         ) : render ? (
           <span
