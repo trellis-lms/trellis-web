@@ -185,7 +185,8 @@
     "seeClasses": "All classes",
     "classesEmpty": "No classes yet. Create one and send students the invite code.",
     "classStudents": "{count, plural, one {# student} other {# students}}",
-    "classPending": "{count} to mark"
+    "classPending": "{count} to mark",
+    "loading": "Loading your home"
   },
   "remind": {
     "open": "Remind {count, plural, one {# student} other {# students}}",

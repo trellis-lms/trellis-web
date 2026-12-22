@@ -185,7 +185,8 @@
     "seeClasses": "Tất cả lớp",
     "classesEmpty": "Chưa có lớp nào. Tạo lớp rồi gửi mã mời cho học sinh.",
     "classStudents": "{count} học sinh",
-    "classPending": "{count} bài chờ chấm"
+    "classPending": "{count} bài chờ chấm",
+    "loading": "Đang tải trang chủ"
   },
   "remind": {
     "open": "Nhắc {count} em",

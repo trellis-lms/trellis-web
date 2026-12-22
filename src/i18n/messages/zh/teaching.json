@@ -185,7 +185,8 @@
     "seeClasses": "所有班级",
     "classesEmpty": "还没有班级。创建班级并把邀请码发给学生。",
     "classStudents": "{count} 名学生",
-    "classPending": "{count} 份待批改"
+    "classPending": "{count} 份待批改",
+    "loading": "正在加载主页"
   },
   "remind": {
     "open": "提醒 {count} 人",
