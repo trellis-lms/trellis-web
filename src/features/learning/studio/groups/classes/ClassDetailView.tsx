@@ -8,7 +8,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import type { Locale } from "@/i18n/routing";
-import { formatDateTime, formatRelativeTime } from "@/shared/lib/format";
+import { formatDateTime, formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Archive, ArrowLeft, PenLine, Send, UserPlus } from "@/ui/icons/lucide";
 import {
@@ -93,7 +93,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
             <p className="text-xs text-fg-muted">
               {t("teacher", { name: group.instructorName })}
               {insights.lastActivity
-                ? ` · ${t("lastActivity", { time: formatRelativeTime(insights.lastActivity, locale, new Date(preview.classNow)) })}`
+                ? ` · ${t("lastActivity", { time: formatTimeAgo(insights.lastActivity, locale, new Date(preview.classNow)) })}`
                 : ""}
             </p>
           </div>
@@ -172,7 +172,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
                           <span className="block text-xs text-fg-muted">
                             {member.lastSubmittedAt
                               ? t("lastSubmitted", {
-                                  time: formatRelativeTime(
+                                  time: formatTimeAgo(
                                     member.lastSubmittedAt,
                                     locale,
                                     new Date(preview.classNow),

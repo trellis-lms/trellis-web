@@ -71,7 +71,7 @@ export const STORY_IDS = {
   CLASS_READING: "personal-class-reading",
 } as const;
 
-export const SAMPLE_REASON = "Sample data";
+export const SAMPLE_REASON = "Dữ liệu mẫu";
 const EVENING_MEMBERS = [
   { id: "1021", name: "Hana Kim" },
   { id: "1022", name: "Diego Alvarez" },

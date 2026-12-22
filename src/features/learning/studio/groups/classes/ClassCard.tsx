@@ -5,7 +5,7 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { formatRelativeTime } from "@/shared/lib/format";
+import { formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
@@ -109,7 +109,7 @@ export function ClassCard({ group, insights }: { group: TeachingCohort; insights
               ? t("pendingPapers", { count: insights.pending })
               : insights.lastActivity
                 ? t("lastActivity", {
-                    time: formatRelativeTime(insights.lastActivity, locale, new Date(preview.classNow)),
+                    time: formatTimeAgo(insights.lastActivity, locale, new Date(preview.classNow)),
                   })
                 : null}
           </span>

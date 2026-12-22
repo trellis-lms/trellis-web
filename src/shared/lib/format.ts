@@ -108,6 +108,14 @@ export function formatRelativeTime(iso: IsoDateTime, locale: Locale, now: Date =
   return format.format(Math.round(diffSeconds / seconds), unit);
 }
 
+/**
+ * For something that already happened. An event can be stamped a little after `now` (a skewed clock, or
+ * the sample's still class clock against a running attempt clock) and must not read as "in 33 seconds".
+ */
+export function formatTimeAgo(iso: IsoDateTime, locale: Locale, now: Date = new Date()): string {
+  return formatRelativeTime(iso, locale, new Date(Math.max(now.getTime(), new Date(iso).getTime())));
+}
+
 /** Joins names the way the language does: "A, B and C", "A, B và C", "A、B和C". */
 export function formatList(items: readonly string[], locale: Locale): string {
   return new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(items);

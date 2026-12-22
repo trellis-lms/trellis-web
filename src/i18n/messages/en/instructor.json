@@ -562,7 +562,7 @@
   },
   "integrations": {
     "back": "Back to question bank",
-    "importTitle": "Import question package sample",
+    "importTitle": "Import questions",
     "course": "Teaching course",
     "package": "Package scenario",
     "mapping": "Review question mapping",

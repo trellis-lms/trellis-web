@@ -11,6 +11,7 @@ import {
   LEARNER_ROUND_STATUSES as STATUS,
   type LearnerRoundStatus,
 } from "@/entities/learning/assessment/learnerRounds.constants";
+import { resultForRound } from "../classes/studentClasses.utils";
 import { LearnerRoundRow } from "./LearnerRoundRow";
 import { useLearnerRounds } from "./useLearnerRounds";
 
@@ -29,7 +30,7 @@ const SECTIONS = [
 /** Everything the teacher gave this student, soonest due first, grouped by what to do about it. */
 export function AssignmentsBoard() {
   const t = useTranslations("learnerRounds.assignments"),
-    { available, rounds } = useLearnerRounds();
+    { available, rounds, results } = useLearnerRounds();
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="max-w-2xl min-w-0">
@@ -75,7 +76,11 @@ export function AssignmentsBoard() {
                   {(page) => (
                     <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                       {page.map((round) => (
-                        <LearnerRoundRow key={round.id} round={round} />
+                        <LearnerRoundRow
+                          key={round.id}
+                          round={round}
+                          result={resultForRound(results, round.id)}
+                        />
                       ))}
                     </ul>
                   )}

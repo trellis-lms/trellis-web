@@ -9,7 +9,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { formatDateTime, formatRelativeTime } from "@/shared/lib/format";
+import { formatDateTime, formatTimeAgo } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { SESSION_PANELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { ArrowLeft, ChevronRight, Clapperboard, FileText } from "@/ui/icons/lucide";
@@ -111,7 +111,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
             <p className="text-xs text-fg-muted">
               {record.lastActivity
                 ? t("lastActivity", {
-                    time: formatRelativeTime(record.lastActivity, locale, new Date(preview.classNow)),
+                    time: formatTimeAgo(record.lastActivity, locale, new Date(preview.classNow)),
                   })
                 : t("noActivity")}
             </p>

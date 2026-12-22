@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { INBOX_KINDS, type InboxKind } from "@/entities/instructor/inbox/inbox.constants";
 import type { InboxItem } from "@/entities/instructor/inbox/inbox.types";
-import { formatRelativeTime } from "@/shared/lib/format";
+import { formatTimeAgo } from "@/shared/lib/format";
 import { Bell, CircleCheck, FileText, Inbox as InboxIcon, MessageSquare, UserPlus } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
@@ -57,7 +57,7 @@ export function InboxRow({
         {item.note ? <span className="block text-sm break-words text-fg-muted">{item.note}</span> : null}
         <span className="block text-xs text-fg-muted">
           {item.context ? `${item.context} · ` : ""}
-          {formatRelativeTime(item.at, locale, new Date(now))}
+          {formatTimeAgo(item.at, locale, new Date(now))}
         </span>
       </span>
       {isUnread ? (

@@ -48,6 +48,7 @@ export type LessonListItem = {
   overdue: number;
   /** The assignment a teacher cares about now: the running one due first, else the one that ended last. */
   current: VideoAssignment | undefined;
+  /** The classes of every assignment, as the figures and the overdue count cover them all. */
   classNames: string[];
 };
 
@@ -77,7 +78,8 @@ export function lessonListItems(model: InstructorModel, ownerId: string, nowIso:
           .flatMap((item) => assignmentStandings(model, item, assignedLesson(model, item) ?? lesson, nowIso))
           .filter((row) => row.status === ROSTER_STATUSES.OVERDUE).length,
         classNames: model.teachingCohorts
-          .filter((cohort) => current?.cohortIds.includes(cohort.id))
+          // Every class the figures count, so "4/11" is never read as one class's own.
+          .filter((cohort) => assignments.some((item) => item.cohortIds.includes(cohort.id)))
           .map((cohort) => cohort.name),
       };
     });

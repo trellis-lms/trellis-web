@@ -562,7 +562,7 @@
   },
   "integrations": {
     "back": "返回题库",
-    "importTitle": "导入示例题目包",
+    "importTitle": "导入题目",
     "course": "教学课程",
     "package": "题目包场景",
     "mapping": "审核题目映射",
