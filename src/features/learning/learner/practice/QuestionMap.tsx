@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -90,7 +91,9 @@ export function QuestionMap({
                   onClick={() => onPractise([item.prompt])}
                   className="flex w-full min-w-0 items-start justify-between gap-3 py-2 text-left hover:text-fg-brand"
                 >
-                  <span className="min-w-0 text-sm break-words">{item.prompt}</span>
+                  <span className="min-w-0 text-sm break-words">
+                    <MathText text={item.prompt} />
+                  </span>
                   <span className="shrink-0 text-xs font-medium text-danger">
                     {t("misses", { count: item.misses })}
                   </span>

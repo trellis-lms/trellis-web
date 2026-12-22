@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
 import { choiceQuestionKind } from "@/entities/instructor/questions/questionAuthoring.validation";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
@@ -19,7 +20,9 @@ export function QuestionPayloadView({
       {payload.passage ? (
         <p className="mb-4 rounded-control bg-canvas p-4 text-sm whitespace-pre-wrap">{payload.passage}</p>
       ) : null}
-      <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{payload.prompt}</p>
+      <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">
+        <MathText text={payload.prompt} />
+      </p>
       <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
         {payload.contentLanguage ? (
           <div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -425,7 +426,7 @@ function Race({ items, best, onFinish }: RaceProps) {
             </span>
             <span className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
               <span className="max-w-3xl text-xl leading-snug font-semibold break-words whitespace-pre-wrap text-fg lg:text-2xl">
-                {item.prompt}
+                <MathText text={item.prompt} />
               </span>
               {item.statement ? (
                 <span className="max-w-3xl rounded-control bg-surface-sunken px-4 py-2.5 text-base text-fg">

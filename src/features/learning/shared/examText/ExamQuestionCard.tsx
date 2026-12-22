@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import type { MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
@@ -180,7 +181,7 @@ export function ExamQuestionCard({
 
       {question.prompt ? (
         <p className="mt-4 text-base leading-relaxed break-words whitespace-pre-wrap text-fg">
-          {question.prompt}
+          <MathText text={question.prompt} />
         </p>
       ) : null}
 
@@ -208,7 +209,9 @@ export function ExamQuestionCard({
                   >
                     {choice.letter}
                   </span>
-                  <span className="min-w-0 flex-1 break-words">{choice.text}</span>
+                  <span className="min-w-0 flex-1 break-words">
+                    <MathText text={choice.text} />
+                  </span>
                   {choice.isCorrect ? (
                     <Icon icon={Check} size="sm" className="shrink-0 text-success" />
                   ) : null}
@@ -230,7 +233,9 @@ export function ExamQuestionCard({
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-xs font-semibold text-fg-muted">
                 {choice.letter}
               </span>
-              <span className="min-w-0 flex-1 basis-48 text-sm break-words text-fg">{choice.text}</span>
+              <span className="min-w-0 flex-1 basis-48 text-sm break-words text-fg">
+                <MathText text={choice.text} />
+              </span>
               <SegmentedControl
                 size="sm"
                 label={t("question.statement", { letter: choice.letter })}
@@ -268,7 +273,9 @@ export function ExamQuestionCard({
             />
             {t("question.explanation")}
           </summary>
-          <p className="mt-2 break-words whitespace-pre-wrap text-fg">{question.explanation}</p>
+          <p className="mt-2 break-words whitespace-pre-wrap text-fg">
+            <MathText text={question.explanation} />
+          </p>
         </details>
       ) : null}
 

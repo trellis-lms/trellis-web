@@ -1,3 +1,4 @@
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 
@@ -51,7 +52,9 @@ export function ResultChoices({
             <span className="font-semibold">{choiceLetter(index)}</span>
             {/* The marks sit under the text, so a long option keeps its full width on a phone. */}
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="break-words whitespace-pre-wrap">{choice.text}</span>
+              <span className="break-words whitespace-pre-wrap">
+                <MathText text={choice.text} />
+              </span>
               {chosen || isKey ? (
                 <span className="flex flex-wrap gap-1">
                   {chosen ? <Badge variant="info" label={t("yourChoice")} /> : null}

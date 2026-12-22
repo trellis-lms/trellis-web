@@ -18,7 +18,6 @@
     "go": "Đến",
     "upload": "Tải lên",
     "bank": "Ngân hàng câu hỏi",
-    "formula": "Công thức",
     "syntax": "Cú pháp"
   },
   "tabs": {
@@ -171,7 +170,9 @@
     "answerCode": "Đáp án: Hà Nội",
     "answerText": "Đáp án câu điền từ",
     "explanationCode": "Lời giải: …",
-    "explanationText": "Hiện cho học sinh sau khi chấm"
+    "explanationText": "Hiện cho học sinh sau khi chấm",
+    "formulaCode": "Tính $x^2 + \\sqrt 2$",
+    "formulaText": "Công thức toán (LaTeX) viết giữa hai dấu $"
   },
   "toasts": {
     "notFound": "Không có câu {number}",
@@ -179,7 +180,6 @@
     "docxLater": "Chưa hỗ trợ file Word. Hãy dán nội dung hoặc lưu thành .txt.",
     "tooLarge": "File lớn hơn 1 MB",
     "unreadable": "Không đọc được file",
-    "formula": "Viết công thức giữa $$ và $$",
     "swapped": "Đã đổi sang một câu trong ngân hàng",
     "noSwap": "Ngân hàng không còn câu nào cùng loại",
     "multipleNeedsTwo": "Đánh dấu thêm một đáp án đúng để thành câu nhiều đáp án",
@@ -400,5 +400,32 @@
     "skipped": "{count, plural, other {# câu nối cặp, sắp xếp hoặc tự luận chưa soạn được bằng văn bản và không có trong bản này.}}",
     "reviseTitle": "Soạn phiên bản mới của đề",
     "copyPageTitle": "Đề mới từ câu hỏi có sẵn"
+  },
+  "formula": {
+    "open": "Công thức",
+    "title": "Chèn công thức",
+    "hint": "Bấm để chèn vào chỗ con trỏ. Công thức viết giữa hai dấu $, theo LaTeX; phần xem trước hiện như học sinh thấy.",
+    "items": {
+      "fraction": "Phân số",
+      "root": "Căn bậc hai",
+      "nthRoot": "Căn bậc n",
+      "power": "Lũy thừa",
+      "index": "Chỉ số dưới",
+      "integral": "Tích phân",
+      "sum": "Tổng",
+      "limit": "Giới hạn",
+      "vector": "Vectơ",
+      "degree": "Độ",
+      "pi": "Số pi",
+      "infinity": "Vô cực",
+      "lessEqual": "Nhỏ hơn hoặc bằng",
+      "greaterEqual": "Lớn hơn hoặc bằng",
+      "notEqual": "Khác",
+      "plusMinus": "Cộng trừ",
+      "times": "Nhân",
+      "divide": "Chia",
+      "alpha": "Alpha",
+      "delta": "Delta"
+    }
   }
 }

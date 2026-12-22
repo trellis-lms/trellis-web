@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -324,7 +325,9 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-base leading-relaxed font-medium">{payload.prompt}</p>
+              <p className="mt-2 text-base leading-relaxed font-medium">
+                <MathText text={payload.prompt} />
+              </p>
 
               {written ? (
                 <>

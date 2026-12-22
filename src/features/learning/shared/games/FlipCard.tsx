@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
@@ -63,7 +64,7 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
       </span>
 
       <span className="text-xl leading-snug font-semibold break-words whitespace-pre-wrap text-fg">
-        {card.prompt}
+        <MathText text={card.prompt} />
       </span>
 
       {card.type === Q.FILL_BLANK ? (
@@ -94,7 +95,9 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-xs font-semibold text-fg-muted">
                   {choice.letter}
                 </span>
-                <span className="min-w-0 flex-1 break-words">{choice.text}</span>
+                <span className="min-w-0 flex-1 break-words">
+                  <MathText text={choice.text} />
+                </span>
                 {isBack && isStatement ? (
                   <span
                     className={cn(
@@ -116,7 +119,9 @@ function CardFace({ card, isBack }: { card: ExamFlashcard; isBack: boolean }) {
       {isBack && card.explanation ? (
         <span className="rounded-control bg-surface-sunken px-4 py-3 text-sm text-fg">
           <span className="mb-1 block font-semibold text-fg-muted">{t("question.explanation")}</span>
-          <span className="whitespace-pre-wrap">{card.explanation}</span>
+          <span className="whitespace-pre-wrap">
+            <MathText text={card.explanation} />
+          </span>
         </span>
       ) : null}
 

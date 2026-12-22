@@ -51,7 +51,6 @@ export const EXAM_MIN_CHOICES = 2;
 export const EXAM_DEFAULT_POINTS = 1;
 /** Points are kept to two decimals so an even split of 10 over 3 questions stays readable. */
 export const EXAM_POINT_DECIMALS = 2;
-export const EXAM_FORMULA_SNIPPET = { OPEN: "$$ ", CLOSE: " $$" } as const;
 export const EXAM_UPLOAD = {
   ACCEPT: ".txt,.docx,text/plain",
   TEXT_EXTENSION: ".txt",
@@ -67,3 +66,31 @@ export const EXAM_BANK_ISSUES = {
 export const EXAM_SAVE_ERRORS = { QUESTIONS: "examQuestions" } as const;
 /** Prefix of the idempotency key that tags the bank questions created from one builder session. */
 export const EXAM_CREATION_KEY_PREFIX = "exam-text";
+
+/**
+ * The formula palette: what each button shows (`sample`) and what it types (`insert`), with the caret
+ * left `caretBack` characters from the end so the teacher types straight into the first gap.
+ */
+export const EXAM_FORMULA_PALETTE = [
+  { key: "fraction", sample: "$\\frac{a}{b}$", insert: "$\\frac{}{}$", caretBack: 4 },
+  { key: "root", sample: "$\\sqrt{x}$", insert: "$\\sqrt{}$", caretBack: 2 },
+  { key: "nthRoot", sample: "$\\sqrt[n]{x}$", insert: "$\\sqrt[]{}$", caretBack: 4 },
+  { key: "power", sample: "$x^{2}$", insert: "$^{}$", caretBack: 2 },
+  { key: "index", sample: "$x_{1}$", insert: "$_{}$", caretBack: 2 },
+  { key: "integral", sample: "$\\int_{a}^{b}$", insert: "$\\int_{}^{} \\, dx$", caretBack: 12 },
+  { key: "sum", sample: "$\\sum_{i=1}^{n}$", insert: "$\\sum_{i=1}^{n} $", caretBack: 1 },
+  { key: "limit", sample: "$\\lim_{x \\to 0}$", insert: "$\\lim_{x \\to } $", caretBack: 3 },
+  { key: "vector", sample: "$\\vec{v}$", insert: "$\\vec{}$", caretBack: 2 },
+  { key: "degree", sample: "$30^\\circ$", insert: "$^\\circ$", caretBack: 0 },
+  { key: "pi", sample: "$\\pi$", insert: "$\\pi$", caretBack: 0 },
+  { key: "infinity", sample: "$\\infty$", insert: "$\\infty$", caretBack: 0 },
+  { key: "lessEqual", sample: "$\\le$", insert: "$\\le$", caretBack: 0 },
+  { key: "greaterEqual", sample: "$\\ge$", insert: "$\\ge$", caretBack: 0 },
+  { key: "notEqual", sample: "$\\neq$", insert: "$\\neq$", caretBack: 0 },
+  { key: "plusMinus", sample: "$\\pm$", insert: "$\\pm$", caretBack: 0 },
+  { key: "times", sample: "$\\times$", insert: "$\\times$", caretBack: 0 },
+  { key: "divide", sample: "$\\div$", insert: "$\\div$", caretBack: 0 },
+  { key: "alpha", sample: "$\\alpha$", insert: "$\\alpha$", caretBack: 0 },
+  { key: "delta", sample: "$\\Delta$", insert: "$\\Delta$", caretBack: 0 },
+] as const;
+export type ExamFormulaKey = (typeof EXAM_FORMULA_PALETTE)[number]["key"];

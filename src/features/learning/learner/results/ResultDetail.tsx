@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -98,7 +99,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
                 <li key={item.revisionId} className="min-w-0 space-y-2 px-4 py-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <p className="min-w-0 font-medium break-words whitespace-pre-wrap">
-                      {t("question", { number: index + 1 })} · {item.prompt}
+                      {t("question", { number: index + 1 })} · <MathText text={item.prompt} />
                     </p>
                     {item.points !== undefined ? (
                       <span className={`text-sm font-semibold ${scoreTone(item.points, item.maximum)}`}>

@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -73,7 +74,9 @@ export function ExamPaperQuestions({
                 {payload.passage}
               </blockquote>
             ) : null}
-            <p className="mt-2 text-base leading-relaxed whitespace-pre-wrap">{payload.prompt}</p>
+            <p className="mt-2 text-base leading-relaxed whitespace-pre-wrap">
+              <MathText text={payload.prompt} />
+            </p>
 
             {payload.options.length ? (
               <ul className={`mt-4 grid gap-x-6 gap-y-3 ${short ? "grid-cols-2 sm:grid-cols-4" : ""}`}>

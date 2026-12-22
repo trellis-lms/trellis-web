@@ -1,4 +1,5 @@
 "use client";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextArea } from "@astryxdesign/core/TextArea";
@@ -81,11 +82,11 @@ export function ExamQuestionCard({
 
       {question.passage ? (
         <blockquote className="mt-4 rounded-control bg-canvas p-4 text-sm leading-relaxed whitespace-pre-wrap">
-          {question.passage}
+          <MathText text={question.passage} />
         </blockquote>
       ) : null}
       <h2 id={promptId} className="mt-4 text-lg leading-relaxed font-semibold whitespace-pre-wrap">
-        {question.prompt}
+        <MathText text={question.prompt} />
       </h2>
 
       <div className="mt-5">
@@ -140,7 +141,7 @@ export function ExamQuestionCard({
                       </span>
                       <span className="min-w-0 flex-1 text-base break-words">
                         <span className="sr-only">{letter}. </span>
-                        {option.text}
+                        <MathText text={option.text} />
                       </span>
                     </label>
                   </li>

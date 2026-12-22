@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -93,7 +94,9 @@ export function ExamBankDialog({
                       {isPicked || isUsed ? <Icon icon={Check} size="sm" /> : null}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="text-sm break-words text-fg">{entry.question.prompt}</span>
+                      <span className="text-sm break-words text-fg">
+                        <MathText text={entry.question.prompt} />
+                      </span>
                       <span className="text-xs text-fg-muted">
                         {entry.question.type ? t(`types.${entry.question.type}`) : null}
                         {` · ${entry.subject} · ${entry.topic}`}

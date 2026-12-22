@@ -19,14 +19,11 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Popover } from "@astryxdesign/core/Popover";
+import { FormulaPalette } from "./FormulaPalette";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Toolbar } from "@astryxdesign/core/Toolbar";
-import {
-  EXAM_FORMULA_SNIPPET,
-  EXAM_QUESTION_TYPES as Q,
-  EXAM_UPLOAD,
-} from "@/entities/learning/examText/examText.constants";
+import { EXAM_QUESTION_TYPES as Q, EXAM_UPLOAD } from "@/entities/learning/examText/examText.constants";
 import {
   duplicateQuestion,
   insertText,
@@ -54,7 +51,6 @@ import {
   CircleHelp,
   FileText,
   LayoutTemplate,
-  Sigma,
   TriangleAlert,
   Upload,
 } from "@/ui/icons/lucide";
@@ -88,6 +84,7 @@ const SYNTAX_ROWS = [
   "statement",
   "answer",
   "explanation",
+  "formula",
 ] as const;
 /** The exam pane's share of the width, in percent: wide enough for two columns of choices. */
 const SPLIT = { DEFAULT: 55, MIN: 30, MAX: 70, STEP: 5 } as const;
@@ -449,18 +446,10 @@ export function ExamTextWorkspace({
                     icon={<Icon icon={Upload} size="sm" />}
                     onClick={() => fileInput.current?.click()}
                   />
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    label={t("toolbar.formula")}
-                    icon={<Icon icon={Sigma} size="sm" />}
-                    onClick={() => {
+                  <FormulaPalette
+                    onInsert={(text, caretBack) => {
                       if (pane !== PANES.TEXT) setPane(PANES.TEXT);
-                      editor.current?.insertInline(
-                        `${EXAM_FORMULA_SNIPPET.OPEN}${EXAM_FORMULA_SNIPPET.CLOSE}`,
-                        EXAM_FORMULA_SNIPPET.CLOSE.length,
-                      );
-                      notify(t("toasts.formula"));
+                      editor.current?.insertInline(text, caretBack);
                     }}
                   />
                   {tools ? (

@@ -18,7 +18,6 @@
     "go": "跳转",
     "upload": "上传",
     "bank": "题库",
-    "formula": "公式",
     "syntax": "语法"
   },
   "tabs": {
@@ -171,7 +170,9 @@
     "answerCode": "答案: 北京",
     "answerText": "填空题答案",
     "explanationCode": "解析: …",
-    "explanationText": "评分后向学生显示"
+    "explanationText": "评分后向学生显示",
+    "formulaCode": "计算 $x^2 + \\sqrt 2$",
+    "formulaText": "数学公式（LaTeX）写在两个 $ 之间"
   },
   "toasts": {
     "notFound": "没有第 {number} 题",
@@ -179,7 +180,6 @@
     "docxLater": "暂不支持 Word 文件。请粘贴内容或另存为 .txt。",
     "tooLarge": "文件大于 1 MB",
     "unreadable": "无法读取文件",
-    "formula": "在 $$ 和 $$ 之间输入公式",
     "swapped": "已换成题库中的题目",
     "noSwap": "题库中没有其他同类题目",
     "multipleNeedsTwo": "再标记一个正确答案即可变成多选题",
@@ -400,5 +400,32 @@
     "skipped": "{count, plural, other {# 道连线、排序或问答题暂不能以文本编辑，本版本未包含。}}",
     "reviseTitle": "编辑试卷新版本",
     "copyPageTitle": "用这些题目新建试卷"
+  },
+  "formula": {
+    "open": "公式",
+    "title": "插入公式",
+    "hint": "点击即可在光标处插入。公式写在两个 $ 之间（LaTeX），预览即学生看到的样子。",
+    "items": {
+      "fraction": "分数",
+      "root": "平方根",
+      "nthRoot": "n 次方根",
+      "power": "幂",
+      "index": "下标",
+      "integral": "积分",
+      "sum": "求和",
+      "limit": "极限",
+      "vector": "向量",
+      "degree": "度",
+      "pi": "圆周率",
+      "infinity": "无穷大",
+      "lessEqual": "小于等于",
+      "greaterEqual": "大于等于",
+      "notEqual": "不等于",
+      "plusMinus": "正负",
+      "times": "乘",
+      "divide": "除",
+      "alpha": "Alpha",
+      "delta": "Delta"
+    }
   }
 }

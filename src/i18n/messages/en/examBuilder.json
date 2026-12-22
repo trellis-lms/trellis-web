@@ -18,7 +18,6 @@
     "go": "Go",
     "upload": "Upload",
     "bank": "Question bank",
-    "formula": "Formula",
     "syntax": "Syntax"
   },
   "tabs": {
@@ -171,7 +170,9 @@
     "answerCode": "Answer: Paris",
     "answerText": "Fill-in-the-blank answer",
     "explanationCode": "Explanation: …",
-    "explanationText": "Shown to students after grading"
+    "explanationText": "Shown to students after grading",
+    "formulaCode": "Work out $x^2 + \\sqrt 2$",
+    "formulaText": "Maths (LaTeX) between two $ signs"
   },
   "toasts": {
     "notFound": "There is no question {number}",
@@ -179,7 +180,6 @@
     "docxLater": "Word files are coming later. Paste the text, or save it as .txt.",
     "tooLarge": "The file is larger than 1 MB",
     "unreadable": "The file could not be read",
-    "formula": "Write the formula between $$ and $$",
     "swapped": "Swapped in a question from the bank",
     "noSwap": "The bank has no other question of this type",
     "multipleNeedsTwo": "Mark a second correct answer to make it a multiple-answer question",
@@ -400,5 +400,32 @@
     "skipped": "{count, plural, one {# matching, ordering or written question cannot be edited as text yet and is left out of this copy.} other {# matching, ordering or written questions cannot be edited as text yet and are left out of this copy.}}",
     "reviseTitle": "New version of the exam",
     "copyPageTitle": "New exam from these questions"
+  },
+  "formula": {
+    "open": "Formula",
+    "title": "Insert a formula",
+    "hint": "Click to insert at the caret. Formulas go between two $ signs, in LaTeX; the preview shows what students see.",
+    "items": {
+      "fraction": "Fraction",
+      "root": "Square root",
+      "nthRoot": "nth root",
+      "power": "Power",
+      "index": "Subscript",
+      "integral": "Integral",
+      "sum": "Sum",
+      "limit": "Limit",
+      "vector": "Vector",
+      "degree": "Degree",
+      "pi": "Pi",
+      "infinity": "Infinity",
+      "lessEqual": "Less than or equal",
+      "greaterEqual": "Greater than or equal",
+      "notEqual": "Not equal",
+      "plusMinus": "Plus or minus",
+      "times": "Times",
+      "divide": "Divide",
+      "alpha": "Alpha",
+      "delta": "Delta"
+    }
   }
 }

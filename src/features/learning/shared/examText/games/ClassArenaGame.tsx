@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -350,7 +351,7 @@ export function ClassArenaGame({ items, onFinish }: { items: QuizItem[]; onFinis
 
       <div className="flex min-h-48 flex-1 flex-col items-center justify-center gap-3 rounded-card bg-surface px-6 py-8 text-center">
         <span className="max-w-4xl text-2xl leading-snug font-semibold break-words whitespace-pre-wrap text-fg lg:text-4xl">
-          {item.prompt}
+          <MathText text={item.prompt} />
         </span>
         {item.statement ? <span className="text-lg text-fg">{item.statement}</span> : null}
       </div>
