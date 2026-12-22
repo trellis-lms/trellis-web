@@ -11,27 +11,27 @@ import { Icon } from "@astryxdesign/core/Icon";
  */
 
 /** A fixture link: the same open movie the video showcase plays. */
-const SAMPLE_LINK = "youtube.com/watch?v=R6MlUcmOul8";
+const SAMPLE_LINK = "youtube.com/watch?v=_cMxraX_5RE";
 /** Two real lines of the showcase film, with the keys of their translations. */
 const TRANSCRIPT_LINES = [
-  { key: "line1", time: "3:55", text: "You love her." },
-  { key: "line2", time: "3:57", text: "She is your passion!" },
+  { key: "line2", time: "3:26", text: "Could I interest you in some peppermint tea?" },
+  { key: "line3", time: "3:28", text: "What are you guys?" },
 ] as const;
 const ACTIVE_TRANSCRIPT_LINE = 1;
 const TRANSCRIPT_DELAYS = ["stagger-3", "stagger-4"] as const;
 const DICTATION = [
-  { word: "She", isRight: true },
-  { word: "is", isRight: true },
-  { word: "you", isRight: false },
-  { word: "passion", isRight: true },
+  { word: "What", isRight: true },
+  { word: "are", isRight: true },
+  { word: "your", isRight: false },
+  { word: "guys", isRight: true },
 ] as const;
 const DICTATION_DELAYS = ["stagger-2", "stagger-3", "stagger-4", "stagger-5"] as const;
 /** Question 7 of 20, as a share of the bar. */
 const EXAM_PROGRESS = "w-1/3";
 /** A gap-fill question built from the showcase film's line, as a fixture. */
-const EXAM_QUESTION = "She is ___ passion!";
+const EXAM_QUESTION = "What are ___ guys?";
 const EXAM_OPTIONS = ["you", "your", "yours"] as const;
-const EXAM_CHOSEN = 1;
+const EXAM_CHOSEN = 0;
 const EXAM_DELAYS = ["stagger-4", "stagger-5", "stagger-6"] as const;
 const MILESTONE_PERCENT = 70;
 const XP_GAINED = 20;
