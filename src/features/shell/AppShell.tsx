@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
-import vietnamese from "@astryxdesign/core/locales/vi-VN.generated.js";
-import chinese from "@astryxdesign/core/locales/zh-CN.generated.js";
 import { ToastViewport } from "@astryxdesign/core/Toast";
 import dynamic from "next/dynamic";
 import { usePathname } from "@/i18n/navigation";
@@ -39,15 +37,22 @@ const RequirePermission = dynamic(() =>
   import("@/features/auth/guards/RequirePermission").then((module) => module.RequirePermission),
 );
 
-const COMPONENT_MESSAGES = { vi: vietnamese, zh: chinese };
-
 /**
  * The frame of every signed-in area: a sidebar on the canvas, and one rounded surface (the
  * content panel) holding the top bar and the page. The area comes from the route group, so a user
  * moving between pages of an area never sees the frame change. It also hosts the toast viewport
- * (the one place the toast position is set) and Astryx's component messages.
+ * (the one place the toast position is set) and Astryx's component messages. The layout reads those on
+ * the server, so only the reader's language is sent.
  */
-export function AppShell({ area, children }: { area: AreaId; children: ReactNode }) {
+export function AppShell({
+  area,
+  componentMessages,
+  children,
+}: {
+  area: AreaId;
+  componentMessages: ComponentProps<typeof InternationalizationProvider>["messages"];
+  children: ReactNode;
+}) {
   const locale = useLocale();
   const toastInset = useToastInset();
   const pathname = usePathname();
@@ -63,7 +68,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
   const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
 
   return (
-    <InternationalizationProvider locale={locale} messages={COMPONENT_MESSAGES}>
+    <InternationalizationProvider locale={locale} messages={componentMessages}>
       <ToastViewport position={TOAST_POSITION} inset={toastInset}>
         <SessionNoticeToast />
         <OnboardingGate />

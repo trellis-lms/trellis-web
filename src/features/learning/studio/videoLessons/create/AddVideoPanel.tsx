@@ -1,20 +1,23 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { FileInput } from "@astryxdesign/core/FileInput";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import type { Locale } from "@/i18n/routing";
-import { LESSON_LANGUAGES, LOOKUP_FAILURES } from "@/entities/instructor/videoLessons/videoLessons.constants";
+import { LESSON_LANGUAGES } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import { parseCaptionFile } from "@/entities/learning/videoStudy/videoStudy.vtt";
 import { YOUTUBE_WATCH_URL } from "@/shared/constants/youtube.constants";
-import { formatLanguage, formatList } from "@/shared/lib/format";
+import { formatLanguage } from "@/shared/lib/format";
 import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
 import { IMPORT_SOURCES, videoImport, type VideoImport } from "../import/videoImport.store";
+
+// Shown only after a link was refused.
+const LookupFailureBanner = dynamic(() => import("./LookupFailureBanner").then((m) => m.LookupFailureBanner));
 
 const FIELD_ERROR = "error" as const;
 const CAPTION_FILE = /\.(vtt|srt)$/i;
@@ -112,37 +115,7 @@ export function AddVideoPanel({ failed, onReady }: Props) {
       </form>
 
       {failure ? (
-        <div role="alert">
-          <Banner
-            status={FIELD_ERROR}
-            title={
-              failure.reason === LOOKUP_FAILURES.LANGUAGE_MISSING
-                ? t("captionLanguages", {
-                    languages: formatList(
-                      failure.languages.map((value) => formatLanguage(value, locale)),
-                      locale,
-                    ),
-                  })
-                : t(`failures.${failure.reason}`)
-            }
-            description={t(`nextSteps.${failure.reason}`)}
-            endContent={
-              failure.languages.length ? (
-                <span className="flex flex-wrap gap-2">
-                  {failure.languages.map((value) => (
-                    <Button
-                      key={value}
-                      size="sm"
-                      variant="secondary"
-                      label={t("useLanguage", { language: formatLanguage(value, locale) })}
-                      onClick={() => check(url, value)}
-                    />
-                  ))}
-                </span>
-              ) : undefined
-            }
-          />
-        </div>
+        <LookupFailureBanner failure={failure} onUseLanguage={(value) => check(url, value)} />
       ) : null}
 
       <div className="flex items-center gap-3 text-sm text-fg-muted">

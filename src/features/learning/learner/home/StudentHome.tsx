@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -18,7 +19,10 @@ import { JoinClassForm } from "../classes/JoinClassForm";
 import { StudentStatTiles } from "../classes/StudentStatTiles";
 import { isOpenRound } from "../classes/studentClasses.utils";
 import { useStudentClasses } from "../classes/useStudentClasses";
-import { isStudentGuideOpen, StudentStartGuide } from "./StudentStartGuide";
+import { isStudentGuideOpen } from "./studentStartGuide.steps";
+
+// Only a student with steps left sees it.
+const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide));
 
 const TO_DO_LIMIT = 5;
 const UPCOMING_LIMIT = 3;
