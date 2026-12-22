@@ -28,6 +28,10 @@ Fixed during the walk:
   is known, so the saved sample is read instead of overwritten.
 - "lần giao đề" → "đề đã giao", and "học viên" → "học sinh" in every Vietnamese string (glossary).
 
+**2026-12-22:** this is the only recorded walk. P6.4 asks for a second one; the fixes from a later
+pass over both flows are in `06672b0` but its steps were not recorded here. Messages are now hidden
+behind a flag, so row C8 no longer covers them.
+
 ## Bugs left
 
 Fixed after the walk (D6–D8, C9): 1 the long invite code, 3 "Giao đề cho lớp" without the class,

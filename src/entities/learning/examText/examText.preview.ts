@@ -20,7 +20,6 @@ export type SaveExamCommand = {
   expectedRevision: number;
   title: string;
   subject: string;
-  totalPoints: number;
   questions: ExamQuestion[];
 };
 export type SaveExamResult =
@@ -80,7 +79,7 @@ export function saveExamAssessment(
       bankId: bank.id,
       title: command.title,
       questionRevisionIds: revisionIds,
-      totalPoints: command.totalPoints,
+      questionPoints: mapping.items.map((item) => item.question.points),
       // The text format has no essay type, so no rubric is ever needed.
       rubricLabel: "",
     },

@@ -10,3 +10,5 @@ The owner explicitly selected mock UI and flow, rather than backend enforcement,
 
 Related: [Admin task index](../TL-124/README.md). Admin P6 remains deferred; this is a targeted owner amendment.
 No Jira status, backend authorization, generated contract or infrastructure changes are implied.
+
+**2026-12-22 — historical.** The browser-local maintenance preview was replaced by the real feature of [TL-195](../TL-195/README.md) (`f0d8482`).

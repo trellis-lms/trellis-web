@@ -33,6 +33,7 @@ const PERCENT = 100;
 /** One class: who is in it, how each student is doing, what it was given, and how to bring people in. */
 export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEdit: () => void }) {
   const t = useTranslations("teaching.classes"),
+    tStatNotes = useTranslations("instructor.management.statNotes"),
     tErrors = useTranslations("instructor.errors"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
@@ -143,6 +144,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
           >
             {average === null ? "—" : t("gradeValue", { score: average })}
           </dd>
+          <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>
         </div>
       </dl>
 

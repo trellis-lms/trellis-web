@@ -79,7 +79,6 @@ export function ExamSummaryDialog({
         expectedRevision: saved?.revision ?? 0,
         title: examTitle,
         subject,
-        totalPoints: draft.totalPoints,
         questions: draft.questions,
       },
       preview.generation,

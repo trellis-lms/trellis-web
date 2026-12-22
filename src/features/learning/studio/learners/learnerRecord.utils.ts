@@ -4,7 +4,8 @@ import { PARTICIPATION as PS } from "@/entities/instructor/sessions/assessmentSe
 import {
   SUBMITTED_STATUSES,
   participantAttempt,
-  participantResult,
+  averageShare,
+  gradedPaper,
   participationStatus,
   sessionMaximum,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -70,7 +71,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
       if (!p) return [];
       const status = participationStatus(model, session, p);
       const done = SUBMITTED_STATUSES.has(status);
-      const result = done && status !== PS.PENDING ? participantResult(model, session, p) : null;
+      const paper = gradedPaper(model, session, p);
       const submittedAt = done ? (participantAttempt(model, session, p)?.submittedAt ?? null) : null;
       return [
         {
@@ -82,7 +83,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
           status,
           submittedAt,
           isLate: isFinishedLate(submittedAt, session.settings.dueAt),
-          score: result ? result.score : null,
+          score: paper ? paper.score : null,
           maximum: sessionMaximum(model, session),
         },
       ];
@@ -118,16 +119,14 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
     .sort((a, b) => b.assignment.opensAt.localeCompare(a.assignment.opensAt));
 
   const handedIn = rounds.filter((r) => SUBMITTED_STATUSES.has(r.status));
-  const scored = rounds.filter((r) => r.score !== null && r.maximum > 0);
   return {
     rounds,
     videos,
     handedIn: handedIn.length,
     toGrade: rounds.filter((r) => r.status === PS.PENDING).length,
-    /** Mean share of the maximum over scored papers, 0..1; null before the first one. */
-    share: scored.length
-      ? scored.reduce((sum, r) => sum + (r.score ?? 0) / r.maximum, 0) / scored.length
-      : null,
+    share: averageShare(
+      rounds.flatMap((r) => (r.score === null ? [] : [{ score: r.score, maximum: r.maximum }])),
+    ),
     videosDone: videos.filter((v) => FINISHED_STATUSES.has(v.status)).length,
     lastActivity: latest([...rounds.map((r) => r.submittedAt), ...videos.map((v) => v.lastAt)]),
   };

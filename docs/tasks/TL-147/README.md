@@ -24,3 +24,5 @@ checkpoint `2d2a590` is historical. The D/E checkpoint is `c6a3a92`. The F check
 No earlier audit was regenerated. Earlier checkpoint documents remain as history. Backend repositories,
 contracts, dependencies, Jira and Confluence were not changed. F/G add no social, rooms, media processing, AI API dependency or multiplayer functionality. G follows
 the F PR checkpoint; its implementation handoff records the feature commits, verification and next review/integration slice.
+
+**2026-12-22 — historical.** Study packs, workbooks, revisions, classroom practice modes and course admission recorded here were removed (TL-203 D1, D3). Classes and exams follow [TL-203](../TL-203/business-flows-plan.md).

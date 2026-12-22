@@ -9,3 +9,5 @@ Repository status: mock UI delivered under [TL-140](../TL-140/README.md).
 | [Implementation/evidence](../TL-140/implementation-assessment-operations.md) | Current sample policies, verification and limits                     | Instructor local graph, Studio UI, vi/en/zh                                                                                                            | Branch `codex/TL-140-instructor-completion`                         |
 
 No Jira status, backend/API, production authorization, real grades or external delivery changed.
+
+**2026-12-22 — historical.** The assessment screens were reorganised around exams and rounds by TL-203 (from `a016853`); offline packages and several operations screens described here are no longer routed. Read [TL-203](../TL-203/business-flows-plan.md) for the current screens before using this document.

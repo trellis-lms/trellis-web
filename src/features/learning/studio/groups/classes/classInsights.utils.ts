@@ -5,10 +5,11 @@ import { PARTICIPATION } from "@/entities/instructor/sessions/assessmentSession.
 import {
   SUBMITTED_STATUSES,
   participantAttempt,
-  participantResult,
+  averageShare,
+  gradedPaper,
   participationStatus,
-  sessionMaximum,
   sessionProgress,
+  type GradedPaper,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { FINISHED_STATUSES } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
@@ -26,12 +27,12 @@ export type MemberInsight = {
   pending: number;
   videosAssigned: number;
   videosDone: number;
-  /** Mean share of the maximum over graded papers, 0..1; null before the first graded paper. */
+  /** `averageShare` of this member's graded papers. */
   share: number | null;
+  papers: GradedPaper[];
   lastSubmittedAt: string | null;
 };
 
-const mean = (values: number[]) => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : null);
 const latest = (values: (string | null)[]) =>
   values.reduce<string | null>((best, value) => (value && (!best || value > best) ? value : best), null);
 
@@ -55,19 +56,19 @@ export function classInsights(model: InstructorModel, group: TeachingCohort, now
       if (!p) return [];
       const status = participationStatus(model, session, p);
       const done = SUBMITTED_STATUSES.has(status);
-      const result = done && status !== PARTICIPATION.PENDING ? participantResult(model, session, p) : null;
-      const maximum = sessionMaximum(model, session);
       return [
         {
           done,
           pending: status === PARTICIPATION.PENDING,
-          share: result && maximum > 0 ? result.score / maximum : null,
+          paper: gradedPaper(model, session, p),
           at: done ? (participantAttempt(model, session, p)?.submittedAt ?? null) : null,
         },
       ];
     });
     const videos = videoRows.filter((row) => row.learner.id === member.id);
+    const papers = records.flatMap((r) => r.paper ?? []);
     return {
+      papers,
       id: member.id,
       name: member.name,
       assigned: records.length,
@@ -75,7 +76,7 @@ export function classInsights(model: InstructorModel, group: TeachingCohort, now
       pending: records.filter((r) => r.pending).length,
       videosAssigned: videos.length,
       videosDone: videos.filter((row) => FINISHED_STATUSES.has(row.status)).length,
-      share: mean(records.flatMap((r) => (r.share === null ? [] : [r.share]))),
+      share: averageShare(papers),
       lastSubmittedAt: latest(records.map((r) => r.at)),
     };
   });
@@ -90,7 +91,7 @@ export function classInsights(model: InstructorModel, group: TeachingCohort, now
     pending: members.reduce((sum, m) => sum + m.pending, 0),
     submissionRate: assigned ? submitted / assigned : null,
     videoRate: videosAssigned ? videosDone / videosAssigned : null,
-    share: mean(members.flatMap((m) => (m.share === null ? [] : [m.share]))),
+    share: averageShare(members.flatMap((m) => m.papers)),
     lastActivity: latest([
       ...members.map((m) => m.lastSubmittedAt),
       ...videoRows.map((row) => row.finishedAt ?? row.progress?.updatedAt ?? null),

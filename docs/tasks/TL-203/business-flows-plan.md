@@ -1,6 +1,12 @@
 # Business flows for the personal teacher: plan
 
-Status: approved by the owner 2026-12-19 (D1–D5 below). P0 to P3 are committed. P4 is done: the teacher's student page, the review page with games from released exams (question picker, full screen), the end-of-lesson quiz, back buttons that return to the opening page, paged learner and admin lists, admin list filters, and a richer teacher and admin seed. P5 messages are done (conversations on the same store, teacher and student views, unread in the sidebar and the bell); the rest of P5 and the full walk remain.
+Status: approved by the owner 2026-12-19 (D1–D5 below; D6–D10 added 2026-12-20). Checked against the
+code on 2026-12-22: P0 to P7 are built and committed (P0–P5 and most of P7 on `main`; video lesson,
+review and teacher home work on `feat/TL-215-personalized-video`, up to `e8d1b36`). P8 is not
+finished. The second full walk (§9) is not recorded in `walkthrough.md`. Sections 1, 2 (except where a
+later note says otherwise) and the phase tables are kept as the record of what was planned; §6, §10
+and the "As built" notes say what the product is now. Route names written `/learner-preview/...` below
+are now `/learn/...`.
 
 ## 1. Why
 
@@ -66,9 +72,15 @@ Every change below bumps `VERSION`.
 | `videoLessons`                                                                                                                                  | **new (P3)**     | `{id, ownerId, youtubeId, title, language, transcript: Cue[], keySentenceIds, vocabulary, examId?, revision}`                                                                                            |
 | `videoAssignments`                                                                                                                              | **new (P3)**     | `{id, lessonId, cohortIds, opensAt, dueAt, requiredSteps}` with steps `watch`, `shadow`, `dictation`, `quiz`                                                                                             |
 | `videoProgress`                                                                                                                                 | **new (P3)**     | `{assignmentId, learnerId, watchedCueIds, dictationScore, savedWords, quizAttemptId?, completedAt?}`                                                                                                     |
-| `notifications`                                                                                                                                 | **new (P5)**     | mock inbox of chain events `{id, recipientId, kind, refId, at, readAt}`; real mode uses the REST notification domain                                                                                     |
+| `inboxReads`                                                                                                                                    | **built (P5)**   | the inbox items are derived from the chain data; only who read what is stored                                                                                                                            |
 | `messaging`                                                                                                                                     | **new (P5)**     | `{conversations, messages, sequence}`: one class thread per class (members from the roster) plus 1:1 threads; read mark per person; messages keep an author id, hide, save and reaction lists per person |
 | `courses`, `courseAssignments`, `studyPacks`, `workbooks`, `learningDocuments`, `withdrawals`, `toolLinks`, admission rows of `managedLearners` | **removed (P2)** | not chain steps (D1, D3)                                                                                                                                                                                 |
+
+**As built (2026-12-22, store version 40):** the store also holds `questionFamilies`, `contentImports`,
+`gradingRubrics`, `suspendedLearners`, `activity`, `reviewCards`, `reviewLogs`, `exerciseAttempts`,
+`sentenceCardSettings`, `reviewGuideSeen`, `reviewGameRuns`, `selfStudySets`, `selfStudyRuns`,
+`inboxReads` and `messaging` (`entities/instructor/model/instructor.types.ts`). There is no
+`notifications` or `releases` table: releases sit on the round.
 
 The Students page becomes a selector over `teachingCohorts[].members` and needs no table of its own.
 
@@ -213,6 +225,12 @@ release the guest sees the result again on the same device. Store version 16.
 
 ## 6. Screens after the change
 
+**As built (2026-12-22, `shared/navigation/appAreas.ts`):** the two tables below are current except:
+"Messages" is hidden in both areas unless `NEXT_PUBLIC_FEATURE_MESSAGING=true` (hidden until after
+go-live, `df2dc69`); the learner's first group also has "Vocabulary" (`/learn/review/words`); the
+self-study group is "Flashcard review" (`/learn/review`, shown as "Ôn theo flashcard"), "Ôn bài"
+(`/learn/practice`) and video self-study (`/video`).
+
 ### Teaching sidebar
 
 | Group    | Entries                                                                                                                                |
@@ -290,7 +308,7 @@ Done when:
 Done when C1.3 → C4.1 → C5.1 → C6 run teacher → student → teacher → student with no fixture between
 the steps.
 
-### P2 Sidebars and removal (D1, D3): Done (uncommitted)
+### P2 Sidebars and removal (D1, D3): Done (`2b3b8c6`)
 
 | Task                                                                                                                    | Files                                                          |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -304,7 +322,10 @@ Done when:
 - every sidebar entry in both areas opens a chain screen (no 404s, no inert rows);
 - a grep finds no imports of the removed modules.
 
-### P3 Video lessons (C3, C4.2, C5.2): Done (uncommitted)
+### P3 Video lessons (C3, C4.2, C5.2): Done (`5e0d28b`, quiz `d0206b5`; rebuilt under TL-206)
+
+The screens are now defined by [TL-206 ui-definition.md](../TL-206/ui-definition.md) (`e7ad0be`,
+`5f54fdd`, `0046190`, `e6cd5b3`, `c40a3f9`). The "Voice decision" below still holds.
 
 **Voice decision (owner, 2026-12-21).** No pronunciation scoring and no voice upload: a shadowing
 recording stays in the learner's browser only (today the in-memory `recordingCache`, TL-7), never
@@ -324,7 +345,11 @@ Note: the end-of-lesson quiz (an attached exam) moved to P4; P3 ships the `watch
 
 Done when one walk takes a lesson from link → assignment → student completion → teacher figures.
 
-### P4 Results and review (C5.3, C6.4, C7)
+### P4 Results and review (C5.3, C6.4, C7): Done (`d0206b5`, `d02a3c3`, `bd666a5`; teacher home `a70196b`)
+
+Released papers to replay and their games now live on `/learn/practice` (`e8d1b36`), not on the
+flashcard home. The teacher home (C7) shows papers to grade, live rounds, running video lessons,
+overdue students, the rounds needing attention and the classes.
 
 | Task                                                                                                                | Files                                         |
 | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -332,7 +357,12 @@ Done when one walk takes a lesson from link → assignment → student completio
 | Review: due flashcards, words saved from video lessons, released papers to reread, games from released exams (done) | `learner/review/`                             |
 | Teacher student page: rounds and lessons across classes (done)                                                      | `studio/learners/InstructorLearnerDetail.tsx` |
 
-### P5 Messages and notifications (C8), then the full walk
+### P5 Messages and notifications (C8): Done except two items
+
+Built: inbox bell and page (`940f558`), admin notices (`a930fd7`), messages (`7c58e04`, then hidden by
+flag in `df2dc69`), reminders (`df2dc69`, `545ba0a`), first walk (`walkthrough.md`). Not built: admin
+user filters by role and date (the page still filters by text, status and type only; needs backend
+parameters), and admin notice filters wait on the backend list parameters (§10).
 
 | Task                                                                                                                                                                                                                                                                             | Files                                     |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -427,7 +457,7 @@ Done when: with the browser zone set to `Asia/Ho_Chi_Minh` nothing on screen cha
 to `Europe/Berlin` (Playwright `timezoneId` or the OS) a round due at 22:00 Hà Nội shows 16:00, and a
 time typed in the form is saved as the right UTC instant; no hydration warning in the console.
 
-#### P6.4 Walk bugs (`walkthrough.md`)
+#### P6.4 Walk bugs (`walkthrough.md`): fixes done (`bf5e1ba`; later walk fixes `06672b0`)
 
 Fixes done 2026-12-20; the phase closes after the second walk below. Built differently: the owner's link page is a read-only preview (header, availability, banner and a button to the round), not a question list; the released state is a badge from a new selector `participantReleasedAt`. Left open: admin review wording ("duyệt") and the admin/messaging simulation controls. Still to do: the second walk (§9), recorded in `walkthrough.md`.
 
@@ -444,7 +474,13 @@ Fixes done 2026-12-20; the phase closes after the second walk below. Built diffe
 Done when: the walk script (§9) runs again with none of these showing, recorded as a second walk in
 `walkthrough.md`.
 
-### P7 Review, rebuilt (owner, 2026-12-20)
+### P7 Review, rebuilt (owner, 2026-12-20): Done (`c778e07`, `3de85f9`, and on the TL-215 branch)
+
+Changed after this text was written: exam key terms were removed (`6d7f0ba`), so every "key terms"
+sentence below is superseded; word cards are grouped by topic (`99262f7`, TL-206 `word-topics.md`);
+sentence cards and their settings were added (`8bd79e0`, TL-215); the "Ôn đề đã làm" tab moved to
+`/learn/practice` (`e8d1b36`); the area is named "Ôn theo flashcard" (`88d27f3`).
+
 
 **Why.** `/learn/review` puts the overview, the card session, the history and the exam games on one
 page. The card is answered inline next to the side panel; the history is the last few rating logs;
@@ -541,7 +577,12 @@ once; 375 px has no horizontal scroll; budget passes without `--update`.
 
 Backend: TL-184 (Review today) and TL-182 carry the card state, log and limits; TL-184 is updated to FSRS (D10).
 
-### P8 Introduction for new users (owner, 2026-12-20)
+### P8 Introduction for new users (owner, 2026-12-20): Not finished
+
+On 2026-12-22 nothing of P8 is committed (no welcome, videos or role tours). Only the review tour
+(P7.5, `ui/feedback/GuideTour`) exists. A getting-started card on the home pages is being written in
+the working tree (uncommitted, `startGuideHidden`).
+
 
 Reference the owner sent: a two-minute product video (an agent-browser tool shared in a developer
 group). What works in it, and what we take: it opens on one sentence of value, then shows the real
@@ -594,6 +635,9 @@ Record any step that does not happen as described as a bug in this folder's READ
 
 ## 10. Feature → backend
 
+The backend order, data and tickets are now kept in trellis-backend
+`docs/tasks/TL-207/backend-integration-roadmap.md`. This table is the list of gaps only.
+
 | Feature                                                   | Backend has                                                                | Backend missing                                                                                                                                                                                                                      |
 | --------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Accounts and sign-in                                      | identity (users, sessions)                                                 | —                                                                                                                                                                                                                                    |
@@ -614,3 +658,9 @@ Record any step that does not happen as described as a bug in this folder's READ
 | Assign = create and open; draft (D7)                      | —                                                                          | create round with `open` or `draft` state in one command                                                                                                                                                                             |
 | Short invite codes (D8)                                   | —                                                                          | code generator, unique index, case- and dash-insensitive lookup                                                                                                                                                                      |
 | Courses                                                   | course, lesson, publishing                                                 | not used by the web after D1                                                                                                                                                                                                         |
+| Review cards and schedule (word and sentence cards)       | practice answers and streak (TL-160)                                       | cards, review log, daily limits, 04:00 study day, sentence card settings, topics, guide-seen mark                                                                                                                                    |
+| Sentence exercises (TL-215)                               | `video-practice/answers`                                                   | `outcome`, `selfRating`, `context` on each attempt                                                                                                                                                                                   |
+| "Ôn bài": own question sets (C9.5)                        | —                                                                          | private set (title, subject, text) and practice run (score, outcomes, idempotent id); no points, never in a gradebook                                                                                                                |
+| Teacher home and student home                             | —                                                                          | composed reads over classes, rounds, video lessons, results                                                                                                                                                                          |
+| Caption sources (admin)                                   | —                                                                          | order, on/off, daily caps, encrypted provider keys, usage per account, history (TL-207 plan)                                                                                                                                         |
+| Teacher activity log `/studio/activity`                   | admin audit explorer only (TL-130)                                         | a teacher's own activity read                                                                                                                                                                                                        |

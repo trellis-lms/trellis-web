@@ -13,3 +13,5 @@ mixed Chinese/Vietnamese instructions and confirming created a real session draf
 instructions restored. Session timing/audience were locked after an attempt existed. A simulated
 in-progress attempt blocked closing; failure preserved the confirmation reason. Scope and revision
 checks run in the local transition as well as UI. Existing global scenarios remain available.
+
+**2026-12-22 — historical.** The assessment screens were reorganised around exams and rounds by TL-203 (from `a016853`); offline packages and several operations screens described here are no longer routed. Read [TL-203](../TL-203/business-flows-plan.md) for the current screens before using this document.

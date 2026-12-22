@@ -92,6 +92,8 @@ export type SessionRelease = {
   signature: string;
   policyRevision: number;
   channels: Record<SessionChannel, boolean>;
+  /** The answer-key rule in force at release; absent on releases stored before it was kept. */
+  hideIncorrectAnswers?: boolean;
   at: string;
 };
 export type SessionSourceRef = { source: AssessmentSource };

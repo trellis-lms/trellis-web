@@ -36,6 +36,9 @@ export function listClassStudents(model: InstructorModel, persona: InstructorPer
   return [...byId.values()];
 }
 
+export const isLearnerSuspended = (model: InstructorModel, learnerId: string | undefined) =>
+  model.suspendedLearners.some((item) => item.id === learnerId);
+
 export function findClassStudent(model: InstructorModel, persona: InstructorPersona, id: string) {
   return listClassStudents(model, persona).find((student) => student.id === id);
 }

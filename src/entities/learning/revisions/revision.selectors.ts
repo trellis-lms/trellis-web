@@ -65,16 +65,13 @@ export function releasedGrade(model: InstructorModel, submissionId: string) {
   const root = revisionRoot(model, submission);
   if (!root) return null;
   const release = session.releases.findLast(
-    (r) =>
-      r.learnerId === participant.learnerId &&
-      r.policyRevision === session.policyRevision &&
-      r.channels.responses &&
-      r.channels.score &&
-      r.gradeRefs?.[root.id]?.submissionId === submission.id,
+    (r) => r.learnerId === participant.learnerId && r.gradeRefs?.[root.id]?.submissionId === submission.id,
   );
   const ref = release?.gradeRefs?.[root.id],
     grade = submission.grades.find((g) => g.id === ref?.gradeId);
-  return release && grade ? { grade, release, session, participant, root } : null;
+  return release?.channels.responses && release.channels.score && grade
+    ? { grade, release, session, participant, root }
+    : null;
 }
 export function plainTextComparison(before: string, after: string) {
   let start = 0,

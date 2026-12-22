@@ -37,9 +37,12 @@ export type DefinitionCommand = {
   bankId: string;
   title: string;
   questionRevisionIds: string[];
-  totalPoints: number;
   rubricLabel: string;
-};
+} & ScoreAllocation;
+/** A total shared out evenly, or each question's own points in the order of `questionRevisionIds`. */
+export type ScoreAllocation =
+  | { totalPoints: number; questionPoints?: never }
+  | { questionPoints: readonly number[]; totalPoints?: never };
 /** Takes questions of one exam into another exam of the same owner (a new revision) or into a new exam. */
 export type CopyExamQuestionsCommand = {
   kind: typeof DEFINITION_ACTIONS.COPY_QUESTIONS;

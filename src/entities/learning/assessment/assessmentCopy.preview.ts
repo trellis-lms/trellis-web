@@ -11,7 +11,7 @@ import type {
 import { scorePoints } from "./scoring";
 
 const pointsOf = (revision: StandaloneAssessmentRevision, ids: readonly string[]) =>
-  scorePoints(ids.reduce((sum, id) => sum + (revision.pointUnits[id] ?? 0), 0));
+  ids.map((id) => scorePoints(revision.pointUnits[id] ?? 0));
 
 function rubricLabelOf(
   model: InstructorModel,
@@ -64,8 +64,8 @@ export function copyExamQuestions(
       bankId: from.bankId,
       title: into?.title ?? command.newTitle,
       questionRevisionIds: [...(into?.questionRevisionIds ?? []), ...added],
-      // Points carry over: the target keeps what it had and gains what the copied questions were worth.
-      totalPoints: (into ? pointsOf(into, into.questionRevisionIds) : 0) + pointsOf(from, added),
+      // Each question keeps its points, both the target's own and the copied ones.
+      questionPoints: [...(into ? pointsOf(into, into.questionRevisionIds) : []), ...pointsOf(from, added)],
       rubricLabel: rubricLabelOf(model, from, chosen),
     },
     actor,

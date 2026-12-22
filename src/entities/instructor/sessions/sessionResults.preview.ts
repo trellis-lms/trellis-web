@@ -77,6 +77,7 @@ export function applySessionResults(
             gradeRefs: result.gradeRefs,
             policyRevision: session.policyRevision,
             channels: allowedDisclosures(model, session, p),
+            hideIncorrectAnswers: session.settings.hideIncorrectAnswers,
             at: actor.now ?? INSTRUCTOR_NOW,
           },
         ]

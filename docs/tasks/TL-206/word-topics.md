@@ -1,6 +1,6 @@
 # Nhóm từ đã lưu theo chủ đề
 
-Trạng thái: mock đã dựng ở `/learn/review/words`, chờ duyệt. Backend chưa làm.
+Trạng thái: đã duyệt; mock đã dựng ở `/learn/review/words` (`99262f7`, `206e175`, `4226b35`). Backend chưa làm.
 
 ## Quy tắc
 

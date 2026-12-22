@@ -1,6 +1,6 @@
 # Bài học video: định nghĩa UX và giao diện
 
-Trạng thái: đã duyệt 2026-12-21. Đã dựng bước 1, 2 và trang danh sách (§4.1) ở §8. Quyết định sản phẩm nằm ở
+Trạng thái: đã duyệt 2026-12-21. Đã dựng các bước 1–3 ở §8 (kiểm tra với mã ngày 2026-12-22); còn đi hết luồng và duyệt lần cuối. Quyết định sản phẩm nằm ở
 [TL-205](../TL-205/shadowing-plan.md); file này nói người dùng trải qua những gì và màn hình trông thế nào.
 
 ## 1. Ba người dùng, ba mục tiêu
@@ -186,7 +186,7 @@ Lớp · tên bài                          hạn 23:00 9/12 · còn 2 ngày
 | R10 | Học sinh vào lớp sau được nhận cả bài học video lẫn các đề còn nhận bài của lớp. Đề giao riêng cho vài em thì không                                                                                         |
 | R11 | Đề thi nhận bài sau hạn cũng ghi "Nộp muộn", ở cả phía giáo viên và học sinh                                                                                                                                |
 | R12 | Số đề đã nộp và số video đã xong đếm riêng. Điểm nghe chép không tính vào điểm trung bình                                                                                                                   |
-| R13 | Một ngày có chấm ít nhất một câu nói theo hoặc nghe chép cũng được tính vào chuỗi ngày học                                                                                                                  |
+| R13 | Một ngày có chấm ít nhất một câu nói theo hoặc nghe chép cũng được tính vào chuỗi ngày học. Một lượt ôn bộ đề tự soạn ở "Ôn bài" cũng được tính (2026-12-22)                                                                                              |
 | R14 | Giáo viên nhắc làm đề và nhắc làm video bằng cùng một hộp; học sinh thấy ở chuông. Chỉ nhắc được khi đề đang mở, và khách làm bài qua đường dẫn không có chuông                                             |
 
 ## 6. Dữ liệu mẫu

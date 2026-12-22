@@ -16,7 +16,7 @@ import {
 import type { IntegrityKind, SubmitKind } from "@/entities/learning/assessment/assessmentRuntime.types";
 import { CLIENT_DEVICE_TYPES, type ClientLabel } from "@/shared/lib/clientLabel";
 import { deliverySnapshot } from "@/entities/learning/assessment/assessmentDelivery.selectors";
-import { scorePoints } from "@/entities/learning/assessment/scoring";
+import { allocateScorePoints, scorePoints } from "@/entities/learning/assessment/scoring";
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { resolveQuestionRevision } from "../questions/questionAuthoring.selectors";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
@@ -147,6 +147,8 @@ export function withExam(
   actor: InstructorActor,
 ): { model: InstructorModel; source: AssessmentSource } {
   const draft = parseExamText(exam.text);
+  // The sample texts set no total, so it is shared out evenly, as the builder's points dialog does.
+  const shares = allocateScorePoints(exam.totalPoints, draft.questions.length) ?? [];
   const result = saveExamAssessment(
     model,
     {
@@ -156,8 +158,7 @@ export function withExam(
       expectedRevision: 0,
       title: exam.title,
       subject: exam.subject,
-      totalPoints: exam.totalPoints,
-      questions: draft.questions,
+      questions: draft.questions.map((question, index) => ({ ...question, points: shares[index] ?? 0 })),
     },
     actor,
   );

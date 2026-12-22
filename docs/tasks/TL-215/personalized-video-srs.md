@@ -1,7 +1,8 @@
 # Personalized video learning: requirements (SRS) and plan
 
-Status: draft, narrowed by the owner on 2026-12-21. Plan only; implementation comes later in the
-phases of §10 and the mock work of §11. Covers the learner's own study of a video; teacher lessons and assignments are not
+Status: narrowed by the owner on 2026-12-21. The mock work of §11 is built (`8bd79e0`, `91499ef`,
+`62c3a70`); §2 describes the state before it. No backend work yet: the phases of §10 on the backend
+follow the integration roadmap (TL-207, trellis-backend). Covers the learner's own study of a video; teacher lessons and assignments are not
 part of it (D7).
 
 ## 1. Purpose and scope

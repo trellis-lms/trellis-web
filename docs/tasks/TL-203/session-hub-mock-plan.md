@@ -3,6 +3,13 @@
 Jira: [TL-203](https://tama-nguyen.atlassian.net/browse/TL-203). Mock only: fixtures, no handlers, no
 backend calls (`.agent-skills/mock-ui/`).
 
+> **Built and superseded in part (checked 2026-12-22).** The hub is in `a016853` and later commits.
+> The rail has Overview, Settings, Results and Insights, Share, the lifecycle actions, the classes and
+> the content link; there is no activity log, leaderboard, offline package, duplicate, export or delete
+> entry, and no `/offline` route. Settings gained "require full screen" and "hand in after N leaves"
+> (`6c633e1`), the link switch (`3dc0fe5`) and reminders (`545ba0a`). The "Feature → backend" table is
+> replaced by the backend integration roadmap (TL-207, trellis-backend).
+
 ## What the owner wants
 
 Opening an exam session shows a hub. "Settings" in its left rail opens a settings page whose

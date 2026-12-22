@@ -7,6 +7,7 @@ import type {
   AssessmentSession,
   SessionParticipant,
 } from "@/entities/instructor/sessions/assessmentSession.types";
+import { isLearnerSuspended } from "@/entities/instructor/learners/learnerManagement.selectors";
 import { audienceLearners } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { INSTRUCTOR_PERSONAS } from "@/entities/instructor/model/instructor.constants";
@@ -121,6 +122,9 @@ function responseSignature(responses: RuntimeResponse[]) {
   );
   return answers;
 }
+/** Case and spacing are not part of a short answer; accents are (Vietnamese and pinyin differ by them). */
+const normaliseShortAnswer = (value: string) =>
+  value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 /** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
 function objectiveUnits(
   payload: NonNullable<ReturnType<typeof resolveQuestionRevision>>["revision"]["payload"],
@@ -132,7 +136,7 @@ function objectiveUnits(
   if (payload.kind === QUESTION_KINDS.ESSAY) return null;
   if (payload.kind === QUESTION_KINDS.SHORT_ANSWER)
     return payload.acceptedAnswers.some(
-      (answer) => answer.trim().normalize("NFC") === response.text.trim().normalize("NFC"),
+      (answer) => normaliseShortAnswer(answer) === normaliseShortAnswer(response.text),
     )
       ? maximum
       : 0;
@@ -159,7 +163,11 @@ export function applyAssessmentRuntime(
   if (!snapshot) return { ok: false, error: E.ACCESS };
   const owned = model.assessmentAttempts.filter((a) => runtimeOwnsAttempt(a, session, actor));
   if (command.kind === A.START) {
-    if (!canRuntimeParticipate(model, session, p, actor) || !acceptsWork(session, now))
+    if (
+      isLearnerSuspended(model, p.userId) ||
+      !canRuntimeParticipate(model, session, p, actor) ||
+      !acceptsWork(session, now)
+    )
       return { ok: false, error: E.ACCESS };
     // A new attempt through the link needs the link to be on; a paper already begun can be finished.
     if (p.via !== undefined && !session.link.enabled && !owned.some((a) => a.state === S.ACTIVE))
@@ -282,6 +290,8 @@ export function applyAssessmentRuntime(
   const at =
     timeUpInGrace && deadlineMs !== null && now > deadlineMs ? new Date(deadlineMs).toISOString() : actor.now;
   if (!canRuntimeParticipate(model, session, p, actor)) return { ok: false, error: E.ACCESS };
+  // A suspended student cannot hand in; the paper and everything already recorded stay.
+  if (command.kind === A.SUBMIT && isLearnerSuspended(model, p.userId)) return { ok: false, error: E.ACCESS };
   if (command.kind === A.RESUME) return { ok: true, model, attemptId: attempt.id };
   if (command.kind === A.EXPIRE) return { ok: false, error: E.STATE };
   if (!("responses" in command)) return { ok: false, error: E.STATE };

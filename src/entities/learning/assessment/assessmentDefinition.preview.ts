@@ -76,7 +76,13 @@ export function publishStandaloneAssessment(
     )
   )
     return { ok: false, error: E.REQUIRED };
-  const allocation = allocateScorePoints(command.totalPoints, entries.length);
+  // Points set question by question are kept as they are; only a bare total is split.
+  const allocation = command.questionPoints
+    ? command.questionPoints.length === entries.length &&
+      command.questionPoints.every((points) => (scoreUnits(points) ?? 0) > 0)
+      ? command.questionPoints
+      : null
+    : allocateScorePoints(command.totalPoints, entries.length);
   if (!allocation) return { ok: false, error: E.REQUIRED };
   if (
     entries.some((item) => item?.revision.payload.kind === QUESTION_KINDS.ESSAY) &&

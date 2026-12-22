@@ -42,3 +42,5 @@ Owner sequencing confirmed 2026-12-05: Student L0–L1 is closed; L2–L5 stays 
 Instructor I10/I11 is completed within its documented mock subset. See the
 [current I11 implementation and verification](../TL-140/implementation-assessment-operations.md).
 Completion baseline `e2b841b`; this change contains AO-2–AO-5 and configuration refinements.
+
+**2026-12-22 — historical.** Courses are retired from the product (TL-203 D1): the course, version, course assignment and course exam screens recorded here were removed from the learner and teacher areas (`2b3b8c6`). Current plan: [TL-203](../TL-203/business-flows-plan.md).

@@ -22,6 +22,7 @@ const PERCENT = 100;
 /** A class on the list: who is in it, what it was given, and how it is doing. */
 export function ClassCard({ group, insights }: { group: TeachingCohort; insights: ClassInsights }) {
   const t = useTranslations("teaching.classes"),
+    tStatNotes = useTranslations("instructor.management.statNotes"),
     locale = useLocale() as Locale,
     preview = useInstructorPreview();
   const shown = group.members.slice(0, AVATAR_STACK);
@@ -66,6 +67,7 @@ export function ClassCard({ group, insights }: { group: TeachingCohort; insights
             {average === null ? "—" : t("gradeValue", { score: average })}
           </span>
           <span className="block text-xs text-fg-muted">{t("stats.average")}</span>
+          <span className="block text-xs text-fg-muted">{tStatNotes("average")}</span>
         </span>
       </span>
 
