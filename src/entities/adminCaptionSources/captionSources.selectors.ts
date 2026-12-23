@@ -16,11 +16,8 @@ import type {
   CaptionSourceId,
   CaptionSourceSetting,
   CaptionSourceState,
-  CaptionSourcesModel,
   CaptionUsage,
-  CaptionUsageDay,
   CaptionUsageMetric,
-  CaptionUsagePeriod,
   CaptionWarning,
   MoveDirection,
 } from "./captionSources.types";
@@ -102,18 +99,6 @@ export function totalCaptionUsage(items: readonly CaptionUsage[]): CaptionUsage 
     }),
     { calls: 0, successes: 0, costMicros: 0 },
   );
-}
-
-/** An account's last days, oldest first. Today is added up from its sources, so both always agree. */
-export function providerUsage(
-  model: CaptionSourcesModel,
-  provider: CaptionProviderId,
-  period: CaptionUsagePeriod,
-  today: string,
-): CaptionUsageDay[] {
-  const ids = new Set(sourcesOfProvider(model.settings, provider).map((setting) => setting.id));
-  const spentToday = totalCaptionUsage(model.activity.filter((item) => ids.has(item.id)));
-  return [...model.pastUsage[provider], { day: today, ...spentToday }].slice(-period);
 }
 
 export function moveCaptionSource(

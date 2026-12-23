@@ -42,7 +42,7 @@
     "rebuilder": "Vận hành hệ thống · đồng bộ dữ liệu",
     "technical": "Vận hành kỹ thuật · chỉ xem chẩn đoán",
     "aiOperator": "Người vận hành AI",
-    "contentReviewer": "Người duyệt nội dung · Academy",
+    "contentReviewer": "Người kiểm tra nội dung · Academy",
     "dataSteward": "Người quản trị dữ liệu"
   },
   "screenStates": {
@@ -60,7 +60,7 @@
   "connections": {
     "online": "Trực tuyến",
     "offline": "Mất kết nối · giữ quyền cũ trên UI",
-    "expired": "Phiên đã hết hạn"
+    "expired": "Đăng nhập đã hết hạn"
   },
   "nav": {
     "users": "Người dùng",
@@ -72,7 +72,7 @@
     "operations": "Vận hành hệ thống",
     "providers": "Dịch vụ AI & ngân sách",
     "runs": "Tác vụ AI",
-    "questions": "Duyệt câu hỏi",
+    "questions": "Kiểm tra câu hỏi",
     "datasets": "Tài liệu giảng dạy",
     "evaluations": "Đánh giá chất lượng AI",
     "analytics": "Phân tích học tập",
@@ -90,7 +90,7 @@
   "capabilities": {
     "portalAccess": "Vào khu vực quản trị",
     "readUsers": "Xem người dùng",
-    "manageUsers": "Quản lý người dùng và phiên đăng nhập",
+    "manageUsers": "Quản lý người dùng và các lần đăng nhập",
     "readAccess": "Xem vai trò và phân công",
     "manageAccess": "Cấp và thu hồi vai trò",
     "createCourses": "Tạo nội dung giảng dạy",
@@ -111,11 +111,11 @@
     "manageAiBudgets": "Quản lý giới hạn chi phí AI",
     "manageAiRuns": "Thử lại và dừng tác vụ AI",
     "pauseAiCalls": "Tạm dừng công việc AI mới",
-    "readQuestions": "Xem câu hỏi và trạng thái duyệt",
-    "reviewQuestions": "Duyệt hoặc từ chối bản nháp câu hỏi",
-    "readQuestionAnswers": "Xem bằng chứng đáp án dành cho người duyệt",
+    "readQuestions": "Xem câu hỏi và trạng thái kiểm tra",
+    "reviewQuestions": "Chấp nhận hoặc từ chối bản nháp câu hỏi",
+    "readQuestionAnswers": "Xem bằng chứng đáp án dành cho người kiểm tra",
     "readDatasets": "Xem tài liệu được phép sử dụng",
-    "manageDatasets": "Duyệt và thu hồi quyền sử dụng nguồn"
+    "manageDatasets": "Cho phép và thu hồi quyền sử dụng nguồn"
   },
   "capabilityDescriptions": {
     "portalAccess": "Chỉ cho vào portal; không tự cấp quyền quản lý.",
@@ -142,8 +142,8 @@
     "manageAiRuns": "Khôi phục tác vụ được phép với kiểm tra ngân sách, nguồn và số lần thử.",
     "pauseAiCalls": "Dừng hoặc cho phép cuộc gọi mới; công việc đang chạy vẫn có thể phát sinh phí.",
     "readQuestions": "Xem câu hỏi và nguồn gốc trong phạm vi được phép; bằng chứng đáp án cần quyền riêng.",
-    "reviewQuestions": "Quyết định duyệt trong phạm vi, có lý do; duyệt yêu cầu xác minh đáp án và nguồn được phép.",
-    "readQuestionAnswers": "Chỉ xem bằng chứng đáp án của nguồn được phép; không tự cấp quyền duyệt.",
+    "reviewQuestions": "Quyết định chấp nhận hay từ chối trong phạm vi, có lý do; chỉ chấp nhận yêu cầu đã xác minh đáp án và nguồn được phép.",
+    "readQuestionAnswers": "Chỉ xem bằng chứng đáp án của nguồn được phép; không tự cấp quyền kiểm tra.",
     "readDatasets": "Xem quản trị nguồn và trích đoạn được phép; nguồn riêng tư vẫn bị giới hạn theo phạm vi.",
     "manageDatasets": "Ghi nhận hoặc thu hồi quyền sử dụng với lý do và lịch sử; không biến dữ liệu riêng tư thành công khai."
   },
@@ -209,7 +209,7 @@
   },
   "users": {
     "title": "Người dùng",
-    "description": "Quản lý tài khoản, kích hoạt và phiên truy cập trong phạm vi được phép.",
+    "description": "Quản lý tài khoản, kích hoạt và lượt truy cập trong phạm vi được phép.",
     "search": "Tìm người dùng",
     "searchHint": "Tìm theo tên hoặc email",
     "clearHint": "Thử từ khóa khác hoặc xóa bộ lọc hiện tại.",
@@ -223,14 +223,14 @@
     "activation": "Kích hoạt",
     "pendingActivation": "Chờ thiết lập mật khẩu / kích hoạt",
     "activationComplete": "Đã hoàn tất kích hoạt",
-    "securitySummary": "{count} phiên đang hoạt động",
+    "securitySummary": "{count} lượt đăng nhập còn hiệu lực",
     "roleSummary": "{count} phân quyền còn hiệu lực",
     "noSecrets": "Không hiển thị thông tin đăng nhập hoặc session token thô."
   },
   "tabs": {
     "overview": "Tổng quan",
     "access": "Phân quyền",
-    "sessions": "Phiên truy cập",
+    "sessions": "Lượt truy cập",
     "activity": "Hoạt động"
   },
   "sessions": {
@@ -238,8 +238,8 @@
     "lastActive": "Hoạt động gần nhất",
     "active": "Đang đăng nhập",
     "revoked": "Đã đăng xuất",
-    "empty": "Chưa có phiên truy cập",
-    "emptyHint": "Tài khoản mẫu này chưa có phiên truy cập được ghi nhận."
+    "empty": "Chưa có lượt truy cập",
+    "emptyHint": "Tài khoản mẫu này chưa có lượt truy cập được ghi nhận."
   },
   "activity": {
     "empty": "Chưa có hoạt động",
@@ -290,7 +290,7 @@
     "selfEscalation": "Không thể tự cấp thêm quyền cho chính mình.",
     "lastAdmin": "Phải giữ tài khoản khôi phục có đặc quyền cuối cùng và vai trò quản trị của tài khoản đó.",
     "duplicateGrant": "Đã có phân quyền còn hiệu lực cho tài khoản, vai trò và phạm vi này.",
-    "invalidTarget": "Tài khoản, vai trò, phiên hoặc thời hạn không còn hợp lệ. Đọc lại và kiểm tra.",
+    "invalidTarget": "Tài khoản, vai trò, lượt đăng nhập hoặc thời hạn không còn hợp lệ. Đọc lại và kiểm tra.",
     "error": "Chưa lưu được thay đổi minh họa. Dữ liệu chưa bị thay đổi; thông tin đã nhập được giữ lại để bạn thử lại.",
     "conflict": "Thông tin đã thay đổi trước khi bạn lưu. Hãy đóng biểu mẫu, kiểm tra giá trị mới nhất rồi thử lại.",
     "invalidSetting": "Nhập giá trị hợp lệ trong khoảng cho phép. Chưa có thay đổi nào được lưu.",
@@ -425,7 +425,7 @@
   },
   "settingDescriptions": {
     "uploadLimitMiB": "Kích thước tệp tối đa người dùng có thể tải lên. Bản minh họa không đổi giới hạn tải lên thật.",
-    "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi phiên đăng nhập thật.",
+    "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi lượt đăng nhập thật.",
     "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa.",
     "authPasswordLogin": "Cho phép đăng nhập bằng email và mật khẩu. Chưa thể tắt cho tới khi đăng nhập Google hoàn thiện.",
     "authGoogleLogin": "Cho phép đăng nhập bằng Google qua Keycloak OIDC. Yêu cầu cấu hình nhà cung cấp Google trên backend."
@@ -450,7 +450,7 @@
       "content": "Nguồn nội dung học mẫu",
       "ai": "Usage ledger AI",
       "jobs": "Lỗi job",
-      "reviews": "Kiểm duyệt câu hỏi"
+      "reviews": "Kiểm tra câu hỏi"
     }
   },
   "sourceStates": {
@@ -550,7 +550,7 @@
     "eventDescription": "Theo dõi quá trình xử lý sự kiện, tìm các sự kiện liên quan bằng mã theo dõi và kiểm tra lỗi. Khi yêu cầu xử lý lại, hệ thống sẽ ghi nhận một tác vụ khôi phục.",
     "safeNote": "Kiểm tra thông tin trước khi yêu cầu xử lý lại. Quyền xem, xử lý lại sự kiện và khôi phục dữ liệu được quản lý riêng. Mọi yêu cầu khôi phục đều cần lý do và xác nhận.",
     "job": "Tác vụ",
-    "jobDescription": "Theo dõi tiến độ và kết quả của các tác vụ khôi phục được phép. Hoàn tất khôi phục không có nghĩa là nội dung đã được phê duyệt hoặc xuất bản.",
+    "jobDescription": "Theo dõi tiến độ và kết quả của các tác vụ khôi phục được phép. Hoàn tất khôi phục không có nghĩa là nội dung đã được chấp nhận hoặc xuất bản.",
     "progress": "Tiến độ xử lý",
     "timeline": "Lịch sử xử lý",
     "finished": "Hoàn tất",
@@ -674,7 +674,7 @@
   "userDirectory": {
     "list": {
       "title": "Người dùng",
-      "description": "Tìm tài khoản, xem trạng thái và quản lý các phiên đăng nhập.",
+      "description": "Tìm tài khoản, xem trạng thái và quản lý các lần đăng nhập.",
       "search": "Tìm người dùng",
       "searchHint": "Tìm theo tên hoặc email",
       "status": "Trạng thái",
@@ -736,7 +736,7 @@
       "tabs": {
         "overview": "Tổng quan",
         "access": "Quyền truy cập",
-        "sessions": "Phiên đăng nhập"
+        "sessions": "Lần đăng nhập"
       },
       "profile": "Hồ sơ tài khoản",
       "email": "Địa chỉ email",
@@ -749,22 +749,22 @@
       "never": "Chưa từng đăng nhập",
       "identifier": "Tài khoản #{id}",
       "security": "Tổng quan bảo mật",
-      "activeSessions": "{count, plural, other {# phiên đang hoạt động}}",
+      "activeSessions": "{count, plural, other {# lần đăng nhập còn hiệu lực}}",
       "roleSummary": "{count, plural, other {# vai trò được gán}}",
       "suspendedNote": "Tài khoản đang bị tạm khóa. Người này không thể đăng nhập cho đến khi được khôi phục.",
-      "noSecrets": "Thông tin đăng nhập và mã phiên không bao giờ được hiển thị.",
+      "noSecrets": "Thông tin và mã đăng nhập không bao giờ được hiển thị.",
       "errorTitle": "Không tải được tài khoản này",
       "notFoundTitle": "Không tìm thấy tài khoản",
       "notFoundDescription": "Tài khoản này không tồn tại hoặc bạn không được xem. Hãy quay lại danh sách và tìm lại."
     },
     "sessions": {
-      "title": "Phiên đăng nhập",
-      "description": "Mỗi lần đăng nhập của tài khoản này. Kết thúc phiên sẽ đăng xuất thiết bị đó ở yêu cầu kế tiếp.",
-      "emptyTitle": "Chưa có phiên nào",
+      "title": "Lần đăng nhập",
+      "description": "Mỗi lần đăng nhập của tài khoản này. Kết thúc một lần đăng nhập sẽ đăng xuất thiết bị đó ở yêu cầu kế tiếp.",
+      "emptyTitle": "Chưa có lần đăng nhập nào",
       "emptyDescription": "Tài khoản này chưa đăng nhập lần nào.",
-      "errorTitle": "Không tải được các phiên",
-      "loadMore": "Tải thêm phiên",
-      "endOfList": "Đã hiển thị mọi phiên.",
+      "errorTitle": "Không tải được các lần đăng nhập",
+      "loadMore": "Tải thêm lần đăng nhập",
+      "endOfList": "Đã hiển thị mọi lần đăng nhập.",
       "active": "Đang hoạt động",
       "ended": "Đã kết thúc",
       "startedAt": "Đăng nhập {date}",
@@ -809,7 +809,7 @@
       "suspend": "Tạm khóa tài khoản",
       "restore": "Khôi phục tài khoản",
       "revokeSessions": "Đăng xuất mọi nơi",
-      "revokeSession": "Kết thúc phiên",
+      "revokeSession": "Đăng xuất thiết bị này",
       "grant": "Gán vai trò",
       "revokeGrant": "Gỡ vai trò",
       "cancel": "Hủy",
@@ -826,10 +826,10 @@
       "suspendTitle": "Tạm khóa tài khoản này?",
       "suspendImpact": "Người này bị đăng xuất mọi nơi và không thể đăng nhập cho đến khi bạn khôi phục tài khoản.",
       "restoreTitle": "Khôi phục tài khoản này?",
-      "restoreImpact": "Người này có thể đăng nhập lại. Các phiên cũ vẫn đã kết thúc.",
+      "restoreImpact": "Người này có thể đăng nhập lại. Các lần đăng nhập cũ vẫn đã kết thúc.",
       "revokeSessionsTitle": "Đăng xuất mọi nơi?",
-      "revokeSessionsImpact": "Mọi phiên đang hoạt động của tài khoản này sẽ kết thúc. Người này vẫn có thể đăng nhập lại.",
-      "revokeSessionTitle": "Kết thúc phiên này?",
+      "revokeSessionsImpact": "Mọi lần đăng nhập còn hiệu lực của tài khoản này sẽ kết thúc. Người này vẫn có thể đăng nhập lại.",
+      "revokeSessionTitle": "Đăng xuất thiết bị này?",
       "revokeSessionImpact": "Thiết bị đó bị đăng xuất ở yêu cầu kế tiếp.",
       "grantTitle": "Gán vai trò",
       "revokeGrantTitle": "Gỡ vai trò này?",
@@ -838,8 +838,8 @@
     "notice": {
       "suspend": "Đã tạm khóa tài khoản.",
       "restore": "Đã khôi phục tài khoản.",
-      "revokeSessions": "Đã kết thúc mọi phiên của tài khoản này.",
-      "revokeSession": "Đã kết thúc phiên.",
+      "revokeSessions": "Đã đăng xuất tài khoản này trên mọi thiết bị.",
+      "revokeSession": "Đã đăng xuất thiết bị.",
       "grant": "Đã gán vai trò.",
       "revokeGrant": "Đã gỡ vai trò."
     },

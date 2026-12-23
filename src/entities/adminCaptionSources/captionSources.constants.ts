@@ -1,3 +1,42 @@
+import type { Schemas } from "./captionSources.types";
+
+/** The backend's names, keyed by the ids the screen and its messages use. */
+export const CAPTION_SOURCE_CODES = {
+  youtube: "YOUTUBE",
+  dami: "DAMI",
+  supadata: "SUPADATA",
+  streamers: "STREAMERS",
+  deapi: "DEAPI",
+} as const satisfies Record<string, Schemas["CaptionSourceItem"]["source"]>;
+
+export const CAPTION_PROVIDER_CODES = {
+  apify: "APIFY",
+  supadata: "SUPADATA",
+} as const satisfies Record<string, Schemas["CaptionProviderKeyView"]["provider"]>;
+
+export const CAPTION_API = {
+  ROOT: "/api/video-caption-sources",
+  CHANGES: "/api/video-caption-sources/changes",
+  USAGE: "/api/video-caption-sources/usage",
+  KEY: "/api/video-caption-sources/providers/:provider/key",
+} as const;
+
+export const CAPTION_CONFLICT_CODE = "CAPTION_POLICY_CONFLICT";
+export const CAPTION_HISTORY_PAGE_SIZE = 10;
+/** Today's figures and rests move while the page is open. */
+export const CAPTION_REFRESH_MS = 60_000;
+
+/** Product names: data, the same in every language. */
+export const CAPTION_SOURCE_NAMES = {
+  youtube: "YouTube",
+  dami: "Dami Studio (Apify)",
+  supadata: "Supadata",
+  streamers: "Streamers (Apify)",
+  deapi: "deAPI (Apify)",
+} as const;
+
+export const CAPTION_PROVIDER_NAMES = { apify: "Apify", supadata: "Supadata" } as const;
+
 /** Every value doubles as an i18n key segment under `adminCaptions.*`. */
 
 export const CAPTION_SOURCE_IDS = {

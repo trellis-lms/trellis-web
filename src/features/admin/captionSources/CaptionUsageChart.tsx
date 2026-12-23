@@ -2,8 +2,10 @@
 
 import { useState, type PointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CAPTION_USAGE_METRICS } from "@/entities/adminCaptionSources/captionSources.constants";
-import { CAPTION_PROVIDER_NAMES } from "@/entities/adminCaptionSources/captionSources.fixtures";
+import {
+  CAPTION_PROVIDER_NAMES,
+  CAPTION_USAGE_METRICS,
+} from "@/entities/adminCaptionSources/captionSources.constants";
 import {
   CAPTION_PROVIDER_METRICS,
   captionSuccessRate,
@@ -161,24 +163,28 @@ export function CaptionUsageChart({
           </div>
           <details className="text-sm">
             <summary className="cursor-pointer text-fg-muted">{t("table")}</summary>
-            <div className="mt-3 max-h-64 overflow-y-auto">
+            <div className="mt-3 max-h-64 overflow-y-auto pr-2">
               <table className="w-full tabular-nums">
                 <thead className="text-left text-xs text-fg-muted">
                   <tr>
                     <th className="py-1 font-medium">{t("columns.day")}</th>
-                    <th className="py-1 text-right font-medium">{t("columns.calls")}</th>
-                    <th className="py-1 text-right font-medium">{t("columns.success")}</th>
-                    {isCost ? <th className="py-1 text-right font-medium">{t("columns.cost")}</th> : null}
+                    <th className="py-1 pl-2 text-right font-medium">{t("columns.calls")}</th>
+                    <th className="py-1 pl-2 text-right font-medium">{t("columns.success")}</th>
+                    {isCost ? (
+                      <th className="py-1 pl-2 text-right font-medium">{t("columns.cost")}</th>
+                    ) : null}
                   </tr>
                 </thead>
                 <tbody>
                   {[...days].reverse().map((entry) => (
                     <tr key={entry.day} className="border-t border-border">
-                      <td className="py-1">{formatDate(entry.day, locale, SHORT_DAY)}</td>
-                      <td className="py-1 text-right">{formatNumber(entry.calls, locale)}</td>
-                      <td className="py-1 text-right">{rateOf(entry) ?? t("noCalls")}</td>
+                      <td className="py-1 whitespace-nowrap">{formatDate(entry.day, locale, SHORT_DAY)}</td>
+                      <td className="py-1 pl-2 text-right">{formatNumber(entry.calls, locale)}</td>
+                      <td className="py-1 pl-2 text-right">{rateOf(entry) ?? t("noCalls")}</td>
                       {isCost ? (
-                        <td className="py-1 text-right">{formatCaptionCost(entry.costMicros, locale)}</td>
+                        <td className="py-1 pl-2 text-right">
+                          {formatCaptionCost(entry.costMicros, locale)}
+                        </td>
                       ) : null}
                     </tr>
                   ))}

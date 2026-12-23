@@ -18,6 +18,7 @@
     "resting": "Resting until {time}",
     "capped": "Daily limit reached"
   },
+  "comingSoon": "Coming soon",
   "figures": {
     "calls": "Calls",
     "success": "Successful",
@@ -56,7 +57,6 @@
     "conflict": "Someone else has just saved a change.",
     "failure": "Not saved. Your changes are still on the page; try again."
   },
-  "readOnly": "You can view only.",
   "unsaved": "There are unsaved changes.",
   "discard": "Discard changes",
   "save": "Save changes",
@@ -88,7 +88,6 @@
     },
     "enterNote": "Once saved, this page shows only the last 4 characters of the key.",
     "replaceNote": "The old key stops being used as soon as the new one takes effect. Once saved, this page shows only the last 4 characters.",
-    "sampleNote": "This is a preview: enter a test value, not a real key.",
     "cancel": "Cancel",
     "save": "Save",
     "saved": "{name} connected.",
@@ -101,7 +100,8 @@
       "forbidden": "You do not have permission to change connected accounts.",
       "invalid": "This does not look like a key. Copy the whole key again, without spaces.",
       "failure": "This was not saved. Try again."
-    }
+    },
+    "unknownAuthor": "Deleted account"
   },
   "usage": {
     "title": "Usage",
@@ -125,7 +125,9 @@
       "calls": "Calls",
       "success": "Success",
       "cost": "Cost"
-    }
+    },
+    "error": "Usage could not be loaded.",
+    "retry": "Try again"
   },
   "historyTitle": "Change history",
   "historyMeta": "{author} · {time}",
@@ -136,5 +138,15 @@
     "limited": "Changed the limit of {name}",
     "keySaved": "Connected {name}",
     "keyRemoved": "Disconnected {name}"
-  }
+  },
+  "load": {
+    "error": "The page could not be loaded.",
+    "errorDescription": "Check your connection and try again.",
+    "retry": "Try again",
+    "stale": "Could not load the latest figures. You are seeing what was loaded before."
+  },
+  "historyEmpty": "No changes yet.",
+  "historyMore": "Show more",
+  "unknownAuthor": "Deleted account",
+  "historyError": "Could not load the history."
 }

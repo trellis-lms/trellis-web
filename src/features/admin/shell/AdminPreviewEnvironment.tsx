@@ -7,7 +7,6 @@ import { AdminWorkspaceProvider } from "../shared/providers/AdminWorkspaceProvid
 import { AdminOperationsProvider } from "../shared/providers/AdminOperationsProvider";
 import { AdminContentProvider } from "../shared/providers/AdminContentProvider";
 import { AdminAiProvider } from "../shared/providers/AdminAiProvider";
-import { AdminCaptionSourcesProvider } from "../shared/providers/AdminCaptionSourcesProvider";
 import { PreviewScenarioPanel } from "../shared/preview/PreviewScenarioPanel";
 
 export function AdminPreviewEnvironment({ children }: { children: ReactNode }) {
@@ -32,7 +31,7 @@ function WorkspaceEnvironment({ children }: { children: ReactNode }) {
               </p>
               <PreviewScenarioPanel />
             </div>
-            <AdminCaptionSourcesProvider>{children}</AdminCaptionSourcesProvider>
+            {children}
           </AdminAiProvider>
         </AdminContentProvider>
       </AdminOperationsProvider>

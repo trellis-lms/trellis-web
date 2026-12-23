@@ -22,6 +22,9 @@ prefix with its release flag, and a nav entry (route, icon key, label in `shell.
 The sidebar, the mode switch, the proxy redirect, the release gate and the post-sign-in landing
 all derive from that list; never add the route to another list. `appAreas.test.ts` fails when a
 protected page is not covered or a nav entry points at no page.
+A screen that calls the API names its mock domain on the nav entry (`mockDomain`), and a route with
+no backend at all is marked `isSampleOnly`: "sample data" notices read `isSampleDataHref`, never
+fixed copy.
 
 **A permission**: add it to `PERMISSIONS`, then to `PERMISSION_CATALOG` (`entities/auth/account.constants.ts`)
 with its area, and write `account.permissions.<key>.{label,description}` in every locale. Typecheck

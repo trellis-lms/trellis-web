@@ -72,6 +72,8 @@ export const PERMISSIONS = {
   VIDEO_STUDY_USE: "video-study:use",
   // What the backend's instructor role carries: an account holding it teaches.
   TEACH: "course:create",
+  CAPTION_SOURCE_MANAGE: "caption-source:manage",
+  CAPTION_KEY_MANAGE: "caption-source-key:manage",
   SETTINGS_READ: "settings:read",
   SETTINGS_WRITE: "settings:write",
   MAINTENANCE_MANAGE: "platform.maintenance:manage",
@@ -91,4 +93,5 @@ export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
   PERMISSIONS.USER_READ,
   PERMISSIONS.AUDIT_READ,
   PERMISSIONS.MAINTENANCE_MANAGE,
+  PERMISSIONS.CAPTION_SOURCE_MANAGE,
 ];

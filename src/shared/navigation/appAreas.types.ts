@@ -1,5 +1,6 @@
 import type shell from "@/i18n/messages/en/shell.json";
 import type { Permission } from "@/entities/auth/auth.constants";
+import type { MockDomain } from "@/mocks/domains";
 import type { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import type { AREA_IDS, NAV_ICON_KEYS, NAV_MODES } from "./appAreas.constants";
 
@@ -25,6 +26,8 @@ export type NavItemDef = {
   /** Other paths whose pages belong to this entry though their URL sits elsewhere (and everything below them). */
   alsoMatches?: readonly string[];
   hasDot?: boolean;
+  /** The backend domain the entry's screen reads: mocked, the screen shows sample data. */
+  mockDomain?: MockDomain;
 };
 
 export type NavGroupDef = {
@@ -39,7 +42,12 @@ export type NavGroupDef = {
 };
 
 /** A URL prefix and the release flag that opens it; `null` means always open. */
-export type RouteRule = { prefix: string; feature: ReleaseFeatureKey | null };
+export type RouteRule = {
+  prefix: string;
+  feature: ReleaseFeatureKey | null;
+  /** The screens below have no backend at all, so they show sample data whatever is mocked. */
+  isSampleOnly?: boolean;
+};
 
 export type AreaDef = {
   id: AreaId;
