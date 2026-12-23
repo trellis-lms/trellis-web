@@ -15,10 +15,3 @@ function git(...args) {
 }
 git("init", "--quiet");
 git("fetch", "--depth=1", "https://github.com/" + repository + ".git", schemaRevision);
-git(
-  "restore",
-  "--source=" + schemaRevision,
-  "--worktree",
-  "contracts/codegen/typescript/package.json",
-  "contracts/codegen/typescript/pnpm-lock.yaml",
-);

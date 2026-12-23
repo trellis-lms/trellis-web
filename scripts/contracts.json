@@ -1,9 +1,9 @@
 {
-  "$comment": "The API contract package this app is written against (decision T22). trellis-backend's pipeline generates the OpenAPI client and the GraphQL schema. Web generates its own UI operation types. `npm run contracts:check` reads this file.",
+  "$comment": "The API contract package this app is written against (decision T22). trellis-backend's pipeline generates the OpenAPI client. `npm run contracts:check` reads this file.",
   "package": "@trellis/contracts",
   "version": "0.1.0",
   "published": false,
   "generatedDirs": ["src/shared/api/generated"],
   "schemaRepository": "trellis-lms/trellis-backend",
-  "schemaRevision": "c4d30c27baa6310cb49f017f72ff6c5331182946"
+  "schemaRevision": "4726a764884337fa59fc31bdd01b479823bce3a5"
 }

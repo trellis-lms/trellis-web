@@ -18,7 +18,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { NotificationSeverityBadge } from "../components/NotificationSeverityBadge";
 import { TrailName } from "@/shared/navigation/TrailName";
 
-/** Detail screen over the GraphQL read model (notification + publication stats in one request). */
+/** Detail screen: the notice and its publication statistics. */
 export function NotificationDetailPage({ notificationCode }: { notificationCode: string }) {
   const t = useTranslations("notification.detail");
   const tAll = useTranslations();

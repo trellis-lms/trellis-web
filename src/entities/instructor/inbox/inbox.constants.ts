@@ -8,6 +8,8 @@ export const INBOX_KINDS = {
   NEW_MESSAGE: "newMessage",
   /** A notice the platform admins posted to everyone (or to staff). */
   NOTICE: "notice",
+  /** A kind the backend sends that this build does not know yet. */
+  OTHER: "other",
 } as const;
 export type InboxKind = (typeof INBOX_KINDS)[keyof typeof INBOX_KINDS];
 

@@ -47,7 +47,8 @@
       "resultReleased": "Result released: {subject}",
       "newMessage": "{detail, select, direct {{subject} sent you a message} other {{subject} sent a message in {context}}}",
       "reminder": "Your teacher reminds you to do: {subject}",
-      "notice": "Announcement: {subject}"
+      "notice": "Announcement: {subject}",
+      "other": "New notification: {subject}"
     },
     "readLabel": "Read state",
     "kindLabel": "Kind",
@@ -63,7 +64,8 @@
       "resultReleased": "Result released",
       "newMessage": "New message",
       "reminder": "Reminders from teachers",
-      "notice": "Announcements"
+      "notice": "Announcements",
+      "other": "Other notifications"
     },
     "groups": {
       "today": "Today",
@@ -72,8 +74,13 @@
     },
     "noneUnread": "You have read everything.",
     "emptyNote": "New assignments, results and hand-ins will show up here.",
-    "pageNoteStudent": "Your assignments, results and reminders from your teacher.",
-    "pageNoteTeacher": "Students who joined and hand-ins waiting for grading."
+    "pageNoteStudent": "What's new for you: assignments, hand-ins, results and reminders.",
+    "pageNoteTeacher": "Students who joined and hand-ins waiting for grading.",
+    "bellUnreadMore": "Notifications, more than {count} unread",
+    "loadMore": "Load more",
+    "errorTitle": "Notifications could not be loaded",
+    "partialTitle": "The latest notifications could not be loaded",
+    "announcements": "Announcements"
   },
   "admin": {
     "title": "Manage notices",

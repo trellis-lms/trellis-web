@@ -8,7 +8,6 @@ test-results/
 coverage/
 next-env.d.ts
 src/shared/api/generated/
-src/shared/graphql/generated/
 src/styles/trellis.css
 src/styles/trellis.js
 src/styles/trellis.d.ts

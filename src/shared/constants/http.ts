@@ -14,6 +14,7 @@ export const HTTP_HEADERS = {
   IDEMPOTENCY_KEY: "Idempotency-Key",
   IF_MATCH: "If-Match",
   FORWARDED_FOR: "X-Forwarded-For",
+  ACCEL_BUFFERING: "X-Accel-Buffering",
   /** Names the preview lens a request runs under; sent only by calls made inside a preview. */
   PREVIEW: "Trellis-Preview",
 } as const;
@@ -35,6 +36,7 @@ export const MEDIA_TYPES = {
   PROBLEM_JSON: "application/problem+json",
   /** Matches `application/json`, `application/problem+json` and any `; charset=` suffix. */
   JSON_SUBTYPE: "json",
+  EVENT_STREAM: "text/event-stream",
 } as const;
 
 /** `Authorization: Bearer <token>`: the prefix, including its space. */
@@ -81,6 +83,8 @@ export const PROBLEM_TYPES = {
 /** Error codes of the platform edge that every screen must know, whichever entity made the call. */
 export const PLATFORM_ERROR_CODES = {
   MAINTENANCE_MODE: "MAINTENANCE_MODE",
+  /** A write under "preview as student": the backend refuses it, and the screen has nothing to report. */
+  PREVIEW_READ_ONLY: "PREVIEW_READ_ONLY",
 } as const;
 
 /** Request headers the BFF reads to tell where a write came from and whether the hop is https. */

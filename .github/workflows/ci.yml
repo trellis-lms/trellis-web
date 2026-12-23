@@ -52,7 +52,6 @@ jobs:
         run: |
           export TRELLIS_BACKEND_DIR="$RUNNER_TEMP/trellis-backend-contracts"
           node scripts/fetch-contract-inputs.mjs
-          (cd "$TRELLIS_BACKEND_DIR/contracts/codegen/typescript" && npx --yes "$(node -p "require('./package.json').packageManager")" install --frozen-lockfile)
           echo "TRELLIS_BACKEND_DIR=$TRELLIS_BACKEND_DIR" >> "$GITHUB_ENV"
       - name: Check contracts and source
         run: |

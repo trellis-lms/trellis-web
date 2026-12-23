@@ -6,21 +6,20 @@ import {
   publishNotification,
   updateNotification,
 } from "@/shared/api/generated/notification";
+import { get } from "@/shared/api/http";
 import { HTTP_HEADERS } from "@/shared/constants/http";
-import { executeGraphql } from "@/shared/graphql/executeGraphql";
-import { NotificationDetailDocument } from "./notification.graphql";
-import type { NotificationContent, NotificationDetail, NotificationListParams } from "./notification.types";
-import { NOTIFICATION_ERRORS } from "./notification.constants";
-import { ApiError } from "@/shared/api/apiError";
-import { HTTP_STATUS } from "@/shared/constants/http";
+import { NOTIFICATION_API } from "./notification.constants";
+import type {
+  NotificationContent,
+  NotificationDetail,
+  NotificationListParams,
+  NotificationStats,
+} from "./notification.types";
 
 /** A notice's version is its strong ETag, so `If-Match` is the version in quotes. */
 const ifMatch = (version: number) => `"${version}"`;
 
-/**
- * Thin wrappers over the generated clients: the REST list (generated from OpenAPI) and the GraphQL
- * detail read model. No caching, no UI.
- */
+/** Thin wrappers over the REST calls generated from OpenAPI. No caching, no UI. */
 export const notificationApi = {
   list: (
     { first, query, audience }: NotificationListParams,
@@ -43,19 +42,15 @@ export const notificationApi = {
   archive: (notificationCode: string, signal?: AbortSignal) =>
     archiveNotification(notificationCode, { signal }),
 
+  stats: (notificationCode: string, signal?: AbortSignal) =>
+    get<NotificationStats>(NOTIFICATION_API.STATS, { pathParams: { notificationCode }, signal }),
+
+  /** The detail screen needs both reads; either one failing fails the screen. */
   detail: async (notificationCode: string, signal?: AbortSignal): Promise<NotificationDetail> => {
-    const { notification } = await executeGraphql(
-      NotificationDetailDocument,
-      { code: notificationCode },
-      signal,
-    );
-    // The backend reports a hidden or missing notification as a NOT_FOUND error; a bare null means the same.
-    if (!notification) {
-      throw new ApiError("Notification not found", HTTP_STATUS.NOT_FOUND, {
-        status: HTTP_STATUS.NOT_FOUND,
-        code: NOTIFICATION_ERRORS.NOT_FOUND,
-      });
-    }
-    return notification;
+    const [view, stats] = await Promise.all([
+      notificationApi.view(notificationCode, signal),
+      notificationApi.stats(notificationCode, signal),
+    ]);
+    return { ...view, stats };
   },
 };

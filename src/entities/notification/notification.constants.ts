@@ -7,6 +7,7 @@ import { NotificationSummaryStatus } from "@/shared/api/generated/model/notifica
 export const NOTIFICATION_API = {
   LIST: "/api/notifications",
   DETAIL: "/api/notifications/:notificationCode",
+  STATS: "/api/notifications/:notificationCode/stats",
   PUBLISH: "/api/notifications/:notificationCode/publish",
   ARCHIVE: "/api/notifications/:notificationCode/archive",
 } as const;
@@ -32,7 +33,7 @@ export type NotificationAudience = (typeof NOTIFICATION_AUDIENCES)[keyof typeof 
 export const NOTIFICATION_STATUSES = NotificationSummaryStatus;
 export type NotificationStatus = (typeof NOTIFICATION_STATUSES)[keyof typeof NOTIFICATION_STATUSES];
 
-/** Backend `NotificationErrorCode` values (REST `code`, GraphQL `extensions.errorCode`). */
+/** Backend `NotificationErrorCode` values (problem `code`). */
 export const NOTIFICATION_ERRORS = {
   NOT_FOUND: "NOTIFICATION_NOT_FOUND",
   /** The status change is not allowed from the current status (409). */

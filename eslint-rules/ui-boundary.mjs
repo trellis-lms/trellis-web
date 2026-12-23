@@ -3,7 +3,7 @@ import path from "node:path";
 /**
  * local/ui-boundary: the design system (src/ui) cannot import app code. It must stay reusable
  * across products, so data and behaviour come in through props. Pattern from DataHub, where
- * alchemy-components may not import @app / @graphql.
+ * alchemy-components may not import app code.
  */
 const DEFAULTS = {
   uiDir: "src/ui",

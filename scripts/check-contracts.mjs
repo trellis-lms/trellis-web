@@ -1,6 +1,6 @@
 /**
  * Verify the backend-owned REST snapshot or published package pin. The companion
- * generate-operations.mjs check validates web-owned GraphQL operations against the backend schema.
+ * generate-operations.mjs check compares the committed REST types with the pinned backend commit.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -96,7 +96,7 @@ if (contracts.published) {
   console.log(
     `API contracts OK: using the committed client for ${contracts.package}@${contracts.version}, ` +
       `which trellis-backend has not published yet.\n` +
-      `  REST and GraphQL snapshots are checked against backend revision ${contracts.schemaRevision}. For REST package migration see ` +
+      `  The REST snapshot is checked against backend revision ${contracts.schemaRevision}. For REST package migration see ` +
       `scripts/check-contracts.mjs.`,
   );
 }

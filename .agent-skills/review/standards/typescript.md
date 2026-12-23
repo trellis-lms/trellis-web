@@ -293,7 +293,7 @@ instead of the app's constants, or returns 403 for a resource the caller may not
 - Flag it: mocks are typed with the generated types and answer 404 in that case.
 - Title: "Mock diverges from the contract"
 
-If a file under `src/shared/api/generated/`, `src/shared/graphql/generated/` or any
+If a file under `src/shared/api/generated/` or any
 `*.generated.ts` is edited, then:
 
 - Blocking. Change the source — which since decision T22 means a change in `trellis-backend` and a

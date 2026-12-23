@@ -68,7 +68,6 @@ export default tseslint.config(
       "next-env.d.ts",
       "src/**/*.generated.ts",
       "src/shared/api/generated/**",
-      "src/shared/graphql/generated/**",
       "src/styles/trellis.js",
       "src/styles/trellis.d.ts",
       "src/styles/trellis.variants.d.ts",

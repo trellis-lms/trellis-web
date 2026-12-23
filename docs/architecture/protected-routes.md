@@ -6,11 +6,6 @@ admin permission to `notification:manage`. The before/after inventory below reco
 guard refactor before that rename. Route constants now live in feature-specific files under
 `src/shared/constants/routes/`; authentication and the localized metadata helper are retained.
 
-The sibling backend checkout currently exports the older notice schema. Regenerating the
-notification GraphQL document against it fails with `Cannot query field "notification" on type
-"Query"`. The merge retains the generated notification snapshots from the incoming branch.
-Contract generation requires a backend checkout with the matching notification contract.
-
 All paths below have a locale prefix (`vi`, `en` or `zh`). Route groups do not change URLs.
 
 ## Before and after
@@ -91,8 +86,7 @@ menu, and `ui/layout/ContentPanel`, which holds the page and its single `<main>`
 
 ## Data and security boundaries
 
-Courses are retired in the web (the backend course module is untouched). Ordinary reads and commands continue through REST; composed
-notice reads retain selective GraphQL.
+Courses are retired in the web (the backend course module is untouched). Reads and commands continue through REST.
 
 RequireAuth is a client UX guard. The current session is stored in localStorage, unavailable to
 server layouts or proxy.ts. The proxy continues locale routing only. The shared guard does not
