@@ -82,6 +82,8 @@ import type { ExamText } from "./useExamText";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 const PANES = { EXAM: "exam", TEXT: "text" } as const;
+/** What each phone-width tab controls, for assistive technology. */
+const PANE_IDS = { exam: "exam-pane-outline", text: "exam-pane-source" } as const;
 type Pane = (typeof PANES)[keyof typeof PANES];
 const TEMPLATE_ORDER = [Q.SINGLE, Q.MULTIPLE, Q.TRUE_FALSE, Q.FILL_BLANK, Q.ESSAY, FULL_TEMPLATE] as const;
 const SYNTAX_ROWS = [
@@ -567,8 +569,8 @@ export function ExamTextWorkspace({
               layout={EXAM_PRESENTATION.FILL}
               role="tablist"
             >
-              <Tab value={PANES.EXAM} label={t("tabs.exam")} />
-              <Tab value={PANES.TEXT} label={t("tabs.text")} />
+              <Tab value={PANES.EXAM} label={t("tabs.exam")} panelId={PANE_IDS.exam} />
+              <Tab value={PANES.TEXT} label={t("tabs.text")} panelId={PANE_IDS.text} />
             </TabList>
           </div>
 
@@ -579,6 +581,7 @@ export function ExamTextWorkspace({
             className="flex min-h-0 flex-1"
           >
             <section
+              id={PANE_IDS.exam}
               aria-label={t("outline.label")}
               className={cn(
                 "min-h-0 min-w-0 flex-1 flex-col bg-surface-sunken lg:flex lg:flex-none lg:basis-(--exam-split)",
@@ -671,6 +674,7 @@ export function ExamTextWorkspace({
             </div>
 
             <section
+              id={PANE_IDS.text}
               aria-label={t("editor.label")}
               className={cn(
                 "min-h-0 min-w-0 flex-1 flex-col lg:flex",

@@ -10,6 +10,7 @@ import { INTL_LOCALES, LOCALES, routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/ui/lib/cn";
 import { THEME_INIT_SCRIPT } from "@/shared/lib/theme";
 import { inter, jetBrainsMono } from "./_components/fonts";
+import { InlineScript } from "./_components/InlineScript";
 import { ZhFontLoader } from "./_components/ZhFontLoader";
 import { Providers } from "./_components/Providers";
 
@@ -53,7 +54,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <InlineScript html={THEME_INIT_SCRIPT} />
       </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-fg">
         <NextIntlClientProvider>
