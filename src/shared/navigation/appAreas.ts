@@ -1,5 +1,5 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
-import { isAssessmentMocked, MOCK_DOMAIN } from "@/mocks/domains";
+import { isAssessmentMocked, isClassesMocked, MOCK_DOMAIN } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -17,14 +17,22 @@ const FIXTURE = NAV_MODES.FIXTURE;
  * The studio screens that call the API stay open while the rest of the studio is unreleased. Mocked,
  * they are sample screens like their neighbours and follow the studio gate.
  */
-const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = isAssessmentMocked()
+const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
+  ...(isAssessmentMocked()
+    ? []
+    : [
+        { prefix: STUDIO_ROUTES.studioAssessments, feature: null },
+        { prefix: STUDIO_ROUTES.studioQuestionBank, feature: null },
+        // Importing still writes to the sample store.
+        { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" as const },
+      ]),
+  ...(isClassesMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioCohorts, feature: null }]),
+];
+
+/** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
+const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = isClassesMocked()
   ? []
-  : [
-      { prefix: STUDIO_ROUTES.studioAssessments, feature: null },
-      { prefix: STUDIO_ROUTES.studioQuestionBank, feature: null },
-      // Importing still writes to the sample store.
-      { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" },
-    ];
+  : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }];
 
 /**
  * The one answer to "which areas exist, who may enter them, and which are released". The header,
@@ -44,6 +52,7 @@ export const APP_AREAS: readonly AreaDef[] = [
       { prefix: VIDEO_STUDY_ROUTES.library, feature: "video" },
       { prefix: NOTIFICATION_ROUTES.notifications, feature: null },
       { prefix: AUTH_ROUTES.account, feature: null },
+      ...INTEGRATED_LEARNER_ROUTES,
     ],
     groups: [
       {

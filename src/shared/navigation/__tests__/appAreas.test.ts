@@ -71,9 +71,11 @@ describe("the area registry", () => {
       group.items.map((item) => item.href),
     );
 
-    // A default build releases video only; the `/learn` entries must stay hidden.
+    // A default build releases video only; of `/learn`, only the classes that run on the API show.
     expect(hrefs).toContain(VIDEO_STUDY_ROUTES.library);
-    expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn))).toEqual([]);
+    expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn))).toEqual([
+      LEARNING_ROUTES.myClasses,
+    ]);
   });
 
   it("lands a signed-in user on an open entry", () => {
