@@ -150,7 +150,7 @@ and `learning/hooks/useDurationLabel`); it never reaches into another feature's 
 
 ```text
 component -> entity hook (<d>.queries.ts) -> entity api (<d>.api.ts)
-          -> generated client (shared/api/generated, shared/graphql/executeGraphql) -> http (shared/api/http.ts)
+          -> generated client (shared/api/generated) -> http (shared/api/http.ts)
 ```
 
 - `http.ts` is the only caller of `fetch` in client code (lint: `local/no-raw-fetch`; the server side is
@@ -172,22 +172,19 @@ component -> entity hook (<d>.queries.ts) -> entity api (<d>.api.ts)
 - Paged responses of the real backend are keyset pages, `CursorPage<T>` (`items`, `nextCursor`,
   `hasNext`; request with `first` + `after`). Use `useInfiniteQuery` and a "load more" control: there
   is no page number or total. `Page<T>` (0-based `page`) remains for offset endpoints (admin tables).
-- Writes, integrations and simple resource reads use REST. Composed screen read models may use GraphQL
-  (`/api/graphql`, typed documents next to the entity, e.g. `entities/notification/notification.graphql.ts`).
+- REST is the only transport. A screen that needs two resources reads them in parallel in `<d>.api.ts`.
 
 ## API contracts (decision T22)
 
-`contracts/` belongs to `trellis-backend`. This repo generates the UI operation types. This repo
+`contracts/` belongs to `trellis-backend`. This repo
 will install it at a pinned, exact version and never copies a schema: `@trellis/contracts`, no `^`.
 The version this app is written against is in `scripts/contracts.json`, checked by
 `npm run contracts:check`. Future registry credentials stay in the environment.
 
-**Until the package exists**, generated output stays committed under `src/shared/api/generated/` and
-`src/shared/graphql/generated/`; `npm run contracts:generate` (backend checkout alongside) rebuilds it.
+**Until the package exists**, generated output stays committed under `src/shared/api/generated/`;
+`npm run contracts:generate` (backend checkout alongside) rebuilds it.
 
 - **Never edit generated files**, in either state. They are excluded from ESLint and Prettier.
-- A `graphql(...)` document in an entity is an input to the web generator. Keep UI operation
-  generation in web when switching to the published schema.
 - Generated REST functions go through `apiRequest` -> `http.ts`; pass React Query's signal as the
   last argument (`{ signal }`).
 - Entities re-export the generated shapes under domain names and take enum values from the generated
@@ -246,7 +243,7 @@ set `run_tests=false`. No images/packages are published or deployed. Tool versio
 pages built like `notification.handlers.ts`, and `guard(request, path, permission?)` for auth (it reads the
 mock session stand-in, not a header; see [mock mode and the session](docs/guide/mock-session.md)). A resource
 the caller may not see (another user's, or a STAFF notice for a non-staff reader) answers **404, not
-403**. The notice domain also mocks `POST /api/graphql` for its composed detail document. Mocks use the same
+403**. Mocks use the same
 constants as the app, never bare literals. Sample accounts: `mocks/auth.seed.ts` (the member has
 `notification:read`; the admin also `notification:read-staff` and `notification:manage`).
 

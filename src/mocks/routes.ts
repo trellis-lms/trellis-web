@@ -18,4 +18,6 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes],
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
+  // No HTTP handlers: the mocked inbox is derived from the sample store (entities/instructor/inbox).
+  [MOCK_DOMAIN.INBOX]: [],
 };

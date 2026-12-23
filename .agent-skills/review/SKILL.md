@@ -35,7 +35,7 @@ git diff --stat --cached           # staged
 
 In scope: `src/`, `e2e/`, `eslint-rules/`, `scripts/`, the config files at the root.
 
-Out of scope: `src/shared/api/generated/`, `src/shared/graphql/generated/` and anything else
+Out of scope: `src/shared/api/generated/` and anything else
 ending `.generated.ts` — they carry a generated header and are excluded from lint and Prettier.
 A hand edit to one of them **is** a finding ("Generated file edited by hand").
 

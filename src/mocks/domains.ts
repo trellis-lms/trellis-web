@@ -9,6 +9,8 @@ export const MOCK_DOMAIN = {
   VIDEO: "video",
   MAINTENANCE: "maintenance",
   IDENTITY_ADMIN: "identityAdmin",
+  /** Each person's own notifications. Mocked, the bell derives them from the sample store. */
+  INBOX: "inbox",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -23,6 +25,14 @@ const LIST_SEPARATOR = ",";
  */
 export function mockAutoSignIn(raw = process.env.NEXT_PUBLIC_MOCK_AUTO_SIGN_IN): boolean {
   return raw?.trim() === MOCK_ALL && mockedDomains().has(MOCK_DOMAIN.AUTH);
+}
+
+/**
+ * Whether the inbox stays derived from the sample store. A mock sign-in carries no token the backend
+ * would accept (its refusal would even sign the mock session out), so a mocked auth keeps it mocked.
+ */
+export function isInboxMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.INBOX) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /**

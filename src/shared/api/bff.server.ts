@@ -112,6 +112,18 @@ export function passThrough(upstream: Response, body: BodyInit | null = upstream
   });
 }
 
+/**
+ * A server-sent event stream handed to the browser as it arrives. `no-transform` keeps Next's and a
+ * CDN's compression from holding events back; `X-Accel-Buffering` tells an nginx in front not to.
+ */
+export function passThroughStream(upstream: Response): Response {
+  const response = passThrough(upstream);
+  if (!response.headers.get(HTTP_HEADERS.CONTENT_TYPE)?.startsWith(MEDIA_TYPES.EVENT_STREAM)) return response;
+  response.headers.set(HTTP_HEADERS.CACHE_CONTROL, "no-cache, no-transform");
+  response.headers.set(HTTP_HEADERS.ACCEL_BUFFERING, "no");
+  return response;
+}
+
 /** The `code` of a problem body, or undefined when the body is not one (a proxy error page). */
 export function errorCodeOf(text: string): string | undefined {
   try {
@@ -180,7 +192,25 @@ type BackendCall = {
   body?: BodyInit | null;
   /** Sent as `Authorization: Bearer`; the only way a token reaches the backend. */
   accessToken?: string;
+  /**
+   * The answer is an open stream: the timeout covers only the wait for its headers, and the backend
+   * call is dropped when the browser goes away.
+   */
+  isStream?: boolean;
 };
+
+type CallLimit = { signal: AbortSignal; headersArrived: () => void };
+
+/** `AbortSignal.timeout` would also cut a stream's body off, so a stream gets its own limit. */
+function callLimit(request: NextRequest, isStream: boolean): CallLimit {
+  if (!isStream) return { signal: AbortSignal.timeout(PROXY_TIMEOUT_MS), headersArrived: () => {} };
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  const timer = setTimeout(abort, PROXY_TIMEOUT_MS);
+  request.signal.addEventListener("abort", abort, { once: true });
+  if (request.signal.aborted) abort();
+  return { signal: controller.signal, headersArrived: () => clearTimeout(timer) };
+}
 
 /**
  * One call to the backend with the browser's headers minus the dropped ones. Answers a problem
@@ -208,6 +238,7 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
   const hasBody = call.body !== undefined && call.body !== null;
   if (!hasBody) headers.delete(HTTP_HEADERS.CONTENT_TYPE);
 
+  const limit = callLimit(request, call.isStream === true);
   try {
     return await fetch(target, {
       method: call.method,
@@ -217,10 +248,12 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
       ...(hasBody && call.body instanceof ReadableStream ? { duplex: "half" } : {}),
       redirect: "manual",
       cache: "no-store",
-      signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
+      signal: limit.signal,
     } as RequestInit);
   } catch {
     return problem(HTTP_STATUS.BAD_GATEWAY, PROXY_ERRORS.UNREACHABLE, "Backend unreachable.", instance);
+  } finally {
+    limit.headersArrived();
   }
 }
 

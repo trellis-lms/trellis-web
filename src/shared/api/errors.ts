@@ -11,7 +11,7 @@ import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 /**
  * Turning any thrown value into a message the user may see.
  *
- * Rule (taken from DataHub's handleGraphQLError): the server's own text is shown only for a
+ * Rule (taken from DataHub's error handling): the server's own text is shown only for a
  * validation problem, whose detail is written for the user. Every other message may carry
  * server internals, so it is replaced by copy chosen from the error code or the HTTP status.
  */

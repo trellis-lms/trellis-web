@@ -30,7 +30,7 @@ Trellis is three repos (decision T21); this one holds only the frontend.
 | `trellis-ai`      | Python: RAG, Kafka workers, the backend SDK and the `trellis` CLI                                                           |
 
 The API contract is not copied between repos. The backend's pipeline generates the OpenAPI client
-and the GraphQL types and publishes them as the npm package `@trellis/contracts`, which this repo
+and publishes it as the npm package `@trellis/contracts`, which this repo
 installs at a pinned version (decision T22, see [AGENTS.md](AGENTS.md) "API contracts").
 
 ## Quick start

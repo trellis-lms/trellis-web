@@ -47,7 +47,8 @@
       "resultReleased": "Đã có kết quả: {subject}",
       "newMessage": "{detail, select, direct {{subject} đã gửi tin nhắn cho bạn} other {{subject} đã gửi tin nhắn trong {context}}}",
       "reminder": "Giáo viên nhắc bạn làm bài: {subject}",
-      "notice": "Thông báo chung: {subject}"
+      "notice": "Thông báo chung: {subject}",
+      "other": "Bạn có thông báo mới: {subject}"
     },
     "readLabel": "Trạng thái đọc",
     "kindLabel": "Loại thông báo",
@@ -63,7 +64,8 @@
       "resultReleased": "Kết quả đã công bố",
       "newMessage": "Tin nhắn mới",
       "reminder": "Lời nhắc của giáo viên",
-      "notice": "Thông báo chung"
+      "notice": "Thông báo chung",
+      "other": "Thông báo khác"
     },
     "groups": {
       "today": "Hôm nay",
@@ -72,8 +74,13 @@
     },
     "noneUnread": "Bạn đã đọc hết thông báo.",
     "emptyNote": "Khi có bài mới, kết quả hay bài nộp, thông báo sẽ hiện ở đây.",
-    "pageNoteStudent": "Bài được giao, kết quả và lời nhắc của giáo viên.",
-    "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm."
+    "pageNoteStudent": "Những việc mới dành cho bạn: bài được giao, bài nộp, kết quả và lời nhắc.",
+    "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm.",
+    "bellUnreadMore": "Thông báo, hơn {count} chưa đọc",
+    "loadMore": "Tải thêm",
+    "errorTitle": "Không tải được thông báo",
+    "partialTitle": "Chưa tải được dữ liệu mới nhất",
+    "announcements": "Thông báo chung"
   },
   "admin": {
     "title": "Quản lý thông báo",

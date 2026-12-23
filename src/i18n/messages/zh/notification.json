@@ -47,7 +47,8 @@
       "resultReleased": "成绩已公布：{subject}",
       "newMessage": "{detail, select, direct {{subject}给你发了一条消息} other {{subject}在{context}发了一条消息}}",
       "reminder": "老师提醒你完成：{subject}",
-      "notice": "公告：{subject}"
+      "notice": "公告：{subject}",
+      "other": "你有一条新通知：{subject}"
     },
     "readLabel": "阅读状态",
     "kindLabel": "类型",
@@ -63,7 +64,8 @@
       "resultReleased": "成绩已公布",
       "newMessage": "新消息",
       "reminder": "老师的提醒",
-      "notice": "公告"
+      "notice": "公告",
+      "other": "其他通知"
     },
     "groups": {
       "today": "今天",
@@ -72,8 +74,13 @@
     },
     "noneUnread": "所有通知都已读。",
     "emptyNote": "新作业、成绩和提交会显示在这里。",
-    "pageNoteStudent": "布置给你的作业、成绩和老师的提醒。",
-    "pageNoteTeacher": "加入班级的学生和待评分的提交。"
+    "pageNoteStudent": "与你有关的新动态：布置的作业、提交的作业、成绩和提醒。",
+    "pageNoteTeacher": "加入班级的学生和待评分的提交。",
+    "bellUnreadMore": "通知，超过 {count} 条未读",
+    "loadMore": "加载更多",
+    "errorTitle": "无法加载通知",
+    "partialTitle": "无法加载最新的通知",
+    "announcements": "公告"
   },
   "admin": {
     "title": "管理通知",

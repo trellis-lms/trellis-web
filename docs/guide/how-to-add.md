@@ -44,14 +44,14 @@ with `test.use({ user: USER_KEYS.ADMIN })`.
 
 ## API contracts (decision T22)
 
-**Web generates UI operation types.** `contracts/` belongs to `trellis-backend`, because the
-backend produces the OpenAPI document and the GraphQL schema. Its pipeline runs the generators and
+`contracts/` belongs to `trellis-backend`, because the
+backend produces the OpenAPI document. Its pipeline runs the generators and
 builds one npm package as an artifact; registry publication is deferred. This repo will install it at
 a pinned, exact version and never copies a schema.
 
 | Thing                               | Where it comes from                                                                  |
 | ----------------------------------- | ------------------------------------------------------------------------------------ |
-| Package                             | `@trellis/contracts` (OpenAPI client and GraphQL schema)                             |
+| Package                             | `@trellis/contracts` (OpenAPI client)                                                |
 | Registry                            | Deferred until backend package publication; current CI uses committed snapshots      |
 | Version this app is written against | `scripts/contracts.json`, checked by `npm run contracts:check`                       |
 | Credentials                         | No registry credential needed in current build CI; future tokens stay in environment |
@@ -62,11 +62,9 @@ semver, pinned exactly (`"@trellis/contracts": "0.1.0"`, no `^`), bumped when th
 a contract change.
 
 **Until the package exists**, the last generated output stays committed under
-`src/shared/api/generated/` (orval, mutator `shared/api/apiRequest.ts`) and
-`src/shared/graphql/generated/` (@graphql-codegen client-preset, `documentMode: string`) so the repo
-builds on its own. With the backend checkout alongside web and its pinned codegen tools installed,
-`npm run contracts:generate` generates the web operation types. `npm run contracts:check`
-validates documents against the exported schema and compares the generated output.
+`src/shared/api/generated/` (orval, mutator `shared/api/apiRequest.ts`) so the repo builds on its own.
+With the backend checkout alongside web, `npm run contracts:generate` copies the REST types of the
+pinned commit, and `npm run contracts:check` compares them.
 
 **What flips when the package is published** (the full list is at the top of
 `scripts/check-contracts.mjs`): add the dependency, delete the REST snapshot directory, repoint the
@@ -75,15 +73,9 @@ REST snapshot directory from `.prettierignore` and `eslint.config.mjs`. From the
 `npm run contracts:check` compares the pin, the installed package and `scripts/contracts.json`.
 
 - **Never edit generated files**, in either state. They are excluded from ESLint and Prettier.
-- A `graphql(...)` document in an entity (`entities/notification/notification.graphql.ts`) is an input to the
-  web generator. Keep UI operation generation in web when switching to the published schema.
 - Generated REST functions call `apiRequest` -> `http.ts`, so the token, refresh, `ApiError` and the
   BFF path apply unchanged; pass React Query's signal as the last argument (`{ signal }`).
-- GraphQL documents are plain strings (no graphql-js in the bundle) run by
-  `shared/graphql/executeGraphql.ts`, which turns `errors[0].extensions` into an `ApiError`
-  (`extensions.code` -> HTTP-like status, so NOT_FOUND hits the 404 screen; `extensions.errorCode`
-  -> `ApiError.code`, the same code REST returns).
-- Entities re-export the generated shapes under domain names (`NotificationSummary`, `NotificationDetail`) and take
+- Entities re-export the generated shapes under domain names (`NotificationListItem`, `NotificationView`) and take
   enum values from the generated `as const` objects (`NOTIFICATION_AUDIENCES = NotificationSummaryAudience`), so
   a contract change breaks the build instead of drifting. Mocks build their responses from the same
   types.

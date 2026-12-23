@@ -9,25 +9,15 @@ import {
   NOTIFICATION_STATUSES,
   NOTIFICATION_TITLE_MAX,
 } from "@/entities/notification/notification.constants";
-import { NotificationDetailDocument } from "@/entities/notification/notification.graphql";
 import type {
   NotificationContent,
-  NotificationDetail,
   NotificationPage,
   NotificationListItem,
   NotificationView,
+  NotificationStats,
 } from "@/entities/notification/notification.types";
 import { HTTP_HEADERS, HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
-import type {
-  NotificationDetailQuery,
-  NotificationDetailQueryVariables,
-} from "@/shared/graphql/generated/graphql";
-import {
-  GRAPHQL_ENDPOINT,
-  GRAPHQL_ERROR_CODES,
-  type GraphqlResponse,
-} from "@/shared/graphql/graphql.constants";
 import type { SeedUser } from "./auth.seed";
 import { guard } from "./guard";
 import { SEED_NOTIFICATIONS, type StoredNotification } from "./notification.seed";
@@ -35,8 +25,6 @@ import { json, problem, type MockRoute } from "./router";
 
 const DEFAULT_FIRST = 20;
 const MAX_FIRST = 100;
-/** Field of the GraphQL detail query, used as the error `path`. */
-const NOTIFICATION_FIELD = "notification";
 const VALIDATION_FAILED = "VALIDATION_FAILED";
 /** Codes of the mock's own notices; the real backend mints them (`NotificationCode`). */
 const MOCK_CODE_PREFIX = "NT-MOCK-";
@@ -77,15 +65,10 @@ const toListItem = (notification: StoredNotification): NotificationListItem => (
 
 const toView = ({ authorId: _authorId, publishCount: _publishCount, ...view }: StoredNotification) => view;
 
-const toDetail = (notification: StoredNotification): NotificationDetail => ({
-  code: notification.code,
-  title: notification.title,
-  body: notification.body,
-  severity: notification.severity,
-  audience: notification.audience,
-  status: notification.status,
-  publishedAt: notification.publishedAt ?? null,
-  stats: { publishCount: notification.publishCount, lastPublishedAt: notification.publishedAt ?? null },
+const toStats = ({ publishCount, publishedAt }: StoredNotification): NotificationStats => ({
+  publishCount,
+  firstPublishedAt: publishedAt,
+  lastPublishedAt: publishedAt,
 });
 
 /** Opaque to the client like the real HMAC cursor; here just the offset of the next row. */
@@ -148,21 +131,6 @@ function store(next: StoredNotification): NotificationView {
   return toView(next);
 }
 
-function graphqlNotFound(code: string): GraphqlResponse<NotificationDetailQuery> {
-  return {
-    data: { notification: null },
-    errors: [
-      {
-        message: `Notification ${code} not found`,
-        path: [NOTIFICATION_FIELD],
-        extensions: { code: GRAPHQL_ERROR_CODES.NOT_FOUND, errorCode: NOTIFICATION_ERRORS.NOT_FOUND },
-      },
-    ],
-  };
-}
-
-type GraphqlRequestBody = { query?: string; variables?: Partial<NotificationDetailQueryVariables> };
-
 export const notificationRoutes: MockRoute[] = [
   {
     method: HTTP_METHODS.GET,
@@ -202,6 +170,16 @@ export const notificationRoutes: MockRoute[] = [
         return notFound(path);
       }
       return json(toView(notification));
+    },
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: NOTIFICATION_API.STATS,
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.NOTIFICATION_READ);
+      if ("error" in auth) return auth.error;
+      const notification = findVisible(params.notificationCode, auth.user);
+      return notification ? json(toStats(notification)) : notFound(path);
     },
   },
   {
@@ -313,29 +291,6 @@ export const notificationRoutes: MockRoute[] = [
           updatedAt: now,
         }),
       );
-    },
-  },
-  {
-    // The mock GraphQL endpoint knows the notification detail document only; that is all the UI sends.
-    method: HTTP_METHODS.POST,
-    pattern: GRAPHQL_ENDPOINT,
-    handler: async ({ request, path }) => {
-      const auth = guard(request, path, PERMISSIONS.NOTIFICATION_READ);
-      if ("error" in auth) return auth.error;
-      const body = (await request.json()) as GraphqlRequestBody;
-      if (body.query !== NotificationDetailDocument.toString()) {
-        return json({
-          errors: [
-            { message: "Unknown operation (mock)", extensions: { code: GRAPHQL_ERROR_CODES.BAD_REQUEST } },
-          ],
-        });
-      }
-      const code = String(body.variables?.code ?? "");
-      const notification = findVisible(code, auth.user);
-      const response: GraphqlResponse<NotificationDetailQuery> = notification
-        ? { data: { notification: toDetail(notification) } }
-        : graphqlNotFound(code);
-      return json(response);
     },
   },
 ];

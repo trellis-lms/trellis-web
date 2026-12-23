@@ -62,10 +62,9 @@ asked back. They apply when backend work starts; the mock comes first.
    - **Caption first policy:** the free YouTube source first, then Dami Studio (owner's choice),
      capped at $0.16 a day. Supadata stays on at 3 calls a day, its free plan. Streamers and deAPI stay
      off until the metrics show captions are missing.
-   - **Inbox retention:**
-     - a reminder disappears when its work closes or is done;
-     - other items are kept 90 days after they are read;
-     - nothing is kept for guests.
+   - **Inbox retention** (changed by the owner on 2026-12-23): inbox items are never removed
+     automatically, reminders included; a reminder whose work is closed or done stays as history.
+     Nothing is kept for guests.
    - **Backend tests:** tests for authorization, score visibility (released only), attempt limits,
      grading and the shared FSRS and attempt-order vectors, because a regression there is costly and
      silent. No UI feature tests.
