@@ -1,13 +1,16 @@
 "use client";
 
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMe } from "@/entities/auth/auth.queries";
+import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
+import { useCan, useMe } from "@/entities/auth/auth.queries";
 import { useNotifications } from "@/entities/notification/notification.queries";
 import { Link } from "@/i18n/navigation";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
+import { isSampleDataHref } from "@/shared/navigation/appAreas.utils";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import {
@@ -26,13 +29,25 @@ import { cn } from "@/ui/lib/cn";
 const AREAS = [
   { key: "users", href: ADMIN_ROUTES.users, icon: Users, tile: "bg-tint-amber" },
   { key: "roles", href: ADMIN_PREVIEW_ROUTES.roles, icon: ShieldCheck, tile: "bg-tint-mint" },
-  { key: "captions", href: ADMIN_PREVIEW_ROUTES.captionSources, icon: Clapperboard, tile: "bg-tint-rose" },
+  {
+    key: "captions",
+    href: ADMIN_ROUTES.captionSources,
+    icon: Clapperboard,
+    tile: "bg-tint-rose",
+    permission: PERMISSIONS.CAPTION_SOURCE_MANAGE,
+  },
   { key: "questions", href: ADMIN_PREVIEW_ROUTES.questions, icon: ListChecks, tile: "bg-info-subtle" },
   { key: "ai", href: ADMIN_PREVIEW_ROUTES.aiProviders, icon: Sparkles, tile: "bg-tint-mint" },
   { key: "operations", href: ADMIN_PREVIEW_ROUTES.health, icon: Signal, tile: "bg-info-subtle" },
   { key: "audit", href: ADMIN_PREVIEW_ROUTES.audit, icon: History, tile: "bg-tint-amber" },
   { key: "settings", href: ADMIN_PREVIEW_ROUTES.settings, icon: Settings, tile: "bg-tint-rose" },
-] as const satisfies readonly { key: string; href: string; icon: LucideIcon; tile: string }[];
+] as const satisfies readonly {
+  key: string;
+  href: string;
+  icon: LucideIcon;
+  tile: string;
+  permission?: Permission;
+}[];
 
 /** One class per position: Tailwind only generates class names it can read in the source. */
 const STAGGER = [
@@ -46,14 +61,20 @@ const STAGGER = [
   "stagger-8",
 ];
 
-/** The management areas exist only as sample-data screens, so a real backend does not link to them. */
-const AVAILABLE_AREAS = AREAS.filter((area) => isReleaseRouteAvailable(area.href));
-const HAS_PREVIEW_AREAS = AVAILABLE_AREAS.length > 0;
+const AVAILABLE_AREAS = AREAS.filter((area) => isReleaseRouteAvailable(area.href)).map((area) => ({
+  ...area,
+  isSample: isSampleDataHref(area.href),
+}));
 const LATEST_COUNT = 4;
 
 export function AdminHomeDashboard() {
   const t = useTranslations("admin.dashboard");
   const me = useMe();
+  const { canAny } = useCan();
+  const areas = AVAILABLE_AREAS.filter((area) => !("permission" in area) || canAny([area.permission]));
+  const hasAreas = areas.length > 0;
+  // One sentence when it is true of every card; in a mix, each sample card says so itself.
+  const isAllSample = hasAreas && areas.every((area) => area.isSample);
   const latest = useNotifications({ first: LATEST_COUNT });
   const notifications = latest.data?.pages[0]?.items ?? [];
 
@@ -63,13 +84,18 @@ export function AdminHomeDashboard() {
         <h1 className="text-2xl font-semibold text-fg md:text-3xl">
           {t("welcome", { name: me.data?.displayName ?? "" })}
         </h1>
-        {HAS_PREVIEW_AREAS ? <p className="mt-2 text-sm text-fg-muted">{t("intro")}</p> : null}
+        {hasAreas ? (
+          <p className="mt-2 text-sm text-fg-muted">
+            {t("intro")}
+            {isAllSample ? ` ${t("allSample")}` : null}
+          </p>
+        ) : null}
       </header>
 
-      {HAS_PREVIEW_AREAS ? (
+      {hasAreas ? (
         <section aria-label={t("sections")}>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {AVAILABLE_AREAS.map((area, index) => (
+            {areas.map((area, index) => (
               <li key={area.key} className={cn("animate-rise", STAGGER[index])}>
                 <Link
                   href={area.href}
@@ -85,6 +111,11 @@ export function AdminHomeDashboard() {
                   </span>
                   <h2 className="text-base font-semibold text-fg">{t(`areas.${area.key}.title`)}</h2>
                   <p className="text-sm text-fg-muted">{t(`areas.${area.key}.body`)}</p>
+                  {area.isSample && !isAllSample ? (
+                    <span className="self-start">
+                      <Badge variant="neutral" label={t("sample")} />
+                    </span>
+                  ) : null}
                   <span className="mt-auto flex items-center gap-1.5 text-sm font-semibold text-fg-brand">
                     {t("open")}
                     <Icon

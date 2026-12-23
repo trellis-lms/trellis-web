@@ -1,3 +1,4 @@
+import type { components } from "@/shared/api/generated/openapi";
 import type {
   CAPTION_CHANGE_KINDS,
   CAPTION_ERRORS,
@@ -12,6 +13,8 @@ import type {
   CAPTION_WARNINGS,
   MOVE_DIRECTIONS,
 } from "./captionSources.constants";
+
+export type Schemas = components["schemas"];
 
 export type CaptionSourceId = (typeof CAPTION_SOURCE_IDS)[keyof typeof CAPTION_SOURCE_IDS];
 export type CaptionSourceState = (typeof CAPTION_SOURCE_STATES)[keyof typeof CAPTION_SOURCE_STATES];
@@ -37,6 +40,8 @@ export type CaptionSourceSetting = {
 /** What the worker reports and what today's calls add up to. The admin never edits this. */
 export type CaptionSourceActivity = {
   id: CaptionSourceId;
+  /** False while the product has not built this source yet; it cannot be turned on. */
+  isAvailable: boolean;
   restingUntil: string | null;
   calls: number;
   successes: number;
@@ -47,7 +52,7 @@ export type CaptionSourceActivity = {
 export type CaptionProviderKey = {
   provider: CaptionProviderId;
   /** Null while no key is saved. */
-  saved: { lastFour: string; by: string; at: string } | null;
+  saved: { lastFour: string; by: string | null; at: string } | null;
   /** The provider refused this key; a new one clears it. */
   isRejected: boolean;
 };
@@ -65,25 +70,25 @@ export type CaptionKeyChange = {
   provider: CaptionProviderId;
 };
 export type CaptionChange = CaptionPolicyChange | CaptionKeyChange;
-export type CaptionHistoryEntry = { id: string; at: string; author: string; changes: CaptionChange[] };
+export type CaptionHistoryEntry = {
+  id: string;
+  at: string;
+  /** Null when the account is gone. */
+  author: string | null;
+  changes: CaptionChange[];
+};
 
 export type CaptionSourcesModel = {
   version: number;
   settings: CaptionSourceSetting[];
   activity: CaptionSourceActivity[];
   keys: CaptionProviderKey[];
-  /** Finished days, oldest first; today is still in `activity`. */
-  pastUsage: Record<CaptionProviderId, CaptionUsageDay[]>;
-  history: CaptionHistoryEntry[];
 };
 
-export type CaptionPolicySave = { expectedVersion: number; settings: CaptionSourceSetting[] };
-export type CaptionPolicyResult =
-  | { ok: true; model: CaptionSourcesModel }
-  /** A conflict carries the model another admin saved, so the page can offer to load it. */
-  | { ok: false; error: CaptionError; model?: CaptionSourcesModel };
+export type CaptionHistoryPage = { entries: CaptionHistoryEntry[]; nextCursor: string | undefined };
+/** Days per account, oldest first, today last. */
+export type CaptionUsageSeries = { provider: CaptionProviderId; days: CaptionUsageDay[] };
 
+export type CaptionPolicySave = { expectedVersion: number; settings: CaptionSourceSetting[] };
 /** `key: null` removes the saved key. */
 export type CaptionKeySave = { provider: CaptionProviderId; key: string | null };
-export type CaptionKeyResult =
-  { ok: true; model: CaptionSourcesModel } | { ok: false; error: CaptionKeyError };

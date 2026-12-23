@@ -1,5 +1,5 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
-import { isAssessmentMocked } from "@/mocks/domains";
+import { isAssessmentMocked, MOCK_DOMAIN } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -168,7 +168,7 @@ export const APP_AREAS: readonly AreaDef[] = [
     entry: ADMIN_ENTRY_PERMISSIONS,
     routes: [
       { prefix: SITE_ROUTES.admin, feature: null },
-      { prefix: P.root, feature: "adminPreview" },
+      { prefix: P.root, feature: "adminPreview", isSampleOnly: true },
     ],
     groups: [
       {
@@ -185,13 +185,22 @@ export const APP_AREAS: readonly AreaDef[] = [
             href: ADMIN_ROUTES.notifications,
             icon: "megaphone",
             permission: PERMISSIONS.NOTIFICATION_MANAGE,
+            mockDomain: MOCK_DOMAIN.NOTIFICATION,
           },
           {
             labelKey: "adminUsers",
             href: ADMIN_ROUTES.users,
             icon: "users",
             permission: PERMISSIONS.USER_READ,
+            mockDomain: MOCK_DOMAIN.IDENTITY_ADMIN,
             matchDescendants: true,
+          },
+          {
+            labelKey: "adminCaptions",
+            href: ADMIN_ROUTES.captionSources,
+            icon: "clapperboard",
+            permission: PERMISSIONS.CAPTION_SOURCE_MANAGE,
+            mockDomain: MOCK_DOMAIN.CAPTION_SOURCES,
           },
           {
             labelKey: "settings",
@@ -199,6 +208,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             matchDescendants: true,
             icon: "settings",
             permission: PERMISSIONS.MAINTENANCE_MANAGE,
+            mockDomain: MOCK_DOMAIN.MAINTENANCE,
           },
         ],
       },
@@ -217,7 +227,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminOperations", href: P.events, icon: "history", matchDescendants: true },
             { labelKey: "adminProviders", href: P.aiProviders, icon: "sparkles", matchDescendants: true },
             { labelKey: "adminRuns", href: P.aiRuns, icon: "listChecks", matchDescendants: true },
-            { labelKey: "adminCaptions", href: P.captionSources, icon: "clapperboard" },
             { labelKey: "adminQuestions", href: P.questions, icon: "bookOpen", matchDescendants: true },
             { labelKey: "adminDatasets", href: P.datasets, icon: "layers", matchDescendants: true },
           ] satisfies NavItemDef[]

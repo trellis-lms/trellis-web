@@ -41,6 +41,8 @@ export const SEED_USERS: readonly SeedUser[] = [
     password: "admin-pass",
     displayName: "Lan Chi",
     permissions: [
+      PERMISSIONS.CAPTION_SOURCE_MANAGE,
+      PERMISSIONS.CAPTION_KEY_MANAGE,
       PERMISSIONS.NOTIFICATION_READ,
       PERMISSIONS.NOTIFICATION_READ_STAFF,
       PERMISSIONS.NOTIFICATION_MANAGE,

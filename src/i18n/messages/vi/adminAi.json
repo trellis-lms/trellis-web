@@ -71,8 +71,8 @@
     "retryRun": "Tạo lần thử mới với cùng nguồn và mô hình đã ghi nhận, cần dự phòng chi phí mới. Lần thử trước vẫn nằm trong lịch sử; không tự xuất bản nội dung.",
     "cancelRun": "Tác vụ chờ có thể dừng trước khi xử lý. Nếu đã bắt đầu, vẫn có thể phát sinh phí và khoản dự phòng được giữ đến khi xác nhận chi phí. Dừng không xóa kết quả trước đó.",
     "startRun": "Chuyển tác vụ mẫu sang đang xử lý, đồng thời kiểm tra lại dịch vụ, mô hình được phép, hạn mức và trạng thái tạm dừng.",
-    "completeRun": "Tạo bản nháp mẫu và đối soát mức sử dụng mẫu. Bản nháp vẫn cần người duyệt, chưa được phê duyệt hay xuất bản.",
-    "failRun": "Ghi nhận lần thử mẫu thất bại. Phần việc đã thực hiện vẫn có thể có phí; không tạo kết quả được duyệt hoặc xuất bản.",
+    "completeRun": "Tạo bản nháp mẫu và đối soát mức sử dụng mẫu. Bản nháp vẫn cần người kiểm tra, chưa được chấp nhận hay xuất bản.",
+    "failRun": "Ghi nhận lần thử mẫu thất bại. Phần việc đã thực hiện vẫn có thể có phí; không tạo kết quả được chấp nhận hoặc xuất bản.",
     "reconcileUsage": "Xác nhận phí mẫu của tác vụ đã dừng, giải phóng phần dự phòng không dùng và cập nhật đúng một lần vào mục sử dụng hiện có."
   },
   "errors": {
@@ -109,7 +109,7 @@
   "pausedNote": "Tác vụ AI mới đang tạm dừng. Công việc đã bắt đầu vẫn có thể hoàn tất và phát sinh phí.",
   "budgetDescription": "Giữ công việc AI trong hạn mức được phép. Chi phí đã xác nhận và khoản dự phòng đều làm giảm ngân sách khả dụng.",
   "usageDescription": "Xem chi phí theo tác vụ và mục đích; tách khoản chờ xác nhận khỏi chi phí đã quyết toán.",
-  "runDescription": "Theo dõi tác vụ AI từ yêu cầu đến bản nháp còn cần người duyệt. Thử lại không phê duyệt hoặc xuất bản nội dung.",
+  "runDescription": "Theo dõi tác vụ AI từ yêu cầu đến bản nháp còn cần người kiểm tra. Thử lại không chấp nhận hoặc xuất bản nội dung.",
   "period": "Tháng minh họa: {period}",
   "exhaustedNote": "Không còn ngân sách cho tác vụ mới. Người có quyền cần kiểm tra hạn mức trước khi tiếp tục.",
   "reservationNote": "Khoản dự phòng chưa phải chi phí đã xác nhận. Tác vụ đã dừng có thể vẫn giữ dự phòng đến khi đối soát.",
@@ -120,8 +120,8 @@
   "awaitingCost": "Chưa được xác nhận",
   "runGuidance": {
     "queued": "Yêu cầu đang chờ, đã giữ dự phòng. Dịch vụ và ngân sách sẽ được kiểm tra lại trước khi xử lý.",
-    "running": "AI đang xử lý. Dừng có thể không ngăn phí nhà cung cấp; chưa có bản nháp nào được duyệt.",
-    "completed": "Đã có bản nháp để kiểm tra. Hoàn tất không có nghĩa nội dung đúng, được duyệt hoặc đã xuất bản.",
+    "running": "AI đang xử lý. Dừng có thể không ngăn phí nhà cung cấp; chưa có bản nháp nào được chấp nhận.",
+    "completed": "Đã có bản nháp để kiểm tra. Hoàn tất không có nghĩa nội dung đúng, được chấp nhận hoặc đã xuất bản.",
     "failed": "Chưa ghi nhận bản nháp hoàn tất. Hãy kiểm tra dịch vụ, nguồn và ngân sách trước khi thử lại.",
     "cancelled": "Lần thử đã dừng. Hãy kiểm tra chi phí trước khi thử lại; phần việc đã làm vẫn có thể tính phí."
   },
@@ -136,7 +136,7 @@
     "cancelled": "Đã dừng lần thử"
   },
   "draftTitle": "Kết quả nháp · cần kiểm tra",
-  "draftNote": "Kết quả AI là bản nháp. Người duyệt cần kiểm tra nguồn, độ chính xác và mức phù hợp trước khi phê duyệt hoặc xuất bản.",
+  "draftNote": "Kết quả AI là bản nháp. Người kiểm tra cần xem lại nguồn, độ chính xác và mức phù hợp trước khi chấp nhận hoặc xuất bản.",
   "approvedEvidence": "Thông tin xử lý được phép xem",
   "tools": {
     "sourceLookup": "Kiểm tra tài liệu nguồn",

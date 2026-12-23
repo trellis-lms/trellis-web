@@ -9,11 +9,11 @@ import { Switch } from "@astryxdesign/core/Switch";
 import {
   CAPTION_CURRENCY,
   CAPTION_LIMITS,
+  CAPTION_SOURCE_NAMES,
   CAPTION_SOURCE_STATES,
   MICROS_PER_DOLLAR,
   MOVE_DIRECTIONS,
 } from "@/entities/adminCaptionSources/captionSources.constants";
-import { CAPTION_SOURCE_NAMES } from "@/entities/adminCaptionSources/captionSources.fixtures";
 import {
   captionSourceState,
   captionSuccessRate,
@@ -25,7 +25,6 @@ import type {
   CaptionSourceState,
   MoveDirection,
 } from "@/entities/adminCaptionSources/captionSources.types";
-import { PREVIEW_NOW } from "@/entities/identityAdmin/identityAdmin.constants";
 import { formatNumber, formatTime } from "@/shared/lib/format";
 import { ArrowDown, ArrowUp } from "@/ui/icons/lucide";
 import { formatCaptionCost } from "./captionSources.format";
@@ -43,25 +42,26 @@ export function CaptionSourceRow({
   setting,
   activity,
   keyState,
+  readAt,
   position,
   total,
-  writable,
   onChange,
   onMove,
 }: {
   setting: CaptionSourceSetting;
   activity: CaptionSourceActivity;
   keyState: CaptionKeyState;
+  /** When the figures were read; a rest that ended before then no longer shows. */
+  readAt: string;
   position: number;
   total: number;
-  writable: boolean;
   onChange: (next: CaptionSourceSetting) => void;
   onMove: (direction: MoveDirection) => void;
 }) {
   const t = useTranslations("adminCaptions");
   const locale = useLocale();
   const name = CAPTION_SOURCE_NAMES[setting.id];
-  const state = captionSourceState(setting, activity, keyState, PREVIEW_NOW);
+  const state = captionSourceState(setting, activity, keyState, readAt);
   const rate = captionSuccessRate(activity);
   const cost = formatCaptionCost(activity.costMicros, locale);
   const figures = [
@@ -90,14 +90,18 @@ export function CaptionSourceRow({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base font-semibold">{name}</h3>
-              <Badge
-                variant={STATE_VARIANTS[state]}
-                label={
-                  state === CAPTION_SOURCE_STATES.RESTING && activity.restingUntil
-                    ? t("states.resting", { time: formatTime(activity.restingUntil, locale) })
-                    : t(`states.${state}`)
-                }
-              />
+              {activity.isAvailable ? (
+                <Badge
+                  variant={STATE_VARIANTS[state]}
+                  label={
+                    state === CAPTION_SOURCE_STATES.RESTING && activity.restingUntil
+                      ? t("states.resting", { time: formatTime(activity.restingUntil, locale) })
+                      : t(`states.${state}`)
+                  }
+                />
+              ) : (
+                <Badge variant="neutral" label={t("comingSoon")} />
+              )}
             </div>
             <p className="mt-1 text-sm text-fg-muted">{t(`sources.${setting.id}`)}</p>
           </div>
@@ -116,7 +120,7 @@ export function CaptionSourceRow({
           <Switch
             label={t("enable")}
             value={setting.enabled}
-            isDisabled={!writable}
+            isDisabled={!activity.isAvailable}
             onChange={(enabled) => onChange({ ...setting, enabled })}
           />
           <div className="flex gap-1">
@@ -126,7 +130,7 @@ export function CaptionSourceRow({
               isIconOnly
               icon={<Icon icon={ArrowUp} size="sm" />}
               label={t("moveUp", { name })}
-              isDisabled={!writable || position === 1}
+              isDisabled={position === 1}
               onClick={() => onMove(MOVE_DIRECTIONS.UP)}
             />
             <Button
@@ -135,7 +139,7 @@ export function CaptionSourceRow({
               isIconOnly
               icon={<Icon icon={ArrowDown} size="sm" />}
               label={t("moveDown", { name })}
-              isDisabled={!writable || position === total}
+              isDisabled={position === total}
               onClick={() => onMove(MOVE_DIRECTIONS.DOWN)}
             />
           </div>
@@ -149,7 +153,6 @@ export function CaptionSourceRow({
             step={CAPTION_LIMITS.DOLLAR_STEP}
             units={CAPTION_CURRENCY}
             isWheelEnabled={false}
-            isDisabled={!writable}
             width="100%"
             onChange={(dollars) =>
               onChange({ ...setting, dailyCostCapMicros: Math.round(dollars * MICROS_PER_DOLLAR) })
@@ -165,7 +168,6 @@ export function CaptionSourceRow({
             isIntegerOnly
             hasClear
             isWheelEnabled={false}
-            isDisabled={!writable}
             width="100%"
             onChange={(dailyCallCap: number | null) => onChange({ ...setting, dailyCallCap })}
           />

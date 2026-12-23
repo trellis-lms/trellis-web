@@ -1,4 +1,5 @@
 import type { Permission } from "@/entities/auth/auth.constants";
+import { mockedDomains } from "@/mocks/domains";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { APP_AREAS, FOCUS_ROUTE_PREFIXES } from "./appAreas";
@@ -39,6 +40,17 @@ export function areaOfPath(pathname: string): AreaDef | undefined {
     }
   }
   return best?.area;
+}
+
+/** Whether the screen at `href` shows sample data, as the registry and the mock configuration say. */
+export function isSampleDataHref(href: string, domains = mockedDomains()): boolean {
+  if (
+    APP_AREAS.some((area) => area.routes.some((rule) => rule.isSampleOnly && isPathInside(href, rule.prefix)))
+  )
+    return true;
+  const items = APP_AREAS.flatMap((area) => area.groups.flatMap((group) => group.items));
+  const domain = items.find((item) => item.href === href)?.mockDomain;
+  return domain !== undefined && domains.has(domain);
 }
 
 export function canEnterArea(area: AreaDef, can: NavContext["can"]): boolean {

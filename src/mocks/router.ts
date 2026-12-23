@@ -46,8 +46,16 @@ export function noContent(): Response {
 }
 
 /** The backend's error contract, so `ApiError.code` behaves exactly as in production. */
-export function problem(path: string, status: number, code: string, detail: string, type?: string): Response {
+export function problem(
+  path: string,
+  status: number,
+  code: string,
+  detail: string,
+  type?: string,
+  properties?: Record<string, unknown>,
+): Response {
   const body: ApiErrorBody = {
+    ...properties,
     type,
     status,
     detail,

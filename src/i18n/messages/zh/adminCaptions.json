@@ -18,6 +18,7 @@
     "resting": "暂停至 {time}",
     "capped": "已达今日限额"
   },
+  "comingSoon": "即将推出",
   "figures": {
     "calls": "调用",
     "success": "成功率",
@@ -56,7 +57,6 @@
     "conflict": "其他人刚刚保存了更改。",
     "failure": "未能保存。您的更改仍在页面上，请重试。"
   },
-  "readOnly": "您只有查看权限。",
   "unsaved": "有未保存的更改。",
   "discard": "放弃更改",
   "save": "保存更改",
@@ -88,7 +88,6 @@
     },
     "enterNote": "保存后，此页面只显示密钥的最后 4 个字符。",
     "replaceNote": "新密钥生效后，旧密钥立即停用。保存后，此页面只显示最后 4 个字符。",
-    "sampleNote": "这是预览版：请输入测试内容，不要使用真实密钥。",
     "cancel": "取消",
     "save": "保存",
     "saved": "{name} 已连接。",
@@ -101,7 +100,8 @@
       "forbidden": "您无权更改已连接账户。",
       "invalid": "密钥格式不正确。请重新复制完整密钥，不要包含空格。",
       "failure": "未能保存。请重试。"
-    }
+    },
+    "unknownAuthor": "已删除的账户"
   },
   "usage": {
     "title": "用量",
@@ -125,7 +125,9 @@
       "calls": "调用次数",
       "success": "成功率",
       "cost": "费用"
-    }
+    },
+    "error": "用量加载失败。",
+    "retry": "重试"
   },
   "historyTitle": "更改历史",
   "historyMeta": "{author} · {time}",
@@ -136,5 +138,15 @@
     "limited": "更改 {name} 的限额",
     "keySaved": "连接 {name}",
     "keyRemoved": "断开 {name}"
-  }
+  },
+  "load": {
+    "error": "页面加载失败。",
+    "errorDescription": "请检查网络后重试。",
+    "retry": "重试",
+    "stale": "无法加载最新数据。当前显示的是之前加载的内容。"
+  },
+  "historyEmpty": "还没有任何更改。",
+  "historyMore": "查看更多",
+  "unknownAuthor": "已删除的账户",
+  "historyError": "无法加载历史记录。"
 }

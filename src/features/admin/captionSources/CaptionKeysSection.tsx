@@ -5,19 +5,24 @@ import { useLocale, useTranslations } from "next-intl";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Badge, type BadgeVariant } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
-import { CAPTION_KEY_STATES } from "@/entities/adminCaptionSources/captionSources.constants";
 import {
+  CAPTION_KEY_STATES,
   CAPTION_PROVIDER_NAMES,
   CAPTION_SOURCE_NAMES,
-} from "@/entities/adminCaptionSources/captionSources.fixtures";
+} from "@/entities/adminCaptionSources/captionSources.constants";
+import { useSaveCaptionKey } from "@/entities/adminCaptionSources/captionSources.queries";
+import { captionKeyErrorKey } from "@/entities/adminCaptionSources/captionSources.utils";
 import { captionKeyState, sourcesOfProvider } from "@/entities/adminCaptionSources/captionSources.selectors";
-import type { CaptionKeyState, CaptionProviderId } from "@/entities/adminCaptionSources/captionSources.types";
-import { CAPABILITIES } from "@/entities/identityAdmin/identityAdmin.constants";
+import type {
+  CaptionKeyState,
+  CaptionProviderId,
+  CaptionSourcesModel,
+} from "@/entities/adminCaptionSources/captionSources.types";
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { useCan } from "@/entities/auth/auth.queries";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { useAdminCaptionSources } from "../shared/providers/AdminCaptionSourcesProvider";
-import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { CaptionKeyDialog } from "./CaptionKeyDialog";
 
 const STATE_VARIANTS: Record<CaptionKeyState, BadgeVariant> = {
@@ -27,15 +32,15 @@ const STATE_VARIANTS: Record<CaptionKeyState, BadgeVariant> = {
 };
 
 /** The provider accounts that pay for captions. A saved key is only ever replaced or removed. */
-export function CaptionKeysSection() {
+export function CaptionKeysSection({ model }: { model: CaptionSourcesModel }) {
   const t = useTranslations("adminCaptions.keys");
   const locale = useLocale();
   const showToast = useAppToast();
-  const { can } = useAdminPreview();
-  const { model, saveKey } = useAdminCaptionSources();
+  const { can } = useCan();
+  const saveKey = useSaveCaptionKey();
   const [editing, setEditing] = useState<CaptionProviderId | null>(null);
   const [removing, setRemoving] = useState<CaptionProviderId | null>(null);
-  const writable = can(CAPABILITIES.CAPTION_KEYS_WRITE);
+  const writable = can(PERMISSIONS.CAPTION_KEY_MANAGE);
 
   /** Only sources that are on stop working when their key goes. */
   function stoppedBy(provider: CaptionProviderId): string[] {
@@ -45,12 +50,14 @@ export function CaptionKeysSection() {
   }
 
   function remove(provider: CaptionProviderId) {
-    const result = saveKey({ provider, key: null });
     setRemoving(null);
-    showToast(
-      result.ok
-        ? { body: t("removed", { name: CAPTION_PROVIDER_NAMES[provider] }) }
-        : { body: t(`errors.${result.error}`), tone: TOAST_TONES.ERROR },
+    saveKey.mutate(
+      { provider, key: null },
+      {
+        onSuccess: () => showToast({ body: t("removed", { name: CAPTION_PROVIDER_NAMES[provider] }) }),
+        onError: (cause) =>
+          showToast({ body: t(`errors.${captionKeyErrorKey(cause)}`), tone: TOAST_TONES.ERROR }),
+      },
     );
   }
 
@@ -90,7 +97,10 @@ export function CaptionKeysSection() {
                   <p className="mt-2 text-sm">
                     {t("endsWith", { lastFour: key.saved.lastFour })}
                     <span className="block text-xs text-fg-muted">
-                      {t("savedMeta", { author: key.saved.by, time: formatDateTime(key.saved.at, locale) })}
+                      {t("savedMeta", {
+                        author: key.saved.by ?? t("unknownAuthor"),
+                        time: formatDateTime(key.saved.at, locale),
+                      })}
                     </span>
                   </p>
                 ) : null}
@@ -124,7 +134,12 @@ export function CaptionKeysSection() {
       </ul>
       {!writable ? <p className="text-sm text-fg-muted">{t("readOnly")}</p> : null}
       {editing ? (
-        <CaptionKeyDialog key={editing} provider={editing} onClose={() => setEditing(null)} />
+        <CaptionKeyDialog
+          key={editing}
+          provider={editing}
+          isReplacing={model.keys.some((key) => key.provider === editing && key.saved !== null)}
+          onClose={() => setEditing(null)}
+        />
       ) : null}
       {removing ? (
         <AlertDialog

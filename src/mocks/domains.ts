@@ -13,6 +13,7 @@ export const MOCK_DOMAIN = {
   INBOX: "inbox",
   /** Question banks and exams. Mocked, they live in the sample store the class screens read. */
   ASSESSMENT: "assessment",
+  CAPTION_SOURCES: "captionSources",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);

@@ -98,7 +98,7 @@
     "source": "Nguồn có thể sửa",
     "formatHelp": "Định dạng, schema và prompt soạn bên ngoài",
     "defaults": "Mặc định khi thiếu: 1 điểm, độ khó dễ, môn học lấy từ ngân hàng đích. Không suy đoán đáp án. Nội dung nhập hiển thị dưới dạng văn bản thuần.",
-    "externalPrompt": "Soạn câu hỏi theo định dạng Trellis import v1 với JSON Schema thực tế và ví dụ dưới đây. Chỉ trả JSON. Dùng năm dạng được hỗ trợ, localId và mã lựa chọn duy nhất. Giữ Unicode và contentLanguage. Ghi rõ đáp án hoặc acceptedAnswers; tự luận cần manualGrading=true hoặc hướng dẫn chấm rõ ràng. TrueFalse dùng mã true và false. Các nguồn đáp án phải khớp nhau. Không đoán đáp án thiếu: để người dùng duyệt. Trellis không thực thi liên kết, script, macro hay nội dung nhúng từ xa.",
+    "externalPrompt": "Soạn câu hỏi theo định dạng Trellis import v1 với JSON Schema thực tế và ví dụ dưới đây. Chỉ trả JSON. Dùng năm dạng được hỗ trợ, localId và mã lựa chọn duy nhất. Giữ Unicode và contentLanguage. Ghi rõ đáp án hoặc acceptedAnswers; tự luận cần manualGrading=true hoặc hướng dẫn chấm rõ ràng. TrueFalse dùng mã true và false. Các nguồn đáp án phải khớp nhau. Không đoán đáp án thiếu: để người dùng kiểm tra. Trellis không thực thi liên kết, script, macro hay nội dung nhúng từ xa.",
     "example": "Ví dụ",
     "loadJson": "Dùng ví dụ JSON",
     "loadText": "Dùng ví dụ dạng text",

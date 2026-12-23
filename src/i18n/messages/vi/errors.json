@@ -1,7 +1,7 @@
 {
   "generic": "Đã có lỗi xảy ra. Vui lòng thử lại.",
   "network": "Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.",
-  "unauthorized": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
+  "unauthorized": "Đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
   "forbidden": "Bạn không có quyền thực hiện thao tác này.",
   "notFound": "Không tìm thấy nội dung bạn cần.",
   "conflict": "Dữ liệu vừa được người khác thay đổi. Hãy tải lại rồi thử lại.",

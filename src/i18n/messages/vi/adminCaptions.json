@@ -18,6 +18,7 @@
     "resting": "Tạm nghỉ đến {time}",
     "capped": "Hết hạn mức hôm nay"
   },
+  "comingSoon": "Sắp có",
   "figures": {
     "calls": "Lượt gọi",
     "success": "Thành công",
@@ -56,7 +57,6 @@
     "conflict": "Người khác vừa lưu thay đổi.",
     "failure": "Chưa lưu được. Các thay đổi vẫn còn trên trang, hãy thử lại."
   },
-  "readOnly": "Bạn chỉ có quyền xem.",
   "unsaved": "Có thay đổi chưa lưu.",
   "discard": "Bỏ thay đổi",
   "save": "Lưu thay đổi",
@@ -88,7 +88,6 @@
     },
     "enterNote": "Sau khi lưu, trang này chỉ hiện 4 ký tự cuối của mã.",
     "replaceNote": "Mã cũ ngừng được dùng ngay khi mã mới có hiệu lực. Sau khi lưu, trang này chỉ hiện 4 ký tự cuối.",
-    "sampleNote": "Đây là bản xem trước: hãy nhập một chuỗi thử, đừng dùng mã thật.",
     "cancel": "Hủy",
     "save": "Lưu",
     "saved": "Đã kết nối {name}.",
@@ -101,7 +100,8 @@
       "forbidden": "Bạn không có quyền thay đổi tài khoản kết nối.",
       "invalid": "Mã chưa đúng dạng. Hãy sao chép lại toàn bộ mã, không có khoảng trắng.",
       "failure": "Chưa lưu được. Hãy thử lại."
-    }
+    },
+    "unknownAuthor": "Tài khoản đã xóa"
   },
   "usage": {
     "title": "Mức dùng",
@@ -125,7 +125,9 @@
       "calls": "Lượt gọi",
       "success": "Thành công",
       "cost": "Chi phí"
-    }
+    },
+    "error": "Chưa tải được mức dùng.",
+    "retry": "Thử lại"
   },
   "historyTitle": "Lịch sử thay đổi",
   "historyMeta": "{author} · {time}",
@@ -136,5 +138,15 @@
     "limited": "Đổi hạn mức {name}",
     "keySaved": "Kết nối {name}",
     "keyRemoved": "Ngắt kết nối {name}"
-  }
+  },
+  "load": {
+    "error": "Chưa tải được trang.",
+    "errorDescription": "Hãy kiểm tra kết nối rồi thử lại.",
+    "retry": "Thử lại",
+    "stale": "Chưa tải được số liệu mới. Bạn đang xem bản tải trước đó."
+  },
+  "historyEmpty": "Chưa có thay đổi nào.",
+  "historyMore": "Xem thêm",
+  "unknownAuthor": "Tài khoản đã xóa",
+  "historyError": "Chưa tải được lịch sử."
 }
