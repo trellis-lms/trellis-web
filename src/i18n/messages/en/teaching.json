@@ -143,7 +143,65 @@
     "archiveBlocked": "This class still has open work, so it cannot be archived yet. Close or cancel these rounds, and wait for video lessons to reach their due date.",
     "blockerRound": "Exam round, open or scheduled",
     "blockerVideo": "Video lesson · due {date}",
-    "close": "Close"
+    "close": "Close",
+    "live": {
+      "intro": "Create classes, send invite codes to your students and manage each class list.",
+      "loading": "Loading classes",
+      "loadFailed": "Couldn't load classes",
+      "retry": "Try again",
+      "loadMore": "Load more",
+      "search": "Search by class name",
+      "archivedTab": "Archived",
+      "noActive": "No classes you are teaching",
+      "noArchived": "No archived classes yet",
+      "emptyNote": "Create a class, then send invite codes to your students. A student types the code to join.",
+      "firstSteps": {
+        "create": "Give it a name and description your students will recognise.",
+        "invite": "Each code works once and expires after 7 days."
+      },
+      "totals": {
+        "classes": "Classes you teach"
+      },
+      "studentCount": "{count, plural, one {# student} other {# students}}",
+      "unavailable": "This class can't be opened",
+      "unavailableNote": "It doesn't exist or isn't yours.",
+      "showFormer": "Show students who left",
+      "joinedOn": "Joined {date}",
+      "leftOn": "Left {date}",
+      "noMembers": "No students yet. Create an invite code and send it; whoever uses it shows up here.",
+      "noMembersArchived": "This archived class has no students.",
+      "removeConfirm": "The student leaves the class and can only come back with a new invite code. Everything they did is kept.",
+      "removed": "Removed {name} from the class",
+      "someone": "A student",
+      "inviteCreated": "New invite code created",
+      "inviteRevoked": "Invite code revoked",
+      "copyFailed": "Couldn't copy. Select the code and copy it yourself.",
+      "acceptedBy": "{name} used it on {date}",
+      "revokedOn": "Revoked on {date}",
+      "archivedDone": "Class archived",
+      "restoredDone": "Class is active again",
+      "form": {
+        "name": {
+          "hint": "Up to {max} characters.",
+          "required": "Enter a class name.",
+          "tooLong": "The name is longer than {max} characters."
+        },
+        "description": {
+          "hint": "Optional, up to {max} characters.",
+          "tooLong": "The description is longer than {max} characters."
+        },
+        "takeLatest": "Use the latest version and keep my text"
+      },
+      "errors": {
+        "classNotFound": "The class wasn't found, or it isn't yours.",
+        "archived": "The class is archived and can no longer change. Reload to see where it stands.",
+        "notArchived": "The class is active, so there's nothing to restore. Reload to see where it stands.",
+        "conflict": "Someone changed the class elsewhere, so this was not saved. Your text is still here.",
+        "inviteNotFound": "This invite code wasn't found.",
+        "inviteNotPending": "This code is no longer pending (used, expired or revoked), so it can't be revoked.",
+        "memberNotFound": "This student is no longer in the class. You may have removed them in another tab."
+      }
+    }
   },
   "enrollment": {
     "title": "Join a class",

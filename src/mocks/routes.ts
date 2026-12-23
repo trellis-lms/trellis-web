@@ -23,4 +23,6 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.INBOX]: [],
   [MOCK_DOMAIN.ASSESSMENT]: [],
   [MOCK_DOMAIN.CAPTION_SOURCES]: captionSourceRoutes,
+  // No HTTP handlers either: mocked classes live in the sample store the class screens read.
+  [MOCK_DOMAIN.CLASSES]: [],
 };

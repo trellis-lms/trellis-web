@@ -143,7 +143,65 @@
     "archiveBlocked": "班级还有未结束的任务，暂时不能归档。请结束或取消以下考试，并等视频课到截止时间。",
     "blockerRound": "进行中或已安排的考试",
     "blockerVideo": "视频课 · 截止 {date}",
-    "close": "关闭"
+    "close": "关闭",
+    "live": {
+      "intro": "创建班级，把邀请码发给学生，并管理每个班级的名单。",
+      "loading": "正在加载班级",
+      "loadFailed": "无法加载班级",
+      "retry": "重试",
+      "loadMore": "加载更多",
+      "search": "按班级名称搜索",
+      "archivedTab": "已归档",
+      "noActive": "没有正在任教的班级",
+      "noArchived": "还没有已归档的班级",
+      "emptyNote": "先创建班级，再把邀请码发给学生。学生输入邀请码即可加入。",
+      "firstSteps": {
+        "create": "填写学生能认出的名称和简介。",
+        "invite": "每个邀请码只能用一次，7 天后过期。"
+      },
+      "totals": {
+        "classes": "任教班级"
+      },
+      "studentCount": "{count, plural, other {# 名学生}}",
+      "unavailable": "无法打开此班级",
+      "unavailableNote": "班级不存在，或不属于你。",
+      "showFormer": "显示已离开的学生",
+      "joinedOn": "{date} 加入",
+      "leftOn": "{date} 离开",
+      "noMembers": "还没有学生。创建邀请码并发送，使用邀请码的学生会显示在这里。",
+      "noMembersArchived": "这个已归档的班级没有学生。",
+      "removeConfirm": "该学生将离开班级，只能用新的邀请码重新加入。其学习记录会保留。",
+      "removed": "已将 {name} 移出班级",
+      "someone": "一名学生",
+      "inviteCreated": "已创建新的邀请码",
+      "inviteRevoked": "已撤销邀请码",
+      "copyFailed": "复制失败，请手动选中邀请码复制。",
+      "acceptedBy": "{name} 于 {date} 使用",
+      "revokedOn": "于 {date} 撤销",
+      "archivedDone": "班级已归档",
+      "restoredDone": "班级已恢复",
+      "form": {
+        "name": {
+          "hint": "最多 {max} 个字符。",
+          "required": "请输入班级名称。",
+          "tooLong": "班级名称超过 {max} 个字符。"
+        },
+        "description": {
+          "hint": "选填，最多 {max} 个字符。",
+          "tooLong": "简介超过 {max} 个字符。"
+        },
+        "takeLatest": "使用最新版本并保留我输入的内容"
+      },
+      "errors": {
+        "classNotFound": "找不到该班级，或班级不属于你。",
+        "archived": "班级已归档，无法再修改。请刷新页面查看最新状态。",
+        "notArchived": "班级仍在使用中，无需恢复。请刷新页面查看最新状态。",
+        "conflict": "班级刚在别处被修改，因此未保存。你输入的内容仍在这里。",
+        "inviteNotFound": "找不到此邀请码。",
+        "inviteNotPending": "此邀请码已不再等待使用（已使用、已过期或已撤销），无法撤销。",
+        "memberNotFound": "该学生已不在班级中，可能已在其他标签页中移出。"
+      }
+    }
   },
   "enrollment": {
     "title": "加入班级",

@@ -14,6 +14,8 @@ export const MOCK_DOMAIN = {
   /** Question banks and exams. Mocked, they live in the sample store the class screens read. */
   ASSESSMENT: "assessment",
   CAPTION_SOURCES: "captionSources",
+  /** Classes, invite codes and rosters. Mocked, they live in the sample store the class screens read. */
+  CLASSES: "classes",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -41,6 +43,11 @@ export function isInboxMocked(domains: ReadonlySet<MockDomain> = mockedDomains()
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isAssessmentMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.ASSESSMENT) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isClassesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.CLASSES) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /**

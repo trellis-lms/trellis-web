@@ -67,7 +67,12 @@
     "hint": "输入老师分享给你的邀请码。",
     "code": "邀请码",
     "submit": "加入班级",
-    "joined": "你已加入班级，班级已显示在列表中。"
+    "joined": "你已加入班级，班级已显示在列表中。",
+    "unusable": "此邀请码无法使用。请检查后重试，或向老师索取新的邀请码。",
+    "notStudent": "你的账户暂时无法加入班级。",
+    "placeholder": "例如：K7Q-4MP",
+    "joinedClass": "你已加入 {name}。",
+    "open": "打开班级"
   },
   "card": {
     "teacher": "老师：{name}",
@@ -91,5 +96,11 @@
     "examsEmpty": "老师还没有给本班布置任务。",
     "unavailable": "班级会在示例预览中显示。",
     "message": "给老师发消息"
+  },
+  "live": {
+    "intro": "你通过老师的邀请码加入的班级。",
+    "loading": "正在加载你的班级",
+    "loadFailed": "无法加载你的班级",
+    "retry": "重试"
   }
 }

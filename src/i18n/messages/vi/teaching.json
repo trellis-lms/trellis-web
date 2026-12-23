@@ -143,7 +143,65 @@
     "archiveBlocked": "Chưa lưu trữ được vì lớp còn việc đang mở. Đóng hoặc hủy các đề đã giao, và chờ bài học video đến hạn.",
     "blockerRound": "Đề đã giao đang mở hoặc đã lên lịch",
     "blockerVideo": "Bài học video · hạn nộp {date}",
-    "close": "Đóng"
+    "close": "Đóng",
+    "live": {
+      "intro": "Tạo lớp, gửi mã mời cho học sinh và quản lý danh sách lớp.",
+      "loading": "Đang tải lớp",
+      "loadFailed": "Chưa tải được lớp",
+      "retry": "Thử lại",
+      "loadMore": "Tải thêm",
+      "search": "Tìm theo tên lớp",
+      "archivedTab": "Đã lưu trữ",
+      "noActive": "Không có lớp đang dạy",
+      "noArchived": "Chưa có lớp nào được lưu trữ",
+      "emptyNote": "Tạo lớp rồi gửi mã mời cho học sinh. Học sinh nhập mã là vào lớp.",
+      "firstSteps": {
+        "create": "Đặt tên và mô tả để học sinh nhận ra lớp.",
+        "invite": "Mỗi mã dùng một lần, hết hạn sau 7 ngày."
+      },
+      "totals": {
+        "classes": "Lớp đang dạy"
+      },
+      "studentCount": "{count, plural, other {# học sinh}}",
+      "unavailable": "Không mở được lớp này",
+      "unavailableNote": "Lớp không tồn tại hoặc không thuộc về bạn.",
+      "showFormer": "Hiện cả học sinh đã rời lớp",
+      "joinedOn": "Vào lớp {date}",
+      "leftOn": "Rời lớp {date}",
+      "noMembers": "Chưa có học sinh. Tạo mã mời và gửi cho học sinh, ai nhập mã sẽ hiện ở đây.",
+      "noMembersArchived": "Lớp đã lưu trữ không có học sinh nào.",
+      "removeConfirm": "Học sinh này rời khỏi lớp và chỉ vào lại được bằng mã mời mới. Những gì học sinh đã làm vẫn được giữ.",
+      "removed": "Đã xóa {name} khỏi lớp",
+      "someone": "Một học sinh",
+      "inviteCreated": "Đã tạo mã mời mới",
+      "inviteRevoked": "Đã thu hồi mã mời",
+      "copyFailed": "Chưa sao chép được. Bạn chọn mã rồi sao chép thủ công nhé.",
+      "acceptedBy": "{name} đã dùng mã lúc {date}",
+      "revokedOn": "Thu hồi lúc {date}",
+      "archivedDone": "Đã lưu trữ lớp",
+      "restoredDone": "Lớp đã hoạt động trở lại",
+      "form": {
+        "name": {
+          "hint": "Tối đa {max} ký tự.",
+          "required": "Bạn cần nhập tên lớp.",
+          "tooLong": "Tên lớp dài quá {max} ký tự."
+        },
+        "description": {
+          "hint": "Không bắt buộc, tối đa {max} ký tự.",
+          "tooLong": "Mô tả dài quá {max} ký tự."
+        },
+        "takeLatest": "Dùng bản mới nhất, giữ chữ tôi đã nhập"
+      },
+      "errors": {
+        "classNotFound": "Không tìm thấy lớp, hoặc lớp không thuộc về bạn.",
+        "archived": "Lớp đã được lưu trữ nên không thay đổi được nữa. Tải lại trang để xem trạng thái mới.",
+        "notArchived": "Lớp đang hoạt động, không cần khôi phục. Tải lại trang để xem trạng thái mới.",
+        "conflict": "Lớp vừa được sửa ở nơi khác nên chưa lưu. Chữ bạn nhập vẫn còn ở đây.",
+        "inviteNotFound": "Không tìm thấy mã mời này.",
+        "inviteNotPending": "Mã này không còn chờ nữa (đã được dùng, hết hạn hoặc đã thu hồi) nên không thu hồi được.",
+        "memberNotFound": "Học sinh này không còn trong lớp. Có thể bạn đã xóa ở một tab khác."
+      }
+    }
   },
   "enrollment": {
     "title": "Tham gia lớp",
