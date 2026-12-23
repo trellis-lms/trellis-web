@@ -8,6 +8,8 @@ export type ImagePart = { kind: "text"; text: string } | { kind: "image"; id: st
 
 export const EXAM_IMAGE_SCHEME = "img:";
 /** Ids are short lowercase letters and digits, so a tag never contains "A." and reads as a choice. */
+const IMAGE_ONLY = /^(?:!\[[^\]\n]*\]\(img:[a-z0-9]{4,32}\)\s*)+$/;
+export const isImageOnlyLine = (line: string) => IMAGE_ONLY.test(line);
 const IMAGE_TAG = /!\[([^\]\n]*)\]\(img:([a-z0-9]{4,32})\)/g;
 
 export const examImageTag = (id: string, alt: string): string =>

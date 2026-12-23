@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { splitMath, type MathPart } from "@/entities/learning/examText/examMath";
 import { splitImages, type ImagePart } from "@/entities/learning/examText/examImage";
 
 type Piece = MathPart | Extract<ImagePart, { kind: "image" }>;
 import { ExamImage } from "./ExamImage";
 
-type Renderer = (tex: string) => string;
+/** The formula as markup, or null when it cannot be read. */
+type Renderer = (tex: string) => string | null;
 
 const DISPLAY_STYLE = "\\displaystyle";
 
@@ -20,8 +22,14 @@ let loading: Promise<Renderer> | null = null;
 function loadRenderer(): Promise<Renderer> {
   loading ??= import("temml").then(({ default: temml }) => {
     // Inline style shrinks fractions and limits to script size; on an exam paper they must stay readable.
-    loaded = (tex) =>
-      temml.renderToString(`${DISPLAY_STYLE} ${tex}`, { throwOnError: false, annotate: true });
+    loaded = (tex) => {
+      try {
+        return temml.renderToString(`${DISPLAY_STYLE} ${tex}`, { throwOnError: true, annotate: true });
+      } catch {
+        // Temml's own message is English only; the caller says it in the reader's language.
+        return null;
+      }
+    };
     return loaded;
   });
   return loading;
@@ -32,6 +40,7 @@ function loadRenderer(): Promise<Renderer> {
  * renders as is and never loads the math renderer.
  */
 export function MathText({ text, className }: { text: string; className?: string }) {
+  const t = useTranslations("common");
   const pieces = splitImages(text).flatMap((piece): Piece[] =>
     piece.kind === "image" ? [piece] : splitMath(piece.text),
   );
@@ -60,12 +69,7 @@ export function MathText({ text, className }: { text: string; className?: string
         ) : part.kind === "text" ? (
           <span key={index}>{part.text}</span>
         ) : render ? (
-          <span
-            key={index}
-            className="inline-block max-w-full align-middle"
-            // Temml escapes the source and builds only MathML elements; no HTML from the text gets through.
-            dangerouslySetInnerHTML={{ __html: render(part.tex) }}
-          />
+          <Formula key={index} markup={render(part.tex)} tex={part.tex} invalid={t("invalidFormula")} />
         ) : (
           <code key={index} className="font-mono text-fg-muted">
             {part.tex}
@@ -73,5 +77,21 @@ export function MathText({ text, className }: { text: string; className?: string
         ),
       )}
     </span>
+  );
+}
+
+function Formula({ markup, tex, invalid }: { markup: string | null; tex: string; invalid: string }) {
+  if (markup === null)
+    return (
+      <span className="text-danger">
+        <code className="font-mono">{tex}</code> ({invalid})
+      </span>
+    );
+  return (
+    <span
+      className="inline-block max-w-full align-middle"
+      // Temml escapes the source and builds only MathML elements; no HTML from the text gets through.
+      dangerouslySetInnerHTML={{ __html: markup }}
+    />
   );
 }

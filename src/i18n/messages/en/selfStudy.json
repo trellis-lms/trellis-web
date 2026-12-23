@@ -19,7 +19,7 @@
     "questions": "{count, plural, one {# question} other {# questions}}",
     "never": "Not practised yet",
     "last": "Last practised: {time}",
-    "mastered": "Know {mastered}/{total} questions",
+    "mastered": "Know {mastered}/{total, plural, one {# question} other {# questions}}",
     "best": "Best {score}",
     "noBest": "No best yet"
   },

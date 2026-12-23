@@ -169,7 +169,7 @@
     "reviewRow": "Source row {number} · {id}: {prompt}",
     "confirmImport": "I reviewed the destination and every selected row. Import these valid questions atomically.",
     "commit": "Import confirmed questions",
-    "committed": "Imported {count} questions",
+    "committed": "Imported {count, plural, one {# question} other {# questions}}",
     "done": "Done",
     "reload": "Reload destination and review",
     "discardTitle": "Leave this import draft?",

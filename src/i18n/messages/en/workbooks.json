@@ -39,7 +39,7 @@
   "unavailable": "This block is unavailable or withheld by the release policy.",
   "matching": "Matching",
   "ordering": "Ordering",
-  "structuredNote": "Use stable items and define each correct pair or position. Duplicate answers are rejected.",
+  "structuredNote": "Enter each item, then choose the correct pair or position. Use each answer only once.",
   "left": "Item {number}",
   "right": "Right item {number}",
   "pair": "Match item {number}",

@@ -1,6 +1,7 @@
 import {
   EXAM_CORRECT_MARK,
   EXAM_DEFAULT_POINTS,
+  EXAM_POINT_RANGE,
   EXAM_ISSUES as I,
   EXAM_KEYWORD_ALIASES,
   EXAM_KEYWORD_SETS,
@@ -9,6 +10,7 @@ import {
   EXAM_QUESTION_TYPES as Q,
   EXAM_TOKEN_TONES as T,
 } from "./examText.constants";
+import { isImageOnlyLine } from "./examImage";
 import type {
   ExamChoice,
   ExamChoiceKind,
@@ -147,6 +149,9 @@ function finishQuestion(question: ExamQuestion): ExamQuestion {
   const issue = (code: ExamIssue["code"], line = question.startLine) =>
     question.issues.push({ code, line, questionKey: question.key });
   if (!question.prompt.trim()) issue(I.EMPTY_PROMPT);
+  const { points } = question;
+  if (points < EXAM_POINT_RANGE.MIN || points > EXAM_POINT_RANGE.MAX || roundPoints(points) !== points)
+    issue(I.BAD_POINTS);
   const correct = question.choices.filter((choice) => choice.isCorrect).length;
   if (question.type === Q.ESSAY) {
     if (question.choiceKind || question.answer !== null) issue(I.ESSAY_MIXED);
@@ -251,6 +256,11 @@ export function parseExamText(source: string): ExamDraft {
       question.choiceKind ??= kind;
       question.choices.push(...splitChoices(text, kind));
       mode = "choices";
+      continue;
+    }
+    const last = question.choices.at(-1);
+    if (mode === "choices" && last && isImageOnlyLine(text)) {
+      last.text = `${last.text} ${text}`.trim();
       continue;
     }
     if (mode === "prompt") question.prompt = question.prompt ? `${question.prompt}\n${text}` : text;

@@ -6,7 +6,7 @@
   "backToExam": "Về đề thi",
   "cancel": "Hủy",
   "continue": "Tiếp tục",
-  "stats": "{questions} câu · {points} điểm",
+  "stats": "{questions} câu · {points, number} điểm",
   "statsQuestions": "{questions} câu",
   "issueCount": "{count} lỗi",
   "issueNext": "Tới lỗi tiếp theo",
@@ -48,7 +48,7 @@
     "label": "Xem trước đề thi",
     "title": "Đề thi",
     "untitledSection": "Câu hỏi",
-    "sectionMeta": "{questions} câu · {points} điểm",
+    "sectionMeta": "{questions} câu · {points, number} điểm",
     "sectionQuestions": "{questions} câu",
     "emptyTitle": "Bắt đầu soạn đề",
     "emptyDescription": "Gõ hoặc dán câu hỏi vào khung văn bản. Mỗi câu bắt đầu bằng \"Câu 1.\", dấu * đánh dấu đáp án đúng. Đề thi hiện ra ở đây ngay khi bạn gõ.",
@@ -95,7 +95,8 @@
     "emptyPrompt": "Viết nội dung câu hỏi sau số câu.",
     "mixedChoices": "Chỉ dùng một kiểu: lựa chọn A. hoặc nhận định a).",
     "strayLine": "Dòng này không thuộc câu hỏi nào.",
-    "essayMixed": "Câu tự luận không có lựa chọn hay đáp án. Xóa chúng, hoặc bỏ dòng \"Tự luận\"."
+    "essayMixed": "Câu tự luận không có lựa chọn hay đáp án. Xóa chúng, hoặc bỏ dòng \"Tự luận\".",
+    "badPoints": "Điểm mỗi câu từ 0,01 đến 100, tối đa hai chữ số thập phân."
   },
   "pointsDialog": {
     "title": "Chia điểm",
@@ -104,10 +105,10 @@
     "split": "Cách chia",
     "perQuestion": "Đều cho mọi câu",
     "perSection": "Đều cho mọi phần",
-    "preview": "Khoảng {points} điểm mỗi câu",
-    "previewSection": "Khoảng {points} điểm mỗi phần",
+    "preview": "Khoảng {points, number} điểm mỗi câu",
+    "previewSection": "Khoảng {points, number} điểm mỗi phần",
     "apply": "Áp dụng",
-    "done": "Đã chia {total} điểm cho {count} câu"
+    "done": "Đã chia {total, number} điểm cho {count} câu"
   },
   "infoDialog": {
     "title": "Thông tin đề",
@@ -115,7 +116,8 @@
     "duration": "Thời gian làm bài (phút)",
     "attempts": "Số lần làm bài",
     "save": "Lưu",
-    "saved": "Đã lưu thông tin đề"
+    "saved": "Đã lưu thông tin đề",
+    "runLater": "Thời gian làm bài và số lần làm được đặt khi giao đề cho lớp."
   },
   "bankDialog": {
     "title": "Chọn từ ngân hàng câu hỏi",
@@ -138,7 +140,7 @@
     "points": "Tổng điểm",
     "issues": "Lỗi",
     "byType": "Theo loại",
-    "issuesWarning": "Còn {count} câu cần sửa trước khi lưu được đề này.",
+    "issuesWarning": "Còn {count} lỗi cần sửa trước khi lưu được đề này.",
     "readyNote": "Mọi câu đều có đáp án. Học sinh sẽ thấy đề giống phần xem trước.",
     "back": "Sửa tiếp",
     "save": "Lưu đề thi",
@@ -192,8 +194,8 @@
   "toasts": {
     "notFound": "Không có câu {number}",
     "uploaded": "Đã nạp {count} câu từ {name}",
-    "docxLater": "Chưa hỗ trợ file Word. Hãy dán nội dung hoặc lưu thành .txt.",
-    "tooLarge": "File lớn hơn 1 MB",
+    "docxLater": "Chỉ nạp được tệp văn bản .txt. Với Word hoặc PDF, hãy dán nội dung vào ô soạn.",
+    "tooLarge": "Tệp lớn hơn 1 MB. Hãy chia nhỏ đề rồi nạp lại.",
     "unreadable": "Không đọc được file",
     "swapped": "Đã đổi sang một câu trong ngân hàng",
     "noSwap": "Ngân hàng không còn câu nào cùng loại",
@@ -206,7 +208,9 @@
     "imageNotImage": "Tệp này không phải ảnh.",
     "imageTooLarge": "Ảnh quá lớn (tối đa 15 MB).",
     "imageUnreadable": "Không đọc được ảnh này.",
-    "imageFull": "Máy này đã đầy chỗ lưu ảnh mẫu. Hãy xóa bớt đề có ảnh rồi thử lại."
+    "imageFull": "Máy này đã đầy chỗ lưu ảnh mẫu. Hãy xóa bớt đề có ảnh rồi thử lại.",
+    "emptyFile": "Tệp này không có nội dung.",
+    "notText": "Tệp này không phải văn bản thuần. Hãy lưu thành .txt (UTF-8) rồi nạp lại."
   },
   "modes": {
     "label": "Chế độ",
@@ -216,7 +220,7 @@
   },
   "flashcards": {
     "label": "Ôn tập bằng flashcard",
-    "progress": "Thẻ {current}/{total}",
+    "progress": "Thẻ {current}/{total, number}",
     "progressLabel": "Số thẻ đã ôn",
     "doneCount": "Đã ôn hết {count} thẻ",
     "knownCount": "{count} đã nhớ",
@@ -239,7 +243,7 @@
     "emptyDescription": "Hãy soạn câu hỏi có đáp án trước. {skipped, plural, =0 {} other {Còn # câu đang có lỗi.}}",
     "backToEdit": "Quay lại soạn đề",
     "doneTitle": "Đã ôn xong",
-    "doneDescription": "Bạn nhớ {known}/{total} thẻ.",
+    "doneDescription": "Bạn nhớ {known}/{total, number} thẻ.",
     "reviewAgain": "Ôn lại {count} thẻ chưa nhớ",
     "restart": "Ôn lại từ đầu",
     "save": "Lưu thành bộ flashcard",
@@ -330,7 +334,7 @@
       "streakNow": "Chuỗi {count}",
       "secondsLeft": "giây",
       "scoreLabel": "Điểm",
-      "gain": "+{points}",
+      "gain": "+{points, number}",
       "tally": "Đúng {correct}/{answered}",
       "comboLabel": "Combo",
       "comboMax": "Combo tối đa! Giữ phong độ nhé.",
@@ -358,16 +362,16 @@
       "pin": "Mã phòng",
       "waiting": "Đang chờ thêm bạn…",
       "start": "Vào trận!",
-      "question": "Câu {current}/{total}",
+      "question": "Câu {current}/{total, number}",
       "timeLeft": "Thời gian còn lại",
-      "answered": "{count}/{total} đã trả lời",
+      "answered": "{count}/{total, number} đã trả lời",
       "showStandings": "Xem bảng xếp hạng",
-      "standings": "Xếp hạng sau câu {current}/{total}",
-      "gain": "+{points}",
+      "standings": "Xếp hạng sau câu {current}/{total, number}",
+      "gain": "+{points, number}",
       "next": "Câu tiếp theo",
       "finish": "Kết quả chung cuộc",
       "podiumTitle": "Vinh danh nhà vô địch!",
-      "points": "{points} điểm",
+      "points": "{points, number} điểm",
       "playAgain": "Đấu thêm trận nữa",
       "close": "Về sảnh",
       "lobbyTitle": "Phòng chờ đã mở!",
@@ -377,13 +381,13 @@
         "visit": "Vào {host}",
         "code": "Nhập mã phòng bên dưới"
       },
-      "seats": "{count}/{total} bạn đã vào",
+      "seats": "{count}/{total, number} bạn đã vào",
       "ready": "Đủ người rồi, chiến thôi!",
       "emptySeat": "Ghế trống",
       "facts": {
         "questions": "{count} câu hỏi",
         "seconds": "{seconds} giây mỗi câu",
-        "points": "Tối đa {points} điểm mỗi câu"
+        "points": "Tối đa {points, number} điểm mỗi câu"
       }
     },
     "quests": {
@@ -397,7 +401,7 @@
     },
     "badges": {
       "title": "Bộ sưu tập huy hiệu",
-      "count": "{earned}/{total}",
+      "count": "{earned}/{total, number}",
       "firstGame": "Phát súng đầu",
       "firstGameHint": "Chơi xong một trò bất kỳ",
       "streak": "Lửa không tắt",
@@ -451,6 +455,7 @@
   },
   "image": {
     "missing": "Không tìm thấy ảnh “{alt}” trên máy này.",
-    "alt": "hình {number}"
+    "alt": "hình {number}",
+    "unavailable": "Chưa chèn được ảnh vào đề, tính năng này sắp có."
   }
 }

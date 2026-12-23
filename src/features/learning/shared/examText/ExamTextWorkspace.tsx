@@ -24,6 +24,7 @@ import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Toolbar } from "@astryxdesign/core/Toolbar";
 import {
+  EXAM_BINARY_CONTENT,
   EXAM_IMAGE,
   EXAM_QUESTION_TYPES as Q,
   EXAM_UPLOAD,
@@ -141,6 +142,10 @@ type ExamTextWorkspaceProps = {
   gamesAside?: ReactNode;
   /** The best race kept from earlier visits, so the race has a record to beat. */
   bestScore?: number | null;
+  /** Flashcards and games; off where the page keeps nothing they produce. */
+  hasPractice?: boolean;
+  /** Pictures; off where there is nowhere to store them for another device. */
+  hasImages?: boolean;
   /** Points per question; a student's own set is for practice, so it has none to show. */
   hasPoints?: boolean;
   onPractice?: (practice: ExamPractice) => void;
@@ -169,6 +174,8 @@ export function ExamTextWorkspace({
   gamesAside,
   bestScore,
   hasPoints = true,
+  hasPractice = true,
+  hasImages = true,
   onPractice,
   handleRef,
   children,
@@ -321,10 +328,12 @@ export function ExamTextWorkspace({
 
   const upload = async (file: File | undefined) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(EXAM_UPLOAD.TEXT_EXTENSION)) return notify(t("toasts.docxLater"));
+    if (!file.name.toLowerCase().endsWith(EXAM_UPLOAD.TEXT_EXTENSION)) return fail(t("toasts.docxLater"));
     if (file.size > EXAM_UPLOAD.MAX_BYTES) return fail(t("toasts.tooLarge"));
     try {
       const content = await file.text();
+      if (!content.trim()) return fail(t("toasts.emptyFile"));
+      if (EXAM_BINARY_CONTENT.test(content)) return fail(t("toasts.notText"));
       const next = text.trim() ? insertText(text, text.length, content) : content;
       setText(next);
       notify(t("toasts.uploaded", { count: parseExamText(content).questions.length, name: file.name }));
@@ -336,6 +345,7 @@ export function ExamTextWorkspace({
   // A picture goes on a line of its own where the caret is, so it never splits a choice's letter.
   const addImage = async (file: File | undefined) => {
     if (!file) return;
+    if (!hasImages) return fail(t("image.unavailable"));
     const shrunk = await shrinkImage(file);
     if (!shrunk.ok)
       return fail(
@@ -395,19 +405,21 @@ export function ExamTextWorkspace({
             onChange={setTitle}
           />
         </span>
-        <SegmentedControl
-          size="sm"
-          label={t("modes.label")}
-          value={mode}
-          onChange={(value) => {
-            setFocus(null);
-            setMode(Object.values(EXAM_MODES).find((candidate) => candidate === value) ?? EXAM_MODES.EDIT);
-          }}
-        >
-          <SegmentedControlItem value={EXAM_MODES.EDIT} label={t("modes.edit")} />
-          <SegmentedControlItem value={EXAM_MODES.FLASHCARDS} label={t("modes.flashcards")} />
-          <SegmentedControlItem value={EXAM_MODES.GAMES} label={t("modes.games")} />
-        </SegmentedControl>
+        {hasPractice ? (
+          <SegmentedControl
+            size="sm"
+            label={t("modes.label")}
+            value={mode}
+            onChange={(value) => {
+              setFocus(null);
+              setMode(Object.values(EXAM_MODES).find((candidate) => candidate === value) ?? EXAM_MODES.EDIT);
+            }}
+          >
+            <SegmentedControlItem value={EXAM_MODES.EDIT} label={t("modes.edit")} />
+            <SegmentedControlItem value={EXAM_MODES.FLASHCARDS} label={t("modes.flashcards")} />
+            <SegmentedControlItem value={EXAM_MODES.GAMES} label={t("modes.games")} />
+          </SegmentedControl>
+        ) : null}
         <span className="flex flex-wrap items-center gap-2">
           {draft.questions.length ? (
             <span className="hidden text-sm text-fg-muted tabular-nums sm:inline">
@@ -495,6 +507,8 @@ export function ExamTextWorkspace({
                     variant="ghost"
                     label={t("toolbar.image")}
                     icon={<Icon icon={ImagePlus} size="sm" />}
+                    isDisabled={!hasImages}
+                    tooltip={hasImages ? undefined : t("image.unavailable")}
                     onClick={() => imageInput.current?.click()}
                   />
                   <FormulaPalette

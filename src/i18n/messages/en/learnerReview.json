@@ -40,7 +40,7 @@
       "failure": "This run's score was not saved. Play again to record it."
     },
     "missed": "Missed",
-    "playingCount": "{name} · {count} questions",
+    "playingCount": "{name} · {count, plural, one {# question} other {# questions}}",
     "picker": {
       "title": "Choose what to practise",
       "open": "Choose questions",
@@ -58,7 +58,7 @@
       },
       "noneMissed": "You got no question with a released answer wrong in this exam. Pick All to go over the whole paper.",
       "missedHidden": "{count} missed questions have answers your teacher keeps hidden, so they cannot be practised here yet.",
-      "chosen": "{count} questions chosen",
+      "chosen": "{count, plural, one {# question} other {# questions}} chosen",
       "raceSome": "The race can ask {count} of them; multiple-answer questions are in Flip cards only.",
       "raceNone": "Every chosen question has several answers, so only Flip cards can practise them."
     },

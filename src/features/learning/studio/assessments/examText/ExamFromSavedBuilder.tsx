@@ -7,16 +7,12 @@ import { Banner } from "@astryxdesign/core/Banner";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ArrowLeft } from "@/ui/icons/lucide";
 import { examRevisionToText } from "@/entities/learning/examText/examText.fromExam";
-import { EXAM_KEYWORD_SETS } from "@/entities/learning/examText/examText.constants";
-import type { ExamKeywordLocale } from "@/entities/learning/examText/examText.types";
+import { examKeywordLocale } from "@/entities/learning/examText/examText.constants";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { ExamTextBuilderPage } from "./ExamTextBuilderPage";
 import { EXAM_FROM_SAVED, type ExamFromSavedMode } from "./examStudio.constants";
 
 const SKIPPED_STATUS = "warning";
-
-const keywordsFor = (locale: string): ExamKeywordLocale =>
-  locale in EXAM_KEYWORD_SETS ? (locale as ExamKeywordLocale) : "vi";
 
 /**
  * Opens a saved exam in the text editor. Revising saves the exam's next version; copying starts a
@@ -49,7 +45,7 @@ export function ExamFromSavedBuilder({ examId, mode }: { examId: string; mode: E
     preview.model,
     revision.questionRevisionIds,
     revision.pointUnits,
-    keywordsFor(locale),
+    examKeywordLocale(locale),
   );
   const revise = mode === EXAM_FROM_SAVED.REVISE;
   return (

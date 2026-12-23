@@ -13,7 +13,7 @@
   "minutes": "{count} min",
   "attempts": "Up to {count} attempts",
   "attemptsOpen": "Any number of attempts",
-  "paper": "{count} questions · {maximum} points",
+  "paper": "{count, plural, one {# question} other {# questions}} · {maximum} points",
   "facts": {
     "opens": "Opens",
     "closes": "Closes",

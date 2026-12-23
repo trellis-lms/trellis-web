@@ -10,6 +10,7 @@ export const EXAM_CATALOG_TABS = { EXAMS: "exams", ROUNDS: "rounds" } as const;
 export type ExamCatalogTab = (typeof EXAM_CATALOG_TABS)[keyof typeof EXAM_CATALOG_TABS];
 
 /** Query parameter that opens a sample exam's text in the text builder, where its games live. */
+export const EXAM_QUESTIONS_PARAM = "questions";
 export const EXAM_SAMPLE_PARAM = "sample";
 
 /** The instructor area under /studio (LMS mock). */
@@ -43,6 +44,8 @@ export const STUDIO_ROUTES = {
   studioCohort: (id: string) => `/studio/cohorts/${encodeURIComponent(id)}`,
   studioAssessments: "/studio/assessments",
   studioAssessmentFromText: "/studio/assessments/new/text",
+  studioExamFromQuestions: (ids: readonly string[]) =>
+    `/studio/assessments/new/text?${EXAM_QUESTIONS_PARAM}=${ids.map(encodeURIComponent).join(",")}`,
   studioAssessmentFromSample: (key: string) =>
     `/studio/assessments/new/text?${EXAM_SAMPLE_PARAM}=${encodeURIComponent(key)}`,
   studioExamRounds: `/studio/assessments?${EXAM_CATALOG_TAB_PARAM}=${EXAM_CATALOG_TABS.ROUNDS}`,

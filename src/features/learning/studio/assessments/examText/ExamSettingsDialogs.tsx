@@ -73,10 +73,13 @@ export function ExamPointsDialog({
 
 export function ExamInfoDialog({
   info,
+  hasRunSettings,
   onSave,
   onClose,
 }: {
   info: ExamInfo;
+  /** Time and attempts; a saved exam on the server holds neither, they belong to assigning it. */
+  hasRunSettings: boolean;
   onSave: (info: ExamInfo) => void;
   onClose: () => void;
 }) {
@@ -91,20 +94,24 @@ export function ExamInfoDialog({
           value={value.subject}
           onChange={(subject) => setValue({ ...value, subject })}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <NumberInput
-            label={t("infoDialog.duration")}
-            value={value.durationMinutes}
-            onChange={(durationMinutes) =>
-              setValue({ ...value, durationMinutes: Math.max(1, durationMinutes) })
-            }
-          />
-          <NumberInput
-            label={t("infoDialog.attempts")}
-            value={value.attempts}
-            onChange={(attempts) => setValue({ ...value, attempts: Math.max(1, attempts) })}
-          />
-        </div>
+        {hasRunSettings ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <NumberInput
+              label={t("infoDialog.duration")}
+              value={value.durationMinutes}
+              onChange={(durationMinutes) =>
+                setValue({ ...value, durationMinutes: Math.max(1, durationMinutes) })
+              }
+            />
+            <NumberInput
+              label={t("infoDialog.attempts")}
+              value={value.attempts}
+              onChange={(attempts) => setValue({ ...value, attempts: Math.max(1, attempts) })}
+            />
+          </div>
+        ) : (
+          <p className="text-sm text-fg-muted">{t("infoDialog.runLater")}</p>
+        )}
         <div className="flex justify-end gap-2">
           <Button variant="secondary" label={t("cancel")} onClick={onClose} />
           <Button variant="primary" label={t("infoDialog.save")} onClick={() => onSave(value)} />

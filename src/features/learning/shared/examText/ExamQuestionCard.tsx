@@ -188,8 +188,8 @@ export function ExamQuestionCard({
       {isChoice ? (
         <>
           <ul className="mt-4 grid gap-2 xl:grid-cols-2">
-            {question.choices.map((choice) => (
-              <li key={choice.letter} className="flex min-w-0">
+            {question.choices.map((choice, position) => (
+              <li key={`${choice.letter}-${position}`} className="flex min-w-0">
                 <button
                   type="button"
                   aria-pressed={choice.isCorrect}
@@ -228,8 +228,11 @@ export function ExamQuestionCard({
 
       {question.choiceKind === "statement" ? (
         <ul className="mt-4 divide-y divide-border rounded-control border border-border">
-          {question.choices.map((choice) => (
-            <li key={choice.letter} className="flex flex-wrap items-center gap-3 px-3 py-2.5">
+          {question.choices.map((choice, position) => (
+            <li
+              key={`${choice.letter}-${position}`}
+              className="flex flex-wrap items-center gap-3 px-3 py-2.5"
+            >
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-sunken text-xs font-semibold text-fg-muted">
                 {choice.letter}
               </span>

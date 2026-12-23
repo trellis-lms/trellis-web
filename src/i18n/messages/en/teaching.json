@@ -162,7 +162,7 @@
     "subject": "Subject",
     "subjectNote": "Use your own subject name, such as Mathematics, Physics or Operating Systems. These are examples, not a fixed catalogue.",
     "cancel": "Cancel",
-    "questions": "{count} questions",
+    "questions": "{count, plural, one {# question} other {# questions}}",
     "empty": "No bank yet. Your first question goes into a “{name}” bank, made for you.",
     "bank": "Question bank",
     "topic": "Topic (optional)",
