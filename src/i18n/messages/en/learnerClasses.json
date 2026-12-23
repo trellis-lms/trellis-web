@@ -67,7 +67,12 @@
     "hint": "Enter the invite code your teacher shared with you.",
     "code": "Invite code",
     "submit": "Join class",
-    "joined": "You joined the class. It now appears in your list."
+    "joined": "You joined the class. It now appears in your list.",
+    "unusable": "This code can't be used. Check it, or ask your teacher for a new one.",
+    "notStudent": "Your account can't join classes yet.",
+    "placeholder": "e.g. K7Q-4MP",
+    "joinedClass": "You joined {name}.",
+    "open": "Open class"
   },
   "card": {
     "teacher": "Teacher: {name}",
@@ -91,5 +96,11 @@
     "examsEmpty": "Your teacher has not given this class any work yet.",
     "unavailable": "Classes appear here in the sample preview.",
     "message": "Message the teacher"
+  },
+  "live": {
+    "intro": "The classes you joined with an invite code from your teacher.",
+    "loading": "Loading your classes",
+    "loadFailed": "Couldn't load your classes",
+    "retry": "Try again"
   }
 }

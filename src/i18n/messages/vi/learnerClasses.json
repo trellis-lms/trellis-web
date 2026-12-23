@@ -67,7 +67,12 @@
     "hint": "Nhập mã mời giáo viên gửi cho bạn.",
     "code": "Mã mời",
     "submit": "Tham gia lớp",
-    "joined": "Bạn đã tham gia lớp. Lớp đã có trong danh sách."
+    "joined": "Bạn đã tham gia lớp. Lớp đã có trong danh sách.",
+    "unusable": "Mã này không dùng được. Bạn kiểm tra lại mã hoặc xin giáo viên mã mới.",
+    "notStudent": "Tài khoản của bạn chưa vào lớp được.",
+    "placeholder": "Ví dụ: K7Q-4MP",
+    "joinedClass": "Bạn đã vào lớp {name}.",
+    "open": "Mở lớp"
   },
   "card": {
     "teacher": "Giáo viên: {name}",
@@ -91,5 +96,11 @@
     "examsEmpty": "Giáo viên chưa giao bài nào cho lớp này.",
     "unavailable": "Danh sách lớp hiển thị trong bản xem thử dữ liệu mẫu.",
     "message": "Nhắn giáo viên"
+  },
+  "live": {
+    "intro": "Các lớp bạn đã vào bằng mã mời của giáo viên.",
+    "loading": "Đang tải lớp của bạn",
+    "loadFailed": "Chưa tải được lớp của bạn",
+    "retry": "Thử lại"
   }
 }
