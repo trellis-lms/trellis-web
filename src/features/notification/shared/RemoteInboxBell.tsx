@@ -15,13 +15,12 @@ import type { InboxEntry } from "@/entities/inbox/inbox.types";
 import { INBOX_LATEST } from "@/entities/instructor/inbox/inbox.constants";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
-import { useInboxStream } from "../hooks/useInboxStream";
 import { InboxBellView, inboxPageHref } from "./InboxBellView";
 import { InboxRow } from "./InboxRow";
 
 const LATEST_PARAMS = { first: INBOX_LATEST } as const;
 
-/** The bell over the real inbox, kept current by the live stream it opens. */
+/** The bell over the real inbox, kept current by the live stream of `InboxStream`. */
 export function RemoteInboxBell({ area }: { area: AreaId }) {
   const t = useTranslations("notification.inbox"),
     tAll = useTranslations();
@@ -30,7 +29,6 @@ export function RemoteInboxBell({ area }: { area: AreaId }) {
     list = useInboxItems(LATEST_PARAMS, { enabled: isOpen }),
     markRead = useMarkInboxItemRead(),
     markReadUntil = useMarkInboxReadUntil();
-  useInboxStream();
 
   const badge = unread.data ? unreadLabel(unread.data) : null;
   const firstPage = list.data?.pages[0];

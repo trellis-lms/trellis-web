@@ -8,6 +8,7 @@ import { Fragment, useEffect, useLayoutEffect, useState, type ReactNode } from "
 import { registerLocalDataCleanup } from "@/entities/auth/auth.session";
 import { clearVideoStudyLocalData } from "@/features/learning/learner/video/shared/clearVideoStudyLocalData";
 import type { ServerMaintenance } from "@/entities/maintenance/maintenance.server";
+import { MaintenanceGate } from "@/features/maintenance/guards/MaintenanceGate";
 import { startMockBackend } from "@/mocks/browser";
 import dynamic from "next/dynamic";
 import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
@@ -22,9 +23,6 @@ const MOCKING = mockedDomains().size > 0;
 const MOCK_AUTH = mockedDomains().has(MOCK_DOMAIN.AUTH);
 const MockWorkspaceBoundary = dynamic(() =>
   import("@/features/learning/shared/MockWorkspaceBoundary").then((m) => m.MockWorkspaceBoundary),
-);
-const MaintenanceGate = dynamic(() =>
-  import("@/features/maintenance/guards/MaintenanceGate").then((module) => module.MaintenanceGate),
 );
 
 /**
