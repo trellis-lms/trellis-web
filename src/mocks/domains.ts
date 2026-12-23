@@ -11,6 +11,8 @@ export const MOCK_DOMAIN = {
   IDENTITY_ADMIN: "identityAdmin",
   /** Each person's own notifications. Mocked, the bell derives them from the sample store. */
   INBOX: "inbox",
+  /** Question banks and exams. Mocked, they live in the sample store the class screens read. */
+  ASSESSMENT: "assessment",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -33,6 +35,11 @@ export function mockAutoSignIn(raw = process.env.NEXT_PUBLIC_MOCK_AUTO_SIGN_IN):
  */
 export function isInboxMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.INBOX) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isAssessmentMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.ASSESSMENT) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /**

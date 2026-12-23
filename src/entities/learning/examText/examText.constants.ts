@@ -1,3 +1,4 @@
+import type { ExamKeywordLocale } from "./examText.types";
 /** Question types the exam text format can express; each value is also an i18n key segment. */
 export const EXAM_QUESTION_TYPES = {
   SINGLE: "single",
@@ -8,6 +9,11 @@ export const EXAM_QUESTION_TYPES = {
 } as const;
 
 /** Problems the parser reports; each value is also an i18n key segment. */
+/** Bytes a text file does not hold; their presence means the upload is not text. */
+// Matching control characters is the point here.
+// eslint-disable-next-line no-control-regex
+export const EXAM_BINARY_CONTENT = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFD]/;
+
 export const EXAM_ISSUES = {
   NO_CORRECT: "noCorrect",
   NO_ANSWER: "noAnswer",
@@ -18,6 +24,7 @@ export const EXAM_ISSUES = {
   MIXED_CHOICES: "mixedChoices",
   STRAY_LINE: "strayLine",
   ESSAY_MIXED: "essayMixed",
+  BAD_POINTS: "badPoints",
 } as const;
 
 /** How a line is coloured in the editor. */
@@ -35,6 +42,10 @@ export const EXAM_TOKEN_TONES = {
  * The keywords of each locale. The parser accepts every set, so a teacher can paste an exam written
  * in any of them; new text written by the app uses the set of the question it is editing.
  */
+/** The keyword set the editor writes for a UI locale; Vietnamese when there is none. */
+export const examKeywordLocale = (locale: string): ExamKeywordLocale =>
+  locale in EXAM_KEYWORD_SETS ? (locale as ExamKeywordLocale) : "vi";
+
 export const EXAM_KEYWORD_SETS = {
   vi: { section: "Phần", question: "Câu", answer: "Đáp án", explanation: "Lời giải", essay: "Tự luận" },
   en: { section: "Part", question: "Question", answer: "Answer", explanation: "Explanation", essay: "Essay" },
@@ -51,6 +62,8 @@ export const EXAM_CHOICE_LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 export const EXAM_STATEMENT_LETTERS = ["a", "b", "c", "d", "e", "f"] as const;
 export const EXAM_MIN_CHOICES = 2;
 export const EXAM_DEFAULT_POINTS = 1;
+/** What one question may be worth; the backend refuses anything outside. */
+export const EXAM_POINT_RANGE = { MIN: 0.01, MAX: 100 } as const;
 /** Points are kept to two decimals so an even split of 10 over 3 questions stays readable. */
 export const EXAM_POINT_DECIMALS = 2;
 /**

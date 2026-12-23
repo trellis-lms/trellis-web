@@ -1,4 +1,5 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
+import { isAssessmentMocked } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -11,6 +12,19 @@ import { AREA_IDS, NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, NavItemDef, RouteRule } from "./appAreas.types";
 
 const FIXTURE = NAV_MODES.FIXTURE;
+
+/**
+ * The studio screens that call the API stay open while the rest of the studio is unreleased. Mocked,
+ * they are sample screens like their neighbours and follow the studio gate.
+ */
+const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = isAssessmentMocked()
+  ? []
+  : [
+      { prefix: STUDIO_ROUTES.studioAssessments, feature: null },
+      { prefix: STUDIO_ROUTES.studioQuestionBank, feature: null },
+      // Importing still writes to the sample store.
+      { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" },
+    ];
 
 /**
  * The one answer to "which areas exist, who may enter them, and which are released". The header,
@@ -96,6 +110,7 @@ export const APP_AREAS: readonly AreaDef[] = [
     routes: [
       { prefix: STUDIO_ROUTES.studio, feature: "studio" },
       { prefix: STUDIO_ROUTES.studioMessages, feature: "messaging" },
+      ...INTEGRATED_STUDIO_ROUTES,
     ],
     groups: [
       {

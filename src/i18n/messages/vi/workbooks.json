@@ -39,7 +39,7 @@
   "unavailable": "Block chưa khả dụng hoặc chưa được công bố.",
   "matching": "Ghép cặp",
   "ordering": "Sắp xếp thứ tự",
-  "structuredNote": "Tạo các mục có ID cố định và chọn cặp/vị trí đúng. Đáp án trùng sẽ bị từ chối.",
+  "structuredNote": "Nhập từng mục rồi chọn cặp hoặc vị trí đúng. Mỗi đáp án chỉ dùng một lần.",
   "left": "Mục {number}",
   "right": "Mục bên phải {number}",
   "pair": "Ghép mục {number}",

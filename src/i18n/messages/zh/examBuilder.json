@@ -6,7 +6,7 @@
   "backToExam": "返回试卷",
   "cancel": "取消",
   "continue": "继续",
-  "stats": "{questions} 题 · {points} 分",
+  "stats": "{questions} 题 · {points, number} 分",
   "statsQuestions": "{questions} 题",
   "issueCount": "{count} 个问题",
   "issueNext": "跳到下一个问题",
@@ -48,7 +48,7 @@
     "label": "试卷预览",
     "title": "试卷",
     "untitledSection": "题目",
-    "sectionMeta": "{questions} 题 · {points} 分",
+    "sectionMeta": "{questions} 题 · {points, number} 分",
     "sectionQuestions": "{questions} 题",
     "emptyTitle": "开始编写试卷",
     "emptyDescription": "在文本栏输入或粘贴题目。每道题以“题 1.”开头，* 标记正确答案。输入时试卷会在这里实时显示。",
@@ -95,7 +95,8 @@
     "emptyPrompt": "在题号后写出题目内容。",
     "mixedChoices": "只能使用一种：A. 选项或 a) 陈述。",
     "strayLine": "这一行不属于任何题目。",
-    "essayMixed": "论述题没有选项或答案。请删除它们，或删掉“论述”这一行。"
+    "essayMixed": "论述题没有选项或答案。请删除它们，或删掉“论述”这一行。",
+    "badPoints": "每题分值须在 0.01 到 100 之间，最多两位小数。"
   },
   "pointsDialog": {
     "title": "分配分数",
@@ -104,10 +105,10 @@
     "split": "分配方式",
     "perQuestion": "每题相同",
     "perSection": "每部分相同",
-    "preview": "每题约 {points} 分",
-    "previewSection": "每部分约 {points} 分",
+    "preview": "每题约 {points, number} 分",
+    "previewSection": "每部分约 {points, number} 分",
     "apply": "应用",
-    "done": "已将 {total} 分分配给 {count} 道题"
+    "done": "已将 {total, number} 分分配给 {count} 道题"
   },
   "infoDialog": {
     "title": "试卷信息",
@@ -115,7 +116,8 @@
     "duration": "答题时长（分钟）",
     "attempts": "可作答次数",
     "save": "保存",
-    "saved": "试卷信息已保存"
+    "saved": "试卷信息已保存",
+    "runLater": "考试时长和作答次数在把试卷布置给班级时设置。"
   },
   "bankDialog": {
     "title": "从题库选择",
@@ -138,7 +140,7 @@
     "points": "总分",
     "issues": "问题",
     "byType": "按题型",
-    "issuesWarning": "还有 {count} 道题需要修改，才能保存这份试卷。",
+    "issuesWarning": "还有 {count} 处错误，修正后才能保存试卷。",
     "readyNote": "每道题都有答案。学生看到的试卷与预览一致。",
     "back": "继续编辑",
     "save": "保存试卷",
@@ -192,8 +194,8 @@
   "toasts": {
     "notFound": "没有第 {number} 题",
     "uploaded": "已从 {name} 载入 {count} 道题",
-    "docxLater": "暂不支持 Word 文件。请粘贴内容或另存为 .txt。",
-    "tooLarge": "文件大于 1 MB",
+    "docxLater": "只能载入 .txt 文本文件。Word 或 PDF 请将内容粘贴到编辑器中。",
+    "tooLarge": "文件超过 1 MB。请拆分试卷后重新载入。",
     "unreadable": "无法读取文件",
     "swapped": "已换成题库中的题目",
     "noSwap": "题库中没有其他同类题目",
@@ -206,7 +208,9 @@
     "imageNotImage": "该文件不是图片。",
     "imageTooLarge": "图片太大（最大 15 MB）。",
     "imageUnreadable": "无法读取此图片。",
-    "imageFull": "此设备的示例图片存储已满。请删除一份含图片的试卷后再试。"
+    "imageFull": "此设备的示例图片存储已满。请删除一份含图片的试卷后再试。",
+    "emptyFile": "该文件没有内容。",
+    "notText": "该文件不是纯文本。请另存为 .txt（UTF-8）后重新载入。"
   },
   "modes": {
     "label": "视图",
@@ -216,7 +220,7 @@
   },
   "flashcards": {
     "label": "闪卡复习",
-    "progress": "第 {current}/{total} 张",
+    "progress": "第 {current}/{total, number} 张",
     "progressLabel": "已复习的卡片",
     "doneCount": "{count} 张卡片已全部复习",
     "knownCount": "{count} 张已记住",
@@ -239,7 +243,7 @@
     "emptyDescription": "请先编写带答案的题目。{skipped, plural, =0 {} other {还有 # 道题有问题。}}",
     "backToEdit": "返回编辑",
     "doneTitle": "复习完成",
-    "doneDescription": "你记住了 {known}/{total} 张卡片。",
+    "doneDescription": "你记住了 {known}/{total, number} 张卡片。",
     "reviewAgain": "再复习 {count} 张",
     "restart": "从头开始",
     "save": "保存为闪卡组",
@@ -330,7 +334,7 @@
       "streakNow": "连对 {count}",
       "secondsLeft": "秒",
       "scoreLabel": "得分",
-      "gain": "+{points}",
+      "gain": "+{points, number}",
       "tally": "答对 {correct}/{answered}",
       "comboLabel": "连击",
       "comboMax": "最高连击！继续保持。",
@@ -358,16 +362,16 @@
       "pin": "房间码",
       "waiting": "正在等更多同学…",
       "start": "开始比赛！",
-      "question": "第 {current}/{total} 题",
+      "question": "第 {current}/{total, number} 题",
       "timeLeft": "剩余时间",
-      "answered": "{count}/{total} 已作答",
+      "answered": "{count}/{total, number} 已作答",
       "showStandings": "查看排行榜",
-      "standings": "第 {current}/{total} 题后的排名",
-      "gain": "+{points}",
+      "standings": "第 {current}/{total, number} 题后的排名",
+      "gain": "+{points, number}",
       "next": "下一题",
       "finish": "最终结果",
       "podiumTitle": "冠军登场！",
-      "points": "{points} 分",
+      "points": "{points, number} 分",
       "playAgain": "再来一场",
       "close": "返回大厅",
       "lobbyTitle": "房间已开放！",
@@ -377,13 +381,13 @@
         "visit": "访问 {host}",
         "code": "输入下方的房间码"
       },
-      "seats": "已加入 {count}/{total}",
+      "seats": "已加入 {count}/{total, number}",
       "ready": "人齐了，开战！",
       "emptySeat": "空座位",
       "facts": {
         "questions": "{count} 道题",
         "seconds": "每题 {seconds} 秒",
-        "points": "每题最高 {points} 分"
+        "points": "每题最高 {points, number} 分"
       }
     },
     "quests": {
@@ -397,7 +401,7 @@
     },
     "badges": {
       "title": "徽章收藏",
-      "count": "{earned}/{total}",
+      "count": "{earned}/{total, number}",
       "firstGame": "第一枪",
       "firstGameHint": "完成任意一个游戏",
       "streak": "火不灭",
@@ -451,6 +455,7 @@
   },
   "image": {
     "missing": "此设备上找不到图片“{alt}”。",
-    "alt": "图 {number}"
+    "alt": "图 {number}",
+    "unavailable": "暂时无法在试卷中插入图片，即将支持。"
   }
 }

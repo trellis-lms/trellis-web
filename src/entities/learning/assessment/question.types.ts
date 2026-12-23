@@ -8,6 +8,8 @@ export type QuestionPayload = {
   passage?: string;
   groupId?: string;
   manualGrading?: boolean;
+  /** A `multiChoice` whose options are statements, each true or false; the correct ids are the true ones. */
+  statementGroup?: boolean;
   prompt: string;
   kind: QuestionKind;
   points: number;

@@ -1,4 +1,5 @@
 "use client";
+import { ChoiceOptionsEditor } from "./ChoiceOptionsEditor";
 import { StructuredQuestionEditor } from "./StructuredQuestionEditor";
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
@@ -16,7 +17,6 @@ import {
   newQuestionDraftKey,
   QUESTION_ACTIONS,
   QUESTION_ERRORS,
-  QUESTION_MAX_OPTIONS,
 } from "@/entities/instructor/questions/questionAuthoring.constants";
 import {
   choiceQuestionKind,
@@ -71,16 +71,6 @@ export function QuestionAuthoringForm({
   function change(value: Partial<QuestionFormValue>) {
     preview.updateQuestionDraft(key, { ...draft, value: { ...input, ...value } }, area);
     setSaved(false);
-  }
-  function move(id: string, offset: number) {
-    const options = [...input.options];
-    const from = options.findIndex((item) => item.id === id);
-    const to = from + offset;
-    const option = options[from];
-    if (!option || to < 0 || to >= options.length) return;
-    options.splice(from, 1);
-    options.splice(to, 0, option);
-    change({ options });
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -247,116 +237,7 @@ export function QuestionAuthoringForm({
         />
       </div>
       {choiceQuestionKind(input.kind) ? (
-        <fieldset className="min-w-0 rounded-control border border-border p-4">
-          <legend className="px-2 text-sm font-semibold">{t("options")}</legend>
-          <p className="mb-3 text-xs text-fg-muted">{t("optionsNote")}</p>
-          <ol className="space-y-3">
-            {input.options.map((option, index) => (
-              <li key={option.id} className="min-w-0 rounded-control bg-canvas p-3">
-                <TextInput
-                  size="sm"
-                  label={t("optionNumber", { number: index + 1 })}
-                  value={option.text}
-                  onChange={(text) =>
-                    change({
-                      options: input.options.map((item) =>
-                        item.id === option.id ? { ...item, text } : item,
-                      ),
-                    })
-                  }
-                  isDisabled={pending}
-                />
-                <div className="mt-2 flex flex-wrap gap-1">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    label={t("moveUp", { number: index + 1 })}
-                    isDisabled={pending || input.kind === QUESTION_KINDS.TRUE_FALSE || index === 0}
-                    onClick={() => move(option.id, -1)}
-                  />
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    label={t("moveDown", { number: index + 1 })}
-                    isDisabled={
-                      pending ||
-                      input.kind === QUESTION_KINDS.TRUE_FALSE ||
-                      index === input.options.length - 1
-                    }
-                    onClick={() => move(option.id, 1)}
-                  />
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    label={t("removeOption", { number: index + 1 })}
-                    isDisabled={pending || input.kind === QUESTION_KINDS.TRUE_FALSE}
-                    onClick={() =>
-                      change({
-                        options: input.options.filter((item) => item.id !== option.id),
-                        correctOptionId: input.correctOptionId === option.id ? "" : input.correctOptionId,
-                        correctOptionIds: input.correctOptionIds?.filter((id) => id !== option.id),
-                      })
-                    }
-                  />
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Button
-            className="mt-3"
-            variant="secondary"
-            size="sm"
-            label={t("addOption")}
-            isDisabled={
-              pending ||
-              input.kind === QUESTION_KINDS.TRUE_FALSE ||
-              input.options.length >= QUESTION_MAX_OPTIONS
-            }
-            onClick={() => {
-              let number = input.nextOptionNumber;
-              while (input.options.some((item) => item.id === `new-option-${number}`)) number += 1;
-              change({
-                options: [...input.options, { id: `new-option-${number}`, text: "" }],
-                nextOptionNumber: number + 1,
-              });
-            }}
-          />
-          <div className="mt-4">
-            {input.kind === QUESTION_KINDS.MULTI_CHOICE ? (
-              <fieldset className="space-y-2">
-                <legend className="mb-2 text-sm font-semibold">{t("multipleKeys")}</legend>
-                {input.options.map((option) => (
-                  <CheckboxInput
-                    key={option.id}
-                    size="sm"
-                    label={option.text || t("noAnswer")}
-                    value={(input.correctOptionIds ?? []).includes(option.id)}
-                    isDisabled={pending}
-                    onChange={(checked) =>
-                      change({
-                        correctOptionIds: checked
-                          ? [...(input.correctOptionIds ?? []), option.id]
-                          : (input.correctOptionIds ?? []).filter((id) => id !== option.id),
-                      })
-                    }
-                  />
-                ))}
-              </fieldset>
-            ) : (
-              <Selector
-                label={t("correctAnswer")}
-                value={input.correctOptionId}
-                placeholder={t("selectAnswer")}
-                options={input.options.map((option, index) => ({
-                  value: option.id,
-                  label: option.text.trim() || t("optionNumber", { number: index + 1 }),
-                }))}
-                onChange={(correctOptionId) => change({ correctOptionId })}
-                isDisabled={pending}
-              />
-            )}
-          </div>
-        </fieldset>
+        <ChoiceOptionsEditor value={input} onChange={change} isDisabled={pending} />
       ) : input.kind === QUESTION_KINDS.MATCHING || input.kind === QUESTION_KINDS.ORDERING ? (
         <StructuredQuestionEditor value={input} onChange={change} />
       ) : input.kind === QUESTION_KINDS.SHORT_ANSWER ? (

@@ -1,0 +1,106 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { QUESTION_BANK_ERROR_MESSAGES } from "@/entities/questionBank/questionBank.constants";
+import { useExams } from "@/entities/questionBank/questionBank.queries";
+import { tileTone } from "@/features/learning/shared/tileTone";
+import { Link } from "@/i18n/navigation";
+import { getApiErrorMessage } from "@/shared/api/errors";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { ClipboardCheck, PenLine } from "@/ui/icons/lucide";
+
+const SKELETON_CARDS = 3;
+
+/** The teacher's exams on the server, newest first. */
+export function LiveExamListPage() {
+  const t = useTranslations("instructor.exams"),
+    tLive = useTranslations("instructor.live"),
+    tRoot = useTranslations();
+  const exams = useExams();
+  const items = exams.data?.pages.flatMap((page) => page.items) ?? [];
+  const compose = (
+    <Button
+      variant="primary"
+      icon={<Icon icon={PenLine} size="sm" />}
+      label={t("compose")}
+      href={STUDIO_ROUTES.studioAssessmentFromText}
+    />
+  );
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl min-w-0">
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="mt-2 text-sm text-fg-muted">{tLive("examsDescription")}</p>
+        </div>
+        {items.length ? compose : null}
+      </header>
+      {exams.error ? (
+        <div role="alert" className="flex flex-col items-start gap-2 rounded-control bg-danger-subtle p-3">
+          <p className="text-sm text-danger">
+            {getApiErrorMessage(exams.error, tRoot, { codeMessages: QUESTION_BANK_ERROR_MESSAGES })}
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            label={tLive("retry")}
+            isLoading={exams.isFetching}
+            onClick={() => void exams.refetch()}
+          />
+        </div>
+      ) : null}
+      {exams.isPending ? (
+        <div role="status" aria-label={tLive("loading")} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: SKELETON_CARDS }, (_, slot) => (
+            <Skeleton key={slot} height={96} />
+          ))}
+        </div>
+      ) : null}
+      {items.length ? (
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {items.map((exam) => (
+            <li key={exam.id} className="min-w-0">
+              <Link
+                href={STUDIO_ROUTES.studioExam(exam.id)}
+                className="group flex h-full min-w-0 items-start gap-3 rounded-card border border-border bg-surface p-5 transition-colors duration-fast hover:border-border-strong"
+              >
+                <span
+                  className={`flex size-11 shrink-0 items-center justify-center rounded-control ${tileTone(exam.id)}`}
+                >
+                  <Icon icon={ClipboardCheck} size="md" color="primary" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold break-words group-hover:underline">{exam.title}</span>
+                  <span className="mt-1 block text-xs text-fg-muted">
+                    {t("meta", {
+                      questions: exam.questionCount ?? 0,
+                      points: exam.totalPoints,
+                      version: exam.revision ?? 1,
+                    })}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : exams.isSuccess ? (
+        <EmptyState title={t("emptyTitle")} description={tLive("examsEmptyNote")} actions={compose} />
+      ) : null}
+      {exams.hasNextPage ? (
+        <div>
+          <Button
+            variant="secondary"
+            size="sm"
+            label={tLive("loadMore")}
+            isLoading={exams.isFetchingNextPage}
+            onClick={() => void exams.fetchNextPage()}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}

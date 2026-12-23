@@ -6,7 +6,7 @@
   "backToExam": "Back to the exam",
   "cancel": "Cancel",
   "continue": "Continue",
-  "stats": "{questions, plural, one {# question} other {# questions}} · {points} pts",
+  "stats": "{questions, plural, one {# question} other {# questions}} · {points, number} pts",
   "statsQuestions": "{questions, plural, one {# question} other {# questions}}",
   "issueCount": "{count, plural, one {# issue} other {# issues}}",
   "issueNext": "Go to the next issue",
@@ -48,7 +48,7 @@
     "label": "Exam preview",
     "title": "Exam",
     "untitledSection": "Questions",
-    "sectionMeta": "{questions, plural, one {# question} other {# questions}} · {points} pts",
+    "sectionMeta": "{questions, plural, one {# question} other {# questions}} · {points, number} pts",
     "sectionQuestions": "{questions, plural, one {# question} other {# questions}}",
     "emptyTitle": "Start your exam",
     "emptyDescription": "Type or paste questions in the text pane. Each one starts with \"Question 1.\", and * marks the correct answer. The structured exam appears here as you type.",
@@ -95,7 +95,8 @@
     "emptyPrompt": "Write the question text after the number.",
     "mixedChoices": "Use either A. choices or a) statements, not both.",
     "strayLine": "This line is not part of a question.",
-    "essayMixed": "An essay question has no options or answer. Remove them, or remove the \"Essay\" line."
+    "essayMixed": "An essay question has no options or answer. Remove them, or remove the \"Essay\" line.",
+    "badPoints": "Points must be between 0.01 and 100, with at most two decimals."
   },
   "pointsDialog": {
     "title": "Spread points",
@@ -104,10 +105,10 @@
     "split": "How to spread",
     "perQuestion": "Same for every question",
     "perSection": "Same for every part",
-    "preview": "About {points} pts per question",
-    "previewSection": "About {points} pts per part",
+    "preview": "About {points, number} pts per question",
+    "previewSection": "About {points, number} pts per part",
     "apply": "Apply",
-    "done": "Spread {total} pts across {count, plural, one {# question} other {# questions}}"
+    "done": "Spread {total, number} pts across {count, plural, one {# question} other {# questions}}"
   },
   "infoDialog": {
     "title": "Exam info",
@@ -115,7 +116,8 @@
     "duration": "Duration (minutes)",
     "attempts": "Attempts allowed",
     "save": "Save",
-    "saved": "Exam info saved"
+    "saved": "Exam info saved",
+    "runLater": "You set the time limit and attempts when you assign the exam to a class."
   },
   "bankDialog": {
     "title": "Pick from the question bank",
@@ -138,7 +140,7 @@
     "points": "Total points",
     "issues": "Issues",
     "byType": "By type",
-    "issuesWarning": "{count, plural, one {# question needs} other {# questions need}} fixing before this exam can be saved.",
+    "issuesWarning": "Fix {count} errors before this exam can be saved.",
     "readyNote": "Every question has an answer key. Students will see the exam as in the preview.",
     "back": "Keep editing",
     "save": "Save exam",
@@ -192,8 +194,8 @@
   "toasts": {
     "notFound": "There is no question {number}",
     "uploaded": "Loaded {count, plural, one {# question} other {# questions}} from {name}",
-    "docxLater": "Word files are coming later. Paste the text, or save it as .txt.",
-    "tooLarge": "The file is larger than 1 MB",
+    "docxLater": "Only .txt files can be loaded. For Word or PDF, paste the content into the editor.",
+    "tooLarge": "The file is larger than 1 MB. Split the exam and load it again.",
     "unreadable": "The file could not be read",
     "swapped": "Swapped in a question from the bank",
     "noSwap": "The bank has no other question of this type",
@@ -206,7 +208,9 @@
     "imageNotImage": "That file is not a picture.",
     "imageTooLarge": "The picture is too large (15 MB at most).",
     "imageUnreadable": "This picture could not be read.",
-    "imageFull": "This device has no room left for sample pictures. Remove an exam with pictures and try again."
+    "imageFull": "This device has no room left for sample pictures. Remove an exam with pictures and try again.",
+    "emptyFile": "This file is empty.",
+    "notText": "This file is not plain text. Save it as .txt (UTF-8) and load it again."
   },
   "modes": {
     "label": "View",
@@ -216,7 +220,7 @@
   },
   "flashcards": {
     "label": "Flashcard review",
-    "progress": "Card {current} of {total}",
+    "progress": "Card {current} of {total, number}",
     "progressLabel": "Cards reviewed",
     "doneCount": "All {count} cards reviewed",
     "knownCount": "{count} known",
@@ -239,7 +243,7 @@
     "emptyDescription": "Write questions with an answer key first. {skipped, plural, =0 {} one {# question still has issues.} other {# questions still have issues.}}",
     "backToEdit": "Back to editing",
     "doneTitle": "Review finished",
-    "doneDescription": "You knew {known} of {total} cards.",
+    "doneDescription": "You knew {known} of {total, number} cards.",
     "reviewAgain": "Review {count} again",
     "restart": "Start over",
     "save": "Save as flashcard set",
@@ -330,7 +334,7 @@
       "streakNow": "Streak {count}",
       "secondsLeft": "seconds",
       "scoreLabel": "Score",
-      "gain": "+{points}",
+      "gain": "+{points, number}",
       "tally": "{correct}/{answered} correct",
       "comboLabel": "Combo",
       "comboMax": "Max combo! Keep it up.",
@@ -358,16 +362,16 @@
       "pin": "Room code",
       "waiting": "Waiting for more friends…",
       "start": "Start the match!",
-      "question": "Question {current}/{total}",
+      "question": "Question {current}/{total, number}",
       "timeLeft": "Time left",
-      "answered": "{count}/{total} answered",
+      "answered": "{count}/{total, number} answered",
       "showStandings": "See the standings",
-      "standings": "Standings after {current}/{total}",
-      "gain": "+{points}",
+      "standings": "Standings after {current}/{total, number}",
+      "gain": "+{points, number}",
       "next": "Next question",
       "finish": "Final results",
       "podiumTitle": "Hail the champions!",
-      "points": "{points} pts",
+      "points": "{points, number} pts",
       "playAgain": "Another match",
       "close": "Back to lobby",
       "lobbyTitle": "The lobby is open!",
@@ -377,13 +381,13 @@
         "visit": "Go to {host}",
         "code": "Enter the room code below"
       },
-      "seats": "{count}/{total} joined",
+      "seats": "{count}/{total, number} joined",
       "ready": "Enough players, let's go!",
       "emptySeat": "Empty seat",
       "facts": {
         "questions": "{count, plural, one {# question} other {# questions}}",
         "seconds": "{seconds} seconds each",
-        "points": "Up to {points} points each"
+        "points": "Up to {points, number} points each"
       }
     },
     "quests": {
@@ -397,7 +401,7 @@
     },
     "badges": {
       "title": "Badge collection",
-      "count": "{earned}/{total}",
+      "count": "{earned}/{total, number}",
       "firstGame": "First shot",
       "firstGameHint": "Finish any game",
       "streak": "Never out",
@@ -451,6 +455,7 @@
   },
   "image": {
     "missing": "The picture “{alt}” is not on this device.",
-    "alt": "figure {number}"
+    "alt": "figure {number}",
+    "unavailable": "Pictures cannot be added to exams yet. This is coming soon."
   }
 }

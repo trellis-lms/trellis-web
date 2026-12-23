@@ -54,5 +54,6 @@
       "member": "Member"
     },
     "elsewhere": "Sign in on another device"
-  }
+  },
+  "invalidFormula": "invalid formula, please check it"
 }

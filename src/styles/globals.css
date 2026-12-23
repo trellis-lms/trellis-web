@@ -632,3 +632,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* A dialog is a clipped column with a capped height: without this a long body is cut off on a short
+   or narrow screen, with no way to scroll to its buttons. */
+@layer components {
+  dialog .astryx-layout-header + * {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
