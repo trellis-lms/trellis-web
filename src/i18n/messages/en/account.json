@@ -85,6 +85,14 @@
     "teach": {
       "label": "Teaching",
       "description": "Create classes, write exams, set work and grade your students."
+    },
+    "captionSourceManage": {
+      "label": "Manage caption sources",
+      "description": "Choose where captions come from, their order and daily limits."
+    },
+    "captionKeyManage": {
+      "label": "Manage caption accounts",
+      "description": "Connect, change and remove the paid accounts used for captions."
     }
   },
   "help": {

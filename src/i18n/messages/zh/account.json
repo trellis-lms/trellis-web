@@ -85,6 +85,14 @@
     "teach": {
       "label": "教学",
       "description": "创建班级、编写试卷、布置任务并批改学生的作业。"
+    },
+    "captionSourceManage": {
+      "label": "管理字幕来源",
+      "description": "选择字幕来源、使用顺序和每日限额。"
+    },
+    "captionKeyManage": {
+      "label": "管理字幕账户",
+      "description": "连接、更换和移除用于获取字幕的付费账户。"
     }
   },
   "help": {

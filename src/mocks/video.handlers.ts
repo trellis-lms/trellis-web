@@ -119,6 +119,7 @@ function viewOf(requested: Requested): TranscriptResponse {
     requestedAt: new Date(requested.requestedAt).toISOString(),
     segments: [],
     translation: [],
+    availableLanguages: [],
     availableTranslations: [...(translations.get(id)?.keys() ?? [])].sort(),
   };
   if (Date.now() - requested.requestedAt < VIDEO_STUDY_LIMITS.SIMULATED_FETCH_MS) {

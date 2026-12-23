@@ -85,6 +85,14 @@
     "teach": {
       "label": "Dạy học",
       "description": "Tạo lớp, soạn đề, giao bài và chấm bài của học sinh trong lớp bạn."
+    },
+    "captionSourceManage": {
+      "label": "Quản lý nguồn phụ đề",
+      "description": "Chọn nguồn lấy phụ đề, thứ tự dùng và hạn mức mỗi ngày."
+    },
+    "captionKeyManage": {
+      "label": "Quản lý tài khoản lấy phụ đề",
+      "description": "Kết nối, đổi và ngắt tài khoản trả phí dùng để lấy phụ đề."
     }
   },
   "help": {
