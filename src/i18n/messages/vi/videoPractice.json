@@ -88,7 +88,12 @@
     "label": "Phiên âm",
     "preparing": "Đang chuẩn bị phiên âm",
     "uncertain": "Cách đọc này chưa chắc đúng",
-    "uncertainNote": "Dấu ? là cách đọc chưa chắc đúng, hãy nghe lại câu đó."
+    "uncertainNote": "Dấu ? là cách đọc chưa chắc đúng, hãy nghe lại câu đó.",
+    "styleLabel": "Kiểu phiên âm",
+    "styles": {
+      "pinyin": "Pinyin",
+      "zhuyin": "Chú âm"
+    }
   },
   "readAloud": "Video nói ngôn ngữ khác, nên câu được đọc bằng giọng của trình duyệt."
 }

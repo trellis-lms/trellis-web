@@ -1,9 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { READING_STYLES, type ReadingStyle } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { defaultReadingStyle } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 
 /** The learner's choice is kept per language: someone who reads Chinese aloud may not want IPA. */
 const STORAGE_PREFIX = "trellis.pronunciation.";
+/** Pinyin or zhuyin, one choice for every Chinese video: it is how the learner reads, not the video. */
+const STYLE_STORAGE_KEY = "trellis.reading-style.zh";
 const SHOWN = "shown";
 const SUBTAG_SEPARATOR = "-";
 /** Simplified and traditional Chinese are one language to a reader, so switching script keeps the choice. */
@@ -45,4 +49,37 @@ export function usePronunciation(language: string): [isShown: boolean, setShown:
     for (const listener of listeners) listener();
   }
   return [isShown, setShown];
+}
+
+const isReadingStyle = (value: string | null): value is ReadingStyle =>
+  value === READING_STYLES.PINYIN || value === READING_STYLES.ZHUYIN;
+
+function readStyle(): ReadingStyle | null {
+  try {
+    const stored = window.localStorage.getItem(STYLE_STORAGE_KEY);
+    return isReadingStyle(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * How Chinese is read: the learner's own choice, else `preferred` (a lesson's), else what the language
+ * is usually taught with. Readings only help the learner, so the choice never changes what is stored
+ * or marked.
+ */
+export function useReadingStyle(
+  language: string,
+  preferred?: ReadingStyle,
+): [style: ReadingStyle, setStyle: (style: ReadingStyle) => void] {
+  const chosen = useSyncExternalStore(subscribe, readStyle, () => null);
+  function setStyle(style: ReadingStyle) {
+    try {
+      window.localStorage.setItem(STYLE_STORAGE_KEY, style);
+    } catch {
+      // Nothing to remember it with; the default stays.
+    }
+    for (const listener of listeners) listener();
+  }
+  return [chosen ?? preferred ?? defaultReadingStyle(language), setStyle];
 }

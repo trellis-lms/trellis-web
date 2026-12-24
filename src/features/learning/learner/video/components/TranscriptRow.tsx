@@ -22,6 +22,7 @@ import { cn } from "@/ui/lib/cn";
 import { MasteryMark } from "../../practice/MasteryMark";
 import { READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
 import { ReadingWord } from "../../practice/pronunciation/ReadingWord";
+import { useReadingStyle } from "../../practice/pronunciation/usePronunciation";
 import { formatMs } from "../shared/video.format";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -123,14 +124,15 @@ export const TranscriptRow = memo(function TranscriptRow({
   const spokenWord =
     isKaraoke && isActive && positionMs !== undefined ? activeWordIndex(timings, positionMs) : -1;
   // By the index of every token they cover: tokens under one reading are one word to press.
+  const [readingStyle] = useReadingStyle(language);
   const readings = useMemo(
     () =>
       new Map(
-        (showReadings ? readingGroups(segment.text, language, segment.pieces) : [])
+        (showReadings ? readingGroups(segment.text, language, segment.pieces, readingStyle) : [])
           .filter((group) => group.reading)
           .flatMap((group) => group.tokens.map((_, offset) => [group.start + offset, group] as const)),
       ),
-    [showReadings, segment, language],
+    [showReadings, segment, language, readingStyle],
   );
   const isCovered = (tokenIndex: number) => (readings.get(tokenIndex)?.start ?? tokenIndex) < tokenIndex;
   let wordCounter = -1;
