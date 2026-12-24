@@ -8,5 +8,5 @@ import type { ReviewDeck } from "@/entities/learning/review/review.types";
 export function useDeckLabel() {
   const t = useTranslations("learnerReview.decks");
   return (deck: Pick<ReviewDeck, "title" | "kind">) =>
-    deck.title ?? (deck.kind === DECK_KINDS.VIDEO ? t("untitledVideo") : t("own"));
+    deck.title || (deck.kind === DECK_KINDS.VIDEO ? t("untitledVideo") : t("own"));
 }

@@ -20,6 +20,7 @@ import {
   type StudyPanel,
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { libraryTitle } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import {
   findActiveSegmentIndex,
@@ -295,7 +296,7 @@ export function StudyScreen({
     videoId,
     isEnabled: !isWatchOnly,
     details: {
-      title: video?.source.title || videoId,
+      title: libraryTitle(video?.source.title, videoId),
       channelName: video?.source.channel || undefined,
       durationSeconds:
         video && video.source.durationSeconds > 0 ? Math.round(video.source.durationSeconds) : undefined,

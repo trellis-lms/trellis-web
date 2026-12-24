@@ -22,6 +22,11 @@ export const VIDEO_LIBRARY_PATHS = {
   IMPORT: `${VIDEO_STUDY_ME_PATH}/import`,
 } as const;
 
+/** The library refuses an empty title, so a video YouTube gave no title for is stored under its id. */
+export const libraryTitle = (title: string | undefined, videoId: string) => title?.trim() || videoId;
+/** The title to show: empty when the library only holds the stand-in. */
+export const shownLibraryTitle = (video: LibraryVideo) => (video.title === video.videoId ? "" : video.title);
+
 /** A note's version is its strong ETag, so `If-Match` is the version in quotes. */
 const ifMatch = (version: number) => ({ [HTTP_HEADERS.IF_MATCH]: `"${version}"` });
 

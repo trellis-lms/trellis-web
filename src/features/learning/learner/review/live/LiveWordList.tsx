@@ -9,7 +9,12 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { ALL_FILTER, REVIEW_CARD_TYPES, TOPIC_SORTS } from "@/entities/learning/review/review.constants";
+import {
+  ALL_FILTER,
+  REVIEW_ACTIONS,
+  REVIEW_CARD_TYPES,
+  TOPIC_SORTS,
+} from "@/entities/learning/review/review.constants";
 import {
   toCardListQuery,
   toReviewCard,
@@ -197,6 +202,7 @@ function LiveWordTable({
     tDecks = useTranslations("learnerReview.decks"),
     tTopics = useTranslations("learnerReview.topics"),
     tLive = useTranslations("learnerReview.live"),
+    tCard = useTranslations("learnerReview.card"),
     tRoot = useTranslations(),
     router = useRouter(),
     sessionLink = useSessionLink(),
@@ -233,7 +239,12 @@ function LiveWordTable({
   function apply(action: ReviewAction) {
     act.mutate(
       { cardIds: selected, action: toWireAction(action) },
-      { onError: () => toast({ body: tLive("actionFailed"), tone: TOAST_TONES.ERROR }) },
+      {
+        onSuccess: () => {
+          if (action === REVIEW_ACTIONS.BURY) toast({ body: tCard("buried") });
+        },
+        onError: () => toast({ body: tLive("actionFailed"), tone: TOAST_TONES.ERROR }),
+      },
     );
     setPicked([]);
   }

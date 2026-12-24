@@ -34,13 +34,14 @@ type Props = { sentence: CardSentence; href: string | null; attempts: readonly E
 export function SentenceCardSections({ sentence, href, attempts }: Props) {
   const t = useTranslations("learnerReview.sentence"),
     tPractice = useTranslations("videoPractice"),
+    tDecks = useTranslations("learnerReview.decks"),
     locale = useLocale() as Locale;
   const title = t("attemptsTitle", { count: attempts.length });
   return (
     <>
       <section className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface p-5">
         <h2 className="min-w-0 flex-1 basis-56 font-semibold break-words">
-          {t("fromVideo", { title: sentence.videoTitle })}
+          {t("fromVideo", { title: sentence.videoTitle || tDecks("untitledVideo") })}
         </h2>
         {href ? (
           <Button

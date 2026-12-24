@@ -22,7 +22,7 @@ function unknownVideo(videoId: string, track: CaptionTrack, segments: Transcript
     status: TRANSCRIPT_STATUSES.READY,
     source: {
       videoId,
-      title: videoId,
+      title: "",
       channel: "",
       durationSeconds: 0,
       excerptStartMs: 0,

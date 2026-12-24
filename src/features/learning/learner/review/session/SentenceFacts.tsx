@@ -23,12 +23,13 @@ type Props = {
 export function SentenceFacts({ sentence, attempts, now, className }: Props) {
   const t = useTranslations("learnerReview.sentence.facts"),
     tMastery = useTranslations("videoPractice.mastery"),
+    tDecks = useTranslations("learnerReview.decks"),
     locale = useLocale() as Locale;
   const mastery = sentenceMastery(attempts);
   const last = attempts.at(-1);
   return (
     <section aria-label={t("label")} className={cn("flex min-w-0 flex-col gap-4", className)}>
-      <p className="text-sm font-semibold break-words">{sentence.videoTitle}</p>
+      <p className="text-sm font-semibold break-words">{sentence.videoTitle || tDecks("untitledVideo")}</p>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
         <Fact label={t("moment")}>
           <span className="tabular-nums">
