@@ -14,7 +14,7 @@ import {
   visibleGroups,
 } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
-import { TOAST_POSITION } from "@/shared/constants/toast";
+import { useToastPosition } from "@/shared/hooks/useToastPosition";
 import { SessionNoticeToast } from "@/features/auth/shared/SessionNoticeToast";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
@@ -52,6 +52,7 @@ export function AppShell({
   componentMessages: ComponentProps<typeof InternationalizationProvider>["messages"];
   children: ReactNode;
 }) {
+  const toastPosition = useToastPosition();
   const locale = useLocale();
   const pathname = usePathname();
   const context = useNavContext();
@@ -67,7 +68,7 @@ export function AppShell({
 
   return (
     <InternationalizationProvider locale={locale} messages={componentMessages}>
-      <ToastViewport position={TOAST_POSITION}>
+      <ToastViewport position={toastPosition}>
         <SessionNoticeToast />
         <OnboardingGate />
         <div
