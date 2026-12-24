@@ -70,6 +70,10 @@
       "label": "View activity history",
       "description": "Read the record of who changed what."
     },
+    "auditExport": {
+      "label": "Download activity history",
+      "description": "Download a CSV file of who changed what."
+    },
     "userRead": {
       "label": "View users",
       "description": "Browse the user directory and open a profile."

@@ -24,6 +24,7 @@ import {
   type NotificationStatus,
 } from "@/entities/notification/notification.constants";
 import type { AdminAnnouncement } from "@/entities/adminWorkspace/adminWorkspace.types";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { cn } from "@/ui/lib/cn";
@@ -185,7 +186,7 @@ export function AnnouncementDetail({ announcement }: { announcement: AdminAnnoun
             {can(CAPABILITIES.AUDIT_READ) ? (
               <Link
                 className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-xs font-medium text-fg-brand"
-                href={ADMIN_PREVIEW_ROUTES.audit}
+                href={ADMIN_ROUTES.audit}
               >
                 <Icon icon={History} size="xsm" />
                 {t("workspace.openAudit")}

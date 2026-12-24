@@ -19,6 +19,7 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.SETTINGS_WRITE]: { key: "settingsWrite", area: AREA_IDS.ADMIN },
   [PERMISSIONS.MAINTENANCE_MANAGE]: { key: "maintenanceManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.AUDIT_READ]: { key: "auditRead", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.AUDIT_EXPORT]: { key: "auditExport", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_READ]: { key: "userRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_MANAGE]: { key: "userManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.ROLE_GRANTS_MANAGE]: { key: "roleGrantsManage", area: AREA_IDS.ADMIN },

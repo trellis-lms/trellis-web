@@ -8,6 +8,7 @@ export const MOCK_DOMAIN = {
   CONFIG: "config",
   VIDEO: "video",
   MAINTENANCE: "maintenance",
+  AUDIT: "audit",
   IDENTITY_ADMIN: "identityAdmin",
   /** Each person's own notifications. Mocked, the bell derives them from the sample store. */
   INBOX: "inbox",

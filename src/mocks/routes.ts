@@ -1,3 +1,4 @@
+import { auditRoutes } from "./audit.handlers";
 import { authRoutes } from "./auth.handlers";
 import { authSettingsRoutes } from "./authSettings.handlers";
 import { captionSourceRoutes } from "./captionSources.handlers";
@@ -19,6 +20,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.CONFIG]: configRoutes,
   [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes],
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
+  [MOCK_DOMAIN.AUDIT]: auditRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
   // No HTTP handlers: the mocked inbox is derived from the sample store (entities/instructor/inbox).
   [MOCK_DOMAIN.INBOX]: [],

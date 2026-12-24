@@ -70,6 +70,10 @@
       "label": "Xem lịch sử hoạt động",
       "description": "Đọc nhật ký ai đã thay đổi điều gì."
     },
+    "auditExport": {
+      "label": "Tải lịch sử hoạt động",
+      "description": "Tải tệp CSV ghi lại ai đã thay đổi điều gì."
+    },
     "userRead": {
       "label": "Xem người dùng",
       "description": "Tra cứu danh sách người dùng và mở hồ sơ từng người."

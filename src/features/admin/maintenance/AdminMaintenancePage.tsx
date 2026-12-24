@@ -1,4 +1,5 @@
 "use client";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
@@ -8,10 +9,12 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
+import { auditKeys } from "@/entities/audit/audit.queries";
 import { MAINTENANCE_LIMITS } from "@/entities/maintenance/maintenance.constants";
 import { useMaintenance, useUpdateMaintenance } from "@/entities/maintenance/maintenance.queries";
 import type { MaintenanceView } from "@/entities/maintenance/maintenance.types";
 import { maintenanceErrorKey } from "@/entities/maintenance/maintenance.utils";
+import { AuditHistorySection } from "@/features/admin/audit/AuditHistorySection";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { SettingsRow } from "@/ui/layout/SettingsRow";
 import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
@@ -34,6 +37,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
   const t = useTranslations("adminAccess.maintenance");
   const { can } = useCan();
   const update = useUpdateMaintenance();
+  const queryClient = useQueryClient();
   const [enabled, setEnabled] = useState(initial.enabled),
     [title, setTitle] = useState(initial.title),
     [message, setMessage] = useState(initial.message),
@@ -59,6 +63,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
           setTitle(result.title);
           setMessage(result.message);
           feedback.onSuccess(result);
+          void queryClient.invalidateQueries({ queryKey: auditKeys.all });
         },
         onError: feedback.onError,
       },
@@ -148,6 +153,7 @@ function MaintenanceForm({ initial }: { initial: MaintenanceView }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-fg-muted">
         <Button size="sm" variant="ghost" label={t("openSite")} href={SITE_ROUTES.home} />
       </div>
+      {can(PERMISSIONS.AUDIT_READ) ? <AuditHistorySection /> : null}
       <Dialog isOpen={previewOpen} onOpenChange={setPreviewOpen}>
         <DialogHeader title={t("preview")} onOpenChange={setPreviewOpen} />
         <div className="p-5">

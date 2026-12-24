@@ -1,7 +1,9 @@
+import { AUDIT_AGGREGATE_MAINTENANCE } from "@/entities/audit/audit.constants";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { MAINTENANCE_LIMITS, MAINTENANCE_PATH } from "@/entities/maintenance/maintenance.constants";
 import type { MaintenanceUpdate, MaintenanceView } from "@/entities/maintenance/maintenance.types";
 import { HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
+import { recordAuditEvent } from "./audit.handlers";
 import { guard } from "./guard";
 import { json, problem, type MockRoute } from "./router";
 
@@ -58,6 +60,8 @@ export const maintenanceRoutes: MockRoute[] = [
           "Maintenance settings were changed by someone else",
         );
       }
+      const action = state.enabled === body.enabled ? "updated" : body.enabled ? "enabled" : "disabled";
+      recordAuditEvent(auth.user.id, `maintenance.${action}`, AUDIT_AGGREGATE_MAINTENANCE, "1");
       state = {
         enabled: body.enabled,
         title: body.title.trim(),

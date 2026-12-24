@@ -78,6 +78,7 @@ export const PERMISSIONS = {
   SETTINGS_WRITE: "settings:write",
   MAINTENANCE_MANAGE: "platform.maintenance:manage",
   AUDIT_READ: "platform.audit:read",
+  AUDIT_EXPORT: "platform.audit:export",
   USER_READ: "user:read",
   USER_MANAGE: "user:manage",
   ROLE_GRANTS_MANAGE: "platform.role-grants:manage",

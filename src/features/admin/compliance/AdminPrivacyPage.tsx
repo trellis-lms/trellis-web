@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { CAPABILITIES, FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
 import { PRIVACY_STATES } from "@/entities/adminWorkspace/adminWorkspace.constants";
 import type { PrivacyRequest } from "@/entities/adminWorkspace/adminWorkspace.types";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
@@ -95,7 +96,7 @@ export function AdminPrivacyPage({ requestId }: { requestId?: string }) {
                 {t("workspace.correlation")}: {request.correlationId}
               </p>
             </AdminTechnicalDetails>
-            <Link className="text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.audit}>
+            <Link className="text-sm text-fg-brand" href={ADMIN_ROUTES.audit}>
               {t("workspace.openAudit")}
             </Link>
           </div>
