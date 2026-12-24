@@ -3,9 +3,8 @@ import { useTranslations } from "next-intl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Button } from "@astryxdesign/core/Button";
 import { HStack } from "@astryxdesign/core/Stack";
-import type { RuntimeResponse } from "@/entities/learning/assessment/assessmentRuntime.types";
-import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentRuntime.selectors";
-type Question = NonNullable<LearnerDelivery["history"][number]["questions"]>[number];
+import type { PaperQuestion, RuntimeResponse } from "@/entities/learning/assessment/assessmentRuntime.types";
+type Question = PaperQuestion;
 export function StructuredResponseInput({
   question,
   response,

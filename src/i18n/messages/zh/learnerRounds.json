@@ -157,6 +157,10 @@
     "confirmPending": "你还有 {unanswered, plural, other {# 道题}}未作答，{flagged, plural, other {# 道题}}已标记。提交后无法修改。",
     "confirmAllDone": "所有题目都已作答。提交后无法修改。",
     "keepWorking": "继续作答",
-    "progress": "答题进度"
+    "progress": "答题进度",
+    "true": "对",
+    "false": "错",
+    "pickTruth": "逐条选择对或错",
+    "statementOf": "第 {letter} 条"
   }
 }

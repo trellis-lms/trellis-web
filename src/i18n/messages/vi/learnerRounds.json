@@ -157,6 +157,10 @@
     "confirmPending": "Bạn còn {unanswered, plural, =0 {0 câu} other {# câu}} chưa trả lời và {flagged, plural, =0 {0 câu} other {# câu}} đang cắm cờ. Nộp rồi thì không sửa được nữa.",
     "confirmAllDone": "Bạn đã trả lời hết các câu. Nộp rồi thì không sửa được nữa.",
     "keepWorking": "Làm tiếp",
-    "progress": "Tiến độ làm bài"
+    "progress": "Tiến độ làm bài",
+    "true": "Đúng",
+    "false": "Sai",
+    "pickTruth": "Chọn Đúng hoặc Sai cho từng ý",
+    "statementOf": "Ý {letter}"
   }
 }

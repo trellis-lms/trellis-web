@@ -157,6 +157,10 @@
     "confirmPending": "You have {unanswered, plural, one {# question} other {# questions}} unanswered and {flagged, plural, one {# question} other {# questions}} flagged. Once handed in, it cannot be changed.",
     "confirmAllDone": "Every question is answered. Once handed in, it cannot be changed.",
     "keepWorking": "Keep working",
-    "progress": "Progress"
+    "progress": "Progress",
+    "true": "True",
+    "false": "False",
+    "pickTruth": "Mark each statement true or false",
+    "statementOf": "Statement {letter}"
   }
 }

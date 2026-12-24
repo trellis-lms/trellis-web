@@ -31,10 +31,30 @@ export type IntegrityEvent = {
 };
 export type NetworkRecord = { ipMasked: string; ipChanged: boolean };
 import type { StructuredResponse } from "./question.interactions";
+import type { QuestionKind } from "../studio/studio.constants";
+/** One statement of a true/false group and the taker's call on it; a statement left out is unanswered. */
+export type StatementAnswer = { statementId: string; value: boolean };
 export type RuntimeResponse = StructuredResponse & {
   revisionId: string;
   selectedOptionIds: string[];
   text: string;
+  /** Only for a true/false group, where "false" and "not answered" must differ. */
+  statementAnswers?: StatementAnswer[];
+};
+type PaperEntry = { id: string; text: string };
+/** One question as a taker sees it on the paper: no key, no explanation, choices in the attempt's order. */
+export type PaperQuestion = {
+  revisionId: string;
+  kind: QuestionKind;
+  prompt: string;
+  passage?: string;
+  /** The title of the section this question opens, when the paper has named sections. */
+  sectionTitle?: string;
+  matching?: { left: PaperEntry[]; right: PaperEntry[] };
+  ordering?: { items: PaperEntry[] };
+  options: PaperEntry[];
+  /** A true/false group: each statement is answered true or false on its own. */
+  statements?: PaperEntry[];
 };
 export type RuntimeCommand = { sessionId: string } & (
   | { kind: typeof RUNTIME_ACTIONS.START; expectedSessionRevision: number }
