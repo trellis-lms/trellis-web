@@ -488,7 +488,6 @@
     "privacy": "Lịch sử cục bộ chỉ để xem. Không hiển thị đáp án, nội dung bài làm hoặc thông tin đăng nhập.",
     "empty": "Không có hoạt động phù hợp",
     "emptyNote": "Đổi bộ lọc hoặc thực hiện thao tác khác.",
-    "more": "Xem thêm hoạt động",
     "actions": {
       "workspaceOpened": "Mở không gian mẫu",
       "lessonSaved": "Lưu bài học",
@@ -1118,7 +1117,6 @@
   },
   "live": {
     "statementGroup": "Đúng/sai nhiều mệnh đề",
-    "loadMore": "Tải thêm",
     "shown": "{count, plural, other {Đang hiện # câu}}",
     "usedInExam": "Đã dùng trong đề",
     "revision": "Phiên bản {number}",

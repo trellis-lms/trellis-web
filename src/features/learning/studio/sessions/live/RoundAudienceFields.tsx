@@ -13,6 +13,8 @@ import type { RoundForm } from "@/entities/examRounds/examRounds.form";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { X } from "@/ui/icons/lucide";
 import { useAllPages } from "./useAllPages";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SIDE_BY_SIDE = "horizontal" as const;
 const toggled = (values: string[], value: string, isOn: boolean) =>
@@ -186,7 +188,8 @@ function Members({
   const t = useTranslations("examRounds.form"),
     tCommon = useTranslations("examRounds.common");
   const members = useClassMembers(classId, false);
-  const rows = members.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(members);
+  const rows = pager.items ?? [];
   if (members.isPending) return <Skeleton height={96} />;
   if (members.isError)
     return (
@@ -204,15 +207,7 @@ function Members({
           onChange={(isOn) => onToggle(member.studentId, member.name, isOn)}
         />
       ))}
-      {members.hasNextPage ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          label={tCommon("loadMore")}
-          isLoading={members.isFetchingNextPage}
-          onClick={() => void members.fetchNextPage()}
-        />
-      ) : null}
+      <CursorPager pager={pager} />
     </div>
   );
 }

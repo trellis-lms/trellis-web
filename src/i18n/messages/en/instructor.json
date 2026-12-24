@@ -488,7 +488,6 @@
     "privacy": "Read-only local history. No answer keys, learner response bodies or credentials are shown.",
     "empty": "No matching activity",
     "emptyNote": "Try another filter or perform a permitted preview action.",
-    "more": "Load more activity",
     "actions": {
       "workspaceOpened": "Workspace sample",
       "lessonSaved": "Lesson saved",
@@ -1118,7 +1117,6 @@
   },
   "live": {
     "statementGroup": "True/false statement set",
-    "loadMore": "Load more",
     "shown": "{count, plural, one {# question shown} other {# questions shown}}",
     "usedInExam": "Used in an exam",
     "revision": "Version {number}",

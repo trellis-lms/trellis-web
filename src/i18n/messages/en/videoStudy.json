@@ -62,7 +62,6 @@
     "remove": "Remove {title} from recent videos",
     "errorTitle": "Your recent videos could not be loaded",
     "retry": "Try again",
-    "loadMore": "Show more",
     "loading": "Loading recent videos"
   },
   "continueWatching": {
@@ -303,7 +302,6 @@
     "loading": "Loading notes",
     "errorTitle": "Your notes could not be loaded",
     "retry": "Try again",
-    "loadMore": "Show more notes",
     "editLabel": "Edit note",
     "edit": "Edit note",
     "save": "Save",
@@ -435,7 +433,6 @@
     "count": "{count, plural, one {# sentence practised} other {# sentences practised}}",
     "practiseAgain": "Practise this sentence again",
     "openVideo": "Open video",
-    "loadMore": "Show more",
     "score": "Score {score}%",
     "kinds": {
       "FILL_BLANK": "Fill in",

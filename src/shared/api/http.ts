@@ -112,6 +112,8 @@ export type RequestOptions = {
    * state, so no request outside a preview can carry the header by accident.
    */
   previewId?: string;
+  /** Resolve a successful answer as a `Blob` (a file to download) instead of parsing it. */
+  asBlob?: boolean;
   /** Lets a request outlive the page (a `pagehide` save); the browser caps such a body at 64 KiB. */
   keepalive?: boolean;
   /** Next.js fetch extensions; only meaningful when called from a Server Component. */
@@ -140,6 +142,10 @@ async function parseBody(response: Response): Promise<unknown> {
     // A body that claims JSON but is not (a proxy error page) is not worth crashing over.
     return undefined;
   }
+}
+
+async function readBody<T>(response: Response, req: FullRequest): Promise<T> {
+  return (req.asBlob ? await response.blob() : await parseBody(response)) as T;
 }
 
 function asErrorBody(body: unknown): ApiErrorBody | undefined {
@@ -237,7 +243,7 @@ export async function request<T>(req: FullRequest): Promise<T> {
   }
 
   let response = await send(req);
-  if (response.ok) return (await parseBody(response)) as T;
+  if (response.ok) return readBody<T>(response, req);
 
   const body = await parseBody(response);
   const code = asErrorBody(body)?.code ?? "";
@@ -251,7 +257,7 @@ export async function request<T>(req: FullRequest): Promise<T> {
 
   await refreshSession(adapter, expiryAtSend);
   response = await send(req);
-  if (response.ok) return (await parseBody(response)) as T;
+  if (response.ok) return readBody<T>(response, req);
 
   // Still refused with a fresh token: this session is over, not merely stale.
   const retryBody = await parseBody(response);

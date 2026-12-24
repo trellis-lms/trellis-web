@@ -228,8 +228,7 @@
     "loadFailed": "This month could not be loaded.",
     "listFailed": "This list could not be loaded.",
     "moreFailed": "No more could be loaded. Please try again.",
-    "retry": "Try again",
-    "more": "Show more"
+    "retry": "Try again"
   },
   "decks": {
     "label": "Decks",
@@ -500,7 +499,6 @@
     "undoRefused": "Only your latest answer can be undone.",
     "undoFailed": "The answer could not be undone. Please try again.",
     "actionFailed": "That could not be done to the selected cards. Please try again.",
-    "more": "Show more",
     "loading": "Loading your cards",
     "editChanged": "This card was just changed elsewhere. The card faces show the new version and your text is still here. Save again to use yours.",
     "removeSource": "Remove this sentence"

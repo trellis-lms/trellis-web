@@ -16,6 +16,7 @@ import {
 import type { JobTransition, RecoveryJob } from "@/entities/adminOperations/adminOperations.types";
 import { recoveryCapability } from "@/entities/adminOperations/adminOperations.preview";
 import { CAPABILITIES, FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { AdminTechnicalDetails } from "../shared/preview/AdminTechnicalDetails";
@@ -175,7 +176,7 @@ export function AdminJobsPage({ jobId }: { jobId?: string }) {
                     ))}
                 </ul>
                 {preview.can(CAPABILITIES.AUDIT_READ) ? (
-                  <Link className="mt-3 inline-flex text-sm text-fg-brand" href={ADMIN_PREVIEW_ROUTES.audit}>
+                  <Link className="mt-3 inline-flex text-sm text-fg-brand" href={ADMIN_ROUTES.audit}>
                     {t("workspace.openAudit")}
                   </Link>
                 ) : null}

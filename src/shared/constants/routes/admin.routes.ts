@@ -6,6 +6,7 @@ export const ADMIN_ROUTES = {
   users: "/admin/users",
   notifications: "/admin/notifications",
   maintenance: "/admin/settings/maintenance",
+  audit: "/admin/audit",
   captionSources: "/admin/caption-sources",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
 } as const;

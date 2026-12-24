@@ -12,6 +12,8 @@ import { isRoundsMocked } from "@/mocks/domains";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ClipboardCheck, PenLine } from "@/ui/icons/lucide";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SKELETON_CARDS = 3;
 
@@ -22,7 +24,8 @@ export function LiveExamListPage() {
     tRounds = useTranslations("examRounds.list"),
     tRoot = useTranslations();
   const exams = useExams();
-  const items = exams.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(exams);
+  const items = pager.items ?? [];
   const compose = (
     <Button
       variant="primary"
@@ -97,17 +100,7 @@ export function LiveExamListPage() {
       ) : exams.isSuccess ? (
         <EmptyState title={t("emptyTitle")} description={tLive("examsEmptyNote")} actions={compose} />
       ) : null}
-      {exams.hasNextPage ? (
-        <div>
-          <Button
-            variant="secondary"
-            size="sm"
-            label={tLive("loadMore")}
-            isLoading={exams.isFetchingNextPage}
-            onClick={() => void exams.fetchNextPage()}
-          />
-        </div>
-      ) : null}
+      <CursorPager pager={pager} />
     </div>
   );
 }

@@ -10,7 +10,6 @@ export const ADMIN_PREVIEW_ROUTES = {
   roles: "/admin-preview/roles",
   permissions: "/admin-preview/permissions",
   grants: "/admin-preview/grants",
-  audit: "/admin-preview/audit",
   privacy: "/admin-preview/privacy-requests",
   settings: "/admin-preview/settings",
   flags: "/admin-preview/settings/feature-flags",

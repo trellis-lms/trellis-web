@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
 import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import type { CalendarDay, DayAnswer, ReviewCard } from "@/entities/learning/review/review.types";
@@ -14,6 +13,8 @@ import { formatTime } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { formatDayKey } from "../shared/formatDayKey";
 import { DAY_PANEL_WIDTH, RATING_BADGES } from "./reviewHome.constants";
+import type { CursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const DAY_FULL: Intl.DateTimeFormatOptions = {
   weekday: "long",
@@ -30,10 +31,8 @@ export type DayList<T> = {
   items: readonly T[] | null;
   /** The first page could not be read. */
   error: string | null;
-  hasMore: boolean;
-  isLoadingMore: boolean;
+  pager: Omit<CursorPages<unknown>, "items">;
   moreFailed: boolean;
-  onMore: () => void;
   onRetry: () => void;
 };
 
@@ -163,17 +162,7 @@ function DaySection<T>({
             {t("moreFailed")}
           </p>
         ) : null}
-        {list.hasMore ? (
-          <span className="self-center">
-            <Button
-              variant="secondary"
-              size="sm"
-              label={t("more")}
-              isLoading={list.isLoadingMore}
-              onClick={list.onMore}
-            />
-          </span>
-        ) : null}
+        <CursorPager pager={list.pager} />
       </>
     );
   }

@@ -1,6 +1,5 @@
 "use client";
 
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -41,6 +40,7 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { userRowLink } from "./userRowLink";
 import { useAdminUserFilters } from "./useAdminUserFilters";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SEARCH_INPUT_TYPE = "search";
 const USER_SKELETON_ROWS = 6;
@@ -298,16 +298,7 @@ function UserDirectory() {
             />
           </div>
           <div className="mt-4 flex flex-col items-center gap-2">
-            {pager.totalPages > 1 ? (
-              <Pagination
-                size="sm"
-                label={tAll("shell.pagination")}
-                page={pager.page}
-                totalPages={pager.totalPages}
-                isDisabled={pager.isLoading}
-                onChange={(page) => void pager.goTo(page)}
-              />
-            ) : null}
+            <CursorPager pager={pager} />
           </div>
         </>
       ) : null}

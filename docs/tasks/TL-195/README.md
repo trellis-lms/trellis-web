@@ -13,7 +13,7 @@ Jira: [TL-195](https://tama-nguyen.atlassian.net/browse/TL-195) (Sprint 01). Web
 - `http.ts`: a 503 `MAINTENANCE_MODE` makes the gate re-read the state, at most once per `Retry-After` window (30 s when absent); `useApiErrorHandler` shows no toast for it.
 - Mock mode: new mock domain `maintenance` (in-memory state, `guard` by permission, seed admin has the permission). A bare `npm run dev` still works.
 - Gate now wraps the app in every mode (it was mock-only). It fails open when the state cannot be read.
-- Admin page history list dropped: the web has no audit client yet (the `/api/platform/audit-events` types exist but nothing calls them). The backend writes the `maintenance.*` audit rows regardless.
+- The admin page history list was dropped here because the web had no audit client; it came back with the [audit explorer](../TL-130/README.md), reading the `maintenance.*` audit rows.
 
 ## Deviations
 

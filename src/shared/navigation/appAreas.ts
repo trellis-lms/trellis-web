@@ -233,6 +233,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.CAPTION_SOURCES,
           },
           {
+            labelKey: "adminAudit",
+            href: ADMIN_ROUTES.audit,
+            icon: "history",
+            permission: PERMISSIONS.AUDIT_READ,
+            mockDomain: MOCK_DOMAIN.AUDIT,
+          },
+          {
             labelKey: "settings",
             href: ADMIN_ROUTES.maintenance,
             matchDescendants: true,
@@ -249,7 +256,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             { labelKey: "adminRoles", href: P.roles, icon: "shieldCheck", matchDescendants: true },
             { labelKey: "adminPermissions", href: P.permissions, icon: "lockKeyhole" },
             { labelKey: "adminGrants", href: P.grants, icon: "listChecks" },
-            { labelKey: "adminAudit", href: P.audit, icon: "history" },
             { labelKey: "adminPrivacy", href: P.privacy, icon: "lockKeyhole", matchDescendants: true },
             { labelKey: "adminSettings", href: P.settings, icon: "settings" },
             { labelKey: "adminFlags", href: P.flags, icon: "listChecks" },

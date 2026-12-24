@@ -1,6 +1,5 @@
 "use client";
 
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { Search, Users } from "@/ui/icons/lucide";
 import { useLocale, useTranslations } from "next-intl";
@@ -25,6 +24,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { PageShell } from "@/ui/layout/PageShell";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { NotificationSeverityBadge } from "../components/NotificationSeverityBadge";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SEARCH_INPUT_TYPE = "search";
 
@@ -134,16 +134,7 @@ export function NotificationListPage() {
             ))}
           </ul>
           <div className="flex justify-center">
-            {pager.totalPages > 1 ? (
-              <Pagination
-                size="sm"
-                label={tAll("shell.pagination")}
-                page={pager.page}
-                totalPages={pager.totalPages}
-                isDisabled={pager.isLoading}
-                onChange={(page) => void pager.goTo(page)}
-              />
-            ) : null}
+            <CursorPager pager={pager} />
           </div>
         </div>
       ) : null}

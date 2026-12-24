@@ -1,6 +1,5 @@
 "use client";
 
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -14,6 +13,7 @@ import type { AdminUserDetail } from "@/entities/identityAdmin/users/adminUsers.
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { formatDateTime } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 type Props = {
   user: AdminUserDetail;
@@ -99,16 +99,7 @@ export function AdminUserSessions({ user, onRevoke }: Props) {
         ))}
       </ul>
       <div className="flex justify-center">
-        {pager.totalPages > 1 ? (
-          <Pagination
-            size="sm"
-            label={tAll("shell.pagination")}
-            page={pager.page}
-            totalPages={pager.totalPages}
-            isDisabled={pager.isLoading}
-            onChange={(page) => void pager.goTo(page)}
-          />
-        ) : null}
+        <CursorPager pager={pager} />
       </div>
     </div>
   );

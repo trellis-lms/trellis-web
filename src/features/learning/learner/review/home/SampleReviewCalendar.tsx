@@ -7,6 +7,7 @@ import { answersOnDay, calendarMonth, cardsDueOnDay, monthOf } from "@/entities/
 import type { CalendarDay, ReviewStore } from "@/entities/learning/review/review.types";
 import { DayPanel, type DayList } from "./DayPanel";
 import { ReviewCalendar } from "./ReviewCalendar";
+import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 
 type StoreProps = { store: ReviewStore; learnerId: string; now: string; zone: string };
 
@@ -49,16 +50,20 @@ function SampleDayPanel({
   );
 }
 
-/** The sample store holds the whole list, so "more" only shows more of it. */
+/** The sample store holds the whole list, so paging only picks the part to show. */
 function useShownPart<T>(items: readonly T[]): DayList<T> {
-  const [shown, setShown] = useState(DAY_LIST_PAGE_SIZE);
+  const [page, setPage] = useState(FIRST_PAGE);
+  const start = page * DAY_LIST_PAGE_SIZE;
   return {
-    items: items.slice(0, shown),
+    items: items.slice(start, start + DAY_LIST_PAGE_SIZE),
     error: null,
-    hasMore: items.length > shown,
-    isLoadingMore: false,
+    pager: {
+      page: page + FIRST_URL_PAGE,
+      totalPages: Math.max(1, Math.ceil(items.length / DAY_LIST_PAGE_SIZE)),
+      isLoading: false,
+      goTo: async (next) => setPage(next - FIRST_URL_PAGE),
+    },
     moreFailed: false,
-    onMore: () => setShown(shown + DAY_LIST_PAGE_SIZE),
     onRetry: () => undefined,
   };
 }

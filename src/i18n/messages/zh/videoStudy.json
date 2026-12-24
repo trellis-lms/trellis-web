@@ -62,7 +62,6 @@
     "remove": "从最近的视频中移除 {title}",
     "errorTitle": "无法加载你最近的视频",
     "retry": "重试",
-    "loadMore": "显示更多",
     "loading": "正在加载最近的视频"
   },
   "continueWatching": {
@@ -303,7 +302,6 @@
     "loading": "正在加载笔记",
     "errorTitle": "无法加载你的笔记",
     "retry": "重试",
-    "loadMore": "显示更多笔记",
     "editLabel": "编辑笔记",
     "edit": "编辑笔记",
     "save": "保存",
@@ -435,7 +433,6 @@
     "count": "{count, plural, other {已练习 # 个句子}}",
     "practiseAgain": "再练一次这个句子",
     "openVideo": "打开视频",
-    "loadMore": "显示更多",
     "score": "得分 {score}%",
     "kinds": {
       "FILL_BLANK": "填空",

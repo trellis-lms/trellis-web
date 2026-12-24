@@ -111,7 +111,6 @@ export function useVideoNotes(videoId: string, isEnabled = true) {
     queryFn: ({ signal, pageParam }) => videoLibraryApi.notes(videoId, NOTES_PAGE_SIZE, pageParam, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
-    select: (data) => data.pages.flatMap((page) => page.items),
     enabled: isEnabled,
   });
 }

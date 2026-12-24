@@ -14,6 +14,8 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { NotebookPen, Pencil, Trash2 } from "@/ui/icons/lucide";
 import { formatMs } from "../shared/video.format";
+import type { CursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SKELETON_ROWS = 3;
 
@@ -24,10 +26,7 @@ export type NotesPanelProps = {
   /** Already mapped from the error code; shown when `state` is `error`. */
   errorMessage: string | undefined;
   onRetry: () => void;
-  /** More notes follow the loaded ones; the backend sends them in pages. */
-  hasMore: boolean;
-  isLoadingMore: boolean;
-  onLoadMore: () => void;
+  pager: Omit<CursorPages<VideoNote>, "items">;
   positionMs: number;
   /** Text to start the note with, set when the learner chose "Note here" on a word. */
   draftSeed: string;
@@ -47,9 +46,7 @@ export function NotesPanel({
   state,
   errorMessage,
   onRetry,
-  hasMore,
-  isLoadingMore,
-  onLoadMore,
+  pager,
   positionMs,
   draftSeed,
   isAdding,
@@ -185,17 +182,7 @@ export function NotesPanel({
           ))}
         </ul>
       ) : null}
-      {state === SCREEN_STATES.READY && hasMore ? (
-        <div className="flex justify-center">
-          <Button
-            variant="secondary"
-            size="sm"
-            label={t("loadMore")}
-            isLoading={isLoadingMore}
-            onClick={onLoadMore}
-          />
-        </div>
-      ) : null}
+      {state === SCREEN_STATES.READY ? <CursorPager pager={pager} /> : null}
     </div>
   );
 }

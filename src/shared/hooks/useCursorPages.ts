@@ -11,12 +11,23 @@ type CursorQuery<T> = {
   fetchNextPage: () => Promise<unknown>;
 };
 
+/** The page on screen and what the pager under it needs. */
+export type CursorPages<T> = {
+  /** Undefined until the first page is here. */
+  items: readonly T[] | undefined;
+  /** 1-based, as the pager shows it. */
+  page: number;
+  totalPages: number;
+  isLoading: boolean;
+  goTo: (page: number) => Promise<void>;
+};
+
 /**
  * Shows a keyset list one page at a time instead of growing it. A keyset page has no total, so the
  * pager numbers the pages loaded so far plus one more while the server says there is a next page;
  * opening that one fetches it, and going back reuses what is cached.
  */
-export function useCursorPages<T>(query: CursorQuery<T>) {
+export function useCursorPages<T>(query: CursorQuery<T>): CursorPages<T> {
   const [index, setIndex] = useState(FIRST_PAGE);
   const pages = query.data?.pages ?? [];
   // A new search or filter starts the query again from one page: stay on a page that exists.
@@ -32,7 +43,6 @@ export function useCursorPages<T>(query: CursorQuery<T>) {
   };
   return {
     items: pages[current]?.items,
-    /** 1-based, as the pager shows it. */
     page: current + FIRST_URL_PAGE,
     totalPages: Math.max(pages.length, 1) + (query.hasNextPage ? 1 : 0),
     isLoading: query.isFetchingNextPage,

@@ -15,6 +15,8 @@ import { useBankName } from "@/entities/questionBank/useBankName";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
 import { Search } from "@/ui/icons/lucide";
 import { PickRow } from "./PickRow";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const ALL = "all";
 const GROUP: QuestionType = "TRUE_FALSE_GROUP";
@@ -60,7 +62,8 @@ export function LiveExamBankDialog({
     q: search || undefined,
     type: questionType,
   });
-  const items = questions.data?.pages.flatMap((page) => page.items.map((item) => item.question)) ?? [];
+  const pager = useCursorPages(questions);
+  const items = (pager.items ?? []).map((item) => item.question);
   const names = new Map(banks.data?.map((bank) => [bank.id, bankName(bank)]));
   const labelOf = (view: QuestionView) => {
     const payload = toPayload(view);
@@ -127,15 +130,7 @@ export function LiveExamBankDialog({
             {questions.isPending ? tLive("loading") : t("bankDialog.empty")}
           </p>
         )}
-        {questions.hasNextPage ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            label={tLive("loadMore")}
-            isLoading={questions.isFetchingNextPage}
-            onClick={() => void questions.fetchNextPage()}
-          />
-        ) : null}
+        <CursorPager pager={pager} />
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <span className="text-sm text-fg-muted">{t("bankDialog.selected", { count: picked.size })}</span>
           <span className="flex gap-2">

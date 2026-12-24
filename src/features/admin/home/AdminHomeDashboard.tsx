@@ -39,7 +39,13 @@ const AREAS = [
   { key: "questions", href: ADMIN_PREVIEW_ROUTES.questions, icon: ListChecks, tile: "bg-info-subtle" },
   { key: "ai", href: ADMIN_PREVIEW_ROUTES.aiProviders, icon: Sparkles, tile: "bg-tint-mint" },
   { key: "operations", href: ADMIN_PREVIEW_ROUTES.health, icon: Signal, tile: "bg-info-subtle" },
-  { key: "audit", href: ADMIN_PREVIEW_ROUTES.audit, icon: History, tile: "bg-tint-amber" },
+  {
+    key: "audit",
+    href: ADMIN_ROUTES.audit,
+    icon: History,
+    tile: "bg-tint-amber",
+    permission: PERMISSIONS.AUDIT_READ,
+  },
   { key: "settings", href: ADMIN_PREVIEW_ROUTES.settings, icon: Settings, tile: "bg-tint-rose" },
 ] as const satisfies readonly {
   key: string;

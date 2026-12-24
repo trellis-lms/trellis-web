@@ -11,6 +11,7 @@ import {
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { NotesPanel } from "../components/NotesPanel";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
 
 type Props = {
   videoId: string;
@@ -24,6 +25,7 @@ type Props = {
 export function NotesTab({ videoId, positionMs, draftSeed, onSeek }: Props) {
   const tAll = useTranslations();
   const notes = useVideoNotes(videoId, true);
+  const pager = useCursorPages(notes);
   const addNote = useAddVideoNote(videoId);
   const updateNote = useUpdateVideoNote(videoId);
   const deleteNote = useDeleteVideoNote(videoId);
@@ -32,17 +34,15 @@ export function NotesTab({ videoId, positionMs, draftSeed, onSeek }: Props) {
   let notesState: ScreenState = SCREEN_STATES.READY;
   if (notes.isPending) notesState = SCREEN_STATES.LOADING;
   else if (notes.isError) notesState = SCREEN_STATES.ERROR;
-  else if (notes.data.length === 0) notesState = SCREEN_STATES.EMPTY;
+  else if (!pager.items?.length) notesState = SCREEN_STATES.EMPTY;
 
   return (
     <NotesPanel
-      notes={notes.data ?? []}
+      notes={pager.items ?? []}
       state={notesState}
       errorMessage={notes.error ? getApiErrorMessage(notes.error, tAll, noteError) : undefined}
       onRetry={() => void notes.refetch()}
-      hasMore={notes.hasNextPage}
-      isLoadingMore={notes.isFetchingNextPage}
-      onLoadMore={() => void notes.fetchNextPage()}
+      pager={pager}
       positionMs={positionMs}
       draftSeed={draftSeed}
       isAdding={addNote.isPending}

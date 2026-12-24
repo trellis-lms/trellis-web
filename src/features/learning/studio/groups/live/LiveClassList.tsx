@@ -18,6 +18,8 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { GraduationCap, MailCheck, Plus, Users } from "@/ui/icons/lucide";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const TABS = { ACTIVE: "active", ARCHIVED: "archived" } as const;
 type ClassTab = (typeof TABS)[keyof typeof TABS];
@@ -33,7 +35,8 @@ export function LiveClassList({ onCreate }: { onCreate: () => void }) {
     [search, setSearch] = useState("");
   const query = useDeferredValue(search.trim());
   const classes = useClasses({ archived: tab === TABS.ARCHIVED, q: query || undefined });
-  const items = classes.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(classes);
+  const items = pager.items ?? [];
   const totals = classes.data?.pages[0]?.totals;
   const isFirstUse =
     classes.isSuccess && !query && tab === TABS.ACTIVE && !items.length && !totals?.activeClasses;
@@ -115,17 +118,7 @@ export function LiveClassList({ onCreate }: { onCreate: () => void }) {
               description={query ? t("noMatchesNote") : undefined}
             />
           )}
-          {classes.hasNextPage ? (
-            <div>
-              <Button
-                variant="secondary"
-                size="sm"
-                label={t("live.loadMore")}
-                isLoading={classes.isFetchingNextPage}
-                onClick={() => void classes.fetchNextPage()}
-              />
-            </div>
-          ) : null}
+          <CursorPager pager={pager} />
         </>
       )}
     </div>
