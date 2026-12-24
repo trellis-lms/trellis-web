@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { TextInput } from "@astryxdesign/core/TextInput";
+import { READING_STYLES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { Locale } from "@/i18n/routing";
 import {
   CHINESE_SCRIPTS,
@@ -12,7 +13,6 @@ import {
   withScript,
 } from "@/entities/instructor/videoLessons/videoLessons.chinese";
 import {
-  READING_STYLES,
   VIDEO_LESSON_LIMITS as LIMITS,
   VIDEO_STEP_ORDER,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";

@@ -79,6 +79,9 @@ export const TRANSLATION_FAILURE_CODES = {
 
 /** How often a pending server translation is asked for; a 10-minute video takes tens of seconds. */
 export const TRANSLATION_POLL_MS = 3000;
+/** Readings take seconds. After this many answers the worker is late, and an open page asks less often. */
+export const READINGS_QUICK_POLLS = 20;
+export const READINGS_SLOW_POLL_MS = 30_000;
 
 /** How often a pending transcript is asked for again; the worker usually answers within seconds. */
 export const TRANSCRIPT_POLL_MS = 1500;
@@ -141,6 +144,10 @@ export const DICTATION_TOKEN_STATES = {
   UNCHECKED: "unchecked",
 } as const;
 export type DictationTokenState = (typeof DICTATION_TOKEN_STATES)[keyof typeof DICTATION_TOKEN_STATES];
+
+/** The two ways a Chinese piece is written out; the learner or the teacher picks one. */
+export const READING_STYLES = { PINYIN: "pinyin", ZHUYIN: "zhuyin" } as const;
+export type ReadingStyle = (typeof READING_STYLES)[keyof typeof READING_STYLES];
 
 export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5] as const;
 export const DEFAULT_PLAYBACK_RATE = 1;

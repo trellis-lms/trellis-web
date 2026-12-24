@@ -56,7 +56,7 @@ export function CurrentCaption({
           <ReadingText
             text={segment.text}
             language={language}
-            pronunciation={segment.pronunciation}
+            pieces={segment.pieces}
             showReadings={showReadings}
             className={cn(
               "text-lg leading-snug font-semibold md:text-xl",

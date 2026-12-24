@@ -17,7 +17,8 @@ import {
   REVIEW_RATINGS,
   REVIEW_STATES,
 } from "./review.constants";
-import { ipaOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
+import { pronunciationOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { ipaPieces } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
 import { lemmaOf } from "./review.lemma";
 import { cardIdOf, saveWordCard } from "./review.preview";
 import { addDays, studyDayOf, studyDayStart } from "./review.selectors";
@@ -171,7 +172,7 @@ export function addReviewFixtures(model: InstructorModel, learnerId: string, now
       learnerId,
       cardType: REVIEW_CARD_TYPES.WORD,
       sentence: null,
-      pronunciation: ipaOf(surface),
+      pronunciation: pronunciationOf(surface, LANGUAGE, ipaPieces(surface)),
       surface,
       lemma,
       meaning,

@@ -4,6 +4,7 @@ import { cardIdOf, newSchedule } from "../review/review.preview";
 import { sentenceCardSettings } from "../review/review.selectors";
 import { TOPIC_CHOICES } from "../review/review.topics.constants";
 import type { ReviewCard } from "../review/review.types";
+import { pronunciationOf } from "../videoStudy/videoStudy.pronunciation";
 import { needsSentenceCard, sentenceAttempts } from "./videoPractice.selectors";
 import type { ExerciseAttempt, PracticeSentence, RecordAttemptCommand } from "./videoPractice.types";
 
@@ -42,7 +43,7 @@ export function saveSentenceCard(
       transcriptId: sentence.transcriptId,
       isSpokenInVideo: sentence.isSpokenInVideo,
     },
-    pronunciation: [...(sentence.pronunciation ?? [])],
+    pronunciation: pronunciationOf(sentence.text, sentence.language, sentence.pieces),
     surface: sentence.text,
     lemma: sentence.ref.textKey,
     meaning: sentence.translation,
@@ -93,7 +94,7 @@ export function recordExerciseAttempt(
     sentence: {
       text: sentence.text,
       language: sentence.language,
-      pronunciation: sentence.pronunciation,
+      pieces: sentence.pieces,
       translation: sentence.translation,
       videoTitle: sentence.videoTitle,
       transcriptId: sentence.transcriptId,

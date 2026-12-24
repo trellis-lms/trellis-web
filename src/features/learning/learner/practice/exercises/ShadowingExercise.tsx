@@ -80,7 +80,7 @@ export default function ShadowingExercise({
       <ReadingText
         text={sentence.text}
         language={sentence.language}
-        pronunciation={sentence.pronunciation}
+        pieces={sentence.pieces}
         showReadings={showReadings}
         className="text-center text-2xl leading-snug font-semibold text-balance text-fg"
       />

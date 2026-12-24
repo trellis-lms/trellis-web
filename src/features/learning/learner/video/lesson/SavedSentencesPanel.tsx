@@ -12,6 +12,7 @@ import { BookmarkPlus, ChevronLeft, ChevronRight, Trash2 } from "@/ui/icons/luci
 import { ExerciseView } from "../../practice/exercises/ExerciseView";
 import type { SentenceAudio } from "../../practice/exercises/exercise.types";
 import { formatMs } from "../shared/video.format";
+import type { ReadingPiece } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { SavedSentence } from "./savedSentences";
 import { LESSON_BLANKS_PER_SENTENCE, buildSentenceLesson } from "./sentenceLesson";
 
@@ -19,6 +20,8 @@ export type SavedSentencesPanelProps = {
   videoId: string;
   sentences: readonly SavedSentence[];
   audioOf: (sentence: SavedSentence) => SentenceAudio;
+  /** How the sentence is read, from the transcript on screen. */
+  piecesOf: (sentence: SavedSentence) => readonly ReadingPiece[] | undefined;
   onSeek: (startMs: number) => void;
   onRemove: (sentence: SavedSentence) => void;
   onAnswered: (sentence: SavedSentence, result: ExerciseResult) => void;
@@ -32,6 +35,7 @@ export function SavedSentencesPanel({
   videoId,
   sentences,
   audioOf,
+  piecesOf,
   onSeek,
   onRemove,
   onAnswered,
@@ -94,7 +98,7 @@ export function SavedSentencesPanel({
             key={exercise.id}
             kind={EXERCISE_KINDS.CLOZE}
             blanks={LESSON_BLANKS_PER_SENTENCE}
-            sentence={exercise.sentence}
+            sentence={{ ...exercise.sentence, pieces: piecesOf(exercise.sentence) }}
             audio={audioOf(exercise.sentence)}
             onResult={(result) => onAnswered(exercise.sentence, result)}
           />

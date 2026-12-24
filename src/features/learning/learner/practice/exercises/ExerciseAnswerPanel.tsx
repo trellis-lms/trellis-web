@@ -41,7 +41,7 @@ export function ExerciseAnswerPanel({ sentence, translation, outcome, showReadin
       <ReadingText
         text={sentence.text}
         language={sentence.language}
-        pronunciation={sentence.pronunciation}
+        pieces={sentence.pieces}
         showReadings={showReadings}
         className="text-lg leading-snug font-semibold text-fg"
       />

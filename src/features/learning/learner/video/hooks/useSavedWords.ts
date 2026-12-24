@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { lemmaOf } from "@/entities/learning/review/review.lemma";
 import { useRemoveWordSource, useSaveWord, useVideoSaved } from "@/entities/learning/review/review.queries";
+import { pronunciationOfWord } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { SavedWord, TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { isReviewMocked } from "@/mocks/domains";
 import { useAppToast } from "@/shared/hooks/useAppToast";
@@ -77,10 +78,12 @@ export function useSavedWords({
         });
         return;
       }
+      const pronunciation = pronunciationOfWord(segment, word, language);
       save.mutate(
         {
           surface: word,
           language,
+          ...(pronunciation.length ? { pronunciation } : {}),
           ...(meaning ? { meaning } : {}),
           source: {
             videoId,

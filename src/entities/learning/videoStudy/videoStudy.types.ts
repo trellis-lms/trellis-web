@@ -37,9 +37,23 @@ export type CaptionTrack = {
   id: string;
   language: ContentLanguage;
   kind: TrackKind;
+  /** The captions' own language tag (`ja-JP`, `zh-TW`), only on a backend transcript. */
+  sourceTag?: string;
 };
 
 export type TimedWord = { text: string; startMs: number; endMs: number };
+
+/**
+ * A stretch of a line that is read as one: a Chinese character, an English word, or the kanji of a
+ * Japanese word without its kana. The pieces of a line joined together are its text, exactly.
+ */
+export type ReadingPiece = {
+  text: string;
+  /** Kana for Japanese; pinyin and zhuyin together for Chinese; IPA only on the English samples. */
+  readings?: { kana?: string; pinyin?: string; zhuyin?: string; ipa?: string };
+  /** The reading may be wrong, so it never marks an answer wrong. */
+  isUncertain?: boolean;
+};
 
 export type TranscriptSegment = {
   startMs: number;
@@ -47,8 +61,8 @@ export type TranscriptSegment = {
   text: string;
   /** Present when the track has word timings; otherwise the selectors estimate them. */
   words?: TimedWord[];
-  /** One reading per Chinese character, or per word elsewhere. Absent when nobody knows: it is never guessed. */
-  pronunciation?: readonly string[] | undefined;
+  /** How the line is read. Absent when nobody knows: it is never guessed. */
+  pieces?: readonly ReadingPiece[] | undefined;
 };
 
 export type GlossaryEntry = Record<Locale, string>;
@@ -85,4 +99,6 @@ export type ShadowingAttempt = {
 export type DictationToken = { text: string; state: DictationTokenState };
 export type DictationResult = { tokens: DictationToken[]; accuracy: number };
 
-export type ClozePart = { kind: "text"; text: string } | { kind: "blank"; answer: string; slot: number };
+export type ClozePart =
+  | { kind: "text"; text: string }
+  | { kind: "blank"; answer: string; slot: number; pieces?: readonly ReadingPiece[] };

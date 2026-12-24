@@ -21,12 +21,11 @@ import {
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { libraryTitle } from "@/entities/learning/videoStudy/library/videoLibrary.api";
-import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { hasReadings, hasUncertainReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import {
   findActiveSegmentIndex,
   findSegmentAtOrAfter,
   isSpokenIn,
-  tokenizeText,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type {
   CaptionTrack,
@@ -62,6 +61,7 @@ import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslatio
 import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { LOOP_FOREVER, useYouTubePlayer, type PlayerRange } from "../hooks/useYouTubePlayer";
+import { READINGS_STATES, useReadingSegments } from "../hooks/useReadingSegments";
 import { useSavedWords } from "../hooks/useSavedWords";
 import { useSavedSentences } from "../lesson/useSavedSentences";
 import type { VideoStudyPageProps } from "../pages/VideoStudyPage";
@@ -112,7 +112,8 @@ export function StudyScreen({
   isWatchOnly,
   onRetry,
 }: StudyScreenProps) {
-  const t = useTranslations("videoStudy");
+  const t = useTranslations("videoStudy"),
+    tReadings = useTranslations("videoPractice.pronunciation");
   const currentLocale = useLocale();
   const locale = LOCALES.find((candidate) => candidate === currentLocale) ?? DEFAULT_LOCALE;
   const [panel, setPanel] = useState<StudyPanel>(STUDY_PANELS.TRANSCRIPT);
@@ -145,13 +146,21 @@ export function StudyScreen({
   const track: CaptionTrack | undefined = tracks.find((candidate) => candidate.id === trackId);
   const isCaptureTrack = trackId === CAPTURE_TRACK_ID;
   const fixtureSegments = useMemo(() => video?.segmentsByTrack[trackId] ?? [], [video, trackId]);
-  const segments: readonly TranscriptSegment[] = isCaptureTrack ? transcription.segments : fixtureSegments;
+  const captionSegments: readonly TranscriptSegment[] = isCaptureTrack
+    ? transcription.segments
+    : fixtureSegments;
+  const { segments, state: readingsState } = useReadingSegments(
+    transcriptId,
+    track?.sourceTag,
+    captionSegments,
+  );
   const language = track?.language ?? CONTENT_LANGUAGES.UNKNOWN;
   const isSpokenInVideo = isSpokenIn(video?.source, language);
   const translation = useStudyTranslation({
     video,
     transcriptId,
-    segments,
+    // Without readings: their arrival must not start a translation over.
+    segments: captionSegments,
     language,
     translationId,
     isCaptureTrack,
@@ -278,10 +287,10 @@ export function StudyScreen({
     controls.clearRange();
   }
 
-  function openWord(segmentIndex: number, tokenIndex: number) {
+  function openWord(segmentIndex: number, tokenIndex: number, word: string) {
     controls.pause();
     setSelectedIndex(segmentIndex);
-    setSelectedWord({ segmentIndex, tokenIndex });
+    setSelectedWord({ segmentIndex, tokenIndex, word });
   }
 
   const router = useRouter();
@@ -330,29 +339,26 @@ export function StudyScreen({
     dictationScores.length === 0
       ? undefined
       : Math.round(dictationScores.reduce((sum, value) => sum + value, 0) / dictationScores.length);
-  const selectedToken = selectedWord
-    ? tokenizeText(segments[selectedWord.segmentIndex]?.text ?? "", language)[selectedWord.tokenIndex]
-    : undefined;
   const popoverSegment = selectedWord ? segments[selectedWord.segmentIndex] : undefined;
-  const glossaryMeaning = selectedToken
-    ? video?.glossary[selectedToken.text.toLocaleLowerCase()]?.[locale]
+  const glossaryMeaning = selectedWord
+    ? video?.glossary[selectedWord.word.toLocaleLowerCase()]?.[locale]
     : undefined;
 
   const popoverContent =
-    selectedToken && popoverSegment ? (
+    selectedWord && popoverSegment ? (
       <WordPopoverContent
-        key={`${selectedWord?.segmentIndex}:${selectedWord?.tokenIndex}`}
-        word={selectedToken.text}
+        key={`${selectedWord.segmentIndex}:${selectedWord.tokenIndex}`}
+        word={selectedWord.word}
         sentence={popoverSegment.text}
         glossaryMeaning={glossaryMeaning}
-        isSaved={savedWords.isSaved(selectedToken.text, popoverSegment)}
+        isSaved={savedWords.isSaved(selectedWord.word, popoverSegment)}
         isBusy={savedWords.isSaving}
-        onSave={(meaning) => savedWords.save(selectedToken.text, meaning, popoverSegment)}
+        onSave={(meaning) => savedWords.save(selectedWord.word, meaning, popoverSegment)}
         onRemove={
-          savedWords.remove ? () => savedWords.remove?.(selectedToken.text, popoverSegment) : undefined
+          savedWords.remove ? () => savedWords.remove?.(selectedWord.word, popoverSegment) : undefined
         }
         onNote={() => {
-          setNoteSeed(selectedToken.text);
+          setNoteSeed(selectedWord.word);
           setSelectedWord(undefined);
           setPanel(STUDY_PANELS.NOTES);
         }}
@@ -422,7 +428,7 @@ export function StudyScreen({
   );
   const scrollsItself = panel === STUDY_PANELS.TRANSCRIPT && (segments.length > 0 || isCaptureTrack);
   const isListening = panel === STUDY_PANELS.TRANSCRIPT && isCaptureTrack;
-  const readingsExist = segments.some((segment) => hasReadings(segment.pronunciation));
+  const readingsExist = hasReadings(segments);
   const showReadings = readingsExist && areReadingsOn;
   // The big caption would give the answer away to an exercise that is about hearing it.
   const isConcealed =
@@ -550,7 +556,16 @@ export function StudyScreen({
                 onVisibility={setVisibility}
                 onBilingual={setBilingual}
                 onAutoScroll={setAutoScroll}
-                readingsSwitch={readingsExist ? <PronunciationSwitch language={language} /> : undefined}
+                readingsSwitch={
+                  readingsExist || readingsState === READINGS_STATES.PREPARING ? (
+                    <PronunciationSwitch language={language} isPreparing={!readingsExist} />
+                  ) : undefined
+                }
+                note={
+                  showReadings && !isConcealed && hasUncertainReadings(segments)
+                    ? tReadings("uncertainNote")
+                    : undefined
+                }
                 transcriptAction={
                   language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
                     <ReloadTranscriptButton

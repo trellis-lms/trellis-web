@@ -77,9 +77,7 @@ export function TranscriptTab({ content, onChange, nowPlaying, onPlay }: Props) 
               />
             ))}
           </SegmentedControl>
-          {content.cues.some((cue) => hasReadings(cue.pronunciation)) ? (
-            <PronunciationSwitch language={content.language} />
-          ) : null}
+          {hasReadings(content.cues) ? <PronunciationSwitch language={content.language} /> : null}
         </div>
         <p className="text-sm text-fg-muted">
           {isFull ? t("keysFull", { max: LIMITS.KEY_SENTENCES }) : t("keysNote")}

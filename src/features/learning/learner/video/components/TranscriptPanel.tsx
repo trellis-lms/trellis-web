@@ -26,7 +26,8 @@ const ROW_HEIGHT_ESTIMATE_PX = 76;
  */
 const ROW_HEIGHT_TOLERANCE_PX = 8;
 
-export type SelectedWord = { segmentIndex: number; tokenIndex: number };
+/** `word` is what was pressed: several tokens when they share one reading. */
+export type SelectedWord = { segmentIndex: number; tokenIndex: number; word: string };
 
 export type TranscriptPanelProps = {
   segments: readonly TranscriptSegment[];

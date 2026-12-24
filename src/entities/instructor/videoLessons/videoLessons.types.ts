@@ -1,9 +1,9 @@
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
+import type { ReadingStyle } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { Reminder } from "../inbox/inbox.types";
 import type {
   CueFlag,
-  ReadingStyle,
   VIDEO_LESSON_ACTIONS,
   VIDEO_PROGRESS_ACTIONS,
   VideoStep,

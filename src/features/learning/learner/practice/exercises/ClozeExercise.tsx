@@ -69,7 +69,7 @@ export default function ClozeExercise({
                 width={Math.max(MIN_BLANK_WIDTH_PX, part.answer.length * CHARACTER_WIDTH_PX + BLANK_EXTRA_PX)}
                 status={
                   score && !isRevealed
-                    ? isClozeAnswerCorrect(answers[part.slot] ?? "", part.answer, item.language)
+                    ? isClozeAnswerCorrect(answers[part.slot] ?? "", part.answer, item.language, part.pieces)
                       ? CORRECT_STATUS
                       : WRONG_STATUS
                     : undefined

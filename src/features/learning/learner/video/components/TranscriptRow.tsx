@@ -13,18 +13,15 @@ import {
   tokenizeText,
   wordTimings,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
-import { readingParts } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { readingGroups } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { MASTERY } from "@/entities/learning/videoPractice/videoPractice.constants";
 import type { Mastery } from "@/entities/learning/videoPractice/videoPractice.types";
 import { BookmarkCheck, BookmarkPlus } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { MasteryMark } from "../../practice/MasteryMark";
-import {
-  READING_CLASSES,
-  READING_WORD_CLASSES,
-  READING_LINE_CLASSES,
-} from "../../practice/pronunciation/ReadingText";
+import { READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
+import { ReadingWord } from "../../practice/pronunciation/ReadingWord";
 import { formatMs } from "../shared/video.format";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -125,10 +122,17 @@ export const TranscriptRow = memo(function TranscriptRow({
   );
   const spokenWord =
     isKaraoke && isActive && positionMs !== undefined ? activeWordIndex(timings, positionMs) : -1;
+  // By the index of every token they cover: tokens under one reading are one word to press.
   const readings = useMemo(
-    () => (showReadings ? readingParts(segment.text, language, segment.pronunciation) : []),
+    () =>
+      new Map(
+        (showReadings ? readingGroups(segment.text, language, segment.pieces) : [])
+          .filter((group) => group.reading)
+          .flatMap((group) => group.tokens.map((_, offset) => [group.start + offset, group] as const)),
+      ),
     [showReadings, segment, language],
   );
+  const isCovered = (tokenIndex: number) => (readings.get(tokenIndex)?.start ?? tokenIndex) < tokenIndex;
   let wordCounter = -1;
   const isInteractive = visibility !== SUBTITLE_VISIBILITY.HIDDEN;
 
@@ -162,34 +166,34 @@ export const TranscriptRow = memo(function TranscriptRow({
         >
           {groupTokens(tokens).map((group) =>
             group.isSpace ? (
-              <span key={group.start}>{group.text}</span>
+              isCovered(group.start) ? null : (
+                <span key={group.start}>{group.text}</span>
+              )
             ) : (
               // Buttons are atomic inline boxes, so a line could break between a word and the comma
               // after it; a non-breaking group keeps "you," together.
               <span key={group.start} className="whitespace-nowrap">
                 {group.items.map(({ token, tokenIndex }) => {
-                  if (!token.isWord) return <span key={tokenIndex}>{token.text}</span>;
-                  wordCounter += 1;
-                  const isSpoken = wordCounter === spokenWord;
+                  const reading = readings.get(tokenIndex);
+                  if (token.isWord) wordCounter += 1;
+                  if (isCovered(tokenIndex)) return null;
+                  if (!token.isWord && !reading) return <span key={tokenIndex}>{token.text}</span>;
+                  const word = reading ? reading.tokens.map((part) => part.text).join("") : token.text;
+                  const firstWord = token.isWord ? wordCounter : wordCounter + 1;
+                  const wordCount = reading?.tokens.filter((part) => part.isWord).length ?? 1;
+                  const isSpoken = spokenWord >= firstWord && spokenWord < firstWord + wordCount;
                   const button = (
                     <button
                       type="button"
                       disabled={!isInteractive}
-                      onClick={() => onWord(index, tokenIndex, token.text)}
+                      onClick={() => onWord(index, tokenIndex, word)}
                       className={cn(
                         WORD_BASE_CLASSES,
                         isSpoken ? "bg-brand text-on-brand" : null,
                         selectedToken === tokenIndex ? "bg-surface-raised text-fg-brand underline" : null,
                       )}
                     >
-                      {readings[tokenIndex]?.reading ? (
-                        <ruby className={READING_WORD_CLASSES}>
-                          {token.text}
-                          <rt className={READING_CLASSES}>{readings[tokenIndex].reading}</rt>
-                        </ruby>
-                      ) : (
-                        token.text
-                      )}
+                      {reading ? <ReadingWord parts={reading.parts} language={language} /> : word}
                     </button>
                   );
                   return selectedToken === tokenIndex ? (
@@ -199,7 +203,7 @@ export const TranscriptRow = memo(function TranscriptRow({
                       onOpenChange={(open) => {
                         if (!open) onPopoverClose();
                       }}
-                      label={t("wordPopover", { word: token.text })}
+                      label={t("wordPopover", { word })}
                       content={popoverContent}
                       width={320}
                     >

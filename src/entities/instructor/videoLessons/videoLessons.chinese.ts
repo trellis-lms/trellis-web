@@ -1,18 +1,24 @@
-import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  CONTENT_LANGUAGES,
+  READING_STYLES,
+  type ReadingStyle,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { defaultReadingStyle } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { SINTEL_ZH, SINTEL_ZH_TW } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
-import { READING_STYLES, type ReadingStyle } from "./videoLessons.constants";
+import type { ReadingPiece, TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { VideoLessonDraft } from "./videoLessons.types";
 
 const HAN = /\p{Script=Han}/u;
 const hanOf = (text: string) => [...text].filter((character) => HAN.test(character));
+/** Each Han character on its own, and every stretch of anything else. */
+const HAN_OR_REST = /\p{Script=Han}|\P{Script=Han}+/gu;
 
 /** Simplified and traditional are two languages in the contract; a lesson can switch between them. */
 export const CHINESE_SCRIPTS: readonly string[] = [CONTENT_LANGUAGES.ZH, CONTENT_LANGUAGES.ZH_TW];
 export const isChineseLesson = (language: string) => CHINESE_SCRIPTS.includes(language);
 
 /** The reading each script is usually taught with. */
-export const defaultReading = (language: string): ReadingStyle =>
-  language === CONTENT_LANGUAGES.ZH_TW ? READING_STYLES.ZHUYIN : READING_STYLES.PINYIN;
+export const defaultReading = (language: string): ReadingStyle => defaultReadingStyle(language);
 
 /*
  * The mock has no conversion or dictionary service. It knows the characters of the two published
@@ -28,32 +34,36 @@ const sentenceReadings: Record<ReadingStyle, Map<string, readonly string[]>> = {
   zhuyin: new Map(),
 };
 
+const readingsIn = (segment: TranscriptSegment, style: ReadingStyle) =>
+  (segment.pieces ?? []).flatMap((piece) => (HAN.test(piece.text) ? [piece.readings?.[style] ?? ""] : []));
+
 SINTEL_ZH.forEach((simplified, index) => {
   const traditional = SINTEL_ZH_TW[index];
   if (!traditional) return;
   const [short, long] = [hanOf(simplified.text), hanOf(traditional.text)];
-  short.forEach((character, at) => {
-    const other = long[at];
-    if (!other) return;
-    toTraditional.set(character, other);
-    toSimplified.set(other, character);
-    for (const [style, source] of [
-      [READING_STYLES.PINYIN, simplified],
-      [READING_STYLES.ZHUYIN, traditional],
-    ] as const) {
-      const reading = source.pronunciation?.[at];
+  for (const style of Object.values(READING_STYLES)) {
+    const known = readingsIn(simplified, style);
+    for (const text of [simplified.text, traditional.text]) sentenceReadings[style].set(text, known);
+    short.forEach((character, at) => {
+      const other = long[at];
+      if (!other) return;
+      toTraditional.set(character, other);
+      toSimplified.set(other, character);
+      const reading = known[at];
       if (reading) for (const key of [character, other]) readings[style].set(key, reading);
-      if (source.pronunciation)
-        for (const text of [simplified.text, traditional.text])
-          sentenceReadings[style].set(text, source.pronunciation);
-    }
-  });
+    });
+  }
 });
 
-/** One reading per Chinese character of a sentence, empty where the sample does not know it. */
-export function readingsOf(text: string, style: ReadingStyle = READING_STYLES.PINYIN): string[] {
+/** The pieces of a sentence in one style, without a reading where the sample does not know it. */
+export function piecesOf(text: string, style: ReadingStyle = READING_STYLES.PINYIN): ReadingPiece[] {
   const known = sentenceReadings[style].get(text);
-  return known ? [...known] : hanOf(text).map((character) => readings[style].get(character) ?? "");
+  let at = 0;
+  return Array.from(text.match(HAN_OR_REST) ?? [], (part) => {
+    if (!HAN.test(part)) return { text: part };
+    const reading = known ? known[at++] : readings[style].get(part);
+    return reading ? { text: part, readings: { [style]: reading } } : { text: part };
+  });
 }
 
 function convert(text: string, language: string): string {
@@ -65,7 +75,7 @@ export function withReading(draft: VideoLessonDraft, reading: ReadingStyle): Vid
   return {
     ...draft,
     reading,
-    cues: draft.cues.map((cue) => ({ ...cue, pronunciation: readingsOf(cue.text, reading) })),
+    cues: draft.cues.map((cue) => ({ ...cue, pieces: piecesOf(cue.text, reading) })),
   };
 }
 
@@ -78,7 +88,12 @@ export function withScript(draft: VideoLessonDraft, language: string): VideoLess
     ...rest,
     language,
     ...(original === language ? {} : { convertedFrom: original }),
-    cues: draft.cues.map((cue) => ({ ...cue, text: convert(cue.text, language) })),
+    cues: draft.cues.map((cue) => ({
+      ...cue,
+      text: convert(cue.text, language),
+      // Converted character by character, so the pieces still spell the line.
+      pieces: cue.pieces?.map((piece) => ({ ...piece, text: convert(piece.text, language) })),
+    })),
     vocabulary: draft.vocabulary.map((word) => ({
       ...word,
       word: convert(word.word, language),

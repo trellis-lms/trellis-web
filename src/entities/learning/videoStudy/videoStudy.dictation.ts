@@ -2,7 +2,7 @@ import { ALIGNMENT_STEPS, alignAnswer, type AnswerUnit } from "../answerText/ans
 import { CHARACTER_LANGUAGES, baseLanguageOf } from "../answerText/answerText.constants";
 import { DICTATION_TOKEN_STATES, type DictationTokenState } from "./videoStudy.constants";
 import { wordsOf } from "./videoStudy.selectors";
-import type { DictationResult, DictationToken } from "./videoStudy.types";
+import type { DictationResult, DictationToken, ReadingPiece } from "./videoStudy.types";
 
 /**
  * Anything that is not a letter, a mark, a digit or an apostrophe ends a dictation word. The word
@@ -71,13 +71,19 @@ type Extra = { at: number; text: string };
  * pass over the words (characters in Chinese, Japanese and Korean) decides what matches, so one missing
  * word does not mark every later word wrong. Each word is shown as the sentence wrote it.
  */
-export function compareDictation(typed: string, original: string, language: string): DictationResult {
+export function compareDictation(
+  typed: string,
+  original: string,
+  language: string,
+  pieces?: readonly ReadingPiece[],
+): DictationResult {
   const sentence = original.normalize("NFC");
   const answer = typed.normalize("NFC");
   const expectedWords = dictationWords(sentence, language);
   const givenWords = dictationWords(answer, language);
   const written = asWritten(sentence, expectedWords);
-  const { expected, given, steps } = alignAnswer(answer, sentence, language);
+  const normalized = pieces?.map((piece) => ({ ...piece, text: piece.text.normalize("NFC") }));
+  const { expected, given, steps } = alignAnswer(answer, sentence, language, normalized);
 
   // What happened to each expected unit, and where in the sentence each unused typed unit fell.
   const matches: (DictationTokenState | undefined)[] = new Array(expected.length).fill(undefined);
@@ -86,7 +92,9 @@ export function compareDictation(typed: string, original: string, language: stri
   let j = 0;
   for (const step of steps) {
     if (step.kind === ALIGNMENT_STEPS.SAME) matches[i] = DICTATION_TOKEN_STATES.CORRECT;
-    else if (step.kind === ALIGNMENT_STEPS.READING) {
+    else if (step.kind === ALIGNMENT_STEPS.SPOKEN) {
+      matches.fill(DICTATION_TOKEN_STATES.CORRECT, i, i + step.expected);
+    } else if (step.kind === ALIGNMENT_STEPS.READING) {
       matches.fill(DICTATION_TOKEN_STATES.UNCHECKED, i, i + step.expected);
     } else if (step.given) unused.set(j, i);
     i += step.expected;

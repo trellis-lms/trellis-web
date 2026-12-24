@@ -2,6 +2,7 @@ import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { REVIEW_STATES } from "../review/review.constants";
 import { effectiveDue, learnerCards, studyDayOf, studyDayStart, addDays } from "../review/review.selectors";
 import type { ReviewCard, ReviewStore } from "../review/review.types";
+import { piecesFromPronunciation } from "../videoStudy/videoStudy.pronunciation";
 import type { TranscriptSegment } from "../videoStudy/videoStudy.types";
 import {
   CLOZE_LADDER,
@@ -36,7 +37,7 @@ export function cardSentenceOf(card: ReviewCard): ExerciseSentence {
     startMs: card.sentence?.startMs ?? 0,
     endMs: card.sentence?.endMs ?? 0,
     language: card.language,
-    pronunciation: card.pronunciation,
+    pieces: piecesFromPronunciation(card.surface, card.language, card.pronunciation),
   };
 }
 
@@ -67,7 +68,7 @@ export function practiceSentenceOf(input: {
     startMs: segment.startMs,
     endMs: segment.endMs,
     language: input.language,
-    pronunciation: segment.pronunciation,
+    pieces: segment.pieces,
     videoTitle: input.videoTitle,
     transcriptId: input.transcriptId,
     isSpokenInVideo: input.isSpokenInVideo,

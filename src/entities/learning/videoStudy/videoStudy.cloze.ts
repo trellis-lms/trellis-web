@@ -1,7 +1,8 @@
 import { isSameAnswer } from "../answerText/answerAlignment";
 import { CJK_LANGUAGES, VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
+import { piecesBetween } from "./videoStudy.pronunciation";
 import { tokenizeText } from "./videoStudy.selectors";
-import type { ClozePart } from "./videoStudy.types";
+import type { ClozePart, ReadingPiece } from "./videoStudy.types";
 
 /**
  * Function words that never become blanks. Fixed, small and English-only on purpose: the mock has
@@ -42,6 +43,7 @@ export function buildCloze(
   text: string,
   language: string,
   maxBlanks: number = VIDEO_STUDY_LIMITS.MAX_BLANKS,
+  pieces?: readonly ReadingPiece[],
 ): ClozePart[] {
   const tokens = tokenizeText(text, language);
   const minLength = CJK_LANGUAGES.includes(language.split("-")[0] ?? language)
@@ -63,11 +65,15 @@ export function buildCloze(
   const parts: ClozePart[] = [];
   let slot = 0;
   let pending = "";
+  let at = 0;
   tokens.forEach((token, index) => {
+    const from = at;
+    at += token.text.length;
     if (chosen.has(index)) {
       if (pending) parts.push({ kind: "text", text: pending });
       pending = "";
-      parts.push({ kind: "blank", answer: token.text, slot });
+      const read = piecesBetween(text, pieces, from, at);
+      parts.push({ kind: "blank", answer: token.text, slot, ...(read ? { pieces: read } : {}) });
       slot += 1;
     } else {
       pending += token.text;
@@ -78,6 +84,11 @@ export function buildCloze(
 }
 
 /** Whether a typed answer says the hidden word, in any spelling that sounds the same. */
-export function isClozeAnswerCorrect(typed: string, answer: string, language: string): boolean {
-  return isSameAnswer(typed, answer, language);
+export function isClozeAnswerCorrect(
+  typed: string,
+  answer: string,
+  language: string,
+  pieces?: readonly ReadingPiece[],
+): boolean {
+  return isSameAnswer(typed, answer, language, pieces);
 }

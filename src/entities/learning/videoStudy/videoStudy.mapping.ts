@@ -1,4 +1,9 @@
-import type { BackendFailureCode, TranscriptResponse } from "./videoStudy.api";
+import type {
+  BackendFailureCode,
+  ReadingPieceResponse,
+  ReadingsResponse,
+  TranscriptResponse,
+} from "./videoStudy.api";
 import {
   BACKEND_TRACK_KINDS,
   BACKEND_TRANSCRIPT_STATUSES,
@@ -11,7 +16,8 @@ import {
   type FailureCode,
   type TranscriptStatus,
 } from "./videoStudy.constants";
-import type { CaptionTrack, TranscriptView } from "./videoStudy.types";
+import { matchingPieces } from "./videoStudy.pronunciation";
+import type { CaptionTrack, ReadingPiece, TranscriptSegment, TranscriptView } from "./videoStudy.types";
 
 const YOUTUBE_WATCH_URL = "https://www.youtube.com/watch?v=";
 
@@ -50,6 +56,34 @@ export function failureCodeOf(response: TranscriptResponse): FailureCode {
   return response.failureCode ? FAILURES[response.failureCode] : FAILURE_CODES.UPSTREAM_ERROR;
 }
 
+const JAPANESE_TAG = /^ja(-([a-z]{2}|\d{3}))?$/i;
+const SIMPLIFIED_CHINESE_TAGS: readonly string[] = ["zh", "zh-cn", "zh-hans", "zh-sg"];
+
+/** The languages the backend reads: Japanese and Simplified Chinese. It refuses any other with a 422. */
+export function hasReadingsService(tag: string): boolean {
+  return JAPANESE_TAG.test(tag) || SIMPLIFIED_CHINESE_TAGS.includes(tag.toLowerCase());
+}
+
+function toReadingPiece({ text, readings, uncertain }: ReadingPieceResponse): ReadingPiece {
+  return { text, ...(readings ? { readings } : {}), ...(uncertain ? { isUncertain: true } : {}) };
+}
+
+/**
+ * The segments with their pieces. Lines carry no times, so they are matched by position, and only when
+ * every one of them spells its segment: otherwise they are for other text and none is used.
+ */
+export function segmentsWithReadings(
+  segments: readonly TranscriptSegment[],
+  lines: ReadingsResponse["lines"],
+): readonly TranscriptSegment[] {
+  if (!lines.length || lines.length !== segments.length) return segments;
+  const read = segments.map((segment, index) => ({
+    ...segment,
+    pieces: matchingPieces(segment.text, lines[index]?.pieces.map(toReadingPiece)),
+  }));
+  return read.every((segment) => segment.pieces) ? read : segments;
+}
+
 /**
  * The study screen's model of a ready backend transcript: the one track the worker chose, plus
  * the translation when one was asked for and found. There is no licence evidence or glossary yet.
@@ -61,6 +95,7 @@ export function toTranscriptView(response: TranscriptResponse): TranscriptView {
     id: isGenerated ? `${language}${GENERATED_TRACK_SUFFIX}` : language,
     language,
     kind: isGenerated ? TRACK_KINDS.GENERATED : TRACK_KINDS.MANUAL,
+    sourceTag: response.track?.sourceLanguage ?? response.language,
   };
   const tracks: CaptionTrack[] = [study];
   const segmentsByTrack: TranscriptView["segmentsByTrack"] = { [study.id]: response.segments };

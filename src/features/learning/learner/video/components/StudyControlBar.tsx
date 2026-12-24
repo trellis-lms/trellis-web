@@ -43,6 +43,8 @@ export type StudyControlBarProps = {
   onAutoScroll: (value: boolean) => void;
   /** The switch for readings, where the language has any. */
   readingsSwitch?: ReactNode;
+  /** What a mark in the subtitles means, while it can be seen. */
+  note?: string | undefined;
   /** A transcript action (reload) shown with the subtitle settings, on every screen size. */
   transcriptAction?: ReactNode;
 };
@@ -158,6 +160,7 @@ export function StudyControlBar(props: StudyControlBarProps) {
           <Icon icon={Keyboard} size="xsm" />
           {t("shortcutsShort")}
         </p>
+        {props.note ? <p className="basis-full text-xs text-fg-muted">{props.note}</p> : null}
       </div>
     </div>
   );
