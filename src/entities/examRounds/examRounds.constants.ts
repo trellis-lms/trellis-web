@@ -20,6 +20,8 @@ export const ROUNDS_API = {
   RESTRICT: "/api/exam-rounds/:id/participants/restrict",
   RESTORE: "/api/exam-rounds/:id/participants/restore",
   ALIAS: "/api/exam-rounds/:id/participants/:studentId/alias",
+  INVALIDATE: "/api/exam-rounds/:id/participants/invalidate",
+  RELEASES: "/api/exam-rounds/:id/releases",
   REMINDERS: "/api/exam-rounds/:id/reminders",
   MY_ASSIGNMENTS: "/api/me/assignments",
   MY_ASSIGNMENT: "/api/me/assignments/:roundId",
@@ -112,12 +114,15 @@ export const PAPER_STATUS = {
   TO_MARK: "TO_MARK",
   READY: "READY",
   RELEASED: "RELEASED",
+  /** Scored again after its release; the student still sees the earlier score. */
+  CHANGED: "CHANGED",
 } as const satisfies Record<string, PaperStatus>;
 
 export const PAPER_BADGES = {
   TO_MARK: "warning",
   READY: "info",
   RELEASED: "success",
+  CHANGED: "warning",
 } as const satisfies Record<PaperStatus, string>;
 
 /** The backend's limits (`RoundSettingsValidator` and the participant use cases). */
@@ -130,6 +135,9 @@ export const ROUND_LIMITS = {
   ALIAS: 40,
   REASON: 500,
   REMINDER: 500,
+  FEEDBACK: 2000,
+  /** Papers in one release. */
+  RELEASE_BATCH: 200,
 } as const;
 
 /** What the web fills in when a mode is chosen; the server only checks the ranges. */
@@ -176,6 +184,11 @@ export const ROUND_ERROR_MESSAGES = {
   EXAM_ROUND_REASON_REQUIRED: "examRounds.errors.reasonRequired",
   EXAM_ROUND_WINDOW_INVALID: "examRounds.errors.window",
   QUESTION_SET_NOT_FOUND: "examRounds.errors.examNotFound",
+  ATTEMPT_NOT_FOUND: "examRounds.errors.paperNotFound",
+  EXAM_GRADE_STALE: "examRounds.errors.gradeStale",
+  EXAM_GRADE_INVALID: "examRounds.errors.gradeInvalid",
+  EXAM_RELEASE_REFUSED: "examRounds.errors.releaseRefused",
+  EXAM_ROUND_PAPERS_WAITING: "examRounds.errors.papersWaiting",
 } as const;
 
 /** Setting names the server reports in `violations` and `fields`, each with a label of ours. */

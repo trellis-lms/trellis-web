@@ -6,7 +6,7 @@ import type { InstructorModel, InstructorPersona } from "../model/instructor.typ
 import type { ClassStudent } from "./learnerManagement.types";
 
 // A mock address made from the name: the member id behind it must not reach the screen.
-const sampleEmail = (name: string) => `${normalizeAnswer(name).replaceAll(" ", ".")}@example.test`;
+export const sampleEmail = (name: string) => `${normalizeAnswer(name).replaceAll(" ", ".")}@example.test`;
 
 /** Every member of every class the teacher may read; a student in two classes is one row. */
 export function listClassStudents(model: InstructorModel, persona: InstructorPersona): ClassStudent[] {

@@ -33,7 +33,12 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
         { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" as const },
       ]),
   ...(isClassesMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioCohorts, feature: null }]),
-  ...(isRoundsMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioSessions, feature: null }]),
+  ...(isRoundsMocked()
+    ? []
+    : [
+        { prefix: STUDIO_ROUTES.studioSessions, feature: null },
+        { prefix: STUDIO_ROUTES.studioGradebook, feature: null },
+      ]),
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
@@ -167,6 +172,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             // A round of an exam is reached from the exam, so its pages keep "Exams" lit.
             alsoMatches: [STUDIO_ROUTES.studioSessions],
           },
+          { labelKey: "gradebook", href: STUDIO_ROUTES.studioGradebook, icon: "listChecks" },
           {
             labelKey: "videoLessons",
             href: STUDIO_ROUTES.studioVideoLessons,

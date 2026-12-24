@@ -190,7 +190,8 @@
       "started": "已开始",
       "paper": "试卷"
     },
-    "opensNow": "布置后立即"
+    "opensNow": "布置后立即",
+    "gradebook": "成绩表"
   },
   "actions": {
     "open": "立即开放",
@@ -240,10 +241,18 @@
     "paper": {
       "TO_MARK": "等你批改",
       "READY": "已批改，未公布",
-      "RELEASED": "已公布"
+      "RELEASED": "已公布",
+      "CHANGED": "分数已更改，尚未重新公布"
     },
     "handedInAt": "提交于 {date}",
-    "soFar": "未含待批改部分"
+    "soFar": "未含待批改部分",
+    "voided": "试卷已作废",
+    "mark": "批改",
+    "openPaper": "查看试卷",
+    "openPaperOf": "打开 {name} 的试卷",
+    "invalidate": "作废试卷",
+    "invalidateTitle": "作废 {name} 的试卷",
+    "invalidateNote": "该学生的试卷和分数将不再计入，也不能重新作答。此操作无法撤销。"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -325,7 +334,12 @@
     "studentUnknown": "所选学生已不在你的班级中，请重新选择。",
     "reasonRequired": "请填写原因，最多 500 字。",
     "window": "时间设置不合理。截止时间须晚于开放时间和当前时间。",
-    "examNotFound": "未找到该试卷，请选择其他试卷。"
+    "examNotFound": "未找到该试卷，请选择其他试卷。",
+    "paperNotFound": "找不到该试卷。",
+    "gradeStale": "该试卷刚在别处被批改或重新提交。请查看最新分数后重试。",
+    "gradeInvalid": "分数或评语无效，请修改后重新保存。",
+    "releaseRefused": "未公布任何试卷：有试卷仍待批改、已作废或未向学生开放。请检查名单后重试。",
+    "papersWaiting": "仍有试卷待批改或待公布，处理完后才能归档。"
   },
   "attempt": {
     "loading": "加载中…",
@@ -406,5 +420,49 @@
   "statementScoringNotes": {
     "ALL_OR_NOTHING": "有一项答错或未答，该题得 0 分。",
     "PARTIAL": "4 项的题：答对 1、2、3、4 项分别得该题分数的 10%、25%、50%、100%。其他项数按答对比例计分。"
+  },
+  "results": {
+    "release": "公布成绩",
+    "releaseAgain": "重新公布",
+    "releaseCount": "{count, plural, other {公布成绩（#）}}",
+    "title": "公布结果",
+    "who": "接收结果的学生",
+    "oneStudent": "公布 {name} 的结果。",
+    "batchNote": "每次最多公布 {count} 份试卷，其余的请之后再公布。",
+    "sees": "学生可见内容",
+    "opensNothing": "当前设置没有向学生开放任何内容，因此无法公布。",
+    "toSettings": "打开设置",
+    "confirm": "{count, plural, other {公布 # 份试卷}}",
+    "released": "{count, plural, other {已向 # 名学生公布结果。}}"
+  },
+  "paper": {
+    "notFoundTitle": "找不到试卷",
+    "notFoundNote": "该试卷不存在，或不属于您布置的考试。",
+    "voidedNote": "该试卷已作废，不再批改或计分。",
+    "releasedAt": "公布于 {date}",
+    "notReleased": "学生尚未看到此结果。",
+    "studentSees": "学生目前看到：",
+    "saved": "分数已保存。",
+    "noFeedback": "暂无评语。",
+    "reasonMissing": "请填写更改分数或评语的原因。",
+    "points": {
+      "empty": "请输入分数。",
+      "format": "请输入数字，最多两位小数。",
+      "range": "分数不能超过 {maximum, number}。"
+    },
+    "history": {
+      "automatic": "交卷时自动批改",
+      "first": "批改待批题目"
+    },
+    "kinds": {
+      "STUDENT": "学生自己交卷",
+      "CLOCK": "时间到，系统自动交卷",
+      "LEAVE_LIMIT": "离开次数超限，系统自动交卷",
+      "TEACHER_CLOSED": "教师关闭考试时交卷"
+    },
+    "leaves": {
+      "LEFT": "离开答题页",
+      "FULL_SCREEN_LEFT": "退出全屏"
+    }
   }
 }

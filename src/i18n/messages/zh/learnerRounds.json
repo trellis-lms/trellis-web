@@ -134,7 +134,12 @@
       "partly": "{count, plural, other {部分正确 #}}",
       "wrong": "{count, plural, other {错误 #}}",
       "unanswered": "{count, plural, other {未作答 #}}"
-    }
+    },
+    "theirText": "学生的作答",
+    "theirOrder": "学生的排序",
+    "theirChoice": "学生选择",
+    "theirStatement": "学生选择：{answer}",
+    "leftBlank": "学生没有作答这道题。"
   },
   "paper": {
     "title": "作答",

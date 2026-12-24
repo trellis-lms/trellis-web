@@ -40,6 +40,7 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("instructor.sessions"),
     tRecord = useTranslations("instructor.attemptRecord"),
+    tShell = useTranslations("shell"),
     preview = useInstructorPreview();
   const [selected, setSelected] = useState<string[]>([]),
     [needsReview, setNeedsReview] = useState(false),
@@ -87,12 +88,22 @@ export function SessionResults({ session }: { session: AssessmentSession }) {
         {session.settings.hideIncorrectAnswers ? (
           <p className="text-xs text-fg-muted">{t("hideIncorrectNote")}</p>
         ) : null}
-        <Button
-          label={t("editSettings")}
-          size="sm"
-          variant="secondary"
-          href={STUDIO_ROUTES.studioSession(session.id, SESSION_PANELS.SETTINGS)}
-        />
+        <span className="flex flex-wrap gap-2">
+          <Button
+            label={t("editSettings")}
+            size="sm"
+            variant="secondary"
+            href={STUDIO_ROUTES.studioSession(session.id, SESSION_PANELS.SETTINGS)}
+          />
+          {manage ? (
+            <Button
+              label={tShell("nav.gradebook")}
+              size="sm"
+              variant="secondary"
+              href={STUDIO_ROUTES.studioGradebookOfRound(session.id)}
+            />
+          ) : null}
+        </span>
       </section>
       <p className="rounded-control bg-info-subtle p-3 text-sm text-fg-muted">{t("correctionNote")}</p>
       {session.state === S.ARCHIVED ? (

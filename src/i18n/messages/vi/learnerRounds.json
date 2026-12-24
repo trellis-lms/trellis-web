@@ -134,7 +134,12 @@
       "partly": "{count, plural, other {Đúng một phần #}}",
       "wrong": "{count, plural, other {Sai #}}",
       "unanswered": "{count, plural, other {Chưa trả lời #}}"
-    }
+    },
+    "theirText": "Câu trả lời của học sinh",
+    "theirOrder": "Thứ tự học sinh xếp",
+    "theirChoice": "Học sinh chọn",
+    "theirStatement": "Học sinh chọn: {answer}",
+    "leftBlank": "Học sinh bỏ trống câu này."
   },
   "paper": {
     "title": "Làm bài",

@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { examRoundsApi } from "./examRounds.api";
 import { ROUND_PAGE_SIZE } from "./examRounds.constants";
-import type { RoundListParams, RoundSettingsRequest } from "./examRounds.types";
+import type { ReleaseChoice, RoundListParams, RoundSettingsRequest } from "./examRounds.types";
 
 export const examRoundsKeys = {
   all: ["exam-rounds"] as const,
@@ -101,6 +101,14 @@ export const useRestrictParticipants = () =>
       input.studentIds,
       input.reason,
     ),
+  );
+export const useInvalidateParticipants = () =>
+  useRoundsMutation((input: { id: string; studentIds: string[]; reason: string }) =>
+    examRoundsApi.invalidate(input.id, input.studentIds, input.reason),
+  );
+export const useReleaseResults = () =>
+  useRoundsMutation((input: { id: string; papers: readonly ReleaseChoice[] }) =>
+    examRoundsApi.release(input.id, input.papers),
   );
 export const useSetAlias = () =>
   useRoundsMutation((input: { id: string; studentId: string; alias: string; reason: string }) =>

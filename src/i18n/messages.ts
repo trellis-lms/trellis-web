@@ -28,6 +28,7 @@ export const NAMESPACES = [
   "learnerReview",
   "selfStudy",
   "mistakes",
+  "gradebook",
   "learnerRounds",
   "learnerClasses",
   "examRounds",

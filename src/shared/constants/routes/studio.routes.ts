@@ -18,6 +18,10 @@ export const EXAM_SAMPLE_PARAM = "sample";
 export const NEW_CLASS_PARAM = "new";
 export const ASSIGN_LESSON_PARAM = "assign";
 
+/** Query parameters that open the score table on one assigned exam or one class. */
+export const GRADEBOOK_EXAM_PARAM = "exam";
+export const GRADEBOOK_CLASS_PARAM = "class";
+
 export const STUDIO_ROUTES = {
   studio: "/studio",
   studioHome: "/studio/home",
@@ -38,6 +42,14 @@ export const STUDIO_ROUTES = {
   /** One student's paper in a round, opened from the round's results. */
   studioSessionPaper: (sessionId: string, attemptId: string) =>
     `/studio/assessment-sessions/${encodeURIComponent(sessionId)}/papers/${encodeURIComponent(attemptId)}`,
+  /** A paper by its own id, for the rounds on the server. */
+  studioPaper: (attemptId: string) => `/studio/assessment-sessions/papers/${encodeURIComponent(attemptId)}`,
+  /** Every student's score in every assigned exam. */
+  studioGradebook: "/studio/results",
+  studioGradebookOfRound: (roundId: string) =>
+    `/studio/results?${GRADEBOOK_EXAM_PARAM}=${encodeURIComponent(roundId)}`,
+  studioGradebookOfClass: (classId: string) =>
+    `/studio/results?${GRADEBOOK_CLASS_PARAM}=${encodeURIComponent(classId)}`,
   studioQuestionImport: "/studio/question-bank/import",
   studioQuestionBank: "/studio/question-bank",
   studioNewQuestion: "/studio/question-bank/new",

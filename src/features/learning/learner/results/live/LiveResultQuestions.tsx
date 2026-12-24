@@ -81,6 +81,12 @@ function QuestionResult({ question, number }: { question: ResultQuestion; number
         <MathText text={question.prompt} />
       </p>
       <ResultAnswer question={question} />
+      {question.feedback ? (
+        <div className="rounded-control bg-info-subtle p-3">
+          <p className="text-xs font-semibold text-fg-muted">{t("feedback")}</p>
+          <p className="mt-1 text-sm break-words whitespace-pre-wrap">{question.feedback}</p>
+        </div>
+      ) : null}
       {question.explanation ? (
         <div className="rounded-control bg-canvas p-3">
           <p className="text-xs font-semibold text-fg-muted">{t("explanation")}</p>

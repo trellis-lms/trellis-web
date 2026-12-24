@@ -24,10 +24,13 @@ export function ResultChoices({
   choices,
   chosenIds,
   keyIds,
+  isForTeacher = false,
 }: {
   choices: readonly { id: string; text: string }[];
   chosenIds: readonly string[];
   keyIds: readonly string[] | undefined;
+  /** The marks speak about the student instead of to them. */
+  isForTeacher?: boolean;
 }) {
   const t = useTranslations("learnerRounds.result");
   return (
@@ -57,7 +60,9 @@ export function ResultChoices({
               </span>
               {chosen || isKey ? (
                 <span className="flex flex-wrap gap-1">
-                  {chosen ? <Badge variant="info" label={t("yourChoice")} /> : null}
+                  {chosen ? (
+                    <Badge variant="info" label={t(isForTeacher ? "theirChoice" : "yourChoice")} />
+                  ) : null}
                   {isKey ? <Badge variant="success" label={t("correctChoice")} /> : null}
                 </span>
               ) : null}

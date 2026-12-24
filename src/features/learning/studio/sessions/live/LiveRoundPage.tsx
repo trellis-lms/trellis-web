@@ -135,6 +135,13 @@ function RoundHeader({ round }: { round: RoundView }) {
             onClick={() => setCommand(ROUND_COMMANDS.CANCEL)}
           />
         ) : null}
+        {isUnopened || state === ROUND_STATES.CANCELLED ? null : (
+          <Button
+            variant="secondary"
+            label={t("round.gradebook")}
+            href={STUDIO_ROUTES.studioGradebookOfRound(round.id)}
+          />
+        )}
         {state === ROUND_STATES.CLOSED ? (
           <Button
             variant="secondary"

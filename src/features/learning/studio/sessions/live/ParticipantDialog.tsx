@@ -6,15 +6,24 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { ROUND_LIMITS } from "@/entities/examRounds/examRounds.constants";
-import { useRestrictParticipants, useSetAlias } from "@/entities/examRounds/examRounds.queries";
+import {
+  useInvalidateParticipants,
+  useRestrictParticipants,
+  useSetAlias,
+} from "@/entities/examRounds/examRounds.queries";
 import type { RoundParticipant } from "@/entities/examRounds/examRounds.types";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { useRoundErrorText } from "./useRoundErrorText";
 
-export const PARTICIPANT_ACTIONS = { RESTRICT: "restrict", RESTORE: "restore", ALIAS: "alias" } as const;
+export const PARTICIPANT_ACTIONS = {
+  RESTRICT: "restrict",
+  RESTORE: "restore",
+  ALIAS: "alias",
+  INVALIDATE: "invalidate",
+} as const;
 export type ParticipantAction = (typeof PARTICIPANT_ACTIONS)[keyof typeof PARTICIPANT_ACTIONS];
 
-/** Restricting, restoring and renaming all need a reason, which the round keeps. */
+/** Restricting, restoring, renaming and voiding all need a reason, which the round keeps. */
 export function ParticipantDialog({
   roundId,
   action,
@@ -32,9 +41,11 @@ export function ParticipantDialog({
   const [reason, setReason] = useState(""),
     [alias, setAlias] = useState(student.alias ?? "");
   const restrict = useRestrictParticipants(),
-    rename = useSetAlias();
+    rename = useSetAlias(),
+    invalidate = useInvalidateParticipants();
   const isAlias = action === PARTICIPANT_ACTIONS.ALIAS;
-  const running = isAlias ? rename : restrict;
+  const isInvalidation = action === PARTICIPANT_ACTIONS.INVALIDATE;
+  const running = isAlias ? rename : isInvalidation ? invalidate : restrict;
   const name = student.name || t("common.someone");
   // An empty alias takes the name away, so only the reason is needed.
   const isReady = Boolean(reason.trim());
@@ -47,6 +58,11 @@ export function ParticipantDialog({
     if (isAlias)
       rename.mutate(
         { id: roundId, studentId: student.studentId, alias: alias.trim(), reason: reason.trim() },
+        { onSuccess },
+      );
+    else if (isInvalidation)
+      invalidate.mutate(
+        { id: roundId, studentIds: [student.studentId], reason: reason.trim() },
         { onSuccess },
       );
     else
@@ -96,7 +112,7 @@ export function ParticipantDialog({
           <Button variant="secondary" label={t("common.cancel")} onClick={onClose} />
           <Button
             type="submit"
-            variant={action === PARTICIPANT_ACTIONS.RESTRICT ? "destructive" : "primary"}
+            variant={action === PARTICIPANT_ACTIONS.RESTRICT || isInvalidation ? "destructive" : "primary"}
             label={t("participants.confirm")}
             isLoading={running.isPending}
             isDisabled={!isReady}

@@ -409,7 +409,9 @@
       "right": "Right",
       "wrong": "Wrong",
       "pending": "To grade",
-      "graded": "Graded"
+      "graded": "Graded",
+      "partly": "Partly right",
+      "unanswered": "Left blank"
     },
     "chosen": "Chosen",
     "correctOption": "Correct answer",
