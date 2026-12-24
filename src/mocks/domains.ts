@@ -16,6 +16,8 @@ export const MOCK_DOMAIN = {
   CAPTION_SOURCES: "captionSources",
   /** Classes, invite codes and rosters. Mocked, they live in the sample store the class screens read. */
   CLASSES: "classes",
+  /** Stored pictures. Mocked, the bytes stay in this page's memory. */
+  MEDIA: "media",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);

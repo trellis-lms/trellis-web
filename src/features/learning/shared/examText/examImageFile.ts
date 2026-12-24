@@ -1,5 +1,5 @@
 import { EXAM_IMAGE } from "@/entities/learning/examText/examText.constants";
-import type { StoredExamImage } from "@/entities/learning/examText/examImages.preview";
+import type { StoredExamImage } from "@/entities/learning/examText/examPictures";
 
 export const IMAGE_FILE_ERRORS = {
   NOT_IMAGE: "notImage",
@@ -31,10 +31,11 @@ export async function shrinkImage(
     if (!context) return { ok: false, error: IMAGE_FILE_ERRORS.UNREADABLE };
     context.drawImage(bitmap, 0, 0, width, height);
     bitmap.close();
-    return {
-      ok: true,
-      image: { dataUrl: canvas.toDataURL(EXAM_IMAGE.OUTPUT_TYPE, EXAM_IMAGE.OUTPUT_QUALITY), width, height },
-    };
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, EXAM_IMAGE.OUTPUT_TYPE, EXAM_IMAGE.OUTPUT_QUALITY),
+    );
+    if (!blob) return { ok: false, error: IMAGE_FILE_ERRORS.UNREADABLE };
+    return { ok: true, image: { blob, width, height } };
   } catch {
     return { ok: false, error: IMAGE_FILE_ERRORS.UNREADABLE };
   }

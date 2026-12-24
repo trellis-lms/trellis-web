@@ -208,7 +208,7 @@
     "imageNotImage": "That file is not a picture.",
     "imageTooLarge": "The picture is too large (15 MB at most).",
     "imageUnreadable": "This picture could not be read.",
-    "imageFull": "This device has no room left for sample pictures. Remove an exam with pictures and try again.",
+    "imageFull": "This browser has no room to keep this picture. Save what you are writing or remove some pictures, then try again.",
     "emptyFile": "This file is empty.",
     "notText": "This file is not plain text. Save it as .txt (UTF-8) and load it again."
   },
@@ -454,8 +454,20 @@
     }
   },
   "image": {
-    "missing": "The picture “{alt}” is not on this device.",
+    "missing": "The picture “{alt}” cannot be shown.",
     "alt": "figure {number}",
-    "unavailable": "Pictures cannot be added to exams yet. This is coming soon."
+    "limit": "PNG, JPEG, WebP or GIF, up to {size} MB each and {count} pictures per exam.",
+    "uploading": "Uploading picture {done}/{total}…",
+    "saveHint": "{count, plural, one {The exam has # picture} other {The exam has # pictures}}, saved with it (up to {max}).",
+    "errors": {
+      "notFoundInQuestion": "This question has a picture that can no longer be used. Remove its tag, then save again.",
+      "missing": "A picture is only on the device it was pasted on. Paste it again, then save.",
+      "tooMany": "An exam can hold up to {count} pictures. Remove some, then save again.",
+      "storage": "The pictures could not be uploaded. Check your connection and save again; your exam is unchanged.",
+      "upload": "A picture did not finish uploading. Save again to retry.",
+      "notFound": "The exam names a picture that can no longer be used. Paste it again, then save.",
+      "tooLarge": "A picture is larger than 5 MB. Use a smaller one.",
+      "type": "Only PNG, JPEG, WebP or GIF pictures are accepted."
+    }
   }
 }

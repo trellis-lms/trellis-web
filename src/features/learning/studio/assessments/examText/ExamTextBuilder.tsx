@@ -53,6 +53,8 @@ export type ExamBankSlotProps = {
 type ExamTextBuilderProps = ExamBuilderSource & {
   /** Whether saving makes the next version of the exam that was opened. */
   revising?: boolean;
+  /** Which draft pasted pictures belong to. */
+  draftScope?: string;
   /** Saving goes to the server, so what only the sample data can keep is left out. */
   isServerBacked?: boolean;
   bankQuestions: ExamBankEntry[];
@@ -85,6 +87,7 @@ export function ExamTextBuilder({
   bankId,
   returnHref = STUDIO_ROUTES.studioAssessments,
   revising,
+  draftScope,
   isServerBacked = false,
   bankQuestions,
   renderBank,
@@ -129,13 +132,13 @@ export function ExamTextBuilder({
     <ExamTextWorkspace
       exam={exam}
       handleRef={workspace}
+      draftScope={draftScope}
       backHref={returnHref}
       backLabel={returnHref === STUDIO_ROUTES.studioAssessments ? t("back") : t("backToExam")}
       trailName={revising && initialExam ? initialExam.title : t("title")}
       titlePlaceholder={t("titlePlaceholder")}
       swapFor={bankSwap}
       hasPractice={!isServerBacked}
-      hasImages={!isServerBacked}
       tools={
         <>
           <Button

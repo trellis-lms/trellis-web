@@ -29,6 +29,7 @@ import { StructuredQuestionEditor } from "@/features/learning/shared/content/Str
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { useRouter } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { MEDIA_QUESTION_ERROR_MESSAGES } from "@/entities/media/media.constants";
 import { QUESTION_BANK_ERROR_MESSAGES } from "@/entities/questionBank/questionBank.constants";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
@@ -302,7 +303,9 @@ function QuestionEditor({ saved }: { saved?: QuestionView }) {
         </div>
       ) : failure ? (
         <p role="alert" className="rounded-control bg-danger-subtle p-3 text-sm text-danger">
-          {getApiErrorMessage(failure, tRoot, { codeMessages: QUESTION_BANK_ERROR_MESSAGES })}
+          {getApiErrorMessage(failure, tRoot, {
+            codeMessages: { ...QUESTION_BANK_ERROR_MESSAGES, ...MEDIA_QUESTION_ERROR_MESSAGES },
+          })}
         </p>
       ) : null}
       <div className="flex justify-end">

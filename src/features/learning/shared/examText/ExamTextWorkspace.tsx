@@ -30,7 +30,8 @@ import {
   EXAM_UPLOAD,
 } from "@/entities/learning/examText/examText.constants";
 import { countExamImages, examImageTag } from "@/entities/learning/examText/examImage";
-import { saveExamImage } from "@/entities/learning/examText/examImages.preview";
+import { EXAM_DRAFT_SCOPES, examDraftId, examPictures } from "@/entities/learning/examText/examPictures";
+import { MEDIA_LIMITS } from "@/entities/media/media.constants";
 import { IMAGE_FILE_ERRORS, shrinkImage } from "./examImageFile";
 import {
   duplicateQuestion,
@@ -146,11 +147,11 @@ type ExamTextWorkspaceProps = {
   bestScore?: number | null;
   /** Flashcards and games; off where the page keeps nothing they produce. */
   hasPractice?: boolean;
-  /** Pictures; off where there is nowhere to store them for another device. */
-  hasImages?: boolean;
   /** Points per question; a student's own set is for practice, so it has none to show. */
   hasPoints?: boolean;
   onPractice?: (practice: ExamPractice) => void;
+  /** Which draft pasted pictures belong to, so saving it can discard the ones it did not use. */
+  draftScope?: string;
   handleRef?: Ref<ExamWorkspaceHandle>;
   /** Dialogs of the page, rendered after the workspace. */
   children?: ReactNode;
@@ -177,8 +178,8 @@ export function ExamTextWorkspace({
   bestScore,
   hasPoints = true,
   hasPractice = true,
-  hasImages = true,
   onPractice,
+  draftScope = EXAM_DRAFT_SCOPES.SAMPLE,
   handleRef,
   children,
 }: ExamTextWorkspaceProps) {
@@ -347,7 +348,6 @@ export function ExamTextWorkspace({
   // A picture goes on a line of its own where the caret is, so it never splits a choice's letter.
   const addImage = async (file: File | undefined) => {
     if (!file) return;
-    if (!hasImages) return fail(t("image.unavailable"));
     const shrunk = await shrinkImage(file);
     if (!shrunk.ok)
       return fail(
@@ -359,7 +359,7 @@ export function ExamTextWorkspace({
               : "toasts.imageUnreadable",
         ),
       );
-    const saved = saveExamImage(shrunk.image);
+    const saved = await examPictures.save(examDraftId(draftScope), shrunk.image);
     if (!saved.ok) return fail(t("toasts.imageFull"));
     if (pane !== PANES.TEXT) setPane(PANES.TEXT);
     const caret = editor.current?.caret() ?? text.length;
@@ -509,8 +509,10 @@ export function ExamTextWorkspace({
                     variant="ghost"
                     label={t("toolbar.image")}
                     icon={<Icon icon={ImagePlus} size="sm" />}
-                    isDisabled={!hasImages}
-                    tooltip={hasImages ? undefined : t("image.unavailable")}
+                    tooltip={t("image.limit", {
+                      size: MEDIA_LIMITS.MAX_MB,
+                      count: MEDIA_LIMITS.MAX_PER_EXAM,
+                    })}
                     onClick={() => imageInput.current?.click()}
                   />
                   <FormulaPalette

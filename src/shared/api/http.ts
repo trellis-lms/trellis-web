@@ -261,6 +261,21 @@ export async function request<T>(req: FullRequest): Promise<T> {
   throw toApiError(response, retryBody);
 }
 
+/**
+ * Sends bytes to a presigned storage URL. It carries no app session and needs none: the signature
+ * in the URL is the permission, and the headers must be exactly the ones that were signed.
+ */
+export async function putPresigned(url: string, body: Blob, headers: Record<string, string>): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(url, { method: HTTP_METHODS.PUT, headers, body });
+  } catch {
+    throw new ApiError("Network request failed", NETWORK_ERROR_STATUS);
+  }
+  if (!response.ok)
+    throw new ApiError(`Storage refused the upload with status ${response.status}`, response.status);
+}
+
 export const get = <T>(url: string, opts: RequestOptions = {}): Promise<T> =>
   request<T>({ method: HTTP_METHODS.GET, url, ...opts });
 

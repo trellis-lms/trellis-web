@@ -208,7 +208,7 @@
     "imageNotImage": "该文件不是图片。",
     "imageTooLarge": "图片太大（最大 15 MB）。",
     "imageUnreadable": "无法读取此图片。",
-    "imageFull": "此设备的示例图片存储已满。请删除一份含图片的试卷后再试。",
+    "imageFull": "浏览器存储空间不足，无法保存这张图片。请先保存当前试卷或删去一些图片后再试。",
     "emptyFile": "该文件没有内容。",
     "notText": "该文件不是纯文本。请另存为 .txt（UTF-8）后重新载入。"
   },
@@ -454,8 +454,20 @@
     }
   },
   "image": {
-    "missing": "此设备上找不到图片“{alt}”。",
+    "missing": "无法显示图片“{alt}”。",
     "alt": "图 {number}",
-    "unavailable": "暂时无法在试卷中插入图片，即将支持。"
+    "limit": "支持 PNG、JPEG、WebP 或 GIF，每张最大 {size} MB，每份试卷最多 {count} 张。",
+    "uploading": "正在上传图片 {done}/{total}…",
+    "saveHint": "试卷含 {count} 张图片，将随试卷一起保存（最多 {max} 张）。",
+    "errors": {
+      "notFoundInQuestion": "题目中有一张图片已无法使用。请删除该图片标记后再保存。",
+      "missing": "有图片只保存在粘贴它的设备上。请重新粘贴该图片后再保存。",
+      "tooMany": "每份试卷最多 {count} 张图片。请删减后再保存。",
+      "storage": "图片未能上传。请检查网络后重新保存，试卷内容不会丢失。",
+      "upload": "有图片尚未上传完成。请重新保存以重试。",
+      "notFound": "试卷中有图片已无法使用。请重新粘贴该图片后再保存。",
+      "tooLarge": "有图片超过 5 MB。请使用更小的图片。",
+      "type": "仅支持 PNG、JPEG、WebP 或 GIF 图片。"
+    }
   }
 }
