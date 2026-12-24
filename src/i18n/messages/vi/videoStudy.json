@@ -275,9 +275,11 @@
       "correct": "đúng",
       "wrong": "sai",
       "missing": "thiếu",
-      "extra": "thừa"
+      "extra": "thừa",
+      "unchecked": "viết bằng kana, chưa kiểm tra"
     },
-    "legend": "Xanh là đúng, đỏ là sai hoặc thiếu, gạch ngang là từ thừa. Chữ hoa và dấu câu không tính.",
+    "legend": "Xanh là đúng, đỏ là sai hoặc thiếu, gạch ngang là từ thừa. Chữ hoa và dấu câu không tính. Các cách viết tương đương được tính là đúng.",
+    "legendUnchecked": "Màu xanh dương là chỗ viết bằng kana thay cho kanji, chưa kiểm tra.",
     "check": "Trả lời",
     "next": "Câu tiếp"
   },

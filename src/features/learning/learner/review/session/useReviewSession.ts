@@ -13,8 +13,9 @@ import {
   buildQueue,
   dayQueue,
   findReviewCard,
-  isTypedAnswerRight,
 } from "@/entities/learning/review/review.selectors";
+import { typedAnswerResult } from "@/entities/learning/review/review.answers";
+import type { TypedAnswerResult } from "@/entities/learning/review/review.constants";
 import type { ReviewCard, ReviewRating } from "@/entities/learning/review/review.types";
 import { previewAnswers, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPractice.constants";
@@ -41,7 +42,7 @@ type SessionState = {
   serial: number;
   revealed: boolean;
   typed: string;
-  typedRight: boolean | null;
+  typedResult: TypedAnswerResult | null;
   /** How the exercise of a sentence card went; null for a word, and when the answer was only looked at. */
   outcome: ExerciseOutcome | null;
   shownAt: number;
@@ -59,7 +60,7 @@ function freshState(queue: string[], serial: number): SessionState {
     serial,
     revealed: false,
     typed: "",
-    typedRight: null,
+    typedResult: null,
     outcome: null,
     shownAt: Date.now(),
     last: null,
@@ -107,7 +108,7 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
       ...state,
       revealed: true,
       typed: typed ?? state.typed,
-      typedRight: typed?.trim() ? isTypedAnswerRight(typed, card) : null,
+      typedResult: typed?.trim() ? typedAnswerResult(typed, card) : null,
     });
   }
 
@@ -168,7 +169,7 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
       serial: state.serial + 1,
       revealed: false,
       typed: "",
-      typedRight: null,
+      typedResult: null,
       outcome: null,
       shownAt: Date.now(),
       last: { clientReviewId, queueBefore: state.queue, cameBack: comesBack },
@@ -191,7 +192,7 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
       logIds: state.logIds.filter((id) => id !== state.last?.clientReviewId),
       revealed: false,
       typed: "",
-      typedRight: null,
+      typedResult: null,
       outcome: null,
       shownAt: Date.now(),
       last: null,

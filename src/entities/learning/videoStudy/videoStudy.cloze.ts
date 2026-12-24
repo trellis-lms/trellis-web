@@ -1,5 +1,6 @@
+import { isSameAnswer } from "../answerText/answerAlignment";
 import { CJK_LANGUAGES, VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
-import { foldApostrophes, tokenizeText } from "./videoStudy.selectors";
+import { tokenizeText } from "./videoStudy.selectors";
 import type { ClozePart } from "./videoStudy.types";
 
 /**
@@ -76,8 +77,7 @@ export function buildCloze(
   return parts;
 }
 
-/** Whether a typed answer matches, ignoring case, apostrophe style and composed-versus-decomposed accents. */
-export function isClozeAnswerCorrect(typed: string, answer: string): boolean {
-  const fold = (word: string) => foldApostrophes(word.normalize("NFC")).toLocaleLowerCase();
-  return fold(typed.trim()) === fold(answer);
+/** Whether a typed answer says the hidden word, in any spelling that sounds the same. */
+export function isClozeAnswerCorrect(typed: string, answer: string, language: string): boolean {
+  return isSameAnswer(typed, answer, language);
 }

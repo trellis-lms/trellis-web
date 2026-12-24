@@ -22,6 +22,7 @@ const TOKEN_CLASSES: Record<DictationTokenState, string> = {
   [DICTATION_TOKEN_STATES.WRONG]: "bg-danger-subtle text-fg",
   [DICTATION_TOKEN_STATES.MISSING]: "bg-danger-subtle text-fg",
   [DICTATION_TOKEN_STATES.EXTRA]: "text-fg-muted line-through",
+  [DICTATION_TOKEN_STATES.UNCHECKED]: "bg-info-subtle text-fg",
 };
 
 /** Type what you hear. The sentence stays hidden until the answer, which marks each word. */
@@ -76,7 +77,12 @@ export default function DictationExercise({
               </span>
             ))}
           </p>
-          <p className="text-xs text-fg-subtle">{t("legend")}</p>
+          <p className="text-xs text-fg-subtle">
+            {t("legend")}
+            {marked.tokens.some((token) => token.state === DICTATION_TOKEN_STATES.UNCHECKED)
+              ? ` ${t("legendUnchecked")}`
+              : null}
+          </p>
         </div>
       ) : (
         <div>

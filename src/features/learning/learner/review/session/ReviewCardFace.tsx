@@ -6,7 +6,12 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { CARD_KINDS, isPartOfSpeech } from "@/entities/learning/review/review.constants";
+import {
+  CARD_KINDS,
+  TYPED_ANSWER_RESULTS,
+  isPartOfSpeech,
+  type TypedAnswerResult,
+} from "@/entities/learning/review/review.constants";
 import { clozeSentence } from "@/entities/learning/review/review.selectors";
 import type { CardKind, ReviewCard } from "@/entities/learning/review/review.types";
 import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "@/features/learning/shared/games/panelLook";
@@ -28,12 +33,18 @@ type Props = {
   revealed: boolean;
   canSpeak: boolean;
   typed: string;
-  typedRight: boolean | null;
+  typedResult: TypedAnswerResult | null;
   onTyped: (value: string) => void;
   onReveal: () => void;
   /** Lesson pages where the sentences of this card can be watched. */
   links: readonly string[];
 };
+
+const TYPED_RESULT_BADGES = {
+  [TYPED_ANSWER_RESULTS.RIGHT]: { variant: "success", label: "typedRight" },
+  [TYPED_ANSWER_RESULTS.NEAR]: { variant: "info", label: "typedNear" },
+  [TYPED_ANSWER_RESULTS.WRONG]: { variant: "warning", label: "typedWrong" },
+} as const;
 
 /** Below the word and its meaning, more sentences only push the buttons away. */
 const MAX_SENTENCES = 2;
@@ -51,7 +62,7 @@ export function ReviewCardFace({
   revealed,
   canSpeak,
   typed,
-  typedRight,
+  typedResult,
   onTyped,
   onReveal,
   links,
@@ -168,11 +179,13 @@ export function ReviewCardFace({
             <p className="rounded-control bg-success-subtle px-4 py-3 text-center text-lg font-semibold break-words text-success">
               {card.meaning}
             </p>
-            {typedRight !== null ? (
-              <span className="self-center">
+            {typedResult ? (
+              <span className="max-w-full self-center text-center">
                 <Badge
-                  variant={typedRight ? "success" : "warning"}
-                  label={typedRight ? t("typedRight") : t("typedWrong", { typed })}
+                  // A badge is one line by default; this one carries a sentence and what was typed.
+                  className="h-auto max-w-full py-1 break-words whitespace-normal"
+                  variant={TYPED_RESULT_BADGES[typedResult].variant}
+                  label={t(TYPED_RESULT_BADGES[typedResult].label, { typed })}
                 />
               </span>
             ) : null}

@@ -1,3 +1,4 @@
+import type { TypedAnswerResult } from "@/entities/learning/review/review.constants";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import type {
   BatchSummary,
@@ -21,7 +22,7 @@ export type SessionState = {
   serial: number;
   revealed: boolean;
   typed: string;
-  typedRight: boolean | null;
+  typedResult: TypedAnswerResult | null;
   /** How the exercise of a sentence card went; null for a word, and when the answer was only looked at. */
   outcome: ExerciseOutcome | null;
   /** Set while the last answer can still be taken back. */

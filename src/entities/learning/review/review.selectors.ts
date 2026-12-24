@@ -1,4 +1,3 @@
-import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { dayKey } from "@/shared/lib/format";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import {
@@ -411,13 +410,6 @@ export function cardKindFor(card: ReviewCard, canSpeak: boolean): CardKind {
   if (kind === CARD_KINDS.CLOZE && !clozeSentence(card)) return CARD_KINDS.MEANING_TO_WORD;
   if (kind === CARD_KINDS.LISTENING && !canSpeak) return CARD_KINDS.MEANING_TO_WORD;
   return kind;
-}
-
-export function isTypedAnswerRight(typed: string, card: ReviewCard): boolean {
-  const answer = normalizeAnswer(typed);
-  return (
-    answer.length > 0 && (answer === normalizeAnswer(card.surface) || answer === normalizeAnswer(card.lemma))
-  );
 }
 
 export type IntervalLabel = { unit: (typeof INTERVAL_UNITS)[keyof typeof INTERVAL_UNITS]; value: number };

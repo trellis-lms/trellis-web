@@ -122,3 +122,12 @@ export const REVIEW_ERROR_CODES = {
   CARD_VERSION_MISMATCH: "REVIEW_CARD_VERSION_MISMATCH",
   SETTINGS_VERSION_MISMATCH: "REVIEW_SETTINGS_VERSION_MISMATCH",
 } as const;
+
+/** How a typed flashcard answer compares with the word. Only `RIGHT` counts as right. */
+export const TYPED_ANSWER_RESULTS = {
+  RIGHT: "right",
+  /** Differs only in accents, tones or voicing marks, which are part of the word. */
+  NEAR: "near",
+  WRONG: "wrong",
+} as const;
+export type TypedAnswerResult = (typeof TYPED_ANSWER_RESULTS)[keyof typeof TYPED_ANSWER_RESULTS];
