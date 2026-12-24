@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { isRoundsMocked } from "@/mocks/domains";
 import { StudentPaperPage } from "@/features/learning/studio/results/StudentPaperPage";
 import type { Locale } from "@/i18n/routing";
 // The sessions layout above sets a plain title, which drops the locale template for this deeper page.
@@ -21,6 +22,7 @@ export default async function Page({
 }) {
   const values = await params;
   setRequestLocale(values.locale);
+  if (!isRoundsMocked()) notFound();
   // Attempt ids carry ":" separators, which this runtime leaves encoded in route params.
   let ids: { sessionId: string; attemptId: string };
   try {

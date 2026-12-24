@@ -30,6 +30,9 @@ export const STUDIO_ROUTES = {
   /** The exam list in "pick an exam for this class" mode: each exam leads on to the assign form. */
   studioAssessmentsForClass: (classId: string) =>
     `/studio/assessments?${NEW_SESSION_CLASS_PARAM}=${encodeURIComponent(classId)}`,
+  /** The rounds list opened on one exam. */
+  studioSessionsOfExam: (assessmentId: string) =>
+    `/studio/assessment-sessions?${NEW_SESSION_ASSESSMENT_PARAM}=${encodeURIComponent(assessmentId)}`,
   studioSession: (id: string, section = "overview") =>
     `/studio/assessment-sessions/${encodeURIComponent(id)}${section === "overview" ? "" : `/${encodeURIComponent(section)}`}`,
   /** One student's paper in a round, opened from the round's results. */

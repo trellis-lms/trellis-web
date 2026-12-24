@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { NewSessionPage } from "@/features/learning/studio/sessions/NewSessionPage";
+import { AssignSwitch } from "@/features/learning/studio/sessions/live/RoundSwitches";
 import {
   NEW_SESSION_ASSESSMENT_PARAM,
   NEW_SESSION_CLASS_PARAM,
@@ -17,7 +17,7 @@ export default async function Page({
   const assessment = query[NEW_SESSION_ASSESSMENT_PARAM],
     classId = query[NEW_SESSION_CLASS_PARAM];
   return (
-    <NewSessionPage
+    <AssignSwitch
       assessmentId={typeof assessment === "string" ? assessment : undefined}
       classId={typeof classId === "string" ? classId : undefined}
     />
