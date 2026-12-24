@@ -7,12 +7,18 @@ import { Flag } from "@/ui/icons/lucide";
 const BOX_TONES = {
   ANSWERED: "border-brand bg-brand text-on-brand",
   OPEN: "border-border bg-surface text-fg hover:border-border-strong hover:bg-surface-hover",
+  OPEN_IN_VIEW: "border-transparent bg-brand/10 text-brand hover:bg-brand/15",
 } as const;
-const CURRENT_PAGE = "outline-2 outline-offset-2 outline-brand";
+
+/** The short line under the number of a question on the page in view; it takes the number's colour. */
+function InViewMark() {
+  return <span aria-hidden className="absolute bottom-1.5 h-0.5 w-3.5 rounded-full bg-current" />;
+}
 
 /**
  * The taker's map of the paper: one numbered box per question, filled once answered, flagged in the
- * corner, and outlined (and explained in the legend) when it is on the page in view. A box opens its page and scrolls to it.
+ * corner, and tinted with a line under its number (explained in the legend) when it is on the page in
+ * view. A box opens its page and scrolls to it.
  */
 export function QuestionNavigator({
   revisionIds,
@@ -64,10 +70,11 @@ export function QuestionNavigator({
                 })}
                 aria-current={inView ? "page" : undefined}
                 className={`relative flex aspect-square w-full items-center justify-center rounded-control border text-sm font-semibold tabular-nums transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                  answered ? BOX_TONES.ANSWERED : BOX_TONES.OPEN
-                } ${inView ? CURRENT_PAGE : ""}`}
+                  answered ? BOX_TONES.ANSWERED : inView ? BOX_TONES.OPEN_IN_VIEW : BOX_TONES.OPEN
+                }`}
               >
                 {index + 1}
+                {inView ? <InViewMark /> : null}
                 {flagged ? (
                   <span className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full border border-surface bg-warning text-on-brand">
                     <Icon icon={Flag} size="xsm" />
@@ -80,18 +87,20 @@ export function QuestionNavigator({
       </ol>
       <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4 text-xs text-fg-muted lg:flex-col">
         <li className="flex items-center gap-2">
-          <span aria-hidden className={`size-3.5 rounded-control border ${BOX_TONES.ANSWERED}`} />
+          <span aria-hidden className={`size-3.5 rounded-sm border ${BOX_TONES.ANSWERED}`} />
           {t("legendAnswered")}
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3.5 rounded-control border border-border bg-surface" />
+          <span aria-hidden className="size-3.5 rounded-sm border border-border bg-surface" />
           {t("legendOpen")}
         </li>
         <li className="flex items-center gap-2">
           <span
             aria-hidden
-            className={`size-3.5 rounded-control border border-border bg-surface ${CURRENT_PAGE}`}
-          />
+            className="flex size-3.5 items-end justify-center rounded-sm bg-brand/10 pb-0.5 text-brand"
+          >
+            <span className="h-0.5 w-2 rounded-full bg-current" />
+          </span>
           {t("legendCurrentPage")}
         </li>
         <li className="flex items-center gap-2">
