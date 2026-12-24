@@ -8,8 +8,10 @@ export const MOBILE_NAV_ID = "app-mobile-nav";
  * Pages with a name of their own: under a menu entry it ends the trail (the rest read "details"),
  * and a page with no entry, like the inbox the bell opens, shows it as its title.
  */
-export const NAMED_PAGES: Readonly<Record<string, "reviewSession" | "notifications" | undefined>> = {
-  [NOTIFICATION_ROUTES.notifications]: "notifications",
-  [STUDIO_ROUTES.studioNotifications]: "notifications",
-  [LEARNING_ROUTES.reviewSession()]: "reviewSession",
-};
+export const NAMED_PAGES: Readonly<Record<string, "reviewSession" | "notifications" | "rounds" | undefined>> =
+  {
+    [NOTIFICATION_ROUTES.notifications]: "notifications",
+    [STUDIO_ROUTES.studioNotifications]: "notifications",
+    [LEARNING_ROUTES.reviewSession()]: "reviewSession",
+    [STUDIO_ROUTES.studioSessions]: "rounds",
+  };

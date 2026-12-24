@@ -9,10 +9,11 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { toPayload } from "@/entities/questionBank/questionBank.mappers";
 import { useExam, useExamRevisions } from "@/entities/questionBank/questionBank.queries";
 import type { Locale } from "@/i18n/routing";
+import { isRoundsMocked } from "@/mocks/domains";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { TrailName } from "@/shared/navigation/TrailName";
-import { ArrowLeft, Copy, Eye, EyeOff, PenLine } from "@/ui/icons/lucide";
+import { ArrowLeft, Copy, Eye, EyeOff, PenLine, Send } from "@/ui/icons/lucide";
 import { PaperQuestionList } from "../detail/PaperQuestionList";
 
 const LiveCopyDialog = dynamic(() => import("./LiveCopyDialog").then((module) => module.LiveCopyDialog));
@@ -22,7 +23,9 @@ export function LiveExamDetailPage({ examId }: { examId: string }) {
   const t = useTranslations("instructor.exams"),
     tDetail = useTranslations("instructor.exams.detail"),
     tPaper = useTranslations("instructor.exams.paper"),
-    tLive = useTranslations("instructor.live");
+    tLive = useTranslations("instructor.live"),
+    tRounds = useTranslations("examRounds.list");
+  const canAssign = !isRoundsMocked();
   const locale = useLocale() as Locale;
   const [chosen, setChosen] = useState<number>();
   const [explainAll, setExplainAll] = useState(false);
@@ -71,11 +74,26 @@ export function LiveExamDetailPage({ examId }: { examId: string }) {
           <p className="mt-1 text-xs text-fg-muted">
             {tDetail("updated", { date: formatDateTime(exam.savedAt, locale) })}
           </p>
-          <p className="mt-2 text-sm text-fg-muted">{tLive("assignLater")}</p>
+          {canAssign ? null : <p className="mt-2 text-sm text-fg-muted">{tLive("assignLater")}</p>}
         </div>
         <div className="flex flex-wrap gap-2 md:justify-end">
+          {canAssign ? (
+            <>
+              <Button
+                variant="primary"
+                icon={<Icon icon={Send} size="sm" />}
+                label={tRounds("assign")}
+                href={STUDIO_ROUTES.studioNewSessionFor(examId)}
+              />
+              <Button
+                variant="secondary"
+                label={tRounds("title")}
+                href={STUDIO_ROUTES.studioSessionsOfExam(examId)}
+              />
+            </>
+          ) : null}
           <Button
-            variant="primary"
+            variant={canAssign ? "secondary" : "primary"}
             icon={<Icon icon={PenLine} size="sm" />}
             label={tDetail("revise")}
             href={STUDIO_ROUTES.studioExamRevise(examId)}

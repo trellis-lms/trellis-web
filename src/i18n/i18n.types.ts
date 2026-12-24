@@ -13,6 +13,7 @@ import type adminAccess from "./messages/en/adminAccess.json";
 import type adminAi from "./messages/en/adminAi.json";
 import type learnerRounds from "./messages/en/learnerRounds.json";
 import type learnerClasses from "./messages/en/learnerClasses.json";
+import type examRounds from "./messages/en/examRounds.json";
 import type videoLessons from "./messages/en/videoLessons.json";
 import type importFirst from "./messages/en/importFirst.json";
 import type examLink from "./messages/en/examLink.json";
@@ -54,6 +55,7 @@ export type AppMessages = {
   richText: typeof richText;
   learnerRounds: typeof learnerRounds;
   learnerClasses: typeof learnerClasses;
+  examRounds: typeof examRounds;
   videoLessons: typeof videoLessons;
   learnerReview: typeof learnerReview;
   selfStudy: typeof selfStudy;

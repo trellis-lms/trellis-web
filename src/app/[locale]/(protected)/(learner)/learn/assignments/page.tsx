@@ -1,8 +1,8 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
-import { AssignmentsBoard } from "@/features/learning/learner/assignments/AssignmentsBoard";
+import { AssignmentsSwitch } from "@/features/learning/learner/assignments/live/AssignmentSwitches";
 
 export const generateMetadata = createLocalizedMetadata("learning.nav.assignmentsAndTests");
 
 export default function Page() {
-  return <AssignmentsBoard />;
+  return <AssignmentsSwitch />;
 }

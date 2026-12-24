@@ -8,6 +8,7 @@ import { QUESTION_BANK_ERROR_MESSAGES } from "@/entities/questionBank/questionBa
 import { useExams } from "@/entities/questionBank/questionBank.queries";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { Link } from "@/i18n/navigation";
+import { isRoundsMocked } from "@/mocks/domains";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ClipboardCheck, PenLine } from "@/ui/icons/lucide";
@@ -18,6 +19,7 @@ const SKELETON_CARDS = 3;
 export function LiveExamListPage() {
   const t = useTranslations("instructor.exams"),
     tLive = useTranslations("instructor.live"),
+    tRounds = useTranslations("examRounds.list"),
     tRoot = useTranslations();
   const exams = useExams();
   const items = exams.data?.pages.flatMap((page) => page.items) ?? [];
@@ -37,7 +39,12 @@ export function LiveExamListPage() {
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-muted">{tLive("examsDescription")}</p>
         </div>
-        {items.length ? compose : null}
+        <div className="flex flex-wrap gap-2">
+          {isRoundsMocked() ? null : (
+            <Button variant="secondary" label={tRounds("title")} href={STUDIO_ROUTES.studioSessions} />
+          )}
+          {items.length ? compose : null}
+        </div>
       </header>
       {exams.error ? (
         <div role="alert" className="flex flex-col items-start gap-2 rounded-control bg-danger-subtle p-3">

@@ -29,4 +29,6 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.MEDIA]: mediaRoutes,
   // Nor here: mocked review cards live in the sample store the review screens read.
   [MOCK_DOMAIN.REVIEW]: [],
+  // Nor here: mocked rounds live in the sample store the round screens read.
+  [MOCK_DOMAIN.ROUNDS]: [],
 };

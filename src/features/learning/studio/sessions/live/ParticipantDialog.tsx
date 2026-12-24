@@ -1,0 +1,108 @@
+"use client";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { ROUND_LIMITS } from "@/entities/examRounds/examRounds.constants";
+import { useRestrictParticipants, useSetAlias } from "@/entities/examRounds/examRounds.queries";
+import type { RoundParticipant } from "@/entities/examRounds/examRounds.types";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { useRoundErrorText } from "./useRoundErrorText";
+
+export const PARTICIPANT_ACTIONS = { RESTRICT: "restrict", RESTORE: "restore", ALIAS: "alias" } as const;
+export type ParticipantAction = (typeof PARTICIPANT_ACTIONS)[keyof typeof PARTICIPANT_ACTIONS];
+
+/** Restricting, restoring and renaming all need a reason, which the round keeps. */
+export function ParticipantDialog({
+  roundId,
+  action,
+  student,
+  onClose,
+}: {
+  roundId: string;
+  action: ParticipantAction;
+  student: RoundParticipant;
+  onClose: () => void;
+}) {
+  const t = useTranslations("examRounds"),
+    errorText = useRoundErrorText(),
+    toast = useAppToast();
+  const [reason, setReason] = useState(""),
+    [alias, setAlias] = useState(student.alias ?? "");
+  const restrict = useRestrictParticipants(),
+    rename = useSetAlias();
+  const isAlias = action === PARTICIPANT_ACTIONS.ALIAS;
+  const running = isAlias ? rename : restrict;
+  const name = student.name || t("common.someone");
+  // An empty alias takes the name away, so only the reason is needed.
+  const isReady = Boolean(reason.trim());
+
+  function run() {
+    const onSuccess = () => {
+      toast({ body: t("participants.saved") });
+      onClose();
+    };
+    if (isAlias)
+      rename.mutate(
+        { id: roundId, studentId: student.studentId, alias: alias.trim(), reason: reason.trim() },
+        { onSuccess },
+      );
+    else
+      restrict.mutate(
+        {
+          id: roundId,
+          studentIds: [student.studentId],
+          reason: reason.trim(),
+          restrict: action === PARTICIPANT_ACTIONS.RESTRICT,
+        },
+        { onSuccess },
+      );
+  }
+
+  return (
+    <Dialog isOpen purpose="form" onOpenChange={(open) => (open ? undefined : onClose())}>
+      <DialogHeader title={t(`participants.${action}Title`, { name })} />
+      <form
+        className="flex min-w-0 flex-col gap-4 p-5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (isReady) run();
+        }}
+      >
+        <p className="text-sm text-fg-muted">{t(`participants.${action}Note`)}</p>
+        {isAlias ? (
+          <TextInput
+            label={t("participants.aliasLabel")}
+            value={alias}
+            onChange={(value) => setAlias(value.slice(0, ROUND_LIMITS.ALIAS))}
+          />
+        ) : null}
+        <TextArea
+          label={t("actions.reason")}
+          value={reason}
+          onChange={setReason}
+          rows={3}
+          maxLength={ROUND_LIMITS.REASON}
+          width="100%"
+        />
+        {running.error ? (
+          <p role="alert" className="text-sm text-danger">
+            {errorText(running.error)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" label={t("common.cancel")} onClick={onClose} />
+          <Button
+            type="submit"
+            variant={action === PARTICIPANT_ACTIONS.RESTRICT ? "destructive" : "primary"}
+            label={t("participants.confirm")}
+            isLoading={running.isPending}
+            isDisabled={!isReady}
+          />
+        </div>
+      </form>
+    </Dialog>
+  );
+}

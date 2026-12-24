@@ -1,0 +1,218 @@
+"use client";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Icon } from "@astryxdesign/core/Icon";
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useClasses, useClassMembers } from "@/entities/classes/classes.queries";
+import { ROUND_AUDIENCES } from "@/entities/examRounds/examRounds.constants";
+import type { RoundForm } from "@/entities/examRounds/examRounds.form";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { X } from "@/ui/icons/lucide";
+import { useAllPages } from "./useAllPages";
+
+const SIDE_BY_SIDE = "horizontal" as const;
+const toggled = (values: string[], value: string, isOn: boolean) =>
+  isOn ? [...new Set([...values, value])] : values.filter((item) => item !== value);
+
+export type AudienceProps = {
+  form: RoundForm;
+  onChange: (next: Partial<RoundForm>) => void;
+  isDisabled: boolean;
+  error?: string | undefined;
+  /** Classes the round already has, so an archived one still shows by name. */
+  knownClasses?: readonly { id: string; name: string }[];
+  /** Names of students already chosen. */
+  knownStudents?: ReadonlyMap<string, string>;
+};
+
+/** Whole classes of this teacher, or students picked one by one from them. */
+export function RoundAudienceFields({
+  form,
+  onChange,
+  isDisabled,
+  error,
+  knownClasses = [],
+  knownStudents,
+}: AudienceProps) {
+  const t = useTranslations("examRounds.form"),
+    tCommon = useTranslations("examRounds.common");
+  const classes = useClasses({ archived: false });
+  useAllPages(classes);
+  const loaded = classes.data?.pages.flatMap((page) => page.items) ?? [];
+  const options = [
+    ...loaded,
+    ...knownClasses.filter((known) => !loaded.some((item) => item.id === known.id)),
+  ];
+
+  if (classes.isPending) return <Skeleton height={96} />;
+  if (classes.isSuccess && !options.length)
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="text-sm text-fg-muted">{t("noClasses")}</p>
+        <Button variant="secondary" size="sm" label={t("createClass")} href={STUDIO_ROUTES.studioCohorts} />
+      </div>
+    );
+  return (
+    <div className="space-y-4">
+      <RadioList
+        label={t("audience")}
+        value={form.audience}
+        orientation={SIDE_BY_SIDE}
+        isDisabled={isDisabled}
+        onChange={(value) => {
+          const audience = Object.values(ROUND_AUDIENCES).find((item) => item === value);
+          if (audience) onChange({ audience });
+        }}
+      >
+        <RadioListItem value={ROUND_AUDIENCES.CLASSES} label={t("wholeClasses")} />
+        <RadioListItem value={ROUND_AUDIENCES.STUDENTS} label={t("chosenStudents")} />
+      </RadioList>
+      {form.audience === ROUND_AUDIENCES.CLASSES ? (
+        <fieldset className="min-w-0 space-y-2">
+          <legend className="mb-2 text-sm font-medium">{t("classes")}</legend>
+          {options.map((item) => (
+            <CheckboxInput
+              key={item.id}
+              label={item.name}
+              value={form.classIds.includes(item.id)}
+              isDisabled={isDisabled}
+              onChange={(isOn) => onChange({ classIds: toggled(form.classIds, item.id, isOn) })}
+            />
+          ))}
+        </fieldset>
+      ) : (
+        <StudentPicker
+          classes={loaded}
+          studentIds={form.studentIds}
+          knownStudents={knownStudents}
+          isDisabled={isDisabled}
+          onChange={(studentIds) => onChange({ studentIds })}
+        />
+      )}
+      {classes.isError ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          label={tCommon("retry")}
+          onClick={() => void classes.refetch()}
+        />
+      ) : null}
+      {error ? (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function StudentPicker({
+  classes,
+  studentIds,
+  knownStudents,
+  isDisabled,
+  onChange,
+}: {
+  classes: readonly { id: string; name: string }[];
+  studentIds: string[];
+  knownStudents: ReadonlyMap<string, string> | undefined;
+  isDisabled: boolean;
+  onChange: (ids: string[]) => void;
+}) {
+  const t = useTranslations("examRounds.form"),
+    tCommon = useTranslations("examRounds.common");
+  const [classId, setClassId] = useState("");
+  const [picked, setPicked] = useState<ReadonlyMap<string, string>>(new Map());
+  const nameOf = (id: string) => picked.get(id) || knownStudents?.get(id) || tCommon("someone");
+
+  function toggle(id: string, name: string, isOn: boolean) {
+    setPicked(new Map([...picked, [id, name]]));
+    onChange(toggled(studentIds, id, isOn));
+  }
+
+  return (
+    <div className="space-y-3">
+      <Selector
+        label={t("pickFrom")}
+        placeholder={t("pickClass")}
+        value={classId}
+        isDisabled={isDisabled}
+        onChange={setClassId}
+        options={classes.map((item) => ({ value: item.id, label: item.name }))}
+      />
+      {classId ? (
+        <Members classId={classId} studentIds={studentIds} isDisabled={isDisabled} onToggle={toggle} />
+      ) : null}
+      {studentIds.length ? (
+        <div className="space-y-2">
+          <p className="text-sm text-fg-muted">{t("selected", { count: studentIds.length })}</p>
+          <ul className="flex flex-wrap gap-2">
+            {studentIds.map((id) => (
+              <li key={id} className="max-w-full">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  isDisabled={isDisabled}
+                  label={t("removeStudent", { name: nameOf(id) })}
+                  endContent={<Icon icon={X} size="xsm" />}
+                  onClick={() => onChange(studentIds.filter((item) => item !== id))}
+                >
+                  {nameOf(id)}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function Members({
+  classId,
+  studentIds,
+  isDisabled,
+  onToggle,
+}: {
+  classId: string;
+  studentIds: string[];
+  isDisabled: boolean;
+  onToggle: (id: string, name: string, isOn: boolean) => void;
+}) {
+  const t = useTranslations("examRounds.form"),
+    tCommon = useTranslations("examRounds.common");
+  const members = useClassMembers(classId, false);
+  const rows = members.data?.pages.flatMap((page) => page.items) ?? [];
+  if (members.isPending) return <Skeleton height={96} />;
+  if (members.isError)
+    return (
+      <Button variant="secondary" size="sm" label={tCommon("retry")} onClick={() => void members.refetch()} />
+    );
+  if (!rows.length) return <p className="text-sm text-fg-muted">{t("noMembers")}</p>;
+  return (
+    <div className="max-h-64 space-y-2 overflow-y-auto rounded-card border border-border p-3">
+      {rows.map((member) => (
+        <CheckboxInput
+          key={member.studentId}
+          label={member.name || tCommon("someone")}
+          value={studentIds.includes(member.studentId)}
+          isDisabled={isDisabled}
+          onChange={(isOn) => onToggle(member.studentId, member.name, isOn)}
+        />
+      ))}
+      {members.hasNextPage ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          label={tCommon("loadMore")}
+          isLoading={members.isFetchingNextPage}
+          onClick={() => void members.fetchNextPage()}
+        />
+      ) : null}
+    </div>
+  );
+}

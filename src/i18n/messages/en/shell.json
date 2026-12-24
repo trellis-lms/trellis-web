@@ -80,6 +80,7 @@
   "unreadDot": "You have unread messages",
   "pages": {
     "notifications": "Notifications",
-    "reviewSession": "Review cards"
+    "reviewSession": "Review cards",
+    "rounds": "Assigned exams"
   }
 }

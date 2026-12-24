@@ -1,0 +1,209 @@
+import type {
+  AssignmentStatus,
+  ReleaseChannel,
+  ReleaseRule,
+  RoundAudience,
+  RoundLatePolicy,
+  RoundMode,
+  RoundState,
+} from "./examRounds.types";
+
+export const ROUNDS_API = {
+  ROUNDS: "/api/exam-rounds",
+  ROUND: "/api/exam-rounds/:id",
+  OPEN: "/api/exam-rounds/:id/open",
+  CLOSE: "/api/exam-rounds/:id/close",
+  CANCEL: "/api/exam-rounds/:id/cancel",
+  ARCHIVE: "/api/exam-rounds/:id/archive",
+  PARTICIPANTS: "/api/exam-rounds/:id/participants",
+  RESTRICT: "/api/exam-rounds/:id/participants/restrict",
+  RESTORE: "/api/exam-rounds/:id/participants/restore",
+  ALIAS: "/api/exam-rounds/:id/participants/:studentId/alias",
+  REMINDERS: "/api/exam-rounds/:id/reminders",
+  MY_ASSIGNMENTS: "/api/me/assignments",
+  MY_ASSIGNMENT: "/api/me/assignments/:roundId",
+} as const;
+
+export const ROUND_STATES = {
+  DRAFT: "DRAFT",
+  SCHEDULED: "SCHEDULED",
+  OPEN: "OPEN",
+  CLOSED: "CLOSED",
+  CANCELLED: "CANCELLED",
+  ARCHIVED: "ARCHIVED",
+} as const satisfies Record<string, RoundState>;
+
+export const ROUND_MODES = {
+  EXAM: "EXAM",
+  PRACTICE: "PRACTICE",
+  HOMEWORK: "HOMEWORK",
+} as const satisfies Record<string, RoundMode>;
+
+export const ROUND_AUDIENCES = {
+  CLASSES: "CLASSES",
+  STUDENTS: "STUDENTS",
+} as const satisfies Record<string, RoundAudience>;
+
+export const LATE_POLICIES = {
+  REJECT: "REJECT",
+  UNTIL_CLOSE: "UNTIL_CLOSE",
+} as const satisfies Record<string, RoundLatePolicy>;
+
+export const RELEASE_RULES = {
+  NEVER: "NEVER",
+  FINAL: "FINAL",
+  CLOSED: "CLOSED",
+  THRESHOLD: "THRESHOLD",
+} as const satisfies Record<string, ReleaseRule>;
+
+export const RELEASE_CHANNELS = [
+  "score",
+  "responses",
+  "answers",
+  "explanations",
+] as const satisfies readonly ReleaseChannel[];
+
+export const PARTICIPANT_STATUS = {
+  NOT_STARTED: "NOT_STARTED",
+  IN_PROGRESS: "IN_PROGRESS",
+  ABSENT: "ABSENT",
+  RESTRICTED: "RESTRICTED",
+} as const;
+
+export const ASSIGNMENT_STATUS = {
+  UPCOMING: "UPCOMING",
+  TO_DO: "TO_DO",
+  IN_PROGRESS: "IN_PROGRESS",
+  HANDED_IN: "HANDED_IN",
+  MISSED: "MISSED",
+} as const satisfies Record<string, AssignmentStatus>;
+
+export const ASSIGNMENT_KINDS = { EXAM: "EXAM", VIDEO: "VIDEO" } as const;
+
+export const STATE_BADGES = {
+  DRAFT: "neutral",
+  SCHEDULED: "info",
+  OPEN: "success",
+  CLOSED: "warning",
+  CANCELLED: "error",
+  ARCHIVED: "neutral",
+} as const satisfies Record<RoundState, string>;
+
+export const ASSIGNMENT_BADGES = {
+  UPCOMING: "neutral",
+  TO_DO: "info",
+  IN_PROGRESS: "info",
+  HANDED_IN: "success",
+  MISSED: "warning",
+} as const satisfies Record<AssignmentStatus, string>;
+
+export const PARTICIPANT_BADGES = {
+  NOT_STARTED: "neutral",
+  IN_PROGRESS: "info",
+  ABSENT: "warning",
+  RESTRICTED: "error",
+} as const;
+
+/** The backend's limits (`RoundSettingsValidator` and the participant use cases). */
+export const ROUND_LIMITS = {
+  NAME: 160,
+  PAPER_HEADER: 200,
+  DURATION: 480,
+  ATTEMPTS: 20,
+  LEAVES: 10,
+  ALIAS: 40,
+  REASON: 500,
+  REMINDER: 500,
+} as const;
+
+/** What the web fills in when a mode is chosen; the server only checks the ranges. */
+export const MODE_PRESETS = {
+  EXAM: { durationMinutes: 30, maxAttempts: 1, release: "CLOSED" },
+  PRACTICE: { durationMinutes: null, maxAttempts: null, release: "FINAL" },
+  HOMEWORK: { durationMinutes: null, maxAttempts: 1, release: "FINAL" },
+} as const satisfies Record<
+  RoundMode,
+  { durationMinutes: number | null; maxAttempts: number | null; release: ReleaseRule }
+>;
+
+export const DEFAULT_LEAVE_LIMIT = 3;
+export const ROUND_PAGE_SIZE = 20;
+
+export const ROUND_ERROR_CODES = {
+  ATTEMPTS_RUNNING: "EXAM_ROUND_ATTEMPTS_RUNNING",
+  LOCKED: "EXAM_ROUND_LOCKED",
+  VERSION_MISMATCH: "ASSESSMENT_VERSION_MISMATCH",
+  INVALID: "EXAM_ROUND_INVALID",
+} as const;
+
+/** Every code of the round endpoints has its own sentence; the server's text is never shown. */
+export const ROUND_ERROR_MESSAGES = {
+  EXAM_ROUND_NOT_FOUND: "examRounds.errors.notFound",
+  EXAM_ROUND_STATE: "examRounds.errors.state",
+  EXAM_ROUND_ATTEMPTS_RUNNING: "examRounds.errors.attemptsRunning",
+  EXAM_ROUND_IN_USE: "examRounds.errors.inUse",
+  EXAM_ROUND_LOCKED: "examRounds.errors.locked",
+  EXAM_ROUND_CLASS_ARCHIVED: "examRounds.errors.classArchived",
+  EXAM_ROUND_CLASS_NOT_FOUND: "examRounds.errors.classNotFound",
+  EXAM_ROUND_PARTICIPANT_NOT_FOUND: "examRounds.errors.participantNotFound",
+  EXAM_ROUND_PARTICIPANT_STATE: "examRounds.errors.participantState",
+  ASSESSMENT_VERSION_MISMATCH: "examRounds.errors.versionMismatch",
+  CONCURRENT_MODIFICATION: "examRounds.errors.versionMismatch",
+  EXAM_ROUND_INVALID: "examRounds.errors.invalid",
+  EXAM_ROUND_NO_STUDENTS: "examRounds.errors.noStudents",
+  EXAM_ROUND_STUDENT_UNKNOWN: "examRounds.errors.studentUnknown",
+  EXAM_ROUND_REASON_REQUIRED: "examRounds.errors.reasonRequired",
+  EXAM_ROUND_WINDOW_INVALID: "examRounds.errors.window",
+  QUESTION_SET_NOT_FOUND: "examRounds.errors.examNotFound",
+} as const;
+
+/** Setting names the server reports in `violations` and `fields`, each with a label of ours. */
+export const ROUND_FIELDS = [
+  "name",
+  "audience",
+  "classIds",
+  "studentIds",
+  "mode",
+  "opensAt",
+  "closesAt",
+  "dueAt",
+  "latePolicy",
+  "durationMinutes",
+  "maxAttempts",
+  "leaveLimit",
+  "requireFullScreen",
+  "threshold",
+  "instructions",
+  "notice",
+  "paperHeader",
+  "reason",
+  "alias",
+  "text",
+] as const;
+export type RoundField = (typeof ROUND_FIELDS)[number];
+
+/** The settings the form marks by name. */
+export const FORM_FIELDS = {
+  NAME: "name",
+  OPENS_AT: "opensAt",
+  CLOSES_AT: "closesAt",
+  DUE_AT: "dueAt",
+  DURATION: "durationMinutes",
+  ATTEMPTS: "maxAttempts",
+  LEAVE_LIMIT: "leaveLimit",
+  THRESHOLD: "threshold",
+  PAPER_HEADER: "paperHeader",
+} as const satisfies Record<string, RoundField>;
+
+export const VIOLATION_CODES = [
+  "REQUIRED",
+  "TOO_LONG",
+  "SINGLE_LINE",
+  "NOT_ALLOWED",
+  "COUNT",
+  "DUPLICATE",
+  "UNKNOWN_ID",
+  "RANGE",
+  "WINDOW",
+] as const;
+export type ViolationCode = (typeof VIOLATION_CODES)[number];
