@@ -27,7 +27,11 @@ export function LiveRoundReminder({
     locale = useLocale() as Locale;
   const [isOpen, setOpen] = useState(false);
   const students = participants.filter(
-    (student) => student.reachable && student.status !== PARTICIPANT_STATUS.RESTRICTED,
+    // The server refuses a reminder to a student who handed in and has nothing running.
+    (student) =>
+      student.reachable &&
+      student.status !== PARTICIPANT_STATUS.RESTRICTED &&
+      student.status !== PARTICIPANT_STATUS.HANDED_IN,
   );
   const canRemind = round.state === ROUND_STATES.OPEN && students.length > 0;
 

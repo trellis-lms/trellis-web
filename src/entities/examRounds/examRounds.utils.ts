@@ -6,10 +6,12 @@ export const isOver = (item: AssignmentItem) =>
 
 /**
  * When it closed, or else when it will. A teacher who closes early leaves the planned time in the
- * future, so a closed item says when it really stopped and never a planned time still ahead.
+ * future, so a missed item says when it really stopped and never a planned time still ahead. A
+ * handed-in item may sit on a round that is still open, so its planned closing stays true.
  */
 export function closingTimeOf(item: AssignmentItem, now: number = Date.now()): string | undefined {
   if (item.closedAt) return item.closedAt;
-  if (!item.closesAt || (isOver(item) && Date.parse(item.closesAt) > now)) return undefined;
+  const missed = item.status === ASSIGNMENT_STATUS.MISSED;
+  if (!item.closesAt || (missed && Date.parse(item.closesAt) > now)) return undefined;
   return item.closesAt;
 }

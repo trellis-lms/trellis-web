@@ -56,6 +56,12 @@ function shuffled<T>(items: readonly T[], random: () => number): T[] {
   return out;
 }
 
+/**
+ * Items in the order one seed deals them: the step the server repeats (`SeededShuffle`), pinned
+ * by the shared vectors, so an order stored by the server reads the same here.
+ */
+export const seededShuffle = <T>(seed: string, items: readonly T[]): T[] => shuffled(items, randomFrom(seed));
+
 /** Groups in paper order; a question without a group joins the one implicit group. */
 function groupsOf(questions: readonly OrderQuestion[]) {
   const groups = new Map<string, OrderQuestion[]>();

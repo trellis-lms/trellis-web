@@ -14,7 +14,13 @@ export function useAssignmentTiming() {
     const date = (iso: string) => ({ date: formatDateTime(iso, locale) });
     if (item.status === ASSIGNMENT_STATUS.UPCOMING && item.opensAt) return t("opensAt", date(item.opensAt));
     const closesAt = closingTimeOf(item);
-    if (isOver(item)) return closesAt ? t("closedAt", date(closesAt)) : t("closed");
+    // Handed in while the round is still open: its closing is still ahead.
+    if (isOver(item))
+      return !closesAt
+        ? t("closed")
+        : Date.parse(closesAt) > Date.now()
+          ? t("closesAt", date(closesAt))
+          : t("closedAt", date(closesAt));
     if (item.dueAt) return t("dueAt", date(item.dueAt));
     return closesAt ? t("closesAt", date(closesAt)) : t("noDeadline");
   };

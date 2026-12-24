@@ -19,8 +19,9 @@ import type { RichDocument } from "@/ui/editor/richText.types";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { AssignmentStatusBadges } from "./AssignmentStatusBadges";
+import { AttemptPanel } from "./attempt/AttemptPanel";
 
-/** When an assignment runs, what its rules are and what the teacher wrote. No paper, no start yet. */
+/** When an assignment runs, what its rules are, what the teacher wrote, and the way into the paper. */
 export function LiveAssignmentDetail({ roundId, from }: { roundId: string; from?: string }) {
   const t = useTranslations("examRounds"),
     tRoot = useTranslations();
@@ -87,6 +88,8 @@ function Detail({ detail }: { detail: ExamAssignment }) {
       value: t("common.paper", { count: detail.questionCount ?? 0, points: detail.totalPoints }),
     },
   ] as const;
+  // Before the first start the attempt panel lists every rule; this panel would repeat it.
+  const showsNotice = Boolean(item.canStart && !item.runningAttemptId && !item.attemptsUsed);
   const rules = [
     ...(detail.requireFullScreen ? [t("student.fullScreen")] : []),
     ...(detail.leaveLimit ? [t("student.leaveLimit", { count: detail.leaveLimit })] : []),
@@ -125,17 +128,20 @@ function Detail({ detail }: { detail: ExamAssignment }) {
           .filter(Boolean)
           .join(" · ")}
       </p>
-      <Panel title={t("student.rules")}>
-        {rules.length ? (
-          <ul className="list-disc space-y-1 pl-5 text-sm">
-            {rules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-fg-muted">{t("student.noRules")}</p>
-        )}
-      </Panel>
+      <AttemptPanel detail={detail} />
+      {showsNotice ? null : (
+        <Panel title={t("student.rules")}>
+          {rules.length ? (
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {rules.map((rule) => (
+                <li key={rule}>{rule}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-fg-muted">{t("student.noRules")}</p>
+          )}
+        </Panel>
+      )}
       <TextPanel title={t("student.instructions")} value={detail.instructions} />
       <TextPanel title={t("student.notice")} value={detail.notice} />
     </>
