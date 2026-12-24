@@ -470,5 +470,19 @@
     "knownCount": "已掌握 {known}/{total} 个",
     "foundWords": "找到 {count} 个单词",
     "languageCount": "{count} 种语言"
+  },
+  "live": {
+    "loadFailed": "无法加载你的复习卡片。",
+    "retry": "重试",
+    "changed": "这张卡片刚在另一台设备上作答，已重新加载。",
+    "gone": "这张卡片已不在你的卡组中，继续下一张。",
+    "answerFailed": "答案未保存，请重新选择。",
+    "undoRefused": "只能撤销最近一次作答。",
+    "undoFailed": "无法撤销，请重试。",
+    "actionFailed": "无法对所选卡片执行此操作，请重试。",
+    "more": "显示更多",
+    "loading": "正在加载你的卡片",
+    "editChanged": "这张卡片刚在别处被修改。已显示最新内容，请检查后再保存。",
+    "removeSource": "移除这个句子"
   }
 }

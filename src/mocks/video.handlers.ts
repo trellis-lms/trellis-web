@@ -62,8 +62,6 @@ function resolveLearner(userId: string): VideoLearnerResponse {
   const created: VideoLearnerResponse = {
     learnerId: userId,
     timeZone: VIDEO_LEARNER_DEFAULTS.TIME_ZONE,
-    dailyNewLimit: VIDEO_LEARNER_DEFAULTS.DAILY_NEW_LIMIT,
-    dailyReviewLimit: VIDEO_LEARNER_DEFAULTS.DAILY_REVIEW_LIMIT,
   };
   learners.set(userId, created);
   return created;
@@ -72,20 +70,7 @@ function resolveLearner(userId: string): VideoLearnerResponse {
 function isLearnerSettingsBody(value: unknown): value is UpdateVideoLearnerSettingsBody {
   if (typeof value !== "object" || value === null) return false;
   const timeZone = Reflect.get(value, "timeZone");
-  const dailyNewLimit = Reflect.get(value, "dailyNewLimit");
-  const dailyReviewLimit = Reflect.get(value, "dailyReviewLimit");
-  return (
-    typeof timeZone === "string" &&
-    timeZone.trim().length > 0 &&
-    typeof dailyNewLimit === "number" &&
-    Number.isInteger(dailyNewLimit) &&
-    dailyNewLimit >= 0 &&
-    dailyNewLimit <= VIDEO_LEARNER_DEFAULTS.MAX_DAILY_NEW_LIMIT &&
-    typeof dailyReviewLimit === "number" &&
-    Number.isInteger(dailyReviewLimit) &&
-    dailyReviewLimit >= 0 &&
-    dailyReviewLimit <= VIDEO_LEARNER_DEFAULTS.MAX_DAILY_REVIEW_LIMIT
-  );
+  return typeof timeZone === "string" && timeZone.trim().length > 0;
 }
 
 function isSaveBody(value: unknown): value is SaveTranslationBody {
@@ -307,8 +292,6 @@ export const videoRoutes: MockRoute[] = [
       const next: VideoLearnerResponse = {
         ...resolveLearner(auth.user.id),
         timeZone: body.timeZone.trim(),
-        dailyNewLimit: body.dailyNewLimit,
-        dailyReviewLimit: body.dailyReviewLimit,
       };
       learners.set(auth.user.id, next);
       return json(next);

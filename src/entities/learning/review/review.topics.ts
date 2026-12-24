@@ -48,7 +48,7 @@ export function sortTopicGroups(
   locale: string,
 ): TopicGroup[] {
   const order: Record<TopicSort, (a: TopicGroup, b: TopicGroup) => number> = {
-    [TOPIC_SORTS.WORDS]: (a, b) => b.words.length - a.words.length,
+    [TOPIC_SORTS.WORDS]: (a, b) => (b.count ?? b.words.length) - (a.count ?? a.words.length),
     [TOPIC_SORTS.DUE]: (a, b) => b.today - a.today,
     [TOPIC_SORTS.RECENT]: (a, b) => b.latestAt.localeCompare(a.latestAt),
     [TOPIC_SORTS.NAME]: () => 0,

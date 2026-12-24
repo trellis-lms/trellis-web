@@ -222,7 +222,9 @@
     "save": "保存单词",
     "saved": "已保存",
     "note": "在此记笔记",
-    "replay": "重播本句"
+    "replay": "重播本句",
+    "unsave": "取消保存",
+    "saveFailed": "无法保存这个词，请重试。"
   },
   "shadowing": {
     "stepsLabel": "跟读步骤",
@@ -435,8 +437,13 @@
     "kinds": {
       "FILL_BLANK": "填空",
       "DICTATION": "听写",
-      "SHADOWING": "跟读"
+      "SHADOWING": "跟读",
+      "LISTEN_REPEAT": "听后复述"
     },
     "title": "我的练习"
+  },
+  "savedSentences": {
+    "kept": "这个句子你还没答对，所以会保留在复习里。你可以在复习设置中关闭自动句子卡片。",
+    "saveFailed": "无法保存对这个句子的更改，请重试。"
   }
 }

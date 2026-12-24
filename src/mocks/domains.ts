@@ -18,6 +18,8 @@ export const MOCK_DOMAIN = {
   CLASSES: "classes",
   /** Stored pictures. Mocked, the bytes stay in this page's memory. */
   MEDIA: "media",
+  /** Saved words, sentence cards and their review. Mocked, they live in the sample store. */
+  REVIEW: "review",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -50,6 +52,11 @@ export function isAssessmentMocked(domains: ReadonlySet<MockDomain> = mockedDoma
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isClassesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.CLASSES) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isReviewMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.REVIEW) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /**

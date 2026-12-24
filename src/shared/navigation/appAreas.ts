@@ -1,5 +1,5 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
-import { isAssessmentMocked, isClassesMocked, MOCK_DOMAIN } from "@/mocks/domains";
+import { isAssessmentMocked, isClassesMocked, isReviewMocked, MOCK_DOMAIN } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -30,9 +30,10 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
-const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = isClassesMocked()
-  ? []
-  : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }];
+const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
+  ...(isClassesMocked() ? [] : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }]),
+  ...(isReviewMocked() ? [] : [{ prefix: LEARNING_ROUTES.review, feature: null }]),
+];
 
 /**
  * The one answer to "which areas exist, who may enter them, and which are released". The header,

@@ -470,5 +470,19 @@
     "knownCount": "Đã thuộc {known}/{total} từ",
     "foundWords": "Tìm thấy {count} từ",
     "languageCount": "{count} thứ tiếng"
+  },
+  "live": {
+    "loadFailed": "Chưa tải được thẻ ôn của bạn.",
+    "retry": "Thử lại",
+    "changed": "Thẻ này vừa được trả lời trên thiết bị khác. Thẻ đã được tải lại.",
+    "gone": "Thẻ này không còn trong bộ thẻ của bạn. Chuyển sang thẻ tiếp theo.",
+    "answerFailed": "Chưa lưu được câu trả lời. Hãy chọn lại.",
+    "undoRefused": "Chỉ hoàn tác được câu trả lời gần nhất.",
+    "undoFailed": "Chưa hoàn tác được. Hãy thử lại.",
+    "actionFailed": "Chưa làm được việc này với các thẻ đã chọn. Hãy thử lại.",
+    "more": "Xem thêm",
+    "loading": "Đang tải thẻ của bạn",
+    "editChanged": "Thẻ này vừa được sửa ở nơi khác. Nội dung mới đã hiện ra, bạn xem lại rồi lưu nhé.",
+    "removeSource": "Bỏ câu này"
   }
 }

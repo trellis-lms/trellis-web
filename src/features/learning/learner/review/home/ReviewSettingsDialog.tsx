@@ -12,7 +12,12 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 
 type Settings = Omit<SentenceCardSettings, "learnerId">;
-type Props = { settings: Settings; onSave: (settings: Settings) => boolean; onClose: () => void };
+/** `onSave` answers whether the settings were kept; the server's answer arrives later than the store's. */
+type Props = {
+  settings: Settings;
+  onSave: (settings: Settings) => boolean | Promise<boolean>;
+  onClose: () => void;
+};
 
 const DIALOG_WIDTH = 440;
 const SWITCH_LAYOUT = { labelPosition: "start", labelSpacing: "spread" } as const;
@@ -24,8 +29,13 @@ export function ReviewSettingsDialog({ settings, onSave, onClose }: Props) {
   const [automatic, setAutomatic] = useState(settings.automatic);
   const [newPerDay, setNewPerDay] = useState(settings.newPerDay);
 
-  function save() {
-    if (!onSave({ automatic, newPerDay })) {
+  const [isSaving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    const isSaved = await onSave({ automatic, newPerDay });
+    setSaving(false);
+    if (!isSaved) {
       showToast({ body: t("failed"), tone: TOAST_TONES.ERROR });
       return;
     }
@@ -67,7 +77,7 @@ export function ReviewSettingsDialog({ settings, onSave, onClose }: Props) {
         />
         <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
           <Button label={t("cancel")} onClick={onClose} />
-          <Button variant="primary" label={t("save")} onClick={save} />
+          <Button variant="primary" label={t("save")} isLoading={isSaving} onClick={() => void save()} />
         </div>
       </div>
     </Dialog>

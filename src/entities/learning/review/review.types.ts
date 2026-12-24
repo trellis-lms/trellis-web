@@ -33,6 +33,8 @@ export type ReviewSource = {
   lessonId: string | null;
   cueIndex: number | null;
   startSeconds: number | null;
+  /** The learner's own video the sentence was met in; set on the backend's cards. */
+  video?: { videoId: string; transcriptId: string | null; sourceId: string };
 };
 
 /** What the scheduler owns: it is the only part of a card an answer changes. */
@@ -108,6 +110,8 @@ export type ReviewLog = {
   algorithmVersion: string;
   /** What the card looked like before the answer; what "Undo" puts back. Null for history imported without it. */
   before: CardSchedule | null;
+  /** When the answer was taken back; it stays as history and no count includes it. */
+  undoneAt?: string | null;
 };
 
 export type ReviewAnswerCommand = {
@@ -197,7 +201,9 @@ export type WordFilter = {
 export type TopicSort = (typeof TOPIC_SORTS)[keyof typeof TOPIC_SORTS];
 export type TopicGroup = {
   topic: WordTopic;
+  /** Its words; on the backend only the count comes, and `words` is empty. */
   words: ReviewCard[];
+  count?: number;
   /** How many a review of this topic would ask today, within the day limits. */
   today: number;
   /** How many are remembered for a long time already. */

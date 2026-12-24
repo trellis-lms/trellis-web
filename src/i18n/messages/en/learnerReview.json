@@ -470,5 +470,19 @@
     "knownCount": "{known} of {total} known well",
     "foundWords": "{count, plural, one {# word found} other {# words found}}",
     "languageCount": "{count, plural, one {# language} other {# languages}}"
+  },
+  "live": {
+    "loadFailed": "Your review cards could not be loaded.",
+    "retry": "Try again",
+    "changed": "This card was just answered on another device. It has been reloaded.",
+    "gone": "This card is no longer in your cards. Moving on to the next one.",
+    "answerFailed": "Your answer was not saved. Please choose again.",
+    "undoRefused": "Only your latest answer can be undone.",
+    "undoFailed": "The answer could not be undone. Please try again.",
+    "actionFailed": "That could not be done to the selected cards. Please try again.",
+    "more": "Show more",
+    "loading": "Loading your cards",
+    "editChanged": "This card was just changed elsewhere. The new version is shown; check it and save again.",
+    "removeSource": "Remove this sentence"
   }
 }

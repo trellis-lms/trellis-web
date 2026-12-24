@@ -106,3 +106,13 @@ export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 export const isPartOfSpeech = (value: string): value is PartOfSpeech =>
   (PARTS_OF_SPEECH as readonly string[]).includes(value);
+
+/** Error codes of the backend's review endpoints that a screen answers differently from a generic failure. */
+export const REVIEW_ERROR_CODES = {
+  CARD_NOT_FOUND: "REVIEW_CARD_NOT_FOUND",
+  CARD_CHANGED: "REVIEW_CARD_CHANGED",
+  UNDO_REFUSED: "REVIEW_UNDO_REFUSED",
+  SENTENCE_KEPT: "REVIEW_SENTENCE_KEPT",
+  CARD_VERSION_MISMATCH: "REVIEW_CARD_VERSION_MISMATCH",
+  SETTINGS_VERSION_MISMATCH: "REVIEW_SETTINGS_VERSION_MISMATCH",
+} as const;

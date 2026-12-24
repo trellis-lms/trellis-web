@@ -27,4 +27,6 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   // No HTTP handlers either: mocked classes live in the sample store the class screens read.
   [MOCK_DOMAIN.CLASSES]: [],
   [MOCK_DOMAIN.MEDIA]: mediaRoutes,
+  // Nor here: mocked review cards live in the sample store the review screens read.
+  [MOCK_DOMAIN.REVIEW]: [],
 };

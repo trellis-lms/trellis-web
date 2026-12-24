@@ -12,7 +12,7 @@ import {
   SENTENCE_CARD_LIMITS,
 } from "./review.constants";
 import { lemmaOf } from "./review.lemma";
-import { addDays, findReviewCard, studyDayOf, studyDayStart } from "./review.selectors";
+import { addDays, findReviewCard, learnerLogs, studyDayOf, studyDayStart } from "./review.selectors";
 import { TOPIC_CHOICES } from "./review.topics.constants";
 import { sampleTopicOf } from "./review.topics.fixtures";
 import type {
@@ -177,13 +177,17 @@ export function applyReviewAnswer(
   return { ok: true, model: { ...replaceCard(model, next), reviewLogs: [...model.reviewLogs, log] } };
 }
 
-/** Puts the card back as it was and deletes the log row. Only the learner's most recent answer can be undone. */
+/**
+ * Puts the card back as it was and marks the log row undone, as the server does: the row stays as
+ * history, and every count skips it. Only the learner's most recent answer can be undone.
+ */
 export function undoReviewAnswer(
   model: InstructorModel,
   learnerId: string,
   clientReviewId: string,
+  now: string,
 ): InstructorResult {
-  const mine = model.reviewLogs.filter((log) => log.learnerId === learnerId);
+  const mine = learnerLogs(model, learnerId);
   const last = mine[mine.length - 1];
   if (!last || last.clientReviewId !== clientReviewId || !last.before)
     return { ok: false, error: E.NOT_FOUND };
@@ -193,7 +197,7 @@ export function undoReviewAnswer(
     ok: true,
     model: {
       ...replaceCard(model, { ...card, ...last.before, revision: card.revision + 1 }),
-      reviewLogs: model.reviewLogs.filter((log) => log !== last),
+      reviewLogs: model.reviewLogs.map((log) => (log === last ? { ...log, undoneAt: now } : log)),
     },
   };
 }

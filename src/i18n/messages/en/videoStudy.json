@@ -222,7 +222,9 @@
     "save": "Save word",
     "saved": "Saved",
     "note": "Note here",
-    "replay": "Replay sentence"
+    "replay": "Replay sentence",
+    "unsave": "Unsave",
+    "saveFailed": "The word could not be saved. Please try again."
   },
   "shadowing": {
     "stepsLabel": "Shadowing steps",
@@ -435,8 +437,13 @@
     "kinds": {
       "FILL_BLANK": "Fill in",
       "DICTATION": "Dictation",
-      "SHADOWING": "Shadowing"
+      "SHADOWING": "Shadowing",
+      "LISTEN_REPEAT": "Listen and repeat"
     },
     "title": "My practice"
+  },
+  "savedSentences": {
+    "kept": "You missed this sentence, so it stays for review. You can turn off automatic sentence cards in the review settings.",
+    "saveFailed": "That change to the sentence could not be saved. Please try again."
   }
 }

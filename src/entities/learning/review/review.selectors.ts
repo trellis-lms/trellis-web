@@ -108,8 +108,9 @@ export function learnerCards(store: ReviewStore, learnerId: string): ReviewCard[
   return store.reviewCards.filter((card) => card.learnerId === learnerId);
 }
 
+/** The learner's answers that still count: an undone one stays in the store but is left out. */
 export function learnerLogs(store: ReviewStore, learnerId: string): ReviewLog[] {
-  return store.reviewLogs.filter((log) => log.learnerId === learnerId);
+  return store.reviewLogs.filter((log) => log.learnerId === learnerId && !log.undoneAt);
 }
 
 export function findReviewCard(

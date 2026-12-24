@@ -222,7 +222,9 @@
     "save": "Lưu từ",
     "saved": "Đã lưu",
     "note": "Ghi chú tại đây",
-    "replay": "Phát lại câu này"
+    "replay": "Phát lại câu này",
+    "unsave": "Bỏ lưu",
+    "saveFailed": "Chưa lưu được từ này. Hãy thử lại."
   },
   "shadowing": {
     "stepsLabel": "Các bước nói theo",
@@ -435,8 +437,13 @@
     "kinds": {
       "FILL_BLANK": "Điền từ",
       "DICTATION": "Nghe chép",
-      "SHADOWING": "Nói theo"
+      "SHADOWING": "Nói theo",
+      "LISTEN_REPEAT": "Nghe và nhắc lại"
     },
     "title": "Bài đã luyện của tôi"
+  },
+  "savedSentences": {
+    "kept": "Câu này bạn làm chưa đúng nên được giữ lại để ôn. Bạn có thể tắt thẻ câu tự động trong cài đặt ôn tập.",
+    "saveFailed": "Chưa lưu được thay đổi cho câu này. Hãy thử lại."
   }
 }

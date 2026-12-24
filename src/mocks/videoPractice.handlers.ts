@@ -10,7 +10,12 @@ import {
   type PracticeAnswerBody,
   type PracticeAnswerResponse,
 } from "@/entities/learning/videoStudy/videoStudy.api";
-import { PRACTICE_EXERCISE_KINDS } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { EXERCISE_OUTCOME } from "@/entities/learning/videoPractice/videoPractice.constants";
+import {
+  PRACTICE_EXERCISE_KINDS,
+  PRACTICE_OUTCOMES,
+  PRACTICE_SELF_RATINGS,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import { HTTP_HEADERS, HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
 import { YOUTUBE_VIDEO_ID_PATTERN } from "@/shared/constants/youtube.constants";
@@ -72,6 +77,25 @@ function isAnswerBody(value: unknown): value is PracticeAnswerBody {
   );
 }
 
+type WireOutcome = PracticeAnswerResponse["outcome"];
+
+/** The server's grading: the self-rated kinds by their rating, the typed ones by their score. */
+function outcomeOf(body: PracticeAnswerBody): WireOutcome {
+  if (
+    body.kind === PRACTICE_EXERCISE_KINDS.SHADOWING ||
+    body.kind === PRACTICE_EXERCISE_KINDS.LISTEN_REPEAT
+  ) {
+    if (body.selfRating === PRACTICE_SELF_RATINGS.GOOD) return PRACTICE_OUTCOMES.FINE;
+    return body.selfRating === PRACTICE_SELF_RATINGS.OK ? PRACTICE_OUTCOMES.SHAKY : PRACTICE_OUTCOMES.MISSED;
+  }
+  const [shakyFrom, fineFrom] =
+    body.kind === PRACTICE_EXERCISE_KINDS.DICTATION
+      ? [EXERCISE_OUTCOME.DICTATION_SHAKY_FROM, EXERCISE_OUTCOME.DICTATION_FINE_FROM]
+      : [EXERCISE_OUTCOME.CLOZE_SHAKY_FROM, EXERCISE_OUTCOME.CLOZE_FINE_FROM];
+  if (body.score >= fineFrom) return PRACTICE_OUTCOMES.FINE;
+  return body.score >= shakyFrom ? PRACTICE_OUTCOMES.SHAKY : PRACTICE_OUTCOMES.MISSED;
+}
+
 const newestFirst = (answers: readonly PracticeEntry[]) => answers.toReversed();
 
 export const videoPracticeRoutes: MockRoute[] = [
@@ -93,6 +117,8 @@ export const videoPracticeRoutes: MockRoute[] = [
       const recorded: PracticeAnswerResponse = {
         id: String(practice.nextId++),
         answeredAt: new Date().toISOString(),
+        // Mocked, sentence cards live in the sample store, which the player fills itself.
+        outcome: outcomeOf(body),
       };
       practice.answers.push({
         id: recorded.id,
