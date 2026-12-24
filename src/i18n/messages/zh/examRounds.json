@@ -83,7 +83,7 @@
       "audience": "作答对象",
       "timing": "时间",
       "rules": "作答规则",
-      "release": "公开结果",
+      "release": "计分与公布成绩",
       "text": "给学生的内容"
     },
     "name": "布置名称",
@@ -134,7 +134,10 @@
     "staleNote": "你的修改仍在。再次保存即可覆盖，或放弃修改查看最新内容。",
     "keepMine": "保留我的修改",
     "takeTheirs": "查看最新内容",
-    "richLabel": "文本编辑器"
+    "richLabel": "文本编辑器",
+    "releaseAtHandIn": "交卷后立即显示成绩",
+    "releaseAtHandInNote": "学生交卷后即可看到你开放的内容。已作答问答题的答卷需等你批改。考试的答案和解析在考试关闭后才显示。",
+    "statementScoring": "多项判断题的计分方式"
   },
   "problems": {
     "REQUIRED": "必填。",
@@ -234,7 +237,14 @@
     "aliasNote": "仅用于本次布置，且不能重复。 留空即可取消别名。",
     "aliasLabel": "别名",
     "confirm": "确认",
-    "saved": "已更新。"
+    "saved": "已更新。",
+    "paper": {
+      "TO_MARK": "等你批改",
+      "READY": "已批改，未公布",
+      "RELEASED": "已公布"
+    },
+    "handedInAt": "提交于 {date}",
+    "soFar": "未含待批改部分"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -257,6 +267,7 @@
     "myClasses": "我的班级",
     "sections": {
       "toDo": "待完成",
+      "again": "已提交，可以重做",
       "upcoming": "即将开放",
       "done": "已结束"
     },
@@ -273,6 +284,7 @@
     "dueAt": "{date} 前交卷",
     "closesAt": "{date} 截止",
     "closedAt": "已于 {date} 截止",
+    "handedInAt": "提交时间：{date}",
     "closed": "已截止",
     "noDeadline": "无期限",
     "notFoundTitle": "未找到该考试",
@@ -294,7 +306,8 @@
     "instructions": "作答说明",
     "notice": "开始前须知",
     "unavailableText": "无法显示此内容。",
-    "table": "表格"
+    "table": "表格",
+    "lateBadge": "迟交"
   },
   "errors": {
     "notFound": "未找到该布置记录。",
@@ -366,7 +379,8 @@
       "fullScreen": "需全屏答题，退出全屏算作离开一次。",
       "leaveLimit": "{count, plural, other {离开答题页面 # 次，答卷将自动提交。}}",
       "autosave": "答题过程中答案会自动保存。",
-      "resultsLater": "分数和答案在老师公布后可见。"
+      "resultsLater": "分数和答案在老师公布后可见。",
+      "resultsAtOnce": "交卷后即可看到成绩。含问答题的答卷需等老师批改。"
     },
     "errors": {
       "notFound": "找不到这份答卷。",
@@ -380,6 +394,18 @@
       "roundNotFound": "找不到这份作业。"
     },
     "timeUp": "时间到。正在按已保存的答案提交答卷…",
-    "runningNoteTimed": "你有一份未完成的答卷，计时仍在继续，请尽快返回作答。"
+    "runningNoteTimed": "你有一份未完成的答卷，计时仍在继续，请尽快返回作答。",
+    "score": "分数：",
+    "seeResult": "查看成绩",
+    "allResults": "全部成绩",
+    "openingResult": "正在打开成绩…"
+  },
+  "statementScoring": {
+    "ALL_OR_NOTHING": "全部正确才得分",
+    "PARTIAL": "按部分得分"
+  },
+  "statementScoringNotes": {
+    "ALL_OR_NOTHING": "有一项答错或未答，该题得 0 分。",
+    "PARTIAL": "4 项的题：答对 1、2、3、4 项分别得该题分数的 10%、25%、50%、100%。其他项数按答对比例计分。"
   }
 }

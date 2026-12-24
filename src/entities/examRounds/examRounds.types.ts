@@ -15,6 +15,7 @@ export type RoundReleaseRules = Schemas["RoundReleaseRules"];
 export type ReleaseRule = NonNullable<RoundReleaseRules["score"]>;
 export type ReleaseChannel = keyof RoundReleaseRules;
 export type RoundParticipant = Schemas["RoundParticipantView"];
+export type PaperStatus = NonNullable<RoundParticipant["paperStatus"]>;
 export type RoundParticipants = Schemas["RoundParticipantsView"];
 export type RoundReminder = Schemas["RoundReminderView"];
 export type AssignmentItem = Schemas["AssignmentItem"];

@@ -24,6 +24,7 @@ import {
   audienceLearners,
   sessionPreflight,
   sessionHasAttempts,
+  hasStatementSet,
   sessionMaximum,
   canManageSession,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
@@ -387,6 +388,8 @@ export function SessionSettingsForm({
               maximum={sessionMaximum(preview.model, session)}
               onChange={change}
               isReadOnly={readOnly}
+              isScoringLocked={locked}
+              hasStatements={hasStatementSet(preview.model, session)}
             />
             <VisibilityFields {...fields} />
           </SettingsSection>

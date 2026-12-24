@@ -83,7 +83,7 @@
       "audience": "Who takes it",
       "timing": "Time",
       "rules": "Rules",
-      "release": "Releasing results",
+      "release": "Marking and results",
       "text": "Text for students"
     },
     "name": "Assignment name",
@@ -134,7 +134,10 @@
     "staleNote": "Your edits are still here. Save again to overwrite, or discard them to see the latest.",
     "keepMine": "Keep my edits",
     "takeTheirs": "Show the latest",
-    "richLabel": "Text editor"
+    "richLabel": "Text editor",
+    "releaseAtHandIn": "Show results right after handing in",
+    "releaseAtHandInNote": "Students see the parts you open as soon as they hand in. A paper with an answered essay waits for you to mark it. In an exam, answers and explanations open only after the round closes.",
+    "statementScoring": "Marking of true/false statement sets"
   },
   "problems": {
     "REQUIRED": "Required.",
@@ -234,7 +237,14 @@
     "aliasNote": "Used only in this assignment; it must be unique. Leave it empty to remove it.",
     "aliasLabel": "Alias",
     "confirm": "Confirm",
-    "saved": "Updated."
+    "saved": "Updated.",
+    "paper": {
+      "TO_MARK": "Waiting for you",
+      "READY": "Marked, not published",
+      "RELEASED": "Published"
+    },
+    "handedInAt": "Handed in {date}",
+    "soFar": "Without the part to mark"
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -257,6 +267,7 @@
     "myClasses": "My classes",
     "sections": {
       "toDo": "To do",
+      "again": "Handed in, can be taken again",
       "upcoming": "Coming up",
       "done": "Past"
     },
@@ -273,6 +284,7 @@
     "dueAt": "Due {date}",
     "closesAt": "Closes {date}",
     "closedAt": "Closed {date}",
+    "handedInAt": "Handed in {date}",
     "closed": "Closed",
     "noDeadline": "No deadline",
     "notFoundTitle": "Assignment not found",
@@ -294,7 +306,8 @@
     "instructions": "Instructions",
     "notice": "Before you start",
     "unavailableText": "This content cannot be shown.",
-    "table": "Table"
+    "table": "Table",
+    "lateBadge": "Late"
   },
   "errors": {
     "notFound": "This assignment was not found.",
@@ -366,7 +379,8 @@
       "fullScreen": "The exam runs in full screen. Leaving full screen counts as leaving the page.",
       "leaveLimit": "{count, plural, one {Leave the exam page # time and your paper is handed in automatically.} other {Leave the exam page # times and your paper is handed in automatically.}}",
       "autosave": "Your answers are saved automatically as you work.",
-      "resultsLater": "Your score and the answers come later, when your teacher releases them."
+      "resultsLater": "Your score and the answers come later, when your teacher releases them.",
+      "resultsAtOnce": "You see your result as soon as you hand in. A paper with an essay waits for your teacher to mark it."
     },
     "errors": {
       "notFound": "This paper wasn't found.",
@@ -380,6 +394,18 @@
       "roundNotFound": "This assignment wasn't found."
     },
     "timeUp": "Time is up. Your paper is being handed in with the answers saved…",
-    "runningNoteTimed": "You have an attempt in progress. The clock keeps running, so go back to it."
+    "runningNoteTimed": "You have an attempt in progress. The clock keeps running, so go back to it.",
+    "score": "Score:",
+    "seeResult": "See the result",
+    "allResults": "All results",
+    "openingResult": "Opening your result…"
+  },
+  "statementScoring": {
+    "ALL_OR_NOTHING": "All statements right, or no points",
+    "PARTIAL": "Partial points"
+  },
+  "statementScoringNotes": {
+    "ALL_OR_NOTHING": "One wrong or empty statement gives 0 points for the question.",
+    "PARTIAL": "With 4 statements, 1, 2, 3 or 4 right earn 10%, 25%, 50% or 100% of the points. With any other number, the share that is right."
   }
 }

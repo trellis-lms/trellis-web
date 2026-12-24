@@ -1,4 +1,5 @@
 import type { handInDueAttempts } from "@/entities/learning/assessment/assessmentHandIn.preview";
+import { STATEMENT_SCORING } from "@/entities/learning/assessment/scoring.constants";
 import { ATTEMPT_STATES } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { sessionSourceFields } from "./assessmentSession.source";
 import { SESSION_LINK_ACTIONS } from "./assessmentSession.constants";
@@ -28,6 +29,7 @@ import {
   sessionHasAttempts,
   participantResult,
   allowedDisclosures,
+  releasesAtHandIn,
 } from "./assessmentSession.selectors";
 import type { InstructorActor, InstructorModel, InstructorResult } from "../model/instructor.types";
 import type { AssessmentSession, SessionCommand, SessionSettings } from "./assessmentSession.types";
@@ -130,12 +132,14 @@ export function applySessionCommand(
           session.settings.disclosure,
           session.settings.threshold,
           session.settings.hideIncorrectAnswers,
+          releasesAtHandIn(session.settings),
         ]) ===
         JSON.stringify([
           command.settings.mode,
           command.settings.disclosure,
           command.settings.threshold,
           command.settings.hideIncorrectAnswers,
+          releasesAtHandIn(command.settings),
         ])
           ? session.policyRevision
           : session.policyRevision + 1,
@@ -157,6 +161,7 @@ export function applySessionCommand(
         s.dueAt,
         s.lateSubmission,
         s.assistance,
+        s.statementScoring ?? STATEMENT_SCORING.ALL_OR_NOTHING,
         s.audience,
         [...s.audienceIds].sort(),
       ]);

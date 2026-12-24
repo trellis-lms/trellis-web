@@ -1,3 +1,4 @@
+import type { StatementScoring } from "@/entities/learning/assessment/scoring.constants";
 import type {
   SESSION_LATE_POLICIES,
   SESSION_ASSISTANCE,
@@ -62,6 +63,10 @@ export type SessionSettings = {
   disclosure: Record<SessionChannel, (typeof SESSION_DISCLOSURES)[keyof typeof SESSION_DISCLOSURES]>;
   threshold: number;
   hideIncorrectAnswers: boolean;
+  /** Open the results the moment a fully marked paper is handed in. Absent on rounds stored before it was kept. */
+  releaseAtHandIn?: boolean;
+  /** How a true/false statement set is marked; absent means all or nothing. */
+  statementScoring?: StatementScoring;
   /** The taker must stay in full screen; the exam page asks for it and shows a bar when it is off. */
   requireFullScreen: boolean;
   /** Hand the paper in when the taker has left this many times; `null` only records the leaves. */

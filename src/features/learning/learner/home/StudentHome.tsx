@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import dynamic from "next/dynamic";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,7 +13,6 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
 import { JoinClassForm } from "../classes/JoinClassForm";
@@ -122,11 +122,11 @@ export function StudentHome() {
                             </span>
                           </span>
                           {scored ? (
-                            <span
-                              className={`shrink-0 text-xl font-semibold ${scoreTone(result.score ?? 0, result.maximum ?? 0)}`}
-                            >
-                              {t("scoreValue", { score: result.score ?? 0, maximum: result.maximum ?? 0 })}
-                            </span>
+                            <PaperScore
+                              score={result.score ?? 0}
+                              maximum={result.maximum ?? 0}
+                              className="shrink-0 text-xl"
+                            />
                           ) : (
                             <span className="shrink-0 rounded-control bg-warning-subtle px-2 py-1 text-xs">
                               {t("home.waiting")}

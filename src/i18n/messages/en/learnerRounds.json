@@ -1,4 +1,5 @@
 {
+  "paperPoints": "{score, number, ::.##}/{maximum, number, ::.##} of the exam's points",
   "assignments": {
     "title": "Assignments",
     "description": "Exams and video lessons your teacher gave your classes, soonest due first.",
@@ -81,13 +82,14 @@
     "stats": {
       "handedIn": "Handed in",
       "waiting": "Waiting",
-      "average": "Average (out of 10)"
+      "average": "Average"
     },
     "handedInAt": "Handed in {date}",
-    "score": "{score, number, ::.#}/{maximum, number, ::.#}",
+    "score": "{score, number, ::.##}/{maximum, number, ::.##}",
     "waitingBadge": "Waiting for result",
     "late": "Late",
-    "counted": "Counted score"
+    "counted": "Counted score",
+    "releasedBadge": "Published"
   },
   "result": {
     "score": "Score",
@@ -98,13 +100,41 @@
     "waitingNote": "Your paper is handed in. The score and feedback appear here once your teacher has graded it and published the results.",
     "byQuestion": "By question",
     "question": "Question {number}",
-    "outOf": "Up to {maximum} points",
+    "outOf": "Up to {maximum, number} points",
     "feedback": "Teacher's feedback",
     "answersWithheld": "Your teacher has not published the points and answers per question.",
     "choices": "Choices",
     "yourChoice": "Your answer",
     "correctChoice": "Correct answer",
-    "releasedAttempts": "Published attempts"
+    "releasedAttempts": "Published attempts",
+    "explanation": "Explanation",
+    "yourText": "Your answer",
+    "acceptedAnswers": "Accepted answers",
+    "yourOrder": "Your order",
+    "correctOrder": "Correct order",
+    "notAnswered": "You did not answer this question.",
+    "statementChosen": "You chose: {answer}",
+    "statementKey": "Answer: {answer}",
+    "statementSkipped": "Not answered",
+    "shutParts": "Your teacher has not opened: {parts}.",
+    "tally": "Questions at a glance",
+    "parts": {
+      "score": "the score",
+      "responses": "your submitted answers",
+      "answers": "the correct answers"
+    },
+    "marks": {
+      "right": "Right",
+      "partly": "Partly right",
+      "wrong": "Wrong",
+      "unanswered": "Not answered"
+    },
+    "tallyOf": {
+      "right": "{count, plural, other {# right}}",
+      "partly": "{count, plural, other {# partly right}}",
+      "wrong": "{count, plural, other {# wrong}}",
+      "unanswered": "{count, plural, other {# not answered}}"
+    }
   },
   "paper": {
     "title": "Your paper",

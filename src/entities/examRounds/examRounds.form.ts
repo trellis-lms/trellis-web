@@ -1,4 +1,5 @@
 import type { RichDocument } from "@/ui/editor/richText.types";
+import { STATEMENT_SCORING, type StatementScoring } from "@/entities/learning/assessment/scoring.constants";
 import { toApiDateTime } from "@/shared/lib/apiDateTime";
 import {
   DEFAULT_LEAVE_LIMIT,
@@ -43,6 +44,8 @@ export type RoundForm = {
   release: Required<RoundReleaseRules>;
   threshold: number;
   hideIncorrectAnswers: boolean;
+  releaseAtHandIn: boolean;
+  statementScoring: StatementScoring;
   instructions: RichDocument;
   notice: RichDocument;
   paperHeader: string;
@@ -56,6 +59,7 @@ export function modePreset(mode: RoundMode) {
     mode,
     durationMinutes: preset.durationMinutes,
     maxAttempts: preset.maxAttempts,
+    releaseAtHandIn: preset.releaseAtHandIn,
     release: {
       score: RELEASE_RULES.FINAL,
       responses: preset.release,
@@ -82,6 +86,7 @@ export function emptyRoundForm(name: string, classIds: string[]): RoundForm {
     leaveLimit: null,
     threshold: 0,
     hideIncorrectAnswers: false,
+    statementScoring: STATEMENT_SCORING.ALL_OR_NOTHING,
     instructions: emptyDocument(),
     notice: emptyDocument(),
     paperHeader: "",
@@ -113,6 +118,8 @@ export function formOfSettings(settings: RoundSettings): RoundForm {
     },
     threshold: settings.threshold,
     hideIncorrectAnswers: settings.hideIncorrectAnswers ?? false,
+    releaseAtHandIn: settings.releaseAtHandIn ?? false,
+    statementScoring: settings.statementScoring,
     instructions: settings.instructions as unknown as RichDocument,
     notice: settings.notice as unknown as RichDocument,
     paperHeader: settings.paperHeader ?? "",
@@ -153,6 +160,8 @@ export function requestOfForm(
     release: form.release,
     threshold: form.threshold,
     hideIncorrectAnswers: form.hideIncorrectAnswers,
+    releaseAtHandIn: form.releaseAtHandIn,
+    statementScoring: form.statementScoring,
     instructions: form.instructions as unknown as RoundSettingsRequest["instructions"],
     notice: form.notice as unknown as RoundSettingsRequest["notice"],
     paperHeader: form.paperHeader.trim() || undefined,

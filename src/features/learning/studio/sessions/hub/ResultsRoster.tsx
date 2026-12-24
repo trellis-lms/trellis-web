@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -46,8 +47,6 @@ const VIEWS = { GRID: "grid", LIST: "list" } as const;
 const CARD_FIELDS = { TIMING: "timing", PROCTORING: "proctoring", COMMENT: "comment" } as const;
 type CardField = (typeof CARD_FIELDS)[keyof typeof CARD_FIELDS];
 const MS_PER_MINUTE = 60_000;
-// Score bands for the card colour, as a share of the paper's maximum.
-const SCORE_BANDS = { GOOD: 0.8, FAIR: 0.5 } as const;
 
 const STATUS_BADGES: Record<string, "neutral" | "info" | "success" | "warning" | "error"> = {
   [P.NOT_STARTED]: "neutral",
@@ -62,15 +61,6 @@ const STATUS_BADGES: Record<string, "neutral" | "info" | "success" | "warning" |
   [P.EXPIRED]: "warning",
   [P.INVALIDATED]: "error",
 };
-
-const scoreTone = (score: number, maximum: number) =>
-  maximum <= 0
-    ? "text-fg"
-    : score / maximum >= SCORE_BANDS.GOOD
-      ? "text-success"
-      : score / maximum >= SCORE_BANDS.FAIR
-        ? "text-warning"
-        : "text-danger";
 
 /** Who has taken the session, as cards: the first thing an instructor checks after opening it. */
 export function ResultsRoster({ session }: { session: AssessmentSession }) {
@@ -267,11 +257,13 @@ export function ResultsRoster({ session }: { session: AssessmentSession }) {
                           {result && releasedAt ? <ReleaseStateBadge releasedAt={releasedAt} /> : null}
                         </p>
                         {result && !result.pending ? (
-                          <p className="flex items-baseline gap-2">
-                            <span className={`text-2xl font-semibold ${scoreTone(result.score, maximum)}`}>
-                              {result.score}
-                            </span>
-                            <span className="text-sm text-fg-muted">/ {maximum}</span>
+                          <p>
+                            <PaperScore
+                              score={result.score}
+                              maximum={maximum}
+                              className="text-xl"
+                              hasPoints
+                            />
                           </p>
                         ) : status === P.PENDING ? null : (
                           <p className="text-sm text-fg-muted">{t("pending")}</p>

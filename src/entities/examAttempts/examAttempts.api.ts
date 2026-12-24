@@ -5,6 +5,7 @@ import type {
   AnswerRequest,
   AnswerResults,
   AttemptReceipt,
+  AttemptResult,
   AttemptView,
   LeaveRequest,
   LeaveState,
@@ -23,6 +24,8 @@ export const examAttemptsApi = {
     put<AnswerResults>(API.ANSWERS, answers, { pathParams: { attemptId } }),
   handIn: (attemptId: string, answers: AnswerRequest[]) =>
     post<AttemptReceipt>(API.HAND_IN, answers, { pathParams: { attemptId } }),
+  result: (attemptId: string, signal?: AbortSignal) =>
+    get<AttemptResult>(API.RESULT, { pathParams: { attemptId }, signal }),
   recordLeaves: (attemptId: string, leaves: LeaveRequest[]) =>
     post<LeaveState>(API.LEAVES, leaves, { pathParams: { attemptId } }),
 };

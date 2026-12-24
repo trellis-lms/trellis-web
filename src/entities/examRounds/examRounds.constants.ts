@@ -1,4 +1,5 @@
 import type {
+  PaperStatus,
   AssignmentStatus,
   ReleaseChannel,
   ReleaseRule,
@@ -106,6 +107,19 @@ export const PARTICIPANT_BADGES = {
   RESTRICTED: "error",
 } as const;
 
+/** Where a handed-in paper stands for the teacher. */
+export const PAPER_STATUS = {
+  TO_MARK: "TO_MARK",
+  READY: "READY",
+  RELEASED: "RELEASED",
+} as const satisfies Record<string, PaperStatus>;
+
+export const PAPER_BADGES = {
+  TO_MARK: "warning",
+  READY: "info",
+  RELEASED: "success",
+} as const satisfies Record<PaperStatus, string>;
+
 /** The backend's limits (`RoundSettingsValidator` and the participant use cases). */
 export const ROUND_LIMITS = {
   NAME: 160,
@@ -120,12 +134,17 @@ export const ROUND_LIMITS = {
 
 /** What the web fills in when a mode is chosen; the server only checks the ranges. */
 export const MODE_PRESETS = {
-  EXAM: { durationMinutes: 30, maxAttempts: 1, release: "CLOSED" },
-  PRACTICE: { durationMinutes: null, maxAttempts: null, release: "FINAL" },
-  HOMEWORK: { durationMinutes: null, maxAttempts: 1, release: "FINAL" },
+  EXAM: { durationMinutes: 30, maxAttempts: 1, release: "CLOSED", releaseAtHandIn: false },
+  PRACTICE: { durationMinutes: null, maxAttempts: null, release: "FINAL", releaseAtHandIn: true },
+  HOMEWORK: { durationMinutes: null, maxAttempts: 1, release: "FINAL", releaseAtHandIn: false },
 } as const satisfies Record<
   RoundMode,
-  { durationMinutes: number | null; maxAttempts: number | null; release: ReleaseRule }
+  {
+    durationMinutes: number | null;
+    maxAttempts: number | null;
+    release: ReleaseRule;
+    releaseAtHandIn: boolean;
+  }
 >;
 
 export const DEFAULT_LEAVE_LIMIT = 3;

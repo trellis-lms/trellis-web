@@ -83,7 +83,7 @@
       "audience": "Người làm",
       "timing": "Thời gian",
       "rules": "Cách làm bài",
-      "release": "Công bố kết quả",
+      "release": "Chấm và công bố kết quả",
       "text": "Nội dung gửi học sinh"
     },
     "name": "Tên lần giao đề",
@@ -134,7 +134,10 @@
     "staleNote": "Phần bạn đang sửa vẫn còn ở đây. Lưu lại lần nữa để ghi đè, hoặc bỏ để xem bản mới nhất.",
     "keepMine": "Giữ phần tôi sửa",
     "takeTheirs": "Xem bản mới nhất",
-    "richLabel": "Soạn nội dung"
+    "richLabel": "Soạn nội dung",
+    "releaseAtHandIn": "Cho xem kết quả ngay khi nộp",
+    "releaseAtHandInNote": "Học sinh nộp xong là xem được các phần bạn mở. Bài có câu tự luận đã trả lời thì chờ bạn chấm. Với bài thi, đáp án và lời giải chỉ mở sau khi đóng đề.",
+    "statementScoring": "Cách chấm câu đúng/sai nhiều mệnh đề"
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",
@@ -234,7 +237,14 @@
     "aliasNote": "Tên này chỉ dùng trong lần giao đề này và không được trùng. Để trống để bỏ tên gọi.",
     "aliasLabel": "Tên gọi",
     "confirm": "Xác nhận",
-    "saved": "Đã cập nhật."
+    "saved": "Đã cập nhật.",
+    "paper": {
+      "TO_MARK": "Chờ bạn chấm",
+      "READY": "Đã chấm, chưa công bố",
+      "RELEASED": "Đã công bố"
+    },
+    "handedInAt": "Nộp lúc {date}",
+    "soFar": "Chưa tính phần chờ chấm"
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -257,6 +267,7 @@
     "myClasses": "Lớp của tôi",
     "sections": {
       "toDo": "Cần làm",
+      "again": "Đã nộp, làm lại được",
       "upcoming": "Sắp mở",
       "done": "Đã qua"
     },
@@ -273,6 +284,7 @@
     "dueAt": "Hạn nộp {date}",
     "closesAt": "Đóng lúc {date}",
     "closedAt": "Đã đóng lúc {date}",
+    "handedInAt": "Nộp lúc {date}",
     "closed": "Đã đóng",
     "noDeadline": "Không có hạn",
     "notFoundTitle": "Không tìm thấy đề được giao",
@@ -294,7 +306,8 @@
     "instructions": "Hướng dẫn làm bài",
     "notice": "Lưu ý trước khi làm",
     "unavailableText": "Không hiển thị được nội dung này.",
-    "table": "Bảng"
+    "table": "Bảng",
+    "lateBadge": "Nộp muộn"
   },
   "errors": {
     "notFound": "Không tìm thấy lần giao đề này.",
@@ -366,7 +379,8 @@
       "fullScreen": "Bài làm ở chế độ toàn màn hình. Thoát toàn màn hình được tính là một lần rời bài.",
       "leaveLimit": "{count, plural, other {Rời màn hình làm bài # lần thì bài được nộp tự động.}}",
       "autosave": "Câu trả lời được lưu tự động trong lúc bạn làm.",
-      "resultsLater": "Điểm và đáp án có sau, khi giáo viên công bố."
+      "resultsLater": "Điểm và đáp án có sau, khi giáo viên công bố.",
+      "resultsAtOnce": "Nộp xong là xem được kết quả. Bài có câu tự luận thì chờ giáo viên chấm."
     },
     "errors": {
       "notFound": "Không tìm thấy bài làm này.",
@@ -380,6 +394,18 @@
       "roundNotFound": "Không tìm thấy đề được giao."
     },
     "timeUp": "Hết giờ làm bài. Bài của bạn đang được nộp với những câu đã lưu…",
-    "runningNoteTimed": "Bạn đang làm dở bài này. Thời gian vẫn tính, hãy quay lại làm tiếp."
+    "runningNoteTimed": "Bạn đang làm dở bài này. Thời gian vẫn tính, hãy quay lại làm tiếp.",
+    "score": "Điểm:",
+    "seeResult": "Xem kết quả",
+    "allResults": "Trang kết quả",
+    "openingResult": "Đang mở kết quả…"
+  },
+  "statementScoring": {
+    "ALL_OR_NOTHING": "Đúng hết mới có điểm",
+    "PARTIAL": "Điểm từng phần"
+  },
+  "statementScoringNotes": {
+    "ALL_OR_NOTHING": "Sai hoặc bỏ trống một mệnh đề thì câu đó 0 điểm.",
+    "PARTIAL": "Câu có 4 mệnh đề: đúng 1, 2, 3, 4 ý được 10%, 25%, 50%, 100% số điểm. Câu có số mệnh đề khác: tính theo tỉ lệ ý đúng."
   }
 }

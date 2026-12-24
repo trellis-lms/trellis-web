@@ -233,7 +233,7 @@ export function toExamRequest(
 
     const payload = examQuestionToPayload(question, details.subject);
     if (!payload) return { points: question.points };
-    const request = toQuestionRequest({ ...payload, statementGroup: question.type === Q.TRUE_FALSE });
+    const request = toQuestionRequest(payload);
     const edited = reworded.get(question.key);
     if (!edited) return { points: question.points, question: request };
     // Only the newest revision can be revised; an older one stays in the question's history.

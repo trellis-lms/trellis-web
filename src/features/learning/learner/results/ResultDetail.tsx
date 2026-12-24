@@ -1,20 +1,19 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { Clock } from "@/ui/icons/lucide";
 import { ATTEMPT_STATES as S } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
 import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { TrailName } from "@/shared/navigation/TrailName";
+import { ResultWaiting } from "./ResultWaiting";
 
 // Only a released result or a retaken round shows these, so their code is fetched only then.
 const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown));
@@ -69,9 +68,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
         {status === RESULT.RELEASED && attempt.score !== undefined && attempt.maximum !== undefined ? (
           <p className="shrink-0 sm:text-right">
             <span className="block text-xs text-fg-muted">{t("score")}</span>
-            <span className={`text-3xl font-semibold ${scoreTone(attempt.score, attempt.maximum)}`}>
-              {tResults("score", { score: attempt.score, maximum: attempt.maximum })}
-            </span>
+            <PaperScore score={attempt.score} maximum={attempt.maximum} className="text-xl" hasPoints />
           </p>
         ) : null}
       </header>
@@ -81,15 +78,7 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
       ) : null}
 
       {status === RESULT.WAITING ? (
-        <section className="flex min-w-0 items-start gap-3 rounded-card border border-border bg-surface p-5">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-warning-subtle">
-            <Icon icon={Clock} size="md" color="primary" />
-          </span>
-          <div className="min-w-0 space-y-1">
-            <h2 className="font-semibold">{t("waitingTitle")}</h2>
-            <p className="text-sm text-fg-muted">{t("waitingNote")}</p>
-          </div>
-        </section>
+        <ResultWaiting />
       ) : (
         <>
           <ResultMistakesNote roundId={delivery.id} />

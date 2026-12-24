@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -8,7 +9,6 @@ import { countedResult, submittedAttempts } from "@/entities/learning/assessment
 import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentRuntime.selectors";
 import { withReturnTo } from "@/shared/navigation/returnTo";
 import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 
 /** Every released attempt of the round, newest first: a retake never takes an earlier result away. */
 export function ReleasedAttempts({
@@ -22,7 +22,6 @@ export function ReleasedAttempts({
   from: string | undefined;
 }) {
   const t = useTranslations("learnerRounds.result"),
-    tResults = useTranslations("learnerRounds.results"),
     locale = useLocale() as Locale;
   const handIns = submittedAttempts(delivery);
   const released = handIns.filter((item) => item.score !== undefined).toReversed();
@@ -46,9 +45,7 @@ export function ReleasedAttempts({
               </span>
               <span className="flex flex-wrap items-center gap-2">
                 {item.id === counted ? <CountedScoreBadge /> : null}
-                <span className={`font-semibold ${scoreTone(item.score ?? 0, item.maximum ?? 0)}`}>
-                  {tResults("score", { score: item.score ?? 0, maximum: item.maximum ?? 0 })}
-                </span>
+                <PaperScore score={item.score ?? 0} maximum={item.maximum ?? 0} />
               </span>
             </Link>
           </li>

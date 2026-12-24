@@ -228,6 +228,16 @@ export function paperToOpen(model: InstructorModel, session: AssessmentSession, 
 export function sessionMaximum(model: InstructorModel, session: AssessmentSession) {
   return deliveryMaximum(model, session);
 }
+/** Rounds stored before the setting existed opened their results at once only in practice. */
+export const releasesAtHandIn = (settings: SessionSettings) =>
+  settings.releaseAtHandIn ?? settings.mode === SESSION_MODES.PRACTICE;
+
+/** Whether the exam has a set of true/false statements, which the teacher may have marked in parts. */
+export const hasStatementSet = (model: InstructorModel, session: AssessmentSession) =>
+  deliverySnapshot(model, session)?.questionRevisionIds.some(
+    (id) => resolveQuestionRevision(model, id)?.revision.payload.statementGroup,
+  ) ?? false;
+
 /** Statuses of a learner who has handed the paper in, whatever its grading stage. */
 export const SUBMITTED_STATUSES: ReadonlySet<string> = new Set([
   PS.SUBMITTED,

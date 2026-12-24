@@ -1,8 +1,8 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
-import { ResultsPage } from "@/features/learning/learner/results/ResultsPage";
+import { ResultsSwitch } from "@/features/learning/learner/results/ResultSwitches";
 
 export const generateMetadata = createLocalizedMetadata("learnerRounds.results.title");
 
 export default function Page() {
-  return <ResultsPage />;
+  return <ResultsSwitch />;
 }

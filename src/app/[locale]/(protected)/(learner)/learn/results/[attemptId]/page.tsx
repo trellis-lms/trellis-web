@@ -1,6 +1,6 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import { RETURN_TO_PARAM } from "@/shared/navigation/returnTo";
-import { ResultDetail } from "@/features/learning/learner/results/ResultDetail";
+import { ResultDetailSwitch } from "@/features/learning/learner/results/ResultSwitches";
 
 export const generateMetadata = createLocalizedMetadata("learnerRounds.results.title");
 
@@ -15,7 +15,7 @@ export default async function Page({
   const { attemptId } = await params;
   const from = (await searchParams)[RETURN_TO_PARAM];
   return (
-    <ResultDetail
+    <ResultDetailSwitch
       attemptId={decodeURIComponent(attemptId)}
       from={typeof from === "string" ? from : undefined}
     />

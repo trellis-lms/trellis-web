@@ -5,6 +5,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { RichTextRenderer } from "@/ui/editor/RichTextRenderer";
 import type { RichAsset } from "@/ui/editor/richText.types";
 import type { SessionSettings } from "@/entities/instructor/sessions/assessmentSession.types";
+import { releasesAtHandIn } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { SESSION_CHANNELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { formatDateTime, DATE_STYLES } from "@/shared/lib/format";
 
@@ -20,6 +21,7 @@ export function SessionSettingsPreview({
   onClose: () => void;
 }) {
   const t = useTranslations("instructor.sessions"),
+    tRounds = useTranslations("examRounds.form"),
     tRich = useTranslations("richText"),
     locale = useLocale();
   const date = (value: string) =>
@@ -75,6 +77,9 @@ export function SessionSettingsPreview({
               <li>{t("autoSubmitPreview", { count: settings.autoSubmitAfterLeaves })}</li>
             ) : null}
           </ul>
+        ) : null}
+        {releasesAtHandIn(settings) ? (
+          <p className="text-xs text-fg-muted">{tRounds("releaseAtHandInNote")}</p>
         ) : null}
         {settings.hideIncorrectAnswers ? (
           <p className="text-xs text-fg-muted">{t("hideIncorrectNote")}</p>

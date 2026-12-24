@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -9,7 +10,6 @@ import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { ChevronRight, Clapperboard, FileText } from "@/ui/icons/lucide";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import {
   LEARNER_ROUND_KINDS as KIND,
@@ -92,9 +92,7 @@ export function LearnerRoundRow({
         <span className="col-start-2 text-xs text-fg-muted sm:col-start-auto">{timing}</span>
         <span className="col-start-2 flex flex-wrap items-center gap-1.5 sm:col-start-auto">
           {scored ? (
-            <span className={`text-base font-semibold ${scoreTone(result.score ?? 0, result.maximum ?? 0)}`}>
-              {t("score", { score: result.score ?? 0, maximum: result.maximum ?? 0 })}
-            </span>
+            <PaperScore score={result.score ?? 0} maximum={result.maximum ?? 0} className="text-base" />
           ) : isVideo && round.status === STATUS.HANDED_IN ? (
             <Badge variant="success" label={t("completed")} />
           ) : round.isQuizMissed ? (

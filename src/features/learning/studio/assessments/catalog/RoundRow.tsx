@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -9,7 +10,6 @@ import { formatDateTime } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ChevronRight } from "@/ui/icons/lucide";
 import { SESSION_STATE_BADGES } from "../../sessions/hub/SessionRail";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import type { RoundSummary } from "./examCatalog.utils";
 
 /** One round of an exam in a list: its state, when it runs, how many handed in and how they did. */
@@ -62,10 +62,10 @@ export function RoundRow({ round, examTitle }: { round: RoundSummary; examTitle?
           {progress.average === null ? (
             <span className="text-fg-muted">{t("noAverage")}</span>
           ) : (
-            <span className={`font-semibold ${scoreTone(progress.average, progress.maximum)}`}>
-              {t("average", { score: progress.average, maximum: progress.maximum })}
-              <span className="block text-xs font-normal text-fg-muted">{tStatNotes("average")}</span>
-            </span>
+            <>
+              <PaperScore score={progress.average} maximum={progress.maximum} />
+              <span className="block text-xs text-fg-muted">{tStatNotes("average")}</span>
+            </>
           )}
           {progress.pending ? (
             <span className="block text-xs text-warning">

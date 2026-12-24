@@ -29,6 +29,7 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { exitFullScreen } from "@/shared/lib/fullScreen";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
+import { GoTo } from "./GoTo";
 import { PAPER_CLOSED, SAVE_PHASES, useLiveAttemptWork } from "./useLiveAttemptWork";
 import { useLeaveQueue } from "./useLeaveQueue";
 
@@ -97,20 +98,6 @@ export function LiveAssignmentTake({ roundId, attemptId }: { roundId: string; at
       subtitle={assignment.data?.item.title}
       roundId={roundId}
     />
-  );
-}
-
-/** Leaves the exam page for another one: out of full screen first, which only the paper wanted. */
-function GoTo({ href, note }: { href: string; note: string }) {
-  const router = useRouter();
-  useEffect(() => {
-    exitFullScreen();
-    router.replace(href);
-  }, [router, href]);
-  return (
-    <p role="status" className="p-6 text-sm text-fg-muted">
-      {note}
-    </p>
   );
 }
 

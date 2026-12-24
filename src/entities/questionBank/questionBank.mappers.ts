@@ -3,6 +3,7 @@ import type { QuestionPayload } from "@/entities/learning/assessment/question.ty
 import { COURSE_LANGUAGES } from "@/entities/learning/learning.constants";
 import { QUESTION_DIFFICULTIES, QUESTION_KINDS as K } from "@/entities/learning/studio/studio.constants";
 import type {
+  ExamView,
   QuestionDifficultyCode,
   QuestionRequest,
   QuestionType,
@@ -179,3 +180,7 @@ export function toQuestionRequest(payload: QuestionPayload, bankId?: string): Qu
 /** A new option list starts with the fewest the backend accepts. */
 export const blankOptions = () =>
   Array.from({ length: QUESTION_MIN_OPTIONS }, (_, index) => ({ id: `option-${index + 1}`, text: "" }));
+
+/** Whether an exam has a set of true/false statements, which a round may mark in parts. */
+export const hasStatementGroup = (exam: ExamView) =>
+  exam.sections.some((section) => section.items.some((item) => item.question.type === "TRUE_FALSE_GROUP"));
