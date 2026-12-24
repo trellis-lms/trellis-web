@@ -1,24 +1,8 @@
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
-import {
-  ALL_FILTER,
-  FORGETFUL_LAPSES,
-  MS_PER_MINUTE,
-  REVIEW_RATINGS,
-  REVIEW_STATES,
-  WORD_SORTS,
-} from "./review.constants";
-import { cardInDeck, effectiveDue, learnerLogs, studyDayOf } from "./review.selectors";
+import { ALL_FILTER, FORGETFUL_LAPSES, REVIEW_STATES, WORD_SORTS } from "./review.constants";
+import { cardInDeck, effectiveDue, learnerLogs } from "./review.selectors";
 import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { cardInTopic } from "./review.topics";
-import type {
-  DayReviews,
-  ReviewCard,
-  ReviewLog,
-  ReviewRating,
-  ReviewStore,
-  WordFilter,
-  WordSort,
-} from "./review.types";
+import type { ReviewCard, ReviewLog, ReviewStore, WordFilter, WordSort } from "./review.types";
 
 export const DEFAULT_WORD_FILTER: WordFilter = {
   query: "",
@@ -100,28 +84,4 @@ export function cardLogs(store: ReviewStore, learnerId: string, cardId: string):
   return learnerLogs(store, learnerId)
     .filter((log) => log.cardId === cardId)
     .toSorted((a, b) => a.reviewedAt.localeCompare(b.reviewedAt));
-}
-
-/** The per-day marks of the home calendar, for the answers of one card only. */
-export function cardDayMarks(logs: readonly ReviewLog[], zone: string = viewerTimeZone()): DayReviews[] {
-  const days = new Map<string, DayReviews>();
-  for (const log of logs) {
-    const day = studyDayOf(log.reviewedAt, zone);
-    const entry = days.get(day) ?? {
-      day,
-      total: 0,
-      byRating: {
-        [REVIEW_RATINGS.AGAIN]: 0,
-        [REVIEW_RATINGS.HARD]: 0,
-        [REVIEW_RATINGS.GOOD]: 0,
-        [REVIEW_RATINGS.EASY]: 0,
-      } satisfies Record<ReviewRating, number>,
-      minutes: 0,
-    };
-    entry.total += 1;
-    entry.byRating[log.rating] += 1;
-    entry.minutes += log.durationMs / MS_PER_MINUTE;
-    days.set(day, entry);
-  }
-  return [...days.values()].toSorted((a, b) => a.day.localeCompare(b.day));
 }
