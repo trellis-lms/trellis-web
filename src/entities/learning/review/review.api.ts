@@ -13,6 +13,10 @@ export type WireCardTotals = Schemas["ReviewCardTotalsView"];
 export type WireTopics = Schemas["TopicsView"];
 export type WireDeck = Schemas["DeckView"];
 export type WireForecastDay = Schemas["ForecastDayView"];
+export type WireReviewProgress = Schemas["ReviewProgressView"];
+export type WireReviewDay = Schemas["ReviewDayView"];
+export type WireDayAnswer = Schemas["ReviewDayAnswerView"];
+export type WireDayAnswerPage = Schemas["ReviewDayAnswerPage"];
 export type WireVideoSaved = Schemas["VideoSavedView"];
 export type WireRating = Schemas["AnswerReviewCardRequest"]["rating"];
 export type WireCardState = WireReviewCard["state"];
@@ -41,6 +45,10 @@ export const REVIEW_PATHS = {
   TOPICS: "/api/review/topics",
   DECKS: "/api/review/decks",
   FORECAST: "/api/review/forecast",
+  PROGRESS: "/api/review/progress",
+  DAYS: "/api/review/days",
+  DAY_ANSWERS: "/api/review/days/:date/answers",
+  DAY_DUE: "/api/review/days/:date/due",
 } as const;
 
 const ifMatch = (version: number) => ({ [HTTP_HEADERS.IF_MATCH]: `"${version}"` });
@@ -82,4 +90,11 @@ export const reviewApi = {
   decks: (signal?: AbortSignal) => get<WireDeck[]>(REVIEW_PATHS.DECKS, { signal }),
   forecast: (days: number, signal?: AbortSignal) =>
     get<WireForecastDay[]>(REVIEW_PATHS.FORECAST, { params: { days }, signal }),
+  progress: (signal?: AbortSignal) => get<WireReviewProgress>(REVIEW_PATHS.PROGRESS, { signal }),
+  days: (month: string, signal?: AbortSignal) =>
+    get<WireReviewDay[]>(REVIEW_PATHS.DAYS, { params: { month }, signal }),
+  dayAnswers: (date: string, page: { first: number; after?: string }, signal?: AbortSignal) =>
+    get<WireDayAnswerPage>(REVIEW_PATHS.DAY_ANSWERS, { pathParams: { date }, params: page, signal }),
+  dayDue: (date: string, page: { first: number; after?: string }, signal?: AbortSignal) =>
+    get<WireCardPage>(REVIEW_PATHS.DAY_DUE, { pathParams: { date }, params: page, signal }),
 };

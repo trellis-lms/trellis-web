@@ -221,7 +221,14 @@
     "answersTitle": "{count} 次作答",
     "dueTitle": "{count} 张卡片到期",
     "noAnswers": "这一天你没有复习卡片。",
-    "noDue": "这一天没有卡片到期。"
+    "noDue": "这一天没有卡片到期。",
+    "dayLoading": "{date}：正在加载",
+    "loading": "正在加载日历",
+    "loadFailed": "无法加载这个月。",
+    "listFailed": "无法加载此列表。",
+    "moreFailed": "无法加载更多，请重试。",
+    "retry": "重试",
+    "more": "显示更多"
   },
   "decks": {
     "label": "卡组",
@@ -351,7 +358,6 @@
       "cards": "卡片数"
     },
     "days": "{count} 天",
-    "noRetention": "–",
     "barLabel": "按状态统计的卡片：{parts}",
     "noCards": "还没有卡片。",
     "buckets": {
@@ -360,7 +366,10 @@
       "young": "初步掌握",
       "mature": "已掌握",
       "suspended": "已暂停"
-    }
+    },
+    "noValue": "–",
+    "failed": "无法加载连续天数和记住率。",
+    "retry": "重试"
   },
   "sentence": {
     "faces": {

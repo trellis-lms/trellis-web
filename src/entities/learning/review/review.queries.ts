@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback } from "react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMe } from "@/entities/auth/auth.queries";
 import {
@@ -11,7 +12,7 @@ import {
   type WireCardAction,
   type WireTopic,
 } from "./review.api";
-import { FORECAST_DAYS, NO_BATCH } from "./review.constants";
+import { DAY_LIST_PAGE_SIZE, FORECAST_DAYS, NO_BATCH } from "./review.constants";
 
 const QUEUE_SEGMENT = "queue";
 
@@ -30,6 +31,10 @@ export const reviewKeys = {
     [...reviewKeys.learner(userId), "topics", language ?? ""] as const,
   decks: (userId: string) => [...reviewKeys.learner(userId), "decks"] as const,
   forecast: (userId: string, days: number) => [...reviewKeys.learner(userId), "forecast", days] as const,
+  progress: (userId: string) => [...reviewKeys.learner(userId), "progress"] as const,
+  days: (userId: string, month: string) => [...reviewKeys.learner(userId), "days", month] as const,
+  dayAnswers: (userId: string, day: string) => [...reviewKeys.learner(userId), "dayAnswers", day] as const,
+  dayDue: (userId: string, day: string) => [...reviewKeys.learner(userId), "dayDue", day] as const,
   videoSaved: (userId: string, videoId: string) => [...reviewKeys.learner(userId), "video", videoId] as const,
 };
 
@@ -49,6 +54,16 @@ export function useInvalidateReview() {
       queryKey: reviewKeys.learner(userId),
       predicate: (query) => query.queryKey[2] !== QUEUE_SEGMENT,
     });
+}
+
+/** For what moves the study streak without touching a card, such as practising a video sentence. */
+export function useInvalidateReviewProgress() {
+  const queryClient = useQueryClient();
+  const userId = useLearnerKey();
+  return useCallback(
+    () => queryClient.invalidateQueries({ queryKey: reviewKeys.progress(userId) }),
+    [queryClient, userId],
+  );
 }
 
 /**
@@ -146,12 +161,56 @@ export function useReviewDecks() {
   });
 }
 
-export function useReviewForecast(days: number = FORECAST_DAYS) {
+export function useReviewForecast(days: number = FORECAST_DAYS, isEnabled = true) {
   const userId = useLearnerKey();
   return useQuery({
     queryKey: reviewKeys.forecast(userId, days),
     queryFn: ({ signal }) => reviewApi.forecast(days, signal),
+    enabled: Boolean(userId) && isEnabled,
+  });
+}
+
+/** The streak, the 30-day recall and the minutes today's cards will take. */
+export function useReviewProgress(isEnabled = true) {
+  const userId = useLearnerKey();
+  return useQuery({
+    queryKey: reviewKeys.progress(userId),
+    queryFn: ({ signal }) => reviewApi.progress(signal),
+    enabled: Boolean(userId) && isEnabled,
+  });
+}
+
+/** Every study day of one month (`YYYY-MM`). */
+export function useReviewDays(month: string) {
+  const userId = useLearnerKey();
+  return useQuery({
+    queryKey: reviewKeys.days(userId, month),
+    queryFn: ({ signal }) => reviewApi.days(month, signal),
     enabled: Boolean(userId),
+  });
+}
+
+export function useReviewDayAnswers(day: string, isEnabled: boolean) {
+  const userId = useLearnerKey();
+  return useInfiniteQuery({
+    queryKey: reviewKeys.dayAnswers(userId, day),
+    queryFn: ({ signal, pageParam }) =>
+      reviewApi.dayAnswers(day, { first: DAY_LIST_PAGE_SIZE, after: pageParam }, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    enabled: Boolean(userId) && isEnabled,
+  });
+}
+
+export function useReviewDayDue(day: string, isEnabled: boolean) {
+  const userId = useLearnerKey();
+  return useInfiniteQuery({
+    queryKey: reviewKeys.dayDue(userId, day),
+    queryFn: ({ signal, pageParam }) =>
+      reviewApi.dayDue(day, { first: DAY_LIST_PAGE_SIZE, after: pageParam }, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    enabled: Boolean(userId) && isEnabled,
   });
 }
 

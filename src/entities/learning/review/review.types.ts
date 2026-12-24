@@ -144,6 +144,18 @@ export type DayReviews = {
 
 export type DayDue = { day: string; count: number };
 
+/** One study day of the calendar. `due` is null on a day already past. */
+export type CalendarDay = DayReviews & { due: number | null };
+
+/** An answer in the list of one day. `cardId` is null once the card is deleted. */
+export type DayAnswer = {
+  id: string;
+  cardId: string | null;
+  word: string;
+  rating: ReviewRating;
+  reviewedAt: string;
+};
+
 export type BatchSummary = {
   done: number;
   again: number;
@@ -221,7 +233,8 @@ export type ReviewOverview = {
   due: number;
   fresh: number;
   minutes: number;
-  streak: number;
+  /** Null when it could not be read. */
+  streak: number | null;
   retention: number | null;
   buckets: Record<StateBucket, number>;
   total: number;

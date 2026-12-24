@@ -14,6 +14,7 @@ import {
 import {
   useReviewDecks,
   useReviewForecast,
+  useReviewProgress,
   useReviewSettings,
   useReviewToday,
   useReviewTotals,
@@ -26,12 +27,10 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { DeckList } from "../home/DeckList";
-import { ForecastChart } from "../home/ForecastChart";
-import { ProgressBlock } from "../home/ProgressBlock";
 import { ReviewGuideEmpty } from "../home/ReviewGuideEmpty";
 import { ReviewHomeHeader } from "../home/ReviewHomeHeader";
-import { TodayCard } from "../home/TodayCard";
+import { ReviewHomeLayout } from "../home/ReviewHomeLayout";
+import { LiveReviewCalendar } from "./LiveReviewCalendar";
 
 const ReviewGuide = dynamic(() => import("../home/ReviewGuide").then((mod) => mod.ReviewGuide), {
   ssr: false,
@@ -54,9 +53,8 @@ function readGuideSeen(): boolean {
 }
 
 /**
- * The review home on the backend: today's counts, the cards by state, the decks and the coming days.
- * The streak, retention, minutes studied and the calendar wait for the server to keep them, so
- * they are not shown here.
+ * The review home on the backend. Today's cards come first: the streak and the calendar each fail on
+ * their own, with their own retry, and never hide them.
  */
 export function LiveReviewHome() {
   const t = useTranslations("learnerReview"),
@@ -67,6 +65,7 @@ export function LiveReviewHome() {
   const totals = useReviewTotals();
   const decks = useReviewDecks();
   const forecast = useReviewForecast(FORECAST_DAYS);
+  const progress = useReviewProgress();
   const settings = useReviewSettings();
   const saveSettings = useSaveReviewSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -76,6 +75,8 @@ export function LiveReviewHome() {
 
   const queries = [queue, totals, decks, forecast];
   const failed = queries.find((query) => query.isError);
+  // Waited for once, so the minutes do not change under the reader; its retries do not hold the page.
+  const isProgressAwaited = progress.isPending && progress.failureCount === 0;
   const total = totals.data?.total ?? 0;
   const showTour = tourOpen || (total > 0 && !guideSeen);
 
@@ -108,7 +109,7 @@ export function LiveReviewHome() {
         onRetry={() => queries.forEach((query) => void query.refetch())}
       />
     );
-  } else if (!queue.data || !totals.data || !decks.data || !forecast.data) {
+  } else if (!queue.data || !totals.data || !decks.data || !forecast.data || isProgressAwaited) {
     body = <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />;
   } else if (!total) {
     body = <ReviewGuideEmpty />;
@@ -118,27 +119,26 @@ export function LiveReviewHome() {
     const days = forecast.data.map(toDayDue);
     const nextDay = days.find((day) => day.day > today && day.count > 0);
     const work = counts.newCards + counts.learning + counts.reviews;
+    const estimate = Math.ceil((work * DEFAULT_ANSWER_SECONDS) / SECONDS_PER_MINUTE);
     const overview: ReviewOverview = {
       due: counts.learning + counts.reviews,
       fresh: counts.newCards,
-      minutes: work ? Math.max(1, Math.ceil((work * DEFAULT_ANSWER_SECONDS) / SECONDS_PER_MINUTE)) : 0,
-      streak: 0,
-      retention: null,
+      minutes: progress.data?.minutesToday ?? estimate,
+      streak: progress.data?.streak ?? null,
+      retention: progress.data?.retention ?? null,
       buckets: toBuckets(totals.data),
       total,
       nextDue: nextDay ? studyDayStart(nextDay.day, zone) : null,
     };
     body = (
-      <div className="flex min-w-0 flex-col gap-6">
-        <TodayCard overview={overview} />
-        <div className="grid min-w-0 gap-6 lg:grid-cols-2 lg:items-start">
-          <ProgressBlock overview={overview} showHistory={false} />
-          <div className="flex min-w-0 flex-col gap-6">
-            <DeckList decks={decks.data.map(toReviewDeck)} />
-            <ForecastChart days={days} today={today} />
-          </div>
-        </div>
-      </div>
+      <ReviewHomeLayout
+        overview={overview}
+        decks={decks.data.map(toReviewDeck)}
+        forecast={days}
+        today={today}
+        calendar={<LiveReviewCalendar today={today} zone={zone} />}
+        onRetryProgress={progress.isError && !progress.data ? () => void progress.refetch() : undefined}
+      />
     );
   }
 

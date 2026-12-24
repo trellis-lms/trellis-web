@@ -14,7 +14,6 @@ export const GUIDE_STEP_IDS = ["save", "today", "rate", "words"] as const;
 export type GuideStepId = (typeof GUIDE_STEP_IDS)[number];
 
 export const DECK_PAGE_SIZE = 6;
-export const DAY_PANEL_PAGE_SIZE = 10;
 export const DAY_PANEL_WIDTH = 420;
 
 /** Past days are shaded by how many answers they hold; the number is printed in the cell as well. */

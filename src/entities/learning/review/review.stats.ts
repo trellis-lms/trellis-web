@@ -3,6 +3,7 @@ import {
   DECK_KINDS,
   DEFAULT_ANSWER_SECONDS,
   MATURE_INTERVAL_DAYS,
+  MEDIAN_ANSWERS_READ,
   OWN_DECK_ID,
   RETENTION_DAYS,
   REVIEW_RATINGS,
@@ -14,16 +15,19 @@ import {
   addDays,
   dayQueue,
   daysBetween,
+  dueByDay,
   effectiveDue,
   isBuried,
   learnerCards,
   learnerLogs,
   queueCounts,
+  reviewsByDay,
   streakDays,
   studyDayOf,
   studyDayStart,
 } from "./review.selectors";
 import type {
+  CalendarDay,
   DeckKind,
   ReviewCard,
   ReviewDeck,
@@ -89,10 +93,14 @@ export function retentionOf(
   return known.length / answers.length;
 }
 
-/** The learner's median time per answer, in seconds. */
+/** The learner's median time per answer over the newest answers, in seconds. */
 export function medianAnswerSeconds(logs: readonly ReviewLog[]): number {
   if (!logs.length) return DEFAULT_ANSWER_SECONDS;
-  const sorted = logs.map((log) => log.durationMs).toSorted((a, b) => a - b);
+  const sorted = logs
+    .toSorted((a, b) => b.reviewedAt.localeCompare(a.reviewedAt))
+    .slice(0, MEDIAN_ANSWERS_READ)
+    .map((log) => log.durationMs)
+    .toSorted((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   const value = sorted.length % 2 ? sorted[middle] : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
   return (value ?? 0) / MS_PER_SECOND;
@@ -206,6 +214,25 @@ export function monthWeeks(month: string): (string | null)[][] {
   return Array.from({ length: cells.length / WEEKDAYS_PER_WEEK }, (_, week) =>
     cells.slice(week * WEEKDAYS_PER_WEEK, (week + 1) * WEEKDAYS_PER_WEEK),
   );
+}
+
+/** Every study day of a month: what was answered, and from today on what falls due. */
+export function calendarMonth(
+  store: ReviewStore,
+  learnerId: string,
+  month: string,
+  now: string,
+  zone: string = viewerTimeZone(),
+): CalendarDay[] {
+  const { first, last } = monthBounds(month);
+  const today = studyDayOf(now, zone);
+  const due = new Map(
+    dueByDay(store, learnerId, first, last, now, zone).map((entry) => [entry.day, entry.count]),
+  );
+  return reviewsByDay(store, learnerId, first, last, zone).map((entry) => ({
+    ...entry,
+    due: entry.day < today ? null : (due.get(entry.day) ?? 0),
+  }));
 }
 
 /** The answers given on one past study day, newest first. */

@@ -4,10 +4,12 @@ import type {
   WireCardDetail,
   WireCardState,
   WireCardTotals,
+  WireDayAnswer,
   WireDeck,
   WireForecastDay,
   WireRating,
   WireReviewCard,
+  WireReviewDay,
   WireReviewSettings,
   WireTopic,
 } from "./review.api";
@@ -22,7 +24,9 @@ import {
 } from "./review.constants";
 import { NO_TOPIC, TOPIC_CHOICES, WORD_TOPICS } from "./review.topics.constants";
 import type {
+  CalendarDay,
   CardSchedule,
+  DayAnswer,
   DayDue,
   DeckKind,
   ReviewAction,
@@ -206,6 +210,22 @@ export function toReviewDeck(deck: WireDeck): ReviewDeck {
 }
 
 export const toDayDue = (day: WireForecastDay): DayDue => ({ day: day.day, count: day.count });
+
+export const toCalendarDay = (day: WireReviewDay): CalendarDay => ({
+  day: day.day,
+  total: day.answers,
+  byRating: day.ratings,
+  minutes: day.minutes,
+  due: day.due ?? null,
+});
+
+export const toDayAnswer = (answer: WireDayAnswer): DayAnswer => ({
+  id: answer.clientReviewId,
+  cardId: answer.cardId ?? null,
+  word: answer.word,
+  rating: RATINGS[answer.rating],
+  reviewedAt: answer.reviewedAt,
+});
 
 export function toBuckets(totals: WireCardTotals): Record<StateBucket, number> {
   return {

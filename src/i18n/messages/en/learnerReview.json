@@ -221,7 +221,14 @@
     "answersTitle": "{count, plural, one {# answer} other {# answers}}",
     "dueTitle": "{count, plural, one {# card due} other {# cards due}}",
     "noAnswers": "You did not answer any card on this day.",
-    "noDue": "No card falls due on this day."
+    "noDue": "No card falls due on this day.",
+    "dayLoading": "{date}: loading",
+    "loading": "Loading the calendar",
+    "loadFailed": "This month could not be loaded.",
+    "listFailed": "This list could not be loaded.",
+    "moreFailed": "No more could be loaded. Please try again.",
+    "retry": "Try again",
+    "more": "Show more"
   },
   "decks": {
     "label": "Decks",
@@ -351,7 +358,6 @@
       "cards": "Cards"
     },
     "days": "{count, plural, one {# day} other {# days}}",
-    "noRetention": "–",
     "barLabel": "Cards by state: {parts}",
     "noCards": "No cards yet.",
     "buckets": {
@@ -360,7 +366,10 @@
       "young": "Young",
       "mature": "Mature",
       "suspended": "Suspended"
-    }
+    },
+    "noValue": "–",
+    "failed": "Your streak and recall could not be loaded.",
+    "retry": "Try again"
   },
   "sentence": {
     "faces": {
