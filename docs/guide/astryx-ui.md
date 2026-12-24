@@ -70,12 +70,12 @@ shell should decide.
 
 ## Action feedback
 
-The result of an action (a save, a grant, a suspension, a failed request) is a toast in the top-right
-corner, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
+The result of an action (a save, a grant, a suspension, a failed request) is a toast, never inline text. Call `useMutationFeedback({ success, error })` from `shared/hooks` and
 pass its `onSuccess` and `onError` to the mutation; failures are mapped by `getApiErrorMessage`, so
-the server's text appears only for validation problems. The position is set once, on the
-`ToastViewport` in `AppShell` (`TOAST_POSITION`), never per call. On a phone it
-starts below the top bar, and at the screen's edge once that bar has scrolled away (`useToastInset`). Any other toast goes through
+the server's text appears only for validation problems. The position is set once, on each
+`ToastViewport` (`useToastPosition`), never per call: the bottom-right corner, and on a phone the top,
+so a toast never covers a dialog's buttons. A toast with the same text and tone as one on screen
+replaces it instead of stacking. Any other toast goes through
 `useAppToast` (`shared/hooks`), never Astryx `useToast` directly (lint enforces it): it renders the
 light `ui/feedback/ToastCard` (tone icon, close button and, from `sm` up, a bar that runs out) and hides after
 `TOAST_AUTO_HIDE_MS` (3 s), errors included. The card's surface and border come from the `toast`

@@ -32,6 +32,17 @@ const allowedDevOrigins = (process.env[DEV_ORIGINS_ENV] ?? "")
   .map((origin) => origin.trim())
   .filter((origin) => origin.length > 0);
 
+/**
+ * Comma-separated origins of the picture storage (presigned links), e.g. the R2 bucket endpoint or
+ * the local MinIO port. Pages load pictures from it and upload pictures to it, so it joins img-src
+ * and connect-src. It is not a secret: the links themselves carry the permission.
+ */
+const MEDIA_ORIGINS_ENV = "TRELLIS_MEDIA_ORIGINS";
+const mediaOrigins = (process.env[MEDIA_ORIGINS_ENV] ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter((origin) => origin.length > 0);
+
 const isProduction = process.env.NODE_ENV === "production";
 const GLOBAL_PERMISSIONS_POLICY = "camera=(), microphone=(), display-capture=(), geolocation=()";
 const GLOBAL_REFERRER_POLICY = "no-referrer";
@@ -43,9 +54,9 @@ const globalPolicy: Record<string, string[]> = {
   "style-src": ["'self'", "'unsafe-inline'"],
   // Thumbnails also show on pages reached by client-side navigation from a page loaded with this
   // policy (sign-in, the shell's other pages): the browser keeps the first document's policy.
-  "img-src": ["'self'", "data:", "blob:", YOUTUBE_HOSTS.image],
+  "img-src": ["'self'", "data:", "blob:", YOUTUBE_HOSTS.image, ...mediaOrigins],
   "font-src": ["'self'"],
-  "connect-src": ["'self'", ...(isProduction ? [] : ["ws:"])],
+  "connect-src": ["'self'", ...mediaOrigins, ...(isProduction ? [] : ["ws:"])],
   "object-src": ["'none'"],
   "base-uri": ["'self'"],
   "form-action": ["'self'"],

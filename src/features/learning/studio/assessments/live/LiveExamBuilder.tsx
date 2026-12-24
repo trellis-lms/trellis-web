@@ -8,10 +8,13 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Selector } from "@astryxdesign/core/Selector";
+import { examImageIds } from "@/entities/learning/examText/examImage";
+import { EXAM_DRAFT_SCOPES } from "@/entities/learning/examText/examPictures";
 import { mapExamToBank } from "@/entities/learning/examText/examText.bank";
 import { examKeywordLocale } from "@/entities/learning/examText/examText.constants";
 import { formatQuestion } from "@/entities/learning/examText/examText.edits";
 import type { ExamBankEntry, ExamKeywordLocale } from "@/entities/learning/examText/examText.types";
+import { MEDIA_ERROR_MESSAGES, MEDIA_LIMITS } from "@/entities/media/media.constants";
 import { questionBankApi } from "@/entities/questionBank/questionBank.api";
 import {
   QUESTION_BANK_ERROR_MESSAGES,
@@ -38,11 +41,14 @@ import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { ExamSummaryOverview } from "../examText/ExamSummaryOverview";
 import { ExamTextBuilder, type ExamSummaryProps } from "../examText/ExamTextBuilder";
 import { ExtraQuestionsEditor } from "./ExtraQuestionsEditor";
 import { LiveExamBankDialog } from "./LiveExamBankDialog";
+import { PICTURE_UPLOAD_FAILURES, PictureUploadError, useExamPictureUpload } from "./useExamPictureUpload";
 
 const DIALOG_WIDTH = 560;
 const SKIPPED_STATUS = "info";
@@ -134,6 +140,7 @@ function Builder({ saved, chosen }: { saved?: ExamView; chosen?: QuestionView[] 
       {extras.length ? <Banner status={SKIPPED_STATUS} title={t("kept", { count: extras.length })} /> : null}
       <ExamTextBuilder
         isServerBacked
+        draftScope={opened?.exam.id ?? EXAM_DRAFT_SCOPES.NEW}
         initialExam={
           opened
             ? { title: opened.exam.title, subject: opened.exam.subject ?? "", text: opened.text }
@@ -212,6 +219,8 @@ function SaveDialog({
   const create = useCreateExam(),
     save = useSaveExam();
   const attempt = useAttemptKey(opened?.exam.id ?? "new-exam", "exam");
+  const pictures = useExamPictureUpload();
+  const showToast = useAppToast();
   const [bankId, setBankId] = useState(opened?.exam.bankId ?? defaultBankId ?? "");
   // A second click can land before the button re-renders as busy.
   const isSending = useRef(false);
@@ -252,25 +261,37 @@ function SaveDialog({
       section.items.flatMap((item) => (item.question ? [item.questionRevisionId] : [])),
     ),
   );
+  const pictureCount = examImageIds(JSON.stringify(request)).length;
   // Edits that will replace a version saved in the bank after this exam was.
   const replaced = [...newer.values()].filter((view) => editedIds.has(view.revisionId));
 
-  function submit() {
+  async function submit() {
     if (isSending.current) return;
     isSending.current = true;
     const release = () => {
       isSending.current = false;
     };
-    const done = (exam: ExamView) => router.push(STUDIO_ROUTES.studioExam(exam.id));
+    let ready: typeof request;
+    try {
+      ready = await pictures.prepare(request);
+    } catch (error) {
+      release();
+      showToast({ body: pictureFailure(error), tone: TOAST_TONES.ERROR });
+      return;
+    }
+    const done = (exam: ExamView) => {
+      void pictures.settle(opened?.exam.id ?? EXAM_DRAFT_SCOPES.NEW);
+      router.push(STUDIO_ROUTES.studioExam(exam.id));
+    };
     if (opened) {
       save.mutate(
-        { id: opened.exam.id, revision: opened.exam.revision ?? 1, exam: request },
+        { id: opened.exam.id, revision: opened.exam.revision ?? 1, exam: ready },
         { onSuccess: done, onError: release },
       );
       return;
     }
     create.mutate(
-      { exam: request, key: attempt.current() },
+      { exam: ready, key: attempt.current() },
       {
         onSuccess: (exam) => {
           attempt.settle(true);
@@ -283,6 +304,17 @@ function SaveDialog({
       },
     );
   }
+
+  const pictureFailure = (error: unknown) => {
+    if (!(error instanceof PictureUploadError)) return tRoot("errors.generic");
+    if (error.failure === PICTURE_UPLOAD_FAILURES.API)
+      return getApiErrorMessage(error.cause, tRoot, {
+        codeMessages: MEDIA_ERROR_MESSAGES,
+        validationMessages: MEDIA_ERROR_MESSAGES,
+        fallback: "examBuilder.image.errors.upload",
+      });
+    return t(`image.errors.${error.failure}`, { count: MEDIA_LIMITS.MAX_PER_EXAM });
+  };
 
   return (
     <Dialog isOpen width={DIALOG_WIDTH} onOpenChange={(next) => !next && onClose()}>
@@ -334,15 +366,31 @@ function SaveDialog({
           </div>
         ) : failure ? (
           <p role="alert" className="text-sm text-danger">
-            {getApiErrorMessage(failure, tRoot, { codeMessages: QUESTION_BANK_ERROR_MESSAGES })}
+            {getApiErrorMessage(failure, tRoot, {
+              codeMessages: { ...QUESTION_BANK_ERROR_MESSAGES, ...MEDIA_ERROR_MESSAGES },
+              validationMessages: MEDIA_ERROR_MESSAGES,
+            })}
+          </p>
+        ) : null}
+        {pictureCount ? (
+          <p
+            className={
+              pictureCount > MEDIA_LIMITS.MAX_PER_EXAM ? "text-sm text-danger" : "text-sm text-fg-muted"
+            }
+          >
+            {t("image.saveHint", { count: pictureCount, max: MEDIA_LIMITS.MAX_PER_EXAM })}
           </p>
         ) : null}
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="ghost" label={t("summary.back")} onClick={onClose} />
           <Button
             variant="primary"
-            label={t("summary.save")}
-            isLoading={create.isPending || save.isPending}
+            label={
+              pictures.progress
+                ? t("image.uploading", { done: pictures.progress.done + 1, total: pictures.progress.total })
+                : t("summary.save")
+            }
+            isLoading={Boolean(pictures.progress) || create.isPending || save.isPending}
             isDisabled={
               !examTitle ||
               (!draft.questions.length && !extras.length) ||
@@ -350,7 +398,7 @@ function SaveDialog({
               draft.issues.length > 0 ||
               blocked.length > 0
             }
-            onClick={submit}
+            onClick={() => void submit()}
           />
         </div>
       </div>

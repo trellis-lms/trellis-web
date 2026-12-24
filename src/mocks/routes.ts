@@ -5,6 +5,7 @@ import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
 import { maintenanceRoutes } from "./maintenance.handlers";
+import { mediaRoutes } from "./media.handlers";
 import { notificationRoutes } from "./notification.handlers";
 import type { MockRoute } from "./router";
 import { videoRoutes } from "./video.handlers";
@@ -25,4 +26,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.CAPTION_SOURCES]: captionSourceRoutes,
   // No HTTP handlers either: mocked classes live in the sample store the class screens read.
   [MOCK_DOMAIN.CLASSES]: [],
+  [MOCK_DOMAIN.MEDIA]: mediaRoutes,
 };

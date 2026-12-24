@@ -208,7 +208,7 @@
     "imageNotImage": "Tệp này không phải ảnh.",
     "imageTooLarge": "Ảnh quá lớn (tối đa 15 MB).",
     "imageUnreadable": "Không đọc được ảnh này.",
-    "imageFull": "Máy này đã đầy chỗ lưu ảnh mẫu. Hãy xóa bớt đề có ảnh rồi thử lại.",
+    "imageFull": "Trình duyệt không giữ được ảnh này vì đã hết chỗ lưu. Hãy lưu đề đang soạn hoặc bỏ bớt ảnh rồi thử lại.",
     "emptyFile": "Tệp này không có nội dung.",
     "notText": "Tệp này không phải văn bản thuần. Hãy lưu thành .txt (UTF-8) rồi nạp lại."
   },
@@ -454,8 +454,20 @@
     }
   },
   "image": {
-    "missing": "Không tìm thấy ảnh “{alt}” trên máy này.",
+    "missing": "Không hiển thị được ảnh “{alt}”.",
     "alt": "hình {number}",
-    "unavailable": "Chưa chèn được ảnh vào đề, tính năng này sắp có."
+    "limit": "Ảnh PNG, JPEG, WebP hoặc GIF, tối đa {size} MB mỗi ảnh và {count} ảnh mỗi đề.",
+    "uploading": "Đang tải ảnh {done}/{total}…",
+    "saveHint": "{count, plural, other {Đề có # ảnh}}, được lưu cùng đề (tối đa {max} ảnh).",
+    "errors": {
+      "notFoundInQuestion": "Câu hỏi có ảnh không còn dùng được. Bạn hãy bỏ thẻ ảnh đó rồi lưu lại.",
+      "missing": "Có ảnh chỉ nằm trên máy đã dán nó. Bạn hãy dán lại ảnh đó rồi lưu.",
+      "tooMany": "Mỗi đề có tối đa {count} ảnh. Bạn hãy bớt ảnh rồi lưu lại.",
+      "storage": "Chưa tải được ảnh lên. Bạn kiểm tra kết nối rồi lưu lại nhé, đề vẫn còn nguyên.",
+      "upload": "Ảnh chưa tải lên xong. Bạn lưu lại để thử lần nữa.",
+      "notFound": "Đề có ảnh không còn dùng được. Bạn hãy dán lại ảnh đó rồi lưu.",
+      "tooLarge": "Có ảnh lớn hơn 5 MB. Bạn hãy dùng ảnh nhỏ hơn.",
+      "type": "Chỉ nhận ảnh PNG, JPEG, WebP hoặc GIF."
+    }
   }
 }
