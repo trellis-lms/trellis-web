@@ -157,7 +157,7 @@
     "nextHint": "Next sentence (Right arrow)",
     "play": "Play",
     "pause": "Pause",
-    "loopSentence": "Loop sentence",
+    "loopSentence": "Loop line",
     "speed": "Playback speed",
     "rate": "{rate, number}x",
     "abGroup": "Loop a section",

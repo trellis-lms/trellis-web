@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import { IconButton } from "@astryxdesign/core/IconButton";
 import { FAILURE_CODES, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { failureCodeOf, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
@@ -45,11 +45,12 @@ export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTra
 
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <Button
+      <IconButton
         variant="ghost"
         size="sm"
         icon={<Icon icon={RefreshCw} size="sm" />}
         label={isWorking ? t("study.reloading") : t("study.reload")}
+        tooltip={isWorking ? t("study.reloading") : t("study.reload")}
         isLoading={isWorking}
         onClick={() => request.mutate({ videoId, language, preferHostedCaptions: needsComputer }, feedback)}
       />
