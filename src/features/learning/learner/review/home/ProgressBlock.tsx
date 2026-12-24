@@ -44,7 +44,7 @@ export function ProgressBlock({
       <h2 className="text-lg font-semibold">{t("title")}</h2>
       <dl className="grid grid-cols-3 gap-3">
         {stats.map(({ key, icon, value }) => (
-          <div key={key} className="flex min-w-0 flex-col gap-1">
+          <div key={key} className="flex min-w-0 flex-col justify-between gap-1">
             <dt className="flex items-center gap-1.5 text-xs text-fg-muted">
               <Icon icon={icon} size="sm" color="secondary" />
               <span className="min-w-0 break-words">{t(`stats.${key}`)}</span>
@@ -68,7 +68,7 @@ export function ProgressBlock({
                 ({ bucket }) => `${t(`buckets.${bucket}`)} ${overview.buckets[bucket]}`,
               ).join(", "),
             })}
-            className="flex h-3 w-full overflow-hidden rounded-control bg-surface-sunken"
+            className="flex h-3 w-full gap-0.5 overflow-hidden rounded-control"
           >
             {BUCKET_TONES.map(({ bucket, tone }) =>
               overview.buckets[bucket] ? (
