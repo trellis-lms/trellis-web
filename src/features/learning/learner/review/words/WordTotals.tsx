@@ -31,17 +31,42 @@ export function WordTotals({
   isForgetful: boolean;
   onForgetful: () => void;
 }) {
-  const t = useTranslations("learnerReview.wordList.totals"),
-    sessionLink = useSessionLink();
   const { store, learnerId, now, zone } = learner;
   const cards = learnerCards(store, learnerId);
-  const due = dayQueue(store, learnerId, now, { zone }).length;
-  const known = bucketCounts(cards)[STATE_BUCKETS.MATURE];
-  const forgetful = cards.filter((card) => card.lapses >= FORGETFUL_LAPSES).length;
+  return (
+    <WordTotalsView
+      total={cards.length}
+      due={dayQueue(store, learnerId, now, { zone }).length}
+      known={bucketCounts(cards)[STATE_BUCKETS.MATURE]}
+      forgetful={cards.filter((card) => card.lapses >= FORGETFUL_LAPSES).length}
+      isForgetful={isForgetful}
+      onForgetful={onForgetful}
+    />
+  );
+}
+
+/** The four tiles from their numbers, whoever counted them. */
+export function WordTotalsView({
+  total,
+  due,
+  known,
+  forgetful,
+  isForgetful,
+  onForgetful,
+}: {
+  total: number;
+  due: number;
+  known: number;
+  forgetful: number;
+  isForgetful: boolean;
+  onForgetful: () => void;
+}) {
+  const t = useTranslations("learnerReview.wordList.totals"),
+    sessionLink = useSessionLink();
   return (
     <section aria-label={t("label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <Link href={LEARNING_ROUTES.reviewWordList} className={cn(TILE_CLASS, PRESSABLE_CLASS)}>
-        <TileBody icon={Library} tone={TONES.INFO} value={cards.length} label={t("all")} />
+        <TileBody icon={Library} tone={TONES.INFO} value={total} label={t("all")} />
       </Link>
       {due ? (
         <Link {...sessionLink(LEARNING_ROUTES.reviewSession())} className={cn(TILE_CLASS, PRESSABLE_CLASS)}>
@@ -57,7 +82,7 @@ export function WordTotals({
           icon={CircleCheck}
           tone={TONES.SUCCESS}
           value={known}
-          label={t("known", { percent: Math.round((known / cards.length) * PERCENT) })}
+          label={t("known", { percent: Math.round((known / Math.max(total, 1)) * PERCENT) })}
         />
       </div>
       <button

@@ -71,11 +71,11 @@ describe("the area registry", () => {
       group.items.map((item) => item.href),
     );
 
-    // A default build releases video only; of `/learn`, only the classes that run on the API show.
+    // A default build releases video only; of `/learn`, only the classes and the review that run on the API show.
     expect(hrefs).toContain(VIDEO_STUDY_ROUTES.library);
-    expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn))).toEqual([
-      LEARNING_ROUTES.myClasses,
-    ]);
+    expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn)).toSorted()).toEqual(
+      [LEARNING_ROUTES.myClasses, LEARNING_ROUTES.review, LEARNING_ROUTES.reviewWords].toSorted(),
+    );
   });
 
   it("lands a signed-in user on an open entry", () => {

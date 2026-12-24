@@ -81,7 +81,8 @@
     "shaky": "Gần đúng",
     "missed": "Chưa đúng",
     "inReview": "Câu này có trong Ôn theo flashcard và sẽ được hỏi lại.",
-    "openReview": "Mở Ôn theo flashcard"
+    "openReview": "Mở Ôn theo flashcard",
+    "cardMade": "Câu này đã vào Ôn theo flashcard để bạn luyện lại."
   },
   "pronunciation": {
     "label": "Phiên âm"

@@ -14,18 +14,26 @@ import { formatMs } from "../shared/video.format";
 
 export type WordsPanelProps = {
   words: readonly SavedWord[];
+  /** Whether the words outlive this visit, which the empty state tells the learner. */
+  isKept: boolean;
   onRemove: (id: string) => void;
   onSeek: (startMs: number) => void;
   onPlayRange: (range: PlayerRange) => void;
 };
 
 /** Saved words with the sentence they came from, and a flashcard review over them. */
-export function WordsPanel({ words, onRemove, onSeek, onPlayRange }: WordsPanelProps) {
+export function WordsPanel({ words, isKept, onRemove, onSeek, onPlayRange }: WordsPanelProps) {
   const t = useTranslations("videoStudy.words");
   const [isReviewing, setReviewing] = useState(false);
 
   if (words.length === 0) {
-    return <EmptyState isCompact title={t("emptyTitle")} description={t("emptyDescription")} />;
+    return (
+      <EmptyState
+        isCompact
+        title={t("emptyTitle")}
+        description={isKept ? t("emptyKeptDescription") : t("emptyDescription")}
+      />
+    );
   }
 
   return (

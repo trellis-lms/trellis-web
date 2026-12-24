@@ -32,7 +32,7 @@
     "i18n:check": "node scripts/check-i18n-parity.mjs",
     "budget:check": "node scripts/bundle-budget.mjs",
     "contracts:generate": "node scripts/generate-operations.mjs",
-    "contracts:check": "node scripts/check-contracts.mjs && node scripts/generate-operations.mjs --check"
+    "contracts:check": "node scripts/check-contracts.mjs && node scripts/generate-operations.mjs --check && node scripts/generate-fsrs-vectors.mjs --check"
   },
   "dependencies": {
     "@astryxdesign/cli": "^0.7.16",

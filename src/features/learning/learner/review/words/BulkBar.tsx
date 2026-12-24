@@ -16,7 +16,8 @@ type Props = {
   canMove: boolean;
   decks: readonly ReviewDeck[];
   onAction: (action: ReviewAction) => void;
-  onMove: (deckId: string) => void;
+  /** Left out where cards have no other deck to go to; the selector is then not shown. */
+  onMove?: (deckId: string) => void;
   onTopic: (topic: WordTopic) => void;
   onClear: () => void;
 };
@@ -47,25 +48,28 @@ export function BulkBar({ count, canMove, decks, onAction, onMove, onTopic, onCl
         label={t("resume")}
         onClick={() => onAction(REVIEW_ACTIONS.RESUME)}
       />
+      <Button size="sm" variant="secondary" label={t("bury")} onClick={() => onAction(REVIEW_ACTIONS.BURY)} />
       <Button
         size="sm"
         variant="secondary"
         label={t("reset")}
         onClick={() => onAction(REVIEW_ACTIONS.RESET)}
       />
-      <Selector
-        label={t("move")}
-        isLabelHidden
-        size="sm"
-        variant="secondary"
-        isDisabled={!canMove}
-        placeholder={t("move")}
-        onChange={onMove}
-        // Cards leave an exam deck by being moved, but nothing is moved into one: a deck of an exam holds only that exam's terms.
-        options={decks
-          .filter((deck) => deck.kind !== DECK_KINDS.VIDEO)
-          .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
-      />
+      {onMove ? (
+        <Selector
+          label={t("move")}
+          isLabelHidden
+          size="sm"
+          variant="secondary"
+          isDisabled={!canMove}
+          placeholder={t("move")}
+          onChange={onMove}
+          // Cards leave an exam deck by being moved, but nothing is moved into one: a deck of an exam holds only that exam's terms.
+          options={decks
+            .filter((deck) => deck.kind !== DECK_KINDS.VIDEO)
+            .map((deck) => ({ value: deck.id, label: deckLabel(deck) }))}
+        />
+      ) : null}
       <TopicSelector
         variant="secondary"
         isLabelHidden

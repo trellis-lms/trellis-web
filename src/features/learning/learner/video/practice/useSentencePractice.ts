@@ -2,12 +2,8 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { VIDEO_EXERCISE_KINDS } from "@/entities/learning/videoPractice/exerciseRegistry";
-import {
-  EXERCISE_CONTEXTS,
-  FULL_SCORE,
-  MASTERY,
-} from "@/entities/learning/videoPractice/videoPractice.constants";
+import { useVideoSaved } from "@/entities/learning/review/review.queries";
+import { EXERCISE_CONTEXTS, MASTERY } from "@/entities/learning/videoPractice/videoPractice.constants";
 import { sentenceCardId } from "@/entities/learning/videoPractice/videoPractice.preview";
 import {
   attemptsBySentence,
@@ -22,25 +18,17 @@ import type {
   PracticeSentence,
   PracticeSetItem,
 } from "@/entities/learning/videoPractice/videoPractice.types";
-import {
-  CONTENT_LANGUAGES,
-  SELF_RATINGS,
-  type SelfRating,
-} from "@/entities/learning/videoStudy/videoStudy.constants";
+import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
+import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
+import { isReviewMocked } from "@/mocks/domains";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { randomId } from "@/shared/lib/id";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { usePracticeAnswers } from "./usePracticeAnswers";
 
 const ATTEMPT_PREFIX = "attempt-";
-/** A self-rating as a score, so it sits on the same 0..100 scale as the typed exercises. */
-const RATING_SCORES: Record<SelfRating, number> = {
-  [SELF_RATINGS.HARD]: 30,
-  [SELF_RATINGS.OK]: 70,
-  [SELF_RATINGS.GOOD]: FULL_SCORE,
-};
 const NO_MASTERY: readonly Mastery[] = [];
 
 type Input = {
@@ -59,9 +47,18 @@ export function useSentencePractice(input: Input) {
   const t = useTranslations("videoPractice");
   const showToast = useAppToast();
   const preview = useOptionalInstructorPreview();
-  const sendAnswer = usePracticeAnswers({ videoId, transcriptId, language });
   // An uploaded file has no language: its answers can neither be sent nor asked again out loud.
   const isLanguageKnown = language !== CONTENT_LANGUAGES.UNKNOWN;
+  // On the backend a missed sentence becomes a card there; the sample store makes its own.
+  const isReviewLive = !isReviewMocked();
+  const savedOnServer = useVideoSaved(videoId, isReviewLive && isLanguageKnown);
+  const sendAnswer = usePracticeAnswers({
+    videoId,
+    videoTitle,
+    transcriptId,
+    language,
+    onSentenceCard: () => showToast({ body: t("result.cardMade") }),
+  });
   const store = isLanguageKnown ? preview?.model : undefined;
   const learnerId = preview?.learnerIdentity.id ?? "";
 
@@ -86,17 +83,8 @@ export function useSentencePractice(input: Input) {
 
   function record(sentence: PracticeSentence, result: ExerciseResult) {
     if (!isLanguageKnown) return;
-    const { wireKind } = VIDEO_EXERCISE_KINDS[result.kind];
-    if (wireKind) {
-      sendAnswer({
-        kind: wireKind,
-        segment: sentence,
-        answers: result.selfRating ? [result.selfRating] : [...result.typed],
-        correctCount: result.correctCount,
-        totalCount: result.totalCount,
-        score: result.score ?? RATING_SCORES[result.selfRating ?? SELF_RATINGS.HARD],
-      });
-    }
+    const fields = practiceAnswerFields(result);
+    if (fields) sendAnswer({ fields, segment: sentence, translation: sentence.translation });
     const saved = preview?.recordExercise({
       id: randomId(ATTEMPT_PREFIX),
       sentence,
@@ -116,11 +104,14 @@ export function useSentencePractice(input: Input) {
     toSentence,
     record,
     hasCard: (sentence: PracticeSentence) => {
+      if (isReviewLive)
+        return savedOnServer.data?.sentences.some((card) => card.startMs === sentence.startMs) ?? false;
       const id = sentenceCardId(learnerId, sentence);
       return store?.reviewCards.some((card) => card.id === id) ?? false;
     },
+    /** The sample store's sentence card; on the backend saving the sentence is already the card. */
     setCard: (sentence: PracticeSentence, saved: boolean) => {
-      if (isLanguageKnown) preview?.setSentenceSaved(sentence, saved);
+      if (isLanguageKnown && !isReviewLive) preview?.setSentenceSaved(sentence, saved);
     },
     buildRound: (): PracticeSetItem[] =>
       store && preview ? buildPracticeSet(store, learnerId, videoId, segments, preview.classNow) : [],

@@ -87,6 +87,8 @@ export const STATE_BUCKETS = {
 
 export const RETENTION_DAYS = 30;
 export const FORECAST_DAYS = 14;
+/** In place of a batch number: a queue that is not read yet. */
+export const NO_BATCH = -1;
 /** Used for the time estimate of a learner who has not answered yet. */
 export const DEFAULT_ANSWER_SECONDS = 10;
 /** A card with this many lapses or more is "hay quên" (often forgotten) in the word list. */
@@ -106,3 +108,13 @@ export const PARTS_OF_SPEECH = ["noun", "verb", "adj", "adv"] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 export const isPartOfSpeech = (value: string): value is PartOfSpeech =>
   (PARTS_OF_SPEECH as readonly string[]).includes(value);
+
+/** Error codes of the backend's review endpoints that a screen answers differently from a generic failure. */
+export const REVIEW_ERROR_CODES = {
+  CARD_NOT_FOUND: "REVIEW_CARD_NOT_FOUND",
+  CARD_CHANGED: "REVIEW_CARD_CHANGED",
+  UNDO_REFUSED: "REVIEW_UNDO_REFUSED",
+  SENTENCE_KEPT: "REVIEW_SENTENCE_KEPT",
+  CARD_VERSION_MISMATCH: "REVIEW_CARD_VERSION_MISMATCH",
+  SETTINGS_VERSION_MISMATCH: "REVIEW_SETTINGS_VERSION_MISMATCH",
+} as const;

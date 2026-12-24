@@ -228,6 +228,7 @@
     "title": "Thẻ của bạn đến từ đâu",
     "note": "Mỗi bài học video là một bộ, cùng với những từ bạn tự lưu và các câu từ video của bạn.",
     "own": "Từ tự lưu",
+    "untitledVideo": "Video chưa có tên",
     "counts": "{due} đến hạn · {fresh} mới · tổng {total}",
     "review": "Ôn bộ này",
     "emptyTitle": "Chưa có bộ thẻ nào",
@@ -283,6 +284,7 @@
       "selected": "Đã chọn {count} thẻ",
       "suspend": "Tạm dừng",
       "resume": "Tiếp tục",
+      "bury": "Để mai ôn",
       "reset": "Đặt lại thành mới",
       "move": "Chuyển sang bộ",
       "delete": "Xóa",
@@ -310,6 +312,8 @@
     "lapses": "Quên {count} lần",
     "suspend": "Tạm dừng",
     "resume": "Tiếp tục",
+    "bury": "Để mai ôn",
+    "buried": "Thẻ sẽ trở lại vào ngày mai.",
     "reset": "Đặt lại thành mới",
     "delete": "Xóa",
     "facesTitle": "Hai mặt của thẻ",
@@ -470,5 +474,20 @@
     "knownCount": "Đã thuộc {known}/{total} từ",
     "foundWords": "Tìm thấy {count} từ",
     "languageCount": "{count} thứ tiếng"
+  },
+  "live": {
+    "loadFailed": "Chưa tải được thẻ ôn của bạn.",
+    "settingsFailed": "Chưa mở được cài đặt ôn tập. Hãy thử lại.",
+    "retry": "Thử lại",
+    "changed": "Thẻ này vừa được trả lời trên thiết bị khác. Thẻ đã được tải lại.",
+    "gone": "Thẻ này không còn trong bộ thẻ của bạn. Chuyển sang thẻ tiếp theo.",
+    "answerFailed": "Chưa lưu được câu trả lời. Hãy chọn lại.",
+    "undoRefused": "Chỉ hoàn tác được câu trả lời gần nhất.",
+    "undoFailed": "Chưa hoàn tác được. Hãy thử lại.",
+    "actionFailed": "Chưa làm được việc này với các thẻ đã chọn. Hãy thử lại.",
+    "more": "Xem thêm",
+    "loading": "Đang tải thẻ của bạn",
+    "editChanged": "Thẻ này vừa được sửa ở nơi khác. Mặt thẻ đã hiện nội dung mới, phần bạn gõ vẫn còn. Lưu lại nếu bạn muốn dùng phần của mình.",
+    "removeSource": "Bỏ câu này"
   }
 }

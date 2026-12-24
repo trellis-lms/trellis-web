@@ -81,7 +81,8 @@
     "shaky": "差一点",
     "missed": "还不对",
     "inReview": "这句已在卡片复习中，之后会再问你。",
-    "openReview": "打开卡片复习"
+    "openReview": "打开卡片复习",
+    "cardMade": "这个句子已加入闪卡复习，方便你再练习。"
   },
   "pronunciation": {
     "label": "注音"

@@ -20,6 +20,7 @@ import {
   type StudyPanel,
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { libraryTitle } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import {
   findActiveSegmentIndex,
@@ -61,6 +62,7 @@ import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslatio
 import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { LOOP_FOREVER, useYouTubePlayer, type PlayerRange } from "../hooks/useYouTubePlayer";
+import { useSavedWords } from "../hooks/useSavedWords";
 import { useSavedSentences } from "../lesson/useSavedSentences";
 import type { VideoStudyPageProps } from "../pages/VideoStudyPage";
 import type { PracticeChoice, PracticeRound } from "../practice/practice.types";
@@ -161,14 +163,26 @@ export function StudyScreen({
   const { session, ...actions } = useVideoStudySession();
   const practice = useSentencePractice({
     videoId,
-    videoTitle: video?.source.title || videoId,
+    videoTitle: video?.source.title ?? "",
     transcriptId,
     isSpokenInVideo,
     language,
     segments,
     translations,
   });
-  const saved = useSavedSentences(videoId);
+  const savedWords = useSavedWords({
+    videoId,
+    transcriptId,
+    language,
+    sessionWords: session.words,
+    saveToSession: actions.saveWord,
+    removeFromSession: actions.removeWord,
+  });
+  const saved = useSavedSentences(videoId, {
+    videoTitle: video?.source.title ?? "",
+    transcriptId,
+    isSpokenInVideo,
+  });
   const savedStartMs = useMemo(
     () => new Set(saved.sentences.map((sentence) => sentence.startMs)),
     [saved.sentences],
@@ -282,7 +296,7 @@ export function StudyScreen({
     videoId,
     isEnabled: !isWatchOnly,
     details: {
-      title: video?.source.title || videoId,
+      title: libraryTitle(video?.source.title, videoId),
       channelName: video?.source.channel || undefined,
       durationSeconds:
         video && video.source.durationSeconds > 0 ? Math.round(video.source.durationSeconds) : undefined,
@@ -323,9 +337,6 @@ export function StudyScreen({
   const glossaryMeaning = selectedToken
     ? video?.glossary[selectedToken.text.toLocaleLowerCase()]?.[locale]
     : undefined;
-  const wordsState = session.words.some(
-    (word) => word.word === selectedToken?.text && word.startMs === popoverSegment?.startMs,
-  );
 
   const popoverContent =
     selectedToken && popoverSegment ? (
@@ -334,15 +345,11 @@ export function StudyScreen({
         word={selectedToken.text}
         sentence={popoverSegment.text}
         glossaryMeaning={glossaryMeaning}
-        isSaved={wordsState}
-        onSave={(meaning) =>
-          actions.saveWord({
-            word: selectedToken.text,
-            meaning,
-            sentence: popoverSegment.text,
-            startMs: popoverSegment.startMs,
-            endMs: popoverSegment.endMs,
-          })
+        isSaved={savedWords.isSaved(selectedToken.text, popoverSegment)}
+        isBusy={savedWords.isSaving}
+        onSave={(meaning) => savedWords.save(selectedToken.text, meaning, popoverSegment)}
+        onRemove={
+          savedWords.remove ? () => savedWords.remove?.(selectedToken.text, popoverSegment) : undefined
         }
         onNote={() => {
           setNoteSeed(selectedToken.text);
@@ -459,7 +466,9 @@ export function StudyScreen({
           <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
               {source?.title ? <TrailName name={source.title} /> : null}
-              <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
+              <h1 className="truncate text-lg font-bold text-fg md:text-xl">
+                {source?.title || t("untitled")}
+              </h1>
             </div>
             {source?.channel ? (
               <ul className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-fg-muted">
@@ -486,7 +495,7 @@ export function StudyScreen({
               shadowed={Object.keys(session.attempts).length}
               total={segments.length}
               dictationAccuracy={dictationAverage}
-              savedWords={session.words.length}
+              savedWords={savedWords.words.length}
               watchedMs={playback.watchedMs}
             />
           )}
@@ -603,8 +612,8 @@ export function StudyScreen({
                       label={t(`tabs.${value}`)}
                       panelId={`video-panel-${value}`}
                       endContent={
-                        value === STUDY_PANELS.WORDS && session.words.length > 0 ? (
-                          <Badge variant="info" label={String(session.words.length)} />
+                        value === STUDY_PANELS.WORDS && savedWords.words.length > 0 ? (
+                          <Badge variant="info" label={String(savedWords.words.length)} />
                         ) : undefined
                       }
                     />
@@ -706,8 +715,9 @@ export function StudyScreen({
                 ) : null}
                 {panel === STUDY_PANELS.WORDS ? (
                   <WordsPanel
-                    words={session.words}
-                    onRemove={actions.removeWord}
+                    words={savedWords.words}
+                    isKept={savedWords.isKept}
+                    onRemove={savedWords.removeById}
                     onSeek={(startMs) => {
                       controls.clearRange();
                       controls.seekToMs(startMs);

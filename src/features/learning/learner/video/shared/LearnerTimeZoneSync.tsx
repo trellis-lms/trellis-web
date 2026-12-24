@@ -32,11 +32,7 @@ export function LearnerTimeZoneSync() {
     const zone = browserTimeZone();
     attempted.current = true;
     if (!zone || zone === VIDEO_LEARNER_DEFAULTS.TIME_ZONE) return;
-    mutate({
-      timeZone: zone,
-      dailyNewLimit: data.dailyNewLimit,
-      dailyReviewLimit: data.dailyReviewLimit,
-    });
+    mutate({ timeZone: zone });
   }, [data, mutate]);
 
   return null;

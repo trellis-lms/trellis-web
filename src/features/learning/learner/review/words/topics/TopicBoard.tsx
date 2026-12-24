@@ -22,7 +22,7 @@ import {
   wordLanguages,
 } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC } from "@/entities/learning/review/review.topics.constants";
-import type { TopicSort, WordTopic } from "@/entities/learning/review/review.types";
+import type { ReviewCard, TopicGroup, TopicSort, WordTopic } from "@/entities/learning/review/review.types";
 import { DEFAULT_WORD_FILTER, filterWords } from "@/entities/learning/review/review.words";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
@@ -43,7 +43,6 @@ const SORTS = Object.values(TOPIC_SORTS);
  */
 export function TopicBoard({ learner }: { learner: ReviewLearner }) {
   const t = useTranslations("learnerReview.topics"),
-    tList = useTranslations("learnerReview.wordList"),
     locale = useLocale() as Locale;
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<string>(ALL_FILTER);
@@ -74,8 +73,59 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
   const unsorted = search
     ? []
     : cards.filter((card) => cardInTopic(card, NO_TOPIC) && (!chosen || card.language === chosen));
+
+  return (
+    <TopicBoardView
+      query={query}
+      onQuery={setQuery}
+      language={language}
+      onLanguage={setLanguage}
+      sort={sort}
+      onSort={setSort}
+      languages={languages}
+      groups={groups}
+      found={found}
+      unsorted={unsorted}
+    />
+  );
+}
+
+type ViewProps = {
+  query: string;
+  onQuery: (query: string) => void;
+  /** A language code, or `ALL_FILTER`. */
+  language: string;
+  onLanguage: (language: string) => void;
+  sort: TopicSort;
+  onSort: (sort: TopicSort) => void;
+  languages: readonly string[];
+  /** Already narrowed to the search and sorted. */
+  groups: readonly TopicGroup[];
+  /** Words whose own text matches the search. */
+  found: readonly ReviewCard[];
+  /** Words in no topic yet, of the chosen language. */
+  unsorted: readonly ReviewCard[];
+};
+
+/** The board itself, whoever keeps the cards: the controls, the tiles, the matching and unsorted words. */
+export function TopicBoardView({
+  query,
+  onQuery,
+  language,
+  onLanguage,
+  sort,
+  onSort,
+  languages,
+  groups,
+  found,
+  unsorted,
+}: ViewProps) {
+  const t = useTranslations("learnerReview.topics"),
+    tList = useTranslations("learnerReview.wordList"),
+    locale = useLocale() as Locale;
+  const chosen = language === ALL_FILTER ? null : language;
   // Paging restarts from page one whenever the board is narrowed or reordered.
-  const listKey = JSON.stringify([search, language, sort]);
+  const listKey = JSON.stringify([query.trim(), language, sort]);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -86,14 +136,14 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
             label={tList("search")}
             placeholder={t("searchPlaceholder")}
             value={query}
-            onChange={setQuery}
+            onChange={onQuery}
             autoComplete="off"
           />
         </div>
         <Selector
           label={t("language")}
           value={language}
-          onChange={setLanguage}
+          onChange={onLanguage}
           options={[
             { value: ALL_FILTER, label: t("allLanguages") },
             ...languages.map((code) => ({ value: code, label: formatLanguage(code, locale) })),
@@ -102,7 +152,7 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
         <Selector
           label={tList("sort")}
           value={sort}
-          onChange={(value) => setSort(SORTS.find((item) => item === value) ?? TOPIC_SORTS.WORDS)}
+          onChange={(value) => onSort(SORTS.find((item) => item === value) ?? TOPIC_SORTS.WORDS)}
           options={SORTS.map((item) => ({ value: item, label: t(`sorts.${item}`) }))}
         />
       </div>
@@ -111,7 +161,7 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <p role="status" className="text-sm text-fg-muted">
               {t("overview", {
-                words: groups.reduce((total, group) => total + group.words.length, 0),
+                words: groups.reduce((total, group) => total + (group.count ?? group.words.length), 0),
                 topics: groups.length,
               })}
             </p>
@@ -147,8 +197,8 @@ export function TopicBoard({ learner }: { learner: ReviewLearner }) {
               variant="secondary"
               label={tList("clearFilters")}
               onClick={() => {
-                setQuery("");
-                setLanguage(ALL_FILTER);
+                onQuery("");
+                onLanguage(ALL_FILTER);
               }}
             />
           }

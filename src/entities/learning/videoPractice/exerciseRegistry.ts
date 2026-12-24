@@ -58,7 +58,7 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
   [EXERCISE_KINDS.LISTEN_REPEAT]: {
     ...selfRated,
     needs: [EXERCISE_NEEDS.LISTEN],
-    wireKind: null,
+    wireKind: PRACTICE_EXERCISE_KINDS.LISTEN_REPEAT,
     build: (sentence) => ({
       kind: EXERCISE_KINDS.LISTEN_REPEAT,
       pauseMs: Math.max(

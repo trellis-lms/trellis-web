@@ -13,6 +13,7 @@ export type ContinueWatchingProps = { entry: RecentVideoEntry };
 /** The video the learner opened last, with a button that picks up where they stopped. */
 export function ContinueWatching({ entry }: ContinueWatchingProps) {
   const t = useTranslations("videoStudy.continueWatching");
+  const tStudy = useTranslations("videoStudy");
   const progress = resumeProgress(entry);
   const hasProgress = entry.resumePositionMs > 0;
 
@@ -27,7 +28,7 @@ export function ContinueWatching({ entry }: ContinueWatchingProps) {
           <h2 id="video-continue-heading" className="text-sm font-semibold text-fg-brand">
             {t("title")}
           </h2>
-          <p className="line-clamp-2 text-xl font-semibold text-fg">{entry.title}</p>
+          <p className="line-clamp-2 text-xl font-semibold text-fg">{entry.title || tStudy("untitled")}</p>
           {entry.channel ? <p className="text-sm text-fg-muted">{entry.channel}</p> : null}
         </div>
         {hasProgress ? <ProgressBar label={t("progressLabel")} isLabelHidden value={progress} /> : null}

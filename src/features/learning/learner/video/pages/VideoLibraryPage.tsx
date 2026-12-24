@@ -31,7 +31,10 @@ import {
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import { parseYoutubeVideoId } from "@/entities/learning/videoStudy/videoStudy.selectors";
-import type { LibraryVideo } from "@/entities/learning/videoStudy/library/videoLibrary.api";
+import {
+  shownLibraryTitle,
+  type LibraryVideo,
+} from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import {
   Bookmark,
@@ -95,7 +98,7 @@ function sampleEntry(video: TranscriptView): RecentVideoEntry {
 function savedEntry(video: LibraryVideo): RecentVideoEntry {
   return {
     videoId: video.videoId,
-    title: video.title,
+    title: shownLibraryTitle(video),
     channel: video.channelName ?? "",
     durationSeconds: video.durationSeconds ?? 0,
     transcriptId: video.transcriptId,
@@ -538,7 +541,7 @@ function ReadyPanel({
             {t("ready.title")}
           </p>
           <h2 id="video-ready-heading" className="text-xl font-semibold text-fg md:text-2xl">
-            {video.source.title}
+            {video.source.title || t("untitled")}
           </h2>
           <p className="text-sm text-fg-muted">
             {[video.source.channel, video.source.license.name].filter(Boolean).join(" · ")}

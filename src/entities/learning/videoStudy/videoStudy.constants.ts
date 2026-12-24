@@ -52,7 +52,17 @@ export const PRACTICE_EXERCISE_KINDS = {
   FILL_BLANK: "FILL_BLANK",
   DICTATION: "DICTATION",
   SHADOWING: "SHADOWING",
+  LISTEN_REPEAT: "LISTEN_REPEAT",
 } as const;
+
+/** Wire values of `RecordPracticeAnswerRequest.selfRating`. */
+export const PRACTICE_SELF_RATINGS = { HARD: "HARD", OK: "OK", GOOD: "GOOD" } as const;
+
+/** Wire values of `RecordPracticeAnswerRequest.context`. */
+export const PRACTICE_CONTEXTS = { SELF_STUDY: "SELF_STUDY", REVIEW: "REVIEW", LESSON: "LESSON" } as const;
+
+/** Wire values of `PracticeAnswerView.outcome`. */
+export const PRACTICE_OUTCOMES = { MISSED: "MISSED", SHAKY: "SHAKY", FINE: "FINE" } as const;
 
 /** Wire values of `TranslationView.engine`. */
 export const TRANSLATION_ENGINES = {
@@ -136,10 +146,6 @@ export const DEFAULT_PLAYBACK_RATE = 1;
 /** Default learner profile settings matching `VideoLearner` on the backend. */
 export const VIDEO_LEARNER_DEFAULTS = {
   TIME_ZONE: "UTC",
-  DAILY_NEW_LIMIT: 20,
-  DAILY_REVIEW_LIMIT: 200,
-  MAX_DAILY_NEW_LIMIT: 500,
-  MAX_DAILY_REVIEW_LIMIT: 2000,
 } as const;
 
 export const VIDEO_STUDY_LIMITS = {

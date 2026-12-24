@@ -13,7 +13,11 @@ export type WordPopoverContentProps = {
   /** Glossary meaning in the UI language, when the fixture has one. */
   glossaryMeaning: string | undefined;
   isSaved: boolean;
+  /** A save or un-save is on its way. */
+  isBusy?: boolean;
   onSave: (meaning: string) => void;
+  /** Takes the word back off; left out where a saved word cannot be taken back here. */
+  onRemove?: (() => void) | undefined;
   onNote: () => void;
   onReplay: () => void;
 };
@@ -27,7 +31,9 @@ export function WordPopoverContent({
   sentence,
   glossaryMeaning,
   isSaved,
+  isBusy = false,
   onSave,
+  onRemove,
   onNote,
   onReplay,
 }: WordPopoverContentProps) {
@@ -61,9 +67,12 @@ export function WordPopoverContent({
           variant="primary"
           label={isSaved ? t("saved") : t("save")}
           icon={<Icon icon={isSaved ? Check : Bookmark} size="sm" />}
-          isDisabled={isSaved}
+          isDisabled={isSaved || isBusy}
           onClick={() => onSave(glossaryMeaning ?? ownMeaning.trim())}
         />
+        {isSaved && onRemove ? (
+          <Button size="sm" variant="ghost" label={t("unsave")} isDisabled={isBusy} onClick={onRemove} />
+        ) : null}
         <Button
           size="sm"
           variant="secondary"

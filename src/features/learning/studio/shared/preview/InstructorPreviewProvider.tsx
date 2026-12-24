@@ -170,6 +170,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             store.getModel(),
             learnerMemberId(currentLearnerIdentity().id),
             clientReviewId,
+            store.classNow,
           );
           if (result.ok) store.commit(result.model);
           return result;

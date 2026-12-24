@@ -2,15 +2,11 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardingOverlay";
 import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { CircleHelp, Library, Settings } from "@/ui/icons/lucide";
-import { GUIDE_TARGETS } from "./home/reviewHome.constants";
+import { ReviewHomeHeader } from "./home/ReviewHomeHeader";
 import { useReviewLearner } from "./shared/useReviewLearner";
 
 // This route sits close to its size budget, so only the header loads with it. Today, the tabs and
@@ -65,39 +61,17 @@ export function LearnerReview() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-        <div className="max-w-2xl min-w-0">
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
-        </div>
-        {learner ? (
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="ghost"
-              label={t("guide.open")}
-              icon={<Icon icon={CircleHelp} size="sm" />}
-              onClick={() => {
+      <ReviewHomeHeader
+        onGuide={
+          learner
+            ? () => {
                 setTourStep(0);
                 setTourOpen(true);
-              }}
-            />
-            <Button
-              variant="ghost"
-              label={t("settings.open")}
-              icon={<Icon icon={Settings} size="sm" />}
-              onClick={() => setSettingsOpen(true)}
-            />
-            <span id={GUIDE_TARGETS.WORDS}>
-              <Button
-                variant="secondary"
-                label={t("wordsLink")}
-                icon={<Icon icon={Library} size="sm" />}
-                href={LEARNING_ROUTES.reviewWords}
-              />
-            </span>
-          </div>
-        ) : null}
-      </header>
+              }
+            : null
+        }
+        onSettings={() => setSettingsOpen(true)}
+      />
       {!learner ? (
         <EmptyState title={t("unavailable")} description={t("unavailableNote")} />
       ) : (

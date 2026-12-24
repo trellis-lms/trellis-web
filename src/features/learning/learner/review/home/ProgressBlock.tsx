@@ -8,8 +8,17 @@ import { formatNumber } from "@/shared/lib/format";
 import { CalendarClock, Flame, Target } from "@/ui/icons/lucide";
 import { BUCKET_TONES, PERCENT } from "./reviewHome.constants";
 
-/** Streak, 30-day retention, and every card by state as one stacked bar with its legend. */
-export function ProgressBlock({ overview }: { overview: ReviewOverview }) {
+/**
+ * Streak, 30-day retention, and every card by state as one stacked bar with its legend. Without
+ * `showHistory` only the cards are shown: the server does not keep the streak and retention yet.
+ */
+export function ProgressBlock({
+  overview,
+  showHistory = true,
+}: {
+  overview: ReviewOverview;
+  showHistory?: boolean;
+}) {
   const t = useTranslations("learnerReview.progress"),
     locale = useLocale() as Locale;
   const stats = [
@@ -24,6 +33,7 @@ export function ProgressBlock({ overview }: { overview: ReviewOverview }) {
     },
     { key: "cards", icon: CalendarClock, value: formatNumber(overview.total, locale) },
   ] as const;
+  const shown = showHistory ? stats : stats.filter(({ key }) => key === "cards");
   return (
     <section
       aria-label={t("label")}
@@ -31,7 +41,7 @@ export function ProgressBlock({ overview }: { overview: ReviewOverview }) {
     >
       <h2 className="text-lg font-semibold">{t("title")}</h2>
       <dl className="grid grid-cols-3 gap-3">
-        {stats.map(({ key, icon, value }) => (
+        {shown.map(({ key, icon, value }) => (
           <div key={key} className="flex min-w-0 flex-col gap-1">
             <dt className="flex items-center gap-1.5 text-xs text-fg-muted">
               <Icon icon={icon} size="sm" color="secondary" />

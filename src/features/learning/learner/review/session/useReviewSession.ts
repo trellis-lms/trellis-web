@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { INSTRUCTOR_ERRORS } from "@/entities/instructor/model/instructor.constants";
 import type { InstructorError } from "@/entities/instructor/model/instructor.types";
 import {
   LEARN_AHEAD_MINUTES,
@@ -15,9 +14,8 @@ import {
   dayQueue,
   findReviewCard,
   isTypedAnswerRight,
-  queueCounts,
 } from "@/entities/learning/review/review.selectors";
-import type { ReviewCard, ReviewRating, WordTopic } from "@/entities/learning/review/review.types";
+import type { ReviewCard, ReviewRating } from "@/entities/learning/review/review.types";
 import { previewAnswers, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPractice.constants";
 import { cardSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
@@ -26,6 +24,7 @@ import { useInstructorPreview } from "@/features/learning/studio/shared/preview/
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { randomId } from "@/shared/lib/id";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "./reviewSession.constants";
+import type { SessionModel, SessionScope } from "./reviewSession.types";
 
 const SESSION_PREFIX = "review-";
 
@@ -68,14 +67,6 @@ function freshState(queue: string[], serial: number): SessionState {
   };
 }
 
-/** What the session asks: everything, one deck or one topic (of one language), and whether it goes past today's new words. */
-export type SessionScope = {
-  deckId: string | null;
-  topic: WordTopic | null;
-  language: string | null;
-  extraNew: boolean;
-};
-
 const WHOLE_DAY: SessionScope = { deckId: null, topic: null, language: null, extraNew: false };
 
 function isScoped(scope: SessionScope): boolean {
@@ -87,7 +78,7 @@ function isScoped(scope: SessionScope): boolean {
  * answer is scheduled here (the scheduler is only loaded for this page) and recorded through the
  * preview store, which keeps it idempotent by the client id.
  */
-export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) {
+export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope): SessionModel {
   const preview = useInstructorPreview();
   // Random, not useId: that repeats on the next visit, and a repeated client id reads as a retry.
   const [sessionId] = useState(() => randomId(SESSION_PREFIX));
@@ -104,7 +95,6 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) 
   const card: ReviewCard | undefined = state.queue[0]
     ? findReviewCard(preview.model, learnerId, state.queue[0])
     : undefined;
-  const remaining = state.queue.flatMap((id) => findReviewCard(preview.model, learnerId, id) ?? []);
   const previews = card ? previewAnswers(scheduler, scheduleOf(card), now) : null;
   const finished = state.queue.length === 0 && state.answered > 0;
   const batchLogs = preview.model.reviewLogs.filter((log) => state.logIds.includes(log.clientReviewId));
@@ -225,12 +215,9 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) 
     previews,
     ratings,
     answerSentence,
-    counts: queueCounts(remaining),
     // Distinct cards of the batch that are finished: a card that came back counts once, when it leaves.
     done: state.batch.filter((id) => !state.queue.includes(id)).length,
     total: state.batch.length,
-    requeued: state.requeued,
-    finished,
     empty: state.queue.length === 0 && state.answered === 0,
     summary: finished ? batchSummary(batchLogs, preview.model, learnerId, now, zone) : null,
     moreToday: finished
@@ -247,6 +234,8 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope) 
     undo,
     nextBatch,
     now,
-    notFound: state.error === INSTRUCTOR_ERRORS.NOT_FOUND,
+    failure: null,
+    notice: null,
+    isBusy: false,
   };
 }

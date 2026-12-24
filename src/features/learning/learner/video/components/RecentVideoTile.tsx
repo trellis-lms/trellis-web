@@ -62,7 +62,7 @@ export function RecentVideoTile({ entry, onRemove }: RecentVideoTileProps) {
         <div className="flex min-w-0 flex-1 flex-col gap-3 px-1 pb-1">
           <div className="flex flex-col gap-1">
             <h3 className="line-clamp-2 text-base font-semibold text-fg group-hover:text-fg-brand">
-              {entry.title}
+              {entry.title || t("untitled")}
             </h3>
             <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
               {entry.channel ? <span>{entry.channel}</span> : null}
@@ -93,7 +93,7 @@ export function RecentVideoTile({ entry, onRemove }: RecentVideoTileProps) {
         <Button
           isIconOnly
           className="absolute top-5 right-5"
-          label={t("recent.remove", { title: entry.title })}
+          label={t("recent.remove", { title: entry.title || t("untitled") })}
           icon={<Icon icon={X} size="sm" />}
           variant="secondary"
           size="sm"

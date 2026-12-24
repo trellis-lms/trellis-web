@@ -19,6 +19,7 @@ export function TopicTile({ group, language }: { group: TopicGroup; language: st
     locale = useLocale() as Locale,
     sessionLink = useSessionLink();
   const { topic, words, today, known, languages } = group;
+  const total = group.count ?? words.length;
   // Names of up to two languages fit on one line; more would wrap and push the tiles out of line.
   const languageText =
     languages.length > NAMED_LANGUAGES
@@ -41,9 +42,7 @@ export function TopicTile({ group, language }: { group: TopicGroup; language: st
               {t(`names.${topic}`)}
             </Link>
           </h3>
-          <p className="text-xs text-fg-muted">
-            {`${t("wordCount", { count: words.length })} · ${languageText}`}
-          </p>
+          <p className="text-xs text-fg-muted">{`${t("wordCount", { count: total })} · ${languageText}`}</p>
         </div>
       </div>
       <ul className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
@@ -60,13 +59,8 @@ export function TopicTile({ group, language }: { group: TopicGroup; language: st
         ))}
       </ul>
       <div className="flex min-w-0 flex-col gap-1.5">
-        <p className="text-xs text-fg-muted">{t("knownCount", { known, total: words.length })}</p>
-        <ProgressBar
-          isLabelHidden
-          label={t("knownCount", { known, total: words.length })}
-          value={known}
-          max={words.length}
-        />
+        <p className="text-xs text-fg-muted">{t("knownCount", { known, total })}</p>
+        <ProgressBar isLabelHidden label={t("knownCount", { known, total })} value={known} max={total} />
       </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2 border-t border-border pt-4">
         {today ? (

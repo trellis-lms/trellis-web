@@ -78,7 +78,7 @@ export function toTranscriptView(response: TranscriptResponse): TranscriptView {
     status: transcriptStatusOf(response),
     source: {
       videoId: response.videoId,
-      title: response.video?.title ?? response.videoId,
+      title: response.video?.title ?? "",
       channel: response.video?.channelName ?? "",
       durationSeconds: Math.round(lastEndMs / 1000),
       excerptStartMs: 0,
