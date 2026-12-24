@@ -1,11 +1,9 @@
 import type { LeaveRequest } from "./examAttempts.types";
 
 /*
- * What this device keeps about an attempt, outside the server's answers: the last attempt of a
- * round (the assignment does not name a handed-in one, and its receipt is read from it) and the
- * leaves that have not reached the server yet, so a reload or a lost connection resends them.
+ * What this device keeps about an attempt, outside the server's answers: the leaves that have not
+ * reached the server yet, so a reload or a lost connection resends them.
  */
-const LAST_ATTEMPT_PREFIX = "trellis.lastAttempt.";
 const PENDING_LEAVES_PREFIX = "trellis.pendingLeaves.";
 
 function read(key: string): string | null {
@@ -23,10 +21,6 @@ function write(key: string, value: string | null) {
     // Private mode or a full store: the page still works, it only forgets across a reload.
   }
 }
-
-export const lastAttemptOf = (roundId: string) => read(LAST_ATTEMPT_PREFIX + roundId) ?? undefined;
-export const rememberAttempt = (roundId: string, attemptId: string) =>
-  write(LAST_ATTEMPT_PREFIX + roundId, attemptId);
 
 export function readPendingLeaves(attemptId: string): LeaveRequest[] {
   try {

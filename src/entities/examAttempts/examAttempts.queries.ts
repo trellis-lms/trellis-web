@@ -20,6 +20,8 @@ export function useMyAttempt(attemptId: string | undefined, { watch = false }: {
     // The paper is the taker's working copy; a refetch on focus would count as reading it again
     // while the page holds unsaved edits.
     refetchOnWindowFocus: false,
+    // Opening the exam page always reads the paper again: a kept copy has an old clock and old answers.
+    refetchOnMount: watch ? "always" : true,
     // The exam page watches a running paper: the teacher's close hands it in on the server.
     refetchInterval: (query) =>
       watch && query.state.data?.state === ATTEMPT_STATES.RUNNING ? ATTEMPT_WATCH_MS : false,

@@ -68,7 +68,8 @@ export function LiveAssignmentTake({ roundId, attemptId }: { roundId: string; at
       </div>
     );
   }
-  if (!attempt.data)
+  // The paper copies its answers and clock once, so it must not start from a copy kept in the cache.
+  if (!attempt.data || !attempt.isFetchedAfterMount)
     return (
       <div
         role="status"
@@ -137,14 +138,15 @@ function LivePaper({
     exitFullScreen();
     router.replace(LEARNING_ROUTES.assignmentReceipt(roundId, view.id));
   }
-  async function handIn() {
+  async function handIn({ byClock = false }: { byClock?: boolean } = {}) {
     if (handingIn.current) return;
     handingIn.current = true;
     const result = await work.handIn();
     handingIn.current = false;
     if (result === PAPER_CLOSED) return; // the paper is read again and shows the receipt
     if (result) finish();
-    else showToast({ tone: TOAST_TONES.ERROR, body: t("handInFailed") });
+    // At the deadline the page keeps asking: the server hands the paper in even if this did not arrive.
+    else if (!byClock) showToast({ tone: TOAST_TONES.ERROR, body: t("handInFailed") });
   }
 
   const addLeave = useLeaveQueue(view.id, (state: LeaveState) => {
@@ -169,10 +171,11 @@ function LivePaper({
     expiresAt: clock.expiresAt,
     onTimeUp: () => {
       setTimeUp(true);
-      void work.stopForClock();
+      void handIn({ byClock: true });
     },
   });
-  // The server hands a timed-out paper in on its next read after the grace; ask until it has.
+  // If the hand-in at the deadline does not get through, the server hands the paper in after its
+  // grace, on the next read; ask until it has.
   const askAgain = useEffectEvent(() => void refresh(view.id));
   useEffect(() => {
     if (!timeUp) return;
@@ -211,7 +214,7 @@ function LivePaper({
         responses: work.responses,
         answered: work.answered,
         answeredIds: work.answeredIds,
-        busy: work.busy,
+        busy: work.busy || timeUp,
         status,
         notes,
         change: work.change,

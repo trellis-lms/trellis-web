@@ -1,13 +1,11 @@
 "use client";
-import { useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
-import { useMyAttempt, useStartAttempt } from "@/entities/examAttempts/examAttempts.queries";
-import { lastAttemptOf, rememberAttempt } from "@/entities/examAttempts/examAttempts.storage";
+import { useStartAttempt } from "@/entities/examAttempts/examAttempts.queries";
 import { ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
-import type { ExamAssignment } from "@/entities/examRounds/examRounds.types";
+import type { AssignmentItem, ExamAssignment } from "@/entities/examRounds/examRounds.types";
 import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -38,7 +36,7 @@ export function AttemptPanel({ detail }: { detail: ExamAssignment }) {
       ) : item.canStart && used === 0 ? (
         <RulesNotice detail={detail} />
       ) : null}
-      {handedIn ? <HandedIn roundId={item.id} used={used} /> : null}
+      {handedIn ? <HandedIn item={item} used={used} /> : null}
       {running || item.canStart ? (
         <div className="flex flex-wrap items-center gap-3">
           <StartButton detail={detail} label={t(running ? "continue" : used ? "startAgain" : "start")} />
@@ -92,7 +90,6 @@ function StartButton({ detail, label }: { detail: ExamAssignment; label: string 
       {
         onSuccess: (view) => {
           key.settle(true);
-          rememberAttempt(roundId, view.id);
           router.push(
             view.state === ATTEMPT_STATES.HANDED_IN
               ? LEARNING_ROUTES.assignmentReceipt(roundId, view.id)
@@ -118,30 +115,17 @@ function StartButton({ detail, label }: { detail: ExamAssignment; label: string 
   );
 }
 
-const subscribeStorage = (onChange: () => void) => {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-};
-const noAttempt = () => undefined;
-
-/**
- * When and how the last attempt was handed in. The assignment does not name a handed-in attempt,
- * so this reads the one this browser last opened; elsewhere it says only how many were handed in.
- */
-function HandedIn({ roundId, used }: { roundId: string; used: number }) {
+/** When and how the last paper was handed in. No score: results come from the teacher's release. */
+function HandedIn({ item, used }: { item: AssignmentItem; used: number }) {
   const t = useTranslations("examRounds.attempt"),
     locale = useLocale() as Locale;
-  // Read after hydration: the server has no storage, so it renders the count alone.
-  const attemptId = useSyncExternalStore(subscribeStorage, () => lastAttemptOf(roundId), noAttempt);
-  const attempt = useMyAttempt(attemptId);
-  const view = attempt.data?.state === ATTEMPT_STATES.HANDED_IN ? attempt.data : undefined;
   return (
     <div className="space-y-1">
       <p className="text-base font-semibold">{t("handedInTitle")}</p>
-      {view?.handedInAt ? (
+      {item.lastHandedInAt ? (
         <p className="text-sm">
-          {t("handedInWhen", { date: formatDateTime(view.handedInAt, locale) })}
-          {view.handInKind ? <span className="ml-1">{t(`kinds.${view.handInKind}`)}</span> : null}
+          {t("handedInWhen", { date: formatDateTime(item.lastHandedInAt, locale) })}
+          {item.lastHandInKind ? <span className="ml-1">{t(`kinds.${item.lastHandInKind}`)}</span> : null}
         </p>
       ) : (
         <p className="text-sm">{t("handedInCount", { count: used })}</p>

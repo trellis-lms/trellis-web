@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   ATTEMPT_BATCH_MAX,
   ATTEMPT_CLOSED_CODES,
@@ -67,7 +67,9 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const closed = useRef(false);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  // Leaving the page inside the app sends what the autosave timer still held.
+  const sendRest = useEffectEvent(() => void flush());
+  useEffect(() => () => sendRest(), []);
   const unsaved = dirtyCount > 0 || phase === SAVE_PHASES.SAVING;
   // Closing or reloading the tab is outside React, and would drop what is not saved yet.
   useEffect(() => {
@@ -178,19 +180,7 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
   }
 
   /**
-   * The clock ran out: the last answers go out inside the server's grace and the paper locks. The
-   * server then hands it in itself, as handed in by the clock, not by the student.
-   */
-  async function stopForClock(): Promise<void> {
-    clearTimeout(timer.current);
-    setBusy(true);
-    while (inFlight.current) await inFlight.current;
-    while (dirty.current.size && !closed.current) if (!(await send())) break;
-    closed.current = true;
-  }
-
-  /**
-   * Hands in with what is still unsaved. Resolves with the receipt, `PAPER_CLOSED` when the server
+   * Hands in with what is still unsaved; at the deadline the server counts it as the clock's. Resolves with the receipt, `PAPER_CLOSED` when the server
    * had already ended it, or null when it did not go through.
    */
   async function handIn(): Promise<AttemptReceipt | typeof PAPER_CLOSED | null> {
@@ -199,7 +189,7 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     try {
       if (inFlight.current) await inFlight.current;
       // The hand-in carries at most one batch; anything beyond it is saved first.
-      while (dirty.current.size > ATTEMPT_BATCH_MAX && !closed.current) await send();
+      while (dirty.current.size > ATTEMPT_BATCH_MAX && !closed.current) if (!(await send())) return null;
       const ids = [...dirty.current];
       try {
         const receipt = await handInAttempt.mutateAsync({
@@ -245,6 +235,5 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     change,
     save: () => void flush(),
     handIn,
-    stopForClock,
   };
 }

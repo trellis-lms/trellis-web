@@ -1,5 +1,4 @@
 "use client";
-import { useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -7,7 +6,6 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
 import { useMyAttempt } from "@/entities/examAttempts/examAttempts.queries";
-import { rememberAttempt } from "@/entities/examAttempts/examAttempts.storage";
 import type { AttemptView } from "@/entities/examAttempts/examAttempts.types";
 import { useMyAssignment } from "@/entities/examRounds/examRounds.queries";
 import type { Locale } from "@/i18n/routing";
@@ -28,9 +26,6 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
   const attempt = useMyAttempt(attemptId);
   const assignment = useMyAssignment(roundId);
   const detailHref = LEARNING_ROUTES.assignment(roundId);
-  useEffect(() => {
-    rememberAttempt(roundId, attemptId);
-  }, [roundId, attemptId]);
 
   const body = (() => {
     if (attempt.isPending)

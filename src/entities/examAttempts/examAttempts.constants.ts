@@ -47,8 +47,8 @@ export const AUTOSAVE_DELAY_MS = 1_000;
 export const RETRY_DELAY_MS = 5_000;
 
 /**
- * When the clock runs out the server hands the paper in itself (kind `CLOCK`), once its 30 s grace
- * for late saves has passed; until then the page asks again this often.
+ * At the deadline the page hands the paper in. If that does not get through, the server does it
+ * (kind `CLOCK`) once its 30 s grace has passed; until then the page asks again this often.
  */
 export const CLOCK_HAND_IN_POLL_MS = 5_000;
 
