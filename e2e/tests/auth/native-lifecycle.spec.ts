@@ -270,7 +270,7 @@ test(
     // A second history entry, so Back after sign-out has a protected page to return to.
     await page.goto(`${ACCOUNT_PATH}?${HISTORY_MARK}`);
     const logout = page.waitForResponse((response) => response.url().endsWith(AUTH_API.LOGOUT));
-    await new AccountPage(page).signOut.click();
+    await new AccountPage(page).signOut();
     expect((await logout).status()).toBe(HTTP.NO_CONTENT);
     await expect(page).toHaveURL(LOGIN_URL);
     expect(await sessionCookie(context)).toBeUndefined();

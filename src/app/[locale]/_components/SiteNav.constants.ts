@@ -22,7 +22,7 @@ export function isNavVisible(visibility: NavVisibility, availability: NavAvailab
 }
 
 export type HeaderNavEntry = {
-  key: "home" | "videoStudy" | "myClasses" | "forEducators";
+  key: "home" | "videoStudy" | "myClasses" | "forEducators" | "aboutMe";
   href: string;
   visibility: NavVisibility;
   /** Leave the entry out while its own page is open: a link to where the visitor already is. */
@@ -38,9 +38,10 @@ export const HEADER_NAV: readonly HeaderNavEntry[] = [
   { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
   { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
   { key: "forEducators", href: STUDIO_ROUTES.studioHome, visibility: NAV_VISIBILITY.DEMO },
+  { key: "aboutMe", href: SITE_ROUTES.about, visibility: NAV_VISIBILITY.ALWAYS },
 ];
 
 export type FooterLinkKey =
-  "videoStudy" | "myClasses" | "studio" | "questionBank" | "notifications" | "signIn";
+  "videoStudy" | "myClasses" | "studio" | "questionBank" | "aboutMe" | "notifications" | "signIn";
 
 export type FooterColumnKey = "learn" | "teach" | "about";

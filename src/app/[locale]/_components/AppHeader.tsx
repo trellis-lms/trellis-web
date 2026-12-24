@@ -10,6 +10,7 @@ import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { Container } from "@/ui/layout/Container";
+import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { HEADER_NAV, isNavHiddenOn, isNavVisible } from "./SiteNav.constants";
@@ -42,7 +43,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
         {/* Brand and navigation on the left, controls on the right: the same split as the signed-in bar. */}
         <div className="flex min-w-0 items-center gap-3 self-stretch lg:gap-4">
           <Link href={SITE_ROUTES.home} className="flex shrink-0 items-center gap-2 self-center">
-            <span className="grid size-8 place-items-center rounded-control bg-info-subtle text-fg-brand">
+            <span className="grid size-8 place-items-center rounded-control bg-brand text-on-brand">
               <Icon icon={GraduationCap} size="md" />
             </span>
             <span className="text-lg font-semibold text-fg">{t("brandName")}</span>
@@ -51,10 +52,15 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           {entries.length > 0 ? (
             <nav
               aria-label={t("label")}
+              // The logo leads home too, so that link is the one to go when the row is short.
               className="hidden items-stretch self-stretch border-l border-border pl-3 xl:flex"
             >
               {entries.map((entry) => (
-                <Link key={entry.key} href={entry.href} className={NAV_LINK_CLASSES}>
+                <Link
+                  key={entry.key}
+                  href={entry.href}
+                  className={cn(NAV_LINK_CLASSES, entry.key === "home" && "hidden 2xl:flex")}
+                >
                   {t(entry.key)}
                 </Link>
               ))}

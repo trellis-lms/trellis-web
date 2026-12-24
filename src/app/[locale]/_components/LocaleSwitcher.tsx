@@ -18,7 +18,9 @@ export function LocaleSwitcher({ isCompact = false }: { isCompact?: boolean }) {
 
   const onChange = (next: Locale) => {
     track({ type: EventType.LocaleChanged, from: locale, to: next });
-    startTransition(() => router.replace(pathname, { locale: next }));
+    // Read when switching, not through useSearchParams, which would force a Suspense boundary on every page.
+    const { search, hash } = window.location;
+    startTransition(() => router.replace(`${pathname}${search}${hash}`, { locale: next }));
   };
 
   return (

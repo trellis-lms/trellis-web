@@ -31,5 +31,23 @@
     "closingTitle": "Give your class its first exam",
     "closingBody": "Create a class, share the invite code, then write the exam in Studio.",
     "closingCta": "Start in Studio"
+  },
+  "about": {
+    "meta": {
+      "title": "About me"
+    },
+    "role": "Maker of Trellis",
+    "linkedIn": "LinkedIn",
+    "seeProduct": "Visit the Trellis home page",
+    "letter": {
+      "why": "I make Trellis so that learning a language can start from the video you already want to watch.",
+      "how": "You listen sentence by sentence, write down what you hear, then save new words with the sentence they came from. Anything you get wrong stays in Mistakes until you get it right.",
+      "teachers": "Teachers use the same tools to write exams, give their classes work and see which students need help.",
+      "now": "I am still working on Trellis. What you are looking at is a demo, so the classes and students in it are sample data."
+    },
+    "shot": {
+      "alt": "The student home page in Trellis, showing the work to do this week",
+      "caption": "The student home page in Trellis, with sample data."
+    }
   }
 }
