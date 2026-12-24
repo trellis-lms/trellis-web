@@ -221,7 +221,14 @@
     "answersTitle": "{count} lượt trả lời",
     "dueTitle": "{count} thẻ đến hạn",
     "noAnswers": "Bạn không ôn thẻ nào trong ngày này.",
-    "noDue": "Không có thẻ nào đến hạn trong ngày này."
+    "noDue": "Không có thẻ nào đến hạn trong ngày này.",
+    "dayLoading": "{date}: đang tải",
+    "loading": "Đang tải lịch",
+    "loadFailed": "Chưa tải được tháng này.",
+    "listFailed": "Chưa tải được danh sách này.",
+    "moreFailed": "Chưa tải thêm được. Hãy thử lại.",
+    "retry": "Thử lại",
+    "more": "Xem thêm"
   },
   "decks": {
     "label": "Bộ thẻ",
@@ -351,7 +358,6 @@
       "cards": "Số thẻ"
     },
     "days": "{count} ngày",
-    "noRetention": "–",
     "barLabel": "Thẻ theo trạng thái: {parts}",
     "noCards": "Chưa có thẻ nào.",
     "buckets": {
@@ -360,7 +366,10 @@
       "young": "Mới thuộc",
       "mature": "Đã thuộc",
       "suspended": "Tạm dừng"
-    }
+    },
+    "noValue": "–",
+    "failed": "Chưa tải được chuỗi ngày và tỉ lệ nhớ.",
+    "retry": "Thử lại"
   },
   "sentence": {
     "faces": {

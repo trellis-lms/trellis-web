@@ -89,6 +89,10 @@ export const RETENTION_DAYS = 30;
 export const FORECAST_DAYS = 14;
 /** In place of a batch number: a queue that is not read yet. */
 export const NO_BATCH = -1;
+/** Answers or due cards of one calendar day read at a time. */
+export const DAY_LIST_PAGE_SIZE = 10;
+/** The median answer time reads this many of the newest answers, as the server does. */
+export const MEDIAN_ANSWERS_READ = 200;
 /** Used for the time estimate of a learner who has not answered yet. */
 export const DEFAULT_ANSWER_SECONDS = 10;
 /** A card with this many lapses or more is "hay quên" (often forgotten) in the word list. */

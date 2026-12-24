@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef } from "react";
-import { useInvalidateReview } from "@/entities/learning/review/review.queries";
+import { useInvalidateReview, useInvalidateReviewProgress } from "@/entities/learning/review/review.queries";
 import type {
   PracticeAnswerBody,
   PracticeAnswerResponse,
@@ -55,6 +55,7 @@ export function usePracticeAnswers(context: {
 }) {
   const queryClient = useQueryClient();
   const invalidateReview = useInvalidateReview();
+  const invalidateProgress = useInvalidateReviewProgress();
   const onCardRef = useLatest(context.onSentenceCard);
   const pendingRef = useRef(new Map<string, PendingAnswer>());
   const hasLeftRef = useRef(false);
@@ -67,6 +68,7 @@ export function usePracticeAnswers(context: {
         .record(answer.body, answer.key, keepalive)
         .then((saved: PracticeAnswerResponse) => {
           void queryClient.invalidateQueries({ queryKey: videoPracticeKeys.all });
+          void invalidateProgress();
           if (!saved.sentenceCard?.created) return;
           void invalidateReview();
           onCardRef.current?.();
@@ -81,7 +83,7 @@ export function usePracticeAnswers(context: {
           retryRef.current();
         });
     },
-    [queryClient, invalidateReview, onCardRef],
+    [queryClient, invalidateReview, invalidateProgress, onCardRef],
   );
 
   const flush = useDebouncedCallback(() => {

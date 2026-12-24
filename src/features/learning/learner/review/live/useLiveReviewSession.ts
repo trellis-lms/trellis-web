@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
+  FORECAST_DAYS,
   LEARN_AHEAD_MINUTES,
   MS_PER_MINUTE,
   NO_BATCH,
@@ -17,8 +18,13 @@ import {
   toWireRating,
   toWireTopic,
 } from "@/entities/learning/review/review.mappers";
-import { useInvalidateReview, useReviewQueue } from "@/entities/learning/review/review.queries";
-import { isTypedAnswerRight } from "@/entities/learning/review/review.selectors";
+import {
+  useInvalidateReview,
+  useReviewForecast,
+  useReviewProgress,
+  useReviewQueue,
+} from "@/entities/learning/review/review.queries";
+import { isTypedAnswerRight, studyDayStart } from "@/entities/learning/review/review.selectors";
 import type { BatchSummary, ReviewRating, ReviewState } from "@/entities/learning/review/review.types";
 import { videoPracticeHistoryApi } from "@/entities/learning/videoStudy/practice/videoPractice.api";
 import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
@@ -27,6 +33,7 @@ import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoP
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { randomId } from "@/shared/lib/id";
+import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "../session/reviewSession.constants";
 import type { SessionModel, SessionScope } from "../session/reviewSession.types";
 
@@ -117,6 +124,18 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
   // What waits after this batch, read only once it is done: the next batch, and the rest of the day.
   const next = useReviewQueue({ ...query, extraNew: false }, finished ? state.batch + 1 : NO_BATCH);
   const rest = useReviewQueue(WHOLE_DAY, (finished || isEmpty) && isScoped ? state.batch + 1 : NO_BATCH);
+
+  const progress = useReviewProgress(finished);
+  // A streak read before the last answer may miss today, so it waits for the read that follows it.
+  const streak = progress.data && progress.dataUpdatedAt >= state.shownAt ? progress.data.streak : 0;
+
+  // The next card may be one of this batch or any other: the forecast knows the others by their day.
+  const forecast = useReviewForecast(FORECAST_DAYS, finished);
+  const nextDay = forecast.data?.find((entry) => entry.count > 0 && entry.day > (queue.data?.studyDay ?? ""));
+  const nextDue = [
+    ...Object.values(state.cards).map((item) => Date.parse(item.dueAt)),
+    ...(nextDay ? [Date.parse(studyDayStart(nextDay.day, viewerTimeZone()))] : []),
+  ].toSorted((a, b) => a - b)[0];
 
   // A new batch arrived: adopt it. Setting state while rendering is React's way to reset on new data.
   if (queue.data && state.loaded !== state.batch) {
@@ -287,7 +306,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
     setState({ ...emptyState(state.batch + 1), serial: state.serial });
   }
 
-  const summary: BatchSummary | null = finished ? summaryOf(state.answered) : null;
+  const summary: BatchSummary | null = finished ? summaryOf(state.answered, streak, nextDue) : null;
 
   return {
     state: {
@@ -329,8 +348,8 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
   };
 }
 
-/** What the batch came to. The streak is not kept on the server yet, so it is not counted here. */
-function summaryOf(answered: readonly Answered[]): BatchSummary {
+/** What the batch came to. */
+function summaryOf(answered: readonly Answered[], streak: number, nextDue: number | undefined): BatchSummary {
   const reviews = answered.filter((item) => item.stateBefore === REVIEW_STATES.REVIEW);
   const remembered = reviews.filter(
     (item) => item.rating === REVIEW_RATINGS.GOOD || item.rating === REVIEW_RATINGS.EASY,
@@ -340,7 +359,7 @@ function summaryOf(answered: readonly Answered[]): BatchSummary {
     again: answered.filter((item) => item.rating === REVIEW_RATINGS.AGAIN).length,
     durationMs: answered.reduce((total, item) => total + item.durationMs, 0),
     retention: reviews.length ? remembered.length / reviews.length : null,
-    nextDue: null,
-    streak: 0,
+    nextDue: nextDue === undefined ? null : new Date(nextDue).toISOString(),
+    streak,
   };
 }
