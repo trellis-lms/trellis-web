@@ -218,7 +218,7 @@
     "dayDone": "{date}: đã ôn {count} thẻ ({split}), khoảng {minutes} phút",
     "dayNone": "{date}: không ôn thẻ nào",
     "dayTodayDue": "Hôm nay còn {count} thẻ đến hạn.",
-    "legend": "Ngày càng đậm là ôn càng nhiều thẻ; số trong ô là số thẻ. Ô nét đứt là ngày sắp tới và cho biết số thẻ đến hạn. Hôm nay có viền dày.",
+    "legend": "Ngày càng đậm là ôn càng nhiều thẻ; số trong ô là số thẻ. Ô nét đứt là ngày sắp tới và cho biết số thẻ đến hạn. Hôm nay có viền dày. Ngày chỉ luyện video vẫn giữ chuỗi ngày nhưng không hiện số ở đây.",
     "answersTitle": "{count} lượt trả lời",
     "dueTitle": "{count} thẻ đến hạn",
     "noAnswers": "Bạn không ôn thẻ nào trong ngày này.",

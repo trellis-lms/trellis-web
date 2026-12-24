@@ -218,7 +218,7 @@
     "dayDone": "{date}: {count, plural, one {# card} other {# cards}} reviewed ({split}), about {minutes, plural, one {# minute} other {# minutes}}",
     "dayNone": "{date}: no cards reviewed",
     "dayTodayDue": "Today, {count, plural, one {# card} other {# cards}} still due.",
-    "legend": "A darker day means more cards reviewed; the number is the count. Dashed days are still to come and show cards due. Today has a thick outline.",
+    "legend": "A darker day means more cards reviewed; the number is the count. Dashed days are still to come and show cards due. Today has a thick outline. A day with only video practice keeps your streak but shows no number here.",
     "answersTitle": "{count, plural, one {# answer} other {# answers}}",
     "dueTitle": "{count, plural, one {# card due} other {# cards due}}",
     "noAnswers": "You did not answer any card on this day.",

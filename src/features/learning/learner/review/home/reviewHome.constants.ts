@@ -32,7 +32,7 @@ export function activityTone(count: number): string {
 export const BUCKET_TONES: readonly { bucket: StateBucket; tone: string }[] = [
   { bucket: STATE_BUCKETS.NEW, tone: "bg-info" },
   { bucket: STATE_BUCKETS.LEARNING, tone: "bg-warning" },
-  { bucket: STATE_BUCKETS.YOUNG, tone: "bg-success-subtle" },
+  { bucket: STATE_BUCKETS.YOUNG, tone: "bg-success/70" },
   { bucket: STATE_BUCKETS.MATURE, tone: "bg-success" },
   { bucket: STATE_BUCKETS.SUSPENDED, tone: "bg-border-strong" },
 ];
