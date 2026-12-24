@@ -1,6 +1,6 @@
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import { RETURN_TO_PARAM } from "@/shared/navigation/returnTo";
-import { AssignmentDetail } from "@/features/learning/learner/assignments/AssignmentDetail";
+import { AssignmentDetailSwitch } from "@/features/learning/learner/assignments/live/AssignmentSwitches";
 
 export const generateMetadata = createLocalizedMetadata("learnerRounds.assignments.title");
 
@@ -15,7 +15,7 @@ export default async function Page({
   const { roundId } = await params;
   const from = (await searchParams)[RETURN_TO_PARAM];
   return (
-    <AssignmentDetail
+    <AssignmentDetailSwitch
       roundId={decodeURIComponent(roundId)}
       from={typeof from === "string" ? from : undefined}
     />

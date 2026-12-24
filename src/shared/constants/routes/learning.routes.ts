@@ -31,6 +31,7 @@ export const LEARNING_ROUTES = {
   myClasses: "/learn/classes",
   classDetail: (classId: string) => `/learn/classes/${encodeURIComponent(classId)}`,
   assignments: "/learn/assignments",
+  videoAssignments: "/learn/assignments/video",
   assignment: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}`,
   /** The exam page: no app shell, answering only. */
   assignmentTake: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}/take`,

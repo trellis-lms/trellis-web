@@ -1,5 +1,11 @@
 import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.constants";
-import { isAssessmentMocked, isClassesMocked, isReviewMocked, MOCK_DOMAIN } from "@/mocks/domains";
+import {
+  isAssessmentMocked,
+  isClassesMocked,
+  isReviewMocked,
+  isRoundsMocked,
+  MOCK_DOMAIN,
+} from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -27,12 +33,20 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
         { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" as const },
       ]),
   ...(isClassesMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioCohorts, feature: null }]),
+  ...(isRoundsMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioSessions, feature: null }]),
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
 const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
   ...(isClassesMocked() ? [] : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }]),
   ...(isReviewMocked() ? [] : [{ prefix: LEARNING_ROUTES.review, feature: null }]),
+  ...(isRoundsMocked()
+    ? []
+    : [
+        { prefix: LEARNING_ROUTES.assignments, feature: null },
+        // The video lesson under the same path still runs on the sample store.
+        { prefix: LEARNING_ROUTES.videoAssignments, feature: "learning" as const },
+      ]),
 ];
 
 /**
