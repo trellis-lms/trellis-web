@@ -64,7 +64,8 @@ export function hasReadingsService(tag: string): boolean {
   return JAPANESE_TAG.test(tag) || SIMPLIFIED_CHINESE_TAGS.includes(tag.toLowerCase());
 }
 
-function toReadingPiece({ text, readings, uncertain }: ReadingPieceResponse): ReadingPiece {
+/** One piece as the app keeps it: no empty readings, and the doubt as a flag. */
+export function toReadingPiece({ text, readings, uncertain }: ReadingPieceResponse): ReadingPiece {
   return { text, ...(readings ? { readings } : {}), ...(uncertain ? { isUncertain: true } : {}) };
 }
 

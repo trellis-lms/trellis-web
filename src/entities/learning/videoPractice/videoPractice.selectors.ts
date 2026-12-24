@@ -2,7 +2,7 @@ import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { REVIEW_STATES } from "../review/review.constants";
 import { effectiveDue, learnerCards, studyDayOf, studyDayStart, addDays } from "../review/review.selectors";
 import type { ReviewCard, ReviewStore } from "../review/review.types";
-import { piecesFromPronunciation } from "../videoStudy/videoStudy.pronunciation";
+import { matchingPieces, piecesFromPronunciation } from "../videoStudy/videoStudy.pronunciation";
 import type { TranscriptSegment } from "../videoStudy/videoStudy.types";
 import {
   CLOZE_LADDER,
@@ -37,7 +37,10 @@ export function cardSentenceOf(card: ReviewCard): ExerciseSentence {
     startMs: card.sentence?.startMs ?? 0,
     endMs: card.sentence?.endMs ?? 0,
     language: card.language,
-    pieces: piecesFromPronunciation(card.surface, card.language, card.pronunciation),
+    // The line's own pieces carry zhuyin, kana and the doubt mark; the flat list is the fallback.
+    pieces:
+      matchingPieces(card.surface, card.sentence?.readingPieces) ??
+      piecesFromPronunciation(card.surface, card.language, card.pronunciation),
   };
 }
 
