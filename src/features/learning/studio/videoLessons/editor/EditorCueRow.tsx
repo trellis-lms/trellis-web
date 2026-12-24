@@ -57,7 +57,7 @@ export function EditorCueRow(props: Props) {
         <ReadingText
           text={cue.text}
           language={props.language}
-          pronunciation={cue.pronunciation}
+          pieces={cue.pieces}
           showReadings={props.showReadings}
           className={cn("group-hover:text-accent", props.isKey && "font-semibold")}
         />

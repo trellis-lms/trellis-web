@@ -37,7 +37,7 @@ export default function DictationExercise({
   const [marked, setMarked] = useState<DictationResult | undefined>(undefined);
 
   function check() {
-    setMarked(compareDictation(typed, item.target, item.language));
+    setMarked(compareDictation(typed, item.target, item.language, item.pieces));
     onResult(gradeExercise(item, { typed: [typed], selfRating: null }));
   }
 

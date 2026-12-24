@@ -146,7 +146,7 @@ export function SentenceCardFace({
                   icon={<Icon icon={ExternalLink} size="sm" />}
                 />
               ) : null}
-              {hasReadings(card.pronunciation) ? <PronunciationSwitch language={card.language} /> : null}
+              {hasReadings([sentence]) ? <PronunciationSwitch language={card.language} /> : null}
             </div>
           </ExerciseAnswerPanel>
         ) : null}

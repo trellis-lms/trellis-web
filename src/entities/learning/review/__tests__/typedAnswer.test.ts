@@ -32,6 +32,13 @@ describe("typedAnswerResult", () => {
     [card("ru", "мой"), "мои", NEAR],
     [card("en", "tea"), "  ", WRONG],
     [card("en", "tea"), "!?", WRONG],
+    // One number word is also an ordinary word, so digits do not answer it.
+    [card("vi", "năm"), "5", WRONG],
+    [card("vi", "năm"), "năm", RIGHT],
+    [card("en", "five"), "5", WRONG],
+    [card("zh", "三"), "3", WRONG],
+    [card("en", "5"), "five", RIGHT],
+    [card("vi", "mười năm"), "10 năm", RIGHT],
   ])("%o typed %s is %s", (word, typed, result) => {
     expect(typedAnswerResult(typed, word)).toBe(result);
   });

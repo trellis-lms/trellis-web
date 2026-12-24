@@ -1,6 +1,7 @@
 import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
 import { answerKey } from "../answerText/answerKey";
 import { ANSWER_LANGUAGES, baseLanguageOf } from "../answerText/answerText.constants";
+import { wordsOf } from "../videoStudy/videoStudy.selectors";
 import { TYPED_ANSWER_RESULTS, type TypedAnswerResult } from "./review.constants";
 import type { ReviewCard } from "./review.types";
 
@@ -15,11 +16,21 @@ function isReading(typed: string, card: ReviewCard): boolean {
   return reading.length > 0 && answerKey(typed, card.language) === reading;
 }
 
+const DIGIT = /\p{Nd}/u;
+
+/**
+ * Digits typed for a word card that is one number word: "năm" is also a year, so writing numbers as
+ * digits, which suits a whole sentence, would accept "5" for it.
+ */
+function isDigitForWord(typed: string, form: string, language: string): boolean {
+  return DIGIT.test(typed) && !DIGIT.test(form) && wordsOf(form, language).length === 1;
+}
+
 /** Judges what a learner typed for a card against its word and its base form. */
 export function typedAnswerResult(typed: string, card: ReviewCard): TypedAnswerResult {
   const key = answerKey(typed, card.language);
   if (!key) return TYPED_ANSWER_RESULTS.WRONG;
-  const forms = [card.surface, card.lemma];
+  const forms = [card.surface, card.lemma].filter((form) => !isDigitForWord(typed, form, card.language));
   const keys = forms.map((form) => answerKey(form, card.language));
   if (keys.includes(key) || isReading(typed, card)) return TYPED_ANSWER_RESULTS.RIGHT;
   // Both the spelling and the key without marks: "schon" for "schön" differs from its key "schoen".

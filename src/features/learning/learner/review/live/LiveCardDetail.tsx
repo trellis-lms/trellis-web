@@ -35,7 +35,7 @@ import {
 import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import type { ReviewAction } from "@/entities/learning/review/review.types";
-import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { hasCardReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
@@ -237,7 +237,7 @@ function CardDetail({
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("frontFace")}</p>
               <p className="text-xl font-semibold break-words">{card.surface}</p>
-              {hasReadings(card.pronunciation) ? (
+              {hasCardReadings(card.pronunciation) ? (
                 <p className="text-sm text-fg-muted">{card.pronunciation.join(" ")}</p>
               ) : null}
             </div>

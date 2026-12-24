@@ -85,7 +85,10 @@
     "cardMade": "This sentence is now in your flashcard review, so you can practise it again."
   },
   "pronunciation": {
-    "label": "Pronunciation"
+    "label": "Pronunciation",
+    "preparing": "Preparing pronunciation",
+    "uncertain": "This reading may be wrong",
+    "uncertainNote": "A ? marks a reading that may be wrong: listen to the line to check."
   },
   "readAloud": "The video speaks another language, so your browser's voice reads the sentences."
 }

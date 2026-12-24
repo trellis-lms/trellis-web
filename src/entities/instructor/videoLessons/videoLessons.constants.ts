@@ -18,10 +18,6 @@ export type CueFlag = (typeof CUE_FLAGS)[keyof typeof CUE_FLAGS];
 /** More words than this and a student cannot hold the sentence in memory to say or write it. */
 export const LONG_CUE_WORDS = 12;
 
-/** How a Chinese lesson writes its readings. */
-export const READING_STYLES = { PINYIN: "pinyin", ZHUYIN: "zhuyin" } as const;
-export type ReadingStyle = (typeof READING_STYLES)[keyof typeof READING_STYLES];
-
 /** How many key sentences are picked for the teacher when a video becomes a lesson. */
 export const SUGGESTED_KEY_SENTENCES = 8;
 

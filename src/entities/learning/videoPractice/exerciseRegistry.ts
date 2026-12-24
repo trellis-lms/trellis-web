@@ -80,9 +80,10 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
       kind: EXERCISE_KINDS.DICTATION,
       target: sentence.text,
       language: sentence.language,
+      pieces: sentence.pieces,
     }),
     grade: (item, answer) => {
-      const score = compareDictation(answer.typed[0] ?? "", item.target, item.language).accuracy;
+      const score = compareDictation(answer.typed[0] ?? "", item.target, item.language, item.pieces).accuracy;
       return { score, correctCount: score === FULL_SCORE ? 1 : 0, totalCount: 1 };
     },
     outcome: ({ score }) =>
@@ -93,13 +94,13 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
     wireKind: PRACTICE_EXERCISE_KINDS.FILL_BLANK,
     build: (sentence, { blanks }) => ({
       kind: EXERCISE_KINDS.CLOZE,
-      parts: buildCloze(sentence.text, sentence.language, blanks),
+      parts: buildCloze(sentence.text, sentence.language, blanks, sentence.pieces),
       language: sentence.language,
     }),
     grade: (item, answer) => {
       const blanks = item.parts.flatMap((part) => (part.kind === "blank" ? [part] : []));
       const correctCount = blanks.filter((blank) =>
-        isClozeAnswerCorrect(answer.typed[blank.slot] ?? "", blank.answer, item.language),
+        isClozeAnswerCorrect(answer.typed[blank.slot] ?? "", blank.answer, item.language, blank.pieces),
       ).length;
       const totalCount = blanks.length;
       return {

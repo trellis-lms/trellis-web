@@ -59,6 +59,11 @@ export function isReviewMocked(domains: ReadonlySet<MockDomain> = mockedDomains(
   return domains.has(MOCK_DOMAIN.REVIEW) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isVideoMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.VIDEO) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
 /**
  * Parses `NEXT_PUBLIC_MOCK_DOMAINS`:
  *

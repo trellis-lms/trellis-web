@@ -1,10 +1,10 @@
 import { lemmaOf } from "@/entities/learning/review/review.lemma";
-import { ipaOf } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
+import { ipaPieces } from "@/entities/learning/videoStudy/videoStudy.pronunciation.fixtures";
 import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { wordsOf } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { Locale } from "@/i18n/routing";
-import { isChineseLesson, readingsOf } from "./videoLessons.chinese";
+import { isChineseLesson, piecesOf } from "./videoLessons.chinese";
 import { CUE_FLAGS, LONG_CUE_WORDS, SUGGESTED_KEY_SENTENCES, type CueFlag } from "./videoLessons.constants";
 import { suggestVocabulary } from "./videoLessons.drafts";
 import type { VideoLessonDraft } from "./videoLessons.types";
@@ -44,13 +44,12 @@ const lengthFlag = (text: string, language: string): CueFlag | undefined =>
 
 /** A changed sentence needs new readings; words nobody knows the reading of get none, never a guess. */
 function cueWithText(draft: VideoLessonDraft, cue: TranscriptSegment, text: string): TranscriptSegment {
-  const { words: _words, pronunciation, ...rest } = cue;
+  const { words: _words, pieces, ...rest } = cue;
   if (text === cue.text) return cue;
-  if (!pronunciation) return { ...rest, text };
-  if (isChineseLesson(draft.language))
-    return { ...rest, text, pronunciation: readingsOf(text, draft.reading) };
+  if (!pieces) return { ...rest, text };
+  if (isChineseLesson(draft.language)) return { ...rest, text, pieces: piecesOf(text, draft.reading) };
   return draft.language === CONTENT_LANGUAGES.EN
-    ? { ...rest, text, pronunciation: ipaOf(text) }
+    ? { ...rest, text, pieces: ipaPieces(text) }
     : { ...rest, text };
 }
 

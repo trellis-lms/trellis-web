@@ -1,15 +1,17 @@
 /*
- * Pronunciation for the sample videos, in the shape the worker will store with a transcript: one
- * reading per Chinese character, one per English word (General American).
+ * Readings for the sample videos, in the shape of a transcript's pieces: one per Chinese character,
+ * one per English word (General American).
  *
  * The two Chinese tracks are translations of the Sintel cues written for this app, with the timings of
  * the English ones. The sound of that video is English: no Chinese video with a verifiable licence was
  * found, so these tracks exist to show pinyin and zhuyin, not to train the ear.
+ *
+ * The Japanese track is attached the same way and for the same reason. Its sentences are neutral ones
+ * written for this app, not a translation of the film. In it `[text|kana]` is a read piece and
+ * `[text|kana?]` one the reader was unsure of.
  */
-import type { TranscriptSegment } from "./videoStudy.types";
-import { foldApostrophes, wordsOf } from "./videoStudy.selectors";
-
-const split = (readings: string) => readings.split(" ");
+import type { ReadingPiece, TranscriptSegment } from "./videoStudy.types";
+import { foldApostrophes, tokenizeText } from "./videoStudy.selectors";
 
 const IPA: Readonly<Record<string, string>> = {
   are: "ɑːr",
@@ -262,139 +264,181 @@ const IPA: Readonly<Record<string, string>> = {
   friend: "frend",
 };
 
-/** One reading per English word; a word the list does not know gets an empty one, never a guess. */
-export function ipaOf(text: string): string[] {
-  return wordsOf(text, "en").map((word) => IPA[foldApostrophes(word.toLowerCase())] ?? "");
+/** One piece per English word; a word the list does not know gets no reading, never a guess. */
+export function ipaPieces(text: string): ReadingPiece[] {
+  return tokenizeText(text, "en").map(({ text: part, isWord }) => {
+    const ipa = isWord ? IPA[foldApostrophes(part.toLowerCase())] : undefined;
+    return ipa ? { text: part, readings: { ipa } } : { text: part };
+  });
 }
 
 export function withIpa(segments: readonly TranscriptSegment[]): TranscriptSegment[] {
-  return segments.map((segment) => ({ ...segment, pronunciation: ipaOf(segment.text) }));
+  return segments.map((segment) => ({ ...segment, pieces: ipaPieces(segment.text) }));
 }
 
-export const SINTEL_ZH: TranscriptSegment[] = [
+/** Both readings belong to the character, so the two scripts are written side by side. */
+const SINTEL_CHINESE = [
   {
     startMs: 107250,
     endMs: 110500,
-    text: "这把刀有一段黑暗的过去。",
-    pronunciation: split("zhè bǎ dāo yǒu yí duàn hēi àn de guò qù"),
+    simplified: "这把刀有一段黑暗的过去。",
+    traditional: "這把刀有一段黑暗的過去。",
+    pinyin: "zhè bǎ dāo yǒu yí duàn hēi àn de guò qù",
+    zhuyin: "ㄓㄜˋ ㄅㄚˇ ㄉㄠ ㄧㄡˇ ㄧˊ ㄉㄨㄢˋ ㄏㄟ ㄢˋ ˙ㄉㄜ ㄍㄨㄛˋ ㄑㄩˋ",
   },
   {
     startMs: 111800,
     endMs: 115800,
-    text: "它沾过许多无辜的血。",
-    pronunciation: split("tā zhān guò xǔ duō wú gū de xuè"),
+    simplified: "它沾过许多无辜的血。",
+    traditional: "它沾過許多無辜的血。",
+    pinyin: "tā zhān guò xǔ duō wú gū de xuè",
+    zhuyin: "ㄊㄚ ㄓㄢ ㄍㄨㄛˋ ㄒㄩˇ ㄉㄨㄛ ㄨˊ ㄍㄨ ˙ㄉㄜ ㄒㄧㄝˇ",
   },
   {
     startMs: 118000,
     endMs: 121450,
-    text: "你真傻，一个人上路，什么都没准备。",
-    pronunciation: split("nǐ zhēn shǎ yí gè rén shàng lù shén me dōu méi zhǔn bèi"),
+    simplified: "你真傻，一个人上路，什么都没准备。",
+    traditional: "你真傻，一個人上路，什麼都沒準備。",
+    pinyin: "nǐ zhēn shǎ yí gè rén shàng lù shén me dōu méi zhǔn bèi",
+    zhuyin: "ㄋㄧˇ ㄓㄣ ㄕㄚˇ ㄧˊ ˙ㄍㄜ ㄖㄣˊ ㄕㄤˋ ㄌㄨˋ ㄕㄣˊ ˙ㄇㄜ ㄉㄡ ㄇㄟˊ ㄓㄨㄣˇ ㄅㄟˋ",
   },
   {
     startMs: 121750,
     endMs: 124800,
-    text: "你很幸运，血还在流。",
-    pronunciation: split("nǐ hěn xìng yùn xuè hái zài liú"),
+    simplified: "你很幸运，血还在流。",
+    traditional: "你很幸運，血還在流。",
+    pinyin: "nǐ hěn xìng yùn xuè hái zài liú",
+    zhuyin: "ㄋㄧˇ ㄏㄣˇ ㄒㄧㄥˋ ㄩㄣˋ ㄒㄧㄝˇ ㄏㄞˊ ㄗㄞˋ ㄌㄧㄡˊ",
   },
-  { startMs: 125250, endMs: 126300, text: "谢谢你。", pronunciation: split("xiè xie nǐ") },
-  { startMs: 127500, endMs: 129000, text: "那么……", pronunciation: split("nà me") },
+  {
+    startMs: 125250,
+    endMs: 126300,
+    simplified: "谢谢你。",
+    traditional: "謝謝你。",
+    pinyin: "xiè xie nǐ",
+    zhuyin: "ㄒㄧㄝˋ ˙ㄒㄧㄝ ㄋㄧˇ",
+  },
+  {
+    startMs: 127500,
+    endMs: 129000,
+    simplified: "那么……",
+    traditional: "那麼……",
+    pinyin: "nà me",
+    zhuyin: "ㄋㄚˋ ˙ㄇㄜ",
+  },
   {
     startMs: 129400,
     endMs: 133800,
-    text: "你为什么来到守门人的土地？",
-    pronunciation: split("nǐ wèi shén me lái dào shǒu mén rén de tǔ dì"),
-  },
-  { startMs: 135000, endMs: 137500, text: "我在找一个人。", pronunciation: split("wǒ zài zhǎo yí gè rén") },
-  {
-    startMs: 138000,
-    endMs: 142200,
-    text: "很亲近的人？一个知心朋友？",
-    pronunciation: split("hěn qīn jìn de rén yí gè zhī xīn péng you"),
-  },
-  { startMs: 143400, endMs: 145000, text: "一条龙。", pronunciation: split("yì tiáo lóng") },
-  {
-    startMs: 148850,
-    endMs: 151750,
-    text: "对一个孤单的猎人来说，这趟路很危险。",
-    pronunciation: split("duì yí gè gū dān de liè rén lái shuō zhè tàng lù hěn wēi xiǎn"),
-  },
-  {
-    startMs: 152950,
-    endMs: 155870,
-    text: "从我记事起，我就一直是一个人。",
-    pronunciation: split("cóng wǒ jì shì qǐ wǒ jiù yì zhí shì yí gè rén"),
-  },
-  { startMs: 207250, endMs: 210500, text: "快好了。嘘……", pronunciation: split("kuài hǎo le xū") },
-  { startMs: 210750, endMs: 213500, text: "嘿，坐好别动。", pronunciation: split("hēi zuò hǎo bié dòng") },
-  { startMs: 228250, endMs: 232250, text: "晚安，小鳞。", pronunciation: split("wǎn ān xiǎo lín") },
-];
-
-export const SINTEL_ZH_TW: TranscriptSegment[] = [
-  {
-    startMs: 107250,
-    endMs: 110500,
-    text: "這把刀有一段黑暗的過去。",
-    pronunciation: split("ㄓㄜˋ ㄅㄚˇ ㄉㄠ ㄧㄡˇ ㄧˊ ㄉㄨㄢˋ ㄏㄟ ㄢˋ ˙ㄉㄜ ㄍㄨㄛˋ ㄑㄩˋ"),
-  },
-  {
-    startMs: 111800,
-    endMs: 115800,
-    text: "它沾過許多無辜的血。",
-    pronunciation: split("ㄊㄚ ㄓㄢ ㄍㄨㄛˋ ㄒㄩˇ ㄉㄨㄛ ㄨˊ ㄍㄨ ˙ㄉㄜ ㄒㄧㄝˇ"),
-  },
-  {
-    startMs: 118000,
-    endMs: 121450,
-    text: "你真傻，一個人上路，什麼都沒準備。",
-    pronunciation: split("ㄋㄧˇ ㄓㄣ ㄕㄚˇ ㄧˊ ˙ㄍㄜ ㄖㄣˊ ㄕㄤˋ ㄌㄨˋ ㄕㄣˊ ˙ㄇㄜ ㄉㄡ ㄇㄟˊ ㄓㄨㄣˇ ㄅㄟˋ"),
-  },
-  {
-    startMs: 121750,
-    endMs: 124800,
-    text: "你很幸運，血還在流。",
-    pronunciation: split("ㄋㄧˇ ㄏㄣˇ ㄒㄧㄥˋ ㄩㄣˋ ㄒㄧㄝˇ ㄏㄞˊ ㄗㄞˋ ㄌㄧㄡˊ"),
-  },
-  { startMs: 125250, endMs: 126300, text: "謝謝你。", pronunciation: split("ㄒㄧㄝˋ ˙ㄒㄧㄝ ㄋㄧˇ") },
-  { startMs: 127500, endMs: 129000, text: "那麼……", pronunciation: split("ㄋㄚˋ ˙ㄇㄜ") },
-  {
-    startMs: 129400,
-    endMs: 133800,
-    text: "你為什麼來到守門人的土地？",
-    pronunciation: split("ㄋㄧˇ ㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ ㄌㄞˊ ㄉㄠˋ ㄕㄡˇ ㄇㄣˊ ㄖㄣˊ ˙ㄉㄜ ㄊㄨˇ ㄉㄧˋ"),
+    simplified: "你为什么来到守门人的土地？",
+    traditional: "你為什麼來到守門人的土地？",
+    pinyin: "nǐ wèi shén me lái dào shǒu mén rén de tǔ dì",
+    zhuyin: "ㄋㄧˇ ㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ ㄌㄞˊ ㄉㄠˋ ㄕㄡˇ ㄇㄣˊ ㄖㄣˊ ˙ㄉㄜ ㄊㄨˇ ㄉㄧˋ",
   },
   {
     startMs: 135000,
     endMs: 137500,
-    text: "我在找一個人。",
-    pronunciation: split("ㄨㄛˇ ㄗㄞˋ ㄓㄠˇ ㄧˊ ˙ㄍㄜ ㄖㄣˊ"),
+    simplified: "我在找一个人。",
+    traditional: "我在找一個人。",
+    pinyin: "wǒ zài zhǎo yí gè rén",
+    zhuyin: "ㄨㄛˇ ㄗㄞˋ ㄓㄠˇ ㄧˊ ˙ㄍㄜ ㄖㄣˊ",
   },
   {
     startMs: 138000,
     endMs: 142200,
-    text: "很親近的人？一個知心朋友？",
-    pronunciation: split("ㄏㄣˇ ㄑㄧㄣ ㄐㄧㄣˋ ˙ㄉㄜ ㄖㄣˊ ㄧˊ ˙ㄍㄜ ㄓ ㄒㄧㄣ ㄆㄥˊ ㄧㄡˇ"),
+    simplified: "很亲近的人？一个知心朋友？",
+    traditional: "很親近的人？一個知心朋友？",
+    pinyin: "hěn qīn jìn de rén yí gè zhī xīn péng you",
+    zhuyin: "ㄏㄣˇ ㄑㄧㄣ ㄐㄧㄣˋ ˙ㄉㄜ ㄖㄣˊ ㄧˊ ˙ㄍㄜ ㄓ ㄒㄧㄣ ㄆㄥˊ ㄧㄡˇ",
   },
-  { startMs: 143400, endMs: 145000, text: "一條龍。", pronunciation: split("ㄧˋ ㄊㄧㄠˊ ㄌㄨㄥˊ") },
+  {
+    startMs: 143400,
+    endMs: 145000,
+    simplified: "一条龙。",
+    traditional: "一條龍。",
+    pinyin: "yì tiáo lóng",
+    zhuyin: "ㄧˋ ㄊㄧㄠˊ ㄌㄨㄥˊ",
+  },
   {
     startMs: 148850,
     endMs: 151750,
-    text: "對一個孤單的獵人來說，這趟路很危險。",
-    pronunciation: split(
+    simplified: "对一个孤单的猎人来说，这趟路很危险。",
+    traditional: "對一個孤單的獵人來說，這趟路很危險。",
+    pinyin: "duì yí gè gū dān de liè rén lái shuō zhè tàng lù hěn wēi xiǎn",
+    zhuyin:
       "ㄉㄨㄟˋ ㄧˊ ˙ㄍㄜ ㄍㄨ ㄉㄢ ˙ㄉㄜ ㄌㄧㄝˋ ㄖㄣˊ ㄌㄞˊ ㄕㄨㄛ ㄓㄜˋ ㄊㄤˋ ㄌㄨˋ ㄏㄣˇ ㄨㄟˊ ㄒㄧㄢˇ",
-    ),
   },
   {
     startMs: 152950,
     endMs: 155870,
-    text: "從我記事起，我就一直是一個人。",
-    pronunciation: split("ㄘㄨㄥˊ ㄨㄛˇ ㄐㄧˋ ㄕˋ ㄑㄧˇ ㄨㄛˇ ㄐㄧㄡˋ ㄧˋ ㄓˊ ㄕˋ ㄧˊ ˙ㄍㄜ ㄖㄣˊ"),
+    simplified: "从我记事起，我就一直是一个人。",
+    traditional: "從我記事起，我就一直是一個人。",
+    pinyin: "cóng wǒ jì shì qǐ wǒ jiù yì zhí shì yí gè rén",
+    zhuyin: "ㄘㄨㄥˊ ㄨㄛˇ ㄐㄧˋ ㄕˋ ㄑㄧˇ ㄨㄛˇ ㄐㄧㄡˋ ㄧˋ ㄓˊ ㄕˋ ㄧˊ ˙ㄍㄜ ㄖㄣˊ",
   },
-  { startMs: 207250, endMs: 210500, text: "快好了。噓……", pronunciation: split("ㄎㄨㄞˋ ㄏㄠˇ ˙ㄌㄜ ㄒㄩ") },
+  {
+    startMs: 207250,
+    endMs: 210500,
+    simplified: "快好了。嘘……",
+    traditional: "快好了。噓……",
+    pinyin: "kuài hǎo le xū",
+    zhuyin: "ㄎㄨㄞˋ ㄏㄠˇ ˙ㄌㄜ ㄒㄩ",
+  },
   {
     startMs: 210750,
     endMs: 213500,
-    text: "嘿，坐好別動。",
-    pronunciation: split("ㄏㄟ ㄗㄨㄛˋ ㄏㄠˇ ㄅㄧㄝˊ ㄉㄨㄥˋ"),
+    simplified: "嘿，坐好别动。",
+    traditional: "嘿，坐好別動。",
+    pinyin: "hēi zuò hǎo bié dòng",
+    zhuyin: "ㄏㄟ ㄗㄨㄛˋ ㄏㄠˇ ㄅㄧㄝˊ ㄉㄨㄥˋ",
   },
-  { startMs: 228250, endMs: 232250, text: "晚安，小鱗。", pronunciation: split("ㄨㄢˇ ㄢ ㄒㄧㄠˇ ㄌㄧㄣˊ") },
+  {
+    startMs: 228250,
+    endMs: 232250,
+    simplified: "晚安，小鳞。",
+    traditional: "晚安，小鱗。",
+    pinyin: "wǎn ān xiǎo lín",
+    zhuyin: "ㄨㄢˇ ㄢ ㄒㄧㄠˇ ㄌㄧㄣˊ",
+  },
+];
+
+const HAN = /\p{Script=Han}/u;
+const HAN_OR_REST = /\p{Script=Han}|\P{Script=Han}+/gu;
+
+function chineseTrack(script: "simplified" | "traditional"): TranscriptSegment[] {
+  return SINTEL_CHINESE.map((line) => {
+    const pinyin = line.pinyin.split(" ");
+    const zhuyin = line.zhuyin.split(" ");
+    let at = 0;
+    const pieces = Array.from(line[script].match(HAN_OR_REST) ?? [], (text): ReadingPiece => {
+      if (!HAN.test(text)) return { text };
+      const readings = { pinyin: pinyin[at] ?? "", zhuyin: zhuyin[at] ?? "" };
+      at += 1;
+      return { text, readings };
+    });
+    return { startMs: line.startMs, endMs: line.endMs, text: line[script], pieces };
+  });
+}
+
+export const SINTEL_ZH = chineseTrack("simplified");
+export const SINTEL_ZH_TW = chineseTrack("traditional");
+
+const KANA_MARK = /\[([^|\]]+)\|([^\]?]+)(\??)\]|[^[\]]+/g;
+
+function japaneseLine(startMs: number, endMs: number, marked: string): TranscriptSegment {
+  const pieces = Array.from(marked.matchAll(KANA_MARK), ([whole, text, kana, doubt]): ReadingPiece => {
+    if (!text || !kana) return { text: whole };
+    return { text, readings: { kana }, ...(doubt ? { isUncertain: true } : {}) };
+  });
+  return { startMs, endMs, text: pieces.map((piece) => piece.text).join(""), pieces };
+}
+
+export const SINTEL_JA: TranscriptSegment[] = [
+  japaneseLine(107250, 110500, "[今日|きょう]はいい[天気|てんき]ですね。"),
+  japaneseLine(111800, 115800, "[朝|あさ]ご[飯|はん]を[食|た]べました。"),
+  japaneseLine(118000, 121450, "[駅|えき]まで[歩|ある]いて[行|い?]きます。"),
+  japaneseLine(121750, 124800, "この[本|ほん]はとても[面白|おもしろ]いです。"),
+  japaneseLine(125250, 126300, "[明日|あした?]、[友達|ともだち]に[会|あ]います。"),
+  japaneseLine(127500, 129000, "[窓|まど]を[開|あ?]けてください。"),
+  japaneseLine(129400, 133800, "[公園|こうえん]で[子供|こども]が[遊|あそ]んでいます。"),
+  japaneseLine(135000, 137500, "[三人|さんにん]でお[茶|ちゃ]を[飲|の]みました。"),
 ];

@@ -3,7 +3,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/shared/api/apiError";
 import { HTTP_STATUS } from "@/shared/constants/http";
-import { BACKEND_TRANSCRIPT_STATUSES, TRANSCRIPT_POLL_MS, TRANSLATION_POLL_MS } from "./videoStudy.constants";
+import {
+  BACKEND_TRANSCRIPT_STATUSES,
+  READINGS_QUICK_POLLS,
+  READINGS_SLOW_POLL_MS,
+  TRANSCRIPT_POLL_MS,
+  TRANSLATION_POLL_MS,
+} from "./videoStudy.constants";
 import {
   videoStudyMeApi,
   videoTranscriptApi,
@@ -18,6 +24,7 @@ import {
 export const videoTranscriptKeys = {
   all: ["videoTranscript"] as const,
   detail: (id: string) => [...videoTranscriptKeys.all, "detail", id] as const,
+  readings: (id: string) => [...videoTranscriptKeys.detail(id), "readings"] as const,
   translation: (id: string, language: string) =>
     [...videoTranscriptKeys.detail(id), "translation", language] as const,
   translationRequest: (id: string, language: string) =>
@@ -55,6 +62,31 @@ export function useServerTranslation(id: string | undefined, language: string | 
     enabled: enabled && id !== undefined && language !== undefined,
     refetchInterval: (query) =>
       query.state.data?.status === BACKEND_TRANSCRIPT_STATUSES.PENDING ? TRANSLATION_POLL_MS : false,
+  });
+}
+
+/**
+ * How a ready transcript is read. The first opening asks, which the backend answers at once when
+ * it has the lines; then reads poll while the worker computes, as asking is rate limited. Readings are
+ * an extra, so an error is not retried or reported.
+ */
+export function useTranscriptReadings(id: string | undefined, enabled: boolean) {
+  const queryClient = useQueryClient();
+  const queryKey = videoTranscriptKeys.readings(id ?? "");
+  return useQuery({
+    queryKey,
+    queryFn: ({ signal }) =>
+      queryClient.getQueryData(queryKey)
+        ? videoTranscriptApi.readings(id ?? "", signal)
+        : videoTranscriptApi.requestReadings(id ?? ""),
+    enabled: enabled && id !== undefined,
+    staleTime: Number.POSITIVE_INFINITY,
+    retry: false,
+    refetchInterval: ({ state }) => {
+      if (state.status === "error" || state.data?.status !== BACKEND_TRANSCRIPT_STATUSES.PENDING)
+        return false;
+      return state.dataUpdateCount < READINGS_QUICK_POLLS ? TRANSLATION_POLL_MS : READINGS_SLOW_POLL_MS;
+    },
   });
 }
 

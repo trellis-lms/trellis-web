@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { SelfRatingButtons } from "@/features/learning/learner/practice/exercises/SelfRatingButtons";
@@ -74,7 +75,7 @@ export function SpeakPanel({
   };
   const blockedText = recorder.isSupported ? blocked[recorder.status] : t("unsupported");
   const canRate = !isRecording && (recorder.take !== undefined || isOutLoud || blockedText !== undefined);
-  const hasReadings = Boolean(cue.pronunciation?.length);
+  const readingsExist = hasReadings([cue]);
   const previous = progress?.spoken[String(cueIndex)];
 
   function playMine() {
@@ -113,14 +114,14 @@ export function SpeakPanel({
   return (
     <section className={cn(PANEL_CLASS, "flex flex-col")} aria-label={t("title")}>
       <SentenceTools position={position} total={lesson.keyCueIndexes.length} audio={audio}>
-        {hasReadings ? <PronunciationSwitch language={lesson.language} /> : null}
+        {readingsExist ? <PronunciationSwitch language={lesson.language} /> : null}
       </SentenceTools>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 px-4 py-4 text-center sm:gap-5 sm:px-6 sm:py-6">
         <div className="min-w-0">
           <ReadingText
             text={cue.text}
             language={lesson.language}
-            pronunciation={cue.pronunciation}
+            pieces={cue.pieces}
             showReadings={showReadings}
             className="text-xl leading-snug font-semibold text-balance sm:text-2xl"
           />

@@ -1,5 +1,5 @@
 import type { SelfRating } from "../videoStudy/videoStudy.constants";
-import type { ClozePart } from "../videoStudy/videoStudy.types";
+import type { ClozePart, ReadingPiece } from "../videoStudy/videoStudy.types";
 import type {
   EXERCISE_CONTEXTS,
   EXERCISE_KINDS,
@@ -33,13 +33,14 @@ export type ExerciseSentence = {
   startMs: number;
   endMs: number;
   language: string;
-  pronunciation?: readonly string[] | undefined;
+  /** Required, so that a copy of a sentence cannot lose them unnoticed. */
+  pieces: readonly ReadingPiece[] | undefined;
 };
 
 export type ExerciseItem =
   | { kind: "listenRepeat"; pauseMs: number }
   | { kind: "shadowing" }
-  | { kind: "dictation"; target: string; language: string }
+  | { kind: "dictation"; target: string; language: string; pieces: readonly ReadingPiece[] | undefined }
   | { kind: "cloze"; parts: ClozePart[]; language: string };
 
 /** What the learner gave: typed texts, or how they rated themselves. */
@@ -64,7 +65,7 @@ export type ExerciseAttempt = {
   /** The line as it was asked, so it can be asked again after the transcript changed. */
   sentence: Pick<
     PracticeSentence,
-    "text" | "language" | "pronunciation" | "translation" | "videoTitle" | "transcriptId" | "isSpokenInVideo"
+    "text" | "language" | "pieces" | "translation" | "videoTitle" | "transcriptId" | "isSpokenInVideo"
   >;
   kind: ExerciseKind;
   context: ExerciseContext;

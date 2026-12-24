@@ -43,7 +43,7 @@ import {
   TRANSCRIPT_STATUSES,
   type FailureCode,
 } from "./videoStudy.constants";
-import { SINTEL_ZH, SINTEL_ZH_TW, withIpa } from "./videoStudy.pronunciation.fixtures";
+import { SINTEL_JA, SINTEL_ZH, SINTEL_ZH_TW, withIpa } from "./videoStudy.pronunciation.fixtures";
 import type {
   CaptionTrack,
   GlossaryEntry,
@@ -312,11 +312,12 @@ const STUDY_TRACKS: CaptionTrack[] = [
   { id: "vi", language: CONTENT_LANGUAGES.VI, kind: TRACK_KINDS.TRANSLATED },
 ];
 
-/** Sintel also has two Chinese tracks, to show pinyin and zhuyin. */
+/** Sintel also has Chinese tracks, to show pinyin and zhuyin, and a Japanese one, to show kana. */
 const SINTEL_TRACKS: CaptionTrack[] = [
   ...STUDY_TRACKS,
   { id: "zh", language: CONTENT_LANGUAGES.ZH, kind: TRACK_KINDS.MANUAL },
   { id: "zh-TW", language: CONTENT_LANGUAGES.ZH_TW, kind: TRACK_KINDS.MANUAL },
+  { id: "ja", language: CONTENT_LANGUAGES.JA, kind: TRACK_KINDS.MANUAL },
 ];
 
 /** The mock backend's answer for each known video. Unknown ids fail, see `failureForVideoId`. */
@@ -339,6 +340,7 @@ export const VIDEO_FIXTURES: readonly TranscriptView[] = [
       vi: SINTEL_VI,
       zh: SINTEL_ZH,
       "zh-TW": SINTEL_ZH_TW,
+      ja: SINTEL_JA,
     },
     glossary: SINTEL_GLOSSARY,
   },

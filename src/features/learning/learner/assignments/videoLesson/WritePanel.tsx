@@ -35,7 +35,7 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
         <ExerciseView
           key={attempt}
           kind={EXERCISE_KINDS.DICTATION}
-          sentence={{ ...cue, language: lesson.language }}
+          sentence={{ ...cue, language: lesson.language, pieces: cue.pieces }}
           audio={{ play: (plays) => audio.play(cue, plays), rate: audio.rate }}
           onResult={(result) => {
             setMarked(true);

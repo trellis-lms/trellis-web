@@ -110,6 +110,9 @@ export function PracticeTab(props: Props) {
           videoId={videoId}
           sentences={props.savedSentences}
           audioOf={audioOf}
+          piecesOf={(sentence) =>
+            segments.find((candidate) => candidate.startMs === sentence.startMs)?.pieces
+          }
           onAnswered={(sentence, result) => {
             const at = segments.findIndex((candidate) => candidate.startMs === sentence.startMs);
             practice.record(practice.toSentence(sentence, Math.max(at, 0), sentence.translation), result);

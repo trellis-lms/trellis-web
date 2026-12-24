@@ -85,7 +85,10 @@
     "cardMade": "这个句子已加入闪卡复习，方便你再练习。"
   },
   "pronunciation": {
-    "label": "注音"
+    "label": "注音",
+    "preparing": "正在准备注音",
+    "uncertain": "这个读音不一定准确",
+    "uncertainNote": "“?”表示读音不一定准确，请再听一遍这句话。"
   },
   "readAloud": "视频说的是另一种语言，所以句子由浏览器朗读。"
 }

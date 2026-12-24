@@ -85,7 +85,10 @@
     "cardMade": "Câu này đã vào Ôn theo flashcard để bạn luyện lại."
   },
   "pronunciation": {
-    "label": "Phiên âm"
+    "label": "Phiên âm",
+    "preparing": "Đang chuẩn bị phiên âm",
+    "uncertain": "Cách đọc này chưa chắc đúng",
+    "uncertainNote": "Dấu ? là cách đọc chưa chắc đúng, hãy nghe lại câu đó."
   },
   "readAloud": "Video nói ngôn ngữ khác, nên câu được đọc bằng giọng của trình duyệt."
 }

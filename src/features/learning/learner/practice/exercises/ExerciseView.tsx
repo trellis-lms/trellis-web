@@ -23,10 +23,10 @@ export type ExerciseViewProps = Omit<ExerciseProps, "item"> & { kind: ExerciseKi
 
 /** Shows one sentence as the kind asked for. The video page and the review session both go through here. */
 export function ExerciseView({ kind, blanks, ...props }: ExerciseViewProps) {
-  const { text, startMs, endMs, language } = props.sentence;
+  const { text, startMs, endMs, language, pieces } = props.sentence;
   const item = useMemo(
-    () => buildExercise(kind, { text, startMs, endMs, language }, blanks),
-    [kind, text, startMs, endMs, language, blanks],
+    () => buildExercise(kind, { text, startMs, endMs, language, pieces }, blanks),
+    [kind, text, startMs, endMs, language, pieces, blanks],
   );
   switch (item.kind) {
     case EXERCISE_KINDS.LISTEN_REPEAT:
