@@ -35,7 +35,6 @@ import {
 import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import type { ReviewAction } from "@/entities/learning/review/review.types";
-import { hasCardReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
@@ -54,6 +53,7 @@ import { SentenceCardSections } from "../words/SentenceCardSections";
 import { TopicSelector } from "../words/topics/TopicSelector";
 import { useMoveToTopic } from "../words/topics/useMoveToTopic";
 import { CONFIRM_DIALOG_WIDTH, STATE_BADGES } from "../words/wordList.constants";
+import { useCardReading } from "@/features/learning/learner/practice/pronunciation/useCardReading";
 
 const NO_ATTEMPTS: readonly never[] = [];
 
@@ -137,6 +137,7 @@ function CardDetail({
     moveToTopic = useMoveToTopic(),
     toast = useAppToast();
   const card = toReviewCard(detail.card);
+  const reading = useCardReading(card.pronunciation, card.language);
   const logs = toReviewLogs(detail);
   // Only what the learner typed: a card reloaded after a change elsewhere never wipes their text.
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -237,9 +238,7 @@ function CardDetail({
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("frontFace")}</p>
               <p className="text-xl font-semibold break-words">{card.surface}</p>
-              {hasCardReadings(card.pronunciation) ? (
-                <p className="text-sm text-fg-muted">{card.pronunciation.join(" ")}</p>
-              ) : null}
+              {reading ? <p className="text-sm text-fg-muted">{reading}</p> : null}
             </div>
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("backFace")}</p>

@@ -15,7 +15,7 @@ import {
 import { clozeSentence } from "@/entities/learning/review/review.selectors";
 import type { CardKind, ReviewCard } from "@/entities/learning/review/review.types";
 import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "@/features/learning/shared/games/panelLook";
-import { hasCardReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { useCardReading } from "@/features/learning/learner/practice/pronunciation/useCardReading";
 import { speak } from "@/shared/lib/speech";
 import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -70,8 +70,9 @@ export function ReviewCardFace({
   const t = useTranslations("learnerReview.session"),
     tStates = useTranslations("learnerReview.states");
   const [showReadings] = usePronunciation(card.language);
-  const readingsExist = hasCardReadings(card.pronunciation);
-  const reading = showReadings && readingsExist ? card.pronunciation.join(" ") : null;
+  const cardReading = useCardReading(card.pronunciation, card.language);
+  const readingsExist = cardReading !== null;
+  const reading = showReadings ? cardReading : null;
   const cloze = clozeSentence(card);
   // A word can be saved without a sentence, so only sources that carry a sentence can be shown as one.
   const sentences = card.sources.filter((source) => source.text);

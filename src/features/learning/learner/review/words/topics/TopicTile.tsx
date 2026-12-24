@@ -52,7 +52,7 @@ export function TopicTile({ group, language }: { group: TopicGroup; language: st
               <span lang={card.language} className="block font-medium">
                 {card.surface}
               </span>
-              <WordReading pronunciation={card.pronunciation} />
+              <WordReading pronunciation={card.pronunciation} language={card.language} />
             </span>
             <span className="min-w-0 truncate text-fg-muted">{card.meaning}</span>
           </li>
