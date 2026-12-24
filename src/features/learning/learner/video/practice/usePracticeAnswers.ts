@@ -2,13 +2,20 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef } from "react";
-import type { PracticeAnswerBody } from "@/entities/learning/videoStudy/videoStudy.api";
+import { useInvalidateReview } from "@/entities/learning/review/review.queries";
+import type {
+  PracticeAnswerBody,
+  PracticeAnswerResponse,
+} from "@/entities/learning/videoStudy/videoStudy.api";
+import { PRACTICE_CONTEXTS } from "@/entities/learning/videoStudy/videoStudy.constants";
+import type { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
 import { videoPracticeHistoryApi } from "@/entities/learning/videoStudy/practice/videoPractice.api";
 import { PRACTICE_SEND_ATTEMPTS } from "@/entities/learning/videoStudy/practice/videoPractice.constants";
 import { videoPracticeKeys } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { isOutcomeUnknown } from "@/shared/hooks/useAttemptKey";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
+import { useLatest } from "@/shared/hooks/useLatest";
 import { randomId } from "@/shared/lib/id";
 
 /**
@@ -20,14 +27,11 @@ export const ANSWER_DEBOUNCE_MS = 800;
 const KEY_PREFIX = "answer-";
 
 export type PracticeAnswer = {
-  kind: PracticeAnswerBody["kind"];
+  /** What the exercise result puts on the wire: kind, answers, counts, score and any self-rating. */
+  fields: NonNullable<ReturnType<typeof practiceAnswerFields>>;
   segment: TranscriptSegment;
-  /** What the learner gave: the typed words, the typed sentence, or the rating. */
-  answers: string[];
-  correctCount: number;
-  totalCount: number;
-  /** 0..100. */
-  score: number;
+  /** The sentence's translation, kept on a sentence card the answer may make. */
+  translation: string;
 };
 
 /** An answer waiting to be sent; its key is minted once and travels with every send of it. */
@@ -43,10 +47,15 @@ type PendingAnswer = { body: PracticeAnswerBody; key: string; attempts: number }
  */
 export function usePracticeAnswers(context: {
   videoId: string;
+  videoTitle: string;
   transcriptId: string | undefined;
   language: string;
+  /** Called when a missed sentence has just become a review card. */
+  onSentenceCard?: () => void;
 }) {
   const queryClient = useQueryClient();
+  const invalidateReview = useInvalidateReview();
+  const onCardRef = useLatest(context.onSentenceCard);
   const pendingRef = useRef(new Map<string, PendingAnswer>());
   const hasLeftRef = useRef(false);
   // Set once the debounced flush exists: a retry needs it, and it needs `send`.
@@ -56,7 +65,12 @@ export function usePracticeAnswers(context: {
     (slot: string, answer: PendingAnswer, keepalive: boolean) => {
       videoPracticeHistoryApi
         .record(answer.body, answer.key, keepalive)
-        .then(() => queryClient.invalidateQueries({ queryKey: videoPracticeKeys.all }))
+        .then((saved: PracticeAnswerResponse) => {
+          void queryClient.invalidateQueries({ queryKey: videoPracticeKeys.all });
+          if (!saved.sentenceCard?.created) return;
+          void invalidateReview();
+          onCardRef.current?.();
+        })
         .catch((error: unknown) => {
           // A lost answer is not worth interrupting practice for. Only an unknown outcome is tried
           // again, with the same key, and never over a newer answer of the same exercise.
@@ -67,7 +81,7 @@ export function usePracticeAnswers(context: {
           retryRef.current();
         });
     },
-    [queryClient],
+    [queryClient, invalidateReview, onCardRef],
   );
 
   const flush = useDebouncedCallback(() => {
@@ -90,8 +104,8 @@ export function usePracticeAnswers(context: {
 
   return useCallback(
     (answer: PracticeAnswer) => {
-      if (!answer.answers.some((entry) => entry.trim().length > 0)) return;
-      const slot = `${answer.kind}:${answer.segment.startMs}`;
+      if (!answer.fields.answers.some((entry) => entry.trim().length > 0)) return;
+      const slot = `${answer.fields.kind}:${answer.segment.startMs}`;
       pendingRef.current.set(slot, {
         key: randomId(KEY_PREFIX),
         attempts: 0,
@@ -99,18 +113,17 @@ export function usePracticeAnswers(context: {
           videoId: context.videoId,
           transcriptId: context.transcriptId,
           language: context.language,
-          kind: answer.kind,
+          ...answer.fields,
           segmentStartMs: answer.segment.startMs,
           segmentEndMs: answer.segment.endMs,
           sentence: answer.segment.text,
-          answers: answer.answers,
-          correctCount: answer.correctCount,
-          totalCount: answer.totalCount,
-          score: answer.score,
+          context: PRACTICE_CONTEXTS.SELF_STUDY,
+          ...(context.videoTitle ? { videoTitle: context.videoTitle } : {}),
+          ...(answer.translation ? { translation: answer.translation } : {}),
         },
       });
       flush();
     },
-    [context.videoId, context.transcriptId, context.language, flush],
+    [context.videoId, context.videoTitle, context.transcriptId, context.language, flush],
   );
 }

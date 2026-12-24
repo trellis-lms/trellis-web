@@ -81,7 +81,8 @@
     "shaky": "Almost",
     "missed": "Not yet",
     "inReview": "This sentence is in Flashcard review and will be asked again.",
-    "openReview": "Open Flashcard review"
+    "openReview": "Open Flashcard review",
+    "cardMade": "This sentence is now in your flashcard review, so you can practise it again."
   },
   "pronunciation": {
     "label": "Pronunciation"

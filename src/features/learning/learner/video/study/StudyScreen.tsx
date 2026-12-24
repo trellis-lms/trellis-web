@@ -61,6 +61,7 @@ import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslatio
 import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { LOOP_FOREVER, useYouTubePlayer, type PlayerRange } from "../hooks/useYouTubePlayer";
+import { useSavedWords } from "../hooks/useSavedWords";
 import { useSavedSentences } from "../lesson/useSavedSentences";
 import type { VideoStudyPageProps } from "../pages/VideoStudyPage";
 import type { PracticeChoice, PracticeRound } from "../practice/practice.types";
@@ -168,7 +169,18 @@ export function StudyScreen({
     segments,
     translations,
   });
-  const saved = useSavedSentences(videoId);
+  const savedWords = useSavedWords({
+    videoId,
+    transcriptId,
+    language,
+    sessionWords: session.words,
+    saveToSession: actions.saveWord,
+  });
+  const saved = useSavedSentences(videoId, {
+    videoTitle: video?.source.title ?? "",
+    transcriptId,
+    isSpokenInVideo,
+  });
   const savedStartMs = useMemo(
     () => new Set(saved.sentences.map((sentence) => sentence.startMs)),
     [saved.sentences],
@@ -323,9 +335,6 @@ export function StudyScreen({
   const glossaryMeaning = selectedToken
     ? video?.glossary[selectedToken.text.toLocaleLowerCase()]?.[locale]
     : undefined;
-  const wordsState = session.words.some(
-    (word) => word.word === selectedToken?.text && word.startMs === popoverSegment?.startMs,
-  );
 
   const popoverContent =
     selectedToken && popoverSegment ? (
@@ -334,15 +343,11 @@ export function StudyScreen({
         word={selectedToken.text}
         sentence={popoverSegment.text}
         glossaryMeaning={glossaryMeaning}
-        isSaved={wordsState}
-        onSave={(meaning) =>
-          actions.saveWord({
-            word: selectedToken.text,
-            meaning,
-            sentence: popoverSegment.text,
-            startMs: popoverSegment.startMs,
-            endMs: popoverSegment.endMs,
-          })
+        isSaved={savedWords.isSaved(selectedToken.text, popoverSegment)}
+        isBusy={savedWords.isSaving}
+        onSave={(meaning) => savedWords.save(selectedToken.text, meaning, popoverSegment)}
+        onRemove={
+          savedWords.remove ? () => savedWords.remove?.(selectedToken.text, popoverSegment) : undefined
         }
         onNote={() => {
           setNoteSeed(selectedToken.text);
@@ -486,7 +491,7 @@ export function StudyScreen({
               shadowed={Object.keys(session.attempts).length}
               total={segments.length}
               dictationAccuracy={dictationAverage}
-              savedWords={session.words.length}
+              savedWords={savedWords.count}
               watchedMs={playback.watchedMs}
             />
           )}
