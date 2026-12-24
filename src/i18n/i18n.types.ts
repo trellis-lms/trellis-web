@@ -5,6 +5,7 @@ import type workbooks from "./messages/en/workbooks.json";
 import type richText from "./messages/en/richText.json";
 import type learnerReview from "./messages/en/learnerReview.json";
 import type selfStudy from "./messages/en/selfStudy.json";
+import type mistakes from "./messages/en/mistakes.json";
 import type { MessageKeys, NestedKeyOf } from "next-intl";
 import type account from "./messages/en/account.json";
 import type admin from "./messages/en/admin.json";
@@ -56,6 +57,7 @@ export type AppMessages = {
   videoLessons: typeof videoLessons;
   learnerReview: typeof learnerReview;
   selfStudy: typeof selfStudy;
+  mistakes: typeof mistakes;
   messaging: typeof messaging;
   notification: typeof notification;
   learning: typeof learning;

@@ -24,6 +24,7 @@ export {
   BookmarkPlus,
   BookOpen,
   BookOpenCheck,
+  BookX,
   Brain,
   Briefcase,
   Calendar,

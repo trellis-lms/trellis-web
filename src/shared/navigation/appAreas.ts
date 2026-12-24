@@ -97,6 +97,12 @@ export const APP_AREAS: readonly AreaDef[] = [
             alsoMatches: [LEARNING_ROUTES.reviewSession()],
           },
           {
+            labelKey: "mistakes",
+            href: LEARNING_ROUTES.mistakes,
+            icon: "bookX",
+            matchDescendants: true,
+          },
+          {
             labelKey: "selfStudy",
             href: LEARNING_ROUTES.practice,
             icon: "notebookPen",

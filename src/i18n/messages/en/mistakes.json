@@ -1,0 +1,135 @@
+{
+  "title": "Mistakes",
+  "description": "Questions you have got wrong in exams, videos and your own practice sets. Answer one correctly once and it is marked as corrected.",
+  "loading": "Opening your mistakes",
+  "unavailable": "Mistakes are not available",
+  "unavailableNote": "Sign in with a student account to see the questions you have got wrong.",
+  "practise": "{count, plural, one {Practise # question again} other {Practise # questions again}}",
+  "withheld": "{count, plural, one {# question cannot be added yet because your teacher keeps its answer hidden.} other {# questions cannot be added yet because your teacher keeps their answers hidden.}}",
+  "resultOnly": "{count, plural, one {# matching or ordering question you got wrong can only be viewed on the Results page.} other {# matching or ordering questions you got wrong can only be viewed on the Results page.}}",
+  "sources": { "exam": "Exams", "video": "Videos", "ownSet": "Practice sets" },
+  "kinds": {
+    "single": "Single answer",
+    "multiple": "Multiple answers",
+    "trueFalse": "True / False",
+    "statements": "True / False statements",
+    "fillBlank": "Fill in the answer",
+    "essay": "Essay",
+    "listenRepeat": "Listen and repeat",
+    "shadowing": "Shadowing",
+    "dictation": "Dictation",
+    "cloze": "Fill in the missing words"
+  },
+  "overview": {
+    "label": "Mistakes overview",
+    "open": "still wrong",
+    "progressLabel": "Questions corrected",
+    "fixed": "Corrected {fixed}/{total, plural, one {# question} other {# questions}}",
+    "sourceCount": "Still wrong {open} · Corrected {fixed}"
+  },
+  "states": { "open": "Still wrong ({count})", "fixed": "Corrected ({count})", "all": "All ({count})" },
+  "sorts": { "recent": "Recently missed", "mostMissed": "Most often missed" },
+  "filters": {
+    "state": "Question status",
+    "search": "Search questions",
+    "searchPlaceholder": "Question text or title",
+    "origin": "Exam, set or video",
+    "allOrigins": "All",
+    "sort": "Sort"
+  },
+  "group": {
+    "formerClass": "Former class",
+    "open": { "exam": "View your paper", "ownSet": "Open practice set", "video": "Open video" },
+    "retry": "{count, plural, one {Practise # question again} other {Practise # questions again}}"
+  },
+  "row": {
+    "fixed": "Corrected",
+    "misses": "{count, plural, one {Missed # time} other {Missed # times}}",
+    "fixedAt": "Corrected {time}",
+    "sentenceAt": "Sentence at {time}",
+    "meaning": "Meaning: {text}",
+    "yourAnswer": "Your answer:",
+    "selfRated": "You rated yourself as not yet able to say this sentence.",
+    "rightAnswer": "Correct answer:",
+    "noExplanation": "This question has no explanation yet.",
+    "alsoIn": "Also missed in: {names}",
+    "retry": "Try again",
+    "showAnswer": "Show answer",
+    "hideAnswer": "Hide answer",
+    "watch": "Watch this part again"
+  },
+  "answer": { "true": "True", "false": "False", "blank": "Left blank" },
+  "rail": {
+    "kindsTitle": "Question types you miss most",
+    "kindsNote": "Counted over every wrong answer recorded here.",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "fixedTitle": "Recently corrected",
+    "fixedNone": "Nothing corrected yet. Try one question again to start."
+  },
+  "empty": {
+    "title": "No mistakes yet",
+    "note": "When you get a question wrong in a released exam, a video exercise or one of your practice sets, it is kept here so you can try it again.",
+    "assignments": "View assignments",
+    "video": "Practise with a video"
+  },
+  "noMatch": {
+    "title": "No question matches",
+    "note": "Try other words or remove some filters.",
+    "clear": "Clear filters"
+  },
+  "allFixed": {
+    "title": "Nothing left to correct here",
+    "note": "You have corrected every question in this part.",
+    "show": "View corrected questions"
+  },
+  "noneFixed": {
+    "title": "Nothing corrected here yet",
+    "note": "Answer a question you still have wrong correctly and it moves here."
+  },
+  "practice": {
+    "metaTitle": "Practise mistakes",
+    "title": "Practise mistakes",
+    "count": "{count, plural, one {# question} other {# questions}}",
+    "leave": "Leave",
+    "progress": "Question {number}/{total}",
+    "progressLabel": "Questions done",
+    "fixedSoFar": "{count, plural, one {# question corrected} other {# questions corrected}}",
+    "pickAll": "Select every correct answer",
+    "typeAnswer": "Your answer",
+    "check": "Answer",
+    "giveUp": "I don't remember, show the answer",
+    "notYet": "Not yet",
+    "gotIt": "Remembered",
+    "next": "Next question",
+    "finish": "View summary",
+    "right": "Correct",
+    "wrong": "Not quite",
+    "rightNote": "This question is now marked as corrected.",
+    "shakyNote": "Almost there. Get the whole sentence right to mark it as corrected.",
+    "wrongNote": "This question stays here so you can try it again.",
+    "marks": { "right": "Correct answer", "wrong": "Wrong" },
+    "moment": "Moment in the video",
+    "lastMissed": "Last missed",
+    "saveFailed": "Your answer was not saved. Please try again.",
+    "empty": {
+      "title": "No question to practise again",
+      "note": "Every question in this part has been corrected."
+    },
+    "summary": {
+      "title": "You corrected {fixed}/{total, plural, one {# question} other {# questions}}",
+      "missedNote": "Try the ones you missed again while the explanations are fresh.",
+      "cleanNote": "You got nothing wrong in this round.",
+      "fixed": "Corrected now",
+      "missed": "Still wrong",
+      "left": "Left to correct",
+      "retryMissed": "Retry the {count} you missed",
+      "continue": "{count, plural, one {Practise # more question} other {Practise # more questions}}",
+      "back": "Back to Mistakes"
+    }
+  },
+  "result": {
+    "title": "{count, plural, one {# wrong question from this paper is in Mistakes} other {# wrong questions from this paper are in Mistakes}}",
+    "note": "Try them again to correct them one by one. Your exam score does not change.",
+    "open": "Open Mistakes"
+  }
+}

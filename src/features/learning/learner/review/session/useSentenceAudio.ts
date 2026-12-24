@@ -2,8 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import type { ReviewCard } from "@/entities/learning/review/review.types";
-import { REVIEW_SESSION_PATH } from "@/shared/constants/youtube.constants";
+import { MISTAKE_PRACTICE_PATH, REVIEW_SESSION_PATH } from "@/shared/constants/youtube.constants";
 import { speak, stopSpeaking } from "@/shared/lib/speech";
 import { useYouTubePlayer } from "../../video/hooks/useYouTubePlayer";
 
@@ -12,20 +11,36 @@ const PLAYER_TIMEOUT_MS = 8_000;
 const NAVIGATION_ENTRY = "navigation";
 const PLAY_ONCE = 1;
 
+/** The session pages whose document carries the player's security headers. */
+const PLAYER_PATHS = [REVIEW_SESSION_PATH, MISTAKE_PRACTICE_PATH];
+
+/** One sentence to be heard: its moment in a video, and the words for the browser's voice. */
+export type SpokenLine = {
+  videoId: string;
+  startMs: number;
+  endMs: number;
+  /** False when the video's sound is not this sentence. */
+  isSpokenInVideo: boolean;
+  text: string;
+  language: string;
+};
+
 const subscribe = () => () => {};
 
 /** A page reached by client-side navigation keeps the first document's policy, which blocks the player. */
 function documentAllowsPlayer(): boolean {
   const entry = performance.getEntriesByType(NAVIGATION_ENTRY)[0];
-  return entry !== undefined && new URL(entry.name).pathname.endsWith(REVIEW_SESSION_PATH);
+  if (entry === undefined) return false;
+  const { pathname } = new URL(entry.name);
+  return PLAYER_PATHS.some((path) => pathname.endsWith(path));
 }
 
-/** Plays the sentence of a card: its own moment of the video, else the browser's voice. */
-export function useSentenceAudio(card: ReviewCard) {
+/** Plays a sentence: its own moment of the video, else the browser's voice. Null stays silent. */
+export function useSentenceAudio(line: SpokenLine | null) {
   const t = useTranslations("videoStudy");
   const isAllowed = useSyncExternalStore(subscribe, documentAllowsPlayer, () => false);
   const [hasTimedOut, setTimedOut] = useState(false);
-  const source = isAllowed && card.sentence?.isSpokenInVideo ? card.sentence : null;
+  const source = isAllowed && line?.isSpokenInVideo ? line : null;
   const homeRange = source ? { startMs: source.startMs, endMs: source.endMs, plays: PLAY_ONCE } : undefined;
   const { containerRef, state, controls } = useYouTubePlayer(source?.videoId, t("player.label"), {
     hidesCaptions: true,
@@ -48,7 +63,7 @@ export function useSentenceAudio(card: ReviewCard) {
     isWaiting,
     play: () => {
       if (usesVideo && homeRange) controls.playRange(homeRange);
-      else speak(card.surface, card.language);
+      else if (line) speak(line.text, line.language);
     },
   };
 }

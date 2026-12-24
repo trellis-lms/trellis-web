@@ -37,6 +37,8 @@ export const VIDEO_STUDY_PATH_SEGMENT = "video";
 export const VIDEO_LESSON_PATH = "learn/assignments/video";
 /** The review session plays the moment of the video a sentence card came from; the same rule applies. */
 export const REVIEW_SESSION_PATH = "learn/review/session";
+/** Practising mistakes replays the moment of the video a missed sentence came from; the same rule applies. */
+export const MISTAKE_PRACTICE_PATH = "learn/mistakes/practice";
 /** The page where a teacher checks a lesson against its video; the same rule applies. */
 export const VIDEO_LESSON_EDITOR_PATH = "studio/video-lessons/:lessonId/edit";
 
