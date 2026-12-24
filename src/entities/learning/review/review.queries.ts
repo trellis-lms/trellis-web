@@ -11,7 +11,7 @@ import {
   type WireCardAction,
   type WireTopic,
 } from "./review.api";
-import { FORECAST_DAYS } from "./review.constants";
+import { FORECAST_DAYS, NO_BATCH } from "./review.constants";
 
 const QUEUE_SEGMENT = "queue";
 
@@ -21,6 +21,7 @@ export const reviewKeys = {
   learner: (userId: string) => [...reviewKeys.all, userId] as const,
   queue: (userId: string, query: QueueQuery, batch: number) =>
     [...reviewKeys.learner(userId), QUEUE_SEGMENT, query, batch] as const,
+  today: (userId: string) => [...reviewKeys.learner(userId), "today"] as const,
   settings: (userId: string) => [...reviewKeys.learner(userId), "settings"] as const,
   cards: (userId: string, query: CardListQuery) => [...reviewKeys.learner(userId), "cards", query] as const,
   card: (userId: string, id: string) => [...reviewKeys.learner(userId), "card", id] as const,
@@ -59,11 +60,24 @@ export function useReviewQueue(query: QueueQuery, batch: number) {
   return useQuery({
     queryKey: reviewKeys.queue(userId, query, batch),
     queryFn: ({ signal }) => reviewApi.queue(query, signal),
-    enabled: Boolean(userId),
+    enabled: Boolean(userId) && batch !== NO_BATCH,
     staleTime: Infinity,
     gcTime: 0,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+  });
+}
+
+/**
+ * What waits today, for the screens that show its counts. Kept apart from a session's batches, so a
+ * card that is paused or deleted moves these figures and leaves a running session alone.
+ */
+export function useReviewToday() {
+  const userId = useLearnerKey();
+  return useQuery({
+    queryKey: reviewKeys.today(userId),
+    queryFn: ({ signal }) => reviewApi.queue({}, signal),
+    enabled: Boolean(userId),
   });
 }
 

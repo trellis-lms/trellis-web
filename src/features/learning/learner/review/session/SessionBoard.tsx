@@ -18,6 +18,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useLatest } from "@/shared/hooks/useLatest";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
 import { stopSpeaking } from "@/shared/lib/speech";
+import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CircleCheck, RotateCcw } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { useWindowKeys } from "./useWindowKeys";
@@ -141,6 +142,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
         homeLabel={homeLabel}
       />
     );
+  else if (session.failure) board = <ErrorState {...session.failure} />;
   else if (session.isBusy && !card) board = <CardSkeleton />;
   else if (session.empty || !card || !kind || !previews)
     board = (

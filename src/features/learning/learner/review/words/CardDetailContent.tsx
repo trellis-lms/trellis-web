@@ -27,6 +27,7 @@ import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronuncia
 import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES, REVIEW_TOPIC_PARAM } from "@/shared/constants/routes/learning.routes";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime } from "@/shared/lib/format";
 import { ArrowLeft, ExternalLink } from "@/ui/icons/lucide";
 import { RATING_BADGES } from "../home/reviewHome.constants";
@@ -112,7 +113,8 @@ function CardDetail({
     router = useRouter(),
     intervalText = useIntervalText(),
     tTopics = useTranslations("learnerReview.topics"),
-    moveToTopic = useMoveToTopic();
+    moveToTopic = useMoveToTopic(),
+    toast = useAppToast();
   const { preview, store, learnerId, now, zone } = learner;
   const card = findReviewCard(store, learnerId, cardId);
   const [meaning, setMeaning] = useState(card?.meaning ?? "");
@@ -153,6 +155,17 @@ function CardDetail({
               preview.actOnCard(card.id, suspended ? REVIEW_ACTIONS.RESUME : REVIEW_ACTIONS.SUSPEND)
             }
           />
+          {suspended ? null : (
+            <Button
+              size="sm"
+              variant="secondary"
+              label={t("bury")}
+              onClick={() => {
+                preview.actOnCard(card.id, REVIEW_ACTIONS.BURY);
+                toast({ body: t("buried") });
+              }}
+            />
+          )}
           <Button
             size="sm"
             variant="secondary"

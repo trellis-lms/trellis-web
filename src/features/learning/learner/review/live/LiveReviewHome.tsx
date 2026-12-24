@@ -14,16 +14,18 @@ import {
 import {
   useReviewDecks,
   useReviewForecast,
-  useReviewQueue,
   useReviewSettings,
+  useReviewToday,
   useReviewTotals,
   useSaveReviewSettings,
 } from "@/entities/learning/review/review.queries";
 import { studyDayStart } from "@/entities/learning/review/review.selectors";
 import type { ReviewOverview } from "@/entities/learning/review/review.types";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { useAppToast } from "@/shared/hooks/useAppToast";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { DeckList } from "../home/DeckList";
 import { ForecastChart } from "../home/ForecastChart";
 import { ProgressBlock } from "../home/ProgressBlock";
@@ -42,7 +44,6 @@ const ReviewSettingsDialog = dynamic(
 const SECONDS_PER_MINUTE = 60;
 /** The guide is shown by itself once per browser; the server does not keep that flag. */
 const GUIDE_SEEN_KEY = "trellis.reviewGuideSeen";
-const WHOLE_DAY = {};
 
 function readGuideSeen(): boolean {
   try {
@@ -59,9 +60,10 @@ function readGuideSeen(): boolean {
  */
 export function LiveReviewHome() {
   const t = useTranslations("learnerReview"),
-    tRoot = useTranslations();
+    tRoot = useTranslations(),
+    toast = useAppToast();
   const zone = viewerTimeZone();
-  const queue = useReviewQueue(WHOLE_DAY, 0);
+  const queue = useReviewToday();
   const totals = useReviewTotals();
   const decks = useReviewDecks();
   const forecast = useReviewForecast(FORECAST_DAYS);
@@ -76,6 +78,14 @@ export function LiveReviewHome() {
   const failed = queries.find((query) => query.isError);
   const total = totals.data?.total ?? 0;
   const showTour = tourOpen || (total > 0 && !guideSeen);
+
+  async function openSettings() {
+    if (!settings.data && (await settings.refetch()).isError) {
+      toast({ body: t("live.settingsFailed"), tone: TOAST_TONES.ERROR });
+      return;
+    }
+    setSettingsOpen(true);
+  }
 
   function closeTour() {
     setTourOpen(false);
@@ -139,7 +149,7 @@ export function LiveReviewHome() {
           setTourStep(0);
           setTourOpen(true);
         }}
-        onSettings={() => setSettingsOpen(true)}
+        onSettings={() => void openSettings()}
       />
       {body}
       {settingsOpen && settings.data ? (

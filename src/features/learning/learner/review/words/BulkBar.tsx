@@ -48,6 +48,7 @@ export function BulkBar({ count, canMove, decks, onAction, onMove, onTopic, onCl
         label={t("resume")}
         onClick={() => onAction(REVIEW_ACTIONS.RESUME)}
       />
+      <Button size="sm" variant="secondary" label={t("bury")} onClick={() => onAction(REVIEW_ACTIONS.BURY)} />
       <Button
         size="sm"
         variant="secondary"

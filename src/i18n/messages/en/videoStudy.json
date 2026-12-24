@@ -314,6 +314,7 @@
   "words": {
     "emptyTitle": "No saved words yet",
     "emptyDescription": "Click a word in the transcript and choose Save word. It is kept with its sentence and timestamp while this page is open.",
+    "emptyKeptDescription": "Click a word in the transcript and choose Save word. It is kept with its sentence and timestamp, and joins your review.",
     "count": "{count, plural, one {# word} other {# words}}",
     "review": "Flashcard review",
     "noMeaning": "No meaning written",
@@ -445,5 +446,6 @@
   "savedSentences": {
     "kept": "You missed this sentence, so it stays for review. You can turn off automatic sentence cards in the review settings.",
     "saveFailed": "That change to the sentence could not be saved. Please try again."
-  }
+  },
+  "untitled": "Untitled video"
 }

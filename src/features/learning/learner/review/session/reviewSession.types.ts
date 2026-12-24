@@ -42,6 +42,8 @@ export type SessionModel = {
   moreToday: number;
   moreElsewhere: number;
   now: string;
+  /** Set when the batch could not be read; already translated. */
+  failure: { title: string; description: string; retryLabel: string; onRetry: () => void } | null;
   /** Already translated; for what the backend says that the store never does (a card changed elsewhere). */
   notice: string | null;
   /** True while a batch or an answer is on its way. */

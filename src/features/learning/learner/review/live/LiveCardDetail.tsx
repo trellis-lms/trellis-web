@@ -67,6 +67,9 @@ import { CONFIRM_DIALOG_WIDTH, STATE_BADGES } from "../words/wordList.constants"
 const HISTORY_PAGE_SIZE = 8;
 const NO_ATTEMPTS: readonly never[] = [];
 
+/** Text not saved yet, and the version of the card it was typed over. */
+type Draft = { meaning?: string; note?: string; version?: number };
+
 /** One card on the backend: both faces, its meaning and note to edit, its sentences and every answer. */
 export function LiveCardDetail({ cardId }: { cardId: string }) {
   const t = useTranslations("learnerReview.card"),
@@ -120,12 +123,7 @@ export function LiveCardDetail({ cardId }: { cardId: string }) {
       </div>
     );
   return detail.data ? (
-    <CardDetail
-      key={`${detail.data.card.id}:${detail.data.card.version}`}
-      detail={detail.data}
-      back={back}
-      listHref={listHref}
-    />
+    <CardDetail key={detail.data.card.id} detail={detail.data} back={back} listHref={listHref} />
   ) : null;
 }
 
@@ -153,8 +151,10 @@ function CardDetail({
     toast = useAppToast();
   const card = toReviewCard(detail.card);
   const logs = toReviewLogs(detail);
-  const [meaning, setMeaning] = useState(card.meaning);
-  const [note, setNote] = useState(card.note);
+  // Only what the learner typed: a card reloaded after a change elsewhere never wipes their text.
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const meaning = draft?.meaning ?? card.meaning;
+  const note = draft?.note ?? card.note;
   const [confirming, setConfirming] = useState(false);
   const edit = useEditReviewCard(),
     act = useCardAction(),
@@ -165,10 +165,42 @@ function CardDetail({
   const editCode = edit.error instanceof ApiError ? edit.error.code : null;
   const zone = viewerTimeZone();
 
+  function type(text: Pick<Draft, "meaning"> | Pick<Draft, "note">) {
+    setDraft((previous) => ({ version: card.revision, ...previous, ...text }));
+  }
+
+  // Saving again is then the learner's choice: they were told of a change elsewhere, or made it here.
+  const rebaseDraft = () =>
+    setDraft((previous) => (previous ? { ...previous, version: undefined } : previous));
+
+  function save() {
+    edit.mutate(
+      {
+        id: card.id,
+        meaning: meaning.trim(),
+        note: note.trim(),
+        version: draft?.version ?? card.revision,
+      },
+      {
+        onSuccess: () => setDraft(null),
+        onError: (error) => {
+          if (error instanceof ApiError && error.code === REVIEW_ERROR_CODES.CARD_VERSION_MISMATCH)
+            rebaseDraft();
+        },
+      },
+    );
+  }
+
   function apply(action: ReviewAction, onDone?: () => void) {
     act.mutate(
       { cardIds: [card.id], action: toWireAction(action) },
-      { onSuccess: onDone, onError: () => toast({ body: tLive("actionFailed"), tone: TOAST_TONES.ERROR }) },
+      {
+        onSuccess: () => {
+          rebaseDraft();
+          onDone?.();
+        },
+        onError: () => toast({ body: tLive("actionFailed"), tone: TOAST_TONES.ERROR }),
+      },
     );
   }
 
@@ -193,6 +225,15 @@ function CardDetail({
             isDisabled={act.isPending}
             onClick={() => apply(suspended ? REVIEW_ACTIONS.RESUME : REVIEW_ACTIONS.SUSPEND)}
           />
+          {suspended ? null : (
+            <Button
+              size="sm"
+              variant="secondary"
+              label={t("bury")}
+              isDisabled={act.isPending}
+              onClick={() => apply(REVIEW_ACTIONS.BURY, () => toast({ body: t("buried") }))}
+            />
+          )}
           <Button
             size="sm"
             variant="secondary"
@@ -237,7 +278,7 @@ function CardDetail({
                   label={tTopics("label")}
                   placeholder={tTopics("choose")}
                   value={card.topic}
-                  onChange={(topic) => moveToTopic([card.id], topic)}
+                  onChange={(topic) => moveToTopic([card.id], topic, rebaseDraft)}
                 />
                 <p className="text-xs text-fg-muted">
                   {!card.topic
@@ -251,7 +292,7 @@ function CardDetail({
             <TextInput
               label={t("meaning")}
               value={meaning}
-              onChange={setMeaning}
+              onChange={(text) => type({ meaning: text })}
               autoComplete="off"
               isRequired
             />
@@ -259,7 +300,7 @@ function CardDetail({
               label={t("note")}
               placeholder={t("notePlaceholder")}
               value={note}
-              onChange={setNote}
+              onChange={(text) => type({ note: text })}
               isOptional
             />
             {edit.isError ? (
@@ -275,14 +316,7 @@ function CardDetail({
                 label={t("save")}
                 isLoading={edit.isPending}
                 isDisabled={!changed || !meaning.trim()}
-                onClick={() =>
-                  edit.mutate({
-                    id: card.id,
-                    meaning: meaning.trim(),
-                    note: note.trim(),
-                    version: card.revision,
-                  })
-                }
+                onClick={save}
               />
             </span>
           </section>

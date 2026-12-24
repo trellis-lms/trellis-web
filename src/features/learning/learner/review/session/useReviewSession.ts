@@ -234,6 +234,7 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
     undo,
     nextBatch,
     now,
+    failure: null,
     notice: null,
     isBusy: false,
   };

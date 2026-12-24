@@ -314,6 +314,7 @@
   "words": {
     "emptyTitle": "Chưa lưu từ nào",
     "emptyDescription": "Bấm vào một từ trong lời thoại rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian khi trang này còn mở.",
+    "emptyKeptDescription": "Bấm vào một từ trong lời thoại rồi chọn Lưu từ. Từ được giữ cùng câu và mốc thời gian, và vào lịch ôn của bạn.",
     "count": "{count} từ",
     "review": "Ôn theo flashcard",
     "noMeaning": "Chưa ghi nghĩa",
@@ -445,5 +446,6 @@
   "savedSentences": {
     "kept": "Câu này bạn làm chưa đúng nên được giữ lại để ôn. Bạn có thể tắt thẻ câu tự động trong cài đặt ôn tập.",
     "saveFailed": "Chưa lưu được thay đổi cho câu này. Hãy thử lại."
-  }
+  },
+  "untitled": "Video chưa có tên"
 }

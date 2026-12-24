@@ -13,7 +13,9 @@ const backend = process.env.TRELLIS_BACKEND_DIR
   ? pathToFileURL(resolve(process.env.TRELLIS_BACKEND_DIR) + "/")
   : new URL("../../trellis-backend/", import.meta.url);
 const VECTORS_PATH = "contracts/testdata/fsrs-6.json";
-const pkg = JSON.parse(await readFile(new URL("../node_modules/ts-fsrs/package.json", import.meta.url), "utf8"));
+const pkg = JSON.parse(
+  await readFile(new URL("../node_modules/ts-fsrs/package.json", import.meta.url), "utf8"),
+);
 
 // The same values as FSRS_SETTINGS in src/entities/learning/review/review.constants.ts; the vitest
 // case over this file runs the app's own scheduler, so a drift between the two fails there.
@@ -36,7 +38,12 @@ const MAX_GAP_MS = 400 * MS_PER_DAY;
 
 const RATINGS = { AGAIN: Rating.Again, HARD: Rating.Hard, GOOD: Rating.Good, EASY: Rating.Easy };
 const RATING_NAMES = Object.keys(RATINGS);
-const STATE_NAMES = { [State.New]: "NEW", [State.Learning]: "LEARNING", [State.Review]: "REVIEW", [State.Relearning]: "RELEARNING" };
+const STATE_NAMES = {
+  [State.New]: "NEW",
+  [State.Learning]: "LEARNING",
+  [State.Review]: "REVIEW",
+  [State.Relearning]: "RELEARNING",
+};
 
 const scheduler = await DefaultScheduler(PARAMETERS);
 
@@ -52,7 +59,8 @@ function mulberry32(seed) {
 const random = mulberry32(SEED);
 const pick = (items) => items[Math.floor(random() * items.length)];
 // Gaps spread evenly on a log scale, so seconds, hours and months all occur.
-const gap = () => Math.round(Math.exp(Math.log(MIN_GAP_MS) + random() * (Math.log(MAX_GAP_MS) - Math.log(MIN_GAP_MS))));
+const gap = () =>
+  Math.round(Math.exp(Math.log(MIN_GAP_MS) + random() * (Math.log(MAX_GAP_MS) - Math.log(MIN_GAP_MS))));
 
 function toSchedule(card) {
   return {
@@ -118,10 +126,12 @@ for (const rating of RATING_NAMES) {
 {
   const { card, at } = reached(["GOOD", "GOOD", "GOOD", "GOOD"]);
   const due = card.dueAt.getTime();
-  cases.push(run("a lapse into relearning, then back", card, [
-    { rating: "AGAIN", at: due },
-    { rating: "GOOD", at: due + 10 * 60_000 },
-  ]));
+  cases.push(
+    run("a lapse into relearning, then back", card, [
+      { rating: "AGAIN", at: due },
+      { rating: "GOOD", at: due + 10 * 60_000 },
+    ]),
+  );
   cases.push(run("an early review", card, [{ rating: "GOOD", at: Math.round((at + due) / 2) }]));
   cases.push(run("a long overdue card", card, [{ rating: "GOOD", at: due + 200 * MS_PER_DAY }]));
   for (const rating of RATING_NAMES) {
@@ -192,11 +202,15 @@ if (process.argv.includes("--check")) {
       maxBuffer: 16 * 1024 * 1024,
     });
   } catch (cause) {
-    throw new Error("Cannot read " + VECTORS_PATH + " at " + schemaRevision + " in " + fileURLToPath(backend), {
-      cause,
-    });
+    throw new Error(
+      "Cannot read " + VECTORS_PATH + " at " + schemaRevision + " in " + fileURLToPath(backend),
+      {
+        cause,
+      },
+    );
   }
-  if (pinned !== text) throw new Error("Stale FSRS vectors: the backend copy differs from ts-fsrs " + pkg.version);
+  if (pinned !== text)
+    throw new Error("Stale FSRS vectors: the backend copy differs from ts-fsrs " + pkg.version);
 } else {
   await writeFile(new URL(VECTORS_PATH, backend), text);
 }

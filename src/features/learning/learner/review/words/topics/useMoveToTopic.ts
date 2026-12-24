@@ -18,11 +18,17 @@ export function useMoveToTopic() {
   const moved = (count: number, topic: WordTopic) =>
     toast({ body: t("moved", { count, topic: t(`names.${topic}`) }) });
   const failed = () => toast({ body: t("moveFailed"), tone: TOAST_TONES.ERROR });
-  return (cardIds: readonly string[], topic: WordTopic) => {
+  return (cardIds: readonly string[], topic: WordTopic, onMoved?: () => void) => {
     if (!isReviewMocked()) {
       setTopic.mutate(
         { cardIds, topic: toWireTopic(topic) },
-        { onSuccess: () => moved(cardIds.length, topic), onError: failed },
+        {
+          onSuccess: () => {
+            moved(cardIds.length, topic);
+            onMoved?.();
+          },
+          onError: failed,
+        },
       );
       return;
     }

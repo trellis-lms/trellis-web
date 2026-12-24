@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import {
   LEARN_AHEAD_MINUTES,
   MS_PER_MINUTE,
+  NO_BATCH,
   REVIEW_ERROR_CODES,
   REVIEW_RATINGS,
   REVIEW_STATES,
@@ -24,6 +25,7 @@ import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/vi
 import { PRACTICE_CONTEXTS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { ApiError } from "@/shared/api/apiError";
+import { getApiErrorMessage } from "@/shared/api/errors";
 import { randomId } from "@/shared/lib/id";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "../session/reviewSession.constants";
 import type { SessionModel, SessionScope } from "../session/reviewSession.types";
@@ -52,12 +54,10 @@ type LiveState = {
   busy: boolean;
 };
 
-const NOT_LOADED = -1;
-
 function emptyState(batch: number): LiveState {
   return {
     batch,
-    loaded: NOT_LOADED,
+    loaded: NO_BATCH,
     queue: [],
     started: [],
     cards: {},
@@ -103,7 +103,8 @@ const WHOLE_DAY: QueueQuery = {};
  * once; a card answered meanwhile on another device is read again and the learner is told.
  */
 export function useLiveReviewSession(scope: SessionScope): SessionModel {
-  const t = useTranslations("learnerReview.live");
+  const t = useTranslations("learnerReview.live"),
+    tRoot = useTranslations();
   const invalidate = useInvalidateReview();
   // Random, not useId: that repeats on the next visit, and a repeated client id reads as a retry.
   const [sessionId] = useState(() => randomId(SESSION_PREFIX));
@@ -114,8 +115,8 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
   const finished = state.loaded === state.batch && state.queue.length === 0 && state.answered.length > 0;
   const isEmpty = state.loaded === state.batch && state.queue.length === 0 && state.answered.length === 0;
   // What waits after this batch, read only once it is done: the next batch, and the rest of the day.
-  const next = useReviewQueue({ ...query, extraNew: false }, finished ? state.batch + 1 : NOT_LOADED);
-  const rest = useReviewQueue(WHOLE_DAY, (finished || isEmpty) && isScoped ? state.batch + 1 : NOT_LOADED);
+  const next = useReviewQueue({ ...query, extraNew: false }, finished ? state.batch + 1 : NO_BATCH);
+  const rest = useReviewQueue(WHOLE_DAY, (finished || isEmpty) && isScoped ? state.batch + 1 : NO_BATCH);
 
   // A new batch arrived: adopt it. Setting state while rendering is React's way to reset on new data.
   if (queue.data && state.loaded !== state.batch) {
@@ -207,7 +208,8 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
 
   function rate(rating: ReviewRating) {
     if (!wire || !previews || !state.revealed || state.busy || !ratings.includes(rating)) return;
-    const clientReviewId = `${sessionId}:${state.serial}`;
+    // The server takes 1 to 64 letters, digits, "-" or "_" as the id.
+    const clientReviewId = `${sessionId}-${state.serial}`;
     const durationMs = Math.min(Date.now() - state.shownAt, MAX_ANSWER_MS);
     const before = toReviewCard(wire).state;
     setState({ ...state, busy: true, notice: null });
@@ -307,7 +309,16 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
     moreToday: next.data?.batch.length ?? 0,
     moreElsewhere: rest.data?.batch.length ?? 0,
     now: new Date(state.shownAt).toISOString(),
-    notice: queue.isError ? t("loadFailed") : state.notice,
+    failure:
+      queue.isError && !queue.data
+        ? {
+            title: t("loadFailed"),
+            description: getApiErrorMessage(queue.error, tRoot),
+            retryLabel: t("retry"),
+            onRetry: () => void queue.refetch(),
+          }
+        : null,
+    notice: state.notice,
     isBusy: queue.isPending || state.loaded !== state.batch,
     reveal,
     setTyped,

@@ -21,7 +21,7 @@ import {
   useCardAction,
   useReviewCards,
   useReviewDecks,
-  useReviewQueue,
+  useReviewToday,
   useReviewTopics,
   useReviewTotals,
 } from "@/entities/learning/review/review.queries";
@@ -68,7 +68,6 @@ const VIEWS = { TOPICS: "topics", LIST: "list" } as const;
 const LIST_PAGE = 20;
 /** The board lists unsorted words and search hits from one read each; it pages them itself. */
 const BOARD_READ = 100;
-const WHOLE_DAY = {};
 
 /** The learner's words and sentences on the backend, by topic or as one list read in pages. */
 export function LiveWordList() {
@@ -83,7 +82,7 @@ export function LiveWordList() {
   const topic = isTopicFilter(param) ? param : "";
   const isList = Boolean(topic) || params.get(REVIEW_VIEW_PARAM) === REVIEW_VIEW_LIST;
   const totals = useReviewTotals();
-  const queue = useReviewQueue(WHOLE_DAY, 0);
+  const queue = useReviewToday();
   const hasCards = (totals.data?.total ?? 0) > 0;
 
   let body;

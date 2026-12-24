@@ -162,7 +162,7 @@ export function StudyScreen({
   const { session, ...actions } = useVideoStudySession();
   const practice = useSentencePractice({
     videoId,
-    videoTitle: video?.source.title || videoId,
+    videoTitle: video?.source.title ?? "",
     transcriptId,
     isSpokenInVideo,
     language,
@@ -175,6 +175,7 @@ export function StudyScreen({
     language,
     sessionWords: session.words,
     saveToSession: actions.saveWord,
+    removeFromSession: actions.removeWord,
   });
   const saved = useSavedSentences(videoId, {
     videoTitle: video?.source.title ?? "",
@@ -464,7 +465,9 @@ export function StudyScreen({
           <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
               {source?.title ? <TrailName name={source.title} /> : null}
-              <h1 className="truncate text-lg font-bold text-fg md:text-xl">{source?.title || videoId}</h1>
+              <h1 className="truncate text-lg font-bold text-fg md:text-xl">
+                {source?.title || t("untitled")}
+              </h1>
             </div>
             {source?.channel ? (
               <ul className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-fg-muted">
@@ -491,7 +494,7 @@ export function StudyScreen({
               shadowed={Object.keys(session.attempts).length}
               total={segments.length}
               dictationAccuracy={dictationAverage}
-              savedWords={savedWords.count}
+              savedWords={savedWords.words.length}
               watchedMs={playback.watchedMs}
             />
           )}
@@ -608,8 +611,8 @@ export function StudyScreen({
                       label={t(`tabs.${value}`)}
                       panelId={`video-panel-${value}`}
                       endContent={
-                        value === STUDY_PANELS.WORDS && session.words.length > 0 ? (
-                          <Badge variant="info" label={String(session.words.length)} />
+                        value === STUDY_PANELS.WORDS && savedWords.words.length > 0 ? (
+                          <Badge variant="info" label={String(savedWords.words.length)} />
                         ) : undefined
                       }
                     />
@@ -711,8 +714,9 @@ export function StudyScreen({
                 ) : null}
                 {panel === STUDY_PANELS.WORDS ? (
                   <WordsPanel
-                    words={session.words}
-                    onRemove={actions.removeWord}
+                    words={savedWords.words}
+                    isKept={savedWords.isKept}
+                    onRemove={savedWords.removeById}
                     onSeek={(startMs) => {
                       controls.clearRange();
                       controls.seekToMs(startMs);

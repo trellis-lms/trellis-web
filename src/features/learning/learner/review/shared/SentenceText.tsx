@@ -1,7 +1,7 @@
 import { splitAroundWord } from "@/entities/learning/review/review.selectors";
 
 export const SENTENCE_STYLE = "text-base leading-relaxed text-fg";
-const HIGHLIGHT_STYLE = "rounded-control bg-surface-sunken px-1 font-semibold text-fg-brand";
+const HIGHLIGHT_STYLE = "rounded-control bg-surface-sunken font-semibold text-fg-brand";
 
 /** The sentence with the saved word picked out, or the plain sentence when the word is not in it. */
 export function SentenceText({ text, word }: { text: string; word: string }) {
