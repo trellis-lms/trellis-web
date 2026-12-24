@@ -102,6 +102,7 @@
     "typedLabel": "Gõ từ",
     "typedPlaceholder": "Câu trả lời của bạn",
     "typedRight": "Bạn gõ đúng",
+    "typedNear": "Gần đúng, xem lại dấu. Bạn đã gõ “{typed}”.",
     "typedWrong": "Chưa đúng. Bạn đã gõ “{typed}”.",
     "pos": {
       "noun": "danh từ",

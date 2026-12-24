@@ -40,7 +40,7 @@ export type ExerciseItem =
   | { kind: "listenRepeat"; pauseMs: number }
   | { kind: "shadowing" }
   | { kind: "dictation"; target: string; language: string }
-  | { kind: "cloze"; parts: ClozePart[] };
+  | { kind: "cloze"; parts: ClozePart[]; language: string };
 
 /** What the learner gave: typed texts, or how they rated themselves. */
 export type ExerciseAnswer = { typed: readonly string[]; selfRating: SelfRating | null };

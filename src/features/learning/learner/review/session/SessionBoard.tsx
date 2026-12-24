@@ -196,7 +196,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
               revealed={state.revealed}
               canSpeak={canSpeak}
               typed={state.typed}
-              typedRight={state.typedRight}
+              typedResult={state.typedResult}
               onTyped={session.setTyped}
               onReveal={() => session.reveal(state.typed)}
               links={links}

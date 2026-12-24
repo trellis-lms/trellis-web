@@ -275,9 +275,11 @@
       "correct": "correct",
       "wrong": "wrong",
       "missing": "missing",
-      "extra": "extra"
+      "extra": "extra",
+      "unchecked": "written in kana, not checked"
     },
-    "legend": "Green is correct, red is wrong or missing, struck through is an extra word. Capitals and punctuation are ignored.",
+    "legend": "Green is correct, red is wrong or missing, struck through is an extra word. Capitals and punctuation are ignored. Equivalent spellings count as right.",
+    "legendUnchecked": "Blue means written in kana where the sentence has kanji; it is not checked.",
     "check": "Answer",
     "next": "Next sentence"
   },

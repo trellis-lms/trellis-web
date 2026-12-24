@@ -137,6 +137,8 @@ export const DICTATION_TOKEN_STATES = {
   WRONG: "wrong",
   MISSING: "missing",
   EXTRA: "extra",
+  /** Written in kana where the sentence has kanji: counted as right, but nothing checked the reading. */
+  UNCHECKED: "unchecked",
 } as const;
 export type DictationTokenState = (typeof DICTATION_TOKEN_STATES)[keyof typeof DICTATION_TOKEN_STATES];
 

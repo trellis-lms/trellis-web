@@ -102,6 +102,7 @@
     "typedLabel": "输入单词",
     "typedPlaceholder": "你的答案",
     "typedRight": "输入正确",
+    "typedNear": "差一点，请检查声调或符号。你输入的是“{typed}”。",
     "typedWrong": "不太对。你输入的是“{typed}”。",
     "pos": {
       "noun": "名词",

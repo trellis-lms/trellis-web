@@ -94,11 +94,12 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
     build: (sentence, { blanks }) => ({
       kind: EXERCISE_KINDS.CLOZE,
       parts: buildCloze(sentence.text, sentence.language, blanks),
+      language: sentence.language,
     }),
     grade: (item, answer) => {
       const blanks = item.parts.flatMap((part) => (part.kind === "blank" ? [part] : []));
       const correctCount = blanks.filter((blank) =>
-        isClozeAnswerCorrect(answer.typed[blank.slot] ?? "", blank.answer),
+        isClozeAnswerCorrect(answer.typed[blank.slot] ?? "", blank.answer, item.language),
       ).length;
       const totalCount = blanks.length;
       return {

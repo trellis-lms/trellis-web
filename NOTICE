@@ -26,6 +26,13 @@ three-level bundle budget, the Playwright fixture layout, and the agent-tooling 
 frontmatter, and a .claude/settings.json allowlist plus PreToolUse hook) after DataHub's
 .agent-skills/ and .claude/; the allowlist, the skills and their contents are Trellis's own.
 
+Character data
+--------------
+- src/entities/learning/answerText/hanSimplified.data.ts
+    Traditional to Simplified Chinese pairs generated from the ICU "Hant-Hans" transform.
+    Copyright Unicode, Inc. Licensed under the Unicode License v3:
+    https://www.unicode.org/license.txt
+
 Photography
 -----------
 - public/images/hero-learner.jpg

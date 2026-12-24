@@ -102,6 +102,7 @@
     "typedLabel": "Type the word",
     "typedPlaceholder": "Your answer",
     "typedRight": "You typed it right",
+    "typedNear": "Nearly right, check the accents. You typed “{typed}”.",
     "typedWrong": "Not quite. You typed “{typed}”.",
     "pos": {
       "noun": "noun",

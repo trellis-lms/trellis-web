@@ -24,7 +24,9 @@ import {
   useReviewProgress,
   useReviewQueue,
 } from "@/entities/learning/review/review.queries";
-import { isTypedAnswerRight, studyDayStart } from "@/entities/learning/review/review.selectors";
+import { typedAnswerResult } from "@/entities/learning/review/review.answers";
+import type { TypedAnswerResult } from "@/entities/learning/review/review.constants";
+import { studyDayStart } from "@/entities/learning/review/review.selectors";
 import type { BatchSummary, ReviewRating, ReviewState } from "@/entities/learning/review/review.types";
 import { videoPracticeHistoryApi } from "@/entities/learning/videoStudy/practice/videoPractice.api";
 import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
@@ -53,7 +55,7 @@ type LiveState = {
   serial: number;
   revealed: boolean;
   typed: string;
-  typedRight: boolean | null;
+  typedResult: TypedAnswerResult | null;
   outcome: ExerciseOutcome | null;
   shownAt: number;
   last: { clientReviewId: string; queueBefore: string[]; cameBack: boolean } | null;
@@ -72,7 +74,7 @@ function emptyState(batch: number): LiveState {
     serial: 0,
     revealed: false,
     typed: "",
-    typedRight: null,
+    typedResult: null,
     outcome: null,
     shownAt: Date.now(),
     last: null,
@@ -162,7 +164,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
       ...state,
       revealed: true,
       typed: typed ?? state.typed,
-      typedRight: typed?.trim() ? isTypedAnswerRight(typed, card) : null,
+      typedResult: typed?.trim() ? typedAnswerResult(typed, card) : null,
     });
   }
 
@@ -208,7 +210,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
           queue: stillDue ? previous.queue : previous.queue.filter((id) => id !== cardId),
           revealed: false,
           typed: "",
-          typedRight: null,
+          typedResult: null,
           outcome: null,
           shownAt: Date.now(),
           notice,
@@ -252,7 +254,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
             serial: previous.serial + 1,
             revealed: false,
             typed: "",
-            typedRight: null,
+            typedResult: null,
             outcome: null,
             shownAt: Date.now(),
             last: { clientReviewId, queueBefore: previous.queue, cameBack: again },
@@ -283,7 +285,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
           answered: previous.answered.slice(0, -1),
           revealed: false,
           typed: "",
-          typedRight: null,
+          typedResult: null,
           outcome: null,
           shownAt: Date.now(),
           last: null,
@@ -313,7 +315,7 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
       serial: state.serial,
       revealed: state.revealed,
       typed: state.typed,
-      typedRight: state.typedRight,
+      typedResult: state.typedResult,
       outcome: state.outcome,
       last: state.last,
       error: null,
