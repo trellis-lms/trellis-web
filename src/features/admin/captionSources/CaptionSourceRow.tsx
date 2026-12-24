@@ -14,10 +14,7 @@ import {
   MICROS_PER_DOLLAR,
   MOVE_DIRECTIONS,
 } from "@/entities/adminCaptionSources/captionSources.constants";
-import {
-  captionSourceState,
-  captionSuccessRate,
-} from "@/entities/adminCaptionSources/captionSources.selectors";
+import { captionSourceState } from "@/entities/adminCaptionSources/captionSources.selectors";
 import type {
   CaptionKeyState,
   CaptionSourceActivity,
@@ -27,7 +24,7 @@ import type {
 } from "@/entities/adminCaptionSources/captionSources.types";
 import { formatNumber, formatTime } from "@/shared/lib/format";
 import { ArrowDown, ArrowUp } from "@/ui/icons/lucide";
-import { formatCaptionCost } from "./captionSources.format";
+import { formatCaptionCost, formatCaptionSuccessRate } from "./captionSources.format";
 
 const STATE_VARIANTS: Record<CaptionSourceState, BadgeVariant> = {
   [CAPTION_SOURCE_STATES.ACTIVE]: "success",
@@ -62,14 +59,13 @@ export function CaptionSourceRow({
   const locale = useLocale();
   const name = CAPTION_SOURCE_NAMES[setting.id];
   const state = captionSourceState(setting, activity, keyState, readAt);
-  const rate = captionSuccessRate(activity);
   const cost = formatCaptionCost(activity.costMicros, locale);
   const figures = [
     { key: "calls", label: t("figures.calls"), value: formatNumber(activity.calls, locale) },
     {
       key: "success",
       label: t("figures.success"),
-      value: rate === null ? t("figures.none") : formatNumber(rate, locale, { style: "percent" }),
+      value: formatCaptionSuccessRate(activity, locale) ?? t("figures.none"),
     },
     {
       key: "cost",

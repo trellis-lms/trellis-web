@@ -35,6 +35,7 @@ const state: State = {
   today: Object.values(CAPTION_SOURCE_CODES).map((source) => ({
     source,
     calls: 0,
+    settled: 0,
     successes: 0,
     costMicros: 0,
   })),
@@ -54,6 +55,7 @@ function usage(period: number): Schemas["CaptionProviderUsageView"][] {
     days: Array.from({ length: period }, (_, index) => ({
       day: dayBefore(period - 1 - index),
       calls: 0,
+      settled: 0,
       successes: 0,
       costMicros: 0,
     })),

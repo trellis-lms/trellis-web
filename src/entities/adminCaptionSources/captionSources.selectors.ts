@@ -80,9 +80,9 @@ export function captionWarnings(
   return warnings;
 }
 
-/** Share of today's calls that returned captions, or null when there were none. */
-export function captionSuccessRate(activity: CaptionUsage): number | null {
-  return activity.calls ? activity.successes / activity.calls : null;
+/** Share of the ended calls that returned captions, or null while none has ended. */
+export function captionSuccessRate(usage: CaptionUsage): number | null {
+  return usage.settled ? usage.successes / usage.settled : null;
 }
 
 export const CAPTION_PROVIDER_METRICS: Record<CaptionProviderId, CaptionUsageMetric> = {
@@ -94,10 +94,11 @@ export function totalCaptionUsage(items: readonly CaptionUsage[]): CaptionUsage 
   return items.reduce<CaptionUsage>(
     (sum, item) => ({
       calls: sum.calls + item.calls,
+      settled: sum.settled + item.settled,
       successes: sum.successes + item.successes,
       costMicros: sum.costMicros + item.costMicros,
     }),
-    { calls: 0, successes: 0, costMicros: 0 },
+    { calls: 0, settled: 0, successes: 0, costMicros: 0 },
   );
 }
 

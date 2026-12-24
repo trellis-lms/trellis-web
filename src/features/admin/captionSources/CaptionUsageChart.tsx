@@ -8,7 +8,6 @@ import {
 } from "@/entities/adminCaptionSources/captionSources.constants";
 import {
   CAPTION_PROVIDER_METRICS,
-  captionSuccessRate,
   totalCaptionUsage,
 } from "@/entities/adminCaptionSources/captionSources.selectors";
 import type {
@@ -18,7 +17,7 @@ import type {
 } from "@/entities/adminCaptionSources/captionSources.types";
 import { formatDate, formatNumber } from "@/shared/lib/format";
 import { cn } from "@/ui/lib/cn";
-import { formatCaptionCost } from "./captionSources.format";
+import { formatCaptionCost, formatCaptionSuccessRate } from "./captionSources.format";
 
 const SHORT_DAY: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
 const PERCENT = 100;
@@ -52,15 +51,11 @@ export function CaptionUsageChart({
 
   const amount = (usage: CaptionUsage) => (isCost ? usage.costMicros : usage.calls);
   const show = (value: number) => (isCost ? formatCaptionCost(value, locale) : formatNumber(value, locale));
-  const rateOf = (usage: CaptionUsage) => {
-    const rate = captionSuccessRate(usage);
-    return rate === null ? null : formatNumber(rate, locale, { style: "percent" });
-  };
+  const rateOf = (usage: CaptionUsage) => formatCaptionSuccessRate(usage, locale);
 
   const total = totalCaptionUsage(days);
   const active = days.find((entry) => entry.day === picked);
   const shown = active ?? total;
-  const shownRate = rateOf(shown);
   const highest = days.reduce<CaptionUsageDay | undefined>(
     (best, entry) => (best && amount(best) >= amount(entry) ? best : entry),
     undefined,
@@ -98,12 +93,13 @@ export function CaptionUsageChart({
                 {isCost ? show(amount(shown)) : t("calls", { count: shown.calls })}
               </span>
               <span className="text-sm text-fg-muted">
-                {shownRate === null
-                  ? t("noCalls")
-                  : [
+                {shown.calls
+                  ? [
                       ...(isCost ? [t("calls", { count: shown.calls })] : []),
-                      t("success", { rate: shownRate }),
-                    ].join(" · ")}
+                      // A rate over calls that are all still running says nothing, so it is left out.
+                      ...(shown.settled ? [t("success", { rate: rateOf(shown) ?? "" })] : []),
+                    ].join(" · ")
+                  : t("noCalls")}
               </span>
             </p>
           </div>

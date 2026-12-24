@@ -40,6 +40,7 @@ export function toCaptionSourcesModel(view: Schemas["CaptionSourcesView"]): Capt
       isAvailable: source.available,
       restingUntil: source.restingUntil ?? null,
       calls: today.get(source.source)?.calls ?? 0,
+      settled: today.get(source.source)?.settled ?? 0,
       successes: today.get(source.source)?.successes ?? 0,
       costMicros: today.get(source.source)?.costMicros ?? 0,
     })),

@@ -44,6 +44,7 @@ export type CaptionSourceActivity = {
   isAvailable: boolean;
   restingUntil: string | null;
   calls: number;
+  settled: number;
   successes: number;
   costMicros: number;
 };
@@ -57,7 +58,8 @@ export type CaptionProviderKey = {
   isRejected: boolean;
 };
 
-export type CaptionUsage = { calls: number; successes: number; costMicros: number };
+/** `settled` counts the calls that have ended, whatever their outcome; the others are still running. */
+export type CaptionUsage = { calls: number; settled: number; successes: number; costMicros: number };
 /** One UTC day (`YYYY-MM-DD`) of an account. It outlives the key: a replaced key continues the series. */
 export type CaptionUsageDay = CaptionUsage & { day: string };
 
