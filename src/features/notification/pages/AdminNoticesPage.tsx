@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
@@ -43,6 +42,7 @@ import {
   NOTICE_SEARCH_WIDTH,
   NOTICE_SKELETON_ROWS,
 } from "../components/adminNotices.constants";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 // Loaded on the first click: the dialogs and their form controls stay out of the list's bundle.
 // The date-range picker is the heaviest control on the page and is not needed to read the first rows.
@@ -244,16 +244,7 @@ export function AdminNoticesPage() {
               <EmptyState title={t("emptySearchTitle")} description={t("emptySearchDescription")} />
             )}
             <div className="flex justify-center">
-              {pager.totalPages > 1 ? (
-                <Pagination
-                  size="sm"
-                  label={tAll("shell.pagination")}
-                  page={pager.page}
-                  totalPages={pager.totalPages}
-                  isDisabled={pager.isLoading}
-                  onChange={(page) => void pager.goTo(page)}
-                />
-              ) : null}
+              <CursorPager pager={pager} />
             </div>
           </div>
         ) : null}

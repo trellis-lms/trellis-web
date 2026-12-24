@@ -2,7 +2,6 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Pagination } from "@astryxdesign/core/Pagination";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { useTranslations } from "next-intl";
@@ -38,6 +37,7 @@ import { accountIdsOf, toAuditRow, toSecurityRow, type AuditRow } from "./auditR
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { AuditTable } from "./AuditTable";
 import { useAuditSearch } from "./useAuditSearch";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SKELETON_ROWS = 6;
 const PANEL_ID = "audit-panel";
@@ -171,18 +171,9 @@ function AuditLog() {
         ? frame(
             <>
               <AuditTable rows={rows} tab={search.tab} names={names} onOpen={setOpened} />
-              {pager.totalPages > 1 ? (
-                <div className="mt-4 flex justify-center">
-                  <Pagination
-                    size="sm"
-                    label={tAll("shell.pagination")}
-                    page={pager.page}
-                    totalPages={pager.totalPages}
-                    isDisabled={pager.isLoading}
-                    onChange={(page) => void pager.goTo(page)}
-                  />
-                </div>
-              ) : null}
+              <div className="mt-4">
+                <CursorPager pager={pager} />
+              </div>
               {opened ? (
                 <AuditEventDialog
                   row={opened}

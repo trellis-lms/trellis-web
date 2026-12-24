@@ -20,6 +20,8 @@ import { FileText, Plus, Search } from "@/ui/icons/lucide";
 import { LiveBankManager } from "./LiveBankManager";
 import { useBankName } from "@/entities/questionBank/useBankName";
 import { MathText } from "@/features/learning/shared/math/MathText";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const ALL = "all";
 const GROUP: QuestionType = "TRUE_FALSE_GROUP";
@@ -63,7 +65,8 @@ export function LiveQuestionBankPage() {
     type: questionType,
     difficulty: difficultyValue ? toDifficultyCode(difficultyValue) : undefined,
   });
-  const items = questions.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(questions);
+  const items = pager.items ?? [];
   const bankName = new Map(banks.data?.map((bank) => [bank.id, nameOf(bank)]));
   const failure = banks.error ?? questions.error;
 
@@ -204,17 +207,7 @@ export function LiveQuestionBankPage() {
           })}
         </ul>
       )}
-      {questions.hasNextPage ? (
-        <div>
-          <Button
-            variant="secondary"
-            size="sm"
-            label={tLive("loadMore")}
-            isLoading={questions.isFetchingNextPage}
-            onClick={() => void questions.fetchNextPage()}
-          />
-        </div>
-      ) : null}
+      <CursorPager pager={pager} />
     </div>
   );
 }

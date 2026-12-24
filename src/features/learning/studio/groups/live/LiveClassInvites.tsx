@@ -18,6 +18,8 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime } from "@/shared/lib/format";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { UserPlus } from "@/ui/icons/lucide";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 /** The class's single-use codes, newest first: only a pending one can be copied or revoked. */
 export function LiveClassInvites({ teachingClass }: { teachingClass: ClassView }) {
@@ -29,7 +31,8 @@ export function LiveClassInvites({ teachingClass }: { teachingClass: ClassView }
     create = useCreateInvite(),
     revoke = useRevokeInvite();
   const [copied, setCopied] = useState<string | null>(null);
-  const items = invites.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(invites);
+  const items = pager.items ?? [];
   const failure = create.error ?? revoke.error;
   const errorText = (error: unknown) =>
     getApiErrorMessage(error, tRoot, { codeMessages: CLASS_ERROR_MESSAGES });
@@ -139,15 +142,7 @@ export function LiveClassInvites({ teachingClass }: { teachingClass: ClassView }
       ) : (
         <p className="text-xs text-fg-subtle">{t("noInvitations")}</p>
       )}
-      {invites.hasNextPage ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          label={t("live.loadMore")}
-          isLoading={invites.isFetchingNextPage}
-          onClick={() => void invites.fetchNextPage()}
-        />
-      ) : null}
+      <CursorPager pager={pager} />
     </section>
   );
 }

@@ -14,6 +14,7 @@ import type { CalendarDay } from "@/entities/learning/review/review.types";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { DayPanel, type DayList } from "../home/DayPanel";
 import { ReviewCalendar } from "../home/ReviewCalendar";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
 
 type Props = { today: string; zone: string };
 
@@ -53,14 +54,13 @@ function useDayList<Wire, T>(
   toItem: (item: Wire) => T,
 ): DayList<T> {
   const tRoot = useTranslations();
-  const items = query.data?.pages.flatMap((page) => page.items.map(toItem)) ?? (isAsked ? null : []);
+  const pager = useCursorPages(query);
+  const items = pager.items?.map(toItem) ?? (isAsked ? null : []);
   return {
     items,
     error: query.isError && !items ? getApiErrorMessage(query.error, tRoot) : null,
-    hasMore: query.hasNextPage,
-    isLoadingMore: query.isFetchingNextPage,
+    pager,
     moreFailed: query.isFetchNextPageError,
-    onMore: () => void query.fetchNextPage(),
     onRetry: () => void query.refetch(),
   };
 }

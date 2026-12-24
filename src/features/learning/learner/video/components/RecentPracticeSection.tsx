@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -12,6 +11,8 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { Play } from "@/ui/icons/lucide";
 import { PracticeEntryRow } from "./PracticeEntryRow";
+import type { CursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const SKELETON_ROWS = 3;
 
@@ -20,9 +21,7 @@ export type RecentPracticeSectionProps = {
   state: ScreenState;
   errorMessage: string | undefined;
   onRetry: () => void;
-  hasMore: boolean;
-  isLoadingMore: boolean;
-  onLoadMore: () => void;
+  pager: Omit<CursorPages<PracticeEntry>, "items">;
   /** Titles of the videos in the library, to name a row; a video not in it is shown without one. */
   titles: ReadonlyMap<string, string>;
 };
@@ -33,9 +32,7 @@ export function RecentPracticeSection({
   state,
   errorMessage,
   onRetry,
-  hasMore,
-  isLoadingMore,
-  onLoadMore,
+  pager,
   titles,
 }: RecentPracticeSectionProps) {
   const t = useTranslations("videoStudy.practiceHistory");
@@ -86,16 +83,7 @@ export function RecentPracticeSection({
               />
             ))}
           </ul>
-          {hasMore ? (
-            <div className="flex justify-center">
-              <Button
-                variant="secondary"
-                label={t("loadMore")}
-                isLoading={isLoadingMore}
-                onClick={onLoadMore}
-              />
-            </div>
-          ) : null}
+          <CursorPager pager={pager} />
         </>
       ) : null}
     </section>

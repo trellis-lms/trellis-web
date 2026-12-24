@@ -228,8 +228,7 @@
     "loadFailed": "Chưa tải được tháng này.",
     "listFailed": "Chưa tải được danh sách này.",
     "moreFailed": "Chưa tải thêm được. Hãy thử lại.",
-    "retry": "Thử lại",
-    "more": "Xem thêm"
+    "retry": "Thử lại"
   },
   "decks": {
     "label": "Bộ thẻ",
@@ -500,7 +499,6 @@
     "undoRefused": "Chỉ hoàn tác được câu trả lời gần nhất.",
     "undoFailed": "Chưa hoàn tác được. Hãy thử lại.",
     "actionFailed": "Chưa làm được việc này với các thẻ đã chọn. Hãy thử lại.",
-    "more": "Xem thêm",
     "loading": "Đang tải thẻ của bạn",
     "editChanged": "Thẻ này vừa được sửa ở nơi khác. Mặt thẻ đã hiện nội dung mới, phần bạn gõ vẫn còn. Lưu lại nếu bạn muốn dùng phần của mình.",
     "removeSource": "Bỏ câu này"

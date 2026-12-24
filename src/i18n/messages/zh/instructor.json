@@ -488,7 +488,6 @@
     "privacy": "仅供查看的本地历史，不展示答案、学生回答或凭证。",
     "empty": "没有匹配的活动",
     "emptyNote": "调整筛选条件或执行允许的预览操作。",
-    "more": "加载更多活动",
     "actions": {
       "workspaceOpened": "示例工作区",
       "lessonSaved": "保存课时",
@@ -1118,7 +1117,6 @@
   },
   "live": {
     "statementGroup": "多项判断题",
-    "loadMore": "加载更多",
     "shown": "{count, plural, other {显示 # 道题}}",
     "usedInExam": "已用于试卷",
     "revision": "版本 {number}",

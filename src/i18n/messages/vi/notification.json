@@ -10,7 +10,6 @@
     "emptySearchDescription": "Hãy thử từ khóa ngắn hơn hoặc khác.",
     "errorTitle": "Không tải được thông báo",
     "staffLabel": "Chỉ nhân viên",
-    "loadMore": "Tải thêm",
     "endOfList": "Bạn đã xem hết danh sách."
   },
   "detail": {
@@ -77,7 +76,6 @@
     "pageNoteStudent": "Những việc mới dành cho bạn: bài được giao, bài nộp, kết quả và lời nhắc.",
     "pageNoteTeacher": "Học sinh vào lớp và bài nộp đang chờ chấm.",
     "bellUnreadMore": "Thông báo, hơn {count} chưa đọc",
-    "loadMore": "Tải thêm",
     "errorTitle": "Không tải được thông báo",
     "partialTitle": "Chưa tải được dữ liệu mới nhất",
     "announcements": "Thông báo chung"

@@ -228,8 +228,7 @@
     "loadFailed": "无法加载这个月。",
     "listFailed": "无法加载此列表。",
     "moreFailed": "无法加载更多，请重试。",
-    "retry": "重试",
-    "more": "显示更多"
+    "retry": "重试"
   },
   "decks": {
     "label": "卡组",
@@ -500,7 +499,6 @@
     "undoRefused": "只能撤销最近一次作答。",
     "undoFailed": "无法撤销，请重试。",
     "actionFailed": "无法对所选卡片执行此操作，请重试。",
-    "more": "显示更多",
     "loading": "正在加载你的卡片",
     "editChanged": "这张卡片刚在别处被修改。卡片正反面已显示最新内容，你输入的内容仍在。如要使用你的内容，请再次保存。",
     "removeSource": "移除这个句子"

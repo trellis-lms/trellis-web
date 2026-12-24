@@ -38,6 +38,8 @@ import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
 import { CaptionKeysSection } from "./CaptionKeysSection";
 import { CaptionSourceRow } from "./CaptionSourceRow";
 import { CaptionUsageSection } from "./CaptionUsageSection";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const BANNER_TONES = { WARNING: "warning", ERROR: "error" } as const;
 
@@ -200,7 +202,13 @@ function CaptionPolicyHistory() {
   const t = useTranslations("adminCaptions");
   const locale = useLocale();
   const history = useCaptionHistory();
-  const entries = history.data?.pages.flatMap((page) => page.entries) ?? [];
+  const pager = useCursorPages({
+    data: history.data && { pages: history.data.pages.map((page) => ({ items: page.entries })) },
+    hasNextPage: history.hasNextPage,
+    isFetchingNextPage: history.isFetchingNextPage,
+    fetchNextPage: history.fetchNextPage,
+  });
+  const entries = pager.items ?? [];
   return (
     <section aria-labelledby="caption-history" className="min-w-0">
       <h2 id="caption-history" className="text-lg font-semibold">
@@ -245,15 +253,7 @@ function CaptionPolicyHistory() {
           />
         </div>
       ) : null}
-      {history.hasNextPage && !history.isError ? (
-        <Button
-          size="sm"
-          variant="secondary"
-          label={t("historyMore")}
-          isLoading={history.isFetchingNextPage}
-          onClick={() => void history.fetchNextPage()}
-        />
-      ) : null}
+      <CursorPager pager={pager} />
     </section>
   );
 }

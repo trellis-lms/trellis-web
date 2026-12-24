@@ -68,6 +68,8 @@ import { useMoveToTopic } from "../words/topics/useMoveToTopic";
 import { WordFilters } from "../words/WordFilters";
 import { WordRows, wordRowOf } from "../words/WordRows";
 import { WordTotalsView } from "../words/WordTotals";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const VIEWS = { TOPICS: "topics", LIST: "list" } as const;
 const LIST_PAGE = 20;
@@ -218,7 +220,8 @@ function LiveWordTable({
   const topics = useReviewTopics(filter.language || undefined);
   const act = useCardAction();
   const deckTitles = new Map(decks.map((deck) => [deck.id, deckLabel(deck)]));
-  const items = (cards.data?.pages ?? []).flatMap((page) => page.items).map(toReviewCard);
+  const pager = useCursorPages(cards);
+  const items = (pager.items ?? []).map(toReviewCard);
   // A card deleted or filtered away is dropped from the selection here, so a bulk action never reaches it.
   const visible = new Set(items.map((card) => card.id));
   const selected = picked.filter((id) => visible.has(id));
@@ -305,16 +308,7 @@ function LiveWordTable({
           topic={topic}
           onToggle={(id, checked) => toggle([id], checked)}
         />
-        {cards.hasNextPage ? (
-          <span className="self-center">
-            <Button
-              variant="secondary"
-              label={tLive("more")}
-              isLoading={cards.isFetchingNextPage}
-              onClick={() => void cards.fetchNextPage()}
-            />
-          </span>
-        ) : null}
+        <CursorPager pager={pager} />
       </section>
     );
   }

@@ -204,8 +204,7 @@
     "done": "Hoàn tất",
     "reset": "Đặt lại dữ liệu mẫu",
     "retry": "Thử lại",
-    "clear": "Xóa bộ lọc",
-    "loadMore": "Tải thêm người dùng"
+    "clear": "Xóa bộ lọc"
   },
   "users": {
     "title": "Người dùng",
@@ -321,7 +320,6 @@
   "workspace": {
     "allScopes": "Tất cả phạm vi được phép",
     "search": "Tìm trong danh sách",
-    "loadMore": "Tải thêm bản ghi",
     "newValue": "Giá trị mới",
     "enabled": "Đã bật",
     "disabled": "Đã tắt",
@@ -668,7 +666,6 @@
       "emptySearchDescription": "Thử từ khóa khác hoặc xóa bộ lọc.",
       "clear": "Xóa bộ lọc",
       "errorTitle": "Không tải được danh sách người dùng",
-      "loadMore": "Tải thêm người dùng",
       "endOfList": "Đã hiển thị mọi tài khoản phù hợp.",
       "count": "{count, plural, other {Đang hiển thị # người dùng}}",
       "columns": {
@@ -744,7 +741,6 @@
       "emptyTitle": "Chưa có lần đăng nhập nào",
       "emptyDescription": "Tài khoản này chưa đăng nhập lần nào.",
       "errorTitle": "Không tải được các lần đăng nhập",
-      "loadMore": "Tải thêm lần đăng nhập",
       "endOfList": "Đã hiển thị mọi lần đăng nhập.",
       "active": "Đang hoạt động",
       "ended": "Đã kết thúc",
@@ -768,7 +764,6 @@
       "emptyTitle": "Chưa gán vai trò",
       "emptyDescription": "Tài khoản này chưa có vai trò nào.",
       "errorTitle": "Không tải được vai trò",
-      "loadMore": "Tải thêm vai trò",
       "globalScope": "Toàn nền tảng",
       "scope": "Áp dụng cho {scope}",
       "grantedAt": "Gán ngày {date}",

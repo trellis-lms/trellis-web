@@ -204,8 +204,7 @@
     "done": "完成",
     "reset": "重置预览",
     "retry": "重试",
-    "clear": "清除筛选",
-    "loadMore": "加载更多用户"
+    "clear": "清除筛选"
   },
   "users": {
     "title": "用户",
@@ -321,7 +320,6 @@
   "workspace": {
     "allScopes": "全部授权范围",
     "search": "搜索此视图",
-    "loadMore": "加载更多记录",
     "newValue": "新值",
     "enabled": "已启用",
     "disabled": "已禁用",
@@ -668,7 +666,6 @@
       "emptySearchDescription": "换个关键词，或清除筛选条件。",
       "clear": "清除筛选",
       "errorTitle": "无法加载用户",
-      "loadMore": "加载更多用户",
       "endOfList": "已显示所有匹配的账号。",
       "count": "{count, plural, other {已显示 # 位用户}}",
       "columns": {
@@ -744,7 +741,6 @@
       "emptyTitle": "没有会话",
       "emptyDescription": "此账号尚未登录过。",
       "errorTitle": "无法加载会话",
-      "loadMore": "加载更多会话",
       "endOfList": "已显示所有会话。",
       "active": "活跃",
       "ended": "已结束",
@@ -768,7 +764,6 @@
       "emptyTitle": "未分配角色",
       "emptyDescription": "此账号还没有任何角色。",
       "errorTitle": "无法加载角色",
-      "loadMore": "加载更多角色",
       "globalScope": "全平台",
       "scope": "适用于 {scope}",
       "grantedAt": "分配于 {date}",

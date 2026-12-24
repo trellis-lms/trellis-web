@@ -10,7 +10,6 @@
     "emptySearchDescription": "请尝试更短或不同的关键词。",
     "errorTitle": "无法加载通知",
     "staffLabel": "仅限员工",
-    "loadMore": "加载更多",
     "endOfList": "已显示全部通知。"
   },
   "detail": {
@@ -77,7 +76,6 @@
     "pageNoteStudent": "与你有关的新动态：布置的作业、提交的作业、成绩和提醒。",
     "pageNoteTeacher": "加入班级的学生和待评分的提交。",
     "bellUnreadMore": "通知，超过 {count} 条未读",
-    "loadMore": "加载更多",
     "errorTitle": "无法加载通知",
     "partialTitle": "无法加载最新的通知",
     "announcements": "公告"

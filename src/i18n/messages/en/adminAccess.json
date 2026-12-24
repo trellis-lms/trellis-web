@@ -204,8 +204,7 @@
     "done": "Done",
     "reset": "Reset preview",
     "retry": "Try again",
-    "clear": "Clear filters",
-    "loadMore": "Load more users"
+    "clear": "Clear filters"
   },
   "users": {
     "title": "Users",
@@ -321,7 +320,6 @@
   "workspace": {
     "allScopes": "All permitted scopes",
     "search": "Search this view",
-    "loadMore": "Load more records",
     "newValue": "New value",
     "enabled": "Enabled",
     "disabled": "Disabled",
@@ -668,7 +666,6 @@
       "emptySearchDescription": "Try another search or clear the filters.",
       "clear": "Clear filters",
       "errorTitle": "Unable to load users",
-      "loadMore": "Load more users",
       "endOfList": "That is every account that matches.",
       "count": "{count, plural, one {# user shown} other {# users shown}}",
       "columns": {
@@ -744,7 +741,6 @@
       "emptyTitle": "No sessions",
       "emptyDescription": "This account has not signed in yet.",
       "errorTitle": "Unable to load sessions",
-      "loadMore": "Load more sessions",
       "endOfList": "That is every session.",
       "active": "Active",
       "ended": "Ended",
@@ -768,7 +764,6 @@
       "emptyTitle": "No roles assigned",
       "emptyDescription": "This account has no roles yet.",
       "errorTitle": "Unable to load roles",
-      "loadMore": "Load more roles",
       "globalScope": "Everywhere",
       "scope": "Applies to {scope}",
       "grantedAt": "Assigned {date}",

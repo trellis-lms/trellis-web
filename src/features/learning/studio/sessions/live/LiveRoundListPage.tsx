@@ -21,6 +21,8 @@ import { ChevronRight, Send } from "@/ui/icons/lucide";
 import { RoundStateBadge } from "./RoundStateBadge";
 import { useAllPages } from "./useAllPages";
 import { useRoundErrorText } from "./useRoundErrorText";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const ALL = "all";
 const SKELETON_ROWS = 4;
@@ -45,7 +47,8 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
     exams = useExams();
   useAllPages(classes);
   useAllPages(exams);
-  const items = rounds.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(rounds);
+  const items = pager.items ?? [];
   const isFiltered = Boolean(q) || state !== ALL || classFilter !== ALL || examFilter !== ALL;
   const assign = (
     <Button
@@ -136,17 +139,7 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
           actions={isFiltered ? undefined : assign}
         />
       ) : null}
-      {rounds.hasNextPage ? (
-        <div>
-          <Button
-            variant="secondary"
-            size="sm"
-            label={t("common.loadMore")}
-            isLoading={rounds.isFetchingNextPage}
-            onClick={() => void rounds.fetchNextPage()}
-          />
-        </div>
-      ) : null}
+      <CursorPager pager={pager} />
     </div>
   );
 }

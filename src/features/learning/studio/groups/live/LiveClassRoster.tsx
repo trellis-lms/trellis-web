@@ -13,6 +13,8 @@ import type { Locale } from "@/i18n/routing";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime } from "@/shared/lib/format";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 /**
  * The students of the class in the order they joined. Former members show on request with when they
@@ -27,7 +29,8 @@ export function LiveClassRoster({ teachingClass }: { teachingClass: ClassView })
     [removing, setRemoving] = useState<ClassMember | null>(null);
   const members = useClassMembers(teachingClass.id, showFormer),
     remove = useRemoveMember();
-  const rows = members.data?.pages.flatMap((page) => page.items) ?? [];
+  const pager = useCursorPages(members);
+  const rows = pager.items ?? [];
   const errorText = (error: unknown) =>
     getApiErrorMessage(error, tRoot, { codeMessages: CLASS_ERROR_MESSAGES });
 
@@ -88,15 +91,7 @@ export function LiveClassRoster({ teachingClass }: { teachingClass: ClassView })
           {teachingClass.archived ? t("live.noMembersArchived") : t("live.noMembers")}
         </p>
       )}
-      {members.hasNextPage ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          label={t("live.loadMore")}
-          isLoading={members.isFetchingNextPage}
-          onClick={() => void members.fetchNextPage()}
-        />
-      ) : null}
+      <CursorPager pager={pager} />
 
       <Dialog
         isOpen={removing !== null}

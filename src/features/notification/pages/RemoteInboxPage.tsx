@@ -30,6 +30,8 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { inboxPageHref } from "../shared/InboxBellView";
 import { InboxFilters } from "../shared/InboxFilters";
 import { InboxGroups } from "../shared/InboxGroups";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 const BACKEND_KINDS = Object.keys(INBOX_BACKEND_KINDS) as InboxItemDto["kind"][];
 const SKELETON_ROWS = 4;
@@ -54,9 +56,8 @@ export function RemoteInboxPage({ area }: { area: AreaId }) {
     markReadUntil = useMarkInboxReadUntil();
 
   const loadedAt = list.data?.pages[0]?.loadedAt;
-  const entries = list.data?.pages
-    .flatMap((page) => page.items)
-    .map((item) => toInboxEntry(item, inboxPageHref(area)));
+  const pager = useCursorPages(list);
+  const entries = pager.items?.map((item) => toInboxEntry(item, inboxPageHref(area)));
   const unreadIds = new Set(entries?.filter((entry) => entry.isUnread).map((entry) => entry.id));
   const badge = unread.data ? unreadLabel(unread.data) : null;
   const open = (item: InboxItem) => {
@@ -139,17 +140,7 @@ export function RemoteInboxPage({ area }: { area: AreaId }) {
             ))}
           </div>
         )}
-        {list.hasNextPage && !list.isError ? (
-          <div className="flex justify-center">
-            <Button
-              variant="secondary"
-              size="sm"
-              label={t("loadMore")}
-              isLoading={list.isFetchingNextPage}
-              onClick={() => void list.fetchNextPage()}
-            />
-          </div>
-        ) : null}
+        <CursorPager pager={pager} />
       </div>
     </PageShell>
   );

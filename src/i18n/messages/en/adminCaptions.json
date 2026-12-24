@@ -146,7 +146,6 @@
     "stale": "Could not load the latest figures. You are seeing what was loaded before."
   },
   "historyEmpty": "No changes yet.",
-  "historyMore": "Show more",
   "unknownAuthor": "Deleted account",
   "historyError": "Could not load the history."
 }

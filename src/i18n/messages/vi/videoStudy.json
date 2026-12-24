@@ -62,7 +62,6 @@
     "remove": "Bỏ {title} khỏi video gần đây",
     "errorTitle": "Không tải được video gần đây của bạn",
     "retry": "Thử lại",
-    "loadMore": "Xem thêm",
     "loading": "Đang tải video gần đây"
   },
   "continueWatching": {
@@ -303,7 +302,6 @@
     "loading": "Đang tải ghi chú",
     "errorTitle": "Không tải được ghi chú của bạn",
     "retry": "Thử lại",
-    "loadMore": "Xem thêm ghi chú",
     "editLabel": "Sửa ghi chú",
     "edit": "Sửa ghi chú",
     "save": "Lưu",
@@ -435,7 +433,6 @@
     "count": "{count, plural, other {Đã luyện # câu}}",
     "practiseAgain": "Luyện lại câu này",
     "openVideo": "Mở video",
-    "loadMore": "Xem thêm",
     "score": "Điểm {score}%",
     "kinds": {
       "FILL_BLANK": "Điền từ",

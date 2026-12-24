@@ -14,6 +14,8 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { formatDateTime } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { useRoleLabel } from "./useRoleLabel";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 
 type Props = {
   user: AdminUserDetail;
@@ -33,7 +35,8 @@ export function AdminUserRoles({ user, onRevoke }: Props) {
   const { can } = useCan();
   const canManage = can(PERMISSIONS.ROLE_GRANTS_MANAGE);
   const grants = useRoleGrants({ subjectType: user.type, subjectId: user.id }, canManage);
-  const items = grants.data?.pages.flatMap((page) => page.items);
+  const pager = useCursorPages(grants);
+  const items = pager.items;
 
   if (!canManage) {
     return user.globalRoles.length ? (
@@ -108,17 +111,7 @@ export function AdminUserRoles({ user, onRevoke }: Props) {
           </li>
         ))}
       </ul>
-      {grants.hasNextPage ? (
-        <div className="flex justify-center">
-          <Button
-            variant="secondary"
-            size="sm"
-            isLoading={grants.isFetchingNextPage}
-            onClick={() => void grants.fetchNextPage()}
-            label={t("roles.loadMore")}
-          />
-        </div>
-      ) : null}
+      <CursorPager pager={pager} />
     </div>
   );
 }

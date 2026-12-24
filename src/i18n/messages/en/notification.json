@@ -10,7 +10,6 @@
     "emptySearchDescription": "Try a shorter or different word.",
     "errorTitle": "Notifications could not be loaded",
     "staffLabel": "Staff only",
-    "loadMore": "Load more",
     "endOfList": "You have reached the end of the list."
   },
   "detail": {
@@ -77,7 +76,6 @@
     "pageNoteStudent": "What's new for you: assignments, hand-ins, results and reminders.",
     "pageNoteTeacher": "Students who joined and hand-ins waiting for grading.",
     "bellUnreadMore": "Notifications, more than {count} unread",
-    "loadMore": "Load more",
     "errorTitle": "Notifications could not be loaded",
     "partialTitle": "The latest notifications could not be loaded",
     "announcements": "Announcements"
