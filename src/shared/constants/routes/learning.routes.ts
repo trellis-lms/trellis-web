@@ -25,6 +25,9 @@ export const MISTAKE_ORIGIN_PARAM = "origin";
 /** `?entry=` on the mistake practice page asks one entry alone. */
 export const MISTAKE_ENTRY_PARAM = "entry";
 
+/** `?attempt=` on the exam page names the attempt it opens. */
+export const ATTEMPT_PARAM = "attempt";
+
 /** The learner area under /learn (LMS mock). */
 export const LEARNING_ROUTES = {
   learn: "/learn",
@@ -33,8 +36,14 @@ export const LEARNING_ROUTES = {
   assignments: "/learn/assignments",
   videoAssignments: "/learn/assignments/video",
   assignment: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}`,
-  /** The exam page: no app shell, answering only. */
-  assignmentTake: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}/take`,
+  /** The exam page: no app shell, answering only. On the server it names the attempt it opens. */
+  assignmentTake: (roundId: string, attemptId?: string) =>
+    `/learn/assignments/${encodeURIComponent(roundId)}/take${
+      attemptId ? `?${ATTEMPT_PARAM}=${encodeURIComponent(attemptId)}` : ""
+    }`,
+  /** What the student keeps after handing in: when and how, no score. */
+  assignmentReceipt: (roundId: string, attemptId: string) =>
+    `/learn/assignments/${encodeURIComponent(roundId)}/handed-in/${encodeURIComponent(attemptId)}`,
   /** `startSeconds` makes the player seek there once it is ready, so a saved sentence opens at its place. */
   videoAssignment: (assignmentId: string, startSeconds?: number | null) =>
     `/learn/assignments/video/${encodeURIComponent(assignmentId)}${

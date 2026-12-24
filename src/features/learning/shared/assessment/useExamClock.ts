@@ -7,7 +7,8 @@ const MS_PER_SECOND = 1000;
 /**
  * Seconds left on a timed attempt. The sample's class clock does not move, so the time left is the
  * span from that clock to `expiresAt` minus the real time this page has been open. An effect is
- * right here: a timer is an external system. `onTimeUp` fires once, from the tick that reaches zero.
+ * right here: a timer is an external system. A part of a second counts as a whole one, so time is never
+ * called before `expiresAt`. `onTimeUp` fires once, from the tick that reaches zero.
  */
 export function useExamClock({
   now,
@@ -20,7 +21,7 @@ export function useExamClock({
 }): number | null {
   const [elapsed, setElapsed] = useState(0);
   const timeUp = useEffectEvent(onTimeUp);
-  const total = expiresAt ? Math.floor((Date.parse(expiresAt) - Date.parse(now)) / MS_PER_SECOND) : null;
+  const total = expiresAt ? Math.ceil((Date.parse(expiresAt) - Date.parse(now)) / MS_PER_SECOND) : null;
   useEffect(() => {
     if (total === null) return;
     const startedAt = Date.now();

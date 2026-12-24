@@ -66,6 +66,7 @@ export const RELEASE_CHANNELS = [
 export const PARTICIPANT_STATUS = {
   NOT_STARTED: "NOT_STARTED",
   IN_PROGRESS: "IN_PROGRESS",
+  HANDED_IN: "HANDED_IN",
   ABSENT: "ABSENT",
   RESTRICTED: "RESTRICTED",
 } as const;
@@ -100,6 +101,7 @@ export const ASSIGNMENT_BADGES = {
 export const PARTICIPANT_BADGES = {
   NOT_STARTED: "neutral",
   IN_PROGRESS: "info",
+  HANDED_IN: "success",
   ABSENT: "warning",
   RESTRICTED: "error",
 } as const;

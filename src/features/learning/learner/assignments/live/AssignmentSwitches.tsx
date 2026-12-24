@@ -20,3 +20,17 @@ export function AssignmentDetailSwitch({ roundId, from }: { roundId: string; fro
   const Screen = isRoundsMocked() ? MockDetail : LiveDetail;
   return <Screen roundId={roundId} from={from} />;
 }
+
+const MockTake = dynamic(() => import("../AssignmentTakePage").then((module) => module.AssignmentTakePage));
+const LiveTake = dynamic(() =>
+  import("./attempt/LiveAssignmentTake").then((module) => module.LiveAssignmentTake),
+);
+
+/** The exam page: the sample runtime's paper, or the server's attempt that the start named. */
+export function AssignmentTakeSwitch({ roundId, attemptId }: { roundId: string; attemptId?: string }) {
+  return isRoundsMocked() ? (
+    <MockTake roundId={roundId} />
+  ) : (
+    <LiveTake roundId={roundId} attemptId={attemptId} />
+  );
+}
