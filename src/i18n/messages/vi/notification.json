@@ -110,8 +110,7 @@
       "status": "Trạng thái",
       "severity": "Mức độ",
       "audience": "Đối tượng nhận",
-      "createdAt": "Ngày soạn",
-      "pageNote": "Bộ lọc trạng thái, mức độ và ngày áp dụng cho trang bạn đang xem."
+      "createdAt": "Ngày soạn"
     },
     "actions": {
       "edit": "Sửa",

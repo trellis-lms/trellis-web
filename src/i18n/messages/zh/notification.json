@@ -110,8 +110,7 @@
       "status": "状态",
       "severity": "级别",
       "audience": "接收对象",
-      "createdAt": "创建时间",
-      "pageNote": "状态、级别和日期筛选仅作用于你正在查看的这一页。"
+      "createdAt": "创建时间"
     },
     "actions": {
       "edit": "编辑",

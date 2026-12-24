@@ -16,6 +16,10 @@ export const NOTIFICATION_API = {
 export const NOTIFICATION_QUERY = {
   SEARCH: "query",
   AUDIENCE: "audience",
+  STATUS: "status",
+  SEVERITY: "severity",
+  CREATED_FROM: "createdFrom",
+  CREATED_TO: "createdTo",
 } as const;
 
 /** Enum values come from the OpenAPI contract (generated); never retype them. */

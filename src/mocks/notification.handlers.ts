@@ -140,11 +140,19 @@ export const notificationRoutes: MockRoute[] = [
       if ("error" in auth) return auth.error;
       const search = query.get(NOTIFICATION_QUERY.SEARCH)?.trim().toLowerCase() ?? "";
       const audience = query.get(NOTIFICATION_QUERY.AUDIENCE);
+      const status = query.get(NOTIFICATION_QUERY.STATUS);
+      const severity = query.get(NOTIFICATION_QUERY.SEVERITY);
+      const from = query.get(NOTIFICATION_QUERY.CREATED_FROM);
+      const to = query.get(NOTIFICATION_QUERY.CREATED_TO);
       const matches = notifications
         .filter(
           (notification) =>
             visibleTo(notification, auth.user) &&
             (!audience || notification.audience === audience) &&
+            (!status || notification.status === status) &&
+            (!severity || notification.severity === severity) &&
+            (!from || Date.parse(notification.createdAt) >= Date.parse(from)) &&
+            (!to || Date.parse(notification.createdAt) <= Date.parse(to)) &&
             (!search || notification.title.toLowerCase().includes(search)),
         )
         .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt));

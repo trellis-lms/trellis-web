@@ -110,8 +110,7 @@
       "status": "Status",
       "severity": "Level",
       "audience": "Audience",
-      "createdAt": "Created",
-      "pageNote": "Status, level and date filters apply to the page you are viewing."
+      "createdAt": "Created"
     },
     "actions": {
       "edit": "Edit",

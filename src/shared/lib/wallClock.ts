@@ -92,3 +92,19 @@ export function localWallClockToUtc(
   const local = parseLocalWallClock(value, timeZone);
   return local ? new Date(local).toISOString().replace(FRACTION_ZERO, "Z") : undefined;
 }
+
+/** The first instant of a calendar day in the viewer's time zone. */
+export const startOfDay = (day: string): IsoDateTime | undefined => localWallClockToUtc(`${day}T00:00`);
+
+/** The first instant after a calendar day, for a range that leaves its end out. */
+export function startOfNextDay(day: string): IsoDateTime | undefined {
+  const next = new Date(`${day}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return startOfDay(next.toISOString().slice(0, day.length));
+}
+
+/** The last instant of a calendar day, for a range that includes its end. */
+export function endOfDay(day: string): IsoDateTime | undefined {
+  const next = startOfNextDay(day);
+  return next && new Date(Date.parse(next) - 1).toISOString();
+}

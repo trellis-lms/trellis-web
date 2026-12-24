@@ -17,8 +17,7 @@ const DEFAULT_FIRST = 50;
 const EXPORT_MAX_ROWS = 10_000;
 /** The sample platform keeps records for two years. */
 const SAMPLE_SETTINGS: AuditSettings = { retention: "PT17520H", purgeEnabled: false };
-const CSV_HEADER =
-  "id,eventId,occurredAt,actorType,actorId,action,aggregateType,aggregateId,correlationId,traceId";
+const CSV_HEADER = "id,occurredAt,actorType,actorId,action,aggregateType,aggregateId,correlationId,traceId";
 
 let events: AuditEvent[] | undefined;
 const auditEvents = () => (events ??= seedAuditEvents());
@@ -123,7 +122,6 @@ export const auditRoutes: MockRoute[] = [
         ...rows.map((row) =>
           [
             row.id,
-            row.eventId,
             row.occurredAt,
             row.actorType,
             row.actorId,

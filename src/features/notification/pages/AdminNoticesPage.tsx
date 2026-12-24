@@ -9,19 +9,17 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
-import { FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
 import {
   NOTIFICATION_AUDIENCES,
   NOTIFICATION_ERROR_MESSAGES,
   NOTIFICATION_PAGE_SIZE,
   NOTIFICATION_SEVERITIES,
   NOTIFICATION_STATUSES,
-  type NotificationAudience,
 } from "@/entities/notification/notification.constants";
 import { useNotifications } from "@/entities/notification/notification.queries";
 import {
   ADMIN_FILTER_KINDS,
-  applyAdminFilters,
+  isFilterActive,
   type AdminFilterField,
   type AdminFilterValue,
   type AdminFilterValues,
@@ -29,6 +27,7 @@ import {
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useDebouncedCallback } from "@/shared/hooks/useDebouncedCallback";
+import { endOfDay, startOfDay } from "@/shared/lib/wallClock";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Plus, Search } from "@/ui/icons/lucide";
@@ -75,8 +74,7 @@ function NoticesSkeleton() {
 
 /**
  * The manager's notice list: write, edit, post and archive. Rows come as keyset pages shown one at a
- * time; the list endpoint filters by `query` and `audience` only, so status, level and date narrow the
- * page on screen until the backend takes them (see the plan's "backend has / missing" table).
+ * time, and every filter runs on the server.
  */
 export function AdminNoticesPage() {
   const t = useTranslations("notification.admin");
@@ -92,15 +90,19 @@ export function AdminNoticesPage() {
   const [pending, setPending] = useState<PendingAction | null>(null);
   const applySearch = useDebouncedCallback((value: string) => setQuery(value.trim()));
 
-  const audienceFilter = filterValues[NOTICE_FILTERS.AUDIENCE];
-  const audience =
-    typeof audienceFilter === "string" && audienceFilter !== FILTER_ALL
-      ? (audienceFilter as NotificationAudience)
-      : undefined;
+  const picked = <T extends string>(key: string, values: Record<string, T>) =>
+    Object.values(values).find((value) => value === filterValues[key]);
+  const createdAt = filterValues[NOTICE_FILTERS.CREATED_AT];
+  const created = createdAt && typeof createdAt !== "string" ? createdAt : undefined;
+  const isFiltered = Boolean(query) || Object.values(filterValues).some(isFilterActive);
   const notifications = useNotifications({
     first: NOTIFICATION_PAGE_SIZE,
     query: query || undefined,
-    audience,
+    status: picked(NOTICE_FILTERS.STATUS, NOTIFICATION_STATUSES),
+    severity: picked(NOTICE_FILTERS.SEVERITY, NOTIFICATION_SEVERITIES),
+    audience: picked(NOTICE_FILTERS.AUDIENCE, NOTIFICATION_AUDIENCES),
+    createdFrom: created && startOfDay(created.start),
+    createdTo: created && endOfDay(created.end),
   });
   const pager = useCursorPages(notifications);
 
@@ -155,16 +157,8 @@ export function AdminNoticesPage() {
     createdAt: item.createdAt,
     publishedAt: item.publishedAt,
   }));
-  // Audience is already narrowed by the server; the other filters narrow the page that was loaded.
-  const visibleRows = rows
-    ? applyAdminFilters(
-        rows,
-        fields.filter((field) => field.key !== NOTICE_FILTERS.AUDIENCE),
-        filterValues,
-      )
-    : undefined;
   const state = screenStateOf(notifications, {
-    isEmpty: rows?.length === 0 && !query && audience === undefined,
+    isEmpty: rows?.length === 0 && !isFiltered,
   });
 
   const composeButton = canManage ? (
@@ -201,7 +195,7 @@ export function AdminNoticesPage() {
           />
         }
       >
-        {visibleRows && rows ? (
+        {rows ? (
           <div className="flex flex-col gap-4">
             <span className="w-full sm:w-72">
               <TextInput
@@ -227,19 +221,15 @@ export function AdminNoticesPage() {
               }
               onClear={() => setFilterValues({})}
             />
-            {visibleRows.length > 0 ? (
-              <>
-                <div className="min-w-0 rounded-control border border-border bg-surface">
-                  <NoticeTable
-                    rows={visibleRows}
-                    canManage={canManage}
-                    onEdit={(row) => setCompose({ notificationCode: row.code })}
-                    onAction={(kind, row) => setPending({ kind, row })}
-                  />
-                </div>
-                {/* Only status, level and date are page-local; say so where the rows are, not above the fold. */}
-                <p className="text-xs text-fg-muted">{t("filters.pageNote")}</p>
-              </>
+            {rows.length > 0 ? (
+              <div className="min-w-0 rounded-control border border-border bg-surface">
+                <NoticeTable
+                  rows={rows}
+                  canManage={canManage}
+                  onEdit={(row) => setCompose({ notificationCode: row.code })}
+                  onAction={(kind, row) => setPending({ kind, row })}
+                />
+              </div>
             ) : (
               <EmptyState title={t("emptySearchTitle")} description={t("emptySearchDescription")} />
             )}

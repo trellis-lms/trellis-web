@@ -2,8 +2,7 @@ import type { NotificationContentRequest } from "@/shared/api/generated/model/no
 import type { NotificationView as NotificationViewDto } from "@/shared/api/generated/model/notificationView";
 import type { NotificationPage as NotificationPageDto } from "@/shared/api/generated/model/notificationPage";
 import type { NotificationSummary as NotificationSummaryDto } from "@/shared/api/generated/model/notificationSummary";
-import type { components } from "@/shared/api/generated/openapi";
-import type { NotificationAudience } from "./notification.constants";
+import type { components, operations } from "@/shared/api/generated/openapi";
 
 /** A list row, exactly as the REST contract defines it (generated from contracts/openapi). */
 export type NotificationListItem = NotificationSummaryDto;
@@ -18,11 +17,10 @@ export type NotificationStats = components["schemas"]["NotificationStatsResponse
 export type NotificationDetail = NotificationViewDto & { stats: NotificationStats };
 
 /** List filters; the cursor is managed by the infinite query, not part of the key. */
-export type NotificationListParams = {
-  first: number;
-  query?: string;
-  audience?: NotificationAudience;
-};
+export type NotificationListParams = Omit<
+  NonNullable<operations["listNotifications"]["parameters"]["query"]>,
+  "after"
+>;
 
 /** The full notice REST returns, with the `version` that `If-Match` needs. */
 export type NotificationView = NotificationViewDto;

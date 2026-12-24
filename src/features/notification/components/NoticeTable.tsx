@@ -14,6 +14,7 @@ import {
   NOTICE_ACTIONS,
   NOTICE_COLUMNS,
   NOTICE_ROW_ID,
+  NOTICE_TEXT_MIN_WIDTH,
   NOTICE_TITLE_MIN_WIDTH,
 } from "./adminNotices.constants";
 import { NoticeStatusBadge } from "./NoticeStatusBadge";
@@ -62,19 +63,19 @@ export function NoticeTable({ rows, canManage, onEdit, onAction }: Props) {
     {
       key: NOTICE_COLUMNS.AUDIENCE,
       header: t("columns.audience"),
-      width: proportional(1),
+      width: proportional(1, { minWidth: NOTICE_TEXT_MIN_WIDTH }),
       renderCell: (row) => t(`audience.${row.audience}`),
     },
     {
       key: NOTICE_COLUMNS.CREATED_AT,
       header: t("columns.createdAt"),
-      width: proportional(1),
+      width: proportional(1, { minWidth: NOTICE_TEXT_MIN_WIDTH }),
       renderCell: (row) => formatDate(row.createdAt, locale),
     },
     {
       key: NOTICE_COLUMNS.PUBLISHED_AT,
       header: t("columns.publishedAt"),
-      width: proportional(1),
+      width: proportional(1, { minWidth: NOTICE_TEXT_MIN_WIDTH }),
       renderCell: (row) => (row.publishedAt ? formatDate(row.publishedAt, locale) : t("notPosted")),
     },
     {

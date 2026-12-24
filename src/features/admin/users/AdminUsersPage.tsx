@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
@@ -17,11 +16,7 @@ import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { GRANTABLE_ROLES } from "@/entities/identityAdmin/grants/roleGrants.constants";
 import {
-  ADMIN_USER_CREATED_WINDOWS,
-  ADMIN_USER_FILTER_ALL,
   ADMIN_USER_SEARCH_DEBOUNCE_MS,
-  ADMIN_USER_SIGN_IN_WINDOWS,
-  ADMIN_USER_STATUSES,
   ADMIN_USER_TYPES,
 } from "@/entities/identityAdmin/users/adminUsers.constants";
 import { useAdminUsers } from "@/entities/identityAdmin/users/adminUsers.queries";
@@ -37,6 +32,8 @@ import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Search } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
+import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { AdminUserFilterFields } from "./AdminUserFilterFields";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { userRowLink } from "./userRowLink";
 import { useAdminUserFilters } from "./useAdminUserFilters";
@@ -45,6 +42,7 @@ import { CursorPager } from "@/shared/pagination/CursorPager";
 const SEARCH_INPUT_TYPE = "search";
 const USER_SKELETON_ROWS = 6;
 const USER_ID_KEY = "id";
+const ACCESS_COLUMNS = { ROLES: "roles", SIGNED_IN: "signedIn" } as const;
 const TRUNCATE_CELLS = "truncate";
 const MENU_ALIGNMENT = "end";
 const NAME_COLUMN_MIN_WIDTH_PX = 220;
@@ -79,8 +77,11 @@ function UserDirectory() {
   const tAll = useTranslations();
   const locale = useLocale() as Locale;
   const router = useRouter();
-  const { filters, isFiltered, setSearch, setStatus, setType, setRole, setCreated, setSignedIn, clear } =
-    useAdminUserFilters();
+  const tFilters = useTranslations("adminAccess.workspace");
+  const filterState = useAdminUserFilters();
+  const { filters, isFiltered, setSearch, clear } = filterState;
+  const { q: _q, ...choices } = filters;
+  const choiceCount = Object.values(choices).filter(Boolean).length;
 
   // The input follows every keystroke; only the URL (and so the request) waits for a pause.
   const [searchInput, setSearchInput] = useState(filters.q ?? "");
@@ -113,67 +114,18 @@ function UserDirectory() {
             }}
           />
         </div>
-        <Selector
-          label={t("list.status")}
-          isLabelHidden
-          size="sm"
-          value={filters.status ?? ADMIN_USER_FILTER_ALL}
-          options={[
-            { value: ADMIN_USER_FILTER_ALL, label: t("list.allStatuses") },
-            ...Object.values(ADMIN_USER_STATUSES).map((value) => ({ value, label: t(`status.${value}`) })),
-          ]}
-          onChange={(value) => setStatus(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-        />
-        <Selector
-          label={t("list.type")}
-          isLabelHidden
-          size="sm"
-          value={filters.type ?? ADMIN_USER_FILTER_ALL}
-          options={[
-            { value: ADMIN_USER_FILTER_ALL, label: t("list.allTypes") },
-            ...Object.values(ADMIN_USER_TYPES).map((value) => ({ value, label: t(`type.${value}`) })),
-          ]}
-          onChange={(value) => setType(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-        />
-        <Selector
-          label={t("list.role")}
-          isLabelHidden
-          size="sm"
-          value={filters.role ?? ADMIN_USER_FILTER_ALL}
-          options={[
-            { value: ADMIN_USER_FILTER_ALL, label: t("list.allRoles") },
-            ...Object.values(GRANTABLE_ROLES).map((value) => ({ value, label: t(`roles.names.${value}`) })),
-          ]}
-          onChange={(value) => setRole(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-        />
-        <Selector
-          label={t("list.created")}
-          isLabelHidden
-          size="sm"
-          value={filters.created ?? ADMIN_USER_FILTER_ALL}
-          options={[
-            { value: ADMIN_USER_FILTER_ALL, label: t("list.anyCreated") },
-            ...Object.values(ADMIN_USER_CREATED_WINDOWS).map((value) => ({
-              value,
-              label: t(`list.createdWindows.${value}`),
-            })),
-          ]}
-          onChange={(value) => setCreated(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-        />
-        <Selector
-          label={t("list.signedIn")}
-          isLabelHidden
-          size="sm"
-          value={filters.signedIn ?? ADMIN_USER_FILTER_ALL}
-          options={[
-            { value: ADMIN_USER_FILTER_ALL, label: t("list.anySignIn") },
-            ...Object.values(ADMIN_USER_SIGN_IN_WINDOWS).map((value) => ({
-              value,
-              label: t(`list.signInWindows.${value}`),
-            })),
-          ]}
-          onChange={(value) => setSignedIn(value === ADMIN_USER_FILTER_ALL ? undefined : value)}
-        />
+        <PhoneFilterDialog
+          title={tFilters("filterTitle")}
+          toggleLabel={tFilters("filterToggle", { count: choiceCount })}
+          clearLabel={t("list.clear")}
+          doneLabel={tFilters("filterDone")}
+          onClear={isFiltered ? resetFilters : undefined}
+        >
+          <AdminUserFilterFields state={filterState} />
+        </PhoneFilterDialog>
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
+          <AdminUserFilterFields state={filterState} isLabelHidden />
+        </div>
         {isFiltered ? (
           <Button variant="ghost" size="sm" label={t("list.clear")} onClick={resetFilters} />
         ) : null}
@@ -184,7 +136,9 @@ function UserDirectory() {
     </VStack>
   );
 
-  const columns: TableColumn<AdminUserListItem>[] = [
+  // Saying "no role" or "never signed in" for a list that does not send them would be wrong.
+  const hasAccessColumns = items?.some((user) => user.globalRoles !== undefined) ?? false;
+  const allColumns: TableColumn<AdminUserListItem>[] = [
     {
       key: "name",
       header: t("list.columns.name"),
@@ -203,7 +157,7 @@ function UserDirectory() {
       renderCell: (user) => <AdminUserStatusBadge status={user.status} />,
     },
     {
-      key: "roles",
+      key: ACCESS_COLUMNS.ROLES,
       header: t("list.columns.roles"),
       width: pixel(ROLES_COLUMN_WIDTH_PX),
       // A service account carries a worker role an admin cannot grant, so its kind says more.
@@ -215,7 +169,7 @@ function UserDirectory() {
             : t("list.noRole"),
     },
     {
-      key: "signedIn",
+      key: ACCESS_COLUMNS.SIGNED_IN,
       header: t("list.columns.signedIn"),
       width: pixel(SIGNED_IN_COLUMN_WIDTH_PX),
       renderCell: (user) =>
@@ -248,6 +202,10 @@ function UserDirectory() {
       ),
     },
   ];
+
+  const columns = hasAccessColumns
+    ? allColumns
+    : allColumns.filter(({ key }) => !Object.values(ACCESS_COLUMNS).some((name) => name === key));
 
   return (
     <PageShell

@@ -38,6 +38,14 @@ export const ADMIN_USER_SIGN_IN_WINDOWS = {
 /** Days each window spans; `idle` reuses the month, from the other side. */
 export const ADMIN_USER_WINDOW_DAYS = { WEEK: 7, MONTH: 30, QUARTER: 90 } as const;
 
+/** Parameters the list endpoint takes for the two windows; the screen's address keeps the window itself. */
+export const ADMIN_USER_LIST_PARAMS = {
+  CREATED_FROM: "createdFrom",
+  SIGNED_IN_FROM: "lastSignInFrom",
+  SIGNED_IN_TO: "lastSignInTo",
+  NEVER_SIGNED_IN: "neverSignedIn",
+} as const;
+
 /** Values come from the contract: a changed enum breaks the build here instead of drifting. */
 export const ADMIN_USER_STATUSES = {
   PENDING_VERIFICATION: "PENDING_VERIFICATION",

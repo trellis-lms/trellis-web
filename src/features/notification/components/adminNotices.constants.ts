@@ -30,6 +30,8 @@ export const NOTICE_ROW_ID = "code";
 
 /** Keeps a long title readable before the table starts to scroll sideways. */
 export const NOTICE_TITLE_MIN_WIDTH = 220;
+/** Fits a date and the "who gets it" header on one line. */
+export const NOTICE_TEXT_MIN_WIDTH = 144;
 export const NOTICE_DIALOG_WIDTH = "36rem";
 /** The search fills its wrapper, which is full width on a phone and 18rem from `sm` up. */
 export const NOTICE_SEARCH_WIDTH = "100%";

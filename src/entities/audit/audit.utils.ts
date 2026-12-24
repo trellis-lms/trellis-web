@@ -1,4 +1,4 @@
-import { isDateOnly, localWallClockToUtc } from "@/shared/lib/wallClock";
+import { isDateOnly, startOfDay, startOfNextDay } from "@/shared/lib/wallClock";
 import {
   AUDIT_ACTION_KEYS,
   AUDIT_AGGREGATE_KEYS,
@@ -83,15 +83,7 @@ export function isAuditSearchFiltered(search: AuditSearch): boolean {
   return Object.values(filters).some(Boolean);
 }
 
-const startOfDay = (day: string) => localWallClockToUtc(`${day}T00:00`);
-
-/** The backend excludes `occurredTo`, so the last chosen day ends where the next one starts. */
-function startOfNextDay(day: string) {
-  const next = new Date(`${day}T00:00:00Z`);
-  next.setUTCDate(next.getUTCDate() + 1);
-  return startOfDay(next.toISOString().slice(0, day.length));
-}
-
+// The backend excludes `occurredTo`, so the last chosen day ends where the next one starts.
 const occurredRange = ({ from, to }: AuditSearch) => ({
   occurredFrom: from ? startOfDay(from) : undefined,
   occurredTo: to ? startOfNextDay(to) : undefined,
