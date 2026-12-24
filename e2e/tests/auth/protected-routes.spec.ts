@@ -1,8 +1,10 @@
 import { test, expect } from "../../fixtures/base-test";
 import { TEST_USERS } from "../../data/users";
+import { AccountPage } from "../../pages/account.page";
 
 test("public catalog and identity pages remain accessible anonymously", async ({ page }) => {
   for (const path of [
+    "/about",
     "/courses",
     "/catalog/courses/example",
     "/login",
@@ -17,6 +19,8 @@ test("public catalog and identity pages remain accessible anonymously", async ({
 });
 
 test("all protected areas preserve deep links when redirecting anonymous users", async ({ page }) => {
+  // Twenty-one navigations, most of them compiling a page for the first time on the dev server.
+  test.slow();
   const privateCourseRequests: string[] = [];
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.startsWith("/api/courses")) {
@@ -55,6 +59,6 @@ test("login restores a deep link and the shared guard observes logout", async ({
   await page.goto("/en/admin");
   await expect(page.getByText("You do not have access here", { exact: true })).toBeVisible();
   await page.goto("/en/account");
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await new AccountPage(page).signOut();
   await expect(page).toHaveURL(/\/en\/login\?/);
 });

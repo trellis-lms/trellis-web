@@ -32,7 +32,12 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         env: REAL_BACKEND
           ? { NEXT_PUBLIC_MOCK_DOMAINS: "false", TRELLIS_BACKEND_URL: BACKEND_ORIGIN }
-          : { NEXT_PUBLIC_MOCK_DOMAINS: "true" },
+          : {
+              NEXT_PUBLIC_MOCK_DOMAINS: "true",
+              // The protected-route specs visit areas that are release-gated off by default.
+              NEXT_PUBLIC_FEATURE_LEARNING: "true",
+              NEXT_PUBLIC_FEATURE_STUDIO: "true",
+            },
         timeout: 120_000,
       },
 });

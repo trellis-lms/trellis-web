@@ -11,15 +11,19 @@ import { isNavItemCurrent } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useUnreadMessages } from "@/features/messaging/hooks/useUnreadMessages";
 import { cn } from "@/ui/lib/cn";
-import { NAV_ICONS } from "./navIcons";
+import { IconTile } from "@/ui/primitives/IconTile";
+import { NAV_LOOKS } from "./navIcons";
 
 /** Shared by the sidebar and the phone panel, so both rows keep the same metrics. */
 const ITEM_CLASSES =
-  "relative flex w-full shrink-0 items-center gap-3 rounded-control px-3 py-2.5 text-sm whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
-const CURRENT_CLASSES = "bg-info-subtle font-medium text-fg-brand hover:bg-info-subtle hover:text-fg-brand";
-const HEADING_CLASSES = "border-t border-border pt-4 pb-1 text-xs text-fg-subtle";
+  "relative flex w-full shrink-0 items-center gap-3 rounded-control p-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
+const CURRENT_CLASSES = "bg-info-subtle font-semibold text-fg-brand hover:bg-info-subtle hover:text-fg-brand";
+const CURRENT_TILE = "bg-brand text-on-brand";
+const HEADING_CLASSES = "px-1.5 pb-1 text-xs font-semibold text-fg-muted";
 const TOGGLE_CLASSES =
-  "flex w-full items-center justify-between gap-2 rounded-control px-3 py-1 text-xs text-fg-subtle transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
+  "flex w-full items-center justify-between gap-2 rounded-control px-1.5 py-1.5 text-xs font-semibold text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
+
+const FOOTER_ITEMS: readonly NavItemDef[] = [ACCOUNT_NAV_ITEM];
 
 type ListProps = {
   items: readonly NavItemDef[];
@@ -30,8 +34,8 @@ type ListProps = {
 };
 
 /**
- * The area's groups, then the account entry every area carries in its own footer group, so
- * opening the account never changes the sidebar.
+ * The area's groups, then the account entry every area carries at the foot, so opening the account
+ * never changes the sidebar. The groups scroll; the account entry stays in view.
  */
 export function NavGroups({
   area,
@@ -46,37 +50,45 @@ export function NavGroups({
 }) {
   const t = useTranslations("shell");
   const hasUnread = useUnreadMessages(area) > 0;
-  const all: readonly NavGroupDef[] = [...groups, { titleKey: null, items: [ACCOUNT_NAV_ITEM] }];
-
   return (
     <>
-      {all.map((group, index) =>
-        group.titleKey && group.foldable && !isCollapsed ? (
-          <FoldableGroup
-            key={group.titleKey}
-            title={t(`groups.${group.titleKey}`)}
-            items={group.items}
-            onNavigate={onNavigate}
-            hasUnread={hasUnread}
-          />
-        ) : (
-          <div key={group.titleKey ?? index} className="flex flex-col gap-1">
-            {group.titleKey ? (
-              <h2 className={cn(HEADING_CLASSES, !isCollapsed && "px-3")}>
-                {isCollapsed ? null : t(`groups.${group.titleKey}`)}
-              </h2>
-            ) : index > 0 ? (
-              <div className="border-t border-border" />
-            ) : null}
-            <NavList
+      <div className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", isCollapsed ? "gap-3" : "gap-5")}>
+        {groups.map((group, index) =>
+          group.titleKey && group.foldable && !isCollapsed ? (
+            <FoldableGroup
+              key={group.titleKey}
+              title={t(`groups.${group.titleKey}`)}
               items={group.items}
-              isCollapsed={isCollapsed}
               onNavigate={onNavigate}
               hasUnread={hasUnread}
             />
-          </div>
-        ),
-      )}
+          ) : (
+            <div
+              key={group.titleKey ?? index}
+              // Collapsed, a line stands in for the heading there is no room for.
+              className={cn("flex flex-col gap-1", isCollapsed && index > 0 && "border-t border-border pt-3")}
+            >
+              {group.titleKey && !isCollapsed ? (
+                <h2 className={HEADING_CLASSES}>{t(`groups.${group.titleKey}`)}</h2>
+              ) : null}
+              <NavList
+                items={group.items}
+                isCollapsed={isCollapsed}
+                onNavigate={onNavigate}
+                hasUnread={hasUnread}
+              />
+            </div>
+          ),
+        )}
+      </div>
+      <div className="shrink-0 border-t border-border pt-3">
+        <NavList
+          items={FOOTER_ITEMS}
+          isCollapsed={isCollapsed}
+          onNavigate={onNavigate}
+          hasUnread={hasUnread}
+        />
+      </div>
     </>
   );
 }
@@ -97,7 +109,7 @@ function FoldableGroup({
   const [open, setOpen] = useState(holdsCurrent);
   const shown = open || holdsCurrent;
   return (
-    <div className="flex flex-col gap-1 border-t border-border pt-3">
+    <div className="flex flex-col gap-1">
       <button type="button" aria-expanded={shown} onClick={() => setOpen(!shown)} className={TOGGLE_CLASSES}>
         <span>{title}</span>
         <Icon
@@ -120,6 +132,7 @@ function NavList({ items, isCollapsed, onNavigate, hasUnread }: ListProps) {
     <ul className="flex flex-col gap-1">
       {items.map((item) => {
         const current = isNavItemCurrent(pathname, item);
+        const look = NAV_LOOKS[item.icon];
         return (
           <li key={`${item.href}-${item.labelKey}`}>
             <Link
@@ -127,16 +140,16 @@ function NavList({ items, isCollapsed, onNavigate, hasUnread }: ListProps) {
               onClick={onNavigate}
               title={isCollapsed ? t(`nav.${item.labelKey}`) : undefined}
               aria-current={current ? "page" : undefined}
-              className={cn(ITEM_CLASSES, isCollapsed && "justify-center px-0", current && CURRENT_CLASSES)}
+              className={cn(ITEM_CLASSES, isCollapsed && "justify-center", current && CURRENT_CLASSES)}
             >
-              <Icon icon={NAV_ICONS[item.icon]} size="md" />
+              <IconTile icon={look.icon} className={cn("size-8", current ? CURRENT_TILE : look.tile)} />
               {isCollapsed ? null : <span className="truncate">{t(`nav.${item.labelKey}`)}</span>}
               {item.hasDot && hasUnread ? (
                 <span
                   aria-label={t("unreadDot")}
                   className={cn(
-                    "size-1.5 rounded-full bg-brand",
-                    isCollapsed ? "absolute top-2 right-3" : "ml-auto",
+                    "size-2 rounded-full bg-brand",
+                    isCollapsed ? "absolute top-1 right-1" : "mr-1.5 ml-auto",
                   )}
                 />
               ) : null}

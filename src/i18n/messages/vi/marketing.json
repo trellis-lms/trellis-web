@@ -31,5 +31,23 @@
     "closingTitle": "Giao đề đầu tiên cho lớp của bạn",
     "closingBody": "Tạo lớp, gửi mã mời, rồi soạn đề ngay trong Studio.",
     "closingCta": "Bắt đầu trong Studio"
+  },
+  "about": {
+    "meta": {
+      "title": "Về tôi"
+    },
+    "role": "Người làm ra Trellis",
+    "linkedIn": "LinkedIn",
+    "seeProduct": "Xem trang chủ Trellis",
+    "letter": {
+      "why": "Tôi làm Trellis để việc học ngôn ngữ bắt đầu từ chính video bạn đang muốn xem.",
+      "how": "Bạn nghe từng câu, chép lại, rồi lưu từ mới kèm câu gốc. Câu nào làm sai thì nằm trong Sổ lỗi sai cho đến khi bạn làm đúng.",
+      "teachers": "Giáo viên dùng cùng những công cụ ấy để soạn đề, giao bài cho lớp và biết học sinh nào đang cần giúp.",
+      "now": "Trellis vẫn đang được làm tiếp. Bản bạn đang xem là bản demo, nên lớp học và học sinh trong đó là dữ liệu mẫu."
+    },
+    "shot": {
+      "alt": "Trang chủ của học sinh trong Trellis, với các bài cần làm trong tuần",
+      "caption": "Trang chủ của học sinh trong Trellis, với dữ liệu mẫu."
+    }
   }
 }

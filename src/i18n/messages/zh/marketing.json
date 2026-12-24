@@ -31,5 +31,23 @@
     "closingTitle": "给班级布置第一份试卷",
     "closingBody": "创建班级、分享邀请码，然后在 Studio 中出题。",
     "closingCta": "在工作台开始"
+  },
+  "about": {
+    "meta": {
+      "title": "关于我"
+    },
+    "role": "Trellis 制作者",
+    "linkedIn": "LinkedIn",
+    "seeProduct": "查看 Trellis 首页",
+    "letter": {
+      "why": "我做 Trellis，是想让学语言可以从你本来就想看的视频开始。",
+      "how": "你一句一句地听，把听到的写下来，再把生词连同原句一起保存。答错的题会一直留在错题本里，直到你答对为止。",
+      "teachers": "教师用同样的工具编写试卷、给班级布置作业，并了解哪些学生需要帮助。",
+      "now": "Trellis 还在继续做。你现在看到的是演示版，里面的班级和学生都是示例数据。"
+    },
+    "shot": {
+      "alt": "Trellis 的学生首页，显示本周要完成的作业",
+      "caption": "Trellis 的学生首页（示例数据）。"
+    }
   }
 }

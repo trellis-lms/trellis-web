@@ -23,7 +23,7 @@ test(
     await expect(account.email(MEMBER.email)).toBeVisible();
     // The mock backend answers in the page, so the BFF never runs and no session cookie exists.
     expect((await context.cookies()).some((cookie) => cookie.name === SESSION_COOKIE)).toBe(false);
-    await account.signOut.click();
+    await account.signOut();
     await expect(page).toHaveURL(/\/en\/login/);
   },
 );

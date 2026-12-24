@@ -48,6 +48,7 @@ const COLUMNS: readonly FooterColumn[] = [
     key: "about",
     visibility: NAV_VISIBILITY.ALWAYS,
     links: [
+      { key: "aboutMe", href: SITE_ROUTES.about, visibility: NAV_VISIBILITY.ALWAYS },
       { key: "notifications", href: NOTIFICATION_ROUTES.notifications, visibility: NAV_VISIBILITY.ALWAYS },
       { key: "signIn", href: AUTH_ROUTES.login, visibility: NAV_VISIBILITY.ALWAYS },
     ],
@@ -67,15 +68,15 @@ export function AppFooter({ isDemo }: { isDemo: boolean }) {
   return (
     <footer className="border-t border-border bg-surface">
       <Container className="py-12">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
-          <div className="min-w-0">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+          <div className="col-span-full min-w-0 lg:col-span-1">
             <Link href={SITE_ROUTES.home} className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-control bg-info-subtle text-fg-brand">
+              <span className="grid size-8 place-items-center rounded-control bg-brand text-on-brand">
                 <Icon icon={GraduationCap} size="md" />
               </span>
               <span className="text-base font-semibold text-fg">{tNav("brandName")}</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-muted">{t("tagline")}</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-fg-muted lg:max-w-xs">{t("tagline")}</p>
           </div>
 
           {COLUMNS.filter(
