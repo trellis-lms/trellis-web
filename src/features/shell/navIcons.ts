@@ -3,6 +3,7 @@ import type { NavIconKey } from "@/shared/navigation/appAreas.types";
 import {
   Bell,
   BookOpen,
+  BookX,
   CircleUserRound,
   Clapperboard,
   ClipboardCheck,
@@ -39,6 +40,7 @@ type NavLook = { icon: LucideIcon; tile: string };
 export const NAV_LOOKS: Record<NavIconKey, NavLook> = {
   bell: { icon: Bell, tile: TILES.ROSE },
   bookOpen: { icon: BookOpen, tile: TILES.AMBER },
+  bookX: { icon: BookX, tile: TILES.ROSE },
   circleUser: { icon: CircleUserRound, tile: TILES.PLAIN },
   clapperboard: { icon: Clapperboard, tile: TILES.ROSE },
   clipboardCheck: { icon: ClipboardCheck, tile: TILES.INFO },

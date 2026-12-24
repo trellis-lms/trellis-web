@@ -14,6 +14,7 @@ export const NAV_MODES = { FIXTURE: "fixture" } as const;
 export const NAV_ICON_KEYS = [
   "bell",
   "bookOpen",
+  "bookX",
   "circleUser",
   "clapperboard",
   "clipboardCheck",

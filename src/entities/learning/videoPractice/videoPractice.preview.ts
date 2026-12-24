@@ -12,7 +12,7 @@ const HASH_FACTOR = 33;
 const HASH_RADIX = 36;
 
 /** A short, stable stand-in for the text, so the card's address does not carry a whole sentence. */
-function shortHash(text: string): string {
+export function shortHash(text: string): string {
   let hash = HASH_SEED;
   for (const character of text) hash = (Math.imul(hash, HASH_FACTOR) ^ (character.codePointAt(0) ?? 0)) >>> 0;
   return hash.toString(HASH_RADIX);
@@ -90,6 +90,15 @@ export function recordExerciseAttempt(
     id,
     learnerId,
     sentenceRef: sentence.ref,
+    sentence: {
+      text: sentence.text,
+      language: sentence.language,
+      pronunciation: sentence.pronunciation,
+      translation: sentence.translation,
+      videoTitle: sentence.videoTitle,
+      transcriptId: sentence.transcriptId,
+      isSpokenInVideo: sentence.isSpokenInVideo,
+    },
     kind: result.kind,
     context,
     score: result.score,

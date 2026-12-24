@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { LOCALES } from "./src/i18n/routing";
 import {
+  MISTAKE_PRACTICE_PATH,
   REVIEW_SESSION_PATH,
   VIDEO_LESSON_EDITOR_PATH,
   VIDEO_LESSON_PATH,
@@ -172,8 +173,8 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: VIDEO_STUDY_PERMISSIONS_POLICY },
         ],
       },
-      // No microphone on these two: neither ever records.
-      ...[REVIEW_SESSION_PATH, VIDEO_LESSON_EDITOR_PATH].map((path) => ({
+      // No microphone on these: none of them ever records.
+      ...[REVIEW_SESSION_PATH, MISTAKE_PRACTICE_PATH, VIDEO_LESSON_EDITOR_PATH].map((path) => ({
         source: `/:locale(${LOCALES.join("|")})/${path}`,
         headers: [
           { key: "Content-Security-Policy", value: serializePolicy(videoStudyPolicy) },

@@ -701,7 +701,7 @@ export function addTeachingStory(base: InstructorModel, owner: SampleOwner): Ins
   );
   model = step(quick.model, quick.id, A.OPEN, actor);
   model = withAttempts(model, quick.id, {
-    "1002": { kind: "submitted", correct: 8, at: "2026-12-01T07:20:00Z" },
+    "1002": { kind: "submitted", correct: 5, at: "2026-12-01T07:20:00Z" },
     "1004": { kind: "submitted", correct: 6, at: "2026-12-01T07:22:00Z" },
     "1005": { kind: "submitted", correct: 4, at: "2026-12-01T07:25:00Z" },
     "1012": { kind: "submitted", correct: 7, at: "2026-12-01T07:28:00Z" },

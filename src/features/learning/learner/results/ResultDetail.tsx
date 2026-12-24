@@ -18,6 +18,9 @@ import { TrailName } from "@/shared/navigation/TrailName";
 
 // Only a released result or a retaken round shows these, so their code is fetched only then.
 const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown));
+const ResultMistakesNote = dynamic(() =>
+  import("../mistakes/ResultMistakesNote").then((m) => m.ResultMistakesNote),
+);
 const ReleasedAttempts = dynamic(() => import("./ReleasedAttempts").then((m) => m.ReleasedAttempts));
 
 /**
@@ -88,7 +91,10 @@ export function ResultDetail({ attemptId, from }: { attemptId: string; from?: st
           </div>
         </section>
       ) : (
-        <ResultBreakdown attempt={attempt} />
+        <>
+          <ResultMistakesNote roundId={delivery.id} />
+          <ResultBreakdown attempt={attempt} />
+        </>
       )}
     </div>
   );

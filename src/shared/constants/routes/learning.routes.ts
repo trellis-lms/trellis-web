@@ -18,6 +18,13 @@ export const REVIEW_MORE_NEW = "new";
 /** The query parameter on a video lesson page that names the second the player should start at. */
 export const VIDEO_START_PARAM = "t";
 
+/** `?source=` on the mistake practice page limits it to one source. */
+export const MISTAKE_SOURCE_PARAM = "source";
+/** `?origin=` on the notebook or its practice page limits it to one round, video or set. */
+export const MISTAKE_ORIGIN_PARAM = "origin";
+/** `?entry=` on the mistake practice page asks one entry alone. */
+export const MISTAKE_ENTRY_PARAM = "entry";
+
 /** The learner area under /learn (LMS mock). */
 export const LEARNING_ROUTES = {
   learn: "/learn",
@@ -63,6 +70,17 @@ export const LEARNING_ROUTES = {
     `/learn/review/words/${encodeURIComponent(cardId)}${
       topic ? `?${REVIEW_TOPIC_PARAM}=${encodeURIComponent(topic)}` : ""
     }`,
+  mistakes: "/learn/mistakes",
+  mistakesOf: (originKey: string) =>
+    `/learn/mistakes?${MISTAKE_ORIGIN_PARAM}=${encodeURIComponent(originKey)}`,
+  mistakePractice: (scope: { source?: string; origin?: string; entry?: string } = {}) => {
+    const params = new URLSearchParams();
+    if (scope.source) params.set(MISTAKE_SOURCE_PARAM, scope.source);
+    if (scope.origin) params.set(MISTAKE_ORIGIN_PARAM, scope.origin);
+    if (scope.entry) params.set(MISTAKE_ENTRY_PARAM, scope.entry);
+    const query = params.toString();
+    return query ? `/learn/mistakes/practice?${query}` : "/learn/mistakes/practice";
+  },
   learnMessages: "/learn/messages",
   learnMessageThread: (threadId: string) =>
     `/learn/messages?${MESSAGE_THREAD_PARAM}=${encodeURIComponent(threadId)}`,

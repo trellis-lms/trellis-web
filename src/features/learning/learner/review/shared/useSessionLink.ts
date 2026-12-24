@@ -6,8 +6,9 @@ import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Link props into the review session. A sentence card plays its own video, which needs the security
- * headers of that route (see REVIEW_SESSION_PATH), so a plain click loads a new document.
+ * Link props into a session page (card review, mistake practice). A sentence plays its own video,
+ * which needs the security headers of that route (see REVIEW_SESSION_PATH), so a plain click loads
+ * a new document.
  */
 export function useSessionLink() {
   const locale = useLocale() as Locale;

@@ -61,6 +61,11 @@ export type ExerciseAttempt = {
   id: string;
   learnerId: string;
   sentenceRef: SentenceRef;
+  /** The line as it was asked, so it can be asked again after the transcript changed. */
+  sentence: Pick<
+    PracticeSentence,
+    "text" | "language" | "pronunciation" | "translation" | "videoTitle" | "transcriptId" | "isSpokenInVideo"
+  >;
   kind: ExerciseKind;
   context: ExerciseContext;
   score: number | null;

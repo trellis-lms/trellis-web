@@ -40,8 +40,11 @@ export function selfStudyProgress(
   setId: string,
   asked: readonly { id: string; prompt: string }[],
 ): SelfStudyProgress {
+  // Runs are stored newest first; reversed, the stable sort keeps runs of one instant in the order
+  // they happened (the sample's class clock stands still).
   const runs = store.selfStudyRuns
     .filter((run) => run.setId === setId && run.learnerId === learnerId)
+    .toReversed()
     .toSorted((a, b) => a.at.localeCompare(b.at));
   const races = runs.flatMap((run) => (run.score === null ? [] : [run.score]));
   const latest = new Map<string, boolean>();

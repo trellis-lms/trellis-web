@@ -1,0 +1,135 @@
+{
+  "title": "Sổ lỗi sai",
+  "description": "Những câu bạn từng làm sai trong đề thi, video và bài tự soạn. Làm đúng lại một lần là câu đó được đánh dấu đã sửa.",
+  "loading": "Đang mở sổ lỗi sai",
+  "unavailable": "Chưa mở được sổ lỗi sai",
+  "unavailableNote": "Đăng nhập bằng tài khoản học sinh để xem những câu bạn từng làm sai.",
+  "practise": "Làm lại {count} câu",
+  "withheld": "{count} câu chưa vào sổ được vì giáo viên chưa cho xem đáp án.",
+  "resultOnly": "{count} câu ghép cặp hoặc sắp xếp làm sai chỉ xem được ở trang Kết quả.",
+  "sources": { "exam": "Đề thi", "video": "Video", "ownSet": "Bài tự soạn" },
+  "kinds": {
+    "single": "Một đáp án đúng",
+    "multiple": "Nhiều đáp án đúng",
+    "trueFalse": "Đúng / Sai",
+    "statements": "Đúng / Sai từng ý",
+    "fillBlank": "Điền câu trả lời",
+    "essay": "Tự luận",
+    "listenRepeat": "Nghe và nhắc lại",
+    "shadowing": "Nói theo video",
+    "dictation": "Nghe và chép lại",
+    "cloze": "Điền từ còn thiếu"
+  },
+  "overview": {
+    "label": "Tổng quan sổ lỗi sai",
+    "open": "câu còn sai",
+    "progressLabel": "Số câu đã sửa",
+    "fixed": "Đã sửa {fixed}/{total} câu",
+    "sourceCount": "Còn sai {open} · Đã sửa {fixed}"
+  },
+  "states": { "open": "Còn sai ({count})", "fixed": "Đã sửa ({count})", "all": "Tất cả ({count})" },
+  "sorts": { "recent": "Mới sai gần đây", "mostMissed": "Sai nhiều lần nhất" },
+  "filters": {
+    "state": "Trạng thái câu",
+    "search": "Tìm câu",
+    "searchPlaceholder": "Nội dung câu hỏi hoặc tên bài",
+    "origin": "Bài hoặc video",
+    "allOrigins": "Tất cả",
+    "sort": "Sắp xếp"
+  },
+  "group": {
+    "formerClass": "Lớp cũ",
+    "open": { "exam": "Xem bài làm", "ownSet": "Mở bài ôn", "video": "Mở video" },
+    "retry": "Làm lại {count} câu"
+  },
+  "row": {
+    "fixed": "Đã sửa",
+    "misses": "Sai {count} lần",
+    "fixedAt": "Sửa được {time}",
+    "sentenceAt": "Câu ở phút {time}",
+    "meaning": "Nghĩa: {text}",
+    "yourAnswer": "Bạn trả lời:",
+    "selfRated": "Bạn tự chấm là chưa nói được câu này.",
+    "rightAnswer": "Đáp án đúng:",
+    "noExplanation": "Câu này chưa có lời giải.",
+    "alsoIn": "Cũng từng sai ở: {names}",
+    "retry": "Làm lại",
+    "showAnswer": "Xem đáp án",
+    "hideAnswer": "Ẩn đáp án",
+    "watch": "Xem lại đoạn này"
+  },
+  "answer": { "true": "Đúng", "false": "Sai", "blank": "Bỏ trống" },
+  "rail": {
+    "kindsTitle": "Dạng câu hay sai",
+    "kindsNote": "Tính trên mọi lần làm sai trong sổ.",
+    "times": "{count} lần",
+    "fixedTitle": "Vừa sửa được",
+    "fixedNone": "Chưa có câu nào được sửa. Làm lại một câu để bắt đầu."
+  },
+  "empty": {
+    "title": "Chưa có câu sai nào",
+    "note": "Khi bạn làm sai một câu trong đề đã công bố, khi luyện video hoặc ôn bài tự soạn, câu đó sẽ nằm ở đây để làm lại.",
+    "assignments": "Xem bài được giao",
+    "video": "Luyện video"
+  },
+  "noMatch": {
+    "title": "Không có câu nào khớp",
+    "note": "Thử từ khác hoặc bỏ bớt bộ lọc.",
+    "clear": "Bỏ bộ lọc"
+  },
+  "allFixed": {
+    "title": "Không còn câu sai nào ở đây",
+    "note": "Bạn đã sửa hết các câu trong phần này.",
+    "show": "Xem câu đã sửa"
+  },
+  "noneFixed": {
+    "title": "Chưa sửa được câu nào ở đây",
+    "note": "Làm đúng lại một câu còn sai thì câu đó sẽ chuyển sang mục này."
+  },
+  "practice": {
+    "metaTitle": "Làm lại câu sai",
+    "title": "Làm lại câu sai",
+    "count": "{count} câu",
+    "leave": "Thoát",
+    "progress": "Câu {number}/{total}",
+    "progressLabel": "Số câu đã làm",
+    "fixedSoFar": "Đã sửa {count} câu",
+    "pickAll": "Chọn tất cả đáp án đúng",
+    "typeAnswer": "Câu trả lời của bạn",
+    "check": "Trả lời",
+    "giveUp": "Chưa nhớ, xem đáp án",
+    "notYet": "Chưa nhớ",
+    "gotIt": "Đã nhớ",
+    "next": "Câu tiếp theo",
+    "finish": "Xem kết quả",
+    "right": "Đúng rồi",
+    "wrong": "Chưa đúng",
+    "rightNote": "Câu này đã được đánh dấu đã sửa.",
+    "shakyNote": "Gần đúng rồi. Cần làm đúng trọn câu để đánh dấu đã sửa.",
+    "wrongNote": "Câu này vẫn nằm trong sổ để làm lại.",
+    "marks": { "right": "Đáp án đúng", "wrong": "Chưa đúng" },
+    "moment": "Vị trí trong video",
+    "lastMissed": "Lần sai gần nhất",
+    "saveFailed": "Chưa lưu được câu trả lời. Thử lại nhé.",
+    "empty": {
+      "title": "Không có câu nào để làm lại",
+      "note": "Các câu trong phần này đã được sửa hết."
+    },
+    "summary": {
+      "title": "Bạn sửa được {fixed}/{total} câu",
+      "missedNote": "Làm lại ngay những câu còn sai khi lời giải còn mới.",
+      "cleanNote": "Cả lượt này không còn câu nào sai.",
+      "fixed": "Vừa sửa",
+      "missed": "Vẫn sai",
+      "left": "Còn trong sổ",
+      "retryMissed": "Làm lại {count} câu còn sai",
+      "continue": "Làm tiếp {count} câu khác",
+      "back": "Về sổ lỗi sai"
+    }
+  },
+  "result": {
+    "title": "{count} câu sai của bài này nằm trong Sổ lỗi sai",
+    "note": "Làm lại để sửa từng câu. Điểm bài thi không đổi.",
+    "open": "Mở Sổ lỗi sai"
+  }
+}

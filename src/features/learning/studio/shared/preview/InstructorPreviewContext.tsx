@@ -43,6 +43,7 @@ import type {
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
 import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
+import type { MistakeRetryCommand } from "@/entities/learning/mistakes/mistakes.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type {
   CopyExamQuestionsCommand,
@@ -106,6 +107,8 @@ export type InstructorContextValue = {
   markReviewGuideSeen: () => void;
   /** Records a finished race on a released paper, as the signed-in student. */
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
+  /** Grades and records one answer given again from the mistakes notebook. */
+  retryMistake: (command: MistakeRetryCommand) => InstructorResult;
   saveSelfStudySet: (command: SaveSelfStudySetCommand) => InstructorResult;
   deleteSelfStudySet: (setId: string) => InstructorResult;
   recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;

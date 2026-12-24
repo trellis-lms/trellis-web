@@ -62,7 +62,14 @@ export function SentenceCardFace({
   const t = useTranslations("learnerReview.sentence"),
     tSession = useTranslations("learnerReview.session");
   const [showReadings] = usePronunciation(card.language);
-  const audio = useSentenceAudio(card);
+  const audio = useSentenceAudio({
+    videoId: card.sentence?.videoId ?? "",
+    startMs: card.sentence?.startMs ?? 0,
+    endMs: card.sentence?.endMs ?? 0,
+    isSpokenInVideo: card.sentence?.isSpokenInVideo ?? false,
+    text: card.surface,
+    language: card.language,
+  });
   const canHear = audio.usesVideo || canSpeak;
   const sentence = cardSentenceOf(card);
   const step = sentenceCardExercise(card);

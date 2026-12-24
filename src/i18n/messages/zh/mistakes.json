@@ -1,0 +1,135 @@
+{
+  "title": "错题本",
+  "description": "你在考试、视频和自编复习题中答错过的题目。重新答对一次，该题就会标记为已订正。",
+  "loading": "正在打开错题本",
+  "unavailable": "暂时无法打开错题本",
+  "unavailableNote": "请用学生账号登录，查看你答错过的题目。",
+  "practise": "重做 {count} 题",
+  "withheld": "有 {count} 题因老师尚未公开答案，暂时无法收入错题本。",
+  "resultOnly": "有 {count} 道答错的配对题或排序题，只能在“成绩”页面查看。",
+  "sources": { "exam": "考试", "video": "视频", "ownSet": "自编复习题" },
+  "kinds": {
+    "single": "单选题",
+    "multiple": "多选题",
+    "trueFalse": "判断题",
+    "statements": "分项判断题",
+    "fillBlank": "填空题",
+    "essay": "论述题",
+    "listenRepeat": "听后复述",
+    "shadowing": "跟读视频",
+    "dictation": "听写",
+    "cloze": "补全缺词"
+  },
+  "overview": {
+    "label": "错题本概况",
+    "open": "题待订正",
+    "progressLabel": "已订正的题数",
+    "fixed": "已订正 {fixed}/{total} 题",
+    "sourceCount": "待订正 {open} · 已订正 {fixed}"
+  },
+  "states": { "open": "待订正（{count}）", "fixed": "已订正（{count}）", "all": "全部（{count}）" },
+  "sorts": { "recent": "最近答错", "mostMissed": "答错次数最多" },
+  "filters": {
+    "state": "题目状态",
+    "search": "搜索题目",
+    "searchPlaceholder": "题目内容或标题",
+    "origin": "试卷、复习题或视频",
+    "allOrigins": "全部",
+    "sort": "排序"
+  },
+  "group": {
+    "formerClass": "以前的班级",
+    "open": { "exam": "查看作答", "ownSet": "打开复习题", "video": "打开视频" },
+    "retry": "重做 {count} 题"
+  },
+  "row": {
+    "fixed": "已订正",
+    "misses": "答错 {count} 次",
+    "fixedAt": "订正于 {time}",
+    "sentenceAt": "视频 {time} 处的句子",
+    "meaning": "释义：{text}",
+    "yourAnswer": "你的回答：",
+    "selfRated": "你自评这一句还说不出来。",
+    "rightAnswer": "正确答案：",
+    "noExplanation": "本题暂无解析。",
+    "alsoIn": "也曾在这些地方答错：{names}",
+    "retry": "重做",
+    "showAnswer": "查看答案",
+    "hideAnswer": "隐藏答案",
+    "watch": "重看这一段"
+  },
+  "answer": { "true": "对", "false": "错", "blank": "未作答" },
+  "rail": {
+    "kindsTitle": "常错题型",
+    "kindsNote": "按错题本中记录的每一次答错统计。",
+    "times": "{count} 次",
+    "fixedTitle": "最近订正",
+    "fixedNone": "还没有订正任何题目。重做一题，从这里开始。"
+  },
+  "empty": {
+    "title": "还没有错题",
+    "note": "在已公布的考试、视频练习或自编复习题中答错的题目，会保存在这里供你重做。",
+    "assignments": "查看已布置的作业",
+    "video": "进行视频练习"
+  },
+  "noMatch": {
+    "title": "没有符合的题目",
+    "note": "换个词试试，或减少筛选条件。",
+    "clear": "清除筛选"
+  },
+  "allFixed": {
+    "title": "这里没有待订正的题了",
+    "note": "这一部分的题目你已全部订正。",
+    "show": "查看已订正的题"
+  },
+  "noneFixed": {
+    "title": "这里还没有订正过的题",
+    "note": "把一道待订正的题重新答对，它就会移到这里。"
+  },
+  "practice": {
+    "metaTitle": "重做错题",
+    "title": "重做错题",
+    "count": "{count} 题",
+    "leave": "退出",
+    "progress": "第 {number}/{total} 题",
+    "progressLabel": "已做的题数",
+    "fixedSoFar": "已订正 {count} 题",
+    "pickAll": "选出所有正确答案",
+    "typeAnswer": "你的回答",
+    "check": "提交答案",
+    "giveUp": "想不起来，查看答案",
+    "notYet": "还没记住",
+    "gotIt": "记住了",
+    "next": "下一题",
+    "finish": "查看小结",
+    "right": "答对了",
+    "wrong": "不正确",
+    "rightNote": "本题已标记为已订正。",
+    "shakyNote": "很接近了。整句答对才能标记为已订正。",
+    "wrongNote": "本题仍保留在错题本中，可再次重做。",
+    "marks": { "right": "正确答案", "wrong": "不正确" },
+    "moment": "视频位置",
+    "lastMissed": "最近一次答错",
+    "saveFailed": "答案未能保存，请重试。",
+    "empty": {
+      "title": "没有需要重做的题",
+      "note": "这一部分的题目已全部订正。"
+    },
+    "summary": {
+      "title": "你订正了 {fixed}/{total} 题",
+      "missedNote": "趁对解析还有印象，马上重做仍答错的题。",
+      "cleanNote": "本轮没有答错任何题。",
+      "fixed": "本轮订正",
+      "missed": "仍答错",
+      "left": "待订正",
+      "retryMissed": "重做仍答错的 {count} 题",
+      "continue": "继续做另外 {count} 题",
+      "back": "返回错题本"
+    }
+  },
+  "result": {
+    "title": "这份试卷有 {count} 道错题已收入错题本",
+    "note": "重做即可逐题订正，考试分数不会改变。",
+    "open": "打开错题本"
+  }
+}
