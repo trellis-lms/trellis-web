@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -16,36 +16,28 @@ import {
   REVIEW_STATES,
   isPartOfSpeech,
 } from "@/entities/learning/review/review.constants";
-import { findReviewCard, studyDayOf } from "@/entities/learning/review/review.selectors";
+import { findReviewCard } from "@/entities/learning/review/review.selectors";
 import { reviewDecks } from "@/entities/learning/review/review.stats";
 import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
-import { cardDayMarks, cardLogs } from "@/entities/learning/review/review.words";
+import { cardLogs } from "@/entities/learning/review/review.words";
 import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
-import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { useRouter } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES, REVIEW_TOPIC_PARAM } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
-import { formatDateTime } from "@/shared/lib/format";
 import { ArrowLeft, ExternalLink } from "@/ui/icons/lucide";
-import { RATING_BADGES } from "../home/reviewHome.constants";
 import { sentenceVideoHref } from "../shared/sentenceVideoHref";
 import { lessonHref } from "../shared/lessonHref";
 import { SentenceText } from "../shared/SentenceText";
 import { useDeckLabel } from "../shared/useDeckLabel";
-import { useIntervalText } from "../shared/useIntervalText";
 import { useReviewLearner } from "../shared/useReviewLearner";
-import { CardDayMarks } from "./CardDayMarks";
 import { TopicSelector } from "./topics/TopicSelector";
 import { useMoveToTopic } from "./topics/useMoveToTopic";
 import { SentenceCardSections } from "./SentenceCardSections";
-import { IntervalChart } from "./IntervalChart";
+import { CardHistory } from "./CardHistory";
 import { CONFIRM_DIALOG_WIDTH, STATE_BADGES } from "./wordList.constants";
 import { TrailName } from "@/shared/navigation/TrailName";
-
-const HISTORY_PAGE_SIZE = 8;
 
 /** One card: both faces, its meaning and note to edit, the sentences it came from and every answer given. */
 export function CardDetailContent({ cardId }: { cardId: string }) {
@@ -107,11 +99,8 @@ function CardDetail({
     tStates = useTranslations("learnerReview.states"),
     tDecks = useTranslations("learnerReview.decks"),
     deckLabel = useDeckLabel(),
-    tRatings = useTranslations("learnerReview.session.ratings"),
     tPos = useTranslations("learnerReview.session.pos"),
-    locale = useLocale() as Locale,
     router = useRouter(),
-    intervalText = useIntervalText(),
     tTopics = useTranslations("learnerReview.topics"),
     moveToTopic = useMoveToTopic(),
     toast = useAppToast();
@@ -291,54 +280,7 @@ function CardDetail({
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <section
-            aria-label={t("chartTitle")}
-            className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
-          >
-            <h2 className="text-lg font-semibold">{t("chartTitle")}</h2>
-            <IntervalChart logs={logs} />
-          </section>
-          <section
-            aria-label={t("marksTitle")}
-            className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
-          >
-            <h2 className="text-lg font-semibold">{t("marksTitle")}</h2>
-            <CardDayMarks marks={cardDayMarks(logs, zone)} today={studyDayOf(now, zone)} />
-          </section>
-          <section
-            aria-label={t("historyTitle", { count: logs.length })}
-            className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
-          >
-            <h2 className="text-lg font-semibold">{t("historyTitle", { count: logs.length })}</h2>
-            {logs.length ? (
-              <PagedList items={logs.toReversed()} pageSize={HISTORY_PAGE_SIZE}>
-                {(page) => (
-                  <ul className="divide-y divide-border">
-                    {page.map((log) => (
-                      <li
-                        key={log.clientReviewId}
-                        className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
-                      >
-                        <span className="min-w-0 text-fg-muted">
-                          {formatDateTime(log.reviewedAt, locale)}
-                        </span>
-                        <span className="flex shrink-0 items-center gap-3">
-                          <Badge variant={RATING_BADGES[log.rating]} label={tRatings(log.rating)} />
-                          <span className="text-xs text-fg-muted">
-                            {t("intervalAfter", {
-                              interval: intervalText(Date.parse(log.dueAfter) - Date.parse(log.reviewedAt)),
-                            })}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </PagedList>
-            ) : (
-              <p className="text-sm text-fg-muted">{t("noHistory")}</p>
-            )}
-          </section>
+          <CardHistory card={card} logs={logs} now={now} />
         </div>
       </div>
 
