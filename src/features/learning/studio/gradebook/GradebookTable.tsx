@@ -6,10 +6,17 @@ import { pixel, proportional, Table, type TableColumn } from "@astryxdesign/core
 import { GRADEBOOK_STATUS as S } from "@/entities/instructor/gradebook/gradebook.constants";
 import type { GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
 import type { Locale } from "@/i18n/routing";
+import { isRoundsMocked } from "@/mocks/domains";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 
 const ROW_ID = "key";
+const MARKING_BADGES = {
+  [S.TO_MARK]: "info",
+  [S.READY]: "neutral",
+  [S.RELEASED]: "success",
+  [S.CHANGED]: "warning",
+} as const;
 const STATUS_WIDTH = 130;
 const TIME_WIDTH = 170;
 const SCORE_WIDTH = 100;
@@ -122,13 +129,17 @@ function RowBadges({ row }: { row: GradebookRow }) {
         <Badge variant={row.handIn === S.LATE ? "warning" : "neutral"} label={t(`status.${row.handIn}`)} />
       )}
       {row.marking ? (
-        <Badge
-          variant={row.marking === S.RELEASED ? "success" : row.marking === S.TO_MARK ? "info" : "neutral"}
-          label={t(`status.${row.marking}`)}
-        />
+        <Badge variant={MARKING_BADGES[row.marking]} label={t(`status.${row.marking}`)} />
       ) : null}
     </span>
   );
+}
+
+function paperHref(row: GradebookRow, paper: NonNullable<GradebookRow["paper"]>) {
+  if (!isRoundsMocked()) return STUDIO_ROUTES.studioPaper(paper.attemptId);
+  return paper.isStandalone
+    ? STUDIO_ROUTES.studioSessionPaper(row.roundId, paper.attemptId)
+    : STUDIO_ROUTES.studioAttemptReview(paper.attemptId);
 }
 
 function OpenPaper({ row }: { row: GradebookRow }) {
@@ -139,11 +150,7 @@ function OpenPaper({ row }: { row: GradebookRow }) {
       variant="ghost"
       label={t("openPaper")}
       aria-label={t("openPaperOf", { name: row.name })}
-      href={
-        row.paper.isStandalone
-          ? STUDIO_ROUTES.studioSessionPaper(row.roundId, row.paper.attemptId)
-          : STUDIO_ROUTES.studioAttemptReview(row.paper.attemptId)
-      }
+      href={paperHref(row, row.paper)}
     />
   ) : null;
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { MoreMenu } from "@astryxdesign/core/MoreMenu";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -17,10 +18,12 @@ import {
 import { useRoundParticipants } from "@/entities/examRounds/examRounds.queries";
 import type { RoundParticipant, RoundView } from "@/entities/examRounds/examRounds.types";
 import type { Locale } from "@/i18n/routing";
+import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { LiveRoundReminder } from "./LiveRoundReminder";
 import { PARTICIPANT_ACTIONS, ParticipantDialog, type ParticipantAction } from "./ParticipantDialog";
+import { ReleaseDialog } from "./ReleaseDialog";
 import { useRoundErrorText } from "./useRoundErrorText";
 
 /** Who the round reaches, what each has done, and the changes a teacher may make for one student. */
@@ -29,7 +32,23 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
     errorText = useRoundErrorText();
   const participants = useRoundParticipants(round.id);
   const [chosen, setChosen] = useState<{ action: ParticipantAction; student: RoundParticipant } | null>(null);
+  const [isReleasing, setIsReleasing] = useState(false);
   const items = participants.data?.items ?? [];
+  // Marked and not with the student yet: a first release, or a score that changed since.
+  const releasable = items.flatMap((student) =>
+    (student.paperStatus === PAPER_STATUS.READY || student.paperStatus === PAPER_STATUS.CHANGED) &&
+    student.attemptId &&
+    student.gradeNumber
+      ? [
+          {
+            studentId: student.studentId,
+            name: student.name || t("common.someone"),
+            attemptId: student.attemptId,
+            gradeNumber: student.gradeNumber,
+          },
+        ]
+      : [],
+  );
   const isChangeable = round.state !== ROUND_STATES.CANCELLED && round.state !== ROUND_STATES.ARCHIVED;
 
   return (
@@ -38,7 +57,17 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
         <h2 id="round-students" className="text-lg font-semibold">
           {t("participants.title")}
         </h2>
-        <LiveRoundReminder round={round} participants={items} />
+        <div className="flex flex-wrap items-start justify-end gap-2">
+          <LiveRoundReminder round={round} participants={items} />
+          {releasable.length ? (
+            <Button
+              variant="primary"
+              size="sm"
+              label={t("results.releaseCount", { count: releasable.length })}
+              onClick={() => setIsReleasing(true)}
+            />
+          ) : null}
+        </div>
       </div>
       {participants.isPending ? (
         <Skeleton height={160} />
@@ -64,6 +93,9 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
       ) : (
         <EmptyState title={t("participants.empty")} description={t("participants.emptyNote")} />
       )}
+      {isReleasing ? (
+        <ReleaseDialog roundId={round.id} papers={releasable} onClose={() => setIsReleasing(false)} />
+      ) : null}
       {chosen ? (
         <ParticipantDialog
           roundId={round.id}
@@ -93,7 +125,7 @@ function Row({
   const classes = round.classes.filter((entry) => student.classIds.includes(entry.id)).map((c) => c.name);
   const isRestricted = student.status === PARTICIPANT_STATUS.RESTRICTED;
   return (
-    <li className="flex min-w-0 items-center gap-3 px-4 py-3">
+    <li className="flex min-w-0 flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap">
       <Avatar name={name} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium break-words">{name}</span>
@@ -109,10 +141,14 @@ function Row({
             .join(" · ")}
         </span>
         <span className="mt-1 flex flex-wrap gap-1.5">
-          <Badge
-            variant={PARTICIPANT_BADGES[student.status]}
-            label={t(`participants.status.${student.status}`)}
-          />
+          {student.voidedAt ? (
+            <Badge variant="error" label={t("participants.voided")} />
+          ) : (
+            <Badge
+              variant={PARTICIPANT_BADGES[student.status]}
+              label={t(`participants.status.${student.status}`)}
+            />
+          )}
           {student.paperStatus ? (
             <Badge
               variant={PAPER_BADGES[student.paperStatus]}
@@ -123,15 +159,35 @@ function Row({
           {student.reachable ? null : <Badge variant="neutral" label={t("participants.gone")} />}
         </span>
       </span>
-      {typeof student.score === "number" && typeof student.maxScore === "number" ? (
-        <span className="shrink-0 text-right">
-          <PaperScore score={student.score} maximum={student.maxScore} className="text-sm" />
-          {student.paperStatus === PAPER_STATUS.TO_MARK ? (
-            <span className="block text-xs text-fg-muted">{t("participants.soFar")}</span>
+      {student.openAttemptId || typeof student.score === "number" ? (
+        // A phone keeps the name and the menu on the first line; score and paper go under them.
+        <span className="order-last flex basis-full items-center justify-between gap-3 pl-9 sm:order-none sm:basis-auto sm:pl-0">
+          {typeof student.score === "number" && typeof student.maxScore === "number" ? (
+            <span className="min-w-0 sm:shrink-0 sm:text-right">
+              <PaperScore score={student.score} maximum={student.maxScore} className="text-sm" />
+              {student.paperStatus === PAPER_STATUS.TO_MARK ? (
+                <span className="block text-xs text-fg-muted">{t("participants.soFar")}</span>
+              ) : null}
+            </span>
+          ) : null}
+          {student.openAttemptId ? (
+            <span className="ml-auto shrink-0">
+              <Button
+                size="sm"
+                variant={student.paperStatus === PAPER_STATUS.TO_MARK ? "secondary" : "ghost"}
+                label={t(
+                  student.paperStatus === PAPER_STATUS.TO_MARK
+                    ? "participants.mark"
+                    : "participants.openPaper",
+                )}
+                aria-label={t("participants.openPaperOf", { name })}
+                href={STUDIO_ROUTES.studioPaper(student.openAttemptId)}
+              />
+            </span>
           ) : null}
         </span>
       ) : null}
-      {isChangeable && student.reachable ? (
+      {isChangeable && student.reachable && !student.voidedAt ? (
         <MoreMenu
           label={t("participants.menu", { name })}
           items={[
@@ -145,6 +201,14 @@ function Row({
                   onClick: () => onAction(PARTICIPANT_ACTIONS.RESTRICT),
                 },
             { label: t("participants.setAlias"), onClick: () => onAction(PARTICIPANT_ACTIONS.ALIAS) },
+            ...(student.attemptId
+              ? [
+                  {
+                    label: t("participants.invalidate"),
+                    onClick: () => onAction(PARTICIPANT_ACTIONS.INVALIDATE),
+                  },
+                ]
+              : []),
           ]}
         />
       ) : null}

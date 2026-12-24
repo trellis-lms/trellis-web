@@ -11,10 +11,14 @@ import {
   GRADEBOOK_SCALE,
   GRADEBOOK_STATUS,
 } from "@/entities/instructor/gradebook/gradebook.constants";
-import type { GradebookFilters, GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
+import type { GradebookFilters } from "@/entities/instructor/gradebook/gradebook.types";
 import { SlidersHorizontal } from "@/ui/icons/lucide";
 import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
 import type { useGradebookFilters } from "./useGradebookFilters";
+
+export type GradebookChoice = { value: string; label: string };
+/** `classKeys` are the classes an exam was given to. */
+export type GradebookExamChoice = GradebookChoice & { classKeys: readonly string[] };
 
 const ALL = "all";
 const SCORE_STEP = 0.5;
@@ -22,13 +26,14 @@ const orAll = (value: string) => (value === ALL ? undefined : value);
 
 /** Student, class and exam in one row; status, score and date open under it. A phone keeps the search only. */
 export function GradebookFilterBar({
-  rows,
+  classes,
+  exams,
   filters,
   write,
   clear,
 }: {
-  /** Every row before filtering, so the lists offer every class and exam there is. */
-  rows: readonly GradebookRow[];
+  classes: readonly GradebookChoice[];
+  exams: readonly GradebookExamChoice[];
   filters: GradebookFilters;
 } & Pick<ReturnType<typeof useGradebookFilters>, "write" | "clear">) {
   const t = useTranslations("gradebook"),
@@ -40,31 +45,32 @@ export function GradebookFilterBar({
   // Student search stays beside the button on a phone; everything else is behind it.
   const hiddenCount = advancedCount + [filters.classKey, filters.roundId].filter(Boolean).length;
   const hasFilters = advancedCount > 0 || Boolean(filters.q || filters.classKey || filters.roundId);
-  const classes = new Map(rows.map((row) => [row.classKey, row.className ?? t("linkClass")]));
   // An exam of another class would always give an empty list.
-  const exams = new Map(
-    rows
-      .filter((row) => !filters.classKey || row.classKey === filters.classKey)
-      .map((row) => [row.roundId, row.exam]),
-  );
-  const option = ([value, label]: [string, string]) => ({ value, label });
+  const isOfClass = (exam: GradebookExamChoice, classKey: string | undefined) =>
+    !classKey || exam.classKeys.includes(classKey);
   const pickClass = (value: string) => {
     const classKey = orAll(value);
-    const keepsExam = rows.some((row) => row.roundId === filters.roundId && row.classKey === classKey);
-    write({ [Q.CLASS]: classKey, ...(classKey && !keepsExam ? { [Q.EXAM]: undefined } : {}) });
+    const chosen = exams.find((exam) => exam.value === filters.roundId);
+    const keepsExam = !chosen || isOfClass(chosen, classKey);
+    write({ [Q.CLASS]: classKey, ...(keepsExam ? {} : { [Q.EXAM]: undefined }) });
   };
   const basic = (
     <>
       <Selector
         label={t("filters.class")}
         value={filters.classKey ?? ALL}
-        options={[{ value: ALL, label: t("filters.allClasses") }, ...[...classes].map(option)]}
+        options={[{ value: ALL, label: t("filters.allClasses") }, ...classes]}
         onChange={pickClass}
       />
       <Selector
         label={t("filters.exam")}
         value={filters.roundId ?? ALL}
-        options={[{ value: ALL, label: t("filters.allExams") }, ...[...exams].map(option)]}
+        options={[
+          { value: ALL, label: t("filters.allExams") },
+          ...exams
+            .filter((exam) => isOfClass(exam, filters.classKey))
+            .map(({ value, label }) => ({ value, label })),
+        ]}
         onChange={(value) => write({ [Q.EXAM]: orAll(value) })}
       />
     </>
@@ -146,10 +152,10 @@ export function GradebookFilterBar({
           {advanced}
           {rangeError}
         </PhoneFilterDialog>
-        <span className="hidden sm:block">
+        <span className="hidden sm:flex">
           <Button
             size="sm"
-            variant="ghost"
+            variant="secondary"
             icon={<SlidersHorizontal />}
             label={
               advancedCount ? t("filters.advancedActive", { count: advancedCount }) : t("filters.advanced")

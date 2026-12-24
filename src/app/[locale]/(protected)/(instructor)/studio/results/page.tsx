@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { GradebookPage } from "@/features/learning/studio/gradebook/GradebookPage";
+import { GradebookSwitch } from "@/features/learning/studio/gradebook/GradebookSwitch";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 
@@ -14,7 +14,7 @@ export default async function GradebookRoute({ params }: PageProps) {
   return (
     // The filters live in the address, which is only known in the browser.
     <Suspense fallback={<Skeleton className="h-96 w-full rounded-card" />}>
-      <GradebookPage />
+      <GradebookSwitch />
     </Suspense>
   );
 }

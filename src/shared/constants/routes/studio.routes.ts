@@ -42,6 +42,8 @@ export const STUDIO_ROUTES = {
   /** One student's paper in a round, opened from the round's results. */
   studioSessionPaper: (sessionId: string, attemptId: string) =>
     `/studio/assessment-sessions/${encodeURIComponent(sessionId)}/papers/${encodeURIComponent(attemptId)}`,
+  /** A paper by its own id, for the rounds on the server. */
+  studioPaper: (attemptId: string) => `/studio/assessment-sessions/papers/${encodeURIComponent(attemptId)}`,
   /** Every student's score in every assigned exam. */
   studioGradebook: "/studio/results",
   studioGradebookOfRound: (roundId: string) =>

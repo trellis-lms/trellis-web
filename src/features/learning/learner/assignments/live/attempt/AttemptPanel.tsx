@@ -144,12 +144,12 @@ function HandedIn({ item, used }: { item: AssignmentItem; used: number }) {
       ) : isReleased ? null : (
         <p className="text-sm text-fg-muted">{t("resultsLater")}</p>
       )}
-      {isReleased && item.lastHandedInAttemptId ? (
+      {isReleased && item.resultAttemptId ? (
         <span className="flex pt-2">
           <Button
             variant="secondary"
             label={t("seeResult")}
-            href={linkBack(LEARNING_ROUTES.result(item.lastHandedInAttemptId))}
+            href={linkBack(LEARNING_ROUTES.result(item.resultAttemptId))}
           />
         </span>
       ) : null}

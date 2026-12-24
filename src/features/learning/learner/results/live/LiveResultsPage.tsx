@@ -15,7 +15,8 @@ function toResult(item: AssignmentItem): LearnerResult[] {
   if (!item.lastHandedInAttemptId || !item.lastHandedInAt) return [];
   return [
     {
-      attemptId: item.lastHandedInAttemptId,
+      // With several papers the open result may be of an earlier one.
+      attemptId: item.resultAttemptId ?? item.lastHandedInAttemptId,
       roundId: item.id,
       classId: item.classId,
       name: item.name,

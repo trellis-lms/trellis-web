@@ -1,22 +1,17 @@
 "use client";
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import {
-  gradebookFigures,
-  gradebookRows,
-  filterGradebook,
-} from "@/entities/instructor/gradebook/gradebook.selectors";
-import type { GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
+import { filterGradebook, gradebookRows } from "@/entities/instructor/gradebook/gradebook.selectors";
+import { gradebookFigures } from "@/entities/instructor/gradebook/gradebook.utils";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
-import type { Locale } from "@/i18n/routing";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { formatNumber } from "@/shared/lib/format";
 import { Download } from "@/ui/icons/lucide";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
+import { GradebookFigures } from "./GradebookFigures";
 import { GradebookFilterBar } from "./GradebookFilterBar";
 import { GradebookTable } from "./GradebookTable";
 import { useGradebookFilters } from "./useGradebookFilters";
@@ -38,6 +33,15 @@ export function GradebookPage() {
     [preview.model, preview.persona, preview.userId],
   );
   const shown = filterGradebook(rows, filters);
+  // Every row before filtering, so the lists offer every class and exam there is.
+  const classes = [...new Map(rows.map((row) => [row.classKey, row.className ?? t("linkClass")]))].map(
+    ([value, label]) => ({ value, label }),
+  );
+  const exams = [...new Map(rows.map((row) => [row.roundId, row.exam]))].map(([value, label]) => ({
+    value,
+    label,
+    classKeys: rows.filter((row) => row.roundId === value).map((row) => row.classKey),
+  }));
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -57,10 +61,10 @@ export function GradebookPage() {
       </header>
       {rows.length ? (
         <>
-          <GradebookFilterBar rows={rows} filters={filters} write={write} clear={clear} />
+          <GradebookFilterBar classes={classes} exams={exams} filters={filters} write={write} clear={clear} />
           {shown.length ? (
             <>
-              <Figures rows={shown} />
+              <GradebookFigures figures={gradebookFigures(shown)} />
               {/* A new filter starts again from the first page. */}
               <PagedList key={JSON.stringify(filters)} items={shown} pageSize={PAGE_SIZE}>
                 {(page) => <GradebookTable rows={page} />}
@@ -92,36 +96,5 @@ export function GradebookPage() {
         />
       ) : null}
     </div>
-  );
-}
-
-function Figures({ rows }: { rows: readonly GradebookRow[] }) {
-  const t = useTranslations("gradebook"),
-    locale = useLocale() as Locale;
-  const figures = gradebookFigures(rows);
-  const number = (value: number) => formatNumber(value, locale);
-  const items = [
-    [t("figures.handedIn"), t("figures.ofTotal", { count: figures.handedIn, total: figures.rows })],
-    [
-      t("figures.average"),
-      figures.average === null ? t("none") : t("figures.ofTen", { score: number(figures.average) }),
-    ],
-    [
-      t("figures.range"),
-      figures.lowest === null || figures.highest === null
-        ? t("none")
-        : t("figures.between", { lowest: number(figures.lowest), highest: number(figures.highest) }),
-    ],
-    [t("figures.toMark"), number(figures.toMark)],
-  ];
-  return (
-    <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm" aria-label={t("figures.label")}>
-      {items.map(([label, value]) => (
-        <span key={label} className="flex items-baseline gap-2">
-          <dt className="text-fg-muted">{label}</dt>
-          <dd className="font-semibold tabular-nums">{value}</dd>
-        </span>
-      ))}
-    </dl>
   );
 }

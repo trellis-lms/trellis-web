@@ -34,7 +34,8 @@
     "notHandedIn": "Chưa nộp",
     "toMark": "Chờ chấm",
     "ready": "Chưa công bố",
-    "released": "Đã công bố"
+    "released": "Đã công bố",
+    "changed": "Đã đổi điểm"
   },
   "columns": {
     "student": "Học sinh",
@@ -76,7 +77,9 @@
     "empty": "Không có học sinh nào để tải với bộ lọc này.",
     "cancel": "Huỷ",
     "download": "Tải file",
-    "done": "Đã tải {file}"
+    "done": "Đã tải {file}",
+    "rowsNote": "{count, plural, other {File có # dòng điểm theo bộ lọc đang chọn.}}",
+    "firstRows": "Vài học sinh đầu danh sách. File có đầy đủ."
   },
   "sheet": {
     "name": "Bảng điểm",
@@ -100,5 +103,11 @@
     "studentAverage": "Trung bình",
     "scaleNote": "Điểm quy về thang 10",
     "file": "bang-diem"
-  }
+  },
+  "errors": {
+    "tooLarge": "Có quá nhiều dòng để tải một lần. Chọn một đề hoặc thêm điều kiện lọc."
+  },
+  "loading": "Đang tải bảng điểm…",
+  "loadFailed": "Chưa tải được bảng điểm",
+  "retry": "Thử lại"
 }

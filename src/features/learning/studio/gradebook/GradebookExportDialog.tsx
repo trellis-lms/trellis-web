@@ -1,26 +1,19 @@
 "use client";
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Selector } from "@astryxdesign/core/Selector";
 import type { GradebookFilters, GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
-import type { Locale } from "@/i18n/routing";
 import { useAppToast } from "@/shared/hooks/useAppToast";
-import { dayKey, formatDateTime, formatNumber } from "@/shared/lib/format";
-import { normalizeAnswer } from "@/shared/lib/normalizeAnswer";
-import type { SheetCell } from "@/shared/lib/xlsx";
+import { downloadSheet } from "./downloadSheet";
 import { classSheet, examSheet } from "./gradebookSheet";
+import { SheetPreview } from "./SheetPreview";
 
 const WHOLE_CLASS = "class";
 const PREVIEW_STUDENTS = 4;
 const DIALOG_WIDTH = 820;
 const DIALOG_MAX_HEIGHT = "88dvh";
-const REVOKE_AFTER_MS = 10_000;
-const fileWord = (text: string) =>
-  normalizeAnswer(text)
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-|-$/g, "");
 
 /** Picks a class and either one exam or all of them, shows the sheet, then downloads it. */
 export function GradebookExportDialog({
@@ -36,7 +29,6 @@ export function GradebookExportDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("gradebook"),
-    locale = useLocale() as Locale,
     toast = useAppToast();
   const classes = [...new Map(rows.map((row) => [row.classKey, row.className ?? t("linkClass")]))];
   const [classKey, setClassKey] = useState(classes[0]?.[0] ?? "");
@@ -50,24 +42,15 @@ export function GradebookExportDialog({
   const head = { className, teacher, exportedAt };
   const sheet = isWholeClass ? classSheet(t, chosen, head) : examSheet(t, chosen, head);
   const students = new Set(chosen.map((row) => row.studentKey)).size;
-  const table = sheet.rows.slice(sheet.frozenRows - 1);
   const close = (open: boolean) => {
     if (!open) onClose();
   };
-  const show = ({ value }: SheetCell) => {
-    if (value instanceof Date) return formatDateTime(value.toISOString(), locale);
-    return typeof value === "number" ? formatNumber(value, locale) : value;
-  };
-
   async function download() {
-    const { writeXlsx, XLSX_TYPE } = await import("@/shared/lib/xlsx");
-    const file = `${[t("sheet.file"), fileWord(className), isWholeClass ? "" : fileWord(chosen[0]?.exam ?? ""), dayKey(exportedAt.toISOString())].filter(Boolean).join("_")}.xlsx`;
-    const url = URL.createObjectURL(new Blob([writeXlsx(sheet)], { type: XLSX_TYPE }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = file;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), REVOKE_AFTER_MS);
+    const file = await downloadSheet(sheet, [
+      t("sheet.file"),
+      className,
+      isWholeClass ? "" : (chosen[0]?.exam ?? ""),
+    ]);
     toast({ body: t("dialog.done", { file }) });
     onClose();
   }
@@ -97,43 +80,11 @@ export function GradebookExportDialog({
         {students ? (
           <>
             <p className="text-sm text-fg-muted">{t("dialog.note", { count: students })}</p>
-            <figure className="min-w-0 space-y-2">
-              <div className="overflow-x-auto rounded-control border border-border">
-                <table className="w-full text-left text-xs">
-                  <caption className="sr-only">{t("dialog.preview")}</caption>
-                  <thead className="bg-info-subtle">
-                    <tr>
-                      {table[0]?.map((cell, i) => (
-                        <th
-                          key={i}
-                          scope="col"
-                          className="border-r border-border px-2 py-2 font-semibold whitespace-nowrap last:border-r-0"
-                        >
-                          {show(cell)}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.slice(1, 1 + Math.min(PREVIEW_STUDENTS, students)).map((cells, row) => (
-                      <tr key={row} className="border-t border-border">
-                        {cells.map((cell, i) => (
-                          <td
-                            key={i}
-                            className="border-r border-border px-2 py-2 whitespace-nowrap tabular-nums last:border-r-0"
-                          >
-                            {show(cell)}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <figcaption className="text-xs text-fg-muted">
-                {t("dialog.previewNote", { count: Math.max(0, students - PREVIEW_STUDENTS) })}
-              </figcaption>
-            </figure>
+            <SheetPreview
+              sheet={sheet}
+              shownRows={Math.min(PREVIEW_STUDENTS, students)}
+              note={t("dialog.previewNote", { count: Math.max(0, students - PREVIEW_STUDENTS) })}
+            />
           </>
         ) : (
           <p className="text-sm text-fg-muted">{t("dialog.empty")}</p>

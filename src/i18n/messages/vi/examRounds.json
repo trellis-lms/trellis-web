@@ -190,7 +190,8 @@
       "started": "Đã bắt đầu làm",
       "paper": "Đề thi"
     },
-    "opensNow": "Ngay khi giao"
+    "opensNow": "Ngay khi giao",
+    "gradebook": "Bảng điểm"
   },
   "actions": {
     "open": "Mở ngay",
@@ -240,10 +241,18 @@
     "paper": {
       "TO_MARK": "Chờ bạn chấm",
       "READY": "Đã chấm, chưa công bố",
-      "RELEASED": "Đã công bố"
+      "RELEASED": "Đã công bố",
+      "CHANGED": "Đã đổi điểm, chưa công bố lại"
     },
     "handedInAt": "Nộp lúc {date}",
-    "soFar": "Chưa tính phần chờ chấm"
+    "soFar": "Chưa tính phần chờ chấm",
+    "voided": "Bài đã huỷ",
+    "mark": "Chấm bài",
+    "openPaper": "Xem bài",
+    "openPaperOf": "Mở bài của {name}",
+    "invalidate": "Huỷ bài làm",
+    "invalidateTitle": "Huỷ bài làm của {name}",
+    "invalidateNote": "Bài và điểm của học sinh này không còn được tính, học sinh cũng không làm lại được. Không hoàn tác được."
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -325,7 +334,12 @@
     "studentUnknown": "Có học sinh không còn trong lớp của bạn. Chọn lại học sinh.",
     "reasonRequired": "Nhập lý do, tối đa 500 ký tự.",
     "window": "Thời gian chưa hợp lý. Đặt giờ đóng ở sau giờ mở và sau hiện tại.",
-    "examNotFound": "Không tìm thấy đề thi này. Chọn đề khác."
+    "examNotFound": "Không tìm thấy đề thi này. Chọn đề khác.",
+    "paperNotFound": "Không tìm thấy bài làm này.",
+    "gradeStale": "Bài vừa được chấm hoặc nộp thêm ở nơi khác. Xem lại điểm mới nhất rồi làm lại.",
+    "gradeInvalid": "Điểm hoặc nhận xét chưa hợp lệ. Sửa rồi lưu lại.",
+    "releaseRefused": "Chưa công bố bài nào vì có bài còn chờ chấm, đã huỷ hoặc chưa được mở cho học sinh. Xem lại danh sách rồi thử lại.",
+    "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được."
   },
   "attempt": {
     "loading": "Đang tải…",
@@ -406,5 +420,49 @@
   "statementScoringNotes": {
     "ALL_OR_NOTHING": "Sai hoặc bỏ trống một mệnh đề thì câu đó 0 điểm.",
     "PARTIAL": "Câu có 4 mệnh đề: đúng 1, 2, 3, 4 ý được 10%, 25%, 50%, 100% số điểm. Câu có số mệnh đề khác: tính theo tỉ lệ ý đúng."
+  },
+  "results": {
+    "release": "Công bố điểm",
+    "releaseAgain": "Công bố lại",
+    "releaseCount": "{count, plural, other {Công bố điểm (#)}}",
+    "title": "Công bố kết quả",
+    "who": "Học sinh nhận kết quả",
+    "oneStudent": "Công bố kết quả bài làm của {name}.",
+    "batchNote": "Mỗi lần công bố tối đa {count} bài. Làm tiếp cho các bài còn lại sau lần này.",
+    "sees": "Học sinh xem được",
+    "opensNothing": "Cài đặt của lần giao đề đang không mở phần nào cho học sinh, nên chưa công bố được.",
+    "toSettings": "Mở cài đặt",
+    "confirm": "{count, plural, other {Công bố # bài}}",
+    "released": "{count, plural, other {Đã công bố kết quả cho # học sinh.}}"
+  },
+  "paper": {
+    "notFoundTitle": "Không tìm thấy bài làm",
+    "notFoundNote": "Bài làm này không tồn tại hoặc không thuộc đề bạn đã giao.",
+    "voidedNote": "Bài này đã bị huỷ nên không chấm và không tính điểm nữa.",
+    "releasedAt": "Công bố lúc {date}",
+    "notReleased": "Học sinh chưa thấy kết quả này.",
+    "studentSees": "Học sinh đang thấy:",
+    "saved": "Đã lưu điểm.",
+    "noFeedback": "Chưa có nhận xét.",
+    "reasonMissing": "Nhập lý do đổi điểm hoặc nhận xét.",
+    "points": {
+      "empty": "Nhập điểm.",
+      "format": "Điểm là số, tối đa hai chữ số thập phân.",
+      "range": "Điểm không được quá {maximum, number}."
+    },
+    "history": {
+      "automatic": "Máy chấm khi nộp bài",
+      "first": "Chấm phần chờ chấm"
+    },
+    "kinds": {
+      "STUDENT": "Học sinh tự nộp",
+      "CLOCK": "Hết giờ, hệ thống tự nộp",
+      "LEAVE_LIMIT": "Rời bài quá số lần cho phép, hệ thống tự nộp",
+      "TEACHER_CLOSED": "Nộp khi giáo viên đóng đề"
+    },
+    "leaves": {
+      "LEFT": "Rời màn hình làm bài",
+      "FULL_SCREEN_LEFT": "Thoát toàn màn hình"
+    }
   }
 }

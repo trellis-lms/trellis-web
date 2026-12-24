@@ -409,7 +409,9 @@
       "right": "正确",
       "wrong": "错误",
       "pending": "待批改",
-      "graded": "已批改"
+      "graded": "已批改",
+      "partly": "部分正确",
+      "unanswered": "未作答"
     },
     "chosen": "学生所选",
     "correctOption": "正确答案",

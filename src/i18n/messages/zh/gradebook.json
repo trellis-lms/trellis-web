@@ -34,7 +34,8 @@
     "notHandedIn": "未交",
     "toMark": "待批改",
     "ready": "未公布",
-    "released": "已公布"
+    "released": "已公布",
+    "changed": "分数已更改"
   },
   "columns": {
     "student": "学生",
@@ -76,7 +77,9 @@
     "empty": "当前筛选下没有可下载的学生。",
     "cancel": "取消",
     "download": "下载",
-    "done": "已下载 {file}"
+    "done": "已下载 {file}",
+    "rowsNote": "{count, plural, other {文件按当前筛选条件包含 # 行成绩。}}",
+    "firstRows": "仅显示前几名学生，文件中包含全部学生。"
   },
   "sheet": {
     "name": "成绩表",
@@ -100,5 +103,11 @@
     "studentAverage": "平均",
     "scaleNote": "按 10 分制计算",
     "file": "chengji"
-  }
+  },
+  "errors": {
+    "tooLarge": "一次下载的行数过多。请选择一场考试或增加筛选条件。"
+  },
+  "loading": "正在加载成绩表…",
+  "loadFailed": "成绩表加载失败",
+  "retry": "重试"
 }

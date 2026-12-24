@@ -190,7 +190,8 @@
       "started": "Started",
       "paper": "Paper"
     },
-    "opensNow": "As soon as assigned"
+    "opensNow": "As soon as assigned",
+    "gradebook": "Gradebook"
   },
   "actions": {
     "open": "Open now",
@@ -240,10 +241,18 @@
     "paper": {
       "TO_MARK": "Waiting for you",
       "READY": "Marked, not published",
-      "RELEASED": "Published"
+      "RELEASED": "Published",
+      "CHANGED": "Score changed, not released again"
     },
     "handedInAt": "Handed in {date}",
-    "soFar": "Without the part to mark"
+    "soFar": "Without the part to mark",
+    "voided": "Paper voided",
+    "mark": "Mark",
+    "openPaper": "Open paper",
+    "openPaperOf": "Open {name}'s paper",
+    "invalidate": "Void paper",
+    "invalidateTitle": "Void {name}'s paper",
+    "invalidateNote": "This student's papers and scores no longer count, and they cannot take the exam again. This cannot be undone."
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -325,7 +334,12 @@
     "studentUnknown": "A chosen student is no longer in your classes. Choose again.",
     "reasonRequired": "Enter a reason, 500 characters at most.",
     "window": "The times do not fit. Set closing after opening and after now.",
-    "examNotFound": "That exam was not found. Choose another."
+    "examNotFound": "That exam was not found. Choose another.",
+    "paperNotFound": "This paper was not found.",
+    "gradeStale": "The paper was just marked or handed in again elsewhere. Check the latest score, then try again.",
+    "gradeInvalid": "The score or comment is not valid. Fix it and save again.",
+    "releaseRefused": "Nothing was released: a paper is still waiting, was voided, or opens nothing to its student. Check the list and try again.",
+    "papersWaiting": "Some papers still wait for marking or release. Finish them before archiving."
   },
   "attempt": {
     "loading": "Loading…",
@@ -406,5 +420,49 @@
   "statementScoringNotes": {
     "ALL_OR_NOTHING": "One wrong or empty statement gives 0 points for the question.",
     "PARTIAL": "With 4 statements, 1, 2, 3 or 4 right earn 10%, 25%, 50% or 100% of the points. With any other number, the share that is right."
+  },
+  "results": {
+    "release": "Release result",
+    "releaseAgain": "Release again",
+    "releaseCount": "{count, plural, other {Release results (#)}}",
+    "title": "Release results",
+    "who": "Who gets their result",
+    "oneStudent": "Release {name}'s result.",
+    "batchNote": "At most {count} papers go out at once. Release the others afterwards.",
+    "sees": "What students see",
+    "opensNothing": "The settings of this exam open nothing to students, so there is nothing to release.",
+    "toSettings": "Open settings",
+    "confirm": "{count, plural, one {Release # paper} other {Release # papers}}",
+    "released": "{count, plural, one {Released the result of # student.} other {Released the results of # students.}}"
+  },
+  "paper": {
+    "notFoundTitle": "Paper not found",
+    "notFoundNote": "It does not exist or is not from an exam you assigned.",
+    "voidedNote": "This paper was voided, so it is no longer marked or counted.",
+    "releasedAt": "Released {date}",
+    "notReleased": "The student has not seen this result.",
+    "studentSees": "The student still sees:",
+    "saved": "Score saved.",
+    "noFeedback": "No comment yet.",
+    "reasonMissing": "Say why the score or comment changes.",
+    "points": {
+      "empty": "Enter a score.",
+      "format": "Use a number with at most two decimals.",
+      "range": "The score cannot be above {maximum, number}."
+    },
+    "history": {
+      "automatic": "Marked automatically at hand-in",
+      "first": "Marked the waiting questions"
+    },
+    "kinds": {
+      "STUDENT": "The student handed it in",
+      "CLOCK": "Time ran out, handed in automatically",
+      "LEAVE_LIMIT": "Left the paper too many times, handed in automatically",
+      "TEACHER_CLOSED": "Handed in when the teacher closed the exam"
+    },
+    "leaves": {
+      "LEFT": "Left the exam screen",
+      "FULL_SCREEN_LEFT": "Left full screen"
+    }
   }
 }

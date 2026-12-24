@@ -134,7 +134,12 @@
       "partly": "{count, plural, other {# partly right}}",
       "wrong": "{count, plural, other {# wrong}}",
       "unanswered": "{count, plural, other {# not answered}}"
-    }
+    },
+    "theirText": "Student's answer",
+    "theirOrder": "Student's order",
+    "theirChoice": "Student's choice",
+    "theirStatement": "Student chose: {answer}",
+    "leftBlank": "The student left this one blank."
   },
   "paper": {
     "title": "Your paper",

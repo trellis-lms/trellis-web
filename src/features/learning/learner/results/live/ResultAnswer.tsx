@@ -14,6 +14,7 @@ const statementLetter = (index: number) => String.fromCharCode(LETTER_A + index)
 const [TRUE_ID, FALSE_ID] = BOOLEAN_OPTIONS.map((option) => option.id);
 const booleanId = (value: boolean) => (value ? TRUE_ID : FALSE_ID) ?? "";
 
+type AnswerProps = { question: ResultQuestion; isForTeacher: boolean };
 type Entry = { id?: string; text?: string };
 const textOf = (entries: readonly Entry[] | undefined, id: string | undefined) =>
   entries?.find((entry) => entry.id === id)?.text ?? "";
@@ -24,17 +25,26 @@ const toChoices = (entries: readonly Entry[] | undefined) =>
  * What the student answered next to the key, for each question type. Either may be missing: the
  * server leaves out what the round does not open.
  */
-export function ResultAnswer({ question }: { question: ResultQuestion }) {
+export function ResultAnswer({
+  question,
+  isForTeacher = false,
+}: {
+  question: ResultQuestion;
+  /** The labels speak about the student instead of to them. */
+  isForTeacher?: boolean;
+}) {
   const t = useTranslations("learnerRounds.result");
   return (
     <div className="min-w-0 space-y-3">
-      <Answer question={question} />
-      {wasAnswered(question) === false ? <p className="text-sm text-fg-muted">{t("notAnswered")}</p> : null}
+      <Answer question={question} isForTeacher={isForTeacher} />
+      {wasAnswered(question) === false ? (
+        <p className="text-sm text-fg-muted">{t(isForTeacher ? "leftBlank" : "notAnswered")}</p>
+      ) : null}
     </div>
   );
 }
 
-function Answer({ question }: { question: ResultQuestion }) {
+function Answer({ question, isForTeacher }: AnswerProps) {
   const t = useTranslations("learnerRounds.result"),
     tExam = useTranslations("learnerRounds.exam");
   const { type, content, response, answerKey: key } = question;
@@ -43,6 +53,7 @@ function Answer({ question }: { question: ResultQuestion }) {
     case T.MULTIPLE_CHOICE:
       return (
         <ResultChoices
+          isForTeacher={isForTeacher}
           choices={toChoices(content.options)}
           chosenIds={response?.optionIds ?? []}
           keyIds={key?.correctOptionIds}
@@ -51,6 +62,7 @@ function Answer({ question }: { question: ResultQuestion }) {
     case T.TRUE_FALSE:
       return (
         <ResultChoices
+          isForTeacher={isForTeacher}
           choices={[
             { id: booleanId(true), text: tExam("true") },
             { id: booleanId(false), text: tExam("false") },
@@ -60,13 +72,13 @@ function Answer({ question }: { question: ResultQuestion }) {
         />
       );
     case T.TRUE_FALSE_GROUP:
-      return <Statements question={question} />;
+      return <Statements question={question} isForTeacher={isForTeacher} />;
     case T.SHORT_ANSWER:
     case T.ESSAY:
       return (
         <div className="min-w-0 space-y-2">
           {response?.text?.trim() ? (
-            <Block label={t("yourText")}>
+            <Block label={t(isForTeacher ? "theirText" : "yourText")}>
               <MathText text={response.text} />
             </Block>
           ) : null}
@@ -78,12 +90,16 @@ function Answer({ question }: { question: ResultQuestion }) {
         </div>
       );
     case T.PAIR:
-      return <Pairs question={question} />;
+      return <Pairs question={question} isForTeacher={isForTeacher} />;
     case T.ORDERING:
       return (
         <div className="grid min-w-0 gap-3 sm:grid-cols-2">
           {response?.orderedIds?.length ? (
-            <Order label={t("yourOrder")} ids={response.orderedIds} items={content.items} />
+            <Order
+              label={t(isForTeacher ? "theirOrder" : "yourOrder")}
+              ids={response.orderedIds}
+              items={content.items}
+            />
           ) : null}
           {key?.order?.length ? (
             <Order label={t("correctOrder")} ids={key.order} items={content.items} isKey />
@@ -127,7 +143,7 @@ function Order({
   );
 }
 
-function Statements({ question }: { question: ResultQuestion }) {
+function Statements({ question, isForTeacher }: AnswerProps) {
   const t = useTranslations("learnerRounds.result"),
     tExam = useTranslations("learnerRounds.exam");
   const word = (value: boolean) => tExam(value ? "true" : "false");
@@ -162,7 +178,7 @@ function Statements({ question }: { question: ResultQuestion }) {
                     label={
                       chosen === undefined
                         ? t("statementSkipped")
-                        : t("statementChosen", { answer: word(chosen) })
+                        : t(isForTeacher ? "theirStatement" : "statementChosen", { answer: word(chosen) })
                     }
                   />
                 ) : null}
@@ -178,7 +194,7 @@ function Statements({ question }: { question: ResultQuestion }) {
   );
 }
 
-function Pairs({ question }: { question: ResultQuestion }) {
+function Pairs({ question, isForTeacher }: AnswerProps) {
   const t = useTranslations("learnerRounds.result");
   const { content, response, answerKey: key } = question;
   return (
@@ -205,7 +221,7 @@ function Pairs({ question }: { question: ResultQuestion }) {
                               ? "success"
                               : "error"
                       }
-                      label={chosen ? t("yourChoice") : t("statementSkipped")}
+                      label={chosen ? t(isForTeacher ? "theirChoice" : "yourChoice") : t("statementSkipped")}
                     />
                   }
                   text={chosen ? textOf(content.rightEntries, chosen) : ""}

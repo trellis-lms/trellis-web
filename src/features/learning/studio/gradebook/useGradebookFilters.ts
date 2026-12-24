@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { GRADEBOOK_QUERY } from "@/entities/instructor/gradebook/gradebook.constants";
-import { parseGradebookFilters } from "@/entities/instructor/gradebook/gradebook.selectors";
+import { parseGradebookFilters } from "@/entities/instructor/gradebook/gradebook.utils";
 
 type QueryKey = (typeof GRADEBOOK_QUERY)[keyof typeof GRADEBOOK_QUERY];
 

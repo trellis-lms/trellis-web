@@ -8,6 +8,8 @@ export const GRADEBOOK_STATUS = {
   TO_MARK: "toMark",
   READY: "ready",
   RELEASED: "released",
+  /** Scored again after its release; the student still sees the earlier score. */
+  CHANGED: "changed",
 } as const;
 
 /** The address keeps the filters, so a view can be reopened or sent to someone. */

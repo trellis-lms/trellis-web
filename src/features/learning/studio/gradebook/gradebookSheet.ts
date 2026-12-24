@@ -1,6 +1,6 @@
 import type { useTranslations } from "next-intl";
 import { GRADEBOOK_STATUS } from "@/entities/instructor/gradebook/gradebook.constants";
-import { gradebookFigures } from "@/entities/instructor/gradebook/gradebook.selectors";
+import { gradebookFigures } from "@/entities/instructor/gradebook/gradebook.utils";
 import type { GradebookFigures, GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
 import type { Sheet, SheetCell, SheetLook } from "@/shared/lib/xlsx";
 
@@ -86,8 +86,8 @@ export function examSheet(t: Translate, rows: readonly GradebookRow[], head: Hea
           cell(
             row.marking === null
               ? null
-              : row.marking === GRADEBOOK_STATUS.RELEASED
-                ? t("status.released")
+              : row.marking === GRADEBOOK_STATUS.RELEASED || row.marking === GRADEBOOK_STATUS.CHANGED
+                ? t(`status.${row.marking}`)
                 : t("sheet.notReleased"),
             "center",
           ),
@@ -101,9 +101,9 @@ export function examSheet(t: Translate, rows: readonly GradebookRow[], head: Hea
 /** A whole class: a line per student, a column per exam, every score out of 10. */
 export function classSheet(t: Translate, rows: readonly GradebookRow[], head: Head): Sheet {
   const exams = [...new Map(rows.map((row) => [row.roundId, row.exam])).entries()].toReversed();
-  const students = [...new Set(rows.map((row) => row.studentKey))].map((studentKey) =>
-    rows.filter((row) => row.studentKey === studentKey),
-  );
+  const students = [...new Set(rows.map((row) => row.studentKey))]
+    .map((studentKey) => rows.filter((row) => row.studentKey === studentKey))
+    .toSorted((a, b) => (a[0]?.name ?? "").localeCompare(b[0]?.name ?? ""));
   const columns = CLASS_WIDTHS.length + exams.length + 1;
   const scoreCell = (row: GradebookRow | undefined) => {
     if (!row) return cell(null, "center");

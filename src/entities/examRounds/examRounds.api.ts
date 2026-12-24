@@ -4,6 +4,7 @@ import { ROUNDS_API as API } from "./examRounds.constants";
 import type {
   AssignmentList,
   ExamAssignment,
+  ReleaseChoice,
   RoundListParams,
   RoundPage,
   RoundParticipants,
@@ -38,6 +39,10 @@ export const examRoundsApi = {
     post<RoundParticipants>(API.RESTRICT, { studentIds, reason }, { pathParams: { id } }),
   restore: (id: string, studentIds: string[], reason: string) =>
     post<RoundParticipants>(API.RESTORE, { studentIds, reason }, { pathParams: { id } }),
+  invalidate: (id: string, studentIds: string[], reason: string) =>
+    post<RoundParticipants>(API.INVALIDATE, { studentIds, reason }, { pathParams: { id } }),
+  release: (id: string, papers: readonly ReleaseChoice[]) =>
+    post<RoundParticipants>(API.RELEASES, { papers }, { pathParams: { id } }),
   alias: (id: string, studentId: string, alias: string, reason: string) =>
     put<RoundParticipants>(API.ALIAS, { alias, reason }, { pathParams: { id, studentId } }),
   remind: (id: string, studentIds: string[], text: string, key: string) =>

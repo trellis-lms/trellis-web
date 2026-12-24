@@ -409,7 +409,9 @@
       "right": "Đúng",
       "wrong": "Sai",
       "pending": "Chờ chấm",
-      "graded": "Đã chấm"
+      "graded": "Đã chấm",
+      "partly": "Đúng một phần",
+      "unanswered": "Bỏ trống"
     },
     "chosen": "Học sinh chọn",
     "correctOption": "Đáp án đúng",

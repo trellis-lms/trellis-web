@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GRADEBOOK_STATUS as S } from "../gradebook.constants";
-import { filterGradebook, gradebookFigures, parseGradebookFilters } from "../gradebook.selectors";
+import { filterGradebook } from "../gradebook.selectors";
+import { gradebookFigures, parseGradebookFilters } from "../gradebook.utils";
 import type { GradebookRow } from "../gradebook.types";
 
 const row = (over: Partial<GradebookRow>): GradebookRow => ({

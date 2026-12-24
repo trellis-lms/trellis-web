@@ -18,7 +18,11 @@ export type GradebookRow = {
     typeof GRADEBOOK_STATUS.HANDED_IN | typeof GRADEBOOK_STATUS.LATE | typeof GRADEBOOK_STATUS.NOT_HANDED_IN;
   handedInAt: string | null;
   marking:
-    typeof GRADEBOOK_STATUS.TO_MARK | typeof GRADEBOOK_STATUS.READY | typeof GRADEBOOK_STATUS.RELEASED | null;
+    | typeof GRADEBOOK_STATUS.TO_MARK
+    | typeof GRADEBOOK_STATUS.READY
+    | typeof GRADEBOOK_STATUS.RELEASED
+    | typeof GRADEBOOK_STATUS.CHANGED
+    | null;
   /** Null until the paper is fully marked. */
   score: number | null;
   maximum: number;

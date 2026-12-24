@@ -33,7 +33,12 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
         { prefix: STUDIO_ROUTES.studioQuestionImport, feature: "studio" as const },
       ]),
   ...(isClassesMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioCohorts, feature: null }]),
-  ...(isRoundsMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioSessions, feature: null }]),
+  ...(isRoundsMocked()
+    ? []
+    : [
+        { prefix: STUDIO_ROUTES.studioSessions, feature: null },
+        { prefix: STUDIO_ROUTES.studioGradebook, feature: null },
+      ]),
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */

@@ -13,21 +13,15 @@ import {
   participationStatus,
   sessionMaximum,
 } from "../sessions/assessmentSession.selectors";
-import {
-  GRADEBOOK_LINK_CLASS,
-  GRADEBOOK_QUERY,
-  GRADEBOOK_SCALE,
-  GRADEBOOK_STATUS,
-} from "./gradebook.constants";
-import type { GradebookFigures, GradebookFilters, GradebookRow, GradebookStatus } from "./gradebook.types";
+import { GRADEBOOK_LINK_CLASS, GRADEBOOK_SCALE, GRADEBOOK_STATUS } from "./gradebook.constants";
+import type { GradebookFilters, GradebookRow, GradebookStatus } from "./gradebook.types";
+import { roundScore } from "./gradebook.utils";
 
 const NOT_GIVEN: ReadonlySet<string> = new Set([
   SESSION_STATES.DRAFT,
   SESSION_STATES.SCHEDULED,
   SESSION_STATES.CANCELLED,
 ]);
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const round2 = (value: number) => Math.round(value * 100) / 100;
 
 /** Every student of every exam the teacher has given out, newest exam first. */
 export function gradebookRows(
@@ -74,10 +68,13 @@ export function gradebookRows(
                 ? GRADEBOOK_STATUS.TO_MARK
                 : status === PARTICIPATION.RELEASED
                   ? GRADEBOOK_STATUS.RELEASED
-                  : GRADEBOOK_STATUS.READY,
+                  : status === PARTICIPATION.CHANGED
+                    ? GRADEBOOK_STATUS.CHANGED
+                    : GRADEBOOK_STATUS.READY,
             score,
             maximum,
-            scoreOfTen: score !== null && maximum > 0 ? round2((score / maximum) * GRADEBOOK_SCALE) : null,
+            scoreOfTen:
+              score !== null && maximum > 0 ? roundScore((score / maximum) * GRADEBOOK_SCALE) : null,
             paper: paper && {
               attemptId: paper.attempt.id,
               isStandalone: session.source.kind === ASSESSMENT_SOURCE_KINDS.STANDALONE,
@@ -86,27 +83,6 @@ export function gradebookRows(
         ];
       });
     });
-}
-
-const scoreParam = (raw: string | null) => {
-  const value = raw ? Number(raw) : Number.NaN;
-  return Number.isFinite(value) && value >= 0 && value <= GRADEBOOK_SCALE ? value : undefined;
-};
-const dayParam = (raw: string | null) => (raw && DAY.test(raw) ? raw : undefined);
-
-/** Reads the filters from the address; a value the page does not know is left out. */
-export function parseGradebookFilters(params: Pick<URLSearchParams, "get">): GradebookFilters {
-  const status = params.get(GRADEBOOK_QUERY.STATUS);
-  return {
-    q: params.get(GRADEBOOK_QUERY.SEARCH) || undefined,
-    classKey: params.get(GRADEBOOK_QUERY.CLASS) || undefined,
-    roundId: params.get(GRADEBOOK_QUERY.EXAM) || undefined,
-    status: Object.values(GRADEBOOK_STATUS).find((value): value is GradebookStatus => value === status),
-    min: scoreParam(params.get(GRADEBOOK_QUERY.MIN)),
-    max: scoreParam(params.get(GRADEBOOK_QUERY.MAX)),
-    from: dayParam(params.get(GRADEBOOK_QUERY.FROM)),
-    to: dayParam(params.get(GRADEBOOK_QUERY.TO)),
-  };
 }
 
 function hasStatus(row: GradebookRow, status: GradebookStatus) {
@@ -131,16 +107,4 @@ export function filterGradebook(rows: readonly GradebookRow[], filters: Gradeboo
     const day = dayKey(row.handedInAt);
     return (!filters.from || day >= filters.from) && (!filters.to || day <= filters.to);
   });
-}
-
-export function gradebookFigures(rows: readonly GradebookRow[]): GradebookFigures {
-  const scores = rows.flatMap((row) => (row.scoreOfTen === null ? [] : [row.scoreOfTen]));
-  return {
-    rows: rows.length,
-    handedIn: rows.filter((row) => row.handIn !== GRADEBOOK_STATUS.NOT_HANDED_IN).length,
-    toMark: rows.filter((row) => row.marking === GRADEBOOK_STATUS.TO_MARK).length,
-    average: scores.length ? round2(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null,
-    highest: scores.length ? Math.max(...scores) : null,
-    lowest: scores.length ? Math.min(...scores) : null,
-  };
 }

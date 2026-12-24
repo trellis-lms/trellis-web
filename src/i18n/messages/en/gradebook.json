@@ -34,7 +34,8 @@
     "notHandedIn": "Not handed in",
     "toMark": "To mark",
     "ready": "Not published",
-    "released": "Published"
+    "released": "Published",
+    "changed": "Score changed"
   },
   "columns": {
     "student": "Student",
@@ -76,7 +77,9 @@
     "empty": "No student to download with these filters.",
     "cancel": "Cancel",
     "download": "Download",
-    "done": "Downloaded {file}"
+    "done": "Downloaded {file}",
+    "rowsNote": "{count, plural, one {The file has # score row for the current filters.} other {The file has # score rows for the current filters.}}",
+    "firstRows": "The first few students. The file has all of them."
   },
   "sheet": {
     "name": "Scores",
@@ -100,5 +103,11 @@
     "studentAverage": "Average",
     "scaleNote": "Scores out of 10",
     "file": "scores"
-  }
+  },
+  "errors": {
+    "tooLarge": "There are too many rows for one file. Pick one exam or add a filter."
+  },
+  "loading": "Loading the gradebook…",
+  "loadFailed": "The gradebook did not load",
+  "retry": "Try again"
 }
