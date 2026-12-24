@@ -8,6 +8,10 @@ import {
   PLAYER_STATES,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import {
+  MISTAKE_PRACTICE_PATH,
+  REVIEW_SESSION_PATH,
+  VIDEO_LESSON_PATH,
+  VIDEO_STUDY_PATH_SEGMENT,
   YOUTUBE_EMBED_PATH,
   YOUTUBE_HOSTS,
   YOUTUBE_IFRAME_API_URL,
@@ -19,11 +23,40 @@ const MS_PER_SECOND = 1000;
 const IFRAME_ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen";
 const IFRAME_REFERRER_POLICY = "strict-origin-when-cross-origin";
 const IFRAME_API_SCRIPT_ATTRIBUTE = "data-youtube-iframe-api";
+const NAVIGATION_ENTRY = "navigation";
+/** Pages whose document allows the player and the microphone. */
+const FULL_POLICY_PATHS = [VIDEO_STUDY_PATH_SEGMENT, VIDEO_LESSON_PATH];
+/** Pages whose document allows the player only, which is all they need from each other. */
+const PLAYER_ONLY_PATHS = [REVIEW_SESSION_PATH, MISTAKE_PRACTICE_PATH];
+
+function pathAfterLocale(pathname: string): string {
+  const [, , ...segments] = pathname.split("/");
+  return segments.join("/");
+}
+
+/**
+ * A page reached by client-side navigation keeps the first document's policy, which may block the
+ * player or the microphone. A document loaded at the current address always has the right one, so
+ * loading it again never repeats.
+ */
+function documentHasPolicy(): boolean {
+  const entry = performance.getEntriesByType(NAVIGATION_ENTRY)[0];
+  if (!entry) return true;
+  const loaded = pathAfterLocale(new URL(entry.name).pathname);
+  const current = pathAfterLocale(window.location.pathname);
+  if (loaded === current) return true;
+  if (FULL_POLICY_PATHS.some((path) => loaded === path || loaded.startsWith(`${path}/`))) return true;
+  return PLAYER_ONLY_PATHS.includes(loaded) && PLAYER_ONLY_PATHS.includes(current);
+}
 
 /** Loaded once per page: a second `<script>` would replace `window.YT` under a live player. */
 let apiPromise: Promise<YtNamespace> | undefined;
 
 function loadIframeApi(): Promise<YtNamespace> {
+  if (!documentHasPolicy()) {
+    window.location.reload();
+    return new Promise(() => {});
+  }
   if (window.YT?.Player) return Promise.resolve(window.YT);
   apiPromise ??= new Promise<YtNamespace>((resolve, reject) => {
     const previous = window.onYouTubeIframeAPIReady;
