@@ -1,5 +1,6 @@
 import type { SelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.types";
 import type { ExerciseAttempt, SentenceRef } from "../videoPractice/videoPractice.types";
+import type { ReadingPiece } from "../videoStudy/videoStudy.types";
 import type {
   CARD_KINDS,
   DECK_KINDS,
@@ -58,6 +59,8 @@ export type CardSentence = SentenceRef & {
   transcriptId: string | null;
   /** False when the transcript is a translation, so the video's sound is not this sentence. */
   isSpokenInVideo: boolean;
+  /** How the sentence is read, piece by piece, copied from its line; absent or empty when unknown. */
+  readingPieces?: readonly ReadingPiece[];
 };
 
 export type ReviewCard = CardSchedule & {

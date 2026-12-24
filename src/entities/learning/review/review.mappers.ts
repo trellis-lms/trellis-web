@@ -43,6 +43,7 @@ import type {
   WordSort,
   WordTopic,
 } from "./review.types";
+import { toReadingPiece } from "../videoStudy/videoStudy.mapping";
 
 /*
  * The backend's review shapes turned into the ones the review screens already draw. The wire speaks
@@ -156,6 +157,7 @@ export function toReviewCard(card: WireReviewCard): ReviewCard {
           videoTitle: card.sentence.videoTitle,
           transcriptId: card.sentence.transcriptId ?? null,
           isSpokenInVideo: card.sentence.spokenInVideo,
+          readingPieces: card.sentence.readingPieces.map(toReadingPiece),
         }
       : null,
     pronunciation: card.pronunciation,
