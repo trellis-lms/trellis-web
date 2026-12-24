@@ -2,7 +2,6 @@ import {
   archiveNotification,
   createNotification,
   getNotification,
-  listNotifications,
   publishNotification,
   updateNotification,
 } from "@/shared/api/generated/notification";
@@ -13,6 +12,7 @@ import type {
   NotificationContent,
   NotificationDetail,
   NotificationListParams,
+  NotificationPage,
   NotificationStats,
 } from "./notification.types";
 
@@ -21,11 +21,8 @@ const ifMatch = (version: number) => `"${version}"`;
 
 /** Thin wrappers over the REST calls generated from OpenAPI. No caching, no UI. */
 export const notificationApi = {
-  list: (
-    { first, query, audience }: NotificationListParams,
-    after: string | undefined,
-    signal?: AbortSignal,
-  ) => listNotifications({ first, after, query, audience }, { signal }),
+  list: (params: NotificationListParams, after: string | undefined, signal?: AbortSignal) =>
+    get<NotificationPage>(NOTIFICATION_API.LIST, { params: { ...params, after }, signal }),
 
   /** The REST view: carries the `version` an edit must send back. */
   view: (notificationCode: string, signal?: AbortSignal) => getNotification(notificationCode, { signal }),

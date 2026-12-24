@@ -10,6 +10,7 @@ import type {
   RevokedSessions,
   UserAdminReasonRequest,
 } from "./adminUsers.types";
+import { toAdminUserQuery } from "./adminUsers.utils";
 
 /** Every write names who it concerns and why; the key makes a retried click act once. */
 const idempotent = (key: string) => ({ headers: { [HTTP_HEADERS.IDEMPOTENCY_KEY]: key } });
@@ -17,7 +18,11 @@ const idempotent = (key: string) => ({ headers: { [HTTP_HEADERS.IDEMPOTENCY_KEY]
 export const adminUsersApi = {
   list: (filters: AdminUserFilters, first: number, after: string | undefined, signal?: AbortSignal) =>
     get<AdminUserListPage>(ADMIN_USERS_API.LIST, {
-      params: { ...filters, [CURSOR_QUERY.FIRST]: first, [CURSOR_QUERY.AFTER]: after },
+      params: {
+        ...toAdminUserQuery(filters, Date.now()),
+        [CURSOR_QUERY.FIRST]: first,
+        [CURSOR_QUERY.AFTER]: after,
+      },
       signal,
     }),
 
