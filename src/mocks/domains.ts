@@ -20,6 +20,8 @@ export const MOCK_DOMAIN = {
   MEDIA: "media",
   /** Saved words, sentence cards and their review. Mocked, they live in the sample store. */
   REVIEW: "review",
+  /** Exams given to students. Mocked, they live in the sample store the class screens read. */
+  ROUNDS: "rounds",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -52,6 +54,11 @@ export function isAssessmentMocked(domains: ReadonlySet<MockDomain> = mockedDoma
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isClassesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.CLASSES) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** A real round needs real classes and real exams, so either one mocked keeps rounds mocked. */
+export function isRoundsMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.ROUNDS) || isClassesMocked(domains) || isAssessmentMocked(domains);
 }
 
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
