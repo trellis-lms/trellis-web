@@ -80,6 +80,7 @@
   "unreadDot": "有未读消息",
   "pages": {
     "notifications": "通知",
-    "reviewSession": "复习卡片"
+    "reviewSession": "复习卡片",
+    "rounds": "已布置的考试"
   }
 }

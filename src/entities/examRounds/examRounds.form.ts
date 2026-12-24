@@ -123,9 +123,14 @@ export const leaveLimitFor = (enabled: boolean) => (enabled ? DEFAULT_LEAVE_LIMI
 
 /**
  * The server takes both ends of the window or neither. A closing time with no opening time means
- * "open now", so the opening time is now.
+ * "open now", so the opening time is now. A round already open with no times is the exception: it
+ * takes a closing time alone, and its opening becomes the moment it was given.
  */
-export function requestOfForm(form: RoundForm, now: Date = new Date()): RoundSettingsRequest {
+export function requestOfForm(
+  form: RoundForm,
+  now: Date = new Date(),
+  isOpenWithoutTimes = false,
+): RoundSettingsRequest {
   const classes = form.audience === ROUND_AUDIENCES.CLASSES;
   return {
     name: form.name.trim(),
@@ -133,7 +138,9 @@ export function requestOfForm(form: RoundForm, now: Date = new Date()): RoundSet
     audience: form.audience,
     classIds: classes ? form.classIds : [],
     studentIds: classes ? [] : form.studentIds,
-    opensAt: form.opensAt || (form.closesAt ? toApiDateTime(now) : undefined),
+    opensAt: isOpenWithoutTimes
+      ? undefined
+      : form.opensAt || (form.closesAt ? toApiDateTime(now) : undefined),
     closesAt: form.closesAt || undefined,
     dueAt: form.dueAt || undefined,
     latePolicy: form.latePolicy,
@@ -158,8 +165,13 @@ const outside = (value: number | null, max: number) =>
   value !== null && (!Number.isInteger(value) || value < 1 || value > max);
 
 /** The checks a teacher can fix before sending; the server repeats all of them. */
-export function problemsOf(form: RoundForm, totalPoints: number, now: Date = new Date()): FormProblems {
-  const request = requestOfForm(form, now);
+export function problemsOf(
+  form: RoundForm,
+  totalPoints: number,
+  now: Date = new Date(),
+  isOpenWithoutTimes = false,
+): FormProblems {
+  const request = requestOfForm(form, now, isOpenWithoutTimes);
   const problems: FormProblems = {};
   if (!request.name) problems.name = "REQUIRED";
   else if ([...request.name].length > ROUND_LIMITS.NAME) problems.name = "TOO_LONG";
@@ -167,6 +179,8 @@ export function problemsOf(form: RoundForm, totalPoints: number, now: Date = new
   if (form.audience === ROUND_AUDIENCES.STUDENTS && !form.studentIds.length) problems.studentIds = "REQUIRED";
   if (request.opensAt && !request.closesAt) problems.closesAt = "REQUIRED";
   if (request.opensAt && request.closesAt && Date.parse(request.closesAt) <= Date.parse(request.opensAt))
+    problems.closesAt = "WINDOW";
+  if (isOpenWithoutTimes && request.closesAt && Date.parse(request.closesAt) <= now.getTime())
     problems.closesAt = "WINDOW";
   if (
     request.dueAt &&

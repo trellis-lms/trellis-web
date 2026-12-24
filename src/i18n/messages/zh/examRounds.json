@@ -16,7 +16,8 @@
     "students": "{count, plural, other {# 名学生}}",
     "chosen": "指定学生",
     "window": "{opens} 开放 · {closes} 截止",
-    "noWindow": "未设截止时间"
+    "noWindow": "未设截止时间",
+    "closed": "{opens} 开放 · 已于 {closed} 截止"
   },
   "common": {
     "loading": "加载中…",
@@ -128,7 +129,7 @@
     "lockedOpened": "考试已开放，作答对象和开放时间不可修改。",
     "lockedClosed": "考试已截止，时间不可修改。",
     "lockedStarted": "已有学生开始作答，时间、模式、次数和离开页面规则不可修改。",
-    "noWindowOpen": "考试开放时未设时间，无法补充截止时间。如需结束请点击“截止”。",
+    "noWindowOpen": "考试开放时未设时间。你仍可设置截止时间，开放时间按发布时间计算。设置后无法取消截止时间。",
     "staleTitle": "本次布置已在别处被修改",
     "staleNote": "你的修改仍在。再次保存即可覆盖，或放弃修改查看最新内容。",
     "keepMine": "保留我的修改",
@@ -229,7 +230,7 @@
     "aliasTitle": "{name}的别名",
     "restrictNote": "解除限制前该学生无法作答。",
     "restoreNote": "该学生可以重新作答。",
-    "aliasNote": "仅用于本次布置，且不能重复。",
+    "aliasNote": "仅用于本次布置，且不能重复。 留空即可取消别名。",
     "aliasLabel": "别名",
     "confirm": "确认",
     "saved": "已更新。"

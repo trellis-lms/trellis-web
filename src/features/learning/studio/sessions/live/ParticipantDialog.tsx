@@ -36,7 +36,8 @@ export function ParticipantDialog({
   const isAlias = action === PARTICIPANT_ACTIONS.ALIAS;
   const running = isAlias ? rename : restrict;
   const name = student.name || t("common.someone");
-  const isReady = Boolean(reason.trim()) && (!isAlias || Boolean(alias.trim()));
+  // An empty alias takes the name away, so only the reason is needed.
+  const isReady = Boolean(reason.trim());
 
   function run() {
     const onSuccess = () => {

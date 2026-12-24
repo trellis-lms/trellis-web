@@ -16,7 +16,8 @@
     "students": "{count, plural, one {# student} other {# students}}",
     "chosen": "Chosen students",
     "window": "Opens {opens} · closes {closes}",
-    "noWindow": "No closing time"
+    "noWindow": "No closing time",
+    "closed": "Opened {opens} · closed {closed}"
   },
   "common": {
     "loading": "Loading…",
@@ -128,7 +129,7 @@
     "lockedOpened": "It has opened, so who takes it and the opening time are fixed.",
     "lockedClosed": "It has closed, so the times are fixed.",
     "lockedStarted": "Someone has started, so times, mode, attempts and screen rules are fixed.",
-    "noWindowOpen": "It opened without times, so a closing time cannot be added. Use Close to end it.",
+    "noWindowOpen": "It opened without times. You can still set a closing time; the opening counts from when it was given. Once set, the closing time cannot be removed.",
     "staleTitle": "This assignment was changed elsewhere",
     "staleNote": "Your edits are still here. Save again to overwrite, or discard them to see the latest.",
     "keepMine": "Keep my edits",
@@ -229,7 +230,7 @@
     "aliasTitle": "Alias for {name}",
     "restrictNote": "This student cannot take it until you restore them.",
     "restoreNote": "This student can take it again.",
-    "aliasNote": "Used only in this assignment; it must be unique.",
+    "aliasNote": "Used only in this assignment; it must be unique. Leave it empty to remove it.",
     "aliasLabel": "Alias",
     "confirm": "Confirm",
     "saved": "Updated."

@@ -16,7 +16,8 @@
     "students": "{count, plural, other {# học sinh}}",
     "chosen": "Học sinh được chọn",
     "window": "Mở {opens} · đóng {closes}",
-    "noWindow": "Không đặt giờ đóng"
+    "noWindow": "Không đặt giờ đóng",
+    "closed": "Mở {opens} · đã đóng {closed}"
   },
   "common": {
     "loading": "Đang tải…",
@@ -128,7 +129,7 @@
     "lockedOpened": "Đề đã mở nên không đổi được người làm và giờ mở.",
     "lockedClosed": "Đề đã đóng nên không đổi được thời gian.",
     "lockedStarted": "Đã có học sinh bắt đầu làm nên thời gian, chế độ, lượt làm và quy định rời màn hình không đổi được.",
-    "noWindowOpen": "Đề đã mở mà không đặt thời gian nên chưa thêm được giờ đóng. Muốn kết thúc, hãy bấm Đóng đề.",
+    "noWindowOpen": "Đề đã mở mà không đặt thời gian. Bạn vẫn đặt được giờ đóng; giờ mở được tính là lúc giao đề. Đặt rồi thì không bỏ được giờ đóng.",
     "staleTitle": "Lần giao đề này đã được thay đổi ở nơi khác",
     "staleNote": "Phần bạn đang sửa vẫn còn ở đây. Lưu lại lần nữa để ghi đè, hoặc bỏ để xem bản mới nhất.",
     "keepMine": "Giữ phần tôi sửa",
@@ -229,7 +230,7 @@
     "aliasTitle": "Tên gọi của {name}",
     "restrictNote": "Học sinh này sẽ không làm được đề cho đến khi bạn cho làm lại.",
     "restoreNote": "Học sinh này được làm đề trở lại.",
-    "aliasNote": "Tên này chỉ dùng trong lần giao đề này và không được trùng.",
+    "aliasNote": "Tên này chỉ dùng trong lần giao đề này và không được trùng. Để trống để bỏ tên gọi.",
     "aliasLabel": "Tên gọi",
     "confirm": "Xác nhận",
     "saved": "Đã cập nhật."

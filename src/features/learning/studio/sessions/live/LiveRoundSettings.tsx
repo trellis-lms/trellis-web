@@ -22,16 +22,14 @@ import { useRoundErrorText } from "./useRoundErrorText";
 const ERROR = "error" as const;
 
 function locksOf(round: RoundView): RoundLocks {
-  const { state, settings } = round;
+  const { state } = round;
   const isStarted = (round.startedCount ?? 0) > 0;
   const isOpened = state === ROUND_STATES.OPEN || state === ROUND_STATES.CLOSED;
-  // A round that opened with no times cannot take any: the server wants both, and the opening is fixed.
-  const hasNoWindow = isOpened && !settings.opensAt;
   return {
     isReadOnly: state === ROUND_STATES.CANCELLED || state === ROUND_STATES.ARCHIVED,
     audience: isOpened || isStarted,
     opensAt: isOpened || isStarted,
-    window: state === ROUND_STATES.CLOSED || isStarted || hasNoWindow,
+    window: state === ROUND_STATES.CLOSED || isStarted,
     rules: isStarted,
   };
 }
@@ -55,8 +53,9 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
     setForm(formOfSettings(round.settings));
   }
   const locks = locksOf(base);
+  const isOpenWithoutTimes = base.state === ROUND_STATES.OPEN && !base.settings.opensAt;
   const needsReason = (base.startedCount ?? 0) > 0;
-  const problems = isChecked ? problemsOf(form, base.exam.totalPoints) : {};
+  const problems = isChecked ? problemsOf(form, base.exam.totalPoints, new Date(), isOpenWithoutTimes) : {};
 
   function take(next: RoundView) {
     setBase(next);
@@ -68,13 +67,16 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
 
   function save() {
     setChecked(true);
-    if (Object.keys(problemsOf(form, base.exam.totalPoints)).length || (needsReason && !reason.trim()))
+    if (
+      Object.keys(problemsOf(form, base.exam.totalPoints, new Date(), isOpenWithoutTimes)).length ||
+      (needsReason && !reason.trim())
+    )
       return;
     update.mutate(
       {
         id: base.id,
         version: base.version ?? 0,
-        settings: requestOfForm(form),
+        settings: requestOfForm(form, new Date(), isOpenWithoutTimes),
         reason: reason.trim() || undefined,
       },
       {
@@ -101,9 +103,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
         <Note text={t("form.lockedClosed")} />
       ) : null}
       {!locks.isReadOnly && !locks.rules && locks.audience ? <Note text={t("form.lockedOpened")} /> : null}
-      {base.state === ROUND_STATES.OPEN && !base.settings.opensAt ? (
-        <Note text={t("form.noWindowOpen")} />
-      ) : null}
+      {isOpenWithoutTimes ? <Note text={t("form.noWindowOpen")} /> : null}
       <RoundSettingsFields
         form={form}
         onChange={(next) => setForm({ ...form, ...next })}

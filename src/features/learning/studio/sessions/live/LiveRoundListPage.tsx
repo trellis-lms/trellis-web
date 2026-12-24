@@ -161,12 +161,15 @@ function RoundRow({ item }: { item: RoundListItem }) {
           locale,
         )
       : t("list.chosen");
-  const window = item.closesAt
-    ? t("list.window", {
-        opens: formatDateTime(item.opensAt ?? item.createdAt, locale),
-        closes: formatDateTime(item.closesAt, locale),
-      })
-    : t("list.noWindow");
+  const opens = formatDateTime(item.opensAt ?? item.createdAt, locale);
+  const window = item.closedAt
+    ? t("list.closed", { opens, closed: formatDateTime(item.closedAt, locale) })
+    : item.closesAt
+      ? t("list.window", {
+          opens,
+          closes: formatDateTime(item.closesAt, locale),
+        })
+      : t("list.noWindow");
   return (
     <Link
       href={STUDIO_ROUTES.studioSession(item.id)}
