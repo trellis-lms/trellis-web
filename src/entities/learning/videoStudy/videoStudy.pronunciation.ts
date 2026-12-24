@@ -2,6 +2,7 @@ import { baseLanguageOf, ANSWER_LANGUAGES } from "../answerText/answerText.const
 import { CONTENT_LANGUAGES, READING_STYLES, type ReadingStyle } from "./videoStudy.constants";
 import { tokenizeText, type TextToken } from "./videoStudy.selectors";
 import type { ReadingPiece, TranscriptSegment } from "./videoStudy.types";
+import { zhuyinOfPinyin } from "./videoStudy.zhuyin";
 
 const HAN = /\p{Script=Han}/u;
 const BOPOMOFO = /\p{Script=Bopomofo}/u;
@@ -226,12 +227,29 @@ export function piecesFromPronunciation(
   const take = (piece: string): ReadingPiece => {
     const reading = pronunciation[next++];
     if (!reading) return { text: piece };
-    const style = !isChinese ? "ipa" : BOPOMOFO.test(reading) ? "zhuyin" : "pinyin";
-    return { text: piece, readings: { [style]: reading } };
+    if (!isChinese) return { text: piece, readings: { ipa: reading } };
+    // A card keeps one list, so the other Chinese script is worked out here for the learner's choice.
+    return BOPOMOFO.test(reading)
+      ? { text: piece, readings: { zhuyin: reading } }
+      : { text: piece, readings: { pinyin: reading, zhuyin: zhuyinOfPinyin(reading) } };
   };
   return tokenizeText(text, language).flatMap((token) => {
     if (!token.isWord) return [{ text: token.text }];
     if (!HAN.test(token.text)) return [take(token.text)];
     return [...token.text].map((character) => (HAN.test(character) ? take(character) : { text: character }));
   });
+}
+
+/**
+ * A saved card's reading as one line, in the learner's Chinese script. The card keeps pinyin, so zhuyin
+ * is worked out from it; other languages are shown as kept.
+ */
+export function cardReadingText(
+  pronunciation: readonly string[],
+  language: string,
+  style: ReadingStyle,
+): string {
+  const text = pronunciation.join(" ");
+  const isZhuyin = baseLanguageOf(language) === ANSWER_LANGUAGES.ZH && style === READING_STYLES.ZHUYIN;
+  return isZhuyin && !BOPOMOFO.test(text) ? zhuyinOfPinyin(text) : text;
 }

@@ -22,7 +22,7 @@ import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import { cardLogs } from "@/entities/learning/review/review.words";
 import { sentenceAttempts } from "@/entities/learning/videoPractice/videoPractice.selectors";
-import { hasCardReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
+import { useCardReading } from "@/features/learning/learner/practice/pronunciation/useCardReading";
 import { useRouter } from "@/i18n/navigation";
 import { LEARNING_ROUTES, REVIEW_TOPIC_PARAM } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
@@ -110,6 +110,7 @@ function CardDetail({
   const [note, setNote] = useState(card?.note ?? "");
   const [confirming, setConfirming] = useState(false);
   const [failed, setFailed] = useState(false);
+  const reading = useCardReading(card?.pronunciation ?? [], card?.language ?? "");
   if (!card) return null;
 
   const logs = cardLogs(store, learnerId, card.id);
@@ -171,9 +172,7 @@ function CardDetail({
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("frontFace")}</p>
               <p className="text-xl font-semibold break-words">{card.surface}</p>
-              {hasCardReadings(card.pronunciation) ? (
-                <p className="text-sm text-fg-muted">{card.pronunciation.join(" ")}</p>
-              ) : null}
+              {reading ? <p className="text-sm text-fg-muted">{reading}</p> : null}
             </div>
             <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
               <p className="text-xs font-medium text-fg-muted">{t("backFace")}</p>

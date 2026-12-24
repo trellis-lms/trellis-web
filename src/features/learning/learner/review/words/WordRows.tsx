@@ -106,7 +106,7 @@ export function WordRows({ rows, selected, topic, onToggle }: Props) {
           >
             {row.surface}
           </Link>
-          <WordReading pronunciation={row.pronunciation} />
+          <WordReading pronunciation={row.pronunciation} language={row.language} />
         </span>
       ),
     },
@@ -173,7 +173,7 @@ export function WordRows({ rows, selected, topic, onToggle }: Props) {
               >
                 {row.surface}
               </Link>
-              <WordReading pronunciation={row.pronunciation} />
+              <WordReading pronunciation={row.pronunciation} language={row.language} />
               <p className="text-sm break-words text-fg-muted">{row.meaning}</p>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
                 <Badge variant={STATE_BADGES[row.state]} label={tStates(row.state)} />

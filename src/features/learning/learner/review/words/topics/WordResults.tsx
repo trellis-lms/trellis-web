@@ -39,7 +39,7 @@ export function WordResults({ words }: { words: readonly ReviewCard[] }) {
                       <span lang={card.language} className="block font-medium break-words text-fg-brand">
                         {card.surface}
                       </span>
-                      <WordReading pronunciation={card.pronunciation} />
+                      <WordReading pronunciation={card.pronunciation} language={card.language} />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm break-words">{card.meaning}</span>
