@@ -167,6 +167,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             // A round of an exam is reached from the exam, so its pages keep "Exams" lit.
             alsoMatches: [STUDIO_ROUTES.studioSessions],
           },
+          { labelKey: "gradebook", href: STUDIO_ROUTES.studioGradebook, icon: "listChecks" },
           {
             labelKey: "videoLessons",
             href: STUDIO_ROUTES.studioVideoLessons,
