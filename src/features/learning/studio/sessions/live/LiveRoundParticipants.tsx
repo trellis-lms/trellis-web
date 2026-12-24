@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -7,6 +8,8 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { MoreMenu } from "@astryxdesign/core/MoreMenu";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
+  PAPER_BADGES,
+  PAPER_STATUS,
   PARTICIPANT_BADGES,
   PARTICIPANT_STATUS,
   ROUND_STATES,
@@ -14,7 +17,7 @@ import {
 import { useRoundParticipants } from "@/entities/examRounds/examRounds.queries";
 import type { RoundParticipant, RoundView } from "@/entities/examRounds/examRounds.types";
 import type { Locale } from "@/i18n/routing";
-import { formatList } from "@/shared/lib/format";
+import { formatDateTime, formatList } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { LiveRoundReminder } from "./LiveRoundReminder";
 import { PARTICIPANT_ACTIONS, ParticipantDialog, type ParticipantAction } from "./ParticipantDialog";
@@ -98,6 +101,9 @@ function Row({
           {[
             student.alias ? t("participants.alias", { alias: student.alias }) : "",
             formatList(classes, locale),
+            student.handedInAt
+              ? t("participants.handedInAt", { date: formatDateTime(student.handedInAt, locale) })
+              : "",
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -107,9 +113,24 @@ function Row({
             variant={PARTICIPANT_BADGES[student.status]}
             label={t(`participants.status.${student.status}`)}
           />
+          {student.paperStatus ? (
+            <Badge
+              variant={PAPER_BADGES[student.paperStatus]}
+              label={t(`participants.paper.${student.paperStatus}`)}
+            />
+          ) : null}
+          {student.late ? <Badge variant="warning" label={t("student.lateBadge")} /> : null}
           {student.reachable ? null : <Badge variant="neutral" label={t("participants.gone")} />}
         </span>
       </span>
+      {typeof student.score === "number" && typeof student.maxScore === "number" ? (
+        <span className="shrink-0 text-right">
+          <PaperScore score={student.score} maximum={student.maxScore} className="text-sm" />
+          {student.paperStatus === PAPER_STATUS.TO_MARK ? (
+            <span className="block text-xs text-fg-muted">{t("participants.soFar")}</span>
+          ) : null}
+        </span>
+      ) : null}
       {isChangeable && student.reachable ? (
         <MoreMenu
           label={t("participants.menu", { name })}

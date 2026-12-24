@@ -17,7 +17,9 @@ export function useAssignmentTiming() {
     // Handed in while the round is still open: its closing is still ahead.
     if (isOver(item))
       return !closesAt
-        ? t("closed")
+        ? item.lastHandedInAt
+          ? t("handedInAt", date(item.lastHandedInAt))
+          : t("closed")
         : Date.parse(closesAt) > Date.now()
           ? t("closesAt", date(closesAt))
           : t("closedAt", date(closesAt));

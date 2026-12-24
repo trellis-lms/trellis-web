@@ -13,6 +13,7 @@ import {
   requestOfForm,
   type RoundForm,
 } from "@/entities/examRounds/examRounds.form";
+import { hasStatementGroup } from "@/entities/questionBank/questionBank.mappers";
 import { useExam, useExams } from "@/entities/questionBank/questionBank.queries";
 import { UnsavedGuard } from "@/features/learning/shared/UnsavedGuard";
 import { useRouter } from "@/i18n/navigation";
@@ -170,6 +171,7 @@ function AssignForm({
             problems={problems}
             locks={NO_LOCKS}
             totalPoints={totalPoints}
+            hasStatements={hasStatementGroup(exam.data)}
             exam={
               <div className="space-y-1">
                 <Selector

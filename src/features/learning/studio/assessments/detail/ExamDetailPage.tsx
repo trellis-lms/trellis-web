@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import dynamic from "next/dynamic";
 import { useState } from "react";
@@ -16,7 +17,6 @@ import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instru
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { RoundRow } from "../catalog/RoundRow";
 import { ExamPaperQuestions } from "./ExamPaperQuestions";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { averageShare } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { examSummary } from "../catalog/examCatalog.utils";
 import { tileTone } from "@/features/learning/shared/tileTone";
@@ -158,10 +158,12 @@ export function ExamDetailPage({ examId }: { examId: string }) {
         ))}
         <div className="rounded-card border border-border bg-surface p-4">
           <dt className="text-xs text-fg-muted">{tDetail("stats.average")}</dt>
-          <dd
-            className={`mt-1 text-2xl font-semibold ${average === null ? "text-fg-muted" : scoreTone(average, summary.points)}`}
-          >
-            {average === null ? "—" : tDetail("averageValue", { score: average, maximum: summary.points })}
+          <dd className="mt-1 text-2xl font-semibold text-fg-muted">
+            {average === null ? (
+              "—"
+            ) : (
+              <PaperScore score={average} maximum={summary.points} className="text-2xl" />
+            )}
           </dd>
           <dd className="mt-1 text-xs text-fg-muted">{tStatNotes("average")}</dd>
         </div>

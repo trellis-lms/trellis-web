@@ -1,4 +1,6 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
+import { cn } from "@/ui/lib/cn";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -52,7 +54,6 @@ import {
   PARTICIPATION as P,
   SESSION_PANELS,
 } from "@/entities/instructor/sessions/assessmentSession.constants";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { ParticipantContact } from "../participants/ParticipantContact";
 import { ParticipantViaBadge } from "../participants/ParticipantViaBadge";
@@ -217,13 +218,13 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="flex items-baseline justify-end gap-1">
-              <span
-                className={`text-2xl font-semibold tabular-nums ${result.pending ? "text-fg" : scoreTone(result.score, maximum)}`}
-              >
-                {formatNumber(result.score, locale)}
-              </span>
-              <span className="text-sm text-fg-muted">/ {formatNumber(maximum, locale)}</span>
+            <p>
+              <PaperScore
+                score={result.score}
+                maximum={maximum}
+                className={cn("text-xl", result.pending && "text-fg")}
+                hasPoints
+              />
             </p>
             <div className="mt-1 w-24 sm:w-32">
               <ProgressBar

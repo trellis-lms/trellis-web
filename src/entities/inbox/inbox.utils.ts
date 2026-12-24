@@ -15,9 +15,10 @@ function targetHref(item: InboxItemDto, kind: InboxKind, fallbackHref: string): 
     case "VIDEO_ASSIGNMENT":
       return LEARNING_ROUTES.videoAssignment(item.targetId);
     case "EXAM_ATTEMPT":
-      // The same target is the teacher's paper to grade and the student's released result.
+      // The same target is the student's released result and a paper the teacher has to mark. The
+      // server has no page for one paper to mark yet, so the teacher lands on the assigned exams.
       return kind === INBOX_KINDS.HAND_IN
-        ? STUDIO_ROUTES.studioSubmission(item.targetId)
+        ? STUDIO_ROUTES.studioSessions
         : LEARNING_ROUTES.result(item.targetId);
     default:
       return fallbackHref;

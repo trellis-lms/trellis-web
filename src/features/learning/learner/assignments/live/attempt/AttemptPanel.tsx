@@ -1,11 +1,17 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
+import {
+  ATTEMPT_ERROR_MESSAGES,
+  ATTEMPT_STATES,
+  RESULT_STATUS,
+} from "@/entities/examAttempts/examAttempts.constants";
 import { useStartAttempt } from "@/entities/examAttempts/examAttempts.queries";
 import { ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
 import type { AssignmentItem, ExamAssignment } from "@/entities/examRounds/examRounds.types";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -17,8 +23,7 @@ import { Play } from "@/ui/icons/lucide";
 
 /**
  * What the student can do with the paper now: start it (after the rules, the first time), go
- * back to the running attempt, or read when and how it was handed in. No score: results come
- * from the teacher's release.
+ * back to the running attempt, or read when and how it was handed in and open its result.
  */
 export function AttemptPanel({ detail }: { detail: ExamAssignment }) {
   const t = useTranslations("examRounds.attempt");
@@ -62,7 +67,7 @@ function RulesNotice({ detail }: { detail: ExamAssignment }) {
     ...(detail.requireFullScreen ? [t("fullScreen")] : []),
     ...(detail.leaveLimit ? [t("leaveLimit", { count: detail.leaveLimit })] : []),
     t("autosave"),
-    t("resultsLater"),
+    t(detail.releaseAtHandIn ? "resultsAtOnce" : "resultsLater"),
   ];
   return (
     <div className="space-y-2">
@@ -115,10 +120,12 @@ function StartButton({ detail, label }: { detail: ExamAssignment; label: string 
   );
 }
 
-/** When and how the last paper was handed in. No score: results come from the teacher's release. */
+/** When and how the last paper was handed in, its score once open, and the way to its result. */
 function HandedIn({ item, used }: { item: AssignmentItem; used: number }) {
   const t = useTranslations("examRounds.attempt"),
-    locale = useLocale() as Locale;
+    locale = useLocale() as Locale,
+    linkBack = useReturnLink();
+  const isReleased = item.resultStatus === RESULT_STATUS.RELEASED;
   return (
     <div className="space-y-1">
       <p className="text-base font-semibold">{t("handedInTitle")}</p>
@@ -130,7 +137,22 @@ function HandedIn({ item, used }: { item: AssignmentItem; used: number }) {
       ) : (
         <p className="text-sm">{t("handedInCount", { count: used })}</p>
       )}
-      <p className="text-sm text-fg-muted">{t("resultsLater")}</p>
+      {item.score !== undefined && item.maxScore !== undefined ? (
+        <p className="text-sm">
+          {t("score")} <PaperScore score={item.score} maximum={item.maxScore} />
+        </p>
+      ) : isReleased ? null : (
+        <p className="text-sm text-fg-muted">{t("resultsLater")}</p>
+      )}
+      {isReleased && item.lastHandedInAttemptId ? (
+        <span className="flex pt-2">
+          <Button
+            variant="secondary"
+            label={t("seeResult")}
+            href={linkBack(LEARNING_ROUTES.result(item.lastHandedInAttemptId))}
+          />
+        </span>
+      ) : null}
     </div>
   );
 }

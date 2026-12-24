@@ -11,6 +11,8 @@ import {
   type RoundForm,
 } from "@/entities/examRounds/examRounds.form";
 import { useRoundParticipants, useUpdateRound } from "@/entities/examRounds/examRounds.queries";
+import { hasStatementGroup } from "@/entities/questionBank/questionBank.mappers";
+import { useExam } from "@/entities/questionBank/questionBank.queries";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import { UnsavedGuard } from "@/features/learning/shared/UnsavedGuard";
 import { ApiError } from "@/shared/api/apiError";
@@ -45,6 +47,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
     [isChecked, setChecked] = useState(false);
   const update = useUpdateRound();
   const participants = useRoundParticipants(round.id);
+  const exam = useExam(round.exam.questionSetId, round.exam.revision);
   const isDirty = !isEqual(form, formOfSettings(base.settings));
   const isStale = ApiError.is(update.error, ROUND_ERROR_CODES.VERSION_MISMATCH);
   // With nothing typed there is nothing to lose, so the newest version shows.
@@ -110,6 +113,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
         problems={problems}
         locks={locks}
         totalPoints={base.exam.totalPoints}
+        hasStatements={exam.data ? hasStatementGroup(exam.data) : false}
         knownClasses={base.classes}
         knownStudents={new Map(participants.data?.items.map((item) => [item.studentId, item.name]))}
       />

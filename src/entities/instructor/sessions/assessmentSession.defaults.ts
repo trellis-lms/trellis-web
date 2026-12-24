@@ -2,6 +2,7 @@ import {
   SESSION_LATE_POLICIES,
   SESSION_ASSISTANCE,
 } from "@/entities/learning/assessment/assessmentRuntime.constants";
+import { STATEMENT_SCORING } from "@/entities/learning/assessment/scoring.constants";
 import { richTextFromPlain } from "@/ui/editor/richText.document";
 import {
   SESSION_DEFAULTS as DEFAULTS,
@@ -31,12 +32,13 @@ export function defaultSessionDelivery(): SessionDelivery {
 }
 export function sessionModePreset(
   mode: SessionSettings["mode"],
-): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure"> {
+): Pick<SessionSettings, "mode" | "durationMinutes" | "maxAttempts" | "disclosure" | "releaseAtHandIn"> {
   const practice = mode !== M.EXAM;
   return {
     mode,
     durationMinutes: practice ? null : DEFAULTS.DURATION,
     maxAttempts: mode === M.PRACTICE ? null : DEFAULTS.ATTEMPTS,
+    releaseAtHandIn: mode === M.PRACTICE,
     disclosure: {
       score: D.FINAL,
       responses: practice ? D.FINAL : D.CLOSED,
@@ -65,6 +67,8 @@ export function defaultSessionSettings(name: string): SessionSettings {
     disclosure: { score: D.FINAL, responses: D.CLOSED, answers: D.CLOSED, explanations: D.CLOSED },
     threshold: DEFAULTS.THRESHOLD,
     hideIncorrectAnswers: false,
+    releaseAtHandIn: false,
+    statementScoring: STATEMENT_SCORING.ALL_OR_NOTHING,
     requireFullScreen: false,
     autoSubmitAfterLeaves: null,
     delivery: defaultSessionDelivery(),

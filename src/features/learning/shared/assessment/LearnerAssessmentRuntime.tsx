@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { CountedScoreBadge } from "./CountedScoreBadge";
 import { countedResult } from "@/entities/learning/assessment/learnerRounds.selectors";
 import { useState } from "react";
@@ -8,7 +9,6 @@ import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { Play } from "@/ui/icons/lucide";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { useAssessmentRuntime } from "./AssessmentRuntimeContext";
@@ -151,11 +151,11 @@ export function LearnerAssessmentRuntime({ roundId, takeHref }: { roundId: strin
                             </p>
                           </div>
                           {attempt.score !== undefined ? (
-                            <span
-                              className={`text-2xl font-semibold ${scoreTone(attempt.score, attempt.maximum ?? 0)}`}
-                            >
-                              {t("score", { score: attempt.score, maximum: attempt.maximum ?? 0 })}
-                            </span>
+                            <PaperScore
+                              score={attempt.score}
+                              maximum={attempt.maximum ?? 0}
+                              className="text-2xl"
+                            />
                           ) : attempt.state === S.SUBMITTED ? (
                             <Badge variant="warning" label={tPaper("waiting")} />
                           ) : null}

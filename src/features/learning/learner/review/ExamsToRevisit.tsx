@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -9,7 +10,6 @@ import { formatDateTime } from "@/shared/lib/format";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ChevronRight, FileText } from "@/ui/icons/lucide";
 import { LEARNER_RESULT_STATUSES as RESULT } from "@/entities/learning/assessment/learnerRounds.constants";
-import { scoreTone } from "@/features/learning/shared/scoreTone";
 import { useLearnerRounds } from "../assignments/useLearnerRounds";
 
 const SHOWN = 4;
@@ -52,9 +52,7 @@ export function ExamsToRevisit() {
                   {tResults("handedInAt", { date: formatDateTime(item.submittedAt, locale) })}
                 </span>
               </span>
-              <span className={`shrink-0 text-sm font-semibold ${scoreTone(item.score, item.maximum)}`}>
-                {tResults("score", { score: item.score, maximum: item.maximum })}
-              </span>
+              <PaperScore score={item.score} maximum={item.maximum} className="shrink-0 text-sm" />
               <Icon icon={ChevronRight} size="sm" color="secondary" />
             </Link>
           </li>

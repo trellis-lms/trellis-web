@@ -9,13 +9,16 @@ import type {
 import {
   allowedDisclosures,
   participantResult,
+  releasesAtHandIn,
 } from "@/entities/instructor/sessions/assessmentSession.selectors";
-import { SESSION_CHANNELS, SESSION_MODES } from "@/entities/instructor/sessions/assessmentSession.constants";
+import { SESSION_CHANNELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import { resolveQuestionRevision } from "@/entities/instructor/questions/questionAuthoring.selectors";
 import { QUESTION_KINDS } from "../studio/studio.constants";
 import { structuredAnswerCorrect } from "./question.interactions";
 import { deliverySnapshot } from "./assessmentDelivery.selectors";
-import { scorePoints } from "./scoring";
+import { scorePoints, statementShare } from "./scoring";
+import { STATEMENT_SCORING, type StatementScoring } from "./scoring.constants";
+import { normalizeShortAnswer } from "./shortAnswer.utils";
 import { isPastDeadline } from "./assessmentDeadline";
 import { ATTEMPT_STATES as S, MOCK_NETWORK, SUBMIT_KINDS } from "./assessmentRuntime.constants";
 import type { NetworkRecord, RuntimeResponse, SubmitKind } from "./assessmentRuntime.types";
@@ -47,24 +50,29 @@ export function responseSignature(responses: RuntimeResponse[]) {
   );
 }
 
-/** Case and spacing are not part of a short answer; accents are (Vietnamese and pinyin differ by them). */
-const normaliseShortAnswer = (value: string) =>
-  value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 /** Objective evaluation uses stable option IDs and integer hundredths from the pinned delivery. */
 function objectiveUnits(
   payload: NonNullable<ReturnType<typeof resolveQuestionRevision>>["revision"]["payload"],
   response: RuntimeResponse,
   maximum: number,
+  statementScoring: StatementScoring | undefined,
 ) {
   if (payload.kind === QUESTION_KINDS.MATCHING || payload.kind === QUESTION_KINDS.ORDERING)
     return structuredAnswerCorrect(payload, response) ? maximum : 0;
   if (payload.kind === QUESTION_KINDS.ESSAY) return null;
   if (payload.kind === QUESTION_KINDS.SHORT_ANSWER)
     return payload.acceptedAnswers.some(
-      (answer) => normaliseShortAnswer(answer) === normaliseShortAnswer(response.text),
+      (answer) => normalizeShortAnswer(answer) === normalizeShortAnswer(response.text),
     )
       ? maximum
       : 0;
+  if (payload.statementGroup && statementScoring === STATEMENT_SCORING.PARTIAL) {
+    // The sample paper has one box per statement: ticked means true, left empty means false.
+    const right = payload.options.filter(
+      ({ id }) => response.selectedOptionIds.includes(id) === (payload.correctOptionIds ?? []).includes(id),
+    ).length;
+    return Math.round(maximum * statementShare(right, payload.options.length));
+  }
   const expected =
     payload.kind === QUESTION_KINDS.MULTI_CHOICE
       ? (payload.correctOptionIds ?? [])
@@ -76,10 +84,10 @@ function objectiveUnits(
 }
 
 /**
- * Practice exists to learn from at once: a paper with nothing for the teacher to mark is released
- * the moment it is handed in. Exam and homework rounds wait for the teacher.
+ * When the teacher lets results show at once, a paper with nothing left to mark is released the
+ * moment it is handed in; the round's rules still decide which parts are open.
  */
-function releasePractice(
+function releaseAtHandIn(
   model: InstructorModel,
   sessionId: string,
   learnerId: string,
@@ -88,7 +96,7 @@ function releasePractice(
 ): InstructorModel {
   const session = model.assessmentSessions.find((item) => item.id === sessionId);
   const row = session?.participants.find((item) => item.learnerId === learnerId);
-  if (!session || !row || session.settings.mode !== SESSION_MODES.PRACTICE) return model;
+  if (!session || !row || !releasesAtHandIn(session.settings)) return model;
   const seat = { ...row, attemptId };
   const paper = participantResult(model, session, seat);
   const channels = allowedDisclosures(model, session, seat);
@@ -157,7 +165,12 @@ export function writeAnswers(
         grades: [],
       });
     const units = submit
-      ? objectiveUnits(payload, response, snapshot.pointUnits[response.revisionId] ?? 0)
+      ? objectiveUnits(
+          payload,
+          response,
+          snapshot.pointUnits[response.revisionId] ?? 0,
+          session.settings.statementScoring,
+        )
       : null;
     return [
       {
@@ -189,7 +202,7 @@ export function writeAnswers(
   });
   const next = { ...stored, gradingSubmissions: [...stored.gradingSubmissions, ...submissions] };
   return {
-    model: submit ? releasePractice(next, session.id, seat.learnerId, attempt.id, submit.at) : next,
+    model: submit ? releaseAtHandIn(next, session.id, seat.learnerId, attempt.id, submit.at) : next,
     ...(receipt ? { receipt: receipt.id } : {}),
   };
 }

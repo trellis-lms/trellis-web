@@ -15,3 +15,7 @@ export function closingTimeOf(item: AssignmentItem, now: number = Date.now()): s
   if (!item.closesAt || (missed && Date.parse(item.closesAt) > now)) return undefined;
   return item.closesAt;
 }
+
+/** Handed in once already, and the round still lets the student take it again. */
+export const canTakeAgain = (item: AssignmentItem) =>
+  item.status === ASSIGNMENT_STATUS.TO_DO && Boolean(item.lastHandedInAttemptId);

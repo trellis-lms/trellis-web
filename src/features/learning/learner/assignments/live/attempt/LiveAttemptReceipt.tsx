@@ -4,8 +4,12 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
-import { useMyAttempt } from "@/entities/examAttempts/examAttempts.queries";
+import {
+  ATTEMPT_ERROR_MESSAGES,
+  ATTEMPT_STATES,
+  RESULT_STATUS,
+} from "@/entities/examAttempts/examAttempts.constants";
+import { useMyAttempt, useMyResult } from "@/entities/examAttempts/examAttempts.queries";
 import type { AttemptView } from "@/entities/examAttempts/examAttempts.types";
 import { useMyAssignment } from "@/entities/examRounds/examRounds.queries";
 import type { Locale } from "@/i18n/routing";
@@ -14,21 +18,28 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatDateTime } from "@/shared/lib/format";
+import { withReturnTo } from "@/shared/navigation/returnTo";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CircleCheck } from "@/ui/icons/lucide";
+import { GoTo } from "./GoTo";
 import { answeredOf } from "./handInSummary";
 
-/** What a student keeps after handing in: when, how, how many answered. Never a score here. */
+/**
+ * What a student sees after handing in, however the paper was handed in: the result when it is open
+ * already, else when, how, and how many answered.
+ */
 export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; attemptId: string }) {
   const t = useTranslations("examRounds.attempt"),
     tRoot = useTranslations();
   const attempt = useMyAttempt(attemptId);
   const assignment = useMyAssignment(roundId);
+  const isHandedIn = attempt.data?.state === ATTEMPT_STATES.HANDED_IN;
+  const result = useMyResult(attemptId, { enabled: isHandedIn });
   const detailHref = LEARNING_ROUTES.assignment(roundId);
 
   const body = (() => {
-    if (attempt.isPending)
+    if (attempt.isPending || (isHandedIn && result.isPending))
       return (
         <div role="status" aria-label={t("loading")} className="flex flex-col gap-4">
           <Skeleton height={56} />
@@ -54,7 +65,7 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
         />
       );
     }
-    if (attempt.data.state !== ATTEMPT_STATES.HANDED_IN)
+    if (!isHandedIn)
       // Not handed in yet: the "empty" state of a receipt, with the way back to the paper.
       return (
         <EmptyState
@@ -68,6 +79,10 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
             />
           }
         />
+      );
+    if (result.data?.status === RESULT_STATUS.RELEASED)
+      return (
+        <GoTo href={withReturnTo(LEARNING_ROUTES.result(attemptId), detailHref)} note={t("openingResult")} />
       );
     return <Receipt view={attempt.data} roundName={assignment.data?.item.name} detailHref={detailHref} />;
   })();
@@ -115,7 +130,7 @@ function Receipt({
       <p className="text-sm text-fg-muted">{t("resultsLater")}</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="primary" label={t("backToAssignment")} href={detailHref} />
-        <Button variant="secondary" label={t("allAssignments")} href={LEARNING_ROUTES.assignments} />
+        <Button variant="secondary" label={t("allResults")} href={LEARNING_ROUTES.results} />
       </div>
     </section>
   );

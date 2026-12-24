@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -7,6 +8,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { ASSIGNMENT_KINDS, ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
 import { useMyAssignments } from "@/entities/examRounds/examRounds.queries";
 import type { AssignmentItem, AssignmentStatus } from "@/entities/examRounds/examRounds.types";
+import { canTakeAgain } from "@/entities/examRounds/examRounds.utils";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -16,11 +18,16 @@ import { AssignmentStatusBadges } from "./AssignmentStatusBadges";
 import { useAssignmentTiming } from "./useAssignmentTiming";
 
 const SKELETON_ROWS = 3;
-const SECTIONS: readonly { key: "toDo" | "upcoming" | "done"; statuses: readonly AssignmentStatus[] }[] = [
-  { key: "toDo", statuses: [ASSIGNMENT_STATUS.IN_PROGRESS, ASSIGNMENT_STATUS.TO_DO] },
-  { key: "upcoming", statuses: [ASSIGNMENT_STATUS.UPCOMING] },
-  { key: "done", statuses: [ASSIGNMENT_STATUS.HANDED_IN, ASSIGNMENT_STATUS.MISSED] },
-];
+const hasStatus =
+  (...statuses: AssignmentStatus[]) =>
+  (item: AssignmentItem) =>
+    statuses.includes(item.status) && !canTakeAgain(item);
+const SECTIONS = [
+  { key: "toDo", holds: hasStatus(ASSIGNMENT_STATUS.IN_PROGRESS, ASSIGNMENT_STATUS.TO_DO) },
+  { key: "again", holds: canTakeAgain },
+  { key: "upcoming", holds: hasStatus(ASSIGNMENT_STATUS.UPCOMING) },
+  { key: "done", holds: hasStatus(ASSIGNMENT_STATUS.HANDED_IN, ASSIGNMENT_STATUS.MISSED) },
+] as const;
 
 /** The exams given to the signed-in student, grouped by what there is to do with them. */
 export function LiveAssignmentsBoard() {
@@ -49,8 +56,8 @@ export function LiveAssignmentsBoard() {
           onRetry={() => void assignments.refetch()}
         />
       ) : items.length ? (
-        SECTIONS.map(({ key, statuses }) => {
-          const rows = items.filter((item) => statuses.includes(item.status));
+        SECTIONS.map(({ key, holds }) => {
+          const rows = items.filter(holds);
           return rows.length ? (
             <section key={key} className="min-w-0 space-y-3" aria-labelledby={`assignments-${key}`}>
               <h2 id={`assignments-${key}`} className="text-lg font-semibold">
@@ -92,6 +99,9 @@ function Row({ item }: { item: AssignmentItem }) {
           {[item.className, timing(item)].filter(Boolean).join(" · ")}
         </span>
       </span>
+      {item.score !== undefined && item.maxScore !== undefined ? (
+        <PaperScore score={item.score} maximum={item.maxScore} className="shrink-0 text-sm" />
+      ) : null}
       {item.kind === ASSIGNMENT_KINDS.EXAM ? <Icon icon={ChevronRight} size="sm" color="secondary" /> : null}
     </>
   );

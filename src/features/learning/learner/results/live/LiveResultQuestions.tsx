@@ -1,0 +1,94 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
+import { markOf, RESULT_MARKS, type ResultMark } from "@/entities/examAttempts/examAttempts.result";
+import type { ResultQuestion, ResultSection } from "@/entities/examAttempts/examAttempts.types";
+import { MathText } from "@/features/learning/shared/math/MathText";
+import { scoreTone } from "@/features/learning/shared/scoreTone";
+import { ResultAnswer } from "./ResultAnswer";
+
+const MARK_BADGES = {
+  [RESULT_MARKS.RIGHT]: "success",
+  [RESULT_MARKS.PARTLY]: "warning",
+  [RESULT_MARKS.WRONG]: "error",
+  [RESULT_MARKS.UNANSWERED]: "neutral",
+} as const satisfies Record<ResultMark, string>;
+
+/** The paper question by question, in the order the student saw it, with the parts that are open. */
+export function LiveResultQuestions({ sections }: { sections: readonly ResultSection[] }) {
+  const t = useTranslations("learnerRounds.result");
+  const marks = sections.flatMap((section) => section.questions.map(markOf));
+  const tally = Object.values(RESULT_MARKS).flatMap((mark) => {
+    const count = marks.filter((item) => item === mark).length;
+    return count ? [{ mark, count }] : [];
+  });
+  const isNamed = sections.length > 1;
+  const starts = sections.map((_, at) =>
+    sections.slice(0, at).reduce((sum, section) => sum + section.questions.length, 0),
+  );
+  return (
+    <section className="min-w-0 space-y-4">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">{t("byQuestion")}</h2>
+        {tally.length ? (
+          <ul className="flex flex-wrap gap-1.5" aria-label={t("tally")}>
+            {tally.map(({ mark, count }) => (
+              <li key={mark}>
+                <Badge variant={MARK_BADGES[mark]} label={t(`tallyOf.${mark}`, { count })} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      {sections.map((section, at) => (
+        <div key={at} className="min-w-0 space-y-2">
+          {isNamed && section.title.trim() ? (
+            <h3 className="font-semibold break-words">{section.title}</h3>
+          ) : null}
+          <ol className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+            {section.questions.map((question, index) => (
+              <li key={question.questionRevisionId}>
+                <QuestionResult question={question} number={(starts[at] ?? 0) + index + 1} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function QuestionResult({ question, number }: { question: ResultQuestion; number: number }) {
+  const t = useTranslations("learnerRounds.result"),
+    tResults = useTranslations("learnerRounds.results");
+  const mark = markOf(question);
+  return (
+    <article className="min-w-0 space-y-3 px-4 py-5 sm:px-5">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex flex-wrap items-center gap-2">
+          <h4 className="text-sm font-semibold">{t("question", { number })}</h4>
+          {mark ? <Badge variant={MARK_BADGES[mark]} label={t(`marks.${mark}`)} /> : null}
+        </span>
+        {question.points === undefined ? (
+          <span className="text-xs text-fg-muted">{t("outOf", { maximum: question.maxPoints })}</span>
+        ) : (
+          <span className={`text-sm font-semibold ${scoreTone(question.points, question.maxPoints)}`}>
+            {tResults("score", { score: question.points, maximum: question.maxPoints })}
+          </span>
+        )}
+      </header>
+      <p className="font-medium break-words whitespace-pre-wrap">
+        <MathText text={question.prompt} />
+      </p>
+      <ResultAnswer question={question} />
+      {question.explanation ? (
+        <div className="rounded-control bg-canvas p-3">
+          <p className="text-xs font-semibold text-fg-muted">{t("explanation")}</p>
+          <p className="mt-1 text-sm break-words whitespace-pre-wrap">
+            <MathText text={question.explanation} />
+          </p>
+        </div>
+      ) : null}
+    </article>
+  );
+}

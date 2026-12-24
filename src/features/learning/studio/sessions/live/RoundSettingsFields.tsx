@@ -27,6 +27,7 @@ import { toApiDateTime } from "@/shared/lib/apiDateTime";
 import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { toLocalWallClock } from "@/shared/lib/wallClock";
 import { InstructorRichTextField } from "../../shared/InstructorRichTextField";
+import { ReleaseAtHandInField, StatementScoringField } from "../shared/ResultRuleFields";
 import { RoundAudienceFields, type AudienceProps } from "./RoundAudienceFields";
 
 const ERROR = "error" as const;
@@ -66,6 +67,7 @@ export function RoundSettingsFields({
   problems,
   locks,
   totalPoints,
+  hasStatements,
   exam,
   knownClasses,
   knownStudents,
@@ -75,6 +77,8 @@ export function RoundSettingsFields({
   problems: FormProblems;
   locks: RoundLocks;
   totalPoints: number;
+  /** The exam has a set of true/false statements, whose marking the teacher chooses. */
+  hasStatements: boolean;
   /** The exam picker, on the screen that creates a round. */
   exam?: ReactNode;
   knownClasses?: AudienceProps["knownClasses"];
@@ -232,6 +236,18 @@ export function RoundSettingsFields({
       </Section>
 
       <Section title={t("form.sections.release")}>
+        {hasStatements ? (
+          <StatementScoringField
+            value={form.statementScoring}
+            isDisabled={readOnly || locks.rules}
+            onChange={(statementScoring) => onChange({ statementScoring })}
+          />
+        ) : null}
+        <ReleaseAtHandInField
+          value={form.releaseAtHandIn}
+          isDisabled={readOnly}
+          onChange={(releaseAtHandIn) => onChange({ releaseAtHandIn })}
+        />
         <p className="text-sm text-fg-muted">{t("form.releaseNote")}</p>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           {RELEASE_CHANNELS.map((channel) => (

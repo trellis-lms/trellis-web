@@ -18,15 +18,16 @@ function choicePayload(question: ExamQuestion, kind: QuestionPayload["kind"]) {
 /**
  * The bank has no "several statements, each true or false" kind (its true/false kind is one
  * statement with exactly two options), so a statement set is stored as a multiple-choice question
- * whose correct options are the true statements.
+ * marked as a set, whose correct options are the true statements.
  */
 function answerShape(question: ExamQuestion) {
   switch (question.type) {
     case Q.SINGLE:
       return choicePayload(question, QUESTION_KINDS.SINGLE_CHOICE);
     case Q.MULTIPLE:
-    case Q.TRUE_FALSE:
       return choicePayload(question, QUESTION_KINDS.MULTI_CHOICE);
+    case Q.TRUE_FALSE:
+      return { ...choicePayload(question, QUESTION_KINDS.MULTI_CHOICE), statementGroup: true };
     case Q.FILL_BLANK:
       return {
         kind: QUESTION_KINDS.SHORT_ANSWER,

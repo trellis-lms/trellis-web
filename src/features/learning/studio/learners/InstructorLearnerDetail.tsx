@@ -1,4 +1,5 @@
 "use client";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useLocale, useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -176,9 +177,7 @@ export function InstructorLearnerDetail({ learnerId }: { learnerId: string }) {
                       </span>
                       <span className="text-sm font-semibold">
                         {round.score !== null ? (
-                          <span className={scoreTone(round.score, round.maximum)}>
-                            {t("score", { score: round.score, maximum: round.maximum })}
-                          </span>
+                          <PaperScore score={round.score} maximum={round.maximum} />
                         ) : (
                           <span className="hidden font-normal text-fg-muted sm:inline">—</span>
                         )}

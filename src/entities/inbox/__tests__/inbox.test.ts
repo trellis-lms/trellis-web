@@ -20,10 +20,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("maps backend kinds, and links one attempt to grading or to the result", () => {
+it("maps backend kinds, and links one attempt to the teacher's exams or to the result", () => {
   expect(toInboxEntry(item, FALLBACK)).toMatchObject({
     kind: INBOX_KINDS.HAND_IN,
-    href: "/studio/grading/31",
+    href: "/studio/assessment-sessions",
     isUnread: true,
   });
   expect(toInboxEntry({ ...item, kind: "RESULT_RELEASED" }, FALLBACK).href).toBe("/learn/results/31");

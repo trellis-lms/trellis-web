@@ -9,6 +9,7 @@ import type { AnswerRequest, AttemptView, LeaveRequest } from "./examAttempts.ty
 export const examAttemptKeys = {
   all: ["exam-attempts"] as const,
   detail: (id: string) => [...examAttemptKeys.all, "detail", id] as const,
+  result: (id: string) => [...examAttemptKeys.all, "result", id] as const,
 };
 
 /** The student's own attempt: the paper in its order, the saved answers and the clock. */
@@ -25,6 +26,19 @@ export function useMyAttempt(attemptId: string | undefined, { watch = false }: {
     // The exam page watches a running paper: the teacher's close hands it in on the server.
     refetchInterval: (query) =>
       watch && query.state.data?.state === ATTEMPT_STATES.RUNNING ? ATTEMPT_WATCH_MS : false,
+  });
+}
+
+/**
+ * A handed-in paper as far as its student may read it now. What is open changes with the teacher's
+ * release and with the round closing, so opening the page always asks again.
+ */
+export function useMyResult(attemptId: string, { enabled = true }: { enabled?: boolean } = {}) {
+  return useQuery({
+    queryKey: examAttemptKeys.result(attemptId),
+    queryFn: ({ signal }) => examAttemptsApi.result(attemptId, signal),
+    enabled,
+    refetchOnMount: "always",
   });
 }
 

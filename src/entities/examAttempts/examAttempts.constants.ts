@@ -1,4 +1,10 @@
-import type { AttemptQuestionType, AttemptState, HandInKind, LeaveKind } from "./examAttempts.types";
+import type {
+  AttemptQuestionType,
+  AttemptResult,
+  AttemptState,
+  HandInKind,
+  LeaveKind,
+} from "./examAttempts.types";
 
 export const ATTEMPTS_API = {
   START: "/api/me/assignments/:roundId/attempts",
@@ -6,12 +12,19 @@ export const ATTEMPTS_API = {
   ANSWERS: "/api/me/attempts/:attemptId/answers",
   HAND_IN: "/api/me/attempts/:attemptId/hand-in",
   LEAVES: "/api/me/attempts/:attemptId/leaves",
+  RESULT: "/api/me/attempts/:attemptId/result",
 } as const;
 
 export const ATTEMPT_STATES = {
   RUNNING: "RUNNING",
   HANDED_IN: "HANDED_IN",
 } as const satisfies Record<string, AttemptState>;
+
+/** Released means at least one part of the result is open to the student. */
+export const RESULT_STATUS = {
+  WAITING: "WAITING",
+  RELEASED: "RELEASED",
+} as const satisfies Record<string, AttemptResult["status"]>;
 
 export const HAND_IN_KINDS = {
   STUDENT: "STUDENT",
