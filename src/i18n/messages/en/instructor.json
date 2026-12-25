@@ -92,7 +92,8 @@
     "sessionSelection": "Selection is empty, duplicated or stale. Review the visible rows.",
     "sessionResult": "A selected result is provisional, unavailable or has no permitted disclosure.",
     "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work.",
-    "alreadyGiven": "A class is already working on this lesson."
+    "alreadyGiven": "A class is already working on this lesson.",
+    "pinLimit": "A class can have at most 3 pinned posts. Unpin one first."
   },
   "cancel": "Cancel",
   "versions": {

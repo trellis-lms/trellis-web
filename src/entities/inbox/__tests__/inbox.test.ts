@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { INBOX_KINDS } from "@/entities/instructor/inbox/inbox.constants";
 import { isInboxMocked, MOCK_DOMAIN } from "@/mocks/domains";
 import { inboxApi } from "../inbox.api";
+import { INBOX_BACKEND_KINDS } from "../inbox.constants";
 import { toInboxEntry, unreadLabel } from "../inbox.utils";
 import type { InboxItemDto } from "../inbox.types";
 
@@ -71,4 +72,19 @@ it("keeps the inbox mocked while sign-in is mocked: the backend would refuse tha
   expect(isInboxMocked(new Set([MOCK_DOMAIN.AUTH]))).toBe(true);
   expect(isInboxMocked(new Set([MOCK_DOMAIN.INBOX]))).toBe(true);
   expect(isInboxMocked(new Set([MOCK_DOMAIN.CONFIG]))).toBe(false);
+});
+
+it("shows a class post as its own kind and opens that post", () => {
+  const post: InboxItemDto = { ...item, kind: "CLASS_POST", targetType: "CLASS_POST", targetId: "a/1" };
+
+  expect(toInboxEntry(post, FALLBACK)).toMatchObject({
+    kind: INBOX_KINDS.CLASS_POST,
+    href: "/learn/classes/posts/a%2F1",
+  });
+});
+
+it("asks the server for exactly one kind when the list is filtered to class posts", () => {
+  const matching = Object.entries(INBOX_BACKEND_KINDS).filter(([, kind]) => kind === INBOX_KINDS.CLASS_POST);
+
+  expect(matching).toEqual([["CLASS_POST", INBOX_KINDS.CLASS_POST]]);
 });

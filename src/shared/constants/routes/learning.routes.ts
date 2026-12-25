@@ -33,6 +33,8 @@ export const LEARNING_ROUTES = {
   learn: "/learn",
   myClasses: "/learn/classes",
   classDetail: (classId: string) => `/learn/classes/${encodeURIComponent(classId)}`,
+  /** One post of a class; the bell knows the post, not its class. */
+  classPost: (postId: string) => `/learn/classes/posts/${encodeURIComponent(postId)}`,
   assignments: "/learn/assignments",
   videoAssignments: "/learn/assignments/video",
   assignment: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}`,

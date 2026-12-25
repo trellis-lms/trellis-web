@@ -4,6 +4,7 @@ import { createTeachingCohorts } from "../groups/teachingGroups.fixtures";
 import { EXAMPLE_TEACHER } from "@/entities/learning/assessment/runtimeActor";
 import { addClassroomStory } from "../sessions/classroomStory.fixtures";
 import { addTeachingStory } from "../sessions/sessionStory.fixtures";
+import { addClassPostStory } from "../classPosts/classPosts.fixtures";
 import { addVideoLessonStory } from "../videoLessons/videoLessons.fixtures";
 import { createEmptyMessagingState, createMessagingState } from "@/entities/messaging/messaging.fixtures";
 import type { InstructorModel, SampleOwner } from "./instructor.types";
@@ -48,6 +49,8 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     inboxReads: [],
     messaging: createEmptyMessagingState(),
     videoSequence: 1,
+    classPosts: [],
+    classPostSequence: 1,
   };
 }
 
@@ -57,7 +60,7 @@ export function createInstructorModel(
 ): InstructorModel {
   const base = emptyInstructorModel(contentNamespace);
   const taught = addTeachingStory({ ...base, teachingCohorts: createTeachingCohorts(owner) }, owner);
-  const story = addVideoLessonStory(addClassroomStory(taught, owner), owner);
+  const story = addClassPostStory(addVideoLessonStory(addClassroomStory(taught, owner), owner));
   return { ...story, ...createSelfStudyStory(), messaging: createMessagingState(story.teachingCohorts) };
 }
 

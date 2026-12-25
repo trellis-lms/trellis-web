@@ -1,0 +1,68 @@
+{
+  "title": "班级公告栏",
+  "write": "写公告",
+  "pinned": "已置顶",
+  "draft": "草稿",
+  "edited": "已编辑",
+  "writtenOn": "写于 {date}",
+  "showMore": "查看全文",
+  "showLess": "收起",
+  "menu": "“{title}”的操作",
+  "edit": "编辑",
+  "pin": "置顶",
+  "unpin": "取消置顶",
+  "delete": "删除",
+  "deleteTitle": "删除这条公告？",
+  "deleteNote": "公告将从班级公告栏中永久删除，无法恢复。",
+  "emptyTeacher": "还没有公告。发布课程安排、提醒或新消息，班上的学生会收到通知。",
+  "emptyArchived": "这个班级没有公告。",
+  "emptyStudent": "老师还没有在这个班级发布内容。",
+  "loading": "正在加载公告栏",
+  "loadFailed": "公告栏加载失败",
+  "retry": "重试",
+  "done": {
+    "published": "已发布，班上的学生会收到通知。",
+    "draft": "草稿已保存。",
+    "saved": "公告已保存。",
+    "pinned": "已置顶。",
+    "unpinned": "已取消置顶。",
+    "deleted": "公告已删除。"
+  },
+  "compose": {
+    "newTitle": "写公告",
+    "editTitle": "编辑公告",
+    "title": "标题",
+    "body": "内容",
+    "bodyHint": "以 http 开头的链接可以点击。",
+    "classes": "发布到",
+    "students": "{count} 名学生",
+    "publishNote": "发布后，班上的学生会收到通知。草稿只有你能看到。",
+    "editNote": "学生会看到“已编辑”，不会再次收到通知。",
+    "cancel": "取消",
+    "saveDraft": "存为草稿",
+    "publish": "发布",
+    "save": "保存",
+    "errors": {
+      "title": {
+        "required": "请填写标题。",
+        "tooLong": "标题最多 {max, number} 个字符。"
+      },
+      "body": {
+        "required": "请填写内容。",
+        "tooLong": "内容最多 {max, number} 个字符。"
+      },
+      "noClass": "请至少选择一个班级。",
+      "tooManyClasses": "每次最多发布到 {max} 个班级。"
+    }
+  },
+  "missing": {
+    "title": "这条公告已不存在",
+    "note": "老师已将其删除，或者你已不在这个班级。",
+    "action": "我的班级"
+  },
+  "errors": {
+    "notFound": "这条公告已不存在。",
+    "conflict": "这条公告刚在别处被修改。请关闭后打开最新版本。",
+    "pinLimit": "每个班级最多置顶 3 条公告。请先取消一条。"
+  }
+}

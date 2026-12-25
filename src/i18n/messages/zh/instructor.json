@@ -92,7 +92,8 @@
     "sessionSelection": "选择为空、重复或已过期，请重新检查可见行。",
     "sessionResult": "所选结果为临时值、不可用或没有可发布的信息。",
     "sessionUnfinished": "请完成评分并发布符合条件的结果后再归档。请打开“结果”处理未完成事项。",
-    "alreadyGiven": "已有班级正在学习此课程。"
+    "alreadyGiven": "已有班级正在学习此课程。",
+    "pinLimit": "每个班级最多置顶 3 条公告。请先取消一条。"
   },
   "cancel": "取消",
   "versions": {

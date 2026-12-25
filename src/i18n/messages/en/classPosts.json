@@ -1,0 +1,68 @@
+{
+  "title": "Class board",
+  "write": "Write a post",
+  "pinned": "Pinned",
+  "draft": "Draft",
+  "edited": "edited",
+  "writtenOn": "written {date}",
+  "showMore": "Show all",
+  "showLess": "Show less",
+  "menu": "Actions for “{title}”",
+  "edit": "Edit",
+  "pin": "Pin to top",
+  "unpin": "Unpin",
+  "delete": "Delete",
+  "deleteTitle": "Delete this post?",
+  "deleteNote": "The post leaves the class board for good and cannot be brought back.",
+  "emptyTeacher": "No posts yet. Share a schedule, a reminder or some news, and the students of this class will be notified.",
+  "emptyArchived": "This class has no posts.",
+  "emptyStudent": "Your teacher has not posted anything in this class yet.",
+  "loading": "Loading the class board",
+  "loadFailed": "The class board could not be loaded",
+  "retry": "Try again",
+  "done": {
+    "published": "Posted. The students of the class will be notified.",
+    "draft": "Draft saved.",
+    "saved": "Post saved.",
+    "pinned": "Pinned to the top.",
+    "unpinned": "Unpinned.",
+    "deleted": "Post deleted."
+  },
+  "compose": {
+    "newTitle": "Write a post",
+    "editTitle": "Edit post",
+    "title": "Title",
+    "body": "Text",
+    "bodyHint": "Links that start with http can be clicked.",
+    "classes": "Post to",
+    "students": "{count, plural, one {# student} other {# students}}",
+    "publishNote": "Students of the class are notified when you post. Only you can see a draft.",
+    "editNote": "Students see that the post was edited and are not notified again.",
+    "cancel": "Cancel",
+    "saveDraft": "Save draft",
+    "publish": "Post",
+    "save": "Save",
+    "errors": {
+      "title": {
+        "required": "Write a title.",
+        "tooLong": "A title has at most {max, number} characters."
+      },
+      "body": {
+        "required": "Write some text.",
+        "tooLong": "The text has at most {max, number} characters."
+      },
+      "noClass": "Choose at least one class.",
+      "tooManyClasses": "You can post to at most {max} classes at a time."
+    }
+  },
+  "missing": {
+    "title": "This post is no longer there",
+    "note": "Your teacher deleted it, or you are no longer in the class.",
+    "action": "My classes"
+  },
+  "errors": {
+    "notFound": "This post is no longer there.",
+    "conflict": "This post was just changed somewhere else. Close it and open the latest version.",
+    "pinLimit": "A class can have at most 3 pinned posts. Unpin one first."
+  }
+}

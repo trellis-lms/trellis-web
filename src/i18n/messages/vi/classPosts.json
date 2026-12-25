@@ -1,0 +1,68 @@
+{
+  "title": "Bảng tin của lớp",
+  "write": "Viết bài đăng",
+  "pinned": "Đã ghim",
+  "draft": "Bản nháp",
+  "edited": "đã sửa",
+  "writtenOn": "viết lúc {date}",
+  "showMore": "Xem hết",
+  "showLess": "Thu gọn",
+  "menu": "Thao tác với bài “{title}”",
+  "edit": "Sửa",
+  "pin": "Ghim lên đầu",
+  "unpin": "Bỏ ghim",
+  "delete": "Xóa",
+  "deleteTitle": "Xóa bài đăng?",
+  "deleteNote": "Bài sẽ mất hẳn khỏi bảng tin của lớp và không lấy lại được.",
+  "emptyTeacher": "Chưa có bài đăng nào. Viết lịch học, dặn dò hay tin mới, học sinh của lớp sẽ nhận được thông báo.",
+  "emptyArchived": "Lớp này chưa có bài đăng nào.",
+  "emptyStudent": "Giáo viên chưa đăng gì cho lớp này.",
+  "loading": "Đang tải bảng tin",
+  "loadFailed": "Chưa tải được bảng tin",
+  "retry": "Thử lại",
+  "done": {
+    "published": "Đã đăng bài. Học sinh của lớp sẽ nhận được thông báo.",
+    "draft": "Đã lưu bản nháp.",
+    "saved": "Đã lưu bài.",
+    "pinned": "Đã ghim bài lên đầu.",
+    "unpinned": "Đã bỏ ghim.",
+    "deleted": "Đã xóa bài."
+  },
+  "compose": {
+    "newTitle": "Viết bài đăng",
+    "editTitle": "Sửa bài đăng",
+    "title": "Tiêu đề",
+    "body": "Nội dung",
+    "bodyHint": "Link bắt đầu bằng http sẽ bấm được.",
+    "classes": "Đăng cho lớp",
+    "students": "{count} học sinh",
+    "publishNote": "Khi bạn đăng, học sinh của lớp nhận được thông báo. Bản nháp thì chỉ bạn thấy.",
+    "editNote": "Học sinh thấy bài có chữ “đã sửa” và không nhận thêm thông báo.",
+    "cancel": "Hủy",
+    "saveDraft": "Lưu nháp",
+    "publish": "Đăng",
+    "save": "Lưu",
+    "errors": {
+      "title": {
+        "required": "Bạn chưa viết tiêu đề.",
+        "tooLong": "Tiêu đề dài tối đa {max, number} ký tự."
+      },
+      "body": {
+        "required": "Bạn chưa viết nội dung.",
+        "tooLong": "Nội dung dài tối đa {max, number} ký tự."
+      },
+      "noClass": "Chọn ít nhất một lớp.",
+      "tooManyClasses": "Mỗi lần đăng được cho tối đa {max} lớp."
+    }
+  },
+  "missing": {
+    "title": "Bài đăng không còn nữa",
+    "note": "Giáo viên đã xóa bài này, hoặc bạn không còn trong lớp.",
+    "action": "Lớp của tôi"
+  },
+  "errors": {
+    "notFound": "Bài đăng này không còn nữa.",
+    "conflict": "Bài này vừa được thay đổi ở nơi khác. Hãy đóng lại rồi mở bản mới nhất.",
+    "pinLimit": "Mỗi lớp ghim được tối đa 3 bài. Hãy bỏ ghim một bài trước."
+  }
+}

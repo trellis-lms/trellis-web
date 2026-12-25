@@ -5,6 +5,7 @@ export const INBOX_KINDS = {
   ROUND_OPENED: "roundOpened",
   RESULT_RELEASED: "resultReleased",
   REMINDER: "reminder",
+  CLASS_POST: "classPost",
   NEW_MESSAGE: "newMessage",
   /** A notice the platform admins posted to everyone (or to staff). */
   NOTICE: "notice",

@@ -22,13 +22,14 @@ import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Archive, ArrowLeft, PenLine, RotateCcw } from "@/ui/icons/lucide";
 import { LiveClassInvites } from "./LiveClassInvites";
+import { LiveClassPosts } from "./LiveClassPosts";
 import { LiveClassRoster } from "./LiveClassRoster";
 import { LiveClassVideoLessons } from "./LiveClassVideoLessons";
 
 const ACTIONS = { ARCHIVE: "archive", RESTORE: "restore" } as const;
 type Action = (typeof ACTIONS)[keyof typeof ACTIONS];
 
-/** One class on the server: who is in it and how to bring people in. Work given to it comes later. */
+/** One class on the server: its posts, who is in it, its video lessons and how to bring people in. */
 export function LiveClassDetail({
   classId,
   onEdit,
@@ -146,6 +147,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
 
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
+          <LiveClassPosts teachingClass={teachingClass} />
           <LiveClassRoster teachingClass={teachingClass} />
           {isVideoLessonsMocked() ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
         </div>

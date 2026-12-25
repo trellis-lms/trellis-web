@@ -1,3 +1,5 @@
+import type { ClassPostError } from "../classPosts/classPosts.constants";
+import type { SampleClassPost } from "../classPosts/classPosts.preview";
 import type { VideoLessonError } from "../videoLessons/videoLessons.constants";
 import type { MistakeRetry } from "@/entities/learning/mistakes/mistakes.types";
 import type { SelfStudyRun, SelfStudySet } from "@/entities/learning/selfStudy/selfStudy.types";
@@ -30,7 +32,8 @@ export type InstructorError =
   | QuestionAuthoringError
   | GradingError
   | SessionError
-  | VideoLessonError;
+  | VideoLessonError
+  | ClassPostError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 import type { QuestionFamily } from "../questions/questionFamily.types";
@@ -74,6 +77,8 @@ export type InstructorModel = {
   inboxReads: InboxRead[];
   messaging: MessagingState;
   videoSequence: number;
+  classPosts: SampleClassPost[];
+  classPostSequence: number;
 };
 export type InstructorActor = {
   persona: InstructorPersona;
