@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isClozeAnswerCorrect } from "../videoStudy.cloze";
+import { buildCloze, isClozeAnswerCorrect } from "../videoStudy.cloze";
 import { DICTATION_TOKEN_STATES as STATE } from "../videoStudy.constants";
 import { compareDictation } from "../videoStudy.dictation";
 
@@ -7,7 +7,7 @@ const marks = (typed: string, original: string, language: string) => {
   const { tokens, accuracy } = compareDictation(typed, original, language);
   return { accuracy, tokens: tokens.map((token) => `${token.text}:${token.state}`) };
 };
-const { CORRECT, WRONG, MISSING, EXTRA, UNCHECKED } = STATE;
+const { CORRECT, WRONG, MISSING, EXTRA, UNCHECKED, ACCENT } = STATE;
 
 describe("compareDictation", () => {
   it("marks a missing word and keeps the later ones", () => {
@@ -54,6 +54,21 @@ describe("compareDictation", () => {
     ]);
   });
 
+  it("tells an accent slip from a wrong word, and counts neither as right", () => {
+    expect(marks("el esta aqui", "Él está aquí", "es")).toEqual({
+      accuracy: 0,
+      tokens: [
+        `Él:${ACCENT}`,
+        `el:${EXTRA}`,
+        `está:${ACCENT}`,
+        `esta:${EXTRA}`,
+        `aquí:${ACCENT}`,
+        `aqui:${EXTRA}`,
+      ],
+    });
+    expect(marks("un ano", "un año", "es").tokens).toEqual([`un:${CORRECT}`, `año:${WRONG}`, `ano:${EXTRA}`]);
+  });
+
   it.each([
     ["en", "Hello there"],
     ["ja", "今日は暑いです"],
@@ -74,6 +89,9 @@ describe("compareDictation", () => {
     ["zh", "他說他會來。", "他说他会来"],
     ["ko", "세 시에 만나요", "3시에만나요"],
     ["ko", "할 수 있어요", "할수 있어요"],
+    ["es", "Son treinta y uno.", "son 31"],
+    ["pt", "cinquenta por cento", "50%"],
+    ["it", "perché è così", "perche' e' cosi'"],
   ])("lines up spellings of different lengths (%s: %s)", (language, original, typed) => {
     const { accuracy, tokens } = compareDictation(typed, original, language);
     expect(accuracy).toBe(100);
@@ -149,5 +167,32 @@ describe("isClozeAnswerCorrect", () => {
     ["en", "", "tea"],
   ])("rejects %s %s for %s", (language, typed, answer) => {
     expect(isClozeAnswerCorrect(typed, answer, language)).toBe(false);
+  });
+});
+
+const blanksOf = (text: string, language: string) =>
+  buildCloze(text, language, 20).flatMap((part) => (part.kind === "blank" ? [part.answer] : []));
+
+describe("buildCloze", () => {
+  it.each([
+    ["en", "They would have been there with your brother", ["brother"]],
+    ["es", "Porque nosotros tenemos una casa para nuestros hijos", ["casa", "hijos"]],
+    ["it", "Questa è la casa della nostra famiglia", ["casa", "famiglia"]],
+    ["pt", "Porque você também mora pela cidade", ["mora", "cidade"]],
+    ["ru", "Это книга, которую мы читали, чтобы учиться", ["книга", "читали", "учиться"]],
+    ["ru", "Дом, который стоит после этого моста", ["стоит", "моста"]],
+    ["fr", "Nous sommes avec leurs amis dans cette maison", ["amis", "maison"]],
+    ["de", "Aber diese Kinder haben keine Schule", ["Kinder", "Schule"]],
+  ])("hides no %s function word", (language, text, blanks) => {
+    expect(blanksOf(text, language)).toEqual(blanks);
+  });
+
+  it.each([
+    ["it", "Un bicchiere dell'acqua", ["bicchiere", "acqua"]],
+    ["fr", "Voici l’homme aujourd'hui", ["Voici", "homme", "aujourd'hui"]],
+  ])("keeps an elided %s article in view", (language, text, blanks) => {
+    expect(blanksOf(text, language)).toEqual(blanks);
+    const parts = buildCloze(text, language, 20);
+    expect(parts.map((part) => (part.kind === "blank" ? part.answer : part.text)).join("")).toBe(text);
   });
 });

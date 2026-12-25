@@ -275,12 +275,14 @@
       "wrong": "sai",
       "missing": "thiếu",
       "extra": "thừa",
-      "unchecked": "viết bằng kana, chưa kiểm tra"
+      "unchecked": "viết bằng kana, chưa kiểm tra",
+      "accent": "đúng từ, sai dấu"
     },
     "legend": "Xanh là đúng, đỏ là sai hoặc thiếu, gạch ngang là từ thừa. Chữ hoa và dấu câu không tính. Các cách viết tương đương được tính là đúng.",
     "legendUnchecked": "Màu xanh dương là chỗ viết bằng kana thay cho kanji, chưa kiểm tra.",
     "check": "Trả lời",
-    "next": "Câu tiếp"
+    "next": "Câu tiếp",
+    "legendAccent": "Màu vàng là đúng từ nhưng sai dấu, chưa tính là đúng."
   },
   "cloze": {
     "hint": "Điền các từ còn thiếu. Phát câu nếu cần gợi ý.",
@@ -289,7 +291,8 @@
     "score": "Đúng {correct}/{total}",
     "play": "Phát câu này",
     "check": "Trả lời",
-    "reveal": "Xem đáp án"
+    "reveal": "Xem đáp án",
+    "accentSlips": "{count, plural, other {# từ chỉ sai dấu, hãy xem lại dấu.}}"
   },
   "notes": {
     "label": "Ghi chú",

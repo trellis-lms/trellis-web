@@ -6,12 +6,15 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { isAccentSlip } from "@/entities/learning/answerText/answerAlignment";
 import { isClozeAnswerCorrect } from "@/entities/learning/videoStudy/videoStudy.cloze";
 import { Volume2 } from "@/ui/icons/lucide";
+import { LetterKeys } from "../letters/LetterKeys";
 import type { ExerciseProps } from "./exercise.types";
 
 const PLAY_ONCE = 1;
 const CORRECT_STATUS = { type: "success" } as const;
+const ACCENT_STATUS = { type: "warning" } as const;
 const WRONG_STATUS = { type: "error" } as const;
 const CHARACTER_WIDTH_PX = 12;
 /** Room for the padding and the right or wrong mark. */
@@ -34,6 +37,22 @@ export default function ClozeExercise({
   const hasAnswer = blanks.some((blank) => (answers[blank.slot] ?? "").trim().length > 0);
   const isLocked = isRevealed || (isOneShot && score !== null);
 
+  const accentSlips = new Set(
+    score && !isRevealed
+      ? blanks
+          .filter((blank) => isAccentSlip(answers[blank.slot] ?? "", blank.answer, item.language))
+          .map((blank) => blank.slot)
+      : [],
+  );
+
+  function statusOf(blank: (typeof blanks)[number]) {
+    if (!score || isRevealed) return undefined;
+    if (isClozeAnswerCorrect(answers[blank.slot] ?? "", blank.answer, item.language, blank.pieces)) {
+      return CORRECT_STATUS;
+    }
+    return accentSlips.has(blank.slot) ? ACCENT_STATUS : WRONG_STATUS;
+  }
+
   function check() {
     const result = gradeExercise(item, {
       typed: blanks.map((blank) => answers[blank.slot] ?? ""),
@@ -47,44 +66,44 @@ export default function ClozeExercise({
   return (
     <div className="flex flex-col gap-4">
       {isHintHidden ? null : <p className="text-sm text-fg-muted">{t("hint")}</p>}
-      <div className="text-xl leading-loose text-fg">
-        {item.parts.map((part, position) =>
-          part.kind === "text" ? (
-            <span key={position}>{part.text}</span>
-          ) : (
-            <div key={position} className="mx-1 inline-block align-middle">
-              <TextInput
-                label={t("blankLabel", { number: part.slot + 1 })}
-                isLabelHidden
-                size="sm"
-                value={isRevealed ? part.answer : (answers[part.slot] ?? "")}
-                isReadOnly={isLocked}
-                onChange={(value) => {
-                  setAnswers((current) => ({ ...current, [part.slot]: value }));
-                  setScore(null);
-                }}
-                onEnter={() => {
-                  if (hasAnswer && !isLocked) check();
-                }}
-                width={Math.max(MIN_BLANK_WIDTH_PX, part.answer.length * CHARACTER_WIDTH_PX + BLANK_EXTRA_PX)}
-                status={
-                  score && !isRevealed
-                    ? isClozeAnswerCorrect(answers[part.slot] ?? "", part.answer, item.language, part.pieces)
-                      ? CORRECT_STATUS
-                      : WRONG_STATUS
-                    : undefined
-                }
-                autoComplete="off"
-                hasSpellCheck={false}
-              />
-            </div>
-          ),
-        )}
-      </div>
+      <LetterKeys language={item.language} isHidden={isLocked}>
+        <div lang={item.language} className="text-xl leading-loose text-fg">
+          {item.parts.map((part, position) =>
+            part.kind === "text" ? (
+              <span key={position}>{part.text}</span>
+            ) : (
+              <div key={position} className="mx-1 inline-block align-middle">
+                <TextInput
+                  label={t("blankLabel", { number: part.slot + 1 })}
+                  isLabelHidden
+                  size="sm"
+                  value={isRevealed ? part.answer : (answers[part.slot] ?? "")}
+                  isReadOnly={isLocked}
+                  onChange={(value) => {
+                    setAnswers((current) => ({ ...current, [part.slot]: value }));
+                    setScore(null);
+                  }}
+                  onEnter={() => {
+                    if (hasAnswer && !isLocked) check();
+                  }}
+                  width={Math.max(
+                    MIN_BLANK_WIDTH_PX,
+                    part.answer.length * CHARACTER_WIDTH_PX + BLANK_EXTRA_PX,
+                  )}
+                  status={statusOf(part)}
+                  autoComplete="off"
+                  hasSpellCheck={false}
+                />
+              </div>
+            ),
+          )}
+        </div>
+      </LetterKeys>
       {score && !isRevealed ? (
-        <p role="status" className="text-sm font-medium text-fg">
-          {t("score", score)}
-        </p>
+        <div role="status" className="text-sm text-fg">
+          <p className="font-medium">{t("score", score)}</p>
+          {accentSlips.size ? <p>{t("accentSlips", { count: accentSlips.size })}</p> : null}
+        </div>
       ) : null}
       <div className="flex flex-wrap gap-2">
         <Button

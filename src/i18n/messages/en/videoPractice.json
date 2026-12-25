@@ -95,5 +95,10 @@
       "zhuyin": "Zhuyin"
     }
   },
-  "readAloud": "The video speaks another language, so your browser's voice reads the sentences."
+  "readAloud": "The video speaks another language, so your browser's voice reads the sentences.",
+  "letters": {
+    "label": "Letters of this language",
+    "show": "Show the alphabet",
+    "hide": "Hide the alphabet"
+  }
 }

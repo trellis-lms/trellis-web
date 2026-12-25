@@ -1,3 +1,5 @@
+import { NUMBER_WORDS } from "./numberWords.data";
+import { percentRule } from "./rules.percent";
 import { rewrite, type TracedText } from "./tracedText";
 
 const ONES = [
@@ -55,4 +57,7 @@ function letterRules(letters: Record<string, string>): (text: TracedText) => Tra
 
 export const germanRules = letterRules({ ß: "ss", ä: "ae", ö: "oe", ü: "ue" });
 export const frenchRules = letterRules({ œ: "oe", æ: "ae", î: "i", û: "u" });
-export const russianRules = letterRules({ ё: "е" });
+const russianLetters = letterRules({ ё: "е" });
+const russianPercent = percentRule("процент(?:а|ов)?", NUMBER_WORDS.ru, (word) => word.replaceAll("ё", "е"));
+
+export const russianRules = (text: TracedText): TracedText => russianPercent(russianLetters(text));

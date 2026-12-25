@@ -2,18 +2,27 @@ import { ANSWER_LANGUAGES, baseLanguageOf } from "./answerText.constants";
 import { chineseRules, japaneseRules } from "./rules.han";
 import { koreanRules } from "./rules.ko";
 import { englishRules, frenchRules, germanRules, russianRules } from "./rules.latin";
+import { italianRules, italianTypedAccents, portugueseRules, spanishRules } from "./rules.romance";
 import { vietnameseRules } from "./rules.vi";
 import { rewrite, traceText, type TracedText } from "./tracedText";
 
 const LANGUAGE_RULES: Record<string, (text: TracedText) => TracedText> = {
   [ANSWER_LANGUAGES.DE]: germanRules,
   [ANSWER_LANGUAGES.EN]: englishRules,
+  [ANSWER_LANGUAGES.ES]: spanishRules,
   [ANSWER_LANGUAGES.FR]: frenchRules,
+  [ANSWER_LANGUAGES.IT]: italianRules,
   [ANSWER_LANGUAGES.JA]: japaneseRules,
   [ANSWER_LANGUAGES.KO]: koreanRules,
+  [ANSWER_LANGUAGES.PT]: portugueseRules,
   [ANSWER_LANGUAGES.RU]: russianRules,
   [ANSWER_LANGUAGES.VI]: vietnameseRules,
   [ANSWER_LANGUAGES.ZH]: chineseRules,
+};
+
+/** Rules that read the punctuation the common rules are about to drop. */
+const RULES_BEFORE_PUNCTUATION: Record<string, (text: TracedText) => TracedText> = {
+  [ANSWER_LANGUAGES.IT]: italianTypedAccents,
 };
 
 const TYPOGRAPHIC_APOSTROPHES = /[\u2018\u2019\u02bc\u2032]/gu;
@@ -42,6 +51,7 @@ const SPACES_WITHOUT_MEANING: Record<string, RegExp> = {
 export function traceAnswer(text: string, language: string): TracedText {
   const base = baseLanguageOf(language);
   let traced = rewrite(traceText(text), TYPOGRAPHIC_APOSTROPHES, "'");
+  traced = RULES_BEFORE_PUNCTUATION[base]?.(traced) ?? traced;
   traced = rewrite(traced, IGNORED_PUNCTUATION, " ");
   traced = rewrite(traced, SPACES, " ");
   traced = rewrite(traced, OUTER_SPACES, "");
@@ -49,7 +59,11 @@ export function traceAnswer(text: string, language: string): TracedText {
   if (spacing) traced = rewrite(traced, spacing, "");
   traced = LANGUAGE_RULES[base]?.(traced) ?? traced;
   // Last, so that a number a rule has just written joins its sign too.
-  return rewrite(traced, SPACE_BEFORE_PERCENT, "");
+  return joinPercent(traced);
+}
+
+export function joinPercent(text: TracedText): TracedText {
+  return rewrite(text, SPACE_BEFORE_PERCENT, "");
 }
 
 /**

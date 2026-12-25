@@ -275,12 +275,14 @@
       "wrong": "错误",
       "missing": "漏掉",
       "extra": "多余",
-      "unchecked": "用假名书写，未检查"
+      "unchecked": "用假名书写，未检查",
+      "accent": "单词正确，重音符号有误"
     },
     "legend": "绿色为正确，红色为错误或漏掉，删除线为多余的词。大小写和标点不计。等价的写法也算正确。",
     "legendUnchecked": "蓝色表示原文是汉字而你用假名书写，未检查。",
     "check": "回答",
-    "next": "下一句"
+    "next": "下一句",
+    "legendAccent": "黄色表示单词正确但重音符号有误，不算正确。"
   },
   "cloze": {
     "hint": "填写缺失的单词。需要提示时可以播放本句。",
@@ -289,7 +291,8 @@
     "score": "答对 {correct}/{total}",
     "play": "播放本句",
     "check": "回答",
-    "reveal": "显示答案"
+    "reveal": "显示答案",
+    "accentSlips": "{count, plural, other {有 # 个词只是重音符号不对，请再检查。}}"
   },
   "notes": {
     "label": "笔记",

@@ -14,11 +14,13 @@ import { compareDictation } from "@/entities/learning/videoStudy/videoStudy.dict
 import type { DictationResult } from "@/entities/learning/videoStudy/videoStudy.types";
 import { Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { LetterKeys } from "../letters/LetterKeys";
 import type { ExerciseProps } from "./exercise.types";
 
 const PLAY_ONCE = 1;
 const TOKEN_CLASSES: Record<DictationTokenState, string> = {
   [DICTATION_TOKEN_STATES.CORRECT]: "bg-success-subtle text-fg",
+  [DICTATION_TOKEN_STATES.ACCENT]: "bg-warning-subtle text-fg",
   [DICTATION_TOKEN_STATES.WRONG]: "bg-danger-subtle text-fg",
   [DICTATION_TOKEN_STATES.MISSING]: "bg-danger-subtle text-fg",
   [DICTATION_TOKEN_STATES.EXTRA]: "text-fg-muted line-through",
@@ -36,6 +38,8 @@ export default function DictationExercise({
   const [typed, setTyped] = useState("");
   const [marked, setMarked] = useState<DictationResult | undefined>(undefined);
 
+  const has = (state: DictationTokenState) => marked?.tokens.some((token) => token.state === state) ?? false;
+
   function check() {
     setMarked(compareDictation(typed, item.target, item.language, item.pieces));
     onResult(gradeExercise(item, { typed: [typed], selfRating: null }));
@@ -52,20 +56,22 @@ export default function DictationExercise({
           onClick={() => audio.play(PLAY_ONCE)}
         />
       </div>
-      <TextArea
-        label={t("answerLabel")}
-        value={typed}
-        onChange={setTyped}
-        rows={3}
-        isDisabled={marked !== undefined}
-        placeholder={t("placeholder")}
-        hasSpellCheck={false}
-        width="100%"
-      />
+      <LetterKeys language={item.language} isHidden={marked !== undefined}>
+        <TextArea
+          label={t("answerLabel")}
+          value={typed}
+          onChange={setTyped}
+          rows={3}
+          isDisabled={marked !== undefined}
+          placeholder={t("placeholder")}
+          hasSpellCheck={false}
+          width="100%"
+        />
+      </LetterKeys>
       {marked ? (
         <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4" role="status">
           <p className="text-sm font-medium text-fg">{t("accuracy", { percent: marked.accuracy })}</p>
-          <p className="flex flex-wrap gap-x-1 gap-y-1 text-lg leading-relaxed">
+          <p lang={item.language} className="flex flex-wrap gap-x-1 gap-y-1 text-lg leading-relaxed">
             {marked.tokens.map((token, position) => (
               <span
                 key={position}
@@ -79,9 +85,8 @@ export default function DictationExercise({
           </p>
           <p className="text-xs text-fg-subtle">
             {t("legend")}
-            {marked.tokens.some((token) => token.state === DICTATION_TOKEN_STATES.UNCHECKED)
-              ? ` ${t("legendUnchecked")}`
-              : null}
+            {has(DICTATION_TOKEN_STATES.ACCENT) ? ` ${t("legendAccent")}` : null}
+            {has(DICTATION_TOKEN_STATES.UNCHECKED) ? ` ${t("legendUnchecked")}` : null}
           </p>
         </div>
       ) : (

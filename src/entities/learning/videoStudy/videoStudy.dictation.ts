@@ -1,4 +1,4 @@
-import { ALIGNMENT_STEPS, alignAnswer, type AnswerUnit } from "../answerText/answerAlignment";
+import { ALIGNMENT_STEPS, alignAnswer, isAccentSlip, type AnswerUnit } from "../answerText/answerAlignment";
 import { CHARACTER_LANGUAGES, baseLanguageOf } from "../answerText/answerText.constants";
 import { DICTATION_TOKEN_STATES, type DictationTokenState } from "./videoStudy.constants";
 import { wordsOf } from "./videoStudy.selectors";
@@ -125,7 +125,8 @@ export function compareDictation(
         ? DICTATION_TOKEN_STATES.UNCHECKED
         : DICTATION_TOKEN_STATES.CORRECT;
     } else if (isReplaced || found.some((match) => match !== undefined)) {
-      state = DICTATION_TOKEN_STATES.WRONG;
+      const isSlip = isReplaced && isAccentSlip(extras[0]?.text ?? "", expectedWords[word] ?? "", language);
+      state = isSlip ? DICTATION_TOKEN_STATES.ACCENT : DICTATION_TOKEN_STATES.WRONG;
     }
     tokens.push({ text: written[word] ?? "", state });
     if (isReplaced) addExtra();
