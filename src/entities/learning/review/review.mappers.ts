@@ -172,7 +172,7 @@ export function toReviewCard(card: WireReviewCard): ReviewCard {
     language: card.language,
     topic: card.topic ? TOPICS[card.topic] : null,
     topicChoice: TOPIC_CHOICE[card.topicChoice],
-    topicSuggestions: [],
+    topicSuggestions: card.topicSuggestions.map((topic) => TOPICS[topic]),
     deckId: card.deck.id,
     sources: card.sources.map((source) => ({
       text: source.sentence,
