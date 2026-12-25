@@ -3,7 +3,14 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { ROUND_ERROR_CODES, ROUND_LIMITS, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
+import {
+  PARTICIPANT_ENTRIES,
+  PARTICIPANT_PAGE_MAX,
+  ROUND_AUDIENCES,
+  ROUND_ERROR_CODES,
+  ROUND_LIMITS,
+  ROUND_STATES,
+} from "@/entities/examRounds/examRounds.constants";
 import {
   formOfSettings,
   problemsOf,
@@ -16,6 +23,7 @@ import { useExam } from "@/entities/questionBank/questionBank.queries";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import { UnsavedGuard } from "@/features/learning/shared/UnsavedGuard";
 import { ApiError } from "@/shared/api/apiError";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { isEqual } from "@/shared/lib/isEqual";
 import { RoundSettingsFields, type RoundLocks } from "./RoundSettingsFields";
@@ -46,7 +54,18 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
     [reason, setReason] = useState(""),
     [isChecked, setChecked] = useState(false);
   const update = useUpdateRound();
-  const participants = useRoundParticipants(round.id);
+  // Only the chosen students show by name, and the form lists all of them.
+  const chosen = useRoundParticipants(
+    round.id,
+    { entry: PARTICIPANT_ENTRIES.AUDIENCE },
+    { pageSize: PARTICIPANT_PAGE_MAX, enabled: round.settings.audience === ROUND_AUDIENCES.STUDENTS },
+  );
+  useAllPages(chosen);
+  const knownStudents = new Map(
+    chosen.data?.pages.flatMap((page) =>
+      page.items.flatMap(({ studentId, name }) => (studentId ? [[studentId, name] as const] : [])),
+    ),
+  );
   const exam = useExam(round.exam.questionSetId, round.exam.revision);
   const isDirty = !isEqual(form, formOfSettings(base.settings));
   const isStale = ApiError.is(update.error, ROUND_ERROR_CODES.VERSION_MISMATCH);
@@ -115,7 +134,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
         totalPoints={base.exam.totalPoints}
         hasStatements={exam.data ? hasStatementGroup(exam.data) : false}
         knownClasses={base.classes}
-        knownStudents={new Map(participants.data?.items.map((item) => [item.studentId, item.name]))}
+        knownStudents={knownStudents}
       />
       {needsReason && !locks.isReadOnly ? (
         <TextArea

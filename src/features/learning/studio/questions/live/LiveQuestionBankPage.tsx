@@ -56,7 +56,7 @@ export function LiveQuestionBankPage() {
   const filtered = Boolean(
     bankId || applied.q || applied.subject || applied.topic || questionType || difficultyValue,
   );
-  const questions = useQuestions({
+  const params = {
     first: QUESTION_PAGE_SIZE,
     bankId: bankId || undefined,
     q: applied.q || undefined,
@@ -64,8 +64,9 @@ export function LiveQuestionBankPage() {
     topic: applied.topic || undefined,
     type: questionType,
     difficulty: difficultyValue ? toDifficultyCode(difficultyValue) : undefined,
-  });
-  const pager = useCursorPages(questions);
+  };
+  const questions = useQuestions(params);
+  const pager = useCursorPages(questions, params);
   const items = pager.items ?? [];
   const bankName = new Map(banks.data?.map((bank) => [bank.id, nameOf(bank)]));
   const failure = banks.error ?? questions.error;

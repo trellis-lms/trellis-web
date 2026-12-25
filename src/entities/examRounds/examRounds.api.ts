@@ -7,14 +7,22 @@ import type {
   ReleaseChoice,
   RoundListParams,
   RoundPage,
+  RoundParticipantCounts,
+  RoundParticipantPage,
+  RoundParticipantParams,
   RoundParticipants,
   RoundSettingsRequest,
   RoundView,
+  Seat,
 } from "./examRounds.types";
 
 /** A round's version is its strong ETag. */
 const ifMatch = (version: number) => ({ [HTTP_HEADERS.IF_MATCH]: `"${version}"` });
 const idempotency = (key: string) => ({ [HTTP_HEADERS.IDEMPOTENCY_KEY]: key });
+
+/** The commands take lists; a screen changes one seat at a time. */
+const only = ({ studentId, guestId }: Seat) =>
+  guestId ? { guestIds: [guestId] } : { studentIds: studentId ? [studentId] : [] };
 
 export const examRoundsApi = {
   rounds: (params: RoundListParams, first: number, after: string | undefined, signal?: AbortSignal) =>
@@ -33,20 +41,39 @@ export const examRoundsApi = {
   archive: (id: string, version: number, reason: string) =>
     post<RoundView>(API.ARCHIVE, { reason }, { pathParams: { id }, headers: ifMatch(version) }),
 
-  participants: (id: string, signal?: AbortSignal) =>
-    get<RoundParticipants>(API.PARTICIPANTS, { pathParams: { id }, signal }),
-  restrict: (id: string, studentIds: string[], reason: string) =>
-    post<RoundParticipants>(API.RESTRICT, { studentIds, reason }, { pathParams: { id } }),
-  restore: (id: string, studentIds: string[], reason: string) =>
-    post<RoundParticipants>(API.RESTORE, { studentIds, reason }, { pathParams: { id } }),
-  invalidate: (id: string, studentIds: string[], reason: string) =>
-    post<RoundParticipants>(API.INVALIDATE, { studentIds, reason }, { pathParams: { id } }),
+  participants: (
+    id: string,
+    params: RoundParticipantParams,
+    first: number,
+    after: string | undefined,
+    signal?: AbortSignal,
+  ) =>
+    get<RoundParticipantPage>(API.PARTICIPANTS, {
+      pathParams: { id },
+      params: { ...params, first, after },
+      signal,
+    }),
+  participantCounts: (id: string, signal?: AbortSignal) =>
+    get<RoundParticipantCounts>(API.PARTICIPANT_COUNTS, { pathParams: { id }, signal }),
+  restrict: (id: string, seat: Seat, reason: string) =>
+    post<RoundParticipants>(API.RESTRICT, { ...only(seat), reason }, { pathParams: { id } }),
+  restore: (id: string, seat: Seat, reason: string) =>
+    post<RoundParticipants>(API.RESTORE, { ...only(seat), reason }, { pathParams: { id } }),
+  invalidate: (id: string, seat: Seat, reason: string) =>
+    post<RoundParticipants>(API.INVALIDATE, { ...only(seat), reason }, { pathParams: { id } }),
   release: (id: string, papers: readonly ReleaseChoice[]) =>
     post<RoundParticipants>(API.RELEASES, { papers }, { pathParams: { id } }),
-  alias: (id: string, studentId: string, alias: string, reason: string) =>
-    put<RoundParticipants>(API.ALIAS, { alias, reason }, { pathParams: { id, studentId } }),
-  remind: (id: string, studentIds: string[], text: string, key: string) =>
-    post<unknown>(API.REMINDERS, { studentIds, text }, { pathParams: { id }, headers: idempotency(key) }),
+  alias: (id: string, { studentId, guestId }: Seat, alias: string, reason: string) =>
+    guestId
+      ? put<RoundParticipants>(API.GUEST_ALIAS, { alias, reason }, { pathParams: { id, guestId } })
+      : put<RoundParticipants>(
+          API.ALIAS,
+          { alias, reason },
+          { pathParams: studentId ? { id, studentId } : { id } },
+        ),
+  /** Goes to everyone who can still do the round; the server knows who that is. */
+  remind: (id: string, text: string, key: string) =>
+    post<unknown>(API.REMINDERS, { text }, { pathParams: { id }, headers: idempotency(key) }),
 
   myAssignments: (signal?: AbortSignal) => get<AssignmentList>(API.MY_ASSIGNMENTS, { signal }),
   myAssignment: (roundId: string, signal?: AbortSignal) =>

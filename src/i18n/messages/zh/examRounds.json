@@ -254,7 +254,26 @@
     "invalidate": "作废试卷",
     "invalidateTitle": "作废 {name} 的试卷",
     "invalidateNote": "该学生的试卷和分数将不再计入，也不能重新作答。此操作无法撤销。",
-    "viaLink": "通过链接"
+    "filters": {
+      "label": "查找和筛选学生",
+      "title": "筛选",
+      "toggle": "筛选{count, plural, =0 {} other {（#）}}",
+      "done": "查看结果",
+      "clear": "清除筛选",
+      "search": "查找学生",
+      "searchHint": "姓名、称呼或访客邮箱",
+      "source": "班级",
+      "allSources": "全部",
+      "status": "作答情况",
+      "allStatuses": "全部",
+      "paper": "批改与公布",
+      "allPapers": "全部"
+    },
+    "noMatch": "没有符合条件的学生",
+    "noMatchNote": "请换个关键词或清除筛选。",
+    "viaLink": "通过链接",
+    "guest": "访客",
+    "startedAt": "开始于 {date}"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -267,7 +286,8 @@
     "send": "{count, plural, other {发送给 # 名学生}}",
     "sent": "提醒已发送。",
     "history": "已发送的提醒",
-    "historyLine": "{date} · {count, plural, other {# 名学生}}"
+    "historyLine": "{date} · {count, plural, other {# 名学生}}",
+    "everyone": "{count, plural, other {# 名尚未完成的学生}}"
   },
   "student": {
     "title": "布置的作业",
@@ -436,12 +456,12 @@
     "title": "公布结果",
     "who": "接收结果的学生",
     "oneStudent": "公布 {name} 的结果。",
-    "batchNote": "每次最多公布 {count} 份试卷，其余的请之后再公布。",
     "sees": "学生可见内容",
     "opensNothing": "当前设置没有向学生开放任何内容，因此无法公布。",
     "toSettings": "打开设置",
     "confirm": "{count, plural, other {公布 # 份试卷}}",
-    "released": "{count, plural, other {已向 # 名学生公布结果。}}"
+    "released": "{count, plural, other {已向 # 名学生公布结果。}}",
+    "pageNote": "每次只公布当前页的学生，请翻页继续公布其余学生。"
   },
   "paper": {
     "notFoundTitle": "找不到试卷",

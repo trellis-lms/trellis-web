@@ -5,77 +5,69 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { PARTICIPANT_STATUS, ROUND_LIMITS, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
+import { ROUND_LIMITS, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
 import { useRemindRound } from "@/entities/examRounds/examRounds.queries";
-import type { RoundParticipant, RoundView } from "@/entities/examRounds/examRounds.types";
+import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import type { Locale } from "@/i18n/routing";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
 import { useAppToast } from "@/shared/hooks/useAppToast";
-import { formatDateTime, formatList } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { Bell } from "@/ui/icons/lucide";
 import { useRoundErrorText } from "./useRoundErrorText";
 
-/** Reminds the students of an open round who can still do it; earlier reminders are listed below. */
-export function LiveRoundReminder({
-  round,
-  participants,
-}: {
-  round: RoundView;
-  participants: readonly RoundParticipant[];
-}) {
+/** Reminds the students of an open round who can still do it. */
+export function LiveRoundReminder({ round, remindable }: { round: RoundView; remindable: number }) {
+  const t = useTranslations("examRounds");
+  const [isOpen, setOpen] = useState(false);
+  if (round.state !== ROUND_STATES.OPEN || !remindable) return null;
+  return (
+    <>
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={<Icon icon={Bell} size="sm" />}
+        label={t("remind.open", { count: remindable })}
+        onClick={() => setOpen(true)}
+      />
+      {isOpen ? (
+        <ReminderDialog round={round} remindable={remindable} onClose={() => setOpen(false)} />
+      ) : null}
+    </>
+  );
+}
+
+/** What was sent before, folded until asked for. */
+export function LiveReminderHistory({ round }: { round: RoundView }) {
   const t = useTranslations("examRounds"),
     locale = useLocale() as Locale;
-  const [isOpen, setOpen] = useState(false);
-  const students = participants.filter(
-    // The server refuses a reminder to a student who handed in and has nothing running.
-    (student) =>
-      student.reachable &&
-      student.status !== PARTICIPANT_STATUS.RESTRICTED &&
-      student.status !== PARTICIPANT_STATUS.HANDED_IN,
-  );
-  const canRemind = round.state === ROUND_STATES.OPEN && students.length > 0;
-
+  if (!round.reminders.length) return null;
   return (
-    <div className="flex min-w-0 flex-col items-end gap-2">
-      {canRemind ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<Icon icon={Bell} size="sm" />}
-          label={t("remind.open", { count: students.length })}
-          onClick={() => setOpen(true)}
-        />
-      ) : null}
-      {round.reminders.length ? (
-        <details className="max-w-full text-sm">
-          <summary className="cursor-pointer text-right text-fg-muted">{t("remind.history")}</summary>
-          <ul className="mt-2 space-y-2">
-            {round.reminders.map((reminder) => (
-              <li key={reminder.id} className="rounded-control border border-border bg-surface p-3">
-                <p className="break-words">{reminder.text}</p>
-                <p className="mt-1 text-xs text-fg-muted">
-                  {t("remind.historyLine", {
-                    date: formatDateTime(reminder.sentAt, locale),
-                    count: reminder.recipientCount ?? 0,
-                  })}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
-      {isOpen ? <ReminderDialog round={round} students={students} onClose={() => setOpen(false)} /> : null}
-    </div>
+    <details className="text-sm">
+      <summary className="w-fit cursor-pointer text-fg-muted">{t("remind.history")}</summary>
+      <ul className="mt-2 space-y-2">
+        {round.reminders.map((reminder) => (
+          <li key={reminder.id} className="rounded-control border border-border bg-surface p-3">
+            <p className="break-words">{reminder.text}</p>
+            <p className="mt-1 text-xs text-fg-muted">
+              {t("remind.historyLine", {
+                date: formatDateTime(reminder.sentAt, locale),
+                count: reminder.recipientCount ?? 0,
+              })}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
 function ReminderDialog({
   round,
-  students,
+  remindable,
   onClose,
 }: {
   round: RoundView;
-  students: readonly RoundParticipant[];
+  remindable: number;
   onClose: () => void;
 }) {
   const t = useTranslations("examRounds"),
@@ -94,7 +86,6 @@ function ReminderDialog({
     remind.mutate(
       {
         id: round.id,
-        studentIds: students.map((student) => student.studentId),
         text: text.trim(),
         key: attempt.current(),
       },
@@ -119,12 +110,9 @@ function ReminderDialog({
           if (text.trim()) send();
         }}
       >
-        <p className="max-h-24 overflow-y-auto text-sm break-words">
+        <p className="text-sm">
           <span className="text-fg-muted">{t("remind.to")} </span>
-          {formatList(
-            students.map((student) => student.name || t("common.someone")),
-            locale,
-          )}
+          {t("remind.everyone", { count: remindable })}
         </p>
         <TextArea
           label={t("remind.text")}
@@ -145,7 +133,7 @@ function ReminderDialog({
           <Button
             type="submit"
             variant="primary"
-            label={t("remind.send", { count: students.length })}
+            label={t("remind.send", { count: remindable })}
             isLoading={remind.isPending}
             isDisabled={!text.trim()}
           />

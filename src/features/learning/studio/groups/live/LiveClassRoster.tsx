@@ -29,7 +29,7 @@ export function LiveClassRoster({ teachingClass }: { teachingClass: ClassView })
     [removing, setRemoving] = useState<ClassMember | null>(null);
   const members = useClassMembers(teachingClass.id, showFormer),
     remove = useRemoveMember();
-  const pager = useCursorPages(members);
+  const pager = useCursorPages(members, showFormer);
   const rows = pager.items ?? [];
   const errorText = (error: unknown) =>
     getApiErrorMessage(error, tRoot, { codeMessages: CLASS_ERROR_MESSAGES });

@@ -95,7 +95,7 @@ export function AdminNoticesPage() {
   const createdAt = filterValues[NOTICE_FILTERS.CREATED_AT];
   const created = createdAt && typeof createdAt !== "string" ? createdAt : undefined;
   const isFiltered = Boolean(query) || Object.values(filterValues).some(isFilterActive);
-  const notifications = useNotifications({
+  const params = {
     first: NOTIFICATION_PAGE_SIZE,
     query: query || undefined,
     status: picked(NOTICE_FILTERS.STATUS, NOTIFICATION_STATUSES),
@@ -103,8 +103,9 @@ export function AdminNoticesPage() {
     audience: picked(NOTICE_FILTERS.AUDIENCE, NOTIFICATION_AUDIENCES),
     createdFrom: created && startOfDay(created.start),
     createdTo: created && endOfDay(created.end),
-  });
-  const pager = useCursorPages(notifications);
+  };
+  const notifications = useNotifications(params);
+  const pager = useCursorPages(notifications, params);
 
   const fields = useMemo<AdminFilterField<NoticeRow>[]>(
     () => [

@@ -56,13 +56,14 @@ export function LiveExamBankDialog({
     { value: GROUP as string, label: tLive("statementGroup") },
   ];
   const questionType = [...Object.values(QUESTION_TYPES), GROUP].find((value) => value === type);
-  const questions = useQuestions({
+  const params = {
     first: QUESTION_PAGE_SIZE,
     bankId: bankId || undefined,
     q: search || undefined,
     type: questionType,
-  });
-  const pager = useCursorPages(questions);
+  };
+  const questions = useQuestions(params);
+  const pager = useCursorPages(questions, params);
   const items = (pager.items ?? []).map((item) => item.question);
   const names = new Map(banks.data?.map((bank) => [bank.id, bankName(bank)]));
   const labelOf = (view: QuestionView) => {

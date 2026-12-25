@@ -1,5 +1,6 @@
 import { GRADEBOOK_LINK_CLASS } from "@/entities/instructor/gradebook/gradebook.constants";
 import type { GradebookFilters, GradebookRow } from "@/entities/instructor/gradebook/gradebook.types";
+import { seatKeyOf } from "@/entities/examRounds/examRounds.utils";
 import { startOfDay, startOfNextDay } from "@/shared/lib/wallClock";
 import { HAND_IN_LABELS, MARKING_LABELS, STATUS_PARAMS } from "./gradebook.constants";
 import type { GradebookQuery, GradebookRowDto } from "./gradebook.types";
@@ -21,9 +22,10 @@ export function toGradebookQuery(filters: GradebookFilters): GradebookQuery {
 }
 
 export function toGradebookRow(row: GradebookRowDto): GradebookRow {
+  const studentKey = seatKeyOf(row);
   return {
-    key: `${row.roundId}:${row.studentId}`,
-    studentKey: row.studentId,
+    key: `${row.roundId}:${studentKey}`,
+    studentKey,
     name: row.name,
     email: row.email ?? "",
     classKey: row.classId ?? GRADEBOOK_LINK_CLASS,

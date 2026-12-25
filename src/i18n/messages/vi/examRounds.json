@@ -247,14 +247,33 @@
     },
     "handedInAt": "Nộp lúc {date}",
     "soFar": "Chưa tính phần chờ chấm",
-    "voided": "Bài đã huỷ",
+    "voided": "Bài đã hủy",
     "mark": "Chấm bài",
     "openPaper": "Xem bài",
     "openPaperOf": "Mở bài của {name}",
-    "invalidate": "Huỷ bài làm",
-    "invalidateTitle": "Huỷ bài làm của {name}",
+    "invalidate": "Hủy bài làm",
+    "invalidateTitle": "Hủy bài làm của {name}",
     "invalidateNote": "Bài và điểm của học sinh này không còn được tính, học sinh cũng không làm lại được. Không hoàn tác được.",
-    "viaLink": "Qua đường dẫn"
+    "filters": {
+      "label": "Tìm và lọc học sinh",
+      "title": "Bộ lọc",
+      "toggle": "Bộ lọc{count, plural, =0 {} other { (#)}}",
+      "done": "Xem kết quả",
+      "clear": "Xóa bộ lọc",
+      "search": "Tìm học sinh",
+      "searchHint": "Tên, tên gọi hoặc email khách",
+      "source": "Lớp",
+      "allSources": "Tất cả",
+      "status": "Tình trạng làm bài",
+      "allStatuses": "Tất cả",
+      "paper": "Chấm và công bố",
+      "allPapers": "Tất cả"
+    },
+    "noMatch": "Không có học sinh nào khớp",
+    "noMatchNote": "Thử từ khóa khác hoặc xóa bộ lọc.",
+    "viaLink": "Qua đường dẫn",
+    "guest": "Khách",
+    "startedAt": "Bắt đầu {date}"
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -267,7 +286,8 @@
     "send": "{count, plural, other {Gửi cho # học sinh}}",
     "sent": "Đã gửi lời nhắc.",
     "history": "Lời nhắc đã gửi",
-    "historyLine": "{date} · {count, plural, other {# học sinh}}"
+    "historyLine": "{date} · {count, plural, other {# học sinh}}",
+    "everyone": "{count, plural, other {# học sinh chưa làm xong}}"
   },
   "student": {
     "title": "Bài được giao",
@@ -346,7 +366,7 @@
     "paperNotFound": "Không tìm thấy bài làm này.",
     "gradeStale": "Bài vừa được chấm hoặc nộp thêm ở nơi khác. Xem lại điểm mới nhất rồi làm lại.",
     "gradeInvalid": "Điểm hoặc nhận xét chưa hợp lệ. Sửa rồi lưu lại.",
-    "releaseRefused": "Chưa công bố bài nào vì có bài còn chờ chấm, đã huỷ hoặc chưa được mở cho học sinh. Xem lại danh sách rồi thử lại.",
+    "releaseRefused": "Chưa công bố bài nào vì có bài còn chờ chấm, đã hủy hoặc chưa được mở cho học sinh. Xem lại danh sách rồi thử lại.",
     "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được."
   },
   "attempt": {
@@ -436,17 +456,17 @@
     "title": "Công bố kết quả",
     "who": "Học sinh nhận kết quả",
     "oneStudent": "Công bố kết quả bài làm của {name}.",
-    "batchNote": "Mỗi lần công bố tối đa {count} bài. Làm tiếp cho các bài còn lại sau lần này.",
     "sees": "Học sinh xem được",
     "opensNothing": "Cài đặt của lần giao đề đang không mở phần nào cho học sinh, nên chưa công bố được.",
     "toSettings": "Mở cài đặt",
     "confirm": "{count, plural, other {Công bố # bài}}",
-    "released": "{count, plural, other {Đã công bố kết quả cho # học sinh.}}"
+    "released": "{count, plural, other {Đã công bố kết quả cho # học sinh.}}",
+    "pageNote": "Mỗi lần công bố cho các học sinh ở trang đang xem. Chuyển trang để công bố tiếp."
   },
   "paper": {
     "notFoundTitle": "Không tìm thấy bài làm",
     "notFoundNote": "Bài làm này không tồn tại hoặc không thuộc đề bạn đã giao.",
-    "voidedNote": "Bài này đã bị huỷ nên không chấm và không tính điểm nữa.",
+    "voidedNote": "Bài này đã bị hủy nên không chấm và không tính điểm nữa.",
     "releasedAt": "Công bố lúc {date}",
     "notReleased": "Học sinh chưa thấy kết quả này.",
     "studentSees": "Học sinh đang thấy:",

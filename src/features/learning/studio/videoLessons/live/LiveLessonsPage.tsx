@@ -46,8 +46,9 @@ function LessonCards({ filter }: { filter: LessonFilter }) {
   const t = useTranslations("videoLessons.list"),
     tLive = useTranslations("videoLessons.live");
   const query = useDebouncedValue(filter.query);
-  const lessons = useVideoLessons(toLessonQuery({ ...filter, query }), LESSON_PAGE_SIZE);
-  const pager = useCursorPages(lessons);
+  const params = toLessonQuery({ ...filter, query });
+  const lessons = useVideoLessons(params, LESSON_PAGE_SIZE);
+  const pager = useCursorPages(lessons, params);
 
   if (lessons.isPending)
     return (

@@ -17,8 +17,20 @@ export type ReleaseChannel = keyof RoundReleaseRules;
 export type RoundParticipant = Schemas["RoundParticipantView"];
 export type PaperStatus = NonNullable<RoundParticipant["paperStatus"]>;
 export type RoundParticipants = Schemas["RoundParticipantsView"];
-/** One student's newest paper and the grade on the teacher's screen, as a release names them. */
-export type ReleaseChoice = { studentId: string; attemptId: string; gradeNumber: number };
+export type RoundParticipantPage = Schemas["RoundParticipantPage"];
+export type RoundParticipantCounts = Schemas["RoundParticipantCountsView"];
+export type RoundParticipantParams = {
+  q?: string;
+  classId?: string;
+  entry?: RoundParticipant["entry"];
+  status?: RoundParticipant["status"];
+  /** Any of these; none means every paper and people without one. */
+  paperStatus?: readonly PaperStatus[];
+};
+/** Who sits in a seat of a round: exactly one of an account and a guest without one. */
+export type Seat = { studentId?: string | undefined; guestId?: string | undefined };
+/** A seat's newest paper and the grade on the teacher's screen, as a release names them. */
+export type ReleaseChoice = Seat & { attemptId: string; gradeNumber: number };
 export type RoundReminder = Schemas["RoundReminderView"];
 export type AssignmentItem = Schemas["AssignmentItem"];
 export type AssignmentStatus = AssignmentItem["status"];

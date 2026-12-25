@@ -46,17 +46,18 @@ export function RemoteInboxPage({ area }: { area: AreaId }) {
     tAll = useTranslations();
   const [read, setRead] = useState<InboxReadFilter>(INBOX_READ_FILTERS.ALL);
   const [kind, setKind] = useState<string>(FILTER_ALL);
-  const list = useInboxItems({
-      first: INBOX_PAGE_SIZE,
-      unread: read === INBOX_READ_FILTERS.UNREAD ? true : undefined,
-      kind: BACKEND_KINDS.find((value) => INBOX_BACKEND_KINDS[value] === kind),
-    }),
+  const params = {
+    first: INBOX_PAGE_SIZE,
+    unread: read === INBOX_READ_FILTERS.UNREAD ? true : undefined,
+    kind: BACKEND_KINDS.find((value) => INBOX_BACKEND_KINDS[value] === kind),
+  };
+  const list = useInboxItems(params),
     unread = useInboxUnreadCount(),
     markRead = useMarkInboxItemRead(),
     markReadUntil = useMarkInboxReadUntil();
 
   const loadedAt = list.data?.pages[0]?.loadedAt;
-  const pager = useCursorPages(list);
+  const pager = useCursorPages(list, params);
   const entries = pager.items?.map((item) => toInboxEntry(item, inboxPageHref(area)));
   const unreadIds = new Set(entries?.filter((entry) => entry.isUnread).map((entry) => entry.id));
   const badge = unread.data ? unreadLabel(unread.data) : null;

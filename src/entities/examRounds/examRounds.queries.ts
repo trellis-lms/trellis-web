@@ -8,14 +8,22 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { examRoundsApi } from "./examRounds.api";
-import { ROUND_PAGE_SIZE } from "./examRounds.constants";
-import type { ReleaseChoice, RoundListParams, RoundSettingsRequest } from "./examRounds.types";
+import { PARTICIPANT_PAGE_SIZE, ROUND_PAGE_SIZE } from "./examRounds.constants";
+import type {
+  ReleaseChoice,
+  RoundListParams,
+  RoundParticipantParams,
+  RoundSettingsRequest,
+  Seat,
+} from "./examRounds.types";
 
 export const examRoundsKeys = {
   all: ["exam-rounds"] as const,
   list: (params: RoundListParams) => [...examRoundsKeys.all, "list", params] as const,
   detail: (id: string) => [...examRoundsKeys.all, "detail", id] as const,
-  participants: (id: string) => [...examRoundsKeys.all, "participants", id] as const,
+  participants: (id: string, params: RoundParticipantParams, pageSize: number) =>
+    [...examRoundsKeys.all, "participants", id, params, pageSize] as const,
+  participantCounts: (id: string) => [...examRoundsKeys.all, "participant-counts", id] as const,
   assignments: () => [...examRoundsKeys.all, "assignments"] as const,
   assignment: (id: string) => [...examRoundsKeys.all, "assignments", id] as const,
 };
@@ -37,10 +45,26 @@ export function useRound(id: string) {
   });
 }
 
-export function useRoundParticipants(id: string) {
+/** The people of a round, searched, filtered and paged by the server. */
+export function useRoundParticipants(
+  id: string,
+  params: RoundParticipantParams = {},
+  { pageSize = PARTICIPANT_PAGE_SIZE, enabled = true }: { pageSize?: number; enabled?: boolean } = {},
+) {
+  return useInfiniteQuery({
+    queryKey: examRoundsKeys.participants(id, params, pageSize),
+    queryFn: ({ signal, pageParam }) => examRoundsApi.participants(id, params, pageSize, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => (page.hasNext ? page.nextCursor : undefined),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+export function useRoundParticipantCounts(id: string) {
   return useQuery({
-    queryKey: examRoundsKeys.participants(id),
-    queryFn: ({ signal }) => examRoundsApi.participants(id, signal),
+    queryKey: examRoundsKeys.participantCounts(id),
+    queryFn: ({ signal }) => examRoundsApi.participantCounts(id, signal),
   });
 }
 
@@ -95,26 +119,22 @@ export const useArchiveRound = () =>
     examRoundsApi.archive(input.id, input.version, input.reason),
   );
 export const useRestrictParticipants = () =>
-  useRoundsMutation((input: { id: string; studentIds: string[]; reason: string; restrict: boolean }) =>
-    (input.restrict ? examRoundsApi.restrict : examRoundsApi.restore)(
-      input.id,
-      input.studentIds,
-      input.reason,
-    ),
+  useRoundsMutation((input: { id: string; seat: Seat; reason: string; restrict: boolean }) =>
+    (input.restrict ? examRoundsApi.restrict : examRoundsApi.restore)(input.id, input.seat, input.reason),
   );
 export const useInvalidateParticipants = () =>
-  useRoundsMutation((input: { id: string; studentIds: string[]; reason: string }) =>
-    examRoundsApi.invalidate(input.id, input.studentIds, input.reason),
+  useRoundsMutation((input: { id: string; seat: Seat; reason: string }) =>
+    examRoundsApi.invalidate(input.id, input.seat, input.reason),
   );
 export const useReleaseResults = () =>
   useRoundsMutation((input: { id: string; papers: readonly ReleaseChoice[] }) =>
     examRoundsApi.release(input.id, input.papers),
   );
 export const useSetAlias = () =>
-  useRoundsMutation((input: { id: string; studentId: string; alias: string; reason: string }) =>
-    examRoundsApi.alias(input.id, input.studentId, input.alias, input.reason),
+  useRoundsMutation((input: { id: string; seat: Seat; alias: string; reason: string }) =>
+    examRoundsApi.alias(input.id, input.seat, input.alias, input.reason),
   );
 export const useRemindRound = () =>
-  useRoundsMutation((input: { id: string; studentIds: string[]; text: string; key: string }) =>
-    examRoundsApi.remind(input.id, input.studentIds, input.text, input.key),
+  useRoundsMutation((input: { id: string; text: string; key: string }) =>
+    examRoundsApi.remind(input.id, input.text, input.key),
   );
