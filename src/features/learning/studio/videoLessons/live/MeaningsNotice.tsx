@@ -1,7 +1,10 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { BACKEND_TRANSCRIPT_STATUSES as STATUS } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  BACKEND_TRANSCRIPT_STATUSES as STATUS,
+  TRANSLATION_FAILURE_CODES,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import { TRANSLATION_STATUSES } from "@/features/learning/learner/video/translation/translation.constants";
 import type { useLessonEnrichment } from "./useLessonEnrichment";
 
@@ -17,7 +20,9 @@ export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof u
   let text: string = t("waiting");
   let action: { label: string; onClick: () => void } | undefined;
   if (isOnServer) {
-    if (server.isError || server.data?.status === STATUS.FAILED) {
+    // Asking again changes nothing until the server has a translation provider.
+    if (server.data?.failureCode === TRANSLATION_FAILURE_CODES.NOT_CONFIGURED) text = t("notConfigured");
+    else if (server.isError || server.data?.status === STATUS.FAILED) {
       text = t("failed");
       const failed = server.data;
       action = {

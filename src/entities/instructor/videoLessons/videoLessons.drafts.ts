@@ -58,30 +58,47 @@ export function newWordId(existing: readonly VideoLessonWord[]): string {
   return `${WORD_ID_PREFIX}${next}`;
 }
 
+/** The meaning of a word of the lesson in the teacher's language, when something knows it. */
+export type MeaningLookup = (word: string) => string | undefined;
+
+/** Meanings from a sample video's hand-written glossary. */
+export function glossaryLookup(glossary: TranscriptView["glossary"], locale: Locale): MeaningLookup {
+  return (word) => glossary[word.toLocaleLowerCase()]?.[locale];
+}
+
 /**
- * Words of the key sentences that the video's glossary explains, in the teacher's UI language, for
- * the teacher to keep, edit or drop. Words already in the list are skipped, in any form ("passions" adds
- * nothing to "passion").
+ * Meanings from the words a server translation picked. A word is found by its form or by its lemma, as
+ * a sentence may hold "harbours" where the translation explained "harbour"; the first meaning wins.
  */
-export function suggestVocabulary(
-  draft: VideoLessonDraft,
-  glossary: TranscriptView["glossary"],
-  locale: Locale,
-): VideoLessonWord[] {
+export function wordsLookup(
+  words: readonly { word: string; meaning: string }[],
+  language: string,
+): MeaningLookup {
+  const meanings = new Map<string, string>();
+  for (const { word, meaning } of words)
+    for (const key of [word.toLocaleLowerCase(), lemmaOf(word, language)])
+      if (!meanings.has(key)) meanings.set(key, meaning);
+  return (word) => meanings.get(word.toLocaleLowerCase()) ?? meanings.get(lemmaOf(word, language));
+}
+
+/**
+ * Words of the key sentences that `meaningOf` explains, for the teacher to keep, edit or drop. Words
+ * already in the list are skipped, in any form ("passions" adds nothing to "passion").
+ */
+export function suggestVocabulary(draft: VideoLessonDraft, meaningOf: MeaningLookup): VideoLessonWord[] {
   const known = new Set(draft.vocabulary.map((word) => lemmaOf(word.word, draft.language)));
   const added: VideoLessonWord[] = [];
   for (const index of draft.keyCueIndexes) {
     const sentence = draft.cues[index]?.text ?? "";
     for (const word of wordsOf(sentence, draft.language)) {
-      const key = word.toLocaleLowerCase();
-      const entry = glossary[key];
+      const meaning = meaningOf(word);
       const lemma = lemmaOf(word, draft.language);
-      if (!entry || known.has(lemma)) continue;
+      if (!meaning || known.has(lemma)) continue;
       known.add(lemma);
       added.push({
         id: newWordId([...draft.vocabulary, ...added]),
-        word: key,
-        meaning: entry[locale],
+        word: word.toLocaleLowerCase(),
+        meaning,
         sentence,
       });
     }

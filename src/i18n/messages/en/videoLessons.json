@@ -250,9 +250,17 @@
       "downloadAction": "Download and translate",
       "downloading": "Downloading the language pack… {percent}%",
       "failed": "The sentences could not be translated. You can write each meaning yourself.",
-      "retry": "Translate again"
+      "retry": "Translate again",
+      "notConfigured": "AI translation is not set up on the server, so the sentences have no meanings yet. You can type a meaning for each sentence."
     },
-    "autoCaptions": "These captions were made by a machine and may contain mistakes. Listen to the key sentences and fix them before assigning."
+    "autoCaptions": "These captions were made by a machine and may contain mistakes. Listen to the key sentences and fix them before assigning.",
+    "suggestions": {
+      "loading": "Finding words worth learning in the video, with meanings…",
+      "none": "No words were picked from this video. Add them by hand.",
+      "byHand": "AI translation is not set up on the server, so there are no suggested words. Add them by hand.",
+      "failed": "Suggested words could not be loaded.",
+      "retry": "Try again"
+    }
   },
   "errors": {
     "notFound": "This lesson or class no longer exists.",

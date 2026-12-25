@@ -6,7 +6,7 @@ import type { TranscriptSegment, TranscriptView } from "@/entities/learning/vide
 import type { Locale } from "@/i18n/routing";
 import { isChineseLesson, piecesOf } from "./videoLessons.chinese";
 import { CUE_FLAGS, LONG_CUE_WORDS, SUGGESTED_KEY_SENTENCES, type CueFlag } from "./videoLessons.constants";
-import { suggestVocabulary } from "./videoLessons.drafts";
+import { glossaryLookup, suggestVocabulary } from "./videoLessons.drafts";
 import type { VideoLessonDraft } from "./videoLessons.types";
 
 /** One caption with everything that belongs to it, so an edit never has to keep four lists in step. */
@@ -212,7 +212,7 @@ export function withSuggestions(
     })),
   );
   const picked = { ...flagged, keyCueIndexes: suggestKeyCues(flagged, glossary) };
-  return { ...picked, vocabulary: suggestVocabulary(picked, glossary, locale) };
+  return { ...picked, vocabulary: suggestVocabulary(picked, glossaryLookup(glossary, locale)) };
 }
 
 /** The key sentence a word comes from, for a word the teacher types by hand. */

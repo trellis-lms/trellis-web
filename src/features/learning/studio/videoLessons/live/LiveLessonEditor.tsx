@@ -25,6 +25,7 @@ import { AutoCaptionsNotice } from "./AutoCaptionsNotice";
 import { LessonQueryState } from "./LessonQueryState";
 import { MeaningsNotice } from "./MeaningsNotice";
 import { useLessonEnrichment } from "./useLessonEnrichment";
+import { useWordSuggestions } from "./useWordSuggestions";
 import { useLessonErrorText } from "./useLessonErrorText";
 import { DRAFT_PHASES, useLiveLessonDraft } from "./useLiveLessonDraft";
 
@@ -59,6 +60,7 @@ function Editor({ lesson, initial, onReload }: Props) {
   const isNew = !lesson.saved;
   const { content, change, phase, savedAt, finish } = useLiveLessonDraft(lesson, initial);
   const enrichment = useLessonEnrichment(initial, isNew, change);
+  const suggestions = useWordSuggestions(content.transcriptId, content.language);
   const assignments = useAssignmentsOfLesson(lesson.id);
   const [error, setError] = useState<unknown>(null),
     [isBusy, setBusy] = useState(false),
@@ -133,6 +135,8 @@ function Editor({ lesson, initial, onReload }: Props) {
         lesson={{ id: lesson.id, isDraft: isNew }}
         content={content}
         onChange={change}
+        meaningOf={suggestions.meaningOf}
+        suggestionNotice={suggestions.notice}
         notice={
           <>
             <AutoCaptionsNotice transcriptId={isNew ? initial.transcriptId : undefined} />
