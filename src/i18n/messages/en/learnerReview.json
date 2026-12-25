@@ -413,6 +413,8 @@
     "automaticNote": "A sentence you miss while practising a video becomes a card. One you save always does.",
     "newPerDay": "New sentence cards per day",
     "newPerDayNote": "From {min} to {max}. Part of the {limit} new cards a day.",
+    "dailyGoal": "Daily study goal (minutes)",
+    "dailyGoalNote": "From {min} to {max}.",
     "save": "Save",
     "cancel": "Cancel",
     "saved": "Flashcard review settings saved",

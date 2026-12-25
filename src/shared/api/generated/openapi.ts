@@ -129,6 +129,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/videos/{videoId}/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setVideoVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/videos/hidden": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listHiddenVideos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app-config": {
         parameters: {
             query?: never;
@@ -1067,6 +1099,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["createGuest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/home/learner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getLearnerHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/home/teacher": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTeacherHome"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3249,6 +3313,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/videos/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPublicVideos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/videos/public/{videoId}/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["recordVideoGroups"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3606,6 +3702,12 @@ export interface components {
             accessToken: string;
             previousSessionReplaced?: boolean;
             refreshToken: string;
+        };
+        AvailabilityRequest: {
+            ageRestricted?: boolean;
+            embeddable?: boolean;
+            /** @enum {string} */
+            privacy?: "PUBLIC" | "UNLISTED" | "PRIVATE";
         };
         CaptionChangePage: {
             hasNext: boolean;
@@ -4031,6 +4133,11 @@ export interface components {
             /** @enum {string} */
             viewer: "OWNER" | "NEW" | "SEATED";
         };
+        FacetCountView: {
+            /** Format: int64 */
+            count: number;
+            value: string;
+        };
         ForecastDayView: {
             /** Format: int32 */
             count: number;
@@ -4132,6 +4239,158 @@ export interface components {
         GuestKeyView: {
             key: string;
         };
+        HiddenVideoPageView: {
+            items: components["schemas"]["HiddenVideoView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        HiddenVideoView: {
+            channelName?: string;
+            /** Format: date-time */
+            hiddenAt: string;
+            /** Format: int32 */
+            learners: number;
+            reason?: string;
+            title?: string;
+            videoId: string;
+        };
+        HomeBlockHomeReview: {
+            available: boolean;
+            data?: components["schemas"]["HomeReview"];
+        };
+        HomeBlockHomeStreak: {
+            available: boolean;
+            data?: components["schemas"]["HomeStreak"];
+        };
+        HomeBlockHomeStudyTime: {
+            available: boolean;
+            data?: components["schemas"]["HomeStudyTime"];
+        };
+        HomeBlockHomeVideos: {
+            available: boolean;
+            data?: components["schemas"]["HomeVideos"];
+        };
+        HomeBlockLearnerAssignmentsBlock: {
+            available: boolean;
+            data?: components["schemas"]["LearnerAssignmentsBlock"];
+        };
+        HomeBlockLearnerClassesBlock: {
+            available: boolean;
+            data?: components["schemas"]["LearnerClassesBlock"];
+        };
+        HomeBlockLearnerResultsBlock: {
+            available: boolean;
+            data?: components["schemas"]["LearnerResultsBlock"];
+        };
+        HomeBlockTeacherClassesBlock: {
+            available: boolean;
+            data?: components["schemas"]["TeacherClassesBlock"];
+        };
+        HomeBlockTeacherLessonsBlock: {
+            available: boolean;
+            data?: components["schemas"]["TeacherLessonsBlock"];
+        };
+        HomeBlockTeacherRoundsBlock: {
+            available: boolean;
+            data?: components["schemas"]["TeacherRoundsBlock"];
+        };
+        HomeDueCard: {
+            cardType: string;
+            id: string;
+            text: string;
+        };
+        HomeLesson: {
+            classNames: string[];
+            /** Format: int32 */
+            completed?: number;
+            /** Format: date-time */
+            dueAt: string;
+            lessonId: string;
+            /** Format: int32 */
+            overdue?: number;
+            /** Format: int32 */
+            students?: number;
+            title: string;
+        };
+        HomeResult: {
+            attemptId: string;
+            className?: string;
+            examTitle: string;
+            late: boolean;
+            maxScore?: number;
+            name: string;
+            /** @enum {string} */
+            resultStatus: "WAITING" | "RELEASED";
+            score?: number;
+            /** Format: date-time */
+            submittedAt: string;
+        };
+        HomeReview: {
+            /** Format: int64 */
+            due?: number;
+            /** Format: int64 */
+            learned?: number;
+            next: components["schemas"]["HomeDueCard"][];
+        };
+        HomeRound: {
+            /** Format: double */
+            averageShare?: number;
+            classNames: string[];
+            /** Format: date-time */
+            closesAt?: string;
+            /** Format: date-time */
+            dueAt?: string;
+            examTitle: string;
+            id: string;
+            /** @enum {string} */
+            mode: "EXAM" | "PRACTICE" | "HOMEWORK";
+            name: string;
+            /** Format: date-time */
+            opensAt?: string;
+            /** Format: int32 */
+            participants?: number;
+            /** Format: int32 */
+            ready?: number;
+            /** @enum {string} */
+            state: "DRAFT" | "SCHEDULED" | "OPEN" | "CLOSED" | "CANCELLED" | "ARCHIVED";
+            /** Format: int32 */
+            submitted?: number;
+            /** Format: int32 */
+            toGrade?: number;
+            totalPoints: number;
+        };
+        HomeStreak: {
+            /** Format: int32 */
+            days?: number;
+            studiedToday?: boolean;
+        };
+        HomeStudyTime: {
+            /** Format: int32 */
+            goalMinutes?: number;
+            /** Format: int32 */
+            minutesToday?: number;
+        };
+        HomeVideo: {
+            channelName?: string;
+            /** Format: int32 */
+            durationSeconds?: number;
+            language?: string;
+            /** Format: date-time */
+            lastOpenedAt: string;
+            /** Format: int64 */
+            resumePositionMs?: number;
+            title: string;
+            transcriptId?: string;
+            videoId: string;
+        };
+        HomeVideos: {
+            continueWatching?: components["schemas"]["HomeVideo"];
+            recent: components["schemas"]["HomeVideo"][];
+        };
         ImportedNote: {
             /** Format: int64 */
             atMs: number;
@@ -4187,6 +4446,29 @@ export interface components {
         LatestPracticeView: {
             items: components["schemas"]["PracticeHistoryEntryView"][];
         };
+        LearnerAssignmentsBlock: {
+            /** Format: int64 */
+            toDo?: number;
+            toDoItems: components["schemas"]["AssignmentItem"][];
+            /** Format: int64 */
+            upcoming?: number;
+            upcomingItems: components["schemas"]["AssignmentItem"][];
+            /** Format: int64 */
+            videosDone?: number;
+        };
+        LearnerClass: {
+            archived?: boolean;
+            classId: string;
+            name: string;
+            teacherName: string;
+            /** Format: int64 */
+            toDo?: number;
+        };
+        LearnerClassesBlock: {
+            items: components["schemas"]["LearnerClass"][];
+            /** Format: int64 */
+            total?: number;
+        };
         LearnerCourseResponse: {
             /** Format: date-time */
             activatedAt?: string;
@@ -4194,6 +4476,24 @@ export interface components {
             description: string;
             id: string;
             name: string;
+        };
+        LearnerHomeView: {
+            assignments: components["schemas"]["HomeBlockLearnerAssignmentsBlock"];
+            classes: components["schemas"]["HomeBlockLearnerClassesBlock"];
+            results: components["schemas"]["HomeBlockLearnerResultsBlock"];
+            review: components["schemas"]["HomeBlockHomeReview"];
+            streak: components["schemas"]["HomeBlockHomeStreak"];
+            studyTime: components["schemas"]["HomeBlockHomeStudyTime"];
+            videos: components["schemas"]["HomeBlockHomeVideos"];
+        };
+        LearnerResultsBlock: {
+            /** Format: double */
+            averageShare?: number;
+            /** Format: int64 */
+            handedIn?: number;
+            items: components["schemas"]["HomeResult"][];
+            /** Format: int64 */
+            waiting?: number;
         };
         LeaveRequest: {
             clientEventId?: string;
@@ -5145,6 +5445,46 @@ export interface components {
             traceId?: string;
             type: string;
         };
+        PublicVideoFacetsView: {
+            captionKind: components["schemas"]["FacetCountView"][];
+            kind: components["schemas"]["FacetCountView"][];
+            language: components["schemas"]["FacetCountView"][];
+            length: components["schemas"]["FacetCountView"][];
+            level: components["schemas"]["FacetCountView"][];
+            topic: components["schemas"]["FacetCountView"][];
+        };
+        PublicVideoPageView: {
+            facets: components["schemas"]["PublicVideoFacetsView"];
+            items: components["schemas"]["PublicVideoView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        PublicVideoView: {
+            /** @enum {string} */
+            captionKind: "MANUAL" | "GENERATED";
+            channelName?: string;
+            /** Format: int32 */
+            durationSeconds?: number;
+            /** @enum {string} */
+            kind?: "TALK" | "INTERVIEW" | "NEWS" | "VLOG" | "LESSON" | "STORY" | "SONG";
+            language: string;
+            /** Format: int32 */
+            learners: number;
+            /** @enum {string} */
+            lengthBand?: "SHORT" | "MEDIUM" | "LONG";
+            /** @enum {string} */
+            level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+            title: string;
+            /** @enum {string} */
+            topic?: "FEELINGS" | "CHARACTER" | "PEOPLE" | "HOME" | "FOOD" | "CLOTHES" | "HEALTH" | "SCHOOL" | "WORK" | "MONEY" | "TRAVEL" | "NATURE" | "ANIMALS" | "ARTS" | "SPORTS" | "TECHNOLOGY" | "LAW" | "CULTURE";
+            transcriptId: string;
+            translateTo?: string;
+            videoId: string;
+        };
         QuestionBankRequest: {
             name: string;
             subject?: string;
@@ -5413,6 +5753,15 @@ export interface components {
             segments?: components["schemas"]["SegmentRequest"][];
             words?: components["schemas"]["TranslationWordRequest"][];
         };
+        RecordVideoGroupsRequest: {
+            availability?: components["schemas"]["AvailabilityRequest"];
+            /** @enum {string} */
+            kind?: "TALK" | "INTERVIEW" | "NEWS" | "VLOG" | "LESSON" | "STORY" | "SONG";
+            /** @enum {string} */
+            level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+            /** @enum {string} */
+            topic?: "FEELINGS" | "CHARACTER" | "PEOPLE" | "HOME" | "FOOD" | "CLOTHES" | "HEALTH" | "SCHOOL" | "WORK" | "MONEY" | "TRAVEL" | "NATURE" | "ANIMALS" | "ARTS" | "SPORTS" | "TECHNOLOGY" | "LAW" | "CULTURE";
+        };
         RecordVideoPositionRequest: {
             /** Format: int64 */
             positionMs: number;
@@ -5629,6 +5978,8 @@ export interface components {
             studyDay: string;
         };
         ReviewSettingsView: {
+            /** Format: int32 */
+            dailyGoalMinutes: number;
             /** Format: int32 */
             newPerDay: number;
             /** Format: int32 */
@@ -6093,6 +6444,10 @@ export interface components {
             /** @enum {string} */
             outcome: "SUCCEEDED" | "NO_CAPTIONS" | "BLOCKED" | "RATE_LIMITED" | "TIMEOUT" | "FAILED";
         };
+        SetVideoVisibilityRequest: {
+            hidden: boolean;
+            reason?: string;
+        };
         Source: {
             /** Format: int64 */
             endMs: number;
@@ -6117,6 +6472,42 @@ export interface components {
         StatementValue: {
             statementId?: string;
             value?: boolean;
+        };
+        TeacherClass: {
+            classId: string;
+            name: string;
+            /** Format: int32 */
+            students?: number;
+            /** Format: int64 */
+            toGrade?: number;
+        };
+        TeacherClassesBlock: {
+            items: components["schemas"]["TeacherClass"][];
+            /** Format: int64 */
+            students?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        TeacherHomeView: {
+            classes: components["schemas"]["HomeBlockTeacherClassesBlock"];
+            lessons: components["schemas"]["HomeBlockTeacherLessonsBlock"];
+            rounds: components["schemas"]["HomeBlockTeacherRoundsBlock"];
+        };
+        TeacherLessonsBlock: {
+            items: components["schemas"]["HomeLesson"][];
+            /** Format: int64 */
+            overdueStudents?: number;
+            /** Format: int64 */
+            running?: number;
+        };
+        TeacherRoundsBlock: {
+            items: components["schemas"]["HomeRound"][];
+            /** Format: int64 */
+            live?: number;
+            /** Format: int64 */
+            toGrade?: number;
+            /** Format: int64 */
+            total?: number;
         };
         TopicsView: {
             topics: components["schemas"]["TopicView"][];
@@ -6230,6 +6621,8 @@ export interface components {
             note?: string;
         };
         UpdateReviewSettingsRequest: {
+            /** Format: int32 */
+            dailyGoalMinutes?: number;
             sentenceCardsAutomatic: boolean;
             /** Format: int32 */
             sentenceCardsPerDay: number;
@@ -6277,12 +6670,27 @@ export interface components {
             students: number;
             title: string;
         };
+        VideoGroupsView: {
+            /** @enum {string} */
+            kind?: "TALK" | "INTERVIEW" | "NEWS" | "VLOG" | "LESSON" | "STORY" | "SONG";
+            /** @enum {string} */
+            level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+            /** @enum {string} */
+            topic?: "FEELINGS" | "CHARACTER" | "PEOPLE" | "HOME" | "FOOD" | "CLOTHES" | "HEALTH" | "SCHOOL" | "WORK" | "MONEY" | "TRAVEL" | "NATURE" | "ANIMALS" | "ARTS" | "SPORTS" | "TECHNOLOGY" | "LAW" | "CULTURE";
+            videoId: string;
+        };
         VideoInfo: {
             channelName?: string;
             title?: string;
         };
         VideoInfoRequest: {
+            ageRestricted?: boolean;
             channelName?: string;
+            /** Format: int32 */
+            durationSeconds?: number;
+            embeddable?: boolean;
+            /** @enum {string} */
+            privacy?: "PUBLIC" | "UNLISTED" | "PRIVATE";
             title?: string;
         };
         VideoLearnerView: {
@@ -6386,6 +6794,13 @@ export interface components {
         VideoSavedView: {
             sentences: components["schemas"]["SavedSentenceView"][];
             words: components["schemas"]["SavedWordView"][];
+        };
+        VideoVisibilityView: {
+            /** Format: date-time */
+            changedAt: string;
+            hidden: boolean;
+            reason?: string;
+            videoId: string;
         };
         Violation: {
             code: string;
@@ -6712,6 +7127,73 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["AdminUserDetailView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setVideoVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetVideoVisibilityRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VideoVisibilityView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHiddenVideos: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HiddenVideoPageView"];
                 };
             };
             /** @description Error (RFC 7807 problem details) */
@@ -9115,6 +9597,64 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["GuestKeyView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getLearnerHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LearnerHomeView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTeacherHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TeacherHomeView"];
                 };
             };
             /** @description Error (RFC 7807 problem details) */
@@ -14444,6 +14984,80 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TranslationView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPublicVideos: {
+        parameters: {
+            query?: {
+                captionKind?: "MANUAL" | "GENERATED";
+                kind?: "TALK" | "INTERVIEW" | "NEWS" | "VLOG" | "LESSON" | "STORY" | "SONG";
+                language?: string;
+                length?: "SHORT" | "MEDIUM" | "LONG";
+                level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+                page?: number;
+                q?: string;
+                size?: number;
+                topic?: "FEELINGS" | "CHARACTER" | "PEOPLE" | "HOME" | "FOOD" | "CLOTHES" | "HEALTH" | "SCHOOL" | "WORK" | "MONEY" | "TRAVEL" | "NATURE" | "ANIMALS" | "ARTS" | "SPORTS" | "TECHNOLOGY" | "LAW" | "CULTURE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicVideoPageView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    recordVideoGroups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordVideoGroupsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VideoGroupsView"];
                 };
             };
             /** @description Error (RFC 7807 problem details) */

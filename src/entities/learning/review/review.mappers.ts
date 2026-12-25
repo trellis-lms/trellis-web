@@ -244,7 +244,11 @@ export function toBuckets(totals: WireCardTotals): Record<StateBucket, number> {
 }
 
 export function toSentenceSettings(settings: WireReviewSettings): Omit<SentenceCardSettings, "learnerId"> {
-  return { automatic: settings.sentenceCardsAutomatic, newPerDay: settings.sentenceCardsPerDay };
+  return {
+    automatic: settings.sentenceCardsAutomatic,
+    newPerDay: settings.sentenceCardsPerDay,
+    dailyGoalMinutes: settings.dailyGoalMinutes,
+  };
 }
 
 const SORTS: Record<WordSort, NonNullable<CardListQuery["sort"]>> = {

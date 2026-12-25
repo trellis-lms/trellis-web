@@ -6,7 +6,7 @@ import {
   INSTRUCTOR_PREVIEW_STORAGE,
   readInstructorSnapshot,
   writeInstructorSnapshot,
-} from "@/features/learning/studio/shared/preview/instructorPreviewStorage";
+} from "@/entities/instructor/model/instructorPreviewStorage";
 
 /**
  * The saved sample for a visitor who may not be signed in. The teacher's store only reads it after

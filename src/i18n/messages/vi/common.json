@@ -33,7 +33,8 @@
     "notFoundTitle": "Không tìm thấy trang",
     "notFoundDescription": "Địa chỉ có thể bị gõ sai, hoặc trang đã được chuyển đi.",
     "forbiddenTitle": "Bạn không có quyền truy cập trang này",
-    "forbiddenDescription": "Hãy liên hệ quản trị viên nếu bạn cần dùng khu vực này."
+    "forbiddenDescription": "Hãy liên hệ quản trị viên nếu bạn cần dùng khu vực này.",
+    "blockUnavailable": "Không tải được phần này."
   },
   "pagination": {
     "pageOf": "Trang {page}/{total}"

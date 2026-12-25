@@ -16,7 +16,7 @@ import { UserPlus } from "@/ui/icons/lucide";
  * without the dash or spaces, so the field sends what was typed. One submit runs at a time, so a
  * double click joins once.
  */
-export function LiveJoinClassForm() {
+export function LiveJoinClassForm({ onJoined }: { onJoined?: () => void }) {
   const t = useTranslations("learnerClasses.join"),
     tRoot = useTranslations();
   const accept = useAcceptInvite();
@@ -25,7 +25,12 @@ export function LiveJoinClassForm() {
 
   function submit() {
     if (!code.trim() || accept.isPending) return;
-    accept.mutate(code, { onSuccess: () => setCode("") });
+    accept.mutate(code, {
+      onSuccess: () => {
+        setCode("");
+        onJoined?.();
+      },
+    });
   }
 
   return (

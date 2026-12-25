@@ -9,7 +9,7 @@ import type { InstructorError } from "@/entities/instructor/model/instructor.typ
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 
 /** Joins a class with the invite code the teacher shared; the class then appears in the student's list. */
-export function JoinClassForm() {
+export function JoinClassForm({ onJoined }: { onJoined?: () => void }) {
   const t = useTranslations("learnerClasses.join"),
     tErrors = useTranslations("instructor.errors"),
     preview = useOptionalInstructorPreview();
@@ -35,7 +35,10 @@ export function JoinClassForm() {
           const result = preview.joinPersonalClass(code);
           setJoined(result.ok);
           setError(result.ok ? null : result.error);
-          if (result.ok) setCode("");
+          if (result.ok) {
+            setCode("");
+            onJoined?.();
+          }
         }}
       >
         <span className="min-w-0 flex-1">

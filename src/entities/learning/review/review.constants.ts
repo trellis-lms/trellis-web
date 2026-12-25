@@ -23,6 +23,9 @@ export const REVIEW_CARD_TYPES = { WORD: "word", SENTENCE: "sentence" } as const
 export const SENTENCE_CARD_DEFAULTS = { AUTOMATIC: true, NEW_PER_DAY: 5 } as const;
 export const SENTENCE_CARD_LIMITS = { MIN_NEW_PER_DAY: 0, MAX_NEW_PER_DAY: 20 } as const;
 
+/** Minutes of study a learner aims for each day. */
+export const DAILY_GOAL_MINUTES = { MIN: 5, MAX: 240, DEFAULT: 15 } as const;
+
 export const REVIEW_ACTIONS = {
   SUSPEND: "suspend",
   RESUME: "resume",

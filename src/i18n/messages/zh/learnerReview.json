@@ -413,6 +413,8 @@
     "automaticNote": "练习视频时答错的句子会变成卡片。你自己保存的句子总会成为卡片。",
     "newPerDay": "每天的新句子卡片",
     "newPerDayNote": "{min} 到 {max}，计入每天 {limit} 张新卡片。",
+    "dailyGoal": "每日学习目标（分钟）",
+    "dailyGoalNote": "{min} 到 {max} 之间。",
     "save": "保存",
     "cancel": "取消",
     "saved": "复习设置已保存",

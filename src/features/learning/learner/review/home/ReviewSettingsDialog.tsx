@@ -6,7 +6,11 @@ import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { Switch } from "@astryxdesign/core/Switch";
-import { DAILY_LIMITS, SENTENCE_CARD_LIMITS } from "@/entities/learning/review/review.constants";
+import {
+  DAILY_GOAL_MINUTES,
+  DAILY_LIMITS,
+  SENTENCE_CARD_LIMITS,
+} from "@/entities/learning/review/review.constants";
 import type { SentenceCardSettings } from "@/entities/learning/review/review.types";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
@@ -22,18 +26,22 @@ type Props = {
 const DIALOG_WIDTH = 440;
 const SWITCH_LAYOUT = { labelPosition: "start", labelSpacing: "spread" } as const;
 
-/** How sentence cards come about and how many new ones a day may bring. */
+/** How sentence cards come about, how many new ones a day may bring, and the daily study goal. */
 export function ReviewSettingsDialog({ settings, onSave, onClose }: Props) {
   const t = useTranslations("learnerReview.settings");
   const showToast = useAppToast();
   const [automatic, setAutomatic] = useState(settings.automatic);
   const [newPerDay, setNewPerDay] = useState(settings.newPerDay);
 
+  const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(
+    settings.dailyGoalMinutes ?? DAILY_GOAL_MINUTES.DEFAULT,
+  );
+
   const [isSaving, setSaving] = useState(false);
 
   async function save() {
     setSaving(true);
-    const isSaved = await onSave({ automatic, newPerDay });
+    const isSaved = await onSave({ automatic, newPerDay, dailyGoalMinutes });
     setSaving(false);
     if (!isSaved) {
       showToast({ body: t("failed"), tone: TOAST_TONES.ERROR });
@@ -74,6 +82,17 @@ export function ReviewSettingsDialog({ settings, onSave, onClose }: Props) {
           hasNumberSteppers
           width="100%"
           onChange={setNewPerDay}
+        />
+        <NumberInput
+          label={t("dailyGoal")}
+          description={t("dailyGoalNote", { min: DAILY_GOAL_MINUTES.MIN, max: DAILY_GOAL_MINUTES.MAX })}
+          value={dailyGoalMinutes}
+          min={DAILY_GOAL_MINUTES.MIN}
+          max={DAILY_GOAL_MINUTES.MAX}
+          isIntegerOnly
+          hasNumberSteppers
+          width="100%"
+          onChange={setDailyGoalMinutes}
         />
         <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
           <Button label={t("cancel")} onClick={onClose} />

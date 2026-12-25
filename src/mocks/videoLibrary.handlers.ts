@@ -44,6 +44,13 @@ function libraryOf(userId: string): Library {
   return created;
 }
 
+/** The videos of one learner's library, last opened first. */
+export function recentLibraryVideos(userId: string): LibraryVideo[] {
+  return [...libraryOf(userId).videos.values()].toSorted((left, right) =>
+    right.lastOpenedAt.localeCompare(left.lastOpenedAt),
+  );
+}
+
 const encodeCursor = (offset: number) => btoa(String(offset));
 function decodeCursor(cursor: string | null): number {
   if (!cursor) return 0;
@@ -171,9 +178,7 @@ export const videoLibraryRoutes: MockRoute[] = [
     handler: ({ request, query, path }) => {
       const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
       if ("error" in auth) return auth.error;
-      const recent = [...libraryOf(auth.user.id).videos.values()].toSorted((left, right) =>
-        right.lastOpenedAt.localeCompare(left.lastOpenedAt),
-      );
+      const recent = recentLibraryVideos(auth.user.id);
       const offset = decodeCursor(query.get(CURSOR_QUERY.AFTER));
       const first = firstParam(query);
       const hasNext = offset + first < recent.length;

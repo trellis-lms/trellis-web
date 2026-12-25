@@ -33,7 +33,8 @@
     "notFoundTitle": "找不到页面",
     "notFoundDescription": "地址可能输入有误，或页面已被移动。",
     "forbiddenTitle": "您无权访问此处",
-    "forbiddenDescription": "如需使用此区域，请联系管理员。"
+    "forbiddenDescription": "如需使用此区域，请联系管理员。",
+    "blockUnavailable": "此部分无法加载。"
   },
   "pagination": {
     "pageOf": "第 {page} 页，共 {total} 页"

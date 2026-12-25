@@ -108,8 +108,21 @@ export function useReviewSettings() {
 export function useSaveReviewSettings() {
   const invalidate = useInvalidateReview();
   return useMutation({
-    mutationFn: ({ automatic, perDay, version }: { automatic: boolean; perDay: number; version: number }) =>
-      reviewApi.saveSettings({ sentenceCardsAutomatic: automatic, sentenceCardsPerDay: perDay }, version),
+    mutationFn: ({
+      automatic,
+      perDay,
+      dailyGoalMinutes,
+      version,
+    }: {
+      automatic: boolean;
+      perDay: number;
+      dailyGoalMinutes: number | undefined;
+      version: number;
+    }) =>
+      reviewApi.saveSettings(
+        { sentenceCardsAutomatic: automatic, sentenceCardsPerDay: perDay, dailyGoalMinutes },
+        version,
+      ),
     onSettled: invalidate,
   });
 }
@@ -134,12 +147,12 @@ export function useReviewCard(id: string) {
   });
 }
 
-export function useReviewTotals() {
+export function useReviewTotals(isEnabled = true) {
   const userId = useLearnerKey();
   return useQuery({
     queryKey: reviewKeys.totals(userId),
     queryFn: ({ signal }) => reviewApi.totals(signal),
-    enabled: Boolean(userId),
+    enabled: Boolean(userId) && isEnabled,
   });
 }
 

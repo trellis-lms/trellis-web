@@ -160,6 +160,7 @@ export function LiveReviewHome() {
               .mutateAsync({
                 automatic: next.automatic,
                 perDay: next.newPerDay,
+                dailyGoalMinutes: next.dailyGoalMinutes,
                 version: settings.data.version,
               })
               .then(

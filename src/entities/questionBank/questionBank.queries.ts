@@ -64,6 +64,15 @@ export function useExams() {
   });
 }
 
+/** One exam at most: for asking whether there is any. */
+export function useFirstExam(isEnabled: boolean) {
+  return useQuery({
+    queryKey: [...questionBankKeys.exams(), "first"],
+    queryFn: ({ signal }) => questionBankApi.exams(1, undefined, signal),
+    enabled: isEnabled,
+  });
+}
+
 /** `revision` absent reads the latest one. */
 export function useExam(id: string, revision?: number) {
   return useQuery({
