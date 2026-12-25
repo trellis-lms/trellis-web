@@ -29,6 +29,7 @@ export const videoLessonsKeys = {
   editing: (id: string) => [...videoLessonsKeys.all, EDITING, id] as const,
   ofLesson: (id: string) => [...videoLessonsKeys.all, "ofLesson", id] as const,
   ofClass: (classId: string) => [...videoLessonsKeys.all, "ofClass", classId] as const,
+  cardFigures: (classId: string) => [...videoLessonsKeys.ofClass(classId), "cardFigures"] as const,
   assignment: (id: string) => [...videoLessonsKeys.all, "assignment", id] as const,
   student: (id: string, studentId: string) =>
     [...videoLessonsKeys.assignment(id), "student", studentId] as const,
@@ -79,6 +80,12 @@ export const useVideoAssignmentsOfClass = (classId: string) =>
   useQuery({
     queryKey: videoLessonsKeys.ofClass(classId),
     queryFn: ({ signal }) => videoLessonsApi.assignmentsOfClass(classId, signal),
+  });
+
+export const useClassCardFigures = (classId: string) =>
+  useQuery({
+    queryKey: videoLessonsKeys.cardFigures(classId),
+    queryFn: ({ signal }) => videoLessonsApi.cardFiguresOfClass(classId, signal),
   });
 
 export const useVideoAssignment = (id: string) =>

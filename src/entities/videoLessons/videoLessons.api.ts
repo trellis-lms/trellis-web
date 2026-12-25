@@ -5,6 +5,7 @@ import { VIDEO_LESSONS_API as API } from "./videoLessons.constants";
 import type {
   AssignmentStudentDto,
   AssignVideoLessonBody,
+  ClassCardFiguresDto,
   LessonAnswerBody,
   LessonAnswerDto,
   LessonContentBody,
@@ -48,6 +49,8 @@ export const videoLessonsApi = {
     get<VideoAssignmentDto[]>(API.LESSON_ASSIGNMENTS, { pathParams: { id }, signal }).then(withoutNulls),
   assignmentsOfClass: (classId: string, signal?: AbortSignal) =>
     get<VideoAssignmentDto[]>(API.ASSIGNMENTS, { params: { classId }, signal }).then(withoutNulls),
+  cardFiguresOfClass: (classId: string, signal?: AbortSignal) =>
+    get<ClassCardFiguresDto>(API.CARD_FIGURES, { params: { classId }, signal }).then(withoutNulls),
   assign: (id: string, body: AssignVideoLessonBody, key: string) =>
     post<VideoAssignmentDto>(API.LESSON_ASSIGNMENTS, body, {
       pathParams: { id },

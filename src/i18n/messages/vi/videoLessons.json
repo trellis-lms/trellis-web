@@ -496,6 +496,21 @@
     "empty": "Lớp này chưa có bài học video nào.",
     "emptyAction": "Đến trang bài học video"
   },
+  "classCards": {
+    "title": "Thẻ ôn của lớp",
+    "due": "Thẻ đến hạn ôn",
+    "active": "Đã ôn trong 7 ngày",
+    "activeOf": "{count}/{total} học sinh",
+    "retention": "Mức nhớ từ",
+    "retentions": {
+      "LOW": "Cần ôn thêm",
+      "FAIR": "Khá",
+      "GOOD": "Tốt"
+    },
+    "noRetention": "Chưa đủ dữ liệu",
+    "note": "{count, plural, other {Tính chung # học sinh có thẻ từ bài học của lớp, không tính thẻ các bạn tự tạo.}}",
+    "tooSmall": "{count, plural, other {Khi có ít nhất # học sinh lưu thẻ từ bài học của lớp, số liệu chung sẽ hiện ở đây.}}"
+  },
   "time": {
     "daysLeft": "còn {count} ngày",
     "hoursLeft": "còn {count, plural, =0 {chưa đầy 1} other {#}} giờ",

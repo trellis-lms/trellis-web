@@ -7,6 +7,7 @@ export const VIDEO_LESSONS_API = {
   EMBEDDING: "/api/video-lessons/:id/embedding",
   LESSON_ASSIGNMENTS: "/api/video-lessons/:id/assignments",
   ASSIGNMENTS: "/api/video-assignments",
+  CARD_FIGURES: "/api/video-assignments/card-figures",
   ASSIGNMENT: "/api/video-assignments/:id",
   STUDENT: "/api/video-assignments/:id/students/:studentId",
   REMINDERS: "/api/video-assignments/:id/reminders",
