@@ -5,13 +5,15 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Clapperboard, ClipboardCheck, Clock, Send, Trophy } from "@/ui/icons/lucide";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
-import type { StudentFigures } from "./studentClasses.utils";
 
 type Tile = {
   key: "toDo" | "handedIn" | "videosDone" | "waiting" | "average";
   icon: LucideIcon;
   tone: string;
 };
+/** A figure is null where its source could not be read. */
+type Figures = Record<Tile["key"], number | null>;
+const NO_VALUE = "—";
 const TILES: readonly Tile[] = [
   { key: "toDo", icon: ClipboardCheck, tone: "bg-info-subtle" },
   { key: "handedIn", icon: Send, tone: "bg-tint-mint" },
@@ -21,14 +23,15 @@ const TILES: readonly Tile[] = [
 ];
 
 /** What a student plans around: what is open, exams handed in, videos finished, papers awaiting a mark, the average. */
-export function StudentStatTiles({ figures }: { figures: StudentFigures }) {
+export function StudentStatTiles({ figures }: { figures: Figures }) {
   const t = useTranslations("learnerClasses");
+  const count = (value: number | null) => (value === null ? NO_VALUE : String(value));
   const values = {
-    toDo: String(figures.toDo),
-    handedIn: String(figures.handedIn),
-    videosDone: String(figures.videosDone),
-    waiting: String(figures.waiting),
-    average: figures.average === null ? "—" : t("gradeValue", { score: figures.average }),
+    toDo: count(figures.toDo),
+    handedIn: count(figures.handedIn),
+    videosDone: count(figures.videosDone),
+    waiting: count(figures.waiting),
+    average: figures.average === null ? NO_VALUE : t("gradeValue", { score: figures.average }),
   };
   return (
     <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-5">

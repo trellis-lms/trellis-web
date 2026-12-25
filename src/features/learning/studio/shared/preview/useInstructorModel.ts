@@ -32,7 +32,7 @@ import {
   clearInstructorSnapshot,
   readInstructorSnapshot,
   writeInstructorSnapshot,
-} from "./instructorPreviewStorage";
+} from "@/entities/instructor/model/instructorPreviewStorage";
 type FailedGeneration = { ok: false; error: typeof INSTRUCTOR_ERRORS.CONFLICT };
 const EMPTY_BANKS: Record<ContentArea, string> = {
   [CONTENT_AREAS.TEACHING]: "",

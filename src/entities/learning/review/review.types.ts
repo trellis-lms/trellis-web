@@ -185,6 +185,8 @@ export type SentenceCardSettings = {
   /** A missed sentence becomes a card by itself; one the learner saves always does. */
   automatic: boolean;
   newPerDay: number;
+  /** Minutes of study the learner aims for each day; absent until they choose one. */
+  dailyGoalMinutes?: number;
 };
 
 /** Where a card comes from, with what is waiting in it. `title` is null for the learner's own deck (the page names it). */

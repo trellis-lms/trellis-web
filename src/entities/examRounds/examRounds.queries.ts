@@ -44,6 +44,15 @@ export function useRounds(params: RoundListParams) {
   });
 }
 
+/** One round at most: for asking whether there is any. */
+export function useFirstRound(isEnabled: boolean) {
+  return useQuery({
+    queryKey: [...examRoundsKeys.all, "first"],
+    queryFn: ({ signal }) => examRoundsApi.rounds({}, 1, undefined, signal),
+    enabled: isEnabled,
+  });
+}
+
 export function useRound(id: string) {
   return useQuery({
     queryKey: examRoundsKeys.detail(id),

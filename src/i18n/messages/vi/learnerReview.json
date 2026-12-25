@@ -413,6 +413,8 @@
     "automaticNote": "Câu bạn làm sai khi luyện video sẽ thành thẻ. Câu bạn tự lưu luôn thành thẻ.",
     "newPerDay": "Thẻ câu mới mỗi ngày",
     "newPerDayNote": "Từ {min} đến {max}. Tính trong {limit} thẻ mới mỗi ngày.",
+    "dailyGoal": "Mục tiêu học mỗi ngày (phút)",
+    "dailyGoalNote": "Từ {min} đến {max}.",
     "save": "Lưu",
     "cancel": "Hủy",
     "saved": "Đã lưu cài đặt ôn theo flashcard",

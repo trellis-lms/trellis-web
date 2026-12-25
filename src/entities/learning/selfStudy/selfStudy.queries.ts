@@ -69,12 +69,12 @@ export function usePracticeSets(q: string, first: number) {
   });
 }
 
-export function usePracticeSummary() {
+export function usePracticeSummary(isEnabled = true) {
   const userId = useLearnerKey();
   return useQuery({
     queryKey: selfStudyKeys.summary(userId),
     queryFn: ({ signal }) => selfStudyApi.summary(signal),
-    enabled: Boolean(userId),
+    enabled: Boolean(userId) && isEnabled,
   });
 }
 

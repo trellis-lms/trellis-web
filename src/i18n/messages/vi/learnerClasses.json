@@ -52,7 +52,22 @@
           "action": "Soạn bài ôn"
         }
       }
-    }
+    },
+    "late": "Trễ hạn",
+    "todayTitle": "Hôm nay",
+    "streak": "{days, plural, =0 {Chưa có chuỗi ngày học} other {Chuỗi # ngày học}}",
+    "studied": "Hôm nay bạn đã học",
+    "notStudied": "Hôm nay chưa học",
+    "minutes": "Hôm nay {minutes}/{goal} phút",
+    "minutesLabel": "Thời gian học so với mục tiêu mỗi ngày",
+    "changeGoal": "Đổi mục tiêu",
+    "cardsDue": "{count, plural, =0 {Không có thẻ cần ôn} other {# thẻ cần ôn}}",
+    "cardsLearned": "{count, plural, other {Đã thuộc # thẻ}}",
+    "startReview": "Ôn ngay",
+    "videosTitle": "Video",
+    "seeVideos": "Thư viện video",
+    "videosEmpty": "Video bạn đã mở sẽ hiện ở đây để xem tiếp.",
+    "continueWatching": "Xem tiếp"
   },
   "list": {
     "title": "Lớp của tôi",

@@ -33,7 +33,8 @@
     "notFoundTitle": "Page not found",
     "notFoundDescription": "The address may be mistyped, or the page has moved.",
     "forbiddenTitle": "You do not have access here",
-    "forbiddenDescription": "Ask an administrator if you need this area."
+    "forbiddenDescription": "Ask an administrator if you need this area.",
+    "blockUnavailable": "This part could not be loaded."
   },
   "pagination": {
     "pageOf": "Page {page} of {total}"

@@ -1,64 +1,116 @@
 "use client";
-import { PaperScore } from "@/features/learning/shared/PaperScore";
 import dynamic from "next/dynamic";
-import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
-import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { formatDateTime } from "@/shared/lib/format";
-import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
-import { LEARNER_ROUND_STATUSES as STATUS } from "@/entities/learning/assessment/learnerRounds.constants";
-import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { CountedScoreBadge } from "@/features/learning/shared/assessment/CountedScoreBadge";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useMe } from "@/entities/auth/auth.queries";
+import type { AssignmentItem } from "@/entities/examRounds/examRounds.types";
+import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
+import { useInvalidateHome, useLearnerHome } from "@/entities/learning/home/home.queries";
+import type { LearnerHome } from "@/entities/learning/home/home.types";
+import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
+import { HomeBlockNote } from "@/features/learning/shared/home/HomeBlockNote";
 import { tileTone } from "@/features/learning/shared/tileTone";
-import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
-import { JoinClassForm } from "../classes/JoinClassForm";
+import { Link } from "@/i18n/navigation";
+import { isClassesMocked } from "@/mocks/domains";
+import { getApiErrorMessage } from "@/shared/api/errors";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { screenStateOf } from "@/shared/lib/screenState";
+import { ErrorState } from "@/ui/feedback/ErrorState";
+import { PageShell } from "@/ui/layout/PageShell";
+import { AssignmentRow } from "../assignments/live/AssignmentRow";
 import { StudentStatTiles } from "../classes/StudentStatTiles";
-import { isOpenRound } from "../classes/studentClasses.utils";
-import { useStudentClasses } from "../classes/useStudentClasses";
-import { isStudentGuideOpen } from "./studentStartGuide.steps";
+import { HomeResults } from "./HomeResults";
+import { HomeStudyToday } from "./HomeStudyToday";
+import { HomeVideosSection } from "./HomeVideosSection";
+import { useStudentStartGuide } from "./useStudentStartGuide";
 
 // Only a student with steps left sees it.
 const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide));
+// Mocked classes join through the sample store, real ones through the server.
+const JoinClassForm = dynamic(() => import("../classes/JoinClassForm").then((m) => m.JoinClassForm));
+const LiveJoinClassForm = dynamic(() =>
+  import("../classes/live/LiveJoinClassForm").then((m) => m.LiveJoinClassForm),
+);
 
-const TO_DO_LIMIT = 5;
-const UPCOMING_LIMIT = 3;
-const RESULTS_LIMIT = 4;
+const LIST_CLASS = "divide-y divide-border overflow-hidden rounded-card border border-border bg-surface";
+const NOTE_CLASS = "rounded-card border border-border bg-surface p-5 text-sm text-fg-muted";
 
-/** The student's home: what to do next, what is coming, the latest results and their classes. */
+/** The student's home: what to do next, what is coming, the latest results, their study and classes. */
 export function StudentHome() {
   const t = useTranslations("learnerClasses"),
-    locale = useLocale() as Locale,
-    user = useAuthenticatedUser(),
-    { available, preview, classes, rounds, results, figures } = useStudentClasses();
+    tRoot = useTranslations();
+  const home = useLearnerHome();
+  const error = (
+    <ErrorState
+      title={t("home.title")}
+      description={getApiErrorMessage(home.error, tRoot)}
+      retryLabel={tRoot("common.actions.retry")}
+      onRetry={() => void home.refetch()}
+    />
+  );
+  return (
+    <PageShell
+      state={screenStateOf(home)}
+      loading={<Skeleton className="h-96 w-full rounded-card" />}
+      error={error}
+      notFound={error}
+    >
+      {home.data ? <Home home={home.data} onRetry={() => void home.refetch()} /> : null}
+    </PageShell>
+  );
+}
+
+function AssignmentList({ items }: { items: readonly AssignmentItem[] }) {
+  return (
+    <ul className={LIST_CLASS}>
+      {items.map((item) => (
+        <li key={`${item.kind}:${item.id}`}>
+          <AssignmentRow item={item} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
+  const t = useTranslations("learnerClasses"),
+    user = useMe().data,
+    guide = useStudentStartGuide(home);
   const linkBack = useReturnLink();
-  if (!available || !preview)
-    return <EmptyState title={t("home.title")} description={t("detail.unavailable")} />;
-  const name = user?.displayName ?? preview.learnerIdentity.name;
-  const open = rounds.filter(isOpenRound);
-  const upcoming = rounds.filter((round) => round.status === STATUS.UPCOMING);
-  const recent = results.slice(0, RESULTS_LIMIT);
-  const guideOpen = isStudentGuideOpen(preview, classes.length);
+  const invalidateHome = useInvalidateHome();
+  const assignments = home.assignments.data,
+    results = home.results.data,
+    classes = home.classes.data;
+  const figures = {
+    toDo: assignments?.toDo ?? null,
+    handedIn: results?.handedIn ?? null,
+    videosDone: assignments?.videosDone ?? null,
+    waiting: results?.waiting ?? null,
+    average: results?.averageShare === undefined ? null : results.averageShare * GRADE_SCALE,
+  };
+  const name = user?.displayName ?? "";
   // A student with no class and no hand-in has only zeros to count; the guide stands in for them.
-  const showTiles = !guideOpen || classes.length > 0 || results.length > 0;
+  const showTiles = !guide || Boolean(classes?.total) || Boolean(results?.handedIn);
+  const Join = isClassesMocked() ? JoinClassForm : LiveJoinClassForm;
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex min-w-0 items-center gap-4">
-        <Avatar name={name} size="lg" />
+        {name ? <Avatar name={name} size="lg" /> : null}
         <span className="min-w-0">
-          <span className="block text-sm text-fg-brand">{t("home.greeting", { name })}</span>
+          {name ? <span className="block text-sm text-fg-brand">{t("home.greeting", { name })}</span> : null}
           <h1 className="text-2xl font-semibold">{t("home.title")}</h1>
-          <span className="mt-1 block text-sm text-fg-muted">
-            {t("home.meta", { classes: classes.length, due: open.length })}
-          </span>
+          {classes && assignments ? (
+            <span className="mt-1 block text-sm text-fg-muted">
+              {t("home.meta", { classes: classes.total ?? 0, due: assignments.toDo ?? 0 })}
+            </span>
+          ) : null}
         </span>
       </header>
 
-      {guideOpen ? <StudentStartGuide preview={preview} classCount={classes.length} /> : null}
+      {guide ? <StudentStartGuide guide={guide} /> : null}
 
       {showTiles ? <StudentStatTiles figures={figures} /> : null}
 
@@ -74,27 +126,19 @@ export function StudentHome() {
                 href={LEARNING_ROUTES.assignments}
               />
             </span>
-            {open.length ? (
-              <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-                {open.slice(0, TO_DO_LIMIT).map((round) => (
-                  <LearnerRoundRow key={round.id} round={round} />
-                ))}
-              </ul>
+            {!assignments ? (
+              <HomeBlockNote onRetry={onRetry} />
+            ) : assignments.toDoItems.length ? (
+              <AssignmentList items={assignments.toDoItems} />
             ) : (
-              <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
-                {t("home.toDoEmpty")}
-              </p>
+              <p className={NOTE_CLASS}>{t("home.toDoEmpty")}</p>
             )}
           </section>
 
-          {upcoming.length ? (
+          {assignments?.upcomingItems.length ? (
             <section className="min-w-0 space-y-3">
               <h2 className="text-lg font-semibold">{t("home.upcomingTitle")}</h2>
-              <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-                {upcoming.slice(0, UPCOMING_LIMIT).map((round) => (
-                  <LearnerRoundRow key={round.id} round={round} />
-                ))}
-              </ul>
+              <AssignmentList items={assignments.upcomingItems} />
             </section>
           ) : null}
 
@@ -103,55 +147,20 @@ export function StudentHome() {
               <h2 className="text-lg font-semibold">{t("home.resultsTitle")}</h2>
               <Button size="sm" variant="ghost" label={t("home.seeResults")} href={LEARNING_ROUTES.results} />
             </span>
-            {recent.length ? (
-              <ul className="grid min-w-0 gap-3 sm:grid-cols-2">
-                {recent.map((result) => {
-                  const scored = result.score !== undefined && result.maximum !== undefined;
-                  return (
-                    <li key={result.attemptId} className="min-w-0">
-                      <Link
-                        href={linkBack(LEARNING_ROUTES.result(result.attemptId))}
-                        className="flex h-full min-w-0 flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-fast hover:border-border-strong"
-                      >
-                        <span className="flex items-start justify-between gap-3">
-                          <span className="min-w-0">
-                            <span className="block font-semibold break-words">{result.name}</span>
-                            <span className="block text-xs text-fg-muted">
-                              {result.className ? `${result.className} · ` : ""}
-                              {formatDateTime(result.submittedAt, locale)}
-                            </span>
-                          </span>
-                          {scored ? (
-                            <PaperScore
-                              score={result.score ?? 0}
-                              maximum={result.maximum ?? 0}
-                              className="shrink-0 text-xl"
-                            />
-                          ) : (
-                            <span className="shrink-0 rounded-control bg-warning-subtle px-2 py-1 text-xs">
-                              {t("home.waiting")}
-                            </span>
-                          )}
-                        </span>
-                        {result.isCounted && result.hasRetakes ? (
-                          <span className="self-start">
-                            <CountedScoreBadge />
-                          </span>
-                        ) : null}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+            {!results ? (
+              <HomeBlockNote onRetry={onRetry} />
+            ) : results.items.length ? (
+              <HomeResults results={results.items} />
             ) : (
-              <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
-                {t("home.resultsEmpty")}
-              </p>
+              <p className={NOTE_CLASS}>{t("home.resultsEmpty")}</p>
             )}
           </section>
+
+          <HomeVideosSection videos={home.videos.data} onRetry={onRetry} />
         </div>
 
         <aside className="flex min-w-0 flex-col gap-4">
+          <HomeStudyToday home={home} onRetry={onRetry} />
           <section className="space-y-3 rounded-card border border-border bg-surface p-5">
             <span className="flex items-center justify-between gap-2">
               <h2 className="font-semibold">{t("home.classesTitle")}</h2>
@@ -162,29 +171,33 @@ export function StudentHome() {
                 href={LEARNING_ROUTES.myClasses}
               />
             </span>
-            {classes.length ? null : <p className="text-sm text-fg-muted">{t("list.emptyHint")}</p>}
+            {!classes ? (
+              <HomeBlockNote onRetry={onRetry} />
+            ) : classes.items.length ? null : (
+              <p className="text-sm text-fg-muted">{t("list.emptyHint")}</p>
+            )}
             <ul className="space-y-1">
-              {classes.map((item) => (
-                <li key={item.group.id}>
+              {classes?.items.map((item) => (
+                <li key={item.classId}>
                   <Link
-                    href={linkBack(LEARNING_ROUTES.classDetail(item.group.id))}
+                    href={linkBack(LEARNING_ROUTES.classDetail(item.classId))}
                     className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(item.group.id)}`}
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(item.classId)}`}
                     >
-                      {item.group.name.slice(0, 2).toLocaleUpperCase()}
+                      {item.name.slice(0, 2).toLocaleUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium break-words">{item.group.name}</span>
+                      <span className="block text-sm font-medium break-words">{item.name}</span>
                       <span className="block truncate text-xs text-fg-muted">
-                        {t("card.teacher", { name: item.group.instructorName })}
+                        {t("card.teacher", { name: item.teacherName })}
                       </span>
                     </span>
-                    {item.figures.toDo ? (
+                    {item.toDo ? (
                       <span className="shrink-0 rounded-control bg-info-subtle px-2 py-1 text-xs">
-                        {t("card.toDoBadge", { count: item.figures.toDo })}
+                        {t("card.toDoBadge", { count: item.toDo })}
                       </span>
                     ) : null}
                   </Link>
@@ -192,7 +205,7 @@ export function StudentHome() {
               ))}
             </ul>
           </section>
-          <JoinClassForm />
+          <Join onJoined={() => void invalidateHome()} />
         </aside>
       </div>
     </div>

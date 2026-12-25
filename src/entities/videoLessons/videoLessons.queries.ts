@@ -55,10 +55,11 @@ export function useVideoLessons(query: VideoLessonQuery, size: number) {
   });
 }
 
-export const useVideoLessonTotals = () =>
+export const useVideoLessonTotals = (isEnabled = true) =>
   useQuery({
     queryKey: videoLessonsKeys.totals(),
     queryFn: ({ signal }) => videoLessonsApi.totals(signal),
+    enabled: isEnabled,
   });
 
 export const useVideoLesson = (id: string) =>

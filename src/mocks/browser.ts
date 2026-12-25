@@ -1,4 +1,4 @@
-import { isPracticeMocked, MOCK_DOMAIN, mockAutoSignIn, mockedDomains } from "./domains";
+import { isHomeMocked, isPracticeMocked, MOCK_DOMAIN, mockAutoSignIn, mockedDomains } from "./domains";
 
 /**
  * Installs the mock backend for the domains `NEXT_PUBLIC_MOCK_DOMAINS` names, and resolves at
@@ -9,8 +9,10 @@ export async function startMockBackend(): Promise<void> {
   const domains = mockedDomains();
   if (domains.size === 0 || typeof window === "undefined") return;
   const [{ installMockFetch }, { routeGroups }] = await Promise.all([import("./router"), import("./routes")]);
-  // A mocked sign-in alone must not send the practice screens to the backend with no token.
-  const served = new Set(isPracticeMocked(domains) ? [...domains, MOCK_DOMAIN.PRACTICE] : domains);
+  // A mocked sign-in alone must not send the home or practice screens to the backend with no token.
+  const served = new Set(domains);
+  if (isPracticeMocked(domains)) served.add(MOCK_DOMAIN.PRACTICE);
+  if (isHomeMocked(domains)) served.add(MOCK_DOMAIN.HOME);
   installMockFetch([...served].flatMap((domain) => routeGroups[domain]));
   if (mockAutoSignIn()) {
     const { signInSampleAdmin } = await import("./autoSignIn");

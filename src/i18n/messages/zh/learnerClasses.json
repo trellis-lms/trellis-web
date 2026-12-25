@@ -52,7 +52,22 @@
           "action": "编写练习"
         }
       }
-    }
+    },
+    "late": "迟交",
+    "todayTitle": "今天",
+    "streak": "{days, plural, =0 {还没有连续学习记录} other {已连续学习 # 天}}",
+    "studied": "今天已学习",
+    "notStudied": "今天还没学习",
+    "minutes": "今天 {minutes}/{goal} 分钟",
+    "minutesLabel": "学习时间与每日目标",
+    "changeGoal": "修改目标",
+    "cardsDue": "{count, plural, =0 {没有待复习的卡片} other {# 张卡片待复习}}",
+    "cardsLearned": "{count, plural, other {已掌握 # 张卡片}}",
+    "startReview": "立即复习",
+    "videosTitle": "视频",
+    "seeVideos": "视频库",
+    "videosEmpty": "打开过的视频会显示在这里，方便继续观看。",
+    "continueWatching": "继续观看"
   },
   "list": {
     "title": "我的班级",

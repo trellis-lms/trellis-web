@@ -52,7 +52,22 @@
           "action": "Write a set"
         }
       }
-    }
+    },
+    "late": "Late",
+    "todayTitle": "Today",
+    "streak": "{days, plural, =0 {No study streak yet} one {#-day study streak} other {#-day study streak}}",
+    "studied": "You studied today",
+    "notStudied": "Not studied yet today",
+    "minutes": "{minutes}/{goal} min today",
+    "minutesLabel": "Study time against your daily goal",
+    "changeGoal": "Change goal",
+    "cardsDue": "{count, plural, =0 {No card to review} one {# card to review} other {# cards to review}}",
+    "cardsLearned": "{count, plural, one {# card learned} other {# cards learned}}",
+    "startReview": "Review now",
+    "videosTitle": "Videos",
+    "seeVideos": "Video library",
+    "videosEmpty": "Videos you open appear here, so you can pick up where you left off.",
+    "continueWatching": "Continue watching"
   },
   "list": {
     "title": "My classes",
