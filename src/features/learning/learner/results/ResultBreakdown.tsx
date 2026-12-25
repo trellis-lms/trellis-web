@@ -5,7 +5,7 @@ import type { LearnerDelivery } from "@/entities/learning/assessment/assessmentR
 import { QUESTION_KINDS } from "@/entities/learning/studio/studio.constants";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { scoreTone } from "@/features/learning/shared/scoreTone";
-import { ResultChoices } from "./ResultChoices";
+import { ResultChoices } from "@/features/learning/shared/attempt/ResultChoices";
 
 const CHOICE_KINDS: readonly string[] = [QUESTION_KINDS.SINGLE_CHOICE, QUESTION_KINDS.MULTI_CHOICE];
 

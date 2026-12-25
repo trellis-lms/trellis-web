@@ -6,6 +6,7 @@ import type {
   RoundAudience,
   RoundLatePolicy,
   RoundMode,
+  RoundParticipant,
   RoundState,
 } from "./examRounds.types";
 
@@ -65,6 +66,12 @@ export const RELEASE_CHANNELS = [
   "answers",
   "explanations",
 ] as const satisfies readonly ReleaseChannel[];
+
+/** How a person came to the round: their class or the teacher's list, or its public link. */
+export const PARTICIPANT_ENTRIES = {
+  AUDIENCE: "AUDIENCE",
+  LINK: "LINK",
+} as const satisfies Record<string, RoundParticipant["entry"]>;
 
 export const PARTICIPANT_STATUS = {
   NOT_STARTED: "NOT_STARTED",

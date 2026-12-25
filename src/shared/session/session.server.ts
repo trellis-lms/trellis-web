@@ -49,7 +49,8 @@ export async function readSession(request: NextRequest): Promise<SessionPayload 
   return unsealSession(value, secrets.all);
 }
 
-const cookieAttributes = (request: NextRequest) => ({
+/** For every cookie only this host reads: never a page script, never another site's write. */
+export const hostCookieAttributes = (request: NextRequest) => ({
   httpOnly: true,
   secure: isSecureRequest(request),
   sameSite: "lax" as const,
@@ -64,13 +65,13 @@ export async function writeSession(
   const secrets = sessionSecrets();
   if (!secrets) throw new Error("Session secret is not configured.");
   response.cookies.set(sessionCookieName(request), await sealSession(payload, secrets.current), {
-    ...cookieAttributes(request),
+    ...hostCookieAttributes(request),
     maxAge: SESSION_COOKIE_MAX_AGE_SECONDS,
   });
 }
 
 export function clearSession(response: NextResponse, request: NextRequest): void {
-  response.cookies.set(sessionCookieName(request), "", { ...cookieAttributes(request), maxAge: 0 });
+  response.cookies.set(sessionCookieName(request), "", { ...hostCookieAttributes(request), maxAge: 0 });
 }
 
 /** What goes into the cookie for a token pair the backend just issued. */

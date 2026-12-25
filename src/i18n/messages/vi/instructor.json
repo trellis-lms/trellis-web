@@ -946,7 +946,7 @@
     "shareReplace": "Đổi đường dẫn",
     "shareReplaceConfirm": "Đổi ngay",
     "shareReplaceCancel": "Giữ nguyên",
-    "shareReplaceNote": "Đường dẫn cũ sẽ không dùng được nữa. Bài đã làm vẫn được giữ.",
+    "shareReplaceNote": "Người mới không vào được bằng đường dẫn cũ nữa. Bài đã làm và bài đang làm dở vẫn được giữ.",
     "shareFailed": "Chưa lưu được thay đổi. Hãy thử lại.",
     "via": {
       "guest": "Khách",
@@ -959,7 +959,9 @@
     "releaseImpact": "Học sinh được chọn sẽ xem được kết quả theo quy tắc công bố của đề. Bài làm được giữ nguyên.",
     "closeImpact": "Học sinh không bắt đầu hay nộp thêm được, và đề đã giao này không mở lại được. Khi còn người đang làm bài thì chưa đóng được.",
     "cancelImpact": "Học sinh không làm đề này nữa và không xem được kết quả. Đề đã giao này không mở lại được; bài làm vẫn được giữ.",
-    "archiveImpact": "Đề đã giao chuyển vào lưu trữ và không sửa được nữa. Bài làm và kết quả đã công bố vẫn được giữ."
+    "archiveImpact": "Đề đã giao chuyển vào lưu trữ và không sửa được nữa. Bài làm và kết quả đã công bố vẫn được giữ.",
+    "shareGuestAttempts": "Khách không có tài khoản có thể làm lại bằng trình duyệt khác, nên giới hạn số lần làm chỉ chắc chắn với người đã đăng nhập.",
+    "shareLoadFailed": "Chưa tải được đường dẫn. Hãy đóng và mở lại."
   },
   "exams": {
     "title": "Đề thi",

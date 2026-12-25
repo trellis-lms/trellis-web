@@ -5,7 +5,7 @@ import { PAPER_MARKS, type PaperMark } from "@/entities/examPapers/examPapers.co
 import type { PaperQuestion, TeacherPaper } from "@/entities/examPapers/examPapers.types";
 import { paperMarkOf } from "@/entities/examPapers/examPapers.utils";
 import { MathText } from "@/features/learning/shared/math/MathText";
-import { ResultAnswer } from "@/features/learning/learner/results/live/ResultAnswer";
+import { ResultAnswer } from "@/features/learning/shared/attempt/ResultAnswer";
 import { HandScore } from "./HandScore";
 
 const MARK_SQUARE: Record<PaperMark, string> = {

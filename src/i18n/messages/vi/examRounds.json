@@ -210,7 +210,8 @@
     "opened": "Đã mở đề.",
     "closed": "Đã đóng đề.",
     "cancelled": "Đã hủy lần giao đề.",
-    "archived": "Đã lưu trữ."
+    "archived": "Đã lưu trữ.",
+    "share": "Chia sẻ đường dẫn"
   },
   "participants": {
     "title": "Học sinh",
@@ -252,7 +253,8 @@
     "openPaperOf": "Mở bài của {name}",
     "invalidate": "Huỷ bài làm",
     "invalidateTitle": "Huỷ bài làm của {name}",
-    "invalidateNote": "Bài và điểm của học sinh này không còn được tính, học sinh cũng không làm lại được. Không hoàn tác được."
+    "invalidateNote": "Bài và điểm của học sinh này không còn được tính, học sinh cũng không làm lại được. Không hoàn tác được.",
+    "viaLink": "Qua đường dẫn"
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",

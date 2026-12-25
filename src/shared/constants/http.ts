@@ -5,6 +5,8 @@
 export const HTTP_HEADERS = {
   INTERNAL_KEY: "X-Internal-Key",
   USER_ID: "X-User-Id",
+  /** What proves a guest of an exam link; set by the BFF from its cookie, never by the browser. */
+  GUEST_KEY: "X-Trellis-Guest-Key",
   CACHE_CONTROL: "Cache-Control",
   AUTHORIZATION: "Authorization",
   CONTENT_TYPE: "Content-Type",

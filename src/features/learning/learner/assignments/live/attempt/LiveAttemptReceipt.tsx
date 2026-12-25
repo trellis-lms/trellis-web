@@ -22,8 +22,8 @@ import { withReturnTo } from "@/shared/navigation/returnTo";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CircleCheck } from "@/ui/icons/lucide";
-import { GoTo } from "./GoTo";
-import { answeredOf } from "./handInSummary";
+import { GoTo } from "@/features/learning/shared/attempt/GoTo";
+import { answeredOf } from "@/features/learning/shared/attempt/handInSummary";
 
 /**
  * What a student sees after handing in, however the paper was handed in: the result when it is open

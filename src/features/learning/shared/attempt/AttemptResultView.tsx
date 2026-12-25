@@ -1,0 +1,74 @@
+"use client";
+import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
+import { RESULT_STATUS } from "@/entities/examAttempts/examAttempts.constants";
+import { shutPartsOf } from "@/entities/examAttempts/examAttempts.result";
+import type { AttemptResult } from "@/entities/examAttempts/examAttempts.types";
+import { PaperScore } from "@/features/learning/shared/PaperScore";
+import type { Locale } from "@/i18n/routing";
+import { formatDateTime, formatList } from "@/shared/lib/format";
+import { LiveResultQuestions } from "./LiveResultQuestions";
+import { ResultWaiting } from "./ResultWaiting";
+
+/** A handed-in paper as far as its taker may read it now: waiting, or the parts that are open. */
+export function AttemptResultView({
+  result,
+  sectionTitle,
+}: {
+  result: AttemptResult;
+  /** Where the result is a part of a page that already names the exam. */
+  sectionTitle?: string;
+}) {
+  const t = useTranslations("learnerRounds.result"),
+    tResults = useTranslations("learnerRounds.results"),
+    tAttempt = useTranslations("examRounds.attempt"),
+    locale = useLocale() as Locale;
+  const isReleased = result.status === RESULT_STATUS.RELEASED;
+  const shut = isReleased ? shutPartsOf(result) : [];
+  return (
+    <>
+      <header className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 space-y-2">
+          {sectionTitle ? (
+            <h2 className="text-lg font-semibold">{sectionTitle}</h2>
+          ) : (
+            <>
+              <h1 className="text-2xl font-semibold break-words">{result.name}</h1>
+              {result.title === result.name ? null : (
+                <p className="text-sm break-words text-fg-muted">{result.title}</p>
+              )}
+            </>
+          )}
+          <p className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
+            {t("handedInAt", { date: formatDateTime(result.handedInAt, locale) })}
+            {result.late ? <Badge variant="warning" label={tResults("late")} /> : null}
+          </p>
+          <p className="text-xs text-fg-muted">{tAttempt(`kinds.${result.handInKind}`)}</p>
+        </div>
+        {result.score !== undefined && result.maxScore !== undefined ? (
+          <p className="shrink-0 sm:text-right">
+            <span className="block text-xs text-fg-muted">{t("score")}</span>
+            <PaperScore score={result.score} maximum={result.maxScore} className="text-xl" hasPoints />
+          </p>
+        ) : null}
+      </header>
+      {isReleased ? (
+        <>
+          {shut.length ? (
+            <p className="rounded-control bg-info-subtle p-3 text-sm">
+              {t("shutParts", {
+                parts: formatList(
+                  shut.map((part) => t(`parts.${part}`)),
+                  locale,
+                ),
+              })}
+            </p>
+          ) : null}
+          <LiveResultQuestions sections={result.sections ?? []} />
+        </>
+      ) : (
+        <ResultWaiting />
+      )}
+    </>
+  );
+}

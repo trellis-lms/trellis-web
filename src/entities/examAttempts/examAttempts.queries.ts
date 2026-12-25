@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { examRoundsKeys } from "@/entities/examRounds/examRounds.queries";
+import { useAttemptTaker } from "./attemptTaker.context";
 import { examAttemptsApi } from "./examAttempts.api";
 import { ATTEMPT_STATES, ATTEMPT_WATCH_MS } from "./examAttempts.constants";
 import type { AnswerRequest, AttemptView, LeaveRequest } from "./examAttempts.types";
@@ -12,11 +13,12 @@ export const examAttemptKeys = {
   result: (id: string) => [...examAttemptKeys.all, "result", id] as const,
 };
 
-/** The student's own attempt: the paper in its order, the saved answers and the clock. */
+/** The taker's own attempt: the paper in its order, the saved answers and the clock. */
 export function useMyAttempt(attemptId: string | undefined, { watch = false }: { watch?: boolean } = {}) {
+  const { client } = useAttemptTaker();
   return useQuery({
     queryKey: examAttemptKeys.detail(attemptId ?? ""),
-    queryFn: ({ signal }) => examAttemptsApi.attempt(attemptId ?? "", signal),
+    queryFn: ({ signal }) => client.attempt(attemptId ?? "", signal),
     enabled: Boolean(attemptId),
     // The paper is the taker's working copy; a refetch on focus would count as reading it again
     // while the page holds unsaved edits.
@@ -34,9 +36,10 @@ export function useMyAttempt(attemptId: string | undefined, { watch = false }: {
  * release and with the round closing, so opening the page always asks again.
  */
 export function useMyResult(attemptId: string, { enabled = true }: { enabled?: boolean } = {}) {
+  const { client } = useAttemptTaker();
   return useQuery({
     queryKey: examAttemptKeys.result(attemptId),
-    queryFn: ({ signal }) => examAttemptsApi.result(attemptId, signal),
+    queryFn: ({ signal }) => client.result(attemptId, signal),
     enabled,
     refetchOnMount: "always",
   });
@@ -53,18 +56,20 @@ export function useStartAttempt() {
 }
 
 export function useSaveAnswers() {
+  const { client } = useAttemptTaker();
   return useMutation({
     mutationFn: (input: { attemptId: string; answers: AnswerRequest[] }) =>
-      examAttemptsApi.saveAnswers(input.attemptId, input.answers),
+      client.saveAnswers(input.attemptId, input.answers),
   });
 }
 
 /** The answer is the attempt's leave count and state: a leave at the limit hands the paper in. */
 export function useRecordLeaves() {
+  const { client } = useAttemptTaker();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: { attemptId: string; leaves: LeaveRequest[] }) =>
-      examAttemptsApi.recordLeaves(input.attemptId, input.leaves),
+      client.recordLeaves(input.attemptId, input.leaves),
     onSuccess: (state, input) =>
       queryClient.setQueryData<AttemptView>(examAttemptKeys.detail(input.attemptId), (view) =>
         view
@@ -81,26 +86,28 @@ export function useRecordLeaves() {
   });
 }
 
-/** A hand-in ends the attempt: the paper, the assignment and the lists all move. */
+/** A hand-in ends the attempt: the paper, the assignment (or the link) and the lists all move. */
 export function useHandIn() {
+  const { client, listsKey } = useAttemptTaker();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: { attemptId: string; answers: AnswerRequest[] }) =>
-      examAttemptsApi.handIn(input.attemptId, input.answers),
+      client.handIn(input.attemptId, input.answers),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: examAttemptKeys.all }),
-        queryClient.invalidateQueries({ queryKey: examRoundsKeys.all }),
+        queryClient.invalidateQueries({ queryKey: listsKey }),
       ]),
   });
 }
 
 /** After the server says the paper is over (a refusal, a leave at the limit): read everything again. */
 export function useRefreshAttempt() {
+  const { listsKey } = useAttemptTaker();
   const queryClient = useQueryClient();
   return (attemptId: string) =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: examAttemptKeys.detail(attemptId) }),
-      queryClient.invalidateQueries({ queryKey: examRoundsKeys.all }),
+      queryClient.invalidateQueries({ queryKey: listsKey }),
     ]);
 }

@@ -946,7 +946,7 @@
     "shareReplace": "更换链接",
     "shareReplaceConfirm": "立即更换",
     "shareReplaceCancel": "保持不变",
-    "shareReplaceNote": "旧链接将失效。已完成的答卷会保留。",
+    "shareReplaceNote": "新的人将无法再用旧链接进入。已提交和正在作答的试卷都会保留。",
     "shareFailed": "无法保存更改，请重试。",
     "via": {
       "guest": "访客",
@@ -959,7 +959,9 @@
     "releaseImpact": "所选学生将按本次作业的发布规则看到结果，作答内容保持不变。",
     "closeImpact": "学生将无法再开始或提交，本次布置无法重新开放。仍有学生作答时无法结束。",
     "cancelImpact": "学生将无法再作答，也看不到成绩。本次布置无法重新开放；已提交的作答会保留。",
-    "archiveImpact": "本次布置将移入归档，之后无法修改。已提交的作答和已发布的成绩会保留。"
+    "archiveImpact": "本次布置将移入归档，之后无法修改。已提交的作答和已发布的成绩会保留。",
+    "shareGuestAttempts": "没有账号的访客可以换一个浏览器重新作答，因此次数限制只对已登录的人完全有效。",
+    "shareLoadFailed": "无法加载链接。请关闭后重新打开。"
   },
   "exams": {
     "title": "试卷",
