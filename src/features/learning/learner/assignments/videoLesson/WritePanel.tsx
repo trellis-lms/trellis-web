@@ -49,7 +49,7 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
       </div>
       {isMarked ? (
         <div className={ACTION_BAR_CLASS}>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button
               variant="secondary"
               icon={<Icon icon={RotateCcw} size="sm" />}
@@ -61,7 +61,7 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
             />
             <Button
               variant="primary"
-              className="flex-1"
+              className="flex-1 sm:min-w-56 sm:flex-none"
               icon={<Icon icon={ArrowRight} size="sm" />}
               label={t("continue")}
               onClick={onNext}

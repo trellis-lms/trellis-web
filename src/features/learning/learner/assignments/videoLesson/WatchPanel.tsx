@@ -12,7 +12,7 @@ import { useLatest } from "@/shared/hooks/useLatest";
 import { ArrowRight, CircleCheck, Pause, Play, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import type { LessonAudio } from "./useLessonAudio";
-import { ACTION_BAR_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
+import { ACTION_BAR_CLASS, MAIN_ACTION_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
 
 type Props = {
   lesson: VideoLessonDraft;
@@ -101,10 +101,10 @@ export function WatchPanel({ lesson, progress, player, audio, onWatched, onStart
       </ol>
       <div className={ACTION_BAR_CLASS}>
         {isDone ? (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button
               variant="primary"
-              className="flex-1"
+              className="flex-1 sm:min-w-56 sm:flex-none"
               icon={<Icon icon={ArrowRight} size="sm" />}
               label={t("nextStep")}
               onClick={onNextStep}
@@ -123,7 +123,7 @@ export function WatchPanel({ lesson, progress, player, audio, onWatched, onStart
         ) : isPlaying ? (
           <Button
             variant="secondary"
-            width="100%"
+            className={MAIN_ACTION_CLASS}
             icon={<Icon icon={Pause} size="sm" />}
             label={t("watch.pause")}
             onClick={player.controls.pause}
@@ -131,7 +131,7 @@ export function WatchPanel({ lesson, progress, player, audio, onWatched, onStart
         ) : (
           <Button
             variant="primary"
-            width="100%"
+            className={MAIN_ACTION_CLASS}
             isDisabled={!isReady}
             icon={<Icon icon={Play} size="sm" />}
             label={t(progress?.watchedCueIndexes.length ? "watch.resume" : "watch.start")}

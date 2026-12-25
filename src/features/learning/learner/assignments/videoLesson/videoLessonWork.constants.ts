@@ -21,3 +21,6 @@ export const PANEL_CLASS = "min-w-0 rounded-card border border-border bg-surface
  */
 export const ACTION_BAR_CLASS =
   "sticky bottom-0 z-sticky mt-auto flex flex-col gap-3 rounded-b-card border-t border-border bg-surface p-4 lg:static";
+
+/** The width of the thumb bar on a phone; on wider screens a button only as long as it needs. */
+export const MAIN_ACTION_CLASS = "w-full sm:w-auto sm:min-w-56 sm:self-center";

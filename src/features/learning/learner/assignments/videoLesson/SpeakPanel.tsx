@@ -20,6 +20,7 @@ import { SentenceTools } from "./SentenceTools";
 import type { LessonAudio } from "./useLessonAudio";
 import {
   ACTION_BAR_CLASS,
+  MAIN_ACTION_CLASS,
   ALTERNATE_GAP_MS,
   LESSON_KEYS,
   PANEL_CLASS,
@@ -176,7 +177,7 @@ export function SpeakPanel({
           <Button
             variant="destructive"
             size="lg"
-            width="100%"
+            className={MAIN_ACTION_CLASS}
             icon={<Icon icon={Square} size="sm" />}
             label={t("stop", { time: formatMs(recorder.elapsedMs) })}
             onClick={recorder.stop}
@@ -201,7 +202,7 @@ export function SpeakPanel({
             <Button
               variant="primary"
               size="lg"
-              width="100%"
+              className={MAIN_ACTION_CLASS}
               icon={<Icon icon={Mic} size="sm" />}
               label={t("record")}
               onClick={() => void recorder.start()}
