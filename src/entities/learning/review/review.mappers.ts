@@ -84,7 +84,11 @@ export const WIRE_CARD_TYPES = Object.fromEntries(
   Object.entries(CARD_TYPES).map(([wire, app]) => [app, wire]),
 ) as Record<ReviewCardType, WireReviewCard["cardType"]>;
 
-const DECKS: Record<WireDeck["kind"], DeckKind> = { OWN: DECK_KINDS.OWN, VIDEO: DECK_KINDS.VIDEO };
+const DECKS: Record<WireDeck["kind"], DeckKind> = {
+  OWN: DECK_KINDS.OWN,
+  VIDEO: DECK_KINDS.VIDEO,
+  LESSON: DECK_KINDS.LESSON,
+};
 
 const TOPIC_CHOICE: Record<WireReviewCard["topicChoice"], TopicChoice> = {
   AUTOMATIC: TOPIC_CHOICES.AUTOMATIC,

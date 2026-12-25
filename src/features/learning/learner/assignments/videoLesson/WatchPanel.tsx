@@ -5,17 +5,17 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { VIDEO_STEPS } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { isSentenceDone, isStepDone } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type { useYouTubePlayer } from "@/features/learning/learner/video/hooks/useYouTubePlayer";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 import { useLatest } from "@/shared/hooks/useLatest";
-import { ArrowRight, Pause, Play, Volume2 } from "@/ui/icons/lucide";
+import { ArrowRight, CircleCheck, Pause, Play, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import type { LessonAudio } from "./useLessonAudio";
 import { ACTION_BAR_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
 
 type Props = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   progress: VideoProgress | undefined;
   player: ReturnType<typeof useYouTubePlayer>;
   audio: LessonAudio;
@@ -84,7 +84,14 @@ export function WatchPanel({ lesson, progress, player, audio, onWatched, onStart
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1.5 pt-1 font-mono text-xs text-fg-muted">
-                  <Icon icon={Volume2} size="xsm" />
+                  {isSentenceDone(VIDEO_STEPS.WATCH, index, progress) ? (
+                    <>
+                      <Icon icon={CircleCheck} size="xsm" color="success" />
+                      <span className="sr-only">{t("watched")}</span>
+                    </>
+                  ) : (
+                    <Icon icon={Volume2} size="xsm" />
+                  )}
                   {formatMs(cue.startMs)}
                 </span>
               </button>

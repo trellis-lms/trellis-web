@@ -269,9 +269,15 @@
   },
   "student": {
     "title": "布置的作业",
-    "intro": "老师布置给你的考试。",
-    "emptyTitle": "暂时没有考试",
-    "emptyNote": "老师布置考试后会显示在这里。",
+    "intro": "老师布置给你的考试和视频课。",
+    "emptyTitle": "暂时没有作业",
+    "emptyNote": "老师布置作业后会显示在这里。",
+    "kinds": {
+      "EXAM": "考试",
+      "VIDEO": "视频课"
+    },
+    "videoFinished": "已完成",
+    "finishedAt": "完成于 {date}",
     "myClasses": "我的班级",
     "sections": {
       "toDo": "待完成",

@@ -92,13 +92,15 @@
       "noCaptions": "Video này chưa có phụ đề.",
       "languageUnavailable": "Video này không có phụ đề bằng ngôn ngữ bạn chọn.",
       "videoUnavailable": "Video này ở chế độ riêng tư hoặc đã bị xóa.",
-      "notEmbeddable": "Chủ video không cho phát ở trang khác."
+      "notEmbeddable": "Chủ video không cho phát ở trang khác.",
+      "serviceDown": "Hiện chưa lấy được phụ đề của video này."
     },
     "nextSteps": {
       "noCaptions": "Thả file phụ đề hoặc file video vào ô bên dưới để tiếp tục.",
       "languageUnavailable": "Chọn một ngôn ngữ có sẵn, hoặc thả file phụ đề của bạn vào ô bên dưới.",
       "videoUnavailable": "Hãy dán link một video khác.",
-      "notEmbeddable": "Học sinh sẽ không xem được video này. Hãy dán link một video khác."
+      "notEmbeddable": "Học sinh sẽ không xem được video này. Hãy dán link một video khác.",
+      "serviceDown": "Thử lại sau vài phút, hoặc thả tệp phụ đề vào ô bên dưới."
     },
     "or": "hoặc",
     "files": "Tải file từ máy",
@@ -135,7 +137,11 @@
     "keyCount": "{count} câu chính",
     "wordCount": "{count} từ",
     "draftsTitle": "Đang soạn dở",
-    "editedAt": "Sửa lần cuối {at}"
+    "editedAt": "Sửa lần cuối {at}",
+    "captionFile": "Dùng tệp phụ đề của bạn",
+    "captionFileHint": "Dán đường dẫn video ở trên rồi chọn tệp .vtt hoặc .srt.",
+    "captionFilePlaceholder": "Thả tệp phụ đề vào đây",
+    "stayNote": "Phụ đề thường có sau vài giây. Hãy giữ trang này mở."
   },
   "editor": {
     "titleNew": "Xem lại bài",
@@ -232,6 +238,19 @@
     "missing": {
       "title": "Bài cần có tên.",
       "keys": "Chọn ít nhất một câu chính."
+    },
+    "saveFailed": "Chưa lưu được bản nháp. Đang thử lại…",
+    "conflictTitle": "Bài học đã được sửa ở nơi khác",
+    "conflictNote": "Thay đổi mới của bạn trên trang này chưa được lưu. Tải lại để làm tiếp từ bản mới nhất.",
+    "reload": "Tải lại",
+    "meanings": {
+      "working": "Đang dịch nghĩa các câu… {done}/{total}",
+      "waiting": "Đang dịch nghĩa các câu…",
+      "download": "Trình duyệt cần tải gói ngôn ngữ để dịch nghĩa các câu.",
+      "downloadAction": "Tải và dịch",
+      "downloading": "Đang tải gói ngôn ngữ… {percent}%",
+      "failed": "Chưa dịch được nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu.",
+      "retry": "Dịch lại"
     }
   },
   "errors": {
@@ -240,7 +259,17 @@
     "required": "Hãy nhập tên bài học, chọn ít nhất một câu chính và điền nghĩa cho mọi từ. Khi giao bài, hãy chọn lớp và ít nhất một bước.",
     "duration": "Hạn hoàn thành phải sau thời điểm mở.",
     "conflict": "Dữ liệu vừa thay đổi trong lúc bạn sửa. Hãy tải lại trang rồi thử lại.",
-    "failure": "Lưu không thành công. Nội dung bạn nhập vẫn còn; hãy thử lại."
+    "failure": "Lưu không thành công. Nội dung bạn nhập vẫn còn; hãy thử lại.",
+    "notSaved": "Hãy lưu bài học trước khi giao.",
+    "embedRefused": "Chủ video không cho phát ở trang khác nên không giao được bài này.",
+    "classArchived": "Có lớp đã lưu trữ nên không giao được.",
+    "alreadyGiven": "Có lớp đang làm bài này rồi.",
+    "alreadyGivenTo": "{classes} đang làm bài này, hạn {due}. Bỏ chọn lớp đó hoặc chờ qua hạn rồi giao lại.",
+    "quizNotUsable": "Bài thi đã chọn không còn dùng được cho mọi lớp. Hãy chọn lại.",
+    "notOpen": "Bài này chưa mở.",
+    "allFinished": "Mọi học sinh đã làm xong nên không cần nhắc.",
+    "studentFinished": "Có học sinh vừa làm xong. Tải lại danh sách rồi nhắc lại.",
+    "studentGone": "Có học sinh không còn trong lớp. Tải lại danh sách rồi nhắc lại."
   },
   "assign": {
     "title": "Giao bài học",
@@ -335,7 +364,8 @@
       "untouched": "Chưa luyện",
       "savedWords": "Từ đã lưu:",
       "audioNote": "Bản ghi âm chỉ nằm trên máy của học sinh. Bạn thấy kết quả học sinh tự chấm.",
-      "toLearner": "Xem hồ sơ học sinh"
+      "toLearner": "Xem hồ sơ học sinh",
+      "savedWordCount": "{count} từ"
     },
     "weak": {
       "title": "Câu cả lớp còn yếu",
@@ -364,7 +394,11 @@
     "draftTitle": "Bài này còn là bản nháp",
     "draftNote": "Xem lại và lưu bài, rồi bạn giao được cho lớp.",
     "pinnedNote": "Lớp này làm bản trước khi bạn sửa bài. Bản mới dùng cho lần giao sau.",
-    "quizMissed": "Không nộp đề"
+    "quizMissed": "Không nộp đề",
+    "stepsColumn": "Các bước",
+    "finishedOn": "Xong ngày {date}",
+    "formerMember": "Đã rời lớp",
+    "startedNote": "Đã bắt đầu"
   },
   "student": {
     "playerLabel": "Video bài học",
@@ -378,7 +412,9 @@
     "overdue": "Hạn {date}. Bạn vẫn làm được, bài sẽ ghi nộp muộn.",
     "completedBadge": "Đã hoàn thành",
     "upcomingTitle": "Bài học chưa mở",
-    "upcomingNote": "Bài mở lúc {date}, {left}. Trong lúc chờ, bạn xem trước từ vựng nhé.",
+    "upcomingNote": "Bài mở lúc {date}, {left}.",
+    "upcomingWithWords": "Bài mở lúc {date}, {left}. Trong lúc chờ, bạn xem trước từ vựng nhé.",
+    "quizAtEnd": "cuối bài có đề “{name}”",
     "stepsLabel": "Các bước của bài học",
     "stepDone": "đã xong",
     "wordsTab": "Từ vựng",
@@ -437,7 +473,7 @@
       "dictation": "Nghe chép",
       "words": "Từ đã lưu",
       "reviewTitle": "{count} câu sẽ quay lại trong Ôn theo flashcard",
-      "reviewNote": "Đây là những câu bạn thấy khó hoặc chép chưa đúng.",
+      "reviewNote": "Đây là những câu bạn thấy khó hoặc chép sai nhiều.",
       "allGood": "Bạn không vướng câu nào.",
       "openQuiz": "Làm đề thi",
       "toAssignments": "Về bài được giao",
@@ -448,7 +484,10 @@
     },
     "playVideo": "Phát video",
     "lateBadge": "Nộp muộn",
-    "quizMissedBadge": "Thiếu đề"
+    "quizMissedBadge": "Thiếu đề",
+    "unsaved": "{count, plural, other {# việc}} chưa lưu. Đang gửi lại, hãy giữ trang này mở.",
+    "unsavedOffline": "Mất kết nối. {count, plural, other {# việc}} sẽ được lưu khi có mạng lại, hãy giữ trang này mở.",
+    "refused": "Có một câu không lưu được. Hãy làm lại câu đó."
   },
   "classSection": {
     "title": "Bài học video",
@@ -462,5 +501,11 @@
     "hoursLeft": "còn {count, plural, =0 {chưa đầy 1} other {#}} giờ",
     "daysPast": "đã qua {count} ngày",
     "hoursPast": "đã qua {count, plural, =0 {chưa đầy 1} other {#}} giờ"
+  },
+  "live": {
+    "loading": "Đang tải",
+    "loadFailed": "Chưa tải được dữ liệu",
+    "retry": "Thử lại",
+    "someone": "Học sinh"
   }
 }

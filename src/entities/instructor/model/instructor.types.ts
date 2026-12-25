@@ -1,3 +1,4 @@
+import type { VideoLessonError } from "../videoLessons/videoLessons.constants";
 import type { MistakeRetry } from "@/entities/learning/mistakes/mistakes.types";
 import type { SelfStudyRun, SelfStudySet } from "@/entities/learning/selfStudy/selfStudy.types";
 import type { InboxRead } from "../inbox/inbox.types";
@@ -28,7 +29,8 @@ export type InstructorError =
   | (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS]
   | QuestionAuthoringError
   | GradingError
-  | SessionError;
+  | SessionError
+  | VideoLessonError;
 export type InstructorOutcome = (typeof INSTRUCTOR_OUTCOMES)[keyof typeof INSTRUCTOR_OUTCOMES];
 export type InstructorScope = (typeof INSTRUCTOR_SCOPES)[keyof typeof INSTRUCTOR_SCOPES];
 import type { QuestionFamily } from "../questions/questionFamily.types";

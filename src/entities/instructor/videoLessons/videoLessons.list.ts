@@ -52,6 +52,76 @@ export type LessonListItem = {
   classNames: string[];
 };
 
+/** What a card of the list shows, wherever the lesson is kept. */
+export type LessonCardItem = {
+  id: string;
+  /** Empty until the teacher names the lesson. */
+  title: string;
+  videoId: string;
+  durationSeconds: number;
+  channel: string;
+  isUpload?: boolean;
+  language: string;
+  sentenceCount: number;
+  wordCount: number;
+  updatedAt?: string | undefined;
+  status: LessonStatus;
+  completed: number;
+  students: number;
+  overdue: number;
+  dueAt?: string | undefined;
+  classNames: readonly string[];
+};
+
+export function lessonCardItem(item: LessonListItem): LessonCardItem {
+  const { lesson, figures } = item;
+  return {
+    id: lesson.id,
+    title: lesson.title,
+    videoId: lesson.videoId,
+    durationSeconds: lesson.durationSeconds,
+    channel: lesson.channel,
+    isUpload: lesson.uploadName !== undefined,
+    language: lesson.language,
+    sentenceCount: lesson.keyCueIndexes.length,
+    wordCount: lesson.vocabulary.length,
+    updatedAt: lesson.updatedAt,
+    status: item.status,
+    completed: figures.completed,
+    students: figures.students,
+    overdue: item.overdue,
+    dueAt: item.current?.dueAt,
+    classNames: item.classNames,
+  };
+}
+
+export type LessonTotalFigures = {
+  lessons: number;
+  active: number;
+  overdue: number;
+  /** Whole percent of assigned students who finished, or undefined when nobody was assigned. */
+  completionRate: number | undefined;
+};
+
+const PERCENT = 100;
+
+export function lessonTotals(items: readonly LessonListItem[]): LessonTotalFigures {
+  const sum = (pick: (item: LessonListItem) => number) =>
+    items.reduce((total, item) => total + pick(item), 0);
+  const students = sum((item) => item.figures.students);
+  return {
+    lessons: items.length,
+    active: items.filter((item) => item.status === LESSON_STATUSES.ACTIVE).length,
+    overdue: sum((item) => item.overdue),
+    completionRate: students
+      ? Math.round((sum((item) => item.figures.completed) / students) * PERCENT)
+      : undefined,
+  };
+}
+
+export const isLessonFilterOn = (filter: LessonFilter) =>
+  filter.query.trim() !== "" || filter.status !== LESSON_FILTER_ALL || filter.language !== LESSON_FILTER_ALL;
+
 export function lessonListItems(model: InstructorModel, ownerId: string, nowIso: string): LessonListItem[] {
   const now = Date.parse(nowIso);
   return model.videoLessons

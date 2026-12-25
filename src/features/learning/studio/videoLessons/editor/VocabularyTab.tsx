@@ -6,8 +6,8 @@ import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import { VIDEO_LESSON_LIMITS as LIMITS } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { newWordId, suggestVocabulary } from "@/entities/instructor/videoLessons/videoLessons.drafts";
+import type { TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
-import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { Pencil, Play, Plus, Sparkles, Trash2 } from "@/ui/icons/lucide";
 import { WordForm } from "./WordForm";
 
@@ -15,16 +15,18 @@ const NEW_WORD = "new";
 
 type Props = {
   content: VideoLessonDraft;
+  /** Words of this video with their meanings, to suggest from; absent when nobody knows any. */
+  glossary?: TranscriptView["glossary"] | undefined;
   onChange: (content: VideoLessonDraft) => void;
   onPlay: (index: number) => void;
 };
 
 /** The words to learn. Suggestions are already in the list: drop what is not needed, add what is missing. */
-export function VocabularyTab({ content, onChange, onPlay }: Props) {
+export function VocabularyTab({ content, glossary, onChange, onPlay }: Props) {
   const t = useTranslations("videoLessons.editor"),
     locale = useLocale() as Locale;
   const [editing, setEditing] = useState<string | null>(null);
-  const suggestions = suggestVocabulary(content, findVideoFixture(content.videoId)?.glossary ?? {}, locale);
+  const suggestions = glossary ? suggestVocabulary(content, glossary, locale) : [];
   const isFull = content.vocabulary.length >= LIMITS.WORDS;
   const setWords = (vocabulary: VideoLessonDraft["vocabulary"]) => onChange({ ...content, vocabulary });
 

@@ -19,7 +19,7 @@ import { formatDateTime, formatList } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronRight, Send } from "@/ui/icons/lucide";
 import { RoundStateBadge } from "./RoundStateBadge";
-import { useAllPages } from "./useAllPages";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useRoundErrorText } from "./useRoundErrorText";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";

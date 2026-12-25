@@ -72,6 +72,8 @@ function convert(text: string, language: string): string {
 }
 
 export function withReading(draft: VideoLessonDraft, reading: ReadingStyle): VideoLessonDraft {
+  // Stored lines carry both styles; the sample dictionary has nothing to add.
+  if (draft.isStored) return { ...draft, reading };
   return {
     ...draft,
     reading,

@@ -33,4 +33,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.REVIEW]: [],
   // Nor here: mocked rounds live in the sample store the round screens read.
   [MOCK_DOMAIN.ROUNDS]: [],
+  [MOCK_DOMAIN.VIDEO_LESSONS]: [],
 };

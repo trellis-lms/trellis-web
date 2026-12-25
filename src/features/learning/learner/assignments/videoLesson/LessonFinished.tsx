@@ -4,9 +4,8 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import { dictationAverage, isSentenceWeak } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ChevronRight, CircleAlert, CircleCheck, FileText, RotateCcw } from "@/ui/icons/lucide";
@@ -20,10 +19,10 @@ const RATING_COUNT = 3;
 const WORDS_SHOWN = 4;
 
 type Props = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   progress: VideoProgress | undefined;
   /** The exam without this student's paper, or undefined when there is none. */
-  quiz: AssessmentSession | undefined;
+  quiz: { id: string; name: string } | undefined;
   /** That exam is over, so it can no longer be handed in. */
   isQuizMissed: boolean;
   /** Opens the first sentence worth another go, at its position in the lesson. */
@@ -62,7 +61,9 @@ export function LessonFinished({
       value: String(ratings.filter((item) => item === rating).length),
     })),
     { label: t("dictation"), value: average === undefined ? NO_VALUE : `${Math.round(average)}%` },
-    { label: t("words"), value: `${savedIds.length}/${lesson.vocabulary.length}` },
+    ...(lesson.vocabulary.length
+      ? [{ label: t("words"), value: `${savedIds.length}/${lesson.vocabulary.length}` }]
+      : []),
   ];
   return (
     <section className={cn(PANEL_CLASS, "flex flex-col")} aria-labelledby="lesson-finished">
@@ -79,18 +80,22 @@ export function LessonFinished({
             {t(quiz ? "titleQuiz" : "title")}
           </h2>
           <p className="mt-1 text-sm">
-            {quiz ? t(isQuizMissed ? "noteQuizMissed" : "noteQuiz", { name: quiz.settings.name }) : t("note")}
+            {quiz ? t(isQuizMissed ? "noteQuizMissed" : "noteQuiz", { name: quiz.name }) : t("note")}
           </p>
         </div>
       </header>
-      <dl className="grid grid-cols-6 gap-2 p-4 sm:grid-cols-5">
+      <dl className="grid grid-cols-6 gap-2 p-4 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
         {figures.map((figure, index) => (
           <div
             key={figure.label}
             className={cn(
               "flex flex-col-reverse items-center rounded-control bg-surface-sunken px-2 py-3 text-center sm:col-span-1",
-              // On a phone: the three ratings in one row, the two totals filling the next.
-              index < RATING_COUNT ? "col-span-2" : "col-span-3",
+              // On a phone: the three ratings in one row, the totals filling the next.
+              index < RATING_COUNT
+                ? "col-span-2"
+                : figures.length - RATING_COUNT > 1
+                  ? "col-span-3"
+                  : "col-span-6",
             )}
           >
             <dt className="mt-1 text-xs text-fg-muted">{figure.label}</dt>

@@ -24,7 +24,7 @@ import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ArrowLeft } from "@/ui/icons/lucide";
 import { NO_LOCKS, RoundSettingsFields } from "./RoundSettingsFields";
-import { useAllPages } from "./useAllPages";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useRoundErrorText } from "./useRoundErrorText";
 
 const KEY_SCOPE = "exam-round:create";

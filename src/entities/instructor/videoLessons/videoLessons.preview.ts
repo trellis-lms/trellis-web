@@ -8,6 +8,7 @@ import type { InstructorActor, InstructorModel, InstructorResult } from "../mode
 import {
   VIDEO_ASSIGNMENT_ID_PREFIX,
   VIDEO_LESSON_ACTIONS as A,
+  VIDEO_LESSON_ERRORS,
   VIDEO_LESSON_ID_PREFIX,
   VIDEO_LESSON_LIMITS as LIMITS,
   VIDEO_PROGRESS_ACTIONS as PA,
@@ -28,6 +29,7 @@ import {
   quizCandidates,
 } from "./videoLessons.selectors";
 import type {
+  VideoAssignment,
   VideoLessonCommand,
   VideoLesson,
   VideoLessonDraft,
@@ -215,6 +217,11 @@ export function applyVideoLessonCommand(
   )
     return { ok: false, error: E.REQUIRED };
   if (due <= opens) return { ok: false, error: E.DURATION };
+  const isOpenFor = (item: VideoAssignment) =>
+    item.lessonId === lesson.id &&
+    Date.parse(item.dueAt) > Date.parse(now) &&
+    item.cohortIds.some((id) => command.cohortIds.includes(id));
+  if (model.videoAssignments.some(isOpenFor)) return { ok: false, error: VIDEO_LESSON_ERRORS.ALREADY_GIVEN };
   // The quiz must reach every assigned class, or some students could never finish the lesson.
   if (
     command.quizSessionId &&

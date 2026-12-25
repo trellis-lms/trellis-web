@@ -48,8 +48,20 @@ export function needsHostedCaptions(capabilities: StudyCapabilities): boolean {
 }
 
 let detected: StudyCapabilities | undefined;
+const listeners = new Set<() => void>();
 
-/** Reads the browser once; the answers cannot change while the page is open. */
+export function subscribeToCapabilities(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** For a browser that declares a translator which turns out not to answer. */
+export function translateOnServerInstead(): void {
+  detected = { ...detectStudyCapabilities(), translation: TRANSLATION_SOURCES.SERVER };
+  listeners.forEach((listener) => listener());
+}
+
+/** Reads the browser once; only a translator found not to answer changes this later. */
 export function detectStudyCapabilities(): StudyCapabilities {
   if (typeof window === "undefined") return UNDETECTED_CAPABILITIES;
   detected ??= {

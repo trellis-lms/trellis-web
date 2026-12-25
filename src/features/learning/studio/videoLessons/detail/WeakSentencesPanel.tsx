@@ -5,7 +5,7 @@ import {
   weakSentences,
   type SentenceFigures,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 import { PANEL_CLASS, WEAK_SENTENCES_SHOWN } from "./videoLessonDetail.constants";
 
@@ -16,7 +16,7 @@ export function WeakSentencesPanel({
   lesson,
   figures,
 }: {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   figures: readonly SentenceFigures[];
 }) {
   const t = useTranslations("videoLessons.detail.weak");

@@ -91,7 +91,8 @@
     "sessionEligibility": "A selected learner is no longer eligible. Refresh and review the audience.",
     "sessionSelection": "Selection is empty, duplicated or stale. Review the visible rows.",
     "sessionResult": "A selected result is provisional, unavailable or has no permitted disclosure.",
-    "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work."
+    "sessionUnfinished": "Finish grading and release eligible results before archiving. Open Results to review outstanding work.",
+    "alreadyGiven": "A class is already working on this lesson."
   },
   "cancel": "Cancel",
   "versions": {

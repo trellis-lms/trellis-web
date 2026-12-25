@@ -23,7 +23,7 @@ export function LookupFailureBanner({
       <Banner
         status={FAILURE_STATUS}
         title={
-          failure.reason === LOOKUP_FAILURES.LANGUAGE_MISSING
+          failure.reason === LOOKUP_FAILURES.LANGUAGE_MISSING && failure.languages.length
             ? t("captionLanguages", {
                 languages: formatList(
                   failure.languages.map((value) => formatLanguage(value, locale)),

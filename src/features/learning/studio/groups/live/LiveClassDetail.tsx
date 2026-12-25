@@ -12,6 +12,7 @@ import { archiveBlockersOf } from "@/entities/classes/classes.mappers";
 import { useArchiveClass, useRestoreClass, useTeachingClass } from "@/entities/classes/classes.queries";
 import type { ClassView } from "@/entities/classes/classes.types";
 import { tileTone } from "@/features/learning/shared/tileTone";
+import { isVideoLessonsMocked } from "@/mocks/domains";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
@@ -22,6 +23,7 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Archive, ArrowLeft, PenLine, RotateCcw } from "@/ui/icons/lucide";
 import { LiveClassInvites } from "./LiveClassInvites";
 import { LiveClassRoster } from "./LiveClassRoster";
+import { LiveClassVideoLessons } from "./LiveClassVideoLessons";
 
 const ACTIONS = { ARCHIVE: "archive", RESTORE: "restore" } as const;
 type Action = (typeof ACTIONS)[keyof typeof ACTIONS];
@@ -145,6 +147,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <LiveClassRoster teachingClass={teachingClass} />
+          {isVideoLessonsMocked() ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
         </div>
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
           <LiveClassInvites teachingClass={teachingClass} />

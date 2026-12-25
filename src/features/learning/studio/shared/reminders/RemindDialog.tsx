@@ -11,14 +11,16 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 
+/** Whether it went through and, when it is known, why not. */
+type RemindResult = { ok: boolean; reason?: string };
+
 type Props = {
   students: readonly { id: string; name: string }[];
   /** What the message box starts with. */
   message: string;
   /** Reminders already sent for the same work, oldest first. */
   sent: readonly Reminder[] | undefined;
-  /** Sends it; answers whether it went through. */
-  onSend: (reminder: Pick<Reminder, "studentIds" | "text">) => boolean | Promise<boolean>;
+  onSend: (reminder: Pick<Reminder, "studentIds" | "text">) => RemindResult | Promise<RemindResult>;
   onClose: () => void;
 };
 
@@ -33,10 +35,10 @@ export function RemindDialog({ students, message, sent, onSend, onClose }: Props
 
   async function send() {
     setSending(true);
-    const isSent = await onSend({ studentIds: students.map((student) => student.id), text });
+    const { ok, reason } = await onSend({ studentIds: students.map((student) => student.id), text });
     setSending(false);
-    if (!isSent) {
-      showToast({ body: t("failed", { count: students.length }), tone: TOAST_TONES.ERROR });
+    if (!ok) {
+      showToast({ body: reason ?? t("failed", { count: students.length }), tone: TOAST_TONES.ERROR });
       return;
     }
     showToast({ body: t("sent", { count: students.length }) });

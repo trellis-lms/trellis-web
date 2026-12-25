@@ -46,7 +46,7 @@ const lengthFlag = (text: string, language: string): CueFlag | undefined =>
 function cueWithText(draft: VideoLessonDraft, cue: TranscriptSegment, text: string): TranscriptSegment {
   const { words: _words, pieces, ...rest } = cue;
   if (text === cue.text) return cue;
-  if (!pieces) return { ...rest, text };
+  if (!pieces || draft.isStored) return { ...rest, text };
   if (isChineseLesson(draft.language)) return { ...rest, text, pieces: piecesOf(text, draft.reading) };
   return draft.language === CONTENT_LANGUAGES.EN
     ? { ...rest, text, pieces: ipaPieces(text) }

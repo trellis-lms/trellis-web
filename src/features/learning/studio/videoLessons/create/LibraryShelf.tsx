@@ -2,11 +2,11 @@
 import { useLocale } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import { lessonFromView, libraryVideos } from "@/entities/instructor/videoLessons/videoLessons.lookup";
-import type { VideoLesson, VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
-import { VideoShelf } from "./VideoShelf";
+import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
+import { VideoShelf, type DraftItem } from "./VideoShelf";
 
 type Props = {
-  drafts: readonly VideoLesson[];
+  drafts: readonly DraftItem[];
   isBusy: boolean;
   onReady: (draft: VideoLessonDraft) => void;
 };

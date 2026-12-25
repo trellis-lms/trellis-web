@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import type { SentenceFigures } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 import { cn } from "@/ui/lib/cn";
 import { PANEL_CLASS } from "./videoLessonDetail.constants";
 
 type SentencesProps = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   /** Absent while the lesson has not been given to a class: the content reads alone. */
   figures?: readonly SentenceFigures[];
   className?: string;
@@ -54,9 +54,9 @@ export function LessonSentences({ lesson, figures, className }: SentencesProps) 
 }
 
 type WordsProps = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   /** How many students of the assignment saved each word, by word id. */
-  savedCounts?: ReadonlyMap<string, number>;
+  savedCounts?: ReadonlyMap<string, number> | undefined;
   className?: string;
 };
 

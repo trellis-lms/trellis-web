@@ -12,7 +12,7 @@ import { ROUND_AUDIENCES } from "@/entities/examRounds/examRounds.constants";
 import type { RoundForm } from "@/entities/examRounds/examRounds.form";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { X } from "@/ui/icons/lucide";
-import { useAllPages } from "./useAllPages";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 

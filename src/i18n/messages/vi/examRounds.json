@@ -269,9 +269,15 @@
   },
   "student": {
     "title": "Bài được giao",
-    "intro": "Những đề giáo viên giao cho bạn.",
-    "emptyTitle": "Bạn chưa có đề nào",
-    "emptyNote": "Khi giáo viên giao đề, đề sẽ hiện ở đây.",
+    "intro": "Đề thi và bài học video giáo viên giao cho bạn.",
+    "emptyTitle": "Bạn chưa có bài nào",
+    "emptyNote": "Khi giáo viên giao bài, bài sẽ hiện ở đây.",
+    "kinds": {
+      "EXAM": "Đề thi",
+      "VIDEO": "Bài học video"
+    },
+    "videoFinished": "Đã hoàn thành",
+    "finishedAt": "Xong lúc {date}",
     "myClasses": "Lớp của tôi",
     "sections": {
       "toDo": "Cần làm",
