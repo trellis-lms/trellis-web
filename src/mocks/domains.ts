@@ -17,6 +17,8 @@ export const MOCK_DOMAIN = {
   CAPTION_SOURCES: "captionSources",
   /** Classes, invite codes and rosters. Mocked, they live in the sample store the class screens read. */
   CLASSES: "classes",
+  /** A student's own practice sets. Mocked, they live in the sample store. */
+  PRACTICE: "practice",
   /** Stored pictures. Mocked, the bytes stay in this page's memory. */
   MEDIA: "media",
   /** Saved words, sentence cards and their review. Mocked, they live in the sample store. */
@@ -67,6 +69,11 @@ export function isRoundsMocked(domains: ReadonlySet<MockDomain> = mockedDomains(
 /** A live room plays a real exam with a real class, so either one mocked keeps rooms on sample data. */
 export function isLiveChallengeMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return isClassesMocked(domains) || isAssessmentMocked(domains);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isPracticeMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.PRACTICE) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */

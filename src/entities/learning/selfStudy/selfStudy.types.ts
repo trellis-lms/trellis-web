@@ -1,8 +1,22 @@
+import type { components } from "@/shared/api/generated/openapi";
 import type { QUESTION_STATES } from "./selfStudy.constants";
+
+type Schemas = components["schemas"];
+export type PracticeSetListItem = Schemas["PracticeSetListItemView"];
+export type PracticeSetPage = Schemas["PracticeSetPage"];
+export type PracticeSetView = Schemas["PracticeSetView"];
+export type PracticeSetBody = Schemas["PracticeSetRequest"];
+export type PracticeSummary = Schemas["PracticeSummaryView"];
+export type PracticeProgress = Schemas["PracticeProgressView"];
+export type PracticeRunBody = Schemas["PracticeRunRequest"];
+export type PracticeRun = Schemas["PracticeRunView"];
 
 export type QuestionState = (typeof QUESTION_STATES)[keyof typeof QUESTION_STATES];
 
-/** A set of questions a student wrote for themself, in the exam text format. Private: no teacher reads it. */
+/**
+ * A set of the sample store, which the mock backend serves. A set of questions a student wrote for
+ * themself, in the exam text format. Private: no teacher reads it.
+ */
 export type SelfStudySet = {
   id: string;
   learnerId: string;
@@ -11,6 +25,7 @@ export type SelfStudySet = {
   text: string;
   /** The stable id of each question as last saved; progress is kept against these. */
   questions: SelfStudyQuestion[];
+  version: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -18,7 +33,7 @@ export type SelfStudySet = {
 export type SelfStudyQuestion = { id: string; content: string };
 
 /** How a question went once: turned and known, or missed. */
-export type SelfStudyOutcome = { questionId: string; isKnown: boolean };
+export type SelfStudyOutcome = Schemas["PracticeOutcomeRequest"];
 
 /** One practice of a set: a race with its score, or cards the student rated. */
 export type SelfStudyRun = {
@@ -30,14 +45,6 @@ export type SelfStudyRun = {
   score: number | null;
   outcomes: SelfStudyOutcome[];
   at: string;
-};
-
-/** A set as the list shows it: how big it is, when it was last practised and the best race. */
-export type SelfStudySetListItem = {
-  set: SelfStudySet;
-  questions: number;
-  lastPractisedAt: string | null;
-  bestScore: number | null;
 };
 
 /** What the student's own practice of one set shows: no points or levels, only their own progress. */
@@ -52,15 +59,6 @@ export type SelfStudyProgress = {
   questions: { id: string; prompt: string; state: QuestionState }[];
   /** Questions still missed on their latest turn, the most missed first. */
   weak: { id: string; prompt: string; misses: number }[];
-};
-
-export type SaveSelfStudySetCommand = {
-  /** The set being changed; absent for a new one, which then takes `clientSetId` as its id. */
-  setId?: string;
-  clientSetId: string;
-  title: string;
-  subject: string;
-  text: string;
 };
 
 export type SelfStudyRunCommand = {

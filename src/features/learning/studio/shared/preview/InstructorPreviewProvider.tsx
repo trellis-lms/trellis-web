@@ -5,11 +5,7 @@ import {
   markWelcomeSeen,
   START_GUIDE_ROLES,
 } from "@/entities/instructor/model/startGuide.preview";
-import {
-  deleteSelfStudySet,
-  recordSelfStudyRun,
-  saveSelfStudySet,
-} from "@/entities/learning/selfStudy/selfStudy.preview";
+import { recordSelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.preview";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
 import { recordMistakeRetry } from "@/entities/learning/mistakes/mistakes.preview";
@@ -22,8 +18,9 @@ import { markInboxRead } from "@/entities/instructor/inbox/inbox.preview";
 import { applyChatCommand } from "@/entities/messaging/messaging.preview";
 import { publishStandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.preview";
 import { copyExamQuestions } from "@/entities/learning/assessment/assessmentCopy.preview";
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { InstructorContext } from "./InstructorPreviewContext";
+import { connectPracticeStore } from "@/mocks/practiceSets.store";
 import { useInstructorModel } from "./useInstructorModel";
 import { useInstructorQuestionWorkspace } from "../workspaces/useInstructorQuestionWorkspace";
 import { useInstructorGradingWorkspace } from "../workspaces/useInstructorGradingWorkspace";
@@ -83,6 +80,9 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
     return learner.getPersona() !== LEARNER_PERSONAS.NONE && learner.getAccess() === LEARNER_ACCESS.AVAILABLE;
   }
   const store = useInstructorModel();
+  // The mocked practice backend reads and writes this store. A layout effect runs before any query
+  // of the screens below starts, and each render hands over the current commit.
+  useLayoutEffect(() => connectPracticeStore(store));
   function currentRuntimeActor() {
     const identity = currentLearnerIdentity();
     return {
@@ -286,23 +286,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             currentRuntimeActor(),
             learnerMemberId(currentLearnerIdentity().id),
             store.getNow(),
-          );
-          if (result.ok) store.commit(result.model);
-          return result;
-        },
-        saveSelfStudySet: (command) => {
-          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const learnerId = learnerMemberId(currentLearnerIdentity().id);
-          const result = saveSelfStudySet(store.getModel(), command, learnerId, store.classNow);
-          if (result.ok) store.commit(result.model);
-          return result;
-        },
-        deleteSelfStudySet: (setId) => {
-          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const result = deleteSelfStudySet(
-            store.getModel(),
-            setId,
-            learnerMemberId(currentLearnerIdentity().id),
           );
           if (result.ok) store.commit(result.model);
           return result;

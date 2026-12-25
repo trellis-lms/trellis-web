@@ -17,6 +17,12 @@ const STATE_LOOK: Record<QuestionState, string> = {
   [QUESTION_STATES.MISSED]: "bg-danger text-on-danger",
   [QUESTION_STATES.NEW]: "bg-surface-sunken text-fg-muted",
 };
+/** The name each state has in the messages. */
+const STATE_KEYS = {
+  [QUESTION_STATES.KNOWN]: "known",
+  [QUESTION_STATES.MISSED]: "missed",
+  [QUESTION_STATES.NEW]: "new",
+} as const;
 const STATE_ORDER: readonly QuestionState[] = [
   QUESTION_STATES.KNOWN,
   QUESTION_STATES.MISSED,
@@ -49,7 +55,11 @@ export function QuestionMap({
               <button
                 type="button"
                 title={item.prompt}
-                aria-label={t("tileLabel", { number: index + 1, state: item.state, prompt: item.prompt })}
+                aria-label={t("tileLabel", {
+                  number: index + 1,
+                  state: STATE_KEYS[item.state],
+                  prompt: item.prompt,
+                })}
                 onClick={() => onPractise([item.prompt])}
                 className={cn(
                   "flex aspect-square w-full items-center justify-center rounded-control text-sm font-semibold tabular-nums transition-transform duration-fast hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
@@ -65,7 +75,7 @@ export function QuestionMap({
           {STATE_ORDER.map((state) => (
             <li key={state} className="flex items-center gap-1.5">
               <span className={cn("size-2.5 rounded-full", STATE_LOOK[state])} />
-              {t(`states.${state}`, {
+              {t(`states.${STATE_KEYS[state]}`, {
                 count: progress.questions.filter((item) => item.state === state).length,
               })}
             </li>

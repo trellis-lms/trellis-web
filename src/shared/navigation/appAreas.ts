@@ -2,6 +2,7 @@ import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.const
 import {
   isAssessmentMocked,
   isClassesMocked,
+  isPracticeMocked,
   isReviewMocked,
   isRoundsMocked,
   isVideoLessonsMocked,
@@ -47,6 +48,7 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
 const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
   ...(isClassesMocked() ? [] : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }]),
   ...(isReviewMocked() ? [] : [{ prefix: LEARNING_ROUTES.review, feature: null }]),
+  ...(isPracticeMocked() ? [] : [{ prefix: LEARNING_ROUTES.practice, feature: null }]),
   ...(isRoundsMocked()
     ? []
     : [
@@ -130,6 +132,7 @@ export const APP_AREAS: readonly AreaDef[] = [
           {
             labelKey: "selfStudy",
             href: LEARNING_ROUTES.practice,
+            mockDomain: MOCK_DOMAIN.PRACTICE,
             icon: "notebookPen",
             matchDescendants: true,
           },
