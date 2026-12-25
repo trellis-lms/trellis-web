@@ -134,6 +134,10 @@ export const useSetAlias = () =>
   useRoundsMutation((input: { id: string; seat: Seat; alias: string; reason: string }) =>
     examRoundsApi.alias(input.id, input.seat, input.alias, input.reason),
   );
+export const useRemoveGuestDetails = () =>
+  useRoundsMutation((input: { id: string; guestId: string }) =>
+    examRoundsApi.removeGuestDetails(input.id, input.guestId),
+  );
 export const useRemindRound = () =>
   useRoundsMutation((input: { id: string; text: string; key: string }) =>
     examRoundsApi.remind(input.id, input.text, input.key),

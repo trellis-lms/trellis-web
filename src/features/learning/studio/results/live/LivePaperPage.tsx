@@ -25,6 +25,7 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronLeft, ChevronRight, Clock, ListChecks, LogOut, Send } from "@/ui/icons/lucide";
 import { ReleaseDialog } from "../../sessions/live/ReleaseDialog";
 import { useRoundErrorText } from "../../sessions/live/useRoundErrorText";
+import { useSeatName } from "../../sessions/live/useSeatName";
 import { PaperQuestions } from "./PaperQuestions";
 import { PaperRecord } from "./PaperRecord";
 
@@ -66,6 +67,7 @@ export function LivePaperPage({ attemptId }: { attemptId: string }) {
 function Paper({ paper }: { paper: TeacherPaper }) {
   const t = useTranslations("instructor.grading"),
     tRounds = useTranslations("examRounds");
+  const name = useSeatName()(paper);
   const [isReleasing, setIsReleasing] = useState(false);
   // A new comment alone keeps the "released" status, yet the student sees it only after a release.
   const [hasSaved, setHasSaved] = useState(false);
@@ -80,7 +82,7 @@ function Paper({ paper }: { paper: TeacherPaper }) {
       (hasSaved && paper.paperStatus === PAPER_STATUS.RELEASED));
   return (
     <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-4">
-      <TrailName name={paper.name || tRounds("common.someone")} />
+      <TrailName name={name} />
       <nav aria-label={t("paperNav")} className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <Button
           size="sm"
@@ -136,7 +138,7 @@ function Paper({ paper }: { paper: TeacherPaper }) {
             {
               studentId: paper.studentId,
               guestId: paper.guestId,
-              name: paper.name || tRounds("common.someone"),
+              name,
               attemptId: newest.attemptId,
               gradeNumber: newest.gradeNumber,
             },
@@ -153,7 +155,7 @@ function PaperHeader({ paper, action }: { paper: TeacherPaper; action: React.Rea
   const t = useTranslations("instructor.grading"),
     tRounds = useTranslations("examRounds"),
     locale = useLocale() as Locale;
-  const name = paper.name || tRounds("common.someone");
+  const name = useSeatName()(paper);
   const automatic = paper.sections.flatMap((section) => section.questions).filter((entry) => !entry.manual);
   const right = automatic.filter((entry) => paperMarkOf(entry) === PAPER_MARKS.RIGHT).length;
   const minutes = Math.max(

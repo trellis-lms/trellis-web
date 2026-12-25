@@ -31,7 +31,8 @@
     "minutes": "{count, plural, other {# 分钟}}",
     "attempts": "{count, plural, other {# 次}}",
     "paper": "{count} 题 · {points, number, ::.##} 分",
-    "yourZone": "时间按你所在时区（{zone}）显示。"
+    "yourZone": "时间按你所在时区（{zone}）显示。",
+    "clearedGuest": "已删除信息的访客"
   },
   "states": {
     "DRAFT": "草稿",
@@ -273,7 +274,11 @@
     "noMatchNote": "请换个关键词或清除筛选。",
     "viaLink": "通过链接",
     "guest": "访客",
-    "startedAt": "开始于 {date}"
+    "startedAt": "开始于 {date}",
+    "removeDetails": "删除访客信息",
+    "removeDetailsTitle": "删除 {name} 的信息？",
+    "removeDetailsNote": "此访客的姓名、邮箱、别名、网络地址和设备信息将被永久删除，无法恢复。答卷和分数会保留。",
+    "detailsRemoved": "已删除访客信息。"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -367,7 +372,9 @@
     "gradeStale": "该试卷刚在别处被批改或重新提交。请查看最新分数后重试。",
     "gradeInvalid": "分数或评语无效，请修改后重新保存。",
     "releaseRefused": "未公布任何试卷：有试卷仍待批改、已作废或未向学生开放。请检查名单后重试。",
-    "papersWaiting": "仍有试卷待批改或待公布，处理完后才能归档。"
+    "papersWaiting": "仍有试卷待批改或待公布，处理完后才能归档。",
+    "guestAttemptRunning": "此访客正在答题。请等其交卷后再删除信息。",
+    "guestDetailsCleared": "此访客的信息已删除，无法再设置别名。"
   },
   "attempt": {
     "loading": "加载中…",

@@ -31,7 +31,8 @@
     "minutes": "{count, plural, other {# phút}}",
     "attempts": "{count, plural, other {# lượt}}",
     "paper": "{count} câu · {points, number, ::.##} điểm",
-    "yourZone": "Giờ theo múi giờ của bạn ({zone})."
+    "yourZone": "Giờ theo múi giờ của bạn ({zone}).",
+    "clearedGuest": "Khách đã xóa thông tin"
   },
   "states": {
     "DRAFT": "Bản nháp",
@@ -273,7 +274,11 @@
     "noMatchNote": "Thử từ khóa khác hoặc xóa bộ lọc.",
     "viaLink": "Qua đường dẫn",
     "guest": "Khách",
-    "startedAt": "Bắt đầu {date}"
+    "startedAt": "Bắt đầu {date}",
+    "removeDetails": "Xóa thông tin khách",
+    "removeDetailsTitle": "Xóa thông tin của {name}?",
+    "removeDetailsNote": "Tên, email, tên gọi, địa chỉ mạng và thiết bị của khách này sẽ bị xóa và không lấy lại được. Bài làm và điểm vẫn được giữ.",
+    "detailsRemoved": "Đã xóa thông tin khách."
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -367,7 +372,9 @@
     "gradeStale": "Bài vừa được chấm hoặc nộp thêm ở nơi khác. Xem lại điểm mới nhất rồi làm lại.",
     "gradeInvalid": "Điểm hoặc nhận xét chưa hợp lệ. Sửa rồi lưu lại.",
     "releaseRefused": "Chưa công bố bài nào vì có bài còn chờ chấm, đã hủy hoặc chưa được mở cho học sinh. Xem lại danh sách rồi thử lại.",
-    "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được."
+    "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được.",
+    "guestAttemptRunning": "Khách này đang làm bài. Đợi họ nộp bài rồi xóa thông tin.",
+    "guestDetailsCleared": "Thông tin của khách này đã bị xóa nên không đặt tên gọi được nữa."
   },
   "attempt": {
     "loading": "Đang tải…",

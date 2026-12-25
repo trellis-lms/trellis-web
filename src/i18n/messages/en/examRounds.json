@@ -31,7 +31,8 @@
     "minutes": "{count, plural, one {# minute} other {# minutes}}",
     "attempts": "{count, plural, one {# attempt} other {# attempts}}",
     "paper": "{count} questions · {points, number, ::.##} points",
-    "yourZone": "Times are in your time zone ({zone})."
+    "yourZone": "Times are in your time zone ({zone}).",
+    "clearedGuest": "Guest with details removed"
   },
   "states": {
     "DRAFT": "Draft",
@@ -273,7 +274,11 @@
     "noMatchNote": "Try another word or clear the filters.",
     "viaLink": "Via link",
     "guest": "Guest",
-    "startedAt": "Started {date}"
+    "startedAt": "Started {date}",
+    "removeDetails": "Remove guest details",
+    "removeDetailsTitle": "Remove the details of {name}?",
+    "removeDetailsNote": "This guest’s name, email, alias, network addresses and devices are removed for good. The paper and the score stay.",
+    "detailsRemoved": "Guest details removed."
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -367,7 +372,9 @@
     "gradeStale": "The paper was just marked or handed in again elsewhere. Check the latest score, then try again.",
     "gradeInvalid": "The score or comment is not valid. Fix it and save again.",
     "releaseRefused": "Nothing was released: a paper is still waiting, was voided, or opens nothing to its student. Check the list and try again.",
-    "papersWaiting": "Some papers still wait for marking or release. Finish them before archiving."
+    "papersWaiting": "Some papers still wait for marking or release. Finish them before archiving.",
+    "guestAttemptRunning": "This guest is taking the exam. Wait until they hand in, then remove their details.",
+    "guestDetailsCleared": "This guest’s details were removed, so no alias can be set."
   },
   "attempt": {
     "loading": "Loading…",

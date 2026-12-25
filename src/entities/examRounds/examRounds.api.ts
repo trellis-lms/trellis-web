@@ -1,4 +1,4 @@
-import { get, post, put } from "@/shared/api/http";
+import { del, get, post, put } from "@/shared/api/http";
 import { HTTP_HEADERS } from "@/shared/constants/http";
 import { ROUNDS_API as API } from "./examRounds.constants";
 import type {
@@ -63,6 +63,8 @@ export const examRoundsApi = {
     post<RoundParticipants>(API.INVALIDATE, { ...only(seat), reason }, { pathParams: { id } }),
   release: (id: string, papers: readonly ReleaseChoice[]) =>
     post<RoundParticipants>(API.RELEASES, { papers }, { pathParams: { id } }),
+  removeGuestDetails: (id: string, guestId: string) =>
+    del<RoundParticipants>(API.GUEST_DETAILS, { pathParams: { id, guestId } }),
   alias: (id: string, { studentId, guestId }: Seat, alias: string, reason: string) =>
     guestId
       ? put<RoundParticipants>(API.GUEST_ALIAS, { alias, reason }, { pathParams: { id, guestId } })

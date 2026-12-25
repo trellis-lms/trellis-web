@@ -29,9 +29,11 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { LiveReminderHistory, LiveRoundReminder } from "./LiveRoundReminder";
 import { PARTICIPANT_ACTIONS, ParticipantDialog, type ParticipantAction } from "./ParticipantDialog";
 import { ParticipantFilterBar } from "./ParticipantFilterBar";
+import { RemoveGuestDetailsDialog } from "./RemoveGuestDetailsDialog";
 import { RoundReleaseDialog } from "./RoundReleaseDialog";
 import { useParticipantFilters } from "./useParticipantFilters";
 import { useRoundErrorText } from "./useRoundErrorText";
+import { useSeatName } from "./useSeatName";
 
 /** Who the round reaches, what each has done, and the changes a teacher may make for one student. */
 export function LiveRoundParticipants({ round }: { round: RoundView }) {
@@ -52,6 +54,7 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
     counts = useRoundParticipantCounts(round.id);
   const { items, ...pager } = useCursorPages(participants, params);
   const [chosen, setChosen] = useState<{ action: ParticipantAction; student: RoundParticipant } | null>(null);
+  const [forgotten, setForgotten] = useState<{ guestId: string; name: string } | null>(null);
   const [isReleasing, setIsReleasing] = useState(false);
   const { total = 0, remindable = 0, releasable = 0 } = counts.data ?? {};
   const isFiltered = Object.values(filters).some(Boolean);
@@ -92,6 +95,7 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
                 round={round}
                 isChangeable={isChangeable}
                 onAction={(action) => setChosen({ action, student })}
+                onForget={setForgotten}
               />
             ))}
           </ul>
@@ -124,6 +128,9 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
           onClose={() => setChosen(null)}
         />
       ) : null}
+      {forgotten ? (
+        <RemoveGuestDetailsDialog {...forgotten} roundId={round.id} onClose={() => setForgotten(null)} />
+      ) : null}
     </section>
   );
 }
@@ -133,17 +140,43 @@ function Row({
   round,
   isChangeable,
   onAction,
+  onForget,
 }: {
   student: RoundParticipant;
   round: RoundView;
   isChangeable: boolean;
   onAction: (action: ParticipantAction) => void;
+  onForget: (guest: { guestId: string; name: string }) => void;
 }) {
   const t = useTranslations("examRounds"),
     locale = useLocale() as Locale;
-  const name = student.name || t("common.someone");
+  const name = useSeatName()(student);
   const classes = round.classes.filter((entry) => student.classIds.includes(entry.id)).map((c) => c.name);
   const isRestricted = student.status === PARTICIPANT_STATUS.RESTRICTED;
+  const { guestId, detailsClearedAt } = student;
+  const actions =
+    isChangeable && student.reachable && !student.voidedAt
+      ? [
+          isRestricted
+            ? { label: t("participants.restore"), onClick: () => onAction(PARTICIPANT_ACTIONS.RESTORE) }
+            : { label: t("participants.restrict"), onClick: () => onAction(PARTICIPANT_ACTIONS.RESTRICT) },
+          // Cleared details stay cleared, so no name can be given back.
+          ...(detailsClearedAt
+            ? []
+            : [{ label: t("participants.setAlias"), onClick: () => onAction(PARTICIPANT_ACTIONS.ALIAS) }]),
+          ...(student.attemptId
+            ? [
+                {
+                  label: t("participants.invalidate"),
+                  onClick: () => onAction(PARTICIPANT_ACTIONS.INVALIDATE),
+                },
+              ]
+            : []),
+        ]
+      : [];
+  // A request to be forgotten does not depend on the state of the round or of the paper.
+  if (guestId && !detailsClearedAt)
+    actions.push({ label: t("participants.removeDetails"), onClick: () => onForget({ guestId, name }) });
   return (
     <li className="flex min-w-0 flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap">
       <Avatar name={name} size="sm" />
@@ -216,31 +249,7 @@ function Row({
           ) : null}
         </span>
       ) : null}
-      {isChangeable && student.reachable && !student.voidedAt ? (
-        <MoreMenu
-          label={t("participants.menu", { name })}
-          items={[
-            isRestricted
-              ? {
-                  label: t("participants.restore"),
-                  onClick: () => onAction(PARTICIPANT_ACTIONS.RESTORE),
-                }
-              : {
-                  label: t("participants.restrict"),
-                  onClick: () => onAction(PARTICIPANT_ACTIONS.RESTRICT),
-                },
-            { label: t("participants.setAlias"), onClick: () => onAction(PARTICIPANT_ACTIONS.ALIAS) },
-            ...(student.attemptId
-              ? [
-                  {
-                    label: t("participants.invalidate"),
-                    onClick: () => onAction(PARTICIPANT_ACTIONS.INVALIDATE),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      ) : null}
+      {actions.length ? <MoreMenu label={t("participants.menu", { name })} items={actions} /> : null}
     </li>
   );
 }

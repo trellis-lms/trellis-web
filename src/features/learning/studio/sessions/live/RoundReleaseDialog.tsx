@@ -8,20 +8,31 @@ import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ReleaseDialog } from "./ReleaseDialog";
 import { useRoundErrorText } from "./useRoundErrorText";
+import { useSeatName } from "./useSeatName";
 
 /** Every paper of a round that is ready to go out, a page at a time; each page is released on its own. */
 export function RoundReleaseDialog({ roundId, onClose }: { roundId: string; onClose: () => void }) {
   const t = useTranslations("examRounds"),
-    errorText = useRoundErrorText();
+    errorText = useRoundErrorText(),
+    seatName = useSeatName();
   const ready = useRoundParticipants(
     roundId,
     { paperStatus: RELEASABLE },
     { pageSize: PARTICIPANT_PAGE_MAX },
   );
   const { items, ...pager } = useCursorPages(ready);
-  const papers = (items ?? []).flatMap(({ studentId, guestId, name, email, attemptId, gradeNumber }) =>
-    attemptId && gradeNumber
-      ? [{ studentId, guestId, name: name || t("common.someone"), email, attemptId, gradeNumber }]
+  const papers = (items ?? []).flatMap((student) =>
+    student.attemptId && student.gradeNumber
+      ? [
+          {
+            studentId: student.studentId,
+            guestId: student.guestId,
+            name: seatName(student),
+            email: student.email,
+            attemptId: student.attemptId,
+            gradeNumber: student.gradeNumber,
+          },
+        ]
       : [],
   );
   const placeholder = items ? null : ready.isError ? (
