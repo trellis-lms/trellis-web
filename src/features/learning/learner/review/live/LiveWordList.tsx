@@ -214,13 +214,14 @@ function LiveWordTable({
   const [ownFilter, setFilter] = useState<WordFilter>(DEFAULT_WORD_FILTER);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const filter: WordFilter = { ...ownFilter, topic, forgetfulOnly };
-  const cards = useReviewCards({ ...toCardListQuery(filter), first: LIST_PAGE });
+  const params = { ...toCardListQuery(filter), first: LIST_PAGE };
+  const cards = useReviewCards(params);
   const decks = (useReviewDecks().data ?? []).map(toReviewDeck);
   const sessionTopic = isWordTopic(topic) ? topic : null;
   const topics = useReviewTopics(filter.language || undefined);
   const act = useCardAction();
   const deckTitles = new Map(decks.map((deck) => [deck.id, deckLabel(deck)]));
-  const pager = useCursorPages(cards);
+  const pager = useCursorPages(cards, params);
   const items = (pager.items ?? []).map(toReviewCard);
   // A card deleted or filtered away is dropped from the selection here, so a bulk action never reaches it.
   const visible = new Set(items.map((card) => card.id));

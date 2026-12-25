@@ -26,11 +26,20 @@ export type CursorPages<T> = {
  * Shows a keyset list one page at a time instead of growing it. A keyset page has no total, so the
  * pager numbers the pages loaded so far plus one more while the server says there is a next page;
  * opening that one fetches it, and going back reuses what is cached.
+ *
+ * @param filters what the list is searched or filtered by, when it can be: a change opens the first
+ *   page again
  */
-export function useCursorPages<T>(query: CursorQuery<T>): CursorPages<T> {
-  const [index, setIndex] = useState(FIRST_PAGE);
+export function useCursorPages<T>(query: CursorQuery<T>, filters?: unknown): CursorPages<T> {
+  const list = JSON.stringify(filters);
+  const [index, setIndex] = useState(FIRST_PAGE),
+    [shownList, setShownList] = useState(list);
+  if (list !== shownList) {
+    setShownList(list);
+    setIndex(FIRST_PAGE);
+  }
   const pages = query.data?.pages ?? [];
-  // A new search or filter starts the query again from one page: stay on a page that exists.
+  // A refetch may bring fewer pages: stay on one that exists.
   const current = Math.min(index, Math.max(FIRST_PAGE, pages.length - 1));
   const goTo = async (page: number) => {
     const target = page - FIRST_URL_PAGE;

@@ -254,7 +254,26 @@
     "invalidate": "Void paper",
     "invalidateTitle": "Void {name}'s paper",
     "invalidateNote": "This student's papers and scores no longer count, and they cannot take the exam again. This cannot be undone.",
-    "viaLink": "Via link"
+    "filters": {
+      "label": "Find and filter students",
+      "title": "Filters",
+      "toggle": "Filters{count, plural, =0 {} other { (#)}}",
+      "done": "Show results",
+      "clear": "Clear filters",
+      "search": "Find a student",
+      "searchHint": "Name, alias or a guest's email",
+      "source": "Class",
+      "allSources": "All",
+      "status": "Progress",
+      "allStatuses": "All",
+      "paper": "Marking and release",
+      "allPapers": "All"
+    },
+    "noMatch": "No students match",
+    "noMatchNote": "Try another word or clear the filters.",
+    "viaLink": "Via link",
+    "guest": "Guest",
+    "startedAt": "Started {date}"
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -267,7 +286,8 @@
     "send": "{count, plural, one {Send to # student} other {Send to # students}}",
     "sent": "Reminder sent.",
     "history": "Reminders sent",
-    "historyLine": "{date} · {count, plural, one {# student} other {# students}}"
+    "historyLine": "{date} · {count, plural, one {# student} other {# students}}",
+    "everyone": "{count, plural, one {# student who has not finished} other {# students who have not finished}}"
   },
   "student": {
     "title": "Assignments",
@@ -436,12 +456,12 @@
     "title": "Release results",
     "who": "Who gets their result",
     "oneStudent": "Release {name}'s result.",
-    "batchNote": "At most {count} papers go out at once. Release the others afterwards.",
     "sees": "What students see",
     "opensNothing": "The settings of this exam open nothing to students, so there is nothing to release.",
     "toSettings": "Open settings",
     "confirm": "{count, plural, one {Release # paper} other {Release # papers}}",
-    "released": "{count, plural, one {Released the result of # student.} other {Released the results of # students.}}"
+    "released": "{count, plural, one {Released the result of # student.} other {Released the results of # students.}}",
+    "pageNote": "Each release covers the students on the page shown. Go to the next page for the others."
   },
   "paper": {
     "notFoundTitle": "Paper not found",

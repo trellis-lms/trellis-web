@@ -88,7 +88,7 @@ function UserDirectory() {
   const applySearch = useDebouncedCallback(setSearch, ADMIN_USER_SEARCH_DEBOUNCE_MS);
 
   const users = useAdminUsers(filters);
-  const pager = useCursorPages(users);
+  const pager = useCursorPages(users, filters);
   const items = pager.items;
   const state = screenStateOf(users, { isEmpty: items?.length === 0 });
 

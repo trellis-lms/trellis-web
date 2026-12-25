@@ -46,6 +46,8 @@ export function ParticipantDialog({
   const isAlias = action === PARTICIPANT_ACTIONS.ALIAS;
   const isInvalidation = action === PARTICIPANT_ACTIONS.INVALIDATE;
   const running = isAlias ? rename : isInvalidation ? invalidate : restrict;
+  const { studentId, guestId } = student,
+    seat = { studentId, guestId };
   const name = student.name || t("common.someone");
   // An empty alias takes the name away, so only the reason is needed.
   const isReady = Boolean(reason.trim());
@@ -56,20 +58,13 @@ export function ParticipantDialog({
       onClose();
     };
     if (isAlias)
-      rename.mutate(
-        { id: roundId, studentId: student.studentId, alias: alias.trim(), reason: reason.trim() },
-        { onSuccess },
-      );
-    else if (isInvalidation)
-      invalidate.mutate(
-        { id: roundId, studentIds: [student.studentId], reason: reason.trim() },
-        { onSuccess },
-      );
+      rename.mutate({ id: roundId, seat, alias: alias.trim(), reason: reason.trim() }, { onSuccess });
+    else if (isInvalidation) invalidate.mutate({ id: roundId, seat, reason: reason.trim() }, { onSuccess });
     else
       restrict.mutate(
         {
           id: roundId,
-          studentIds: [student.studentId],
+          seat,
           reason: reason.trim(),
           restrict: action === PARTICIPANT_ACTIONS.RESTRICT,
         },

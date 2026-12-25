@@ -1,5 +1,9 @@
 import { ASSIGNMENT_STATUS } from "./examRounds.constants";
-import type { AssignmentItem } from "./examRounds.types";
+import type { AssignmentItem, Seat } from "./examRounds.types";
+
+/** Tells the seats of one round apart; an account and a guest may carry the same number. */
+export const seatKeyOf = ({ studentId, guestId }: Seat) =>
+  guestId ? `guest:${guestId}` : `student:${studentId ?? ""}`;
 
 export const isOver = (item: AssignmentItem) =>
   item.status === ASSIGNMENT_STATUS.MISSED || item.status === ASSIGNMENT_STATUS.HANDED_IN;

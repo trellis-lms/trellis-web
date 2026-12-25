@@ -16,40 +16,45 @@ import {
   PARTICIPANT_STATUS,
   ROUND_STATES,
 } from "@/entities/examRounds/examRounds.constants";
-import { useRoundParticipants } from "@/entities/examRounds/examRounds.queries";
+import { useRoundParticipantCounts, useRoundParticipants } from "@/entities/examRounds/examRounds.queries";
 import type { RoundParticipant, RoundView } from "@/entities/examRounds/examRounds.types";
+import { seatKeyOf } from "@/entities/examRounds/examRounds.utils";
 import type { Locale } from "@/i18n/routing";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { useCursorPages } from "@/shared/hooks/useCursorPages";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { formatDateTime, formatList } from "@/shared/lib/format";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { LiveRoundReminder } from "./LiveRoundReminder";
+import { LiveReminderHistory, LiveRoundReminder } from "./LiveRoundReminder";
 import { PARTICIPANT_ACTIONS, ParticipantDialog, type ParticipantAction } from "./ParticipantDialog";
-import { ReleaseDialog } from "./ReleaseDialog";
+import { ParticipantFilterBar } from "./ParticipantFilterBar";
+import { RoundReleaseDialog } from "./RoundReleaseDialog";
+import { useParticipantFilters } from "./useParticipantFilters";
 import { useRoundErrorText } from "./useRoundErrorText";
 
 /** Who the round reaches, what each has done, and the changes a teacher may make for one student. */
 export function LiveRoundParticipants({ round }: { round: RoundView }) {
   const t = useTranslations("examRounds"),
     errorText = useRoundErrorText();
-  const participants = useRoundParticipants(round.id);
+  const { filters, write, clear } = useParticipantFilters();
+  // Typing changes the address at once; the request follows when the keys pause.
+  const search = useDebouncedValue(filters.q)?.trim();
+  const { classId, entry, status, paper } = filters;
+  const params = {
+    ...(search ? { q: search } : {}),
+    ...(classId ? { classId } : {}),
+    ...(entry ? { entry } : {}),
+    ...(status ? { status } : {}),
+    ...(paper ? { paperStatus: [paper] } : {}),
+  };
+  const participants = useRoundParticipants(round.id, params),
+    counts = useRoundParticipantCounts(round.id);
+  const { items, ...pager } = useCursorPages(participants, params);
   const [chosen, setChosen] = useState<{ action: ParticipantAction; student: RoundParticipant } | null>(null);
   const [isReleasing, setIsReleasing] = useState(false);
-  const items = participants.data?.items ?? [];
-  // Marked and not with the student yet: a first release, or a score that changed since.
-  const releasable = items.flatMap((student) =>
-    (student.paperStatus === PAPER_STATUS.READY || student.paperStatus === PAPER_STATUS.CHANGED) &&
-    student.attemptId &&
-    student.gradeNumber
-      ? [
-          {
-            studentId: student.studentId,
-            name: student.name || t("common.someone"),
-            attemptId: student.attemptId,
-            gradeNumber: student.gradeNumber,
-          },
-        ]
-      : [],
-  );
+  const { total = 0, remindable = 0, releasable = 0 } = counts.data ?? {};
+  const isFiltered = Object.values(filters).some(Boolean);
   const isChangeable = round.state !== ROUND_STATES.CANCELLED && round.state !== ROUND_STATES.ARCHIVED;
 
   return (
@@ -57,21 +62,41 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="round-students" className="text-lg font-semibold">
           {t("participants.title")}
+          {total ? (
+            <span className="ml-2 text-sm font-normal text-fg-muted tabular-nums">{total}</span>
+          ) : null}
         </h2>
-        <div className="flex flex-wrap items-start justify-end gap-2">
-          <LiveRoundReminder round={round} participants={items} />
-          {releasable.length ? (
+        <div className="flex flex-wrap gap-2">
+          <LiveRoundReminder round={round} remindable={remindable} />
+          {releasable ? (
             <Button
               variant="primary"
               size="sm"
-              label={t("results.releaseCount", { count: releasable.length })}
+              label={t("results.releaseCount", { count: releasable })}
               onClick={() => setIsReleasing(true)}
             />
           ) : null}
         </div>
       </div>
-      {participants.isPending ? (
-        <Skeleton height={160} />
+      <LiveReminderHistory round={round} />
+      {isFiltered || items?.length ? (
+        <ParticipantFilterBar classes={round.classes} filters={filters} write={write} clear={clear} />
+      ) : null}
+      {items?.length ? (
+        <div aria-busy={participants.isFetching} className="space-y-3">
+          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+            {items.map((student) => (
+              <Row
+                key={seatKeyOf(student)}
+                student={student}
+                round={round}
+                isChangeable={isChangeable}
+                onAction={(action) => setChosen({ action, student })}
+              />
+            ))}
+          </ul>
+          <CursorPager pager={pager} />
+        </div>
       ) : participants.isError ? (
         <ErrorState
           title={t("common.loadFailed")}
@@ -79,24 +104,18 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
           retryLabel={t("common.retry")}
           onRetry={() => void participants.refetch()}
         />
-      ) : items.length ? (
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-          {items.map((student) => (
-            <Row
-              key={student.studentId}
-              student={student}
-              round={round}
-              isChangeable={isChangeable}
-              onAction={(action) => setChosen({ action, student })}
-            />
-          ))}
-        </ul>
+      ) : !items ? (
+        <Skeleton height={160} />
+      ) : isFiltered ? (
+        <EmptyState
+          title={t("participants.noMatch")}
+          description={t("participants.noMatchNote")}
+          actions={<Button variant="secondary" label={t("participants.filters.clear")} onClick={clear} />}
+        />
       ) : (
         <EmptyState title={t("participants.empty")} description={t("participants.emptyNote")} />
       )}
-      {isReleasing ? (
-        <ReleaseDialog roundId={round.id} papers={releasable} onClose={() => setIsReleasing(false)} />
-      ) : null}
+      {isReleasing ? <RoundReleaseDialog roundId={round.id} onClose={() => setIsReleasing(false)} /> : null}
       {chosen ? (
         <ParticipantDialog
           roundId={round.id}
@@ -133,10 +152,13 @@ function Row({
         <span className="block text-xs break-words text-fg-muted">
           {[
             student.alias ? t("participants.alias", { alias: student.alias }) : "",
+            student.email ?? "",
             formatList(classes, locale),
             student.handedInAt
               ? t("participants.handedInAt", { date: formatDateTime(student.handedInAt, locale) })
-              : "",
+              : student.startedAt
+                ? t("participants.startedAt", { date: formatDateTime(student.startedAt, locale) })
+                : "",
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -157,7 +179,10 @@ function Row({
             />
           ) : null}
           {student.entry === PARTICIPANT_ENTRIES.LINK ? (
-            <Badge variant="info" label={t("participants.viaLink")} />
+            <Badge
+              variant="info"
+              label={t(student.guestId ? "participants.guest" : "participants.viaLink")}
+            />
           ) : null}
           {student.late ? <Badge variant="warning" label={t("student.lateBadge")} /> : null}
           {student.reachable ? null : <Badge variant="neutral" label={t("participants.gone")} />}

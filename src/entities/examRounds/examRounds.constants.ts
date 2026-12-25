@@ -18,9 +18,11 @@ export const ROUNDS_API = {
   CANCEL: "/api/exam-rounds/:id/cancel",
   ARCHIVE: "/api/exam-rounds/:id/archive",
   PARTICIPANTS: "/api/exam-rounds/:id/participants",
+  PARTICIPANT_COUNTS: "/api/exam-rounds/:id/participants/counts",
   RESTRICT: "/api/exam-rounds/:id/participants/restrict",
   RESTORE: "/api/exam-rounds/:id/participants/restore",
   ALIAS: "/api/exam-rounds/:id/participants/:studentId/alias",
+  GUEST_ALIAS: "/api/exam-rounds/:id/guests/:guestId/alias",
   INVALIDATE: "/api/exam-rounds/:id/participants/invalidate",
   RELEASES: "/api/exam-rounds/:id/releases",
   REMINDERS: "/api/exam-rounds/:id/reminders",
@@ -125,6 +127,9 @@ export const PAPER_STATUS = {
   CHANGED: "CHANGED",
 } as const satisfies Record<string, PaperStatus>;
 
+/** Marked and not with the student yet: a first release, or a score that changed since. */
+export const RELEASABLE = [PAPER_STATUS.READY, PAPER_STATUS.CHANGED] as const;
+
 export const PAPER_BADGES = {
   TO_MARK: "warning",
   READY: "info",
@@ -144,7 +149,6 @@ export const ROUND_LIMITS = {
   REMINDER: 500,
   FEEDBACK: 2000,
   /** Papers in one release. */
-  RELEASE_BATCH: 200,
 } as const;
 
 /** What the web fills in when a mode is chosen; the server only checks the ranges. */
@@ -164,6 +168,9 @@ export const MODE_PRESETS = {
 
 export const DEFAULT_LEAVE_LIMIT = 3;
 export const ROUND_PAGE_SIZE = 20;
+export const PARTICIPANT_PAGE_SIZE = 20;
+/** The most the server gives in one page; a dialog that lists people reads this many at a time. */
+export const PARTICIPANT_PAGE_MAX = 100;
 
 export const ROUND_ERROR_CODES = {
   ATTEMPTS_RUNNING: "EXAM_ROUND_ATTEMPTS_RUNNING",

@@ -37,17 +37,18 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
     [examFilter, setExamFilter] = useState(assessmentId ?? ALL),
     [search, setSearch] = useState("");
   const q = useDeferredValue(search.trim());
-  const rounds = useRounds({
+  const params = {
     state: STATES.find((value) => value === state),
     classId: classFilter === ALL ? undefined : classFilter,
     questionSetId: examFilter === ALL ? undefined : examFilter,
     q: q || undefined,
-  });
+  };
+  const rounds = useRounds(params);
   const classes = useClasses({ archived: false }),
     exams = useExams();
   useAllPages(classes);
   useAllPages(exams);
-  const pager = useCursorPages(rounds);
+  const pager = useCursorPages(rounds, params);
   const items = pager.items ?? [];
   const isFiltered = Boolean(q) || state !== ALL || classFilter !== ALL || examFilter !== ALL;
   const assign = (

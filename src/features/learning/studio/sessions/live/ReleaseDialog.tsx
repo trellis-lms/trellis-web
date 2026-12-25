@@ -1,30 +1,38 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { RELEASE_CHANNELS, RELEASE_RULES, ROUND_LIMITS } from "@/entities/examRounds/examRounds.constants";
+import { RELEASE_CHANNELS, RELEASE_RULES } from "@/entities/examRounds/examRounds.constants";
 import { useReleaseResults, useRound } from "@/entities/examRounds/examRounds.queries";
 import type { ReleaseChoice } from "@/entities/examRounds/examRounds.types";
+import { seatKeyOf } from "@/entities/examRounds/examRounds.utils";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useRoundErrorText } from "./useRoundErrorText";
 
-export type ReleasablePaper = ReleaseChoice & { name: string };
+/** `email` tells guests with one name apart. */
+export type ReleasablePaper = ReleaseChoice & { name: string; email?: string | undefined };
 
 const DIALOG_WIDTH = 520;
 
-/** Picks whose results go out and reminds the teacher what the round's settings let students see. */
+/**
+ * Picks whose results go out and reminds the teacher what the round's settings let students see.
+ * One paper is named in a sentence; `list` makes it a list to pick from, a page at a time.
+ */
 export function ReleaseDialog({
   roundId,
   papers,
+  list,
   onClose,
   onReleased,
 }: {
   roundId: string;
   papers: readonly ReleasablePaper[];
+  /** What stands in for the papers while they load or fail, and the pager under them. */
+  list?: { placeholder: ReactNode; pager: ReactNode; hasMore: boolean };
   onClose: () => void;
   onReleased?: () => void;
 }) {
@@ -33,9 +41,8 @@ export function ReleaseDialog({
     toast = useAppToast();
   const round = useRound(roundId),
     release = useReleaseResults();
-  const offered = papers.slice(0, ROUND_LIMITS.RELEASE_BATCH);
   const [skipped, setSkipped] = useState<readonly string[]>([]);
-  const chosen = offered.filter((paper) => !skipped.includes(paper.studentId));
+  const chosen = papers.filter((paper) => !skipped.includes(seatKeyOf(paper)));
   const rules = round.data?.settings.release;
   const opensNothing =
     rules &&
@@ -45,8 +52,9 @@ export function ReleaseDialog({
     release.mutate(
       {
         id: roundId,
-        papers: chosen.map(({ studentId, attemptId, gradeNumber }) => ({
+        papers: chosen.map(({ studentId, guestId, attemptId, gradeNumber }) => ({
           studentId,
+          guestId,
           attemptId,
           gradeNumber,
         })),
@@ -76,28 +84,35 @@ export function ReleaseDialog({
           if (chosen.length) run();
         }}
       >
-        {papers.length > 1 ? (
+        {list ? (
           <fieldset className="min-w-0">
             <legend className="mb-2 text-sm font-medium">{t("results.who")}</legend>
-            <ul className="max-h-60 space-y-2 overflow-y-auto rounded-control border border-border p-3">
-              {offered.map((paper) => (
-                <li key={paper.studentId}>
-                  <CheckboxInput
-                    label={paper.name}
-                    value={!skipped.includes(paper.studentId)}
-                    onChange={(isChosen) =>
-                      setSkipped((ids) =>
-                        isChosen ? ids.filter((id) => id !== paper.studentId) : [...ids, paper.studentId],
-                      )
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-            {papers.length > offered.length ? (
-              <p className="mt-2 text-xs text-fg-muted">
-                {t("results.batchNote", { count: ROUND_LIMITS.RELEASE_BATCH })}
-              </p>
+            {list.placeholder ?? (
+              <ul className="max-h-60 space-y-2 overflow-y-auto rounded-control border border-border p-3">
+                {papers.map((paper) => {
+                  const key = seatKeyOf(paper);
+                  return (
+                    <li key={key}>
+                      <CheckboxInput
+                        label={paper.name}
+                        description={paper.email}
+                        value={!skipped.includes(key)}
+                        onChange={(isChosen) =>
+                          setSkipped((keys) =>
+                            isChosen ? keys.filter((other) => other !== key) : [...keys, key],
+                          )
+                        }
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {list.hasMore ? (
+              <div className="mt-2 flex flex-col gap-2">
+                <p className="text-xs text-fg-muted">{t("results.pageNote")}</p>
+                {list.pager}
+              </div>
             ) : null}
           </fieldset>
         ) : (

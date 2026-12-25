@@ -60,8 +60,9 @@ export function NotificationListPage() {
     track({ type: EventType.NotificationSearched, queryLength: value.trim().length });
   });
 
-  const notifications = useNotifications({ first: NOTIFICATION_PAGE_SIZE, query: query || undefined });
-  const pager = useCursorPages(notifications);
+  const params = { first: NOTIFICATION_PAGE_SIZE, query: query || undefined };
+  const notifications = useNotifications(params);
+  const pager = useCursorPages(notifications, params);
   const items = pager.items;
   const state = screenStateOf(notifications, { isEmpty: items?.length === 0 });
 

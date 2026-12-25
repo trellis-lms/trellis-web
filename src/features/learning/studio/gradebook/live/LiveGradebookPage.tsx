@@ -52,7 +52,7 @@ export function LiveGradebookPage() {
   const isRangeWrong = filters.min !== undefined && filters.max !== undefined && filters.min > filters.max;
   const rows = useGradebook(query, { enabled: !isRangeWrong }),
     figures = useGradebookFigures(query, { enabled: !isRangeWrong });
-  const pager = useCursorPages(rows);
+  const pager = useCursorPages(rows, query);
   const items = isRangeWrong ? [] : pager.items;
   const classes = useClasses({ archived: false }),
     rounds = useRounds({});

@@ -135,6 +135,7 @@ function Paper({ paper }: { paper: TeacherPaper }) {
           papers={[
             {
               studentId: paper.studentId,
+              guestId: paper.guestId,
               name: paper.name || tRounds("common.someone"),
               attemptId: newest.attemptId,
               gradeNumber: newest.gradeNumber,
@@ -187,6 +188,7 @@ function PaperHeader({ paper, action }: { paper: TeacherPaper; action: React.Rea
         <Avatar name={name} size="md" />
         <div className="min-w-0 flex-1 space-y-2">
           <h1 className="text-lg font-semibold break-words">{name}</h1>
+          {paper.email ? <p className="text-sm break-words text-fg-muted">{paper.email}</p> : null}
           <p className="flex flex-wrap gap-1.5">
             {paper.voidedAt ? (
               <Badge variant="error" label={tRounds("participants.voided")} />
@@ -196,6 +198,7 @@ function PaperHeader({ paper, action }: { paper: TeacherPaper; action: React.Rea
                 label={tRounds(`participants.paper.${paper.paperStatus}`)}
               />
             ) : null}
+            {paper.guestId ? <Badge variant="info" label={tRounds("participants.guest")} /> : null}
             {paper.late ? <Badge variant="warning" label={tRounds("student.lateBadge")} /> : null}
             {paper.restricted && !paper.voidedAt ? (
               <Badge variant="error" label={tRounds("participants.status.RESTRICTED")} />

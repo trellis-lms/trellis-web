@@ -188,7 +188,7 @@ function Members({
   const t = useTranslations("examRounds.form"),
     tCommon = useTranslations("examRounds.common");
   const members = useClassMembers(classId, false);
-  const pager = useCursorPages(members);
+  const pager = useCursorPages(members, classId);
   const rows = pager.items ?? [];
   if (members.isPending) return <Skeleton height={96} />;
   if (members.isError)

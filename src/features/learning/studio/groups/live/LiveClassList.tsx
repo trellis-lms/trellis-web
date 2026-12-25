@@ -34,8 +34,9 @@ export function LiveClassList({ onCreate }: { onCreate: () => void }) {
   const [tab, setTab] = useState<ClassTab>(TABS.ACTIVE),
     [search, setSearch] = useState("");
   const query = useDeferredValue(search.trim());
-  const classes = useClasses({ archived: tab === TABS.ARCHIVED, q: query || undefined });
-  const pager = useCursorPages(classes);
+  const params = { archived: tab === TABS.ARCHIVED, q: query || undefined };
+  const classes = useClasses(params);
+  const pager = useCursorPages(classes, params);
   const items = pager.items ?? [];
   const totals = classes.data?.pages[0]?.totals;
   const isFirstUse =
