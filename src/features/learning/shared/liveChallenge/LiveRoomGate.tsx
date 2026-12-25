@@ -30,28 +30,7 @@ type Props<Room> = {
 export function LiveRoomGate<Room>({ query, room, isLive, link, onUseHere, back, children }: Props<Room>) {
   const t = useTranslations("liveChallenge"),
     tRoot = useTranslations();
-  const isMissing =
-    (ApiError.is(query.error) && query.error.status === HTTP_STATUS.NOT_FOUND) || (isLive && link === L.GONE);
-  if (isMissing)
-    return (
-      <LiveNotice
-        icon={Gamepad2}
-        title={t("notice.missingTitle")}
-        body={t("notice.missingBody")}
-        action={back}
-      />
-    );
-  if (query.error && !room)
-    return (
-      <main className="flex min-h-dvh items-center justify-center bg-canvas p-4">
-        <ErrorState
-          title={t("errors.loadFailed")}
-          description={getApiErrorMessage(query.error, tRoot, { codeMessages: LIVE_ERROR_MESSAGES })}
-          retryLabel={tRoot("common.actions.retry")}
-          onRetry={() => void query.refetch()}
-        />
-      </main>
-    );
+  // Why the seat is gone says more than "not found", which is all the server then answers.
   if (isLive && link === L.REPLACED)
     return (
       <LiveNotice
@@ -78,6 +57,28 @@ export function LiveRoomGate<Room>({ query, room, isLive, link, onUseHere, back,
         body={t("notice.fullBody", { max: LIVE_LIMITS.MAX_PLAYERS })}
         action={back}
       />
+    );
+  const isMissing =
+    (ApiError.is(query.error) && query.error.status === HTTP_STATUS.NOT_FOUND) || (isLive && link === L.GONE);
+  if (isMissing)
+    return (
+      <LiveNotice
+        icon={Gamepad2}
+        title={t("notice.missingTitle")}
+        body={t("notice.missingBody")}
+        action={back}
+      />
+    );
+  if (query.error && !room)
+    return (
+      <main className="flex min-h-dvh items-center justify-center bg-canvas p-4">
+        <ErrorState
+          title={t("errors.loadFailed")}
+          description={getApiErrorMessage(query.error, tRoot, { codeMessages: LIVE_ERROR_MESSAGES })}
+          retryLabel={tRoot("common.actions.retry")}
+          onRetry={() => void query.refetch()}
+        />
+      </main>
     );
   if (!room)
     return (
