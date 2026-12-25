@@ -9,6 +9,7 @@ import type {
   ClassPage,
   ClassRequest,
   ClassView,
+  ClassmatePage,
   MyClass,
   MyClassListItem,
 } from "./classes.types";
@@ -56,4 +57,10 @@ export const classesApi = {
   accept: (code: string) => post<MyClassListItem>(API.ACCEPT, { code }),
   myClasses: (signal?: AbortSignal) => get<MyClassListItem[]>(API.MY_CLASSES, { signal }),
   myClass: (id: string, signal?: AbortSignal) => get<MyClass>(API.MY_CLASS, { pathParams: { id }, signal }),
+  myClassmates: (id: string, q: string, first: number, after: string | undefined, signal?: AbortSignal) =>
+    get<ClassmatePage>(API.MY_CLASSMATES, {
+      pathParams: { id },
+      params: { q: q || undefined, first, after },
+      signal,
+    }),
 };

@@ -399,7 +399,18 @@
     "stepsColumn": "步骤",
     "finishedOn": "{date} 完成",
     "formerMember": "已离开班级",
-    "startedNote": "已开始"
+    "startedNote": "已开始",
+    "rosterFilters": {
+      "search": "查找学生",
+      "searchHint": "学生姓名",
+      "status": "状态",
+      "all": "全部",
+      "title": "筛选",
+      "toggle": "筛选{count, plural, =0 {} other {（#）}}",
+      "clear": "清除筛选",
+      "done": "查看结果",
+      "noMatch": "没有符合筛选条件的学生。"
+    }
   },
   "student": {
     "playerLabel": "课程视频",

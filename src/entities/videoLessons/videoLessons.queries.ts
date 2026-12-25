@@ -8,11 +8,18 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { examRoundsKeys } from "@/entities/examRounds/examRounds.queries";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { videoLessonsApi } from "./videoLessons.api";
+import {
+  ASSIGNMENT_PAGE_SIZE,
+  ASSIGNMENT_PICKER_PAGE_SIZE,
+  ROSTER_STUDENT_PAGE_SIZE,
+} from "./videoLessons.constants";
 import type {
   AssignVideoLessonBody,
   LessonContentBody,
   RemindBody,
+  RosterQuery,
   VideoLessonQuery,
 } from "./videoLessons.types";
 
@@ -31,6 +38,8 @@ export const videoLessonsKeys = {
   ofClass: (classId: string) => [...videoLessonsKeys.all, "ofClass", classId] as const,
   cardFigures: (classId: string) => [...videoLessonsKeys.ofClass(classId), "cardFigures"] as const,
   assignment: (id: string) => [...videoLessonsKeys.all, "assignment", id] as const,
+  students: (id: string, query: RosterQuery) =>
+    [...videoLessonsKeys.assignment(id), "students", query] as const,
   student: (id: string, studentId: string) =>
     [...videoLessonsKeys.assignment(id), "student", studentId] as const,
   mine: (id: string) => ["myVideoAssignment", id] as const,
@@ -70,16 +79,41 @@ export const useVideoLessonToEdit = (id: string) =>
     gcTime: 0,
   });
 
-export const useAssignmentsOfLesson = (id: string) =>
-  useQuery({
+const nextCursor = (page: { hasNext?: boolean; nextCursor?: string }) =>
+  page.hasNext ? page.nextCursor : undefined;
+
+/** Every assignment of a lesson, newest first: they fill the report's picker. */
+export function useAssignmentsOfLesson(id: string) {
+  const query = useInfiniteQuery({
     queryKey: videoLessonsKeys.ofLesson(id),
-    queryFn: ({ signal }) => videoLessonsApi.assignmentsOfLesson(id, signal),
+    queryFn: ({ signal, pageParam }) =>
+      videoLessonsApi.assignmentsOfLesson(id, ASSIGNMENT_PICKER_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: nextCursor,
+    select: (data) => data.pages.flatMap((page) => page.items),
   });
+  useAllPages(query);
+  return query;
+}
 
 export const useVideoAssignmentsOfClass = (classId: string) =>
-  useQuery({
+  useInfiniteQuery({
     queryKey: videoLessonsKeys.ofClass(classId),
-    queryFn: ({ signal }) => videoLessonsApi.assignmentsOfClass(classId, signal),
+    queryFn: ({ signal, pageParam }) =>
+      videoLessonsApi.assignmentsOfClass(classId, ASSIGNMENT_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: nextCursor,
+    placeholderData: keepPreviousData,
+  });
+
+export const useAssignmentStudents = (id: string, query: RosterQuery) =>
+  useInfiniteQuery({
+    queryKey: videoLessonsKeys.students(id, query),
+    queryFn: ({ signal, pageParam }) =>
+      videoLessonsApi.students(id, query, ROSTER_STUDENT_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: nextCursor,
+    placeholderData: keepPreviousData,
   });
 
 export const useClassCardFigures = (classId: string) =>
@@ -144,5 +178,5 @@ export const useMyVideoAssignment = (id: string) =>
 /** The student's to-do list counts what is done in a lesson. */
 export function useInvalidateMyAssignments() {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: examRoundsKeys.assignments() });
+  return () => queryClient.invalidateQueries({ queryKey: examRoundsKeys.mine() });
 }

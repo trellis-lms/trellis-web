@@ -13,6 +13,11 @@ export type VideoAssignmentDto = Schemas["VideoAssignmentView"];
 export type ClassCardFiguresDto = Schemas["ClassCardFiguresView"];
 export type VideoAssignmentDetailDto = Schemas["VideoAssignmentDetailView"];
 export type RosterStudentDto = Schemas["RosterStudentView"];
+export type RosterStudentPageDto = Schemas["AssignmentStudentPage"];
+export type RosterCountsDto = Schemas["RosterCountsView"];
+export type VideoAssignmentPageDto = Schemas["VideoAssignmentPage"];
+/** What the students of an assignment can be searched and filtered by. */
+export type RosterQuery = { q?: string | undefined; status?: WireRosterStatus | undefined };
 export type AssignmentStudentDto = Schemas["AssignmentStudentView"];
 export type SentenceProgressDto = Schemas["SentenceProgressView"];
 export type AssignVideoLessonBody = Schemas["AssignVideoLessonRequest"];

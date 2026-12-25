@@ -91,6 +91,8 @@
     "teacherTitle": "Giáo viên",
     "teacherNote": "Hỏi về lớp này trong mục Tin nhắn.",
     "classmatesTitle": "Bạn cùng lớp",
+    "classmatesSearch": "Tìm bạn cùng lớp",
+    "classmatesNone": "Không có ai tên như vậy.",
     "you": "Bạn",
     "examsTitle": "Bài được giao của lớp",
     "examsEmpty": "Giáo viên chưa giao bài nào cho lớp này.",

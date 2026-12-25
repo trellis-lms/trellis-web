@@ -1,5 +1,6 @@
 import type {
   PaperStatus,
+  AssignmentGroup,
   AssignmentStatus,
   ReleaseChannel,
   ReleaseRule,
@@ -28,6 +29,9 @@ export const ROUNDS_API = {
   RELEASES: "/api/exam-rounds/:id/releases",
   REMINDERS: "/api/exam-rounds/:id/reminders",
   MY_ASSIGNMENTS: "/api/me/assignments",
+  MY_ASSIGNMENT_COUNTS: "/api/me/assignments/counts",
+  MY_RESULTS: "/api/me/results",
+  MY_RESULT_COUNTS: "/api/me/results/counts",
   MY_ASSIGNMENT: "/api/me/assignments/:roundId",
 } as const;
 
@@ -170,6 +174,15 @@ export const MODE_PRESETS = {
 export const DEFAULT_LEAVE_LIMIT = 3;
 export const ROUND_PAGE_SIZE = 20;
 export const PARTICIPANT_PAGE_SIZE = 20;
+export const ASSIGNMENT_PAGE_SIZE = 20;
+
+/** The parts of a student's to-do list, in the order the board shows them. */
+export const ASSIGNMENT_GROUPS = {
+  TO_DO: "TO_DO",
+  AGAIN: "AGAIN",
+  UPCOMING: "UPCOMING",
+  DONE: "DONE",
+} as const satisfies Record<string, AssignmentGroup>;
 /** The most the server gives in one page; a dialog that lists people reads this many at a time. */
 export const PARTICIPANT_PAGE_MAX = 100;
 

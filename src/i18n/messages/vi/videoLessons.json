@@ -399,7 +399,18 @@
     "stepsColumn": "Các bước",
     "finishedOn": "Xong ngày {date}",
     "formerMember": "Đã rời lớp",
-    "startedNote": "Đã bắt đầu"
+    "startedNote": "Đã bắt đầu",
+    "rosterFilters": {
+      "search": "Tìm học sinh",
+      "searchHint": "Tên học sinh",
+      "status": "Tình trạng",
+      "all": "Tất cả",
+      "title": "Bộ lọc",
+      "toggle": "Bộ lọc{count, plural, =0 {} other { (#)}}",
+      "clear": "Xóa bộ lọc",
+      "done": "Xem kết quả",
+      "noMatch": "Không có học sinh nào khớp với bộ lọc."
+    }
   },
   "student": {
     "playerLabel": "Video bài học",

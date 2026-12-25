@@ -2,7 +2,11 @@ import { del, get, post, put } from "@/shared/api/http";
 import { HTTP_HEADERS } from "@/shared/constants/http";
 import { ROUNDS_API as API } from "./examRounds.constants";
 import type {
-  AssignmentList,
+  AssignmentCounts,
+  AssignmentGroup,
+  AssignmentPage,
+  MyResultCounts,
+  MyResultPage,
   ExamAssignment,
   ReleaseChoice,
   RoundListParams,
@@ -77,7 +81,12 @@ export const examRoundsApi = {
   remind: (id: string, text: string, key: string) =>
     post<unknown>(API.REMINDERS, { text }, { pathParams: { id }, headers: idempotency(key) }),
 
-  myAssignments: (signal?: AbortSignal) => get<AssignmentList>(API.MY_ASSIGNMENTS, { signal }),
+  myAssignments: (group: AssignmentGroup, first: number, after: string | undefined, signal?: AbortSignal) =>
+    get<AssignmentPage>(API.MY_ASSIGNMENTS, { params: { group, first, after }, signal }),
+  myAssignmentCounts: (signal?: AbortSignal) => get<AssignmentCounts>(API.MY_ASSIGNMENT_COUNTS, { signal }),
+  myResults: (first: number, after: string | undefined, signal?: AbortSignal) =>
+    get<MyResultPage>(API.MY_RESULTS, { params: { first, after }, signal }),
+  myResultCounts: (signal?: AbortSignal) => get<MyResultCounts>(API.MY_RESULT_COUNTS, { signal }),
   myAssignment: (roundId: string, signal?: AbortSignal) =>
     get<ExamAssignment>(API.MY_ASSIGNMENT, { pathParams: { roundId }, signal }),
 };

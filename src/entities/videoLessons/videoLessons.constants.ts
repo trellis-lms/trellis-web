@@ -9,6 +9,7 @@ export const VIDEO_LESSONS_API = {
   ASSIGNMENTS: "/api/video-assignments",
   CARD_FIGURES: "/api/video-assignments/card-figures",
   ASSIGNMENT: "/api/video-assignments/:id",
+  STUDENTS: "/api/video-assignments/:id/students",
   STUDENT: "/api/video-assignments/:id/students/:studentId",
   REMINDERS: "/api/video-assignments/:id/reminders",
   MINE: "/api/me/video-assignments/:id",
@@ -18,6 +19,10 @@ export const VIDEO_LESSONS_API = {
 } as const;
 
 export const LESSON_PAGE_SIZE = 12;
+export const ASSIGNMENT_PAGE_SIZE = 20;
+export const ROSTER_STUDENT_PAGE_SIZE = 20;
+/** A lesson's assignments fill a picker, which offers every one: as few requests as the server allows. */
+export const ASSIGNMENT_PICKER_PAGE_SIZE = 100;
 /** Lessons not finished yet, shown beside the form for a new one. */
 export const DRAFT_SHELF_SIZE = 5;
 

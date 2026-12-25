@@ -1,4 +1,4 @@
-import type { components } from "@/shared/api/generated/openapi";
+import type { components, operations } from "@/shared/api/generated/openapi";
 
 type Schemas = components["schemas"];
 
@@ -34,7 +34,14 @@ export type ReleaseChoice = Seat & { attemptId: string; gradeNumber: number };
 export type RoundReminder = Schemas["RoundReminderView"];
 export type AssignmentItem = Schemas["AssignmentItem"];
 export type AssignmentStatus = AssignmentItem["status"];
-export type AssignmentList = Schemas["AssignmentList"];
+export type AssignmentPage = Schemas["AssignmentPage"];
+export type AssignmentCounts = Schemas["AssignmentCounts"];
+export type AssignmentGroup = NonNullable<
+  NonNullable<operations["listMyAssignments"]["parameters"]["query"]>["group"]
+>;
+export type MyResultPage = Schemas["MyResultPage"];
+export type MyResult = Schemas["MyResultView"];
+export type MyResultCounts = Schemas["MyResultCountsView"];
 export type ExamAssignment = Schemas["ExamAssignmentDetail"];
 
 export type RoundListParams = {

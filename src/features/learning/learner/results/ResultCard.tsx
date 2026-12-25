@@ -16,8 +16,11 @@ import { CalendarClock, Users } from "@/ui/icons/lucide";
 
 const PERCENT = 100;
 
+/** What a card shows of a handed-in paper. */
+export type ResultCardItem = Omit<LearnerResult, "roundId" | "classId">;
+
 /** One handed-in paper: its name with the score beside it, then where and when it was written. */
-export function ResultCard({ item }: { item: LearnerResult }) {
+export function ResultCard({ item }: { item: ResultCardItem }) {
   const t = useTranslations("learnerRounds.results"),
     locale = useLocale() as Locale;
   const linkBack = useReturnLink();
@@ -56,7 +59,7 @@ export function ResultCard({ item }: { item: LearnerResult }) {
 }
 
 /** The score with a thin line for its share, or what the paper waits for. */
-function Outcome({ item }: { item: LearnerResult }) {
+function Outcome({ item }: { item: ResultCardItem }) {
   const t = useTranslations("learnerRounds.results");
   const { score, maximum } = item;
   if (score === undefined || maximum === undefined) {

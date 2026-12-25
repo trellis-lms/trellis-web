@@ -36,7 +36,7 @@ export function RemindRoundButton({ session }: { session: AssessmentSession }) {
       />
       {isOpen ? (
         <RemindDialog
-          students={students}
+          recipients={students}
           message={
             due
               ? t("examMessage", { title: name, due: formatDateTime(due, locale) })

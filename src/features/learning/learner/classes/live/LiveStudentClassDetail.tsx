@@ -1,6 +1,5 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -15,6 +14,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ServerStudentChallenges } from "../../liveChallenge/ServerStudentChallenges";
+import { LiveClassmates } from "./LiveClassmates";
 import { LiveStudentClassPosts } from "./LiveStudentClassPosts";
 
 /** One class as its student sees it: the teacher, what they posted, and the classmates' names. */
@@ -64,7 +64,7 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
           <h1 className="text-2xl font-semibold break-words">{item.name}</h1>
           <p className="mt-1 text-sm text-fg-muted">
             {t("card.teacher", { name: item.teacherName })} ·{" "}
-            {t("card.members", { count: item.classmates.length })}
+            {t("card.members", { count: item.studentCount ?? 0 })}
           </p>
           <p className="mt-2 max-w-2xl text-sm break-words">
             {item.description || t("detail.noDescription")}
@@ -81,19 +81,7 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
           {isLiveChallengeMocked() ? null : <ServerStudentChallenges classId={item.id} />}
           <LiveStudentClassPosts classId={item.id} />
         </div>
-        <section className="min-w-0 space-y-3" aria-labelledby="classmates">
-          <h2 id="classmates" className="text-lg font-semibold">
-            {t("detail.classmatesTitle")}
-          </h2>
-          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-            {item.classmates.map((name, index) => (
-              <li key={`${name}:${index}`} className="flex min-w-0 items-center gap-3 px-4 py-3">
-                <Avatar name={name} size="sm" />
-                <span className="truncate text-sm">{name}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <LiveClassmates classId={item.id} />
       </div>
     </div>
   );
