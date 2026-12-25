@@ -1,0 +1,74 @@
+import type { ExamQuestion } from "@/entities/learning/examText/examText.types";
+import { parseExamText } from "@/entities/learning/examText/examText.parser";
+import { QUESTION_STATES } from "./selfStudy.constants";
+import { contentOf, identifyQuestions } from "./selfStudy.questions";
+import type {
+  PracticeProgress,
+  PracticeSetBody,
+  PracticeSetView,
+  SelfStudyOutcome,
+  SelfStudyProgress,
+} from "./selfStudy.types";
+
+/** The server gives each content its id, so only the contents go up, in the order of the text. */
+export function toPracticeSetBody(title: string, subject: string, text: string): PracticeSetBody {
+  return {
+    title,
+    subject,
+    text,
+    questions: parseExamText(text).questions.map((question) => ({ content: contentOf(question) })),
+  };
+}
+
+/** The text being edited, with the saved id of every question left as it was. */
+function draftQuestions(draft: readonly ExamQuestion[], set: PracticeSetView | undefined) {
+  return identifyQuestions(draft, set?.questions ?? [], (index) => `unsaved-${index}`);
+}
+
+/**
+ * The saved progress, read against the questions as they are now in the editor: an unsaved or edited
+ * question has no practice yet, so it reads as not practised. The server names ids only; the prompts
+ * come from the text.
+ */
+export function toSelfStudyProgress(
+  progress: PracticeProgress | undefined,
+  draft: readonly ExamQuestion[],
+  set: PracticeSetView | undefined,
+): SelfStudyProgress {
+  const asked = draftQuestions(draft, set);
+  const states = new Map(progress?.questions.map((item) => [item.id, item.state]));
+  const prompts = new Map(asked.map((item) => [item.id, item.prompt]));
+  const questions = asked.map(({ id, prompt }) => ({
+    id,
+    prompt,
+    state: states.get(id) ?? QUESTION_STATES.NEW,
+  }));
+  return {
+    best: progress?.best ?? null,
+    lastChange: progress?.lastChange ?? null,
+    mastered: questions.filter((item) => item.state === QUESTION_STATES.KNOWN).length,
+    total: questions.length,
+    questions,
+    weak: (progress?.weak ?? []).flatMap(({ id, misses }) => {
+      const prompt = prompts.get(id);
+      return prompt === undefined ? [] : [{ id, prompt, misses }];
+    }),
+  };
+}
+
+/**
+ * What a game reports by parsed question key, as saved question ids. A question edited since the last
+ * save has no saved id, and starts over when it is saved.
+ */
+export function toRunOutcomes(
+  outcomes: readonly { key: string; isKnown: boolean }[],
+  draft: readonly ExamQuestion[],
+  set: PracticeSetView,
+): SelfStudyOutcome[] {
+  const asked = draftQuestions(draft, set);
+  const saved = new Set(set.questions.map((question) => question.id));
+  return outcomes.flatMap(({ key, isKnown }) => {
+    const questionId = asked[draft.findIndex((question) => question.key === key)]?.id;
+    return questionId && saved.has(questionId) ? [{ questionId, isKnown }] : [];
+  });
+}

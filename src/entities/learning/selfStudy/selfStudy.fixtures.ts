@@ -66,6 +66,7 @@ export function createSelfStudyStory(): { selfStudySets: SelfStudySet[]; selfStu
       subject: sample.exam.subject,
       text: sample.exam.text,
       questions: questionsOf(learnerId, sample).map(({ id, content }) => ({ id, content })),
+      version: 1,
       createdAt: sample.createdAt,
       updatedAt: sample.createdAt,
     })),

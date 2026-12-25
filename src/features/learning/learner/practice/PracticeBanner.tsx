@@ -9,6 +9,7 @@ import { CircleAlert, Flame, Trophy } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
 const PERCENT = 100;
+const NO_VALUE = "—";
 
 /**
  * The head of a student's own games, in the place a teacher sees levels: how much of the set they
@@ -20,7 +21,8 @@ export function PracticeBanner({
   isSaved,
 }: {
   progress: SelfStudyProgress;
-  streak: number;
+  /** Null while it is not known. */
+  streak: number | null;
   isSaved: boolean;
 }) {
   const t = useTranslations("selfStudy.progress");
@@ -66,7 +68,7 @@ export function PracticeBanner({
         </Tile>
         <Tile icon={Flame} tone={GAME_TONES.WARNING} label={t("streak")}>
           <span className="text-xl leading-tight font-semibold tabular-nums">
-            {t("streakValue", { count: streak })}
+            {streak === null ? NO_VALUE : t("streakValue", { count: streak })}
           </span>
         </Tile>
         <Tile icon={CircleAlert} tone={GAME_TONES.INFO} label={t("missedLabel")}>

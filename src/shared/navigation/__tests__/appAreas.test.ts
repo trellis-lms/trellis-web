@@ -71,12 +71,13 @@ describe("the area registry", () => {
       group.items.map((item) => item.href),
     );
 
-    // A default build releases video only; of `/learn`, only the classes, the review and the assigned exams that run on the API show.
+    // A default build releases video only; of `/learn`, only the classes, the practice sets, the review and the assigned exams that run on the API show.
     expect(hrefs).toContain(VIDEO_STUDY_ROUTES.library);
     expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn)).toSorted()).toEqual(
       [
         LEARNING_ROUTES.assignments,
         LEARNING_ROUTES.myClasses,
+        LEARNING_ROUTES.practice,
         LEARNING_ROUTES.review,
         LEARNING_ROUTES.reviewWords,
       ].toSorted(),

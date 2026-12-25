@@ -3,8 +3,6 @@
   "description": "Tự soạn câu hỏi từ vở ghi, đề cương hay đề cũ rồi ôn bằng thẻ lật và trò chơi. Chỉ mình bạn thấy những bài này.",
   "new": "Soạn bài ôn",
   "loading": "Đang tải bài ôn",
-  "unavailable": "Chưa mở được Ôn bài",
-  "unavailableNote": "Đăng nhập bằng tài khoản học sinh để soạn và ôn bài của riêng bạn.",
   "stats": {
     "label": "Tổng quan bài ôn",
     "sets": "Bài đã soạn",
@@ -42,7 +40,11 @@
     "deleted": "Đã xóa bài ôn",
     "notFound": "Không tìm thấy bài ôn này",
     "notFoundNote": "Bài có thể đã bị xóa.",
-    "backToList": "Về Ôn bài"
+    "backToList": "Về Ôn bài",
+    "runFailed": "Không ghi lại được lượt luyện. Hãy thử lại.",
+    "staleTitle": "Bộ ôn đã được sửa ở nơi khác",
+    "staleNote": "Tải lại sẽ thay những chỗ bạn chưa lưu bằng bản mới nhất.",
+    "reload": "Tải lại"
   },
   "progress": {
     "percent": "{percent}%",
@@ -71,5 +73,11 @@
     "weak": "Câu sai nhiều nhất",
     "weakNone": "Chưa có câu nào sai ở lần ôn gần nhất.",
     "misses": "Sai {count} lần"
+  },
+  "loadFailed": "Không tải được các bộ ôn của bạn",
+  "errors": {
+    "notFound": "Không tìm thấy bộ ôn này. Có thể bộ này đã bị xoá.",
+    "changed": "Bộ ôn này đã được sửa ở nơi khác. Hãy tải lại để xem bản mới nhất.",
+    "runConflict": "Không ghi lại được lượt luyện này."
   }
 }

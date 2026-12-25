@@ -3,8 +3,6 @@
   "description": "Write questions from your notes, outlines or old exams, then practise them as flip cards and games. Only you can see these sets.",
   "new": "New practice set",
   "loading": "Loading practice sets",
-  "unavailable": "Practice is not available",
-  "unavailableNote": "Sign in with a student account to write and practise your own sets.",
   "stats": {
     "label": "Practice overview",
     "sets": "Sets written",
@@ -42,7 +40,11 @@
     "deleted": "Practice set deleted",
     "notFound": "This practice set was not found",
     "notFoundNote": "It may have been deleted.",
-    "backToList": "Back to Practice"
+    "backToList": "Back to Practice",
+    "runFailed": "Your practice could not be recorded. Please try again.",
+    "staleTitle": "This set was changed elsewhere",
+    "staleNote": "Reloading replaces your unsaved edits with the latest version.",
+    "reload": "Reload"
   },
   "progress": {
     "percent": "{percent}%",
@@ -71,5 +73,11 @@
     "weak": "Missed most",
     "weakNone": "Nothing missed in your latest practice.",
     "misses": "{count, plural, one {Missed once} other {Missed # times}}"
+  },
+  "loadFailed": "Your practice sets could not be loaded",
+  "errors": {
+    "notFound": "This practice set was not found. It may have been deleted.",
+    "changed": "This set was changed elsewhere. Reload to see the latest version.",
+    "runConflict": "This practice could not be recorded."
   }
 }

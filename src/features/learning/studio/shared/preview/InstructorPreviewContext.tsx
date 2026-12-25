@@ -1,10 +1,7 @@
 "use client";
 import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
 
-import type {
-  SaveSelfStudySetCommand,
-  SelfStudyRunCommand,
-} from "@/entities/learning/selfStudy/selfStudy.types";
+import type { SelfStudyRunCommand } from "@/entities/learning/selfStudy/selfStudy.types";
 import type {
   CardEdit,
   ReviewAction,
@@ -111,8 +108,6 @@ export type InstructorContextValue = {
   recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   /** Grades and records one answer given again from the mistakes notebook. */
   retryMistake: (command: MistakeRetryCommand) => InstructorResult;
-  saveSelfStudySet: (command: SaveSelfStudySetCommand) => InstructorResult;
-  deleteSelfStudySet: (setId: string) => InstructorResult;
   recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   model: InstructorModel;

@@ -3,8 +3,6 @@
   "description": "把笔记、提纲或旧试卷里的题目写下来，再用翻转卡片和小游戏复习。这些题目只有你自己能看到。",
   "new": "新建复习题",
   "loading": "正在加载复习题",
-  "unavailable": "暂时无法使用自主复习",
-  "unavailableNote": "请用学生账号登录，编写并复习你自己的题目。",
   "stats": {
     "label": "复习概况",
     "sets": "已编写",
@@ -42,7 +40,11 @@
     "deleted": "复习题已删除",
     "notFound": "找不到这组复习题",
     "notFoundNote": "它可能已被删除。",
-    "backToList": "返回自主复习"
+    "backToList": "返回自主复习",
+    "runFailed": "无法记录本次练习，请重试。",
+    "staleTitle": "此复习集已在别处修改",
+    "staleNote": "重新加载后，未保存的修改将被最新版本替换。",
+    "reload": "重新加载"
   },
   "progress": {
     "percent": "{percent}%",
@@ -71,5 +73,11 @@
     "weak": "错得最多的题",
     "weakNone": "最近一次复习没有答错的题。",
     "misses": "错了 {count} 次"
+  },
+  "loadFailed": "无法加载你的复习集",
+  "errors": {
+    "notFound": "找不到这个复习集，可能已被删除。",
+    "changed": "此复习集已在别处修改，请重新加载查看最新版本。",
+    "runConflict": "本次练习无法记录。"
   }
 }

@@ -1,6 +1,37 @@
-/** Limits a student's own set must keep, as the backend will check them. */
-export const SELF_STUDY_LIMITS = { TITLE: 120, SUBJECT: 60, TEXT: 50_000 } as const;
-/** Prefix of a set id made in the browser before the backend assigns one. */
+import type { ErrorMessageMap } from "@/shared/api/errors";
+import type { components } from "@/shared/api/generated/openapi";
+
+type State = components["schemas"]["QuestionProgressView"]["state"];
+
+/** Limits a student's own set must keep, as the backend checks them. */
+export const SELF_STUDY_LIMITS = { TITLE: 120, SUBJECT: 60, TEXT: 50_000, QUESTIONS: 1_000 } as const;
+/** Prefix of the set ids of the sample store. */
 export const SELF_STUDY_ID_PREFIX = "self-study";
+/** Prefix of the client's id of one practice run; the backend takes letters, digits, "_" and "-". */
+export const PRACTICE_RUN_ID_PREFIX = "run-";
 /** Where a question stands for its author: known on its latest turn, missed on it, or never turned. */
-export const QUESTION_STATES = { KNOWN: "known", MISSED: "missed", NEW: "new" } as const;
+export const QUESTION_STATES = { KNOWN: "KNOWN", MISSED: "MISSED", NEW: "NEW" } as const satisfies Record<
+  State,
+  State
+>;
+
+export const SELF_STUDY_API = {
+  SETS: "/api/me/practice-sets",
+  SUMMARY: "/api/me/practice-sets/summary",
+  SET: "/api/me/practice-sets/:id",
+  RUNS: "/api/me/practice-sets/:id/runs",
+  PROGRESS: "/api/me/practice-sets/:id/progress",
+} as const;
+
+export const SELF_STUDY_ERRORS = {
+  NOT_FOUND: "PRACTICE_SET_NOT_FOUND",
+  VERSION_MISMATCH: "ASSESSMENT_VERSION_MISMATCH",
+  RUN_CONFLICT: "PRACTICE_RUN_CONFLICT",
+  VALIDATION_FAILED: "VALIDATION_FAILED",
+} as const;
+
+export const SELF_STUDY_ERROR_MESSAGES: ErrorMessageMap = {
+  [SELF_STUDY_ERRORS.NOT_FOUND]: "selfStudy.errors.notFound",
+  [SELF_STUDY_ERRORS.VERSION_MISMATCH]: "selfStudy.errors.changed",
+  [SELF_STUDY_ERRORS.RUN_CONFLICT]: "selfStudy.errors.runConflict",
+};

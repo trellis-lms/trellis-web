@@ -15,6 +15,7 @@ import {
   EXERCISE_CONTEXTS,
   EXERCISE_OUTCOMES,
 } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { useInvalidatePracticeSets } from "@/entities/learning/selfStudy/selfStudy.queries";
 import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import {
   MISTAKE_ENTRY_PARAM,
@@ -33,6 +34,7 @@ const SOURCES: readonly MistakeSource[] = Object.values(MISTAKE_SOURCES);
  */
 export function useMistakePractice({ preview, notebook }: NonNullable<ReturnType<typeof useMistakes>>) {
   const params = useSearchParams();
+  const invalidatePracticeSets = useInvalidatePracticeSets();
   const source = params.get(MISTAKE_SOURCE_PARAM),
     origin = params.get(MISTAKE_ORIGIN_PARAM),
     entry = params.get(MISTAKE_ENTRY_PARAM);
@@ -93,6 +95,8 @@ export function useMistakePractice({ preview, notebook }: NonNullable<ReturnType
               score: null,
               outcomes: [{ questionId: item.questionId, isKnown: isRight }],
             });
+      // A retry of an own set's question is practice of that set, so its screens read again.
+      if (result.ok && item.source === MISTAKE_SOURCES.OWN_SET) void invalidatePracticeSets();
       return settle(item.id, isRight, result.ok);
     },
     answerSentence: (item: SentenceMistake, result: ExerciseResult) =>
