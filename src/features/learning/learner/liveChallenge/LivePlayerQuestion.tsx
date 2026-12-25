@@ -70,7 +70,7 @@ export function LivePlayerQuestion({ room, question, now, onAnswer }: Props) {
         onPick={canAnswer ? pick : undefined}
       />
       {canAnswer && isMany ? (
-        <div className="sticky bottom-0 mt-auto flex flex-col bg-canvas py-3">
+        <div className="sticky bottom-3 mt-auto flex flex-col rounded-card border border-border bg-surface p-3">
           <Button
             variant="primary"
             size="lg"

@@ -26,7 +26,10 @@ export function LivePodium({ rows, isLarge = false }: { rows: readonly LiveBoard
       {rows.slice(0, STEPS.length).map((row, index) => {
         const step = STEPS[index] ?? STEPS[0];
         return (
-          <li key={row.id} className={cn("flex min-w-0 flex-1 flex-col items-center gap-2", step.order)}>
+          <li
+            key={row.id}
+            className={cn("flex max-w-1/3 min-w-0 flex-1 flex-col items-center gap-2", step.order)}
+          >
             {row.rank === 1 ? <Icon icon={Crown} size="lg" className="text-warning" /> : null}
             <span
               className={cn(
