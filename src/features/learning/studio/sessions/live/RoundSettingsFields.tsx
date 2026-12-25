@@ -16,6 +16,7 @@ import {
   ROUND_LIMITS,
   ROUND_MODES,
   type RoundField,
+  type ViolationCode,
 } from "@/entities/examRounds/examRounds.constants";
 import {
   leaveLimitFor,
@@ -29,6 +30,9 @@ import { toLocalWallClock } from "@/shared/lib/wallClock";
 import { InstructorRichTextField } from "../../shared/InstructorRichTextField";
 import { ReleaseAtHandInField, StatementScoringField } from "../shared/ResultRuleFields";
 import { RoundAudienceFields, type AudienceProps } from "./RoundAudienceFields";
+
+const REQUIRED: ViolationCode = "REQUIRED";
+const isEmptyPick = (code: ViolationCode) => code === REQUIRED;
 
 const ERROR = "error" as const;
 
@@ -90,7 +94,12 @@ export function RoundSettingsFields({
     const code = problems[field];
     return code ? { type: ERROR, message: t(`problems.${code}`) } : undefined;
   };
-  const audienceCode = problems.classIds ?? problems.studentIds;
+  // An empty pick reads as "nothing typed" in the generic words, so it gets its own.
+  const audienceError = problems.classIds
+    ? t(isEmptyPick(problems.classIds) ? "form.pickClasses" : `problems.${problems.classIds}`)
+    : problems.studentIds
+      ? t(isEmptyPick(problems.studentIds) ? "form.pickStudents" : `problems.${problems.studentIds}`)
+      : undefined;
   const usesThreshold = RELEASE_CHANNELS.some((channel) => form.release[channel] === RELEASE_RULES.THRESHOLD);
   const time = (key: "opensAt" | "closesAt" | "dueAt", isDisabled: boolean) => (
     <DateTimeInput
@@ -139,7 +148,7 @@ export function RoundSettingsFields({
           form={form}
           onChange={onChange}
           isDisabled={readOnly || locks.audience}
-          error={audienceCode ? t(`problems.${audienceCode}`) : undefined}
+          error={audienceError}
           knownClasses={knownClasses}
           knownStudents={knownStudents}
         />

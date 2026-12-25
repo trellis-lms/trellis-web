@@ -140,7 +140,9 @@
     "releaseAtHandInNote": "Học sinh nộp xong là xem được các phần bạn mở. Bài có câu tự luận đã trả lời thì chờ bạn chấm. Với bài thi, đáp án và lời giải chỉ mở sau khi đóng đề.",
     "statementScoring": "Cách chấm câu đúng/sai nhiều mệnh đề",
     "linkOnly": "Chỉ qua đường dẫn",
-    "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao."
+    "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao.",
+    "pickClasses": "Chọn ít nhất một lớp.",
+    "pickStudents": "Chọn ít nhất một học sinh."
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",
