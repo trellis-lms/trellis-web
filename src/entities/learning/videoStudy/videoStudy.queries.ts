@@ -51,11 +51,12 @@ export function useServerTranslation(id: string | undefined, language: string | 
         view = await videoTranscriptApi.requestTranslation(transcriptId, { targetLanguage: target });
       }
       if (view.status === BACKEND_TRANSCRIPT_STATUSES.READY) {
-        // The transcript now lists the language as saved, so the stored translation is read.
-        await queryClient.invalidateQueries({
-          queryKey: videoTranscriptKeys.detail(transcriptId),
-          exact: true,
-        });
+        // The transcript now lists the language as saved, and a server translation takes the place of
+        // one a browser saved, so both are read again.
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: videoTranscriptKeys.detail(transcriptId), exact: true }),
+          queryClient.invalidateQueries({ queryKey: videoTranscriptKeys.translation(transcriptId, target) }),
+        ]);
       }
       return view;
     },
@@ -115,7 +116,7 @@ export function useStoredTranslation(
     queryKey: videoTranscriptKeys.translation(id ?? "", language ?? ""),
     queryFn: ({ signal }) => videoTranscriptApi.translation(id ?? "", language ?? "", signal),
     enabled: id !== undefined && language !== undefined && isStored,
-    // A saved translation never changes: the first one for a language is kept.
+    // A saved translation changes only when a server one replaces a browser's, which is read again then.
     staleTime: Number.POSITIVE_INFINITY,
   });
 }

@@ -6,7 +6,7 @@ import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
-import type { TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
+import type { MeaningLookup } from "@/entities/instructor/videoLessons/videoLessons.drafts";
 import type { VideoLesson, VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import {
   PLAYER_ERROR_KINDS,
@@ -19,7 +19,7 @@ import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
 import { EDITOR_TABS, isEditorTab, type EditorTab } from "./lessonEditor.constants";
 import { LessonSourceCard } from "./LessonSourceCard";
 import { TranscriptTab } from "./TranscriptTab";
-import { VocabularyTab } from "./VocabularyTab";
+import { VocabularyTab, type SuggestionNotice } from "./VocabularyTab";
 
 const PLAY_ONCE = 1;
 const BANNER_STATUS = "info";
@@ -33,7 +33,9 @@ type Props = {
   lesson: Pick<VideoLesson, "id" | "isDraft">;
   content: VideoLessonDraft;
   onChange: (content: VideoLessonDraft) => void;
-  glossary?: TranscriptView["glossary"] | undefined;
+  /** Meanings of the video's words, for the vocabulary tab to suggest from. */
+  meaningOf?: MeaningLookup | undefined;
+  suggestionNotice?: SuggestionNotice | undefined;
   /** Something about the sentences the teacher should know, above them. */
   notice?: ReactNode;
   /** Where the draft stands, in words. */
@@ -55,7 +57,8 @@ export function LessonEditorView({
   lesson,
   content,
   onChange: change,
-  glossary,
+  meaningOf,
+  suggestionNotice,
   notice,
   draftStatus,
   canDiscard,
@@ -147,7 +150,13 @@ export function LessonEditorView({
             {tab === EDITOR_TABS.TRANSCRIPT ? (
               <TranscriptTab content={content} onChange={change} nowPlaying={nowPlaying} onPlay={playCue} />
             ) : (
-              <VocabularyTab content={content} glossary={glossary} onChange={change} onPlay={playCue} />
+              <VocabularyTab
+                content={content}
+                meaningOf={meaningOf}
+                suggestionNotice={suggestionNotice}
+                onChange={change}
+                onPlay={playCue}
+              />
             )}
           </div>
         </section>

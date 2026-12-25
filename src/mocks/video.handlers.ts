@@ -219,6 +219,8 @@ export const videoRoutes: MockRoute[] = [
         targetLanguage: language,
         engine: body.engine,
         segments: body.segments,
+        // A browser translation never brings words.
+        words: [],
         createdAt: new Date().toISOString(),
       };
       byLanguage.set(language, saved);
@@ -252,6 +254,8 @@ export const videoRoutes: MockRoute[] = [
             ...segment,
             text: `[${language}] ${segment.text}`,
           })),
+          // No model picks words here; the lesson editor then says they are added by hand.
+          words: [],
           createdAt: new Date().toISOString(),
         });
         translations.set(id, byLanguage);

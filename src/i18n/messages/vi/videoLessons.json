@@ -250,9 +250,17 @@
       "downloadAction": "Tải và dịch",
       "downloading": "Đang tải gói ngôn ngữ… {percent}%",
       "failed": "Chưa dịch được nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu.",
-      "retry": "Dịch lại"
+      "retry": "Dịch lại",
+      "notConfigured": "Máy chủ chưa bật dịch bằng AI nên chưa có nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu."
     },
-    "autoCaptions": "Phụ đề này do máy tạo nên có thể nghe nhầm. Hãy nghe lại các câu chính và sửa trước khi giao bài."
+    "autoCaptions": "Phụ đề này do máy tạo nên có thể nghe nhầm. Hãy nghe lại các câu chính và sửa trước khi giao bài.",
+    "suggestions": {
+      "loading": "Đang tìm từ đáng học trong video, kèm nghĩa…",
+      "none": "Máy chưa chọn được từ nào trong video này. Hãy tự thêm từ.",
+      "byHand": "Máy chủ chưa bật dịch bằng AI nên chưa có từ gợi ý. Hãy tự thêm từ.",
+      "failed": "Chưa lấy được từ gợi ý.",
+      "retry": "Thử lại"
+    }
   },
   "errors": {
     "notFound": "Bài học hoặc lớp này không còn tồn tại.",

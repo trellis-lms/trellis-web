@@ -21,6 +21,7 @@ import { TrailName } from "@/shared/navigation/TrailName";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { AFTER_SAVE, LessonEditorView, type AfterSave } from "./LessonEditorView";
 import { useLessonDraft } from "./useLessonDraft";
+import { glossaryLookup } from "@/entities/instructor/videoLessons/videoLessons.drafts";
 
 /** Check what was picked for you, change a few things, then give it to a class. */
 export function VideoLessonEditor({ lessonId }: { lessonId: string }) {
@@ -86,7 +87,7 @@ function Editor({ lesson }: { lesson: VideoLesson }) {
       lesson={lesson}
       content={content}
       onChange={change}
-      glossary={findVideoFixture(content.videoId)?.glossary ?? {}}
+      meaningOf={glossaryLookup(findVideoFixture(content.videoId)?.glossary ?? {}, locale)}
       draftStatus={
         isDirty ? t("saving") : savedAt ? t("savedAt", { time: formatTime(savedAt, locale) }) : t("noChanges")
       }

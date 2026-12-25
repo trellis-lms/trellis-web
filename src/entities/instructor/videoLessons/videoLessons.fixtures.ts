@@ -20,7 +20,7 @@ import {
   VIDEO_PROGRESS_ACTIONS as PA,
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
-import { draftFromTranscript, suggestVocabulary } from "./videoLessons.drafts";
+import { draftFromTranscript, glossaryLookup, suggestVocabulary } from "./videoLessons.drafts";
 import { lessonFromUpload, lessonFromView } from "./videoLessons.lookup";
 import { applyVideoLessonCommand, applyVideoProgress } from "./videoLessons.preview";
 import type { VideoLesson, VideoLessonWord, VideoProgressCommand } from "./videoLessons.types";
@@ -104,7 +104,7 @@ function lessonFor(
   if (!view) throw new Error("Missing sample video");
   const base = draftFromTranscript(view);
   const draft = { ...base, title: title ?? base.title, keyCueIndexes };
-  const suggested = suggestVocabulary(draft, view.glossary, SAMPLE_LOCALE);
+  const suggested = suggestVocabulary(draft, glossaryLookup(view.glossary, SAMPLE_LOCALE));
   const extra = videoId === STORY.SPRITE ? SPRITE_EXTRA_WORDS : [];
   const vocabulary = [
     ...suggested,
