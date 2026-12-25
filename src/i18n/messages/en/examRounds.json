@@ -140,7 +140,9 @@
     "releaseAtHandInNote": "Students see the parts you open as soon as they hand in. A paper with an answered essay waits for you to mark it. In an exam, answers and explanations open only after the round closes.",
     "statementScoring": "Marking of true/false statement sets",
     "linkOnly": "Link only",
-    "linkOnlyNote": "No class: anyone with the public link can take it, signed in or as a guest. The link is on as soon as you assign; copy it from “Share link” on the round."
+    "linkOnlyNote": "No class: anyone with the public link can take it, signed in or as a guest. The link is on as soon as you assign; copy it from “Share link” on the round.",
+    "pickClasses": "Choose at least one class.",
+    "pickStudents": "Choose at least one student."
   },
   "problems": {
     "REQUIRED": "Required.",
