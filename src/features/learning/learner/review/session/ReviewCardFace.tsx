@@ -19,6 +19,7 @@ import { useCardReading } from "@/features/learning/learner/practice/pronunciati
 import { speak } from "@/shared/lib/speech";
 import { ExternalLink, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { LetterKeys } from "../../practice/letters/LetterKeys";
 import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
 import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
 import { SentenceText } from "../shared/SentenceText";
@@ -126,15 +127,18 @@ export function ReviewCardFace({
                 <h2 className="text-3xl leading-snug font-semibold break-words">{card.meaning}</h2>
                 {pos ? <Badge variant="neutral" label={t(`pos.${pos}`)} /> : null}
                 <div className="relative w-full max-w-sm text-left">
-                  <TextInput
-                    label={t("typedLabel")}
-                    placeholder={t("typedPlaceholder")}
-                    value={typed}
-                    onChange={onTyped}
-                    onEnter={onReveal}
-                    isOptional
-                    autoComplete="off"
-                  />
+                  <LetterKeys language={card.language}>
+                    <TextInput
+                      label={t("typedLabel")}
+                      placeholder={t("typedPlaceholder")}
+                      value={typed}
+                      onChange={onTyped}
+                      onEnter={onReveal}
+                      isOptional
+                      autoComplete="off"
+                      hasSpellCheck={false}
+                    />
+                  </LetterKeys>
                 </div>
               </>
             ) : null}

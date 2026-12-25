@@ -95,5 +95,10 @@
       "zhuyin": "Chú âm"
     }
   },
-  "readAloud": "Video nói ngôn ngữ khác, nên câu được đọc bằng giọng của trình duyệt."
+  "readAloud": "Video nói ngôn ngữ khác, nên câu được đọc bằng giọng của trình duyệt.",
+  "letters": {
+    "label": "Chữ có trong ngôn ngữ này",
+    "show": "Hiện bảng chữ cái",
+    "hide": "Ẩn bảng chữ cái"
+  }
 }

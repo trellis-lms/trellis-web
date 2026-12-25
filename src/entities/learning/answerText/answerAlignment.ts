@@ -1,6 +1,6 @@
 import { matchingPieces } from "../videoStudy/videoStudy.pronunciation";
 import type { ReadingPiece } from "../videoStudy/videoStudy.types";
-import { traceAnswer } from "./answerKey";
+import { joinPercent, traceAnswer } from "./answerKey";
 import {
   ANSWER_LANGUAGES,
   CHARACTER_LANGUAGES,
@@ -8,18 +8,44 @@ import {
   MAX_KANJI_RUN,
   baseLanguageOf,
 } from "./answerText.constants";
+import { digitValuesIn, hasNumberWords, writeNumbersAsDigits } from "./numberWords";
+import type { TracedText } from "./tracedText";
 
-/** A comparable piece of a key (a word, or a character) and the source range it was written in. */
-export type AnswerUnit = { text: string; from: number; to: number };
+/**
+ * A comparable piece of a key (a word, or a character) and the source range it was written in. `said`
+ * is the piece as typed when a number in words was turned into digits for this comparison.
+ */
+export type AnswerUnit = { text: string; from: number; to: number; said?: string };
 
-export function answerUnits(text: string, language: string): AnswerUnit[] {
-  const traced = traceAnswer(text, language);
+function unitsOf(traced: TracedText, language: string): AnswerUnit[] {
   const pattern = CHARACTER_LANGUAGES.includes(baseLanguageOf(language)) ? /[^ ]/gu : /[^ ]+/gu;
   return Array.from(traced.value.matchAll(pattern), (found) => ({
     text: found[0],
     from: traced.from[found.index] ?? 0,
     to: traced.to[found.index + found[0].length - 1] ?? 0,
   }));
+}
+
+export function answerUnits(text: string, language: string): AnswerUnit[] {
+  return unitsOf(traceAnswer(text, language), language);
+}
+
+/** The units of a text whose number words are written in digits where the other text has those digits. */
+function unitsBeside(traced: TracedText, other: TracedText, language: string): AnswerUnit[] {
+  const base = baseLanguageOf(language);
+  if (!hasNumberWords(base)) return unitsOf(traced, language);
+  const spelt = (word: string) => traceAnswer(word, base).value;
+  const numbers = writeNumbersAsDigits(traced, base, digitValuesIn(other.value), spelt);
+  return unitsOf(joinPercent(numbers.traced), language).map((unit) => {
+    const number = numbers.written.get(unit.from);
+    return number ? { ...unit, said: unit.text.replace(number.digits, number.words) } : unit;
+  });
+}
+
+/** Two rewritten numbers are compared as typed: "dois" and "duas" are both 2 and sound different. */
+function isSameUnit(a: AnswerUnit, b: AnswerUnit): boolean {
+  if (a.said && b.said) return a.said === b.said;
+  return a.text === b.text || a.said === b.text || b.said === a.text;
 }
 
 export const ALIGNMENT_STEPS = {
@@ -127,8 +153,10 @@ export function alignAnswer(
   language: string,
   pieces?: readonly ReadingPiece[],
 ): { expected: AnswerUnit[]; given: AnswerUnit[]; steps: AlignmentStep[] } {
-  const expected = answerUnits(original, language);
-  const given = answerUnits(typed, language);
+  const originalTraced = traceAnswer(original, language);
+  const typedTraced = traceAnswer(typed, language);
+  const expected = unitsBeside(originalTraced, typedTraced, language);
+  const given = unitsBeside(typedTraced, originalTraced, language);
   const n = expected.length;
   const m = given.length;
   const isJapanese = baseLanguageOf(language) === ANSWER_LANGUAGES.JA;
@@ -136,7 +164,11 @@ export function alignAnswer(
   const matching = isJapanese ? matchingPieces(original, pieces) : undefined;
   const known = matching ? spokenRuns(expected, runs, matching, language) : undefined;
   const isKana = given.map((unit) => HIRAGANA_ONLY.test(typed.slice(unit.from, unit.to)));
-  const isSame = (i: number, j: number) => i < n && j < m && expected[i]?.text === given[j]?.text;
+  const isSame = (i: number, j: number) => {
+    const a = expected[i];
+    const b = given[j];
+    return a !== undefined && b !== undefined && isSameUnit(a, b);
+  };
 
   // `open` is the best score from (i, j); `anchored` is the same right after a match or at the start,
   // the only places a reading that is only guessed may begin. A known one is a match like any other.
@@ -244,4 +276,26 @@ export function isSameAnswer(
 ): boolean {
   const { expected, steps } = alignAnswer(typed, original, language, pieces);
   return expected.length > 0 && steps.every((step) => MATCHING_STEPS.has(step.kind));
+}
+
+/*
+ * The marks that, in each language, belong to the spelling of a word, the cedilla of French and
+ * Portuguese included. The Spanish tilde makes another letter, so it is not here. Languages left out use
+ * marks for another word or sound.
+ */
+const ACCENT_MARKS: Partial<Record<string, RegExp>> = {
+  [ANSWER_LANGUAGES.DE]: /\u0308/g,
+  [ANSWER_LANGUAGES.ES]: /[\u0301\u0308]/g,
+  [ANSWER_LANGUAGES.FR]: /[\u0300\u0301\u0302\u0308\u0327]/g,
+  [ANSWER_LANGUAGES.IT]: /[\u0300\u0301]/g,
+  [ANSWER_LANGUAGES.PT]: /[\u0300\u0301\u0302\u0303\u0308\u0327]/g,
+  [ANSWER_LANGUAGES.RU]: /(?<=[еи])[\u0306\u0308]/gi,
+};
+
+/** Whether the two are different answers only because of accents. */
+export function isAccentSlip(typed: string, original: string, language: string): boolean {
+  const marks = ACCENT_MARKS[baseLanguageOf(language)];
+  if (!marks || isSameAnswer(typed, original, language)) return false;
+  const bare = (text: string) => text.normalize("NFD").replace(marks, "").normalize("NFC");
+  return isSameAnswer(bare(typed), bare(original), language);
 }

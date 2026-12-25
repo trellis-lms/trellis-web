@@ -251,7 +251,8 @@
       "downloading": "Downloading the language pack… {percent}%",
       "failed": "The sentences could not be translated. You can write each meaning yourself.",
       "retry": "Translate again"
-    }
+    },
+    "autoCaptions": "These captions were made by a machine and may contain mistakes. Listen to the key sentences and fix them before assigning."
   },
   "errors": {
     "notFound": "This lesson or class no longer exists.",

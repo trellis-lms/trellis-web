@@ -13,6 +13,28 @@ const EQUAL: Record<string, Pairs> = {
     ["  a   b ", "a b"],
     ["50 %", "50%"],
     ["ô-tô", "ô tô"],
+    ["50 por ciento", "50%"],
+    ["cincuenta por ciento", "cincuenta %"],
+    ["sólo éste y aquélla", "solo este y aquella"],
+    ["el guión", "el guion"],
+    ["Sr. y Sra. Gómez", "señor y señora Gómez"],
+    ["el Dr. Ruiz", "el doctor Ruiz"],
+    ["Ud. y Uds.", "usted y ustedes"],
+  ],
+  it: [
+    ["perche'", "perché"],
+    ["perchè", "perché"],
+    ["e' vero", "è vero"],
+    ["la citta'", "la città"],
+    ["perche’ no", "perché no"],
+    ["20 per cento", "20%"],
+    ["un po’", "un po'"],
+  ],
+  pt: [
+    ["cinqüenta", "cinquenta"],
+    ["10 por cento", "10%"],
+    ["Sr. e Sra. Silva", "senhor e senhora Silva"],
+    ["Dr. Lima", "doutor Lima"],
   ],
   vi: [
     ["Hòa bình", "Hoà bình"],
@@ -99,6 +121,9 @@ const EQUAL: Record<string, Pairs> = {
   ru: [
     ["ещё раз", "еще раз"],
     ["Ёлка", "елка"],
+    ["1 процент", "1%"],
+    ["3 процента", "3%"],
+    ["пять процентов", "пять %"],
   ],
   en: [
     ["OK let's go", "Okay let's go"],
@@ -122,6 +147,24 @@ const DIFFERENT: Record<string, Pairs> = {
     ["sí", "si"],
     ["C#", "C"],
     ["1.5", "15"],
+    ["esta", "está"],
+    ["tú", "tu"],
+    ["esté", "este"],
+  ],
+  it: [
+    ["e", "è"],
+    ["papa", "papà"],
+    ["po'", "però"],
+    ["da'", "dà"],
+    ["fa'", "fà"],
+    ["di'", "dì"],
+    ["'la casa'", "la casà"],
+  ],
+  pt: [
+    ["avô", "avó"],
+    ["é", "e"],
+    ["pais", "país"],
+    ["dois", "duas"],
   ],
   vi: [
     ["ma", "má"],
@@ -180,7 +223,11 @@ const DIFFERENT: Record<string, Pairs> = {
   ],
   de: [["schön", "schon"]],
   fr: [["pêche", "péché"]],
-  ru: [["мой", "мои"]],
+  ru: [
+    ["мой", "мои"],
+    ["и", "й"],
+    ["два", "две"],
+  ],
 };
 
 const casesOf = (table: Record<string, Pairs>) =>

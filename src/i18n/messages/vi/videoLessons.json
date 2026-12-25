@@ -251,7 +251,8 @@
       "downloading": "Đang tải gói ngôn ngữ… {percent}%",
       "failed": "Chưa dịch được nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu.",
       "retry": "Dịch lại"
-    }
+    },
+    "autoCaptions": "Phụ đề này do máy tạo nên có thể nghe nhầm. Hãy nghe lại các câu chính và sửa trước khi giao bài."
   },
   "errors": {
     "notFound": "Bài học hoặc lớp này không còn tồn tại.",

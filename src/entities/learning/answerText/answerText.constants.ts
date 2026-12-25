@@ -2,9 +2,12 @@
 export const ANSWER_LANGUAGES = {
   DE: "de",
   EN: "en",
+  ES: "es",
   FR: "fr",
+  IT: "it",
   JA: "ja",
   KO: "ko",
+  PT: "pt",
   RU: "ru",
   VI: "vi",
   ZH: "zh",

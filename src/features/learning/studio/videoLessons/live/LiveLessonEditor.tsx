@@ -21,6 +21,7 @@ import { formatTime } from "@/shared/lib/format";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { AFTER_SAVE, LessonEditorView, type AfterSave } from "../editor/LessonEditorView";
+import { AutoCaptionsNotice } from "./AutoCaptionsNotice";
 import { LessonQueryState } from "./LessonQueryState";
 import { MeaningsNotice } from "./MeaningsNotice";
 import { useLessonEnrichment } from "./useLessonEnrichment";
@@ -132,7 +133,12 @@ function Editor({ lesson, initial, onReload }: Props) {
         lesson={{ id: lesson.id, isDraft: isNew }}
         content={content}
         onChange={change}
-        notice={<MeaningsNotice enrichment={enrichment} />}
+        notice={
+          <>
+            <AutoCaptionsNotice transcriptId={isNew ? initial.transcriptId : undefined} />
+            <MeaningsNotice enrichment={enrichment} />
+          </>
+        }
         draftStatus={draftStatus}
         canDiscard={isNew || savedAt !== undefined}
         working={isNew ? 0 : working}

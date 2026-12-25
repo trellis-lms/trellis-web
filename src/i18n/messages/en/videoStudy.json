@@ -275,12 +275,14 @@
       "wrong": "wrong",
       "missing": "missing",
       "extra": "extra",
-      "unchecked": "written in kana, not checked"
+      "unchecked": "written in kana, not checked",
+      "accent": "right word, wrong accents"
     },
     "legend": "Green is correct, red is wrong or missing, struck through is an extra word. Capitals and punctuation are ignored. Equivalent spellings count as right.",
     "legendUnchecked": "Blue means written in kana where the sentence has kanji; it is not checked.",
     "check": "Answer",
-    "next": "Next sentence"
+    "next": "Next sentence",
+    "legendAccent": "Yellow is the right word with the wrong accents; it does not count as right."
   },
   "cloze": {
     "hint": "Fill in the missing words. Play the sentence if you need help.",
@@ -289,7 +291,8 @@
     "score": "{correct} of {total} correct",
     "play": "Play sentence",
     "check": "Answer",
-    "reveal": "Show answers"
+    "reveal": "Show answers",
+    "accentSlips": "{count, plural, one {# word is right except for its accents.} other {# words are right except for their accents.}}"
   },
   "notes": {
     "label": "Note",
