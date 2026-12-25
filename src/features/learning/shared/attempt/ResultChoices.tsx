@@ -50,16 +50,16 @@ export function ResultChoices({
         return (
           <li
             key={choice.id}
-            className={`flex min-w-0 items-start gap-3 rounded-control border px-3 py-2 text-sm ${tone}`}
+            className={`flex min-w-0 items-baseline gap-3 rounded-control border px-3 py-2 text-sm ${tone}`}
           >
             <span className="font-semibold">{choiceLetter(index)}</span>
-            {/* The marks sit under the text, so a long option keeps its full width on a phone. */}
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="break-words whitespace-pre-wrap">
+            {/* The marks sit at the end of the line; they drop under an option too long to share the line. */}
+            <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <span className="min-w-0 flex-auto break-words whitespace-pre-wrap">
                 <MathText text={choice.text} />
               </span>
               {chosen || isKey ? (
-                <span className="flex flex-wrap gap-1">
+                <span className="flex shrink-0 flex-wrap gap-1">
                   {chosen ? (
                     <Badge variant="info" label={t(isForTeacher ? "theirChoice" : "yourChoice")} />
                   ) : null}
