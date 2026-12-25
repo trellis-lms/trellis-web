@@ -14,6 +14,7 @@ import {
 import type { RoundParticipant } from "@/entities/examRounds/examRounds.types";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { useRoundErrorText } from "./useRoundErrorText";
+import { useSeatName } from "./useSeatName";
 
 export const PARTICIPANT_ACTIONS = {
   RESTRICT: "restrict",
@@ -48,7 +49,7 @@ export function ParticipantDialog({
   const running = isAlias ? rename : isInvalidation ? invalidate : restrict;
   const { studentId, guestId } = student,
     seat = { studentId, guestId };
-  const name = student.name || t("common.someone");
+  const name = useSeatName()(student);
   // An empty alias takes the name away, so only the reason is needed.
   const isReady = Boolean(reason.trim());
 
