@@ -13,6 +13,9 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
+import { POST_PAGE_SIZE } from "@/entities/classPosts/classPosts.constants";
+import { postsForStudent } from "@/entities/instructor/classPosts/classPosts.preview";
+import { StudentPostList, StudentPostSection } from "./posts/StudentPostList";
 import { StudentStatTiles } from "./StudentStatTiles";
 import { resultForRound } from "./studentClasses.utils";
 import { useStudentClasses } from "./useStudentClasses";
@@ -21,9 +24,10 @@ import { TrailName } from "@/shared/navigation/TrailName";
 /** One class as its student sees it: the teacher, the classmates, and every exam given to it with the student's score. */
 export function StudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
   const t = useTranslations("learnerClasses"),
-    { available, classes, memberId } = useStudentClasses();
+    { available, classes, memberId, preview } = useStudentClasses();
   const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.myClasses} />;
-  if (!available) return <EmptyState title={t("list.title")} description={t("detail.unavailable")} />;
+  if (!available || !preview)
+    return <EmptyState title={t("list.title")} description={t("detail.unavailable")} />;
   const item = classes.find((entry) => entry.group.id === classId);
   if (!item)
     return (
@@ -66,29 +70,39 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
       <StudentStatTiles figures={figures} />
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <section className="min-w-0 space-y-3">
-          <h2 className="text-lg font-semibold">{t("detail.examsTitle")}</h2>
-          {rounds.length ? (
-            <PagedList items={rounds} pageSize={LIST_PAGE_SIZES.ROWS}>
-              {(page) => (
-                <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-                  {page.map((round) => (
-                    <LearnerRoundRow
-                      key={round.id}
-                      round={round}
-                      result={resultForRound(results, round.id)}
-                      hideClass
-                    />
-                  ))}
-                </ul>
-              )}
+        <div className="min-w-0 space-y-6">
+          <StudentPostSection>
+            <PagedList
+              items={postsForStudent(preview.model, memberId).filter((post) => post.classId === group.id)}
+              pageSize={POST_PAGE_SIZE}
+            >
+              {(page) => <StudentPostList posts={page} />}
             </PagedList>
-          ) : (
-            <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
-              {t("detail.examsEmpty")}
-            </p>
-          )}
-        </section>
+          </StudentPostSection>
+          <section className="min-w-0 space-y-3">
+            <h2 className="text-lg font-semibold">{t("detail.examsTitle")}</h2>
+            {rounds.length ? (
+              <PagedList items={rounds} pageSize={LIST_PAGE_SIZES.ROWS}>
+                {(page) => (
+                  <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+                    {page.map((round) => (
+                      <LearnerRoundRow
+                        key={round.id}
+                        round={round}
+                        result={resultForRound(results, round.id)}
+                        hideClass
+                      />
+                    ))}
+                  </ul>
+                )}
+              </PagedList>
+            ) : (
+              <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
+                {t("detail.examsEmpty")}
+              </p>
+            )}
+          </section>
+        </div>
 
         <aside className="flex min-w-0 flex-col gap-4">
           <section className="space-y-3 rounded-card border border-border bg-surface p-5">

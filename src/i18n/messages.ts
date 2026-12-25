@@ -30,6 +30,7 @@ export const NAMESPACES = [
   "mistakes",
   "gradebook",
   "learnerRounds",
+  "classPosts",
   "learnerClasses",
   "examRounds",
   "videoLessons",

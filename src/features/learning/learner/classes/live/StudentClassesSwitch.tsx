@@ -11,6 +11,14 @@ const MockDetail = dynamic(() => import("../StudentClassDetail").then((module) =
 const LiveDetail = dynamic(() =>
   import("./LiveStudentClassDetail").then((module) => module.LiveStudentClassDetail),
 );
+const MockPost = dynamic(() =>
+  import("../posts/SampleStudentPost").then((module) => module.SampleStudentPost),
+);
+const LivePost = dynamic(() => import("./LiveStudentPost").then((module) => module.LiveStudentPost));
+
+export function StudentPostSwitch({ postId }: { postId: string }) {
+  return isClassesMocked() ? <MockPost postId={postId} /> : <LivePost postId={postId} />;
+}
 
 export function StudentClassesSwitch() {
   return isClassesMocked() ? <MockList /> : <LiveList />;

@@ -1,4 +1,5 @@
 "use client";
+import { applyClassPostCommand } from "@/entities/instructor/classPosts/classPosts.preview";
 import {
   hideStartGuide,
   markWelcomeSeen,
@@ -141,6 +142,7 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         createQuestionBank: (command, generation, area) =>
           store.run(command, generation, createQuestionBank, contentActor(area)),
         learnerIdentity: { ...learnerIdentity, id: learnerMemberId(learnerIdentity.id) },
+        applyClassPost: (command, generation) => store.run(command, generation, applyClassPostCommand),
         applyVideoLesson: (command, generation) => store.run(command, generation, applyVideoLessonCommand),
         recordVideoProgress: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };

@@ -92,7 +92,8 @@
     "sessionSelection": "Lựa chọn trống, trùng hoặc đã cũ. Kiểm tra lại các dòng đang hiện.",
     "sessionResult": "Kết quả được chọn còn tạm tính, không khả dụng hoặc chưa được phép công bố dữ liệu.",
     "sessionUnfinished": "Cần chấm xong và công bố kết quả đủ điều kiện trước khi lưu trữ. Mở mục Kết quả để xử lý phần còn lại.",
-    "alreadyGiven": "Có lớp đang làm bài này rồi."
+    "alreadyGiven": "Có lớp đang làm bài này rồi.",
+    "pinLimit": "Mỗi lớp ghim được tối đa 3 bài. Hãy bỏ ghim một bài trước."
   },
   "cancel": "Hủy",
   "versions": {

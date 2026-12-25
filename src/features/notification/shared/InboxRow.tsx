@@ -13,6 +13,7 @@ import {
   Inbox as InboxIcon,
   Megaphone,
   MessageSquare,
+  Newspaper,
   UserPlus,
 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -24,6 +25,7 @@ const KIND_LOOK: Record<InboxKind, { icon: typeof FileText; tile: string; ink: s
   [INBOX_KINDS.ROUND_OPENED]: { icon: FileText, tile: "bg-info-subtle", ink: "text-info" },
   [INBOX_KINDS.RESULT_RELEASED]: { icon: CircleCheck, tile: "bg-tint-mint", ink: "text-success" },
   [INBOX_KINDS.REMINDER]: { icon: Bell, tile: "bg-tint-amber", ink: "text-warning" },
+  [INBOX_KINDS.CLASS_POST]: { icon: Newspaper, tile: "bg-info-subtle", ink: "text-info" },
   [INBOX_KINDS.NEW_MESSAGE]: { icon: MessageSquare, tile: "bg-info-subtle", ink: "text-info" },
   [INBOX_KINDS.NOTICE]: { icon: Megaphone, tile: "bg-tint-rose", ink: "text-fg" },
   [INBOX_KINDS.OTHER]: { icon: Bell, tile: "bg-info-subtle", ink: "text-info" },

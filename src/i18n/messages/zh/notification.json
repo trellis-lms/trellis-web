@@ -47,7 +47,8 @@
       "newMessage": "{detail, select, direct {{subject}给你发了一条消息} other {{subject}在{context}发了一条消息}}",
       "reminder": "老师提醒你完成：{subject}",
       "notice": "公告：{subject}",
-      "other": "你有一条新通知：{subject}"
+      "other": "你有一条新通知：{subject}",
+      "classPost": "班级新公告：{subject}"
     },
     "readLabel": "阅读状态",
     "kindLabel": "类型",
@@ -64,7 +65,8 @@
       "newMessage": "新消息",
       "reminder": "老师的提醒",
       "notice": "公告",
-      "other": "其他通知"
+      "other": "其他通知",
+      "classPost": "班级公告"
     },
     "groups": {
       "today": "今天",

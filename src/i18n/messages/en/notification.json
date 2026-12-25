@@ -47,7 +47,8 @@
       "newMessage": "{detail, select, direct {{subject} sent you a message} other {{subject} sent a message in {context}}}",
       "reminder": "Your teacher reminds you to do: {subject}",
       "notice": "Announcement: {subject}",
-      "other": "New notification: {subject}"
+      "other": "New notification: {subject}",
+      "classPost": "New class post: {subject}"
     },
     "readLabel": "Read state",
     "kindLabel": "Kind",
@@ -64,7 +65,8 @@
       "newMessage": "New message",
       "reminder": "Reminders from teachers",
       "notice": "Announcements",
-      "other": "Other notifications"
+      "other": "Other notifications",
+      "classPost": "Class posts"
     },
     "groups": {
       "today": "Today",

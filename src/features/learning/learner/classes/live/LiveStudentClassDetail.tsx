@@ -13,8 +13,9 @@ import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { LiveStudentClassPosts } from "./LiveStudentClassPosts";
 
-/** One class as its student sees it: the teacher and the classmates' names. Work given to it comes later. */
+/** One class as its student sees it: the teacher, what they posted, and the classmates' names. */
 export function LiveStudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
   const t = useTranslations("learnerClasses"),
     tRoot = useTranslations();
@@ -73,19 +74,22 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
           ) : null}
         </span>
       </header>
-      <section className="max-w-xl min-w-0 space-y-3" aria-labelledby="classmates">
-        <h2 id="classmates" className="text-lg font-semibold">
-          {t("detail.classmatesTitle")}
-        </h2>
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-          {item.classmates.map((name, index) => (
-            <li key={`${name}:${index}`} className="flex min-w-0 items-center gap-3 px-4 py-3">
-              <Avatar name={name} size="sm" />
-              <span className="truncate text-sm">{name}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <LiveStudentClassPosts classId={item.id} />
+        <section className="min-w-0 space-y-3" aria-labelledby="classmates">
+          <h2 id="classmates" className="text-lg font-semibold">
+            {t("detail.classmatesTitle")}
+          </h2>
+          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+            {item.classmates.map((name, index) => (
+              <li key={`${name}:${index}`} className="flex min-w-0 items-center gap-3 px-4 py-3">
+                <Avatar name={name} size="sm" />
+                <span className="truncate text-sm">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }

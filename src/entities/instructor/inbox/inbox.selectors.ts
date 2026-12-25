@@ -10,6 +10,7 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { dayKey } from "@/shared/lib/format";
 import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import { newMessageItems } from "@/entities/messaging/messaging.selectors";
+import { postsForStudent } from "../classPosts/classPosts.preview";
 import { assignedLesson } from "../videoLessons/videoLessons.selectors";
 import { INBOX_DAY_GROUPS, INBOX_KINDS, INBOX_WEEK_DAYS, type InboxDayGroup } from "./inbox.constants";
 import type { InboxItem, InboxRead, Reminder } from "./inbox.types";
@@ -74,7 +75,7 @@ function reminderItems(
     }));
 }
 
-/** The student's inbox: rounds and lessons that opened for them, results the teacher released, reminders, and new messages. */
+/** The student's inbox: rounds and lessons that opened for them, results the teacher released, reminders, class posts, and new messages. */
 export function studentInbox(
   model: InstructorModel,
   studentId: string,
@@ -138,7 +139,19 @@ export function studentInbox(
       }),
     ),
   ];
-  return [...opened, ...released, ...reminders, ...messageItems(model, studentId)].sort(newestFirst);
+  const posts = postsForStudent(model, studentId)
+    .filter((post) => post.publishedAt <= nowIso)
+    .map<InboxItem>((post) => ({
+      id: itemId(INBOX_KINDS.CLASS_POST, post.id),
+      kind: INBOX_KINDS.CLASS_POST,
+      at: post.publishedAt,
+      href: LEARNING_ROUTES.classPost(post.id),
+      subject: post.title,
+      context: post.className,
+    }));
+  return [...opened, ...released, ...reminders, ...posts, ...messageItems(model, studentId)].sort(
+    newestFirst,
+  );
 }
 
 export function unreadIds(

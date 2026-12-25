@@ -30,6 +30,7 @@ import type {
   GradingResult,
   GradingSubmission,
 } from "@/entities/instructor/grading/grading.types";
+import type { ClassPostCommand } from "@/entities/instructor/classPosts/classPosts.preview";
 import type { PersonalClassCommand } from "@/entities/instructor/groups/teachingGroups.types";
 import type {
   VideoLessonCommand,
@@ -83,6 +84,7 @@ export type InstructorContextValue = {
   /** Seats the signed-in person on the round an exam link opens, whether or not they are in its class. */
   joinExamLink: (code: string) => ExamLinkJoinResult;
   applyPersonalClass: (command: PersonalClassCommand, generation: number) => InstructorResult;
+  applyClassPost: (command: ClassPostCommand, generation: number) => InstructorResult;
   applyVideoLesson: (command: VideoLessonCommand, generation: number) => InstructorResult;
   /** The signed-in student's work on a video lesson of one of their classes. */
   recordVideoProgress: (command: VideoProgressCommand) => InstructorResult;
