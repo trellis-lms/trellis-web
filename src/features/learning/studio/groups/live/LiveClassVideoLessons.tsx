@@ -5,6 +5,7 @@ import { useVideoAssignmentsOfClass } from "@/entities/videoLessons/videoLessons
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ClassVideoList } from "../../videoLessons/ClassVideoList";
+import { LiveClassCards } from "./LiveClassCards";
 
 const LIST_HEIGHT = 120;
 
@@ -29,15 +30,18 @@ export function LiveClassVideoLessons({ classId }: { classId: string }) {
       />
     );
   return (
-    <ClassVideoList
-      rows={assignments.data.map(({ id, lessonId, title, dueAt, completed, students }) => ({
-        id,
-        lessonId,
-        title,
-        dueAt,
-        done: completed,
-        total: students,
-      }))}
-    />
+    <>
+      <ClassVideoList
+        rows={assignments.data.map(({ id, lessonId, title, dueAt, completed, students }) => ({
+          id,
+          lessonId,
+          title,
+          dueAt,
+          done: completed,
+          total: students,
+        }))}
+      />
+      {assignments.data.length ? <LiveClassCards classId={classId} /> : null}
+    </>
   );
 }

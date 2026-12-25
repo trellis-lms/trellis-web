@@ -496,6 +496,21 @@
     "empty": "No video lesson for this class yet.",
     "emptyAction": "Go to video lessons"
   },
+  "classCards": {
+    "title": "Class flashcards",
+    "due": "Cards due",
+    "active": "Reviewed in the last 7 days",
+    "activeOf": "{count}/{total} students",
+    "retention": "Recall",
+    "retentions": {
+      "LOW": "Needs more review",
+      "FAIR": "Fair",
+      "GOOD": "Good"
+    },
+    "noRetention": "Not enough data",
+    "note": "{count, plural, one {Total for # student with cards from this class's lessons. Cards students made themselves are left out.} other {Total for # students with cards from this class's lessons. Cards students made themselves are left out.}}",
+    "tooSmall": "{count, plural, one {Class totals appear here once # student has saved cards from its lessons.} other {Class totals appear here once at least # students have saved cards from its lessons.}}"
+  },
   "time": {
     "daysLeft": "{count, plural, one {# day} other {# days}} left",
     "hoursLeft": "{count, plural, =0 {under an hour} one {# hour} other {# hours}} left",

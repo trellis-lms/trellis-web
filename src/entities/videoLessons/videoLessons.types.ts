@@ -10,6 +10,7 @@ export type VideoLessonPageDto = Schemas["VideoLessonPage"];
 export type VideoLessonTotalsDto = Schemas["VideoLessonTotalsView"];
 export type LessonDraftDto = Schemas["LessonDraftView"];
 export type VideoAssignmentDto = Schemas["VideoAssignmentView"];
+export type ClassCardFiguresDto = Schemas["ClassCardFiguresView"];
 export type VideoAssignmentDetailDto = Schemas["VideoAssignmentDetailView"];
 export type RosterStudentDto = Schemas["RosterStudentView"];
 export type AssignmentStudentDto = Schemas["AssignmentStudentView"];
