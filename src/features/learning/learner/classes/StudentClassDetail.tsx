@@ -15,6 +15,7 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { LearnerRoundRow } from "../assignments/LearnerRoundRow";
 import { POST_PAGE_SIZE } from "@/entities/classPosts/classPosts.constants";
 import { postsForStudent } from "@/entities/instructor/classPosts/classPosts.preview";
+import { SampleStudentChallenges } from "../liveChallenge/SampleStudentChallenges";
 import { StudentPostList, StudentPostSection } from "./posts/StudentPostList";
 import { StudentStatTiles } from "./StudentStatTiles";
 import { resultForRound } from "./studentClasses.utils";
@@ -71,6 +72,7 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0 space-y-6">
+          <SampleStudentChallenges classId={group.id} memberId={memberId} />
           <StudentPostSection>
             <PagedList
               items={postsForStudent(preview.model, memberId).filter((post) => post.classId === group.id)}
