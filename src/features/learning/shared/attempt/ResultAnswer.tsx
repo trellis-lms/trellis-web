@@ -37,7 +37,8 @@ export function ResultAnswer({
   return (
     <div className="min-w-0 space-y-3">
       <Answer question={question} isForTeacher={isForTeacher} />
-      {wasAnswered(question) === false ? (
+      {/* With a score shown, the question's mark already says it was left blank. */}
+      {wasAnswered(question) === false && question.points === undefined ? (
         <p className="text-sm text-fg-muted">{t(isForTeacher ? "leftBlank" : "notAnswered")}</p>
       ) : null}
     </div>
