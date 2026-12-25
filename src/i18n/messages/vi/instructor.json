@@ -961,7 +961,8 @@
     "cancelImpact": "Học sinh không làm đề này nữa và không xem được kết quả. Đề đã giao này không mở lại được; bài làm vẫn được giữ.",
     "archiveImpact": "Đề đã giao chuyển vào lưu trữ và không sửa được nữa. Bài làm và kết quả đã công bố vẫn được giữ.",
     "shareGuestAttempts": "Khách không có tài khoản có thể làm lại bằng trình duyệt khác, nên giới hạn số lần làm chỉ chắc chắn với người đã đăng nhập.",
-    "shareLoadFailed": "Chưa tải được đường dẫn. Hãy đóng và mở lại."
+    "shareLoadFailed": "Chưa tải được đường dẫn. Hãy đóng và mở lại.",
+    "shareLocked": "Lần giao này chỉ vào được qua đường dẫn, nên không tắt được khi đề đã hẹn giờ hoặc đang mở. Đổi mã nếu đường dẫn bị lộ."
   },
   "exams": {
     "title": "Đề thi",

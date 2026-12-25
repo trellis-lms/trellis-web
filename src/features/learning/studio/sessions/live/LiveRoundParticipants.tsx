@@ -14,6 +14,7 @@ import {
   PARTICIPANT_BADGES,
   PARTICIPANT_ENTRIES,
   PARTICIPANT_STATUS,
+  ROUND_AUDIENCES,
   ROUND_STATES,
 } from "@/entities/examRounds/examRounds.constants";
 import { useRoundParticipantCounts, useRoundParticipants } from "@/entities/examRounds/examRounds.queries";
@@ -83,7 +84,13 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
       </div>
       <LiveReminderHistory round={round} />
       {isFiltered || items?.length ? (
-        <ParticipantFilterBar classes={round.classes} filters={filters} write={write} clear={clear} />
+        <ParticipantFilterBar
+          classes={round.classes}
+          isLinkOnly={round.settings.audience === ROUND_AUDIENCES.LINK}
+          filters={filters}
+          write={write}
+          clear={clear}
+        />
       ) : null}
       {items?.length ? (
         <div aria-busy={participants.isFetching} className="space-y-3">
@@ -117,7 +124,14 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
           actions={<Button variant="secondary" label={t("participants.filters.clear")} onClick={clear} />}
         />
       ) : (
-        <EmptyState title={t("participants.empty")} description={t("participants.emptyNote")} />
+        <EmptyState
+          title={t("participants.empty")}
+          description={t(
+            round.settings.audience === ROUND_AUDIENCES.LINK
+              ? "participants.emptyLinkNote"
+              : "participants.emptyNote",
+          )}
+        />
       )}
       {isReleasing ? <RoundReleaseDialog roundId={round.id} onClose={() => setIsReleasing(false)} /> : null}
       {chosen ? (
@@ -154,8 +168,10 @@ function Row({
   const classes = round.classes.filter((entry) => student.classIds.includes(entry.id)).map((c) => c.name);
   const isRestricted = student.status === PARTICIPANT_STATUS.RESTRICTED;
   const { guestId, detailsClearedAt } = student;
+  const isActionable = isChangeable && !student.voidedAt;
+  // A restricted seat can always be restored, even one the audience no longer holds.
   const actions =
-    isChangeable && student.reachable && !student.voidedAt
+    isActionable && (student.reachable || isRestricted)
       ? [
           isRestricted
             ? { label: t("participants.restore"), onClick: () => onAction(PARTICIPANT_ACTIONS.RESTORE) }

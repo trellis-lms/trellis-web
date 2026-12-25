@@ -53,6 +53,8 @@ export const ROUND_MODES = {
 export const ROUND_AUDIENCES = {
   CLASSES: "CLASSES",
   STUDENTS: "STUDENTS",
+  /** Nobody by class or name: only who has the round's public link. */
+  LINK: "LINK",
 } as const satisfies Record<string, RoundAudience>;
 
 export const LATE_POLICIES = {
@@ -210,6 +212,7 @@ export const ROUND_ERROR_MESSAGES = {
   CONCURRENT_MODIFICATION: "examRounds.errors.versionMismatch",
   EXAM_ROUND_INVALID: "examRounds.errors.invalid",
   EXAM_ROUND_NO_STUDENTS: "examRounds.errors.noStudents",
+  EXAM_ROUND_NO_AUDIENCE: "examRounds.errors.noAudience",
   EXAM_ROUND_STUDENT_UNKNOWN: "examRounds.errors.studentUnknown",
   EXAM_ROUND_REASON_REQUIRED: "examRounds.errors.reasonRequired",
   EXAM_ROUND_WINDOW_INVALID: "examRounds.errors.window",

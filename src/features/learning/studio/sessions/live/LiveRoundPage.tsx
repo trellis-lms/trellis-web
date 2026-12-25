@@ -7,7 +7,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
-import { ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
+import { ROUND_AUDIENCES, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
 import { useOpenRound, useRound } from "@/entities/examRounds/examRounds.queries";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import { ApiError } from "@/shared/api/apiError";
@@ -163,7 +163,16 @@ function RoundHeader({ round }: { round: RoundView }) {
           />
         ) : null}
       </div>
-      {isSharing ? <Share roundId={round.id} onClose={() => setIsSharing(false)} /> : null}
+      {isSharing ? (
+        <Share
+          roundId={round.id}
+          isLinkOnly={
+            round.settings.audience === ROUND_AUDIENCES.LINK &&
+            (round.state === ROUND_STATES.SCHEDULED || round.state === ROUND_STATES.OPEN)
+          }
+          onClose={() => setIsSharing(false)}
+        />
+      ) : null}
       {command ? (
         <RoundCommandDialog round={round} command={command} onClose={() => setCommand(null)} />
       ) : null}
