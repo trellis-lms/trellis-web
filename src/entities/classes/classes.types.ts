@@ -14,6 +14,7 @@ export type ClassInvitePage = Schemas["ClassInvitePage"];
 export type InviteStatus = ClassInvite["status"];
 export type MyClassListItem = Schemas["MyClassListItemView"];
 export type MyClass = Schemas["MyClassView"];
+export type ClassmatePage = Schemas["MyClassmatePage"];
 
 /** The teacher's list: one tab of their classes, optionally narrowed by a name search. */
 export type ClassListParams = { archived: boolean; q?: string };

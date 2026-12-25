@@ -14,8 +14,11 @@ import type {
   MyVideoAssignmentDto,
   RemindBody,
   ReminderDto,
+  RosterQuery,
+  RosterStudentPageDto,
   VideoAssignmentDetailDto,
   VideoAssignmentDto,
+  VideoAssignmentPageDto,
   VideoLessonDto,
   VideoLessonPageDto,
   VideoLessonQuery,
@@ -45,10 +48,28 @@ export const videoLessonsApi = {
   reportEmbedding: (id: string, refused: boolean) =>
     put<undefined>(API.EMBEDDING, { refused }, { pathParams: { id } }),
 
-  assignmentsOfLesson: (id: string, signal?: AbortSignal) =>
-    get<VideoAssignmentDto[]>(API.LESSON_ASSIGNMENTS, { pathParams: { id }, signal }).then(withoutNulls),
-  assignmentsOfClass: (classId: string, signal?: AbortSignal) =>
-    get<VideoAssignmentDto[]>(API.ASSIGNMENTS, { params: { classId }, signal }).then(withoutNulls),
+  assignmentsOfLesson: (id: string, first: number, after: string | undefined, signal?: AbortSignal) =>
+    get<VideoAssignmentPageDto>(API.LESSON_ASSIGNMENTS, {
+      pathParams: { id },
+      params: { first, after },
+      signal,
+    }).then(withoutNulls),
+  assignmentsOfClass: (classId: string, first: number, after: string | undefined, signal?: AbortSignal) =>
+    get<VideoAssignmentPageDto>(API.ASSIGNMENTS, { params: { classId, first, after }, signal }).then(
+      withoutNulls,
+    ),
+  students: (
+    id: string,
+    query: RosterQuery,
+    first: number,
+    after: string | undefined,
+    signal?: AbortSignal,
+  ) =>
+    get<RosterStudentPageDto>(API.STUDENTS, {
+      pathParams: { id },
+      params: { q: query.q || undefined, status: query.status, first, after },
+      signal,
+    }).then(withoutNulls),
   cardFiguresOfClass: (classId: string, signal?: AbortSignal) =>
     get<ClassCardFiguresDto>(API.CARD_FIGURES, { params: { classId }, signal }).then(withoutNulls),
   assign: (id: string, body: AssignVideoLessonBody, key: string) =>

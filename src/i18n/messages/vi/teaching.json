@@ -306,6 +306,7 @@
     "open": "Nhắc {count} học sinh",
     "title": "Nhắc học sinh làm bài",
     "to": "Gửi cho",
+    "everyoneBehind": "{count} học sinh chưa làm xong",
     "text": "Lời nhắn",
     "note": "Mỗi bạn thấy lời nhắc ở chuông thông báo.",
     "cancel": "Hủy",

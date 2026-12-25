@@ -4,12 +4,14 @@ import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { SESSION_PANELS } from "@/entities/instructor/sessions/assessmentSession.constants";
 import type { QuizStanding, RosterStatus } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import type { CursorPages } from "@/shared/hooks/useCursorPages";
+import { CursorPager } from "@/shared/pagination/CursorPager";
 import { Bell, ChevronRight, FileText } from "@/ui/icons/lucide";
 import { PANEL_CLASS, QUIZ_LABELS, ROSTER_BADGES, ROSTER_PAGE_SIZE } from "./videoLessonDetail.constants";
 
@@ -34,7 +36,16 @@ export type RosterRow = {
 
 type Props = {
   columns: readonly { key: string; label: string }[];
+  /** With `pager`, the page on screen; without, every row, paged here. */
   rows: readonly RosterRow[];
+  /** Every student of the assignment, whatever the page or search shows. */
+  total: number;
+  /** Search and filters, under the title. */
+  toolbar?: ReactNode;
+  /** The server's pages, when it pages the rows itself. */
+  pager?: Omit<CursorPages<unknown>, "items"> | undefined;
+  /** What an empty list says; by default that the assignment has no students. */
+  emptyText?: string | undefined;
   quiz: { id: string; name: string } | undefined;
   /** Students a reminder would reach now; none hides the button. */
   remindCount: number;
@@ -42,11 +53,70 @@ type Props = {
   onOpen: (studentId: string) => void;
 };
 
-/** Every student of the assignment, the ones to remind first. A row opens what that student did. */
-export function RosterView({ columns, rows, quiz, remindCount, onRemind, onOpen }: Props) {
+/** Every student of the assignment by name. A row opens what that student did. */
+export function RosterView({
+  columns,
+  rows,
+  total,
+  toolbar,
+  pager,
+  emptyText,
+  quiz,
+  remindCount,
+  onRemind,
+  onOpen,
+}: Props) {
   const t = useTranslations("videoLessons.detail"),
     tStatus = useTranslations("videoLessons.rosterStatus"),
     tRemind = useTranslations("teaching.remind");
+  const renderRows = (page: readonly RosterRow[]) => (
+    <ul className="divide-y divide-border">
+      {page.map((row) => {
+        const quizLabel = QUIZ_LABELS[row.quiz];
+        const badge = <Badge variant={ROSTER_BADGES[row.status]} label={tStatus(row.status)} />;
+        return (
+          <li key={row.id}>
+            <button
+              type="button"
+              onClick={() => onOpen(row.id)}
+              className={`w-full px-4 py-3 text-left transition-colors duration-fast hover:bg-surface-hover ${ROW_GRID}`}
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <Avatar name={row.name} size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium break-words">{row.name}</span>
+                  <span className="block text-xs break-words text-fg-muted">
+                    {[row.note, quizLabel ? t(quizLabel) : ""].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                <span className="shrink-0 sm:hidden">{badge}</span>
+              </span>
+              {columns.map(({ key, label }, index) => (
+                <span key={key} className={FIGURE_CLASS}>
+                  <span className="sr-only">{label} </span>
+                  {row.figures[index]}
+                </span>
+              ))}
+              <span className="hidden sm:block">{badge}</span>
+              <span className="hidden text-fg-muted sm:block">
+                <Icon icon={ChevronRight} size="sm" />
+              </span>
+              {row.isUntouched ? null : (
+                <span className="mt-2 grid auto-cols-fr grid-flow-col gap-2 text-center text-xs sm:hidden">
+                  {columns.map(({ key, label }, index) => (
+                    <span key={key} className="flex flex-col rounded-control bg-surface-sunken px-1 py-1.5">
+                      <span className="font-semibold tabular-nums">{row.figures[index]}</span>
+                      <span className="text-fg-muted">{label}</span>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
   return (
     <section
       className={`${PANEL_CLASS} flex flex-col`}
@@ -55,7 +125,7 @@ export function RosterView({ columns, rows, quiz, remindCount, onRemind, onOpen 
     >
       <header className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
         <h2 id="lesson-roster" className="font-semibold">
-          {t("rosterTitle", { count: rows.length })}
+          {t("rosterTitle", { count: total })}
         </h2>
         {remindCount ? (
           <Button
@@ -67,6 +137,7 @@ export function RosterView({ columns, rows, quiz, remindCount, onRemind, onOpen 
           />
         ) : null}
       </header>
+      {toolbar ? <div className="border-b border-border px-4 py-3">{toolbar}</div> : null}
       {rows.length ? (
         <>
           <div
@@ -81,62 +152,21 @@ export function RosterView({ columns, rows, quiz, remindCount, onRemind, onOpen 
             ))}
             <span>{t("columns.status")}</span>
           </div>
-          <PagedList items={rows} pageSize={ROSTER_PAGE_SIZE}>
-            {(page) => (
-              <ul className="divide-y divide-border">
-                {page.map((row) => {
-                  const quizLabel = QUIZ_LABELS[row.quiz];
-                  const badge = <Badge variant={ROSTER_BADGES[row.status]} label={tStatus(row.status)} />;
-                  return (
-                    <li key={row.id}>
-                      <button
-                        type="button"
-                        onClick={() => onOpen(row.id)}
-                        className={`w-full px-4 py-3 text-left transition-colors duration-fast hover:bg-surface-hover ${ROW_GRID}`}
-                      >
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Avatar name={row.name} size="sm" />
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-medium break-words">{row.name}</span>
-                            <span className="block text-xs break-words text-fg-muted">
-                              {[row.note, quizLabel ? t(quizLabel) : ""].filter(Boolean).join(" · ")}
-                            </span>
-                          </span>
-                          <span className="shrink-0 sm:hidden">{badge}</span>
-                        </span>
-                        {columns.map(({ key, label }, index) => (
-                          <span key={key} className={FIGURE_CLASS}>
-                            <span className="sr-only">{label} </span>
-                            {row.figures[index]}
-                          </span>
-                        ))}
-                        <span className="hidden sm:block">{badge}</span>
-                        <span className="hidden text-fg-muted sm:block">
-                          <Icon icon={ChevronRight} size="sm" />
-                        </span>
-                        {row.isUntouched ? null : (
-                          <span className="mt-2 grid auto-cols-fr grid-flow-col gap-2 text-center text-xs sm:hidden">
-                            {columns.map(({ key, label }, index) => (
-                              <span
-                                key={key}
-                                className="flex flex-col rounded-control bg-surface-sunken px-1 py-1.5"
-                              >
-                                <span className="font-semibold tabular-nums">{row.figures[index]}</span>
-                                <span className="text-fg-muted">{label}</span>
-                              </span>
-                            ))}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </PagedList>
+          {pager ? (
+            <>
+              {renderRows(rows)}
+              <div className="px-4 py-3 empty:hidden">
+                <CursorPager pager={pager} />
+              </div>
+            </>
+          ) : (
+            <PagedList items={rows} pageSize={ROSTER_PAGE_SIZE}>
+              {renderRows}
+            </PagedList>
+          )}
         </>
       ) : (
-        <p className="px-4 py-6 text-sm text-fg-muted">{t("noStudents")}</p>
+        <p className="px-4 py-6 text-sm text-fg-muted">{emptyText ?? t("noStudents")}</p>
       )}
       {quiz ? (
         <p className="mt-auto flex min-w-0 items-center gap-2 border-t border-border px-4 py-3 text-sm">

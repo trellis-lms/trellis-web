@@ -91,6 +91,8 @@
     "teacherTitle": "Teacher",
     "teacherNote": "Ask questions about this class in Messages.",
     "classmatesTitle": "Classmates",
+    "classmatesSearch": "Find a classmate",
+    "classmatesNone": "Nobody by that name.",
     "you": "You",
     "examsTitle": "Work for this class",
     "examsEmpty": "Your teacher has not given this class any work yet.",

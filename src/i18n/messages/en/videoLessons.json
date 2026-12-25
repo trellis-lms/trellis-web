@@ -399,7 +399,18 @@
     "stepsColumn": "Steps",
     "finishedOn": "Finished {date}",
     "formerMember": "Left the class",
-    "startedNote": "Started"
+    "startedNote": "Started",
+    "rosterFilters": {
+      "search": "Find a student",
+      "searchHint": "Student's name",
+      "status": "Status",
+      "all": "All",
+      "title": "Filters",
+      "toggle": "Filters{count, plural, =0 {} other { (#)}}",
+      "clear": "Clear filters",
+      "done": "Show results",
+      "noMatch": "No student matches these filters."
+    }
   },
   "student": {
     "playerLabel": "Lesson video",

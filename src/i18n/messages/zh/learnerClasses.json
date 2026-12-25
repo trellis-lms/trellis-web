@@ -91,6 +91,8 @@
     "teacherTitle": "老师",
     "teacherNote": "关于本班的问题请在消息中提问。",
     "classmatesTitle": "同学",
+    "classmatesSearch": "查找同学",
+    "classmatesNone": "没有叫这个名字的同学。",
     "you": "你",
     "examsTitle": "本班的任务",
     "examsEmpty": "老师还没有给本班布置任务。",

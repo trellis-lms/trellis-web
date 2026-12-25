@@ -10,6 +10,7 @@ export const CLASSES_API = {
   ACCEPT: "/api/class-invites/accept",
   MY_CLASSES: "/api/me/classes",
   MY_CLASS: "/api/me/classes/:id",
+  MY_CLASSMATES: "/api/me/classes/:id/classmates",
 } as const;
 
 export const INVITE_STATUS = {
@@ -33,6 +34,7 @@ export const CLASS_DESCRIPTION_MAX = 1000;
 
 export const CLASS_PAGE_SIZE = 24;
 export const MEMBER_PAGE_SIZE = 50;
+export const CLASSMATE_PAGE_SIZE = 20;
 export const INVITE_PAGE_SIZE = 50;
 
 export const CLASS_ERROR_CODES = {

@@ -104,6 +104,8 @@ export const toStep = (step: WireStep): VideoStep => STEPS[step];
 export const toWireStep = (step: VideoStep): WireStep => WIRE_STEPS[step];
 export const toLessonStatus = (status: WireLessonStatus): LessonStatus => STATUSES[status];
 export const toRosterStatus = (status: WireRosterStatus): RosterStatus => ROSTER[status];
+/** The statuses a roster can be filtered by, in the order the filter lists them. */
+export const WIRE_ROSTER_STATUSES = Object.keys(ROSTER) as WireRosterStatus[];
 /** An assignment without an exam sends no state at all. */
 export const toQuizStanding = (state: WireQuizState | undefined): QuizStanding =>
   state ? QUIZ[state] : QUIZ_STANDINGS.NONE;

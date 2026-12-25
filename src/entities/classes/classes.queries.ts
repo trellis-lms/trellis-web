@@ -8,7 +8,12 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { classesApi } from "./classes.api";
-import { CLASS_PAGE_SIZE, INVITE_PAGE_SIZE, MEMBER_PAGE_SIZE } from "./classes.constants";
+import {
+  CLASS_PAGE_SIZE,
+  CLASSMATE_PAGE_SIZE,
+  INVITE_PAGE_SIZE,
+  MEMBER_PAGE_SIZE,
+} from "./classes.constants";
 import type { ClassListParams, ClassRequest } from "./classes.types";
 
 export const classesKeys = {
@@ -20,6 +25,7 @@ export const classesKeys = {
   invites: (id: string) => [...classesKeys.all, "invites", id] as const,
   mine: () => [...classesKeys.all, "mine"] as const,
   myClass: (id: string) => [...classesKeys.all, "mine", id] as const,
+  classmates: (id: string, q: string) => [...classesKeys.myClass(id), "classmates", q] as const,
 };
 
 const nextCursor = (page: { hasNext?: boolean; nextCursor?: string }) =>
@@ -72,6 +78,17 @@ export function useMyClass(id: string) {
   return useQuery({
     queryKey: classesKeys.myClass(id),
     queryFn: ({ signal }) => classesApi.myClass(id, signal),
+  });
+}
+
+export function useMyClassmates(id: string, q: string) {
+  return useInfiniteQuery({
+    queryKey: classesKeys.classmates(id, q),
+    queryFn: ({ signal, pageParam }) =>
+      classesApi.myClassmates(id, q, CLASSMATE_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: nextCursor,
+    placeholderData: keepPreviousData,
   });
 }
 

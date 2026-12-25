@@ -306,6 +306,7 @@
     "open": "Remind {count, plural, one {# student} other {# students}}",
     "title": "Remind students",
     "to": "To",
+    "everyoneBehind": "{count, plural, one {# student} other {# students}} who have not finished",
     "text": "Message",
     "note": "Each student sees the reminder in their notifications.",
     "cancel": "Cancel",

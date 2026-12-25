@@ -8,8 +8,9 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { examRoundsApi } from "./examRounds.api";
-import { PARTICIPANT_PAGE_SIZE, ROUND_PAGE_SIZE } from "./examRounds.constants";
+import { ASSIGNMENT_PAGE_SIZE, PARTICIPANT_PAGE_SIZE, ROUND_PAGE_SIZE } from "./examRounds.constants";
 import type {
+  AssignmentGroup,
   ReleaseChoice,
   RoundListParams,
   RoundParticipantParams,
@@ -24,8 +25,13 @@ export const examRoundsKeys = {
   participants: (id: string, params: RoundParticipantParams, pageSize: number) =>
     [...examRoundsKeys.all, "participants", id, params, pageSize] as const,
   participantCounts: (id: string) => [...examRoundsKeys.all, "participant-counts", id] as const,
-  assignments: () => [...examRoundsKeys.all, "assignments"] as const,
-  assignment: (id: string) => [...examRoundsKeys.all, "assignments", id] as const,
+  /** Everything on the student's own to-do list: its pages, counts and each assignment. */
+  mine: () => [...examRoundsKeys.all, "assignments"] as const,
+  assignments: (group: AssignmentGroup) => [...examRoundsKeys.mine(), "list", group] as const,
+  assignmentCounts: () => [...examRoundsKeys.mine(), "counts"] as const,
+  results: () => [...examRoundsKeys.all, "results", "list"] as const,
+  resultCounts: () => [...examRoundsKeys.all, "results", "counts"] as const,
+  assignment: (id: string) => [...examRoundsKeys.mine(), id] as const,
 };
 
 export function useRounds(params: RoundListParams) {
@@ -68,10 +74,38 @@ export function useRoundParticipantCounts(id: string) {
   });
 }
 
-export function useMyAssignments() {
+export function useMyAssignments(group: AssignmentGroup, { enabled = true }: { enabled?: boolean } = {}) {
+  return useInfiniteQuery({
+    queryKey: examRoundsKeys.assignments(group),
+    queryFn: ({ signal, pageParam }) =>
+      examRoundsApi.myAssignments(group, ASSIGNMENT_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => (page.hasNext ? page.nextCursor : undefined),
+    placeholderData: keepPreviousData,
+    enabled,
+  });
+}
+
+export function useMyAssignmentCounts() {
   return useQuery({
-    queryKey: examRoundsKeys.assignments(),
-    queryFn: ({ signal }) => examRoundsApi.myAssignments(signal),
+    queryKey: examRoundsKeys.assignmentCounts(),
+    queryFn: ({ signal }) => examRoundsApi.myAssignmentCounts(signal),
+  });
+}
+
+export function useMyResults() {
+  return useInfiniteQuery({
+    queryKey: examRoundsKeys.results(),
+    queryFn: ({ signal, pageParam }) => examRoundsApi.myResults(ASSIGNMENT_PAGE_SIZE, pageParam, signal),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => (page.hasNext ? page.nextCursor : undefined),
+  });
+}
+
+export function useMyResultCounts() {
+  return useQuery({
+    queryKey: examRoundsKeys.resultCounts(),
+    queryFn: ({ signal }) => examRoundsApi.myResultCounts(signal),
   });
 }
 

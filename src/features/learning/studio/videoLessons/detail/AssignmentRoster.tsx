@@ -48,6 +48,7 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
           ...VIDEO_STEP_ORDER.map((step) => ({ key: step, label: tSteps(`${step}.title`) })),
           { key: "score", label: t("columns.score") },
         ]}
+        total={rows.length}
         rows={rows.map((row) => {
           const average = dictationAverage(row.progress);
           return {
@@ -102,7 +103,7 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
       ) : null}
       {reminding ? (
         <RemindDialog
-          students={toRemind.map((row) => row.learner)}
+          recipients={toRemind.map((row) => row.learner)}
           message={tRemind("lessonMessage", {
             title: lesson.title,
             due: formatDateTime(assignment.dueAt, locale),
