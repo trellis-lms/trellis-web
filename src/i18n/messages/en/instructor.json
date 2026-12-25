@@ -946,7 +946,7 @@
     "shareReplace": "Replace link",
     "shareReplaceConfirm": "Replace now",
     "shareReplaceCancel": "Keep it",
-    "shareReplaceNote": "The old link stops working. Papers already taken are kept.",
+    "shareReplaceNote": "New people can no longer get in with the old link. Papers already handed in or in progress are kept.",
     "shareFailed": "Could not save the change. Try again.",
     "via": {
       "guest": "Guest",
@@ -959,7 +959,9 @@
     "releaseImpact": "The selected students will see their results as this round’s release rules allow. Their work is kept as it is.",
     "closeImpact": "Students can no longer start or hand in, and this round cannot be reopened. It cannot be closed while someone is still working on it.",
     "cancelImpact": "Students can no longer take it or see results. This round cannot be reopened; submitted work is kept.",
-    "archiveImpact": "The round moves to the archive and can no longer be changed. Submitted work and released results are kept."
+    "archiveImpact": "The round moves to the archive and can no longer be changed. Submitted work and released results are kept.",
+    "shareGuestAttempts": "A guest without an account can start again in another browser, so the attempt limit is only certain for people who are signed in.",
+    "shareLoadFailed": "The link could not be loaded. Close this and open it again."
   },
   "exams": {
     "title": "Exams",

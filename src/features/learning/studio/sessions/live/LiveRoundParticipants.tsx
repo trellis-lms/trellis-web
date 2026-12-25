@@ -12,6 +12,7 @@ import {
   PAPER_BADGES,
   PAPER_STATUS,
   PARTICIPANT_BADGES,
+  PARTICIPANT_ENTRIES,
   PARTICIPANT_STATUS,
   ROUND_STATES,
 } from "@/entities/examRounds/examRounds.constants";
@@ -154,6 +155,9 @@ function Row({
               variant={PAPER_BADGES[student.paperStatus]}
               label={t(`participants.paper.${student.paperStatus}`)}
             />
+          ) : null}
+          {student.entry === PARTICIPANT_ENTRIES.LINK ? (
+            <Badge variant="info" label={t("participants.viaLink")} />
           ) : null}
           {student.late ? <Badge variant="warning" label={t("student.lateBadge")} /> : null}
           {student.reachable ? null : <Badge variant="neutral" label={t("participants.gone")} />}

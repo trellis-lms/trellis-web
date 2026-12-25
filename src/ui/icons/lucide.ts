@@ -134,6 +134,7 @@ export {
   SearchX,
   Send,
   Settings,
+  Share2,
   ShieldCheck,
   ShieldOff,
   Shirt,

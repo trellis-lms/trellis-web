@@ -8,9 +8,10 @@ import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/
 import { assessmentRuntimeWorkspace } from "@/features/learning/studio/shared/workspaces/useConnectedAssessmentWorkspace";
 import { rememberExamLinkGuest, useExamLinkGuest } from "../hooks/useExamLinkGuest";
 import { useExamLinkStore, type ExamLinkStore } from "../hooks/useExamLinkStore";
-import { ExamLinkBody, ExamLinkNotFound } from "./ExamLinkBody";
+import { ExamLinkBody } from "./ExamLinkBody";
 import { EXAM_LINK_SCREENS, type ExamLinkScreen } from "./examLink.constants";
 import { ExamLinkTake } from "./ExamLinkTake";
+import { ExamLinkNotFound } from "./LinkSummary";
 
 /** The same constant for every render: the link page has one store and never replays a stale command. */
 const LINK_GENERATION = "link";

@@ -210,7 +210,8 @@
     "opened": "已开放。",
     "closed": "已截止。",
     "cancelled": "已取消布置。",
-    "archived": "已归档。"
+    "archived": "已归档。",
+    "share": "分享链接"
   },
   "participants": {
     "title": "学生",
@@ -252,7 +253,8 @@
     "openPaperOf": "打开 {name} 的试卷",
     "invalidate": "作废试卷",
     "invalidateTitle": "作废 {name} 的试卷",
-    "invalidateNote": "该学生的试卷和分数将不再计入，也不能重新作答。此操作无法撤销。"
+    "invalidateNote": "该学生的试卷和分数将不再计入，也不能重新作答。此操作无法撤销。",
+    "viaLink": "通过链接"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",

@@ -113,6 +113,12 @@ const speechWorkerPolicy: Record<string, string[]> = {
 
 const contentSecurityPolicy = serializePolicy(globalPolicy);
 
+/**
+ * A module imported by at least this many route entries goes into one common chunk. Lower values also
+ * pull in the admin preview's fixtures, which every other route would then download.
+ */
+const COMMON_CHUNK_MIN_ENTRIES = 40;
+
 const nextConfig: NextConfig = {
   output,
   allowedDevOrigins,
@@ -144,6 +150,18 @@ const nextConfig: NextConfig = {
           chunks: "all",
           enforce: true,
           priority: 40,
+        },
+        // With the minSize above, small modules that nearly every route imports are copied into each
+        // layout and page. This group sends them to the browser once instead.
+        trellisCommon: {
+          // Our own source only, without the icon adapter, which trellisIcons keeps.
+          test: /^(?!.*[\\/]node_modules[\\/]).*[\\/]src[\\/](?!ui[\\/]icons[\\/])/,
+          type: /^javascript\//,
+          name: "trellis-common",
+          chunks: "initial",
+          minChunks: COMMON_CHUNK_MIN_ENTRIES,
+          enforce: true,
+          priority: 35,
         },
       };
     }

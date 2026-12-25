@@ -7,7 +7,7 @@ import { wasAnswered } from "@/entities/examAttempts/examAttempts.result";
 import type { ResultQuestion } from "@/entities/examAttempts/examAttempts.types";
 import { BOOLEAN_OPTIONS } from "@/entities/learning/assessment/question.constants";
 import { MathText } from "@/features/learning/shared/math/MathText";
-import { ResultChoices } from "../ResultChoices";
+import { ResultChoices } from "./ResultChoices";
 
 const LETTER_A = 97;
 const statementLetter = (index: number) => String.fromCharCode(LETTER_A + index);

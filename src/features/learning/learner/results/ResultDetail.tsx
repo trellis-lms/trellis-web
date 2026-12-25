@@ -13,7 +13,7 @@ import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { TrailName } from "@/shared/navigation/TrailName";
-import { ResultWaiting } from "./ResultWaiting";
+import { ResultWaiting } from "@/features/learning/shared/attempt/ResultWaiting";
 
 // Only a released result or a retaken round shows these, so their code is fetched only then.
 const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown));

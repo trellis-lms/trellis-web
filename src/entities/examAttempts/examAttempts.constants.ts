@@ -8,11 +8,17 @@ import type {
 
 export const ATTEMPTS_API = {
   START: "/api/me/assignments/:roundId/attempts",
-  ATTEMPT: "/api/me/attempts/:attemptId",
-  ANSWERS: "/api/me/attempts/:attemptId/answers",
-  HAND_IN: "/api/me/attempts/:attemptId/hand-in",
-  LEAVES: "/api/me/attempts/:attemptId/leaves",
-  RESULT: "/api/me/attempts/:attemptId/result",
+  /** The signed-in student's own attempts. */
+  MINE: "/api/me/attempts",
+} as const;
+
+/** Under the address where a taker's attempts live: a student's own, or a guest's behind a link. */
+export const ATTEMPT_PATHS = {
+  ATTEMPT: "/:attemptId",
+  ANSWERS: "/:attemptId/answers",
+  HAND_IN: "/:attemptId/hand-in",
+  LEAVES: "/:attemptId/leaves",
+  RESULT: "/:attemptId/result",
 } as const;
 
 export const ATTEMPT_STATES = {

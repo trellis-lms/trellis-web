@@ -210,7 +210,8 @@
     "opened": "Opened.",
     "closed": "Closed.",
     "cancelled": "Assignment cancelled.",
-    "archived": "Archived."
+    "archived": "Archived.",
+    "share": "Share link"
   },
   "participants": {
     "title": "Students",
@@ -252,7 +253,8 @@
     "openPaperOf": "Open {name}'s paper",
     "invalidate": "Void paper",
     "invalidateTitle": "Void {name}'s paper",
-    "invalidateNote": "This student's papers and scores no longer count, and they cannot take the exam again. This cannot be undone."
+    "invalidateNote": "This student's papers and scores no longer count, and they cannot take the exam again. This cannot be undone.",
+    "viaLink": "Via link"
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",

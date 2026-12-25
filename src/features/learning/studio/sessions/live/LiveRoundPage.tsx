@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -16,12 +17,15 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { ArrowLeft } from "@/ui/icons/lucide";
+import { ArrowLeft, Share2 } from "@/ui/icons/lucide";
 import { LiveRoundOverview } from "./LiveRoundOverview";
 import { LiveRoundSettings } from "./LiveRoundSettings";
 import { ROUND_COMMANDS, RoundCommandDialog, type RoundCommand } from "./RoundCommandDialog";
 import { RoundStateBadge } from "./RoundStateBadge";
 import { useRoundErrorText } from "./useRoundErrorText";
+
+// Its QR code library is worth loading only when the teacher shares.
+const Share = dynamic(() => import("./LiveRoundShare").then((module) => module.LiveRoundShare));
 
 /** One round: where it stands, what may be done with it, its students and its settings. */
 export function LiveRoundPage({ roundId, isSettings }: { roundId: string; isSettings: boolean }) {
@@ -90,7 +94,8 @@ function RoundHeader({ round }: { round: RoundView }) {
   const t = useTranslations("examRounds"),
     errorText = useRoundErrorText(),
     toast = useAppToast();
-  const [command, setCommand] = useState<RoundCommand | null>(null);
+  const [command, setCommand] = useState<RoundCommand | null>(null),
+    [isSharing, setIsSharing] = useState(false);
   const open = useOpenRound();
   const { state } = round;
   const isUnopened = state === ROUND_STATES.DRAFT || state === ROUND_STATES.SCHEDULED;
@@ -131,6 +136,14 @@ function RoundHeader({ round }: { round: RoundView }) {
         {isUnopened || state === ROUND_STATES.OPEN ? (
           <Button
             variant="secondary"
+            icon={<Icon icon={Share2} size="sm" />}
+            label={t("actions.share")}
+            onClick={() => setIsSharing(true)}
+          />
+        ) : null}
+        {isUnopened || state === ROUND_STATES.OPEN ? (
+          <Button
+            variant="secondary"
             label={t("actions.cancel")}
             onClick={() => setCommand(ROUND_COMMANDS.CANCEL)}
           />
@@ -150,6 +163,7 @@ function RoundHeader({ round }: { round: RoundView }) {
           />
         ) : null}
       </div>
+      {isSharing ? <Share roundId={round.id} onClose={() => setIsSharing(false)} /> : null}
       {command ? (
         <RoundCommandDialog round={round} command={command} onClose={() => setCommand(null)} />
       ) : null}
