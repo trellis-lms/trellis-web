@@ -44,6 +44,16 @@ const mediaOrigins = (process.env[MEDIA_ORIGINS_ENV] ?? "")
   .map((origin) => origin.trim())
   .filter((origin) => origin.length > 0);
 
+/**
+ * Comma-separated `wss://` origins of the live connection (the backend's public address), which a
+ * live challenge opens straight from the browser. A development build may open any.
+ */
+const LIVE_ORIGINS_ENV = "TRELLIS_LIVE_ORIGINS";
+const liveOrigins = (process.env[LIVE_ORIGINS_ENV] ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter((origin) => origin.length > 0);
+
 const isProduction = process.env.NODE_ENV === "production";
 const GLOBAL_PERMISSIONS_POLICY = "camera=(), microphone=(), display-capture=(), geolocation=()";
 const GLOBAL_REFERRER_POLICY = "no-referrer";
@@ -57,7 +67,7 @@ const globalPolicy: Record<string, string[]> = {
   // policy (sign-in, the shell's other pages): the browser keeps the first document's policy.
   "img-src": ["'self'", "data:", "blob:", YOUTUBE_HOSTS.image, ...mediaOrigins],
   "font-src": ["'self'"],
-  "connect-src": ["'self'", ...mediaOrigins, ...(isProduction ? [] : ["ws:"])],
+  "connect-src": ["'self'", ...mediaOrigins, ...liveOrigins, ...(isProduction ? [] : ["ws:"])],
   "object-src": ["'none'"],
   "base-uri": ["'self'"],
   "form-action": ["'self'"],

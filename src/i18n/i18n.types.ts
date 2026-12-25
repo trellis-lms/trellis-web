@@ -14,6 +14,7 @@ import type adminAi from "./messages/en/adminAi.json";
 import type gradebook from "./messages/en/gradebook.json";
 import type learnerRounds from "./messages/en/learnerRounds.json";
 import type classPosts from "./messages/en/classPosts.json";
+import type liveChallenge from "./messages/en/liveChallenge.json";
 import type learnerClasses from "./messages/en/learnerClasses.json";
 import type examRounds from "./messages/en/examRounds.json";
 import type videoLessons from "./messages/en/videoLessons.json";
@@ -59,6 +60,7 @@ export type AppMessages = {
   learnerRounds: typeof learnerRounds;
   classPosts: typeof classPosts;
   learnerClasses: typeof learnerClasses;
+  liveChallenge: typeof liveChallenge;
   examRounds: typeof examRounds;
   videoLessons: typeof videoLessons;
   learnerReview: typeof learnerReview;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -13,9 +14,13 @@ import { ADMIN_PREVIEW_ROUTES } from "@/shared/constants/routes/adminPreview.rou
 import { AdminPreviewScreen } from "../shared/preview/AdminPreviewScreen";
 import { useAdminPreview } from "../shared/providers/AdminPreviewProvider";
 import { GrantTable } from "../shared/access/GrantTable";
-import { AccessActionDialog } from "../shared/access/AccessActionDialog";
 import { previewCommand } from "../shared/access/adminPreview.commands";
 import { TrailName } from "@/shared/navigation/TrailName";
+
+// Loaded only when someone changes a grant.
+const AccessActionDialog = dynamic(() =>
+  import("../shared/access/AccessActionDialog").then((module) => module.AccessActionDialog),
+);
 
 export function AdminRoleDetailPage({ roleId }: { roleId: string }) {
   const t = useTranslations("adminAccess");

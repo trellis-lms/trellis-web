@@ -158,11 +158,11 @@ export function LessonFinished({
         </div>
       ) : null}
       <div className={ACTION_BAR_CLASS}>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
           {quiz && !isQuizMissed ? (
             <Button
               variant="primary"
-              className="sm:flex-1"
+              className="sm:min-w-56"
               icon={<Icon icon={FileText} size="sm" />}
               label={t("openQuiz")}
               href={LEARNING_ROUTES.assignment(quiz.id)}
@@ -170,7 +170,7 @@ export function LessonFinished({
           ) : (
             <Button
               variant="primary"
-              className="sm:flex-1"
+              className="sm:min-w-56"
               label={t("toAssignments")}
               href={LEARNING_ROUTES.assignments}
             />

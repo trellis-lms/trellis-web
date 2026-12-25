@@ -48,6 +48,7 @@
       "reminder": "老师提醒你完成：{subject}",
       "notice": "公告：{subject}",
       "other": "你有一条新通知：{subject}",
+      "liveChallenge": "实时竞赛房间已开放：{subject}",
       "classPost": "班级新公告：{subject}"
     },
     "readLabel": "阅读状态",
@@ -66,6 +67,7 @@
       "reminder": "老师的提醒",
       "notice": "公告",
       "other": "其他通知",
+      "liveChallenge": "实时竞赛",
       "classPost": "班级公告"
     },
     "groups": {

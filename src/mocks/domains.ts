@@ -64,6 +64,11 @@ export function isRoundsMocked(domains: ReadonlySet<MockDomain> = mockedDomains(
   return domains.has(MOCK_DOMAIN.ROUNDS) || isClassesMocked(domains) || isAssessmentMocked(domains);
 }
 
+/** A live room plays a real exam with a real class, so either one mocked keeps rooms on sample data. */
+export function isLiveChallengeMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return isClassesMocked(domains) || isAssessmentMocked(domains);
+}
+
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isReviewMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.REVIEW) || domains.has(MOCK_DOMAIN.AUTH);

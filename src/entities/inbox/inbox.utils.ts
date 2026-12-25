@@ -16,6 +16,8 @@ function targetHref(item: InboxItemDto, kind: InboxKind, fallbackHref: string): 
       return LEARNING_ROUTES.videoAssignment(item.targetId);
     case "CLASS_POST":
       return LEARNING_ROUTES.classPost(item.targetId);
+    case "LIVE_CHALLENGE":
+      return LEARNING_ROUTES.liveChallenge(item.targetId);
     case "EXAM_ATTEMPT":
       // The same target is the student's released result and the paper their teacher marks.
       return kind === INBOX_KINDS.HAND_IN

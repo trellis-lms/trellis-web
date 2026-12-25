@@ -28,6 +28,7 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
 import { classInsights } from "./classInsights.utils";
 import { SampleClassPosts } from "../posts/SampleClassPosts";
+import { SampleClassChallenges } from "../../liveChallenge/SampleClassChallenges";
 import { ClassVideoLessons } from "../../videoLessons/ClassVideoLessons";
 import { TrailName } from "@/shared/navigation/TrailName";
 
@@ -165,6 +166,7 @@ export function ClassDetailView({ group, onEdit }: { group: TeachingCohort; onEd
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <SampleClassPosts group={group} />
+          <SampleClassChallenges group={group} />
           <section className="min-w-0 space-y-3">
             <div className="flex items-end justify-between gap-3">
               <h2 className="text-lg font-semibold">{t("students", { count: group.members.length })}</h2>

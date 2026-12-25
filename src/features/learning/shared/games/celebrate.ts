@@ -23,8 +23,15 @@ function themeColours(): string[] {
   return CONFETTI_TOKENS.map((name) => style.getPropertyValue(name).trim()).filter(Boolean);
 }
 
+/** Drawn on the page itself: the library's own worker is a blob script, which the page's policy refuses. */
+async function loadConfetti() {
+  const { create } = await import("canvas-confetti");
+  return create(undefined, { resize: true, useWorker: false });
+}
+let confetti: Awaited<ReturnType<typeof loadConfetti>> | undefined;
+
 export async function celebrate(kind: Celebration): Promise<void> {
-  const { default: confetti } = await import("canvas-confetti");
+  confetti ??= await loadConfetti();
   const colors = themeColours();
   for (const shape of SHAPES[kind]) confetti({ ...shape, colors, disableForReducedMotion: true });
 }

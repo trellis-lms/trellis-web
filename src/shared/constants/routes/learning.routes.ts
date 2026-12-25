@@ -35,6 +35,8 @@ export const LEARNING_ROUTES = {
   classDetail: (classId: string) => `/learn/classes/${encodeURIComponent(classId)}`,
   /** One post of a class; the bell knows the post, not its class. */
   classPost: (postId: string) => `/learn/classes/posts/${encodeURIComponent(postId)}`,
+  /** A live challenge on the student's own screen: no app shell. */
+  liveChallenge: (id: string) => `/learn/live-challenges/${encodeURIComponent(id)}`,
   assignments: "/learn/assignments",
   videoAssignments: "/learn/assignments/video",
   assignment: (roundId: string) => `/learn/assignments/${encodeURIComponent(roundId)}`,
