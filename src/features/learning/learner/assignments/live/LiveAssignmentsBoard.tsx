@@ -12,6 +12,7 @@ import { canTakeAgain } from "@/entities/examRounds/examRounds.utils";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronRight } from "@/ui/icons/lucide";
 import { AssignmentStatusBadges } from "./AssignmentStatusBadges";
@@ -29,7 +30,7 @@ const SECTIONS = [
   { key: "done", holds: hasStatus(ASSIGNMENT_STATUS.HANDED_IN, ASSIGNMENT_STATUS.MISSED) },
 ] as const;
 
-/** The exams given to the signed-in student, grouped by what there is to do with them. */
+/** The exams and video lessons given to the signed-in student, grouped by what there is to do with them. */
 export function LiveAssignmentsBoard() {
   const t = useTranslations("examRounds"),
     tRoot = useTranslations();
@@ -65,7 +66,7 @@ export function LiveAssignmentsBoard() {
               </h2>
               <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                 {rows.map((item) => (
-                  <li key={item.id}>
+                  <li key={`${item.kind}:${item.id}`}>
                     <Row item={item} />
                   </li>
                 ))}
@@ -87,34 +88,30 @@ export function LiveAssignmentsBoard() {
 }
 
 function Row({ item }: { item: AssignmentItem }) {
-  const timing = useAssignmentTiming();
-  const content = (
-    <>
+  const t = useTranslations("examRounds.student"),
+    timing = useAssignmentTiming(),
+    { onLinkClick } = useOpenDocument();
+  const isVideo = item.kind === ASSIGNMENT_KINDS.VIDEO;
+  const href = isVideo ? LEARNING_ROUTES.videoAssignment(item.id) : LEARNING_ROUTES.assignment(item.id);
+  return (
+    <Link
+      href={href}
+      onClick={isVideo ? onLinkClick(href) : undefined}
+      className="flex min-w-0 items-center gap-3 px-4 py-4 transition-colors duration-fast hover:bg-surface-hover"
+    >
       <span className="min-w-0 flex-1 space-y-1">
         <span className="flex flex-wrap items-center gap-2">
           <AssignmentStatusBadges item={item} />
         </span>
         <span className="block font-semibold break-words">{item.name}</span>
         <span className="block text-xs break-words text-fg-muted">
-          {[item.className, timing(item)].filter(Boolean).join(" · ")}
+          {[t(`kinds.${item.kind}`), item.className, timing(item)].filter(Boolean).join(" · ")}
         </span>
       </span>
       {item.score !== undefined && item.maxScore !== undefined ? (
         <PaperScore score={item.score} maximum={item.maxScore} className="shrink-0 text-sm" />
       ) : null}
-      {item.kind === ASSIGNMENT_KINDS.EXAM ? <Icon icon={ChevronRight} size="sm" color="secondary" /> : null}
-    </>
-  );
-  const layout = "flex min-w-0 items-center gap-3 px-4 py-4";
-  // Only an exam has a page on the server so far.
-  return item.kind === ASSIGNMENT_KINDS.EXAM ? (
-    <Link
-      href={LEARNING_ROUTES.assignment(item.id)}
-      className={`${layout} transition-colors duration-fast hover:bg-surface-hover`}
-    >
-      {content}
+      <Icon icon={ChevronRight} size="sm" color="secondary" />
     </Link>
-  ) : (
-    <div className={layout}>{content}</div>
   );
 }

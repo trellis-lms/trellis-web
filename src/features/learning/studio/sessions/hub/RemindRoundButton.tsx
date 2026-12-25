@@ -44,19 +44,17 @@ export function RemindRoundButton({ session }: { session: AssessmentSession }) {
           }
           sent={session.reminders}
           onSend={async (reminder) =>
-            (
-              await preview.applySession(
-                {
-                  kind: SESSION_ACTIONS.REMIND,
-                  sessionId: session.id,
-                  expectedRevision: session.revision,
-                  reason: "",
-                  confirmed: true,
-                  ...reminder,
-                },
-                preview.generation,
-              )
-            ).ok
+            await preview.applySession(
+              {
+                kind: SESSION_ACTIONS.REMIND,
+                sessionId: session.id,
+                expectedRevision: session.revision,
+                reason: "",
+                confirmed: true,
+                ...reminder,
+              },
+              preview.generation,
+            )
           }
           onClose={() => setOpen(false)}
         />

@@ -14,25 +14,29 @@ import { parseCaptionFile } from "@/entities/learning/videoStudy/videoStudy.vtt"
 import { YOUTUBE_WATCH_URL } from "@/shared/constants/youtube.constants";
 import { formatLanguage } from "@/shared/lib/format";
 import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
-import { IMPORT_SOURCES, videoImport, type VideoImport } from "../import/videoImport.store";
+import { IMPORT_SOURCES, type ImportSource, type VideoImport } from "../import/videoImport.store";
 
 // Shown only after a link was refused.
 const LookupFailureBanner = dynamic(() => import("./LookupFailureBanner").then((m) => m.LookupFailureBanner));
 
 const FIELD_ERROR = "error" as const;
 const CAPTION_FILE = /\.(vtt|srt)$/i;
-const ACCEPTED_FILES = ".mp4,.webm,.mov,.vtt,.srt";
+const CAPTION_FILES = ".vtt,.srt";
+const VIDEO_FILES = ".mp4,.webm,.mov";
 /** Each value is also an i18n key segment. */
 const FILE_ISSUES = { UNREADABLE: "unreadable", NEEDS_VIDEO: "needsVideo" } as const;
 type FileIssue = (typeof FILE_ISSUES)[keyof typeof FILE_ISSUES];
 
 type Props = {
   /** The attempt that did not work, so its link is still there to correct. */
-  failed: VideoImport | null;
+  failed: Pick<VideoImport, "source" | "failure"> | null;
+  /** Only the sample store takes a video file; without it a caption file goes with a link. */
+  takesVideoFiles: boolean;
+  onStart: (source: ImportSource) => void;
   onReady: (draft: VideoLessonDraft) => void;
 };
 
-export function AddVideoPanel({ failed, onReady }: Props) {
+export function AddVideoPanel({ failed, takesVideoFiles, onStart, onReady }: Props) {
   const t = useTranslations("videoLessons.create"),
     locale = useLocale() as Locale;
   const source = failed?.source;
@@ -47,7 +51,7 @@ export function AddVideoPanel({ failed, onReady }: Props) {
   function check(input: string, chosen = language) {
     const videoId = parseYoutubeVideoId(input);
     setWrongLink(!videoId);
-    if (videoId) videoImport.start({ kind: IMPORT_SOURCES.LINK, videoId, language: chosen });
+    if (videoId) onStart({ kind: IMPORT_SOURCES.LINK, videoId, language: chosen });
   }
 
   function typeUrl(value: string) {
@@ -69,7 +73,7 @@ export function AddVideoPanel({ failed, onReady }: Props) {
       return;
     }
     if (video) {
-      videoImport.start({ kind: IMPORT_SOURCES.UPLOAD, fileName: video.name, language, cues });
+      onStart({ kind: IMPORT_SOURCES.UPLOAD, fileName: video.name, language, cues });
       return;
     }
     const videoId = parseYoutubeVideoId(url);
@@ -124,14 +128,14 @@ export function AddVideoPanel({ failed, onReady }: Props) {
         <span aria-hidden className="h-px flex-1 bg-border" />
       </div>
       <FileInput
-        label={t("files")}
-        description={t("filesHint")}
-        placeholder={t("filesPlaceholder")}
+        label={t(takesVideoFiles ? "files" : "captionFile")}
+        description={t(takesVideoFiles ? "filesHint" : "captionFileHint")}
+        placeholder={t(takesVideoFiles ? "filesPlaceholder" : "captionFilePlaceholder")}
         mode="dropzone"
         width="100%"
-        accept={ACCEPTED_FILES}
-        isMultiple
-        maxFiles={2}
+        accept={takesVideoFiles ? `${VIDEO_FILES},${CAPTION_FILES}` : CAPTION_FILES}
+        isMultiple={takesVideoFiles}
+        maxFiles={takesVideoFiles ? 2 : 1}
         value={[]}
         onChange={(files) => void takeFiles(files)}
         status={fileIssue ? { type: FIELD_ERROR, message: t(`fileIssues.${fileIssue}`) } : undefined}

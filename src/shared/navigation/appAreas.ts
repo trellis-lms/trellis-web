@@ -4,6 +4,7 @@ import {
   isClassesMocked,
   isReviewMocked,
   isRoundsMocked,
+  isVideoLessonsMocked,
   MOCK_DOMAIN,
 } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
@@ -39,6 +40,7 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
         { prefix: STUDIO_ROUTES.studioSessions, feature: null },
         { prefix: STUDIO_ROUTES.studioGradebook, feature: null },
       ]),
+  ...(isVideoLessonsMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioVideoLessons, feature: null }]),
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
@@ -49,8 +51,11 @@ const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
     ? []
     : [
         { prefix: LEARNING_ROUTES.assignments, feature: null },
-        // The video lesson under the same path still runs on the sample store.
-        { prefix: LEARNING_ROUTES.videoAssignments, feature: "learning" as const },
+        // The video lesson under the same path has its own switch.
+        {
+          prefix: LEARNING_ROUTES.videoAssignments,
+          feature: isVideoLessonsMocked() ? ("learning" as const) : null,
+        },
       ]),
 ];
 

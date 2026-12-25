@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
-import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatClock } from "@/features/learning/shared/learning.format";
 import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
 import { formatDate, formatLanguage } from "@/shared/lib/format";
@@ -12,8 +12,16 @@ import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { ArrowLeft, Pencil, Send } from "@/ui/icons/lucide";
 import { PANEL_CLASS } from "./videoLessonDetail.constants";
 
+export type LessonHeader = VideoLessonDraft & {
+  id: string;
+  isDraft: boolean;
+  /** Edits the teacher has not saved as a lesson yet. */
+  hasUnsavedEdits: boolean;
+  updatedAt: string;
+};
+
 /** What the lesson is made of, with the one thing to do with it. */
-export function LessonHeaderCard({ lesson, onAssign }: { lesson: VideoLesson; onAssign: () => void }) {
+export function LessonHeaderCard({ lesson, onAssign }: { lesson: LessonHeader; onAssign: () => void }) {
   const t = useTranslations("videoLessons.detail"),
     locale = useLocale() as Locale,
     { open } = useOpenDocument();
@@ -50,7 +58,7 @@ export function LessonHeaderCard({ lesson, onAssign }: { lesson: VideoLesson; on
               <Button
                 variant={lesson.isDraft ? "primary" : "secondary"}
                 icon={<Icon icon={Pencil} size="sm" />}
-                label={t(lesson.isDraft || lesson.pending ? "continueEditing" : "edit")}
+                label={t(lesson.isDraft || lesson.hasUnsavedEdits ? "continueEditing" : "edit")}
                 onClick={() => open(STUDIO_ROUTES.studioEditVideoLesson(lesson.id))}
               />
               {lesson.isDraft ? null : (

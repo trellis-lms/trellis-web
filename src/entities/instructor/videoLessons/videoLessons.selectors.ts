@@ -28,7 +28,9 @@ import {
   type QuizStanding,
   type RosterStatus,
   type VideoProgressState,
+  type VideoLessonError,
   type VideoStep,
+  VIDEO_LESSON_ERRORS,
 } from "./videoLessons.constants";
 import type { VideoAssignment, VideoLesson, VideoLessonDraft, VideoProgress } from "./videoLessons.types";
 
@@ -40,11 +42,15 @@ const QUIZ_EXCLUDED_STATES: ReadonlySet<string> = new Set([
   SESSION_STATES.CLOSED,
 ]);
 const QUIZ_ENDED_STATES: ReadonlySet<string> = new Set([SESSION_STATES.CLOSED, SESSION_STATES.ARCHIVED]);
-const VIDEO_ERROR_KEYS: readonly string[] = Object.values(INSTRUCTOR_ERRORS);
+const VIDEO_ERROR_KEYS: readonly string[] = [
+  ...Object.values(INSTRUCTOR_ERRORS),
+  ...Object.values(VIDEO_LESSON_ERRORS),
+];
 
-export type VideoLessonErrorKey = (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS];
+export type VideoLessonErrorKey =
+  (typeof INSTRUCTOR_ERRORS)[keyof typeof INSTRUCTOR_ERRORS] | VideoLessonError;
 
-/** The video commands only answer with the generic instructor errors; other families fall back to a failure. */
+/** The video commands answer with the generic errors and their own; other families fall back to a failure. */
 export function videoLessonErrorKey(error: InstructorError): VideoLessonErrorKey {
   return VIDEO_ERROR_KEYS.includes(error) ? (error as VideoLessonErrorKey) : INSTRUCTOR_ERRORS.FAILURE;
 }
@@ -107,7 +113,7 @@ export function isSentenceDone(
 
 export function sentencesDone(
   step: VideoStep,
-  lesson: VideoLesson,
+  lesson: Pick<VideoLessonDraft, "keyCueIndexes">,
   progress: VideoProgress | undefined,
 ): number {
   return lesson.keyCueIndexes.filter((index) => isSentenceDone(step, index, progress)).length;
@@ -116,7 +122,7 @@ export function sentencesDone(
 /** A step is done once the student has worked through every key sentence in it. */
 export function isStepDone(
   step: VideoStep,
-  lesson: VideoLesson,
+  lesson: Pick<VideoLessonDraft, "keyCueIndexes">,
   progress: VideoProgress | undefined,
 ): boolean {
   return sentencesDone(step, lesson, progress) === lesson.keyCueIndexes.length;
@@ -139,8 +145,8 @@ export function estimatedMinutes(sentenceCount: number, steps: readonly VideoSte
 }
 
 export function isAssignmentComplete(
-  assignment: VideoAssignment,
-  lesson: VideoLesson,
+  assignment: Pick<VideoAssignment, "steps">,
+  lesson: Pick<VideoLessonDraft, "keyCueIndexes">,
   progress: VideoProgress | undefined,
 ): boolean {
   return assignment.steps.every((step) => isStepDone(step, lesson, progress));
@@ -150,6 +156,12 @@ export function isAssignmentComplete(
 export function dictationAverage(progress: VideoProgress | undefined): number | undefined {
   const scores = Object.values(progress?.written ?? {}).map((item) => item.best);
   return scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : undefined;
+}
+
+/** The mean of every student's own average, or undefined before anybody wrote a sentence. */
+export function classDictationAverage(rows: readonly Pick<VideoRosterRow, "progress">[]): number | undefined {
+  const averages = rows.flatMap((row) => dictationAverage(row.progress) ?? []);
+  return averages.length ? averages.reduce((sum, value) => sum + value, 0) / averages.length : undefined;
 }
 
 const quizSettles = (standing: QuizStanding) => standing === QUIZ.NONE || standing === QUIZ.HANDED_IN;

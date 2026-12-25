@@ -1,48 +1,44 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import {
-  ROSTER_STATUSES,
-  VIDEO_PROGRESS_STATES as STATE,
-} from "@/entities/instructor/videoLessons/videoLessons.constants";
-import {
-  dictationAverage,
-  type RosterStanding,
-} from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { Bell, CircleCheck, Clock3, Ear } from "@/ui/icons/lucide";
-import { PANEL_CLASS, REMINDED_STATUSES } from "./videoLessonDetail.constants";
+import { PANEL_CLASS } from "./videoLessonDetail.constants";
+
+export type AssignmentFigures = {
+  completed: number;
+  students: number;
+  working: number;
+  toRemind: number;
+  /** Mean dictation score out of 100, or undefined before anybody wrote a sentence. */
+  dictation: number | undefined;
+};
 
 /** Where the class stands on one assignment, before anybody reads a row. */
-export function AssignmentTiles({ rows }: { rows: readonly RosterStanding[] }) {
+export function AssignmentTiles({ figures }: { figures: AssignmentFigures }) {
   const t = useTranslations("videoLessons.detail.tiles");
-  const averages = rows.flatMap((row) => dictationAverage(row.progress) ?? []);
-  const average = averages.length
-    ? Math.round(averages.reduce((sum, value) => sum + value, 0) / averages.length)
-    : undefined;
-  const reminded = rows.filter((row) => REMINDED_STATUSES.has(row.status)).length;
   const tiles = [
     {
       key: "completed",
       icon: CircleCheck,
       tone: "bg-success-subtle",
-      value: `${rows.filter((row) => row.state === STATE.COMPLETED).length}/${rows.length}`,
+      value: `${figures.completed}/${figures.students}`,
     },
     {
       key: "working",
       icon: Clock3,
       tone: "bg-info-subtle",
-      value: String(rows.filter((row) => row.status === ROSTER_STATUSES.STARTED).length),
+      value: String(figures.working),
     },
     {
       key: "remind",
       icon: Bell,
-      tone: reminded ? "bg-warning-subtle" : "bg-surface-sunken",
-      value: String(reminded),
+      tone: figures.toRemind ? "bg-warning-subtle" : "bg-surface-sunken",
+      value: String(figures.toRemind),
     },
     {
       key: "dictation",
       icon: Ear,
       tone: "bg-surface-sunken",
-      value: average === undefined ? t("none") : `${average}%`,
+      value: figures.dictation === undefined ? t("none") : `${Math.round(figures.dictation)}%`,
     },
   ] as const;
   return (

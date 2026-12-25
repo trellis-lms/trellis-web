@@ -23,6 +23,8 @@ export const MOCK_DOMAIN = {
   REVIEW: "review",
   /** Exams given to students. Mocked, they live in the sample store the class screens read. */
   ROUNDS: "rounds",
+  /** Video lessons and what classes do with them. Mocked, they live in the sample store. */
+  VIDEO_LESSONS: "videoLessons",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -70,6 +72,11 @@ export function isReviewMocked(domains: ReadonlySet<MockDomain> = mockedDomains(
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isVideoMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.VIDEO) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** A real lesson needs real classes and real transcripts, so either one mocked keeps lessons mocked. */
+export function isVideoLessonsMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.VIDEO_LESSONS) || isClassesMocked(domains) || isVideoMocked(domains);
 }
 
 /**

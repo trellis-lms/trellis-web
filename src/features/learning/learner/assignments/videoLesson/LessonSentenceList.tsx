@@ -4,7 +4,7 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
 import { VIDEO_STEPS, type VideoStep } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { isSentenceDone } from "@/entities/instructor/videoLessons/videoLessons.selectors";
-import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
 import { CircleCheck } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -13,7 +13,7 @@ import { PANEL_CLASS, RATING_BADGES } from "./videoLessonWork.constants";
 type Props = {
   /** The step being worked on, or null once all are done: then a row shows every result. */
   step: VideoStep | null;
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   progress: VideoProgress | undefined;
   /** Position in the key sentences, or null when no single sentence is open. */
   position: number | null;

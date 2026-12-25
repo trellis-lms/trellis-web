@@ -1,109 +1,82 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { FirstUse } from "@/features/learning/shared/onboarding/FirstUse";
-import { Icon } from "@astryxdesign/core/Icon";
+import {
+  VIDEO_LESSON_ACTIONS,
+  VIDEO_LESSON_LIMITS,
+} from "@/entities/instructor/videoLessons/videoLessons.constants";
 import {
   DEFAULT_LESSON_FILTER,
-  LESSON_FILTER_ALL,
   filterLessons,
+  lessonCardItem,
   lessonListItems,
+  lessonTotals,
   type LessonFilter,
 } from "@/entities/instructor/videoLessons/videoLessons.list";
+import { contentOf } from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
-import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { Plus } from "@/ui/icons/lucide";
+import { useAppToast } from "@/shared/hooks/useAppToast";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext";
 import { LessonCard } from "./list/LessonCard";
-import { LessonFilters } from "./list/LessonFilters";
-import { LessonTotals } from "./list/LessonTotals";
+import { LessonListView } from "./list/LessonListView";
 
-const FIRST_STEPS = ["paste", "review", "assign"] as const;
-
-/** The teacher's video lessons: totals, filters, then one card per lesson, a page at a time. */
+/** The video lessons of the sample store. */
 export function VideoLessonsPage() {
   const t = useTranslations("videoLessons.list"),
-    preview = useInstructorPreview();
+    preview = useInstructorPreview(),
+    showToast = useAppToast();
   const [filter, setFilter] = useState<LessonFilter>(DEFAULT_LESSON_FILTER);
   const items = lessonListItems(preview.model, preview.userId, preview.classNow);
   const visible = filterLessons(items, filter);
-  const isNarrowed =
-    filter.query.trim() !== "" ||
-    filter.status !== LESSON_FILTER_ALL ||
-    filter.language !== LESSON_FILTER_ALL;
-  const create = (
-    <Button
-      variant="primary"
-      icon={<Icon icon={Plus} size="sm" />}
-      label={t("create")}
-      href={STUDIO_ROUTES.studioNewVideoLesson}
-    />
-  );
-  const clear = () => setFilter({ ...DEFAULT_LESSON_FILTER, sort: filter.sort });
+
+  function duplicate(lesson: VideoLesson) {
+    const title = lesson.title || t("untitled"),
+      suffix = t("copySuffix");
+    const result = preview.applyVideoLesson(
+      {
+        kind: VIDEO_LESSON_ACTIONS.CREATE,
+        isDraft: lesson.isDraft,
+        content: {
+          ...contentOf(lesson),
+          title: `${title.slice(0, VIDEO_LESSON_LIMITS.TITLE - suffix.length - 1)} ${suffix}`,
+        },
+      },
+      preview.generation,
+    );
+    showToast(
+      result.ok ? { body: t("copied", { title }) } : { body: t("copyFailed"), tone: TOAST_TONES.ERROR },
+    );
+  }
 
   return (
-    <div className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl min-w-0">
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
-        </div>
-        {items.length ? create : null}
-      </header>
-      {items.length ? (
-        <>
-          <LessonTotals
-            items={items}
-            status={filter.status}
-            onStatus={(status) => setFilter({ ...filter, status })}
-          />
-          <LessonFilters
-            filter={filter}
-            languages={[...new Set(items.map((item) => item.lesson.language))].toSorted()}
-            onChange={setFilter}
-          />
-          <section aria-label={t("listLabel")} className="flex min-w-0 flex-col gap-4">
-            <div className="flex min-h-8 flex-wrap items-center justify-between gap-2">
-              <p role="status" className="text-sm text-fg-muted">
-                {t("found", { count: visible.length })}
-              </p>
-              {isNarrowed ? (
-                <Button size="sm" variant="ghost" label={t("clearFilters")} onClick={clear} />
-              ) : null}
-            </div>
-            {visible.length ? (
-              // A new filter or order starts again from page one.
-              <PagedList key={JSON.stringify(filter)} items={visible} pageSize={LIST_PAGE_SIZES.VIDEO_CARDS}>
-                {(pageItems) => (
-                  <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {pageItems.map((item) => (
-                      <li key={item.lesson.id} className="min-w-0">
-                        <LessonCard item={item} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </PagedList>
-            ) : (
-              <EmptyState title={t("noMatchTitle")} description={t("noMatchNote")} />
-            )}
-          </section>
-        </>
+    <LessonListView
+      isEmpty={!items.length}
+      totals={lessonTotals(items)}
+      filter={filter}
+      languages={[...new Set(items.map((item) => item.lesson.language))].toSorted()}
+      onFilter={setFilter}
+      count={visible.length}
+    >
+      {visible.length ? (
+        // A new filter or order starts again from page one.
+        <PagedList key={JSON.stringify(filter)} items={visible} pageSize={LIST_PAGE_SIZES.VIDEO_CARDS}>
+          {(pageItems) => (
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {pageItems.map((item) => (
+                <li key={item.lesson.id} className="min-w-0">
+                  <LessonCard item={lessonCardItem(item)} onDuplicate={() => duplicate(item.lesson)} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </PagedList>
       ) : (
-        <FirstUse
-          title={t("emptyTitle")}
-          description={t("emptyNote")}
-          action={create}
-          steps={FIRST_STEPS.map((step) => ({
-            key: step,
-            title: t(`steps.${step}.title`),
-            note: t(`steps.${step}.note`),
-          }))}
-        />
+        <EmptyState title={t("noMatchTitle")} description={t("noMatchNote")} />
       )}
-    </div>
+    </LessonListView>
   );
 }

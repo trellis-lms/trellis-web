@@ -1,6 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
+import { ASSIGNMENT_KINDS, ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
 import type { AssignmentItem } from "@/entities/examRounds/examRounds.types";
 import { closingTimeOf, isOver } from "@/entities/examRounds/examRounds.utils";
 import type { Locale } from "@/i18n/routing";
@@ -18,7 +18,7 @@ export function useAssignmentTiming() {
     if (isOver(item))
       return !closesAt
         ? item.lastHandedInAt
-          ? t("handedInAt", date(item.lastHandedInAt))
+          ? t(item.kind === ASSIGNMENT_KINDS.VIDEO ? "finishedAt" : "handedInAt", date(item.lastHandedInAt))
           : t("closed")
         : Date.parse(closesAt) > Date.now()
           ? t("closesAt", date(closesAt))

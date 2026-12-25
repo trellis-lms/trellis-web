@@ -8,7 +8,7 @@ import { withSuggestions } from "./videoLessons.editing";
 import { LOOKUP_FAILURES, type LookupFailure } from "./videoLessons.constants";
 import type { VideoLessonDraft } from "./videoLessons.types";
 
-export type VideoFacts = { title: string; channel: string; durationSeconds: number };
+export type VideoFacts = { title: string; channel: string; durationSeconds?: number };
 export type LookupResult = { facts?: VideoFacts } & (
   { ok: true; view: TranscriptView } | { ok: false; failure: LookupFailure; languages?: readonly string[] }
 );

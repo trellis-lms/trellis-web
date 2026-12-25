@@ -18,7 +18,7 @@ import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Download } from "@/ui/icons/lucide";
-import { useAllPages } from "../../sessions/live/useAllPages";
+import { useAllPages } from "@/shared/hooks/useAllPages";
 import { GradebookFigures } from "../GradebookFigures";
 import { GradebookFilterBar } from "../GradebookFilterBar";
 import { GradebookTable } from "../GradebookTable";

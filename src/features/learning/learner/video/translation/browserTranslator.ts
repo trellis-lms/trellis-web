@@ -2,6 +2,9 @@
 
 export type TranslatorAvailability = "available" | "downloadable" | "downloading" | "unavailable";
 
+/** Asking takes milliseconds where a translator exists; some embedded Chromiums never answer at all. */
+const ANSWER_TIMEOUT_MS = 3000;
+
 export type BrowserTranslator = {
   translate: (text: string, options?: { signal?: AbortSignal }) => Promise<string>;
   destroy: () => void;
@@ -33,12 +36,17 @@ export function isBrowserTranslationSupported(): boolean {
   return factory() !== undefined;
 }
 
+/** What the browser says about a language pair, or `undefined` when it does not answer. */
 export async function translatorAvailability(
   sourceLanguage: string,
   targetLanguage: string,
-): Promise<TranslatorAvailability> {
+): Promise<TranslatorAvailability | undefined> {
   const api = factory();
-  return api ? api.availability({ sourceLanguage, targetLanguage }) : "unavailable";
+  if (!api) return "unavailable";
+  const silence = new Promise<undefined>((resolve) => {
+    setTimeout(() => resolve(undefined), ANSWER_TIMEOUT_MS);
+  });
+  return Promise.race([api.availability({ sourceLanguage, targetLanguage }), silence]);
 }
 
 /**

@@ -12,6 +12,13 @@ export const VIDEO_LESSON_ACTIONS = {
   REMIND: "remind",
 } as const;
 
+/** What only a video lesson can be refused for. Each value is also an i18n key segment. */
+export const VIDEO_LESSON_ERRORS = {
+  /** One of the classes still has the lesson open. */
+  ALREADY_GIVEN: "alreadyGiven",
+} as const;
+export type VideoLessonError = (typeof VIDEO_LESSON_ERRORS)[keyof typeof VIDEO_LESSON_ERRORS];
+
 /** Why a caption deserves a second look. Each value is also an i18n key segment. */
 export const CUE_FLAGS = { UNCLEAR: "unclear", LONG: "long" } as const;
 export type CueFlag = (typeof CUE_FLAGS)[keyof typeof CUE_FLAGS];
@@ -99,6 +106,8 @@ export const LOOKUP_FAILURES = {
   LANGUAGE_MISSING: FAILURE_CODES.LANGUAGE_UNAVAILABLE,
   UNAVAILABLE: FAILURE_CODES.VIDEO_UNAVAILABLE,
   NOT_EMBEDDABLE: "notEmbeddable",
+  /** The caption service did not answer; the same link may work later. */
+  SERVICE: "serviceDown",
 } as const;
 export type LookupFailure = (typeof LOOKUP_FAILURES)[keyof typeof LOOKUP_FAILURES];
 

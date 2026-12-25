@@ -92,13 +92,15 @@
       "noCaptions": "这个视频还没有字幕。",
       "languageUnavailable": "这个视频没有你所选语言的字幕。",
       "videoUnavailable": "这个视频是私享的或已被删除。",
-      "notEmbeddable": "视频作者不允许在其他网站播放。"
+      "notEmbeddable": "视频作者不允许在其他网站播放。",
+      "serviceDown": "暂时无法获取该视频的字幕。"
     },
     "nextSteps": {
       "noCaptions": "把字幕文件或视频文件拖到下方即可继续。",
       "languageUnavailable": "请选择已有的语言，或把你的字幕文件拖到下方。",
       "videoUnavailable": "请粘贴另一个视频的链接。",
-      "notEmbeddable": "学生将无法观看。请粘贴另一个视频的链接。"
+      "notEmbeddable": "学生将无法观看。请粘贴另一个视频的链接。",
+      "serviceDown": "请几分钟后重试，或将字幕文件拖到下方。"
     },
     "or": "或",
     "files": "从电脑上传",
@@ -135,7 +137,11 @@
     "keyCount": "{count} 个重点句",
     "wordCount": "{count} 个单词",
     "draftsTitle": "未完成的草稿",
-    "editedAt": "上次编辑：{at}"
+    "editedAt": "上次编辑：{at}",
+    "captionFile": "使用自己的字幕文件",
+    "captionFileHint": "先在上方粘贴视频链接，再选择 .vtt 或 .srt 文件。",
+    "captionFilePlaceholder": "将字幕文件拖到这里",
+    "stayNote": "字幕通常几秒内就能获取，请保持此页面打开。"
   },
   "editor": {
     "titleNew": "检查课程",
@@ -232,6 +238,19 @@
     "missing": {
       "title": "课程需要标题。",
       "keys": "请至少选择一个重点句。"
+    },
+    "saveFailed": "草稿尚未保存，正在重试…",
+    "conflictTitle": "此课程已在别处修改",
+    "conflictNote": "您在此页面的最新修改尚未保存。请重新加载，从最新版本继续。",
+    "reload": "重新加载",
+    "meanings": {
+      "working": "正在翻译句子… {done}/{total}",
+      "waiting": "正在翻译句子…",
+      "download": "浏览器需要下载语言包才能翻译句子。",
+      "downloadAction": "下载并翻译",
+      "downloading": "正在下载语言包… {percent}%",
+      "failed": "句子翻译失败，您可以自己填写释义。",
+      "retry": "重新翻译"
     }
   },
   "errors": {
@@ -240,7 +259,17 @@
     "required": "请填写标题、至少一个重点句，以及每个单词的词义。布置作业时，请选择班级和步骤。",
     "duration": "截止时间必须晚于开放时间。",
     "conflict": "编辑期间内容已变化。请刷新页面后重试。",
-    "failure": "保存失败。你的修改已保留，请重试。"
+    "failure": "保存失败。你的修改已保留，请重试。",
+    "notSaved": "请先保存课程再布置。",
+    "embedRefused": "视频作者不允许在其他网站播放，因此无法布置。",
+    "classArchived": "所选班级中有已归档的班级，无法布置。",
+    "alreadyGiven": "已有班级正在学习此课程。",
+    "alreadyGivenTo": "{classes} 正在学习此课程，截止时间 {due}。请取消选择该班级，或在截止后再布置。",
+    "quizNotUsable": "所选考试已不适用于所有班级，请重新选择。",
+    "notOpen": "此课程尚未开放。",
+    "allFinished": "所有学生都已完成，无需提醒。",
+    "studentFinished": "有学生刚刚完成。请刷新列表后再提醒。",
+    "studentGone": "有学生已不在班级中。请刷新列表后再提醒。"
   },
   "assign": {
     "title": "布置课程",
@@ -335,7 +364,8 @@
       "untouched": "还没练",
       "savedWords": "收藏的词：",
       "audioNote": "录音只保存在学生的设备上。你看到的是学生的自评。",
-      "toLearner": "查看学生档案"
+      "toLearner": "查看学生档案",
+      "savedWordCount": "{count} 个单词"
     },
     "weak": {
       "title": "全班较弱的句子",
@@ -364,7 +394,11 @@
     "draftTitle": "这节课还是草稿",
     "draftNote": "检查并保存后即可布置给班级。",
     "pinnedNote": "这个班使用你修改之前的版本。新版本用于下次布置。",
-    "quizMissed": "未交试卷"
+    "quizMissed": "未交试卷",
+    "stepsColumn": "步骤",
+    "finishedOn": "{date} 完成",
+    "formerMember": "已离开班级",
+    "startedNote": "已开始"
   },
   "student": {
     "playerLabel": "课程视频",
@@ -378,7 +412,9 @@
     "overdue": "{date} 已截止。你仍可以完成，会标记为逾期。",
     "completedBadge": "已完成",
     "upcomingTitle": "这节课还没开放",
-    "upcomingNote": "{date} 开放（{left}）。等待时可以先看看词汇。",
+    "upcomingNote": "{date} 开放（{left}）。",
+    "upcomingWithWords": "{date} 开放（{left}）。等待时可以先看看词汇。",
+    "quizAtEnd": "最后有考试“{name}”",
     "stepsLabel": "课程步骤",
     "stepDone": "已完成",
     "wordsTab": "词汇",
@@ -437,7 +473,7 @@
       "dictation": "听写",
       "words": "收藏的词",
       "reviewTitle": "{count} 句会回到卡片复习里",
-      "reviewNote": "这些是你觉得难或听写不对的句子。",
+      "reviewNote": "这些是你觉得难或听写错得多的句子。",
       "allGood": "没有难住你的句子。",
       "openQuiz": "做试卷",
       "toAssignments": "返回作业",
@@ -448,7 +484,10 @@
     },
     "playVideo": "播放视频",
     "lateBadge": "迟交",
-    "quizMissedBadge": "缺试卷"
+    "quizMissedBadge": "缺试卷",
+    "unsaved": "{count} 项尚未保存，正在重新发送，请保持此页面打开。",
+    "unsavedOffline": "网络已断开。恢复连接后将保存 {count} 项，请保持此页面打开。",
+    "refused": "有一个句子未能保存，请重新完成。"
   },
   "classSection": {
     "title": "视频课",
@@ -462,5 +501,11 @@
     "hoursLeft": "还剩 {count, plural, =0 {不到 1} other {#}} 小时",
     "daysPast": "已过 {count} 天",
     "hoursPast": "已过 {count, plural, =0 {不到 1} other {#}} 小时"
+  },
+  "live": {
+    "loading": "正在加载",
+    "loadFailed": "暂时无法加载",
+    "retry": "重试",
+    "someone": "学生"
   }
 }

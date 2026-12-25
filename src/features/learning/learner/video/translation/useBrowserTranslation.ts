@@ -10,7 +10,7 @@ import {
   type TranslationStatus,
 } from "./translation.constants";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
-import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
+import { translateOnServerInstead, TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 
 /** Translations already made in this page load, so switching languages back and forth is instant. */
 const translated = new Map<string, string>();
@@ -77,6 +77,10 @@ export function useBrowserTranslation(
     async function run(sourceLanguage: string, targetLanguage: string) {
       const availability = await translatorAvailability(sourceLanguage, targetLanguage);
       if (abort.signal.aborted) return;
+      if (availability === undefined) {
+        translateOnServerInstead();
+        return;
+      }
       if (availability === "unavailable") {
         setStatus(TRANSLATION_STATUSES.UNAVAILABLE);
         return;

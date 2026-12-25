@@ -34,6 +34,10 @@ export type VideoLessonDraft = {
   convertedFrom?: string;
   /** How a Chinese lesson shows its readings. */
   reading?: ReadingStyle;
+  /** The server's transcript the cues came from; absent for a teacher's own caption file. */
+  transcriptId?: string;
+  /** Kept by the server: the sample dictionary must not fill in its readings. */
+  isStored?: true;
 };
 
 /** A video turned into a lesson. */

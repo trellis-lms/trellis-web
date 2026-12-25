@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import type { VideoLesson, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { hasReadings } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
@@ -27,7 +27,7 @@ import {
 } from "./videoLessonWork.constants";
 
 type Props = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   progress: VideoProgress | undefined;
   cueIndex: number;
   cue: TranscriptSegment;

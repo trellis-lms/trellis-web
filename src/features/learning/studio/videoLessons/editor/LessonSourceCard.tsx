@@ -85,28 +85,31 @@ export function LessonSourceCard({ content, onChange, player }: Props) {
         </dl>
         {isChineseLesson(content.language) ? (
           <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs text-fg-muted">
-                {t("script.label")}
-                {content.convertedFrom
-                  ? ` · ${t("script.converted", { from: t(`script.${content.convertedFrom === CHINESE_SCRIPTS[0] ? "simplified" : "traditional"}`) })}`
-                  : ""}
-              </span>
-              <SegmentedControl
-                size="sm"
-                label={t("script.label")}
-                value={content.language}
-                onChange={(value) => onChange(withScript(content, value))}
-              >
-                {CHINESE_SCRIPTS.map((script, index) => (
-                  <SegmentedControlItem
-                    key={script}
-                    value={script}
-                    label={t(index === 0 ? "script.simplified" : "script.traditional")}
-                  />
-                ))}
-              </SegmentedControl>
-            </div>
+            {/* Only the samples can be turned into the other script. */}
+            {content.isStored ? null : (
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs text-fg-muted">
+                  {t("script.label")}
+                  {content.convertedFrom
+                    ? ` · ${t("script.converted", { from: t(`script.${content.convertedFrom === CHINESE_SCRIPTS[0] ? "simplified" : "traditional"}`) })}`
+                    : ""}
+                </span>
+                <SegmentedControl
+                  size="sm"
+                  label={t("script.label")}
+                  value={content.language}
+                  onChange={(value) => onChange(withScript(content, value))}
+                >
+                  {CHINESE_SCRIPTS.map((script, index) => (
+                    <SegmentedControlItem
+                      key={script}
+                      value={script}
+                      label={t(index === 0 ? "script.simplified" : "script.traditional")}
+                    />
+                  ))}
+                </SegmentedControl>
+              </div>
+            )}
             <div className="flex flex-col gap-1.5">
               <span className="text-xs text-fg-muted">{t("reading.label")}</span>
               <SegmentedControl

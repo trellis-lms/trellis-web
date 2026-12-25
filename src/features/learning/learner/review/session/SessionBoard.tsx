@@ -7,7 +7,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { videoLessonErrorKey } from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import { genericErrorKey } from "@/entities/instructor/model/instructor.errors";
 import { cardKindFor } from "@/entities/learning/review/review.selectors";
 import type { ReviewCard } from "@/entities/learning/review/review.types";
 import type { ExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.types";
@@ -228,7 +228,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
         {board}
         {state.error || session.notice ? (
           <p role="alert" className="mx-auto w-full max-w-2xl rounded-control bg-warning-subtle p-3 text-sm">
-            {state.error ? t(`errors.${videoLessonErrorKey(state.error)}`) : session.notice}
+            {state.error ? t(`errors.${genericErrorKey(state.error)}`) : session.notice}
           </p>
         ) : null}
       </GamePanel>

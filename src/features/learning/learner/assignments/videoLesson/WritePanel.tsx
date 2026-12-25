@@ -3,8 +3,9 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import type { VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
+import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { ExerciseView } from "@/features/learning/learner/practice/exercises/ExerciseView";
 import { ArrowRight, RotateCcw } from "@/ui/icons/lucide";
@@ -14,12 +15,12 @@ import type { LessonAudio } from "./useLessonAudio";
 import { ACTION_BAR_CLASS, PANEL_CLASS } from "./videoLessonWork.constants";
 
 type Props = {
-  lesson: VideoLesson;
+  lesson: VideoLessonDraft;
   cueIndex: number;
   cue: TranscriptSegment;
   position: number;
   audio: LessonAudio;
-  onWritten: (typed: string) => void;
+  onWritten: (result: ExerciseResult) => void;
   onNext: () => void;
 };
 
@@ -39,7 +40,7 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
           audio={{ play: (plays) => audio.play(cue, plays), rate: audio.rate }}
           onResult={(result) => {
             setMarked(true);
-            onWritten(result.typed[0] ?? "");
+            onWritten(result);
           }}
         />
         {isMarked && lesson.translations[cueIndex] ? (

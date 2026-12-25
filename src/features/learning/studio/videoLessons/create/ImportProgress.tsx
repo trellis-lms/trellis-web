@@ -3,26 +3,32 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Spinner } from "@astryxdesign/core/Spinner";
-import { lookUpVideo } from "@/entities/instructor/videoLessons/videoLessons.lookup";
+import type { VideoFacts } from "@/entities/instructor/videoLessons/videoLessons.lookup";
 import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
 import { CircleCheck, Clapperboard } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
 import {
   IMPORT_SOURCES,
-  IMPORT_STEPS,
   IMPORT_STEP_ORDER,
-  videoImport,
-  type VideoImport,
+  type ImportSource,
+  type ImportStep,
 } from "../import/videoImport.store";
 
-/** What is being done with the video right now. The teacher may leave; the work goes on. */
-export function ImportProgress({ job }: { job: VideoImport }) {
+type Props = {
+  source: ImportSource;
+  step: ImportStep;
+  /** What is known of the video so far. */
+  facts: VideoFacts | undefined;
+  /** Whether the teacher may leave, in words. */
+  note: string;
+  onCancel: () => void;
+};
+
+/** What is being done with the video right now. */
+export function ImportProgress({ source, step, facts, note, onCancel }: Props) {
   const t = useTranslations("videoLessons.create");
-  const { source, step } = job;
   const isLink = source.kind === IMPORT_SOURCES.LINK;
-  const facts =
-    isLink && step !== IMPORT_STEPS.FIND ? lookUpVideo(source.videoId, source.language).facts : undefined;
   const at = IMPORT_STEP_ORDER.indexOf(step);
   return (
     <section
@@ -75,8 +81,8 @@ export function ImportProgress({ job }: { job: VideoImport }) {
         ))}
       </ol>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-        <p className="text-sm text-fg-muted">{t("leaveNote")}</p>
-        <Button size="sm" variant="secondary" label={t("cancel")} onClick={videoImport.clear} />
+        <p className="text-sm text-fg-muted">{note}</p>
+        <Button size="sm" variant="secondary" label={t("cancel")} onClick={onCancel} />
       </div>
     </section>
   );

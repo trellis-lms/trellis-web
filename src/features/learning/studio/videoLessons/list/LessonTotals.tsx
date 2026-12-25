@@ -5,58 +5,53 @@ import {
   LESSON_FILTER_ALL,
   LESSON_FILTER_OVERDUE,
   LESSON_STATUSES,
-  type LessonListItem,
   type LessonStatusFilter,
+  type LessonTotalFigures,
 } from "@/entities/instructor/videoLessons/videoLessons.list";
 import { CalendarClock, CircleAlert, CircleCheck, Clapperboard } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
-const PERCENT = 100;
 const TILE_CLASS =
   "flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4 text-left";
 
 /** Totals over every lesson. Each tile that names a set of lessons also filters the list to it. */
 export function LessonTotals({
-  items,
+  totals,
   status,
   onStatus,
 }: {
-  items: readonly LessonListItem[];
+  totals: LessonTotalFigures;
   status: LessonStatusFilter;
   onStatus: (status: LessonStatusFilter) => void;
 }) {
   const t = useTranslations("videoLessons.list");
-  const sum = (pick: (item: LessonListItem) => number) =>
-    items.reduce((total, item) => total + pick(item), 0);
-  const students = sum((item) => item.figures.students);
-  const completed = sum((item) => item.figures.completed);
   const tiles = [
     {
       key: "lessons",
       icon: Clapperboard,
       tone: "bg-info-subtle",
-      value: String(items.length),
+      value: String(totals.lessons),
       filter: LESSON_FILTER_ALL,
     },
     {
       key: "active",
       icon: CalendarClock,
       tone: "bg-info-subtle",
-      value: String(items.filter((item) => item.status === LESSON_STATUSES.ACTIVE).length),
+      value: String(totals.active),
       filter: LESSON_STATUSES.ACTIVE,
     },
     {
       key: "completed",
       icon: CircleCheck,
       tone: "bg-success-subtle",
-      value: students ? `${Math.round((completed / students) * PERCENT)}%` : "–",
+      value: totals.completionRate === undefined ? "–" : `${totals.completionRate}%`,
       filter: null,
     },
     {
       key: "overdue",
       icon: CircleAlert,
       tone: "bg-warning-subtle",
-      value: String(sum((item) => item.overdue)),
+      value: String(totals.overdue),
       filter: LESSON_FILTER_OVERDUE,
     },
   ] as const;

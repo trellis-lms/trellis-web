@@ -269,9 +269,15 @@
   },
   "student": {
     "title": "Assignments",
-    "intro": "Exams your teachers gave you.",
+    "intro": "Exams and video lessons your teachers gave you.",
     "emptyTitle": "Nothing assigned yet",
-    "emptyNote": "When a teacher assigns an exam, it shows up here.",
+    "emptyNote": "When a teacher assigns something, it shows up here.",
+    "kinds": {
+      "EXAM": "Exam",
+      "VIDEO": "Video lesson"
+    },
+    "videoFinished": "Finished",
+    "finishedAt": "Finished {date}",
     "myClasses": "My classes",
     "sections": {
       "toDo": "To do",

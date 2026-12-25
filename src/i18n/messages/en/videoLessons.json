@@ -92,13 +92,15 @@
       "noCaptions": "This video has no captions yet.",
       "languageUnavailable": "This video has no captions in the language you chose.",
       "videoUnavailable": "This video is private or has been deleted.",
-      "notEmbeddable": "The owner does not let this video play on other sites."
+      "notEmbeddable": "The owner does not let this video play on other sites.",
+      "serviceDown": "The captions of this video could not be fetched right now."
     },
     "nextSteps": {
       "noCaptions": "Drop a caption file or the video file in the box below to continue.",
       "languageUnavailable": "Choose a language it has, or drop your own caption file in the box below.",
       "videoUnavailable": "Paste the link of another video.",
-      "notEmbeddable": "Students would not be able to watch it. Paste the link of another video."
+      "notEmbeddable": "Students would not be able to watch it. Paste the link of another video.",
+      "serviceDown": "Try again in a few minutes, or drop a caption file in the box below."
     },
     "or": "or",
     "files": "Upload from your computer",
@@ -135,7 +137,11 @@
     "keyCount": "{count, plural, one {# key sentence} other {# key sentences}}",
     "wordCount": "{count, plural, one {# word} other {# words}}",
     "draftsTitle": "Unfinished drafts",
-    "editedAt": "Last edited {at}"
+    "editedAt": "Last edited {at}",
+    "captionFile": "Use your own caption file",
+    "captionFileHint": "Paste the video link above, then choose a .vtt or .srt file.",
+    "captionFilePlaceholder": "Drop a caption file here",
+    "stayNote": "Captions usually arrive within seconds. Keep this page open."
   },
   "editor": {
     "titleNew": "Check the lesson",
@@ -232,6 +238,19 @@
     "missing": {
       "title": "The lesson needs a title.",
       "keys": "Pick at least one key sentence."
+    },
+    "saveFailed": "The draft is not saved yet. Trying again…",
+    "conflictTitle": "This lesson was changed somewhere else",
+    "conflictNote": "Your latest changes on this page are not saved. Reload to go on from the newest version.",
+    "reload": "Reload",
+    "meanings": {
+      "working": "Translating the sentences… {done}/{total}",
+      "waiting": "Translating the sentences…",
+      "download": "Your browser needs a language pack to translate the sentences.",
+      "downloadAction": "Download and translate",
+      "downloading": "Downloading the language pack… {percent}%",
+      "failed": "The sentences could not be translated. You can write each meaning yourself.",
+      "retry": "Translate again"
     }
   },
   "errors": {
@@ -240,7 +259,17 @@
     "required": "Fill in the title, at least one key sentence, and a meaning for every word. For an assignment, choose a class and a step.",
     "duration": "The due date must come after the opening date.",
     "conflict": "Something changed while you were editing. Reload the page and try again.",
-    "failure": "Saving failed. Your changes are kept; try again."
+    "failure": "Saving failed. Your changes are kept; try again.",
+    "notSaved": "Save the lesson before you assign it.",
+    "embedRefused": "The owner does not let this video play on other sites, so it cannot be assigned.",
+    "classArchived": "One of the classes is archived, so the lesson cannot be assigned to it.",
+    "alreadyGiven": "A class is already working on this lesson.",
+    "alreadyGivenTo": "{classes} already has this lesson, due {due}. Leave that class out, or assign it again after the due date.",
+    "quizNotUsable": "The exam you chose no longer works for every class. Choose again.",
+    "notOpen": "This lesson is not open yet.",
+    "allFinished": "Every student has finished, so there is nobody to remind.",
+    "studentFinished": "A student has just finished. Reload the list and remind again.",
+    "studentGone": "A student is no longer in the class. Reload the list and remind again."
   },
   "assign": {
     "title": "Assign the lesson",
@@ -335,7 +364,8 @@
       "untouched": "Not practised yet",
       "savedWords": "Saved words:",
       "audioNote": "Recordings stay on the student's device. You see how they rated themselves.",
-      "toLearner": "Open student record"
+      "toLearner": "Open student record",
+      "savedWordCount": "{count, plural, one {# word} other {# words}}"
     },
     "weak": {
       "title": "Sentences the class finds hard",
@@ -364,7 +394,11 @@
     "draftTitle": "This lesson is still a draft",
     "draftNote": "Check it and save it, then you can assign it.",
     "pinnedNote": "This class works on the version from before your edits. The new one is used the next time you assign it.",
-    "quizMissed": "Exam missed"
+    "quizMissed": "Exam missed",
+    "stepsColumn": "Steps",
+    "finishedOn": "Finished {date}",
+    "formerMember": "Left the class",
+    "startedNote": "Started"
   },
   "student": {
     "playerLabel": "Lesson video",
@@ -378,7 +412,9 @@
     "overdue": "Was due {date}. You can still do it; it will be marked late.",
     "completedBadge": "Finished",
     "upcomingTitle": "This lesson is not open yet",
-    "upcomingNote": "It opens {date} ({left}). You can look at the words in the meantime.",
+    "upcomingNote": "It opens {date} ({left}).",
+    "upcomingWithWords": "It opens {date} ({left}). You can look at the words in the meantime.",
+    "quizAtEnd": "ends with the exam “{name}”",
     "stepsLabel": "Lesson steps",
     "stepDone": "done",
     "wordsTab": "Words",
@@ -437,7 +473,7 @@
       "dictation": "Dictation",
       "words": "Saved words",
       "reviewTitle": "{count, plural, one {# sentence} other {# sentences}} will come back in Flashcard review",
-      "reviewNote": "These are the ones you found hard or wrote down wrong.",
+      "reviewNote": "These are the ones you found hard or often wrote down wrong.",
       "allGood": "No sentence gave you trouble.",
       "openQuiz": "Take the exam",
       "toAssignments": "Back to assignments",
@@ -448,7 +484,10 @@
     },
     "playVideo": "Play the video",
     "lateBadge": "Late",
-    "quizMissedBadge": "Exam missed"
+    "quizMissedBadge": "Exam missed",
+    "unsaved": "{count, plural, one {# answer} other {# answers}} not saved yet. Sending again, keep this page open.",
+    "unsavedOffline": "You are offline. {count, plural, one {# answer} other {# answers}} will be saved once you are back online, keep this page open.",
+    "refused": "One sentence could not be saved. Please do it again."
   },
   "classSection": {
     "title": "Video lessons",
@@ -462,5 +501,11 @@
     "hoursLeft": "{count, plural, =0 {under an hour} one {# hour} other {# hours}} left",
     "daysPast": "{count, plural, one {# day} other {# days}} ago",
     "hoursPast": "{count, plural, =0 {under an hour} one {# hour} other {# hours}} ago"
+  },
+  "live": {
+    "loading": "Loading",
+    "loadFailed": "This could not be loaded",
+    "retry": "Try again",
+    "someone": "Student"
   }
 }
