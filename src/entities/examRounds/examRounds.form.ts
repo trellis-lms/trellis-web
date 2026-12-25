@@ -138,13 +138,12 @@ export function requestOfForm(
   now: Date = new Date(),
   isOpenWithoutTimes = false,
 ): RoundSettingsRequest {
-  const classes = form.audience === ROUND_AUDIENCES.CLASSES;
   return {
     name: form.name.trim(),
     mode: form.mode,
     audience: form.audience,
-    classIds: classes ? form.classIds : [],
-    studentIds: classes ? [] : form.studentIds,
+    classIds: form.audience === ROUND_AUDIENCES.CLASSES ? form.classIds : [],
+    studentIds: form.audience === ROUND_AUDIENCES.STUDENTS ? form.studentIds : [],
     opensAt: isOpenWithoutTimes
       ? undefined
       : form.opensAt || (form.closesAt ? toApiDateTime(now) : undefined),

@@ -8,14 +8,14 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useClasses } from "@/entities/classes/classes.queries";
-import { ROUND_AUDIENCES, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
+import { ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
 import { useRounds } from "@/entities/examRounds/examRounds.queries";
 import type { RoundListItem, RoundState } from "@/entities/examRounds/examRounds.types";
 import { useExams } from "@/entities/questionBank/questionBank.queries";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
-import { formatDateTime, formatList } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronRight, Send } from "@/ui/icons/lucide";
 import { RoundStateBadge } from "./RoundStateBadge";
@@ -23,6 +23,7 @@ import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useRoundErrorText } from "./useRoundErrorText";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
+import { useAudienceLabel } from "./useAudienceLabel";
 
 const ALL = "all";
 const SKELETON_ROWS = 4;
@@ -147,14 +148,9 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
 
 function RoundRow({ item }: { item: RoundListItem }) {
   const t = useTranslations("examRounds"),
-    locale = useLocale() as Locale;
-  const who =
-    item.audience === ROUND_AUDIENCES.CLASSES
-      ? formatList(
-          item.classes.map((entry) => entry.name),
-          locale,
-        )
-      : t("list.chosen");
+    locale = useLocale() as Locale,
+    audienceLabel = useAudienceLabel();
+  const who = audienceLabel(item);
   const opens = formatDateTime(item.opensAt ?? item.createdAt, locale);
   const window = item.closedAt
     ? t("list.closed", { opens, closed: formatDateTime(item.closedAt, locale) })

@@ -21,6 +21,7 @@ export type ShareLink = { code: string; enabled: boolean };
 export function ShareLinkDialog({
   link,
   isBusy = false,
+  lockedOnNote,
   failure,
   onSwitch,
   onReplace,
@@ -28,6 +29,8 @@ export function ShareLinkDialog({
 }: {
   link: ShareLink | null;
   isBusy?: boolean;
+  /** Why the link cannot be switched off now; set only while it is on and must stay on. */
+  lockedOnNote?: string | undefined;
   failure?: string;
   onSwitch: (enabled: boolean) => void;
   onReplace: () => void;
@@ -51,9 +54,9 @@ export function ShareLinkDialog({
         <p className="text-sm text-fg-muted">{t("shareNote")}</p>
         <Switch
           label={t("shareSwitch")}
-          description={link?.enabled ? t("shareOn") : t("shareOff")}
+          description={lockedOnNote ?? (link?.enabled ? t("shareOn") : t("shareOff"))}
           value={Boolean(link?.enabled)}
-          isDisabled={isBusy}
+          isDisabled={isBusy || Boolean(lockedOnNote && link?.enabled)}
           onChange={onSwitch}
         />
         {link?.enabled ? (

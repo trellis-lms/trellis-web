@@ -17,7 +17,8 @@
     "chosen": "Học sinh được chọn",
     "window": "Mở {opens} · đóng {closes}",
     "noWindow": "Không đặt giờ đóng",
-    "closed": "Mở {opens} · đã đóng {closed}"
+    "closed": "Mở {opens} · đã đóng {closed}",
+    "linkOnly": "Qua đường dẫn"
   },
   "common": {
     "loading": "Đang tải…",
@@ -137,7 +138,9 @@
     "richLabel": "Soạn nội dung",
     "releaseAtHandIn": "Cho xem kết quả ngay khi nộp",
     "releaseAtHandInNote": "Học sinh nộp xong là xem được các phần bạn mở. Bài có câu tự luận đã trả lời thì chờ bạn chấm. Với bài thi, đáp án và lời giải chỉ mở sau khi đóng đề.",
-    "statementScoring": "Cách chấm câu đúng/sai nhiều mệnh đề"
+    "statementScoring": "Cách chấm câu đúng/sai nhiều mệnh đề",
+    "linkOnly": "Chỉ qua đường dẫn",
+    "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao."
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",
@@ -278,7 +281,8 @@
     "removeDetails": "Xóa thông tin khách",
     "removeDetailsTitle": "Xóa thông tin của {name}?",
     "removeDetailsNote": "Tên, email, tên gọi, địa chỉ mạng và thiết bị của khách này sẽ bị xóa và không lấy lại được. Bài làm và điểm vẫn được giữ.",
-    "detailsRemoved": "Đã xóa thông tin khách."
+    "detailsRemoved": "Đã xóa thông tin khách.",
+    "emptyLinkNote": "Ai vào bằng đường dẫn của lần giao sẽ hiện ở đây."
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -374,7 +378,8 @@
     "releaseRefused": "Chưa công bố bài nào vì có bài còn chờ chấm, đã hủy hoặc chưa được mở cho học sinh. Xem lại danh sách rồi thử lại.",
     "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được.",
     "guestAttemptRunning": "Khách này đang làm bài. Đợi họ nộp bài rồi xóa thông tin.",
-    "guestDetailsCleared": "Thông tin của khách này đã bị xóa nên không đặt tên gọi được nữa."
+    "guestDetailsCleared": "Thông tin của khách này đã bị xóa nên không đặt tên gọi được nữa.",
+    "noAudience": "Lần giao này chỉ vào được qua đường dẫn, nên đường dẫn phải bật khi đề đã hẹn giờ hoặc đang mở."
   },
   "attempt": {
     "loading": "Đang tải…",

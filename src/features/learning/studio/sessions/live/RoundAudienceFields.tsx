@@ -31,7 +31,7 @@ export type AudienceProps = {
   knownStudents?: ReadonlyMap<string, string>;
 };
 
-/** Whole classes of this teacher, or students picked one by one from them. */
+/** Whole classes of this teacher, students picked one by one from them, or only who has the link. */
 export function RoundAudienceFields({
   form,
   onChange,
@@ -50,14 +50,7 @@ export function RoundAudienceFields({
     ...knownClasses.filter((known) => !loaded.some((item) => item.id === known.id)),
   ];
 
-  if (classes.isPending) return <Skeleton height={96} />;
-  if (classes.isSuccess && !options.length)
-    return (
-      <div className="flex flex-wrap items-center gap-3">
-        <p className="text-sm text-fg-muted">{t("noClasses")}</p>
-        <Button variant="secondary" size="sm" label={t("createClass")} href={STUDIO_ROUTES.studioCohorts} />
-      </div>
-    );
+  const isWithoutClasses = classes.isSuccess && !options.length;
   return (
     <div className="space-y-4">
       <RadioList
@@ -72,8 +65,18 @@ export function RoundAudienceFields({
       >
         <RadioListItem value={ROUND_AUDIENCES.CLASSES} label={t("wholeClasses")} />
         <RadioListItem value={ROUND_AUDIENCES.STUDENTS} label={t("chosenStudents")} />
+        <RadioListItem value={ROUND_AUDIENCES.LINK} label={t("linkOnly")} />
       </RadioList>
-      {form.audience === ROUND_AUDIENCES.CLASSES ? (
+      {form.audience === ROUND_AUDIENCES.LINK ? (
+        <p className="text-sm text-fg-muted">{t("linkOnlyNote")}</p>
+      ) : classes.isPending ? (
+        <Skeleton height={96} />
+      ) : isWithoutClasses ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm text-fg-muted">{t("noClasses")}</p>
+          <Button variant="secondary" size="sm" label={t("createClass")} href={STUDIO_ROUTES.studioCohorts} />
+        </div>
+      ) : form.audience === ROUND_AUDIENCES.CLASSES ? (
         <fieldset className="min-w-0 space-y-2">
           <legend className="mb-2 text-sm font-medium">{t("classes")}</legend>
           {options.map((item) => (

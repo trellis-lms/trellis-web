@@ -19,10 +19,15 @@ const { LINK } = PARTICIPANT_ENTRIES;
 /** Search, class, progress and marking in one row; a phone keeps the search and one filter button. */
 export function ParticipantFilterBar({
   classes,
+  isLinkOnly,
   filters,
   write,
   clear,
-}: { classes: RoundView["classes"] } & ReturnType<typeof useParticipantFilters>) {
+}: {
+  classes: RoundView["classes"];
+  /** Everyone came through the link, so there is no source to tell apart. */
+  isLinkOnly: boolean;
+} & ReturnType<typeof useParticipantFilters>) {
   const t = useTranslations("examRounds.participants");
   const hiddenCount = [filters.classId ?? filters.entry, filters.status, filters.paper].filter(
     Boolean,
@@ -36,16 +41,18 @@ export function ParticipantFilterBar({
     });
   const fields = (
     <>
-      <Selector
-        label={t("filters.source")}
-        value={filters.entry ?? filters.classId ?? ALL}
-        options={[
-          { value: ALL, label: t("filters.allSources") },
-          ...classes.map(({ id, name }) => ({ value: id, label: name })),
-          { value: LINK, label: t("viaLink") },
-        ]}
-        onChange={pickSource}
-      />
+      {isLinkOnly ? null : (
+        <Selector
+          label={t("filters.source")}
+          value={filters.entry ?? filters.classId ?? ALL}
+          options={[
+            { value: ALL, label: t("filters.allSources") },
+            ...classes.map(({ id, name }) => ({ value: id, label: name })),
+            { value: LINK, label: t("viaLink") },
+          ]}
+          onChange={pickSource}
+        />
+      )}
       <Selector
         label={t("filters.status")}
         value={filters.status ?? ALL}

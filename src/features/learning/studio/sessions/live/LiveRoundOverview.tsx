@@ -1,15 +1,16 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { ROUND_AUDIENCES } from "@/entities/examRounds/examRounds.constants";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import type { Locale } from "@/i18n/routing";
-import { formatDateTime, formatList } from "@/shared/lib/format";
+import { formatDateTime } from "@/shared/lib/format";
 import { LiveRoundParticipants } from "./LiveRoundParticipants";
+import { useAudienceLabel } from "./useAudienceLabel";
 
 /** The round's facts and the students it reaches. */
 export function LiveRoundOverview({ round }: { round: RoundView }) {
   const t = useTranslations("examRounds"),
-    locale = useLocale() as Locale;
+    locale = useLocale() as Locale,
+    audienceLabel = useAudienceLabel();
   const { settings } = round;
   const at = (iso: string | undefined, fallback: string) => (iso ? formatDateTime(iso, locale) : fallback);
   const facts = [
@@ -33,12 +34,7 @@ export function LiveRoundOverview({ round }: { round: RoundView }) {
       key: "students",
       value: [
         t("list.students", { count: round.participantCount ?? 0 }),
-        settings.audience === ROUND_AUDIENCES.CLASSES
-          ? formatList(
-              round.classes.map((entry) => entry.name),
-              locale,
-            )
-          : t("list.chosen"),
+        audienceLabel({ audience: settings.audience, classes: round.classes }),
       ]
         .filter(Boolean)
         .join(" · "),

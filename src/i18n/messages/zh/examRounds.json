@@ -17,7 +17,8 @@
     "chosen": "指定学生",
     "window": "{opens} 开放 · {closes} 截止",
     "noWindow": "未设截止时间",
-    "closed": "{opens} 开放 · 已于 {closed} 截止"
+    "closed": "{opens} 开放 · 已于 {closed} 截止",
+    "linkOnly": "通过链接"
   },
   "common": {
     "loading": "加载中…",
@@ -137,7 +138,9 @@
     "richLabel": "文本编辑器",
     "releaseAtHandIn": "交卷后立即显示成绩",
     "releaseAtHandInNote": "学生交卷后即可看到你开放的内容。已作答问答题的答卷需等你批改。考试的答案和解析在考试关闭后才显示。",
-    "statementScoring": "多项判断题的计分方式"
+    "statementScoring": "多项判断题的计分方式",
+    "linkOnly": "仅通过链接",
+    "linkOnlyNote": "不关联班级：任何拿到公开链接的人都能作答，可登录或以访客身份。布置后链接即开启，可在该次布置的“分享链接”中复制。"
   },
   "problems": {
     "REQUIRED": "必填。",
@@ -278,7 +281,8 @@
     "removeDetails": "删除访客信息",
     "removeDetailsTitle": "删除 {name} 的信息？",
     "removeDetailsNote": "此访客的姓名、邮箱、别名、网络地址和设备信息将被永久删除，无法恢复。答卷和分数会保留。",
-    "detailsRemoved": "已删除访客信息。"
+    "detailsRemoved": "已删除访客信息。",
+    "emptyLinkNote": "通过本次布置的链接进入的人会显示在这里。"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -374,7 +378,8 @@
     "releaseRefused": "未公布任何试卷：有试卷仍待批改、已作废或未向学生开放。请检查名单后重试。",
     "papersWaiting": "仍有试卷待批改或待公布，处理完后才能归档。",
     "guestAttemptRunning": "此访客正在答题。请等其交卷后再删除信息。",
-    "guestDetailsCleared": "此访客的信息已删除，无法再设置别名。"
+    "guestDetailsCleared": "此访客的信息已删除，无法再设置别名。",
+    "noAudience": "本次布置只能通过链接进入，已排期或开放期间链接必须保持开启。"
   },
   "attempt": {
     "loading": "加载中…",

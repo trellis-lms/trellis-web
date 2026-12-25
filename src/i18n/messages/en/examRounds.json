@@ -17,7 +17,8 @@
     "chosen": "Chosen students",
     "window": "Opens {opens} · closes {closes}",
     "noWindow": "No closing time",
-    "closed": "Opened {opens} · closed {closed}"
+    "closed": "Opened {opens} · closed {closed}",
+    "linkOnly": "Through the link"
   },
   "common": {
     "loading": "Loading…",
@@ -137,7 +138,9 @@
     "richLabel": "Text editor",
     "releaseAtHandIn": "Show results right after handing in",
     "releaseAtHandInNote": "Students see the parts you open as soon as they hand in. A paper with an answered essay waits for you to mark it. In an exam, answers and explanations open only after the round closes.",
-    "statementScoring": "Marking of true/false statement sets"
+    "statementScoring": "Marking of true/false statement sets",
+    "linkOnly": "Link only",
+    "linkOnlyNote": "No class: anyone with the public link can take it, signed in or as a guest. The link is on as soon as you assign; copy it from “Share link” on the round."
   },
   "problems": {
     "REQUIRED": "Required.",
@@ -278,7 +281,8 @@
     "removeDetails": "Remove guest details",
     "removeDetailsTitle": "Remove the details of {name}?",
     "removeDetailsNote": "This guest’s name, email, alias, network addresses and devices are removed for good. The paper and the score stay.",
-    "detailsRemoved": "Guest details removed."
+    "detailsRemoved": "Guest details removed.",
+    "emptyLinkNote": "Whoever comes in through the round's link shows up here."
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -374,7 +378,8 @@
     "releaseRefused": "Nothing was released: a paper is still waiting, was voided, or opens nothing to its student. Check the list and try again.",
     "papersWaiting": "Some papers still wait for marking or release. Finish them before archiving.",
     "guestAttemptRunning": "This guest is taking the exam. Wait until they hand in, then remove their details.",
-    "guestDetailsCleared": "This guest’s details were removed, so no alias can be set."
+    "guestDetailsCleared": "This guest’s details were removed, so no alias can be set.",
+    "noAudience": "This round is reached only through its link, so the link must stay on while it is scheduled or open."
   },
   "attempt": {
     "loading": "Loading…",
