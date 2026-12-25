@@ -7,6 +7,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Switch } from "@astryxdesign/core/Switch";
 import { LIVE_PHASES as P } from "@/entities/liveChallenge/liveChallenge.constants";
 import type { LiveHostActions, LiveHostRoom } from "@/entities/liveChallenge/liveChallenge.types";
+import { LivePodium } from "@/features/learning/shared/liveChallenge/LivePodium";
 import { LiveNotice } from "@/features/learning/shared/liveChallenge/LiveNotice";
 import { secondsLeft } from "@/features/learning/shared/liveChallenge/liveLook";
 import { useWakeLock } from "@/features/learning/shared/liveChallenge/useWakeLock";
@@ -147,6 +148,11 @@ export function LiveHostConsole({ room, now, actions }: Props) {
 
       {room.report ? (
         <LiveReport room={room} report={room.report} />
+      ) : !isPlaying ? (
+        // The game is over and its results are on their way.
+        <div className="w-full p-4 py-8 lg:p-8">
+          <LivePodium rows={room.board} />
+        </div>
       ) : (
         <div className="mx-auto grid min-h-0 w-full max-w-screen-2xl flex-1 gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:p-6 xl:grid-cols-[minmax(0,1fr)_26rem] xl:gap-6">
           <section className="flex min-h-0 min-w-0 flex-col rounded-card border border-border bg-surface">

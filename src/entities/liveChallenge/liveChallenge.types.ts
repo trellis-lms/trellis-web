@@ -34,6 +34,9 @@ export type LiveBoardRow = {
   previousRank: number | null;
 };
 
+/** A player's own line; without a place when the teacher took them out of the game. */
+export type LiveOwnRow = Omit<LiveBoardRow, "rank"> & { rank: number | null };
+
 type LiveRoomBase = {
   id: string;
   classId: string;
@@ -48,6 +51,8 @@ type LiveRoomBase = {
   playerCount: number;
   question: LiveQuestion | null;
   reveal: LiveReveal | null;
+  /** The question was lost to a restart of the server, so it counts for nobody. */
+  isVoided: boolean;
   /** When the answers were shown, while they are. */
   revealedAt: number | null;
   /** When the game moves on by itself; null while it is held or not at that point. */
@@ -56,7 +61,7 @@ type LiveRoomBase = {
   isPaused: boolean;
 };
 
-export type LivePlayerSummary = { id: string; name: string; hasAnswered: boolean };
+export type LivePlayerSummary = { id: string; name: string; isConnected: boolean; hasAnswered: boolean };
 
 export type LiveQuestionReport = {
   position: number;
@@ -85,10 +90,14 @@ export type LiveSharedBoard = {
 
 /** The room as one player sees it: never who else answered, and no right answer before the close. */
 export type LivePlayerRoom = LiveRoomBase & {
-  me: LiveBoardRow | null;
+  me: LiveOwnRow | null;
   isRemoved: boolean;
   /** The player's final choice for this question. */
   answer: readonly string[] | null;
+  /** The server has it; before that it is only on its way. */
+  isAnswerStored: boolean;
+  /** It reached the server after the close. */
+  isAnswerLate: boolean;
   outcome: LiveAnswerState | null;
   /** Null when the teacher keeps the board off the players' screens. */
   board: LiveSharedBoard | null;

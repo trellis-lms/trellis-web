@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import type { TeachingCohort } from "@/entities/instructor/groups/teachingGroups.types";
 import { liveQuestionsOf } from "@/entities/liveChallenge/liveChallenge.fromExam";
 import { hostView, newSampleRoom } from "@/entities/liveChallenge/liveChallenge.sample";
@@ -10,6 +11,11 @@ import { randomId } from "@/shared/lib/id";
 import { teacherExams } from "../assessments/catalog/examCatalog.utils";
 import { ClassChallenges } from "./ClassChallenges";
 import type { CreateChallenge } from "./CreateChallengeDialog";
+
+// Most visits to a class only read, so the form loads when it is opened.
+const CreateChallengeDialog = dynamic(() =>
+  import("./CreateChallengeDialog").then((module) => module.CreateChallengeDialog),
+);
 
 const ROOM_ID_PREFIX = "live-";
 
@@ -59,8 +65,7 @@ export function SampleClassChallenges({ group }: { group: TeachingCohort }) {
         };
       })}
       isReadOnly={group.personal.archived}
-      exams={exams}
-      onCreate={create}
+      renderForm={(onClose) => <CreateChallengeDialog exams={exams} onCreate={create} onClose={onClose} />}
     />
   );
 }

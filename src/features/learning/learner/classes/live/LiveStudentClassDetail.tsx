@@ -7,12 +7,14 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useMyClass } from "@/entities/classes/classes.queries";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
+import { isLiveChallengeMocked } from "@/mocks/domains";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { ServerStudentChallenges } from "../../liveChallenge/ServerStudentChallenges";
 import { LiveStudentClassPosts } from "./LiveStudentClassPosts";
 
 /** One class as its student sees it: the teacher, what they posted, and the classmates' names. */
@@ -75,7 +77,10 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
         </span>
       </header>
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <LiveStudentClassPosts classId={item.id} />
+        <div className="min-w-0 space-y-6">
+          {isLiveChallengeMocked() ? null : <ServerStudentChallenges classId={item.id} />}
+          <LiveStudentClassPosts classId={item.id} />
+        </div>
         <section className="min-w-0 space-y-3" aria-labelledby="classmates">
           <h2 id="classmates" className="text-lg font-semibold">
             {t("detail.classmatesTitle")}

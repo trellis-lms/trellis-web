@@ -18,7 +18,7 @@ export type StudentChallenge = {
   teacherName: string;
   createdAt: string;
   phase: LivePhase;
-  mine: { rank: number; points: number } | null;
+  mine: { rank: number | null; points: number } | null;
 };
 
 /** The open room first and loud, then the games this student took part in. Nothing when there is neither. */
@@ -65,10 +65,12 @@ export function StudentChallenges({ challenges }: { challenges: readonly Student
                     </span>
                     {item.mine ? (
                       <span className="text-sm font-semibold tabular-nums">
-                        {t("myPlace", {
-                          rank: item.mine.rank,
-                          points: formatNumber(item.mine.points, locale),
-                        })}
+                        {item.mine.rank === null
+                          ? t("board.points", { points: formatNumber(item.mine.points, locale) })
+                          : t("myPlace", {
+                              rank: item.mine.rank,
+                              points: formatNumber(item.mine.points, locale),
+                            })}
                       </span>
                     ) : null}
                   </Link>

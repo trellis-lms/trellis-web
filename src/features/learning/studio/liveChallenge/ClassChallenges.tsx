@@ -1,6 +1,5 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
@@ -13,23 +12,16 @@ import type { Locale } from "@/i18n/routing";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { Gamepad2 } from "@/ui/icons/lucide";
-import type { ChallengeExam, CreateChallenge } from "./CreateChallengeDialog";
-
-// Most visits to a class only read, so the form loads when it is opened.
-const CreateChallengeDialog = dynamic(() =>
-  import("./CreateChallengeDialog").then((module) => module.CreateChallengeDialog),
-);
 
 type Props = {
   rooms: readonly LiveRoomListItem[];
   /** An archived class keeps its results but opens no room. */
   isReadOnly: boolean;
-  exams: readonly ChallengeExam[];
-  onCreate: (input: CreateChallenge) => void;
+  renderForm: (onClose: () => void) => ReactNode;
 };
 
 /** The live challenges of one class for its teacher: the unfinished one, then the results. */
-export function ClassChallenges({ rooms, isReadOnly, exams, onCreate }: Props) {
+export function ClassChallenges({ rooms, isReadOnly, renderForm }: Props) {
   const t = useTranslations("liveChallenge"),
     locale = useLocale() as Locale;
   const [isCreating, setCreating] = useState(false);
@@ -100,9 +92,7 @@ export function ClassChallenges({ rooms, isReadOnly, exams, onCreate }: Props) {
           {t("emptyTeacher")}
         </p>
       )}
-      {isCreating ? (
-        <CreateChallengeDialog exams={exams} onCreate={onCreate} onClose={() => setCreating(false)} />
-      ) : null}
+      {isCreating ? renderForm(() => setCreating(false)) : null}
     </section>
   );
 }

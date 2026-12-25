@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { LIVE_ANSWER_STATES as S } from "@/entities/liveChallenge/liveChallenge.constants";
+import { rankedRow } from "@/entities/liveChallenge/liveChallenge.board";
 import type { LivePlayerRoom } from "@/entities/liveChallenge/liveChallenge.types";
 import { CELEBRATIONS, celebrate } from "@/features/learning/shared/games/celebrate";
 import { LiveBoard } from "@/features/learning/shared/liveChallenge/LiveBoard";
@@ -28,7 +29,7 @@ export function LivePlayerFinal({
     locale = useLocale() as Locale;
   const { me } = room,
     answers = room.answers ?? [],
-    isOnPodium = me !== null && me.rank <= PODIUM_PLACES && me.points > 0;
+    isOnPodium = me !== null && me.rank !== null && me.rank <= PODIUM_PLACES && me.points > 0;
   // Confetti is drawn by the browser on its own canvas, outside React.
   useEffect(() => {
     if (isOnPodium) void celebrate(CELEBRATIONS.RECORD);
@@ -45,19 +46,28 @@ export function LivePlayerFinal({
           >
             <Icon icon={Trophy} size="lg" />
           </span>
-          <h1 className="text-2xl font-semibold">{t("play.finalTitle", { rank: me.rank })}</h1>
-          <p className="text-sm text-fg-muted">{t("play.finalOf", { count: room.playerCount })}</p>
+          <h1 className="text-2xl font-semibold">
+            {me.rank === null ? t("play.finalNoRank") : t("play.finalTitle", { rank: me.rank })}
+          </h1>
+          {me.rank === null ? null : (
+            <p className="text-sm text-fg-muted">{t("play.finalOf", { count: room.playerCount })}</p>
+          )}
           <p className="text-sm">
             <span className="font-semibold tabular-nums">
               {t("board.points", { points: formatNumber(me.points, locale) })}
-            </span>{" "}
-            · {t("play.rightCount")}{" "}
-            <span className="font-semibold tabular-nums">
-              {t("report.rightOf", {
-                right: answers.filter((item) => item.state === S.RIGHT).length,
-                total: answers.length,
-              })}
             </span>
+            {answers.length ? (
+              <>
+                {" "}
+                · {t("play.rightCount")}{" "}
+                <span className="font-semibold tabular-nums">
+                  {t("report.rightOf", {
+                    right: answers.filter((item) => item.state === S.RIGHT).length,
+                    total: answers.length,
+                  })}
+                </span>
+              </>
+            ) : null}
           </p>
         </section>
       ) : null}
@@ -67,7 +77,7 @@ export function LivePlayerFinal({
           <LiveBoard
             board={{ ...room.board, rows: room.board.rows.map((row) => ({ ...row, previousRank: null })) }}
             scale={LIVE_SCALES.PHONE}
-            me={me}
+            me={rankedRow(me)}
           />
         </section>
       ) : null}

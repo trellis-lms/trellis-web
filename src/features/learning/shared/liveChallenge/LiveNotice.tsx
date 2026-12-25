@@ -14,7 +14,7 @@ export function LiveNotice({
   icon: LucideIcon;
   title: string;
   body: string;
-  action: { label: string; href: string };
+  action: { label: string } & ({ href: string } | { onClick: () => void });
 }) {
   return (
     <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-canvas p-4">
@@ -25,7 +25,7 @@ export function LiveNotice({
         </span>
         <h1 className="text-xl font-semibold">{title}</h1>
         <p className="text-sm text-fg-muted">{body}</p>
-        <Button variant="primary" label={action.label} href={action.href} />
+        <Button variant="primary" {...action} />
       </div>
     </main>
   );

@@ -12,7 +12,7 @@ import { archiveBlockersOf } from "@/entities/classes/classes.mappers";
 import { useArchiveClass, useRestoreClass, useTeachingClass } from "@/entities/classes/classes.queries";
 import type { ClassView } from "@/entities/classes/classes.types";
 import { tileTone } from "@/features/learning/shared/tileTone";
-import { isVideoLessonsMocked } from "@/mocks/domains";
+import { isLiveChallengeMocked, isVideoLessonsMocked } from "@/mocks/domains";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
@@ -21,6 +21,7 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Archive, ArrowLeft, PenLine, RotateCcw } from "@/ui/icons/lucide";
+import { ServerClassChallenges } from "../../liveChallenge/ServerClassChallenges";
 import { LiveClassInvites } from "./LiveClassInvites";
 import { LiveClassPosts } from "./LiveClassPosts";
 import { LiveClassRoster } from "./LiveClassRoster";
@@ -148,6 +149,9 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <LiveClassPosts teachingClass={teachingClass} />
+          {isLiveChallengeMocked() ? null : (
+            <ServerClassChallenges classId={teachingClass.id} isReadOnly={Boolean(teachingClass.archived)} />
+          )}
           <LiveClassRoster teachingClass={teachingClass} />
           {isVideoLessonsMocked() ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
         </div>

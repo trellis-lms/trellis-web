@@ -11,7 +11,7 @@ import { LiveTimer } from "@/features/learning/shared/liveChallenge/LiveTimer";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import type { Locale } from "@/i18n/routing";
 import { formatNumber } from "@/shared/lib/format";
-import { CircleCheck } from "@/ui/icons/lucide";
+import { CircleCheck, Send } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
 type Props = {
@@ -84,12 +84,22 @@ export function LivePlayerQuestion({ room, question, now, onAnswer }: Props) {
       <div role="status" className="mt-auto">
         {room.answer ? (
           <p className="flex items-center gap-3 rounded-card border border-border bg-surface p-4">
-            <Icon icon={CircleCheck} size="lg" className="shrink-0 text-fg-brand" />
+            <Icon
+              icon={room.isAnswerStored ? CircleCheck : Send}
+              size="lg"
+              className="shrink-0 text-fg-brand"
+            />
             <span>
-              <span className="block font-semibold">{t("play.received")}</span>
-              <span className="block text-sm text-fg-muted">{t("play.receivedNote")}</span>
+              <span className="block font-semibold">
+                {t(room.isAnswerStored ? "play.received" : "play.sending")}
+              </span>
+              <span className="block text-sm text-fg-muted">
+                {t(room.isAnswerStored ? "play.receivedNote" : "play.sendingNote")}
+              </span>
             </span>
           </p>
+        ) : room.isAnswerLate ? (
+          <p className="rounded-card border border-border bg-surface p-4 font-medium">{t("play.late")}</p>
         ) : room.phase === P.CLOSING ? (
           <p className="rounded-card border border-border bg-surface p-4 font-medium">{t("play.saving")}</p>
         ) : null}

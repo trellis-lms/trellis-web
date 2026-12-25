@@ -15,6 +15,7 @@ import { LiveNotice } from "@/features/learning/shared/liveChallenge/LiveNotice"
 import { LiveOptions } from "@/features/learning/shared/liveChallenge/LiveOptions";
 import { LivePodium } from "@/features/learning/shared/liveChallenge/LivePodium";
 import { LiveTimer } from "@/features/learning/shared/liveChallenge/LiveTimer";
+import { LiveVoided } from "@/features/learning/shared/liveChallenge/LiveVoided";
 import { useWakeLock } from "@/features/learning/shared/liveChallenge/useWakeLock";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -162,6 +163,7 @@ function Playing({
         ) : (
           <>
             {heading}
+            {room.isVoided ? <LiveVoided /> : null}
             <LiveOptions
               question={question}
               scale={LIVE_SCALES.SCREEN}

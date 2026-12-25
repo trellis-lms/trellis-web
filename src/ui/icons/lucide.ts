@@ -168,4 +168,5 @@ export {
   Wrench,
   X,
   Zap,
+  WifiOff,
 } from "lucide-react";

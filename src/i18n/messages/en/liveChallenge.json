@@ -33,7 +33,8 @@
     "boardNote": "Off, each student sees only their own points and place.",
     "submit": "Open room",
     "submitAnyway": "Open anyway",
-    "cancel": "Close"
+    "cancel": "Close",
+    "askable": "The room asks only multiple-choice and true/false questions and skips the rest."
   },
   "host": {
     "screen": "Open projector view",
@@ -41,7 +42,7 @@
     "finish": "End",
     "cancelRoom": "Call off",
     "finishTitle": "End now?",
-    "finishBody": "{count, plural, one {# question has} other {# questions have}} not been asked. Points count up to the last closed question, not the one still open.",
+    "finishBody": "{count} questions have not been asked. An open question closes now and still counts.",
     "cancelTitle": "Call off this room?",
     "cancelBody": "Students who are waiting will leave the room.",
     "keep": "Keep playing",
@@ -67,7 +68,8 @@
     "skipped": "{count, plural, one {# question of the exam left out} other {# questions of the exam left out}}",
     "autoNext": "Move on by itself",
     "held": "Stays here until you move on",
-    "leading": "In the lead"
+    "leading": "In the lead",
+    "offline": "disconnected"
   },
   "report": {
     "title": "Results",
@@ -97,7 +99,8 @@
     "yourChoice": "Your choice",
     "picked": "{count, plural, one {# chose this} other {# chose this}}",
     "announceOpen": "Question {number}. You have {seconds} seconds.",
-    "announceHurry": "{seconds} seconds left."
+    "announceHurry": "{seconds} seconds left.",
+    "voided": "This question does not count because the server restarted halfway."
   },
   "board": {
     "title": "Leaderboard",
@@ -146,7 +149,11 @@
       "right": "Right",
       "wrong": "Wrong",
       "none": "Blank"
-    }
+    },
+    "sending": "Sending your answer…",
+    "sendingNote": "Keep this screen open.",
+    "late": "Your answer arrived after the time was up, so it does not count.",
+    "finalNoRank": "Your result"
   },
   "notice": {
     "missingTitle": "Room not found",
@@ -157,5 +164,18 @@
     "removedBody": "Your teacher removed you. Ask them if this is a mistake.",
     "fullTitle": "The room is full",
     "fullBody": "A room takes up to {max} players. Tell your teacher."
+  },
+  "errors": {
+    "classBusy": "This class already has an unfinished room. Go back to it or cancel it first.",
+    "unavailable": "The server is busy. Please try again in a few minutes.",
+    "over": "This game has ended.",
+    "loadFailed": "The live games could not be loaded"
+  },
+  "link": {
+    "joining": "Joining the room…",
+    "lost": "Connection lost, rejoining…",
+    "replacedTitle": "The room is open somewhere else",
+    "replacedBody": "You have just opened this room in another tab or on another device.",
+    "useHere": "Use it here"
   }
 }

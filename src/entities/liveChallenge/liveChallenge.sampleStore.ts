@@ -3,12 +3,11 @@
  * Keeps the sample rooms in localStorage, so the teacher's page, the projector and a student's page
  * play the same room from different tabs. The `storage` event stands in for the socket.
  */
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import type { SampleRoom } from "./liveChallenge.sample";
+import { useLiveClock } from "./useLiveClock";
 
 const STORAGE_KEY = "trellis.liveChallenge.sample.v2";
-/** Fine enough for an answer count that climbs; the timer ring itself is drawn by the browser. */
-const TICK_MS = 200;
 const NO_ROOMS: readonly SampleRoom[] = [];
 
 const listeners = new Set<() => void>();
@@ -52,12 +51,6 @@ export const useSampleRooms = () => useSyncExternalStore(subscribe, readRooms, (
 /** The room and the moment to show it at; the clock runs only while the room is being played. */
 export function useSampleRoom(roomId: string) {
   const room = useSampleRooms().find((item) => item.id === roomId);
-  const [now, setNow] = useState(() => Date.now());
-  const isRunning = Boolean(room && room.finishedAt === null && room.cancelledAt === null);
-  useEffect(() => {
-    if (!isRunning) return;
-    const timer = window.setInterval(() => setNow(Date.now()), TICK_MS);
-    return () => window.clearInterval(timer);
-  }, [isRunning]);
+  const now = useLiveClock(Boolean(room && room.finishedAt === null && room.cancelledAt === null));
   return { room, now };
 }

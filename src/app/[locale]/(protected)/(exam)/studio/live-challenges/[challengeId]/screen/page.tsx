@@ -5,7 +5,7 @@ import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { ExamFrame } from "@/features/learning/shared/assessment/ExamFrame";
 import { getLearningComponentMessages } from "@/features/learning/shared/LearningInternationalization";
-import { SampleLiveProjector } from "@/features/learning/studio/liveChallenge/SampleLiveProjector";
+import { LiveProjectorSwitch } from "@/features/learning/studio/liveChallenge/LiveHostSwitch";
 
 export const generateMetadata = createLocalizedMetadata("liveChallenge.classTitle");
 
@@ -16,7 +16,7 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
     <ExamFrame componentMessages={await getLearningComponentMessages()}>
       {/* Outside the app shell, which gates the other teaching pages. */}
       <RequirePermission permission={PERMISSIONS.TEACH}>
-        <SampleLiveProjector roomId={decodeURIComponent(challengeId)} />
+        <LiveProjectorSwitch roomId={decodeURIComponent(challengeId)} />
       </RequirePermission>
     </ExamFrame>
   );

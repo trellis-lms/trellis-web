@@ -6,7 +6,7 @@ import { LIVE_LIMITS, LIVE_PHASES as P } from "@/entities/liveChallenge/liveChal
 import type { LiveHostRoom, LivePlayerSummary } from "@/entities/liveChallenge/liveChallenge.types";
 import { LiveBoard } from "@/features/learning/shared/liveChallenge/LiveBoard";
 import { LIVE_SCALES, revealStage } from "@/features/learning/shared/liveChallenge/liveLook";
-import { Check, X } from "@/ui/icons/lucide";
+import { Check, WifiOff, X } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
 const LEADERS = 3;
@@ -94,9 +94,16 @@ function Seat({
       className={cn(
         "group relative flex min-h-12 min-w-0 items-center gap-2 rounded-control border-2 pr-1 pl-3 text-sm font-medium transition-colors duration-fast ease-standard",
         isLit ? "border-success bg-tint-mint" : "border-surface-sunken bg-surface-sunken",
+        !player.isConnected && "text-fg-muted",
       )}
     >
       <span className="min-w-0 flex-1 truncate py-2">{player.name}</span>
+      {player.isConnected ? null : (
+        <span className="mr-2 flex shrink-0">
+          <Icon icon={WifiOff} size="sm" />
+          <span className="sr-only">{t("offline")}</span>
+        </span>
+      )}
       {isLit ? (
         <span className="mr-2 flex shrink-0 animate-scale-in text-success">
           <Icon icon={Check} size="sm" />

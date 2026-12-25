@@ -48,6 +48,7 @@
       "reminder": "Your teacher reminds you to do: {subject}",
       "notice": "Announcement: {subject}",
       "other": "New notification: {subject}",
+      "liveChallenge": "A live game is open: {subject}",
       "classPost": "New class post: {subject}"
     },
     "readLabel": "Read state",
@@ -66,6 +67,7 @@
       "reminder": "Reminders from teachers",
       "notice": "Announcements",
       "other": "Other notifications",
+      "liveChallenge": "Live games",
       "classPost": "Class posts"
     },
     "groups": {

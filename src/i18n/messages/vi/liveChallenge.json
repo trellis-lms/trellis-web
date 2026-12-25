@@ -33,7 +33,8 @@
     "boardNote": "Tắt thì mỗi bạn chỉ thấy điểm và hạng của mình.",
     "submit": "Mở phòng",
     "submitAnyway": "Vẫn mở phòng",
-    "cancel": "Đóng"
+    "cancel": "Đóng",
+    "askable": "Phòng chỉ hỏi câu trắc nghiệm và đúng/sai, các câu khác được bỏ qua."
   },
   "host": {
     "screen": "Mở màn chiếu",
@@ -41,7 +42,7 @@
     "finish": "Kết thúc",
     "cancelRoom": "Hủy phòng",
     "finishTitle": "Kết thúc ngay bây giờ?",
-    "finishBody": "Còn {count} câu chưa hỏi. Điểm tính đến câu vừa chốt, câu đang mở không được tính.",
+    "finishBody": "Còn {count} câu chưa hỏi. Nếu đang có câu mở, câu đó được chốt ngay và vẫn tính điểm.",
     "cancelTitle": "Hủy phòng này?",
     "cancelBody": "Học sinh đang chờ sẽ được đưa ra khỏi phòng.",
     "keep": "Tiếp tục thi",
@@ -67,7 +68,8 @@
     "skipped": "{count, plural, other {Đã bỏ qua # câu của đề}}",
     "autoNext": "Tự chuyển câu",
     "held": "Đang dừng ở câu này đến khi bạn chuyển",
-    "leading": "Đang dẫn đầu"
+    "leading": "Đang dẫn đầu",
+    "offline": "mất kết nối"
   },
   "report": {
     "title": "Kết quả",
@@ -97,7 +99,8 @@
     "yourChoice": "Bạn chọn",
     "picked": "{count, plural, other {# người chọn}}",
     "announceOpen": "Câu {number}. Bạn có {seconds} giây.",
-    "announceHurry": "Còn {seconds} giây."
+    "announceHurry": "Còn {seconds} giây.",
+    "voided": "Câu này không tính điểm vì máy chủ vừa khởi động lại giữa chừng."
   },
   "board": {
     "title": "Bảng xếp hạng",
@@ -146,7 +149,11 @@
       "right": "Đúng",
       "wrong": "Sai",
       "none": "Bỏ trống"
-    }
+    },
+    "sending": "Đang gửi câu trả lời…",
+    "sendingNote": "Bạn cứ để màn hình này mở nhé.",
+    "late": "Câu trả lời tới nơi khi đã hết giờ nên không được tính.",
+    "finalNoRank": "Kết quả của bạn"
   },
   "notice": {
     "missingTitle": "Không tìm thấy phòng thi",
@@ -157,5 +164,18 @@
     "removedBody": "Giáo viên đã mời bạn ra. Hãy hỏi giáo viên nếu có nhầm lẫn.",
     "fullTitle": "Phòng đã đủ người",
     "fullBody": "Phòng nhận tối đa {max} người. Hãy báo giáo viên."
+  },
+  "errors": {
+    "classBusy": "Lớp này đang có một phòng chưa kết thúc. Hãy quay lại phòng đó hoặc hủy nó trước.",
+    "unavailable": "Máy chủ đang bận. Bạn thử lại sau ít phút nhé.",
+    "over": "Phòng thi này đã kết thúc.",
+    "loadFailed": "Không tải được phần thi đua"
+  },
+  "link": {
+    "joining": "Đang vào phòng…",
+    "lost": "Mất kết nối, đang vào lại…",
+    "replacedTitle": "Phòng đang mở ở nơi khác",
+    "replacedBody": "Bạn vừa mở phòng này ở một thẻ hoặc thiết bị khác.",
+    "useHere": "Dùng ở đây"
   }
 }

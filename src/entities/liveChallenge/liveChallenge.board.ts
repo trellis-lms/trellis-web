@@ -1,5 +1,5 @@
 import { LIVE_LIMITS } from "./liveChallenge.constants";
-import type { LiveBoardRow, LiveSharedBoard } from "./liveChallenge.types";
+import type { LiveBoardRow, LiveOwnRow, LiveSharedBoard } from "./liveChallenge.types";
 
 const HALF = 2;
 
@@ -36,3 +36,7 @@ export function sharedBoard(rows: readonly LiveBoardRow[]): LiveSharedBoard {
 
 export const isSameChoice = (left: readonly string[], right: readonly string[]) =>
   left.length === right.length && left.every((id) => right.includes(id));
+
+/** A player's own line as a line of the board; none for someone without a place. */
+export const rankedRow = (me: LiveOwnRow | null): LiveBoardRow | null =>
+  me && me.rank !== null ? { ...me, rank: me.rank } : null;

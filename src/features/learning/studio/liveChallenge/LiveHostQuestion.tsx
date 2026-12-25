@@ -5,6 +5,7 @@ import type { LiveHostRoom } from "@/entities/liveChallenge/liveChallenge.types"
 import { ColorBlocks } from "@/features/learning/shared/games/ColorBlocks";
 import { LIVE_SCALES, promptSize } from "@/features/learning/shared/liveChallenge/liveLook";
 import { LiveOptions } from "@/features/learning/shared/liveChallenge/LiveOptions";
+import { LiveVoided } from "@/features/learning/shared/liveChallenge/LiveVoided";
 import { LiveTimer } from "@/features/learning/shared/liveChallenge/LiveTimer";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { cn } from "@/ui/lib/cn";
@@ -53,6 +54,7 @@ export function LiveHostQuestion({ room, now }: { room: LiveHostRoom; now: numbe
           />
         )}
       </div>
+      {room.isVoided ? <LiveVoided /> : null}
       {isPreparing ? null : (
         <LiveOptions
           question={question}

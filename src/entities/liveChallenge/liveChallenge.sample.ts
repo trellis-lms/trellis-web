@@ -204,10 +204,16 @@ export function moveOnWhenDue(room: SampleRoom, now: number): SampleRoom {
     ? openNext(room, { phase: P.REVEAL, position: room.turns.length - 1 }, now)
     : finishRoom(room, now);
 }
-/** A game ended before its last question closed keeps only the questions that did; with none, it is called off. */
+/** An open question counts up to now; one still being read was never asked. With none, the game is called off. */
 export function finishRoom(room: SampleRoom, now: number): SampleRoom {
   if (isRoomOver(room)) return room;
-  const turns = phaseOf(room, now) === P.REVEAL ? room.turns : room.turns.slice(0, -1);
+  const phase = phaseOf(room, now);
+  const { turns } =
+    phase === P.OPEN
+      ? withLastTurn(room, (turn) => ({ ...turn, closedAt: now }))
+      : phase === P.PREPARE
+        ? { turns: room.turns.slice(0, -1) }
+        : room;
   return turns.length ? { ...room, turns, finishedAt: now } : { ...room, turns, cancelledAt: now };
 }
 export function removePlayer(room: SampleRoom, playerId: string): SampleRoom {
@@ -314,6 +320,7 @@ function baseOf(room: SampleRoom, now: number) {
             ),
           }
         : null,
+    isVoided: false,
     revealedAt: turn && phase === P.REVEAL ? closesAt(room, turn) + T.SAVING_MS : null,
     nextAt: movesOnAt(room, now),
     isPaused: room.isPaused,
@@ -325,7 +332,12 @@ export function hostView(room: SampleRoom, now: number): LiveHostRoom {
     turn = room.turns.at(-1),
     board = boardOf(room, now);
   const players = present(room, now)
-    .map(({ id, name }) => ({ id, name, hasAnswered: Boolean(turn && (turn.answers[id]?.at ?? now) < now) }))
+    .map(({ id, name }) => ({
+      id,
+      name,
+      isConnected: true,
+      hasAnswered: Boolean(turn && (turn.answers[id]?.at ?? now) < now),
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
   const statesOf = (position: number) => board.map((row) => resultOf(room, row.id, position).state);
   const count = (states: readonly LiveAnswerState[], state: LiveAnswerState) =>
@@ -367,6 +379,8 @@ export function playerView(room: SampleRoom, playerId: string, now: number): Liv
     me: board.find((row) => row.id === playerId) ?? null,
     isRemoved: room.players.some((player) => player.id === playerId && player.isRemoved),
     answer: turn?.answers[playerId]?.choices ?? null,
+    isAnswerStored: Boolean(turn?.answers[playerId]),
+    isAnswerLate: false,
     outcome: base.phase === P.REVEAL ? resultOf(room, playerId, base.position).state : null,
     board: room.settings.isBoardShown ? sharedBoard(board) : null,
     answers:

@@ -33,7 +33,8 @@
     "boardNote": "关闭后，每位学生只能看到自己的分数和名次。",
     "submit": "开设房间",
     "submitAnyway": "仍要开设",
-    "cancel": "关闭"
+    "cancel": "关闭",
+    "askable": "房间只会问选择题和判断题，其他题目会跳过。"
   },
   "host": {
     "screen": "打开投影画面",
@@ -41,7 +42,7 @@
     "finish": "结束",
     "cancelRoom": "取消房间",
     "finishTitle": "现在结束？",
-    "finishBody": "还有 {count} 题未提问。得分计算到最近结束的一题，进行中的题目不计。",
+    "finishBody": "还有 {count} 道题没有问。如果有正在作答的题，会立即结束并照常计分。",
     "cancelTitle": "取消此房间？",
     "cancelBody": "正在等待的学生将离开房间。",
     "keep": "继续竞赛",
@@ -67,7 +68,8 @@
     "skipped": "{count, plural, other {已跳过试卷中的 # 题}}",
     "autoNext": "自动进入下一题",
     "held": "将停留在此题，直到你手动继续",
-    "leading": "目前领先"
+    "leading": "目前领先",
+    "offline": "已断开连接"
   },
   "report": {
     "title": "结果",
@@ -97,7 +99,8 @@
     "yourChoice": "你的选择",
     "picked": "{count, plural, other {# 人选择}}",
     "announceOpen": "第 {number} 题。你有 {seconds} 秒。",
-    "announceHurry": "还剩 {seconds} 秒。"
+    "announceHurry": "还剩 {seconds} 秒。",
+    "voided": "服务器在答题中途重启，此题不计分。"
   },
   "board": {
     "title": "排行榜",
@@ -146,7 +149,11 @@
       "right": "正确",
       "wrong": "错误",
       "none": "未答"
-    }
+    },
+    "sending": "正在提交答案…",
+    "sendingNote": "请保持此页面打开。",
+    "late": "答案送达时已超时，不计分。",
+    "finalNoRank": "你的成绩"
   },
   "notice": {
     "missingTitle": "未找到房间",
@@ -157,5 +164,18 @@
     "removedBody": "老师已将你移出。如有误会，请联系老师。",
     "fullTitle": "房间已满",
     "fullBody": "房间最多容纳 {max} 人，请告知老师。"
+  },
+  "errors": {
+    "classBusy": "这个班级还有一个未结束的房间。请先回到那个房间或取消它。",
+    "unavailable": "服务器繁忙，请过几分钟再试。",
+    "over": "这场比赛已经结束。",
+    "loadFailed": "无法加载实时竞赛"
+  },
+  "link": {
+    "joining": "正在进入房间…",
+    "lost": "连接已断开，正在重新进入…",
+    "replacedTitle": "房间已在别处打开",
+    "replacedBody": "你刚刚在另一个标签页或设备上打开了这个房间。",
+    "useHere": "在这里使用"
   }
 }
