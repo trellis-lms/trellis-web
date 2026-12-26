@@ -53,7 +53,9 @@ export function AssignmentDetail({ roundId, from }: { roundId: string; from?: st
   const at = (iso: string) => formatDateTime(iso, locale);
   const used = delivery.history.length;
   // A video lesson that ends with this round: the student came from there and goes back there.
-  const lessonQuiz = shared?.model.videoAssignments.find((item) => item.quizSessionId === delivery.id);
+  const lessonQuiz = shared?.model.videoAssignments.find(
+    (item) => item.quizSessionId === delivery.id && !item.cancelledAt,
+  );
   const lesson = lessonQuiz && shared?.model.videoLessons.find((item) => item.id === lessonQuiz.lessonId);
   const facts = [
     {

@@ -5,6 +5,7 @@ import { VIDEO_LESSONS_API as API } from "./videoLessons.constants";
 import type {
   AssignmentStudentDto,
   AssignVideoLessonBody,
+  ChangeDueBody,
   ClassCardFiguresDto,
   LessonAnswerBody,
   LessonAnswerDto,
@@ -83,6 +84,11 @@ export const videoLessonsApi = {
     get<AssignmentStudentDto>(API.STUDENT, { pathParams: { id, studentId }, signal }).then(withoutNulls),
   remind: (id: string, body: RemindBody, key: string) =>
     post<ReminderDto>(API.REMINDERS, body, { pathParams: { id }, headers: idempotency(key) }),
+
+  changeDue: (id: string, body: ChangeDueBody) =>
+    put<VideoAssignmentDto>(API.DUE_DATE, body, { pathParams: { id } }).then(withoutNulls),
+  cancel: (id: string) =>
+    post<VideoAssignmentDto>(API.CANCEL, undefined, { pathParams: { id } }).then(withoutNulls),
 
   mine: (id: string, signal?: AbortSignal) =>
     get<MyVideoAssignmentDto>(API.MINE, { pathParams: { id }, signal }).then(withoutNulls),

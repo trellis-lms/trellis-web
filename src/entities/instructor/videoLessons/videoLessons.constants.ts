@@ -10,6 +10,9 @@ export const VIDEO_LESSON_ACTIONS = {
   ASSIGN: "assign",
   /** Nudges students of an assignment who have not finished; it reaches them in the bell. */
   REMIND: "remind",
+  CHANGE_DUE: "changeDue",
+  /** Takes an assignment away from its students; nothing is deleted. */
+  CANCEL: "cancel",
 } as const;
 
 /** What only a video lesson can be refused for. Each value is also an i18n key segment. */

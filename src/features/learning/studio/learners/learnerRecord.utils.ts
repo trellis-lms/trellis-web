@@ -99,7 +99,7 @@ export function learnerRecord(model: InstructorModel, learnerId: string, nowIso:
     model.teachingCohorts.filter((c) => c.members.some((m) => m.id === learnerId)).map((c) => c.id),
   );
   const videos: LearnerVideoRecord[] = model.videoAssignments
-    .filter((assignment) => assignment.cohortIds.some((id) => memberOf.has(id)))
+    .filter((assignment) => !assignment.cancelledAt && assignment.cohortIds.some((id) => memberOf.has(id)))
     .flatMap((assignment) => {
       const lesson = assignedLesson(model, assignment);
       if (!lesson) return [];

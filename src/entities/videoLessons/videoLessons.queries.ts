@@ -164,6 +164,12 @@ export const useRemindVideoAssignment = () =>
     videoLessonsApi.remind(input.id, input.body, input.key),
   );
 
+export const useChangeAssignmentDue = () =>
+  useLessonMutation((input: { id: string; dueAt: string }) =>
+    videoLessonsApi.changeDue(input.id, { dueAt: input.dueAt }),
+  );
+export const useCancelAssignment = () => useLessonMutation((id: string) => videoLessonsApi.cancel(id));
+
 export const useMyVideoAssignment = (id: string) =>
   useQuery({
     queryKey: videoLessonsKeys.mine(id),

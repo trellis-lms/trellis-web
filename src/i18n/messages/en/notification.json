@@ -49,7 +49,9 @@
       "notice": "Announcement: {subject}",
       "other": "New notification: {subject}",
       "liveChallenge": "A live game is open: {subject}",
-      "classPost": "New class post: {subject}"
+      "classPost": "New class post: {subject}",
+      "dueDateChanged": "Due date changed: {subject}",
+      "assignmentCancelled": "Assignment cancelled: {subject}"
     },
     "readLabel": "Read state",
     "kindLabel": "Kind",
@@ -68,7 +70,9 @@
       "notice": "Announcements",
       "other": "Other notifications",
       "liveChallenge": "Live games",
-      "classPost": "Class posts"
+      "classPost": "Class posts",
+      "dueDateChanged": "Due date changed",
+      "assignmentCancelled": "Cancelled assignment"
     },
     "groups": {
       "today": "Today",

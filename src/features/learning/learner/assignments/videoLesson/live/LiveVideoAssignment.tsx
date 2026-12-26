@@ -9,7 +9,10 @@ import { useMe } from "@/entities/auth/auth.queries";
 import { QUIZ_STANDINGS as QUIZ } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { isAssignmentComplete } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
-import { VIDEO_LESSON_ERROR_MESSAGES } from "@/entities/videoLessons/videoLessons.constants";
+import {
+  VIDEO_ASSIGNMENT_CANCELLED,
+  VIDEO_LESSON_ERROR_MESSAGES,
+} from "@/entities/videoLessons/videoLessons.constants";
 import {
   toLessonDraft,
   toLessonWords,
@@ -32,6 +35,7 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
+import { CancelledLesson } from "../CancelledLesson";
 import { LessonWorkspace } from "../LessonWorkspace";
 import { useLessonWork } from "./useLessonWork";
 
@@ -55,7 +59,11 @@ export function LiveVideoAssignment({ assignmentId }: { assignmentId: string }) 
     tRoot = useTranslations();
   const me = useMe(),
     assignment = useMyVideoAssignment(assignmentId);
-  if (assignment.data && me.data)
+  // Both also when an older copy is still cached: the teacher may have cancelled it since.
+  const isCancelled = ApiError.is(assignment.error) && assignment.error.code === VIDEO_ASSIGNMENT_CANCELLED;
+  const isGone = ApiError.is(assignment.error) && assignment.error.status === HTTP_STATUS.NOT_FOUND;
+  if (isCancelled) return <CancelledLesson />;
+  if (assignment.data && me.data && !isGone)
     return <Lesson key={assignmentId} assignment={assignment.data} learnerId={me.data.id} />;
   const error = assignment.error ?? me.error;
   if (!error)

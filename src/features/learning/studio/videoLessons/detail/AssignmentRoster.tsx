@@ -11,6 +11,7 @@ import {
   VIDEO_LESSON_ACTIONS,
   VIDEO_STEP_ORDER,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
+import { isOfArchivedClassesOnly } from "@/entities/instructor/videoLessons/videoLessons.changes";
 import type { AssessmentSession } from "@/entities/instructor/sessions/assessmentSession.types";
 import type { VideoAssignment, VideoLesson } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -37,7 +38,9 @@ export function AssignmentRoster({ assignment, lesson, rows, quiz }: Props) {
     preview = useInstructorPreview();
   const [openId, setOpenId] = useState<string | null>(null);
   const [reminding, setReminding] = useState(false);
-  const toRemind = rows.filter((row) => REMINDED_STATUSES.has(row.status));
+  // Nobody is reminded of an assignment that was taken back, or of archived classes only.
+  const isHistory = assignment.cancelledAt || isOfArchivedClassesOnly(preview.model, assignment);
+  const toRemind = isHistory ? [] : rows.filter((row) => REMINDED_STATUSES.has(row.status));
   const open = rows.find((row) => row.learner.id === openId);
   const total = lesson.keyCueIndexes.length;
 

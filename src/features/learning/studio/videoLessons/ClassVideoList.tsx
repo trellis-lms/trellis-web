@@ -15,6 +15,7 @@ export type ClassVideoRow = {
   dueAt: string;
   done: number;
   total: number;
+  isCancelled?: boolean;
 };
 
 /** The video lessons given to one class, with how many of its students finished each. */
@@ -26,7 +27,7 @@ export function ClassVideoList({ rows }: { rows: readonly ClassVideoRow[] }) {
       <h2 className="text-lg font-semibold">{t("title")}</h2>
       {rows.length ? (
         <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-          {rows.map(({ id, lessonId, title, dueAt, done, total }) => (
+          {rows.map(({ id, lessonId, title, dueAt, done, total, isCancelled }) => (
             <li key={id}>
               <Link
                 href={STUDIO_ROUTES.studioVideoLesson(lessonId)}
@@ -41,7 +42,8 @@ export function ClassVideoList({ rows }: { rows: readonly ClassVideoRow[] }) {
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{title}</span>
                   <span className="block text-xs text-fg-muted">
-                    {t("due", { date: formatDateTime(dueAt, locale) })} · {t("completed", { done, total })}
+                    {isCancelled ? t("cancelled") : t("due", { date: formatDateTime(dueAt, locale) })} ·{" "}
+                    {t("completed", { done, total })}
                   </span>
                 </span>
                 <Icon icon={ChevronRight} size="sm" color="secondary" />

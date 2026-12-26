@@ -49,7 +49,9 @@
       "notice": "公告：{subject}",
       "other": "你有一条新通知：{subject}",
       "liveChallenge": "实时竞赛房间已开放：{subject}",
-      "classPost": "班级新公告：{subject}"
+      "classPost": "班级新公告：{subject}",
+      "dueDateChanged": "截止时间已修改：{subject}",
+      "assignmentCancelled": "作业已取消：{subject}"
     },
     "readLabel": "阅读状态",
     "kindLabel": "类型",
@@ -68,7 +70,9 @@
       "notice": "公告",
       "other": "其他通知",
       "liveChallenge": "实时竞赛",
-      "classPost": "班级公告"
+      "classPost": "班级公告",
+      "dueDateChanged": "截止时间修改",
+      "assignmentCancelled": "作业取消"
     },
     "groups": {
       "today": "今天",

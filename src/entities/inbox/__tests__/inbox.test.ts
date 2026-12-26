@@ -88,3 +88,12 @@ it("asks the server for exactly one kind when the list is filtered to class post
 
   expect(matching).toEqual([["CLASS_POST", INBOX_KINDS.CLASS_POST]]);
 });
+
+it("opens a moved due date on the lesson and a cancelled one on the to-do list", () => {
+  const lesson: InboxItemDto = { ...item, targetType: "VIDEO_ASSIGNMENT", targetId: "9" };
+
+  expect(toInboxEntry({ ...lesson, kind: "DUE_DATE_CHANGED" }, FALLBACK).href).toBe(
+    "/learn/assignments/video/9",
+  );
+  expect(toInboxEntry({ ...lesson, kind: "ASSIGNMENT_CANCELLED" }, FALLBACK).href).toBe("/learn/assignments");
+});

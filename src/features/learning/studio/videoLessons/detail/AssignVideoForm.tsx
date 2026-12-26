@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxList, CheckboxListItem } from "@astryxdesign/core/CheckboxList";
-import { DateTimeInput, type ISODateTimeString } from "@astryxdesign/core/DateTimeInput";
+import { DateTimeInput } from "@astryxdesign/core/DateTimeInput";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Selector } from "@astryxdesign/core/Selector";
@@ -13,6 +13,7 @@ import { formatDate } from "@/shared/lib/format";
 import { localWallClockToUtc, toLocalWallClock } from "@/shared/lib/wallClock";
 import { MILLISECONDS_PER_DAY } from "@/entities/instructor/groups/teachingGroups.constants";
 import { estimatedMinutes } from "@/entities/instructor/videoLessons/videoLessons.selectors";
+import { fromInput, toInput } from "./dateTimeField";
 
 /** A week is the usual time a teacher gives for one lesson, up to the end of the evening. */
 const DEFAULT_DAYS = 7;
@@ -30,9 +31,6 @@ const DUE_FORMAT = {
   hour: "2-digit",
   minute: "2-digit",
 } as const;
-/** The field shows and edits the app's wall clock; the store keeps the UTC instant. */
-const toInput = (value: string) => toLocalWallClock(value) as ISODateTimeString | undefined;
-const fromInput = (value: string | null | undefined) => (value ? (localWallClockToUtc(value) ?? "") : "");
 function defaultDue(now: string): string {
   const inAWeek = new Date(Date.parse(now) + DEFAULT_DAYS * MILLISECONDS_PER_DAY).toISOString();
   const day = toLocalWallClock(inAWeek)?.slice(0, DATE_LENGTH);

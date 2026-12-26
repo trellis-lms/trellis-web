@@ -67,6 +67,10 @@ export type VideoAssignment = {
   pinned?: VideoLessonDraft;
   /** Oldest first. */
   reminders?: Reminder[];
+  /** When the due date was last moved. */
+  dueChangedAt?: string;
+  /** Taken away from the students; the teacher still reads their work. */
+  cancelledAt?: string;
   createdAt: string;
 };
 
@@ -95,6 +99,8 @@ export type VideoLessonCommand =
   | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE_DRAFT; lessonId: string; content: VideoLessonDraft }
   | { kind: typeof VIDEO_LESSON_ACTIONS.SAVE; lessonId: string; content: VideoLessonDraft }
   | { kind: typeof VIDEO_LESSON_ACTIONS.DISCARD; lessonId: string }
+  | { kind: typeof VIDEO_LESSON_ACTIONS.CHANGE_DUE; lessonId: string; assignmentId: string; dueAt: string }
+  | { kind: typeof VIDEO_LESSON_ACTIONS.CANCEL; lessonId: string; assignmentId: string }
   | {
       kind: typeof VIDEO_LESSON_ACTIONS.REMIND;
       lessonId: string;

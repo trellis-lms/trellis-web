@@ -83,7 +83,7 @@ export function assignedLesson(model: InstructorModel, assignment: VideoAssignme
 /** Students with steps of the lesson still to do, over every assignment of it. */
 export function studentsWorkingOn(model: InstructorModel, lesson: VideoLesson, nowIso: string): number {
   const ids = model.videoAssignments
-    .filter((item) => item.lessonId === lesson.id)
+    .filter((item) => item.lessonId === lesson.id && !item.cancelledAt)
     .flatMap((item) => assignmentRoster(model, item, assignedLesson(model, item) ?? lesson, nowIso))
     .filter((row) => !row.isStepsComplete)
     .map((row) => row.learner.id);
@@ -356,7 +356,9 @@ export function lessonFigures(
   lesson: VideoLesson,
   nowIso: string,
 ): VideoLessonFigures {
-  const assignments = model.videoAssignments.filter((assignment) => assignment.lessonId === lesson.id);
+  const assignments = model.videoAssignments.filter(
+    (assignment) => assignment.lessonId === lesson.id && !assignment.cancelledAt,
+  );
   const rows = assignments.flatMap((assignment) =>
     assignmentRoster(model, assignment, assignedLesson(model, assignment) ?? lesson, nowIso),
   );
@@ -388,7 +390,7 @@ export function learnerVideoRounds(
     const cohort = model.teachingCohorts.find(
       (item) => assignment.cohortIds.includes(item.id) && item.members.some((m) => m.id === learnerId),
     );
-    if (!lesson || !cohort) return [];
+    if (!lesson || !cohort || assignment.cancelledAt) return [];
     const progress = progressOf(model, assignment.id, learnerId);
     const quiz = quizRecord(model, assignment, learnerId, nowIso);
     const state = progressState(assignment, lesson, progress, quiz.standing);
