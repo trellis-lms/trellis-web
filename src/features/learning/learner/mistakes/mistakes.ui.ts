@@ -24,7 +24,7 @@ export const mistakeKind = (entry: Mistake) =>
 
 /** The exact moment of the video; it opens a new document, where the player's security headers apply. */
 export function sentenceHref({ sentence }: SentenceMistake): string {
-  return VIDEO_STUDY_ROUTES.study(sentence.ref.videoId, {
+  return VIDEO_STUDY_ROUTES.study(sentence.videoId, {
     track: sentence.language,
     transcript: sentence.transcriptId ?? undefined,
     startSeconds: sentence.startMs / MS_PER_SECOND,
@@ -34,10 +34,9 @@ export function sentenceHref({ sentence }: SentenceMistake): string {
 export const momentSeconds = ({ sentence }: SentenceMistake) => Math.floor(sentence.startMs / MS_PER_SECOND);
 
 /** Where the misses came from; null for a video, whose rows each open their own moment. */
-export function originHref({ target }: MistakeOrigin): string | null {
-  if (target.kind === MISTAKE_SOURCES.EXAM) return LEARNING_ROUTES.result(target.attemptId);
-  if (target.kind === MISTAKE_SOURCES.OWN_SET) return LEARNING_ROUTES.practiceSet(target.setId);
-  return null;
+export function originHref({ attemptId, setId }: MistakeOrigin): string | null {
+  if (attemptId) return LEARNING_ROUTES.result(attemptId);
+  return setId ? LEARNING_ROUTES.practiceSet(setId) : null;
 }
 
 /** The learner rated these themselves, so there is no typed answer to show. */

@@ -1,4 +1,11 @@
-import { isHomeMocked, isPracticeMocked, MOCK_DOMAIN, mockAutoSignIn, mockedDomains } from "./domains";
+import {
+  isHomeMocked,
+  isMistakesMocked,
+  isPracticeMocked,
+  MOCK_DOMAIN,
+  mockAutoSignIn,
+  mockedDomains,
+} from "./domains";
 
 /**
  * Installs the mock backend for the domains `NEXT_PUBLIC_MOCK_DOMAINS` names, and resolves at
@@ -12,6 +19,7 @@ export async function startMockBackend(): Promise<void> {
   // A mocked sign-in alone must not send the home or practice screens to the backend with no token.
   const served = new Set(domains);
   if (isPracticeMocked(domains)) served.add(MOCK_DOMAIN.PRACTICE);
+  if (isMistakesMocked(domains)) served.add(MOCK_DOMAIN.MISTAKES);
   if (isHomeMocked(domains)) served.add(MOCK_DOMAIN.HOME);
   installMockFetch([...served].flatMap((domain) => routeGroups[domain]));
   if (mockAutoSignIn()) {

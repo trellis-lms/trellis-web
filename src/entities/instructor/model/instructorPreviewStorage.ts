@@ -39,7 +39,6 @@ function isSnapshot(value: unknown): value is InstructorPreviewSnapshot {
     Array.isArray(value.model.reviewGameRuns) &&
     Array.isArray(value.model.selfStudySets) &&
     Array.isArray(value.model.selfStudyRuns) &&
-    Array.isArray(value.model.mistakeRetries) &&
     Array.isArray(value.model.inboxReads) &&
     Array.isArray(value.model.classPosts) &&
     isRecord(value.model.messaging) &&

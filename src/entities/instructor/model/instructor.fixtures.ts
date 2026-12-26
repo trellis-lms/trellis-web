@@ -45,7 +45,6 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     reviewGameRuns: [],
     selfStudySets: [],
     selfStudyRuns: [],
-    mistakeRetries: [],
     inboxReads: [],
     messaging: createEmptyMessagingState(),
     videoSequence: 1,

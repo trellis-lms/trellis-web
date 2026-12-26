@@ -2,25 +2,17 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { MISTAKE_SOURCES, MISTAKE_STATES } from "@/entities/learning/mistakes/mistakes.constants";
-import { filterMistakes } from "@/entities/learning/mistakes/mistakes.selectors";
+import { MISTAKE_SOURCES } from "@/entities/learning/mistakes/mistakes.constants";
+import { useOpenMistakeCount } from "@/entities/learning/mistakes/mistakes.queries";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { BookX } from "@/ui/icons/lucide";
 import { IconTile } from "@/ui/primitives/IconTile";
-import { useMistakes } from "./useMistakes";
 
 /** From a released paper to its misses in the notebook; nothing once they are all fixed. */
 export function ResultMistakesNote({ roundId }: { roundId: string }) {
-  const t = useTranslations("mistakes.result"),
-    mistakes = useMistakes();
-  if (!mistakes) return null;
+  const t = useTranslations("mistakes.result");
   const origin = `${MISTAKE_SOURCES.EXAM}:${roundId}`;
-  const count = filterMistakes(mistakes.notebook.entries, {
-    source: MISTAKE_SOURCES.EXAM,
-    origin,
-    state: MISTAKE_STATES.OPEN,
-    query: "",
-  }).length;
+  const count = useOpenMistakeCount({ source: "", origin });
   if (!count) return null;
   return (
     <section className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface p-4">

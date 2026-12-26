@@ -5,9 +5,13 @@
   "unavailable": "暂时无法打开错题本",
   "unavailableNote": "请用学生账号登录，查看你答错过的题目。",
   "practise": "重做 {count} 题",
-  "withheld": "有 {count} 题因老师尚未公开答案，暂时无法收入错题本。",
+  "withheld": "{count, plural, other {有 # 场考试的部分答案仍被老师隐藏，暂时无法收录。}}",
   "resultOnly": "有 {count} 道答错的配对题或排序题，只能在“成绩”页面查看。",
-  "sources": { "exam": "考试", "video": "视频", "ownSet": "自编复习题" },
+  "sources": {
+    "exam": "考试",
+    "video": "视频",
+    "ownSet": "自编复习题"
+  },
   "kinds": {
     "single": "单选题",
     "multiple": "多选题",
@@ -27,19 +31,35 @@
     "fixed": "已订正 {fixed}/{total} 题",
     "sourceCount": "待订正 {open} · 已订正 {fixed}"
   },
-  "states": { "open": "待订正（{count}）", "fixed": "已订正（{count}）", "all": "全部（{count}）" },
-  "sorts": { "recent": "最近答错", "mostMissed": "答错次数最多" },
+  "states": {
+    "open": "待订正（{count}）",
+    "fixed": "已订正（{count}）",
+    "all": "全部（{count}）"
+  },
+  "sorts": {
+    "recent": "最近答错",
+    "mostMissed": "答错次数最多"
+  },
   "filters": {
     "state": "题目状态",
     "search": "搜索题目",
     "searchPlaceholder": "题目内容或标题",
     "origin": "试卷、复习题或视频",
     "allOrigins": "全部",
-    "sort": "排序"
+    "sort": "排序",
+    "title": "筛选",
+    "toggle": "筛选（{count}）",
+    "clear": "清除筛选",
+    "done": "完成",
+    "chosenOrigin": "已选来源"
   },
   "group": {
     "formerClass": "以前的班级",
-    "open": { "exam": "查看作答", "ownSet": "打开复习题", "video": "打开视频" },
+    "open": {
+      "exam": "查看作答",
+      "ownSet": "打开复习题",
+      "video": "打开视频"
+    },
     "retry": "重做 {count} 题"
   },
   "row": {
@@ -58,7 +78,11 @@
     "hideAnswer": "隐藏答案",
     "watch": "重看这一段"
   },
-  "answer": { "true": "对", "false": "错", "blank": "未作答" },
+  "answer": {
+    "true": "对",
+    "false": "错",
+    "blank": "未作答"
+  },
   "rail": {
     "kindsTitle": "常错题型",
     "kindsNote": "按错题本中记录的每一次答错统计。",
@@ -107,7 +131,10 @@
     "rightNote": "本题已标记为已订正。",
     "shakyNote": "很接近了。整句答对才能标记为已订正。",
     "wrongNote": "本题仍保留在错题本中，可再次重做。",
-    "marks": { "right": "正确答案", "wrong": "不正确" },
+    "marks": {
+      "right": "正确答案",
+      "wrong": "不正确"
+    },
     "moment": "视频位置",
     "lastMissed": "最近一次答错",
     "saveFailed": "答案未能保存，请重试。",
@@ -131,5 +158,8 @@
     "title": "这份试卷有 {count} 道错题已收入错题本",
     "note": "重做即可逐题订正，考试分数不会改变。",
     "open": "打开错题本"
-  }
+  },
+  "loadFailed": "无法加载错题本",
+  "retry": "重试",
+  "pagination": "错题分页"
 }

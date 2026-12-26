@@ -37,9 +37,9 @@ export function PracticeCard({ entry, aside, actions, children }: Props) {
       ) : null}
       <div className="flex min-w-0 flex-col gap-5 p-5 md:p-6">
         <p className="flex min-w-0 items-start gap-2 text-xs text-fg-muted">
-          <Icon icon={SOURCE_LOOK[origin.source].icon} size="sm" className="shrink-0" />
+          <Icon icon={SOURCE_LOOK[entry.source].icon} size="sm" className="shrink-0" />
           <span className="min-w-0 break-words">
-            {[origin.title, origin.note, t("misses", { count: entry.misses })].filter(Boolean).join(" · ")}
+            {[origin?.title, origin?.note, t("misses", { count: entry.misses })].filter(Boolean).join(" · ")}
           </span>
         </p>
         {children}

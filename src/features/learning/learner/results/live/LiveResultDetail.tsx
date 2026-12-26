@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -12,6 +13,10 @@ import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+
+const ResultMistakesNote = dynamic(() =>
+  import("../../mistakes/ResultMistakesNote").then((module) => module.ResultMistakesNote),
+);
 
 /** One handed-in paper as the server lets its student read it now: waiting, or the parts that are open. */
 export function LiveResultDetail({ attemptId, from }: { attemptId: string; from?: string | undefined }) {
@@ -27,6 +32,7 @@ export function LiveResultDetail({ attemptId, from }: { attemptId: string; from?
         <>
           <TrailName name={result.data.name} />
           <AttemptResultView result={result.data} />
+          {result.data.roundId ? <ResultMistakesNote roundId={result.data.roundId} /> : null}
         </>
       ) : result.isPending ? (
         <div role="status" aria-label={tCommon("loading")} className="flex flex-col gap-4">

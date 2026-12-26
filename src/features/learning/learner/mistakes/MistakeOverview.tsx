@@ -2,22 +2,25 @@
 
 import { useTranslations } from "next-intl";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import type { mistakeTotals } from "@/entities/learning/mistakes/mistakes.selectors";
-import type { MistakeSource } from "@/entities/learning/mistakes/mistakes.types";
+import type { MistakeSource, MistakeSummary } from "@/entities/learning/mistakes/mistakes.types";
 import { cn } from "@/ui/lib/cn";
 import { IconTile } from "@/ui/primitives/IconTile";
 import { SOURCE_LOOK, SOURCE_ORDER } from "./mistakes.ui";
 
 type Props = {
-  totals: ReturnType<typeof mistakeTotals>;
+  bySource: MistakeSummary["bySource"];
   source: MistakeSource | "";
   onSource: (source: MistakeSource | "") => void;
 };
 
 /** How much is left to fix, and where it comes from. Pressing a source narrows the list to it. */
-export function MistakeOverview({ totals, source, onSource }: Props) {
+export function MistakeOverview({ bySource, source, onSource }: Props) {
   const t = useTranslations("mistakes.overview"),
     tSources = useTranslations("mistakes.sources");
+  const totals = Object.values(bySource).reduce(
+    (sum, count) => ({ open: sum.open + count.open, fixed: sum.fixed + count.fixed }),
+    { open: 0, fixed: 0 },
+  );
   const total = totals.open + totals.fixed;
   return (
     <section
@@ -42,7 +45,7 @@ export function MistakeOverview({ totals, source, onSource }: Props) {
       </div>
       {SOURCE_ORDER.map((item) => {
         const { icon, tile } = SOURCE_LOOK[item];
-        const count = totals.bySource[item];
+        const count = bySource[item];
         const isActive = source === item;
         return (
           <button

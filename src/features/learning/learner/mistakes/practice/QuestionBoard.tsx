@@ -9,20 +9,20 @@ import {
   MISTAKE_ANSWER_KINDS,
   MISTAKE_QUESTION_KINDS,
 } from "@/entities/learning/mistakes/mistakes.constants";
-import { isMistakeAnswerRight } from "@/entities/learning/mistakes/mistakes.selectors";
 import type { MistakeAnswer, QuestionMistake } from "@/entities/learning/mistakes/mistakes.types";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { RightAnswer } from "../AnswerText";
 import { PracticeCard } from "./PracticeCard";
 import { QuestionOptions } from "./QuestionOptions";
+import type { QuestionReply } from "./useMistakePractice";
 
 const K = MISTAKE_QUESTION_KINDS;
 
 type Props = {
   entry: QuestionMistake;
   isLast: boolean;
-  /** Stores the answer; false when it was not stored, and the question stays open. */
-  onAnswer: (answer: MistakeAnswer | null, isRight: boolean) => boolean;
+  /** Stores the answer and gives the verdict; null when it was not stored, and the question stays open. */
+  onAnswer: (reply: QuestionReply) => Promise<boolean | null>;
   onNext: () => void;
 };
 
@@ -37,6 +37,7 @@ export function QuestionBoard({ entry, isLast, onAnswer, onNext }: Props) {
   const [typed, setTyped] = useState("");
   const [isRevealed, setRevealed] = useState(false);
   const [verdict, setVerdict] = useState<boolean | null>(null);
+  const [isSending, setSending] = useState(false);
   const isAnswered = verdict !== null;
   const isEssay = question.kind === K.ESSAY;
   const isTyped = question.kind === K.FILL_BLANK;
@@ -47,12 +48,16 @@ export function QuestionBoard({ entry, isLast, onAnswer, onNext }: Props) {
         ? typed.trim().length > 0
         : picked.length > 0;
 
-  function settle(answer: MistakeAnswer | null, isRight: boolean) {
-    if (onAnswer(answer, isRight)) setVerdict(isRight);
+  async function settle(reply: QuestionReply) {
+    if (isSending) return;
+    setSending(true);
+    const result = await onAnswer(reply);
+    setSending(false);
+    if (result !== null) setVerdict(result);
   }
 
   function check() {
-    if (!canCheck || isAnswered) return;
+    if (!canCheck || isAnswered || isSending) return;
     const answer: MistakeAnswer = isTyped
       ? { kind: MISTAKE_ANSWER_KINDS.TEXT, text: typed.trim() }
       : {
@@ -62,7 +67,7 @@ export function QuestionBoard({ entry, isLast, onAnswer, onNext }: Props) {
               ? [...judged].filter(([, isTrue]) => isTrue).map(([id]) => id)
               : picked,
         };
-    settle(answer, isMistakeAnswerRight(question, answer));
+    void settle({ answer });
   }
 
   function pick(id: string) {
@@ -78,16 +83,31 @@ export function QuestionBoard({ entry, isLast, onAnswer, onNext }: Props) {
   ) : isEssay ? (
     isRevealed ? (
       <>
-        <Button variant="secondary" label={t("notYet")} onClick={() => settle(null, false)} />
-        <Button variant="primary" label={t("gotIt")} onClick={() => settle(null, true)} />
+        <Button
+          variant="secondary"
+          label={t("notYet")}
+          isDisabled={isSending}
+          onClick={() => void settle({ answer: null, isRight: false })}
+        />
+        <Button
+          variant="primary"
+          label={t("gotIt")}
+          isDisabled={isSending}
+          onClick={() => void settle({ answer: null, isRight: true })}
+        />
       </>
     ) : (
       <Button variant="primary" label={tRow("showAnswer")} onClick={() => setRevealed(true)} />
     )
   ) : (
     <>
-      <Button variant="ghost" label={t("giveUp")} onClick={() => settle(null, false)} />
-      <Button variant="primary" label={t("check")} isDisabled={!canCheck} onClick={check} />
+      <Button
+        variant="ghost"
+        label={t("giveUp")}
+        isDisabled={isSending}
+        onClick={() => void settle({ answer: null, isRight: false })}
+      />
+      <Button variant="primary" label={t("check")} isDisabled={!canCheck || isSending} onClick={check} />
     </>
   );
 
