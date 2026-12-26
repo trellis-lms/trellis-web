@@ -16,6 +16,7 @@ import { instructorCan } from "@/entities/instructor/model/instructor.preview";
 import { INSTRUCTOR_CAPABILITIES as C } from "@/entities/instructor/model/instructor.constants";
 import { useInstructorPreview } from "../../shared/preview/InstructorPreviewContext";
 import { RoundRow } from "../catalog/RoundRow";
+import { ShareExamButton } from "../sharing/ShareExamButton";
 import { ExamPaperQuestions } from "./ExamPaperQuestions";
 import { averageShare } from "@/entities/instructor/sessions/assessmentSession.selectors";
 import { examSummary } from "../catalog/examCatalog.utils";
@@ -142,6 +143,7 @@ export function ExamDetailPage({ examId }: { examId: string }) {
               }}
             />
           ) : null}
+          {canWrite ? <ShareExamButton examId={exam.id} /> : null}
           {canWrite ? <span id={TOUR_TARGETS.ASSIGN}>{assignAction}</span> : null}
         </div>
         {canWrite && !classes.length ? (

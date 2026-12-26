@@ -6,7 +6,7 @@ export const NEW_SESSION_CLASS_PARAM = "class";
 export const MESSAGE_THREAD_PARAM = "thread";
 /** Query parameter that opens a tab of the exam catalog. */
 export const EXAM_CATALOG_TAB_PARAM = "tab";
-export const EXAM_CATALOG_TABS = { EXAMS: "exams", ROUNDS: "rounds" } as const;
+export const EXAM_CATALOG_TABS = { EXAMS: "exams", ROUNDS: "rounds", SHARED: "shared" } as const;
 export type ExamCatalogTab = (typeof EXAM_CATALOG_TABS)[keyof typeof EXAM_CATALOG_TABS];
 
 /** Query parameter that opens a sample exam's text in the text builder, where its games live. */
@@ -68,6 +68,9 @@ export const STUDIO_ROUTES = {
   studioAssessmentFromSample: (key: string) =>
     `/studio/assessments/new/text?${EXAM_SAMPLE_PARAM}=${encodeURIComponent(key)}`,
   studioExamRounds: `/studio/assessments?${EXAM_CATALOG_TAB_PARAM}=${EXAM_CATALOG_TABS.ROUNDS}`,
+  /** Exams other people shared with the reader, and one of them, read-only. */
+  studioSharedExams: `/studio/assessments?${EXAM_CATALOG_TAB_PARAM}=${EXAM_CATALOG_TABS.SHARED}`,
+  studioSharedExam: (id: string) => `/studio/assessments/shared/${encodeURIComponent(id)}`,
   studioExam: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}`,
   studioExamRevise: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}/edit`,
   studioExamCopy: (id: string) => `/studio/assessments/exams/${encodeURIComponent(id)}/copy`,

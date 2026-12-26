@@ -1,0 +1,78 @@
+{
+  "switch": {
+    "label": "Phạm vi đề",
+    "mine": "Đề của tôi",
+    "shared": "Được chia sẻ với tôi"
+  },
+  "path": {
+    "OWNER": "Đề của bạn",
+    "SHARED": "Được chia sẻ",
+    "ENROLLMENT": "Qua khóa học"
+  },
+  "list": {
+    "title": "Được chia sẻ với tôi",
+    "description": "Đề người khác chia sẻ cho bạn. Bạn xem được, không sửa được.",
+    "search": "Tìm theo tên đề hoặc môn",
+    "subject": "Môn",
+    "allSubjects": "Tất cả môn",
+    "filterTitle": "Lọc đề",
+    "filterToggle": "Bộ lọc ({count})",
+    "filterDone": "Xong",
+    "clearFilters": "Xóa bộ lọc",
+    "loading": "Đang tải đề được chia sẻ",
+    "loadFailed": "Không tải được danh sách",
+    "retry": "Thử lại",
+    "emptyTitle": "Chưa có đề nào được chia sẻ",
+    "emptyNote": "Khi ai đó chia sẻ đề cho email của bạn, đề sẽ hiện ở đây.",
+    "noMatchTitle": "Không có đề khớp",
+    "noMatchNote": "Thử từ khóa hoặc môn khác.",
+    "pageGoneTitle": "Trang này không còn đề",
+    "firstPage": "Về trang đầu",
+    "pagination": "Phân trang đề được chia sẻ",
+    "meta": "{questions} câu · {points} điểm",
+    "sharedBy": "{name} chia sẻ"
+  },
+  "view": {
+    "back": "Được chia sẻ với tôi",
+    "loading": "Đang tải đề",
+    "loadFailed": "Không tải được đề",
+    "retry": "Thử lại",
+    "goneTitle": "Bạn không xem được đề này",
+    "goneNote": "Đề không tồn tại hoặc quyền xem đã được thu hồi.",
+    "meta": "{questions} câu · {points} điểm",
+    "ownedBy": "Của {name}",
+    "updated": "Cập nhật {date}",
+    "accessTitle": "Vì sao bạn xem được đề này",
+    "access": {
+      "OWNER": "Bạn là người tạo đề.",
+      "SHARED": "Người tạo đề đã chia sẻ cho bạn.",
+      "ENROLLMENT": "Đề thuộc khóa học bạn đang học."
+    },
+    "readOnly": "Bản chỉ xem. Đáp án và lời giải chỉ có trong câu bạn chép về.",
+    "question": "Câu {number}",
+    "points": "{points} điểm",
+    "copy": "Chép câu hỏi sang đề của tôi"
+  },
+  "dialog": {
+    "open": "Chia sẻ",
+    "title": "Chia sẻ đề",
+    "note": "Chỉ chia sẻ cho giáo viên. Họ xem được câu hỏi và chép vào đề của mình, kèm đáp án.",
+    "email": "Email của người nhận",
+    "emailPlaceholder": "ten@example.com",
+    "submit": "Chia sẻ",
+    "people": "Đang được chia sẻ",
+    "nobody": "Chưa chia sẻ cho ai.",
+    "loading": "Đang tải danh sách",
+    "retry": "Thử lại",
+    "revoke": "Thu hồi",
+    "revokeFrom": "Thu hồi quyền của {name}",
+    "refused": "Không chia sẻ được cho email này. Chỉ chia sẻ được cho tài khoản giáo viên.",
+    "limit": "Đề này đã được chia sẻ cho quá nhiều người."
+  },
+  "copy": {
+    "badge": "Được chia sẻ",
+    "noExam": "Bạn chưa có đề nào để nhận câu hỏi.",
+    "toExams": "Đến đề của tôi",
+    "loading": "Đang tải đề của bạn"
+  }
+}

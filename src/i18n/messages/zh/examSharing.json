@@ -1,0 +1,78 @@
+{
+  "switch": {
+    "label": "试卷范围",
+    "mine": "我的试卷",
+    "shared": "与我共享"
+  },
+  "path": {
+    "OWNER": "你的试卷",
+    "SHARED": "他人共享",
+    "ENROLLMENT": "课程"
+  },
+  "list": {
+    "title": "与我共享",
+    "description": "他人共享给你的试卷。只能查看，不能修改。",
+    "search": "按标题或科目搜索",
+    "subject": "科目",
+    "allSubjects": "全部科目",
+    "filterTitle": "筛选试卷",
+    "filterToggle": "筛选（{count}）",
+    "filterDone": "完成",
+    "clearFilters": "清除筛选",
+    "loading": "正在加载共享试卷",
+    "loadFailed": "列表加载失败",
+    "retry": "重试",
+    "emptyTitle": "还没有共享给你的试卷",
+    "emptyNote": "有人把试卷共享到你的邮箱后，会显示在这里。",
+    "noMatchTitle": "没有匹配的试卷",
+    "noMatchNote": "换个关键词或科目试试。",
+    "pageGoneTitle": "这一页已经没有试卷",
+    "firstPage": "回到第一页",
+    "pagination": "共享试卷分页",
+    "meta": "{questions} 题 · {points} 分",
+    "sharedBy": "{name} 共享"
+  },
+  "view": {
+    "back": "与我共享",
+    "loading": "正在加载试卷",
+    "loadFailed": "试卷加载失败",
+    "retry": "重试",
+    "goneTitle": "你无法查看这份试卷",
+    "goneNote": "试卷不存在，或查看权限已被收回。",
+    "meta": "{questions} 题 · {points} 分",
+    "ownedBy": "作者：{name}",
+    "updated": "更新于 {date}",
+    "accessTitle": "你为什么能看到这份试卷",
+    "access": {
+      "OWNER": "这是你创建的试卷。",
+      "SHARED": "作者共享给了你。",
+      "ENROLLMENT": "试卷属于你正在学习的课程。"
+    },
+    "readOnly": "仅供查看。答案和解析只随复制的题目提供。",
+    "question": "第 {number} 题",
+    "points": "{points} 分",
+    "copy": "复制题目到我的试卷"
+  },
+  "dialog": {
+    "open": "共享",
+    "title": "共享试卷",
+    "note": "只能共享给教师。对方可以查看题目，并连同答案复制到自己的试卷。",
+    "email": "对方的邮箱",
+    "emailPlaceholder": "name@example.com",
+    "submit": "共享",
+    "people": "已共享给",
+    "nobody": "还没有共享给任何人。",
+    "loading": "正在加载列表",
+    "retry": "重试",
+    "revoke": "收回",
+    "revokeFrom": "收回 {name} 的查看权限",
+    "refused": "无法共享到这个邮箱。只能共享给教师账号。",
+    "limit": "这份试卷的共享人数已达上限。"
+  },
+  "copy": {
+    "badge": "他人共享",
+    "noExam": "你还没有可以接收题目的试卷。",
+    "toExams": "前往我的试卷",
+    "loading": "正在加载你的试卷"
+  }
+}

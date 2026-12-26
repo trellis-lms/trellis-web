@@ -1,0 +1,78 @@
+{
+  "switch": {
+    "label": "Which exams",
+    "mine": "My exams",
+    "shared": "Shared with me"
+  },
+  "path": {
+    "OWNER": "Yours",
+    "SHARED": "Shared",
+    "ENROLLMENT": "Course"
+  },
+  "list": {
+    "title": "Shared with me",
+    "description": "Exams other people shared with you. You can read them, not change them.",
+    "search": "Search by title or subject",
+    "subject": "Subject",
+    "allSubjects": "All subjects",
+    "filterTitle": "Filter exams",
+    "filterToggle": "Filters ({count})",
+    "filterDone": "Done",
+    "clearFilters": "Clear filters",
+    "loading": "Loading shared exams",
+    "loadFailed": "The list could not be loaded",
+    "retry": "Try again",
+    "emptyTitle": "Nothing shared with you yet",
+    "emptyNote": "When someone shares an exam with your email address, it appears here.",
+    "noMatchTitle": "No exam matches",
+    "noMatchNote": "Try another word or subject.",
+    "pageGoneTitle": "This page has no exams any more",
+    "firstPage": "Back to the first page",
+    "pagination": "Pages of shared exams",
+    "meta": "{questions, plural, one {# question} other {# questions}} · {points, plural, one {# point} other {# points}}",
+    "sharedBy": "Shared by {name}"
+  },
+  "view": {
+    "back": "Shared with me",
+    "loading": "Loading the exam",
+    "loadFailed": "The exam could not be loaded",
+    "retry": "Try again",
+    "goneTitle": "You cannot see this exam",
+    "goneNote": "It does not exist, or your access was taken back.",
+    "meta": "{questions, plural, one {# question} other {# questions}} · {points, plural, one {# point} other {# points}}",
+    "ownedBy": "By {name}",
+    "updated": "Updated {date}",
+    "accessTitle": "Why you can see this exam",
+    "access": {
+      "OWNER": "You wrote it.",
+      "SHARED": "Its author shared it with you.",
+      "ENROLLMENT": "It belongs to a course you take."
+    },
+    "readOnly": "Read only. Answers and explanations come only with the questions you copy.",
+    "question": "Question {number}",
+    "points": "{points, plural, one {# point} other {# points}}",
+    "copy": "Copy questions to my exam"
+  },
+  "dialog": {
+    "open": "Share",
+    "title": "Share this exam",
+    "note": "Teachers only. They can read the questions and copy them into their own exams, answers included.",
+    "email": "Their email address",
+    "emailPlaceholder": "name@example.com",
+    "submit": "Share",
+    "people": "Shared with",
+    "nobody": "Not shared with anyone yet.",
+    "loading": "Loading the list",
+    "retry": "Try again",
+    "revoke": "Revoke",
+    "revokeFrom": "Revoke access for {name}",
+    "refused": "The exam cannot be shared with this email. Only a teacher account can receive it.",
+    "limit": "This exam is already shared with too many people."
+  },
+  "copy": {
+    "badge": "Shared",
+    "noExam": "You have no exam to copy into yet.",
+    "toExams": "Go to my exams",
+    "loading": "Loading your exams"
+  }
+}

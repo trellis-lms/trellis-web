@@ -12,6 +12,7 @@ import { isRoundsMocked } from "@/mocks/domains";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { ClipboardCheck, PenLine } from "@/ui/icons/lucide";
+import { EXAM_AREA_VIEWS, ExamAreaSwitch } from "../sharing/ExamAreaSwitch";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 
@@ -49,6 +50,7 @@ export function LiveExamListPage() {
           {items.length ? compose : null}
         </div>
       </header>
+      <ExamAreaSwitch current={EXAM_AREA_VIEWS.MINE} />
       {exams.error ? (
         <div role="alert" className="flex flex-col items-start gap-2 rounded-control bg-danger-subtle p-3">
           <p className="text-sm text-danger">
