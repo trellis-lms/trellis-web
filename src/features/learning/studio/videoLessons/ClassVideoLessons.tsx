@@ -14,7 +14,7 @@ export function ClassVideoLessons({ cohortId }: { cohortId: string }) {
   const rows = assignmentsForCohort(model, cohortId).flatMap((assignment) => {
     const lesson = assignedLesson(model, assignment);
     if (!lesson) return [];
-    const roster = assignmentRoster(model, assignment, lesson, classNow).filter(
+    const roster = assignmentRoster(model, assignment, lesson, assignment.cancelledAt ?? classNow).filter(
       (row) => row.cohort.id === cohortId,
     );
     return [
@@ -23,6 +23,7 @@ export function ClassVideoLessons({ cohortId }: { cohortId: string }) {
         lessonId: lesson.id,
         title: lesson.title,
         dueAt: assignment.dueAt,
+        isCancelled: Boolean(assignment.cancelledAt),
         done: roster.filter((row) => row.state === STATE.COMPLETED).length,
         total: roster.length,
       },

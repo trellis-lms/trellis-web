@@ -39,7 +39,11 @@ export function LiveLessonDetail({ lessonId, opensAssign }: Props) {
       />
     );
   const { id, saved, draft, updatedAt } = lesson.data;
-  const current = assignments.data.find((item) => item.id === pickedId) ?? assignments.data[0];
+  // A cancelled assignment stays in the picker but is not what the page opens on.
+  const current =
+    assignments.data.find((item) => item.id === pickedId) ??
+    assignments.data.find((item) => !item.cancelledAt) ??
+    assignments.data[0];
   const header = {
     ...toLessonDraft(content),
     id,

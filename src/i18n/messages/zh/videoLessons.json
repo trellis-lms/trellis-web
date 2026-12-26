@@ -271,14 +271,15 @@
     "failure": "保存失败。你的修改已保留，请重试。",
     "notSaved": "请先保存课程再布置。",
     "embedRefused": "视频作者不允许在其他网站播放，因此无法布置。",
-    "classArchived": "所选班级中有已归档的班级，无法布置。",
+    "classArchived": "班级已归档，无法执行此操作。",
     "alreadyGiven": "已有班级正在学习此课程。",
     "alreadyGivenTo": "{classes} 正在学习此课程，截止时间 {due}。请取消选择该班级，或在截止后再布置。",
     "quizNotUsable": "所选考试已不适用于所有班级，请重新选择。",
     "notOpen": "此课程尚未开放。",
     "allFinished": "所有学生都已完成，无需提醒。",
     "studentFinished": "有学生刚刚完成。请刷新列表后再提醒。",
-    "studentGone": "有学生已不在班级中。请刷新列表后再提醒。"
+    "studentGone": "有学生已不在班级中。请刷新列表后再提醒。",
+    "cancelled": "这项作业已取消。"
   },
   "assign": {
     "title": "布置课程",
@@ -418,12 +419,17 @@
       "clear": "清除筛选",
       "done": "查看结果",
       "noMatch": "没有符合筛选条件的学生。"
-    }
+    },
+    "cancelled": "已取消",
+    "cancelledNote": "学生已看不到这项作业。数据保持取消时的状态。",
+    "cancelledOption": "{name} · 已取消"
   },
   "student": {
     "playerLabel": "课程视频",
     "notFoundTitle": "找不到视频课",
     "notFoundNote": "该课不存在，或没有布置给你的班级。",
+    "cancelledTitle": "老师已取消这项作业",
+    "cancelledNote": "你不用再完成它了。已保存的词汇和连续学习天数会保留。",
     "toAssignments": "我的作业",
     "size": "{count} 句",
     "minutes": "约 {minutes} 分钟",
@@ -514,7 +520,8 @@
     "due": "截止 {date}",
     "completed": "{done}/{total} 人已完成",
     "empty": "这个班级还没有视频课。",
-    "emptyAction": "前往视频课"
+    "emptyAction": "前往视频课",
+    "cancelled": "已取消"
   },
   "classCards": {
     "title": "班级单词卡",
@@ -542,5 +549,20 @@
     "loadFailed": "暂时无法加载",
     "retry": "重试",
     "someone": "学生"
+  },
+  "manage": {
+    "changeDue": "修改截止时间",
+    "cancelAssignment": "取消作业",
+    "keep": "保持不变",
+    "dueTitle": "修改截止时间",
+    "newDue": "新的截止时间",
+    "dueNote": "所有学生（包括已完成的学生）都按新的截止时间判断是否迟交。学生会收到通知。",
+    "saveDue": "保存",
+    "dueDone": "截止时间已修改",
+    "dueBeforeOpening": "截止时间必须晚于开放时间。",
+    "duePassed": "截止时间必须是将来的时间。",
+    "cancelTitle": "取消这项作业？",
+    "cancelNote": "{students} 名学生中有 {started} 名已开始。取消后他们无法再打开。你仍可查看进度，他们的复习卡片和连续学习天数会保留。此操作无法撤销。",
+    "cancelDone": "作业已取消"
   }
 }

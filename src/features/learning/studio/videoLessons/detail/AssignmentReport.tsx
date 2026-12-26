@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Badge } from "@astryxdesign/core/Badge";
 import { Selector } from "@astryxdesign/core/Selector";
 import type { Locale } from "@/i18n/routing";
 import type { VideoStep } from "@/entities/instructor/videoLessons/videoLessons.constants";
@@ -12,7 +13,7 @@ import { AssignmentTiles, type AssignmentFigures } from "./AssignmentTiles";
 import { LessonSentences, LessonVocabulary } from "./LessonContent";
 import { WeakSentencesPanel } from "./WeakSentencesPanel";
 
-type AssignmentChoice = { id: string; dueAt: string; classNames: readonly string[] };
+type AssignmentChoice = { id: string; dueAt: string; classNames: readonly string[]; isCancelled?: boolean };
 
 type Props = {
   assignment: AssignmentChoice & { opensAt: string; steps: readonly VideoStep[] };
@@ -29,6 +30,8 @@ type Props = {
   /** Absent where nobody counts who saved which word. */
   savedCounts?: ReadonlyMap<string, number>;
   roster: ReactNode;
+  /** What can still be changed about the assignment. */
+  actions?: ReactNode;
 };
 
 /** How the class is doing on one assignment: who to remind and which sentences to teach again. */
@@ -43,6 +46,7 @@ export function AssignmentReport({
   sentences,
   savedCounts,
   roster,
+  actions,
 }: Props) {
   const t = useTranslations("videoLessons.detail"),
     tSteps = useTranslations("videoLessons.steps"),
@@ -52,18 +56,24 @@ export function AssignmentReport({
     <>
       <div className="flex min-w-0 flex-col gap-3 pt-2 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold break-words">{formatList(assignment.classNames, locale)}</h2>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h2 className="text-lg font-semibold break-words">{formatList(assignment.classNames, locale)}</h2>
+            {assignment.isCancelled ? <Badge variant="neutral" label={t("cancelled")} /> : null}
+          </div>
           <p className="mt-1 text-sm text-fg-muted">
-            {t("window", {
-              opens: formatDateTime(assignment.opensAt, locale),
-              due: formatDateTime(assignment.dueAt, locale),
-              left: timeLeft(assignment.dueAt, now),
-            })}
+            {assignment.isCancelled
+              ? t("cancelledNote")
+              : t("window", {
+                  opens: formatDateTime(assignment.opensAt, locale),
+                  due: formatDateTime(assignment.dueAt, locale),
+                  left: timeLeft(assignment.dueAt, now),
+                })}
           </p>
           <p className="mt-1 text-sm text-fg-muted">
             {assignment.steps.map((step) => tSteps(`${step}.title`)).join(" · ")}
           </p>
           {isPinned ? <p className="mt-1 text-sm text-fg-muted">{t("pinnedNote")}</p> : null}
+          {actions ? <div className="mt-3">{actions}</div> : null}
         </div>
         {choices.length > 1 ? (
           <div className="w-full md:w-80">
@@ -73,7 +83,7 @@ export function AssignmentReport({
               onChange={onPick}
               options={choices.map((item) => ({
                 value: item.id,
-                label: t("assignmentOption", {
+                label: t(item.isCancelled ? "cancelledOption" : "assignmentOption", {
                   name: formatList(item.classNames, locale),
                   due: formatDateTime(item.dueAt, locale),
                 }),

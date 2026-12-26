@@ -19,6 +19,7 @@ import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
+import { CancelledLesson } from "./CancelledLesson";
 import { LessonWorkspace } from "./LessonWorkspace";
 
 /** A video lesson of the sample store. */
@@ -42,6 +43,8 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
         actions={<Button variant="secondary" label={t("toAssignments")} href={LEARNING_ROUTES.assignments} />}
       />
     );
+
+  if (assignment.cancelledAt) return <CancelledLesson />;
 
   const progress = progressOf(preview.model, assignment.id, learnerId);
   const isStepsComplete = isAssignmentComplete(assignment, lesson, progress);

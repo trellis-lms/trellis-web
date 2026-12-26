@@ -35,13 +35,14 @@ export function LiveClassVideoLessons({ classId }: { classId: string }) {
   return (
     <>
       <ClassVideoList
-        rows={items.map(({ id, lessonId, title, dueAt, completed, students }) => ({
+        rows={items.map(({ id, lessonId, title, dueAt, completed, students, cancelledAt }) => ({
           id,
           lessonId,
           title,
           dueAt,
           done: completed,
           total: students,
+          isCancelled: Boolean(cancelledAt),
         }))}
       />
       <CursorPager pager={pager} />

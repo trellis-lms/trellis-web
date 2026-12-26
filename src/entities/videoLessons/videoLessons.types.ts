@@ -21,6 +21,7 @@ export type RosterQuery = { q?: string | undefined; status?: WireRosterStatus | 
 export type AssignmentStudentDto = Schemas["AssignmentStudentView"];
 export type SentenceProgressDto = Schemas["SentenceProgressView"];
 export type AssignVideoLessonBody = Schemas["AssignVideoLessonRequest"];
+export type ChangeDueBody = Schemas["ChangeVideoAssignmentDueRequest"];
 export type RemindBody = Schemas["RemindVideoAssignmentRequest"];
 export type ReminderDto = Schemas["CreatedAssignmentReminderView"];
 export type MyVideoAssignmentDto = Schemas["MyVideoAssignmentView"];

@@ -128,7 +128,7 @@ export function lessonListItems(model: InstructorModel, ownerId: string, nowIso:
     .filter((lesson) => lesson.ownerId === ownerId)
     .map((lesson) => {
       const assignments = model.videoAssignments
-        .filter((item) => item.lessonId === lesson.id)
+        .filter((item) => item.lessonId === lesson.id && !item.cancelledAt)
         .toSorted((a, b) => Date.parse(a.dueAt) - Date.parse(b.dueAt));
       const running = assignments.filter((item) => Date.parse(item.dueAt) >= now);
       const current = running[0] ?? assignments.at(-1);

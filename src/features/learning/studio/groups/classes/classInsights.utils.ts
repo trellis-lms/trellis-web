@@ -48,7 +48,9 @@ export function classInsights(model: InstructorModel, group: TeachingCohort, now
   const videoRows = assignmentsForCohort(model, group.id).flatMap((assignment) => {
     const lesson = assignedLesson(model, assignment);
     // An assignment that has not opened yet asks for nothing, as an exam round does before it is given.
-    return lesson && assignment.opensAt <= now ? assignmentStandings(model, assignment, lesson, now) : [];
+    return lesson && !assignment.cancelledAt && assignment.opensAt <= now
+      ? assignmentStandings(model, assignment, lesson, now)
+      : [];
   });
   const members: MemberInsight[] = group.members.map((member) => {
     const records = sessions.flatMap((session) => {

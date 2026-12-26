@@ -25,6 +25,7 @@ import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { formatDate, formatDateTime } from "@/shared/lib/format";
 import { RemindDialog } from "../../shared/reminders/RemindDialog";
 import { AssignmentReport } from "../detail/AssignmentReport";
+import { LiveAssignmentActions } from "./LiveAssignmentActions";
 import { RosterView } from "../detail/RosterView";
 import { LessonQueryState } from "./LessonQueryState";
 import { LiveStudentDrawer } from "./LiveStudentDrawer";
@@ -37,9 +38,10 @@ type Props = {
   onPick: (id: string) => void;
 };
 
-const toChoice = ({ id, dueAt, classes }: VideoAssignmentDto) => ({
+const toChoice = ({ id, dueAt, classes, cancelledAt }: VideoAssignmentDto) => ({
   id,
   dueAt,
+  isCancelled: Boolean(cancelledAt),
   classNames: classes.map((item) => item.name),
 });
 
@@ -69,7 +71,9 @@ export function LiveAssignmentReport({ assignment, assignments, onPick }: Props)
   const nameOf = (student: RosterStudentDto) => student.name ?? tLive("someone");
   // Nobody can work on it before it opens; the server counts who else a reminder reaches.
   const isOpen = Date.parse(assignment.opensAt) <= Date.parse(now);
-  const toRemind = isOpen ? rosterCounts.remindable : 0;
+  // An assignment of archived classes only is history: nothing changes and nobody is reminded.
+  const isChangeable = !assignment.cancelledAt && !assignment.classes.every((item) => item.archived);
+  const toRemind = isOpen && isChangeable ? rosterCounts.remindable : 0;
   const page = rows ?? [];
   const open = page.find((student) => student.studentId === openId);
   const isFiltered = Boolean(shownQuery.q || shownQuery.status);
@@ -92,6 +96,7 @@ export function LiveAssignmentReport({ assignment, assignments, onPick }: Props)
           steps: assignment.steps.map(toStep),
         }}
         choices={assignments.map(toChoice)}
+        actions={isChangeable ? <LiveAssignmentActions assignment={assignment} /> : undefined}
         onPick={onPick}
         now={now}
         lesson={lesson}

@@ -8,6 +8,8 @@ import type { InboxItem } from "@/entities/instructor/inbox/inbox.types";
 import { formatTimeAgo } from "@/shared/lib/format";
 import {
   Bell,
+  CalendarClock,
+  CircleSlash,
   CircleCheck,
   FileText,
   Gamepad2,
@@ -28,6 +30,8 @@ const KIND_LOOK: Record<InboxKind, { icon: typeof FileText; tile: string; ink: s
   [INBOX_KINDS.REMINDER]: { icon: Bell, tile: "bg-tint-amber", ink: "text-warning" },
   [INBOX_KINDS.LIVE_CHALLENGE]: { icon: Gamepad2, tile: "bg-tint-amber", ink: "text-warning" },
   [INBOX_KINDS.CLASS_POST]: { icon: Newspaper, tile: "bg-info-subtle", ink: "text-info" },
+  [INBOX_KINDS.DUE_DATE_CHANGED]: { icon: CalendarClock, tile: "bg-info-subtle", ink: "text-info" },
+  [INBOX_KINDS.ASSIGNMENT_CANCELLED]: { icon: CircleSlash, tile: "bg-tint-rose", ink: "text-fg" },
   [INBOX_KINDS.NEW_MESSAGE]: { icon: MessageSquare, tile: "bg-info-subtle", ink: "text-info" },
   [INBOX_KINDS.NOTICE]: { icon: Megaphone, tile: "bg-tint-rose", ink: "text-fg" },
   [INBOX_KINDS.OTHER]: { icon: Bell, tile: "bg-info-subtle", ink: "text-info" },

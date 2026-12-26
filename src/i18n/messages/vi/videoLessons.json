@@ -271,14 +271,15 @@
     "failure": "Lưu không thành công. Nội dung bạn nhập vẫn còn; hãy thử lại.",
     "notSaved": "Hãy lưu bài học trước khi giao.",
     "embedRefused": "Chủ video không cho phát ở trang khác nên không giao được bài này.",
-    "classArchived": "Có lớp đã lưu trữ nên không giao được.",
+    "classArchived": "Lớp đã lưu trữ nên không thực hiện được.",
     "alreadyGiven": "Có lớp đang làm bài này rồi.",
     "alreadyGivenTo": "{classes} đang làm bài này, hạn {due}. Bỏ chọn lớp đó hoặc chờ qua hạn rồi giao lại.",
     "quizNotUsable": "Bài thi đã chọn không còn dùng được cho mọi lớp. Hãy chọn lại.",
     "notOpen": "Bài này chưa mở.",
     "allFinished": "Mọi học sinh đã làm xong nên không cần nhắc.",
     "studentFinished": "Có học sinh vừa làm xong. Tải lại danh sách rồi nhắc lại.",
-    "studentGone": "Có học sinh không còn trong lớp. Tải lại danh sách rồi nhắc lại."
+    "studentGone": "Có học sinh không còn trong lớp. Tải lại danh sách rồi nhắc lại.",
+    "cancelled": "Bài giao này đã bị huỷ."
   },
   "assign": {
     "title": "Giao bài học",
@@ -418,12 +419,17 @@
       "clear": "Xóa bộ lọc",
       "done": "Xem kết quả",
       "noMatch": "Không có học sinh nào khớp với bộ lọc."
-    }
+    },
+    "cancelled": "Đã huỷ",
+    "cancelledNote": "Học sinh không còn bài này. Số liệu giữ nguyên như lúc huỷ.",
+    "cancelledOption": "{name} · đã huỷ"
   },
   "student": {
     "playerLabel": "Video bài học",
     "notFoundTitle": "Không tìm thấy bài học video",
     "notFoundNote": "Bài học này không tồn tại hoặc không được giao cho lớp của bạn.",
+    "cancelledTitle": "Bài này đã bị giáo viên hủy",
+    "cancelledNote": "Bạn không cần làm bài này nữa. Từ vựng đã lưu và chuỗi ngày học của bạn vẫn còn.",
     "toAssignments": "Bài được giao",
     "size": "{count} câu",
     "minutes": "khoảng {minutes} phút",
@@ -514,7 +520,8 @@
     "due": "Hạn {date}",
     "completed": "{done}/{total} hoàn thành",
     "empty": "Lớp này chưa có bài học video nào.",
-    "emptyAction": "Đến trang bài học video"
+    "emptyAction": "Đến trang bài học video",
+    "cancelled": "Đã huỷ"
   },
   "classCards": {
     "title": "Thẻ ôn của lớp",
@@ -542,5 +549,20 @@
     "loadFailed": "Chưa tải được dữ liệu",
     "retry": "Thử lại",
     "someone": "Học sinh"
+  },
+  "manage": {
+    "changeDue": "Đổi hạn nộp",
+    "cancelAssignment": "Huỷ bài đã giao",
+    "keep": "Giữ nguyên",
+    "dueTitle": "Đổi hạn nộp",
+    "newDue": "Hạn nộp mới",
+    "dueNote": "Đúng hạn hay trễ được tính theo hạn mới cho tất cả, kể cả học sinh đã làm xong. Học sinh sẽ được thông báo.",
+    "saveDue": "Lưu hạn mới",
+    "dueDone": "Đã đổi hạn nộp",
+    "dueBeforeOpening": "Hạn nộp phải sau giờ mở bài.",
+    "duePassed": "Hạn nộp phải ở tương lai.",
+    "cancelTitle": "Huỷ bài đã giao?",
+    "cancelNote": "{started}/{students} học sinh đã bắt đầu làm. Các em sẽ không mở được bài nữa. Bạn vẫn xem được tiến độ, thẻ ôn và chuỗi ngày học của các em được giữ lại. Không thể hoàn tác.",
+    "cancelDone": "Đã huỷ bài giao"
   }
 }

@@ -7,6 +7,8 @@ import type { InboxEntry, InboxItemDto, InboxUnreadCount } from "./inbox.types";
 /** Where an item points. The web owns its routes, so the API sends only a target type and id. */
 function targetHref(item: InboxItemDto, kind: InboxKind, fallbackHref: string): string {
   if (kind === INBOX_KINDS.OTHER) return fallbackHref;
+  // What was cancelled can no longer be opened; the list is where the student looks next.
+  if (kind === INBOX_KINDS.ASSIGNMENT_CANCELLED) return LEARNING_ROUTES.assignments;
   switch (item.targetType) {
     case "CLASS":
       return STUDIO_ROUTES.studioCohort(item.targetId);

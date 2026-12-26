@@ -1,3 +1,6 @@
+/** The code a student gets for an assignment their teacher took back. */
+export const VIDEO_ASSIGNMENT_CANCELLED = "VIDEO_ASSIGNMENT_CANCELLED";
+
 export const VIDEO_LESSONS_API = {
   LESSONS: "/api/video-lessons",
   TOTALS: "/api/video-lessons/totals",
@@ -12,6 +15,8 @@ export const VIDEO_LESSONS_API = {
   STUDENTS: "/api/video-assignments/:id/students",
   STUDENT: "/api/video-assignments/:id/students/:studentId",
   REMINDERS: "/api/video-assignments/:id/reminders",
+  DUE_DATE: "/api/video-assignments/:id/due-date",
+  CANCEL: "/api/video-assignments/:id/cancel",
   MINE: "/api/me/video-assignments/:id",
   MY_WATCHED: "/api/me/video-assignments/:id/sentences/:cueIndex/watched",
   MY_ANSWERS: "/api/me/video-assignments/:id/sentences/:cueIndex/answers",
@@ -44,6 +49,8 @@ export const VIDEO_LESSON_ERROR_MESSAGES = {
   VIDEO_ASSIGNMENT_ALREADY_GIVEN: "videoLessons.errors.alreadyGiven",
   VIDEO_ASSIGNMENT_QUIZ_NOT_FOUND: "videoLessons.errors.quizNotUsable",
   VIDEO_ASSIGNMENT_QUIZ_NOT_USABLE: "videoLessons.errors.quizNotUsable",
+  VIDEO_ASSIGNMENT_CANCELLED: "videoLessons.errors.cancelled",
+  VIDEO_ASSIGNMENT_CHANGED: "videoLessons.errors.conflict",
   VIDEO_ASSIGNMENT_NOT_OPEN: "videoLessons.errors.notOpen",
   VIDEO_ASSIGNMENT_ALL_FINISHED: "videoLessons.errors.allFinished",
   VIDEO_ASSIGNMENT_STUDENT_FINISHED: "videoLessons.errors.studentFinished",

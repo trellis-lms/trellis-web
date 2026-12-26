@@ -20,6 +20,7 @@ import { EXERCISE_CONTEXTS, EXERCISE_KINDS } from "@/entities/learning/videoPrac
 import { recordExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.preview";
 import { practiceSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import { changeAssignment, isOfArchivedClassesOnly } from "./videoLessons.changes";
 import {
   assignedLesson,
   contentOf,
@@ -124,6 +125,8 @@ function remind(
     (item) => item.id === command.assignmentId && item.lessonId === lesson.id,
   );
   if (!assignment) return { ok: false, error: E.NOT_FOUND };
+  if (assignment.cancelledAt || isOfArchivedClassesOnly(model, assignment))
+    return { ok: false, error: E.CONFLICT };
   const text = command.text.trim();
   const reachable = new Set(
     model.teachingCohorts
@@ -200,6 +203,8 @@ export function applyVideoLessonCommand(
   }
   if (command.kind === A.SAVE) return saveLesson(model, lesson, command.content, now);
   if (command.kind === A.REMIND) return remind(model, lesson, command, now);
+  if (command.kind === A.CHANGE_DUE || command.kind === A.CANCEL)
+    return changeAssignment(model, lesson, command, now);
   if (lesson.isDraft) return { ok: false, error: E.REQUIRED };
   const owned = new Set(
     model.teachingCohorts
@@ -219,6 +224,7 @@ export function applyVideoLessonCommand(
   if (due <= opens) return { ok: false, error: E.DURATION };
   const isOpenFor = (item: VideoAssignment) =>
     item.lessonId === lesson.id &&
+    !item.cancelledAt &&
     Date.parse(item.dueAt) > Date.parse(now) &&
     item.cohortIds.some((id) => command.cohortIds.includes(id));
   if (model.videoAssignments.some(isOpenFor)) return { ok: false, error: VIDEO_LESSON_ERRORS.ALREADY_GIVEN };
@@ -279,6 +285,7 @@ export function applyVideoProgress(
   );
   // Another student's assignment reads as missing, the same answer the backend gives.
   if (!member) return { ok: false, error: E.NOT_FOUND };
+  if (assignment.cancelledAt) return { ok: false, error: E.CONFLICT };
   if (Date.parse(now) < Date.parse(assignment.opensAt)) return { ok: false, error: E.FORBIDDEN };
   const isKeyCue = (index: number) => lesson.keyCueIndexes.includes(index);
   const current: VideoProgress = progressOf(model, assignment.id, learnerId) ?? {

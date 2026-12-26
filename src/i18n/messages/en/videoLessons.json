@@ -271,14 +271,15 @@
     "failure": "Saving failed. Your changes are kept; try again.",
     "notSaved": "Save the lesson before you assign it.",
     "embedRefused": "The owner does not let this video play on other sites, so it cannot be assigned.",
-    "classArchived": "One of the classes is archived, so the lesson cannot be assigned to it.",
+    "classArchived": "The class is archived, so this cannot be done.",
     "alreadyGiven": "A class is already working on this lesson.",
     "alreadyGivenTo": "{classes} already has this lesson, due {due}. Leave that class out, or assign it again after the due date.",
     "quizNotUsable": "The exam you chose no longer works for every class. Choose again.",
     "notOpen": "This lesson is not open yet.",
     "allFinished": "Every student has finished, so there is nobody to remind.",
     "studentFinished": "A student has just finished. Reload the list and remind again.",
-    "studentGone": "A student is no longer in the class. Reload the list and remind again."
+    "studentGone": "A student is no longer in the class. Reload the list and remind again.",
+    "cancelled": "This assignment was cancelled."
   },
   "assign": {
     "title": "Assign the lesson",
@@ -418,12 +419,17 @@
       "clear": "Clear filters",
       "done": "Show results",
       "noMatch": "No student matches these filters."
-    }
+    },
+    "cancelled": "Cancelled",
+    "cancelledNote": "Students no longer have this assignment. The figures are as they were when it was cancelled.",
+    "cancelledOption": "{name} · cancelled"
   },
   "student": {
     "playerLabel": "Lesson video",
     "notFoundTitle": "Video lesson not found",
     "notFoundNote": "This lesson does not exist or was not given to your class.",
+    "cancelledTitle": "Your teacher cancelled this lesson",
+    "cancelledNote": "You no longer need to do it. The words you saved and your study streak are kept.",
     "toAssignments": "Assignments",
     "size": "{count, plural, one {# sentence} other {# sentences}}",
     "minutes": "about {minutes} min",
@@ -514,7 +520,8 @@
     "due": "Due {date}",
     "completed": "{done}/{total} finished",
     "empty": "No video lesson for this class yet.",
-    "emptyAction": "Go to video lessons"
+    "emptyAction": "Go to video lessons",
+    "cancelled": "Cancelled"
   },
   "classCards": {
     "title": "Class flashcards",
@@ -542,5 +549,20 @@
     "loadFailed": "This could not be loaded",
     "retry": "Try again",
     "someone": "Student"
+  },
+  "manage": {
+    "changeDue": "Change due date",
+    "cancelAssignment": "Cancel assignment",
+    "keep": "Keep as it is",
+    "dueTitle": "Change the due date",
+    "newDue": "New due date",
+    "dueNote": "Late and on time are counted from the new date for everyone, including students who have finished. Students are told.",
+    "saveDue": "Save date",
+    "dueDone": "Due date changed",
+    "dueBeforeOpening": "The due date must come after the opening time.",
+    "duePassed": "The due date must be in the future.",
+    "cancelTitle": "Cancel this assignment?",
+    "cancelNote": "{started} of {students} students have started. They can no longer open it. You still see their progress, and their review cards and streak stay. This cannot be undone.",
+    "cancelDone": "Assignment cancelled"
   }
 }

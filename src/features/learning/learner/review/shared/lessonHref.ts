@@ -9,6 +9,7 @@ export function lessonHref(model: InstructorModel, learnerId: string, source: Re
   const assignment = model.videoAssignments.find(
     (item) =>
       item.lessonId === lessonId &&
+      !item.cancelledAt &&
       model.teachingCohorts.some(
         (cohort) =>
           item.cohortIds.includes(cohort.id) && cohort.members.some((member) => member.id === learnerId),

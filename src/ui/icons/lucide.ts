@@ -42,6 +42,7 @@ export {
   CircleDot,
   CircleHelp,
   CircleMinus,
+  CircleSlash,
   CirclePlay,
   CircleUserRound,
   CircleX,

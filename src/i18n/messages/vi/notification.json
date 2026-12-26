@@ -49,7 +49,9 @@
       "notice": "Thông báo chung: {subject}",
       "other": "Bạn có thông báo mới: {subject}",
       "liveChallenge": "Phòng thi trực tiếp đang mở: {subject}",
-      "classPost": "Bài đăng mới của lớp: {subject}"
+      "classPost": "Bài đăng mới của lớp: {subject}",
+      "dueDateChanged": "Đổi hạn nộp: {subject}",
+      "assignmentCancelled": "Bài đã bị huỷ: {subject}"
     },
     "readLabel": "Trạng thái đọc",
     "kindLabel": "Loại thông báo",
@@ -68,7 +70,9 @@
       "notice": "Thông báo chung",
       "other": "Thông báo khác",
       "liveChallenge": "Thi đua trực tiếp",
-      "classPost": "Bài đăng của lớp"
+      "classPost": "Bài đăng của lớp",
+      "dueDateChanged": "Đổi hạn nộp",
+      "assignmentCancelled": "Bài bị huỷ"
     },
     "groups": {
       "today": "Hôm nay",

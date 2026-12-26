@@ -114,7 +114,7 @@ function Editor({ lesson, initial, onReload }: Props) {
     [DRAFT_PHASES.IDLE]: savedAt ? t("savedAt", { time: formatTime(savedAt, locale) }) : t("noChanges"),
   }[phase];
   const working = (assignments.data ?? [])
-    .filter((item) => Date.parse(item.dueAt) > openedAt)
+    .filter((item) => !item.cancelledAt && Date.parse(item.dueAt) > openedAt)
     .reduce((sum, item) => sum + item.students - item.completed, 0);
 
   return (

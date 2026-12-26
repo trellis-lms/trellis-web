@@ -125,6 +125,32 @@ export function studentInbox(
       context: result.className,
     };
   });
+  // Changes of the video lessons the student's classes were given; a cancelled one keeps its opening notice.
+  const lessonNews = model.videoAssignments.flatMap((assignment) => {
+    const cohort = model.teachingCohorts.find(
+      (item) => assignment.cohortIds.includes(item.id) && item.members.some((m) => m.id === studentId),
+    );
+    if (!cohort) return [];
+    const href = LEARNING_ROUTES.videoAssignment(assignment.id),
+      subject = assignedLesson(model, assignment)?.title ?? "",
+      context = cohort.name;
+    const item = (kind: InboxItem["kind"], at: string, to: string = href): InboxItem => ({
+      id: itemId(kind, kind === INBOX_KINDS.ROUND_OPENED ? assignment.id : `${assignment.id}:${at}`),
+      kind,
+      at,
+      href: to,
+      subject,
+      context,
+    });
+    const { opensAt, cancelledAt, dueChangedAt } = assignment;
+    return [
+      ...(cancelledAt && opensAt <= cancelledAt ? [item(INBOX_KINDS.ROUND_OPENED, opensAt)] : []),
+      ...(cancelledAt
+        ? [item(INBOX_KINDS.ASSIGNMENT_CANCELLED, cancelledAt, LEARNING_ROUTES.assignments)]
+        : []),
+      ...(dueChangedAt ? [item(INBOX_KINDS.DUE_DATE_CHANGED, dueChangedAt)] : []),
+    ];
+  });
   const reminders = [
     ...model.videoAssignments.flatMap((assignment) =>
       reminderItems(assignment, studentId, nowIso, {
@@ -149,9 +175,14 @@ export function studentInbox(
       subject: post.title,
       context: post.className,
     }));
-  return [...opened, ...released, ...reminders, ...posts, ...messageItems(model, studentId)].sort(
-    newestFirst,
-  );
+  return [
+    ...opened,
+    ...lessonNews,
+    ...released,
+    ...reminders,
+    ...posts,
+    ...messageItems(model, studentId),
+  ].sort(newestFirst);
 }
 
 export function unreadIds(
