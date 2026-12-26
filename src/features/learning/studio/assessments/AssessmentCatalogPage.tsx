@@ -24,6 +24,7 @@ import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext
 import { AttentionStrip } from "./catalog/AttentionStrip";
 import { ExamCard } from "./catalog/ExamCard";
 import { ExamRoundsList, ROUND_FOCUS } from "./catalog/ExamRoundsList";
+import { EXAM_AREA_VIEWS, ExamAreaSwitch } from "./sharing/ExamAreaSwitch";
 import { teacherExams } from "./catalog/examCatalog.utils";
 
 const ExamFromBankDialog = dynamic(() =>
@@ -83,6 +84,8 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
           </div>
         ) : null}
       </header>
+
+      <ExamAreaSwitch current={EXAM_AREA_VIEWS.MINE} />
 
       {forClass ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface-sunken p-4">

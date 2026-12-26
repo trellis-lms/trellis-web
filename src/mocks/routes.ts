@@ -11,6 +11,7 @@ import { mediaRoutes } from "./media.handlers";
 import { notificationRoutes } from "./notification.handlers";
 import { practiceSetRoutes } from "./practiceSets.handlers";
 import { publicVideoRoutes } from "./publicVideos.handlers";
+import { questionSetSharingRoutes } from "./questionSetSharing.handlers";
 import type { MockRoute } from "./router";
 import { videoRoutes } from "./video.handlers";
 import { videoLibraryRoutes } from "./videoLibrary.handlers";
@@ -27,7 +28,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
   // No HTTP handlers: the mocked inbox is derived from the sample store (entities/instructor/inbox).
   [MOCK_DOMAIN.INBOX]: [],
-  [MOCK_DOMAIN.ASSESSMENT]: [],
+  [MOCK_DOMAIN.ASSESSMENT]: questionSetSharingRoutes,
   [MOCK_DOMAIN.CAPTION_SOURCES]: captionSourceRoutes,
   // No HTTP handlers either: mocked classes live in the sample store the class screens read.
   [MOCK_DOMAIN.CLASSES]: [],

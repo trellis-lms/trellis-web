@@ -14,6 +14,8 @@ import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ArrowLeft, Copy, Eye, EyeOff, PenLine, Send } from "@/ui/icons/lucide";
+import { copySourceOf } from "./copySource";
+import { ShareExamButton } from "../sharing/ShareExamButton";
 import { PaperQuestionList } from "../detail/PaperQuestionList";
 
 const LiveCopyDialog = dynamic(() => import("./LiveCopyDialog").then((module) => module.LiveCopyDialog));
@@ -104,6 +106,7 @@ export function LiveExamDetailPage({ examId }: { examId: string }) {
             label={tLive("copy.action")}
             onClick={() => setCopying(true)}
           />
+          <ShareExamButton examId={examId} />
         </div>
       </header>
 
@@ -162,7 +165,9 @@ export function LiveExamDetailPage({ examId }: { examId: string }) {
         ))}
       </section>
 
-      {copying ? <LiveCopyDialog source={latest.data} onClose={() => setCopying(false)} /> : null}
+      {copying ? (
+        <LiveCopyDialog source={copySourceOf(latest.data)} onClose={() => setCopying(false)} />
+      ) : null}
     </div>
   );
 }
