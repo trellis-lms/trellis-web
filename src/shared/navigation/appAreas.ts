@@ -247,6 +247,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.CAPTION_SOURCES,
           },
           {
+            labelKey: "adminVideos",
+            href: ADMIN_ROUTES.videos,
+            icon: "clapperboard",
+            permission: PERMISSIONS.PUBLIC_VIDEO_MODERATE,
+            mockDomain: MOCK_DOMAIN.VIDEO,
+          },
+          {
             labelKey: "adminAudit",
             href: ADMIN_ROUTES.audit,
             icon: "history",
@@ -311,3 +318,6 @@ export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
   STUDIO_ROUTES.studioAssessmentFromText,
   `${LEARNING_ROUTES.practice}/`,
 ];
+
+/** Lists that sit under a focus prefix and keep the ordinary shell. */
+export const FOCUS_EXEMPT_PATHS: readonly string[] = [VIDEO_STUDY_ROUTES.publicList];

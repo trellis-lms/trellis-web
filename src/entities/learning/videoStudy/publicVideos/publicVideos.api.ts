@@ -1,0 +1,22 @@
+import { get, put } from "@/shared/api/http";
+import type { components, operations } from "@/shared/api/generated/openapi";
+import { PUBLIC_VIDEO_PATHS } from "./publicVideos.constants";
+
+export type PublicVideo = components["schemas"]["PublicVideoView"];
+export type PublicVideoPage = components["schemas"]["PublicVideoPageView"];
+export type PublicVideoFacets = components["schemas"]["PublicVideoFacetsView"];
+export type FacetCount = components["schemas"]["FacetCountView"];
+export type HiddenVideo = components["schemas"]["HiddenVideoView"];
+export type HiddenVideoPage = components["schemas"]["HiddenVideoPageView"];
+export type VisibilityBody = components["schemas"]["SetVideoVisibilityRequest"];
+export type VideoVisibility = components["schemas"]["VideoVisibilityView"];
+export type PublicVideoParams = NonNullable<operations["listPublicVideos"]["parameters"]["query"]>;
+
+export const publicVideosApi = {
+  list: (query: PublicVideoParams, signal?: AbortSignal) =>
+    get<PublicVideoPage>(PUBLIC_VIDEO_PATHS.LIST, { params: query, signal }),
+  hidden: (page: number, size: number, signal?: AbortSignal) =>
+    get<HiddenVideoPage>(PUBLIC_VIDEO_PATHS.HIDDEN, { params: { page, size }, signal }),
+  setVisibility: (videoId: string, body: VisibilityBody) =>
+    put<VideoVisibility>(PUBLIC_VIDEO_PATHS.VISIBILITY, body, { pathParams: { videoId } }),
+};

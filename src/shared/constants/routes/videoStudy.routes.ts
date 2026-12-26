@@ -18,6 +18,7 @@ export type VideoStudyView = (typeof VIDEO_STUDY_VIEWS)[keyof typeof VIDEO_STUDY
 /** Focus-mode routes for studying a YouTube video; behind `(protected)`, keeping `/video` for CSP. */
 export const VIDEO_STUDY_ROUTES = {
   library: "/video",
+  publicList: "/video/public",
   study: (
     videoId: string,
     query?: {

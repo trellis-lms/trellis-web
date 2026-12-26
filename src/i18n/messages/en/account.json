@@ -97,6 +97,10 @@
     "captionKeyManage": {
       "label": "Manage caption accounts",
       "description": "Connect, change and remove the paid accounts used for captions."
+    },
+    "publicVideoModerate": {
+      "label": "Moderate public videos",
+      "description": "Hide videos from the public list and show them again."
     }
   },
   "help": {

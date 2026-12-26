@@ -67,7 +67,8 @@
     "adminFlags": "Bật/tắt tính năng",
     "adminAnnouncements": "Thông báo nền tảng",
     "settings": "Cài đặt",
-    "vocabulary": "Từ vựng"
+    "vocabulary": "Từ vựng",
+    "adminVideos": "Video công khai"
   },
   "groups": {
     "selfStudy": "Tự học",
@@ -82,6 +83,7 @@
   "pages": {
     "notifications": "Thông báo",
     "reviewSession": "Ôn thẻ",
-    "rounds": "Đề đã giao"
+    "rounds": "Đề đã giao",
+    "publicVideos": "Video công khai"
   }
 }

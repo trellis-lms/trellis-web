@@ -29,8 +29,13 @@ import {
   VIDEO_STUDY_LIMITS,
   type FailureCode,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
-import { failureForVideoId, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
+import {
+  failureForVideoId,
+  findVideoFixture,
+  RECENT_VIDEOS,
+} from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { guard } from "./guard";
+import { mockPublicVideos } from "./publicVideos.seed";
 import { json, problem, type MockRoute } from "./router";
 
 const VALIDATION_FAILED = "VALIDATION_FAILED";
@@ -152,6 +157,29 @@ function viewOf(requested: Requested): TranscriptResponse {
   };
 }
 
+/** A public video is already stored: it plays the first sample's captions under its own name. */
+function publicTranscript(id: string | undefined): TranscriptResponse | undefined {
+  const video = mockPublicVideos.find((candidate) => candidate.transcriptId === id);
+  const sample = RECENT_VIDEOS[0] && findVideoFixture(RECENT_VIDEOS[0].videoId);
+  const track = sample?.tracks[0];
+  if (!video || !sample || !track) return undefined;
+  const now = new Date().toISOString();
+  return {
+    id: video.transcriptId,
+    videoId: video.videoId,
+    language: video.language,
+    status: BACKEND_TRANSCRIPT_STATUSES.READY,
+    requestedAt: now,
+    completedAt: now,
+    video: { title: video.title, channelName: video.channelName },
+    track: { kind: video.captionKind, sourceLanguage: video.language },
+    segments: sample.segmentsByTrack[track.id] ?? [],
+    translation: [],
+    availableLanguages: [],
+    availableTranslations: [],
+  };
+}
+
 export const videoRoutes: MockRoute[] = [
   {
     method: HTTP_METHODS.POST,
@@ -183,9 +211,8 @@ export const videoRoutes: MockRoute[] = [
       const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
       if ("error" in auth) return auth.error;
       const found = [...requests.values()].find((candidate) => candidate.id === params.id);
-      return found
-        ? json(viewOf(found))
-        : problem(path, HTTP_STATUS.NOT_FOUND, NOT_FOUND, "No such transcript");
+      const stored = found ? viewOf(found) : publicTranscript(params.id);
+      return stored ? json(stored) : problem(path, HTTP_STATUS.NOT_FOUND, NOT_FOUND, "No such transcript");
     },
   },
   {

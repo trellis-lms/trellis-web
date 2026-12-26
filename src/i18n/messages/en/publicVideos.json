@@ -1,0 +1,88 @@
+{
+  "title": "Public videos",
+  "description": "Videos people have added, grouped by spoken language. The ones most students study come first.",
+  "switch": {
+    "label": "Video area",
+    "mine": "My videos",
+    "public": "Public"
+  },
+  "search": "Search videos",
+  "searchPlaceholder": "Title or channel",
+  "allLanguages": "All languages",
+  "otherLanguage": "Other language",
+  "all": "All",
+  "option": "{label} ({count})",
+  "filters": {
+    "language": "Language",
+    "kind": "Type",
+    "topic": "Topic",
+    "level": "Level",
+    "length": "Length",
+    "captionKind": "Captions"
+  },
+  "filterTitle": "Filter videos",
+  "filterToggle": "Filters ({count})",
+  "filterDone": "Done",
+  "clearFilters": "Clear filters",
+  "kinds": {
+    "TALK": "Talk",
+    "INTERVIEW": "Interview",
+    "NEWS": "News",
+    "VLOG": "Vlog",
+    "LESSON": "Lesson",
+    "STORY": "Story or animation",
+    "SONG": "Song"
+  },
+  "lengths": {
+    "SHORT": "Short (under 4 min)",
+    "MEDIUM": "Medium (4–20 min)",
+    "LONG": "Long (20 min or more)"
+  },
+  "captions": {
+    "MANUAL": "Manual captions",
+    "GENERATED": "Automatic captions"
+  },
+  "learners": "{count, plural, one {# student} other {# students}}",
+  "pagination": "Video pages",
+  "loading": "Loading videos",
+  "loadFailed": "Could not load the videos",
+  "retry": "Try again",
+  "noMatchTitle": "No matching videos",
+  "noMatchNote": "Try another word or remove some filters.",
+  "emptyTitle": "No public videos yet",
+  "emptyNote": "Paste a YouTube link to start studying. Public videos will appear here over time.",
+  "emptyAction": "Paste a video link",
+  "pageGoneTitle": "This page has no videos anymore",
+  "pageGoneNote": "The list has changed.",
+  "firstPage": "Go to the first page",
+  "admin": {
+    "title": "Public videos",
+    "description": "Hide unsuitable videos from the public list, or show them again. Students who already have a video keep it.",
+    "views": "Lists",
+    "listed": "Listed",
+    "hidden": "Hidden",
+    "hide": "Hide",
+    "show": "Show again",
+    "hiddenBadge": "Hidden",
+    "untitled": "Untitled video",
+    "hiddenAt": "Hidden {time}",
+    "reasonShown": "Reason: {reason}",
+    "emptyListedTitle": "No public videos yet",
+    "emptyListedNote": "Videos appear here once someone adds them and they are confirmed public.",
+    "emptyHiddenTitle": "No hidden videos",
+    "emptyHiddenNote": "A video you hide from the listed view appears here.",
+    "dialog": {
+      "hideTitle": "Hide video",
+      "showTitle": "Show video again",
+      "hideNote": "The video leaves the public list.",
+      "showNote": "The video returns to the public list.",
+      "reason": "Reason",
+      "reasonRequired": "Enter a reason.",
+      "cancel": "Cancel",
+      "hide": "Hide video",
+      "show": "Show again",
+      "hiddenDone": "Video hidden",
+      "shownDone": "Video shown again"
+    }
+  }
+}

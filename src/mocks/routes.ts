@@ -10,6 +10,7 @@ import { maintenanceRoutes } from "./maintenance.handlers";
 import { mediaRoutes } from "./media.handlers";
 import { notificationRoutes } from "./notification.handlers";
 import { practiceSetRoutes } from "./practiceSets.handlers";
+import { publicVideoRoutes } from "./publicVideos.handlers";
 import type { MockRoute } from "./router";
 import { videoRoutes } from "./video.handlers";
 import { videoLibraryRoutes } from "./videoLibrary.handlers";
@@ -20,7 +21,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.AUTH]: [...authRoutes, ...authSettingsRoutes],
   [MOCK_DOMAIN.NOTIFICATION]: notificationRoutes,
   [MOCK_DOMAIN.CONFIG]: configRoutes,
-  [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes],
+  [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes, ...publicVideoRoutes],
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
   [MOCK_DOMAIN.AUDIT]: auditRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,

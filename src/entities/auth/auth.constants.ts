@@ -74,6 +74,7 @@ export const PERMISSIONS = {
   TEACH: "course:create",
   CAPTION_SOURCE_MANAGE: "caption-source:manage",
   CAPTION_KEY_MANAGE: "caption-source-key:manage",
+  PUBLIC_VIDEO_MODERATE: "public-video:moderate",
   SETTINGS_READ: "settings:read",
   SETTINGS_WRITE: "settings:write",
   MAINTENANCE_MANAGE: "platform.maintenance:manage",
@@ -95,4 +96,5 @@ export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
   PERMISSIONS.AUDIT_READ,
   PERMISSIONS.MAINTENANCE_MANAGE,
   PERMISSIONS.CAPTION_SOURCE_MANAGE,
+  PERMISSIONS.PUBLIC_VIDEO_MODERATE,
 ];

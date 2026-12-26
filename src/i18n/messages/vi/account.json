@@ -97,6 +97,10 @@
     "captionKeyManage": {
       "label": "Quản lý tài khoản lấy phụ đề",
       "description": "Kết nối, đổi và ngắt tài khoản trả phí dùng để lấy phụ đề."
+    },
+    "publicVideoModerate": {
+      "label": "Quản lý video công khai",
+      "description": "Ẩn video khỏi danh sách công khai và hiện lại."
     }
   },
   "help": {
