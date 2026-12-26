@@ -8,5 +8,6 @@ export const ADMIN_ROUTES = {
   maintenance: "/admin/settings/maintenance",
   audit: "/admin/audit",
   captionSources: "/admin/caption-sources",
+  videos: "/admin/videos",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
 } as const;

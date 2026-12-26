@@ -1,0 +1,88 @@
+{
+  "title": "公开视频",
+  "description": "大家添加的视频，按视频中的语言分组。学习人数最多的排在前面。",
+  "switch": {
+    "label": "视频区",
+    "mine": "我的视频",
+    "public": "公开视频"
+  },
+  "search": "搜索视频",
+  "searchPlaceholder": "标题或频道",
+  "allLanguages": "所有语言",
+  "otherLanguage": "其他语言",
+  "all": "全部",
+  "option": "{label}（{count}）",
+  "filters": {
+    "language": "语言",
+    "kind": "类型",
+    "topic": "主题",
+    "level": "级别",
+    "length": "时长",
+    "captionKind": "字幕"
+  },
+  "filterTitle": "筛选视频",
+  "filterToggle": "筛选（{count}）",
+  "filterDone": "完成",
+  "clearFilters": "清除筛选",
+  "kinds": {
+    "TALK": "演讲",
+    "INTERVIEW": "访谈",
+    "NEWS": "新闻",
+    "VLOG": "Vlog",
+    "LESSON": "课程",
+    "STORY": "故事与动画",
+    "SONG": "歌曲"
+  },
+  "lengths": {
+    "SHORT": "短（4分钟以内）",
+    "MEDIUM": "中（4–20分钟）",
+    "LONG": "长（20分钟及以上）"
+  },
+  "captions": {
+    "MANUAL": "人工字幕",
+    "GENERATED": "自动字幕"
+  },
+  "learners": "{count, plural, other {# 名学生}}",
+  "pagination": "视频分页",
+  "loading": "正在加载视频",
+  "loadFailed": "无法加载视频列表",
+  "retry": "重试",
+  "noMatchTitle": "没有符合条件的视频",
+  "noMatchNote": "换个关键词或减少筛选条件。",
+  "emptyTitle": "还没有公开视频",
+  "emptyNote": "粘贴一个 YouTube 链接开始学习。公开视频会陆续出现在这里。",
+  "emptyAction": "粘贴视频链接",
+  "pageGoneTitle": "此页已没有视频",
+  "pageGoneNote": "列表已发生变化。",
+  "firstPage": "回到第一页",
+  "admin": {
+    "title": "公开视频",
+    "description": "从公开列表中隐藏不合适的视频，或重新显示。已添加该视频的学生仍可使用。",
+    "views": "列表",
+    "listed": "公开中",
+    "hidden": "已隐藏",
+    "hide": "隐藏",
+    "show": "重新显示",
+    "hiddenBadge": "已隐藏",
+    "untitled": "未命名视频",
+    "hiddenAt": "隐藏于 {time}",
+    "reasonShown": "原因：{reason}",
+    "emptyListedTitle": "还没有公开视频",
+    "emptyListedNote": "有人添加并确认为公开后，视频会显示在这里。",
+    "emptyHiddenTitle": "没有隐藏的视频",
+    "emptyHiddenNote": "在“公开中”隐藏的视频会显示在这里。",
+    "dialog": {
+      "hideTitle": "隐藏视频",
+      "showTitle": "重新显示视频",
+      "hideNote": "该视频将从公开列表中移除。",
+      "showNote": "该视频将回到公开列表。",
+      "reason": "原因",
+      "reasonRequired": "请输入原因。",
+      "cancel": "取消",
+      "hide": "隐藏视频",
+      "show": "重新显示",
+      "hiddenDone": "视频已隐藏",
+      "shownDone": "视频已重新显示"
+    }
+  }
+}

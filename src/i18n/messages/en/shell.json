@@ -67,7 +67,8 @@
     "adminFlags": "Feature availability",
     "adminAnnouncements": "Announcements",
     "settings": "Settings",
-    "vocabulary": "Vocabulary"
+    "vocabulary": "Vocabulary",
+    "adminVideos": "Public videos"
   },
   "groups": {
     "selfStudy": "Self-study",
@@ -82,6 +83,7 @@
   "pages": {
     "notifications": "Notifications",
     "reviewSession": "Review cards",
-    "rounds": "Assigned exams"
+    "rounds": "Assigned exams",
+    "publicVideos": "Public videos"
   }
 }

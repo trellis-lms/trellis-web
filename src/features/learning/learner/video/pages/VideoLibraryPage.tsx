@@ -51,6 +51,7 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TintCard } from "@/ui/card/TintCard";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { useRecentPractice } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
+import { VIDEO_AREA_VIEWS, VideoAreaSwitch } from "../components/VideoAreaSwitch";
 import { RecentPracticeSection } from "../components/RecentPracticeSection";
 import {
   CAPTURE_LANGUAGES,
@@ -221,7 +222,8 @@ export function VideoLibraryPage() {
 
   return (
     <div className="flex flex-col gap-10 pb-12 lg:gap-12">
-      <div className="pt-2 lg:pt-4">
+      <div className="flex flex-col gap-4 pt-2 lg:pt-4">
+        <VideoAreaSwitch current={VIDEO_AREA_VIEWS.MINE} />
         <section
           aria-labelledby="video-library-heading"
           className="grid gap-10 rounded-dialog bg-surface-warm px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"

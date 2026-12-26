@@ -2,7 +2,7 @@ import type { Permission } from "@/entities/auth/auth.constants";
 import { mockedDomains } from "@/mocks/domains";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
-import { APP_AREAS, FOCUS_ROUTE_PREFIXES } from "./appAreas";
+import { APP_AREAS, FOCUS_EXEMPT_PATHS, FOCUS_ROUTE_PREFIXES } from "./appAreas";
 import { NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, AreaId, NavGroupDef, NavItemDef } from "./appAreas.types";
 
@@ -95,6 +95,7 @@ export function areaById(id: AreaId): AreaDef {
 }
 
 export function isFocusPath(pathname: string): boolean {
+  if (FOCUS_EXEMPT_PATHS.includes(pathname)) return false;
   return FOCUS_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 

@@ -1,0 +1,88 @@
+{
+  "title": "Video công khai",
+  "description": "Video mọi người đã thêm vào, xếp theo ngôn ngữ nói trong video. Video nhiều học sinh học nhất đứng đầu.",
+  "switch": {
+    "label": "Khu video",
+    "mine": "Của tôi",
+    "public": "Công khai"
+  },
+  "search": "Tìm video",
+  "searchPlaceholder": "Tên video hoặc tên kênh",
+  "allLanguages": "Tất cả ngôn ngữ",
+  "otherLanguage": "Ngôn ngữ khác",
+  "all": "Tất cả",
+  "option": "{label} ({count})",
+  "filters": {
+    "language": "Ngôn ngữ",
+    "kind": "Thể loại",
+    "topic": "Chủ đề",
+    "level": "Trình độ",
+    "length": "Độ dài",
+    "captionKind": "Phụ đề"
+  },
+  "filterTitle": "Lọc video",
+  "filterToggle": "Bộ lọc ({count})",
+  "filterDone": "Xong",
+  "clearFilters": "Xóa bộ lọc",
+  "kinds": {
+    "TALK": "Bài nói",
+    "INTERVIEW": "Phỏng vấn",
+    "NEWS": "Tin tức",
+    "VLOG": "Vlog",
+    "LESSON": "Bài giảng",
+    "STORY": "Kể chuyện, hoạt hình",
+    "SONG": "Bài hát"
+  },
+  "lengths": {
+    "SHORT": "Ngắn (dưới 4 phút)",
+    "MEDIUM": "Vừa (4–20 phút)",
+    "LONG": "Dài (từ 20 phút)"
+  },
+  "captions": {
+    "MANUAL": "Phụ đề do người làm",
+    "GENERATED": "Phụ đề tự động"
+  },
+  "learners": "{count, plural, other {# học sinh}}",
+  "pagination": "Phân trang video",
+  "loading": "Đang tải video",
+  "loadFailed": "Chưa tải được danh sách video",
+  "retry": "Thử lại",
+  "noMatchTitle": "Không có video phù hợp",
+  "noMatchNote": "Thử từ khác hoặc bỏ bớt bộ lọc.",
+  "emptyTitle": "Chưa có video công khai",
+  "emptyNote": "Dán link một video YouTube để bắt đầu học. Video công khai sẽ dần xuất hiện ở đây.",
+  "emptyAction": "Dán link video",
+  "pageGoneTitle": "Trang này không còn video",
+  "pageGoneNote": "Danh sách đã thay đổi.",
+  "firstPage": "Về trang đầu",
+  "admin": {
+    "title": "Video công khai",
+    "description": "Ẩn video không phù hợp khỏi danh sách công khai, hoặc hiện lại. Học sinh đã có video vẫn giữ được.",
+    "views": "Danh sách",
+    "listed": "Đang công khai",
+    "hidden": "Đã ẩn",
+    "hide": "Ẩn",
+    "show": "Hiện lại",
+    "hiddenBadge": "Đã ẩn",
+    "untitled": "Video chưa có tên",
+    "hiddenAt": "Ẩn lúc {time}",
+    "reasonShown": "Lý do: {reason}",
+    "emptyListedTitle": "Chưa có video công khai",
+    "emptyListedNote": "Video xuất hiện ở đây sau khi có người thêm và được xác nhận là công khai.",
+    "emptyHiddenTitle": "Chưa ẩn video nào",
+    "emptyHiddenNote": "Ẩn một video ở mục Đang công khai thì video đó hiện ở đây.",
+    "dialog": {
+      "hideTitle": "Ẩn video",
+      "showTitle": "Hiện lại video",
+      "hideNote": "Video sẽ không còn trong danh sách công khai.",
+      "showNote": "Video sẽ trở lại danh sách công khai.",
+      "reason": "Lý do",
+      "reasonRequired": "Nhập lý do.",
+      "cancel": "Hủy",
+      "hide": "Ẩn video",
+      "show": "Hiện lại",
+      "hiddenDone": "Đã ẩn video",
+      "shownDone": "Video đã hiện lại"
+    }
+  }
+}

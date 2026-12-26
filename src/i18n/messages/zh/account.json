@@ -97,6 +97,10 @@
     "captionKeyManage": {
       "label": "管理字幕账户",
       "description": "连接、更换和移除用于获取字幕的付费账户。"
+    },
+    "publicVideoModerate": {
+      "label": "管理公开视频",
+      "description": "从公开列表中隐藏视频或重新显示。"
     }
   },
   "help": {

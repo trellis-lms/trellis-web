@@ -67,7 +67,8 @@
     "adminFlags": "功能开关",
     "adminAnnouncements": "平台公告",
     "settings": "设置",
-    "vocabulary": "单词"
+    "vocabulary": "单词",
+    "adminVideos": "公开视频"
   },
   "groups": {
     "selfStudy": "自主学习",
@@ -82,6 +83,7 @@
   "pages": {
     "notifications": "通知",
     "reviewSession": "复习卡片",
-    "rounds": "已布置的考试"
+    "rounds": "已布置的考试",
+    "publicVideos": "公开视频"
   }
 }
