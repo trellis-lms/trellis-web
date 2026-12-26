@@ -1,73 +1,63 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Pagination } from "@astryxdesign/core/Pagination";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
-import { Selector } from "@astryxdesign/core/Selector";
-import { TextInput } from "@astryxdesign/core/TextInput";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { MISTAKE_PRACTICE_SIZE, MISTAKE_STATES } from "@/entities/learning/mistakes/mistakes.constants";
 import {
-  MISTAKE_PRACTICE_SIZE,
-  MISTAKE_SORTS,
-  MISTAKE_STATES,
-} from "@/entities/learning/mistakes/mistakes.constants";
-import {
-  filterMistakes,
-  groupMistakes,
-  mistakeOrigins,
-  mistakeTotals,
-} from "@/entities/learning/mistakes/mistakes.selectors";
-import type { MistakeFilter, MistakeSort } from "@/entities/learning/mistakes/mistakes.types";
-import { PagedList } from "@/features/learning/shared/lists/PagedList";
-import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
-import { LEARNING_ROUTES, MISTAKE_ORIGIN_PARAM } from "@/shared/constants/routes/learning.routes";
+  useMistakeList,
+  useMistakeSummary,
+  useOpenMistakeCount,
+} from "@/entities/learning/mistakes/mistakes.queries";
+import { groupMistakes } from "@/entities/learning/mistakes/mistakes.selectors";
+import { ApiError } from "@/shared/api/apiError";
+import { getApiErrorMessage } from "@/shared/api/errors";
+import { FIRST_URL_PAGE } from "@/shared/constants/pagination";
+import { HTTP_STATUS } from "@/shared/constants/http";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { ErrorState } from "@/ui/feedback/ErrorState";
 import { BookX, Info, RotateCcw, Trophy } from "@/ui/icons/lucide";
 import { useSessionLink } from "../review/shared/useSessionLink";
+import { MistakeFilters } from "./MistakeFilters";
 import { MistakeGroupCard } from "./MistakeGroupCard";
 import { MistakeOverview } from "./MistakeOverview";
 import { MistakeRail } from "./MistakeRail";
-import { useMistakes } from "./useMistakes";
+import { ALL, useMistakeFilters } from "./useMistakeFilters";
 
-const ALL = "all";
-const SORTS: readonly MistakeSort[] = Object.values(MISTAKE_SORTS);
 const STATES = Object.values(MISTAKE_STATES);
-const START_FILTER: MistakeFilter = { source: "", origin: "", state: MISTAKE_STATES.OPEN, query: "" };
+const SKELETON_HEIGHTS = [112, 48, 240];
 
 /** Everything the student got wrong and may see the answer to, grouped by where it was missed. */
 export function MistakesContent() {
   const t = useTranslations("mistakes"),
-    params = useSearchParams(),
+    tRoot = useTranslations(),
     sessionLink = useSessionLink(),
-    mistakes = useMistakes();
-  const [filter, setFilter] = useState<MistakeFilter>(() => ({
-    ...START_FILTER,
-    origin: params.get(MISTAKE_ORIGIN_PARAM) ?? "",
-  }));
-  const [sort, setSort] = useState<MistakeSort>(MISTAKE_SORTS.RECENT);
+    filters = useMistakeFilters();
+  const { query } = filters;
+  const list = useMistakeList(query);
+  const summary = useMistakeSummary();
+  const practisable = useOpenMistakeCount({ source: query.source, origin: query.origin });
 
-  if (!mistakes) return <EmptyState title={t("unavailable")} description={t("unavailableNote")} />;
-  const { entries, withheld, resultOnly } = mistakes.notebook;
-  const now = new Date(mistakes.now);
-  const totals = mistakeTotals(entries);
-  // The counts on the state switch follow the other filters, so each segment says what it will show.
-  const inScope = filterMistakes(entries, { ...filter, state: "" });
-  const scoped = mistakeTotals(inScope);
-  const shown = filterMistakes(entries, filter);
-  const groups = groupMistakes(shown, sort, filter.origin || undefined);
-  const origins = mistakeOrigins(
-    filter.source ? filterMistakes(entries, { ...START_FILTER, state: "", source: filter.source }) : entries,
-  );
-  const isNarrowed = Boolean(filter.source || filter.origin || filter.query);
-  const practiceCount = Math.min(
-    MISTAKE_PRACTICE_SIZE,
-    mistakeTotals(filterMistakes(entries, { ...filter, state: "", query: "" })).open,
-  );
-  const stateCounts = { [MISTAKE_STATES.OPEN]: scoped.open, [MISTAKE_STATES.FIXED]: scoped.fixed };
+  const data = list.data;
+  // Entries fixed or deleted elsewhere can leave the page asked for behind the last one.
+  const lastPage = data ? Math.max(Math.ceil(data.total / data.size) - 1, 0) : 0;
+  const isPastEnd = Boolean(data && !list.isPlaceholderData && data.page > lastPage);
+  const { setPage } = filters;
+  useEffect(() => {
+    if (isPastEnd) setPage(lastPage);
+  }, [isPastEnd, lastPage, setPage]);
 
+  const error = list.error ?? summary.error;
+  if (ApiError.is(error) && error.status === HTTP_STATUS.FORBIDDEN)
+    return <EmptyState title={t("unavailable")} description={t("unavailableNote")} />;
+
+  const practiceCount = Math.min(MISTAKE_PRACTICE_SIZE, practisable);
   const header = (
     <header className="flex min-w-0 flex-wrap items-start justify-between gap-4">
       <div className="max-w-2xl min-w-0">
@@ -81,16 +71,47 @@ export function MistakesContent() {
           icon={<Icon icon={RotateCcw} size="sm" />}
           {...sessionLink(
             LEARNING_ROUTES.mistakePractice({
-              source: filter.source || undefined,
-              origin: filter.origin || undefined,
+              source: query.source || undefined,
+              origin: query.origin || undefined,
             }),
           )}
         />
       ) : null}
     </header>
   );
+
+  if (!data || !summary.data)
+    return (
+      <div className="flex min-w-0 flex-col gap-6">
+        {header}
+        {error ? (
+          <ErrorState
+            title={t("loadFailed")}
+            description={getApiErrorMessage(error, tRoot)}
+            retryLabel={t("retry")}
+            onRetry={() => {
+              void list.refetch();
+              void summary.refetch();
+            }}
+          />
+        ) : (
+          <div role="status" aria-label={t("loading")} className="flex flex-col gap-4">
+            {SKELETON_HEIGHTS.map((height) => (
+              <Skeleton key={height} height={height} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+
+  const { bySource, hiddenExams, resultOnly } = summary.data;
+  const now = new Date();
+  const groups = groupMistakes(data.items, query.origin || undefined);
+  const stateCounts = { [MISTAKE_STATES.OPEN]: data.open, [MISTAKE_STATES.FIXED]: data.fixed };
+  const isEmpty = Object.values(bySource).every((count) => count.open + count.fixed === 0);
+
   const hidden = [
-    withheld ? t("withheld", { count: withheld }) : "",
+    hiddenExams ? t("withheld", { count: hiddenExams }) : "",
     resultOnly ? t("resultOnly", { count: resultOnly }) : "",
   ].filter(Boolean);
   const hiddenNote = hidden.length ? (
@@ -100,7 +121,7 @@ export function MistakesContent() {
     </p>
   ) : null;
 
-  if (!entries.length)
+  if (isEmpty)
     return (
       <div className="flex min-w-0 flex-col gap-6">
         {header}
@@ -119,22 +140,61 @@ export function MistakesContent() {
       </div>
     );
 
+  let body;
+  if (groups.length)
+    body = (
+      <div aria-busy={list.isPlaceholderData || undefined} className="flex min-w-0 flex-col gap-4">
+        {groups.map((group) => (
+          <MistakeGroupCard key={group.origin.key} group={group} now={now} />
+        ))}
+        {data.total > data.size ? (
+          <Pagination
+            size="sm"
+            label={t("pagination")}
+            page={data.page + FIRST_URL_PAGE}
+            pageSize={data.size}
+            totalItems={data.total}
+            onChange={(next) => filters.setPage(next - FIRST_URL_PAGE)}
+          />
+        ) : null}
+      </div>
+    );
+  else if (filters.isNarrowed && data.open + data.fixed === 0)
+    body = (
+      <EmptyState
+        title={t("noMatch.title")}
+        description={t("noMatch.note")}
+        actions={<Button variant="secondary" label={t("noMatch.clear")} onClick={filters.clear} />}
+      />
+    );
+  else if (query.state === MISTAKE_STATES.OPEN)
+    body = (
+      <EmptyState
+        icon={<Icon icon={Trophy} size="lg" />}
+        title={t("allFixed.title")}
+        description={t("allFixed.note")}
+        actions={
+          <Button
+            variant="secondary"
+            label={t("allFixed.show")}
+            onClick={() => filters.setState(MISTAKE_STATES.FIXED)}
+          />
+        }
+      />
+    );
+  else body = <EmptyState title={t("noneFixed.title")} description={t("noneFixed.note")} />;
+
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {header}
-      <MistakeOverview
-        totals={totals}
-        source={filter.source}
-        onSource={(source) => setFilter({ ...filter, source, origin: "" })}
-      />
+      <MistakeOverview bySource={bySource} source={query.source} onSource={filters.setSource} />
       <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-4">
           <SegmentedControl
+            size="sm"
             label={t("filters.state")}
-            value={filter.state || ALL}
-            onChange={(value) =>
-              setFilter({ ...filter, state: STATES.find((state) => state === value) ?? "" })
-            }
+            value={query.state || ALL}
+            onChange={(value) => filters.setState(STATES.find((state) => state === value) ?? "")}
           >
             {STATES.map((state) => (
               <SegmentedControlItem
@@ -143,72 +203,13 @@ export function MistakesContent() {
                 label={t(`states.${state}`, { count: stateCounts[state] })}
               />
             ))}
-            <SegmentedControlItem value={ALL} label={t("states.all", { count: inScope.length })} />
+            <SegmentedControlItem value={ALL} label={t("states.all", { count: data.open + data.fixed })} />
           </SegmentedControl>
-          <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="min-w-0 sm:col-span-2">
-              <TextInput
-                type="search"
-                label={t("filters.search")}
-                placeholder={t("filters.searchPlaceholder")}
-                value={filter.query}
-                onChange={(query) => setFilter({ ...filter, query })}
-                autoComplete="off"
-              />
-            </div>
-            <Selector
-              label={t("filters.origin")}
-              value={filter.origin || ALL}
-              onChange={(value) => setFilter({ ...filter, origin: value === ALL ? "" : value })}
-              options={[
-                { value: ALL, label: t("filters.allOrigins") },
-                ...origins.map((origin) => ({ value: origin.key, label: origin.title })),
-              ]}
-            />
-            <Selector
-              label={t("filters.sort")}
-              value={sort}
-              onChange={(value) => setSort(SORTS.find((item) => item === value) ?? MISTAKE_SORTS.RECENT)}
-              options={SORTS.map((item) => ({ value: item, label: t(`sorts.${item}`) }))}
-            />
-          </div>
-          {groups.length ? (
-            <PagedList key={JSON.stringify([filter, sort])} items={groups} pageSize={LIST_PAGE_SIZES.ROWS}>
-              {(page) =>
-                page.map((group) => <MistakeGroupCard key={group.origin.key} group={group} now={now} />)
-              }
-            </PagedList>
-          ) : isNarrowed && inScope.length === 0 ? (
-            <EmptyState
-              title={t("noMatch.title")}
-              description={t("noMatch.note")}
-              actions={
-                <Button
-                  variant="secondary"
-                  label={t("noMatch.clear")}
-                  onClick={() => setFilter(START_FILTER)}
-                />
-              }
-            />
-          ) : filter.state === MISTAKE_STATES.OPEN ? (
-            <EmptyState
-              icon={<Icon icon={Trophy} size="lg" />}
-              title={t("allFixed.title")}
-              description={t("allFixed.note")}
-              actions={
-                <Button
-                  variant="secondary"
-                  label={t("allFixed.show")}
-                  onClick={() => setFilter({ ...filter, state: MISTAKE_STATES.FIXED })}
-                />
-              }
-            />
-          ) : (
-            <EmptyState title={t("noneFixed.title")} description={t("noneFixed.note")} />
-          )}
+          <MistakeFilters filters={filters} chosen={groups[0]?.origin} />
+          {body}
           {hiddenNote}
         </div>
-        <MistakeRail entries={entries} now={now} />
+        <MistakeRail summary={summary.data} now={now} />
       </div>
     </div>
   );

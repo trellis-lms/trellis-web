@@ -5,18 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { SentenceMistake } from "@/entities/learning/mistakes/mistakes.types";
-import {
-  buildExercise,
-  gradeExercise,
-  playableKind,
-} from "@/entities/learning/videoPractice/exerciseRegistry";
+import { playableKind } from "@/entities/learning/videoPractice/exerciseRegistry";
 import {
   CLOZE_LADDER,
   EXERCISE_KINDS,
   EXERCISE_OUTCOMES,
 } from "@/entities/learning/videoPractice/videoPractice.constants";
 import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
-import { SELF_RATINGS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { Locale } from "@/i18n/routing";
 import { formatClock, formatTimeAgo } from "@/shared/lib/format";
 import { useSpeechSupport } from "@/shared/hooks/useSpeechSupport";
@@ -33,14 +28,14 @@ const NORMAL_RATE = 1;
 
 type Props = {
   entry: SentenceMistake;
-  now: string;
   isLast: boolean;
-  onAnswer: (result: ExerciseResult) => boolean;
+  onAnswer: (result: ExerciseResult) => Promise<boolean>;
+  onGiveUp: () => void;
   onNext: () => void;
 };
 
 /** A sentence of a video, asked the way it was last missed and heard from the video itself when it can be. */
-export function SentenceBoard({ entry, now, isLast, onAnswer, onNext }: Props) {
+export function SentenceBoard({ entry, isLast, onAnswer, onGiveUp, onNext }: Props) {
   const t = useTranslations("mistakes.practice"),
     tRow = useTranslations("mistakes.row"),
     tFaces = useTranslations("learnerReview.sentence.faces"),
@@ -52,28 +47,27 @@ export function SentenceBoard({ entry, now, isLast, onAnswer, onNext }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [hasGivenUp, setGivenUp] = useState(false);
   const canSpeak = useSpeechSupport();
+  const exercise = { ...sentence, pieces: undefined };
   const audio = useSentenceAudio({
-    videoId: sentence.ref.videoId,
+    videoId: sentence.videoId,
     startMs: sentence.startMs,
     endMs: sentence.endMs,
-    isSpokenInVideo: sentence.isSpokenInVideo,
+    isSpokenInVideo: true,
     text: sentence.text,
     language: sentence.language,
   });
   const canHear = audio.usesVideo || canSpeak;
   // This page asks for no microphone, so a sentence missed while shadowing is heard and repeated instead.
   const asked = entry.kind === EXERCISE_KINDS.SHADOWING ? EXERCISE_KINDS.LISTEN_REPEAT : entry.kind;
-  const kind = playableKind(canHear ? asked : EXERCISE_KINDS.CLOZE, sentence);
+  const kind = playableKind(canHear ? asked : EXERCISE_KINDS.CLOZE, exercise);
 
-  function settle(result: ExerciseResult) {
-    if (onAnswer(result)) setOutcome(result.outcome);
-    else setAttempt(attempt + 1);
+  async function settle(result: ExerciseResult) {
+    if (await onAnswer(result)) setOutcome(result.outcome);
+    else setAttempt((previous) => previous + 1);
   }
 
   function giveUp() {
-    const nothing = { typed: [], selfRating: SELF_RATINGS.HARD };
-    const isStored = onAnswer(gradeExercise(buildExercise(kind, sentence, CLOZE_LADDER.FIRST), nothing));
-    if (!isStored) return;
+    onGiveUp();
     setGivenUp(true);
     setOutcome(EXERCISE_OUTCOMES.MISSED);
   }
@@ -93,7 +87,7 @@ export function SentenceBoard({ entry, now, isLast, onAnswer, onNext }: Props) {
               <div className="min-w-0">
                 <dt className="text-xs text-fg-muted">{t("lastMissed")}</dt>
                 <dd className="mt-1 font-semibold">
-                  {formatTimeAgo(entry.lastMissedAt, locale, new Date(now))}
+                  {formatTimeAgo(entry.lastMissedAt, locale, new Date())}
                 </dd>
               </div>
             </dl>
@@ -119,17 +113,17 @@ export function SentenceBoard({ entry, now, isLast, onAnswer, onNext }: Props) {
           key={attempt}
           kind={kind}
           blanks={CLOZE_LADDER.FIRST}
-          sentence={sentence}
+          sentence={exercise}
           audio={{ play: audio.play, rate: NORMAL_RATE }}
           isOneShot
           isHintHidden
           showReadings={showReadings}
-          onResult={settle}
+          onResult={(result) => void settle(result)}
         />
       )}
       {outcome ? (
         <ExerciseAnswerPanel
-          sentence={sentence}
+          sentence={exercise}
           translation={sentence.translation}
           outcome={outcome}
           showReadings={showReadings}

@@ -1,3 +1,4 @@
+import { EXAM_QUESTION_TYPES } from "@/entities/learning/examText/examText.constants";
 import type { ExamQuestion } from "@/entities/learning/examText/examText.types";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import { QUESTION_STATES } from "./selfStudy.constants";
@@ -10,13 +11,30 @@ import type {
   SelfStudyProgress,
 } from "./selfStudy.types";
 
+/** In the exam text format a true/false question is a group of statements. */
+const WIRE_KINDS: Record<
+  NonNullable<ExamQuestion["type"]>,
+  NonNullable<PracticeSetBody["questions"][number]["kind"]>
+> = {
+  [EXAM_QUESTION_TYPES.SINGLE]: "SINGLE",
+  [EXAM_QUESTION_TYPES.MULTIPLE]: "MULTIPLE",
+  [EXAM_QUESTION_TYPES.TRUE_FALSE]: "STATEMENTS",
+  [EXAM_QUESTION_TYPES.FILL_BLANK]: "FILL_BLANK",
+  [EXAM_QUESTION_TYPES.ESSAY]: "ESSAY",
+};
+
 /** The server gives each content its id, so only the contents go up, in the order of the text. */
 export function toPracticeSetBody(title: string, subject: string, text: string): PracticeSetBody {
   return {
     title,
     subject,
     text,
-    questions: parseExamText(text).questions.map((question) => ({ content: contentOf(question) })),
+    // The kind and explanation are what the mistakes notebook shows a question with.
+    questions: parseExamText(text).questions.map((question) => ({
+      content: contentOf(question),
+      kind: question.type ? WIRE_KINDS[question.type] : undefined,
+      explanation: question.explanation ?? undefined,
+    })),
   };
 }
 

@@ -5,9 +5,13 @@
   "unavailable": "Chưa mở được sổ lỗi sai",
   "unavailableNote": "Đăng nhập bằng tài khoản học sinh để xem những câu bạn từng làm sai.",
   "practise": "Làm lại {count} câu",
-  "withheld": "{count} câu chưa vào sổ được vì giáo viên chưa cho xem đáp án.",
+  "withheld": "{count, plural, other {Một số đáp án của # bài thi chưa được đưa vào vì giáo viên đang ẩn.}}",
   "resultOnly": "{count} câu ghép cặp hoặc sắp xếp làm sai chỉ xem được ở trang Kết quả.",
-  "sources": { "exam": "Đề thi", "video": "Video", "ownSet": "Bài tự soạn" },
+  "sources": {
+    "exam": "Đề thi",
+    "video": "Video",
+    "ownSet": "Bài tự soạn"
+  },
   "kinds": {
     "single": "Một đáp án đúng",
     "multiple": "Nhiều đáp án đúng",
@@ -27,19 +31,35 @@
     "fixed": "Đã sửa {fixed}/{total} câu",
     "sourceCount": "Còn sai {open} · Đã sửa {fixed}"
   },
-  "states": { "open": "Còn sai ({count})", "fixed": "Đã sửa ({count})", "all": "Tất cả ({count})" },
-  "sorts": { "recent": "Mới sai gần đây", "mostMissed": "Sai nhiều lần nhất" },
+  "states": {
+    "open": "Còn sai ({count})",
+    "fixed": "Đã sửa ({count})",
+    "all": "Tất cả ({count})"
+  },
+  "sorts": {
+    "recent": "Mới sai gần đây",
+    "mostMissed": "Sai nhiều lần nhất"
+  },
   "filters": {
     "state": "Trạng thái câu",
     "search": "Tìm câu",
     "searchPlaceholder": "Nội dung câu hỏi hoặc tên bài",
     "origin": "Bài hoặc video",
     "allOrigins": "Tất cả",
-    "sort": "Sắp xếp"
+    "sort": "Sắp xếp",
+    "title": "Bộ lọc",
+    "toggle": "Bộ lọc ({count})",
+    "clear": "Xóa bộ lọc",
+    "done": "Xong",
+    "chosenOrigin": "Nơi đã chọn"
   },
   "group": {
     "formerClass": "Lớp cũ",
-    "open": { "exam": "Xem bài làm", "ownSet": "Mở bài ôn", "video": "Mở video" },
+    "open": {
+      "exam": "Xem bài làm",
+      "ownSet": "Mở bài ôn",
+      "video": "Mở video"
+    },
     "retry": "Làm lại {count} câu"
   },
   "row": {
@@ -58,7 +78,11 @@
     "hideAnswer": "Ẩn đáp án",
     "watch": "Xem lại đoạn này"
   },
-  "answer": { "true": "Đúng", "false": "Sai", "blank": "Bỏ trống" },
+  "answer": {
+    "true": "Đúng",
+    "false": "Sai",
+    "blank": "Bỏ trống"
+  },
   "rail": {
     "kindsTitle": "Dạng câu hay sai",
     "kindsNote": "Tính trên mọi lần làm sai trong sổ.",
@@ -107,7 +131,10 @@
     "rightNote": "Câu này đã được đánh dấu đã sửa.",
     "shakyNote": "Gần đúng rồi. Cần làm đúng trọn câu để đánh dấu đã sửa.",
     "wrongNote": "Câu này vẫn nằm trong sổ để làm lại.",
-    "marks": { "right": "Đáp án đúng", "wrong": "Chưa đúng" },
+    "marks": {
+      "right": "Đáp án đúng",
+      "wrong": "Chưa đúng"
+    },
     "moment": "Vị trí trong video",
     "lastMissed": "Lần sai gần nhất",
     "saveFailed": "Chưa lưu được câu trả lời. Thử lại nhé.",
@@ -131,5 +158,8 @@
     "title": "{count} câu sai của bài này nằm trong Sổ lỗi sai",
     "note": "Làm lại để sửa từng câu. Điểm bài thi không đổi.",
     "open": "Mở Sổ lỗi sai"
-  }
+  },
+  "loadFailed": "Không tải được sổ câu sai",
+  "retry": "Thử lại",
+  "pagination": "Các trang câu sai"
 }

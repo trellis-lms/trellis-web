@@ -8,7 +8,6 @@ import {
 import { recordSelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.preview";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { applyReviewGameRun } from "@/entities/learning/assessment/reviewGames.preview";
-import { recordMistakeRetry } from "@/entities/learning/mistakes/mistakes.preview";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useConnectedAssessmentWorkspace } from "../workspaces/useConnectedAssessmentWorkspace";
 import { saveExamAssessment } from "@/entities/learning/examText/examText.preview";
@@ -274,18 +273,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
             command,
             currentRuntimeActor(),
             learnerMemberId(currentLearnerIdentity().id),
-          );
-          if (result.ok) store.commit(result.model);
-          return result;
-        },
-        retryMistake: (command) => {
-          if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
-          const result = recordMistakeRetry(
-            store.getModel(),
-            command,
-            currentRuntimeActor(),
-            learnerMemberId(currentLearnerIdentity().id),
-            store.getNow(),
           );
           if (result.ok) store.commit(result.model);
           return result;

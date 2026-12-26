@@ -1,7 +1,6 @@
 import type { ClassPostError } from "../classPosts/classPosts.constants";
 import type { SampleClassPost } from "../classPosts/classPosts.preview";
 import type { VideoLessonError } from "../videoLessons/videoLessons.constants";
-import type { MistakeRetry } from "@/entities/learning/mistakes/mistakes.types";
 import type { SelfStudyRun, SelfStudySet } from "@/entities/learning/selfStudy/selfStudy.types";
 import type { InboxRead } from "../inbox/inbox.types";
 import type { MessagingState } from "@/entities/messaging/messaging.types";
@@ -72,8 +71,6 @@ export type InstructorModel = {
   /** Sets students wrote to practise alone; private to their author, never in a gradebook. */
   selfStudySets: SelfStudySet[];
   selfStudyRuns: SelfStudyRun[];
-  /** Answers given again from the mistakes notebook, oldest first. */
-  mistakeRetries: MistakeRetry[];
   inboxReads: InboxRead[];
   messaging: MessagingState;
   videoSequence: number;

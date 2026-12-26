@@ -2,6 +2,7 @@ import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.const
 import {
   isAssessmentMocked,
   isClassesMocked,
+  isMistakesMocked,
   isPracticeMocked,
   isReviewMocked,
   isRoundsMocked,
@@ -49,6 +50,7 @@ const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
   ...(isClassesMocked() ? [] : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }]),
   ...(isReviewMocked() ? [] : [{ prefix: LEARNING_ROUTES.review, feature: null }]),
   ...(isPracticeMocked() ? [] : [{ prefix: LEARNING_ROUTES.practice, feature: null }]),
+  ...(isMistakesMocked() ? [] : [{ prefix: LEARNING_ROUTES.mistakes, feature: null }]),
   ...(isRoundsMocked()
     ? []
     : [

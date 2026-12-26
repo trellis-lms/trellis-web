@@ -1,4 +1,4 @@
-import type { ExerciseKind, PracticeSentence } from "../videoPractice/videoPractice.types";
+import type { ExerciseKind } from "../videoPractice/videoPractice.types";
 import type {
   MISTAKE_QUESTION_KINDS,
   MISTAKE_SORTS,
@@ -11,12 +11,6 @@ export type MistakeState = (typeof MISTAKE_STATES)[keyof typeof MISTAKE_STATES];
 export type MistakeSort = (typeof MISTAKE_SORTS)[keyof typeof MISTAKE_SORTS];
 export type MistakeQuestionKind = (typeof MISTAKE_QUESTION_KINDS)[keyof typeof MISTAKE_QUESTION_KINDS];
 
-/** Where the place a question was missed can be opened again. */
-export type MistakeTarget =
-  | { kind: "exam"; attemptId: string }
-  | { kind: "video"; videoId: string; track: string; transcriptId: string | null }
-  | { kind: "ownSet"; setId: string };
-
 export type MistakeOrigin = {
   /** `${source}:${roundId|videoId|setId}` */
   key: string;
@@ -27,7 +21,8 @@ export type MistakeOrigin = {
   isFormerClass: boolean;
   /** When it was missed there last. */
   at: string;
-  target: MistakeTarget;
+  attemptId: string | null;
+  setId: string | null;
 };
 
 export type MistakeAnswer =
@@ -43,6 +38,17 @@ export type MistakeQuestion = {
   explanation: string | null;
 };
 
+export type MistakeSentence = {
+  text: string;
+  translation: string;
+  videoId: string;
+  videoTitle: string;
+  language: string;
+  transcriptId: string | null;
+  startMs: number;
+  endMs: number;
+};
+
 type MistakeBase = {
   id: string;
   state: MistakeState;
@@ -50,62 +56,57 @@ type MistakeBase = {
   lastMissedAt: string;
   fixedAt: string | null;
   /** Latest miss first. */
-  origins: readonly [MistakeOrigin, ...MistakeOrigin[]];
-  /** What the student gave at the last miss; null when unknown. */
+  origins: readonly MistakeOrigin[];
+  /** What the student gave at the last miss; null when unknown or not to be shown. */
   answer: MistakeAnswer | null;
 };
 
 export type QuestionMistake = MistakeBase & {
   source: "exam" | "ownSet";
   question: MistakeQuestion;
-  /** Question revision id, or own-set question id. */
-  questionId: string;
-  /** Round id of `origins[0]`, or set id. */
-  contextId: string;
+  /** Own sets only: the set and its question id, which practice of the set is recorded against. */
+  setId: string | null;
+  questionId: string | null;
 };
 
 export type SentenceMistake = MistakeBase & {
   source: "video";
-  sentence: PracticeSentence;
+  sentence: MistakeSentence;
   /** The exercise kind last missed. */
   kind: ExerciseKind;
 };
 
 export type Mistake = QuestionMistake | SentenceMistake;
 
-export type MistakeNotebook = {
-  entries: Mistake[];
-  /** Questions that may be wrong but whose key the release keeps hidden. */
-  withheld: number;
-  /** Wrong questions of a kind the notebook cannot ask again (matching, ordering). */
-  resultOnly: number;
-};
-
-export type MistakeFilter = {
-  source: MistakeSource | "";
-  origin: string;
-  state: MistakeState | "";
-  query: string;
-};
-
 export type MistakeGroup = { origin: MistakeOrigin; entries: Mistake[] };
 
-/** One answer given again from the notebook, graded by the store. */
-export type MistakeRetry = {
-  id: string;
-  learnerId: string;
-  /** Round id, or own-set id. */
-  roundId: string;
-  /** Question revision id, or own-set question id. */
-  revisionId: string;
-  isRight: boolean;
-  answer: MistakeAnswer | null;
-  at: string;
+/** "" means not narrowed. */
+export type MistakeScope = { source: MistakeSource | ""; origin: string };
+
+export type MistakeListQuery = MistakeScope & {
+  state: MistakeState | "";
+  q: string;
+  sort: MistakeSort;
+  page: number;
+  size: number;
 };
 
-export type MistakeRetryCommand = {
-  clientRetryId: string;
-  roundId: string;
-  revisionId: string;
-  answer: MistakeAnswer | null;
+export type MistakePage = {
+  items: Mistake[];
+  page: number;
+  size: number;
+  total: number;
+  /** Counted whatever the state filter says. */
+  open: number;
+  fixed: number;
+};
+
+export type MistakeSummary = {
+  bySource: Record<MistakeSource, { open: number; fixed: number }>;
+  kinds: { kind: MistakeQuestionKind | ExerciseKind; misses: number }[];
+  recentlyFixed: Mistake[];
+  /** Exams whose answers are not open yet. */
+  hiddenExams: number;
+  /** Wrong questions of a kind the notebook cannot ask again (matching, ordering). */
+  resultOnly: number;
 };

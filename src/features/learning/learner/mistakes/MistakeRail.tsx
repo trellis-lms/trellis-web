@@ -3,25 +3,22 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { MISTAKE_SOURCES } from "@/entities/learning/mistakes/mistakes.constants";
-import { mistakeKindCounts, recentlyFixed } from "@/entities/learning/mistakes/mistakes.selectors";
-import type { Mistake } from "@/entities/learning/mistakes/mistakes.types";
+import type { MistakeSummary } from "@/entities/learning/mistakes/mistakes.types";
 import { MathText } from "@/features/learning/shared/math/MathText";
 import type { Locale } from "@/i18n/routing";
 import { formatTimeAgo } from "@/shared/lib/format";
 import { CircleCheck } from "@/ui/icons/lucide";
 
-const RECENT_LIMIT = 4;
 const PERCENT = 100;
 const CARD_CLASS = "flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5";
 
 /** What the whole notebook says, whatever the list is narrowed to: the weak kinds, and the latest wins. */
-export function MistakeRail({ entries, now }: { entries: readonly Mistake[]; now: Date }) {
+export function MistakeRail({ summary, now }: { summary: MistakeSummary; now: Date }) {
   const t = useTranslations("mistakes.rail"),
     tKinds = useTranslations("mistakes.kinds"),
     locale = useLocale() as Locale;
-  const kinds = mistakeKindCounts(entries);
+  const { kinds, recentlyFixed: fixed } = summary;
   const most = Math.max(1, ...kinds.map((item) => item.misses));
-  const fixed = recentlyFixed(entries, RECENT_LIMIT);
   return (
     <aside className="grid min-w-0 items-start gap-4 md:grid-cols-2 xl:grid-cols-1">
       <section className={CARD_CLASS}>

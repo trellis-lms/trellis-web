@@ -8,6 +8,7 @@ import { homeRoutes } from "./home.handlers";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
 import { maintenanceRoutes } from "./maintenance.handlers";
 import { mediaRoutes } from "./media.handlers";
+import { mistakeRoutes } from "./mistakes.handlers";
 import { notificationRoutes } from "./notification.handlers";
 import { practiceSetRoutes } from "./practiceSets.handlers";
 import { publicVideoRoutes } from "./publicVideos.handlers";
@@ -33,6 +34,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   // No HTTP handlers either: mocked classes live in the sample store the class screens read.
   [MOCK_DOMAIN.CLASSES]: [],
   [MOCK_DOMAIN.PRACTICE]: practiceSetRoutes,
+  [MOCK_DOMAIN.MISTAKES]: mistakeRoutes,
   [MOCK_DOMAIN.MEDIA]: mediaRoutes,
   // Nor here: mocked review cards live in the sample store the review screens read.
   [MOCK_DOMAIN.REVIEW]: [],
