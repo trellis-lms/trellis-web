@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
-import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
+import type { GuideRole } from "@/entities/guides/guides.constants";
 import type { TourStepId } from "./onboarding.constants";
 
 export type TourState = {
-  role: StartGuideRole;
+  role: GuideRole;
   /** Unset until the first move: the tour then starts at the first step its data allows. */
   stepId: TourStepId | null;
   /** Steps whose control turned out not to be on the page. */
@@ -19,7 +19,7 @@ function set(next: TourState | null): void {
   listeners.forEach((listener) => listener());
 }
 
-export function startTour(role: StartGuideRole, stepId: TourStepId | null = null): void {
+export function startTour(role: GuideRole, stepId: TourStepId | null = null): void {
   set({ role, stepId, missing: [] });
 }
 

@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -156,7 +157,9 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
           {isVideoLessonsMocked() ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
         </div>
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <LiveClassInvites teachingClass={teachingClass} />
+          <div id={TOUR_TARGETS.INVITE} className="rounded-card">
+            <LiveClassInvites teachingClass={teachingClass} />
+          </div>
           {teachingClass.archived ? (
             <div className="space-y-3 rounded-card border border-border bg-surface p-4">
               <p className="text-xs text-fg-muted">{t("archiveNote")}</p>

@@ -1,7 +1,7 @@
 "use client";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -168,7 +168,7 @@ export function AssessmentCatalogPage({ initialTab, classId }: { initialTab?: st
                   label={t("fromBank")}
                   onClick={() => setFromBank(true)}
                 />
-                <TourLink role={START_GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.EXAM} />
+                <TourLink role={GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.EXAM} />
               </span>
             ) : undefined
           }

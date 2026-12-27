@@ -1,25 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useMe } from "@/entities/auth/auth.queries";
 import { ACCOUNT_PREVIEW_ROLES } from "@/entities/auth/account.constants";
 import { accountPreviewProfile } from "@/entities/auth/account.fixtures";
-import { CircleUserRound, ShieldCheck, SlidersHorizontal } from "@/ui/icons/lucide";
+import { CircleHelp, CircleUserRound, ShieldCheck, SlidersHorizontal } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
 import { SettingsLayout, type SettingsNavItem } from "@/ui/layout/SettingsLayout";
 import { AccountAccess } from "./AccountAccess";
 import { AccountPreferencesSection } from "./AccountPreferencesSection";
 import { AccountProfileSection } from "./AccountProfileSection";
 
-const ACCOUNT_SECTIONS = { PROFILE: "profile", ACCESS: "access", PREFERENCES: "preferences" } as const;
+const GuideSettingsSection = dynamic(() =>
+  import("@/features/onboarding/shared/GuideSettingsSection").then((mod) => mod.GuideSettingsSection),
+);
+
+const ACCOUNT_SECTIONS = {
+  PROFILE: "profile",
+  ACCESS: "access",
+  PREFERENCES: "preferences",
+  GUIDES: "guides",
+} as const;
 type AccountSection = (typeof ACCOUNT_SECTIONS)[keyof typeof ACCOUNT_SECTIONS];
 
 const SECTION_ICONS = {
   [ACCOUNT_SECTIONS.PROFILE]: CircleUserRound,
   [ACCOUNT_SECTIONS.ACCESS]: ShieldCheck,
   [ACCOUNT_SECTIONS.PREFERENCES]: SlidersHorizontal,
+  [ACCOUNT_SECTIONS.GUIDES]: CircleHelp,
 };
 
 /** Account data stays owned by useMe; the access section displays grants without changing them. */
@@ -48,6 +59,7 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
           <AccountAccess key={me.id} user={me} fullAdmin={fullAdmin} />
         ) : null}
         {section === ACCOUNT_SECTIONS.PREFERENCES ? <AccountPreferencesSection /> : null}
+        {section === ACCOUNT_SECTIONS.GUIDES ? <GuideSettingsSection user={me} /> : null}
       </SettingsLayout>
     </PageShell>
   );

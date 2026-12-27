@@ -1,4 +1,7 @@
 "use client";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useDeferredValue, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -42,7 +45,14 @@ export function LiveClassList({ onCreate }: { onCreate: () => void }) {
   const isFirstUse =
     classes.isSuccess && !query && tab === TABS.ACTIVE && !items.length && !totals?.activeClasses;
   const create = (
-    <Button variant="primary" icon={<Icon icon={Plus} size="sm" />} label={t("create")} onClick={onCreate} />
+    <span id={TOUR_TARGETS.CLASS}>
+      <Button
+        variant="primary"
+        icon={<Icon icon={Plus} size="sm" />}
+        label={t("create")}
+        onClick={onCreate}
+      />
+    </span>
   );
 
   if (classes.isError && !classes.data)
@@ -79,7 +89,12 @@ export function LiveClassList({ onCreate }: { onCreate: () => void }) {
         <FirstUse
           title={t("emptyTitle")}
           description={t("live.emptyNote")}
-          action={create}
+          action={
+            <span className="flex flex-wrap items-center justify-center gap-2">
+              {create}
+              <TourLink role={GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.CLASS} />
+            </span>
+          }
           steps={FIRST_STEPS.map((step) => ({
             key: step,
             title: t(`firstSteps.${step}.title`),

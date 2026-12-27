@@ -3,15 +3,15 @@
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useWorkspaceNavigation } from "@/features/learning/shared/WorkspaceNavigationContext";
-import type { InstructorContextValue } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { GuideTour } from "@/ui/feedback/GuideTour";
+import { useTourData } from "../hooks/useTourData";
 import { TOUR_CHAINS, type TourStepId } from "../shared/onboarding.constants";
 import { endTour, moveTour, skipMissingStep, type TourState } from "../shared/tour.store";
 import { TOUR_STEPS } from "./tourSteps";
 
 /** Walks one role's chain across the real pages: opens each step's page and points at its control. */
-export function OnboardingTour({ tour, preview }: { tour: TourState; preview: InstructorContextValue }) {
+export function OnboardingTour({ tour }: { tour: TourState }) {
   const t = useTranslations("onboarding");
   const pathname = usePathname();
   const router = useRouter();
@@ -19,9 +19,9 @@ export function OnboardingTour({ tour, preview }: { tour: TourState; preview: In
   const opened = useRef<TourStepId | null>(null);
 
   const chain: readonly TourStepId[] = TOUR_CHAINS[tour.role];
-  const data = { model: preview.model, persona: preview.persona, userId: preview.userId };
+  const data = useTourData(tour.role);
   const steps = chain.flatMap((id) => {
-    const href = tour.missing.includes(id) ? null : TOUR_STEPS[id].href(data);
+    const href = !data || tour.missing.includes(id) ? null : TOUR_STEPS[id].href(data);
     return href ? [{ id, href, targetId: TOUR_STEPS[id].targetId }] : [];
   });
   // A step that cannot be shown gives way to the next one that can, and past the last the tour ends.
@@ -29,8 +29,10 @@ export function OnboardingTour({ tour, preview }: { tour: TourState; preview: In
   const current = steps.find((step) => chain.indexOf(step.id) >= from);
   const id = current?.id;
   const href = current?.href;
+  const isLoading = data === undefined;
 
   useEffect(() => {
+    if (isLoading) return;
     if (!id || !href) {
       endTour();
       return;
@@ -41,7 +43,7 @@ export function OnboardingTour({ tour, preview }: { tour: TourState; preview: In
     if (pathname === href) return;
     if (workspace) workspace.navigate(href);
     else router.push(href);
-  }, [id, href, pathname, router, workspace]);
+  }, [isLoading, id, href, pathname, router, workspace]);
 
   if (!current) return null;
   const index = steps.indexOf(current);

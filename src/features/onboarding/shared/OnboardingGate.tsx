@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { isWelcomeSeen } from "@/entities/instructor/model/startGuide.preview";
-import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
-import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
+import { useMe } from "@/entities/auth/auth.queries";
+import { GUIDE_STATES } from "@/entities/guides/guides.constants";
 import { usePathname } from "@/i18n/navigation";
-import { isOnboardingReleased, roleOfPath } from "./onboarding.role";
+import { useWelcomeDue } from "../hooks/useWelcomeDue";
+import { roleOfPath } from "./onboarding.role";
 import { claimTour, useTour } from "./tour.store";
 
 // Every signed-in route carries this gate, so what it shows loads only when it is about to show.
@@ -19,13 +19,15 @@ const OnboardingTour = dynamic(() => import("../tours/OnboardingTour").then((mod
 
 /** Shows the running tour, or the welcome to someone entering an area for the first time. */
 export function OnboardingGate() {
-  const preview = useOptionalInstructorPreview();
-  const user = useAuthenticatedUser();
+  const user = useMe().data;
   const tour = useTour();
   const pathname = usePathname();
   const userId = user?.id;
   const role = tour?.role ?? roleOfPath(pathname);
-  const isUnseen = Boolean(preview && userId && role && !isWelcomeSeen(preview.model, role, userId));
+  const { isDue, welcome } = useWelcomeDue(role);
+  // A welcome switched back on by hand is left for its own moment.
+  const isIntroducedByTour = tour !== null && isDue && welcome.state === GUIDE_STATES.DEFAULT;
+  const { setEnabled } = welcome;
 
   useEffect(() => {
     if (userId) claimTour(userId);
@@ -33,11 +35,11 @@ export function OnboardingGate() {
 
   // A tour opened from the menu or an empty screen introduces the area, so no welcome follows it.
   useEffect(() => {
-    if (tour && isUnseen) preview?.markWelcomeSeen(tour.role);
-  }, [tour, isUnseen, preview]);
+    if (isIntroducedByTour) setEnabled(false);
+  }, [isIntroducedByTour, setEnabled]);
 
-  if (!preview || !user) return null;
-  if (tour) return <OnboardingTour tour={tour} preview={preview} />;
-  if (!role || !isUnseen || !isOnboardingReleased(role)) return null;
-  return <WelcomeDialog role={role} name={user.displayName} onSeen={() => preview.markWelcomeSeen(role)} />;
+  if (!user) return null;
+  if (tour) return <OnboardingTour tour={tour} />;
+  if (!role || !isDue) return null;
+  return <WelcomeDialog role={role} name={user.displayName} onSeen={() => setEnabled(false)} />;
 }

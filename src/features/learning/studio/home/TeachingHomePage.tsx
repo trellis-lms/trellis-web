@@ -8,6 +8,7 @@ import { useMe } from "@/entities/auth/auth.queries";
 import { useTeacherHome } from "@/entities/learning/home/home.queries";
 import type { TeacherHome } from "@/entities/learning/home/home.types";
 import { HomeBlockNote } from "@/features/learning/shared/home/HomeBlockNote";
+import { RestoreGuideLink } from "@/features/learning/shared/onboarding/RestoreGuideLink";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { Link } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
@@ -71,7 +72,7 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
   };
   const name = user?.displayName;
   // A brand-new teacher has only zeros to count, so the guide takes the tiles' place until something moves.
-  const showTiles = !guide || Object.values(values).some(Boolean);
+  const showTiles = guide?.kind !== "card" || Object.values(values).some(Boolean);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -104,7 +105,8 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
         </span>
       </header>
 
-      {guide ? <TeacherStartGuide guide={guide} /> : null}
+      {guide?.kind === "card" ? <TeacherStartGuide guide={guide} /> : null}
+      {guide?.kind === "hidden" ? <RestoreGuideLink onShow={guide.onShow} /> : null}
 
       {showTiles ? (
         <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">

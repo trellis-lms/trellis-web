@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -73,7 +73,7 @@ export function ResultsView({
               isAvailable ? (
                 <span className="flex flex-wrap justify-center gap-2">
                   <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.assignments} />
-                  <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.RESULT} />
+                  <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.RESULT} />
                 </span>
               ) : undefined
             }

@@ -16,22 +16,22 @@ export const homeKeys = {
  */
 const ON_EVERY_VISIT = "always";
 
-export function useTeacherHome() {
+export function useTeacherHome(isEnabled = true) {
   const userId = useMe().data?.id ?? "";
   return useQuery({
     queryKey: homeKeys.teacher(userId),
     queryFn: ({ signal }) => homeApi.teacher(signal),
-    enabled: Boolean(userId),
+    enabled: isEnabled && Boolean(userId),
     refetchOnMount: ON_EVERY_VISIT,
   });
 }
 
-export function useLearnerHome() {
+export function useLearnerHome(isEnabled = true) {
   const userId = useMe().data?.id ?? "";
   return useQuery({
     queryKey: homeKeys.learner(userId),
     queryFn: ({ signal }) => homeApi.learner(signal),
-    enabled: Boolean(userId),
+    enabled: isEnabled && Boolean(userId),
     refetchOnMount: ON_EVERY_VISIT,
   });
 }

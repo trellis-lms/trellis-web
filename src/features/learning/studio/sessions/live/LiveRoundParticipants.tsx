@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -63,7 +64,7 @@ export function LiveRoundParticipants({ round }: { round: RoundView }) {
 
   return (
     <section className="min-w-0 space-y-3" aria-labelledby="round-students">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div id={TOUR_TARGETS.GRADE} className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="round-students" className="text-lg font-semibold">
           {t("participants.title")}
           {total ? (

@@ -1,10 +1,5 @@
 "use client";
 import { applyClassPostCommand } from "@/entities/instructor/classPosts/classPosts.preview";
-import {
-  hideStartGuide,
-  markWelcomeSeen,
-  START_GUIDE_ROLES,
-} from "@/entities/instructor/model/startGuide.preview";
 import { recordSelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.preview";
 import { IMPORT_ERRORS } from "@/entities/learning/contentImport/contentImport.constants";
 import { AssessmentRuntimeContext } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
@@ -37,7 +32,6 @@ import {
   applyCardActions,
   applyReviewAnswer,
   editReviewCard,
-  markReviewGuideSeen,
   moveReviewCards,
   setCardsTopic,
   saveSentenceCardSettings,
@@ -261,10 +255,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
           if (result.ok) store.commit(result.model);
           return result;
         },
-        markReviewGuideSeen: () => {
-          if (!canActAsLearner()) return;
-          store.commit(markReviewGuideSeen(store.getModel(), learnerMemberId(currentLearnerIdentity().id)));
-        },
         recordSelfStudyRun: (command) => {
           if (!canActAsLearner()) return { ok: false, error: INSTRUCTOR_ERRORS.FORBIDDEN };
           const learnerId = learnerMemberId(currentLearnerIdentity().id);
@@ -315,16 +305,6 @@ export function InstructorPreviewProvider({ children }: { children: ReactNode })
         startBlank: () => {
           clearWorkspaces();
           store.startBlank();
-        },
-        hideStartGuide: (role) => {
-          const ownerId =
-            role === START_GUIDE_ROLES.TEACHER
-              ? (store.getActor().userId ?? "")
-              : learnerMemberId(currentLearnerIdentity().id);
-          if (ownerId) store.commit(hideStartGuide(store.getModel(), role, ownerId));
-        },
-        markWelcomeSeen: (role) => {
-          if (user) store.commit(markWelcomeSeen(store.getModel(), role, user.id));
         },
         ...questions.api,
         ...grading.api,

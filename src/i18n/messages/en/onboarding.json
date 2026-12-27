@@ -54,5 +54,36 @@
       "title": "Review your words",
       "body": "Open “Vocabulary” to see and review the words you saved."
     }
+  },
+  "restore": "Show the guide again",
+  "replay": "Replay",
+  "replayNamed": "Replay: {guide} ({role})",
+  "switchNamed": "Show {guide} ({role})",
+  "settings": {
+    "title": "Guides",
+    "description": "Turn on-screen guides on or off. Your choice follows you to other devices.",
+    "loadFailed": "Could not load your guides"
+  },
+  "roles": {
+    "student": "Learning",
+    "teacher": "Teaching"
+  },
+  "guides": {
+    "start": {
+      "title": "Getting started",
+      "description": "The steps card on your home page."
+    },
+    "welcome": {
+      "title": "Welcome",
+      "description": "The introduction shown the first time you enter."
+    },
+    "tour": {
+      "title": "“Show me how” links",
+      "description": "Links on empty screens that open the quick tour. The menu still opens it when off."
+    },
+    "review": {
+      "title": "Review guide",
+      "description": "The walkthrough of the review page."
+    }
   }
 }

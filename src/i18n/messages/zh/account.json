@@ -161,7 +161,8 @@
     "label": "账户分区",
     "profile": "个人资料",
     "access": "访问权限",
-    "preferences": "偏好设置"
+    "preferences": "偏好设置",
+    "guides": "使用指南"
   },
   "preferences": {
     "title": "偏好设置",

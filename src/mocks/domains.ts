@@ -33,6 +33,8 @@ export const MOCK_DOMAIN = {
   VIDEO_LESSONS: "videoLessons",
   /** The two home pages. Mocked, they are summed up from the sample store. */
   HOME: "home",
+  /** Which guides a user closed or switched on. Mocked, kept in this browser. */
+  GUIDES: "guides",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);
@@ -110,6 +112,11 @@ export function isVideoLessonsMocked(domains: ReadonlySet<MockDomain> = mockedDo
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isHomeMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.HOME) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isGuidesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.GUIDES) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /**

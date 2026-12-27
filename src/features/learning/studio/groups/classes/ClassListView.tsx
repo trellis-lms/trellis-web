@@ -1,7 +1,7 @@
 "use client";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -158,7 +158,7 @@ export function ClassListView({ groups, onCreate }: { groups: TeachingCohort[]; 
                   onClick={onCreate}
                 />
               </span>
-              <TourLink role={START_GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.CLASS} />
+              <TourLink role={GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.CLASS} />
             </span>
           }
           steps={FIRST_STEPS.map((step) => ({

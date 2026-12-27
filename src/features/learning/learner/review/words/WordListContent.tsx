@@ -1,7 +1,7 @@
 "use client";
 import { TOUR_STEP_IDS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -114,7 +114,7 @@ export function WordListContent() {
           actions={
             <span className="flex flex-wrap justify-center gap-2">
               <Button variant="primary" label={t("openVideo")} href={LEARNING_ROUTES.assignments} />
-              <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.WORDS} />
+              <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.WORDS} />
             </span>
           }
         />
