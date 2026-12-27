@@ -11,6 +11,7 @@ import type { ExamAssignment } from "@/entities/examRounds/examRounds.types";
 import { AttemptRules } from "@/features/learning/shared/attempt/AttemptRules";
 import { DeviceConflictNotice } from "@/features/learning/shared/attempt/DeviceConflictNotice";
 import { LastHandIn } from "@/features/learning/shared/attempt/LastHandIn";
+import { useStartConflict } from "@/features/learning/shared/attempt/useStartConflict";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useRouter } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -93,20 +94,28 @@ function StartButton({
       },
     );
   }
-  const conflict = deviceConflictOf(start.error);
+  const { conflict, startRef, retryRef } = useStartConflict(start.error, start.isPending);
   return (
     <>
       {conflict ? (
-        <DeviceConflictNotice code={conflict} onRetry={onStart} isRetrying={start.isPending} />
+        <DeviceConflictNotice
+          code={conflict}
+          onRetry={onStart}
+          isRetrying={start.isPending}
+          retryRef={retryRef}
+        />
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <Button
-          variant="primary"
-          icon={<Icon icon={Play} />}
-          label={label}
-          isLoading={start.isPending}
-          onClick={onStart}
-        />
+        {conflict ? null : (
+          <Button
+            ref={startRef}
+            variant="primary"
+            icon={<Icon icon={Play} />}
+            label={label}
+            isLoading={start.isPending}
+            onClick={onStart}
+          />
+        )}
         {children}
       </div>
     </>

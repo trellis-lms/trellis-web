@@ -237,9 +237,10 @@ function Paper({
       ? {
           text: getApiErrorMessage(work.error, tRoot, { codeMessages: ATTEMPT_ERROR_MESSAGES }),
           tone: SAVE_TONES.ERROR,
+          isFailing: true,
         }
       : work.phase === SAVE_PHASES.RETRYING
-        ? { text: t("saveRetrying"), tone: SAVE_TONES.ERROR }
+        ? { text: t("saveRetrying"), tone: SAVE_TONES.ERROR, isFailing: true }
         : work.unsaved
           ? { text: t("saving"), tone: SAVE_TONES.MUTED }
           : work.phase === SAVE_PHASES.SAVED

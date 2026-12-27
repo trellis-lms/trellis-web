@@ -453,7 +453,7 @@
       "invalid": "An answer isn't valid. Choose it again and retry.",
       "roundState": "This assignment isn't open any more.",
       "roundNotFound": "This assignment wasn't found.",
-      "deviceMismatch": "This paper is open on another device or sign-in. Ask your teacher to move your paper to this device.",
+      "deviceMismatch": "This paper is open on another device or sign-in. Go back to the device you started on to carry on, or ask your teacher to move your paper to this device.",
       "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device."
     },
     "timeUp": "Time is up. Your paper is being handed in with the answers saved…",
@@ -464,7 +464,7 @@
     "openingResult": "Opening your result…",
     "device": {
       "mismatchTitle": "Your paper is open on another device or sign-in",
-      "mismatchNext": "Ask your teacher to move your paper to this device, then press Try again.",
+      "mismatchNext": "Go back to the device you started on to carry on, or ask your teacher to move your paper to this device, then press Try again.",
       "mismatchKept": "Saved answers are kept. The clock keeps running.",
       "inUseTitle": "Another student's exam is open on this computer",
       "inUseNext": "Wait until they hand in, or use another device.",

@@ -76,7 +76,7 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
   // Leaving the page inside the app sends what the autosave timer still held.
   const sendRest = useEffectEvent(() => void flush());
   useEffect(() => () => sendRest(), []);
-  const unsaved = dirtyCount > 0 || phase === SAVE_PHASES.SAVING;
+  const unsaved = dirtyCount > 0 || phase === SAVE_PHASES.SAVING || phase === SAVE_PHASES.RETRYING;
   // Closing or reloading the tab is outside React, and would drop what is not saved yet.
   useEffect(() => {
     if (!unsaved) return;
@@ -127,7 +127,8 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     if (!ids.length || closed.current) return false;
     for (const id of ids) dirty.current.delete(id);
     setDirtyCount(dirty.current.size);
-    setPhase(SAVE_PHASES.SAVING);
+    // A retry is not good news yet: the failure stays on screen until a save gets through.
+    setPhase((current) => (current === SAVE_PHASES.RETRYING ? current : SAVE_PHASES.SAVING));
     setError(null);
     try {
       const result = await saveAnswers.mutateAsync({ attemptId: view.id, answers: ids.flatMap(requestFor) });

@@ -143,7 +143,7 @@ function ExamPaper({
         answeredIds: work.answeredIds,
         busy: work.busy,
         status: work.error
-          ? { text: tRuntime(work.error), tone: SAVE_TONES.ERROR }
+          ? { text: tRuntime(work.error), tone: SAVE_TONES.ERROR, isFailing: true }
           : work.unsaved
             ? { text: tRuntime("unsaved"), tone: SAVE_TONES.MUTED }
             : work.saved

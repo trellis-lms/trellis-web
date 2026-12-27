@@ -60,6 +60,8 @@ export function useSaveAnswers() {
   return useMutation({
     mutationFn: (input: { attemptId: string; answers: AnswerRequest[] }) =>
       client.saveAnswers(input.attemptId, input.answers),
+    // Offline, a paused save would read as "saving" for good; it must fail so the paper says so.
+    networkMode: "always",
   });
 }
 
