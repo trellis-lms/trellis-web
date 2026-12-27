@@ -37,7 +37,7 @@
     },
     "errors": {
       "notFound": "This exam is no longer open to replay.",
-      "failure": "This run's score was not saved. Play again to record it."
+      "failure": "This run's score was not saved."
     },
     "missed": "Missed",
     "playingCount": "{name} · {count, plural, one {# question} other {# questions}}",
@@ -57,13 +57,29 @@
         "wrong": "Wrong"
       },
       "noneMissed": "You got no question with a released answer wrong in this exam. Pick All to go over the whole paper.",
-      "missedHidden": "{count} missed questions have answers your teacher keeps hidden, so they cannot be practised here yet.",
       "chosen": "{count, plural, one {# question} other {# questions}} chosen",
       "raceSome": "The race can ask {count} of them; multiple-answer questions are in Flip cards only.",
-      "raceNone": "Every chosen question has several answers, so only Flip cards can practise them."
+      "raceNone": "Every chosen question has several answers, so only Flip cards can practise them.",
+      "questionNumber": "Question {number}"
     },
     "enlarge": "Full screen",
-    "shrink": "Exit full screen"
+    "shrink": "Exit full screen",
+    "search": "Search your exams",
+    "searchPlaceholder": "Exam name",
+    "noMatch": {
+      "title": "No exam matches",
+      "note": "Try another name.",
+      "clear": "Clear search"
+    },
+    "pagination": "Exam pages",
+    "loading": "Loading your exams",
+    "loadFailed": "Your exams could not be loaded",
+    "retry": "Try again",
+    "unavailable": "Review games are not available to you",
+    "unavailableNote": "Your account cannot replay exams.",
+    "partial": "Some questions are not shown yet",
+    "formerClass": "{name} (former class)",
+    "saveRetry": "Retry saving"
   },
   "session": {
     "metaTitle": "Review cards",

@@ -9,6 +9,7 @@ import { identityAdminRoutes } from "./identityAdmin.handlers";
 import { maintenanceRoutes } from "./maintenance.handlers";
 import { mediaRoutes } from "./media.handlers";
 import { mistakeRoutes } from "./mistakes.handlers";
+import { reviewGameRoutes } from "./reviewGames.handlers";
 import { notificationRoutes } from "./notification.handlers";
 import { practiceSetRoutes } from "./practiceSets.handlers";
 import { publicVideoRoutes } from "./publicVideos.handlers";
@@ -35,6 +36,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.CLASSES]: [],
   [MOCK_DOMAIN.PRACTICE]: practiceSetRoutes,
   [MOCK_DOMAIN.MISTAKES]: mistakeRoutes,
+  [MOCK_DOMAIN.REVIEW_GAMES]: reviewGameRoutes,
   [MOCK_DOMAIN.MEDIA]: mediaRoutes,
   // Nor here: mocked review cards live in the sample store the review screens read.
   [MOCK_DOMAIN.REVIEW]: [],

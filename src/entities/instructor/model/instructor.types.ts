@@ -6,7 +6,6 @@ import type { InboxRead } from "../inbox/inbox.types";
 import type { MessagingState } from "@/entities/messaging/messaging.types";
 import type { ExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { ReviewCard, ReviewLog, SentenceCardSettings } from "@/entities/learning/review/review.types";
-import type { ReviewGameRun } from "@/entities/learning/assessment/reviewGames.types";
 import type { ImportReceipt } from "@/entities/learning/contentImport/contentImport.types";
 import type { StandaloneAssessment } from "@/entities/learning/assessment/assessmentDefinition.types";
 import type { AssessmentSession, SessionError } from "../sessions/assessmentSession.types";
@@ -67,7 +66,6 @@ export type InstructorModel = {
   reviewGuideSeen: string[];
   /** Start-guide keys (`<role>:<id>`) whose owner hid the home's getting-started card. */
   startGuideHidden: string[];
-  reviewGameRuns: ReviewGameRun[];
   /** Sets students wrote to practise alone; private to their author, never in a gradebook. */
   selfStudySets: SelfStudySet[];
   selfStudyRuns: SelfStudyRun[];

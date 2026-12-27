@@ -42,7 +42,6 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     sentenceCardSettings: [],
     reviewGuideSeen: [],
     startGuideHidden: [],
-    reviewGameRuns: [],
     selfStudySets: [],
     selfStudyRuns: [],
     inboxReads: [],

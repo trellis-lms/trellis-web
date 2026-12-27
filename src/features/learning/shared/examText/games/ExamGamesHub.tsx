@@ -192,7 +192,12 @@ export function ExamGamesHub({
             {hasRewards ? <GameProgressStrip stats={stats} /> : null}
           </div>
           {game === EXAM_GAMES.TIME_ATTACK ? (
-            <TimeAttackGame items={items} best={stats.best} onFinish={onTimeAttackDone} />
+            <TimeAttackGame
+              items={items}
+              best={stats.best}
+              awardsXp={hasRewards}
+              onFinish={onTimeAttackDone}
+            />
           ) : game === EXAM_GAMES.SPACED ? (
             <SpacedReviewGame
               cards={cards}

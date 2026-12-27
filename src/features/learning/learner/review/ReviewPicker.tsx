@@ -10,9 +10,10 @@ import {
   REVIEW_RESULTS,
   type ReviewGame,
   type ReviewPick,
-} from "@/entities/learning/assessment/reviewGames.constants";
-import { pickedKeys } from "@/entities/learning/assessment/reviewGames.selectors";
-import type { ExamReviewDeck, ReviewSelection } from "@/entities/learning/assessment/reviewGames.types";
+} from "@/entities/learning/reviewGames/reviewGames.constants";
+import { pickedKeys } from "@/entities/learning/reviewGames/reviewGames.selectors";
+import type { ReviewDeck, ReviewSelection } from "@/entities/learning/reviewGames/reviewGames.types";
+import { MathText } from "@/features/learning/shared/math/MathText";
 import { CircleCheck, CircleX, Info, Layers, Timer } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 
@@ -31,7 +32,7 @@ export function ReviewPicker({
   onChange,
   onPlay,
 }: {
-  deck: ExamReviewDeck;
+  deck: ReviewDeck;
   selection: ReviewSelection;
   onChange: (selection: ReviewSelection) => void;
   onPlay: (game: ReviewGame, keys: string[]) => void;
@@ -95,12 +96,12 @@ export function ReviewPicker({
       {selection.pick === REVIEW_PICKS.MISSED && !missed ? (
         <p className="flex items-start gap-2 rounded-control bg-canvas px-3 py-2 text-sm text-fg-muted">
           <Icon icon={Info} size="sm" className="mt-0.5 shrink-0" />
-          {deck.withheld ? t("missedHidden", { count: deck.withheld }) : t("noneMissed")}
+          {t("noneMissed")}
         </p>
       ) : (
         <ul className="max-h-96 divide-y divide-border overflow-y-auto rounded-card border border-border bg-surface">
           {deck.questions.map((question) => {
-            const look = question.result ? RESULT_LOOK[question.result] : null;
+            const look = RESULT_LOOK[question.result];
             const isOn = chosen.has(question.key);
             return (
               <li
@@ -112,35 +113,37 @@ export function ReviewPicker({
               >
                 <span className="min-w-0 flex-1">
                   {selection.pick === REVIEW_PICKS.CUSTOM ? (
-                    <CheckboxInput
-                      label={t("question", { number: question.number, prompt: question.prompt })}
-                      description={tTypes(question.type)}
-                      value={isOn}
-                      onChange={(value) => toggle(question.key, value)}
-                    />
+                    <>
+                      <CheckboxInput
+                        label={t("questionNumber", { number: question.number })}
+                        description={tTypes(question.type)}
+                        value={isOn}
+                        onChange={(value) => toggle(question.key, value)}
+                      />
+                      <span className="block pl-7 text-sm break-words">
+                        <MathText text={question.prompt} />
+                      </span>
+                    </>
                   ) : (
                     <>
                       <span className="block text-sm font-medium break-words">
-                        {t("question", { number: question.number, prompt: question.prompt })}
+                        <MathText
+                          text={t("question", { number: question.number, prompt: question.prompt })}
+                        />
                       </span>
                       <span className="block text-xs text-fg-muted">{tTypes(question.type)}</span>
                     </>
                   )}
                 </span>
-                {look && question.result ? (
-                  <span className={cn("flex shrink-0 items-center gap-1 text-xs font-semibold", look.ink)}>
-                    <Icon icon={look.icon} size="sm" />
-                    {t(`results.${question.result}`)}
-                  </span>
-                ) : null}
+                <span className={cn("flex shrink-0 items-center gap-1 text-xs font-semibold", look.ink)}>
+                  <Icon icon={look.icon} size="sm" />
+                  {t(`results.${question.result}`)}
+                </span>
               </li>
             );
           })}
         </ul>
       )}
-      {deck.withheld > 0 && missed > 0 ? (
-        <p className="text-xs text-fg-muted">{t("missedHidden", { count: deck.withheld })}</p>
-      ) : null}
 
       <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
         <span className="min-w-0 text-sm">

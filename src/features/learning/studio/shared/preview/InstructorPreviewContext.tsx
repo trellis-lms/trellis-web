@@ -40,7 +40,6 @@ import type {
   QuestionFormDraft,
   QuestionResult,
 } from "@/entities/instructor/questions/questionAuthoring.types";
-import type { ReviewGameRunCommand } from "@/entities/learning/assessment/reviewGames.types";
 import type { SaveExamCommand, SaveExamResult } from "@/entities/learning/examText/examText.preview";
 import type {
   CopyExamQuestionsCommand,
@@ -103,8 +102,6 @@ export type InstructorContextValue = {
   saveSentenceSettings: (settings: Omit<SentenceCardSettings, "learnerId">) => InstructorResult;
   /** Remembers that the signed-in student has seen the first-visit guide of Review. */
   markReviewGuideSeen: () => void;
-  /** Records a finished race on a released paper, as the signed-in student. */
-  recordReviewGame: (command: ReviewGameRunCommand) => InstructorResult;
   recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   model: InstructorModel;
