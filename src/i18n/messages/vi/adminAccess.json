@@ -725,7 +725,6 @@
       "updated": "Thay đổi gần nhất",
       "lastSignIn": "Đăng nhập gần nhất",
       "never": "Chưa từng đăng nhập",
-      "identifier": "Tài khoản #{id}",
       "security": "Tổng quan bảo mật",
       "activeSessions": "{count, plural, other {# lần đăng nhập còn hiệu lực}}",
       "roleSummary": "{count, plural, other {# vai trò được gán}}",
@@ -765,6 +764,7 @@
       "emptyDescription": "Tài khoản này chưa có vai trò nào.",
       "errorTitle": "Không tải được vai trò",
       "globalScope": "Toàn nền tảng",
+      "limitedScope": "Chỉ một mục cụ thể",
       "scope": "Áp dụng cho {scope}",
       "grantedAt": "Gán ngày {date}",
       "expiresAt": "Hết hiệu lực {date}",
@@ -827,7 +827,8 @@
       "grantNotFound": "Vai trò được gán này không còn tồn tại.",
       "notFound": "Tài khoản này không còn tồn tại.",
       "invalidSubject": "Tài khoản này không thể giữ vai trò đó.",
-      "failed": "Không thực hiện được thao tác. Nội dung đã nhập được giữ lại; hãy thử lại."
+      "failed": "Không thực hiện được thao tác. Nội dung đã nhập được giữ lại; hãy thử lại.",
+      "accountProtected": "Đây là tài khoản khôi phục khẩn cấp, không thể đăng xuất hay đình chỉ."
     }
   },
   "settings": {
@@ -1029,7 +1030,8 @@
       "VIDEO_TRANSCRIPT_ACCESS": "Mở lời thoại video",
       "AUTHENTICATE": "Kiểm tra đăng nhập",
       "REFRESH_REPLAY": "Dùng lại phiên đăng nhập cũ",
-      "PREVIEW_START": "Bắt đầu xem thử"
+      "PREVIEW_START": "Bắt đầu xem thử",
+      "USER_ADMIN": "Quản lý tài khoản"
     }
   }
 }

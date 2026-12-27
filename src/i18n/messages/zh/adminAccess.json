@@ -725,7 +725,6 @@
       "updated": "最近变更",
       "lastSignIn": "最近登录",
       "never": "从未登录",
-      "identifier": "账号 #{id}",
       "security": "安全概览",
       "activeSessions": "{count, plural, other {# 个活跃会话}}",
       "roleSummary": "{count, plural, other {已分配 # 个角色}}",
@@ -765,6 +764,7 @@
       "emptyDescription": "此账号还没有任何角色。",
       "errorTitle": "无法加载角色",
       "globalScope": "全平台",
+      "limitedScope": "仅限某一特定项目",
       "scope": "适用于 {scope}",
       "grantedAt": "分配于 {date}",
       "expiresAt": "权限结束于 {date}",
@@ -827,7 +827,8 @@
       "grantNotFound": "该角色分配已不存在。",
       "notFound": "该账号已不存在。",
       "invalidSubject": "此账号不能持有该角色。",
-      "failed": "无法完成操作。已保留你的输入，请重试。"
+      "failed": "无法完成操作。已保留你的输入，请重试。",
+      "accountProtected": "这是紧急恢复账户，无法退出其登录或停用。"
     }
   },
   "settings": {
@@ -1029,7 +1030,8 @@
       "VIDEO_TRANSCRIPT_ACCESS": "访问视频文稿",
       "AUTHENTICATE": "身份验证",
       "REFRESH_REPLAY": "重复使用旧会话",
-      "PREVIEW_START": "开始预览"
+      "PREVIEW_START": "开始预览",
+      "USER_ADMIN": "管理账户"
     }
   }
 }

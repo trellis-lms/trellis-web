@@ -525,5 +525,50 @@
       "LEFT": "离开答题页",
       "FULL_SCREEN_LEFT": "退出全屏"
     }
+  },
+  "devices": {
+    "title": "考试设备",
+    "description": "正在进行并锁定到设备的限时试卷，以及被拒绝或已转移的记录。退出某人的登录请在其账户页面操作。",
+    "locks": "当前锁定",
+    "events": "事件",
+    "person": "学生姓名或邮箱",
+    "round": "考试场次名称",
+    "kind": "事件类型",
+    "allKinds": "全部事件",
+    "from": "开始日期",
+    "to": "结束日期",
+    "filterTitle": "筛选",
+    "filterToggle": "筛选（{count}）",
+    "clear": "清除筛选",
+    "done": "完成",
+    "refresh": "刷新",
+    "guest": "访客",
+    "unknownPerson": "姓名已不再保存",
+    "startedAt": "开始于 {date}",
+    "deadlineAt": "截止 {date}",
+    "sessions": "登录记录",
+    "recover": "允许更换设备",
+    "grantedBy": "批准人：{name}",
+    "reason": "原因：{reason}",
+    "noLocksTitle": "没有锁定中的试卷",
+    "noLocksNote": "限时试卷作答期间会显示在这里。",
+    "noEventsTitle": "暂无事件",
+    "noEventsNote": "拒绝、重新登录和批准转移会显示在这里。",
+    "noMatchTitle": "没有匹配结果",
+    "noMatchNote": "请修改或清除筛选条件。",
+    "loadFailed": "无法加载考试设备",
+    "notFoundTitle": "未找到考试场次",
+    "notFoundNote": "该场次不存在或不属于你。",
+    "states": {
+      "LOCKED": "已锁定",
+      "RECOVERY_PENDING": "已批准转移，尚未使用"
+    },
+    "kinds": {
+      "DEVICE_IN_USE": "已拒绝：设备占用中",
+      "MISMATCH": "已拒绝：其他设备",
+      "SESSION_REBOUND": "重新登录后继续",
+      "RECOVERY_GRANTED": "批准转移",
+      "RECOVERED": "试卷已转移"
+    }
   }
 }

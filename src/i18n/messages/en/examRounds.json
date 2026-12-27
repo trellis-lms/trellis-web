@@ -525,5 +525,50 @@
       "LEFT": "Left the exam screen",
       "FULL_SCREEN_LEFT": "Left full screen"
     }
+  },
+  "devices": {
+    "title": "Exam devices",
+    "description": "Running timed papers locked to a device, and what was refused or moved. Signing someone out is done on their account.",
+    "locks": "Locked now",
+    "events": "Events",
+    "person": "Student name or email",
+    "round": "Round name",
+    "kind": "Event type",
+    "allKinds": "All events",
+    "from": "From date",
+    "to": "To date",
+    "filterTitle": "Filters",
+    "filterToggle": "Filters ({count})",
+    "clear": "Clear filters",
+    "done": "Done",
+    "refresh": "Refresh",
+    "guest": "Guest",
+    "unknownPerson": "Name no longer kept",
+    "startedAt": "Started {date}",
+    "deadlineAt": "Deadline {date}",
+    "sessions": "Sign-ins",
+    "recover": "Allow a new device",
+    "grantedBy": "Allowed by {name}",
+    "reason": "Reason: {reason}",
+    "noLocksTitle": "No paper is locked",
+    "noLocksNote": "A timed paper appears here while it is being written.",
+    "noEventsTitle": "No events yet",
+    "noEventsNote": "Refusals, new sign-ins and allowed moves appear here.",
+    "noMatchTitle": "Nothing matches",
+    "noMatchNote": "Change or clear the filters.",
+    "loadFailed": "Could not load exam devices",
+    "notFoundTitle": "Round not found",
+    "notFoundNote": "It does not exist or is not yours.",
+    "states": {
+      "LOCKED": "Locked",
+      "RECOVERY_PENDING": "Move allowed, not used yet"
+    },
+    "kinds": {
+      "DEVICE_IN_USE": "Refused: device in use",
+      "MISMATCH": "Refused: another device",
+      "SESSION_REBOUND": "Continued after new sign-in",
+      "RECOVERY_GRANTED": "Move allowed",
+      "RECOVERED": "Paper moved"
+    }
   }
 }

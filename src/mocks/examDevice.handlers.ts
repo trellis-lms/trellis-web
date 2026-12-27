@@ -1,4 +1,5 @@
-import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
+import { EXAM_DEVICES_API } from "@/entities/examDevices/examDevices.constants";
 import {
   ATTEMPT_ERROR_CODES,
   ATTEMPT_PATHS,
@@ -8,7 +9,7 @@ import { PAPERS_API } from "@/entities/examPapers/examPapers.constants";
 import { ROUND_ERROR_CODES } from "@/entities/examRounds/examRounds.constants";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { guard } from "./guard";
-import { noContent, problem, type MockContext, type MockRoute } from "./router";
+import { json, noContent, problem, type MockContext, type MockRoute } from "./router";
 
 /**
  * The device rules of a timed exam, as the server answers them. Mocked papers live in the sample
@@ -28,7 +29,25 @@ function refusal({ path }: MockContext, id: string | undefined): Response {
   return problem(path, HTTP_STATUS.NOT_FOUND, ATTEMPT_ERROR_CODES.NOT_FOUND, "Not found.");
 }
 
+const emptyPage =
+  (permission: Permission) =>
+  ({ request, path }: MockContext) => {
+    const session = guard(request, path, permission);
+    return "error" in session ? session.error : json({ items: [], hasNext: false });
+  };
+
 export const examDeviceRoutes: MockRoute[] = [
+  // Sample papers are bound to nothing, so the monitor has nothing to list.
+  {
+    method: HTTP_METHODS.GET,
+    pattern: EXAM_DEVICES_API.LOCKS,
+    handler: emptyPage(PERMISSIONS.EXAM_ROUND_MANAGE),
+  },
+  {
+    method: HTTP_METHODS.GET,
+    pattern: EXAM_DEVICES_API.EVENTS,
+    handler: emptyPage(PERMISSIONS.EXAM_ROUND_MANAGE),
+  },
   {
     method: HTTP_METHODS.POST,
     pattern: ATTEMPTS_API.START,

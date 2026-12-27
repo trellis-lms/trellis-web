@@ -525,5 +525,50 @@
       "LEFT": "Rời màn hình làm bài",
       "FULL_SCREEN_LEFT": "Thoát toàn màn hình"
     }
+  },
+  "devices": {
+    "title": "Thiết bị thi",
+    "description": "Bài thi tính giờ đang khoá theo thiết bị, cùng các lần bị từ chối hoặc chuyển. Đăng xuất một người được làm ở trang tài khoản.",
+    "locks": "Đang khoá",
+    "events": "Sự kiện",
+    "person": "Tên hoặc email học sinh",
+    "round": "Tên lượt thi",
+    "kind": "Loại sự kiện",
+    "allKinds": "Mọi sự kiện",
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "filterTitle": "Bộ lọc",
+    "filterToggle": "Bộ lọc ({count})",
+    "clear": "Xoá bộ lọc",
+    "done": "Xong",
+    "refresh": "Tải lại",
+    "guest": "Khách",
+    "unknownPerson": "Không còn lưu tên",
+    "startedAt": "Bắt đầu {date}",
+    "deadlineAt": "Hạn {date}",
+    "sessions": "Lần đăng nhập",
+    "recover": "Cho phép chuyển thiết bị",
+    "grantedBy": "Người cho phép: {name}",
+    "reason": "Lý do: {reason}",
+    "noLocksTitle": "Không có bài nào đang khoá",
+    "noLocksNote": "Bài thi tính giờ hiện ở đây trong lúc đang làm.",
+    "noEventsTitle": "Chưa có sự kiện",
+    "noEventsNote": "Các lần bị từ chối, đăng nhập lại và cho phép chuyển sẽ hiện ở đây.",
+    "noMatchTitle": "Không có kết quả",
+    "noMatchNote": "Đổi hoặc xoá bộ lọc.",
+    "loadFailed": "Không tải được thiết bị thi",
+    "notFoundTitle": "Không tìm thấy lượt thi",
+    "notFoundNote": "Lượt thi không tồn tại hoặc không phải của bạn.",
+    "states": {
+      "LOCKED": "Đang khoá",
+      "RECOVERY_PENDING": "Đã cho phép chuyển, chưa dùng"
+    },
+    "kinds": {
+      "DEVICE_IN_USE": "Từ chối: thiết bị đang dùng",
+      "MISMATCH": "Từ chối: thiết bị khác",
+      "SESSION_REBOUND": "Làm tiếp sau khi đăng nhập lại",
+      "RECOVERY_GRANTED": "Cho phép chuyển",
+      "RECOVERED": "Đã chuyển bài"
+    }
   }
 }

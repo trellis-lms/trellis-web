@@ -109,6 +109,10 @@
     "examAttemptRecover": {
       "label": "转移考卷",
       "description": "将任何进行中的限时考卷转到另一台设备。"
+    },
+    "examDeviceRead": {
+      "label": "查看考试设备",
+      "description": "查看所有考试的锁定试卷和设备拒绝记录。"
     }
   },
   "help": {

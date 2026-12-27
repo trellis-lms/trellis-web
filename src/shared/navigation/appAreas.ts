@@ -256,6 +256,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.VIDEO,
           },
           {
+            labelKey: "adminExamDevices",
+            href: ADMIN_ROUTES.examDevices,
+            icon: "lockKeyhole",
+            permission: PERMISSIONS.EXAM_DEVICE_READ,
+            mockDomain: MOCK_DOMAIN.ROUNDS,
+          },
+          {
             labelKey: "adminAudit",
             href: ADMIN_ROUTES.audit,
             icon: "history",

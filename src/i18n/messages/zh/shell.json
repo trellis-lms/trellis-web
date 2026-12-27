@@ -68,7 +68,8 @@
     "adminAnnouncements": "平台公告",
     "settings": "设置",
     "vocabulary": "单词",
-    "adminVideos": "公开视频"
+    "adminVideos": "公开视频",
+    "adminExamDevices": "考试设备"
   },
   "groups": {
     "selfStudy": "自主学习",

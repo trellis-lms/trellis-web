@@ -9,5 +9,7 @@ export const ADMIN_ROUTES = {
   audit: "/admin/audit",
   captionSources: "/admin/caption-sources",
   videos: "/admin/videos",
+  examDevices: "/admin/exam-devices",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
+  userSessions: (userId: string) => `${fillPath("/admin/users/:userId", { userId })}?tab=sessions`,
 } as const;

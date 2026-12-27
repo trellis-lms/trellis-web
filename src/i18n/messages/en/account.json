@@ -109,6 +109,10 @@
     "examAttemptRecover": {
       "label": "Move exam papers",
       "description": "Move any running timed paper to another device."
+    },
+    "examDeviceRead": {
+      "label": "Watch exam devices",
+      "description": "See locked papers and device refusals of every exam."
     }
   },
   "help": {

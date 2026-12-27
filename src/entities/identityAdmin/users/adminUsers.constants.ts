@@ -81,6 +81,7 @@ export const ADMIN_USER_ERRORS = {
   SELF_SUSPEND: "SELF_SUSPEND",
   USER_ALREADY_DISABLED: "USER_ALREADY_DISABLED",
   USER_NOT_DISABLED: "USER_NOT_DISABLED",
+  ACCOUNT_PROTECTED: "ACCOUNT_PROTECTED",
 } as const;
 
 export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
@@ -88,6 +89,7 @@ export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
   [ADMIN_USER_ERRORS.SELF_SUSPEND]: "adminAccess.userDirectory.errors.selfSuspend",
   [ADMIN_USER_ERRORS.USER_ALREADY_DISABLED]: "adminAccess.userDirectory.errors.alreadyDisabled",
   [ADMIN_USER_ERRORS.USER_NOT_DISABLED]: "adminAccess.userDirectory.errors.notDisabled",
+  [ADMIN_USER_ERRORS.ACCOUNT_PROTECTED]: "adminAccess.userDirectory.errors.accountProtected",
 };
 
 /** The "no filter" choice of the status and type selectors; never sent to the backend. */

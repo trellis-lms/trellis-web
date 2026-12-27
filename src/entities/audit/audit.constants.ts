@@ -59,6 +59,7 @@ export const SECURITY_ACTIONS = {
   AUTHENTICATE: "AUTHENTICATE",
   REFRESH_REPLAY: "REFRESH_REPLAY",
   PREVIEW_START: "PREVIEW_START",
+  USER_ADMIN: "USER_ADMIN",
 } as const satisfies Record<SecurityAction, SecurityAction>;
 
 export const SECURITY_OUTCOMES = {
