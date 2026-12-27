@@ -54,5 +54,36 @@
       "title": "复习生词",
       "body": "打开“词汇”查看并复习你保存的单词。"
     }
+  },
+  "restore": "重新显示指南",
+  "replay": "重新查看",
+  "replayNamed": "重新查看：{guide}（{role}）",
+  "switchNamed": "显示{guide}（{role}）",
+  "settings": {
+    "title": "使用指南",
+    "description": "打开或关闭页面上的指南。您的选择会在其他设备上保持一致。",
+    "loadFailed": "无法加载指南列表"
+  },
+  "roles": {
+    "student": "学习",
+    "teacher": "教学"
+  },
+  "guides": {
+    "start": {
+      "title": "入门",
+      "description": "首页上的入门步骤卡片。"
+    },
+    "welcome": {
+      "title": "欢迎介绍",
+      "description": "首次进入时显示的介绍。"
+    },
+    "tour": {
+      "title": "“看看怎么做”链接",
+      "description": "空白页面上打开快速导览的链接。关闭后仍可从菜单打开。"
+    },
+    "review": {
+      "title": "复习指南",
+      "description": "复习页面的分步指引。"
+    }
   }
 }

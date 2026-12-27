@@ -369,10 +369,3 @@ export function saveSentenceCardSettings(
   const others = model.sentenceCardSettings.filter((item) => item.learnerId !== settings.learnerId);
   return { ok: true, model: { ...model, sentenceCardSettings: [...others, settings] } };
 }
-
-/** The first-visit guide is shown once per learner; "Hướng dẫn" in the header opens it again without touching this. */
-export function markReviewGuideSeen(model: InstructorModel, learnerId: string): InstructorModel {
-  return model.reviewGuideSeen.includes(learnerId)
-    ? model
-    : { ...model, reviewGuideSeen: [...model.reviewGuideSeen, learnerId] };
-}

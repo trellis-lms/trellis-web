@@ -1,4 +1,5 @@
 "use client";
+import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -81,12 +82,14 @@ export function LiveExamDetailPage({ examId }: { examId: string }) {
         <div className="flex flex-wrap gap-2 md:justify-end">
           {canAssign ? (
             <>
-              <Button
-                variant="primary"
-                icon={<Icon icon={Send} size="sm" />}
-                label={tRounds("assign")}
-                href={STUDIO_ROUTES.studioNewSessionFor(examId)}
-              />
+              <span id={TOUR_TARGETS.ASSIGN}>
+                <Button
+                  variant="primary"
+                  icon={<Icon icon={Send} size="sm" />}
+                  label={tRounds("assign")}
+                  href={STUDIO_ROUTES.studioNewSessionFor(examId)}
+                />
+              </span>
               <Button
                 variant="secondary"
                 label={tRounds("title")}

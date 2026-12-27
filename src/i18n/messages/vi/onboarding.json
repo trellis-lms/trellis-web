@@ -54,5 +54,36 @@
       "title": "Ôn lại từ vựng",
       "body": "Mở “Từ vựng” để xem và ôn các từ bạn đã lưu."
     }
+  },
+  "restore": "Hiện lại hướng dẫn",
+  "replay": "Xem lại",
+  "replayNamed": "Xem lại: {guide} ({role})",
+  "switchNamed": "Hiện {guide} ({role})",
+  "settings": {
+    "title": "Hướng dẫn",
+    "description": "Bật hoặc tắt các hướng dẫn trên màn hình. Lựa chọn của bạn được giữ trên mọi thiết bị.",
+    "loadFailed": "Không tải được danh sách hướng dẫn"
+  },
+  "roles": {
+    "student": "Học tập",
+    "teacher": "Giảng dạy"
+  },
+  "guides": {
+    "start": {
+      "title": "Bắt đầu",
+      "description": "Thẻ các bước đầu tiên trên trang chủ."
+    },
+    "welcome": {
+      "title": "Lời chào",
+      "description": "Phần giới thiệu hiện ở lần đầu bạn vào."
+    },
+    "tour": {
+      "title": "Liên kết “Xem cách làm”",
+      "description": "Liên kết ở màn hình trống để mở hướng dẫn nhanh. Khi tắt, bạn vẫn mở được từ menu."
+    },
+    "review": {
+      "title": "Hướng dẫn ôn tập",
+      "description": "Chỉ dẫn từng bước trên trang ôn tập."
+    }
   }
 }

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
-import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
+import type { GuideRole } from "@/entities/guides/guides.constants";
 import { TOUR_CHAINS } from "../shared/onboarding.constants";
 import { startTour } from "../shared/tour.store";
 
@@ -11,7 +11,7 @@ const DIALOG_WIDTH = 480;
 const DIALOG_PURPOSE = "form";
 
 type Props = {
-  role: StartGuideRole;
+  role: GuideRole;
   name: string;
   /** Both buttons, the close button and Esc count as seen. */
   onSeen: () => void;

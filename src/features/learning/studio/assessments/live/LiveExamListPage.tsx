@@ -1,4 +1,7 @@
 "use client";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -28,12 +31,14 @@ export function LiveExamListPage() {
   const pager = useCursorPages(exams);
   const items = pager.items ?? [];
   const compose = (
-    <Button
-      variant="primary"
-      icon={<Icon icon={PenLine} size="sm" />}
-      label={t("compose")}
-      href={STUDIO_ROUTES.studioAssessmentFromText}
-    />
+    <span id={TOUR_TARGETS.EXAM}>
+      <Button
+        variant="primary"
+        icon={<Icon icon={PenLine} size="sm" />}
+        label={t("compose")}
+        href={STUDIO_ROUTES.studioAssessmentFromText}
+      />
+    </span>
   );
 
   return (
@@ -100,7 +105,16 @@ export function LiveExamListPage() {
           ))}
         </ul>
       ) : exams.isSuccess ? (
-        <EmptyState title={t("emptyTitle")} description={tLive("examsEmptyNote")} actions={compose} />
+        <EmptyState
+          title={t("emptyTitle")}
+          description={tLive("examsEmptyNote")}
+          actions={
+            <span className="flex flex-wrap items-center justify-center gap-2">
+              {compose}
+              <TourLink role={GUIDE_ROLES.TEACHER} stepId={TOUR_STEP_IDS.EXAM} />
+            </span>
+          }
+        />
       ) : null}
       <CursorPager pager={pager} />
     </div>

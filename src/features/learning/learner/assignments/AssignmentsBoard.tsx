@@ -1,7 +1,7 @@
 "use client";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useTranslations } from "next-intl";
@@ -49,7 +49,7 @@ export function AssignmentsBoard() {
               available ? (
                 <span className="flex flex-wrap justify-center gap-2">
                   <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.myClasses} />
-                  <TourLink role={START_GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
+                  <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
                 </span>
               ) : undefined
             }

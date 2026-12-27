@@ -1,11 +1,11 @@
 "use client";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useTranslations } from "next-intl";
-import { START_GUIDE_ROLES } from "@/entities/instructor/model/startGuide.preview";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { StartGuide } from "@/features/learning/shared/onboarding/StartGuide";
 import type { TeacherGuide } from "./useTeacherStartGuide";
 
-export function TeacherStartGuide({ guide }: { guide: TeacherGuide }) {
+export function TeacherStartGuide({ guide }: { guide: Extract<TeacherGuide, { kind: "card" }> }) {
   const t = useTranslations("teaching.home.start");
   const steps = guide.steps.map((step) => ({
     ...step,
@@ -23,7 +23,7 @@ export function TeacherStartGuide({ guide }: { guide: TeacherGuide }) {
       hideLabel={t("hide")}
       steps={steps}
       onHide={guide.onHide}
-      tourLink={<TourLink role={START_GUIDE_ROLES.TEACHER} />}
+      tourLink={<TourLink role={GUIDE_ROLES.TEACHER} />}
     />
   );
 }

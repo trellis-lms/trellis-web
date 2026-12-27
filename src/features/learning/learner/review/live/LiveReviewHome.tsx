@@ -1,5 +1,9 @@
 "use client";
 
+import { GUIDE_KEYS, GUIDE_ROLES, GUIDE_STATES } from "@/entities/guides/guides.constants";
+import { useGuide } from "@/entities/guides/guides.queries";
+import { useHasReviewed } from "@/features/learning/hooks/useHasReviewed";
+import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardingOverlay";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
@@ -42,16 +46,6 @@ const ReviewSettingsDialog = dynamic(
 );
 
 const SECONDS_PER_MINUTE = 60;
-/** The guide is shown by itself once per browser; the server does not keep that flag. */
-const GUIDE_SEEN_KEY = "trellis.reviewGuideSeen";
-
-function readGuideSeen(): boolean {
-  try {
-    return window.localStorage.getItem(GUIDE_SEEN_KEY) !== null;
-  } catch {
-    return true;
-  }
-}
 
 /**
  * The review home on the backend. Today's cards come first: the streak and the calendar each fail on
@@ -72,14 +66,20 @@ export function LiveReviewHome() {
   const settingsDialog = useReviewSettingsDialog();
   const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
-  const [guideSeen, setGuideSeen] = useState(readGuideSeen);
+  const guide = useGuide(GUIDE_ROLES.STUDENT, GUIDE_KEYS.REVIEW);
+  const hadOnboarding = useHadOnboardingOverlay();
 
   const queries = [queue, totals, decks, forecast];
   const failed = queries.find((query) => query.isError);
   // Waited for once, so the minutes do not change under the reader; its retries do not hold the page.
   const isProgressAwaited = progress.isPending && progress.failureCount === 0;
   const total = totals.data?.total ?? 0;
-  const showTour = tourOpen || (total > 0 && !guideSeen && !settingsDialog.isShown);
+  // By itself only for someone who has never reviewed; switched on by hand, for anyone with cards.
+  const hasReviewed = useHasReviewed(guide.state === GUIDE_STATES.DEFAULT);
+  const isDue =
+    guide.isReady &&
+    (guide.state === GUIDE_STATES.ON || (guide.state === GUIDE_STATES.DEFAULT && hasReviewed === false));
+  const showTour = tourOpen || (total > 0 && isDue && !hadOnboarding && !settingsDialog.isShown);
 
   async function openSettings() {
     if (!settings.data && (await settings.refetch()).isError) {
@@ -92,12 +92,8 @@ export function LiveReviewHome() {
   function closeTour() {
     setTourOpen(false);
     setTourStep(0);
-    setGuideSeen(true);
-    try {
-      window.localStorage.setItem(GUIDE_SEEN_KEY, "1");
-    } catch {
-      // A browser that refuses storage shows the guide again next time; nothing else depends on it.
-    }
+    // With no cards there was nothing to point at, so the guide keeps waiting for them.
+    if (total > 0) guide.setEnabled(false);
   }
 
   let body;

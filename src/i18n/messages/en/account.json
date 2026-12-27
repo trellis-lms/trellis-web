@@ -161,7 +161,8 @@
     "label": "Account sections",
     "profile": "Profile",
     "access": "Access",
-    "preferences": "Preferences"
+    "preferences": "Preferences",
+    "guides": "Guides"
   },
   "preferences": {
     "title": "Preferences",

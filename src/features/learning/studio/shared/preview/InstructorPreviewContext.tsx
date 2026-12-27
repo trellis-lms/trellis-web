@@ -1,5 +1,4 @@
 "use client";
-import type { StartGuideRole } from "@/entities/instructor/model/startGuide.preview";
 
 import type { SelfStudyRunCommand } from "@/entities/learning/selfStudy/selfStudy.types";
 import type {
@@ -100,8 +99,6 @@ export type InstructorContextValue = {
   /** Makes or takes back the card of a sentence the student saves or un-saves. */
   setSentenceSaved: (sentence: PracticeSentence, saved: boolean) => void;
   saveSentenceSettings: (settings: Omit<SentenceCardSettings, "learnerId">) => InstructorResult;
-  /** Remembers that the signed-in student has seen the first-visit guide of Review. */
-  markReviewGuideSeen: () => void;
   recordSelfStudyRun: (command: SelfStudyRunCommand) => InstructorResult;
   applySession: (command: SessionCommand, generation: number) => Promise<InstructorResult>;
   model: InstructorModel;
@@ -109,9 +106,6 @@ export type InstructorContextValue = {
   reset: () => void;
   /** Empties the sample, so the screens show what a brand-new teacher and student see. */
   startBlank: () => void;
-  /** Hides the home's getting-started card for the signed-in person in that role. */
-  hideStartGuide: (role: StartGuideRole) => void;
-  markWelcomeSeen: (role: StartGuideRole) => void;
   generation: number;
   questionDraft: (question: AuthoredQuestion, revision: AuthoredRevision) => QuestionFormDraft;
   newQuestionDraft: (area?: ContentArea) => QuestionFormDraft;

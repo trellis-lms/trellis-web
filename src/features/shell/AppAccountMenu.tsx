@@ -84,7 +84,7 @@ export function AppAccountMenu({
         })),
         ...(areas.length > 0 ? [MENU_DIVIDER] : []),
         { label: t("nav.account"), icon: CircleUserRound, onClick: () => navigate(AUTH_ROUTES.account) },
-        ...(context.isFixtureMode && GUIDED_ROUTES.some(isReleaseRouteAvailable)
+        ...(GUIDED_ROUTES.some(isReleaseRouteAvailable)
           ? [
               {
                 label: t("guide"),

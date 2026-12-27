@@ -4,6 +4,7 @@ import { authSettingsRoutes } from "./authSettings.handlers";
 import { captionSourceRoutes } from "./captionSources.handlers";
 import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
+import { guideRoutes } from "./guides.handlers";
 import { homeRoutes } from "./home.handlers";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
 import { maintenanceRoutes } from "./maintenance.handlers";
@@ -44,4 +45,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.ROUNDS]: [],
   [MOCK_DOMAIN.VIDEO_LESSONS]: [],
   [MOCK_DOMAIN.HOME]: homeRoutes,
+  [MOCK_DOMAIN.GUIDES]: guideRoutes,
 };

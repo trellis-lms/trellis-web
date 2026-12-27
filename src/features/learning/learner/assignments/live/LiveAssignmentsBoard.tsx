@@ -1,4 +1,7 @@
 "use client";
+import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
+import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
+import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -35,26 +38,31 @@ export function LiveAssignmentsBoard() {
         <h1 className="text-2xl font-semibold">{t("student.title")}</h1>
         <p className="mt-2 text-sm text-fg-muted">{t("student.intro")}</p>
       </header>
-      {counts.isPending ? (
-        <Rows />
-      ) : !counts.data ? (
-        <ErrorState
-          title={t("common.loadFailed")}
-          description={getApiErrorMessage(counts.error, tRoot)}
-          retryLabel={t("common.retry")}
-          onRetry={() => void counts.refetch()}
-        />
-      ) : shown.length ? (
-        shown.map(({ key, group }) => <Section key={key} sectionKey={key} group={group} />)
-      ) : (
-        <EmptyState
-          title={t("student.emptyTitle")}
-          description={t("student.emptyNote")}
-          actions={
-            <Button variant="secondary" label={t("student.myClasses")} href={LEARNING_ROUTES.myClasses} />
-          }
-        />
-      )}
+      <div id={TOUR_TARGETS.TAKE} className="flex min-w-0 flex-col gap-6 rounded-card">
+        {counts.isPending ? (
+          <Rows />
+        ) : !counts.data ? (
+          <ErrorState
+            title={t("common.loadFailed")}
+            description={getApiErrorMessage(counts.error, tRoot)}
+            retryLabel={t("common.retry")}
+            onRetry={() => void counts.refetch()}
+          />
+        ) : shown.length ? (
+          shown.map(({ key, group }) => <Section key={key} sectionKey={key} group={group} />)
+        ) : (
+          <EmptyState
+            title={t("student.emptyTitle")}
+            description={t("student.emptyNote")}
+            actions={
+              <span className="flex flex-wrap items-center justify-center gap-2">
+                <Button variant="secondary" label={t("student.myClasses")} href={LEARNING_ROUTES.myClasses} />
+                <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
+              </span>
+            }
+          />
+        )}
+      </div>
     </div>
   );
 }

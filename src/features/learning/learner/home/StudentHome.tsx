@@ -25,6 +25,7 @@ import { HomeResults } from "./HomeResults";
 import { HomeStudyToday } from "./HomeStudyToday";
 import { HomeVideosSection } from "./HomeVideosSection";
 import { useStudentStartGuide } from "./useStudentStartGuide";
+import { RestoreGuideLink } from "@/features/learning/shared/onboarding/RestoreGuideLink";
 
 // Only a student with steps left sees it.
 const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide));
@@ -92,7 +93,7 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
   };
   const name = user?.displayName ?? "";
   // A student with no class and no hand-in has only zeros to count; the guide stands in for them.
-  const showTiles = !guide || Boolean(classes?.total) || Boolean(results?.handedIn);
+  const showTiles = guide?.kind !== "card" || Boolean(classes?.total) || Boolean(results?.handedIn);
   const Join = isClassesMocked() ? JoinClassForm : LiveJoinClassForm;
 
   return (
@@ -110,7 +111,8 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
         </span>
       </header>
 
-      {guide ? <StudentStartGuide guide={guide} /> : null}
+      {guide?.kind === "card" ? <StudentStartGuide guide={guide} /> : null}
+      {guide?.kind === "hidden" ? <RestoreGuideLink onShow={guide.onShow} /> : null}
 
       {showTiles ? <StudentStatTiles figures={figures} /> : null}
 

@@ -40,8 +40,6 @@ function emptyInstructorModel(contentNamespace: string): InstructorModel {
     reviewLogs: [],
     exerciseAttempts: [],
     sentenceCardSettings: [],
-    reviewGuideSeen: [],
-    startGuideHidden: [],
     selfStudySets: [],
     selfStudyRuns: [],
     inboxReads: [],
