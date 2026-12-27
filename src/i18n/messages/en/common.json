@@ -45,16 +45,5 @@
     "ctaNotifications": "See the sample feature",
     "ctaSignIn": "Sign in"
   },
-  "mockUser": {
-    "label": "Sample account",
-    "option": "{name} · {role}",
-    "guest": "Signed out",
-    "roles": {
-      "admin": "Admin",
-      "staff": "Staff",
-      "member": "Member"
-    },
-    "elsewhere": "Sign in on another device"
-  },
   "invalidFormula": "invalid formula, please check it"
 }

@@ -94,12 +94,11 @@ export const authRoutes: MockRoute[] = [
           "Invalid credentials.",
         );
       }
-      // A closed session of the same account still counts as "the other device" this sign-in replaces.
-      const previous = readMockSession();
       const view: SessionView = {
         user: publicUser(user),
         accessExpiresAt: writeMockSession(user.id),
-        previousSessionReplaced: previous?.userId === user.id && previous.replaced === true,
+        // The mock keeps one browser's session, so there is never another device to replace.
+        previousSessionReplaced: false,
       };
       return json(view);
     },
@@ -110,9 +109,6 @@ export const authRoutes: MockRoute[] = [
     handler: ({ path }) => {
       const session = readMockSession();
       const user = mockUsers().find((candidate) => candidate.id === session?.userId);
-      if (session?.replaced) {
-        return problem(path, HTTP_STATUS.UNAUTHORIZED, AUTH_ERRORS.SESSION_REPLACED, "Session replaced.");
-      }
       if (!user) {
         clearMockSession();
         return problem(path, HTTP_STATUS.UNAUTHORIZED, SESSION_ERRORS.NO_SESSION, "No session.");

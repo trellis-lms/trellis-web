@@ -8,7 +8,6 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Text } from "@astryxdesign/core/Text";
 import { Menu } from "@/ui/icons/lucide";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
-import { MockUserSwitcherSlot } from "@/app/[locale]/_components/MockUserSwitcherSlot";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { usePathname } from "@/i18n/navigation";
 import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
@@ -90,7 +89,6 @@ export function AppTopBar({
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
-        <MockUserSwitcherSlot className="hidden md:block" />
         <LocaleSwitcher isCompact />
         <InboxBell area={area} />
         <ThemeToggle />

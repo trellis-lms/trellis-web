@@ -45,16 +45,5 @@
     "ctaNotifications": "查看示例功能",
     "ctaSignIn": "登录"
   },
-  "mockUser": {
-    "label": "示例账户",
-    "option": "{name} · {role}",
-    "guest": "未登录",
-    "roles": {
-      "admin": "管理员",
-      "staff": "员工",
-      "member": "成员"
-    },
-    "elsewhere": "在其他设备登录"
-  },
   "invalidFormula": "公式有误，请检查"
 }

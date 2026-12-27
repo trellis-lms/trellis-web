@@ -14,7 +14,8 @@ session cookie therefore never run. The client keeps a single code path anyway:
 - `mocks/guard.ts` authenticates from that marker, not from an `Authorization` header (none is sent).
   An expired marker answers 401 `TOKEN_EXPIRED`, so the browser-led refresh really runs (the mock
   access window is 5 minutes).
-- The user switcher and the demo auto sign-in call `switchMockUser(user)`.
+- The demo auto sign-in calls `signInMockUser(user)`. To use another sample account
+  (`mocks/auth.seed.ts`), sign out and sign in through the form.
 - `src/proxy.ts` skips the route gate when `auth` is mocked, because it cannot see `localStorage`.
   `RequireAuth` redirects signed-out visitors on the client instead.
 

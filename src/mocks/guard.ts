@@ -17,7 +17,6 @@ function checkSession(): SessionCheck {
   const session = readMockSession();
   const user = mockUsers().find((candidate) => candidate.id === session?.userId);
   if (!session || !user) return { errorCode: AUTH_ERRORS.UNAUTHENTICATED };
-  if (session.replaced) return { errorCode: AUTH_ERRORS.SESSION_REPLACED };
   if (session.accessExpiresAt < Date.now()) return { errorCode: AUTH_ERRORS.TOKEN_EXPIRED };
   return { user };
 }
