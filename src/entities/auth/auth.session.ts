@@ -5,10 +5,11 @@ import { ApiError } from "@/shared/api/apiError";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { configureAuth } from "@/shared/api/http";
 import { authApi } from "./auth.api";
-import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
+import { SESSION_NOTICES, setSessionNotice, toSessionNotice, type SessionNotice } from "./auth.notice";
 import {
   AUTH_ERRORS,
   REFRESHABLE_AUTH_CODES,
+  SESSION_END_STORAGE_KEY,
   SESSION_ENDING_AUTH_CODES,
   SESSION_HINT_STORAGE_KEY,
 } from "./auth.constants";
@@ -104,6 +105,7 @@ function readStorage(): SessionSnapshot {
 export function startSession(accessExpiresAt: string): void {
   const expiresAt = Date.parse(accessExpiresAt);
   try {
+    window.localStorage.removeItem(SESSION_END_STORAGE_KEY);
     window.localStorage.setItem(SESSION_HINT_STORAGE_KEY, JSON.stringify({ accessExpiresAt: expiresAt }));
   } catch {
     // Storage blocked: the hint lasts until the tab closes, and the cookie still holds the session.
@@ -111,13 +113,31 @@ export function startSession(accessExpiresAt: string): void {
   emit({ signedIn: true, accessExpiresAt: expiresAt, hydrated: true });
 }
 
+/** What to tell the user about a session the backend ended; a plain sign-out says nothing. */
+function noticeOf(code: string | undefined): SessionNotice | null {
+  if (code === AUTH_ERRORS.SESSION_REPLACED) return SESSION_NOTICES.REPLACED;
+  return code === AUTH_ERRORS.REFRESH_TOKEN_INVALID ? SESSION_NOTICES.ENDED : null;
+}
+
+/** The reason another tab left behind when it ended the session. */
+function endedElsewhere(): SessionNotice | null {
+  try {
+    return toSessionNotice(window.localStorage.getItem(SESSION_END_STORAGE_KEY));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The session is over (sign-out, revoked, expired): forget it and every cached server answer.
  * `code` is the backend's reason when it ended the session itself.
  */
 export function endSession(code?: string): void {
-  if (code === AUTH_ERRORS.SESSION_REPLACED) setSessionNotice(SESSION_NOTICES.REPLACED);
+  const notice = noticeOf(code);
+  if (notice) setSessionNotice(notice);
   try {
+    // Written before the hint goes: the other tabs read it when they see the hint disappear.
+    if (notice) window.localStorage.setItem(SESSION_END_STORAGE_KEY, notice);
     window.localStorage.removeItem(SESSION_HINT_STORAGE_KEY);
   } catch {
     // Storage blocked: nothing was recorded.
@@ -132,7 +152,12 @@ if (typeof window !== "undefined") {
   window.addEventListener("storage", (event) => {
     if (event.key !== SESSION_HINT_STORAGE_KEY && event.key !== null) return;
     const next = readStorage();
-    if (!next.signedIn) getQueryClient().removeQueries();
+    if (!next.signedIn) {
+      // Set before the guard sees the session end and sends this tab to sign-in.
+      const notice = snapshot.signedIn ? endedElsewhere() : null;
+      if (notice) setSessionNotice(notice);
+      getQueryClient().removeQueries();
+    }
     emit(next);
   });
 }

@@ -12,7 +12,9 @@ import {
   useSetAlias,
 } from "@/entities/examRounds/examRounds.queries";
 import type { RoundParticipant } from "@/entities/examRounds/examRounds.types";
+import { useRecoverDevice } from "@/entities/examPapers/examPapers.queries";
 import { useAppToast } from "@/shared/hooks/useAppToast";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { useRoundErrorText } from "./useRoundErrorText";
 import { useSeatName } from "./useSeatName";
 
@@ -21,10 +23,11 @@ export const PARTICIPANT_ACTIONS = {
   RESTORE: "restore",
   ALIAS: "alias",
   INVALIDATE: "invalidate",
+  MOVE_DEVICE: "moveDevice",
 } as const;
 export type ParticipantAction = (typeof PARTICIPANT_ACTIONS)[keyof typeof PARTICIPANT_ACTIONS];
 
-/** Restricting, restoring, renaming and voiding all need a reason, which the round keeps. */
+/** Restricting, restoring, renaming, voiding and moving a paper all need a reason, which is kept. */
 export function ParticipantDialog({
   roundId,
   action,
@@ -43,10 +46,12 @@ export function ParticipantDialog({
     [alias, setAlias] = useState(student.alias ?? "");
   const restrict = useRestrictParticipants(),
     rename = useSetAlias(),
-    invalidate = useInvalidateParticipants();
+    invalidate = useInvalidateParticipants(),
+    move = useRecoverDevice();
   const isAlias = action === PARTICIPANT_ACTIONS.ALIAS;
   const isInvalidation = action === PARTICIPANT_ACTIONS.INVALIDATE;
-  const running = isAlias ? rename : isInvalidation ? invalidate : restrict;
+  const isMove = action === PARTICIPANT_ACTIONS.MOVE_DEVICE;
+  const running = isMove ? move : isAlias ? rename : isInvalidation ? invalidate : restrict;
   const { studentId, guestId } = student,
     seat = { studentId, guestId };
   const name = useSeatName()(student);
@@ -58,7 +63,20 @@ export function ParticipantDialog({
       toast({ body: t("participants.saved") });
       onClose();
     };
-    if (isAlias)
+    if (isMove) {
+      // The action is only offered for a row with a running paper.
+      if (student.runningAttemptId)
+        move.mutate(
+          { attemptId: student.runningAttemptId, reason: reason.trim() },
+          {
+            onSuccess: () => {
+              toast({ body: t("participants.moveDeviceDone", { name }) });
+              onClose();
+            },
+            onError: (error) => toast({ tone: TOAST_TONES.ERROR, body: errorText(error) }),
+          },
+        );
+    } else if (isAlias)
       rename.mutate({ id: roundId, seat, alias: alias.trim(), reason: reason.trim() }, { onSuccess });
     else if (isInvalidation) invalidate.mutate({ id: roundId, seat, reason: reason.trim() }, { onSuccess });
     else
@@ -99,7 +117,7 @@ export function ParticipantDialog({
           maxLength={ROUND_LIMITS.REASON}
           width="100%"
         />
-        {running.error ? (
+        {running.error && !isMove ? (
           <p role="alert" className="text-sm text-danger">
             {errorText(running.error)}
           </p>

@@ -35,7 +35,7 @@ export const PROXY_ERRORS = {
  * Never forwarded to the backend. Hop-by-hop headers (RFC 9110 §7.6.1) and ones fetch recomputes;
  * `origin`, because the browser's origin is this web host and the backend's CORS allow-list would
  * reject it although this hop is server-to-server; the internal-key and user-id headers, which only
- * trusted services may set; the guest key, which comes from its cookie; and the credentials: the BFF alone decides who the caller is, so a
+ * trusted services may set; the guest key and the device token, which come from their cookies; and the credentials: the BFF alone decides who the caller is, so a
  * client-supplied `Authorization` is dropped and no cookie (the session one included) is forwarded;
  * and every client-supplied client-address header, which is spoofable: the backend keys its per-client
  * quotas on the address it derives from them (the trusted one is set again in `callBackend`).
@@ -51,6 +51,7 @@ const REQUEST_HEADERS_DROPPED = [
   HTTP_HEADERS.INTERNAL_KEY,
   HTTP_HEADERS.USER_ID,
   HTTP_HEADERS.GUEST_KEY,
+  HTTP_HEADERS.DEVICE,
   HTTP_HEADERS.AUTHORIZATION,
   FETCH_HEADERS.COOKIE,
   ...CLIENT_ADDRESS_HEADERS,
@@ -195,6 +196,8 @@ type BackendCall = {
   accessToken?: string;
   /** Sent as the guest key header; the only way a guest's key reaches the backend. */
   guestKey?: string;
+  /** Sent as the device header; the only way the device token reaches the backend. */
+  deviceToken?: string;
   /**
    * The answer is an open stream: the timeout covers only the wait for its headers, and the backend
    * call is dropped when the browser goes away.
@@ -239,6 +242,7 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
   if (clientAddress) headers.set(HTTP_HEADERS.FORWARDED_FOR, clientAddress);
   if (call.accessToken) headers.set(HTTP_HEADERS.AUTHORIZATION, `${BEARER_PREFIX}${call.accessToken}`);
   if (call.guestKey) headers.set(HTTP_HEADERS.GUEST_KEY, call.guestKey);
+  if (call.deviceToken) headers.set(HTTP_HEADERS.DEVICE, call.deviceToken);
   const hasBody = call.body !== undefined && call.body !== null;
   if (!hasBody) headers.delete(HTTP_HEADERS.CONTENT_TYPE);
 

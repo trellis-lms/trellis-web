@@ -101,6 +101,14 @@
     "publicVideoModerate": {
       "label": "Moderate public videos",
       "description": "Hide videos from the public list and show them again."
+    },
+    "examRoundManage": {
+      "label": "Give exams",
+      "description": "Give exams to your classes and control those assignments."
+    },
+    "examAttemptRecover": {
+      "label": "Move exam papers",
+      "description": "Move any running timed paper to another device."
     }
   },
   "help": {

@@ -1,12 +1,15 @@
 "use client";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import { deviceConflictOf } from "@/entities/examAttempts/examAttempts.conflict";
 import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
 import { useStartAttempt } from "@/entities/examAttempts/examAttempts.queries";
 import { ASSIGNMENT_STATUS } from "@/entities/examRounds/examRounds.constants";
 import type { ExamAssignment } from "@/entities/examRounds/examRounds.types";
 import { AttemptRules } from "@/features/learning/shared/attempt/AttemptRules";
+import { DeviceConflictNotice } from "@/features/learning/shared/attempt/DeviceConflictNotice";
 import { LastHandIn } from "@/features/learning/shared/attempt/LastHandIn";
 import { useReturnLink } from "@/features/learning/hooks/useReturnLink";
 import { useRouter } from "@/i18n/navigation";
@@ -39,14 +42,13 @@ export function AttemptPanel({ detail }: { detail: ExamAssignment }) {
       ) : null}
       {handedIn ? <LastHandIn item={item} resultHref={(id) => linkBack(LEARNING_ROUTES.result(id))} /> : null}
       {running || item.canStart ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <StartButton detail={detail} label={t(running ? "continue" : used ? "startAgain" : "start")} />
+        <StartButton detail={detail} label={t(running ? "continue" : used ? "startAgain" : "start")}>
           {detail.maxAttempts ? (
             <span className="text-sm text-fg-muted">
               {t("attemptsUsed", { used, max: detail.maxAttempts })}
             </span>
           ) : null}
-        </div>
+        </StartButton>
       ) : item.status === ASSIGNMENT_STATUS.MISSED && !handedIn ? (
         <p className="text-sm text-fg-muted">{t("missedNote")}</p>
       ) : null}
@@ -54,7 +56,15 @@ export function AttemptPanel({ detail }: { detail: ExamAssignment }) {
   );
 }
 
-function StartButton({ detail, label }: { detail: ExamAssignment; label: string }) {
+function StartButton({
+  detail,
+  label,
+  children,
+}: {
+  detail: ExamAssignment;
+  label: string;
+  children: ReactNode;
+}) {
   const start = useStartAttempt(),
     router = useRouter(),
     roundId = detail.item.id,
@@ -77,18 +87,28 @@ function StartButton({ detail, label }: { detail: ExamAssignment; label: string 
         onError: (cause) => {
           key.settle(!isOutcomeUnknown(cause));
           exitFullScreen();
-          feedback.onError(cause);
+          // A device conflict stays on the page: it says what to do next.
+          if (!deviceConflictOf(cause)) feedback.onError(cause);
         },
       },
     );
   }
+  const conflict = deviceConflictOf(start.error);
   return (
-    <Button
-      variant="primary"
-      icon={<Icon icon={Play} />}
-      label={label}
-      isLoading={start.isPending}
-      onClick={onStart}
-    />
+    <>
+      {conflict ? (
+        <DeviceConflictNotice code={conflict} onRetry={onStart} isRetrying={start.isPending} />
+      ) : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          variant="primary"
+          icon={<Icon icon={Play} />}
+          label={label}
+          isLoading={start.isPending}
+          onClick={onStart}
+        />
+        {children}
+      </div>
+    </>
   );
 }

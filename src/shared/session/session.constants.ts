@@ -23,6 +23,20 @@ export const SESSION_COOKIE_PATH = "/";
  */
 export const SESSION_COOKIE_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
+/**
+ * The browser's device token, which ties a timed exam to this browser. It outlives sessions on
+ * purpose: signing out and in again must not look like another computer. 400 days is the longest
+ * browsers keep a cookie.
+ */
+export const DEVICE_COOKIE = {
+  SECURE_NAME: "__Host-trellis-device",
+  INSECURE_DEV_NAME: "trellis-device",
+  MAX_AGE_SECONDS: 400 * 24 * 60 * 60,
+  /** 256 bits; the backend asks for 128 or more, base64url, 22 to 128 characters. */
+  TOKEN_BYTES: 32,
+  TOKEN_PATTERN: /^[A-Za-z0-9_-]{22,128}$/,
+} as const;
+
 export const SESSION_CRYPTO = {
   ALGORITHM: "AES-GCM",
   KEY_BYTES: 32,

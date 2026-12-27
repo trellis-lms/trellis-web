@@ -284,7 +284,11 @@
     "removeDetailsTitle": "Xóa thông tin của {name}?",
     "removeDetailsNote": "Tên, email, tên gọi, địa chỉ mạng và thiết bị của khách này sẽ bị xóa và không lấy lại được. Bài làm và điểm vẫn được giữ.",
     "detailsRemoved": "Đã xóa thông tin khách.",
-    "emptyLinkNote": "Ai vào bằng đường dẫn của lần giao sẽ hiện ở đây."
+    "emptyLinkNote": "Ai vào bằng đường dẫn của lần giao sẽ hiện ở đây.",
+    "moveDevice": "Chuyển bài sang thiết bị mới",
+    "moveDeviceTitle": "Chuyển bài của {name} sang thiết bị mới",
+    "moveDeviceNote": "Thiết bị hoặc phiên đăng nhập mở bài tiếp theo sẽ nhận bài. Câu trả lời và hạn nộp giữ nguyên.",
+    "moveDeviceDone": "Xong. Nhắc {name} bấm Thử lại trên thiết bị mới."
   },
   "remind": {
     "open": "{count, plural, other {Nhắc # học sinh}}",
@@ -381,7 +385,9 @@
     "papersWaiting": "Còn bài chờ chấm hoặc chưa công bố. Xử lý xong rồi mới lưu trữ được.",
     "guestAttemptRunning": "Khách này đang làm bài. Đợi họ nộp bài rồi xóa thông tin.",
     "guestDetailsCleared": "Thông tin của khách này đã bị xóa nên không đặt tên gọi được nữa.",
-    "noAudience": "Lần giao này chỉ vào được qua đường dẫn, nên đường dẫn phải bật khi đề đã hẹn giờ hoặc đang mở."
+    "noAudience": "Lần giao này chỉ vào được qua đường dẫn, nên đường dẫn phải bật khi đề đã hẹn giờ hoặc đang mở.",
+    "paperOver": "Bài này đã được nộp.",
+    "paperNotBound": "Bài này không gắn với thiết bị nào nên không cần chuyển."
   },
   "attempt": {
     "loading": "Đang tải…",
@@ -446,14 +452,27 @@
       "over": "Đã hết giờ làm bài. Bài được nộp với những câu đã lưu.",
       "invalid": "Có câu trả lời không hợp lệ. Chọn lại câu đó rồi thử lại.",
       "roundState": "Đề không còn mở nên không làm tiếp được.",
-      "roundNotFound": "Không tìm thấy đề được giao."
+      "roundNotFound": "Không tìm thấy đề được giao.",
+      "deviceMismatch": "Bài này đang mở trên thiết bị hoặc phiên đăng nhập khác. Hãy nhờ giáo viên chuyển bài sang thiết bị này.",
+      "deviceInUse": "Bài thi của một học sinh khác đang mở trên máy này. Hãy chờ bạn ấy nộp bài, hoặc dùng thiết bị khác."
     },
     "timeUp": "Hết giờ làm bài. Bài của bạn đang được nộp với những câu đã lưu…",
     "runningNoteTimed": "Bạn đang làm dở bài này. Thời gian vẫn tính, hãy quay lại làm tiếp.",
     "score": "Điểm:",
     "seeResult": "Xem kết quả",
     "allResults": "Trang kết quả",
-    "openingResult": "Đang mở kết quả…"
+    "openingResult": "Đang mở kết quả…",
+    "device": {
+      "mismatchTitle": "Bài của bạn đang mở trên thiết bị hoặc phiên đăng nhập khác",
+      "mismatchNext": "Hãy nhờ giáo viên chuyển bài sang thiết bị này, rồi bấm Thử lại.",
+      "mismatchKept": "Câu trả lời đã lưu vẫn còn. Đồng hồ vẫn đang chạy.",
+      "inUseTitle": "Bài thi của một học sinh khác đang mở trên máy này",
+      "inUseNext": "Hãy chờ bạn ấy nộp bài, hoặc dùng thiết bị khác.",
+      "unsaved": "Một số câu trả lời ở đây chưa được gửi. Đừng đóng trang này.",
+      "retry": "Thử lại",
+      "signOut": "Đăng xuất",
+      "back": "Quay lại"
+    }
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "Đúng hết mới có điểm",

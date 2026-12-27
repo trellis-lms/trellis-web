@@ -101,6 +101,14 @@
     "publicVideoModerate": {
       "label": "管理公开视频",
       "description": "从公开列表中隐藏视频或重新显示。"
+    },
+    "examRoundManage": {
+      "label": "布置考试",
+      "description": "向你的班级布置考试并管理这些考试。"
+    },
+    "examAttemptRecover": {
+      "label": "转移考卷",
+      "description": "将任何进行中的限时考卷转到另一台设备。"
     }
   },
   "help": {

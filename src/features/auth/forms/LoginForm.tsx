@@ -92,15 +92,23 @@ export function LoginForm() {
 
   return (
     <div className="flex flex-col gap-5">
-      {notice === SESSION_NOTICES.REPLACED ? (
+      {notice === SESSION_NOTICES.REPLACED || notice === SESSION_NOTICES.ENDED ? (
         <div
           role="status"
           className="flex items-start gap-2 rounded-control bg-warning-subtle px-3 py-2.5 text-sm text-fg"
         >
           <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
           <span className="flex flex-col gap-1">
-            <span className="font-semibold">{tAll("auth.session.replacedTitle")}</span>
-            <span>{tAll("auth.session.replacedBody")}</span>
+            <span className="font-semibold">
+              {tAll(
+                notice === SESSION_NOTICES.ENDED ? "auth.session.endedTitle" : "auth.session.replacedTitle",
+              )}
+            </span>
+            <span>
+              {tAll(
+                notice === SESSION_NOTICES.ENDED ? "auth.session.endedBody" : "auth.session.replacedBody",
+              )}
+            </span>
           </span>
         </div>
       ) : null}

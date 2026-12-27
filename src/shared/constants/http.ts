@@ -3,6 +3,8 @@
  * which has to read and write the same headers and codes the real backend does.
  */
 export const HTTP_HEADERS = {
+  /** The browser's device token; only the BFF sets it, from its own cookie. */
+  DEVICE: "Trellis-Device",
   INTERNAL_KEY: "X-Internal-Key",
   USER_ID: "X-User-Id",
   /** What proves a guest of an exam link; set by the BFF from its cookie, never by the browser. */

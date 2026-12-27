@@ -1,6 +1,7 @@
 import { type NextRequest } from "next/server";
 import { API_PREFIX, callBackend, guardRequest, passThrough } from "@/shared/api/bff.server";
 import { HTTP_METHODS } from "@/shared/constants/http";
+import { deviceTokenOf, keepDeviceToken } from "@/shared/session/deviceToken.server";
 import { readSession } from "@/shared/session/session.server";
 
 /**
@@ -11,7 +12,8 @@ import { readSession } from "@/shared/session/session.server";
  *
  * The caller's identity comes only from the encrypted session cookie: it is decrypted here and
  * sent as the bearer token. Whatever `Authorization` or cookie the browser sent is dropped, and the
- * proxy never refreshes (see `/api/auth/refresh`). Other headers, such as `Trellis-Preview`
+ * proxy never refreshes (see `/api/auth/refresh`). The browser's device token comes from its own
+ * cookie the same way, created on first need. Other headers, such as `Trellis-Preview`
  * (audience previews), pass through untouched.
  *
  * With the in-browser mock on, mocked domains never reach this handler.
@@ -25,6 +27,7 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{ path:
   if (refused) return refused;
 
   const session = await readSession(request);
+  const device = deviceTokenOf(request);
   const hasBody = request.method !== HTTP_METHODS.GET && request.method !== HTTP_METHODS.HEAD;
   const upstream = await callBackend(request, {
     method: request.method,
@@ -33,8 +36,9 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{ path:
     search: request.nextUrl.search,
     body: hasBody ? request.body : undefined,
     accessToken: session?.accessToken,
+    deviceToken: device.value,
   });
-  return passThrough(upstream);
+  return keepDeviceToken(request, passThrough(upstream), device);
 }
 
 export { proxy as DELETE, proxy as GET, proxy as PATCH, proxy as POST, proxy as PUT };

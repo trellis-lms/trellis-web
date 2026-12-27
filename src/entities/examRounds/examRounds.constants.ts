@@ -193,6 +193,8 @@ export const ROUND_ERROR_CODES = {
   LOCKED: "EXAM_ROUND_LOCKED",
   VERSION_MISMATCH: "ASSESSMENT_VERSION_MISMATCH",
   INVALID: "EXAM_ROUND_INVALID",
+  REASON_REQUIRED: "EXAM_ROUND_REASON_REQUIRED",
+  ATTEMPT_NOT_BOUND: "EXAM_ATTEMPT_NOT_BOUND",
 } as const;
 
 /** Every code of the round endpoints has its own sentence; the server's text is never shown. */
@@ -218,6 +220,8 @@ export const ROUND_ERROR_MESSAGES = {
   EXAM_ROUND_WINDOW_INVALID: "examRounds.errors.window",
   QUESTION_SET_NOT_FOUND: "examRounds.errors.examNotFound",
   ATTEMPT_NOT_FOUND: "examRounds.errors.paperNotFound",
+  ATTEMPT_OVER: "examRounds.errors.paperOver",
+  EXAM_ATTEMPT_NOT_BOUND: "examRounds.errors.paperNotBound",
   EXAM_GRADE_STALE: "examRounds.errors.gradeStale",
   EXAM_GRADE_INVALID: "examRounds.errors.gradeInvalid",
   EXAM_RELEASE_REFUSED: "examRounds.errors.releaseRefused",

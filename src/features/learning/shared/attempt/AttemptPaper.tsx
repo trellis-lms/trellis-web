@@ -8,7 +8,10 @@ import {
   ATTEMPT_ERROR_MESSAGES,
   ATTEMPT_STATES,
   CLOCK_HAND_IN_POLL_MS,
+  type DeviceConflictCode,
 } from "@/entities/examAttempts/examAttempts.constants";
+import { deviceConflictOf } from "@/entities/examAttempts/examAttempts.conflict";
+import { useAttemptTaker } from "@/entities/examAttempts/attemptTaker.context";
 import { toPaperQuestions } from "@/entities/examAttempts/examAttempts.paper";
 import { useMyAttempt, useRefreshAttempt } from "@/entities/examAttempts/examAttempts.queries";
 import type { AttemptView, LeaveState } from "@/entities/examAttempts/examAttempts.types";
@@ -27,6 +30,7 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { exitFullScreen } from "@/shared/lib/fullScreen";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
+import { DeviceConflictNotice } from "./DeviceConflictNotice";
 import { GoTo } from "./GoTo";
 import { PAPER_CLOSED, SAVE_PHASES, useLiveAttemptWork } from "./useLiveAttemptWork";
 import { useLeaveQueue } from "./useLeaveQueue";
@@ -51,12 +55,16 @@ export function AttemptPaper({
   const t = useTranslations("examRounds.attempt"),
     router = useRouter();
   const attempt = useMyAttempt(attemptId, { watch: true });
-  if (attempt.error)
+  const [mountedAt] = useState(() => Date.now());
+  // The paper copies its answers and clock once, so it must not start from a copy kept in the cache.
+  const isOpened = Boolean(attempt.data) && attempt.dataUpdatedAt >= mountedAt;
+  // Once open, a failed re-read must not unmount the paper: it may hold answers not yet sent.
+  const isLost = ApiError.is(attempt.error) && attempt.error.status === HTTP_STATUS.NOT_FOUND;
+  if (attempt.error && (!isOpened || isLost))
     return (
       <AttemptLoadFailure error={attempt.error} backHref={backHref} onRetry={() => void attempt.refetch()} />
     );
-  // The paper copies its answers and clock once, so it must not start from a copy kept in the cache.
-  if (!attempt.data || !attempt.isFetchedAfterMount) return <PaperSkeleton />;
+  if (!attempt.data || !isOpened) return <PaperSkeleton />;
   if (attempt.data.state === ATTEMPT_STATES.HANDED_IN)
     return <GoTo href={receiptHref} note={t("handedInReturning")} />;
   // A paper with no question has nothing to answer, but can still be handed in.
@@ -67,6 +75,10 @@ export function AttemptPaper({
       title={title ?? t("paperTitle")}
       subtitle={subtitle}
       onDone={() => router.replace(receiptHref)}
+      backHref={backHref}
+      readConflict={deviceConflictOf(attempt.error)}
+      reread={async () => !(await attempt.refetch()).error}
+      isRereading={attempt.isFetching}
     />
   );
 }
@@ -94,7 +106,15 @@ export function AttemptLoadFailure({
 }) {
   const t = useTranslations("examRounds.attempt"),
     tRoot = useTranslations();
+  const { isGuest } = useAttemptTaker();
+  const conflict = deviceConflictOf(error);
   const isMissing = ApiError.is(error) && error.status === HTTP_STATUS.NOT_FOUND;
+  if (conflict)
+    return (
+      <div className="mx-auto w-full max-w-xl p-6">
+        <DeviceConflictNotice code={conflict} isGuest={isGuest} onRetry={onRetry} backHref={backHref} />
+      </div>
+    );
   return (
     <div className="mx-auto w-full max-w-xl p-6">
       {isMissing ? (
@@ -120,11 +140,21 @@ function Paper({
   title,
   subtitle,
   onDone,
+  backHref,
+  readConflict,
+  reread,
+  isRereading,
 }: {
   view: AttemptView;
   title: string;
   subtitle: string | undefined;
   onDone: () => void;
+  backHref: string;
+  /** The last re-read of the paper was refused for its device. */
+  readConflict: DeviceConflictCode | undefined;
+  /** Reads the paper again; true when the server answered with it. */
+  reread: () => Promise<boolean>;
+  isRereading: boolean;
 }) {
   const t = useTranslations("examRounds.attempt"),
     tRoot = useTranslations(),
@@ -132,6 +162,11 @@ function Paper({
     refresh = useRefreshAttempt();
   const [questions] = useState(() => toPaperQuestions(view));
   const work = useLiveAttemptWork(view, () => void refresh(view.id));
+  const { isGuest } = useAttemptTaker();
+  const conflict = deviceConflictOf(work.error) ?? readConflict;
+  async function retry() {
+    if (await reread()) work.resume();
+  }
   const handingIn = useRef(false);
 
   function finish() {
@@ -146,10 +181,12 @@ function Paper({
     if (result === PAPER_CLOSED) return; // the paper is read again and shows the receipt
     if (result) finish();
     // At the deadline the page keeps asking: the server hands the paper in even if this did not arrive.
-    else if (!byClock) showToast({ tone: TOAST_TONES.ERROR, body: t("handInFailed") });
+    // A device conflict has its own screen.
+    else if (!byClock && !deviceConflictOf(work.lastError()))
+      showToast({ tone: TOAST_TONES.ERROR, body: t("handInFailed") });
   }
 
-  const addLeave = useLeaveQueue(view.id, (state: LeaveState) => {
+  const onLeaveRecorded = (state: LeaveState) => {
     // A leave at the limit hands the paper in on the server; the page then shows the receipt.
     if (state.state === ATTEMPT_STATES.HANDED_IN) return;
     const count = state.leaveCount ?? 0;
@@ -160,8 +197,18 @@ function Paper({
         : t("leftWarning", { count }),
       uniqueID: LEAVE_TOAST_ID,
     });
+  };
+  // A leave refused for its device: reading the paper again brings up the conflict.
+  const addLeave = useLeaveQueue(view.id, onLeaveRecorded, () => void refresh(view.id));
+  // The conflict screen is not the exam: no full screen to keep, and leaving it is not recorded.
+  useEffect(() => {
+    if (conflict) exitFullScreen();
+  }, [conflict]);
+  useExamFocusRecord({
+    enabled: !conflict,
+    watchFullScreen: Boolean(view.requireFullScreen),
+    onLeave: addLeave,
   });
-  useExamFocusRecord({ enabled: true, watchFullScreen: Boolean(view.requireFullScreen), onLeave: addLeave });
 
   // The server's deadline, counted from the server's clock at the moment the paper was read.
   const [clock] = useState(() => ({ now: view.serverNow, expiresAt: view.deadlineAt }));
@@ -199,6 +246,19 @@ function Paper({
             ? { text: t("saved"), tone: SAVE_TONES.SUCCESS }
             : { text: t("saveNote"), tone: SAVE_TONES.MUTED };
 
+  if (conflict)
+    return (
+      <div className="mx-auto w-full max-w-xl p-6">
+        <DeviceConflictNotice
+          code={conflict}
+          isGuest={isGuest}
+          hasUnsaved={work.unsaved}
+          onRetry={() => void retry()}
+          isRetrying={isRereading}
+          backHref={backHref}
+        />
+      </div>
+    );
   return (
     <ExamPaperView
       title={title}

@@ -13,6 +13,8 @@ export const SESSION_NOTICES = {
   REPLACED: "replaced",
   /** This sign-in closed the account's session in another window or device. */
   REPLACED_OTHER: "replacedOther",
+  /** The backend ended this sign-in (expired or revoked). */
+  ENDED: "ended",
 } as const;
 export type SessionNotice = (typeof SESSION_NOTICES)[keyof typeof SESSION_NOTICES];
 
@@ -26,13 +28,17 @@ function read(): SessionNotice | null {
     isRead = true;
     try {
       const raw = window.sessionStorage.getItem(STORAGE_KEY);
-      current = Object.values(SESSION_NOTICES).find((value) => value === raw) ?? null;
+      current = toSessionNotice(raw);
     } catch {
       current = null;
     }
   }
   return current;
 }
+
+/** The notice a stored value names, or null for anything else. */
+export const toSessionNotice = (raw: string | null): SessionNotice | null =>
+  Object.values(SESSION_NOTICES).find((value) => value === raw) ?? null;
 
 /** The pending notice, outside React: a timer checks it has not been taken by another reader. */
 export const currentSessionNotice = (): SessionNotice | null => read();
