@@ -1713,6 +1713,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/review-games": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReviewGames"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/review-games/{roundId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getReviewGame"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/review-games/{roundId}/best": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["saveReviewGameScore"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/me/shared-question-sets": {
         parameters: {
             query?: never;
@@ -3498,6 +3546,22 @@ export interface paths {
         };
         get: operations["listPublicVideos"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/videos/public/{videoId}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["recordVideoAvailability"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6260,6 +6324,47 @@ export interface components {
             minutes: number;
             ratings: components["schemas"]["DayRatingsView"];
         };
+        ReviewGameBestView: {
+            /** Format: int32 */
+            bestScore: number;
+        };
+        ReviewGameDeckView: {
+            game: components["schemas"]["ReviewGameView"];
+            questions: components["schemas"]["ReviewGameQuestionView"][];
+        };
+        ReviewGamePageView: {
+            items: components["schemas"]["ReviewGameView"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        ReviewGameQuestionView: {
+            correct: boolean;
+            id: string;
+            /** @enum {string} */
+            kind: "SINGLE" | "MULTIPLE" | "TRUE_FALSE" | "STATEMENTS" | "FILL_BLANK" | "ESSAY" | "MATCHING" | "ORDERING" | "VIDEO_FILL_BLANK" | "DICTATION" | "SHADOWING" | "LISTEN_REPEAT";
+            /** Format: int32 */
+            number: number;
+            question: components["schemas"]["MistakeQuestionView"];
+        };
+        ReviewGameView: {
+            /** Format: int32 */
+            bestScore?: number;
+            className: string;
+            formerClass: boolean;
+            /** Format: int32 */
+            missed: number;
+            name: string;
+            partial: boolean;
+            /** Format: int32 */
+            questions: number;
+            /** Format: int32 */
+            raceable: number;
+            roundId: string;
+        };
         ReviewHistoryView: {
             /** Format: date-time */
             dueAfter: string;
@@ -6660,6 +6765,10 @@ export interface components {
         };
         SaveProviderKeyRequest: {
             key: string;
+        };
+        SaveReviewGameScoreRequest: {
+            /** Format: int32 */
+            score: number;
         };
         SaveSentenceRequest: {
             /** Format: int64 */
@@ -11314,6 +11423,105 @@ export interface operations {
             };
         };
     };
+    listReviewGames: {
+        parameters: {
+            query?: {
+                page?: number;
+                q?: string;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewGamePageView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getReviewGame: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                roundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewGameDeckView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveReviewGameScore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                roundId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveReviewGameScoreRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewGameBestView"];
+                };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listSharedQuestionSets: {
         parameters: {
             query?: {
@@ -15770,6 +15978,39 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["PublicVideoPageView"];
                 };
+            };
+            /** @description Error (RFC 7807 problem details) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    recordVideoAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AvailabilityRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Error (RFC 7807 problem details) */
             default: {

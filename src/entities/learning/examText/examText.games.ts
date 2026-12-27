@@ -1,3 +1,4 @@
+import { normalizeShortAnswer } from "@/entities/learning/assessment/shortAnswer.utils";
 import { EXAM_QUESTION_TYPES as Q } from "./examText.constants";
 import type { ExamDraft } from "./examText.types";
 
@@ -45,6 +46,8 @@ export type QuizItem = {
   statement: string | null;
   options: QuizOption[];
   answer: string | null;
+  /** Every typed answer that counts, when there is more than the one shown. */
+  accepted?: string[];
 };
 
 export function comboMultiplier(streak: number): number {
@@ -102,9 +105,8 @@ export function quizItems(draft: ExamDraft): QuizItem[] {
   });
 }
 
-const normalize = (value: string) => value.trim().replace(/\s+/g, " ").toLowerCase();
 export function isTextCorrect(input: string, answer: string | null): boolean {
-  return answer !== null && normalize(input) === normalize(answer);
+  return answer !== null && normalizeShortAnswer(input) === normalizeShortAnswer(answer);
 }
 
 export type LeitnerCard = { key: string; box: number; dueDay: number };

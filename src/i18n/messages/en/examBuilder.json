@@ -340,7 +340,10 @@
       "comboMax": "Max combo! Keep it up.",
       "comboNext": "{count, plural, one {# more right answer} other {# more right answers}} to boost the combo",
       "recordLabel": "RECORD",
-      "go": "Go!"
+      "go": "Go!",
+      "rightMark": "Correct",
+      "wrongMark": "Wrong",
+      "recordStat": "Record"
     },
     "spaced": {
       "today": "Day {day}",

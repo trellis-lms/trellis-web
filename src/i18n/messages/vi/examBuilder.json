@@ -340,7 +340,10 @@
       "comboMax": "Combo tối đa! Giữ phong độ nhé.",
       "comboNext": "Đúng thêm {count} câu để tăng combo",
       "recordLabel": "KỶ LỤC",
-      "go": "Chạy!"
+      "go": "Chạy!",
+      "rightMark": "Đúng",
+      "wrongMark": "Sai",
+      "recordStat": "Kỷ lục"
     },
     "spaced": {
       "today": "Ngày {day}",

@@ -37,7 +37,7 @@
     },
     "errors": {
       "notFound": "这份考试已不能重玩。",
-      "failure": "本局成绩未能保存。再玩一次即可记录。"
+      "failure": "本局分数尚未保存。"
     },
     "missed": "答错",
     "playingCount": "{name} · {count} 题",
@@ -57,13 +57,29 @@
         "wrong": "错"
       },
       "noneMissed": "这份考试中已公布答案的题你都答对了。选择“全部”可以复习整份试卷。",
-      "missedHidden": "有 {count} 道答错的题，老师隐藏了答案，暂时无法在这里复习。",
       "chosen": "已选 {count} 题",
       "raceSome": "竞速可用其中 {count} 题；多选题只在翻卡片中出现。",
-      "raceNone": "所选的题都是多选题，只能用翻卡片复习。"
+      "raceNone": "所选的题都是多选题，只能用翻卡片复习。",
+      "questionNumber": "第 {number} 题"
     },
     "enlarge": "全屏",
-    "shrink": "退出全屏"
+    "shrink": "退出全屏",
+    "search": "搜索你的试卷",
+    "searchPlaceholder": "考试名称",
+    "noMatch": {
+      "title": "没有匹配的试卷",
+      "note": "请换一个名称。",
+      "clear": "清除搜索"
+    },
+    "pagination": "试卷分页",
+    "loading": "正在加载你的试卷",
+    "loadFailed": "无法加载你的试卷",
+    "retry": "重试",
+    "unavailable": "你无法使用试卷复习游戏",
+    "unavailableNote": "你的账号不能重玩试卷。",
+    "partial": "部分题目尚未显示",
+    "formerClass": "{name}（以前的班级）",
+    "saveRetry": "重新保存"
   },
   "session": {
     "metaTitle": "复习卡片",

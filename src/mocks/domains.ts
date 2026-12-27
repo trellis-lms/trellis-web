@@ -21,6 +21,8 @@ export const MOCK_DOMAIN = {
   PRACTICE: "practice",
   /** The mistakes notebook. Mocked, it is a fixed sample kept in this page's memory. */
   MISTAKES: "mistakes",
+  /** Released papers replayed as games. Mocked, it is a fixed sample kept in this page's memory. */
+  REVIEW_GAMES: "reviewGames",
   /** Stored pictures. Mocked, the bytes stay in this page's memory. */
   MEDIA: "media",
   /** Saved words, sentence cards and their review. Mocked, they live in the sample store. */
@@ -83,6 +85,11 @@ export function isPracticeMocked(domains: ReadonlySet<MockDomain> = mockedDomain
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */
 export function isMistakesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
   return domains.has(MOCK_DOMAIN.MISTAKES) || domains.has(MOCK_DOMAIN.AUTH);
+}
+
+/** Like the inbox: a mock sign-in carries no token the backend would accept. */
+export function isReviewGamesMocked(domains: ReadonlySet<MockDomain> = mockedDomains()): boolean {
+  return domains.has(MOCK_DOMAIN.REVIEW_GAMES) || domains.has(MOCK_DOMAIN.AUTH);
 }
 
 /** Like the inbox: a mock sign-in carries no token the backend would accept. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { MathText } from "@/features/learning/shared/math/MathText";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -43,7 +43,13 @@ const TRUTH_TILES = [
   { id: TRUTH.FALSE, icon: X, idle: "border-danger bg-tint-rose", mark: "bg-danger text-on-danger" },
 ] as const;
 
-type RaceProps = { items: QuizItem[]; best: number; onFinish: (score: number) => void };
+type RaceProps = {
+  items: QuizItem[];
+  best: number;
+  onFinish: (score: number) => void;
+  /** The caller keeps the score as XP; otherwise the end screen shows the best score instead. */
+  awardsXp?: boolean;
+};
 
 /** `motion` is loaded with only its DOM animations, and follows the reader's reduced-motion setting. */
 export function TimeAttackGame(props: RaceProps) {
@@ -56,7 +62,7 @@ export function TimeAttackGame(props: RaceProps) {
   );
 }
 
-function Race({ items, best, onFinish }: RaceProps) {
+function Race({ items, best, onFinish, awardsXp = false }: RaceProps) {
   const t = useTranslations("examBuilder.games.timeAttack");
   const tQuestion = useTranslations("examBuilder.question");
   const [phase, setPhase] = useState<GamePhase>(GAME_PHASES.READY);
@@ -77,6 +83,10 @@ function Race({ items, best, onFinish }: RaceProps) {
   // The countdown's timers outlive a render; leaving the game must not start a race behind it.
   useEffect(() => () => countdown.current.forEach((id) => window.clearTimeout(id)), []);
   const scoreRef = useRef(0);
+  // Each question is a new card; the keyboard follows it instead of falling back to the page.
+  const focusAnswer = useCallback((card: HTMLDivElement | null) => {
+    card?.querySelector<HTMLElement>("input, button")?.focus({ preventScroll: true });
+  }, []);
 
   // The countdown is a clock outside React: it ticks while a round runs and ends the round.
   useEffect(() => {
@@ -129,6 +139,9 @@ function Race({ items, best, onFinish }: RaceProps) {
   const left = Math.max(0, Math.ceil((endAt - now) / MS));
   const multiplier = comboMultiplier(combo);
   const isHurry = left <= GAME_HURRY_SECONDS;
+
+  const isTypedRight = () =>
+    Boolean(item) && (item?.accepted ?? [item?.answer ?? null]).some((known) => isTextCorrect(typed, known));
 
   const answer = (isCorrect: boolean, chosen: string | null) => {
     if (feedback || phase !== GAME_PHASES.PLAYING) return;
@@ -289,7 +302,9 @@ function Race({ items, best, onFinish }: RaceProps) {
             { label: t("correct"), value: correct, ink: GAME_TONES.INK_SUCCESS },
             { label: t("answered"), value: answered, ink: GAME_TONES.INK_INFO },
             { label: t("bestCombo"), value: bestCombo, ink: GAME_TONES.INK_WARNING },
-            { label: t("xpEarned"), value: `+${score}`, ink: GAME_TONES.INK_BRAND },
+            awardsXp
+              ? { label: t("xpEarned"), value: `+${score}`, ink: GAME_TONES.INK_BRAND }
+              : { label: t("recordStat"), value: Math.max(best, score), ink: GAME_TONES.INK_BRAND },
           ].map((stat) => (
             <span
               key={stat.label}
@@ -398,6 +413,10 @@ function Race({ items, best, onFinish }: RaceProps) {
         </span>
       </div>
 
+      <span role="status" className="sr-only">
+        {feedback ? t(feedback.isCorrect ? "rightMark" : "wrongMark") : ""}
+      </span>
+
       <AnimatePresence mode="wait" initial={false}>
         <m.div
           key={index}
@@ -407,6 +426,7 @@ function Race({ items, best, onFinish }: RaceProps) {
           transition={{ duration: GAME_MOTION.CARD }}
         >
           <m.div
+            ref={focusAnswer}
             animate={feedback && !feedback.isCorrect ? { x: [...GAME_MOTION.SHAKE] } : { x: 0 }}
             transition={{ duration: GAME_MOTION.SHAKE_DURATION }}
             className={cn(
@@ -430,7 +450,7 @@ function Race({ items, best, onFinish }: RaceProps) {
               </span>
               {item.statement ? (
                 <span className="max-w-3xl rounded-control bg-surface-sunken px-4 py-2.5 text-base text-fg">
-                  {item.statement}
+                  <MathText text={item.statement} />
                 </span>
               ) : null}
             </span>
@@ -444,14 +464,14 @@ function Race({ items, best, onFinish }: RaceProps) {
                       placeholder={t("typeAnswer")}
                       value={typed}
                       onChange={setTyped}
-                      onEnter={() => typed.trim() && answer(isTextCorrect(typed, item.answer), null)}
+                      onEnter={() => typed.trim() && answer(isTypedRight(), null)}
                     />
                   </span>
                   <Button
                     variant="primary"
                     label={t("submit")}
                     isDisabled={!typed.trim() || Boolean(feedback)}
-                    onClick={() => answer(isTextCorrect(typed, item.answer), null)}
+                    onClick={() => answer(isTypedRight(), null)}
                   />
                 </span>
                 {feedback && !feedback.isCorrect ? (
@@ -515,7 +535,9 @@ function Race({ items, best, onFinish }: RaceProps) {
                       >
                         <Icon icon={tile.icon} size="sm" />
                       </span>
-                      <span className="min-w-0 flex-1 break-words">{option.text}</span>
+                      <span className="min-w-0 flex-1 break-words">
+                        <MathText text={option.text} />
+                      </span>
                       {feedback && option.isCorrect ? (
                         <Icon icon={Check} size="md" className="text-success" />
                       ) : null}

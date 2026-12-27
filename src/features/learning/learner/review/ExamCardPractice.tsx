@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -20,6 +20,10 @@ export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const byKey = new Map(cards.map((card) => [card.key, card]));
   const current = queue[0] ? byKey.get(queue[0]) : undefined;
+  // Rating removes its own buttons; the keyboard goes on to the next card.
+  const focusCard = useCallback((card: HTMLDivElement | null) => {
+    card?.querySelector("button")?.focus({ preventScroll: true });
+  }, []);
 
   const restart = (order: string[]) => {
     setQueue(order);
@@ -74,7 +78,9 @@ export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
         value={known.size}
         max={cards.length}
       />
-      <FlipCard card={current} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} />
+      <div key={current.key} ref={focusCard}>
+        <FlipCard card={current} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} />
+      </div>
       {isFlipped ? (
         <div className="grid grid-cols-2 gap-3">
           <Button

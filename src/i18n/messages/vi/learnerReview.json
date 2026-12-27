@@ -37,7 +37,7 @@
     },
     "errors": {
       "notFound": "Đề này không còn mở để chơi lại.",
-      "failure": "Chưa lưu được kỷ lục lượt này. Chơi lại để ghi nhận."
+      "failure": "Điểm của ván này chưa được lưu."
     },
     "missed": "Làm sai",
     "playingCount": "{name} · {count} câu",
@@ -57,13 +57,29 @@
         "wrong": "Sai"
       },
       "noneMissed": "Bạn không sai câu nào có đáp án trong đề này. Chọn Tất cả để ôn lại cả đề.",
-      "missedHidden": "{count} câu làm sai đang được giáo viên ẩn đáp án nên chưa ôn ở đây được.",
       "chosen": "Đã chọn {count} câu",
       "raceSome": "Chạy đua dùng được {count} câu; câu nhiều đáp án chỉ có ở Lật thẻ.",
-      "raceNone": "Các câu đã chọn đều là câu nhiều đáp án, chỉ ôn được bằng Lật thẻ."
+      "raceNone": "Các câu đã chọn đều là câu nhiều đáp án, chỉ ôn được bằng Lật thẻ.",
+      "questionNumber": "Câu {number}"
     },
     "enlarge": "Phóng to",
-    "shrink": "Thu nhỏ"
+    "shrink": "Thu nhỏ",
+    "search": "Tìm đề của bạn",
+    "searchPlaceholder": "Tên bài",
+    "noMatch": {
+      "title": "Không có đề nào khớp",
+      "note": "Thử tên khác.",
+      "clear": "Xoá tìm kiếm"
+    },
+    "pagination": "Trang đề",
+    "loading": "Đang tải đề của bạn",
+    "loadFailed": "Không tải được đề của bạn",
+    "retry": "Thử lại",
+    "unavailable": "Bạn không dùng được trò ôn đề",
+    "unavailableNote": "Tài khoản của bạn không được chơi lại đề.",
+    "partial": "Một số câu chưa hiển thị",
+    "formerClass": "{name} (lớp cũ)",
+    "saveRetry": "Lưu lại"
   },
   "session": {
     "metaTitle": "Ôn thẻ",

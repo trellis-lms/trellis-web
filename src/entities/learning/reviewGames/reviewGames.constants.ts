@@ -9,3 +9,11 @@ export type ReviewPick = (typeof REVIEW_PICKS)[keyof typeof REVIEW_PICKS];
 /** The games a released paper can be replayed as; each value is also an i18n key segment. */
 export const REVIEW_GAMES = { RACE: "race", CARDS: "cards" } as const;
 export type ReviewGame = (typeof REVIEW_GAMES)[keyof typeof REVIEW_GAMES];
+
+export const REVIEW_GAME_PAGE_SIZE = 10;
+
+export const REVIEW_GAME_API = {
+  LIST: "/api/me/review-games",
+  DECK: "/api/me/review-games/:roundId",
+  BEST: "/api/me/review-games/:roundId/best",
+} as const;

@@ -340,7 +340,10 @@
       "comboMax": "最高连击！继续保持。",
       "comboNext": "再答对 {count} 题提升连击",
       "recordLabel": "纪录",
-      "go": "开跑！"
+      "go": "开跑！",
+      "rightMark": "正确",
+      "wrongMark": "错误",
+      "recordStat": "最高分"
     },
     "spaced": {
       "today": "第 {day} 天",

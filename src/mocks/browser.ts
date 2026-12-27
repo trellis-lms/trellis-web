@@ -1,6 +1,7 @@
 import {
   isHomeMocked,
   isMistakesMocked,
+  isReviewGamesMocked,
   isPracticeMocked,
   MOCK_DOMAIN,
   mockAutoSignIn,
@@ -20,6 +21,7 @@ export async function startMockBackend(): Promise<void> {
   const served = new Set(domains);
   if (isPracticeMocked(domains)) served.add(MOCK_DOMAIN.PRACTICE);
   if (isMistakesMocked(domains)) served.add(MOCK_DOMAIN.MISTAKES);
+  if (isReviewGamesMocked(domains)) served.add(MOCK_DOMAIN.REVIEW_GAMES);
   if (isHomeMocked(domains)) served.add(MOCK_DOMAIN.HOME);
   installMockFetch([...served].flatMap((domain) => routeGroups[domain]));
   if (mockAutoSignIn()) {
