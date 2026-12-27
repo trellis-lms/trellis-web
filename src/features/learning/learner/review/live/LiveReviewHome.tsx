@@ -24,12 +24,13 @@ import { studyDayStart } from "@/entities/learning/review/review.selectors";
 import type { ReviewOverview } from "@/entities/learning/review/review.types";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { useAppToast } from "@/shared/hooks/useAppToast";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { ReviewGuideEmpty } from "../home/ReviewGuideEmpty";
 import { ReviewHomeHeader } from "../home/ReviewHomeHeader";
 import { ReviewHomeLayout } from "../home/ReviewHomeLayout";
+import { useReviewSettingsDialog } from "../shared/useReviewSettingsDialog";
 import { LiveReviewCalendar } from "./LiveReviewCalendar";
 
 const ReviewGuide = dynamic(() => import("../home/ReviewGuide").then((mod) => mod.ReviewGuide), {
@@ -68,7 +69,7 @@ export function LiveReviewHome() {
   const progress = useReviewProgress();
   const settings = useReviewSettings();
   const saveSettings = useSaveReviewSettings();
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsDialog = useReviewSettingsDialog();
   const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
   const [guideSeen, setGuideSeen] = useState(readGuideSeen);
@@ -78,14 +79,14 @@ export function LiveReviewHome() {
   // Waited for once, so the minutes do not change under the reader; its retries do not hold the page.
   const isProgressAwaited = progress.isPending && progress.failureCount === 0;
   const total = totals.data?.total ?? 0;
-  const showTour = tourOpen || (total > 0 && !guideSeen);
+  const showTour = tourOpen || (total > 0 && !guideSeen && !settingsDialog.isShown);
 
   async function openSettings() {
     if (!settings.data && (await settings.refetch()).isError) {
       toast({ body: t("live.settingsFailed"), tone: TOAST_TONES.ERROR });
       return;
     }
-    setSettingsOpen(true);
+    settingsDialog.open();
   }
 
   function closeTour() {
@@ -152,7 +153,7 @@ export function LiveReviewHome() {
         onSettings={() => void openSettings()}
       />
       {body}
-      {settingsOpen && settings.data ? (
+      {settingsDialog.isShown && settings.data ? (
         <ReviewSettingsDialog
           settings={toSentenceSettings(settings.data)}
           onSave={(next) =>
@@ -168,7 +169,7 @@ export function LiveReviewHome() {
                 () => false,
               )
           }
-          onClose={() => setSettingsOpen(false)}
+          onClose={settingsDialog.close}
         />
       ) : null}
       {showTour ? <ReviewGuide step={tourStep} onStepChange={setTourStep} onClose={closeTour} /> : null}

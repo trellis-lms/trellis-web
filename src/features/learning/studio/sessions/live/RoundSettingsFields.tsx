@@ -25,7 +25,7 @@ import {
   type RoundForm,
 } from "@/entities/examRounds/examRounds.form";
 import { toApiDateTime } from "@/shared/lib/apiDateTime";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { toLocalWallClock } from "@/shared/lib/wallClock";
 import { InstructorRichTextField } from "../../shared/InstructorRichTextField";
 import { ReleaseAtHandInField, StatementScoringField } from "../shared/ResultRuleFields";

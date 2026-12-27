@@ -1,7 +1,7 @@
 "use client";
 
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 
 /** The signed-in learner's slice of the preview store, or null while the mock store is not there. */
 export function useReviewLearner() {

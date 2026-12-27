@@ -1,5 +1,5 @@
 import type { IsoDateTime } from "@/shared/types/api.types";
-import { viewerTimeZone } from "./viewerTimeZone";
+import { viewerTimeZone } from "./timeZone";
 
 function hasDigits(value: string | undefined, width: number): boolean {
   return value?.length === width && [...value].every((digit) => digit >= "0" && digit <= "9");

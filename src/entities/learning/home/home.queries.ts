@@ -41,3 +41,12 @@ export function useInvalidateHome() {
   const queryClient = useQueryClient();
   return () => queryClient.invalidateQueries({ queryKey: homeKeys.all });
 }
+
+/** Like the above, but also drops a read still on its way, which a plain invalidation would keep. */
+export function useRestartHome() {
+  const queryClient = useQueryClient();
+  return async () => {
+    await queryClient.cancelQueries({ queryKey: homeKeys.all });
+    await queryClient.invalidateQueries({ queryKey: homeKeys.all });
+  };
+}

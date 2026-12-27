@@ -1,4 +1,4 @@
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { REVIEW_STATES } from "../review/review.constants";
 import { effectiveDue, learnerCards, studyDayOf, studyDayStart, addDays } from "../review/review.selectors";
 import type { ReviewCard, ReviewStore } from "../review/review.types";

@@ -1,4 +1,4 @@
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import {
   DECK_KINDS,
   DEFAULT_ANSWER_SECONDS,

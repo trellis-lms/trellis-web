@@ -18,6 +18,10 @@ export const REVIEW_MORE_NEW = "new";
 /** The query parameter on a video lesson page that names the second the player should start at. */
 export const VIDEO_START_PARAM = "t";
 
+/** `?settings=open` on the review home opens its settings. */
+export const REVIEW_SETTINGS_PARAM = "settings";
+export const REVIEW_SETTINGS_OPEN = "open";
+
 /** `?source=` on the mistake practice page limits it to one source. */
 export const MISTAKE_SOURCE_PARAM = "source";
 /** `?origin=` on the notebook or its practice page limits it to one round, video or set. */
@@ -58,6 +62,7 @@ export const LEARNING_ROUTES = {
   results: "/learn/results",
   result: (attemptId: string) => `/learn/results/${encodeURIComponent(attemptId)}`,
   review: "/learn/review",
+  reviewSettings: `/learn/review?${REVIEW_SETTINGS_PARAM}=${REVIEW_SETTINGS_OPEN}`,
   /** One card at a time, full screen, no app shell. `deckId` limits it to one deck. */
   reviewSession: (
     deckId?: string,

@@ -25,7 +25,7 @@ import type {
 import { HTTP_HEADERS, HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
 import { randomId } from "@/shared/lib/id";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { guard } from "./guard";
 import { practiceStore, type PracticeSampleStore } from "./practiceSets.store";
 import { json, noContent, problem, type MockContext, type MockRoute } from "./router";

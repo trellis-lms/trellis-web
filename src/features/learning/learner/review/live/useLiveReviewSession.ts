@@ -35,7 +35,7 @@ import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoP
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { randomId } from "@/shared/lib/id";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "../session/reviewSession.constants";
 import type { SessionModel, SessionScope } from "../session/reviewSession.types";
 

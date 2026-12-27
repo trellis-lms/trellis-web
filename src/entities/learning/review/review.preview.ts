@@ -1,6 +1,6 @@
 import { INSTRUCTOR_ERRORS as E } from "@/entities/instructor/model/instructor.constants";
 import type { InstructorModel, InstructorResult } from "@/entities/instructor/model/instructor.types";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import {
   MS_PER_DAY,
   OWN_DECK_ID,

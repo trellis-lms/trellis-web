@@ -300,6 +300,9 @@ Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshTo
   type-checked keys (`i18n/i18n.types.ts`).
 - Placeholders are ICU: `{name}`, plurals `{count, plural, one {...} other {...}}`. Never build sentences
   by concatenation.
+- The viewer's zone comes from `shared/lib/timeZone.ts` only: never read `Intl`'s resolved zone or
+  write a zone name elsewhere. The zone the backend stores for study days is adopted by one
+  `TimeZoneSync` in the protected layout.
 - Times are stored and sent as UTC instants. They are shown in the viewer's local time zone (the browser's)
   through `shared/lib/format.ts`, and a time the user types is read in that zone. `APP_TIME_ZONE`
   (`Asia/Ho_Chi_Minh`) is only the fallback when no viewer zone is known (server render).

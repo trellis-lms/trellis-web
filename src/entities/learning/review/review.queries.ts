@@ -56,6 +56,23 @@ export function useInvalidateReview() {
     });
 }
 
+/**
+ * After the study day itself moves. A read still on its way was counted the old way and would be
+ * kept by a plain invalidation, so it is cancelled first.
+ */
+export function useRestartReview() {
+  const queryClient = useQueryClient();
+  const userId = useLearnerKey();
+  return useCallback(async () => {
+    const filters = {
+      queryKey: reviewKeys.learner(userId),
+      predicate: (query: { queryKey: readonly unknown[] }) => query.queryKey[2] !== QUEUE_SEGMENT,
+    };
+    await queryClient.cancelQueries(filters);
+    await queryClient.invalidateQueries(filters);
+  }, [queryClient, userId]);
+}
+
 /** For what moves the study streak without touching a card, such as practising a video sentence. */
 export function useInvalidateReviewProgress() {
   const queryClient = useQueryClient();

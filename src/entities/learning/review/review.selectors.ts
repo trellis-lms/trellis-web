@@ -1,5 +1,5 @@
 import { dayKey } from "@/shared/lib/format";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import {
   CARD_KINDS,
   DAILY_LIMITS,

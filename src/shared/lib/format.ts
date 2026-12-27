@@ -1,6 +1,6 @@
 import { INTL_LOCALES, type Locale } from "@/i18n/routing";
 import { isDateOnly, parseLocalWallClock } from "./wallClock";
-import { viewerTimeZone } from "./viewerTimeZone";
+import { UTC_TIME_ZONE, viewerTimeZone } from "./timeZone";
 import type { IsoDateTime } from "@/shared/types/api.types";
 
 /**
@@ -43,7 +43,7 @@ export function formatDate(
   const instant = parseLocalWallClock(iso) ?? iso;
   return new Intl.DateTimeFormat(intlLocale(locale), {
     ...options,
-    timeZone: isDateOnly(iso) ? "UTC" : timeZone,
+    timeZone: isDateOnly(iso) ? UTC_TIME_ZONE : timeZone,
   }).format(new Date(instant));
 }
 

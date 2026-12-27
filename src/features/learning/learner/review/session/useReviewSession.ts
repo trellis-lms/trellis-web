@@ -22,7 +22,7 @@ import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPracti
 import { cardSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { useInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { randomId } from "@/shared/lib/id";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "./reviewSession.constants";
 import type { SessionModel, SessionScope } from "./reviewSession.types";
