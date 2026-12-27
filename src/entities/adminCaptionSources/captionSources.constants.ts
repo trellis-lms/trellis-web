@@ -7,6 +7,7 @@ export const CAPTION_SOURCE_CODES = {
   supadata: "SUPADATA",
   streamers: "STREAMERS",
   deapi: "DEAPI",
+  availability: "AVAILABILITY",
 } as const satisfies Record<string, Schemas["CaptionSourceItem"]["source"]>;
 
 export const CAPTION_PROVIDER_CODES = {
@@ -26,7 +27,7 @@ export const CAPTION_HISTORY_PAGE_SIZE = 10;
 /** Today's figures and rests move while the page is open. */
 export const CAPTION_REFRESH_MS = 60_000;
 
-/** Product names: data, the same in every language. */
+/** Product names: data, the same in every language. The video check is not a product; its name is translated. */
 export const CAPTION_SOURCE_NAMES = {
   youtube: "YouTube",
   dami: "Dami Studio (Apify)",
@@ -45,6 +46,8 @@ export const CAPTION_SOURCE_IDS = {
   SUPADATA: "supadata",
   STREAMERS: "streamers",
   DEAPI: "deapi",
+  /** Not a caption source: the paid check of whether a public video can be shown. It has a cap, no order. */
+  AVAILABILITY: "availability",
 } as const;
 
 /** The paying account behind a source. One key per account: every Apify source shares one. */
@@ -67,6 +70,7 @@ export const CAPTION_CHANGE_KINDS = {
   DISABLED: "disabled",
   MOVED: "moved",
   LIMITED: "limited",
+  REQUEST_LIMIT: "requestLimit",
 } as const;
 
 export const CAPTION_KEY_CHANGE_KINDS = { KEY_SAVED: "keySaved", KEY_REMOVED: "keyRemoved" } as const;
@@ -109,4 +113,5 @@ export const CAPTION_LIMITS = {
   MAX_DOLLARS: 100,
   DOLLAR_STEP: 0.01,
   MAX_CALLS: 10_000,
+  MAX_DAILY_REQUESTS: 10_000,
 } as const;

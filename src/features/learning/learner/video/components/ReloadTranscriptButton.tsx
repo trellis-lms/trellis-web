@@ -4,12 +4,17 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
-import { FAILURE_CODES, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  FAILURE_CODES,
+  TRANSCRIPT_REQUEST_ERROR_MESSAGES,
+  TRANSCRIPT_STATUSES,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import { failureCodeOf, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import {
   useRequestVideoTranscript,
   useVideoTranscript,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { getApiErrorMessage } from "@/shared/api/errors";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { RefreshCw } from "@/ui/icons/lucide";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
@@ -31,7 +36,14 @@ export type ReloadTranscriptButtonProps = {
 export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTranscriptButtonProps) {
   const t = useTranslations("videoStudy");
   const request = useRequestVideoTranscript();
-  const feedback = useMutationFeedback({ errorMessage: () => t("library.requestError") });
+  const tAll = useTranslations();
+  const feedback = useMutationFeedback({
+    errorMessage: (cause) =>
+      getApiErrorMessage(cause, tAll, {
+        codeMessages: TRANSCRIPT_REQUEST_ERROR_MESSAGES,
+        fallback: "videoStudy.library.requestError",
+      }),
+  });
   const needsComputer = needsHostedCaptions(useStudyCapabilities());
   const transcriptId = request.data?.id;
   const transcript = useVideoTranscript(transcriptId);

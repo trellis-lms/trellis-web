@@ -35,7 +35,8 @@
   },
   "errors": {
     "empty": "请先粘贴 YouTube 链接或视频 ID。",
-    "invalid": "这看起来不是 YouTube 视频链接或 ID。"
+    "invalid": "这看起来不是 YouTube 视频链接或 ID。",
+    "dailyLimit": "今天的新视频次数已用完，请在 00:00 UTC 后再试。"
   },
   "pending": {
     "fetching": "正在获取字幕..."
@@ -342,7 +343,7 @@
     },
     "unavailable": {
       "title": "该视频已不可用",
-      "description": "视频已被删除或设为私享。"
+      "description": "链接可能有误，或视频已被删除或设为私享。"
     },
     "configuration": {
       "title": "播放器无法启动",

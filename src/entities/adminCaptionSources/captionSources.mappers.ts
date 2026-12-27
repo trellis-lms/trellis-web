@@ -28,6 +28,7 @@ export function toCaptionSourcesModel(view: Schemas["CaptionSourcesView"]): Capt
   const today = new Map(view.today.map((item) => [item.source, item]));
   return {
     version: view.version,
+    dailyRequestsPerUser: view.dailyRequestsPerUser,
     settings: view.sources.map((source) => ({
       id: toSourceId(source.source),
       // An unbuilt source reads as off, so a save never sends it back as on.
@@ -77,6 +78,7 @@ function toCaptionChange(change: Schemas["CaptionChangeView"]): CaptionChange[] 
       change.kind === "KEY_SAVED" ? CAPTION_KEY_CHANGE_KINDS.KEY_SAVED : CAPTION_KEY_CHANGE_KINDS.KEY_REMOVED;
     return change.provider ? [{ kind, provider: toProviderId(change.provider) }] : [];
   }
+  if (change.kind === "REQUEST_LIMIT") return [{ kind: CAPTION_CHANGE_KINDS.REQUEST_LIMIT }];
   return change.source ? [{ kind: POLICY_KINDS[change.kind], sourceId: toSourceId(change.source) }] : [];
 }
 

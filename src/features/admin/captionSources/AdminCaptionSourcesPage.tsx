@@ -4,11 +4,13 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   CAPTION_ERRORS,
+  CAPTION_LIMITS,
   CAPTION_PROVIDER_NAMES,
-  CAPTION_SOURCE_NAMES,
+  CAPTION_SOURCE_IDS,
 } from "@/entities/adminCaptionSources/captionSources.constants";
 import {
   useCaptionHistory,
@@ -19,9 +21,11 @@ import {
   captionChanges,
   captionWarnings,
   moveCaptionSource,
+  orderedCaptionSources,
   sourceKeyState,
 } from "@/entities/adminCaptionSources/captionSources.selectors";
 import type {
+  CaptionPolicySave,
   CaptionSourceSetting,
   CaptionSourcesModel,
 } from "@/entities/adminCaptionSources/captionSources.types";
@@ -38,8 +42,11 @@ import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
 import { CaptionKeysSection } from "./CaptionKeysSection";
 import { CaptionSourceRow } from "./CaptionSourceRow";
 import { CaptionUsageSection } from "./CaptionUsageSection";
+import { useCaptionSourceName } from "./useCaptionSourceName";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
+
+type CaptionPolicyDraft = CaptionPolicySave & { version: number };
 
 const BANNER_TONES = { WARNING: "warning", ERROR: "error" } as const;
 
@@ -101,19 +108,31 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
   const showToast = useAppToast();
   const save = useSaveCaptionPolicy();
   /** Null while nothing is edited: the list then follows what the server holds. */
-  const [edited, setEdited] = useState<{ version: number; settings: CaptionSourceSetting[] } | null>(null);
+  const [edited, setEdited] = useState<Omit<CaptionPolicyDraft, "expectedVersion"> | null>(null);
   const draft = edited?.settings ?? model.settings;
+  const requests = edited?.dailyRequestsPerUser ?? model.dailyRequestsPerUser;
   const stale = edited !== null && edited.version !== model.version;
-  const dirty = edited !== null && captionChanges(model.settings, draft).length > 0;
+  const dirty =
+    edited !== null &&
+    (captionChanges(model.settings, draft).length > 0 || requests !== model.dailyRequestsPerUser);
   const warnings = captionWarnings(draft, model.keys);
 
-  const edit = (settings: CaptionSourceSetting[]) =>
-    setEdited({ version: edited?.version ?? model.version, settings });
+  const edit = (settings: CaptionSourceSetting[], dailyRequestsPerUser: number = requests) =>
+    setEdited({ version: edited?.version ?? model.version, settings, dailyRequestsPerUser });
+  const change = (next: CaptionSourceSetting) =>
+    edit(draft.map((item) => (item.id === next.id ? next : item)));
+  const ordered = orderedCaptionSources(draft);
+  const check = draft.find((setting) => setting.id === CAPTION_SOURCE_IDS.AVAILABILITY);
+  const checkActivity = model.activity.find((item) => item.id === CAPTION_SOURCE_IDS.AVAILABILITY);
 
   function apply() {
     if (!edited) return;
     save.mutate(
-      { expectedVersion: edited.version, settings: edited.settings },
+      {
+        expectedVersion: edited.version,
+        settings: edited.settings,
+        dailyRequestsPerUser: edited.dailyRequestsPerUser,
+      },
       {
         onSuccess: () => {
           setEdited(null);
@@ -146,7 +165,7 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
         />
       ))}
       <ol className="min-w-0 divide-y divide-border rounded-card border border-border bg-surface">
-        {draft.map((setting, index) => {
+        {ordered.map((setting, index) => {
           const activity = model.activity.find((item) => item.id === setting.id);
           return activity ? (
             <CaptionSourceRow
@@ -155,14 +174,41 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
               activity={activity}
               keyState={sourceKeyState(setting.id, model.keys)}
               readAt={readAt}
-              position={index + 1}
-              total={draft.length}
-              onChange={(next) => edit(draft.map((item) => (item.id === next.id ? next : item)))}
-              onMove={(direction) => edit(moveCaptionSource(draft, index, direction))}
+              order={{
+                position: index + 1,
+                total: ordered.length,
+                onMove: (direction) =>
+                  edit([...moveCaptionSource(ordered, index, direction), ...(check ? [check] : [])]),
+              }}
+              onChange={change}
             />
           ) : null;
         })}
       </ol>
+      {check && checkActivity ? (
+        <ul className="min-w-0 rounded-card border border-border bg-surface">
+          <CaptionSourceRow
+            setting={check}
+            activity={checkActivity}
+            keyState={sourceKeyState(check.id, model.keys)}
+            readAt={readAt}
+            onChange={change}
+          />
+        </ul>
+      ) : null}
+      <div className="max-w-sm min-w-0">
+        <NumberInput
+          label={t("requestLimit.label")}
+          description={t("requestLimit.hint")}
+          value={requests}
+          min={0}
+          max={CAPTION_LIMITS.MAX_DAILY_REQUESTS}
+          isIntegerOnly
+          isWheelEnabled={false}
+          width="100%"
+          onChange={(next: number) => edit(draft, next)}
+        />
+      </div>
       <p className="text-xs text-fg-muted">{t("dayNote")}</p>
       {stale ? (
         <Banner
@@ -202,6 +248,7 @@ function CaptionPolicyHistory() {
   const t = useTranslations("adminCaptions");
   const locale = useLocale();
   const history = useCaptionHistory();
+  const sourceName = useCaptionSourceName();
   const pager = useCursorPages({
     data: history.data && { pages: history.data.pages.map((page) => ({ items: page.entries })) },
     hasNextPage: history.hasNextPage,
@@ -226,10 +273,9 @@ function CaptionPolicyHistory() {
           >
             <ul className="min-w-0">
               {entry.changes.map((change) => {
-                const name =
-                  "provider" in change
-                    ? CAPTION_PROVIDER_NAMES[change.provider]
-                    : CAPTION_SOURCE_NAMES[change.sourceId];
+                let name = "";
+                if ("provider" in change) name = CAPTION_PROVIDER_NAMES[change.provider];
+                else if ("sourceId" in change) name = sourceName(change.sourceId);
                 return <li key={`${change.kind}-${name}`}>{t(`changes.${change.kind}`, { name })}</li>;
               })}
             </ul>

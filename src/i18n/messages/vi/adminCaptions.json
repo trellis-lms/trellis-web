@@ -8,7 +8,8 @@
     "dami": "Chi phí thấp nhất; không tính tiền video không có phụ đề.",
     "supadata": "Tính theo số lượt gọi trong gói.",
     "streamers": "Ổn định nhất nhưng đắt hơn, nên đặt sau các nguồn khác.",
-    "deapi": "Tạo phụ đề bằng AI, chỉ dùng khi video không có phụ đề."
+    "deapi": "Tạo phụ đề bằng AI, chỉ dùng khi video không có phụ đề.",
+    "availability": "Hỏi một dịch vụ trả phí xem video công khai có hiển thị được không."
   },
   "states": {
     "active": "Đang dùng",
@@ -137,7 +138,8 @@
     "moved": "Đưa {name} lên trên",
     "limited": "Đổi hạn mức {name}",
     "keySaved": "Kết nối {name}",
-    "keyRemoved": "Ngắt kết nối {name}"
+    "keyRemoved": "Ngắt kết nối {name}",
+    "requestLimit": "Đã đổi số video mới mỗi người mỗi ngày"
   },
   "load": {
     "error": "Chưa tải được trang.",
@@ -147,5 +149,12 @@
   },
   "historyEmpty": "Chưa có thay đổi nào.",
   "unknownAuthor": "Tài khoản đã xóa",
-  "historyError": "Chưa tải được lịch sử."
+  "historyError": "Chưa tải được lịch sử.",
+  "availability": {
+    "title": "Kiểm tra video"
+  },
+  "requestLimit": {
+    "label": "Số video mới mỗi người mỗi ngày",
+    "hint": "Video đã có phụ đề không tính."
+  }
 }

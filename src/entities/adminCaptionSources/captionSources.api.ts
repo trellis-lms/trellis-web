@@ -23,11 +23,14 @@ export const captionSourcesApi = {
   sources: async (signal?: AbortSignal) =>
     toCaptionSourcesModel(await get<Schemas["CaptionSourcesView"]>(CAPTION_API.ROOT, { signal })),
 
-  savePolicy: async ({ expectedVersion, settings }: CaptionPolicySave) =>
+  savePolicy: async ({ expectedVersion, settings, dailyRequestsPerUser }: CaptionPolicySave) =>
     toCaptionSourcesModel(
       await put<Schemas["CaptionSourcesView"]>(
         CAPTION_API.ROOT,
-        { sources: settings.map(toCaptionSourceItem) } satisfies Schemas["SaveCaptionPolicyRequest"],
+        {
+          sources: settings.map(toCaptionSourceItem),
+          dailyRequestsPerUser,
+        } satisfies Schemas["SaveCaptionPolicyRequest"],
         { headers: { [HTTP_HEADERS.IF_MATCH]: `"${expectedVersion}"` } },
       ),
     ),
