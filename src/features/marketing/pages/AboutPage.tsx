@@ -26,11 +26,6 @@ export function AboutPage() {
         <div className="mt-10 grid gap-8 border-t border-border pt-8 md:mt-16 md:grid-cols-3 md:gap-12">
           <div className="flex flex-col items-start gap-2 text-base text-fg-muted">
             <p>{t("role")}</p>
-            {MAKER.linkedInUrl ? (
-              <a href={MAKER.linkedInUrl} target="_blank" rel="noreferrer" className={LINK_CLASSES}>
-                {t("linkedIn")}
-              </a>
-            ) : null}
             <Link href={SITE_ROUTES.home} className={LINK_CLASSES}>
               {t("seeProduct")}
             </Link>

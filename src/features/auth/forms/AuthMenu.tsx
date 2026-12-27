@@ -76,7 +76,7 @@ export function AuthMenu() {
         variant="ghost"
         size="sm"
         href={AUTH_ROUTES.account}
-        className="hidden max-w-28 sm:inline-flex sm:max-w-48"
+        className="hidden max-w-28 sm:inline-flex sm:max-w-48 xl:max-w-28 2xl:max-w-48"
         label={me.data?.displayName ?? t("account")}
       />
       <Button
