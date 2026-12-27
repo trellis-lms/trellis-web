@@ -8,7 +8,6 @@ import { Button } from "@astryxdesign/core/Button";
 import {
   CAPTION_KEY_STATES,
   CAPTION_PROVIDER_NAMES,
-  CAPTION_SOURCE_NAMES,
 } from "@/entities/adminCaptionSources/captionSources.constants";
 import { useSaveCaptionKey } from "@/entities/adminCaptionSources/captionSources.queries";
 import { captionKeyErrorKey } from "@/entities/adminCaptionSources/captionSources.utils";
@@ -24,6 +23,7 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { formatDateTime, formatList } from "@/shared/lib/format";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { CaptionKeyDialog } from "./CaptionKeyDialog";
+import { useCaptionSourceName } from "./useCaptionSourceName";
 
 const STATE_VARIANTS: Record<CaptionKeyState, BadgeVariant> = {
   [CAPTION_KEY_STATES.SAVED]: "success",
@@ -36,6 +36,7 @@ export function CaptionKeysSection({ model }: { model: CaptionSourcesModel }) {
   const t = useTranslations("adminCaptions.keys");
   const locale = useLocale();
   const showToast = useAppToast();
+  const sourceName = useCaptionSourceName();
   const { can } = useCan();
   const saveKey = useSaveCaptionKey();
   const [editing, setEditing] = useState<CaptionProviderId | null>(null);
@@ -46,7 +47,7 @@ export function CaptionKeysSection({ model }: { model: CaptionSourcesModel }) {
   function stoppedBy(provider: CaptionProviderId): string[] {
     return sourcesOfProvider(model.settings, provider)
       .filter((setting) => setting.enabled)
-      .map((setting) => CAPTION_SOURCE_NAMES[setting.id]);
+      .map((setting) => sourceName(setting.id));
   }
 
   function remove(provider: CaptionProviderId) {
@@ -88,7 +89,7 @@ export function CaptionKeysSection({ model }: { model: CaptionSourcesModel }) {
                 <p className="mt-1 text-sm text-fg-muted">
                   {t("usedBy", {
                     sources: formatList(
-                      used.map((setting) => CAPTION_SOURCE_NAMES[setting.id]),
+                      used.map((setting) => sourceName(setting.id)),
                       locale,
                     ),
                   })}

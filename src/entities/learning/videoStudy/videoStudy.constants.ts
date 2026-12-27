@@ -41,6 +41,12 @@ export const FAILURE_CODES = {
 } as const;
 export type FailureCode = (typeof FAILURE_CODES)[keyof typeof FAILURE_CODES];
 
+/** The person has had as many new videos transcribed today as one person may. */
+export const TRANSCRIPT_DAILY_LIMIT_CODE = "VIDEO_TRANSCRIPT_DAILY_LIMIT";
+export const TRANSCRIPT_REQUEST_ERROR_MESSAGES = {
+  [TRANSCRIPT_DAILY_LIMIT_CODE]: "videoStudy.errors.dailyLimit",
+} as const;
+
 /** Wire values of `TranscriptView.status`. */
 export const BACKEND_TRANSCRIPT_STATUSES = {
   PENDING: "PENDING",

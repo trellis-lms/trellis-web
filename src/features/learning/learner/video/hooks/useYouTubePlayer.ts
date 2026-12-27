@@ -15,8 +15,11 @@ import {
   YOUTUBE_EMBED_PATH,
   YOUTUBE_HOSTS,
   YOUTUBE_IFRAME_API_URL,
+  YOUTUBE_PLACEHOLDER_WIDTH,
+  YOUTUBE_THUMBNAIL_FILES,
 } from "@/shared/constants/youtube.constants";
 import { useLatest } from "@/shared/hooks/useLatest";
+import { thumbnailUrl } from "../shared/video.format";
 import type { YtNamespace, YtPlayer } from "./youtubePlayer.types";
 
 const MS_PER_SECOND = 1000;
@@ -99,6 +102,24 @@ const ERROR_CODE_KINDS: Record<number, PlayerErrorKind> = {
   152: PLAYER_ERROR_KINDS.CONFIGURATION,
   153: PLAYER_ERROR_KINDS.CONFIGURATION,
 };
+
+/** A video that is gone has no thumbnail: YouTube serves a tiny placeholder in its place. */
+function isMissingVideo(videoId: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const image = new window.Image();
+    image.onload = () => resolve(image.naturalWidth <= YOUTUBE_PLACEHOLDER_WIDTH);
+    // A blocked image says nothing about the video.
+    image.onerror = () => resolve(false);
+    image.src = thumbnailUrl(videoId, YOUTUBE_THUMBNAIL_FILES.FALLBACK);
+  });
+}
+
+/** The player answers 101/150 for an id that does not exist too, so that answer is checked. */
+async function playerErrorKind(videoId: string, code: number): Promise<PlayerErrorKind> {
+  const kind = ERROR_CODE_KINDS[code] ?? PLAYER_ERROR_KINDS.OTHER;
+  if (kind !== PLAYER_ERROR_KINDS.NOT_EMBEDDABLE) return kind;
+  return (await isMissingVideo(videoId)) ? PLAYER_ERROR_KINDS.UNAVAILABLE : kind;
+}
 
 const CAPTIONS_MODULE = "captions";
 const TRACK_OPTION = "track";
@@ -269,7 +290,11 @@ export function useYouTubePlayer(
             onApiChange: (event) => {
               if (hidesCaptionsRef.current) hideCaptions(event.target);
             },
-            onError: (event) => setError(ERROR_CODE_KINDS[event.data] ?? PLAYER_ERROR_KINDS.OTHER),
+            onError: (event) => {
+              void playerErrorKind(videoId, event.data).then((kind) => {
+                if (!isCancelled) setError(kind);
+              });
+            },
           },
         });
       })

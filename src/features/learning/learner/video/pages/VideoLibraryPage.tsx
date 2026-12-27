@@ -15,7 +15,11 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { fieldError } from "@/shared/lib/formStatus";
 import { VIDEO_STUDY_ROUTES, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
-import { TRACK_KINDS, TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  TRACK_KINDS,
+  TRANSCRIPT_STATUSES,
+  TRANSCRIPT_REQUEST_ERROR_MESSAGES,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import { RECENT_VIDEOS, findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import {
   failureCodeOf,
@@ -154,7 +158,9 @@ export function VideoLibraryPage() {
   const isPending = requestTranscript.isPending || status === TRANSCRIPT_STATUSES.PENDING;
   const failure = response && status === TRANSCRIPT_STATUSES.FAILED ? failureCodeOf(response) : undefined;
   const apiError = requestTranscript.error ?? transcript.error;
-  const requestError = apiError ? getApiErrorMessage(apiError, tAll) : undefined;
+  const requestError = apiError
+    ? getApiErrorMessage(apiError, tAll, { codeMessages: TRANSCRIPT_REQUEST_ERROR_MESSAGES })
+    : undefined;
   const selectedTrackId = trackId || (readyVideo ? (studyTracksOf(readyVideo)[0]?.id ?? "") : "");
 
   if (!isEnabled) {
@@ -238,13 +244,14 @@ export function VideoLibraryPage() {
             </h1>
             <p className="max-w-xl text-lg text-fg-muted">{t("library.description")}</p>
             <form
-              className="flex flex-col gap-3 sm:flex-row sm:items-start"
+              className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start"
               onSubmit={(event) => {
                 event.preventDefault();
                 submit(link);
               }}
             >
-              <div className="min-w-0 flex-1">
+              {/* A row of its own: beside the preview the link had no room, and its message less. */}
+              <div className="min-w-0 sm:basis-full">
                 <TextInput
                   label={t("library.linkLabel")}
                   isLabelHidden

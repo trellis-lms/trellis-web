@@ -9,7 +9,6 @@ import { Switch } from "@astryxdesign/core/Switch";
 import {
   CAPTION_CURRENCY,
   CAPTION_LIMITS,
-  CAPTION_SOURCE_NAMES,
   CAPTION_SOURCE_STATES,
   MICROS_PER_DOLLAR,
   MOVE_DIRECTIONS,
@@ -25,6 +24,7 @@ import type {
 import { formatNumber, formatTime } from "@/shared/lib/format";
 import { ArrowDown, ArrowUp } from "@/ui/icons/lucide";
 import { formatCaptionCost, formatCaptionSuccessRate } from "./captionSources.format";
+import { useCaptionSourceName } from "./useCaptionSourceName";
 
 const STATE_VARIANTS: Record<CaptionSourceState, BadgeVariant> = {
   [CAPTION_SOURCE_STATES.ACTIVE]: "success",
@@ -40,24 +40,21 @@ export function CaptionSourceRow({
   activity,
   keyState,
   readAt,
-  position,
-  total,
+  order,
   onChange,
-  onMove,
 }: {
   setting: CaptionSourceSetting;
   activity: CaptionSourceActivity;
   keyState: CaptionKeyState;
   /** When the figures were read; a rest that ended before then no longer shows. */
   readAt: string;
-  position: number;
-  total: number;
+  /** Absent for the video check, which has no place in the order. */
+  order?: { position: number; total: number; onMove: (direction: MoveDirection) => void };
   onChange: (next: CaptionSourceSetting) => void;
-  onMove: (direction: MoveDirection) => void;
 }) {
   const t = useTranslations("adminCaptions");
   const locale = useLocale();
-  const name = CAPTION_SOURCE_NAMES[setting.id];
+  const name = useCaptionSourceName()(setting.id);
   const state = captionSourceState(setting, activity, keyState, readAt);
   const cost = formatCaptionCost(activity.costMicros, locale);
   const figures = [
@@ -80,9 +77,11 @@ export function CaptionSourceRow({
     <li className="grid min-w-0 gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6">
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="grid size-8 shrink-0 place-items-center rounded-control bg-surface-sunken text-sm font-semibold tabular-nums">
-            {formatNumber(position, locale)}
-          </span>
+          {order ? (
+            <span className="grid size-8 shrink-0 place-items-center rounded-control bg-surface-sunken text-sm font-semibold tabular-nums">
+              {formatNumber(order.position, locale)}
+            </span>
+          ) : null}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base font-semibold">{name}</h3>
@@ -119,26 +118,28 @@ export function CaptionSourceRow({
             isDisabled={!activity.isAvailable}
             onChange={(enabled) => onChange({ ...setting, enabled })}
           />
-          <div className="flex gap-1">
-            <Button
-              size="sm"
-              variant="ghost"
-              isIconOnly
-              icon={<Icon icon={ArrowUp} size="sm" />}
-              label={t("moveUp", { name })}
-              isDisabled={position === 1}
-              onClick={() => onMove(MOVE_DIRECTIONS.UP)}
-            />
-            <Button
-              size="sm"
-              variant="ghost"
-              isIconOnly
-              icon={<Icon icon={ArrowDown} size="sm" />}
-              label={t("moveDown", { name })}
-              isDisabled={position === total}
-              onClick={() => onMove(MOVE_DIRECTIONS.DOWN)}
-            />
-          </div>
+          {order ? (
+            <div className="flex gap-1">
+              <Button
+                size="sm"
+                variant="ghost"
+                isIconOnly
+                icon={<Icon icon={ArrowUp} size="sm" />}
+                label={t("moveUp", { name })}
+                isDisabled={order.position === 1}
+                onClick={() => order.onMove(MOVE_DIRECTIONS.UP)}
+              />
+              <Button
+                size="sm"
+                variant="ghost"
+                isIconOnly
+                icon={<Icon icon={ArrowDown} size="sm" />}
+                label={t("moveDown", { name })}
+                isDisabled={order.position === order.total}
+                onClick={() => order.onMove(MOVE_DIRECTIONS.DOWN)}
+              />
+            </div>
+          ) : null}
         </div>
         {setting.dailyCostCapMicros !== null ? (
           <NumberInput

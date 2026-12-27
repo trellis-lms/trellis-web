@@ -29,7 +29,13 @@ const SOURCE_PROVIDERS: Record<CaptionSourceId, CaptionProviderId | null> = {
   [CAPTION_SOURCE_IDS.SUPADATA]: CAPTION_PROVIDERS.SUPADATA,
   [CAPTION_SOURCE_IDS.STREAMERS]: CAPTION_PROVIDERS.APIFY,
   [CAPTION_SOURCE_IDS.DEAPI]: CAPTION_PROVIDERS.APIFY,
+  [CAPTION_SOURCE_IDS.AVAILABILITY]: CAPTION_PROVIDERS.APIFY,
 };
+
+/** The settings that have an order: every caption source, without the video check. */
+export function orderedCaptionSources(settings: readonly CaptionSourceSetting[]): CaptionSourceSetting[] {
+  return settings.filter((setting) => setting.id !== CAPTION_SOURCE_IDS.AVAILABILITY);
+}
 
 export function sourcesOfProvider(
   settings: readonly CaptionSourceSetting[],
@@ -71,7 +77,7 @@ export function captionWarnings(
   settings: readonly CaptionSourceSetting[],
   keys: readonly CaptionProviderKey[],
 ): CaptionWarning[] {
-  const on = settings.filter((setting) => setting.enabled);
+  const on = orderedCaptionSources(settings).filter((setting) => setting.enabled);
   if (!on.length) return [CAPTION_WARNINGS.ALL_OFF];
   const states = new Set(on.map((setting) => sourceKeyState(setting.id, keys)));
   const warnings: CaptionWarning[] = [];

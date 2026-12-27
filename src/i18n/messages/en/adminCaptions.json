@@ -8,7 +8,8 @@
     "dami": "The lowest cost; videos without captions are not charged.",
     "supadata": "Counted by the calls in the plan.",
     "streamers": "The steadiest but more expensive, best placed after the others.",
-    "deapi": "Writes captions with AI, used only when a video has none."
+    "deapi": "Writes captions with AI, used only when a video has none.",
+    "availability": "Checks with a paid service whether a public video can be shown."
   },
   "states": {
     "active": "In use",
@@ -137,7 +138,8 @@
     "moved": "Moved {name} up",
     "limited": "Changed the limit of {name}",
     "keySaved": "Connected {name}",
-    "keyRemoved": "Disconnected {name}"
+    "keyRemoved": "Disconnected {name}",
+    "requestLimit": "Changed the number of new videos per person per day"
   },
   "load": {
     "error": "The page could not be loaded.",
@@ -147,5 +149,12 @@
   },
   "historyEmpty": "No changes yet.",
   "unknownAuthor": "Deleted account",
-  "historyError": "Could not load the history."
+  "historyError": "Could not load the history.",
+  "availability": {
+    "title": "Video check"
+  },
+  "requestLimit": {
+    "label": "New videos per person per day",
+    "hint": "Videos already transcribed do not count."
+  }
 }

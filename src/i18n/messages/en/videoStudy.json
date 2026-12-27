@@ -35,7 +35,8 @@
   },
   "errors": {
     "empty": "Paste a YouTube link or video id first.",
-    "invalid": "This does not look like a YouTube video link or id."
+    "invalid": "This does not look like a YouTube video link or id.",
+    "dailyLimit": "No new videos left for today. Try again after 00:00 UTC."
   },
   "pending": {
     "fetching": "Getting captions..."
@@ -342,7 +343,7 @@
     },
     "unavailable": {
       "title": "This video is unavailable",
-      "description": "It was removed or made private."
+      "description": "The link may be wrong, or the video was removed or made private."
     },
     "configuration": {
       "title": "The player could not start",

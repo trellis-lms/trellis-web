@@ -8,7 +8,8 @@
     "dami": "费用最低；没有字幕的视频不收费。",
     "supadata": "按套餐内的调用次数计算。",
     "streamers": "最稳定但价格较高，建议放在其他来源之后。",
-    "deapi": "用 AI 生成字幕，仅在视频没有字幕时使用。"
+    "deapi": "用 AI 生成字幕，仅在视频没有字幕时使用。",
+    "availability": "通过付费服务检查公开视频能否显示。"
   },
   "states": {
     "active": "使用中",
@@ -137,7 +138,8 @@
     "moved": "上移 {name}",
     "limited": "更改 {name} 的限额",
     "keySaved": "连接 {name}",
-    "keyRemoved": "断开 {name}"
+    "keyRemoved": "断开 {name}",
+    "requestLimit": "修改了每人每天可添加的新视频数"
   },
   "load": {
     "error": "页面加载失败。",
@@ -147,5 +149,12 @@
   },
   "historyEmpty": "还没有任何更改。",
   "unknownAuthor": "已删除的账户",
-  "historyError": "无法加载历史记录。"
+  "historyError": "无法加载历史记录。",
+  "availability": {
+    "title": "视频检查"
+  },
+  "requestLimit": {
+    "label": "每人每天可添加的新视频数",
+    "hint": "已有字幕的视频不计入。"
+  }
 }

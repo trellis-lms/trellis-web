@@ -24,12 +24,14 @@ type State = Schemas["CaptionSourcesView"];
 // It starts as a fresh install: the first policy, no key saved and no call made.
 const state: State = {
   version: 1,
+  dailyRequestsPerUser: 30,
   sources: [
     { source: "YOUTUBE", available: true, enabled: true },
     { source: "DAMI", available: true, enabled: true, dailyCostCapMicros: 160_000 },
     { source: "SUPADATA", available: true, enabled: true, dailyCallCap: 3 },
     { source: "STREAMERS", available: false, enabled: false, dailyCostCapMicros: 160_000 },
     { source: "DEAPI", available: false, enabled: false, dailyCostCapMicros: 160_000 },
+    { source: "AVAILABILITY", available: true, enabled: true, dailyCostCapMicros: 50_000 },
   ],
   keys: Object.values(CAPTION_PROVIDER_CODES).map((provider) => ({ provider, rejected: false })),
   today: Object.values(CAPTION_SOURCE_CODES).map((source) => ({
@@ -110,20 +112,21 @@ export const captionSourceRoutes: MockRoute[] = [
         const stored = state.sources.find((source) => source.source === item.source);
         return { ...item, available: stored?.available ?? false, restingUntil: stored?.restingUntil };
       });
+      const dailyRequestsPerUser = body.dailyRequestsPerUser ?? state.dailyRequestsPerUser;
       const next: State = { ...state, sources };
       const made = captionChanges(
         toCaptionSourcesModel(state).settings,
         toCaptionSourcesModel(next).settings,
       );
-      if (made.length) {
-        record(
-          auth.user.displayName,
-          made.map((change) => ({
-            kind: change.kind.toUpperCase() as Schemas["CaptionChangeView"]["kind"],
-            source: body.sources.find((item) => toSourceId(item.source) === change.sourceId)?.source,
-          })),
-        );
+      const items: Schemas["CaptionChangeView"][] = made.map((change) => ({
+        kind: change.kind.toUpperCase() as Schemas["CaptionChangeView"]["kind"],
+        source: body.sources.find((item) => toSourceId(item.source) === change.sourceId)?.source,
+      }));
+      if (dailyRequestsPerUser !== state.dailyRequestsPerUser) items.push({ kind: "REQUEST_LIMIT" });
+      if (items.length) {
+        record(auth.user.displayName, items);
         state.sources = sources;
+        state.dailyRequestsPerUser = dailyRequestsPerUser;
         state.version += 1;
       }
       return json(state);

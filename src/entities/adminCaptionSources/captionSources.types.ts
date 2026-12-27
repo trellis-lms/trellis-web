@@ -64,14 +64,19 @@ export type CaptionUsage = { calls: number; settled: number; successes: number; 
 export type CaptionUsageDay = CaptionUsage & { day: string };
 
 export type CaptionPolicyChange = {
-  kind: (typeof CAPTION_CHANGE_KINDS)[keyof typeof CAPTION_CHANGE_KINDS];
+  kind: Exclude<
+    (typeof CAPTION_CHANGE_KINDS)[keyof typeof CAPTION_CHANGE_KINDS],
+    typeof CAPTION_CHANGE_KINDS.REQUEST_LIMIT
+  >;
   sourceId: CaptionSourceId;
 };
+/** The daily number of new videos per person; it names no source. */
+export type CaptionRequestLimitChange = { kind: typeof CAPTION_CHANGE_KINDS.REQUEST_LIMIT };
 export type CaptionKeyChange = {
   kind: (typeof CAPTION_KEY_CHANGE_KINDS)[keyof typeof CAPTION_KEY_CHANGE_KINDS];
   provider: CaptionProviderId;
 };
-export type CaptionChange = CaptionPolicyChange | CaptionKeyChange;
+export type CaptionChange = CaptionPolicyChange | CaptionKeyChange | CaptionRequestLimitChange;
 export type CaptionHistoryEntry = {
   id: string;
   at: string;
@@ -85,12 +90,18 @@ export type CaptionSourcesModel = {
   settings: CaptionSourceSetting[];
   activity: CaptionSourceActivity[];
   keys: CaptionProviderKey[];
+  /** New videos one person may have transcribed per UTC day. */
+  dailyRequestsPerUser: number;
 };
 
 export type CaptionHistoryPage = { entries: CaptionHistoryEntry[]; nextCursor: string | undefined };
 /** Days per account, oldest first, today last. */
 export type CaptionUsageSeries = { provider: CaptionProviderId; days: CaptionUsageDay[] };
 
-export type CaptionPolicySave = { expectedVersion: number; settings: CaptionSourceSetting[] };
+export type CaptionPolicySave = {
+  expectedVersion: number;
+  settings: CaptionSourceSetting[];
+  dailyRequestsPerUser: number;
+};
 /** `key: null` removes the saved key. */
 export type CaptionKeySave = { provider: CaptionProviderId; key: string | null };

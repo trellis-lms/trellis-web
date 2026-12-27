@@ -35,7 +35,8 @@
   },
   "errors": {
     "empty": "Hãy dán link YouTube hoặc mã video trước.",
-    "invalid": "Đây không giống link hay mã video YouTube."
+    "invalid": "Đây không giống link hay mã video YouTube.",
+    "dailyLimit": "Hôm nay đã hết lượt video mới. Thử lại sau 00:00 UTC."
   },
   "pending": {
     "fetching": "Đang lấy phụ đề..."
@@ -342,7 +343,7 @@
     },
     "unavailable": {
       "title": "Video không còn xem được",
-      "description": "Video đã bị gỡ hoặc chuyển sang riêng tư."
+      "description": "Có thể link sai, hoặc video đã bị gỡ hay chuyển sang riêng tư."
     },
     "configuration": {
       "title": "Trình phát không khởi động được",
