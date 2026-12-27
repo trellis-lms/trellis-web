@@ -40,7 +40,8 @@
   },
   "captions": {
     "MANUAL": "Phụ đề do người làm",
-    "GENERATED": "Phụ đề tự động"
+    "GENERATED": "Phụ đề tự động",
+    "UNKNOWN": "Không rõ nguồn phụ đề"
   },
   "learners": "{count, plural, other {# học sinh}}",
   "pagination": "Phân trang video",

@@ -40,7 +40,8 @@
   },
   "captions": {
     "MANUAL": "人工字幕",
-    "GENERATED": "自动字幕"
+    "GENERATED": "自动字幕",
+    "UNKNOWN": "字幕来源未知"
   },
   "learners": "{count, plural, other {# 名学生}}",
   "pagination": "视频分页",

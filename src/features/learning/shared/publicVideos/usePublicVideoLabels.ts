@@ -27,6 +27,7 @@ export function usePublicVideoLabels() {
   const topic = (value: NonNullable<PublicVideo["topic"]>) => tReview(`topics.names.${WORD_TOPICS[value]}`);
   const length = (value: NonNullable<PublicVideo["lengthBand"]>) => t(`lengths.${value}`);
   const captions = (value: PublicVideo["captionKind"]) => t(`captions.${value}`);
+  const unknownCaptions = () => t("captions.UNKNOWN");
 
   /** The groups a video was sorted into; one not sorted yet has none. */
   const groups = (video: PublicVideo): string[] => [
@@ -35,5 +36,5 @@ export function usePublicVideoLabels() {
     ...(video.level ? [video.level] : []),
   ];
 
-  return { language, kind, topic, length, captions, groups };
+  return { language, kind, topic, length, captions, unknownCaptions, groups };
 }

@@ -40,7 +40,8 @@
   },
   "captions": {
     "MANUAL": "Manual captions",
-    "GENERATED": "Automatic captions"
+    "GENERATED": "Automatic captions",
+    "UNKNOWN": "Captions of unknown origin"
   },
   "learners": "{count, plural, one {# student} other {# students}}",
   "pagination": "Video pages",

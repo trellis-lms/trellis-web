@@ -106,6 +106,7 @@
   "trackKinds": {
     "manual": "Do người làm",
     "generated": "Tự động tạo",
+    "unknown": "Không rõ nguồn",
     "translated": "Bản dịch",
     "captured": "Chép lời khi xem"
   },

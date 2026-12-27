@@ -53,7 +53,9 @@ export function useCaptionTracks(
         fromPlayer.some(
           (candidate) =>
             candidate.languageCode.startsWith(track.language) &&
-            (candidate.kind === AUTO_GENERATED_KIND) === (track.kind === TRACK_KINDS.GENERATED),
+            // A track of unknown kind can be either one the player lists.
+            (track.kind === TRACK_KINDS.UNKNOWN ||
+              (candidate.kind === AUTO_GENERATED_KIND) === (track.kind === TRACK_KINDS.GENERATED)),
         ),
     );
     return confirmed.length > 0

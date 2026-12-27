@@ -106,6 +106,7 @@
   "trackKinds": {
     "manual": "人工制作",
     "generated": "自动生成",
+    "unknown": "来源未知",
     "translated": "翻译",
     "captured": "边看边转写"
   },

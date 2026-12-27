@@ -106,6 +106,7 @@
   "trackKinds": {
     "manual": "Made by a person",
     "generated": "Auto-generated",
+    "unknown": "Unknown origin",
     "translated": "Translation",
     "captured": "Transcribed while watching"
   },
