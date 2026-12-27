@@ -92,7 +92,7 @@ export function AdminUserRoles({ user, onRevoke }: Props) {
                   scope:
                     grant.scopeType === GLOBAL_SCOPE.TYPE && grant.scopeId === GLOBAL_SCOPE.ID
                       ? t("roles.globalScope")
-                      : `${grant.scopeType}:${grant.scopeId}`,
+                      : t("roles.limitedScope"),
                 })}
               </p>
               <p className="text-xs text-fg-muted">

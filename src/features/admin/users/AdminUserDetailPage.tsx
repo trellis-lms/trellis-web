@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -28,6 +29,7 @@ import { TrailName } from "@/shared/navigation/TrailName";
 
 const TABS = { OVERVIEW: "overview", ACCESS: "access", SESSIONS: "sessions" } as const;
 type Tab = (typeof TABS)[keyof typeof TABS];
+const TAB_QUERY = "tab";
 
 export function AdminUserDetailPage({ userId }: { userId: string }) {
   return (
@@ -55,7 +57,10 @@ function UserDetail({ userId }: { userId: string }) {
   const user = query.data;
   const panelPrefix = useId();
 
-  const [tab, setTab] = useState<Tab>(TABS.OVERVIEW);
+  const asked = useSearchParams().get(TAB_QUERY);
+  const [tab, setTab] = useState<Tab>(
+    () => Object.values(TABS).find((item) => item === asked) ?? TABS.OVERVIEW,
+  );
   const [request, setRequest] = useState<UserActionRequest | null>(null);
   const [granting, setGranting] = useState(false);
   const [revokingGrant, setRevokingGrant] = useState<RoleGrant | null>(null);
@@ -128,9 +133,6 @@ function UserDetail({ userId }: { userId: string }) {
             <div className="flex flex-wrap items-center gap-3">
               <AdminUserStatusBadge status={user.status} />
               <span className="text-sm text-fg-muted">{t(`type.${user.type}`)}</span>
-              <span className="font-mono text-xs text-fg-muted">
-                {t("detail.identifier", { id: user.id })}
-              </span>
             </div>
             {suspended ? (
               <p className="rounded-control bg-warning-subtle p-3 text-sm text-fg">

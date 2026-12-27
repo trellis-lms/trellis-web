@@ -725,7 +725,6 @@
       "updated": "Last changed",
       "lastSignIn": "Last sign-in",
       "never": "Never signed in",
-      "identifier": "Account #{id}",
       "security": "Security overview",
       "activeSessions": "{count, plural, one {# active session} other {# active sessions}}",
       "roleSummary": "{count, plural, one {# role assigned} other {# roles assigned}}",
@@ -765,6 +764,7 @@
       "emptyDescription": "This account has no roles yet.",
       "errorTitle": "Unable to load roles",
       "globalScope": "Everywhere",
+      "limitedScope": "One specific item only",
       "scope": "Applies to {scope}",
       "grantedAt": "Assigned {date}",
       "expiresAt": "Access ends {date}",
@@ -827,7 +827,8 @@
       "grantNotFound": "That role assignment no longer exists.",
       "notFound": "That account no longer exists.",
       "invalidSubject": "This account cannot hold that role.",
-      "failed": "Could not complete the action. Your input is kept; try again."
+      "failed": "Could not complete the action. Your input is kept; try again.",
+      "accountProtected": "This is an emergency recovery account and cannot be signed out or suspended."
     }
   },
   "settings": {
@@ -1029,7 +1030,8 @@
       "VIDEO_TRANSCRIPT_ACCESS": "Open a video transcript",
       "AUTHENTICATE": "Check sign-in",
       "REFRESH_REPLAY": "Reuse of an old sign-in",
-      "PREVIEW_START": "Start a preview"
+      "PREVIEW_START": "Start a preview",
+      "USER_ADMIN": "Manage an account"
     }
   }
 }

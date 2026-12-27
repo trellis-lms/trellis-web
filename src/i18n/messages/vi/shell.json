@@ -68,7 +68,8 @@
     "adminAnnouncements": "Thông báo nền tảng",
     "settings": "Cài đặt",
     "vocabulary": "Từ vựng",
-    "adminVideos": "Video công khai"
+    "adminVideos": "Video công khai",
+    "adminExamDevices": "Thiết bị thi"
   },
   "groups": {
     "selfStudy": "Tự học",

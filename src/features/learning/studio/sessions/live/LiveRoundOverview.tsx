@@ -1,10 +1,16 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LiveRoundParticipants } from "./LiveRoundParticipants";
 import { useAudienceLabel } from "./useAudienceLabel";
+
+// Only a timed round locks devices, so the section loads for those.
+const RoundDevices = dynamic(() =>
+  import("@/features/examDevices/shared/RoundDevices").then((module) => module.RoundDevices),
+);
 
 /** The round's facts and the students it reaches. */
 export function LiveRoundOverview({ round }: { round: RoundView }) {
@@ -57,6 +63,7 @@ export function LiveRoundOverview({ round }: { round: RoundView }) {
         ))}
       </dl>
       <LiveRoundParticipants round={round} />
+      {round.settings.durationMinutes ? <RoundDevices roundId={round.id} /> : null}
     </div>
   );
 }

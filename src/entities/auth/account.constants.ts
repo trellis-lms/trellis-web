@@ -14,6 +14,7 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.TEACH]: { key: "teach", area: AREA_IDS.INSTRUCTOR },
   [PERMISSIONS.EXAM_ROUND_MANAGE]: { key: "examRoundManage", area: AREA_IDS.INSTRUCTOR },
   [PERMISSIONS.EXAM_ATTEMPT_RECOVER]: { key: "examAttemptRecover", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.EXAM_DEVICE_READ]: { key: "examDeviceRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.NOTIFICATION_MANAGE]: { key: "notificationManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.CAPTION_SOURCE_MANAGE]: { key: "captionSourceManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.PUBLIC_VIDEO_MODERATE]: { key: "publicVideoModerate", area: AREA_IDS.ADMIN },
