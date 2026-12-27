@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { AuthLayout } from "@/features/auth/layout/AuthLayout";
 import { LocaleSwitcher } from "../_components/LocaleSwitcher";
-import { MockUserSwitcherSlot } from "../_components/MockUserSwitcherSlot";
 import { ThemeToggle } from "../_components/ThemeToggle";
 
 /**
@@ -14,7 +13,6 @@ export default function AuthRouteLayout({ children }: { children: ReactNode }) {
     <AuthLayout
       controls={
         <>
-          <MockUserSwitcherSlot className="hidden sm:block" />
           <LocaleSwitcher />
           <ThemeToggle />
         </>

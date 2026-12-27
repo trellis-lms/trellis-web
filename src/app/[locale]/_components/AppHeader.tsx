@@ -15,7 +15,6 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { HEADER_NAV, isNavHiddenOn, isNavVisible } from "./SiteNav.constants";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { MockUserSwitcherSlot } from "./MockUserSwitcherSlot";
 import { ThemeToggle } from "./ThemeToggle";
 
 /*
@@ -72,8 +71,6 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           {/* Not in the design, but without them neither theme nor language is reachable here. */}
           {/* Below `md` these move into the menu: a narrow row has room for the brand and the account only. */}
           <div className="hidden items-center gap-2 md:flex">
-            {/* From `xl` the navigation takes this room; the mock-only picker stays on the sign-in pages. */}
-            <MockUserSwitcherSlot className="hidden lg:block lg:w-40 xl:hidden" />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>
@@ -109,7 +106,6 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           <EnterAppButton className="self-start md:hidden" />
           <RegisterMenuLink className="self-start sm:hidden" />
           <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-3 md:hidden">
-            <MockUserSwitcherSlot />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>

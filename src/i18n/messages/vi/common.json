@@ -45,16 +45,5 @@
     "ctaNotifications": "Xem tính năng mẫu",
     "ctaSignIn": "Đăng nhập"
   },
-  "mockUser": {
-    "label": "Tài khoản mẫu",
-    "option": "{name} · {role}",
-    "guest": "Chưa đăng nhập",
-    "roles": {
-      "admin": "Quản trị",
-      "staff": "Nhân sự",
-      "member": "Thành viên"
-    },
-    "elsewhere": "Đăng nhập ở thiết bị khác"
-  },
   "invalidFormula": "Công thức lỗi, hãy kiểm tra lại"
 }
