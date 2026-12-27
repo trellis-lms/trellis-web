@@ -79,5 +79,13 @@
     "notFound": "This practice set was not found. It may have been deleted.",
     "changed": "This set was changed elsewhere. Reload to see the latest version.",
     "runConflict": "This practice could not be recorded."
+  },
+  "pictures": {
+    "notFound": "The set names a picture that can no longer be used. Paste it again, then save.",
+    "tooLarge": "A picture is larger than 5 MB. Use a smaller one.",
+    "type": "Only PNG, JPEG, WebP or GIF pictures are accepted.",
+    "upload": "A picture did not finish uploading. Save again to retry.",
+    "storage": "The pictures could not be uploaded. Check your connection and save again; your set is unchanged.",
+    "tooMany": "A set can hold up to {count} pictures. Remove some, then save again."
   }
 }

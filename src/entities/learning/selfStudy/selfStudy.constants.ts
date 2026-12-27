@@ -1,3 +1,4 @@
+import { MEDIA_ERROR_CODES } from "@/entities/media/media.constants";
 import type { ErrorMessageMap } from "@/shared/api/errors";
 import type { components } from "@/shared/api/generated/openapi";
 
@@ -35,3 +36,12 @@ export const SELF_STUDY_ERROR_MESSAGES: ErrorMessageMap = {
   [SELF_STUDY_ERRORS.VERSION_MISMATCH]: "selfStudy.errors.changed",
   [SELF_STUDY_ERRORS.RUN_CONFLICT]: "selfStudy.errors.runConflict",
 };
+
+/** The picture refusals a save of a set can meet, worded for a set rather than an exam. */
+export const PRACTICE_PICTURE_ERROR_MESSAGES = {
+  [MEDIA_ERROR_CODES.REF_NOT_FOUND]: "selfStudy.pictures.notFound",
+  [MEDIA_ERROR_CODES.TOO_LARGE]: "selfStudy.pictures.tooLarge",
+  [MEDIA_ERROR_CODES.TYPE_NOT_ALLOWED]: "selfStudy.pictures.type",
+  [MEDIA_ERROR_CODES.UPLOAD_INCOMPLETE]: "selfStudy.pictures.upload",
+  [MEDIA_ERROR_CODES.STORAGE_UNAVAILABLE]: "selfStudy.pictures.storage",
+} as const;

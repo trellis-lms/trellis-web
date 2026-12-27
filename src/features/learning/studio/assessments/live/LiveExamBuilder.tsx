@@ -48,7 +48,11 @@ import { ExamSummaryOverview } from "../examText/ExamSummaryOverview";
 import { ExamTextBuilder, type ExamSummaryProps } from "../examText/ExamTextBuilder";
 import { ExtraQuestionsEditor } from "./ExtraQuestionsEditor";
 import { LiveExamBankDialog } from "./LiveExamBankDialog";
-import { PICTURE_UPLOAD_FAILURES, PictureUploadError, useExamPictureUpload } from "./useExamPictureUpload";
+import {
+  PICTURE_UPLOAD_FAILURES,
+  PictureUploadError,
+  useExamPictureUpload,
+} from "@/features/learning/shared/examText/useExamPictureUpload";
 
 const DIALOG_WIDTH = 560;
 const SKIPPED_STATUS = "info";

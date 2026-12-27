@@ -144,7 +144,7 @@ const list: Handler = ({ query }, caller) => {
   const items = setsOf(caller)
     .filter((set) => `${set.title} ${set.subject}`.toLowerCase().includes(needle))
     .map((set) => toListItem(caller, set))
-    .toSorted((a, b) => activityOf(b).localeCompare(activityOf(a)));
+    .toSorted((a, b) => activityOf(b).localeCompare(activityOf(a)) || b.id.localeCompare(a.id));
   const start = decodeCursor(query.get(CURSOR_QUERY.AFTER));
   const hasNext = start + first < items.length;
   return json({

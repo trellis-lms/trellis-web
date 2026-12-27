@@ -17,7 +17,7 @@ export type PictureBackend = {
 };
 
 /** The drafts that are not one saved exam's: a new exam, and everything the sample writes. */
-export const EXAM_DRAFT_SCOPES = { NEW: "new", SAMPLE: "sample" } as const;
+export const EXAM_DRAFT_SCOPES = { NEW: "new", SAMPLE: "sample", PRACTICE: "practice" } as const;
 
 const DATABASE = { NAME: "trellis-exam-drafts", VERSION: 1, STORE: "exam-drafts" } as const;
 const DRAFT_STORAGE_PREFIX = "trellis.examDraft.";

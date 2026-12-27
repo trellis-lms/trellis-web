@@ -79,5 +79,13 @@
     "notFound": "Không tìm thấy bộ ôn này. Có thể bộ này đã bị xoá.",
     "changed": "Bộ ôn này đã được sửa ở nơi khác. Hãy tải lại để xem bản mới nhất.",
     "runConflict": "Không ghi lại được lượt luyện này."
+  },
+  "pictures": {
+    "notFound": "Bài ôn có ảnh không còn dùng được. Bạn hãy dán lại ảnh đó rồi lưu.",
+    "tooLarge": "Có ảnh lớn hơn 5 MB. Bạn hãy dùng ảnh nhỏ hơn.",
+    "type": "Chỉ nhận ảnh PNG, JPEG, WebP hoặc GIF.",
+    "upload": "Ảnh chưa tải lên xong. Bạn lưu lại để thử lần nữa.",
+    "storage": "Chưa tải được ảnh lên. Bạn kiểm tra kết nối rồi lưu lại nhé, bài ôn vẫn còn nguyên.",
+    "tooMany": "Mỗi bài ôn có tối đa {count} ảnh. Bạn hãy bớt ảnh rồi lưu lại."
   }
 }

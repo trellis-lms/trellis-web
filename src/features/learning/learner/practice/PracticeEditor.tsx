@@ -9,6 +9,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useReviewProgress } from "@/entities/learning/review/review.queries";
 import {
+  PRACTICE_PICTURE_ERROR_MESSAGES,
   PRACTICE_RUN_ID_PREFIX,
   SELF_STUDY_ERRORS,
   SELF_STUDY_ERROR_MESSAGES,
@@ -27,6 +28,9 @@ import {
   useUpdatePracticeSet,
 } from "@/entities/learning/selfStudy/selfStudy.queries";
 import type { PracticeSetView } from "@/entities/learning/selfStudy/selfStudy.types";
+import { examImageIds, isLocalImage, replaceExamImages } from "@/entities/learning/examText/examImage";
+import { EXAM_DRAFT_SCOPES } from "@/entities/learning/examText/examPictures";
+import { MEDIA_LIMITS } from "@/entities/media/media.constants";
 import { EXAM_GAMES, type ExamGame } from "@/features/learning/shared/examText/examBuilder.constants";
 import {
   ExamTextWorkspace,
@@ -34,6 +38,12 @@ import {
   type ExamWorkspaceHandle,
 } from "@/features/learning/shared/examText/ExamTextWorkspace";
 import { useExamText } from "@/features/learning/shared/examText/useExamText";
+import {
+  PICTURE_UPLOAD_FAILURES,
+  PictureUploadError,
+  useExamPictureUpload,
+} from "@/features/learning/shared/examText/useExamPictureUpload";
+import { isPracticeMocked } from "@/mocks/domains";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage, useApiErrorHandler } from "@/shared/api/errors";
@@ -43,6 +53,7 @@ import { useAppToast } from "@/shared/hooks/useAppToast";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
 import { randomId } from "@/shared/lib/id";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { ArrowLeft, Save, Trash2 } from "@/ui/icons/lucide";
 import { PracticeBanner } from "./PracticeBanner";
 import { QuestionMap } from "./QuestionMap";
@@ -120,6 +131,15 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
   const workspace = useRef<ExamWorkspaceHandle>(null);
   const [isDeleting, setDeleting] = useState(false);
   const [isStale, setStale] = useState(false);
+  const [isPreparing, setPreparing] = useState(false);
+  const pictures = useExamPictureUpload();
+  // The sample has no storage: its pictures stay in this browser, which stands in for the server.
+  const isSampled = isPracticeMocked();
+  const draftScope = isSampled
+    ? EXAM_DRAFT_SCOPES.SAMPLE
+    : `${EXAM_DRAFT_SCOPES.PRACTICE}-${set?.id ?? EXAM_DRAFT_SCOPES.NEW}`;
+  // A set saved before pictures were stored can be saved unchanged, to upload them from here.
+  const hasDraftPictures = !isSampled && examImageIds(exam.text).some(isLocalImage);
   const create = useCreatePracticeSet();
   const update = useUpdatePracticeSet();
   const remove = useDeletePracticeSet();
@@ -133,20 +153,52 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
   const isDirty = set ? exam.text !== set.text || exam.title !== set.title : exam.draft.questions.length > 0;
 
   const saveFailed = (error: unknown) =>
-    showError(error, { codeMessages: SELF_STUDY_ERROR_MESSAGES, fallback: "selfStudy.editor.saveFailed" });
+    showError(error, {
+      codeMessages: { ...SELF_STUDY_ERROR_MESSAGES, ...PRACTICE_PICTURE_ERROR_MESSAGES },
+      validationMessages: PRACTICE_PICTURE_ERROR_MESSAGES,
+      fallback: "selfStudy.editor.saveFailed",
+    });
 
-  function save() {
-    const body = toPracticeSetBody(
+  function uploadFailed(error: unknown) {
+    if (!(error instanceof PictureUploadError)) return saveFailed(error);
+    if (error.failure === PICTURE_UPLOAD_FAILURES.API) return saveFailed(error.cause);
+    const body =
+      error.failure === PICTURE_UPLOAD_FAILURES.TOO_MANY
+        ? t("pictures.tooMany", { count: MEDIA_LIMITS.MAX_PER_EXAM })
+        : t("pictures.storage");
+    toast({ body, tone: TOAST_TONES.ERROR });
+  }
+
+  /** The editor's text follows what was stored, then the browser forgets its copies. */
+  function settlePictures() {
+    const refs = pictures.storedRefs();
+    if (refs.size) exam.setText((text) => replaceExamImages(text, refs));
+    if (!isSampled) void pictures.settle(draftScope);
+  }
+
+  async function save() {
+    let body = toPracticeSetBody(
       exam.title.trim() || t("editor.titlePlaceholder"),
       set?.subject ?? "",
       exam.text,
     );
+    if (!isSampled) {
+      setPreparing(true);
+      try {
+        body = await pictures.prepare(body, { keepMissing: true });
+      } catch (error) {
+        return uploadFailed(error);
+      } finally {
+        setPreparing(false);
+      }
+    }
     if (set)
       update.mutate(
         { id: set.id, body, version: set.version },
         {
           onSuccess: (view) => {
             exam.setTitle(view.title);
+            settlePictures();
             toast({ body: t("editor.saved") });
           },
           onError: (error) =>
@@ -159,6 +211,7 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
         {
           onSuccess: (view) => {
             attempt.settle(true);
+            settlePictures();
             toast({ body: t("editor.created") });
             router.replace(LEARNING_ROUTES.practiceSet(view.id));
           },
@@ -206,6 +259,7 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
     <ExamTextWorkspace
       exam={exam}
       handleRef={workspace}
+      draftScope={draftScope}
       backHref={LEARNING_ROUTES.practice}
       backLabel={t("editor.back")}
       trailName={set?.title ?? t("editor.trailNew")}
@@ -251,9 +305,9 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
             size="sm"
             label={t("editor.save")}
             icon={<Icon icon={Save} size="sm" />}
-            isDisabled={!isDirty || !exam.draft.questions.length}
-            isLoading={create.isPending || update.isPending}
-            onClick={save}
+            isDisabled={!(isDirty || hasDraftPictures) || !exam.draft.questions.length}
+            isLoading={isPreparing || create.isPending || update.isPending}
+            onClick={() => void save()}
           />
         </>
       }
