@@ -61,6 +61,7 @@ export const mockPublicVideos: MockPublicVideo[] = ROWS.map(([language, title, c
     durationSeconds,
     lengthBand: lengthOf(durationSeconds),
     captionKind: index % 3 === 0 ? C.GENERATED : C.MANUAL,
+    captionKindKnown: true,
     learners: (ROWS.length - index) * 7,
     kind: isSorted ? KINDS[index % KINDS.length] : undefined,
     topic: isSorted ? TOPICS[index % TOPICS.length] : undefined,

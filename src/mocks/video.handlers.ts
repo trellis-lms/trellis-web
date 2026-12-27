@@ -151,6 +151,7 @@ function viewOf(requested: Requested): TranscriptResponse {
     track: {
       kind: track.kind === TRACK_KINDS.GENERATED ? BACKEND_TRACK_KINDS.GENERATED : BACKEND_TRACK_KINDS.MANUAL,
       sourceLanguage: track.language,
+      kindKnown: true,
     },
     segments: fixture.segmentsByTrack[track.id] ?? [],
     translation: translation ? (fixture.segmentsByTrack[translation.id] ?? []) : [],
@@ -172,7 +173,7 @@ function publicTranscript(id: string | undefined): TranscriptResponse | undefine
     requestedAt: now,
     completedAt: now,
     video: { title: video.title, channelName: video.channelName },
-    track: { kind: video.captionKind, sourceLanguage: video.language },
+    track: { kind: video.captionKind, sourceLanguage: video.language, kindKnown: true },
     segments: sample.segmentsByTrack[track.id] ?? [],
     translation: [],
     availableLanguages: [],

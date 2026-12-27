@@ -11,6 +11,7 @@ import {
   FAILURE_CODES,
   GENERATED_TRACK_SUFFIX,
   TRACK_KINDS,
+  type TrackKind,
   TRANSCRIPT_STATUSES,
   type ContentLanguage,
   type FailureCode,
@@ -85,17 +86,27 @@ export function segmentsWithReadings(
   return read.every((segment) => segment.pieces) ? read : segments;
 }
 
+/** The one reading of a backend caption track's kind: `kind` means nothing unless it is known. */
+export function trackKindOf(
+  kind: (typeof BACKEND_TRACK_KINDS)[keyof typeof BACKEND_TRACK_KINDS] | undefined,
+  isKnown: boolean | undefined,
+): TrackKind {
+  if (isKnown === false) return TRACK_KINDS.UNKNOWN;
+  return kind === BACKEND_TRACK_KINDS.GENERATED ? TRACK_KINDS.GENERATED : TRACK_KINDS.MANUAL;
+}
+
 /**
  * The study screen's model of a ready backend transcript: the one track the worker chose, plus
  * the translation when one was asked for and found. There is no licence evidence or glossary yet.
  */
 export function toTranscriptView(response: TranscriptResponse): TranscriptView {
   const language = toContentLanguage(response.track?.sourceLanguage ?? response.language);
-  const isGenerated = response.track?.kind === BACKEND_TRACK_KINDS.GENERATED;
+  const kind = trackKindOf(response.track?.kind, response.track?.kindKnown);
+  const isGenerated = kind === TRACK_KINDS.GENERATED;
   const study: CaptionTrack = {
     id: isGenerated ? `${language}${GENERATED_TRACK_SUFFIX}` : language,
     language,
-    kind: isGenerated ? TRACK_KINDS.GENERATED : TRACK_KINDS.MANUAL,
+    kind,
     sourceTag: response.track?.sourceLanguage ?? response.language,
   };
   const tracks: CaptionTrack[] = [study];

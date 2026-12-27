@@ -15,6 +15,8 @@ export type StudyPanel = (typeof STUDY_PANELS)[keyof typeof STUDY_PANELS];
 export const TRACK_KINDS = {
   MANUAL: "manual",
   GENERATED: "generated",
+  /** Nobody can tell whether a person or a machine made it: never shown or treated as either. */
+  UNKNOWN: "unknown",
   TRANSLATED: "translated",
   /** Written in this browser by Whisper while the learner played the video (listening mode). */
   CAPTURED: "captured",

@@ -2,10 +2,16 @@
 
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
-import { PUBLIC_VIDEO_CAPTIONS } from "@/entities/learning/videoStudy/publicVideos/publicVideos.constants";
 import type { PublicVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
+import { TRACK_KINDS, type TrackKind } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { trackKindOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import { formatClock } from "@/features/learning/shared/learning.format";
 import { usePublicVideoLabels } from "./usePublicVideoLabels";
+
+const CAPTION_BADGES: Partial<Record<TrackKind, "success" | "warning">> = {
+  [TRACK_KINDS.MANUAL]: "success",
+  [TRACK_KINDS.GENERATED]: "warning",
+};
 
 /**
  * Title, channel, then one small line of figures and the video's labels. A row with a thumbnail
@@ -14,6 +20,7 @@ import { usePublicVideoLabels } from "./usePublicVideoLabels";
 export function PublicVideoFacts({ video, hasLength = true }: { video: PublicVideo; hasLength?: boolean }) {
   const t = useTranslations("publicVideos"),
     labels = usePublicVideoLabels();
+  const captionKind = trackKindOf(video.captionKind, video.captionKindKnown);
   const figures = [
     video.channelName,
     !hasLength || video.durationSeconds === undefined ? undefined : formatClock(video.durationSeconds),
@@ -26,8 +33,12 @@ export function PublicVideoFacts({ video, hasLength = true }: { video: PublicVid
       <span className="flex flex-wrap gap-1.5">
         {video.spokenLanguage ? <Badge variant="info" label={labels.language(video.spokenLanguage)} /> : null}
         <Badge
-          variant={video.captionKind === PUBLIC_VIDEO_CAPTIONS.MANUAL ? "success" : "warning"}
-          label={labels.captions(video.captionKind)}
+          variant={CAPTION_BADGES[captionKind] ?? "neutral"}
+          label={
+            captionKind === TRACK_KINDS.UNKNOWN
+              ? labels.unknownCaptions()
+              : labels.captions(video.captionKind)
+          }
         />
         {labels.groups(video).map((group) => (
           <Badge key={group} variant="neutral" label={group} />
