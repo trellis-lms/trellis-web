@@ -6,7 +6,7 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { playableKind } from "@/entities/learning/videoPractice/exerciseRegistry";
-import { studyDayOf } from "@/entities/learning/review/review.selectors";
+import { addDays, studyDayOf } from "@/entities/learning/review/review.selectors";
 import {
   EXERCISE_OUTCOMES,
   PRACTICE_REASONS,
@@ -20,7 +20,6 @@ import type {
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/shared/lib/format";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
 import { ExerciseAnswerPanel } from "../../practice/exercises/ExerciseAnswerPanel";
 import { ExerciseView } from "../../practice/exercises/ExerciseView";
 import type { SentenceAudio } from "../../practice/exercises/exercise.types";
@@ -35,7 +34,6 @@ const REASON_BADGES: Record<PracticeReason, "purple" | "red" | "orange" | "blue"
   [PRACTICE_REASONS.LEARNING]: "orange",
   [PRACTICE_REASONS.NEW]: "blue",
 };
-const MS_PER_DAY = 86_400_000;
 
 type Props = {
   round: PracticeRound;
@@ -157,11 +155,10 @@ function useReasonLabel({ reason, missedAt }: PracticeSetItem, now: string): str
   if (reason !== PRACTICE_REASONS.MISSED || !missedAt || !now) {
     return t(reason === PRACTICE_REASONS.MISSED ? PRACTICE_REASONS.LEARNING : reason);
   }
-  const zone = viewerTimeZone();
-  const day = studyDayOf(missedAt, zone);
-  if (day === studyDayOf(now, zone)) return t("missedToday");
-  const yesterday = new Date(Date.parse(now) - MS_PER_DAY).toISOString();
-  if (day === studyDayOf(yesterday, zone)) return t("missedYesterday");
+  const day = studyDayOf(missedAt);
+  const today = studyDayOf(now);
+  if (day === today) return t("missedToday");
+  if (day === addDays(today, -1)) return t("missedYesterday");
   return t("missedOn", { date: formatDate(missedAt, locale) });
 }
 

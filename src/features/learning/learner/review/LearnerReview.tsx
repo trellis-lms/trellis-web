@@ -8,6 +8,7 @@ import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardi
 import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
 import { ReviewHomeHeader } from "./home/ReviewHomeHeader";
 import { useReviewLearner } from "./shared/useReviewLearner";
+import { useReviewSettingsDialog } from "./shared/useReviewSettingsDialog";
 
 // This route sits close to its size budget, so only the header loads with it. Today, the tabs and
 // everything under them are one chunk that loads next; the guide is another.
@@ -37,7 +38,7 @@ export function LearnerReview() {
   const t = useTranslations("learnerReview"),
     learner = useReviewLearner();
   const [tourOpen, setTourOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsDialog = useReviewSettingsDialog();
   const [tourStep, setTourStep] = useState(0);
   const hadOnboarding = useHadOnboardingOverlay();
 
@@ -51,7 +52,8 @@ export function LearnerReview() {
   // The tour opens by itself once, for someone who has never reviewed; anyone who has knows the page
   // and would only be interrupted. "Hướng dẫn" opens it on demand. A learner with no cards
   // also sees the steps written out under the tabs, because there is nothing to point at yet.
-  const showTour = tourOpen || (hasCards && !hasReviewed && !seen && !hadOnboarding);
+  const showTour =
+    tourOpen || (hasCards && !hasReviewed && !seen && !hadOnboarding && !settingsDialog.isShown);
 
   function closeTour() {
     setTourOpen(false);
@@ -70,7 +72,7 @@ export function LearnerReview() {
               }
             : null
         }
-        onSettings={() => setSettingsOpen(true)}
+        onSettings={settingsDialog.open}
       />
       {!learner ? (
         <EmptyState title={t("unavailable")} description={t("unavailableNote")} />
@@ -82,11 +84,11 @@ export function LearnerReview() {
           zone={learner.zone}
         />
       )}
-      {learner && settingsOpen ? (
+      {learner && settingsDialog.isShown ? (
         <ReviewSettingsDialog
           settings={sentenceCardSettings(learner.store, learner.learnerId)}
           onSave={(settings) => learner.preview.saveSentenceSettings(settings).ok}
-          onClose={() => setSettingsOpen(false)}
+          onClose={settingsDialog.close}
         />
       ) : null}
       {showTour ? <ReviewGuide step={tourStep} onStepChange={setTourStep} onClose={closeTour} /> : null}

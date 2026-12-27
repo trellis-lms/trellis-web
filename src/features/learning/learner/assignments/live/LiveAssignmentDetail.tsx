@@ -12,7 +12,7 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatDateTime } from "@/shared/lib/format";
-import { viewerTimeZone } from "@/shared/lib/viewerTimeZone";
+import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { RICH_NODE } from "@/ui/editor/richText.document";
 import type { RichDocument } from "@/ui/editor/richText.types";

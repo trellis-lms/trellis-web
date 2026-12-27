@@ -32,7 +32,7 @@ export function HomeStudyToday({ home, onRetry }: { home: LearnerHome; onRetry: 
         <div className="space-y-1">
           <span className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
             <span>{t("minutes", { minutes, goal })}</span>
-            <Link href={LEARNING_ROUTES.review} className="font-medium underline">
+            <Link href={LEARNING_ROUTES.reviewSettings} className="font-medium underline">
               {t("changeGoal")}
             </Link>
           </span>

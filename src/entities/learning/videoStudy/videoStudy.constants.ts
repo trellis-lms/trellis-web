@@ -1,3 +1,5 @@
+import { UTC_TIME_ZONE } from "@/shared/lib/timeZone";
+
 /** Every value doubles as an i18n key segment under `videoStudy.*`. */
 
 export const STUDY_PANELS = {
@@ -156,7 +158,7 @@ export const DEFAULT_PLAYBACK_RATE = 1;
 
 /** Default learner profile settings matching `VideoLearner` on the backend. */
 export const VIDEO_LEARNER_DEFAULTS = {
-  TIME_ZONE: "UTC",
+  TIME_ZONE: UTC_TIME_ZONE,
 } as const;
 
 export const VIDEO_STUDY_LIMITS = {

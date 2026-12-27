@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { APP_TIME_ZONE } from "@/shared/constants/time";
-import { browserTimeZone, setRenderTimeZone } from "@/shared/lib/viewerTimeZone";
+import { browserTimeZone, setRenderTimeZone } from "@/shared/lib/timeZone";
 
 // A device's zone does not change under a running page often enough to watch for it.
 const subscribeNever = () => () => undefined;
