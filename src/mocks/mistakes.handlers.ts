@@ -34,7 +34,7 @@ function matching(query: URLSearchParams): Wire[] {
     .toSorted((a, b) =>
       query.get("sort") === "MOST_MISSED" && a.misses !== b.misses
         ? b.misses - a.misses
-        : b.lastMissedAt.localeCompare(a.lastMissedAt),
+        : b.lastMissedAt.localeCompare(a.lastMissedAt) || b.id.localeCompare(a.id),
     );
 }
 

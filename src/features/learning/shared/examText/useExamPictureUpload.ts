@@ -49,7 +49,11 @@ export function useExamPictureUpload() {
   const uploaded = useRef(new Map<string, string>());
   const [progress, setProgress] = useState<PictureProgress | null>(null);
 
-  async function prepare<T>(request: T): Promise<T> {
+  /**
+   * `keepMissing` leaves a picture this browser does not hold as it is, for content that may be
+   * saved from another device than the one it was pasted on.
+   */
+  async function prepare<T>(request: T, { keepMissing = false } = {}): Promise<T> {
     const ids = examImageIds(JSON.stringify(request));
     if (ids.length > MEDIA_LIMITS.MAX_PER_EXAM)
       throw new PictureUploadError(PICTURE_UPLOAD_FAILURES.TOO_MANY);
@@ -58,8 +62,8 @@ export function useExamPictureUpload() {
     const images: [string, StoredExamImage][] = [];
     for (const id of pending) {
       const image = await examPictures.read(id);
-      if (!image) throw new PictureUploadError(PICTURE_UPLOAD_FAILURES.MISSING);
-      images.push([id, image]);
+      if (image) images.push([id, image]);
+      else if (!keepMissing) throw new PictureUploadError(PICTURE_UPLOAD_FAILURES.MISSING);
     }
     try {
       for (const [index, [id, image]] of images.entries()) {
@@ -95,7 +99,10 @@ export function useExamPictureUpload() {
     await examPictures.discardDraft(draftId);
   }
 
-  return { prepare, settle, progress };
+  /** Draft ref to stored ref of everything uploaded and not yet settled. */
+  const storedRefs = (): ReadonlyMap<string, string> => new Map(uploaded.current);
+
+  return { prepare, settle, storedRefs, progress };
 }
 
 async function apiStep<T>(call: () => Promise<T>): Promise<T> {

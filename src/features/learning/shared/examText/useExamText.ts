@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import type { ExamDraft } from "@/entities/learning/examText/examText.types";
 
 /** The text being written and what it parses to; the page and the workspace both read and change it. */
 export type ExamText = {
   text: string;
-  setText: (text: string) => void;
+  setText: Dispatch<SetStateAction<string>>;
   title: string;
   setTitle: (title: string) => void;
   draft: ExamDraft;

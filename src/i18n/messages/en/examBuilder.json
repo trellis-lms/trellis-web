@@ -459,7 +459,7 @@
   "image": {
     "missing": "The picture “{alt}” cannot be shown.",
     "alt": "figure {number}",
-    "limit": "PNG, JPEG, WebP or GIF, up to {size} MB each and {count} pictures per exam.",
+    "limit": "PNG, JPEG, WebP or GIF, up to {size} MB each, {count} pictures at most.",
     "uploading": "Uploading picture {done}/{total}…",
     "saveHint": "{count, plural, one {The exam has # picture} other {The exam has # pictures}}, saved with it (up to {max}).",
     "errors": {
@@ -471,6 +471,7 @@
       "notFound": "The exam names a picture that can no longer be used. Paste it again, then save.",
       "tooLarge": "A picture is larger than 5 MB. Use a smaller one.",
       "type": "Only PNG, JPEG, WebP or GIF pictures are accepted."
-    }
+    },
+    "notOnDevice": "The picture “{alt}” is not on this device."
   }
 }

@@ -459,7 +459,7 @@
   "image": {
     "missing": "Không hiển thị được ảnh “{alt}”.",
     "alt": "hình {number}",
-    "limit": "Ảnh PNG, JPEG, WebP hoặc GIF, tối đa {size} MB mỗi ảnh và {count} ảnh mỗi đề.",
+    "limit": "Ảnh PNG, JPEG, WebP hoặc GIF, tối đa {size} MB mỗi ảnh, không quá {count} ảnh.",
     "uploading": "Đang tải ảnh {done}/{total}…",
     "saveHint": "{count, plural, other {Đề có # ảnh}}, được lưu cùng đề (tối đa {max} ảnh).",
     "errors": {
@@ -471,6 +471,7 @@
       "notFound": "Đề có ảnh không còn dùng được. Bạn hãy dán lại ảnh đó rồi lưu.",
       "tooLarge": "Có ảnh lớn hơn 5 MB. Bạn hãy dùng ảnh nhỏ hơn.",
       "type": "Chỉ nhận ảnh PNG, JPEG, WebP hoặc GIF."
-    }
+    },
+    "notOnDevice": "Ảnh “{alt}” không có trên thiết bị này."
   }
 }
