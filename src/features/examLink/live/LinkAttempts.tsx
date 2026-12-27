@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { deviceConflictOf } from "@/entities/examAttempts/examAttempts.conflict";
 import { EXAM_LINK_ERROR_MESSAGES, EXAM_LINK_STATES } from "@/entities/examLinks/examLinks.constants";
 import type { ExamLink } from "@/entities/examLinks/examLinks.types";
 import { AttemptRules } from "@/features/learning/shared/attempt/AttemptRules";
 import { DeviceConflictNotice } from "@/features/learning/shared/attempt/DeviceConflictNotice";
 import { LastHandIn } from "@/features/learning/shared/attempt/LastHandIn";
+import { useStartConflict } from "@/features/learning/shared/attempt/useStartConflict";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { requestFullScreen } from "@/shared/lib/fullScreen";
 import { Play } from "@/ui/icons/lucide";
@@ -48,7 +48,7 @@ export function LinkAttempts({
   const isUsedUp =
     !isRunning && link.maxAttempts !== undefined && used >= link.maxAttempts && !assignment?.restricted;
   const canAct = isRunning || canStart;
-  const conflict = deviceConflictOf(error);
+  const { conflict, startRef, retryRef } = useStartConflict(error, isStarting);
   if (!canAct && !used && !assignment?.restricted) return null;
 
   // Browsers allow full screen only inside the click, so it is asked before anything waits.
@@ -73,17 +73,26 @@ export function LinkAttempts({
       {canStart && !isRunning && !used ? <AttemptRules rules={link} /> : null}
       {children}
       {conflict ? (
-        <DeviceConflictNotice code={conflict} isGuest={isGuest} onRetry={act} isRetrying={isStarting} />
+        <DeviceConflictNotice
+          code={conflict}
+          isGuest={isGuest}
+          onRetry={act}
+          isRetrying={isStarting}
+          retryRef={retryRef}
+        />
       ) : null}
       {canAct ? (
         <div className="flex flex-wrap items-center gap-3">
-          <Button
-            variant="primary"
-            icon={<Icon icon={Play} />}
-            label={t(isRunning ? "continue" : used ? "startAgain" : "start")}
-            isLoading={isStarting}
-            onClick={act}
-          />
+          {conflict ? null : (
+            <Button
+              ref={startRef}
+              variant="primary"
+              icon={<Icon icon={Play} />}
+              label={t(isRunning ? "continue" : used ? "startAgain" : "start")}
+              isLoading={isStarting}
+              onClick={act}
+            />
+          )}
           {link.maxAttempts && used ? (
             <span className="text-sm text-fg-muted">
               {t("attemptsUsed", { used, max: link.maxAttempts })}

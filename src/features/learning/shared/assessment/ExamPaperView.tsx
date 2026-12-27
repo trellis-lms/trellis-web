@@ -41,8 +41,11 @@ export type PaperWork = {
   answeredIds: ReadonlySet<string>;
   /** A hand-in is on its way: the paper is locked. */
   busy: boolean;
-  /** The line under the paper saying whether the answers are saved. */
-  status: { text: string; tone: SaveTone };
+  /**
+   * The line under the paper saying whether the answers are saved. While `isFailing` (they are not
+   * reaching the server) it is repeated under the header, where it is seen from any question.
+   */
+  status: { text: string; tone: SaveTone; isFailing?: boolean };
   /** A short note on a question, by revision id (an answer replaced by a newer one). */
   notes?: ReadonlyMap<string, string>;
   change: (value: RuntimeResponse) => void;
@@ -149,6 +152,15 @@ export function ExamPaperView({
             className="border-t border-border bg-info-subtle px-4 py-2 text-center text-sm sm:px-6"
           >
             {notice}
+          </p>
+        ) : null}
+        {work.status.isFailing ? (
+          // Seen only: the status line under the paper is the live region that reads it out.
+          <p
+            aria-hidden
+            className="border-t border-border bg-danger-subtle px-4 py-2 text-center text-sm sm:px-6"
+          >
+            {work.status.text}
           </p>
         ) : null}
         {showFullScreenBar ? (

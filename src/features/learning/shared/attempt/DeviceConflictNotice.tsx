@@ -1,4 +1,5 @@
 "use client";
+import type { Ref } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -16,6 +17,7 @@ export function DeviceConflictNotice({
   hasUnsaved = false,
   onRetry,
   isRetrying = false,
+  retryRef,
   backHref,
 }: {
   code: DeviceConflictCode;
@@ -24,6 +26,7 @@ export function DeviceConflictNotice({
   hasUnsaved?: boolean;
   onRetry?: (() => void) | undefined;
   isRetrying?: boolean;
+  retryRef?: Ref<HTMLButtonElement> | undefined;
   backHref?: string | undefined;
 }) {
   const t = useTranslations("examRounds.attempt.device"),
@@ -45,7 +48,14 @@ export function DeviceConflictNotice({
       </div>
       <div className="flex flex-wrap gap-2">
         {onRetry ? (
-          <Button size="sm" variant="primary" label={t("retry")} isLoading={isRetrying} onClick={onRetry} />
+          <Button
+            ref={retryRef}
+            size="sm"
+            variant="primary"
+            label={t("retry")}
+            isLoading={isRetrying}
+            onClick={onRetry}
+          />
         ) : null}
         {isMismatch && !isGuest ? (
           <Button
