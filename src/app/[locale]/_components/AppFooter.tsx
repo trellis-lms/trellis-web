@@ -19,6 +19,7 @@ import {
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Container } from "@/ui/layout/Container";
+import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
 
 type FooterColumn = {
@@ -56,6 +57,16 @@ const COLUMNS: readonly FooterColumn[] = [
 ];
 
 /**
+ * Tracks by how many link columns are shown, so a hidden one leaves no empty track. From `sm` the
+ * brand has its own row; from `lg` it shares the link columns' row.
+ */
+const GRID_CLASSES: Record<number, string> = {
+  1: "sm:grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]",
+  2: "sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]",
+  3: "sm:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]",
+};
+
+/**
  * Site-wide footer. It shares `bg-surface` with the header, so the page's chrome frames the tinted
  * hero and the bands between. Every link goes to a screen that exists; nothing is a placeholder.
  */
@@ -64,11 +75,16 @@ export function AppFooter({ isDemo }: { isDemo: boolean }) {
   const tNav = useTranslations("home.nav");
   const isVideoStudyOn = useFeatureFlag("videoStudy");
   const availability = { isVideoStudyOn, isDemo };
+  const isShown = (link: FooterColumn["links"][number]) =>
+    isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability);
+  const columns = COLUMNS.filter((column) => isNavVisible(column.visibility, availability))
+    .map((column) => ({ ...column, links: column.links.filter(isShown) }))
+    .filter((column) => column.links.length > 0);
 
   return (
     <footer className="border-t border-border bg-surface">
       <Container className="py-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+        <div className={cn("grid grid-cols-2 gap-x-6 gap-y-10", GRID_CLASSES[columns.length])}>
           <div className="col-span-full min-w-0 lg:col-span-1">
             <Link href={SITE_ROUTES.home} className="flex items-center gap-2">
               <span className="grid size-8 place-items-center rounded-control bg-brand text-on-brand">
@@ -79,31 +95,20 @@ export function AppFooter({ isDemo }: { isDemo: boolean }) {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-fg-muted lg:max-w-xs">{t("tagline")}</p>
           </div>
 
-          {COLUMNS.filter(
-            (column) =>
-              isNavVisible(column.visibility, availability) &&
-              column.links.some(
-                (link) => isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability),
-              ),
-          ).map((column) => (
+          {columns.map((column) => (
             <nav key={column.key} aria-label={t(`${column.key}Title`)} className="min-w-0">
               <h2 className="text-sm font-semibold text-fg">{t(`${column.key}Title`)}</h2>
               <ul className="mt-3 flex flex-col gap-2.5">
-                {column.links
-                  .filter(
-                    (link) =>
-                      isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability),
-                  )
-                  .map((link) => (
-                    <li key={link.key}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-fg-muted transition-colors duration-fast ease-standard hover:text-fg-brand"
-                      >
-                        {t(`links.${link.key}`)}
-                      </Link>
-                    </li>
-                  ))}
+                {column.links.map((link) => (
+                  <li key={link.key}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-fg-muted transition-colors duration-fast ease-standard hover:text-fg-brand"
+                    >
+                      {t(`links.${link.key}`)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
           ))}

@@ -23,7 +23,7 @@ import { ThemeToggle } from "./ThemeToggle";
  * height never change while it animates.
  */
 const NAV_LINK_CLASSES =
-  "relative flex items-center px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-brand after:transition-transform after:duration-normal after:ease-emphasized hover:text-fg hover:after:scale-x-100";
+  "relative flex items-center px-2 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-brand after:transition-transform after:duration-normal after:ease-emphasized hover:text-fg hover:after:scale-x-100 2xl:px-3 2xl:after:inset-x-3";
 
 export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
@@ -70,10 +70,10 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
 
         <div className="flex shrink-0 items-center gap-2">
           {/* Not in the design, but without them neither theme nor language is reachable here. */}
-          {/* Below `sm` these move into the menu: a phone row has room for the main action only. */}
-          <div className="hidden items-center gap-2 sm:flex">
+          {/* Below `md` these move into the menu: a narrow row has room for the brand and the account only. */}
+          <div className="hidden items-center gap-2 md:flex">
             {/* From `xl` the navigation takes this room; the mock-only picker stays on the sign-in pages. */}
-            <MockUserSwitcherSlot className="hidden lg:block xl:hidden" />
+            <MockUserSwitcherSlot className="hidden lg:block lg:w-40 xl:hidden" />
             <LocaleSwitcher />
             <ThemeToggle />
           </div>
@@ -108,7 +108,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
           ))}
           <EnterAppButton className="self-start md:hidden" />
           <RegisterMenuLink className="self-start sm:hidden" />
-          <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-3 sm:hidden">
+          <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-3 md:hidden">
             <MockUserSwitcherSlot />
             <LocaleSwitcher />
             <ThemeToggle />
