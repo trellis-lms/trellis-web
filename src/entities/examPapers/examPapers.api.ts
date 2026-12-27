@@ -10,4 +10,7 @@ export const examPapersApi = {
     get<GradeHistory>(API.GRADES, { pathParams: { attemptId }, signal }).then(withoutNulls),
   grade: (attemptId: string, body: GradeRequest) =>
     post<TeacherPaper>(API.GRADES, body, { pathParams: { attemptId } }).then(withoutNulls),
+  /** Lets a running timed paper move once to another device or sign-in. */
+  recoverDevice: (attemptId: string, reason: string) =>
+    post<undefined>(API.DEVICE_RECOVERY, { reason }, { pathParams: { attemptId } }),
 };

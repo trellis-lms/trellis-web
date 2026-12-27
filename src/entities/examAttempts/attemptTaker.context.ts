@@ -10,6 +10,8 @@ export type AttemptTaker = {
   client: AttemptsClient;
   /** What else shows this person's attempts and must be read again when one changes. */
   listsKey: QueryKey;
+  /** A guest of an exam link has no account to sign out of. */
+  isGuest?: boolean;
 };
 
 const STUDENT: AttemptTaker = { client: examAttemptsApi, listsKey: examRoundsKeys.all };

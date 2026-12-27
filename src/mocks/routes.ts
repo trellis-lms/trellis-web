@@ -4,6 +4,7 @@ import { authSettingsRoutes } from "./authSettings.handlers";
 import { captionSourceRoutes } from "./captionSources.handlers";
 import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
+import { examDeviceRoutes } from "./examDevice.handlers";
 import { guideRoutes } from "./guides.handlers";
 import { homeRoutes } from "./home.handlers";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
@@ -41,8 +42,8 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.MEDIA]: mediaRoutes,
   // Nor here: mocked review cards live in the sample store the review screens read.
   [MOCK_DOMAIN.REVIEW]: [],
-  // Nor here: mocked rounds live in the sample store the round screens read.
-  [MOCK_DOMAIN.ROUNDS]: [],
+  // Mocked rounds live in the sample store the round screens read; only the device refusals answer.
+  [MOCK_DOMAIN.ROUNDS]: examDeviceRoutes,
   [MOCK_DOMAIN.VIDEO_LESSONS]: [],
   [MOCK_DOMAIN.HOME]: homeRoutes,
   [MOCK_DOMAIN.GUIDES]: guideRoutes,

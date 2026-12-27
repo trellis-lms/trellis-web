@@ -4,11 +4,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { LOCALES, routing } from "./i18n/routing";
 import { MOCK_DOMAIN, mockedDomains } from "./mocks/domains";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "./shared/constants/routes/auth.routes";
+import { deviceTokenOf, keepDeviceToken } from "./shared/session/deviceToken.server";
+import { EXAM_LINK_ROUTES } from "./shared/constants/routes/examLink.routes";
 import { PROTECTED_SEGMENTS } from "./shared/session/session.constants";
 import { clearSession, readSession, sessionCookieName } from "./shared/session/session.server";
 
 // With the auth mock the session is a localStorage stand-in for the cookie, which this proxy cannot see.
 const AUTH_MOCKED = mockedDomains().has(MOCK_DOMAIN.AUTH);
+
+/** The public exam link, where a guest starts a timed paper. */
+const EXAM_LINK_SEGMENT = EXAM_LINK_ROUTES.exam("").split("/")[1];
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -43,7 +48,12 @@ export default async function proxy(request: NextRequest) {
     if (request.cookies.has(sessionCookieName(request))) clearSession(response, request);
     return response;
   }
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  // Handed out with the page as well as by the BFF: a page's first API calls run side by side, and
+  // each would otherwise make its own token.
+  return PROTECTED_SEGMENTS.includes(section ?? "") || section === EXAM_LINK_SEGMENT
+    ? keepDeviceToken(request, response, deviceTokenOf(request))
+    : response;
 }
 
 export const config = {

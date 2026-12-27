@@ -13,6 +13,8 @@ export const AUTH_API = {
 
 /** `localStorage` key of the signed-in hint: the expected access expiry only, never a token. */
 export const SESSION_HINT_STORAGE_KEY = "trellis.session";
+/** Why the backend ended the session, left for the browser's other tabs to say it too. */
+export const SESSION_END_STORAGE_KEY = "trellis.sessionEnd";
 
 /** Native identity and platform problem codes; TOKEN_EXPIRED also supports explicit mock mode. */
 export const AUTH_ERRORS = {
@@ -83,6 +85,8 @@ export const PERMISSIONS = {
   USER_READ: "user:read",
   USER_MANAGE: "user:manage",
   ROLE_GRANTS_MANAGE: "platform.role-grants:manage",
+  EXAM_ROUND_MANAGE: "exam-round:manage",
+  EXAM_ATTEMPT_RECOVER: "exam-attempt:recover",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 

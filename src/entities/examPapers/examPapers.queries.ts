@@ -36,3 +36,13 @@ export function useGradePaper(attemptId: string) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: examRoundsKeys.all }),
   });
 }
+
+/** Whether it worked or the paper had ended meanwhile, the round's lists are read again. */
+export function useRecoverDevice() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { attemptId: string; reason: string }) =>
+      examPapersApi.recoverDevice(input.attemptId, input.reason),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: examRoundsKeys.all }),
+  });
+}

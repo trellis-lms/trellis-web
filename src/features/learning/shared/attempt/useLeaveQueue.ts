@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useEffectEvent, useRef } from "react";
+import { deviceConflictOf } from "@/entities/examAttempts/examAttempts.conflict";
 import {
   ATTEMPT_BATCH_MAX,
   LEAVE_KINDS,
@@ -27,7 +28,11 @@ const toLeave = (event: IntegrityEvent): LeaveRequest => ({
  * a reload sends them later (the server keeps their device times). `onRecorded` gets the count
  * after each answer.
  */
-export function useLeaveQueue(attemptId: string, onRecorded: (state: LeaveState) => void) {
+export function useLeaveQueue(
+  attemptId: string,
+  onRecorded: (state: LeaveState) => void,
+  onDeviceConflict: () => void,
+) {
   const record = useRecordLeaves();
   const sending = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -56,8 +61,10 @@ export function useLeaveQueue(attemptId: string, onRecorded: (state: LeaveState)
       const retry =
         isOutcomeUnknown(cause) || (ApiError.is(cause) && cause.status === HTTP_STATUS.TOO_MANY_REQUESTS);
       if (retry) timer.current = setTimeout(() => void flush(), RETRY_DELAY_MS);
+      // Refused for where it came from, or the session ended: kept for when this browser may write again.
+      else if (deviceConflictOf(cause)) onDeviceConflict();
       // Refused for good (the paper is over, or the leave does not fit): sending it again changes nothing.
-      else drop();
+      else if (!ApiError.is(cause) || cause.status !== HTTP_STATUS.UNAUTHORIZED) drop();
     } finally {
       sending.current = false;
     }

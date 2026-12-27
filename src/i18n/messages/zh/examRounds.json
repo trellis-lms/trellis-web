@@ -284,7 +284,11 @@
     "removeDetailsTitle": "删除 {name} 的信息？",
     "removeDetailsNote": "此访客的姓名、邮箱、别名、网络地址和设备信息将被永久删除，无法恢复。答卷和分数会保留。",
     "detailsRemoved": "已删除访客信息。",
-    "emptyLinkNote": "通过本次布置的链接进入的人会显示在这里。"
+    "emptyLinkNote": "通过本次布置的链接进入的人会显示在这里。",
+    "moveDevice": "将试卷转到新设备",
+    "moveDeviceTitle": "将{name}的试卷转到新设备",
+    "moveDeviceNote": "下一个打开试卷的设备或登录将接管试卷。答案和截止时间保持不变。",
+    "moveDeviceDone": "已完成。请让{name}在新设备上点击“重试”。"
   },
   "remind": {
     "open": "{count, plural, other {提醒 # 名学生}}",
@@ -381,7 +385,9 @@
     "papersWaiting": "仍有试卷待批改或待公布，处理完后才能归档。",
     "guestAttemptRunning": "此访客正在答题。请等其交卷后再删除信息。",
     "guestDetailsCleared": "此访客的信息已删除，无法再设置别名。",
-    "noAudience": "本次布置只能通过链接进入，已排期或开放期间链接必须保持开启。"
+    "noAudience": "本次布置只能通过链接进入，已排期或开放期间链接必须保持开启。",
+    "paperOver": "这份试卷已经交卷。",
+    "paperNotBound": "这份试卷未绑定任何设备，无需转移。"
   },
   "attempt": {
     "loading": "加载中…",
@@ -446,14 +452,27 @@
       "over": "时间已到，答卷已按已保存的答案提交。",
       "invalid": "有答案不符合要求，请重新选择后再试。",
       "roundState": "这份作业已不再开放。",
-      "roundNotFound": "找不到这份作业。"
+      "roundNotFound": "找不到这份作业。",
+      "deviceMismatch": "这份试卷正在另一台设备或另一次登录中打开。请让老师将试卷转到本设备。",
+      "deviceInUse": "另一位学生的考试正在这台电脑上进行。请等对方交卷，或换一台设备。"
     },
     "timeUp": "时间到。正在按已保存的答案提交答卷…",
     "runningNoteTimed": "你有一份未完成的答卷，计时仍在继续，请尽快返回作答。",
     "score": "分数：",
     "seeResult": "查看成绩",
     "allResults": "全部成绩",
-    "openingResult": "正在打开成绩…"
+    "openingResult": "正在打开成绩…",
+    "device": {
+      "mismatchTitle": "你的试卷正在另一台设备或另一次登录中打开",
+      "mismatchNext": "请让老师将试卷转到本设备，然后点击“重试”。",
+      "mismatchKept": "已保存的答案仍然保留，计时仍在继续。",
+      "inUseTitle": "另一位学生的考试正在这台电脑上进行",
+      "inUseNext": "请等对方交卷，或换一台设备。",
+      "unsaved": "此处有部分答案尚未提交，请不要关闭本页面。",
+      "retry": "重试",
+      "signOut": "退出登录",
+      "back": "返回"
+    }
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "全部正确才得分",

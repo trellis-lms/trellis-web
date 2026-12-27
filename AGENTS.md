@@ -270,6 +270,11 @@ access or refresh token.
 Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshToken}` sealed with
   AES-256-GCM (WebCrypto, so Node and Workers alike). The name is chosen only in
   `shared/session/session.server.ts`; crypto is `session.crypto.ts` (pure, tested).
+- **Device cookie:** `__Host-trellis-device` (`trellis-device` over plain-http dev), `HttpOnly`,
+  `SameSite=Lax`, a random token that outlives sign-out. The BFF sends it as `Trellis-Device` on every
+  proxied call and drops any the browser sent; the backend uses it to tie a timed exam to one browser
+  (`shared/session/deviceToken.server.ts`; created by the proxies and with protected and exam-link
+  pages).
 - **Routes** under `app/api/auth/`: `login` (backend login + `me`, answers the user view and
   `accessExpiresAt`, sets the cookie), `refresh` (rotates, answers `accessExpiresAt`), `logout`
   (revokes on the backend, always clears the cookie), `reset-password` (clears the cookie on

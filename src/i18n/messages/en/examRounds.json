@@ -284,7 +284,11 @@
     "removeDetailsTitle": "Remove the details of {name}?",
     "removeDetailsNote": "This guest’s name, email, alias, network addresses and devices are removed for good. The paper and the score stay.",
     "detailsRemoved": "Guest details removed.",
-    "emptyLinkNote": "Whoever comes in through the round's link shows up here."
+    "emptyLinkNote": "Whoever comes in through the round's link shows up here.",
+    "moveDevice": "Move paper to a new device",
+    "moveDeviceTitle": "Move {name}'s paper to a new device",
+    "moveDeviceNote": "The next device or sign-in that opens the paper takes it over. Answers and the deadline stay the same.",
+    "moveDeviceDone": "Done. Ask {name} to press Try again on the new device."
   },
   "remind": {
     "open": "{count, plural, one {Remind # student} other {Remind # students}}",
@@ -381,7 +385,9 @@
     "papersWaiting": "Some papers still wait for marking or release. Finish them before archiving.",
     "guestAttemptRunning": "This guest is taking the exam. Wait until they hand in, then remove their details.",
     "guestDetailsCleared": "This guest’s details were removed, so no alias can be set.",
-    "noAudience": "This round is reached only through its link, so the link must stay on while it is scheduled or open."
+    "noAudience": "This round is reached only through its link, so the link must stay on while it is scheduled or open.",
+    "paperOver": "This paper has already been handed in.",
+    "paperNotBound": "This paper isn't tied to any device, so there is nothing to move."
   },
   "attempt": {
     "loading": "Loading…",
@@ -446,14 +452,27 @@
       "over": "Time is up. Your paper was handed in with the answers saved.",
       "invalid": "An answer isn't valid. Choose it again and retry.",
       "roundState": "This assignment isn't open any more.",
-      "roundNotFound": "This assignment wasn't found."
+      "roundNotFound": "This assignment wasn't found.",
+      "deviceMismatch": "This paper is open on another device or sign-in. Ask your teacher to move your paper to this device.",
+      "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device."
     },
     "timeUp": "Time is up. Your paper is being handed in with the answers saved…",
     "runningNoteTimed": "You have an attempt in progress. The clock keeps running, so go back to it.",
     "score": "Score:",
     "seeResult": "See the result",
     "allResults": "All results",
-    "openingResult": "Opening your result…"
+    "openingResult": "Opening your result…",
+    "device": {
+      "mismatchTitle": "Your paper is open on another device or sign-in",
+      "mismatchNext": "Ask your teacher to move your paper to this device, then press Try again.",
+      "mismatchKept": "Saved answers are kept. The clock keeps running.",
+      "inUseTitle": "Another student's exam is open on this computer",
+      "inUseNext": "Wait until they hand in, or use another device.",
+      "unsaved": "Some answers here are not sent yet. Keep this page open.",
+      "retry": "Try again",
+      "signOut": "Sign out",
+      "back": "Back"
+    }
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "All statements right, or no points",

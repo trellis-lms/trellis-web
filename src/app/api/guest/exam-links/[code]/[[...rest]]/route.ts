@@ -8,6 +8,7 @@ import {
   problem,
 } from "@/shared/api/bff.server";
 import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
+import { deviceTokenOf, keepDeviceToken } from "@/shared/session/deviceToken.server";
 import { normalizeLinkCode, readGuestKey, writeGuestKey } from "@/shared/session/guestKey.server";
 
 /**
@@ -30,6 +31,7 @@ async function proxy(request: NextRequest, { params }: Params) {
   const code = normalizeLinkCode(typed);
   const hasBody = request.method !== HTTP_METHODS.GET;
   const isCreating = request.method === HTTP_METHODS.POST && rest.length === 1 && rest[0] === CREATE_GUEST;
+  const device = deviceTokenOf(request);
   const upstream = await callBackend(request, {
     method: request.method,
     // Re-encode each segment so a crafted path cannot climb out of the link on the backend.
@@ -37,8 +39,9 @@ async function proxy(request: NextRequest, { params }: Params) {
     search: request.nextUrl.search,
     body: hasBody ? request.body : undefined,
     guestKey: code && !isCreating ? readGuestKey(request, code) : undefined,
+    deviceToken: device.value,
   });
-  if (!isCreating || !upstream.ok || !code) return passThrough(upstream);
+  if (!isCreating || !upstream.ok || !code) return keepDeviceToken(request, passThrough(upstream), device);
 
   const created = (await upstream.json().catch(() => null)) as { key?: unknown } | null;
   if (typeof created?.key !== "string")
@@ -50,7 +53,7 @@ async function proxy(request: NextRequest, { params }: Params) {
     );
   const response = new NextResponse(null, { status: HTTP_STATUS.NO_CONTENT });
   writeGuestKey(response, request, code, created.key);
-  return response;
+  return keepDeviceToken(request, response, device);
 }
 
 export { proxy as GET, proxy as POST, proxy as PUT };

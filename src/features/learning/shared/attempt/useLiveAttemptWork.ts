@@ -54,7 +54,13 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     return [...types].map(([id, type]) => toRuntimeResponse(id, type, saved.get(id)));
   });
   const [phase, setPhase] = useState<SavePhase>(SAVE_PHASES.IDLE);
-  const [error, setError] = useState<unknown>(null);
+  const [error, setErrorState] = useState<unknown>(null);
+  // Read right after a hand-in resolves, before the render that carries `error`.
+  const errorRef = useRef<unknown>(null);
+  const setError = (next: unknown) => {
+    errorRef.current = next;
+    setErrorState(next);
+  };
   const [replacedIds, setReplacedIds] = useState<ReadonlySet<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [dirtyCount, setDirtyCount] = useState(0);
@@ -215,6 +221,13 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     }
   }
 
+  /** After a device conflict is gone: sends what this page still holds. */
+  function resume() {
+    setError(null);
+    setPhase(SAVE_PHASES.IDLE);
+    void flush();
+  }
+
   const answeredIds = new Set(
     responses
       .filter((r) => {
@@ -230,6 +243,8 @@ export function useLiveAttemptWork(view: AttemptView, onOver: () => void) {
     replacedIds,
     phase,
     error,
+    lastError: () => errorRef.current,
+    resume,
     unsaved,
     busy,
     change,

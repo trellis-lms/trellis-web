@@ -1,4 +1,6 @@
 "use client";
+import { PERMISSIONS } from "@/entities/auth/auth.constants";
+import { useCan } from "@/entities/auth/auth.queries";
 import { TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { useState } from "react";
@@ -168,6 +170,14 @@ function Row({
   const name = useSeatName()(student);
   const classes = round.classes.filter((entry) => student.classIds.includes(entry.id)).map((c) => c.name);
   const isRestricted = student.status === PARTICIPANT_STATUS.RESTRICTED;
+  const { can } = useCan();
+  // Only a timed paper that is still being written is tied to a device.
+  const canMoveDevice =
+    (can(PERMISSIONS.EXAM_ROUND_MANAGE) || can(PERMISSIONS.EXAM_ATTEMPT_RECOVER)) &&
+    Boolean(round.settings.durationMinutes) &&
+    Boolean(student.runningAttemptId) &&
+    !isRestricted &&
+    !student.voidedAt;
   const { guestId, detailsClearedAt } = student;
   const isActionable = isChangeable && !student.voidedAt;
   // A restricted seat can always be restored, even one the audience no longer holds.
@@ -191,6 +201,11 @@ function Row({
             : []),
         ]
       : [];
+  if (canMoveDevice)
+    actions.unshift({
+      label: t("participants.moveDevice"),
+      onClick: () => onAction(PARTICIPANT_ACTIONS.MOVE_DEVICE),
+    });
   // A request to be forgotten does not depend on the state of the round or of the paper.
   if (guestId && !detailsClearedAt)
     actions.push({ label: t("participants.removeDetails"), onClick: () => onForget({ guestId, name }) });

@@ -101,6 +101,14 @@
     "publicVideoModerate": {
       "label": "Quản lý video công khai",
       "description": "Ẩn video khỏi danh sách công khai và hiện lại."
+    },
+    "examRoundManage": {
+      "label": "Giao bài thi",
+      "description": "Giao bài thi cho lớp của bạn và điều khiển các bài đã giao."
+    },
+    "examAttemptRecover": {
+      "label": "Chuyển bài thi",
+      "description": "Chuyển bất kỳ bài thi tính giờ đang làm sang thiết bị khác."
     }
   },
   "help": {

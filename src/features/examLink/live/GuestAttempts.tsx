@@ -16,7 +16,7 @@ export function GuestAttempts({
   children: ReactNode;
 }) {
   const taker = useMemo(
-    () => ({ client: guestAttemptsOf(code), listsKey: examLinkKeys.guest(code) }),
+    () => ({ client: guestAttemptsOf(code), listsKey: examLinkKeys.guest(code), isGuest: true }),
     [code],
   );
   const pictures = useMemo(() => guestPictureLinksOf(code, attemptId), [code, attemptId]);

@@ -80,7 +80,14 @@ function NewGuest({ link, isStarting, error, onStart }: StartProps) {
     onStart({ name: name.trim(), ...(email.trim() ? { email: email.trim() } : {}) });
   }
   return (
-    <LinkAttempts link={link} isStarting={isStarting} error={error} onStart={submit} onResume={submit}>
+    <LinkAttempts
+      link={link}
+      isGuest
+      isStarting={isStarting}
+      error={error}
+      onStart={submit}
+      onResume={submit}
+    >
       <div className="space-y-4 border-t border-border pt-4">
         <p className="text-sm text-fg-muted">
           {t("signInFirst")}{" "}
@@ -126,6 +133,7 @@ function KnownGuest({ code, link, isStarting, error, onStart }: StartProps & { c
   return (
     <LinkAttempts
       link={link}
+      isGuest
       isStarting={isStarting}
       error={error}
       onStart={() => onStart(null)}

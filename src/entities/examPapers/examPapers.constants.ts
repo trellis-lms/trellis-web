@@ -1,6 +1,7 @@
 export const PAPERS_API = {
   PAPER: "/api/exam-attempts/:attemptId",
   GRADES: "/api/exam-attempts/:attemptId/grades",
+  DEVICE_RECOVERY: "/api/exam-attempts/:attemptId/device-recovery",
 } as const;
 
 /** How one answer stands, which colours its card and its square in the question strip. */

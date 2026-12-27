@@ -83,6 +83,10 @@ export const ATTEMPT_ERROR_CODES = {
   OVER: "ATTEMPT_OVER",
   INVALID: "ATTEMPT_INVALID",
   ROUND_STATE: "EXAM_ROUND_STATE",
+  /** This paper is open on another device or sign-in. */
+  DEVICE_MISMATCH: "EXAM_ATTEMPT_DEVICE_MISMATCH",
+  /** Another person's timed exam is running in this browser. */
+  DEVICE_IN_USE: "EXAM_DEVICE_IN_USE",
 } as const;
 
 /** Every code of the attempt endpoints has its own sentence; the server's text is never shown. */
@@ -96,6 +100,8 @@ export const ATTEMPT_ERROR_MESSAGES = {
   ATTEMPT_INVALID: "examRounds.attempt.errors.invalid",
   EXAM_ROUND_STATE: "examRounds.attempt.errors.roundState",
   EXAM_ROUND_NOT_FOUND: "examRounds.attempt.errors.roundNotFound",
+  EXAM_ATTEMPT_DEVICE_MISMATCH: "examRounds.attempt.errors.deviceMismatch",
+  EXAM_DEVICE_IN_USE: "examRounds.attempt.errors.deviceInUse",
 } as const;
 
 /** Codes after which the paper takes no more writes: the page reads the attempt again. */
@@ -104,3 +110,13 @@ export const ATTEMPT_CLOSED_CODES: readonly string[] = [
   ATTEMPT_ERROR_CODES.NOT_FOUND,
   ATTEMPT_ERROR_CODES.ROUND_STATE,
 ];
+
+/**
+ * Refusals about where the paper is being written from. Nothing is wrong with the paper: it stays
+ * on the page, and the same request goes through once the conflict is gone.
+ */
+export const DEVICE_CONFLICT_CODES = [
+  ATTEMPT_ERROR_CODES.DEVICE_MISMATCH,
+  ATTEMPT_ERROR_CODES.DEVICE_IN_USE,
+] as const;
+export type DeviceConflictCode = (typeof DEVICE_CONFLICT_CODES)[number];
