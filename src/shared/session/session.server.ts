@@ -75,8 +75,12 @@ export function clearSession(response: NextResponse, request: NextRequest): void
 }
 
 /** What goes into the cookie for a token pair the backend just issued. */
-export function toSessionPayload(tokens: { accessToken: string; refreshToken: string }): SessionPayload {
+export function toSessionPayload(
+  tokens: { accessToken: string; refreshToken: string },
+  signedInAt: number | undefined = Date.now(),
+): SessionPayload {
   return {
+    signedInAt,
     accessToken: tokens.accessToken,
     refreshToken: tokens.refreshToken,
     accessExpiresAt: Date.now() + accessTokenTtlSeconds() * MS_PER_SECOND,

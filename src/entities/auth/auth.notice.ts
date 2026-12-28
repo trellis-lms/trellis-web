@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Why the last session ended, or what the new one replaced, kept for one screen to say it out loud.
- * Only single-session sign-in (a later sign-in closes the earlier one) has something to say: the
- * closed window explains itself on the sign-in page, the new one mentions the window it closed.
+ * What happened to a session, kept for one screen to say it out loud. With single-session sign-in the
+ * closed window explains itself on the sign-in page and the new one mentions the window it closed; a
+ * sign-in that was not used says that the earlier one stands.
  * Kept in sessionStorage, so it belongs to this tab and is gone once read and dismissed.
  */
 export const SESSION_NOTICES = {
@@ -13,6 +13,8 @@ export const SESSION_NOTICES = {
   REPLACED: "replaced",
   /** This sign-in closed the account's session in another window or device. */
   REPLACED_OTHER: "replacedOther",
+  /** A Google sign-in finished after the browser was signed in, and was not used. */
+  KEPT: "kept",
   /** The backend ended this sign-in (expired or revoked). */
   ENDED: "ended",
 } as const;

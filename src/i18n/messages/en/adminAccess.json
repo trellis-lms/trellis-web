@@ -296,7 +296,7 @@
     "locked": "This item cannot be edited at its current stage. Review its status before continuing.",
     "lastAuthMethod": "Keep at least one sign-in method enabled so users and administrators are not locked out.",
     "passwordRequired": "Password sign-in must remain enabled.",
-    "providerNotConfigured": "Configure the Google provider before enabling Google sign-in."
+    "providerNotConfigured": "Set up Google sign-in on the server before turning it on."
   },
   "states": {
     "forbidden": "You do not have access to this page",
@@ -310,12 +310,30 @@
   },
   "authMethods": {
     "title": "Sign-in methods",
-    "description": "Which methods people can use to sign in. The server enforces these; they are not only hidden in the UI.",
-    "googleNotConfigured": "Google sign-in cannot be enabled until the Google identity provider is configured on the backend.",
+    "description": "Choose how people can sign in. A change applies to everyone.",
+    "googleNotConfigured": "You can't turn this on yet: Google sign-in has not been set up on the server.",
     "reason": "Reason for the change",
+    "reasonHint": "Needed before you can save. It is kept in the change history.",
     "save": "Save sign-in methods",
+    "saved": "Sign-in methods saved.",
+    "unsaved": "You have unsaved changes.",
+    "readOnly": "You can view these settings, but your account cannot change them.",
+    "loadCurrent": "Load current settings",
     "history": "Change history",
-    "historyEntry": "Revision {revision}: password {password}, Google {google}"
+    "historyNote": "The most recent changes, newest first.",
+    "changedBy": "Changed by {name}",
+    "platformDefault": "This was the platform's default setting.",
+    "changes": {
+      "passwordOn": "Password sign-in turned on",
+      "passwordOff": "Password sign-in turned off",
+      "googleOn": "Google sign-in turned on",
+      "googleOff": "Google sign-in turned off",
+      "passwordIsOn": "Password sign-in: on",
+      "passwordIsOff": "Password sign-in: off",
+      "googleIsOn": "Google sign-in: on",
+      "googleIsOff": "Google sign-in: off",
+      "none": "No switch changed"
+    }
   },
   "workspace": {
     "allScopes": "All permitted scopes",
@@ -406,8 +424,8 @@
     "uploadLimitMiB": "Maximum file size a user may upload. This demonstration does not change real upload limits.",
     "inactivityMinutes": "Time without activity before a sign-in should end. This demonstration does not change real sign-in sessions.",
     "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration.",
-    "authPasswordLogin": "Allows signing in with email and password. It cannot be turned off until Google sign-in is finished.",
-    "authGoogleLogin": "Allows signing in with Google via Keycloak OIDC. Requires Google identity provider configuration on the backend."
+    "authPasswordLogin": "People sign in with their email and password. This always stays on, so an administrator can still get in.",
+    "authGoogleLogin": "People can also sign in with their Google account."
   },
   "overview": {
     "title": "Platform overview",

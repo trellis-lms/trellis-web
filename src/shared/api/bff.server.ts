@@ -29,7 +29,37 @@ export const PROXY_ERRORS = {
   NOT_CONFIGURED: "WEB_PROXY_NOT_CONFIGURED",
   UNREACHABLE: "WEB_PROXY_UNREACHABLE",
   BAD_RESPONSE: "WEB_PROXY_BAD_RESPONSE",
+  PATH_REFUSED: "WEB_PROXY_PATH_REFUSED",
 } as const;
+
+/**
+ * Backend paths only this host's own routes may call: their answers carry tokens, which the
+ * catch-all proxy would hand to page JavaScript.
+ */
+const BFF_ONLY_PREFIXES = [
+  ["auth", "login"],
+  ["auth", "refresh"],
+  ["auth", "oauth"],
+] as const;
+
+/** `encodeURIComponent` leaves these as they are, and `new URL` in `callBackend` resolves them. */
+const DOT_SEGMENTS: readonly string[] = [".", ".."];
+
+/**
+ * Whether the catch-all must not forward these decoded segments: a path to a backend token answer
+ * (`%6Cogin` misses the dedicated route and lands here), or one with a dot segment. A segment may
+ * hold a slash, a backslash or a `;` parameter, so it is read as the most lenient server would.
+ */
+export function isRefusedPath(segments: readonly string[]): boolean {
+  const parts = segments
+    .flatMap((segment) => segment.split(/[/\\]/))
+    .map((part) => part.split(";", 1)[0] ?? "")
+    .filter(Boolean);
+  return (
+    parts.some((part) => DOT_SEGMENTS.includes(part)) ||
+    BFF_ONLY_PREFIXES.some((prefix) => prefix.every((part, index) => parts[index] === part))
+  );
+}
 
 /**
  * Never forwarded to the backend. Hop-by-hop headers (RFC 9110 §7.6.1) and ones fetch recomputes;
@@ -194,6 +224,8 @@ type BackendCall = {
   body?: BodyInit | null;
   /** Sent as `Authorization: Bearer`; the only way a token reaches the backend. */
   accessToken?: string;
+  /** Set for a body this host wrote itself: the browser's own request may carry no type. */
+  contentType?: string;
   /** Sent as the guest key header; the only way a guest's key reaches the backend. */
   guestKey?: string;
   /** Sent as the device header; the only way the device token reaches the backend. */
@@ -245,6 +277,7 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
   if (call.deviceToken) headers.set(HTTP_HEADERS.DEVICE, call.deviceToken);
   const hasBody = call.body !== undefined && call.body !== null;
   if (!hasBody) headers.delete(HTTP_HEADERS.CONTENT_TYPE);
+  else if (call.contentType) headers.set(HTTP_HEADERS.CONTENT_TYPE, call.contentType);
 
   const limit = callLimit(request, call.isStream === true);
   try {
@@ -276,6 +309,7 @@ export function postJson(
     method: HTTP_METHODS.POST,
     path,
     body: JSON.stringify(body),
+    contentType: MEDIA_TYPES.JSON,
     accessToken,
   });
 }

@@ -279,6 +279,13 @@ Secure; SameSite=Lax; Path=/`, holding `{accessToken, accessExpiresAt, refreshTo
   `accessExpiresAt`, sets the cookie), `refresh` (rotates, answers `accessExpiresAt`), `logout`
   (revokes on the backend, always clears the cookie), `reset-password` (clears the cookie on
   success). Everything else under `/api` goes through the catch-all proxy.
+- **Google:** `oauth/start` and the `oauth` callback are top-level navigations; state, nonce, PKCE
+  verifier and the account link token live in short sealed cookies, one purpose each. Each attempt
+  has its own cookie (at most three), so tabs do not break each other; a callback that finds a
+  session signed in after the attempt began keeps it instead of opening another. The callback
+  opens the same session as `login`, and `oauth/completion` then tells the page. The catch-all
+  refuses `auth/login`, `auth/refresh` and `auth/oauth/**` however the path is encoded, so no
+  backend token answer can reach page JavaScript, and it refuses any `.` or `..` segment.
 - **Refresh is led by the browser**, never the proxy: the backend revokes a session when a refresh
   token is reused, and instances cannot share a lock. `http.ts` refreshes shortly before
   `accessExpiresAt` and on a 401 `UNAUTHENTICATED`, under `navigator.locks` (single-flight in a tab,

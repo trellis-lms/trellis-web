@@ -57,9 +57,13 @@ export function canEnterArea(area: AreaDef, can: NavContext["can"]): boolean {
   return area.entry === null || area.entry.some((permission) => can(permission));
 }
 
+function holdsAny(permission: Permission | readonly Permission[], can: NavContext["can"]): boolean {
+  return typeof permission === "string" ? can(permission) : permission.some((one) => can(one));
+}
+
 function isItemVisible(item: NavItemDef, context: NavContext): boolean {
   if (item.mode === NAV_MODES.FIXTURE && !context.isFixtureMode) return false;
-  if (item.permission && !context.can(item.permission)) return false;
+  if (item.permission && !holdsAny(item.permission, context.can)) return false;
   return isReleaseRouteAvailable(item.href);
 }
 

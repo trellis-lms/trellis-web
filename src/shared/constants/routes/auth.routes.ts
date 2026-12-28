@@ -6,6 +6,7 @@ export const AUTH_ROUTES = {
   resetPassword: "/reset-password",
   login: "/login",
   account: "/account",
+  linkAccount: "/link-account",
 } as const;
 
 /** Query parameter carrying the path to return to after sign-in. */

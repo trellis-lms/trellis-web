@@ -296,7 +296,7 @@
     "locked": "当前阶段无法编辑此项目。请先检查状态。",
     "lastAuthMethod": "请至少保持一种登录方式处于启用状态，以免用户和管理员无法登录。",
     "passwordRequired": "必须保持密码登录处于启用状态。",
-    "providerNotConfigured": "请先配置 Google 身份提供方，再启用 Google 登录。"
+    "providerNotConfigured": "请先在服务器上设置 Google 登录，再开启。"
   },
   "states": {
     "forbidden": "您无权查看此页面",
@@ -310,12 +310,30 @@
   },
   "authMethods": {
     "title": "登录方式",
-    "description": "用户可使用的登录方式。由服务器强制执行，而不仅仅是在界面上隐藏。",
-    "googleNotConfigured": "在后端配置 Google 身份提供商之前，无法启用 Google 登录。",
+    "description": "选择用户的登录方式。更改对所有人生效。",
+    "googleNotConfigured": "暂时无法开启：服务器尚未设置 Google 登录。",
     "reason": "变更原因",
+    "reasonHint": "填写后才能保存。原因会记录在变更历史中。",
     "save": "保存登录方式",
+    "saved": "登录方式已保存。",
+    "unsaved": "你有未保存的更改。",
+    "readOnly": "你可以查看这些设置，但当前账户无权修改。",
+    "loadCurrent": "加载当前设置",
     "history": "变更历史",
-    "historyEntry": "版本 {revision}：密码{password}，Google {google}"
+    "historyNote": "最近的变更，按时间从新到旧排列。",
+    "changedBy": "更改者：{name}",
+    "platformDefault": "这是平台的默认设置。",
+    "changes": {
+      "passwordOn": "开启了密码登录",
+      "passwordOff": "关闭了密码登录",
+      "googleOn": "开启了 Google 登录",
+      "googleOff": "关闭了 Google 登录",
+      "passwordIsOn": "密码登录：已开启",
+      "passwordIsOff": "密码登录：已关闭",
+      "googleIsOn": "Google 登录：已开启",
+      "googleIsOff": "Google 登录：已关闭",
+      "none": "开关没有变化"
+    }
   },
   "workspace": {
     "allScopes": "全部授权范围",
@@ -406,8 +424,8 @@
     "uploadLimitMiB": "用户可上传的最大文件大小。此演示不更改实际上传限制。",
     "inactivityMinutes": "无操作后需要重新登录的时间。此演示不更改真实登录会话。",
     "notificationSearch": "控制公告搜索是否可用。此演示不更改实际功能。",
-    "authPasswordLogin": "允许使用邮箱和密码登录。在 Google 登录功能完成之前无法关闭。",
-    "authGoogleLogin": "允许通过 Keycloak OIDC 使用 Google 登录。需要后端已配置 Google 身份提供商。"
+    "authPasswordLogin": "使用邮箱和密码登录。此项始终开启，以便管理员仍能进入系统。",
+    "authGoogleLogin": "也可以使用 Google 账号登录。"
   },
   "overview": {
     "title": "平台总览",

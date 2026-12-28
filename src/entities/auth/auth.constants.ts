@@ -9,6 +9,15 @@ export const AUTH_API = {
   REFRESH: "/api/auth/refresh",
   LOGOUT: "/api/auth/logout",
   ME: "/api/auth/me",
+  // Sign in with Google. `OAUTH_AUTHORIZATION` and `OAUTH_SIGN_IN` exist on the backend only and
+  // answer the BFF alone; `OAUTH_START`, `OAUTH_CALLBACK` and `OAUTH_COMPLETION` on this host only;
+  // `OAUTH_LINK` on both, the BFF's route taking the link token from its cookie.
+  OAUTH_AUTHORIZATION: "/api/auth/oauth/authorization",
+  OAUTH_SIGN_IN: "/api/auth/oauth/sign-in",
+  OAUTH_LINK: "/api/auth/oauth/link",
+  OAUTH_START: "/api/auth/oauth/start",
+  OAUTH_CALLBACK: "/api/auth/oauth",
+  OAUTH_COMPLETION: "/api/auth/oauth/completion",
 } as const;
 
 /** `localStorage` key of the signed-in hint: the expected access expiry only, never a token. */
@@ -32,6 +41,20 @@ export const AUTH_ERRORS = {
   ACTION_TOKEN_INVALID: "ACTION_TOKEN_INVALID",
   AUTH_METHOD_DISABLED: "AUTH_METHOD_DISABLED",
   AUTH_SETTINGS_CONFLICT: "AUTH_SETTINGS_CONFLICT",
+  AUTH_PROVIDER_NOT_CONFIGURED: "AUTH_PROVIDER_NOT_CONFIGURED",
+  OAUTH_REDIRECT_URI_NOT_ALLOWED: "OAUTH_REDIRECT_URI_NOT_ALLOWED",
+  OAUTH_SIGN_IN_REJECTED: "OAUTH_SIGN_IN_REJECTED",
+  OAUTH_EMAIL_NOT_VERIFIED: "OAUTH_EMAIL_NOT_VERIFIED",
+  OAUTH_LINK_REQUIRED: "OAUTH_LINK_REQUIRED",
+  OAUTH_LINK_TOKEN_INVALID: "OAUTH_LINK_TOKEN_INVALID",
+  /** The web host's own: the link page shows an older request than the one in the cookie. */
+  OAUTH_LINK_CHANGED: "WEB_OAUTH_LINK_CHANGED",
+  OAUTH_ACCOUNT_CONFLICT: "OAUTH_ACCOUNT_CONFLICT",
+  OAUTH_PROVIDER_UNAVAILABLE: "OAUTH_PROVIDER_UNAVAILABLE",
+  RATE_LIMITED: "RATE_LIMITED",
+  SERVER_OVERLOADED: "SERVER_OVERLOADED",
+  VALIDATION_FAILED: "VALIDATION_FAILED",
+  MALFORMED_REQUEST: "MALFORMED_REQUEST",
 } as const;
 export type AuthErrorCode = (typeof AUTH_ERRORS)[keyof typeof AUTH_ERRORS];
 
@@ -60,7 +83,19 @@ export const AUTH_ERROR_MESSAGES: ErrorMessageMap = {
   [AUTH_ERRORS.REFRESH_TOKEN_INVALID]: "auth.errors.sessionExpired",
   [AUTH_ERRORS.AUTH_METHOD_DISABLED]: "auth.errors.authMethodDisabled",
   [AUTH_ERRORS.AUTH_SETTINGS_CONFLICT]: "auth.errors.authSettingsConflict",
+  // The backend's detail for these is English and names no field.
+  [AUTH_ERRORS.VALIDATION_FAILED]: "errors.validation",
+  [AUTH_ERRORS.MALFORMED_REQUEST]: "errors.validation",
 };
+
+/**
+ * For `getApiErrorMessage` on a sign-in screen. The backend types several of these codes as
+ * validation problems, whose own detail would otherwise be shown.
+ */
+export const AUTH_ERROR_OPTIONS = {
+  codeMessages: AUTH_ERROR_MESSAGES,
+  validationMessages: AUTH_ERROR_MESSAGES,
+} as const;
 
 /**
  * Flat permission codes, exactly as the backend's `@PermissionCatalog` classes declare them
@@ -100,6 +135,7 @@ export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
   PERMISSIONS.USER_READ,
   PERMISSIONS.AUDIT_READ,
   PERMISSIONS.MAINTENANCE_MANAGE,
+  PERMISSIONS.SETTINGS_READ,
   PERMISSIONS.CAPTION_SOURCE_MANAGE,
   PERMISSIONS.PUBLIC_VIDEO_MODERATE,
   PERMISSIONS.EXAM_DEVICE_READ,

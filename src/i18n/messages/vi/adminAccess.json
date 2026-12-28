@@ -296,7 +296,7 @@
     "locked": "Không thể chỉnh sửa ở trạng thái hiện tại. Hãy kiểm tra trạng thái trước khi tiếp tục.",
     "lastAuthMethod": "Phải giữ bật ít nhất một phương thức đăng nhập để tránh khóa người dùng và quản trị viên.",
     "passwordRequired": "Phải giữ bật phương thức đăng nhập bằng mật khẩu.",
-    "providerNotConfigured": "Hãy cấu hình nhà cung cấp Google trước khi bật đăng nhập bằng Google."
+    "providerNotConfigured": "Hãy thiết lập đăng nhập Google trên máy chủ trước khi bật."
   },
   "states": {
     "forbidden": "Bạn chưa có quyền xem trang này",
@@ -310,12 +310,30 @@
   },
   "authMethods": {
     "title": "Phương thức đăng nhập",
-    "description": "Những cách người dùng có thể đăng nhập. Máy chủ thực thi các cài đặt này, không chỉ ẩn trên giao diện.",
-    "googleNotConfigured": "Chưa thể bật đăng nhập Google cho đến khi nhà cung cấp danh tính Google được cấu hình trên backend.",
+    "description": "Chọn cách mọi người đăng nhập. Thay đổi áp dụng cho tất cả.",
+    "googleNotConfigured": "Chưa bật được: máy chủ chưa được thiết lập đăng nhập Google.",
     "reason": "Lý do thay đổi",
+    "reasonHint": "Cần nhập trước khi lưu. Lý do được giữ trong lịch sử thay đổi.",
     "save": "Lưu phương thức đăng nhập",
+    "saved": "Đã lưu phương thức đăng nhập.",
+    "unsaved": "Bạn có thay đổi chưa lưu.",
+    "readOnly": "Bạn xem được các cài đặt này nhưng tài khoản không có quyền thay đổi.",
+    "loadCurrent": "Tải cấu hình hiện tại",
     "history": "Lịch sử thay đổi",
-    "historyEntry": "Phiên bản {revision}: mật khẩu {password}, Google {google}"
+    "historyNote": "Các thay đổi gần đây nhất, mới nhất ở trên.",
+    "changedBy": "Người thay đổi: {name}",
+    "platformDefault": "Đây là thiết lập mặc định của nền tảng.",
+    "changes": {
+      "passwordOn": "Bật đăng nhập bằng mật khẩu",
+      "passwordOff": "Tắt đăng nhập bằng mật khẩu",
+      "googleOn": "Bật đăng nhập bằng Google",
+      "googleOff": "Tắt đăng nhập bằng Google",
+      "passwordIsOn": "Đăng nhập bằng mật khẩu: đang bật",
+      "passwordIsOff": "Đăng nhập bằng mật khẩu: đang tắt",
+      "googleIsOn": "Đăng nhập bằng Google: đang bật",
+      "googleIsOff": "Đăng nhập bằng Google: đang tắt",
+      "none": "Không công tắc nào thay đổi"
+    }
   },
   "workspace": {
     "allScopes": "Tất cả phạm vi được phép",
@@ -406,8 +424,8 @@
     "uploadLimitMiB": "Kích thước tệp tối đa người dùng có thể tải lên. Bản minh họa không đổi giới hạn tải lên thật.",
     "inactivityMinutes": "Khoảng thời gian không hoạt động trước khi cần đăng nhập lại. Bản minh họa không đổi lượt đăng nhập thật.",
     "notificationSearch": "Cho phép bật hoặc tắt tìm kiếm thông báo. Tính năng thật không thay đổi trong bản minh họa.",
-    "authPasswordLogin": "Cho phép đăng nhập bằng email và mật khẩu. Chưa thể tắt cho tới khi đăng nhập Google hoàn thiện.",
-    "authGoogleLogin": "Cho phép đăng nhập bằng Google qua Keycloak OIDC. Yêu cầu cấu hình nhà cung cấp Google trên backend."
+    "authPasswordLogin": "Đăng nhập bằng email và mật khẩu. Luôn được bật để quản trị viên vẫn vào được.",
+    "authGoogleLogin": "Cho phép đăng nhập thêm bằng tài khoản Google."
   },
   "overview": {
     "title": "Tổng quan nền tảng",

@@ -17,8 +17,8 @@ export type NavItemDef = {
   labelKey: NavLabelKey;
   href: string;
   icon: NavIconKey;
-  /** The one permission that shows this entry; the backend still checks every call. */
-  permission?: Permission;
+  /** Shows this entry (given a list, any of them); the backend still checks every call. */
+  permission?: Permission | readonly Permission[];
   /** Where the entry is shown; omitted means in both modes. */
   mode?: NavMode;
   /** Active on `href` and everything below it, not only on `href` itself. */

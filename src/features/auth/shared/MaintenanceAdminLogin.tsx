@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useLogin } from "@/entities/auth/auth.queries";
-import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
+import { AUTH_ERROR_OPTIONS } from "@/entities/auth/auth.constants";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
@@ -54,7 +54,7 @@ export function MaintenanceAdminLogin() {
           />
           {login.error ? (
             <p role="alert" className="text-sm text-danger">
-              {getApiErrorMessage(login.error, all, { codeMessages: AUTH_ERROR_MESSAGES })}
+              {getApiErrorMessage(login.error, all, AUTH_ERROR_OPTIONS)}
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2">

@@ -3,6 +3,8 @@ import { AUTH_API } from "./auth.constants";
 import type {
   AuthUser,
   LoginPayload,
+  OAuthLinkPayload,
+  OAuthLinkView,
   RefreshView,
   RegisterPayload,
   ResetPasswordPayload,
@@ -22,5 +24,9 @@ export const authApi = {
   // the body is empty (but JSON, which those routes require).
   refresh: () => post<RefreshView>(AUTH_API.REFRESH, {}, { anonymous: true }),
   logout: () => post<undefined>(AUTH_API.LOGOUT, {}, { anonymous: true }),
+  completeOAuth: () => post<SessionView>(AUTH_API.OAUTH_COMPLETION, {}, { anonymous: true }),
+  oauthLink: (signal?: AbortSignal) => get<OAuthLinkView>(AUTH_API.OAUTH_LINK, { signal, anonymous: true }),
+  linkOAuth: (payload: OAuthLinkPayload) =>
+    post<SessionView>(AUTH_API.OAUTH_LINK, payload, { anonymous: true }),
   me: (signal?: AbortSignal) => get<AuthUser>(AUTH_API.ME, { signal }),
 };

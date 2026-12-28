@@ -11,6 +11,7 @@ import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 
 export function RegisterForm() {
   const t = useTranslations("auth");
@@ -47,40 +48,43 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5">
-      <TextInput
-        label={t("fields.displayName")}
-        value={displayName}
-        onChange={setDisplayName}
-        autoComplete="name"
-        size="lg"
-      />
-      <TextInput
-        label={t("login.email")}
-        value={email}
-        onChange={setEmail}
-        autoComplete="email"
-        type="email"
-        size="lg"
-      />
-      <TextInput
-        label={t("login.password")}
-        value={password}
-        onChange={setPassword}
-        autoComplete="new-password"
-        type="password"
-        size="lg"
-      />
-      <AuthActionResult error={registration.error} succeeded={false} successMessage="" />
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        label={t("register.submit")}
-        isLoading={registration.isPending}
-        isDisabled={!email.trim() || !displayName.trim() || !password}
-        className="w-full"
-      />
-    </form>
+    <div className="flex flex-col gap-5">
+      <form onSubmit={submit} className="flex flex-col gap-5">
+        <TextInput
+          label={t("fields.displayName")}
+          value={displayName}
+          onChange={setDisplayName}
+          autoComplete="name"
+          size="lg"
+        />
+        <TextInput
+          label={t("login.email")}
+          value={email}
+          onChange={setEmail}
+          autoComplete="email"
+          type="email"
+          size="lg"
+        />
+        <TextInput
+          label={t("login.password")}
+          value={password}
+          onChange={setPassword}
+          autoComplete="new-password"
+          type="password"
+          size="lg"
+        />
+        <AuthActionResult error={registration.error} succeeded={false} successMessage="" />
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          label={t("register.submit")}
+          isLoading={registration.isPending}
+          isDisabled={!email.trim() || !displayName.trim() || !password}
+          className="w-full"
+        />
+      </form>
+      <GoogleSignInButton redirect={null} />
+    </div>
   );
 }
