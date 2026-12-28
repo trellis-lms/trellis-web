@@ -3,6 +3,7 @@ import {
   API_PREFIX,
   callBackend,
   guardRequest,
+  isRefusedPath,
   passThrough,
   PROXY_ERRORS,
   problem,
@@ -27,6 +28,14 @@ async function proxy(request: NextRequest, { params }: Params) {
   const { code: typed, rest = [] } = await params;
   const refused = guardRequest(request, request.nextUrl.pathname);
   if (refused) return refused;
+  if (isRefusedPath(["guest", "exam-links", typed, ...rest])) {
+    return problem(
+      HTTP_STATUS.NOT_FOUND,
+      PROXY_ERRORS.PATH_REFUSED,
+      "Not available here.",
+      request.nextUrl.pathname,
+    );
+  }
 
   const code = normalizeLinkCode(typed);
   const hasBody = request.method !== HTTP_METHODS.GET;

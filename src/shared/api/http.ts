@@ -21,9 +21,6 @@ import type { ApiErrorBody } from "@/shared/types/api.types";
 /** Named cross-tab lock: every tab of the origin queues on it before rotating the refresh token. */
 const REFRESH_LOCK_NAME = "trellis-session-refresh";
 
-/** The BFF's expiry is an estimate (the backend sends none), so leave room for clock skew. */
-const REFRESH_EARLY_MS = 60_000;
-
 /**
  * In the browser, requests stay same-origin (`/api/...`) and reach the backend through the proxy
  * route; on the server (Server Components, route handlers) they go straight to the backend origin
@@ -43,6 +40,8 @@ export type AuthAdapter = {
   isSignedIn: () => boolean;
   /** Epoch ms the BFF expects the access token to lapse, or null when signed out. */
   accessExpiresAt: () => number | null;
+  /** Epoch ms from which to refresh ahead of expiry (`refreshTiming.ts`), or null for never. */
+  refreshDueAt: () => number | null;
   /** Whether a 401 with this error code means "token is stale" rather than "you may not". */
   isRefreshable: (code: string) => boolean;
   /** Whether a 401 with this error code means the session is over and refreshing cannot help. */
@@ -238,7 +237,8 @@ export async function request<T>(req: FullRequest): Promise<T> {
   const adapter = req.anonymous || !auth?.isSignedIn() ? null : auth;
   const expiryAtSend = adapter?.accessExpiresAt() ?? null;
   // Refresh a little early, so a request rarely has to fail with a 401 first.
-  if (adapter && expiryAtSend !== null && expiryAtSend - Date.now() <= REFRESH_EARLY_MS) {
+  const dueAt = adapter?.refreshDueAt() ?? null;
+  if (adapter && dueAt !== null && Date.now() >= dueAt) {
     await refreshSession(adapter, expiryAtSend);
   }
 

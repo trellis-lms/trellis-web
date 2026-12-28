@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
+import { AUTH_ERROR_OPTIONS } from "@/entities/auth/auth.constants";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { CircleAlert, CircleCheck } from "@/ui/icons/lucide";
 
@@ -24,7 +24,7 @@ export function AuthActionResult({
         className="flex items-start gap-2 rounded-control bg-danger-subtle px-3 py-2.5 text-sm text-danger"
       >
         <Icon icon={CircleAlert} size="sm" className="mt-0.5 shrink-0" />
-        {getApiErrorMessage(error, t, { codeMessages: AUTH_ERROR_MESSAGES })}
+        {getApiErrorMessage(error, t, AUTH_ERROR_OPTIONS)}
       </p>
     );
   }

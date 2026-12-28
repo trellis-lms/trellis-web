@@ -1,6 +1,14 @@
 import { type NextRequest } from "next/server";
-import { API_PREFIX, callBackend, guardRequest, passThrough } from "@/shared/api/bff.server";
-import { HTTP_METHODS } from "@/shared/constants/http";
+import {
+  API_PREFIX,
+  callBackend,
+  guardRequest,
+  isRefusedPath,
+  passThrough,
+  problem,
+  PROXY_ERRORS,
+} from "@/shared/api/bff.server";
+import { HTTP_METHODS, HTTP_STATUS } from "@/shared/constants/http";
 import { deviceTokenOf, keepDeviceToken } from "@/shared/session/deviceToken.server";
 import { readSession } from "@/shared/session/session.server";
 
@@ -25,13 +33,16 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{ path:
   const instance = `${API_PREFIX}/${path.join("/")}`;
   const refused = guardRequest(request, instance);
   if (refused) return refused;
+  if (isRefusedPath(path)) {
+    return problem(HTTP_STATUS.NOT_FOUND, PROXY_ERRORS.PATH_REFUSED, "Not available here.", instance);
+  }
 
   const session = await readSession(request);
   const device = deviceTokenOf(request);
   const hasBody = request.method !== HTTP_METHODS.GET && request.method !== HTTP_METHODS.HEAD;
   const upstream = await callBackend(request, {
     method: request.method,
-    // Re-encode each segment so a crafted path cannot climb out of /api on the backend.
+    // Re-encoded so a slash or `?` inside a segment stays part of it; dot segments were refused above.
     path: `${API_PREFIX}/${path.map(encodeURIComponent).join("/")}`,
     search: request.nextUrl.search,
     body: hasBody ? request.body : undefined,

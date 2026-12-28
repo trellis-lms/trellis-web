@@ -8,12 +8,13 @@ import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
 import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
 import { endSession, forgetLocalData, startSession, useSession } from "./auth.session";
-import type { LoginPayload, SessionView } from "./auth.types";
+import type { LoginPayload, OAuthLinkPayload, SessionView } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
 export const authKeys = {
   all: ["auth"] as const,
   me: () => [...authKeys.all, "me"] as const,
+  oauthLink: () => [...authKeys.all, "oauthLink"] as const,
 };
 
 /** The signed-in user changes only through login/logout, which update this cache themselves. */
@@ -29,6 +30,21 @@ export function useMe() {
   });
 }
 
+/** Takes over a session the BFF has just opened: by password, or through Google. */
+function useAdoptSession() {
+  const queryClient = useQueryClient();
+  return async ({ user, accessExpiresAt, previousSessionReplaced, keptSession }: SessionView) => {
+    // Whatever this says, the sign-in page's "closed elsewhere" note has done its job.
+    const replaced = previousSessionReplaced ? SESSION_NOTICES.REPLACED_OTHER : null;
+    setSessionNotice(keptSession ? SESSION_NOTICES.KEPT : replaced);
+    await queryClient.cancelQueries();
+    queryClient.removeQueries();
+    // The answer already carries the user, so `useMe()` starts with it instead of asking again.
+    queryClient.setQueryData(authKeys.me(), user);
+    startSession(accessExpiresAt);
+  };
+}
+
 export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -39,15 +55,33 @@ export function useLogin() {
         await queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
       }
     },
-    onSuccess: async ({ user, accessExpiresAt, previousSessionReplaced }: SessionView) => {
-      // Either way the sign-in page's "closed elsewhere" note has done its job.
-      setSessionNotice(previousSessionReplaced ? SESSION_NOTICES.REPLACED_OTHER : null);
-      await queryClient.cancelQueries();
-      queryClient.removeQueries();
-      // The login answer already carries the user, so `useMe()` starts with it instead of asking again.
-      queryClient.setQueryData(authKeys.me(), user);
-      startSession(accessExpiresAt);
-    },
+    onSuccess: useAdoptSession(),
+  });
+}
+
+/** After the Google redirect: the session cookie is set, the browser has yet to learn of it. */
+export function useCompleteOAuth() {
+  return useMutation({ mutationFn: () => authApi.completeOAuth(), onSuccess: useAdoptSession() });
+}
+
+/** The account waiting to be connected to Google, for as long as the BFF keeps the link token. */
+export function useOAuthLink() {
+  const { signedIn } = useSession();
+  return useQuery({
+    queryKey: authKeys.oauthLink(),
+    queryFn: ({ signal }) => authApi.oauthLink(signal),
+    enabled: !signedIn,
+    retry: false,
+    refetchOnWindowFocus: false,
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 0,
+  });
+}
+
+export function useLinkOAuth() {
+  return useMutation({
+    mutationFn: (payload: OAuthLinkPayload) => authApi.linkOAuth(payload),
+    onSuccess: useAdoptSession(),
   });
 }
 

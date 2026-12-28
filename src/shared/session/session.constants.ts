@@ -44,7 +44,21 @@ export const SESSION_CRYPTO = {
   /** Bumped when the sealed layout changes; an older cookie then fails to open and is dropped. */
   VERSION: "v1",
   VERSION_SEPARATOR: ".",
+  /** Random bytes of a one-time value (OAuth state, nonce, PKCE verifier): 43 base64url characters. */
+  RANDOM_TOKEN_BYTES: 32,
 } as const;
+
+/**
+ * What a sealed value is for. Each purpose is authenticated with the ciphertext, so a value sealed
+ * for one never opens as another: a sign-in cookie cannot be replayed as a session, or back.
+ */
+export const SEAL_PURPOSES = {
+  SESSION: "session",
+  OAUTH_STATE: "oauth-state",
+  OAUTH_LINK: "oauth-link",
+  OAUTH_COMPLETION: "oauth-completion",
+} as const;
+export type SealPurpose = (typeof SEAL_PURPOSES)[keyof typeof SEAL_PURPOSES];
 
 /** Failures the web host reports itself; same SCREAMING_SNAKE style as the backend's codes. */
 export const SESSION_ERRORS = {
@@ -57,6 +71,8 @@ export const SESSION_ERRORS = {
 /** `Sec-Fetch-Site` values (Fetch Metadata) the origin check reads. */
 export const FETCH_SITE = {
   SAME_ORIGIN: "same-origin",
+  /** A typed address or a bookmark: no page asked for the navigation. */
+  NONE: "none",
 } as const;
 
 export const SAFE_METHODS: readonly string[] = ["GET", "HEAD", "OPTIONS"];

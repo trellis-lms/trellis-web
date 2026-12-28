@@ -274,7 +274,9 @@ export const APP_AREAS: readonly AreaDef[] = [
             href: ADMIN_ROUTES.maintenance,
             matchDescendants: true,
             icon: "settings",
-            permission: PERMISSIONS.MAINTENANCE_MANAGE,
+            alsoMatches: [ADMIN_ROUTES.signIn],
+            // Either permission opens a section of the page, and both may read the first one.
+            permission: [PERMISSIONS.MAINTENANCE_MANAGE, PERMISSIONS.SETTINGS_READ],
             mockDomain: MOCK_DOMAIN.MAINTENANCE,
           },
         ],

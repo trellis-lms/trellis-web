@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       AUTH_API.REFRESH,
     );
   }
-  const payload = toSessionPayload(tokens);
+  const payload = toSessionPayload(tokens, session.signedInAt ?? 0);
   const body: RefreshView = { accessExpiresAt: new Date(payload.accessExpiresAt).toISOString() };
   const response = NextResponse.json(body, { headers: { [HTTP_HEADERS.CACHE_CONTROL]: "no-store" } });
   await writeSession(response, request, payload);

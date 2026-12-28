@@ -1,25 +1,27 @@
 "use client";
 
-import { useLandingHref } from "@/features/shell/useEntryHref";
 import { fieldError } from "@/shared/lib/formStatus";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type FormEvent } from "react";
-import { AUTH_ERROR_MESSAGES } from "@/entities/auth/auth.constants";
-import { useLogin, useMe } from "@/entities/auth/auth.queries";
-import { useSession } from "@/entities/auth/auth.session";
+import { useState, type FormEvent } from "react";
+import { AUTH_ERROR_OPTIONS } from "@/entities/auth/auth.constants";
+import { useLogin } from "@/entities/auth/auth.queries";
 import { SESSION_NOTICES, useSessionNotice } from "@/entities/auth/auth.notice";
-import { useRouter } from "@/i18n/navigation";
 import { CircleAlert } from "@/ui/icons/lucide";
 import { Icon } from "@astryxdesign/core/Icon";
+import { AuthAlert } from "../components/AuthAlert";
 import { AuthLink } from "../components/AuthLink";
+import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
+import { useOAuthReturn } from "../hooks/useOAuthReturn";
+import { signInRedirect } from "../redirectTarget";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
-import { safeRedirectPath } from "@/shared/lib/url";
 import { Button } from "@astryxdesign/core/Button";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 
 const EMAIL_AUTOCOMPLETE = "username";
@@ -28,38 +30,26 @@ const PASSWORD_AUTOCOMPLETE = "current-password";
 /** Uses `useSearchParams`: render inside `<Suspense>`. */
 export function LoginForm() {
   const t = useTranslations("auth.login");
+  const tGoogle = useTranslations("auth.google");
   const tAll = useTranslations();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const login = useLogin();
   const authMethods = useAuthMethods();
-  const { signedIn, hydrated } = useSession();
-  const me = useMe();
-  const landing = useLandingHref();
   const notice = useSessionNotice();
-
-  // Already signed in (or just signed in): the page has nothing to offer, so move on. Done here and
-  // not in the proxy: the cookie can outlive a session the backend ended, which would loop between
-  // the proxy and the sign-in redirect; the browser's own session hint is what the app trusts.
-  const destination = safeRedirectPath(searchParams.get(REDIRECT_PARAM));
-  const target = destination && isReleaseRouteAvailable(destination) ? destination : landing;
-  const isLeaving = hydrated && signedIn && Boolean(me.data);
-  // Navigation is an external system: a legitimate effect, not derived state.
-  useEffect(() => {
-    if (isLeaving) router.replace(target);
-  }, [isLeaving, router, target]);
+  const oauth = useOAuthReturn();
+  const redirect = signInRedirect(searchParams.get(REDIRECT_PARAM));
+  // Already signed in (or just signed in): the page has nothing to offer, so move on. Held while a
+  // Google sign-in is finishing, which replaces whatever an older session left behind.
+  const isSignedIn = useLeaveWhenSignedIn(redirect, oauth.isCompleting);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showFieldErrors, setShowFieldErrors] = useState(false);
-  const [googleNotice, setGoogleNotice] = useState(false);
 
   // Derived during render, never synced into state with an effect.
   const emailError = showFieldErrors && !email.trim() ? t("emailRequired") : undefined;
   const passwordError = showFieldErrors && !password ? t("passwordRequired") : undefined;
-  const submitError = login.error
-    ? getApiErrorMessage(login.error, tAll, { codeMessages: AUTH_ERROR_MESSAGES })
-    : undefined;
+  const submitError = login.error ? getApiErrorMessage(login.error, tAll, AUTH_ERROR_OPTIONS) : undefined;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,7 +66,15 @@ export function LoginForm() {
       .catch(() => undefined);
   };
 
-  if (hydrated && signedIn) return null;
+  if (oauth.isCompleting) {
+    return (
+      <div role="status" className="flex flex-col gap-3">
+        <p className="text-sm text-fg-muted">{tGoogle("completing")}</p>
+        <Skeleton className="h-64 w-full rounded-card" />
+      </div>
+    );
+  }
+  if (isSignedIn) return null;
 
   if (!authMethods.password) {
     return (
@@ -112,6 +110,7 @@ export function LoginForm() {
           </span>
         </div>
       ) : null}
+      {oauth.failure ? <AuthAlert>{tGoogle(`failures.${oauth.failure}`)}</AuthAlert> : null}
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         <TextInput
           label={t("email")}
@@ -157,24 +156,7 @@ export function LoginForm() {
         />
       </form>
 
-      {authMethods.google ? (
-        <div className="flex flex-col gap-3">
-          {/* Google sign-in goes through Keycloak OIDC (`kc_idp_hint=google`, TL-13); callback wiring is pending. */}
-          <Button
-            variant="secondary"
-            type="button"
-            size="lg"
-            label={t("continueWithGoogle")}
-            onClick={() => setGoogleNotice(true)}
-            className="w-full"
-          />
-          {googleNotice ? (
-            <p role="status" className="rounded-control bg-info-subtle px-3 py-2.5 text-sm text-fg-brand">
-              {t("googleUnavailable")}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      <GoogleSignInButton redirect={redirect} />
 
       {/* The link renders nothing when sign-up is closed, so the question must go with it. */}
       {isReleaseRouteAvailable(AUTH_ROUTES.register) ? (

@@ -11,6 +11,7 @@ import { json, problem, type MockRoute } from "./router";
 
 const VALIDATION_FAILED = "VALIDATION_FAILED";
 const MOCK_ACTOR = "mock-admin";
+const MOCK_ACTOR_NAME = "Sample Administrator";
 /** The mock has no identity provider, so Google can never be switched on here. */
 const MOCK_GOOGLE_CONFIGURED = false;
 
@@ -88,7 +89,7 @@ export const authSettingsRoutes: MockRoute[] = [
           path,
           HTTP_STATUS.UNPROCESSABLE_ENTITY,
           AUTH_SETTINGS_ERRORS.PASSWORD_REQUIRED,
-          "Password sign-in cannot be turned off yet",
+          "Password sign-in cannot be turned off",
           PROBLEM_TYPES.VALIDATION,
         );
       }
@@ -119,6 +120,7 @@ export const authSettingsRoutes: MockRoute[] = [
         google: body.google,
         reason: body.reason.trim(),
         changedBy: MOCK_ACTOR,
+        changedByName: MOCK_ACTOR_NAME,
         changedAt: updatedAt,
       });
       return json(view());

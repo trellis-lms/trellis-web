@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ApiError } from "@/shared/api/apiError";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { configureAuth } from "@/shared/api/http";
+import { refreshDueAt } from "@/shared/api/refreshTiming";
 import { authApi } from "./auth.api";
 import { SESSION_NOTICES, setSessionNotice, toSessionNotice, type SessionNotice } from "./auth.notice";
 import {
@@ -26,11 +27,14 @@ type SessionSnapshot = {
   signedIn: boolean;
   /** Epoch ms the access token is expected to lapse; null when signed out. */
   accessExpiresAt: number | null;
+  /** Epoch ms from which to refresh ahead of expiry; null for never. */
+  refreshDueAt: number | null;
   /** False until storage has been read in the browser, so guards do not redirect too early. */
   hydrated: boolean;
 };
 
-const SERVER_SNAPSHOT: SessionSnapshot = { signedIn: false, accessExpiresAt: null, hydrated: false };
+const SIGNED_OUT = { signedIn: false, accessExpiresAt: null, refreshDueAt: null } as const;
+const SERVER_SNAPSHOT: SessionSnapshot = { ...SIGNED_OUT, hydrated: false };
 let snapshot: SessionSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
 const localDataCleanups = new Set<() => void | Promise<void>>();
@@ -88,29 +92,38 @@ function readStorage(): SessionSnapshot {
   try {
     const raw = window.localStorage.getItem(SESSION_HINT_STORAGE_KEY);
     const stored: unknown = raw ? JSON.parse(raw) : null;
-    const expiresAt =
-      typeof stored === "object" && stored !== null
-        ? (stored as { accessExpiresAt?: unknown }).accessExpiresAt
-        : null;
-    if (typeof expiresAt === "number") return { signedIn: true, accessExpiresAt: expiresAt, hydrated: true };
+    const hint = (typeof stored === "object" && stored !== null ? stored : {}) as {
+      accessExpiresAt?: unknown;
+      refreshDueAt?: unknown;
+    };
+    const expiresAt = hint.accessExpiresAt;
+    if (typeof expiresAt === "number") {
+      // A hint written without the due time: work it out from what is left.
+      const due =
+        typeof hint.refreshDueAt === "number" || hint.refreshDueAt === null
+          ? hint.refreshDueAt
+          : refreshDueAt(expiresAt, Date.now());
+      return { signedIn: true, accessExpiresAt: expiresAt, refreshDueAt: due, hydrated: true };
+    }
     // An older build kept the token pair under this key. Drop it rather than leave it readable.
     if (raw) window.localStorage.removeItem(SESSION_HINT_STORAGE_KEY);
-    return { signedIn: false, accessExpiresAt: null, hydrated: true };
+    return { ...SIGNED_OUT, hydrated: true };
   } catch {
-    return { signedIn: false, accessExpiresAt: null, hydrated: true };
+    return { ...SIGNED_OUT, hydrated: true };
   }
 }
 
 /** The BFF has set the session cookie (sign-in) or rotated it (refresh): note the new expiry. */
 export function startSession(accessExpiresAt: string): void {
   const expiresAt = Date.parse(accessExpiresAt);
+  const hint = { accessExpiresAt: expiresAt, refreshDueAt: refreshDueAt(expiresAt, Date.now()) };
   try {
     window.localStorage.removeItem(SESSION_END_STORAGE_KEY);
-    window.localStorage.setItem(SESSION_HINT_STORAGE_KEY, JSON.stringify({ accessExpiresAt: expiresAt }));
+    window.localStorage.setItem(SESSION_HINT_STORAGE_KEY, JSON.stringify(hint));
   } catch {
     // Storage blocked: the hint lasts until the tab closes, and the cookie still holds the session.
   }
-  emit({ signedIn: true, accessExpiresAt: expiresAt, hydrated: true });
+  emit({ signedIn: true, ...hint, hydrated: true });
 }
 
 /** What to tell the user about a session the backend ended; a plain sign-out says nothing. */
@@ -143,7 +156,7 @@ export function endSession(code?: string): void {
     // Storage blocked: nothing was recorded.
   }
   getQueryClient().removeQueries();
-  emit({ signedIn: false, accessExpiresAt: null, hydrated: true });
+  emit({ ...SIGNED_OUT, hydrated: true });
 }
 
 if (typeof window !== "undefined") {
@@ -179,6 +192,7 @@ export function useSession(): SessionSnapshot {
 configureAuth({
   isSignedIn: () => snapshot.signedIn,
   accessExpiresAt: () => snapshot.accessExpiresAt,
+  refreshDueAt: () => snapshot.refreshDueAt,
   isRefreshable: (code) => REFRESHABLE_AUTH_CODES.includes(code),
   endsSession: (code) => SESSION_ENDING_AUTH_CODES.includes(code),
   refresh: async () => {

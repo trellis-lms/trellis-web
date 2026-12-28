@@ -3,10 +3,12 @@ import { authApi } from "../auth.api";
 import { AUTH_API } from "../auth.constants";
 import { configureAuth, get, type AuthAdapter } from "@/shared/api/http";
 import { ApiError } from "@/shared/api/apiError";
+import { refreshDueAt } from "@/shared/api/refreshTiming";
 
 const adapter = (overrides: Partial<AuthAdapter> = {}): AuthAdapter => ({
   isSignedIn: () => false,
   accessExpiresAt: () => null,
+  refreshDueAt: () => null,
   isRefreshable: () => false,
   endsSession: () => false,
   refresh: async () => {},
@@ -144,3 +146,14 @@ it.each([401, 403])(
     expect(onSessionEnd).toHaveBeenCalledTimes(1);
   },
 );
+
+it("never finds a freshly received access token due, however short its life", () => {
+  const now = 1_800_000_000_000;
+
+  for (const lifetime of [1_000, 30_000, 60_000, 900_000]) {
+    expect(refreshDueAt(now + lifetime, now)).toBeGreaterThan(now);
+  }
+  expect(refreshDueAt(now + 900_000, now)).toBe(now + 840_000);
+  // A browser clock ahead of the server's must not turn every request into a refresh.
+  expect(refreshDueAt(now - 5_000, now)).toBeNull();
+});

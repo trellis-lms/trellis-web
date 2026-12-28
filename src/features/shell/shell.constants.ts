@@ -1,3 +1,4 @@
+import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -10,11 +11,12 @@ export const MOBILE_NAV_ID = "app-mobile-nav";
  * and a page with no entry, like the inbox the bell opens, shows it as its title.
  */
 export const NAMED_PAGES: Readonly<
-  Record<string, "reviewSession" | "notifications" | "rounds" | "publicVideos" | undefined>
+  Record<string, "reviewSession" | "notifications" | "rounds" | "publicVideos" | "signInMethods" | undefined>
 > = {
   [VIDEO_STUDY_ROUTES.publicList]: "publicVideos",
   [NOTIFICATION_ROUTES.notifications]: "notifications",
   [STUDIO_ROUTES.studioNotifications]: "notifications",
   [LEARNING_ROUTES.reviewSession()]: "reviewSession",
   [STUDIO_ROUTES.studioSessions]: "rounds",
+  [ADMIN_ROUTES.signIn]: "signInMethods",
 };
