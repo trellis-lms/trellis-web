@@ -77,7 +77,8 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
   // As on the student's home: a switched-off area leaves the page, with every way into it.
   const context = useNavContext();
   const hasExams = !context.closed?.has(AREA_SWITCHES.EXAMS),
-    hasClasses = !context.closed?.has(AREA_SWITCHES.CLASSES);
+    hasClasses = !context.closed?.has(AREA_SWITCHES.CLASSES),
+    hasLessons = !context.closed?.has(AREA_SWITCHES.VIDEO);
   const tiles = TILES.filter((tile) => isRouteOpen(tile.href, context.closed));
   // A brand-new teacher has only zeros to count, so the guide takes the tiles' place until something moves.
   const showTiles = guide?.kind !== "card" || Object.values(values).some(Boolean);
@@ -176,28 +177,30 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
             </section>
           ) : null}
 
-          <section className="min-w-0 space-y-3">
-            <span className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="text-lg font-semibold">{t("lessonsTitle")}</h2>
-              <Button
-                size="sm"
-                variant="ghost"
-                label={t("seeLessons")}
-                href={STUDIO_ROUTES.studioVideoLessons}
-              />
-            </span>
-            {!lessons ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : lessons.items.length ? (
-              <ul className={LIST_CLASS}>
-                {lessons.items.map((lesson) => (
-                  <TeacherHomeLessonRow key={lesson.lessonId} lesson={lesson} />
-                ))}
-              </ul>
-            ) : (
-              <p className={NOTE_CLASS}>{t("lessonsEmpty")}</p>
-            )}
-          </section>
+          {hasLessons ? (
+            <section className="min-w-0 space-y-3">
+              <span className="flex flex-wrap items-end justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t("lessonsTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("seeLessons")}
+                  href={STUDIO_ROUTES.studioVideoLessons}
+                />
+              </span>
+              {!lessons ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : lessons.items.length ? (
+                <ul className={LIST_CLASS}>
+                  {lessons.items.map((lesson) => (
+                    <TeacherHomeLessonRow key={lesson.lessonId} lesson={lesson} />
+                  ))}
+                </ul>
+              ) : (
+                <p className={NOTE_CLASS}>{t("lessonsEmpty")}</p>
+              )}
+            </section>
+          ) : null}
         </div>
 
         {hasClasses ? (

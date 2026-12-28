@@ -11,7 +11,7 @@ export default defineConfig({
   // `TRELLIS_BACKEND_URL` names it and the dev server starts with the mock backend off. Without it,
   // everything runs on the in-browser mock backend and those specs skip.
   testMatch: REAL_BACKEND
-    ? ["**/auth/native-lifecycle.spec.ts", "**/admin/user-directory.spec.ts"]
+    ? ["**/auth/native-lifecycle.spec.ts", "**/admin/user-directory.spec.ts", "**/release/*.spec.ts"]
     : "**/*.spec.ts",
   fullyParallel: !REAL_BACKEND,
   workers: REAL_BACKEND ? 1 : undefined,

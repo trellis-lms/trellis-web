@@ -61,7 +61,8 @@
     "NEVER": "Không bao giờ",
     "FINAL": "Sau khi chấm xong",
     "CLOSED": "Sau khi đóng",
-    "THRESHOLD": "Khi đạt mức điểm"
+    "THRESHOLD": "Khi đạt mức điểm",
+    "THRESHOLD_CLOSED": "Đạt mức điểm và đã đóng"
   },
   "channels": {
     "score": "Điểm",
@@ -142,7 +143,8 @@
     "linkOnly": "Chỉ qua đường dẫn",
     "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao.",
     "pickClasses": "Chọn ít nhất một lớp.",
-    "pickStudents": "Chọn ít nhất một học sinh."
+    "pickStudents": "Chọn ít nhất một học sinh.",
+    "heldInExam": "Với đề thi, mục này mở: {rule}. Đáp án được giữ kín khi còn người đang làm bài."
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",

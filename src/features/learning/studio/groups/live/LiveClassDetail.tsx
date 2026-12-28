@@ -79,6 +79,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
   const [confirm, setConfirm] = useState<Action | null>(null);
   const archive = useArchiveClass(),
     restore = useRestoreClass();
+  const hasVideo = useIsAreaOpen(AREA_SWITCHES.VIDEO);
   const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const running = confirm === ACTIONS.ARCHIVE ? archive : restore;
   const blockers = ApiError.is(archive.error, CLASS_ERROR_CODES.ARCHIVE_BLOCKED)
@@ -156,7 +157,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
             <ServerClassChallenges classId={teachingClass.id} isReadOnly={Boolean(teachingClass.archived)} />
           )}
           <LiveClassRoster teachingClass={teachingClass} />
-          {isVideoLessonsMocked() ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
+          {isVideoLessonsMocked() || !hasVideo ? null : <LiveClassVideoLessons classId={teachingClass.id} />}
         </div>
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-4 lg:self-start">
           <div id={TOUR_TARGETS.INVITE} className="rounded-card">

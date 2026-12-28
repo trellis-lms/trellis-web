@@ -119,10 +119,11 @@ export function useMyResultCounts() {
   });
 }
 
-export function useMyAssignment(id: string) {
+export function useMyAssignment(id: string, { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: examRoundsKeys.assignment(id),
     queryFn: ({ signal }) => examRoundsApi.myAssignment(id, signal),
+    enabled,
   });
 }
 

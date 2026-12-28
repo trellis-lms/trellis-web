@@ -41,21 +41,26 @@ export function useTeacherStartProgress(
   const isLive = !preview && isAsked;
   // As for the student: what `teacherSteps` drops is neither read nor waited for.
   const needsClasses = !closed.has(AREA_SWITCHES.CLASSES),
-    needsExams = !closed.has(AREA_SWITCHES.EXAMS);
+    needsExams = !closed.has(AREA_SWITCHES.EXAMS),
+    needsLessons = !closed.has(AREA_SWITCHES.VIDEO);
   const exam = useFirstExam(isLive && needsExams);
   const round = useFirstRound(isLive && needsExams);
-  const lessons = useVideoLessonTotals(isLive);
+  const lessons = useVideoLessonTotals(isLive && needsLessons);
   const classes = home?.classes.data;
   if (!isAsked) return undefined;
   if (preview) return sampleProgress(preview);
-  if ((needsClasses && !classes) || (needsExams && (!exam.data || !round.data)) || !lessons.data)
+  if (
+    (needsClasses && !classes) ||
+    (needsExams && (!exam.data || !round.data)) ||
+    (needsLessons && !lessons.data)
+  )
     return undefined;
   return {
     hasClass: (classes?.total ?? 0) > 0,
     hasStudent: (classes?.students ?? 0) > 0,
     hasExam: (exam.data?.items.length ?? 0) > 0,
     hasRound: (round.data?.items.length ?? 0) > 0,
-    hasLesson: lessons.data.lessons > 0,
+    hasLesson: (lessons.data?.lessons ?? 0) > 0,
     classId: classes?.items[0]?.classId,
     examId: exam.data?.items[0]?.id,
   };

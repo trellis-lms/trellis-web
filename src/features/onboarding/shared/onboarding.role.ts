@@ -51,7 +51,7 @@ const STEP_AREAS: Record<TourStepId, readonly AreaSwitch[]> = {
   // The to-do list stays open with exams off, but the step is about taking an exam.
   [STEP.TAKE]: [AREA_SWITCHES.EXAMS],
   [STEP.RESULT]: [AREA_SWITCHES.EXAMS],
-  [STEP.WORDS]: [AREA_SWITCHES.MY_LEARNING],
+  [STEP.WORDS]: [AREA_SWITCHES.MY_LEARNING, AREA_SWITCHES.VIDEO],
 };
 
 /** The role's chain without the steps of switched-off areas. */

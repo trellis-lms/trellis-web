@@ -9,6 +9,7 @@ import {
   useSessionNotice,
 } from "@/entities/auth/auth.notice";
 import { useAppToast } from "@/shared/hooks/useAppToast";
+import { LONG_TOAST_AUTO_HIDE_MS } from "@/shared/constants/toast";
 
 /** One id for this toast: a second copy (another shell mounting, a re-run effect) replaces the first. */
 const TOAST_ID = "session-notice";
@@ -34,7 +35,7 @@ export function SessionNoticeToast() {
     const timer = window.setTimeout(() => {
       if (currentSessionNotice() !== shown) return;
       setSessionNotice(null);
-      toast({ body, uniqueID: TOAST_ID });
+      toast({ body, uniqueID: TOAST_ID, durationMs: LONG_TOAST_AUTO_HIDE_MS });
     });
     return () => window.clearTimeout(timer);
   }, [shown, body, toast]);

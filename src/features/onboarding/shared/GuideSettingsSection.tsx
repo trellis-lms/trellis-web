@@ -1,7 +1,7 @@
 "use client";
 
-import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
-import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useTranslations } from "next-intl";
 import { Heading } from "@astryxdesign/core/Text";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -23,8 +23,8 @@ export function GuideSettingsSection({ user }: { user: AuthUser }) {
     tRoot = useTranslations();
   const { can } = useCan();
   const preferences = useGuidePreferences();
-  // The review guide reads the review totals, which close with My learning.
-  const isReviewOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
+  // The review guide reads the review totals, which close with the review screens.
+  const isReviewOpen = useIsRouteOpen(LEARNING_ROUTES.review);
   const roles = Object.values(GUIDE_ROLES).filter(
     (role) => (role !== GUIDE_ROLES.TEACHER || can(PERMISSIONS.TEACH)) && isOnboardingReleased(role),
   );

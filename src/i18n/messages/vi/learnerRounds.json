@@ -116,7 +116,7 @@
     "statementChosen": "Bạn chọn: {answer}",
     "statementKey": "Đáp án: {answer}",
     "statementSkipped": "Chưa trả lời",
-    "shutParts": "Giáo viên chưa mở: {parts}.",
+    "shutParts": "Hiện chưa được xem: {parts}.",
     "tally": "Tổng hợp theo câu",
     "parts": {
       "score": "điểm",
@@ -139,7 +139,9 @@
     "theirOrder": "Thứ tự học sinh xếp",
     "theirChoice": "Học sinh chọn",
     "theirStatement": "Học sinh chọn: {answer}",
-    "leftBlank": "Học sinh bỏ trống câu này."
+    "leftBlank": "Học sinh bỏ trống câu này.",
+    "keyAfterClose": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đóng đề.",
+    "keyAfterCloseOn": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đề đóng vào {date}."
   },
   "paper": {
     "title": "Làm bài",

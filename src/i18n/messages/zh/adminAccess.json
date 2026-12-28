@@ -1049,7 +1049,13 @@
       "AUTHENTICATE": "身份验证",
       "REFRESH_REPLAY": "重复使用旧会话",
       "PREVIEW_START": "开始预览",
-      "USER_ADMIN": "管理账户"
+      "USER_ADMIN": "管理账户",
+      "AUDIT_ACCESS": "查看审计日志",
+      "DATA_EXPORT": "导出数据",
+      "PLATFORM_ADMIN": "平台管理操作",
+      "CAPTION_SOURCE_ACCESS": "访问字幕来源",
+      "VIDEO_MODERATION": "审核视频",
+      "WORKER_ACCESS": "后台任务访问"
     }
   }
 }

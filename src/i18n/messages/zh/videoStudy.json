@@ -3,10 +3,6 @@
     "libraryTitle": "用 YouTube 视频学习",
     "studyTitle": "视频学习"
   },
-  "disabled": {
-    "title": "视频学习暂未开放",
-    "description": "该功能目前已关闭，请联系管理员开启。"
-  },
   "notFound": {
     "title": "找不到该视频",
     "description": "示例库中没有这个视频。请返回并粘贴链接来查找字幕。"

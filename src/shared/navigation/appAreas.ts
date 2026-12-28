@@ -207,7 +207,9 @@ export const APP_AREAS: readonly AreaDef[] = [
       },
       {
         titleKey: null,
-        items: [{ labelKey: "activity", href: STUDIO_ROUTES.studioActivity, icon: "fileText" }],
+        items: [
+          { labelKey: "activity", href: STUDIO_ROUTES.studioActivity, icon: "fileText", mode: FIXTURE },
+        ],
       },
     ],
   },
@@ -323,6 +325,7 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
 ];
 
 const EXAMS_ONLY = [SWITCH.EXAMS] as const;
+const VIDEO_ONLY = [SWITCH.VIDEO] as const;
 const CLASSES_ONLY = [SWITCH.CLASSES] as const;
 
 /**
@@ -335,11 +338,14 @@ export const SWITCHED_ROUTE_RULES: readonly SwitchRule[] = [
   { prefix: STUDIO_ROUTES.studioCohorts, switches: CLASSES_ONLY },
   // The to-do list also holds video lessons, so only one exam assignment below it is switched.
   { prefix: LEARNING_ROUTES.assignments, switches: EXAMS_ONLY, isBelowOnly: true },
-  { prefix: LEARNING_ROUTES.videoAssignments, switches: [] },
+  { prefix: LEARNING_ROUTES.videoAssignments, switches: VIDEO_ONLY },
+  { prefix: VIDEO_STUDY_ROUTES.library, switches: VIDEO_ONLY },
+  { prefix: STUDIO_ROUTES.studioVideoLessons, switches: VIDEO_ONLY },
+  { prefix: ADMIN_ROUTES.videos, switches: VIDEO_ONLY },
   { prefix: LEARNING_ROUTES.results, switches: EXAMS_ONLY },
   { prefix: LEARNING_ROUTES.practice, switches: EXAMS_ONLY },
   { prefix: LEARNING_ROUTES.liveChallenges, switches: EXAMS_ONLY },
-  { prefix: LEARNING_ROUTES.review, switches: [SWITCH.MY_LEARNING] },
+  { prefix: LEARNING_ROUTES.review, switches: [SWITCH.MY_LEARNING, SWITCH.VIDEO] },
   // The notebook is study made of exam questions.
   { prefix: LEARNING_ROUTES.mistakes, switches: [SWITCH.EXAMS, SWITCH.MY_LEARNING] },
   { prefix: STUDIO_ROUTES.studioAssessments, switches: EXAMS_ONLY },

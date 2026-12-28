@@ -1,6 +1,6 @@
 "use client";
 
-import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 import { isFeatureDisabled } from "@/shared/api/apiError";
@@ -41,7 +41,7 @@ export function useAuthMethods() {
 export function useFeatureFlag(key: FeatureFlagKey) {
   const { data } = useAppConfig(Number.POSITIVE_INFINITY);
   const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);
-  return (key !== "videoStudy" || RELEASE_FEATURES.video) && (data?.featureFlags ?? cached)[key];
+  return (data?.featureFlags ?? cached)[key];
 }
 
 /**
@@ -55,6 +55,14 @@ export function useAreaSwitches() {
     closed: closedAreasOf(data?.featureFlags ?? (isError ? undefined : cached)),
     isAnswered: data !== undefined || isError || failureCount > 0,
   };
+}
+
+/**
+ * Whether a link may lead to `href`: released in this build and in no area that is closed. What a
+ * screen that is not a menu (header, footer, home, a button) asks before it offers a way in.
+ */
+export function useIsRouteOpen(href: string) {
+  return isRouteOpen(href, useAreaSwitches().closed);
 }
 
 /** Whether one product area is open, for the parts of another area's screen that belong to it. */

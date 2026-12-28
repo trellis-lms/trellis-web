@@ -1,42 +1,47 @@
+import type { components } from "@/shared/api/generated/openapi";
+
 /**
- * Feature flags the server sends in `GET /api/app-config`. Typed, so a misspelt flag is a
- * compile error (DataHub's hook takes a plain string).
- *
- * Every default is the safe value: what the UI shows before config arrives, when the request
- * fails, and for a flag an older backend does not know. Review the flag-off branch as carefully
- * as the flag-on branch.
+ * Feature flags the server sends in `GET /api/app-config`, typed by the contract, so a flag the backend
+ * does not have is a compile error here, in every reader and in the mock.
  */
-export type FeatureFlags = {
-  /** Sample: search box on the notification list. */
-  notificationSearch: boolean;
-  /** YouTube transcript study (/video). Mock-only until the backend contract lands. */
-  videoStudy: boolean;
-  /** Server switches for whole product areas: an area is closed only by an explicit `false`. */
-  classes: boolean;
-  exams: boolean;
-  myLearning: boolean;
-};
+export type FeatureFlags = components["schemas"]["ClientFeatureFlags"];
 export type FeatureFlagKey = keyof FeatureFlags;
 
 export const AREA_SWITCHES = {
   CLASSES: "classes",
   EXAMS: "exams",
   MY_LEARNING: "myLearning",
+  VIDEO: "videoTranscripts",
 } as const satisfies Record<string, FeatureFlagKey>;
 export type AreaSwitch = (typeof AREA_SWITCHES)[keyof typeof AREA_SWITCHES];
 
+/**
+ * The safe values: what the UI shows before config arrives and when the request fails.
+ * `guestExamLinks` is acted on by the server alone. `classes`, `exams` and `myLearning` switch whole
+ * product areas off; `videoTranscripts` releases video study, video lessons and the review cards.
+ */
 export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   notificationSearch: false,
-  // On outside production so the mock is reachable without a config round trip; off in a real build.
-  videoStudy: process.env.NODE_ENV !== "production",
+  guestExamLinks: false,
   classes: true,
   exams: true,
   myLearning: true,
+  videoTranscripts: false,
 };
 
-/** The areas these flags close. No flags (not known, or the request failed) closes nothing. */
+/** Areas not yet released: unlike the other switches, only an explicit `true` opens them. */
+const RELEASE_SWITCHES: ReadonlySet<AreaSwitch> = new Set([AREA_SWITCHES.VIDEO]);
+
+/**
+ * The areas these flags close. No flags (not known, or the request failed) closes the unreleased
+ * areas only.
+ */
 export function closedAreasOf(flags: Partial<FeatureFlags> | undefined): ReadonlySet<AreaSwitch> {
-  return new Set(Object.values(AREA_SWITCHES).filter((key) => flags?.[key] === false));
+  return new Set(
+    Object.values(AREA_SWITCHES).filter((key) =>
+      RELEASE_SWITCHES.has(key) ? flags?.[key] !== true : flags?.[key] === false,
+    ),
+  );
 }
 
 export const FEATURE_FLAGS_STORAGE_KEY = "trellis.featureFlags";

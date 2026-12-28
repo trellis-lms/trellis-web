@@ -1,4 +1,5 @@
 "use client";
+import { effectiveRelease, isRoundClosed } from "@/entities/examRounds/examRounds.release";
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -7,7 +8,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { RELEASE_CHANNELS, RELEASE_RULES } from "@/entities/examRounds/examRounds.constants";
 import { useReleaseResults, useRound } from "@/entities/examRounds/examRounds.queries";
-import type { ReleaseChoice } from "@/entities/examRounds/examRounds.types";
+import type { ReleaseChannel, ReleaseChoice, ReleaseRule } from "@/entities/examRounds/examRounds.types";
 import { seatKeyOf } from "@/entities/examRounds/examRounds.utils";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
@@ -44,6 +45,13 @@ export function ReleaseDialog({
   const [skipped, setSkipped] = useState<readonly string[]>([]);
   const chosen = papers.filter((paper) => !skipped.includes(seatKeyOf(paper)));
   const rules = round.data?.settings.release;
+  const effective = (rule: ReleaseRule, channel: ReleaseChannel) =>
+    round.data
+      ? effectiveRelease(rule, channel, {
+          mode: round.data.settings.mode,
+          isClosed: isRoundClosed(round.data.state),
+        })
+      : rule;
   const opensNothing =
     rules &&
     RELEASE_CHANNELS.every((channel) => (rules[channel] ?? RELEASE_RULES.NEVER) === RELEASE_RULES.NEVER);
@@ -125,7 +133,9 @@ export function ReleaseDialog({
               {RELEASE_CHANNELS.map((channel) => (
                 <div key={channel} className="flex min-w-0 flex-wrap gap-x-2">
                   <dt className="text-fg-muted">{t(`channels.${channel}`)}</dt>
-                  <dd className="font-medium">{t(`release.${rules[channel] ?? RELEASE_RULES.NEVER}`)}</dd>
+                  <dd className="font-medium">
+                    {t(`release.${effective(rules[channel] ?? RELEASE_RULES.NEVER, channel)}`)}
+                  </dd>
                 </div>
               ))}
             </dl>

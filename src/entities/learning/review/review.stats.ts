@@ -171,7 +171,7 @@ export function reviewDecks(
     const deck = decks.get(card.deckId) ?? {
       id: card.deckId,
       kind,
-      title: kind === DECK_KINDS.VIDEO ? (card.sentence?.videoTitle ?? null) : (lesson?.title ?? null),
+      title: kind === DECK_KINDS.VIDEO ? card.sentence?.videoTitle || null : (lesson?.title ?? null),
       due: 0,
       fresh: 0,
       total: 0,

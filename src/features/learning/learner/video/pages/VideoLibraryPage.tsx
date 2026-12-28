@@ -10,7 +10,6 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { fieldError } from "@/shared/lib/formStatus";
@@ -40,17 +39,7 @@ import {
   type LibraryVideo,
 } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
-import {
-  Bookmark,
-  Check,
-  CircleCheck,
-  Link2,
-  Mic,
-  PenLine,
-  Play,
-  Sparkles,
-  VideoOff,
-} from "@/ui/icons/lucide";
+import { Bookmark, Check, CircleCheck, Link2, Mic, PenLine, Play, Sparkles } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TintCard } from "@/ui/card/TintCard";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
@@ -132,7 +121,6 @@ export function VideoLibraryPage() {
   const capabilities = useStudyCapabilities();
   const canListen = capabilities.listening === LISTENING_SOURCES.TAB_AUDIO;
   const needsComputer = needsHostedCaptions(capabilities);
-  const isEnabled = useFeatureFlag("videoStudy");
   const [link, setLink] = useState("");
   const [inputError, setInputError] = useState<string | undefined>(undefined);
   const [language, setLanguage] = useState<CaptureLanguage>(CAPTURE_LANGUAGES[0]);
@@ -162,19 +150,6 @@ export function VideoLibraryPage() {
     ? getApiErrorMessage(apiError, tAll, { codeMessages: TRANSCRIPT_REQUEST_ERROR_MESSAGES })
     : undefined;
   const selectedTrackId = trackId || (readyVideo ? (studyTracksOf(readyVideo)[0]?.id ?? "") : "");
-
-  if (!isEnabled) {
-    return (
-      <section className="py-16">
-        <EmptyState
-          headingLevel={1}
-          icon={<Icon icon={VideoOff} size="lg" />}
-          title={t("disabled.title")}
-          description={t("disabled.description")}
-        />
-      </section>
-    );
-  }
 
   function submit(rawInput: string) {
     const trimmed = rawInput.trim();

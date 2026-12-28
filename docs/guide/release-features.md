@@ -24,6 +24,10 @@ Production always disables the in-browser mock backend, even when `NEXT_PUBLIC_M
 
 ## Manual checks
 
+Before building, run `npm run contracts:deployed -- <backend commit that is deployed>` with the backend
+checkout alongside (or in `TRELLIS_BACKEND_DIR`). It must pass: a web ahead of or behind the deployed
+backend can wait for a field, flag or permission that never comes, with nothing on screen.
+
 1. Build with all release variables false (VIDEO included) and `NEXT_PUBLIC_MOCK_DOMAINS=false`. Open home in vi/en/zh and check desktop and 375px navigation. Disabled feature links and search UI should be absent.
 2. Request `/en/learn`, `/vi/studio`, `/zh/learn/classes`, `/video`, `/en/admin-preview/ai/providers`, and `/en/learn/results/example.test`. Each should return 404, including direct navigation and refresh.
 3. Sign in and verify account, notifications, admin users and maintenance still work against the configured backend. Follow permissions for the signed-in account.

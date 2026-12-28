@@ -1,4 +1,6 @@
 "use client";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
 import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
@@ -102,7 +104,8 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
   const { closed } = useAreaSwitches();
   const hasExams = !closed.has(AREA_SWITCHES.EXAMS),
     hasClasses = !closed.has(AREA_SWITCHES.CLASSES),
-    hasStudy = !closed.has(AREA_SWITCHES.MY_LEARNING);
+    hasStudy = isRouteOpen(LEARNING_ROUTES.review, closed),
+    hasVideo = isRouteOpen(VIDEO_STUDY_ROUTES.library, closed);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -173,11 +176,12 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
             </section>
           ) : null}
 
-          <HomeVideosSection videos={home.videos.data} onRetry={onRetry} />
+          {hasVideo ? <HomeVideosSection videos={home.videos.data} onRetry={onRetry} /> : null}
         </div>
 
         <aside className="flex min-w-0 flex-col gap-4">
-          <HomeStudyToday home={home} onRetry={onRetry} hasStudy={hasStudy} />
+          {/* The minutes, streak and cards are all counted by video study. */}
+          {hasVideo ? <HomeStudyToday home={home} onRetry={onRetry} hasStudy={hasStudy} /> : null}
           {hasClasses ? (
             <section className="space-y-3 rounded-card border border-border bg-surface p-5">
               <span className="flex items-center justify-between gap-2">

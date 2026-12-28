@@ -60,7 +60,8 @@
       "ownSet": "Open practice set",
       "video": "Open video"
     },
-    "retry": "{count, plural, one {Practise # question again} other {Practise # questions again}}"
+    "retry": "{count, plural, one {Practise # question again} other {Practise # questions again}}",
+    "untitledVideo": "Untitled video"
   },
   "row": {
     "fixed": "Corrected",

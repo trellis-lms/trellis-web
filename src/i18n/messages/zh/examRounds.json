@@ -61,7 +61,8 @@
     "NEVER": "从不公开",
     "FINAL": "评分完成后",
     "CLOSED": "截止后",
-    "THRESHOLD": "达到分数线后"
+    "THRESHOLD": "达到分数线后",
+    "THRESHOLD_CLOSED": "达到分数线且截止后"
   },
   "channels": {
     "score": "分数",
@@ -142,7 +143,8 @@
     "linkOnly": "仅通过链接",
     "linkOnlyNote": "不关联班级：任何拿到公开链接的人都能作答，可登录或以访客身份。布置后链接即开启，可在该次布置的“分享链接”中复制。",
     "pickClasses": "请至少选择一个班级。",
-    "pickStudents": "请至少选择一名学生。"
+    "pickStudents": "请至少选择一名学生。",
+    "heldInExam": "考试中此项开放时间：{rule}。只要还有人可能在作答，答案就保持关闭。"
   },
   "problems": {
     "REQUIRED": "必填。",

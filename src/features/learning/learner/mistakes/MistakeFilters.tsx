@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useOriginTitle } from "./useOriginTitle";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { MISTAKE_SORTS } from "@/entities/learning/mistakes/mistakes.constants";
@@ -22,10 +23,11 @@ export function MistakeFilters({ filters, chosen }: Props) {
   const t = useTranslations("mistakes.filters"),
     tSorts = useTranslations("mistakes.sorts");
   const { query } = filters;
+  const originTitle = useOriginTitle();
   const origins = useMistakeOrigins(query.source).data ?? [];
-  const options = origins.map(({ key, title }) => ({ value: key, label: title }));
+  const options = origins.map(({ key, title }) => ({ value: key, label: originTitle(title) }));
   if (query.origin && !options.some((option) => option.value === query.origin))
-    options.push({ value: query.origin, label: chosen?.title ?? t("chosenOrigin") });
+    options.push({ value: query.origin, label: chosen ? originTitle(chosen.title) : t("chosenOrigin") });
   const activeCount = (query.origin ? 1 : 0) + (query.sort === MISTAKE_SORTS.RECENT ? 0 : 1);
   const fields = (
     <>
@@ -48,8 +50,8 @@ export function MistakeFilters({ filters, chosen }: Props) {
     </>
   );
   return (
-    <div className="flex min-w-0 flex-col gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-      <div className="min-w-0 sm:col-span-2">
+    <div className="flex min-w-0 flex-col gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_minmax(0,13rem)]">
+      <div className="min-w-0 sm:col-span-2 lg:col-span-1">
         <TextInput
           type="search"
           label={t("search")}

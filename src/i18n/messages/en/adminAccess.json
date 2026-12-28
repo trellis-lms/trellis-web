@@ -1049,7 +1049,13 @@
       "AUTHENTICATE": "Check sign-in",
       "REFRESH_REPLAY": "Reuse of an old sign-in",
       "PREVIEW_START": "Start a preview",
-      "USER_ADMIN": "Manage an account"
+      "USER_ADMIN": "Manage an account",
+      "AUDIT_ACCESS": "View the audit log",
+      "DATA_EXPORT": "Export data",
+      "PLATFORM_ADMIN": "Platform administration",
+      "CAPTION_SOURCE_ACCESS": "Use a caption source",
+      "VIDEO_MODERATION": "Moderate a video",
+      "WORKER_ACCESS": "Background worker call"
     }
   }
 }

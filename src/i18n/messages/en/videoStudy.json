@@ -3,10 +3,6 @@
     "libraryTitle": "Study from a YouTube video",
     "studyTitle": "Study a video"
   },
-  "disabled": {
-    "title": "Video study is not available",
-    "description": "This feature is switched off for now. Ask an administrator to turn it on."
-  },
   "notFound": {
     "title": "Video not found",
     "description": "This video is not in the sample library. Go back and paste its link to look for captions."

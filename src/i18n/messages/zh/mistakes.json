@@ -60,7 +60,8 @@
       "ownSet": "打开复习题",
       "video": "打开视频"
     },
-    "retry": "重做 {count} 题"
+    "retry": "重做 {count} 题",
+    "untitledVideo": "无标题视频"
   },
   "row": {
     "fixed": "已订正",

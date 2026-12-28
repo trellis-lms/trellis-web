@@ -1,7 +1,7 @@
 "use client";
 
-import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
-import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useCallback } from "react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMe } from "@/entities/auth/auth.queries";
@@ -168,7 +168,7 @@ export function useReviewCard(id: string) {
 
 export function useReviewTotals(isEnabled = true) {
   const userId = useLearnerKey();
-  const isOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
+  const isOpen = useIsRouteOpen(LEARNING_ROUTES.review);
   return useQuery({
     queryKey: reviewKeys.totals(userId),
     queryFn: ({ signal }) => reviewApi.totals(signal),
@@ -207,7 +207,7 @@ export function useReviewForecast(days: number = FORECAST_DAYS, isEnabled = true
 export function useReviewProgress(isEnabled = true) {
   const userId = useLearnerKey();
   // Also read from the practice screens, which stay open while My learning is off.
-  const isOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
+  const isOpen = useIsRouteOpen(LEARNING_ROUTES.review);
   return useQuery({
     queryKey: reviewKeys.progress(userId),
     queryFn: ({ signal }) => reviewApi.progress(signal),
@@ -252,8 +252,8 @@ export function useReviewDayDue(day: string, isEnabled: boolean) {
 /** What the learner saved from one video: the marks on its words and its sentence cards. */
 export function useVideoSaved(videoId: string, isEnabled = true) {
   const userId = useLearnerKey();
-  // Video pages have no switch of their own, but what they save belongs to My learning.
-  const isOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
+  // What a video saves are review cards, closed with the review screens.
+  const isOpen = useIsRouteOpen(LEARNING_ROUTES.review);
   return useQuery({
     queryKey: reviewKeys.videoSaved(userId, videoId),
     queryFn: ({ signal }) => reviewApi.videoSaved(videoId, signal),

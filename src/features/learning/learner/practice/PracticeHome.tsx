@@ -1,7 +1,6 @@
 "use client";
 
-import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
-import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
@@ -55,7 +54,7 @@ export function PracticeHome() {
   const pager = useCursorPages(sets, needle);
   const summary = usePracticeSummary();
   const progress = useReviewProgress();
-  const isStudyOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
+  const isStudyOpen = useIsRouteOpen(LEARNING_ROUTES.review);
 
   const header = (
     <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
@@ -116,7 +115,7 @@ export function PracticeHome() {
         value: progress.data ? String(progress.data.streak) : NO_VALUE,
       },
     ] as const;
-    // The streak is part of My learning.
+    // The streak comes with the review cards.
     const shownStats = stats.filter((stat) => isStudyOpen || stat.key !== "streak");
     let list;
     if (sets.isError) list = failure(sets.error, () => void sets.refetch());

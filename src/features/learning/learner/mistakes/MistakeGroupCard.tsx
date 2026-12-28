@@ -13,6 +13,7 @@ import { IconTile } from "@/ui/primitives/IconTile";
 import { useSessionLink } from "../review/shared/useSessionLink";
 import { MistakeRow } from "./MistakeRow";
 import { originHref, SOURCE_LOOK } from "./mistakes.ui";
+import { useOriginTitle } from "./useOriginTitle";
 
 /** The misses of one paper, video or set, with the way back to it and a retry of just these. */
 export function MistakeGroupCard({ group, now }: { group: MistakeGroup; now: Date }) {
@@ -21,19 +22,20 @@ export function MistakeGroupCard({ group, now }: { group: MistakeGroup; now: Dat
     linkBack = useReturnLink(),
     sessionLink = useSessionLink();
   const { origin, entries } = group;
+  const title = useOriginTitle()(origin.title);
   const look = SOURCE_LOOK[origin.source];
   const open = entries.filter((entry) => entry.state === MISTAKE_STATES.OPEN).length;
   const href = originHref(origin);
   return (
     <section
-      aria-label={origin.title}
+      aria-label={title}
       className="min-w-0 overflow-hidden rounded-card border border-border bg-surface"
     >
       <header className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
         <div className="flex min-w-0 flex-1 basis-60 items-center gap-3">
           <IconTile icon={look.icon} className={look.tile} />
           <div className="min-w-0">
-            <h2 className="font-semibold break-words">{origin.title}</h2>
+            <h2 className="font-semibold break-words">{title}</h2>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
               {[tSources(origin.source), origin.note].filter(Boolean).join(" · ")}
               {origin.isFormerClass ? <Badge variant="neutral" label={t("formerClass")} /> : null}

@@ -191,6 +191,15 @@ The version this app is written against is in `scripts/contracts.json`, checked 
   `as const` objects, so a contract change breaks the build instead of drifting. Mocks use the same
   types.
 
+`contracts:check` also runs `scripts/check-backend-names.mjs`: every permission, problem code,
+feature flag and `/api/` path written in `src/` must be one the pinned backend contract lists. It
+reads problem codes from `ErrorMessageMap` objects, `*_ERRORS`, `*_ERROR_CODES`,
+`*_ERROR_MESSAGES` and `*_CODE` constants and `ApiError.is`, so declare them there. A pin too old to
+list a kind of name prints `NOT CHECKED` for it.
+
+Before a release, `npm run contracts:deployed -- <backend commit that is deployed>` fails when the
+REST contract there is not the pinned one, and says which side is behind.
+
 Before changing contract wiring or publishing the package, read
 [API contracts](docs/guide/how-to-add.md#api-contracts-decision-t22).
 
@@ -258,6 +267,10 @@ constants as the app, never bare literals. Sample accounts: `mocks/auth.seed.ts`
 - Hooks in `shared/hooks/`: `useDebouncedCallback` (debounce only the expensive part),
   `useStableValue`, `useLatest`, `usePagination` / `useUrlPagination` (needs `<Suspense>`),
   `useAttemptKey`, `useFeatureFlag(key)` (typed keys, safe defaults, localStorage cache).
+- **Server flags** (`shared/lib/featureFlags.ts`, `GET /api/app-config`): a new flag starts in the backend
+  contract. A feature is done only when it was opened in a production build, without mocks, against the real
+  backend. A change to flags, navigation or routes is merged only after the navigation smoke passed
+  (`e2e/tests/release/navigation-smoke.spec.ts`).
 - Gate UI with `useCan().can(PERMISSIONS.X)` or `<RequirePermission>`. Hiding is not authorization.
 - `"use client"` only where browser APIs or hooks require it. Pages stay server components.
 

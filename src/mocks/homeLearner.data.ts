@@ -18,7 +18,11 @@ import {
 } from "@/entities/learning/assessment/learnerRounds.selectors";
 import type { LearnerHome, LearnerHomeResult } from "@/entities/learning/home/home.types";
 import { learnerMemberId } from "@/entities/learning/preview/learnerPreview.constants";
-import { DAILY_GOAL_MINUTES, REVIEW_STATES } from "@/entities/learning/review/review.constants";
+import {
+  DAILY_GOAL_MINUTES,
+  REVIEW_CARD_TYPES,
+  REVIEW_STATES,
+} from "@/entities/learning/review/review.constants";
 import {
   dayQueue,
   learnerCards,
@@ -174,9 +178,11 @@ export function mockLearnerHome(snapshot: InstructorPreviewSnapshot | null, user
       return {
         due: due.length,
         learned: learnerCards(model, memberId).filter((card) => card.state === REVIEW_STATES.REVIEW).length,
-        next: due
-          .slice(0, DUE_CARDS_LIMIT)
-          .map((card) => ({ id: card.id, cardType: card.cardType, text: card.surface })),
+        next: due.slice(0, DUE_CARDS_LIMIT).map((card) => ({
+          id: card.id,
+          cardType: card.cardType === REVIEW_CARD_TYPES.SENTENCE ? "SENTENCE" : "WORD",
+          text: card.surface,
+        })),
       };
     }),
     streak: read((model, now) => ({

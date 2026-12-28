@@ -1,5 +1,8 @@
 "use client";
 
+import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
 import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { useLearnerHome } from "@/entities/learning/home/home.queries";
@@ -39,19 +42,20 @@ export function useStudentStartProgress(
   const isLive = !preview && isAsked;
   // A step of a switched-off area is dropped by `studentSteps`, so nothing of it is read or waited for.
   const needsClasses = !closed.has(AREA_SWITCHES.CLASSES),
-    needsCards = !closed.has(AREA_SWITCHES.MY_LEARNING),
-    needsPractice = !closed.has(AREA_SWITCHES.EXAMS);
+    needsCards = isRouteOpen(LEARNING_ROUTES.review, closed),
+    needsPractice = !closed.has(AREA_SWITCHES.EXAMS),
+    needsVideo = isRouteOpen(VIDEO_STUDY_ROUTES.library, closed);
   const cards = useReviewTotals(isLive && needsCards);
   const practice = usePracticeSummary(isLive && needsPractice);
   const classes = home?.classes.data,
     videos = home?.videos.data;
   if (!isAsked) return undefined;
   if (preview) return sampleProgress(preview, classes?.total ?? 0);
-  if (!videos || (needsClasses && !classes) || (needsCards && !cards.data)) return undefined;
+  if ((needsVideo && !videos) || (needsClasses && !classes) || (needsCards && !cards.data)) return undefined;
   if (needsPractice && !practice.data) return undefined;
   return {
     hasClass: (classes?.total ?? 0) > 0,
-    hasVideo: Boolean(videos.continueWatching) || videos.recent.length > 0,
+    hasVideo: Boolean(videos?.continueWatching) || (videos?.recent.length ?? 0) > 0,
     hasWords: (cards.data?.total ?? 0) > 0,
     hasPracticeSet: (practice.data?.sets ?? 0) > 0,
   };

@@ -1,4 +1,6 @@
 "use client";
+import type { ReleaseChannel } from "@/entities/examRounds/examRounds.types";
+import { effectiveRelease } from "@/entities/examRounds/examRounds.release";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
@@ -75,6 +77,7 @@ export function RoundSettingsFields({
   exam,
   knownClasses,
   knownStudents,
+  isRoundClosed = false,
 }: {
   form: RoundForm;
   onChange: (next: Partial<RoundForm>) => void;
@@ -87,6 +90,8 @@ export function RoundSettingsFields({
   exam?: ReactNode;
   knownClasses?: AudienceProps["knownClasses"];
   knownStudents?: AudienceProps["knownStudents"];
+  /** A closed round holds nothing back any more. */
+  isRoundClosed?: boolean;
 }) {
   const t = useTranslations("examRounds"),
     readOnly = locks.isReadOnly;
@@ -101,6 +106,12 @@ export function RoundSettingsFields({
       ? t(isEmptyPick(problems.studentIds) ? "form.pickStudents" : `problems.${problems.studentIds}`)
       : undefined;
   const usesThreshold = RELEASE_CHANNELS.some((channel) => form.release[channel] === RELEASE_RULES.THRESHOLD);
+  // Said under a rule that will not do what its words say while the exam runs.
+  const heldNote = (channel: ReleaseChannel) => {
+    const chosen = form.release[channel];
+    const real = effectiveRelease(chosen, channel, { mode: form.mode, isClosed: isRoundClosed });
+    return real === chosen ? undefined : t("form.heldInExam", { rule: t(`release.${real}`) });
+  };
   const time = (key: "opensAt" | "closesAt" | "dueAt", isDisabled: boolean) => (
     <DateTimeInput
       label={t(`form.${key}`)}
@@ -263,6 +274,7 @@ export function RoundSettingsFields({
             <Selector
               key={channel}
               label={t(`channels.${channel}`)}
+              description={heldNote(channel)}
               value={form.release[channel]}
               isDisabled={readOnly}
               onChange={(value) => {

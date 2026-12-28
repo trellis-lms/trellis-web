@@ -1,12 +1,13 @@
 "use client";
 
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import type { ReactNode } from "react";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { cn } from "@/ui/lib/cn";
 
 /**
- * The bands right after the video showcase. The showcase (surface) is there only while `videoStudy` is
- * on, so these bands read the same flag to keep backgrounds alternating either way. The `first` band
+ * The bands right after the video showcase. The showcase (surface) is there only while video study is
+ * open, so these bands read the same flag to keep backgrounds alternating either way. The `first` band
  * is canvas after the showcase and surface straight after the canvas journey; the `second` one, which
  * follows it, takes the other tone.
  */
@@ -21,7 +22,7 @@ export function AfterShowcaseBand({
   position?: AfterShowcasePosition;
   labelledBy?: string;
 }) {
-  const isShowcaseShown = useFeatureFlag("videoStudy");
+  const isShowcaseShown = useIsRouteOpen(VIDEO_STUDY_ROUTES.library);
   const isCanvas = isShowcaseShown === (position === "first");
   return (
     <section

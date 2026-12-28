@@ -1,7 +1,10 @@
 "use client";
 
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useOriginTitle } from "./useOriginTitle";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -31,9 +34,11 @@ export function MistakeRow({ entry, now }: { entry: Mistake; now: Date }) {
     locale = useLocale() as Locale,
     sessionLink = useSessionLink();
   const [isShown, setShown] = useState(false);
+  const hasVideo = useIsRouteOpen(VIDEO_STUDY_ROUTES.library);
   const isFixed = entry.state === MISTAKE_STATES.FIXED;
   const isVideo = entry.source === MISTAKE_SOURCES.VIDEO;
-  const elsewhere = entry.origins.slice(1).map((origin) => origin.title);
+  const originTitle = useOriginTitle();
+  const elsewhere = entry.origins.slice(1).map((origin) => originTitle(origin.title));
   const typed = isVideo && entry.answer?.kind === MISTAKE_ANSWER_KINDS.TEXT ? entry.answer.text : null;
   return (
     <li className="grid min-w-0 gap-3 px-4 py-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-6">
@@ -105,7 +110,7 @@ export function MistakeRow({ entry, now }: { entry: Mistake; now: Date }) {
           <p className="text-xs text-fg-muted">{t("alsoIn", { names: formatList(elsewhere, locale) })}</p>
         ) : null}
       </div>
-      <div className="flex flex-wrap items-start gap-2 lg:w-44 lg:flex-col lg:items-stretch">
+      <div className="flex flex-wrap items-start gap-2 lg:min-w-44 lg:flex-col lg:items-stretch">
         <Button
           size="sm"
           variant="secondary"
@@ -121,7 +126,7 @@ export function MistakeRow({ entry, now }: { entry: Mistake; now: Date }) {
           icon={<Icon icon={isShown ? EyeOff : Eye} size="sm" />}
           onClick={() => setShown(!isShown)}
         />
-        {isVideo ? (
+        {isVideo && hasVideo ? (
           <Button
             size="sm"
             variant="ghost"

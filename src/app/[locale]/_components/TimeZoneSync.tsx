@@ -1,5 +1,7 @@
 "use client";
 
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useEffect, useRef } from "react";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
@@ -16,7 +18,9 @@ import { detectTimeZone } from "@/shared/lib/timeZone";
  * Mounted once for everything behind sign-in. Only who may study has a zone stored on the server.
  */
 export function TimeZoneSync() {
-  return useCan().can(PERMISSIONS.VIDEO_STUDY_USE) ? <TimeZoneAdoption /> : null;
+  // The zone is stored with video study, which answers only while that is open.
+  const isOpen = useIsRouteOpen(VIDEO_STUDY_ROUTES.library);
+  return useCan().can(PERMISSIONS.VIDEO_STUDY_USE) && isOpen ? <TimeZoneAdoption /> : null;
 }
 
 /**
