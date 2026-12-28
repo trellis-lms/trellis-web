@@ -22,7 +22,20 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    // The release path's main loop once more on a phone-sized screen.
+    ...(REAL_BACKEND
+      ? [
+          {
+            name: "phone-375",
+            testMatch: "**/release/*.spec.ts",
+            grep: /@phone/,
+            use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 }, hasTouch: true },
+          },
+        ]
+      : []),
+  ],
   // Against the dev server with the in-browser mock backend, unless E2E_BASE_URL points elsewhere.
   webServer: process.env.E2E_BASE_URL
     ? undefined
