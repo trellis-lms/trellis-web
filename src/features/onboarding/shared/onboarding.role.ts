@@ -1,4 +1,6 @@
 import { GUIDE_ROLES, type GuideRole } from "@/entities/guides/guides.constants";
+import { TOUR_CHAINS, TOUR_STEP_IDS as STEP, type TourStepId } from "./onboarding.constants";
+import { AREA_SWITCHES, type AreaSwitch } from "@/shared/lib/featureFlags";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
@@ -36,6 +38,26 @@ export function guideRole(pathname: string, context: NavContext): GuideRole | nu
   const enterable = enterableAreas(context).map((area) => area.id);
   const fallback = GUIDED_AREAS.find((id) => enterable.includes(id));
   return roleOfPath(pathname) ?? (fallback && AREA_ROLES[fallback]) ?? null;
+}
+
+/** The switched areas each step needs: without any one of them the step cannot be done. */
+const STEP_AREAS: Record<TourStepId, readonly AreaSwitch[]> = {
+  [STEP.CLASS]: [AREA_SWITCHES.CLASSES],
+  [STEP.INVITE]: [AREA_SWITCHES.CLASSES],
+  [STEP.EXAM]: [AREA_SWITCHES.EXAMS],
+  [STEP.ASSIGN]: [AREA_SWITCHES.CLASSES, AREA_SWITCHES.EXAMS],
+  [STEP.GRADE]: [AREA_SWITCHES.EXAMS],
+  [STEP.JOIN]: [AREA_SWITCHES.CLASSES],
+  // The to-do list stays open with exams off, but the step is about taking an exam.
+  [STEP.TAKE]: [AREA_SWITCHES.EXAMS],
+  [STEP.RESULT]: [AREA_SWITCHES.EXAMS],
+  [STEP.WORDS]: [AREA_SWITCHES.MY_LEARNING],
+};
+
+/** The role's chain without the steps of switched-off areas. */
+export function openTourChain(role: GuideRole, closed: ReadonlySet<AreaSwitch>): readonly TourStepId[] {
+  const chain: readonly TourStepId[] = TOUR_CHAINS[role];
+  return chain.filter((id) => !STEP_AREAS[id].some((area) => closed.has(area)));
 }
 
 /** No introduction to screens that are not released. */

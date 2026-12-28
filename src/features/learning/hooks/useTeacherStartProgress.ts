@@ -1,5 +1,7 @@
 "use client";
 
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { useFirstRound } from "@/entities/examRounds/examRounds.queries";
 import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
 import { useTeacherHome } from "@/entities/learning/home/home.queries";
@@ -35,22 +37,27 @@ export function useTeacherStartProgress(
   isAsked: boolean,
 ): TeacherProgress | undefined {
   const preview = useOptionalInstructorPreview();
+  const { closed } = useAreaSwitches();
   const isLive = !preview && isAsked;
-  const exam = useFirstExam(isLive);
-  const round = useFirstRound(isLive);
+  // As for the student: what `teacherSteps` drops is neither read nor waited for.
+  const needsClasses = !closed.has(AREA_SWITCHES.CLASSES),
+    needsExams = !closed.has(AREA_SWITCHES.EXAMS);
+  const exam = useFirstExam(isLive && needsExams);
+  const round = useFirstRound(isLive && needsExams);
   const lessons = useVideoLessonTotals(isLive);
   const classes = home?.classes.data;
   if (!isAsked) return undefined;
   if (preview) return sampleProgress(preview);
-  if (!classes || !exam.data || !round.data || !lessons.data) return undefined;
+  if ((needsClasses && !classes) || (needsExams && (!exam.data || !round.data)) || !lessons.data)
+    return undefined;
   return {
-    hasClass: (classes.total ?? 0) > 0,
-    hasStudent: (classes.students ?? 0) > 0,
-    hasExam: exam.data.items.length > 0,
-    hasRound: round.data.items.length > 0,
+    hasClass: (classes?.total ?? 0) > 0,
+    hasStudent: (classes?.students ?? 0) > 0,
+    hasExam: (exam.data?.items.length ?? 0) > 0,
+    hasRound: (round.data?.items.length ?? 0) > 0,
     hasLesson: lessons.data.lessons > 0,
-    classId: classes.items[0]?.classId,
-    examId: exam.data.items[0]?.id,
+    classId: classes?.items[0]?.classId,
+    examId: exam.data?.items[0]?.id,
   };
 }
 
@@ -58,6 +65,7 @@ export function useTeacherStartProgress(
 export function useIsTeacherStartDone(isAsked: boolean): boolean | undefined {
   const home = useTeacherHome(isAsked);
   const progress = useTeacherStartProgress(home.data, isAsked);
+  const { closed } = useAreaSwitches();
   if (home.isError) return false;
-  return progress && teacherSteps(progress).every((step) => step.done);
+  return progress && teacherSteps(progress, closed).every((step) => step.done);
 }

@@ -1,4 +1,6 @@
 "use client";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useTranslations } from "next-intl";
@@ -26,6 +28,7 @@ import { TrailName } from "@/shared/navigation/TrailName";
 export function StudentClassDetail({ classId, from }: { classId: string; from?: string | undefined }) {
   const t = useTranslations("learnerClasses"),
     { available, classes, memberId, preview } = useStudentClasses();
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.myClasses} />;
   if (!available || !preview)
     return <EmptyState title={t("list.title")} description={t("detail.unavailable")} />;
@@ -68,11 +71,11 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
         </span>
       </header>
 
-      <StudentStatTiles figures={figures} />
+      {isExamsOpen ? <StudentStatTiles figures={figures} /> : null}
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0 space-y-6">
-          <SampleStudentChallenges classId={group.id} memberId={memberId} />
+          {isExamsOpen ? <SampleStudentChallenges classId={group.id} memberId={memberId} /> : null}
           <StudentPostSection>
             <PagedList
               items={postsForStudent(preview.model, memberId).filter((post) => post.classId === group.id)}
@@ -81,7 +84,7 @@ export function StudentClassDetail({ classId, from }: { classId: string; from?: 
               {(page) => <StudentPostList posts={page} />}
             </PagedList>
           </StudentPostSection>
-          <section className="min-w-0 space-y-3">
+          <section hidden={!isExamsOpen} className="min-w-0 space-y-3">
             <h2 className="text-lg font-semibold">{t("detail.examsTitle")}</h2>
             {rounds.length ? (
               <PagedList items={rounds} pageSize={LIST_PAGE_SIZES.ROWS}>

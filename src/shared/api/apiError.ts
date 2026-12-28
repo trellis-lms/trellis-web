@@ -1,3 +1,4 @@
+import { HTTP_STATUS, PLATFORM_ERROR_CODES } from "@/shared/constants/http";
 import type { ApiErrorBody } from "@/shared/types/api.types";
 
 /** `ApiError.code` when the response carried no error body (proxy page, network failure). */
@@ -30,3 +31,12 @@ export class ApiError extends Error {
     return err instanceof ApiError && (code === undefined || err.code === code);
   }
 }
+
+/** The server has switched this feature off. */
+// `boolean` on purpose: an inferred type guard would narrow the caller's error away in the other branch.
+export const isFeatureDisabled = (error: unknown): boolean =>
+  ApiError.is(error, PLATFORM_ERROR_CODES.FEATURE_DISABLED);
+
+/** A 404 that means "there is no such thing", not "the feature is switched off". */
+export const isMissingResource = (error: unknown): boolean =>
+  ApiError.is(error) && error.status === HTTP_STATUS.NOT_FOUND && !isFeatureDisabled(error);

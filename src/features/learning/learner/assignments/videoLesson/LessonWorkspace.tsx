@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -105,8 +107,9 @@ export function LessonWorkspace({
   onWatched,
   onRated,
   onWritten,
-  onToggleWord: toggleWord,
+  onToggleWord,
 }: Props) {
+  const toggleWord = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING) ? onToggleWord : undefined;
   const t = useTranslations("videoLessons.student"),
     tSteps = useTranslations("videoLessons.steps"),
     locale = useLocale() as Locale,

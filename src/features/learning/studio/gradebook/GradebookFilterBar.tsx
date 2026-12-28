@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -37,7 +39,8 @@ export function GradebookFilterBar({
   filters: GradebookFilters;
 } & Pick<ReturnType<typeof useGradebookFilters>, "write" | "clear">) {
   const t = useTranslations("gradebook"),
-    panelId = useId();
+    panelId = useId(),
+    isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const advancedCount = [filters.status, filters.min ?? filters.max, filters.from ?? filters.to].filter(
     (value) => value !== undefined,
   ).length;
@@ -56,12 +59,14 @@ export function GradebookFilterBar({
   };
   const basic = (
     <>
-      <Selector
-        label={t("filters.class")}
-        value={filters.classKey ?? ALL}
-        options={[{ value: ALL, label: t("filters.allClasses") }, ...classes]}
-        onChange={pickClass}
-      />
+      {isClassesOpen ? (
+        <Selector
+          label={t("filters.class")}
+          value={filters.classKey ?? ALL}
+          options={[{ value: ALL, label: t("filters.allClasses") }, ...classes]}
+          onChange={pickClass}
+        />
+      ) : null}
       <Selector
         label={t("filters.exam")}
         value={filters.roundId ?? ALL}

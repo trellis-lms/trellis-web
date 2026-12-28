@@ -7,9 +7,8 @@ import type { ExamAssignment } from "@/entities/examRounds/examRounds.types";
 import { closingTimeOf, isOver } from "@/entities/examRounds/examRounds.utils";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import type { Locale } from "@/i18n/routing";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { viewerTimeZone } from "@/shared/lib/timeZone";
@@ -36,7 +35,7 @@ export function LiveAssignmentDetail({ roundId, from }: { roundId: string; from?
       </div>
     );
   if (!assignment.data) {
-    const isMissing = ApiError.is(assignment.error) && assignment.error.status === HTTP_STATUS.NOT_FOUND;
+    const isMissing = isMissingResource(assignment.error);
     return (
       <div className="space-y-4">
         {back}

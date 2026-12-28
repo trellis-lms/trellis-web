@@ -3,14 +3,15 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useMyClass } from "@/entities/classes/classes.queries";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { isLiveChallengeMocked } from "@/mocks/domains";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ServerStudentChallenges } from "../../liveChallenge/ServerStudentChallenges";
@@ -22,6 +23,7 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
   const t = useTranslations("learnerClasses"),
     tRoot = useTranslations();
   const teachingClass = useMyClass(classId);
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const back = <ReturnButton from={from} fallback={LEARNING_ROUTES.myClasses} />;
 
   if (teachingClass.isPending)
@@ -35,7 +37,7 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
     return (
       <div className="flex min-w-0 flex-col gap-4">
         {back}
-        {ApiError.is(teachingClass.error) && teachingClass.error.status === HTTP_STATUS.NOT_FOUND ? (
+        {isMissingResource(teachingClass.error) ? (
           <EmptyState title={t("detail.notFound")} description={t("detail.notFoundHint")} />
         ) : (
           <ErrorState
@@ -78,7 +80,7 @@ export function LiveStudentClassDetail({ classId, from }: { classId: string; fro
       </header>
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0 space-y-6">
-          {isLiveChallengeMocked() ? null : <ServerStudentChallenges classId={item.id} />}
+          {isLiveChallengeMocked() || !isExamsOpen ? null : <ServerStudentChallenges classId={item.id} />}
           <LiveStudentClassPosts classId={item.id} />
         </div>
         <LiveClassmates classId={item.id} />

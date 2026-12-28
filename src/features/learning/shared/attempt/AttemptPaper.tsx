@@ -23,9 +23,8 @@ import {
 import { useExamClock } from "@/features/learning/shared/assessment/useExamClock";
 import { useExamFocusRecord } from "@/features/learning/shared/assessment/useExamFocusRecord";
 import { useRouter } from "@/i18n/navigation";
-import { ApiError } from "@/shared/api/apiError";
+import { isFeatureDisabled, isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { exitFullScreen } from "@/shared/lib/fullScreen";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -59,7 +58,7 @@ export function AttemptPaper({
   // The paper copies its answers and clock once, so it must not start from a copy kept in the cache.
   const isOpened = Boolean(attempt.data) && attempt.dataUpdatedAt >= mountedAt;
   // Once open, a failed re-read must not unmount the paper: it may hold answers not yet sent.
-  const isLost = ApiError.is(attempt.error) && attempt.error.status === HTTP_STATUS.NOT_FOUND;
+  const isLost = isMissingResource(attempt.error);
   if (attempt.error && (!isOpened || isLost))
     return (
       <AttemptLoadFailure error={attempt.error} backHref={backHref} onRetry={() => void attempt.refetch()} />
@@ -77,6 +76,7 @@ export function AttemptPaper({
       onDone={() => router.replace(receiptHref)}
       backHref={backHref}
       readConflict={deviceConflictOf(attempt.error)}
+      isReadOff={isFeatureDisabled(attempt.error)}
       reread={async () => !(await attempt.refetch()).error}
       isRereading={attempt.isFetching}
     />
@@ -108,7 +108,7 @@ export function AttemptLoadFailure({
     tRoot = useTranslations();
   const { isGuest } = useAttemptTaker();
   const conflict = deviceConflictOf(error);
-  const isMissing = ApiError.is(error) && error.status === HTTP_STATUS.NOT_FOUND;
+  const isMissing = isMissingResource(error);
   if (conflict)
     return (
       <div className="mx-auto w-full max-w-xl p-6">
@@ -142,6 +142,7 @@ function Paper({
   onDone,
   backHref,
   readConflict,
+  isReadOff,
   reread,
   isRereading,
 }: {
@@ -152,6 +153,8 @@ function Paper({
   backHref: string;
   /** The last re-read of the paper was refused for its device. */
   readConflict: DeviceConflictCode | undefined;
+  /** The last re-read of the paper was refused because exams are switched off. */
+  isReadOff: boolean;
   /** Reads the paper again; true when the server answered with it. */
   reread: () => Promise<boolean>;
   isRereading: boolean;
@@ -168,6 +171,11 @@ function Paper({
     if (await reread()) work.resume();
   }
   const handingIn = useRef(false);
+  // Kept from the first refusal until a save gets through: each new try clears the error it came with.
+  const isRefusedOff = isReadOff || isFeatureDisabled(work.error);
+  const [isExamsOff, setExamsOff] = useState(isRefusedOff);
+  if (isRefusedOff && !isExamsOff) setExamsOff(true);
+  else if (!isRefusedOff && isExamsOff && work.phase === SAVE_PHASES.SAVED) setExamsOff(false);
 
   function finish() {
     exitFullScreen();
@@ -183,7 +191,10 @@ function Paper({
     // At the deadline the page keeps asking: the server hands the paper in even if this did not arrive.
     // A device conflict has its own screen.
     else if (!byClock && !deviceConflictOf(work.lastError()))
-      showToast({ tone: TOAST_TONES.ERROR, body: t("handInFailed") });
+      showToast({
+        tone: TOAST_TONES.ERROR,
+        body: isFeatureDisabled(work.lastError()) ? t("errors.examsOff") : t("handInFailed"),
+      });
   }
 
   const onLeaveRecorded = (state: LeaveState) => {
@@ -225,17 +236,20 @@ function Paper({
   // grace, on the next read; ask until it has.
   const askAgain = useEffectEvent(() => void refresh(view.id));
   useEffect(() => {
-    if (!timeUp) return;
+    // With exams off every read is refused; the slower watch of the running paper still asks.
+    if (!timeUp || isExamsOff) return;
     const id = setInterval(() => askAgain(), CLOCK_HAND_IN_POLL_MS);
     return () => clearInterval(id);
-  }, [timeUp]);
+  }, [timeUp, isExamsOff]);
 
   const notes = new Map([...work.replacedIds].map((id) => [id, t("replacedNote")] as const));
   const status = timeUp
     ? { text: t("timeUp"), tone: SAVE_TONES.MUTED }
     : work.phase === SAVE_PHASES.FAILED
       ? {
-          text: getApiErrorMessage(work.error, tRoot, { codeMessages: ATTEMPT_ERROR_MESSAGES }),
+          text: isFeatureDisabled(work.error)
+            ? t("errors.examsOff")
+            : getApiErrorMessage(work.error, tRoot, { codeMessages: ATTEMPT_ERROR_MESSAGES }),
           tone: SAVE_TONES.ERROR,
           isFailing: true,
         }
@@ -268,7 +282,7 @@ function Paper({
       remaining={remaining}
       leaveCount={view.leaveCount ?? 0}
       requireFullScreen={Boolean(view.requireFullScreen)}
-      notice={timeUp ? t("timeUp") : undefined}
+      notice={isExamsOff ? t("examsOff") : timeUp ? t("timeUp") : undefined}
       flagScope={view.id}
       onHandIn={() => void handIn()}
       work={{

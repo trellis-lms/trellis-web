@@ -57,6 +57,7 @@ export const STUDIO_ROUTES = {
   studioCohorts: "/studio/cohorts",
   studioNewCohort: `/studio/cohorts?${NEW_CLASS_PARAM}=1`,
   studioCohort: (id: string) => `/studio/cohorts/${encodeURIComponent(id)}`,
+  studioLiveChallenges: "/studio/live-challenges",
   /** The teacher's control page of a live challenge, and its results afterwards: no app shell. */
   studioLiveChallenge: (id: string) => `/studio/live-challenges/${encodeURIComponent(id)}`,
   /** What the class sees on the projector. */

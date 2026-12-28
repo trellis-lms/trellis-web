@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -24,7 +26,9 @@ export type LessonHeader = VideoLessonDraft & {
 export function LessonHeaderCard({ lesson, onAssign }: { lesson: LessonHeader; onAssign: () => void }) {
   const t = useTranslations("videoLessons.detail"),
     locale = useLocale() as Locale,
-    { open } = useOpenDocument();
+    { open } = useOpenDocument(),
+    // A lesson is given to classes, so there is nothing to give it to while classes are off.
+    isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const facts = [
     ["channel", lesson.channel || (lesson.uploadName ? t("uploaded") : "")],
     ["length", formatClock(lesson.durationSeconds)],
@@ -61,7 +65,7 @@ export function LessonHeaderCard({ lesson, onAssign }: { lesson: LessonHeader; o
                 label={t(lesson.isDraft || lesson.hasUnsavedEdits ? "continueEditing" : "edit")}
                 onClick={() => open(STUDIO_ROUTES.studioEditVideoLesson(lesson.id))}
               />
-              {lesson.isDraft ? null : (
+              {lesson.isDraft || !isClassesOpen ? null : (
                 <Button
                   variant="primary"
                   icon={<Icon icon={Send} size="sm" />}

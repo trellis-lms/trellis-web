@@ -10,8 +10,7 @@ import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { ROUND_AUDIENCES, ROUND_STATES } from "@/entities/examRounds/examRounds.constants";
 import { useOpenRound, useRound } from "@/entities/examRounds/examRounds.queries";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
-import { ApiError } from "@/shared/api/apiError";
-import { HTTP_STATUS } from "@/shared/constants/http";
+import { isMissingResource } from "@/shared/api/apiError";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TrailName } from "@/shared/navigation/TrailName";
@@ -53,7 +52,7 @@ export function LiveRoundPage({ roundId, isSettings }: { roundId: string; isSett
     );
   // A later refetch that fails keeps the screen and the form on it.
   if (!round.data) {
-    const isMissing = ApiError.is(round.error) && round.error.status === HTTP_STATUS.NOT_FOUND;
+    const isMissing = isMissingResource(round.error);
     return (
       <div className="space-y-4">
         {back}

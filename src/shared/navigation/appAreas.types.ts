@@ -1,6 +1,7 @@
 import type shell from "@/i18n/messages/en/shell.json";
 import type { Permission } from "@/entities/auth/auth.constants";
 import type { MockDomain } from "@/mocks/domains";
+import type { AreaSwitch } from "@/shared/lib/featureFlags";
 import type { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
 import type { AREA_IDS, NAV_ICON_KEYS, NAV_MODES } from "./appAreas.constants";
 
@@ -47,6 +48,17 @@ export type RouteRule = {
   feature: ReleaseFeatureKey | null;
   /** The screens below have no backend at all, so they show sample data whatever is mocked. */
   isSampleOnly?: boolean;
+};
+
+/**
+ * A URL prefix whose screens need server switches on (all of them). The longest matching prefix
+ * wins, so a sub-route with an empty list stays open under a switched one.
+ */
+export type SwitchRule = {
+  prefix: string;
+  switches: readonly AreaSwitch[];
+  /** The rule covers what is below the prefix, not the page at the prefix itself. */
+  isBelowOnly?: boolean;
 };
 
 export type AreaDef = {

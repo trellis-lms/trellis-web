@@ -11,14 +11,33 @@ export type FeatureFlags = {
   notificationSearch: boolean;
   /** YouTube transcript study (/video). Mock-only until the backend contract lands. */
   videoStudy: boolean;
+  /** Server switches for whole product areas: an area is closed only by an explicit `false`. */
+  classes: boolean;
+  exams: boolean;
+  myLearning: boolean;
 };
 export type FeatureFlagKey = keyof FeatureFlags;
+
+export const AREA_SWITCHES = {
+  CLASSES: "classes",
+  EXAMS: "exams",
+  MY_LEARNING: "myLearning",
+} as const satisfies Record<string, FeatureFlagKey>;
+export type AreaSwitch = (typeof AREA_SWITCHES)[keyof typeof AREA_SWITCHES];
 
 export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   notificationSearch: false,
   // On outside production so the mock is reachable without a config round trip; off in a real build.
   videoStudy: process.env.NODE_ENV !== "production",
+  classes: true,
+  exams: true,
+  myLearning: true,
 };
+
+/** The areas these flags close. No flags (not known, or the request failed) closes nothing. */
+export function closedAreasOf(flags: Partial<FeatureFlags> | undefined): ReadonlySet<AreaSwitch> {
+  return new Set(Object.values(AREA_SWITCHES).filter((key) => flags?.[key] === false));
+}
 
 export const FEATURE_FLAGS_STORAGE_KEY = "trellis.featureFlags";
 

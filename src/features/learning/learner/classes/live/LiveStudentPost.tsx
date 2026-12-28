@@ -4,9 +4,8 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { CLASS_POST_ERROR_MESSAGES } from "@/entities/classPosts/classPosts.constants";
 import { toReadPost } from "@/entities/classPosts/classPosts.mappers";
 import { useMyClassPost } from "@/entities/classPosts/classPosts.queries";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { StudentPostMissing, StudentPostView } from "../posts/StudentPostView";
 
@@ -24,7 +23,7 @@ export function LiveStudentPost({ postId }: { postId: string }) {
         <Skeleton height={POST_HEIGHT} />
       </div>
     );
-  if (ApiError.is(post.error) && post.error.status === HTTP_STATUS.NOT_FOUND) return <StudentPostMissing />;
+  if (isMissingResource(post.error)) return <StudentPostMissing />;
   return (
     <ErrorState
       title={t("loadFailed")}

@@ -1,12 +1,14 @@
 "use client";
 
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useTranslations } from "next-intl";
 import { Heading } from "@astryxdesign/core/Text";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
 import type { AuthUser } from "@/entities/auth/auth.types";
-import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
+import { GUIDE_KEYS, GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { useGuidePreferences } from "@/entities/guides/guides.queries";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -21,6 +23,8 @@ export function GuideSettingsSection({ user }: { user: AuthUser }) {
     tRoot = useTranslations();
   const { can } = useCan();
   const preferences = useGuidePreferences();
+  // The review guide reads the review totals, which close with My learning.
+  const isReviewOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
   const roles = Object.values(GUIDE_ROLES).filter(
     (role) => (role !== GUIDE_ROLES.TEACHER || can(PERMISSIONS.TEACH)) && isOnboardingReleased(role),
   );
@@ -41,7 +45,9 @@ export function GuideSettingsSection({ user }: { user: AuthUser }) {
         roles.map((role) => (
           <section key={role} aria-label={t(`roles.${role}`)} className="mb-6 min-w-0">
             <Heading level={3}>{t(`roles.${role}`)}</Heading>
-            {GUIDES.filter((entry) => entry.role === role).map((entry) => (
+            {GUIDES.filter(
+              (entry) => entry.role === role && (isReviewOpen || entry.key !== GUIDE_KEYS.REVIEW),
+            ).map((entry) => (
               <GuideSettingsRow key={entry.key} entry={entry} name={user.displayName} />
             ))}
           </section>

@@ -87,5 +87,13 @@
     "rounds": "Assigned exams",
     "publicVideos": "Public videos",
     "signInMethods": "Sign-in methods"
+  },
+  "closed": {
+    "title": "This feature is turned off",
+    "classes": "Classes are turned off for now. Nothing has been deleted.",
+    "exams": "Exams are turned off for now. Nothing has been deleted, and answers already saved are kept.",
+    "myLearning": "Self-study is turned off for now. Nothing has been deleted.",
+    "home": "Back to home",
+    "loading": "Loading"
   }
 }

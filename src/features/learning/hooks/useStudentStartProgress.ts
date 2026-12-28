@@ -1,5 +1,7 @@
 "use client";
 
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { useLearnerHome } from "@/entities/learning/home/home.queries";
 import type { LearnerHome } from "@/entities/learning/home/home.types";
 import { learnerMemberId } from "@/entities/learning/preview/learnerPreview.constants";
@@ -33,19 +35,25 @@ export function useStudentStartProgress(
   isAsked: boolean,
 ): StudentProgress | undefined {
   const preview = useOptionalInstructorPreview();
+  const { closed } = useAreaSwitches();
   const isLive = !preview && isAsked;
-  const cards = useReviewTotals(isLive);
-  const practice = usePracticeSummary(isLive);
+  // A step of a switched-off area is dropped by `studentSteps`, so nothing of it is read or waited for.
+  const needsClasses = !closed.has(AREA_SWITCHES.CLASSES),
+    needsCards = !closed.has(AREA_SWITCHES.MY_LEARNING),
+    needsPractice = !closed.has(AREA_SWITCHES.EXAMS);
+  const cards = useReviewTotals(isLive && needsCards);
+  const practice = usePracticeSummary(isLive && needsPractice);
   const classes = home?.classes.data,
     videos = home?.videos.data;
   if (!isAsked) return undefined;
   if (preview) return sampleProgress(preview, classes?.total ?? 0);
-  if (!classes || !videos || !cards.data || !practice.data) return undefined;
+  if (!videos || (needsClasses && !classes) || (needsCards && !cards.data)) return undefined;
+  if (needsPractice && !practice.data) return undefined;
   return {
-    hasClass: (classes.total ?? 0) > 0,
+    hasClass: (classes?.total ?? 0) > 0,
     hasVideo: Boolean(videos.continueWatching) || videos.recent.length > 0,
-    hasWords: (cards.data.total ?? 0) > 0,
-    hasPracticeSet: practice.data.sets > 0,
+    hasWords: (cards.data?.total ?? 0) > 0,
+    hasPracticeSet: (practice.data?.sets ?? 0) > 0,
   };
 }
 
@@ -53,7 +61,8 @@ export function useStudentStartProgress(
 export function useIsStudentStartDone(isAsked: boolean): boolean | undefined {
   const home = useLearnerHome(isAsked);
   const progress = useStudentStartProgress(home.data, isAsked);
+  const { closed } = useAreaSwitches();
   // A home that cannot be read shows no card either way, so the switch stays as stored.
   if (home.isError) return false;
-  return progress && studentSteps(progress).every((step) => step.done);
+  return progress && studentSteps(progress, closed).every((step) => step.done);
 }

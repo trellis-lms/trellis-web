@@ -11,14 +11,16 @@ import {
 } from "@/mocks/domains";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { ADMIN_PREVIEW_ROUTES as P } from "@/shared/constants/routes/adminPreview.routes";
+import { EXAM_LINK_ROUTES } from "@/shared/constants/routes/examLink.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { AREA_SWITCHES as SWITCH } from "@/shared/lib/featureFlags";
 import { AREA_IDS, NAV_MODES } from "./appAreas.constants";
-import type { AreaDef, NavItemDef, RouteRule } from "./appAreas.types";
+import type { AreaDef, NavItemDef, RouteRule, SwitchRule } from "./appAreas.types";
 
 const FIXTURE = NAV_MODES.FIXTURE;
 
@@ -318,6 +320,36 @@ export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [
   { prefix: AUTH_ROUTES.verifyEmail, feature: "registration" },
   { prefix: AUTH_ROUTES.forgotPassword, feature: "passwordRecovery" },
   { prefix: AUTH_ROUTES.resetPassword, feature: "passwordRecovery" },
+];
+
+const EXAMS_ONLY = [SWITCH.EXAMS] as const;
+const CLASSES_ONLY = [SWITCH.CLASSES] as const;
+
+/**
+ * Which screens the server can switch off, on top of the release gates above. Entries, links and
+ * the screens themselves all read this list (`switchesOfPath`), so a new screen of a switched area
+ * is added here and nowhere else.
+ */
+export const SWITCHED_ROUTE_RULES: readonly SwitchRule[] = [
+  { prefix: LEARNING_ROUTES.myClasses, switches: CLASSES_ONLY },
+  { prefix: STUDIO_ROUTES.studioCohorts, switches: CLASSES_ONLY },
+  // The to-do list also holds video lessons, so only one exam assignment below it is switched.
+  { prefix: LEARNING_ROUTES.assignments, switches: EXAMS_ONLY, isBelowOnly: true },
+  { prefix: LEARNING_ROUTES.videoAssignments, switches: [] },
+  { prefix: LEARNING_ROUTES.results, switches: EXAMS_ONLY },
+  { prefix: LEARNING_ROUTES.practice, switches: EXAMS_ONLY },
+  { prefix: LEARNING_ROUTES.liveChallenges, switches: EXAMS_ONLY },
+  { prefix: LEARNING_ROUTES.review, switches: [SWITCH.MY_LEARNING] },
+  // The notebook is study made of exam questions.
+  { prefix: LEARNING_ROUTES.mistakes, switches: [SWITCH.EXAMS, SWITCH.MY_LEARNING] },
+  { prefix: STUDIO_ROUTES.studioAssessments, switches: EXAMS_ONLY },
+  { prefix: STUDIO_ROUTES.studioSessions, switches: EXAMS_ONLY },
+  { prefix: STUDIO_ROUTES.studioAttemptReviews, switches: EXAMS_ONLY },
+  { prefix: STUDIO_ROUTES.studioGradebook, switches: EXAMS_ONLY },
+  { prefix: STUDIO_ROUTES.studioQuestionBank, switches: EXAMS_ONLY },
+  { prefix: STUDIO_ROUTES.studioLiveChallenges, switches: EXAMS_ONLY },
+  { prefix: ADMIN_ROUTES.examDevices, switches: EXAMS_ONLY },
+  { prefix: EXAM_LINK_ROUTES.root, switches: EXAMS_ONLY },
 ];
 
 /**

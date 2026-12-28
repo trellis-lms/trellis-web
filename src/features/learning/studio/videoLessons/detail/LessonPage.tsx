@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -19,6 +21,7 @@ type Props = {
 /** One lesson: what it is made of, and how the class is doing once there is a class. */
 export function LessonPage({ lesson, onAssign, report }: Props) {
   const t = useTranslations("videoLessons.detail");
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <TrailName name={lesson.title || t("untitled")} />
@@ -34,7 +37,7 @@ export function LessonPage({ lesson, onAssign, report }: Props) {
                 {t(lesson.isDraft ? "draftNote" : "noAssignmentsNote")}
               </p>
             </div>
-            {lesson.isDraft ? null : (
+            {lesson.isDraft || !isClassesOpen ? null : (
               <span className="shrink-0">
                 <Button
                   variant="secondary"

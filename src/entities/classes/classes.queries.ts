@@ -1,5 +1,7 @@
 "use client";
 
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import {
   keepPreviousData,
   useInfiniteQuery,
@@ -32,7 +34,10 @@ const nextCursor = (page: { hasNext?: boolean; nextCursor?: string }) =>
   page.hasNext ? page.nextCursor : undefined;
 
 export function useClasses(params: ClassListParams) {
+  // Exam and video screens list classes too; with classes off they list none and ask for none.
+  const isOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   return useInfiniteQuery({
+    enabled: isOpen,
     queryKey: classesKeys.list(params),
     queryFn: ({ signal, pageParam }) => classesApi.classes(params, CLASS_PAGE_SIZE, pageParam, signal),
     initialPageParam: undefined as string | undefined,

@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -44,6 +46,7 @@ export function LessonCard({
 }) {
   const { status, overdue } = item;
   const isDraft = status === LESSON_STATUSES.DRAFT;
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const t = useTranslations("videoLessons.list"),
     locale = useLocale() as Locale,
     router = useRouter(),
@@ -83,7 +86,7 @@ export function LessonCard({
             {...MENU_POSITION}
             label={t("menuLabel", { title })}
             items={[
-              ...(isDraft
+              ...(isDraft || !isClassesOpen
                 ? []
                 : [
                     {
@@ -134,9 +137,9 @@ export function LessonCard({
             <span className="relative shrink-0">
               {isDraft ? (
                 <Button size="sm" variant="secondary" label={t("resume")} onClick={() => open(editHref)} />
-              ) : (
+              ) : isClassesOpen ? (
                 <Button size="sm" variant="secondary" label={t("assign")} href={assignHref} />
-              )}
+              ) : null}
             </span>
           </div>
         )}

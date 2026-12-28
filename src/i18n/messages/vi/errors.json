@@ -8,5 +8,6 @@
   "rateLimited": "Bạn thao tác quá nhiều lần. Hãy đợi một lát rồi thử lại.",
   "validation": "Một số thông tin chưa hợp lệ. Hãy kiểm tra rồi thử lại.",
   "server": "Hệ thống đang gặp sự cố. Vui lòng thử lại sau.",
-  "serverWithReference": "Hệ thống đang gặp sự cố. Mã tham chiếu: {reference}"
+  "serverWithReference": "Hệ thống đang gặp sự cố. Mã tham chiếu: {reference}",
+  "featureDisabled": "Tính năng này đang tạm tắt."
 }

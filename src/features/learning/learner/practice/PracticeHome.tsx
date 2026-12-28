@@ -1,5 +1,7 @@
 "use client";
 
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
@@ -53,6 +55,7 @@ export function PracticeHome() {
   const pager = useCursorPages(sets, needle);
   const summary = usePracticeSummary();
   const progress = useReviewProgress();
+  const isStudyOpen = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
 
   const header = (
     <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
@@ -113,6 +116,8 @@ export function PracticeHome() {
         value: progress.data ? String(progress.data.streak) : NO_VALUE,
       },
     ] as const;
+    // The streak is part of My learning.
+    const shownStats = stats.filter((stat) => isStudyOpen || stat.key !== "streak");
     let list;
     if (sets.isError) list = failure(sets.error, () => void sets.refetch());
     else if (!pager.items) list = <Skeleton className="h-48 w-full rounded-card" aria-label={t("loading")} />;
@@ -126,8 +131,11 @@ export function PracticeHome() {
       );
     body = (
       <>
-        <section aria-label={t("stats.label")} className="grid grid-cols-3 gap-3">
-          {stats.map(({ key, icon, tone, value }) => (
+        <section
+          aria-label={t("stats.label")}
+          className={`grid gap-3 ${isStudyOpen ? "grid-cols-3" : "grid-cols-2"}`}
+        >
+          {shownStats.map(({ key, icon, tone, value }) => (
             <div
               key={key}
               className="flex min-w-0 flex-col items-start gap-2 rounded-card border border-border bg-surface p-3 sm:flex-row sm:items-center sm:gap-3 sm:p-4"

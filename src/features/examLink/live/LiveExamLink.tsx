@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useMe } from "@/entities/auth/auth.queries";
 import { useSession } from "@/entities/auth/auth.session";
 import {
@@ -15,11 +16,12 @@ import { useExamLink, useGuestExamLink } from "@/entities/examLinks/examLinks.qu
 import type { ExamLink, ExamLinkState } from "@/entities/examLinks/examLinks.types";
 import { EXAM_LINK_AVAILABILITY as AVAILABILITY } from "@/entities/learning/assessment/examLink.constants";
 import type { ExamLinkAvailability } from "@/entities/learning/assessment/examLink.types";
+import { AreaClosed } from "@/features/shell/AreaClosed";
 import { usePathname } from "@/i18n/navigation";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { AvailabilityNote, ExamLinkNotFound, OwnerPreviewBanner, RoundHeader } from "../pages/LinkSummary";
 import { GuestEntry } from "./GuestEntry";
@@ -38,6 +40,7 @@ const AVAILABILITY_OF = {
 export function LiveExamLink({ code }: { code: string }) {
   const { signedIn, hydrated } = useSession();
   const me = useMe();
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const guest = useGuestExamLink(code),
     member = useExamLink(code, { enabled: hydrated && signedIn });
   // Only the first answer about the guest is waited for: reading it again must not take the page,
@@ -61,8 +64,9 @@ export function LiveExamLink({ code }: { code: string }) {
       </div>
     );
   if (link.isPending) return <Loading />;
-  if (isGuest && isGuestsOff(link.error)) return <SignInOnly />;
-  if (ApiError.is(link.error) && link.error.status === HTTP_STATUS.NOT_FOUND) return <ExamLinkNotFound />;
+  if (isGuest && isGuestsOff(link.error))
+    return isExamsOpen ? <SignInOnly /> : <AreaClosed area={AREA_SWITCHES.EXAMS} />;
+  if (isMissingResource(link.error)) return <ExamLinkNotFound />;
   return <LoadFailure error={link.error} onRetry={() => void link.refetch()} />;
 }
 

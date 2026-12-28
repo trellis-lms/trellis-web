@@ -15,7 +15,8 @@ export type WordPopoverContentProps = {
   isSaved: boolean;
   /** A save or un-save is on its way. */
   isBusy?: boolean;
-  onSave: (meaning: string) => void;
+  /** Left out where words cannot be saved (My learning is off). */
+  onSave?: ((meaning: string) => void) | undefined;
   /** Takes the word back off; left out where a saved word cannot be taken back here. */
   onRemove?: (() => void) | undefined;
   onNote: () => void;
@@ -48,7 +49,7 @@ export function WordPopoverContent({
       </div>
       {glossaryMeaning ? (
         <p className="rounded-control bg-info-subtle px-3 py-2 text-sm text-fg">{glossaryMeaning}</p>
-      ) : (
+      ) : onSave ? (
         <div className="flex flex-col gap-2">
           <p className="text-sm text-fg-muted">{t("noDictionary")}</p>
           <TextInput
@@ -60,16 +61,18 @@ export function WordPopoverContent({
             width="100%"
           />
         </div>
-      )}
+      ) : null}
       <div className="flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant="primary"
-          label={isSaved ? t("saved") : t("save")}
-          icon={<Icon icon={isSaved ? Check : Bookmark} size="sm" />}
-          isDisabled={isSaved || isBusy}
-          onClick={() => onSave(glossaryMeaning ?? ownMeaning.trim())}
-        />
+        {onSave ? (
+          <Button
+            size="sm"
+            variant="primary"
+            label={isSaved ? t("saved") : t("save")}
+            icon={<Icon icon={isSaved ? Check : Bookmark} size="sm" />}
+            isDisabled={isSaved || isBusy}
+            onClick={() => onSave(glossaryMeaning ?? ownMeaning.trim())}
+          />
+        ) : null}
         {isSaved && onRemove ? (
           <Button size="sm" variant="ghost" label={t("unsave")} isDisabled={isBusy} onClick={onRemove} />
         ) : null}

@@ -27,7 +27,7 @@ type Props = {
   isQuizMissed: boolean;
   /** Opens the first sentence worth another go, at its position in the lesson. */
   onRedo: (position: number) => void;
-  onToggleWord: (wordId: string) => void;
+  onToggleWord: ((wordId: string) => void) | undefined;
   onOpenWords: () => void;
 };
 

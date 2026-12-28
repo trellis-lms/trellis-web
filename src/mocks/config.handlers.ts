@@ -8,6 +8,9 @@ export const MOCK_APP_CONFIG: AppConfig = {
   featureFlags: {
     notificationSearch: true,
     videoStudy: true,
+    classes: true,
+    exams: true,
+    myLearning: true,
   },
   authMethods: {
     password: true,

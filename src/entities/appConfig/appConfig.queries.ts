@@ -1,9 +1,16 @@
 "use client";
 
 import { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
-import { useQuery } from "@tanstack/react-query";
-import { useSyncExternalStore } from "react";
-import { DEFAULT_FEATURE_FLAGS, readCachedFlags, type FeatureFlagKey } from "@/shared/lib/featureFlags";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useSyncExternalStore } from "react";
+import { isFeatureDisabled } from "@/shared/api/apiError";
+import {
+  closedAreasOf,
+  DEFAULT_FEATURE_FLAGS,
+  readCachedFlags,
+  type AreaSwitch,
+  type FeatureFlagKey,
+} from "@/shared/lib/featureFlags";
 import { fetchAppConfig } from "./appConfig.api";
 import { readCachedAuthMethods } from "./appConfig.cache";
 import { DEFAULT_AUTH_METHODS } from "./appConfig.constants";
@@ -35,4 +42,46 @@ export function useFeatureFlag(key: FeatureFlagKey) {
   const { data } = useAppConfig(Number.POSITIVE_INFINITY);
   const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);
   return (key !== "videoStudy" || RELEASE_FEATURES.video) && (data?.featureFlags ?? cached)[key];
+}
+
+/**
+ * The product areas the server has switched off. `isAnswered` is false only until the first answer
+ * (or failure) of this page load: a screen that may be switched off waits for it before it reads.
+ */
+export function useAreaSwitches() {
+  const { data, isError, failureCount } = useAppConfig(Number.POSITIVE_INFINITY);
+  const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);
+  return {
+    closed: closedAreasOf(data?.featureFlags ?? (isError ? undefined : cached)),
+    isAnswered: data !== undefined || isError || failureCount > 0,
+  };
+}
+
+/** Whether one product area is open, for the parts of another area's screen that belong to it. */
+export function useIsAreaOpen(area: AreaSwitch) {
+  return !useAreaSwitches().closed.has(area);
+}
+
+/**
+ * A switch went off while this tab was open: the first refused call reads the config again, so
+ * menus and screens follow. Mounted once; the refused calls themselves are not retried.
+ */
+export function useFollowDisabledFeatures() {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    const follow = (error: unknown) => {
+      if (isFeatureDisabled(error))
+        void queryClient.invalidateQueries({ queryKey: appConfigKeys.all }, { cancelRefetch: false });
+    };
+    const offQueries = queryClient.getQueryCache().subscribe((event) => {
+      if (event.type === "updated" && event.action.type === "error") follow(event.action.error);
+    });
+    const offMutations = queryClient.getMutationCache().subscribe((event) => {
+      if (event.type === "updated" && event.action.type === "error") follow(event.action.error);
+    });
+    return () => {
+      offQueries();
+      offMutations();
+    };
+  }, [queryClient]);
 }

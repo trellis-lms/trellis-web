@@ -36,11 +36,10 @@ import { isTopicFilter } from "@/entities/learning/review/review.topics";
 import { NO_TOPIC, TOPIC_CHOICES } from "@/entities/learning/review/review.topics.constants";
 import type { ReviewAction } from "@/entities/learning/review/review.types";
 import { useRouter } from "@/i18n/navigation";
-import { ApiError } from "@/shared/api/apiError";
+import { ApiError, isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { LEARNING_ROUTES, REVIEW_TOPIC_PARAM } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
@@ -84,7 +83,7 @@ export function LiveCardDetail({ cardId }: { cardId: string }) {
     </span>
   );
   // Another learner's card answers 404, the same as a missing one.
-  const isMissing = detail.error instanceof ApiError && detail.error.status === HTTP_STATUS.NOT_FOUND;
+  const isMissing = isMissingResource(detail.error);
   let body;
   if (isMissing)
     body = (

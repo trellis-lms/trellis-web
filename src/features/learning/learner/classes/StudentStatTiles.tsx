@@ -22,8 +22,10 @@ const TILES: readonly Tile[] = [
   { key: "average", icon: Trophy, tone: "bg-tint-amber" },
 ];
 
+const EXAM_TILES: ReadonlySet<Tile["key"]> = new Set(["handedIn", "waiting", "average"]);
+
 /** What a student plans around: what is open, exams handed in, videos finished, papers awaiting a mark, the average. */
-export function StudentStatTiles({ figures }: { figures: Figures }) {
+export function StudentStatTiles({ figures, hasExams = true }: { figures: Figures; hasExams?: boolean }) {
   const t = useTranslations("learnerClasses");
   const count = (value: number | null) => (value === null ? NO_VALUE : String(value));
   const values = {
@@ -34,11 +36,14 @@ export function StudentStatTiles({ figures }: { figures: Figures }) {
     average: figures.average === null ? NO_VALUE : t("gradeValue", { score: figures.average }),
   };
   return (
-    <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-      {TILES.map((tile) => (
+    <section
+      aria-label={t("stats.label")}
+      className={`grid grid-cols-2 gap-3 ${hasExams ? "lg:grid-cols-5" : ""}`}
+    >
+      {TILES.filter((tile) => hasExams || !EXAM_TILES.has(tile.key)).map((tile) => (
         <div
           key={tile.key}
-          className="flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4 first:col-span-2 lg:first:col-span-1"
+          className={`flex min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-4 ${hasExams ? "first:col-span-2 lg:first:col-span-1" : ""}`}
         >
           <span className={`flex size-10 shrink-0 items-center justify-center rounded-control ${tile.tone}`}>
             <Icon icon={tile.icon} size="sm" />

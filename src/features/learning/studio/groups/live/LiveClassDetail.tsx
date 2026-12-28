@@ -8,16 +8,17 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { CLASS_ERROR_CODES, CLASS_ERROR_MESSAGES } from "@/entities/classes/classes.constants";
 import { archiveBlockersOf } from "@/entities/classes/classes.mappers";
 import { useArchiveClass, useRestoreClass, useTeachingClass } from "@/entities/classes/classes.queries";
 import type { ClassView } from "@/entities/classes/classes.types";
 import { tileTone } from "@/features/learning/shared/tileTone";
 import { isLiveChallengeMocked, isVideoLessonsMocked } from "@/mocks/domains";
-import { ApiError } from "@/shared/api/apiError";
+import { ApiError, isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -51,7 +52,7 @@ export function LiveClassDetail({
       </div>
     );
   if (teachingClass.isError) {
-    if (ApiError.is(teachingClass.error) && teachingClass.error.status === HTTP_STATUS.NOT_FOUND)
+    if (isMissingResource(teachingClass.error))
       return (
         <EmptyState
           title={t("live.unavailable")}
@@ -78,6 +79,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
   const [confirm, setConfirm] = useState<Action | null>(null);
   const archive = useArchiveClass(),
     restore = useRestoreClass();
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const running = confirm === ACTIONS.ARCHIVE ? archive : restore;
   const blockers = ApiError.is(archive.error, CLASS_ERROR_CODES.ARCHIVE_BLOCKED)
     ? archiveBlockersOf(archive.error.body)
@@ -150,7 +152,7 @@ function ClassScreen({ teachingClass, onEdit }: { teachingClass: ClassView; onEd
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-6">
           <LiveClassPosts teachingClass={teachingClass} />
-          {isLiveChallengeMocked() ? null : (
+          {isLiveChallengeMocked() || !isExamsOpen ? null : (
             <ServerClassChallenges classId={teachingClass.id} isReadOnly={Boolean(teachingClass.archived)} />
           )}
           <LiveClassRoster teachingClass={teachingClass} />

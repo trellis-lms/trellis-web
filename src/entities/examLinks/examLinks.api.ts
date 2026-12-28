@@ -1,9 +1,9 @@
 import { attemptsAt } from "@/entities/examAttempts/examAttempts.api";
 import type { AttemptView } from "@/entities/examAttempts/examAttempts.types";
 import type { MediaLinks } from "@/entities/media/media.queries";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { del, get, post, put } from "@/shared/api/http";
-import { HTTP_HEADERS, HTTP_STATUS } from "@/shared/constants/http";
+import { HTTP_HEADERS } from "@/shared/constants/http";
 import { EXAM_LINKS_API as API } from "./examLinks.constants";
 import type { ExamLink, GuestDetails, RoundLink } from "./examLinks.types";
 
@@ -15,7 +15,7 @@ export const examLinksApi = {
     try {
       return await get<RoundLink>(API.ROUND_LINK, { pathParams: { id }, signal });
     } catch (error) {
-      if (ApiError.is(error) && error.status === HTTP_STATUS.NOT_FOUND) return null;
+      if (isMissingResource(error)) return null;
       throw error;
     }
   },

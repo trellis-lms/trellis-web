@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useDeferredValue, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -45,6 +47,7 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
     q: q || undefined,
   };
   const rounds = useRounds(params);
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const classes = useClasses({ archived: false }),
     exams = useExams();
   useAllPages(classes);
@@ -83,18 +86,20 @@ export function LiveRoundListPage({ assessmentId, classId }: { assessmentId?: st
           onChange={setState}
           options={[all, ...STATES.map((value) => ({ value, label: t(`states.${value}`) }))]}
         />
-        <Selector
-          label={t("list.class")}
-          value={classFilter}
-          onChange={setClassFilter}
-          options={[
-            all,
-            ...(classes.data?.pages.flatMap((page) => page.items) ?? []).map((item) => ({
-              value: item.id,
-              label: item.name,
-            })),
-          ]}
-        />
+        {isClassesOpen ? (
+          <Selector
+            label={t("list.class")}
+            value={classFilter}
+            onChange={setClassFilter}
+            options={[
+              all,
+              ...(classes.data?.pages.flatMap((page) => page.items) ?? []).map((item) => ({
+                value: item.id,
+                label: item.name,
+              })),
+            ]}
+          />
+        ) : null}
         <Selector
           label={t("list.exam")}
           value={examFilter}

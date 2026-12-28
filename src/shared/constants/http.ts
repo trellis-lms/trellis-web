@@ -91,6 +91,8 @@ export const PLATFORM_ERROR_CODES = {
   MAINTENANCE_MODE: "MAINTENANCE_MODE",
   /** A write under "preview as student": the backend refuses it, and the screen has nothing to report. */
   PREVIEW_READ_ONLY: "PREVIEW_READ_ONLY",
+  /** The server has switched the feature off; the endpoint answers 404 with this code. */
+  FEATURE_DISABLED: "FEATURE_DISABLED",
 } as const;
 
 /** Request headers the BFF reads to tell where a write came from and whether the hop is https. */

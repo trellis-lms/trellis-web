@@ -7,9 +7,8 @@ import { ATTEMPT_ERROR_MESSAGES } from "@/entities/examAttempts/examAttempts.con
 import { useMyResult } from "@/entities/examAttempts/examAttempts.queries";
 import { AttemptResultView } from "@/features/learning/shared/attempt/AttemptResultView";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -24,7 +23,7 @@ export function LiveResultDetail({ attemptId, from }: { attemptId: string; from?
     tCommon = useTranslations("examRounds.common"),
     tRoot = useTranslations();
   const result = useMyResult(attemptId);
-  const isMissing = ApiError.is(result.error) && result.error.status === HTTP_STATUS.NOT_FOUND;
+  const isMissing = isMissingResource(result.error);
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <ReturnButton from={from} fallback={LEARNING_ROUTES.results} />

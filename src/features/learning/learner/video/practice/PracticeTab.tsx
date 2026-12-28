@@ -53,7 +53,8 @@ type Props = {
   onChoice: (choice: PracticeChoice) => void;
   onRound: (round: PracticeRound | null) => void;
   onMove: (delta: number) => void;
-  onToggleSave: () => void;
+  /** Left out where sentences cannot be saved; the saved-sentence practice goes with it. */
+  onToggleSave: (() => void) | undefined;
   onRemoveSaved: (sentence: SavedSentence) => void;
   onSeek: (startMs: number) => void;
   /** False for a translated track: its sentences are read by the browser's voice. */
@@ -158,13 +159,13 @@ function PracticePicker({
   isSaved: boolean;
   canSave: boolean;
   onChoice: (choice: PracticeChoice) => void;
-  onToggleSave: () => void;
+  onToggleSave: (() => void) | undefined;
 }) {
   const t = useTranslations("videoPractice"),
     tRow = useTranslations("videoStudy.transcript");
   const { isDetected, canRecordVoice } = useStudyCapabilities();
   const lacksMicrophone = isDetected && !canRecordVoice;
-  const options = CHOICES.map((value) => {
+  const options = CHOICES.filter((value) => onToggleSave || value !== SAVED_SENTENCES).map((value) => {
     const isBlocked =
       value !== SAVED_SENTENCES &&
       lacksMicrophone &&
@@ -192,7 +193,7 @@ function PracticePicker({
           }}
         />
       </div>
-      {canSave ? (
+      {canSave && onToggleSave ? (
         <Button
           variant={isSaved ? "secondary" : "ghost"}
           icon={<Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />}

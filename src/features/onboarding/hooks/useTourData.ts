@@ -1,5 +1,7 @@
 "use client";
 
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useFirstRound } from "@/entities/examRounds/examRounds.queries";
 import { GUIDE_ROLES, type GuideRole } from "@/entities/guides/guides.constants";
 import { canReadTeachingCohort } from "@/entities/instructor/groups/teachingGroups.preview";
@@ -43,12 +45,13 @@ export function useTourData(role: GuideRole): TourData | undefined {
   const preview = useOptionalInstructorPreview();
   const isLive = !preview && role === GUIDE_ROLES.TEACHER;
   const home = useTeacherHome(isLive);
-  const exam = useFirstExam(isLive);
-  const round = useFirstRound(isLive);
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
+  const exam = useFirstExam(isLive && isExamsOpen);
+  const round = useFirstRound(isLive && isExamsOpen);
   if (preview) return sampleData(preview);
   if (!isLive) return {};
   // A read that failed only costs the steps that needed it.
-  if (home.isPending || exam.isPending || round.isPending) return undefined;
+  if (home.isPending || (isExamsOpen && (exam.isPending || round.isPending))) return undefined;
   return {
     classId: home.data?.classes.data?.items[0]?.classId,
     examId: exam.data?.items[0]?.id,

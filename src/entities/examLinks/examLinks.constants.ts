@@ -1,5 +1,5 @@
 import { ATTEMPT_ERROR_MESSAGES } from "@/entities/examAttempts/examAttempts.constants";
-import { ApiError } from "@/shared/api/apiError";
+import { isFeatureDisabled } from "@/shared/api/apiError";
 import type { ExamLinkState, ExamLinkViewer } from "./examLinks.types";
 
 export const EXAM_LINKS_API = {
@@ -29,6 +29,7 @@ export const EXAM_LINK_VIEWERS = {
 /** The refusals of a start through a link: the ones of any start, and the link's own. */
 export const EXAM_LINK_ERROR_MESSAGES = {
   ...ATTEMPT_ERROR_MESSAGES,
+  FEATURE_DISABLED: "errors.featureDisabled",
   EXAM_LINK_NOT_FOUND: "examLink.notFoundNote",
   ATTEMPT_LINK_CLOSED: "examLink.errors.linkClosed",
   EXAM_GUEST_LIMIT_REACHED: "examLink.errors.guestLimit",
@@ -38,6 +39,5 @@ export const EXAM_LINK_ERROR_MESSAGES = {
 
 export const GUEST_LIMITS = { NAME_MAX: 80, EMAIL_MAX: 254 } as const;
 
-const FEATURE_DISABLED = "FEATURE_DISABLED";
 /** Guests are switched off on this site: only signed-in people may use links. */
-export const isGuestsOff = (error: unknown) => ApiError.is(error, FEATURE_DISABLED);
+export const isGuestsOff = (error: unknown) => isFeatureDisabled(error);

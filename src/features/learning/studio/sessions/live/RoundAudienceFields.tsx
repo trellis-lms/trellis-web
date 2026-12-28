@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -43,6 +45,8 @@ export function RoundAudienceFields({
   const t = useTranslations("examRounds.form"),
     tCommon = useTranslations("examRounds.common");
   const classes = useClasses({ archived: false });
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
+  const tClosed = useTranslations("shell.closed");
   useAllPages(classes);
   const loaded = classes.data?.pages.flatMap((page) => page.items) ?? [];
   const options = [
@@ -69,6 +73,8 @@ export function RoundAudienceFields({
       </RadioList>
       {form.audience === ROUND_AUDIENCES.LINK ? (
         <p className="text-sm text-fg-muted">{t("linkOnlyNote")}</p>
+      ) : !isClassesOpen ? (
+        <p className="text-sm text-fg-muted">{tClosed(AREA_SWITCHES.CLASSES)}</p>
       ) : classes.isPending ? (
         <Skeleton height={96} />
       ) : isWithoutClasses ? (

@@ -3,7 +3,7 @@
  * when the connection drops, comes back by itself: every connection starts with a full snapshot, so
  * nothing has to be replayed.
  */
-import { ApiError } from "@/shared/api/apiError";
+import { ApiError, isFeatureDisabled } from "@/shared/api/apiError";
 import { HTTP_STATUS } from "@/shared/constants/http";
 import { liveChallengeApi } from "./liveChallenge.api";
 import {
@@ -28,6 +28,8 @@ export const LINK_STATES = {
   OVER: "over",
   /** No such room for this person. */
   GONE: "gone",
+  /** Live challenges are switched off on the server. */
+  OFF: "off",
 } as const;
 export type LinkState = (typeof LINK_STATES)[keyof typeof LINK_STATES];
 
@@ -98,6 +100,7 @@ export function createLiveLink(roomId: string, { onState, onMessage }: Listener)
       if (mine !== turn) return;
       if (ApiError.is(error, E.OVER)) rest(LINK_STATES.OVER);
       else if (ApiError.is(error, E.FULL)) rest(LINK_STATES.FULL);
+      else if (isFeatureDisabled(error)) rest(LINK_STATES.OFF);
       else if (ApiError.is(error) && REFUSED_FOR_GOOD.includes(error.status)) rest(LINK_STATES.GONE);
       else comeBack();
       return;

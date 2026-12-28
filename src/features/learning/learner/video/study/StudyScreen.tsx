@@ -1,5 +1,7 @@
 "use client";
 
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
@@ -117,6 +119,8 @@ export function StudyScreen({
   const currentLocale = useLocale();
   const locale = LOCALES.find((candidate) => candidate === currentLocale) ?? DEFAULT_LOCALE;
   const [panel, setPanel] = useState<StudyPanel>(STUDY_PANELS.TRANSCRIPT);
+  // Video has no switch of its own, but saving words and sentences belongs to My learning.
+  const canKeep = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
   const player = useYouTubePlayer(videoId, t("player.label"), {
     hidesCaptions: panel === STUDY_PANELS.PRACTICE,
   });
@@ -353,7 +357,9 @@ export function StudyScreen({
         glossaryMeaning={glossaryMeaning}
         isSaved={savedWords.isSaved(selectedWord.word, popoverSegment)}
         isBusy={savedWords.isSaving}
-        onSave={(meaning) => savedWords.save(selectedWord.word, meaning, popoverSegment)}
+        onSave={
+          canKeep ? (meaning) => savedWords.save(selectedWord.word, meaning, popoverSegment) : undefined
+        }
         onRemove={
           savedWords.remove ? () => savedWords.remove?.(selectedWord.word, popoverSegment) : undefined
         }
@@ -501,7 +507,7 @@ export function StudyScreen({
               shadowed={Object.keys(session.attempts).length}
               total={segments.length}
               dictationAccuracy={dictationAverage}
-              savedWords={savedWords.words.length}
+              savedWords={canKeep ? savedWords.words.length : undefined}
               watchedMs={playback.watchedMs}
             />
           )}
@@ -620,7 +626,7 @@ export function StudyScreen({
                   size="sm"
                   role="tablist"
                 >
-                  {PANEL_ORDER.map((value) => (
+                  {PANEL_ORDER.filter((value) => canKeep || value !== STUDY_PANELS.WORDS).map((value) => (
                     <Tab
                       key={value}
                       value={value}
@@ -679,7 +685,7 @@ export function StudyScreen({
                     onWord={openWord}
                     onPopoverClose={() => setSelectedWord(undefined)}
                     savedStartMs={savedStartMs}
-                    onToggleSave={toggleSavedSentence}
+                    onToggleSave={canKeep ? toggleSavedSentence : undefined}
                     mastery={practice.mastery}
                     showReadings={showReadings}
                     pinnedTopRef={stageRef}
@@ -705,7 +711,7 @@ export function StudyScreen({
                     onChoice={setPracticeChoice}
                     onRound={openRound}
                     onMove={(delta) => goTo(currentIndex + delta, { keepLoop: false })}
-                    onToggleSave={() => toggleSavedSentence(currentIndex)}
+                    onToggleSave={canKeep ? () => toggleSavedSentence(currentIndex) : undefined}
                     onRemoveSaved={(sentence) => {
                       saved.remove(sentence.id);
                       practice.setCard(practice.toSentence(sentence, 0), false);

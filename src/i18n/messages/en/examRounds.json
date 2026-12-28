@@ -454,7 +454,8 @@
       "roundState": "This assignment isn't open any more.",
       "roundNotFound": "This assignment wasn't found.",
       "deviceMismatch": "This paper is open on another device or sign-in. Go back to the device you started on to carry on, or ask your teacher to move your paper to this device.",
-      "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device."
+      "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device.",
+      "examsOff": "Exams are turned off for now, so your latest changes are not saved."
     },
     "timeUp": "Time is up. Your paper is being handed in with the answers saved…",
     "runningNoteTimed": "You have an attempt in progress. The clock keeps running, so go back to it.",
@@ -472,7 +473,8 @@
       "retry": "Try again",
       "signOut": "Sign out",
       "back": "Back"
-    }
+    },
+    "examsOff": "Exams are turned off for now. Answers already saved are kept. You cannot save or hand in; unsaved changes stay on this page while it is open."
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "All statements right, or no points",

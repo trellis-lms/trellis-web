@@ -48,7 +48,7 @@ export type TranscriptPanelProps = {
   footer?: ReactNode;
   /** Start times of the sentences saved for practice. */
   savedStartMs: ReadonlySet<number>;
-  onToggleSave: (index: number) => void;
+  onToggleSave: ((index: number) => void) | undefined;
   /**
    * What stays pinned over the top of the page while it scrolls (the player on a phone). Below the
    * desktop layout the list grows with the page instead of scrolling inside a box of its own, so

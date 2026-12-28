@@ -8,7 +8,16 @@ import { Link } from "@/i18n/navigation";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 
 /** The learner's own study today: the streak, the minutes against their goal and the cards waiting. */
-export function HomeStudyToday({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
+export function HomeStudyToday({
+  home,
+  onRetry,
+  hasStudy,
+}: {
+  home: LearnerHome;
+  onRetry: () => void;
+  /** False while My learning is off: the streak, the cards and the goal setting are part of it. */
+  hasStudy: boolean;
+}) {
   const t = useTranslations("learnerClasses.home");
   const streak = home.streak.data,
     time = home.studyTime.data,
@@ -18,7 +27,7 @@ export function HomeStudyToday({ home, onRetry }: { home: LearnerHome; onRetry: 
   return (
     <section className="space-y-3 rounded-card border border-border bg-surface p-5">
       <h2 className="font-semibold">{t("todayTitle")}</h2>
-      {streak ? (
+      {!hasStudy ? null : streak ? (
         <p className="text-sm">
           <span className="block font-medium">{t("streak", { days: streak.days ?? 0 })}</span>
           <span className="block text-xs text-fg-muted">
@@ -32,9 +41,11 @@ export function HomeStudyToday({ home, onRetry }: { home: LearnerHome; onRetry: 
         <div className="space-y-1">
           <span className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
             <span>{t("minutes", { minutes, goal })}</span>
-            <Link href={LEARNING_ROUTES.reviewSettings} className="font-medium underline">
-              {t("changeGoal")}
-            </Link>
+            {hasStudy ? (
+              <Link href={LEARNING_ROUTES.reviewSettings} className="font-medium underline">
+                {t("changeGoal")}
+              </Link>
+            ) : null}
           </span>
           <ProgressBar
             label={t("minutesLabel")}
@@ -47,7 +58,7 @@ export function HomeStudyToday({ home, onRetry }: { home: LearnerHome; onRetry: 
       ) : (
         <HomeBlockNote onRetry={onRetry} />
       )}
-      {review ? (
+      {!hasStudy ? null : review ? (
         <div className="space-y-2 border-t border-border pt-3">
           <p className="text-sm">
             <span className="block font-medium">{t("cardsDue", { count: review.due ?? 0 })}</span>

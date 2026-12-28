@@ -13,9 +13,8 @@ import { useMyAttempt, useMyResult } from "@/entities/examAttempts/examAttempts.
 import type { AttemptView } from "@/entities/examAttempts/examAttempts.types";
 import { useMyAssignment } from "@/entities/examRounds/examRounds.queries";
 import type { Locale } from "@/i18n/routing";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { withReturnTo } from "@/shared/navigation/returnTo";
@@ -47,7 +46,7 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
         </div>
       );
     if (!attempt.data) {
-      const isMissing = ApiError.is(attempt.error) && attempt.error.status === HTTP_STATUS.NOT_FOUND;
+      const isMissing = isMissingResource(attempt.error);
       return isMissing ? (
         <EmptyState
           title={t("notFoundTitle")}

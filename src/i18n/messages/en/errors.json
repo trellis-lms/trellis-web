@@ -8,5 +8,6 @@
   "rateLimited": "Too many attempts. Wait a moment and try again.",
   "validation": "Some of the information is not valid. Check it and try again.",
   "server": "Something went wrong on our side. Please try again later.",
-  "serverWithReference": "Something went wrong on our side. Reference: {reference}"
+  "serverWithReference": "Something went wrong on our side. Reference: {reference}",
+  "featureDisabled": "This feature is turned off for now."
 }
