@@ -10,7 +10,8 @@ import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { RegisterPayload } from "@/entities/auth/auth.types";
 import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
+import { useAuthMethods, useMailAvailable } from "@/entities/appConfig/appConfig.queries";
+import { MailOffNotice } from "./MailOffNotice";
 import { LegalNotice } from "@/features/legal/shared/LegalNotice";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
@@ -22,6 +23,7 @@ export function RegisterForm() {
   const t = useTranslations("auth");
   const locale = useLocale() as Locale;
   const authMethods = useAuthMethods();
+  const mailAvailable = useMailAvailable();
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -40,6 +42,8 @@ export function RegisterForm() {
       </div>
     );
   }
+
+  if (!mailAvailable) return <MailOffNotice hasBackLink />;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

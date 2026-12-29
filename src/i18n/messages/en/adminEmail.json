@@ -1,0 +1,88 @@
+{
+  "title": "Email",
+  "description": "The mail server that sends sign-up, confirmation and password reset messages.",
+  "load": {
+    "error": "The email settings could not be loaded",
+    "errorDescription": "Check your connection and try again.",
+    "retry": "Try again",
+    "stale": "Showing the last loaded settings; refreshing failed."
+  },
+  "status": {
+    "label": "Email status",
+    "states": {
+      "notSetUp": "Not set up",
+      "development": "Using the development mail catcher",
+      "untested": "Saved, not tested yet",
+      "working": "Working",
+      "failing": "Last test failed"
+    },
+    "results": {
+      "SENT": "sent",
+      "CANNOT_CONNECT": "could not connect",
+      "CERTIFICATE": "certificate not accepted",
+      "SIGN_IN_REFUSED": "sign-in refused",
+      "SENDER_REFUSED": "sender refused",
+      "FAILED": "not sent"
+    },
+    "lastTest": "Last test {time}: {result}",
+    "saved": "Saved {time} by {author}",
+    "unknownAuthor": "an administrator"
+  },
+  "preset": {
+    "label": "Provider",
+    "gmail": "Gmail",
+    "brevo": "Brevo",
+    "resend": "Resend",
+    "other": "Other"
+  },
+  "presetHints": {
+    "gmail": "Google needs 2-step verification on the account and an app password; the account's own password is refused.",
+    "brevo": "The user name and password are the SMTP login and SMTP key shown in Brevo.",
+    "resend": "The user name is “resend” and the password is an API key. The sender's domain must be verified in Resend."
+  },
+  "fields": {
+    "host": "Server",
+    "port": "Port",
+    "security": "Security",
+    "username": "User name",
+    "password": "Password",
+    "fromName": "Sender name",
+    "fromAddress": "Sender address"
+  },
+  "security": {
+    "STARTTLS": "STARTTLS",
+    "TLS": "TLS"
+  },
+  "password": {
+    "enter": "It is stored encrypted and never shown again.",
+    "again": "The server or account changed, so enter its password again.",
+    "kept": "Leave empty to keep the password saved {time}."
+  },
+  "test": {
+    "SENT": "Test message sent to {email}.",
+    "CANNOT_CONNECT": "Could not connect to the server. Check the server name, port and security.",
+    "CERTIFICATE": "The server's certificate was not accepted. Check that the server name is the one the provider gives.",
+    "SIGN_IN_REFUSED": "The server refused the sign-in. Check the user name and password.",
+    "SENDER_REFUSED": "The server refused the sender address. Use an address this account may send from.",
+    "FAILED": "The message could not be sent."
+  },
+  "errors": {
+    "conflict": "Another administrator changed these settings.",
+    "hostNotAllowed": "This server name is not allowed. Use the public name your provider gives.",
+    "hostUnresolved": "No server was found with this name.",
+    "portNotAllowed": "Use port 465, 587 or 2525.",
+    "usernameRequired": "Enter the user name.",
+    "passwordRequired": "Enter the password."
+  },
+  "loadSaved": "Load saved settings",
+  "sendTest": "Send a test email",
+  "save": "Save",
+  "discard": "Discard",
+  "unsaved": "Unsaved changes",
+  "saved": "Email settings saved",
+  "notice": {
+    "title": "Email is not set up",
+    "description": "Sign-up by email and password reset are off until a mail server is saved.",
+    "action": "Set up email"
+  }
+}

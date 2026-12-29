@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
 import { useCan, useMe } from "@/entities/auth/auth.queries";
+import { MailSetupNotice } from "@/features/admin/email/MailSetupNotice";
 import { useNotifications } from "@/entities/notification/notification.queries";
 import { Link } from "@/i18n/navigation";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
@@ -97,6 +98,8 @@ export function AdminHomeDashboard() {
           </p>
         ) : null}
       </header>
+
+      <MailSetupNotice />
 
       {hasAreas ? (
         <section aria-label={t("sections")}>

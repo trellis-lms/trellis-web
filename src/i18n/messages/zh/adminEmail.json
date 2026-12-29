@@ -1,0 +1,88 @@
+{
+  "title": "邮件",
+  "description": "用于发送注册、确认和重置密码邮件的邮件服务器。",
+  "load": {
+    "error": "无法加载邮件设置",
+    "errorDescription": "请检查网络后重试。",
+    "retry": "重试",
+    "stale": "正在显示上次加载的设置，刷新失败。"
+  },
+  "status": {
+    "label": "邮件状态",
+    "states": {
+      "notSetUp": "未设置",
+      "development": "正在使用开发环境的测试邮箱",
+      "untested": "已保存，尚未测试",
+      "working": "正常",
+      "failing": "上次测试失败"
+    },
+    "results": {
+      "SENT": "已发送",
+      "CANNOT_CONNECT": "无法连接",
+      "CERTIFICATE": "证书未通过",
+      "SIGN_IN_REFUSED": "登录被拒绝",
+      "SENDER_REFUSED": "发件人被拒绝",
+      "FAILED": "未发送"
+    },
+    "lastTest": "上次测试 {time}：{result}",
+    "saved": "{author} 于 {time} 保存",
+    "unknownAuthor": "管理员"
+  },
+  "preset": {
+    "label": "服务商",
+    "gmail": "Gmail",
+    "brevo": "Brevo",
+    "resend": "Resend",
+    "other": "其他"
+  },
+  "presetHints": {
+    "gmail": "Google 要求账号开启两步验证并使用应用专用密码，账号登录密码会被拒绝。",
+    "brevo": "用户名和密码是 Brevo 中显示的 SMTP login 和 SMTP key。",
+    "resend": "用户名为 “resend”，密码为 API key。发件域名须先在 Resend 中验证。"
+  },
+  "fields": {
+    "host": "服务器",
+    "port": "端口",
+    "security": "安全方式",
+    "username": "用户名",
+    "password": "密码",
+    "fromName": "发件人名称",
+    "fromAddress": "发件人地址"
+  },
+  "security": {
+    "STARTTLS": "STARTTLS",
+    "TLS": "TLS"
+  },
+  "password": {
+    "enter": "密码加密保存，之后不再显示。",
+    "again": "服务器或账号已更改，请重新输入密码。",
+    "kept": "留空则继续使用 {time} 保存的密码。"
+  },
+  "test": {
+    "SENT": "测试邮件已发送至 {email}。",
+    "CANNOT_CONNECT": "无法连接服务器。请检查服务器名称、端口和安全方式。",
+    "CERTIFICATE": "服务器证书未通过验证。请确认服务器名称与服务商提供的一致。",
+    "SIGN_IN_REFUSED": "服务器拒绝登录。请检查用户名和密码。",
+    "SENDER_REFUSED": "服务器拒绝该发件人地址。请使用此账号允许发送的地址。",
+    "FAILED": "邮件发送失败。"
+  },
+  "errors": {
+    "conflict": "另一位管理员修改了这些设置。",
+    "hostNotAllowed": "不允许使用该服务器名称。请使用服务商提供的公网名称。",
+    "hostUnresolved": "找不到该名称的服务器。",
+    "portNotAllowed": "请使用端口 465、587 或 2525。",
+    "usernameRequired": "请输入用户名。",
+    "passwordRequired": "请输入密码。"
+  },
+  "loadSaved": "加载已保存的设置",
+  "sendTest": "发送测试邮件",
+  "save": "保存",
+  "discard": "放弃",
+  "unsaved": "有未保存的更改",
+  "saved": "邮件设置已保存",
+  "notice": {
+    "title": "邮件尚未设置",
+    "description": "保存邮件服务器之前，邮箱注册和重置密码不可用。",
+    "action": "设置邮件"
+  }
+}

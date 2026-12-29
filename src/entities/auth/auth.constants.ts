@@ -57,6 +57,7 @@ export const AUTH_ERRORS = {
   PASSWORD_UNCHANGED: "PASSWORD_UNCHANGED",
   RATE_LIMITED: "RATE_LIMITED",
   SERVER_OVERLOADED: "SERVER_OVERLOADED",
+  MAIL_NOT_AVAILABLE: "MAIL_NOT_AVAILABLE",
   VALIDATION_FAILED: "VALIDATION_FAILED",
   MALFORMED_REQUEST: "MALFORMED_REQUEST",
 } as const;
@@ -88,6 +89,7 @@ export const AUTH_ERROR_MESSAGES: ErrorMessageMap = {
   [AUTH_ERRORS.AUTH_SETTINGS_CONFLICT]: "auth.errors.authSettingsConflict",
   [AUTH_ERRORS.PASSWORD_CHANGE_REQUIRED]: "auth.errors.passwordChangeRequired",
   [AUTH_ERRORS.PASSWORD_UNCHANGED]: "auth.errors.passwordUnchanged",
+  [AUTH_ERRORS.MAIL_NOT_AVAILABLE]: "auth.mailOff.error",
   // The backend's detail for these is English and names no field.
   [AUTH_ERRORS.VALIDATION_FAILED]: "errors.validation",
   [AUTH_ERRORS.MALFORMED_REQUEST]: "errors.validation",
@@ -133,6 +135,7 @@ export const PERMISSIONS = {
   EXAM_ATTEMPT_RECOVER: "exam-attempt:recover",
   EXAM_DEVICE_READ: "exam-device:read",
   FEEDBACK_MANAGE: "feedback:manage",
+  MAIL_SETTINGS_MANAGE: "mail-settings:manage",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
@@ -150,4 +153,5 @@ export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
   PERMISSIONS.PUBLIC_VIDEO_MODERATE,
   PERMISSIONS.EXAM_DEVICE_READ,
   PERMISSIONS.FEEDBACK_MANAGE,
+  PERMISSIONS.MAIL_SETTINGS_MANAGE,
 ];

@@ -9,7 +9,8 @@ import { authApi } from "@/entities/auth/auth.api";
 import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
-import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
+import { useAuthMethods, useMailAvailable } from "@/entities/appConfig/appConfig.queries";
+import { MailOffNotice } from "./MailOffNotice";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
@@ -19,6 +20,7 @@ export function ForgotPasswordForm() {
   const t = useTranslations("auth");
   const locale = useLocale() as Locale;
   const authMethods = useAuthMethods();
+  const mailAvailable = useMailAvailable();
   const [email, setEmail] = useState("");
   const recovery = useMutation({
     mutationFn: (to: string) => authApi.forgotPassword(to, locale),
@@ -35,6 +37,8 @@ export function ForgotPasswordForm() {
       </div>
     );
   }
+
+  if (!mailAvailable) return <MailOffNotice />;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

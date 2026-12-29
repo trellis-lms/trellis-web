@@ -70,7 +70,8 @@
     "vocabulary": "Từ vựng",
     "adminVideos": "Video công khai",
     "adminExamDevices": "Thiết bị thi",
-    "adminFeedback": "Góp ý"
+    "adminFeedback": "Góp ý",
+    "adminEmail": "Email"
   },
   "groups": {
     "selfStudy": "Tự học",

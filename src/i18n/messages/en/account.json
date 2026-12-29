@@ -121,6 +121,10 @@
     "userSetPassword": {
       "label": "Set user passwords",
       "description": "Give another account a temporary password, which its owner replaces at sign-in."
+    },
+    "mailSettingsManage": {
+      "label": "Manage email settings",
+      "description": "Set the mail server that sends account messages."
     }
   },
   "help": {

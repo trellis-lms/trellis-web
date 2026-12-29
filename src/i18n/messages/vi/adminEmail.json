@@ -1,0 +1,88 @@
+{
+  "title": "Email",
+  "description": "Máy chủ thư dùng để gửi thư đăng ký, xác nhận và đặt lại mật khẩu.",
+  "load": {
+    "error": "Không tải được cấu hình email",
+    "errorDescription": "Kiểm tra kết nối rồi thử lại.",
+    "retry": "Thử lại",
+    "stale": "Đang hiển thị cấu hình đã tải trước đó; tải lại không thành công."
+  },
+  "status": {
+    "label": "Trạng thái email",
+    "states": {
+      "notSetUp": "Chưa thiết lập",
+      "development": "Đang dùng hộp thư thử của môi trường phát triển",
+      "untested": "Đã lưu, chưa gửi thử",
+      "working": "Đang hoạt động",
+      "failing": "Lần gửi thử gần nhất thất bại"
+    },
+    "results": {
+      "SENT": "đã gửi",
+      "CANNOT_CONNECT": "không kết nối được",
+      "CERTIFICATE": "chứng chỉ không được chấp nhận",
+      "SIGN_IN_REFUSED": "bị từ chối đăng nhập",
+      "SENDER_REFUSED": "địa chỉ gửi bị từ chối",
+      "FAILED": "không gửi được"
+    },
+    "lastTest": "Gửi thử lúc {time}: {result}",
+    "saved": "{author} lưu lúc {time}",
+    "unknownAuthor": "Quản trị viên"
+  },
+  "preset": {
+    "label": "Nhà cung cấp",
+    "gmail": "Gmail",
+    "brevo": "Brevo",
+    "resend": "Resend",
+    "other": "Khác"
+  },
+  "presetHints": {
+    "gmail": "Google yêu cầu tài khoản bật xác minh 2 bước và dùng mật khẩu ứng dụng; mật khẩu đăng nhập thường sẽ bị từ chối.",
+    "brevo": "Tên đăng nhập và mật khẩu là SMTP login và SMTP key hiển thị trong Brevo.",
+    "resend": "Tên đăng nhập là “resend”, mật khẩu là một API key. Tên miền gửi phải được xác minh trong Resend."
+  },
+  "fields": {
+    "host": "Máy chủ",
+    "port": "Cổng",
+    "security": "Bảo mật",
+    "username": "Tên đăng nhập",
+    "password": "Mật khẩu",
+    "fromName": "Tên người gửi",
+    "fromAddress": "Địa chỉ gửi"
+  },
+  "security": {
+    "STARTTLS": "STARTTLS",
+    "TLS": "TLS"
+  },
+  "password": {
+    "enter": "Mật khẩu được lưu dạng mã hóa và không hiển thị lại.",
+    "again": "Máy chủ hoặc tài khoản đã đổi, hãy nhập lại mật khẩu.",
+    "kept": "Để trống để giữ mật khẩu đã lưu lúc {time}."
+  },
+  "test": {
+    "SENT": "Đã gửi thư thử tới {email}.",
+    "CANNOT_CONNECT": "Không kết nối được tới máy chủ. Kiểm tra tên máy chủ, cổng và kiểu bảo mật.",
+    "CERTIFICATE": "Chứng chỉ của máy chủ không được chấp nhận. Kiểm tra tên máy chủ có đúng như nhà cung cấp đưa không.",
+    "SIGN_IN_REFUSED": "Máy chủ từ chối đăng nhập. Kiểm tra tên đăng nhập và mật khẩu.",
+    "SENDER_REFUSED": "Máy chủ từ chối địa chỉ gửi. Dùng địa chỉ mà tài khoản này được phép gửi.",
+    "FAILED": "Không gửi được thư."
+  },
+  "errors": {
+    "conflict": "Một quản trị viên khác vừa thay đổi cấu hình này.",
+    "hostNotAllowed": "Không dùng được tên máy chủ này. Hãy dùng tên công khai do nhà cung cấp đưa.",
+    "hostUnresolved": "Không tìm thấy máy chủ có tên này.",
+    "portNotAllowed": "Chỉ dùng cổng 465, 587 hoặc 2525.",
+    "usernameRequired": "Nhập tên đăng nhập.",
+    "passwordRequired": "Nhập mật khẩu."
+  },
+  "loadSaved": "Tải cấu hình đã lưu",
+  "sendTest": "Gửi thư thử",
+  "save": "Lưu",
+  "discard": "Bỏ thay đổi",
+  "unsaved": "Có thay đổi chưa lưu",
+  "saved": "Đã lưu cấu hình email",
+  "notice": {
+    "title": "Chưa thiết lập email",
+    "description": "Đăng ký bằng email và đặt lại mật khẩu đang tắt cho tới khi lưu máy chủ thư.",
+    "action": "Thiết lập email"
+  }
+}

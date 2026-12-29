@@ -70,7 +70,8 @@
     "vocabulary": "单词",
     "adminVideos": "公开视频",
     "adminExamDevices": "考试设备",
-    "adminFeedback": "意见反馈"
+    "adminFeedback": "意见反馈",
+    "adminEmail": "邮件"
   },
   "groups": {
     "selfStudy": "自主学习",

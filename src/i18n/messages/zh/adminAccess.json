@@ -1026,7 +1026,9 @@
       "displayDataRestored": "恢复显示数据",
       "feedbackStateChanged": "修改了反馈状态",
       "userPasswordSet": "为账号设置了临时密码",
-      "passwordReplaced": "已将临时密码改为自己的密码"
+      "passwordReplaced": "已将临时密码改为自己的密码",
+      "mailSettingsUpdated": "修改了邮件设置",
+      "mailSettingsTested": "发送了测试邮件"
     },
     "types": {
       "auditExport": "记录文件",
@@ -1049,7 +1051,8 @@
       "course": "课程",
       "backgroundTask": "后台任务",
       "displayData": "显示数据",
-      "feedback": "意见反馈"
+      "feedback": "意见反馈",
+      "mailSettings": "邮件设置"
     },
     "securityActions": {
       "LOGIN": "登录",
