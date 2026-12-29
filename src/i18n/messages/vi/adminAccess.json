@@ -808,7 +808,8 @@
       "revokeGrant": "Gỡ vai trò",
       "cancel": "Hủy",
       "confirmGrant": "Gán vai trò",
-      "confirmRevokeGrant": "Gỡ vai trò"
+      "confirmRevokeGrant": "Gỡ vai trò",
+      "setPassword": "Đặt mật khẩu mới"
     },
     "dialog": {
       "reason": "Lý do",
@@ -827,7 +828,9 @@
       "revokeSessionImpact": "Thiết bị đó bị đăng xuất ở yêu cầu kế tiếp.",
       "grantTitle": "Gán vai trò",
       "revokeGrantTitle": "Gỡ vai trò này?",
-      "revokeGrantImpact": "Tài khoản mất quyền của {role} ngay khi hỏi máy chủ lần kế tiếp."
+      "revokeGrantImpact": "Tài khoản mất quyền của {role} ngay khi hỏi máy chủ lần kế tiếp.",
+      "setPasswordTitle": "Đặt mật khẩu mới",
+      "setPasswordImpact": "Người này bị đăng xuất khỏi mọi thiết bị và phải tự chọn mật khẩu của mình ở lần đăng nhập tới. Hãy đưa mật khẩu tạm cho họ, vì email thông báo không chứa mật khẩu."
     },
     "notice": {
       "suspend": "Đã tạm khóa tài khoản.",
@@ -835,7 +838,8 @@
       "revokeSessions": "Đã đăng xuất tài khoản này trên mọi thiết bị.",
       "revokeSession": "Đã đăng xuất thiết bị.",
       "grant": "Đã gán vai trò.",
-      "revokeGrant": "Đã gỡ vai trò."
+      "revokeGrant": "Đã gỡ vai trò.",
+      "setPassword": "Đã đặt mật khẩu tạm và đăng xuất tài khoản."
     },
     "errors": {
       "lastAdmin": "Đây là tài khoản cuối cùng có quyền quản lý người dùng nên không thể tạm khóa hoặc gỡ vai trò đó.",
@@ -846,7 +850,19 @@
       "notFound": "Tài khoản này không còn tồn tại.",
       "invalidSubject": "Tài khoản này không thể giữ vai trò đó.",
       "failed": "Không thực hiện được thao tác. Nội dung đã nhập được giữ lại; hãy thử lại.",
-      "accountProtected": "Đây là tài khoản khôi phục khẩn cấp, không thể đăng xuất hay đình chỉ."
+      "accountProtected": "Đây là tài khoản khôi phục khẩn cấp, không thể đăng xuất hay đình chỉ.",
+      "selfPassword": "Bạn không thể đặt mật khẩu cho chính mình ở đây. Hãy dùng \"Quên mật khẩu\".",
+      "passwordNotSupported": "Tài khoản này không đăng nhập bằng email và mật khẩu."
+    },
+    "password": {
+      "label": "Mật khẩu tạm",
+      "length": "Từ {MIN} đến {MAX} ký tự.",
+      "show": "Hiện",
+      "hide": "Ẩn",
+      "generate": "Tạo ngẫu nhiên",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép mật khẩu.",
+      "copyFailed": "Không sao chép được. Hãy hiện mật khẩu và chép tay."
     }
   },
   "settings": {
@@ -959,6 +975,7 @@
       "sessionsRevoked": "Đăng xuất mọi thiết bị",
       "registered": "Đăng ký tài khoản",
       "userProvisioned": "Tạo tài khoản từ đăng nhập ngoài",
+      "firstAccountCreated": "Tạo tài khoản đầu tiên của máy chủ",
       "emailVerified": "Xác minh email",
       "passwordForgotten": "Yêu cầu đặt lại mật khẩu",
       "passwordReset": "Đặt lại mật khẩu",
@@ -1007,7 +1024,9 @@
       "captionPolicyUpdated": "Đổi cách lấy phụ đề",
       "failedTasksRetried": "Thử lại tác vụ bị lỗi",
       "displayDataRestored": "Khôi phục dữ liệu hiển thị",
-      "feedbackStateChanged": "Đổi trạng thái góp ý"
+      "feedbackStateChanged": "Đổi trạng thái góp ý",
+      "userPasswordSet": "Đặt mật khẩu tạm cho tài khoản",
+      "passwordReplaced": "Đổi mật khẩu tạm thành mật khẩu riêng"
     },
     "types": {
       "auditExport": "Tệp lịch sử",

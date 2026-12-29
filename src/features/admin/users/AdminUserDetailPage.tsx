@@ -8,9 +8,14 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
-import { useCan } from "@/entities/auth/auth.queries";
+import { useCan, useMe } from "@/entities/auth/auth.queries";
+import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import type { RoleGrant } from "@/entities/identityAdmin/grants/roleGrants.types";
-import { ADMIN_USER_STATUSES, USER_ACTIONS } from "@/entities/identityAdmin/users/adminUsers.constants";
+import {
+  ADMIN_USER_STATUSES,
+  ADMIN_USER_TYPES,
+  USER_ACTIONS,
+} from "@/entities/identityAdmin/users/adminUsers.constants";
 import { useAdminUser } from "@/entities/identityAdmin/users/adminUsers.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { Link } from "@/i18n/navigation";
@@ -25,6 +30,7 @@ import { AdminUserSessions } from "./AdminUserSessions";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { GrantRoleDialog, RevokeGrantDialog } from "./RoleGrantDialogs";
 import { UserActionDialog, type UserActionRequest } from "./UserActionDialog";
+import { SetPasswordDialog } from "./SetPasswordDialog";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 const TABS = { OVERVIEW: "overview", ACCESS: "access", SESSIONS: "sessions" } as const;
@@ -63,16 +69,29 @@ function UserDetail({ userId }: { userId: string }) {
   );
   const [request, setRequest] = useState<UserActionRequest | null>(null);
   const [granting, setGranting] = useState(false);
+  const [settingPassword, setSettingPassword] = useState(false);
+  const me = useMe();
+  const authMethods = useAuthMethods();
   const [revokingGrant, setRevokingGrant] = useState<RoleGrant | null>(null);
 
   const canManageUsers = can(PERMISSIONS.USER_MANAGE);
   const canManageRoles = can(PERMISSIONS.ROLE_GRANTS_MANAGE);
   const suspended = user?.status === ADMIN_USER_STATUSES.DISABLED;
   const state = screenStateOf(query);
+  // The accounts the backend would refuse get no button: yourself, recovery and service accounts.
+  const canSetPassword =
+    can(PERMISSIONS.USER_SET_PASSWORD) &&
+    authMethods.password &&
+    Boolean(user?.email) &&
+    user?.type === ADMIN_USER_TYPES.USER &&
+    !user.emergencyAccount &&
+    me.data !== undefined &&
+    me.data.id !== user.id;
 
   function done() {
     setRequest(null);
     setGranting(false);
+    setSettingPassword(false);
     setRevokingGrant(null);
   }
 
@@ -93,6 +112,13 @@ function UserDetail({ userId }: { userId: string }) {
                   variant="secondary"
                   label={t("actions.revokeSessions")}
                   onClick={() => setRequest({ kind: USER_ACTIONS.REVOKE_SESSIONS })}
+                />
+              ) : null}
+              {canSetPassword ? (
+                <Button
+                  variant="secondary"
+                  label={t("actions.setPassword")}
+                  onClick={() => setSettingPassword(true)}
                 />
               ) : null}
               {canManageUsers && user.status !== ADMIN_USER_STATUSES.PENDING_VERIFICATION ? (
@@ -226,6 +252,9 @@ function UserDetail({ userId }: { userId: string }) {
       </PageShell>
       {user && request ? (
         <UserActionDialog user={user} request={request} onClose={() => setRequest(null)} onDone={done} />
+      ) : null}
+      {user && settingPassword ? (
+        <SetPasswordDialog user={user} onClose={() => setSettingPassword(false)} onDone={done} />
       ) : null}
       {user && granting ? (
         <GrantRoleDialog user={user} onClose={() => setGranting(false)} onDone={done} />

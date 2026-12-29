@@ -7,6 +7,7 @@ export const ADMIN_USERS_API = {
   SESSIONS: "/api/admin/users/:userId/sessions",
   SUSPEND: "/api/admin/users/:userId/suspend",
   RESTORE: "/api/admin/users/:userId/restore",
+  SET_PASSWORD: "/api/admin/users/:userId/password",
   REVOKE_SESSIONS: "/api/admin/users/:userId/sessions/revoke",
   REVOKE_SESSION: "/api/admin/users/:userId/sessions/:sessionId/revoke",
 } as const;
@@ -82,6 +83,9 @@ export const ADMIN_USER_ERRORS = {
   USER_ALREADY_DISABLED: "USER_ALREADY_DISABLED",
   USER_NOT_DISABLED: "USER_NOT_DISABLED",
   ACCOUNT_PROTECTED: "ACCOUNT_PROTECTED",
+  SELF_PASSWORD_SET: "SELF_PASSWORD_SET",
+  PASSWORD_NOT_SUPPORTED: "PASSWORD_NOT_SUPPORTED",
+  AUTH_METHOD_DISABLED: "AUTH_METHOD_DISABLED",
 } as const;
 
 export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
@@ -90,6 +94,9 @@ export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
   [ADMIN_USER_ERRORS.USER_ALREADY_DISABLED]: "adminAccess.userDirectory.errors.alreadyDisabled",
   [ADMIN_USER_ERRORS.USER_NOT_DISABLED]: "adminAccess.userDirectory.errors.notDisabled",
   [ADMIN_USER_ERRORS.ACCOUNT_PROTECTED]: "adminAccess.userDirectory.errors.accountProtected",
+  [ADMIN_USER_ERRORS.SELF_PASSWORD_SET]: "adminAccess.userDirectory.errors.selfPassword",
+  [ADMIN_USER_ERRORS.PASSWORD_NOT_SUPPORTED]: "adminAccess.userDirectory.errors.passwordNotSupported",
+  [ADMIN_USER_ERRORS.AUTH_METHOD_DISABLED]: "auth.errors.authMethodDisabled",
 };
 
 /** The "no filter" choice of the status and type selectors; never sent to the backend. */

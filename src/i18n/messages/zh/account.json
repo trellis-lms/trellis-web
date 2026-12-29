@@ -117,6 +117,10 @@
     "feedbackManage": {
       "label": "查看和处理反馈",
       "description": "查看大家发来的反馈，并标记为已查看或已处理。"
+    },
+    "userSetPassword": {
+      "label": "设置用户密码",
+      "description": "为其他账号设置临时密码，该用户登录时必须更换。"
     }
   },
   "help": {

@@ -808,7 +808,8 @@
       "revokeGrant": "移除角色",
       "cancel": "取消",
       "confirmGrant": "分配角色",
-      "confirmRevokeGrant": "移除角色"
+      "confirmRevokeGrant": "移除角色",
+      "setPassword": "设置新密码"
     },
     "dialog": {
       "reason": "原因",
@@ -827,7 +828,9 @@
       "revokeSessionImpact": "该设备会在下一次请求时被登出。",
       "grantTitle": "分配角色",
       "revokeGrantTitle": "移除此角色？",
-      "revokeGrantImpact": "账号下次访问服务器时，将失去{role}的权限。"
+      "revokeGrantImpact": "账号下次访问服务器时，将失去{role}的权限。",
+      "setPasswordTitle": "设置新密码",
+      "setPasswordImpact": "该用户将在所有设备上退出登录，下次登录时必须设置自己的密码。请亲自把临时密码告诉对方：通知邮件中不包含密码。"
     },
     "notice": {
       "suspend": "账号已暂停。",
@@ -835,7 +838,8 @@
       "revokeSessions": "已结束此账号的所有会话。",
       "revokeSession": "会话已结束。",
       "grant": "角色已分配。",
-      "revokeGrant": "角色已移除。"
+      "revokeGrant": "角色已移除。",
+      "setPassword": "已设置临时密码，该账号已退出登录。"
     },
     "errors": {
       "lastAdmin": "这是最后一个可管理用户的账号，因此不能暂停，也不能移除该角色。",
@@ -846,7 +850,19 @@
       "notFound": "该账号已不存在。",
       "invalidSubject": "此账号不能持有该角色。",
       "failed": "无法完成操作。已保留你的输入，请重试。",
-      "accountProtected": "这是紧急恢复账户，无法退出其登录或停用。"
+      "accountProtected": "这是紧急恢复账户，无法退出其登录或停用。",
+      "selfPassword": "不能在这里设置自己的密码，请使用“忘记密码”。",
+      "passwordNotSupported": "该账号不使用邮箱和密码登录。"
+    },
+    "password": {
+      "label": "临时密码",
+      "length": "{MIN} 到 {MAX} 个字符。",
+      "show": "显示",
+      "hide": "隐藏",
+      "generate": "随机生成",
+      "copy": "复制",
+      "copied": "密码已复制。",
+      "copyFailed": "无法复制。请显示密码后手动抄写。"
     }
   },
   "settings": {
@@ -959,6 +975,7 @@
       "sessionsRevoked": "退出全部设备",
       "registered": "注册账号",
       "userProvisioned": "通过外部登录创建账号",
+      "firstAccountCreated": "为服务器创建了初始账号",
       "emailVerified": "验证邮箱",
       "passwordForgotten": "申请重置密码",
       "passwordReset": "重置密码",
@@ -1007,7 +1024,9 @@
       "captionPolicyUpdated": "修改字幕来源设置",
       "failedTasksRetried": "重试失败任务",
       "displayDataRestored": "恢复显示数据",
-      "feedbackStateChanged": "修改了反馈状态"
+      "feedbackStateChanged": "修改了反馈状态",
+      "userPasswordSet": "为账号设置了临时密码",
+      "passwordReplaced": "已将临时密码改为自己的密码"
     },
     "types": {
       "auditExport": "记录文件",
