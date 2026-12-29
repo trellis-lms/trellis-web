@@ -2,6 +2,9 @@ import { ADMIN_ENTRY_PERMISSIONS, PERMISSIONS } from "@/entities/auth/auth.const
 import {
   isAssessmentMocked,
   isClassesMocked,
+  isHomeMocked,
+  isInboxMocked,
+  isLiveChallengeMocked,
   isMistakesMocked,
   isPracticeMocked,
   isReviewMocked,
@@ -45,10 +48,21 @@ const INTEGRATED_STUDIO_ROUTES: readonly RouteRule[] = [
         { prefix: STUDIO_ROUTES.studioGradebook, feature: null },
       ]),
   ...(isVideoLessonsMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioVideoLessons, feature: null }]),
+  // `/studio` itself only sends the visitor on to the home.
+  ...(isHomeMocked()
+    ? []
+    : [
+        { prefix: STUDIO_ROUTES.studio, feature: null, isExact: true },
+        { prefix: STUDIO_ROUTES.studioHome, feature: null },
+      ]),
+  ...(isLiveChallengeMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioLiveChallenges, feature: null }]),
+  ...(isInboxMocked() ? [] : [{ prefix: STUDIO_ROUTES.studioNotifications, feature: null }]),
 ];
 
 /** The learner screens that call the API, open the same way while the rest of learning is unreleased. */
 const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
+  ...(isHomeMocked() ? [] : [{ prefix: LEARNING_ROUTES.learn, feature: null, isExact: true }]),
+  ...(isLiveChallengeMocked() ? [] : [{ prefix: LEARNING_ROUTES.liveChallenges, feature: null }]),
   ...(isClassesMocked() ? [] : [{ prefix: LEARNING_ROUTES.myClasses, feature: null }]),
   ...(isReviewMocked() ? [] : [{ prefix: LEARNING_ROUTES.review, feature: null }]),
   ...(isPracticeMocked() ? [] : [{ prefix: LEARNING_ROUTES.practice, feature: null }]),
@@ -56,6 +70,7 @@ const INTEGRATED_LEARNER_ROUTES: readonly RouteRule[] = [
   ...(isRoundsMocked()
     ? []
     : [
+        { prefix: LEARNING_ROUTES.results, feature: null },
         { prefix: LEARNING_ROUTES.assignments, feature: null },
         // The video lesson under the same path has its own switch.
         {

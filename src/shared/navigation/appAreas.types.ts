@@ -46,6 +46,8 @@ export type NavGroupDef = {
 export type RouteRule = {
   prefix: string;
   feature: ReleaseFeatureKey | null;
+  /** The rule covers the page at the prefix alone, so what is below it keeps its own gate. */
+  isExact?: boolean;
   /** The screens below have no backend at all, so they show sample data whatever is mocked. */
   isSampleOnly?: boolean;
 };

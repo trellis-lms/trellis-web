@@ -1,5 +1,3 @@
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS, type Permission } from "@/entities/auth/auth.constants";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -7,35 +5,10 @@ import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes"
 import { ACCOUNT_NAV_ITEM, APP_AREAS } from "../appAreas";
 import { AREA_IDS } from "../appAreas.constants";
 import { areaOfPath, enterableAreas, landingFor, visibleGroups, type NavContext } from "../appAreas.utils";
+import { APP_ROOT, appPages, matchesPattern, PROTECTED_ROOT } from "./appPages";
 
-const APP_ROOT = join(process.cwd(), "src", "app", "[locale]");
-const PROTECTED_ROOT = join(APP_ROOT, "(protected)");
-const isGroup = (name: string) => name.startsWith("(") && name.endsWith(")");
-const isRouteFolder = (name: string) => !name.startsWith("_") && !name.startsWith("@");
-
-/** URL patterns of every `page.tsx` under `dir`, with route groups removed: `/studio/cohorts/[cohortId]`. */
-function pagePatterns(dir: string, prefix = ""): string[] {
-  const entries = readdirSync(dir, { withFileTypes: true });
-  const own = entries.some((entry) => entry.isFile() && entry.name === "page.tsx") ? [prefix || "/"] : [];
-  const nested = entries
-    .filter((entry) => entry.isDirectory() && isRouteFolder(entry.name))
-    .flatMap((entry) =>
-      pagePatterns(join(dir, entry.name), isGroup(entry.name) ? prefix : `${prefix}/${entry.name}`),
-    );
-  return [...own, ...nested];
-}
-
-const matches = (pattern: string, href: string) => {
-  const parts = pattern.split("/");
-  const target = href.split("?", 1)[0]?.split("/") ?? [];
-  return (
-    parts.length === target.length &&
-    parts.every((part, index) => part.startsWith("[") || part === target[index])
-  );
-};
-
-const ALL_PAGES = pagePatterns(APP_ROOT);
-const PROTECTED_PAGES = pagePatterns(PROTECTED_ROOT);
+const ALL_PAGES = appPages(APP_ROOT).map((page) => page.pattern);
+const PROTECTED_PAGES = appPages(PROTECTED_ROOT).map((page) => page.pattern);
 const allItems = APP_AREAS.flatMap((area) => area.groups.flatMap((group) => group.items));
 
 describe("the area registry", () => {
@@ -48,7 +21,7 @@ describe("the area registry", () => {
   it("points every nav entry at a page that exists", () => {
     const missing = [...allItems, ACCOUNT_NAV_ITEM]
       .map((item) => item.href)
-      .filter((href) => !ALL_PAGES.some((pattern) => matches(pattern, href)));
+      .filter((href) => !ALL_PAGES.some((pattern) => matchesPattern(pattern, href)));
 
     expect(missing).toEqual([]);
   });
@@ -71,10 +44,12 @@ describe("the area registry", () => {
       group.items.map((item) => item.href),
     );
 
-    // A default build releases video only; of `/learn`, only the classes, the practice sets, the notebook, the review and the assigned exams that run on the API show.
+    // A default build releases video only; of `/learn`, what runs on the API shows, and messaging does not.
     expect(hrefs).toContain(VIDEO_STUDY_ROUTES.library);
     expect(hrefs.filter((href) => href.startsWith(LEARNING_ROUTES.learn)).toSorted()).toEqual(
       [
+        LEARNING_ROUTES.learn,
+        LEARNING_ROUTES.results,
         LEARNING_ROUTES.assignments,
         LEARNING_ROUTES.mistakes,
         LEARNING_ROUTES.myClasses,

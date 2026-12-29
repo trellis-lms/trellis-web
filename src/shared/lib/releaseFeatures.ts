@@ -1,5 +1,6 @@
 import { LOCALES } from "@/i18n/routing";
 import { APP_AREAS, UNLISTED_ROUTE_RULES } from "@/shared/navigation/appAreas";
+import type { RouteRule } from "@/shared/navigation/appAreas.types";
 
 /** Build-time release gates. Only an explicit true enables unfinished UI. */
 export const RELEASE_FEATURES = {
@@ -19,15 +20,14 @@ export const RELEASE_FEATURES = {
  * Every gated prefix, derived from the area registry so a page is registered once. The longest
  * matching prefix wins, which lets a sub-route (a live admin screen) stay open under a closed area.
  */
-const ROUTE_GATES: readonly (readonly [string, boolean])[] = [
+const ROUTE_GATES: readonly RouteRule[] = [
   ...APP_AREAS.flatMap((area) => area.routes),
   ...UNLISTED_ROUTE_RULES,
-]
-  .map((rule): readonly [string, boolean] => [
-    rule.prefix,
-    rule.feature ? RELEASE_FEATURES[rule.feature] : true,
-  ])
-  .sort((left, right) => right[0].length - left[0].length);
+].sort(
+  (left, right) =>
+    right.prefix.length - left.prefix.length ||
+    Number(Boolean(right.isExact)) - Number(Boolean(left.isExact)),
+);
 
 /** Shared by the server route guard and all locale-aware navigation, including Astryx links. */
 export function isReleaseRouteAvailable(href: string): boolean {
@@ -41,5 +41,8 @@ export function isReleaseRouteAvailable(href: string): boolean {
   const segments = pathname.split("/").filter(Boolean);
   if (LOCALES.some((locale) => locale === segments[0])) segments.shift();
   const path = `/${segments.join("/")}`;
-  return ROUTE_GATES.find(([prefix]) => path === prefix || path.startsWith(`${prefix}/`))?.[1] ?? true;
+  const gate = ROUTE_GATES.find(
+    (rule) => path === rule.prefix || (!rule.isExact && path.startsWith(`${rule.prefix}/`)),
+  );
+  return gate?.feature ? RELEASE_FEATURES[gate.feature] : true;
 }
