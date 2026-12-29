@@ -11,6 +11,7 @@ import {
 } from "@/entities/learning/videoPractice/videoPractice.constants";
 import type { ExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.types";
 import { PagedList } from "@/features/learning/shared/lists/PagedList";
+import { SelfRatingBadge } from "@/features/learning/shared/SelfRatingBadge";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { ExternalLink } from "@/ui/icons/lucide";
@@ -69,15 +70,21 @@ export function SentenceCardSections({ sentence, href, attempts }: Props) {
                     <p className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                       <span className="font-medium">{tPractice(`modes.${attempt.kind}.label`)}</span>
                       <span className="flex items-center gap-2">
-                        {attempt.score === null ? null : (
-                          <span className="text-xs text-fg-muted tabular-nums">
-                            {t("score", { score: attempt.score })}
-                          </span>
+                        {attempt.selfRating ? (
+                          <SelfRatingBadge rating={attempt.selfRating} />
+                        ) : (
+                          <>
+                            {attempt.score === null ? null : (
+                              <span className="text-xs text-fg-muted tabular-nums">
+                                {t("score", { score: attempt.score })}
+                              </span>
+                            )}
+                            <Badge
+                              variant={OUTCOME_BADGES[attempt.outcome]}
+                              label={tPractice(`result.${attempt.outcome}`)}
+                            />
+                          </>
                         )}
-                        <Badge
-                          variant={OUTCOME_BADGES[attempt.outcome]}
-                          label={tPractice(`result.${attempt.outcome}`)}
-                        />
                       </span>
                     </p>
                     {attempt.answer ? (

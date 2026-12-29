@@ -13,13 +13,9 @@ import type {
 import { sentencesDone } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatMs } from "@/features/learning/learner/video/shared/video.format";
+import { SelfRatingBadge } from "@/features/learning/shared/SelfRatingBadge";
 import { CircleUserRound, Info } from "@/ui/icons/lucide";
-import {
-  QUIZ_LABELS,
-  RESULT_DRAWER_WIDTH,
-  ROSTER_BADGES,
-  SELF_RATING_BADGES,
-} from "./videoLessonDetail.constants";
+import { QUIZ_LABELS, RESULT_DRAWER_WIDTH, ROSTER_BADGES } from "./videoLessonDetail.constants";
 
 type Props = {
   student: { name: string; status: RosterStatus; quiz: QuizStanding };
@@ -51,8 +47,7 @@ export function StudentResultDrawer({
 }: Props) {
   const t = useTranslations("videoLessons.detail"),
     tSteps = useTranslations("videoLessons.steps"),
-    tStatus = useTranslations("videoLessons.rosterStatus"),
-    tRatings = useTranslations("videoStudy.shadowing.ratings");
+    tStatus = useTranslations("videoLessons.rosterStatus");
   const quizLabel = QUIZ_LABELS[student.quiz];
   const total = lesson.keyCueIndexes.length;
   return (
@@ -102,10 +97,7 @@ export function StudentResultDrawer({
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
                         {spoken ? (
                           <span className="flex items-center gap-1.5">
-                            <Badge
-                              variant={SELF_RATING_BADGES[spoken.rating]}
-                              label={tRatings(spoken.rating)}
-                            />
+                            <SelfRatingBadge rating={spoken.rating} />
                             {t("result.spoken", { tries: spoken.tries })}
                           </span>
                         ) : null}

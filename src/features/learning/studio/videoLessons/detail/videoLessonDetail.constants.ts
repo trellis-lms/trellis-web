@@ -4,7 +4,6 @@ import {
   type QuizStanding,
   type RosterStatus,
 } from "@/entities/instructor/videoLessons/videoLessons.constants";
-import { SELF_RATINGS, type SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 
 export const ROSTER_BADGES = {
   [ROSTER_STATUSES.OVERDUE]: "error",
@@ -22,12 +21,6 @@ export const QUIZ_LABELS = {
   [QUIZ_STANDINGS.HANDED_IN]: "quizHandedIn",
   [QUIZ_STANDINGS.MISSED]: "quizMissed",
 } as const satisfies Record<QuizStanding, string | null>;
-
-export const SELF_RATING_BADGES = {
-  [SELF_RATINGS.HARD]: "error",
-  [SELF_RATINGS.OK]: "warning",
-  [SELF_RATINGS.GOOD]: "success",
-} as const satisfies Record<SelfRating, string>;
 
 /** Who a reminder goes to: nothing done yet, or the due date has passed. */
 export const REMINDED_STATUSES: ReadonlySet<RosterStatus> = new Set([
