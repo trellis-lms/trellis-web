@@ -1,8 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { isInboxMocked } from "@/mocks/domains";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
+import { ANNOUNCEMENT_READERS } from "@/shared/navigation/appAreas";
 import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
 import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessment/AssessmentRuntimeContext";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
@@ -26,5 +28,10 @@ export function NotificationsHome() {
     search = useSearchParams();
   const wantsNotices = [...ANNOUNCEMENTS_QUERY].every(([key, value]) => search.get(key) === value);
   const hasInbox = IS_MOCKED ? Boolean(preview && runtime) : !wantsNotices;
-  return hasInbox ? <InboxPage area={AREA_IDS.LEARNER} /> : <NotificationListPage />;
+  if (hasInbox) return <InboxPage area={AREA_IDS.LEARNER} />;
+  return (
+    <RequirePermission permission={ANNOUNCEMENT_READERS}>
+      <NotificationListPage />
+    </RequirePermission>
+  );
 }

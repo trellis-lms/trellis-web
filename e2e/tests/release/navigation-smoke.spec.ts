@@ -68,7 +68,7 @@ const ROLES: readonly {
 
 /** What a screen says when the way in led nowhere. A line saying one item is switched off is not that. */
 const DEAD_END =
-  /this feature is turned off|not (yet )?available|do not have access|page not found|something went wrong|(could|can) ?not be (loaded|shown)/i;
+  /this feature is turned off|not (yet )?available|do not have (access|permission)|page not found|something went wrong|(could|can) ?not be (loaded|shown)/i;
 const RAW_CODE = /\b[A-Z]{3,}_[A-Z_]{3,}\b|\bMISSING_MESSAGE\b|\[object Object\]/;
 const SETTLE_MS = 1_500;
 const SHOWN_MS = 15_000;
@@ -85,7 +85,8 @@ const linksOf = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
       .filter((a) => a.origin === location.origin && !a.pathname.startsWith("/api/"))
-      .map((a) => a.pathname.replace(/^\/(vi|en|zh)(?=\/|$)/, "") || "/"),
+      // With the query: it can name a view of its own, with its own reader.
+      .map((a) => (a.pathname.replace(/^\/(vi|en|zh)(?=\/|$)/, "") || "/") + a.search),
   );
 
 async function settle(page: Page, path: string) {

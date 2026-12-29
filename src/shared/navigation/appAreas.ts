@@ -28,6 +28,13 @@ import type { AreaDef, NavItemDef, RouteRule, SwitchRule } from "./appAreas.type
 const FIXTURE = NAV_MODES.FIXTURE;
 
 /**
+ * Who may read posted announcements (`/notifications?view=notices` and one announcement below it), as the
+ * API decides. Students and teachers get their news in the inbox and usually hold neither, so the link to
+ * the list is drawn and the screens open only for these.
+ */
+export const ANNOUNCEMENT_READERS = [PERMISSIONS.NOTIFICATION_READ, PERMISSIONS.NOTIFICATION_MANAGE] as const;
+
+/**
  * The studio screens that call the API stay open while the rest of the studio is unreleased. Mocked,
  * they are sample screens like their neighbours and follow the studio gate.
  */

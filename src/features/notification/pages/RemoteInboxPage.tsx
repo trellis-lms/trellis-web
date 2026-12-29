@@ -5,6 +5,7 @@ import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { useCan } from "@/entities/auth/auth.queries";
 import { FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
 import { INBOX_BACKEND_KINDS } from "@/entities/inbox/inbox.constants";
 import {
@@ -23,6 +24,7 @@ import {
 import type { InboxItem } from "@/entities/instructor/inbox/inbox.types";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
+import { ANNOUNCEMENT_READERS } from "@/shared/navigation/appAreas";
 import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -44,6 +46,7 @@ const PARTIAL_STATUS = "warning" as const;
 export function RemoteInboxPage({ area }: { area: AreaId }) {
   const t = useTranslations("notification.inbox"),
     tAll = useTranslations();
+  const { canAny } = useCan();
   const [read, setRead] = useState<InboxReadFilter>(INBOX_READ_FILTERS.ALL);
   const [kind, setKind] = useState<string>(FILTER_ALL);
   const params = {
@@ -71,7 +74,7 @@ export function RemoteInboxPage({ area }: { area: AreaId }) {
       description={t(area === AREA_IDS.INSTRUCTOR ? "pageNoteTeacher" : "pageNoteStudent")}
       actions={
         <>
-          {area === AREA_IDS.LEARNER ? (
+          {area === AREA_IDS.LEARNER && canAny(ANNOUNCEMENT_READERS) ? (
             <Button
               variant="secondary"
               size="sm"
