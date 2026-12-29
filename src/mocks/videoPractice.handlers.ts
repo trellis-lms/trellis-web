@@ -1,10 +1,10 @@
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import {
   VIDEO_PRACTICE_PATHS,
-  type LatestPractice,
-  type PracticeEntry,
-  type PracticeHistoryPage,
+  type WireLatestPractice,
+  type WirePracticeHistoryPage,
 } from "@/entities/learning/videoStudy/practice/videoPractice.api";
+import type { WirePracticeEntry } from "@/entities/learning/videoStudy/practice/videoPractice.mappers";
 import {
   VIDEO_PRACTICE_ANSWERS_PATH,
   type PracticeAnswerBody,
@@ -30,7 +30,7 @@ const KINDS: readonly string[] = Object.values(PRACTICE_EXERCISE_KINDS);
 
 /** One learner's answers of this page load, oldest first, keyed by the signed-in user id. */
 type Practice = {
-  answers: PracticeEntry[];
+  answers: WirePracticeEntry[];
   /** First answer per `Idempotency-Key`, replayed on a retry like the backend does. */
   keys: Map<string, PracticeAnswerResponse>;
   nextId: number;
@@ -96,7 +96,7 @@ function outcomeOf(body: PracticeAnswerBody): WireOutcome {
   return body.score >= shakyFrom ? PRACTICE_OUTCOMES.SHAKY : PRACTICE_OUTCOMES.MISSED;
 }
 
-const newestFirst = (answers: readonly PracticeEntry[]) => answers.toReversed();
+const newestFirst = (answers: readonly WirePracticeEntry[]) => answers.toReversed();
 
 export const videoPracticeRoutes: MockRoute[] = [
   {
@@ -153,7 +153,7 @@ export const videoPracticeRoutes: MockRoute[] = [
       const offset = decodeCursor(query.get(CURSOR_QUERY.AFTER));
       const first = firstParam(query);
       const hasNext = offset + first < matching.length;
-      const page: PracticeHistoryPage = {
+      const page: WirePracticeHistoryPage = {
         items: matching.slice(offset, offset + first),
         hasNext,
         ...(hasNext ? { nextCursor: encodeCursor(offset + first) } : {}),
@@ -167,12 +167,12 @@ export const videoPracticeRoutes: MockRoute[] = [
     handler: ({ request, params, path }) => {
       const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
       if ("error" in auth) return auth.error;
-      const newest = new Map<string, PracticeEntry>();
+      const newest = new Map<string, WirePracticeEntry>();
       for (const entry of newestFirst(practiceOf(auth.user.id).answers)) {
         const slot = `${entry.kind}:${entry.segmentStartMs}`;
         if (entry.videoId === params.videoId && !newest.has(slot)) newest.set(slot, entry);
       }
-      const latest: LatestPractice = {
+      const latest: WireLatestPractice = {
         items: [...newest.values()].toSorted(
           (left, right) => left.kind.localeCompare(right.kind) || left.segmentStartMs - right.segmentStartMs,
         ),

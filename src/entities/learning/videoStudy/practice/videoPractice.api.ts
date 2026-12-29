@@ -4,11 +4,18 @@ import { HTTP_HEADERS } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
 import { VIDEO_PRACTICE_ANSWERS_PATH, VIDEO_STUDY_ME_PATH } from "../videoStudy.api";
 import type { PracticeAnswerBody, PracticeAnswerResponse } from "../videoStudy.api";
+import { toPracticeEntry, type PracticeEntry, type WirePracticeEntry } from "./videoPractice.mappers";
 
-export type PracticeEntry = components["schemas"]["PracticeHistoryEntryView"];
-export type PracticeHistoryPage = components["schemas"]["PracticeHistoryPage"];
-export type LatestPractice = components["schemas"]["LatestPracticeView"];
-export type PracticeKind = PracticeEntry["kind"];
+/** A page or a list of answers, with each result read as scored or self-rated. */
+const readEntries = <T extends { items: WirePracticeEntry[] }>(response: T) => ({
+  ...response,
+  items: response.items.map(toPracticeEntry),
+});
+
+export type WirePracticeHistoryPage = components["schemas"]["PracticeHistoryPage"];
+export type WireLatestPractice = components["schemas"]["LatestPracticeView"];
+export type PracticeKind = WirePracticeEntry["kind"];
+export type { PracticeEntry };
 
 export const VIDEO_PRACTICE_PATHS = {
   HISTORY: `${VIDEO_STUDY_ME_PATH}/practice`,
@@ -27,20 +34,24 @@ export const videoPracticeHistoryApi = {
       keepalive,
     }),
   /** Newest first; `videoId` and `kind` narrow it. */
-  history: (
+  history: async (
     query: { videoId?: string; kind?: PracticeKind; first: number; after?: string },
     signal?: AbortSignal,
   ) =>
-    get<PracticeHistoryPage>(VIDEO_PRACTICE_PATHS.HISTORY, {
-      params: {
-        videoId: query.videoId,
-        kind: query.kind,
-        [CURSOR_QUERY.FIRST]: query.first,
-        [CURSOR_QUERY.AFTER]: query.after,
-      },
-      signal,
-    }),
+    readEntries(
+      await get<WirePracticeHistoryPage>(VIDEO_PRACTICE_PATHS.HISTORY, {
+        params: {
+          videoId: query.videoId,
+          kind: query.kind,
+          [CURSOR_QUERY.FIRST]: query.first,
+          [CURSOR_QUERY.AFTER]: query.after,
+        },
+        signal,
+      }),
+    ),
   /** The newest answer of each exercise kind and segment of one video. */
-  latest: (videoId: string, signal?: AbortSignal) =>
-    get<LatestPractice>(VIDEO_PRACTICE_PATHS.LATEST, { pathParams: { videoId }, signal }),
+  latest: async (videoId: string, signal?: AbortSignal) =>
+    readEntries(
+      await get<WireLatestPractice>(VIDEO_PRACTICE_PATHS.LATEST, { pathParams: { videoId }, signal }),
+    ),
 };

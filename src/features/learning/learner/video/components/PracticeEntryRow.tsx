@@ -8,6 +8,7 @@ import {
   PRACTICE_GOOD_SCORE,
   PRACTICE_PASS_SCORE,
 } from "@/entities/learning/videoStudy/practice/videoPractice.constants";
+import { SelfRatingBadge } from "@/features/learning/shared/SelfRatingBadge";
 import { formatDateTime } from "@/shared/lib/format";
 import { cn } from "@/ui/lib/cn";
 import { formatMs } from "../shared/video.format";
@@ -26,7 +27,18 @@ function scoreTone(score: number): string {
   return "text-warning";
 }
 
-/** One answered exercise: the exercise kind, the sentence, the score and when it was answered. */
+/** The score of a typed exercise, or the learner's own rating of a sentence they said. */
+function EntryResult({ result }: { result: PracticeEntry["result"] }) {
+  const t = useTranslations("videoStudy.practiceHistory");
+  if (result.isSelfRated) return result.rating ? <SelfRatingBadge rating={result.rating} /> : null;
+  return (
+    <span className={cn("text-sm font-semibold", scoreTone(result.score))}>
+      {t("score", { score: result.score })}
+    </span>
+  );
+}
+
+/** One answered exercise: the exercise kind, the sentence, the result and when it was answered. */
 export function PracticeEntryRow({ entry, action, videoTitle }: PracticeEntryRowProps) {
   const t = useTranslations("videoStudy.practiceHistory");
   const locale = useLocale();
@@ -35,9 +47,7 @@ export function PracticeEntryRow({ entry, action, videoTitle }: PracticeEntryRow
     <li className="flex flex-col gap-2 px-3 py-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <Badge variant="blue" label={t(`kinds.${entry.kind}`)} />
-        <span className={cn("text-sm font-semibold", scoreTone(entry.score))}>
-          {t("score", { score: entry.score })}
-        </span>
+        <EntryResult result={entry.result} />
         <span className="font-mono text-xs text-fg-subtle">{formatMs(entry.segmentStartMs)}</span>
         <time dateTime={entry.answeredAt} className="text-xs text-fg-subtle">
           {formatDateTime(entry.answeredAt, locale)}
