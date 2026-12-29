@@ -15,6 +15,7 @@ import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
 import { useOAuthReturn } from "../hooks/useOAuthReturn";
 import { LegalNotice } from "@/features/legal/shared/LegalNotice";
 import { signInRedirect } from "../redirectTarget";
+import { ChooseOwnPassword } from "./ChooseOwnPassword";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import { SendMailAgain } from "./SendMailAgain";
 import { ApiError } from "@/shared/api/apiError";
@@ -78,6 +79,19 @@ export function LoginForm() {
     );
   }
   if (isSignedIn) return null;
+
+  if (ApiError.is(login.error, AUTH_ERRORS.PASSWORD_CHANGE_REQUIRED) && login.variables) {
+    return (
+      <ChooseOwnPassword
+        email={login.variables.email}
+        temporaryPassword={login.variables.password}
+        onBack={() => {
+          setPassword("");
+          login.reset();
+        }}
+      />
+    );
+  }
 
   if (!authMethods.password) {
     return (

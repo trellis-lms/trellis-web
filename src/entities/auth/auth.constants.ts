@@ -7,6 +7,7 @@ export const AUTH_API = {
   FORGOT_PASSWORD: "/api/auth/forgot-password",
   RESET_PASSWORD: "/api/auth/reset-password",
   LOGIN: "/api/auth/login",
+  TEMPORARY_PASSWORD: "/api/auth/temporary-password",
   REFRESH: "/api/auth/refresh",
   LOGOUT: "/api/auth/logout",
   ME: "/api/auth/me",
@@ -51,6 +52,9 @@ export const AUTH_ERRORS = {
   OAUTH_LINK_CHANGED: "WEB_OAUTH_LINK_CHANGED",
   OAUTH_ACCOUNT_CONFLICT: "OAUTH_ACCOUNT_CONFLICT",
   OAUTH_PROVIDER_UNAVAILABLE: "OAUTH_PROVIDER_UNAVAILABLE",
+  /** The password was set by somebody else; its owner has to choose another to sign in. */
+  PASSWORD_CHANGE_REQUIRED: "PASSWORD_CHANGE_REQUIRED",
+  PASSWORD_UNCHANGED: "PASSWORD_UNCHANGED",
   RATE_LIMITED: "RATE_LIMITED",
   SERVER_OVERLOADED: "SERVER_OVERLOADED",
   VALIDATION_FAILED: "VALIDATION_FAILED",
@@ -82,6 +86,8 @@ export const AUTH_ERROR_MESSAGES: ErrorMessageMap = {
   [AUTH_ERRORS.REFRESH_TOKEN_INVALID]: "auth.errors.sessionExpired",
   [AUTH_ERRORS.AUTH_METHOD_DISABLED]: "auth.errors.authMethodDisabled",
   [AUTH_ERRORS.AUTH_SETTINGS_CONFLICT]: "auth.errors.authSettingsConflict",
+  [AUTH_ERRORS.PASSWORD_CHANGE_REQUIRED]: "auth.errors.passwordChangeRequired",
+  [AUTH_ERRORS.PASSWORD_UNCHANGED]: "auth.errors.passwordUnchanged",
   // The backend's detail for these is English and names no field.
   [AUTH_ERRORS.VALIDATION_FAILED]: "errors.validation",
   [AUTH_ERRORS.MALFORMED_REQUEST]: "errors.validation",
@@ -95,6 +101,9 @@ export const AUTH_ERROR_OPTIONS = {
   codeMessages: AUTH_ERROR_MESSAGES,
   validationMessages: AUTH_ERROR_MESSAGES,
 } as const;
+
+/** The registration rules of the backend; a password anyone sets follows them. */
+export const PASSWORD_LENGTH = { MIN: 8, MAX: 128 } as const;
 
 /**
  * Flat permission codes, exactly as the backend's `@PermissionCatalog` classes declare them
@@ -118,6 +127,7 @@ export const PERMISSIONS = {
   AUDIT_EXPORT: "platform.audit:export",
   USER_READ: "user:read",
   USER_MANAGE: "user:manage",
+  USER_SET_PASSWORD: "user:set-password",
   ROLE_GRANTS_MANAGE: "platform.role-grants:manage",
   EXAM_ROUND_MANAGE: "exam-round:manage",
   EXAM_ATTEMPT_RECOVER: "exam-attempt:recover",

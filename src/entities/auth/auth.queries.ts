@@ -8,7 +8,7 @@ import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
 import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
 import { endSession, forgetLocalData, startSession, useSession } from "./auth.session";
-import type { LoginPayload, OAuthLinkPayload, SessionView } from "./auth.types";
+import type { LoginPayload, OAuthLinkPayload, SessionView, TemporaryPasswordPayload } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
 export const authKeys = {
@@ -56,6 +56,16 @@ export function useLogin() {
       }
     },
     onSuccess: useAdoptSession(),
+  });
+}
+
+/** Chooses one's own password in place of a temporary one, which signs in. */
+export function useReplaceTemporaryPassword() {
+  return useMutation({
+    mutationFn: (payload: TemporaryPasswordPayload) => authApi.replaceTemporaryPassword(payload),
+    onSuccess: useAdoptSession(),
+    // Nothing secret stays in the mutation cache once the form is gone.
+    gcTime: 0,
   });
 }
 

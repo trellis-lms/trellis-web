@@ -117,6 +117,10 @@
     "feedbackManage": {
       "label": "Read and triage feedback",
       "description": "See what people send from the app and mark it seen or done."
+    },
+    "userSetPassword": {
+      "label": "Set user passwords",
+      "description": "Give another account a temporary password, which its owner replaces at sign-in."
     }
   },
   "help": {

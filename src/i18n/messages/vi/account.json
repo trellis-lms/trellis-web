@@ -117,6 +117,10 @@
     "feedbackManage": {
       "label": "Đọc và xử lý góp ý",
       "description": "Xem góp ý mọi người gửi và đánh dấu đã xem hoặc đã xong."
+    },
+    "userSetPassword": {
+      "label": "Đặt mật khẩu cho người dùng",
+      "description": "Đặt mật khẩu tạm cho tài khoản khác; người đó phải đổi khi đăng nhập."
     }
   },
   "help": {

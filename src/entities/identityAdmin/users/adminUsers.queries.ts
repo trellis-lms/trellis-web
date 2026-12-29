@@ -7,6 +7,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import type { Locale } from "@/i18n/routing";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
 import { adminUsersApi } from "./adminUsers.api";
 import { ADMIN_USER_PAGE_SIZE, ADMIN_USER_SESSION_PAGE_SIZE } from "./adminUsers.constants";
@@ -92,5 +93,12 @@ export function useRevokeAdminUserSessions(userId: string, reason: string) {
 export function useRevokeAdminUserSession(userId: string, sessionId: string, reason: string) {
   return useUserAction(`${userId}:revoke:${sessionId}:${reason}`, (text, key) =>
     adminUsersApi.revokeSession(userId, sessionId, { reason: text }, key),
+  );
+}
+
+// The password is part of the scope, which lives in memory only: an edited one is a new request.
+export function useSetAdminUserPassword(userId: string, password: string, reason: string, locale: Locale) {
+  return useUserAction(`${userId}:set-password:${password}:${reason}`, (text, key) =>
+    adminUsersApi.setPassword(userId, { newPassword: password, reason: text }, key, locale),
   );
 }

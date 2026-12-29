@@ -4,6 +4,7 @@ export type AuthTokens = components["schemas"]["AuthTokens"];
 export type AuthUser = components["schemas"]["AuthenticatedUser"];
 export type LoginPayload = components["schemas"]["LoginRequest"];
 export type RegisterPayload = components["schemas"]["RegisterRequest"];
+export type TemporaryPasswordPayload = components["schemas"]["TemporaryPasswordRequest"];
 export type ResetPasswordPayload = components["schemas"]["ResetPasswordRequest"];
 
 /**

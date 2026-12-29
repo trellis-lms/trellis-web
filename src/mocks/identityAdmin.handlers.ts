@@ -373,6 +373,7 @@ function toDetail(user: StoredUser): AdminUserDetail {
     lastSignInAt: user.lastSignInAt,
     activeSessionCount: activeSessions(user).length,
     globalRoles: globalRoles(user),
+    emergencyAccount: false,
   };
 }
 
@@ -563,6 +564,23 @@ export const identityAdminRoutes: MockRoute[] = [
       user.sessions = user.sessions.map((session) =>
         session.active
           ? { ...session, active: false, endedAt: now, endReason: SESSION_END_REASONS.ACCOUNT_DISABLED }
+          : session,
+      );
+      return json(toDetail(user));
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: ADMIN_USERS_API.SET_PASSWORD,
+    handler: async ({ request, params, path }) => {
+      const front = await lifecycle(request, path, params.userId);
+      if (isFailure(front)) return front.error;
+      const { user } = front;
+      const now = new Date().toISOString();
+      user.updatedAt = now;
+      user.sessions = user.sessions.map((session) =>
+        session.active
+          ? { ...session, active: false, endedAt: now, endReason: SESSION_END_REASONS.PASSWORD_RESET }
           : session,
       );
       return json(toDetail(user));

@@ -11,6 +11,7 @@ import type {
   RegisterPayload,
   ResetPasswordPayload,
   SessionView,
+  TemporaryPasswordPayload,
 } from "./auth.types";
 
 /** For the calls that send mail: it is written in the language of the screen that asked. */
@@ -31,6 +32,8 @@ export const authApi = {
   resetPassword: (payload: ResetPasswordPayload) =>
     post<undefined>(AUTH_API.RESET_PASSWORD, payload, { anonymous: true }),
   login: (payload: LoginPayload) => post<SessionView>(AUTH_API.LOGIN, payload, { anonymous: true }),
+  replaceTemporaryPassword: (payload: TemporaryPasswordPayload) =>
+    post<SessionView>(AUTH_API.TEMPORARY_PASSWORD, payload, { anonymous: true }),
   // `/api/auth/{refresh,logout}` are the BFF's own routes: the refresh token is in the cookie, so
   // the body is empty (but JSON, which those routes require).
   refresh: () => post<RefreshView>(AUTH_API.REFRESH, {}, { anonymous: true }),

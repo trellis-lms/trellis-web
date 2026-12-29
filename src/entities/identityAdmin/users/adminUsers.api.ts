@@ -1,4 +1,5 @@
 import { get, post } from "@/shared/api/http";
+import type { Locale } from "@/i18n/routing";
 import { HTTP_HEADERS } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
 import { ADMIN_USERS_API } from "./adminUsers.constants";
@@ -8,6 +9,7 @@ import type {
   AdminUserListPage,
   AdminUserSessionPage,
   RevokedSessions,
+  SetUserPasswordRequest,
   UserAdminReasonRequest,
 } from "./adminUsers.types";
 import { toAdminUserQuery } from "./adminUsers.utils";
@@ -41,6 +43,13 @@ export const adminUsersApi = {
 
   restore: (userId: string, body: UserAdminReasonRequest, key: string) =>
     post<AdminUserDetail>(ADMIN_USERS_API.RESTORE, body, { pathParams: { userId }, ...idempotent(key) }),
+
+  /** The mail to the account is written in the language of the screen that asked. */
+  setPassword: (userId: string, body: SetUserPasswordRequest, key: string, locale: Locale) =>
+    post<AdminUserDetail>(ADMIN_USERS_API.SET_PASSWORD, body, {
+      pathParams: { userId },
+      headers: { ...idempotent(key).headers, [HTTP_HEADERS.ACCEPT_LANGUAGE]: locale },
+    }),
 
   revokeSessions: (userId: string, body: UserAdminReasonRequest, key: string) =>
     post<RevokedSessions>(ADMIN_USERS_API.REVOKE_SESSIONS, body, {

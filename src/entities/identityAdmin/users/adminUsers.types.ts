@@ -9,6 +9,7 @@ export type AdminUserPage = components["schemas"]["AdminUserPage"];
 export type AdminUserSessionPage = components["schemas"]["AdminUserSessionPage"];
 export type RevokedSessions = components["schemas"]["RevokedSessionsView"];
 export type UserAdminReasonRequest = components["schemas"]["UserAdminReasonRequest"];
+export type SetUserPasswordRequest = components["schemas"]["SetUserPasswordRequest"];
 
 export type AdminUserStatus = AdminUserDetail["status"];
 export type AdminUserType = AdminUserDetail["type"];

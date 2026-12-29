@@ -41,6 +41,7 @@ const BFF_ONLY_PREFIXES = [
   ["auth", "login"],
   ["auth", "refresh"],
   ["auth", "oauth"],
+  ["auth", "temporary-password"],
 ] as const;
 
 /** `encodeURIComponent` leaves these as they are, and `new URL` in `callBackend` resolves them. */

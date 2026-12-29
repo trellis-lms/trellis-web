@@ -808,7 +808,8 @@
       "revokeGrant": "Remove role",
       "cancel": "Cancel",
       "confirmGrant": "Assign role",
-      "confirmRevokeGrant": "Remove role"
+      "confirmRevokeGrant": "Remove role",
+      "setPassword": "Set a new password"
     },
     "dialog": {
       "reason": "Reason",
@@ -827,7 +828,9 @@
       "revokeSessionImpact": "That device is signed out on its next request.",
       "grantTitle": "Assign a role",
       "revokeGrantTitle": "Remove this role?",
-      "revokeGrantImpact": "The account loses what {role} allows as soon as it next asks the server."
+      "revokeGrantImpact": "The account loses what {role} allows as soon as it next asks the server.",
+      "setPasswordTitle": "Set a new password",
+      "setPasswordImpact": "The person is signed out everywhere and must choose their own password at the next sign-in. Give them the temporary password yourself: the email about it does not contain it."
     },
     "notice": {
       "suspend": "The account is suspended.",
@@ -835,7 +838,8 @@
       "revokeSessions": "All sessions of this account are ended.",
       "revokeSession": "The session is ended.",
       "grant": "The role is assigned.",
-      "revokeGrant": "The role is removed."
+      "revokeGrant": "The role is removed.",
+      "setPassword": "Temporary password set and the account signed out."
     },
     "errors": {
       "lastAdmin": "This is the last account that can manage users, so it cannot be suspended or lose that role.",
@@ -846,7 +850,19 @@
       "notFound": "That account no longer exists.",
       "invalidSubject": "This account cannot hold that role.",
       "failed": "Could not complete the action. Your input is kept; try again.",
-      "accountProtected": "This is an emergency recovery account and cannot be signed out or suspended."
+      "accountProtected": "This is an emergency recovery account and cannot be signed out or suspended.",
+      "selfPassword": "You cannot set your own password here. Use \"Forgot password\".",
+      "passwordNotSupported": "This account does not sign in with an email and password."
+    },
+    "password": {
+      "label": "Temporary password",
+      "length": "{MIN} to {MAX} characters.",
+      "show": "Show",
+      "hide": "Hide",
+      "generate": "Generate",
+      "copy": "Copy",
+      "copied": "Password copied.",
+      "copyFailed": "Could not copy. Show the password and copy it by hand."
     }
   },
   "settings": {
@@ -959,6 +975,7 @@
       "sessionsRevoked": "Signed out all devices",
       "registered": "Registered an account",
       "userProvisioned": "Created an account from external sign-in",
+      "firstAccountCreated": "Created a first account for the server",
       "emailVerified": "Verified an email",
       "passwordForgotten": "Asked to reset a password",
       "passwordReset": "Reset a password",
@@ -1007,7 +1024,9 @@
       "captionPolicyUpdated": "Changed caption sourcing",
       "failedTasksRetried": "Retried failed tasks",
       "displayDataRestored": "Restored displayed data",
-      "feedbackStateChanged": "Changed feedback status"
+      "feedbackStateChanged": "Changed feedback status",
+      "userPasswordSet": "Set a temporary password",
+      "passwordReplaced": "Replaced a temporary password"
     },
     "types": {
       "auditExport": "History file",
