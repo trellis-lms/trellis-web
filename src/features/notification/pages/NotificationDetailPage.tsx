@@ -4,6 +4,7 @@ import { ArrowLeft, SearchX } from "@/ui/icons/lucide";
 import { useLocale, useTranslations } from "next-intl";
 import { NOTIFICATION_ERROR_MESSAGES } from "@/entities/notification/notification.constants";
 import { useNotification } from "@/entities/notification/notification.queries";
+import { RequirePermission } from "@/features/auth/guards/RequirePermission";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { formatDateTime } from "@/shared/lib/format";
@@ -16,10 +17,19 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { Prose } from "@/ui/primitives/Prose";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { NotificationSeverityBadge } from "../components/NotificationSeverityBadge";
+import { ANNOUNCEMENT_READERS } from "@/shared/navigation/appAreas";
 import { TrailName } from "@/shared/navigation/TrailName";
 
-/** Detail screen: the notice and its publication statistics. */
+/** Detail screen: the notice and its publication statistics, for the accounts that may read notices. */
 export function NotificationDetailPage({ notificationCode }: { notificationCode: string }) {
+  return (
+    <RequirePermission permission={ANNOUNCEMENT_READERS}>
+      <NotificationDetail notificationCode={notificationCode} />
+    </RequirePermission>
+  );
+}
+
+function NotificationDetail({ notificationCode }: { notificationCode: string }) {
   const t = useTranslations("notification.detail");
   const tAll = useTranslations();
   const locale = useLocale();
