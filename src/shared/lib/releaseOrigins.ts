@@ -1,6 +1,7 @@
 /**
- * A release build without these origins looks fine and is broken: the policy blocks the live
- * connection and every stored picture, with nothing on screen. Read by next.config.ts.
+ * What a release build must be given. Without the origins it looks fine and is broken: the policy
+ * blocks the live connection and every stored picture, with nothing on screen. Without the operator
+ * the privacy and terms pages name nobody to write to. Read by next.config.ts.
  */
 const ORIGIN_SCHEMES = {
   TRELLIS_LIVE_ORIGINS: ["wss:", "ws:"],
@@ -25,4 +26,21 @@ export function releaseOriginProblems(environment: Readonly<Record<string, strin
       .filter((value) => !isBareOrigin(value, schemes))
       .map((value) => `${name}: "${value}" is not an origin such as ${schemes[0]}//host.example.test`);
   });
+}
+
+const OPERATOR_NAME = "NEXT_PUBLIC_OPERATOR_NAME";
+const CONTACT_EMAIL = "NEXT_PUBLIC_CONTACT_EMAIL";
+// Loose on purpose: it catches a URL, a name or two addresses, not every invalid mailbox.
+const EMAIL_SHAPE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+
+export function releaseOperatorProblems(environment: Readonly<Record<string, string | undefined>>): string[] {
+  const contact = environment[CONTACT_EMAIL]?.trim();
+  return [
+    ...(environment[OPERATOR_NAME]?.trim() ? [] : [`${OPERATOR_NAME} is not set`]),
+    ...(!contact
+      ? [`${CONTACT_EMAIL} is not set`]
+      : EMAIL_SHAPE.test(contact)
+        ? []
+        : [`${CONTACT_EMAIL}: not an email address`]),
+  ];
 }

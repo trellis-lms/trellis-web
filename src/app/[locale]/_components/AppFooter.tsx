@@ -9,6 +9,7 @@ import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
+import { LegalLinks } from "@/features/legal/shared/LegalLinks";
 import {
   isNavVisible,
   NAV_VISIBILITY,
@@ -114,7 +115,11 @@ export function AppFooter({ isDemo }: { isDemo: boolean }) {
           ))}
         </div>
 
-        <p className="mt-10 border-t border-border pt-6 text-xs text-fg-subtle">{t("note")}</p>
+        <div className="mt-10 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-xs">
+          {/* It calls the page's data sample data, which is only true of the demo. */}
+          {isDemo ? <p className="text-fg-subtle">{t("note")}</p> : null}
+          <LegalLinks />
+        </div>
       </Container>
     </footer>
   );

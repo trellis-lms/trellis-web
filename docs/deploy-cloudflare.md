@@ -35,7 +35,9 @@ block in `wrangler.jsonc`.
 | `TRELLIS_CLIENT_IP_HEADER`         | runtime | Header that carries the real client address: `cf-connecting-ip` on Workers.                          |
 | `TRELLIS_LIVE_ORIGINS`             | build   | `wss://` origin of the live connection; see [release visibility](guide/release-features.md).         |
 | `TRELLIS_MEDIA_ORIGINS`            | build   | Origin of the picture storage.                                                                       |
-| `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the two origins.                                   |
+| `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the two origins and the two operator settings.     |
+| `NEXT_PUBLIC_OPERATOR_NAME`        | build   | Who runs this deployment, printed on `/privacy` and `/terms`.                                        |
+| `NEXT_PUBLIC_CONTACT_EMAIL`        | build   | Email address for questions and data requests, printed on the same pages.                            |
 | `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                           |
 
 `TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then
@@ -70,3 +72,7 @@ npm run cf:preview
   experimentally. After an adapter or Next.js upgrade, check that `/` still redirects to a locale.
 - Install scripts of `workerd` and `esbuild` stay denied in `package.json`: both ship their binary as
   an optional platform package.
+- Files under `/_next/static` are served without the Worker, so `next.config.ts` headers do not reach
+  them. What they need is repeated in `public/_headers`, including the policy of the speech worker's
+  script.
+- No incremental cache is configured: public pages are rendered again on each request.

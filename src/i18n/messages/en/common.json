@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "A platform skeleton for building products."
+    "description": "Learning tools: study from video, practise, review and take exams."
   },
   "nav": {
     "label": "Main",
@@ -39,11 +39,10 @@
   "pagination": {
     "pageOf": "Page {page} of {total}"
   },
-  "welcome": {
-    "title": "A solid starting point for your next product",
-    "description": "Trellis ships the platform skeleton: data layer, design system, i18n, auth and quality gates. Add your domain on top.",
-    "ctaNotifications": "See the sample feature",
-    "ctaSignIn": "Sign in"
-  },
-  "invalidFormula": "invalid formula, please check it"
+  "invalidFormula": "invalid formula, please check it",
+  "legal": {
+    "label": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
+  }
 }

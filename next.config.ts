@@ -11,8 +11,8 @@ import {
   VIDEO_STUDY_REFERRER_POLICY,
   YOUTUBE_HOSTS,
 } from "./src/shared/constants/youtube.constants";
-import { SPEECH_MODEL_HOSTS, STATIC_SCRIPTS_PATH } from "./src/shared/constants/speechModel.constants";
-import { releaseOriginProblems } from "./src/shared/lib/releaseOrigins";
+import { SPEECH_WORKER_CSP, STATIC_SCRIPTS_PATH } from "./src/shared/constants/speechModel.constants";
+import { releaseOperatorProblems, releaseOriginProblems } from "./src/shared/lib/releaseOrigins";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -57,7 +57,7 @@ const liveOrigins = (process.env[LIVE_ORIGINS_ENV] ?? "")
 
 // Set where an image or a Worker is built to be shipped; laptops and CI leave it unset.
 if (process.env.TRELLIS_RELEASE_BUILD === "true") {
-  const problems = releaseOriginProblems(process.env);
+  const problems = [...releaseOriginProblems(process.env), ...releaseOperatorProblems(process.env)];
   if (problems.length > 0) {
     throw new Error(`Release build refused (docs/guide/release-features.md): ${problems.join("; ")}.`);
   }
@@ -96,28 +96,6 @@ const videoStudyPolicy: Record<string, string[]> = {
   "frame-src": [YOUTUBE_HOSTS.frame],
   // The shadowing recorder plays the learner's own take from an in-memory blob URL.
   "media-src": ["'self'", "blob:"],
-};
-
-/**
- * A dedicated worker is governed by the policy sent with its own script, not the page's, so the
- * bundled scripts carry this one. It only matters to the video study's speech worker: Transformers.js
- * fetches the model and ONNX Runtime, imports the runtime's glue from a blob URL, and compiles
- * WebAssembly. For an ordinary `<script>`, a policy on the script's response has no effect.
- */
-const speechWorkerPolicy: Record<string, string[]> = {
-  "default-src": ["'self'"],
-  "script-src": ["'self'", "blob:", "'wasm-unsafe-eval'", SPEECH_MODEL_HOSTS.runtime],
-  "connect-src": [
-    "'self'",
-    "blob:",
-    "data:",
-    SPEECH_MODEL_HOSTS.hub,
-    SPEECH_MODEL_HOSTS.hubStorage,
-    SPEECH_MODEL_HOSTS.hubCdn,
-    SPEECH_MODEL_HOSTS.runtime,
-  ],
-  "object-src": ["'none'"],
-  "base-uri": ["'none'"],
 };
 
 const contentSecurityPolicy = serializePolicy(globalPolicy);
@@ -220,7 +198,7 @@ const nextConfig: NextConfig = {
       })),
       {
         source: `${STATIC_SCRIPTS_PATH}/:path*`,
-        headers: [{ key: "Content-Security-Policy", value: serializePolicy(speechWorkerPolicy) }],
+        headers: [{ key: "Content-Security-Policy", value: SPEECH_WORKER_CSP }],
       },
     ];
   },

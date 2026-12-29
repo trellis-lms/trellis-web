@@ -19,13 +19,6 @@
     "badge": "Trellis",
     "title": "用你喜欢的视频学语言",
     "subtitle": "粘贴一个 YouTube 链接，逐句学习、练习听写、收藏生词、参加练习考试，并在合适的时候复习，一站完成。",
-    "progressTitle": "Your progress",
-    "progressCaption": "Course completed",
-    "tutorTitle": "AI Tutor",
-    "tutorBody": "Practice conversation, get feedback, and improve.",
-    "playLabel": "Watch the introduction",
-    "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video",
     "ctaVideo": "从一个视频开始学",
     "ctaLearn": "进入我的班级",
     "ctaRegister": "免费创建账户",
@@ -68,27 +61,6 @@
       "xp": "+{count} XP"
     }
   },
-  "features": {
-    "title": "一个班级所需的一切，尽在一处",
-    "subtitle": "备课、授课、练习与评估——无需拼凑四种工具。",
-    "structuredTitle": "Structured learning",
-    "structuredBody": "Clear learning paths from beginner to advanced.",
-    "aiPracticeTitle": "AI-powered practice",
-    "aiPracticeBody": "Get instant feedback and personalized guidance.",
-    "progressTitle": "Track your progress",
-    "progressBody": "See real improvement with detailed insights.",
-    "teachTitle": "Teach and create",
-    "teachBody": "编写试卷、布置给班级，并跟进每位学生。",
-    "explore": "了解更多"
-  },
-  "featured": {
-    "title": "Featured courses",
-    "subtitle": "Popular courses to help you build real-world skills.",
-    "viewAll": "View all courses",
-    "meta": "{level} • {weeks} weeks",
-    "rating": "{rating} ({count})",
-    "preview": "Preview {title}"
-  },
   "videoShowcase": {
     "eyebrow": "从真实视频学习",
     "title": "粘贴 YouTube 链接，逐句学习",
@@ -122,9 +94,9 @@
   "loop": {
     "eyebrow": "学习闭环",
     "title": "从第一个视频到你的进步,一个闭环",
-    "description": "观看、阅读、跟读、收藏、复习,再从错题中学习。Trellis AI 负责准备字幕、翻译和评分,老师也可以把作业送入同一个闭环。",
+    "description": "观看、阅读、跟读、收藏、复习,再从错题中学习。Trellis AI 负责准备字幕和翻译,老师也可以把作业送入同一个闭环。",
     "aria": "Trellis 学习闭环示意图。传送带从观看视频出发,依次经过字幕、跟读、收藏句子、闪卡和错题本,到达我的学习。老师和班级从侧面向传送带输送内容,Trellis AI 在中间工作。",
-    "aiNote": "字幕、翻译、评分",
+    "aiNote": "字幕、翻译",
     "stations": {
       "watch": "观看视频",
       "transcript": "字幕",
@@ -178,10 +150,5 @@
       "signIn": "登录"
     },
     "note": "Trellis LMS 演示版。本网站上的班级、数据和学生均为示例数据。"
-  },
-  "shelf": {
-    "label": "示例班级",
-    "prev": "向左滚动",
-    "next": "向右滚动"
   }
 }

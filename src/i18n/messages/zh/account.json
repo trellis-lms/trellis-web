@@ -184,6 +184,8 @@
     "title": "偏好设置",
     "description": "Trellis 在此设备上的外观和语言。",
     "languageDescription": "菜单、按钮和消息使用的语言。",
-    "appearanceDescription": "在浅色和深色主题之间切换。"
+    "appearanceDescription": "在浅色和深色主题之间切换。",
+    "legalTitle": "隐私与条款",
+    "legalDescription": "我们保存你的哪些信息，以及使用本站的规则。"
   }
 }

@@ -35,9 +35,22 @@ build looks fine and blocks the live challenge and every picture, with nothing o
 | `TRELLIS_MEDIA_ORIGINS` | Origin of the backend's `TRELLIS_S3_PUBLIC_ENDPOINT` (`TRELLIS_S3_ENDPOINT` when that is blank)       |
 | `TRELLIS_RELEASE_BUILD` | `true` where the result is shipped: the build fails when an origin is missing or is not a bare origin |
 
-- Docker: pass all three as `--build-arg` (example in the `Dockerfile`). Such an image belongs to one
+The same release build also needs the two facts printed on `/privacy` and `/terms`, and fails without
+them. Other builds show a marked placeholder instead.
+
+| Build variable              | Value                                             |
+| --------------------------- | ------------------------------------------------- |
+| `NEXT_PUBLIC_OPERATOR_NAME` | Who runs this deployment                          |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | The email address for questions and data requests |
+
+The text of those pages is in `src/i18n/messages/<locale>/legal.json` and describes this application
+with its standard backend deployment (retention, backups, outside services). Check it against the
+deployment, and move `LEGAL_VERSION_DATE` (`src/features/legal/shared/legal.constants.ts`) with any
+change of meaning.
+
+- Docker: pass all of them as `--build-arg` (example in the `Dockerfile`). Such an image belongs to one
   environment.
-- Cloudflare: set all three as build variables of the production build; `cf:build` reads them the same
+- Cloudflare: set all of them as build variables of the production build; `cf:build` reads them the same
   way. Previews without a backend leave them unset.
 - Laptops and CI leave `TRELLIS_RELEASE_BUILD` unset and build as before.
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "用于构建产品的平台骨架。"
+    "description": "学习工具：用视频学习、练习、复习和考试。"
   },
   "nav": {
     "label": "主导航",
@@ -39,11 +39,10 @@
   "pagination": {
     "pageOf": "第 {page} 页，共 {total} 页"
   },
-  "welcome": {
-    "title": "为您的下一个产品打下坚实基础",
-    "description": "Trellis 提供平台骨架：数据层、设计系统、国际化、认证和质量关卡。在此之上添加您的业务即可。",
-    "ctaNotifications": "查看示例功能",
-    "ctaSignIn": "登录"
-  },
-  "invalidFormula": "公式有误，请检查"
+  "invalidFormula": "公式有误，请检查",
+  "legal": {
+    "label": "法律信息",
+    "privacy": "隐私政策",
+    "terms": "使用条款"
+  }
 }

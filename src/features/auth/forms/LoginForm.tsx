@@ -13,6 +13,7 @@ import { AuthAlert } from "../components/AuthAlert";
 import { AuthLink } from "../components/AuthLink";
 import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
 import { useOAuthReturn } from "../hooks/useOAuthReturn";
+import { LegalNotice } from "@/features/legal/shared/LegalNotice";
 import { signInRedirect } from "../redirectTarget";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import { SendMailAgain } from "./SendMailAgain";
@@ -171,6 +172,7 @@ export function LoginForm() {
           {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
         </p>
       ) : null}
+      <LegalNotice />
     </div>
   );
 }

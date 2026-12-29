@@ -19,13 +19,6 @@
     "badge": "Trellis",
     "title": "Học ngôn ngữ từ chính video bạn thích",
     "subtitle": "Dán một link YouTube để học từng câu, luyện chép chính tả, lưu từ, làm đề thi thử và ôn lại đúng lúc, tất cả trong một chỗ.",
-    "progressTitle": "Your progress",
-    "progressCaption": "Course completed",
-    "tutorTitle": "AI Tutor",
-    "tutorBody": "Practice conversation, get feedback, and improve.",
-    "playLabel": "Watch the introduction",
-    "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video",
     "ctaVideo": "Học từ một video",
     "ctaLearn": "Vào lớp học",
     "ctaRegister": "Tạo tài khoản miễn phí",
@@ -68,27 +61,6 @@
       "xp": "+{count} XP"
     }
   },
-  "features": {
-    "title": "Mọi thứ một lớp học cần, trong cùng một chỗ",
-    "subtitle": "Soạn, dạy, luyện tập và đo kết quả — không phải ghép bốn công cụ lại với nhau.",
-    "structuredTitle": "Structured learning",
-    "structuredBody": "Clear learning paths from beginner to advanced.",
-    "aiPracticeTitle": "AI-powered practice",
-    "aiPracticeBody": "Get instant feedback and personalized guidance.",
-    "progressTitle": "Track your progress",
-    "progressBody": "See real improvement with detailed insights.",
-    "teachTitle": "Teach and create",
-    "teachBody": "Soạn đề thi, giao bài cho lớp và theo dõi từng học sinh.",
-    "explore": "Tìm hiểu thêm"
-  },
-  "featured": {
-    "title": "Featured courses",
-    "subtitle": "Popular courses to help you build real-world skills.",
-    "viewAll": "View all courses",
-    "meta": "{level} • {weeks} weeks",
-    "rating": "{rating} ({count})",
-    "preview": "Preview {title}"
-  },
   "videoShowcase": {
     "eyebrow": "Học từ video thật",
     "title": "Dán link YouTube, học từng câu một",
@@ -122,9 +94,9 @@
   "loop": {
     "eyebrow": "Vòng lặp học tập",
     "title": "Một vòng lặp từ video đầu tiên đến tiến bộ của bạn",
-    "description": "Xem, đọc, nói theo, lưu câu, ôn lại và học từ lỗi sai. Trellis AI chuẩn bị bản chép lời, bản dịch và chấm điểm; giáo viên cũng có thể đưa bài giao vào cùng vòng lặp này.",
+    "description": "Xem, đọc, nói theo, lưu câu, ôn lại và học từ lỗi sai. Trellis AI chuẩn bị bản chép lời và bản dịch; giáo viên cũng có thể đưa bài giao vào cùng vòng lặp này.",
     "aria": "Sơ đồ vòng lặp học tập của Trellis. Một băng chuyền đi từ Xem video qua Bản chép lời, Nói theo, Lưu câu, Thẻ ghi nhớ và Sổ lỗi sai đến Việc học của tôi. Giáo viên và lớp học đưa bài vào từ bên cạnh, còn Trellis AI làm việc ở giữa.",
-    "aiNote": "Chép lời, dịch, chấm điểm",
+    "aiNote": "Chép lời, dịch",
     "stations": {
       "watch": "Xem video",
       "transcript": "Bản chép lời",
@@ -178,10 +150,5 @@
       "signIn": "Đăng nhập"
     },
     "note": "Trellis LMS — bản demo. Lớp học, số liệu và học sinh trên trang này là dữ liệu mẫu."
-  },
-  "shelf": {
-    "label": "Lớp học mẫu",
-    "prev": "Cuộn sang trái",
-    "next": "Cuộn sang phải"
   }
 }

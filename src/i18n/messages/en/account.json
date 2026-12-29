@@ -184,6 +184,8 @@
     "title": "Preferences",
     "description": "How Trellis looks and speaks for you on this device.",
     "languageDescription": "The language of menus, buttons and messages.",
-    "appearanceDescription": "Switch between the light and dark colour themes."
+    "appearanceDescription": "Switch between the light and dark colour themes.",
+    "legalTitle": "Privacy and terms",
+    "legalDescription": "What we keep about you and the rules for using the site."
   }
 }
