@@ -151,12 +151,19 @@ function asErrorBody(body: unknown): ApiErrorBody | undefined {
   return typeof body === "object" && body !== null ? (body as ApiErrorBody) : undefined;
 }
 
+/** Only the seconds form: the backend never answers with a date. */
+function retryAfterOf(response: Response): number | undefined {
+  const seconds = Number(response.headers.get(HTTP_HEADERS.RETRY_AFTER));
+  return Number.isInteger(seconds) && seconds > 0 ? seconds : undefined;
+}
+
 function toApiError(response: Response, body: unknown): ApiError {
   const errorBody = asErrorBody(body);
   return new ApiError(
     errorBody?.detail ?? errorBody?.title ?? `Request failed with status ${response.status}`,
     response.status,
     errorBody,
+    retryAfterOf(response),
   );
 }
 

@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { isIP } from "node:net";
+import { LOCALES } from "@/i18n/routing";
 import { backendOrigin, sessionSecrets, trustedClientIpHeader } from "@/shared/api/backend";
 import {
   BEARER_PREFIX,
@@ -44,6 +45,20 @@ const BFF_ONLY_PREFIXES = [
 
 /** `encodeURIComponent` leaves these as they are, and `new URL` in `callBackend` resolves them. */
 const DOT_SEGMENTS: readonly string[] = [".", ".."];
+
+/** The calls that make the backend send mail, written in the language `Accept-Language` names. */
+const MAIL_PATHS: readonly string[] = [
+  "/api/auth/register",
+  "/api/auth/resend-verification",
+  "/api/auth/forgot-password",
+];
+
+/** On a mail call only a language of this app goes through, so nothing else picks the mail's words. */
+function keepKnownLanguage(headers: Headers, path: string): void {
+  if (!MAIL_PATHS.includes(path)) return;
+  const language = headers.get(HTTP_HEADERS.ACCEPT_LANGUAGE);
+  if (!LOCALES.some((locale) => locale === language)) headers.delete(HTTP_HEADERS.ACCEPT_LANGUAGE);
+}
 
 /**
  * Whether the catch-all must not forward these decoded segments: a path to a backend token answer
@@ -271,6 +286,7 @@ export async function callBackend(request: NextRequest, call: BackendCall): Prom
   const headers = new Headers(request.headers);
   const clientAddress = trustedClientAddress(request);
   for (const name of REQUEST_HEADERS_DROPPED) headers.delete(name);
+  keepKnownLanguage(headers, call.path);
   if (clientAddress) headers.set(HTTP_HEADERS.FORWARDED_FOR, clientAddress);
   if (call.accessToken) headers.set(HTTP_HEADERS.AUTHORIZATION, `${BEARER_PREFIX}${call.accessToken}`);
   if (call.guestKey) headers.set(HTTP_HEADERS.GUEST_KEY, call.guestKey);

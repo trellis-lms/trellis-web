@@ -9,5 +9,7 @@
   "validation": "Some of the information is not valid. Check it and try again.",
   "server": "Something went wrong on our side. Please try again later.",
   "serverWithReference": "Something went wrong on our side. Reference: {reference}",
-  "featureDisabled": "This feature is turned off for now."
+  "featureDisabled": "This feature is turned off for now.",
+  "rateLimitedSeconds": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
+  "rateLimitedMinutes": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}."
 }

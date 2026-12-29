@@ -9,5 +9,7 @@
   "validation": "Một số thông tin chưa hợp lệ. Hãy kiểm tra rồi thử lại.",
   "server": "Hệ thống đang gặp sự cố. Vui lòng thử lại sau.",
   "serverWithReference": "Hệ thống đang gặp sự cố. Mã tham chiếu: {reference}",
-  "featureDisabled": "Tính năng này đang tạm tắt."
+  "featureDisabled": "Tính năng này đang tạm tắt.",
+  "rateLimitedSeconds": "Bạn thử quá nhiều lần. Hãy thử lại sau {seconds} giây.",
+  "rateLimitedMinutes": "Bạn thử quá nhiều lần. Hãy thử lại sau {minutes} phút."
 }

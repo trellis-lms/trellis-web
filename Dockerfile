@@ -9,6 +9,16 @@
 # NEXT_PUBLIC_* values are inlined at build time. Anything that differs per environment (backend
 # origin, IdP URL) must be read at runtime on the server instead, or "build once, promote by retag"
 # breaks. The build args below are for values that are the same everywhere.
+#
+# The exception: the Content-Security-Policy is fixed at build time, so the picture storage and live
+# connection origins are build args too, and a shipped image is built for one environment:
+#
+#   docker buildx build -t trellis/web:<version> \
+#     --build-arg TRELLIS_RELEASE_BUILD=true \
+#     --build-arg TRELLIS_MEDIA_ORIGINS=https://storage.example.test \
+#     --build-arg TRELLIS_LIVE_ORIGINS=wss://api.example.test .
+#
+# TRELLIS_RELEASE_BUILD=true fails the build when an origin is missing (docs/guide/release-features.md).
 
 ARG NODE_IMAGE=node:22.23.5-trixie-slim@sha256:68c76cfad89921b927eae28ba21407475e29d0ce450afcdbe70c1532db042b64
 ARG NPM_VERSION=11.21.3
@@ -39,8 +49,14 @@ ARG NEXT_PUBLIC_FEATURE_ADMIN_PREVIEW=false
 ARG NEXT_PUBLIC_FEATURE_VIDEO=true
 ARG NEXT_PUBLIC_FEATURE_MESSAGING=false
 ARG NEXT_PUBLIC_FEATURE_REGISTRATION=true
-ARG NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY=false
-ENV NEXT_PUBLIC_MOCK_DOMAINS=${NEXT_PUBLIC_MOCK_DOMAINS} \
+ARG NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY=true
+ARG TRELLIS_RELEASE_BUILD=false
+ARG TRELLIS_MEDIA_ORIGINS=
+ARG TRELLIS_LIVE_ORIGINS=
+ENV TRELLIS_RELEASE_BUILD=${TRELLIS_RELEASE_BUILD} \
+    TRELLIS_MEDIA_ORIGINS=${TRELLIS_MEDIA_ORIGINS} \
+    TRELLIS_LIVE_ORIGINS=${TRELLIS_LIVE_ORIGINS} \
+    NEXT_PUBLIC_MOCK_DOMAINS=${NEXT_PUBLIC_MOCK_DOMAINS} \
     NEXT_PUBLIC_ANALYTICS_PROVIDER=${NEXT_PUBLIC_ANALYTICS_PROVIDER} \
     NEXT_PUBLIC_FEATURE_LEARNING=${NEXT_PUBLIC_FEATURE_LEARNING} \
     NEXT_PUBLIC_FEATURE_STUDIO=${NEXT_PUBLIC_FEATURE_STUDIO} \

@@ -198,7 +198,9 @@ reads problem codes from `ErrorMessageMap` objects, `*_ERRORS`, `*_ERROR_CODES`,
 list a kind of name prints `NOT CHECKED` for it.
 
 Before a release, `npm run contracts:deployed -- <backend commit that is deployed>` fails when the
-REST contract there is not the pinned one, and says which side is behind.
+REST contract there is not the pinned one, and says which side is behind. After a deployment,
+`npm run release:check -- <web url>` fails when the deployed page's policy would block the live
+connection or the pictures ([release visibility](docs/guide/release-features.md#origins-the-browser-needs)).
 
 Before changing contract wiring or publishing the package, read
 [API contracts](docs/guide/how-to-add.md#api-contracts-decision-t22).

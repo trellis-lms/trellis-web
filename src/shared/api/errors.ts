@@ -28,6 +28,10 @@ const STATUS_MESSAGES: ReadonlyArray<readonly [number, MessageKey]> = [
   [HTTP_STATUS.TOO_MANY_REQUESTS, "errors.rateLimited"],
 ];
 
+const SECONDS_PER_MINUTE = 60;
+/** A longer wait reads better in minutes. */
+const LONGEST_WAIT_IN_SECONDS = 90;
+
 export function isValidationError(error: unknown): boolean {
   return (
     error instanceof ApiError &&
@@ -68,6 +72,12 @@ export function getApiErrorMessage(
     return error.correlationId
       ? t("errors.serverWithReference", { reference: error.correlationId })
       : t("errors.server");
+  }
+  if (error.status === HTTP_STATUS.TOO_MANY_REQUESTS && error.retryAfterSeconds) {
+    const seconds = error.retryAfterSeconds;
+    return seconds < LONGEST_WAIT_IN_SECONDS
+      ? t("errors.rateLimitedSeconds", { seconds })
+      : t("errors.rateLimitedMinutes", { minutes: Math.ceil(seconds / SECONDS_PER_MINUTE) });
   }
   const byStatus = STATUS_MESSAGES.find(([status]) => status === error.status)?.[1];
   return byStatus ? t(byStatus) : fallback;

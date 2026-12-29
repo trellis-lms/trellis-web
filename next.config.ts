@@ -12,6 +12,7 @@ import {
   YOUTUBE_HOSTS,
 } from "./src/shared/constants/youtube.constants";
 import { SPEECH_MODEL_HOSTS, STATIC_SCRIPTS_PATH } from "./src/shared/constants/speechModel.constants";
+import { releaseOriginProblems } from "./src/shared/lib/releaseOrigins";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -53,6 +54,14 @@ const liveOrigins = (process.env[LIVE_ORIGINS_ENV] ?? "")
   .split(",")
   .map((origin) => origin.trim())
   .filter((origin) => origin.length > 0);
+
+// Set where an image or a Worker is built to be shipped; laptops and CI leave it unset.
+if (process.env.TRELLIS_RELEASE_BUILD === "true") {
+  const problems = releaseOriginProblems(process.env);
+  if (problems.length > 0) {
+    throw new Error(`Release build refused (docs/guide/release-features.md): ${problems.join("; ")}.`);
+  }
+}
 
 const isProduction = process.env.NODE_ENV === "production";
 const GLOBAL_PERMISSIONS_POLICY = "camera=(), microphone=(), display-capture=(), geolocation=()";
