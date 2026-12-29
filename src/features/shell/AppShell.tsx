@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, type ComponentProps, type ReactNode } from "react";
-import { useLocale } from "next-intl";
-import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import { useState, type ReactNode } from "react";
 import { ToastViewport } from "@astryxdesign/core/Toast";
 import dynamic from "next/dynamic";
 import { usePathname } from "@/i18n/navigation";
@@ -41,20 +39,10 @@ const RequirePermission = dynamic(() =>
  * The frame of every signed-in area: a sidebar on the canvas, and one rounded surface (the
  * content panel) holding the top bar and the page. The area comes from the route group, so a user
  * moving between pages of an area never sees the frame change. It also hosts the toast viewport
- * (the one place the toast position is set) and Astryx's component messages. The layout reads those on
- * the server, so only the reader's language is sent.
+ * (the one place the toast position is set).
  */
-export function AppShell({
-  area,
-  componentMessages,
-  children,
-}: {
-  area: AreaId;
-  componentMessages: ComponentProps<typeof InternationalizationProvider>["messages"];
-  children: ReactNode;
-}) {
+export function AppShell({ area, children }: { area: AreaId; children: ReactNode }) {
   const toastPosition = useToastPosition();
-  const locale = useLocale();
   const pathname = usePathname();
   const context = useNavContext();
   const current = areaById(area);
@@ -68,56 +56,54 @@ export function AppShell({
   const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
 
   return (
-    <InternationalizationProvider locale={locale} messages={componentMessages}>
-      <ToastViewport position={toastPosition}>
-        <SessionNoticeToast />
-        <OnboardingGate />
-        <div
-          className={cn(
-            "flex flex-1 gap-3 bg-canvas p-3",
-            isFocus && "lg:h-dvh lg:max-h-dvh lg:flex-none lg:overflow-hidden",
-          )}
+    <ToastViewport position={toastPosition}>
+      <SessionNoticeToast />
+      <OnboardingGate />
+      <div
+        className={cn(
+          "flex flex-1 gap-3 bg-canvas p-3",
+          isFocus && "lg:h-dvh lg:max-h-dvh lg:flex-none lg:overflow-hidden",
+        )}
+      >
+        <AppSidebar
+          area={area}
+          groups={groups}
+          isCollapsed={isCollapsed}
+          onToggle={() => setCollapsedChoice(!isCollapsed)}
+        />
+        <ContentPanel
+          isFlush={isFocus}
+          header={
+            <AppTopBar
+              area={area}
+              areas={areas}
+              groups={groups}
+              context={context}
+              isMenuOpen={isMenuOpen}
+              onToggleMenu={() => {
+                setHasOpenedMenu(true);
+                setIsMenuOpen((open) => !open);
+              }}
+            />
+          }
         >
-          <AppSidebar
+          {/* An area with an entry permission refuses the rest here, so no page of it can forget to. */}
+          {current.entry && !canEnterArea(current, context.can) ? (
+            <RequirePermission permission={current.entry}>{children}</RequirePermission>
+          ) : (
+            <AreaSwitchGate>{children}</AreaSwitchGate>
+          )}
+        </ContentPanel>
+        {hasOpenedMenu ? (
+          <AppMobileNav
+            id={MOBILE_NAV_ID}
             area={area}
             groups={groups}
-            isCollapsed={isCollapsed}
-            onToggle={() => setCollapsedChoice(!isCollapsed)}
+            isOpen={isMenuOpen}
+            onOpenChange={setIsMenuOpen}
           />
-          <ContentPanel
-            isFlush={isFocus}
-            header={
-              <AppTopBar
-                area={area}
-                areas={areas}
-                groups={groups}
-                context={context}
-                isMenuOpen={isMenuOpen}
-                onToggleMenu={() => {
-                  setHasOpenedMenu(true);
-                  setIsMenuOpen((open) => !open);
-                }}
-              />
-            }
-          >
-            {/* An area with an entry permission refuses the rest here, so no page of it can forget to. */}
-            {current.entry && !canEnterArea(current, context.can) ? (
-              <RequirePermission permission={current.entry}>{children}</RequirePermission>
-            ) : (
-              <AreaSwitchGate>{children}</AreaSwitchGate>
-            )}
-          </ContentPanel>
-          {hasOpenedMenu ? (
-            <AppMobileNav
-              id={MOBILE_NAV_ID}
-              area={area}
-              groups={groups}
-              isOpen={isMenuOpen}
-              onOpenChange={setIsMenuOpen}
-            />
-          ) : null}
-        </div>
-      </ToastViewport>
-    </InternationalizationProvider>
+        ) : null}
+      </div>
+    </ToastViewport>
   );
 }

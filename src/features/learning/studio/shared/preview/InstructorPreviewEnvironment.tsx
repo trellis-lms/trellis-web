@@ -1,9 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ComponentProps, ReactNode } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { usePathname } from "@/i18n/navigation";
 import { isFocusPath } from "@/shared/navigation/appAreas.utils";
@@ -17,15 +16,9 @@ const VideoImportWatcher = dynamic(() =>
 
 type EnvironmentProps = {
   children: ReactNode;
-  messages: ComponentProps<typeof InternationalizationProvider>["messages"];
 };
-export function InstructorPreviewEnvironment({ children, messages }: EnvironmentProps) {
-  const locale = useLocale();
-  return (
-    <InternationalizationProvider locale={locale} messages={messages}>
-      <Workspace>{children}</Workspace>
-    </InternationalizationProvider>
-  );
+export function InstructorPreviewEnvironment({ children }: EnvironmentProps) {
+  return <Workspace>{children}</Workspace>;
 }
 /**
  * The sample opens with the most data and full manage rights, so there is nothing to switch: the one

@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { readMaintenanceOnServer } from "@/entities/maintenance/maintenance.server";
+import { getComponentMessages } from "@/i18n/componentMessages";
 import { INTL_LOCALES, LOCALES, routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/ui/lib/cn";
 import { THEME_INIT_SCRIPT } from "@/shared/lib/theme";
@@ -13,6 +14,7 @@ import { inter, jetBrainsMono } from "./_components/fonts";
 import { InlineScript } from "./_components/InlineScript";
 import { ZhFontLoader } from "./_components/ZhFontLoader";
 import { Providers } from "./_components/Providers";
+import { ComponentMessagesProvider } from "./_components/ComponentMessagesProvider";
 
 /** Locale whose script needs the CJK font. */
 const CJK_LOCALE: Locale = "zh";
@@ -45,6 +47,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const maintenance = await readMaintenanceOnServer();
+  // One provider for every page: a field outside it would show the design system's English words.
+  const componentMessages = await getComponentMessages();
 
   return (
     // The inline theme script changes <html class> before hydration, which React would flag.
@@ -58,15 +62,17 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-fg">
         <NextIntlClientProvider>
-          <Providers maintenance={maintenance}>
-            {locale === CJK_LOCALE ? (
-              <ZhFontLoader>
+          <ComponentMessagesProvider locale={locale} messages={componentMessages}>
+            <Providers maintenance={maintenance}>
+              {locale === CJK_LOCALE ? (
+                <ZhFontLoader>
+                  <AppShell>{children}</AppShell>
+                </ZhFontLoader>
+              ) : (
                 <AppShell>{children}</AppShell>
-              </ZhFontLoader>
-            ) : (
-              <AppShell>{children}</AppShell>
-            )}
-          </Providers>
+              )}
+            </Providers>
+          </ComponentMessagesProvider>
         </NextIntlClientProvider>
       </body>
     </html>

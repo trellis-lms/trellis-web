@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
@@ -19,7 +20,10 @@ export function ForgotPasswordForm() {
   const locale = useLocale() as Locale;
   const authMethods = useAuthMethods();
   const [email, setEmail] = useState("");
-  const recovery = useMutation({ mutationFn: (to: string) => authApi.forgotPassword(to, locale) });
+  const recovery = useMutation({
+    mutationFn: (to: string) => authApi.forgotPassword(to, locale),
+    onSuccess: (_, to) => carryEmail(to),
+  });
 
   if (!authMethods.password) {
     return (

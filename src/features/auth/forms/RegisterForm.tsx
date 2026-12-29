@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { RegisterPayload } from "@/entities/auth/auth.types";
 import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -26,6 +27,7 @@ export function RegisterForm() {
   const [password, setPassword] = useState("");
   const registration = useMutation({
     mutationFn: (payload: RegisterPayload) => authApi.register(payload, locale),
+    onSuccess: (_, payload) => carryEmail(payload.email),
   });
 
   if (!authMethods.password) {
@@ -51,6 +53,13 @@ export function RegisterForm() {
         description={t("register.success")}
         action={
           <div className="flex w-full flex-col gap-4">
+            <Button
+              variant="primary"
+              size="lg"
+              href={AUTH_ROUTES.resetPassword}
+              label={t("register.enterCode")}
+              className="w-full"
+            />
             <SendMailAgain variant="verification" email={registration.variables.email} startsWaiting />
             <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
           </div>
@@ -98,6 +107,10 @@ export function RegisterForm() {
       </form>
       <GoogleSignInButton redirect={null} />
       <LegalNotice />
+      {/* Here and not in the page's footer: the success card has its own way back to sign-in. */}
+      <p className="pt-3 text-center text-sm text-fg-muted">
+        {t("register.haveAccount")} <AuthLink href={AUTH_ROUTES.login}>{t("login.submit")}</AuthLink>
+      </p>
     </div>
   );
 }
