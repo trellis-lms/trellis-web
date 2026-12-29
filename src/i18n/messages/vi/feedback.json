@@ -1,0 +1,60 @@
+{
+  "kinds": {
+    "PROBLEM": "Lỗi",
+    "IDEA": "Ý tưởng",
+    "OTHER": "Khác"
+  },
+  "states": {
+    "NEW": "Mới",
+    "SEEN": "Đã xem",
+    "DONE": "Đã xong"
+  },
+  "page": {
+    "inside": "một trang trong {name}"
+  },
+  "send": {
+    "title": "Góp ý",
+    "kind": "Về việc gì",
+    "message": "Nội dung",
+    "messageHint": "Bạn gặp chuyện gì, hay muốn thêm gì?",
+    "count": "{count}/{max} ký tự",
+    "messageRequired": "Hãy viết vài chữ trước.",
+    "attachNamed": "Kèm trang: {name}",
+    "attachThis": "Kèm trang bạn đang xem",
+    "attachHint": "Bỏ chọn nếu không muốn kèm.",
+    "notAttached": "Trang này không được kèm theo để giữ kín địa chỉ.",
+    "close": "Đóng",
+    "submit": "Gửi",
+    "sent": "Đã gửi. Cảm ơn bạn!",
+    "offline": "Mất kết nối. Nội dung vẫn còn, hãy gửi lại.",
+    "failed": "Chưa gửi được. Nội dung vẫn còn, hãy thử lại.",
+    "stillSending": "Đang gửi. Đợi một chút rồi thử lại."
+  },
+  "admin": {
+    "title": "Góp ý",
+    "description": "Những gì mọi người gửi từ trong ứng dụng.",
+    "search": "Tìm góp ý",
+    "searchHint": "Nội dung, tên hoặc email",
+    "kind": "Loại",
+    "state": "Trạng thái",
+    "allKinds": "Mọi loại",
+    "allStates": "Mọi trạng thái",
+    "filterTitle": "Lọc góp ý",
+    "filterToggle": "Bộ lọc{count, plural, =0 {} other { (#)}}",
+    "filterDone": "Xong",
+    "clear": "Bỏ lọc",
+    "count": "{count} góp ý trên trang này",
+    "sender": "Người gửi",
+    "unknownSender": "Không rõ người gửi",
+    "page": "Trang:",
+    "noPage": "không kèm",
+    "changeState": "Trạng thái góp ý của {name}",
+    "stateSaved": "Đã lưu trạng thái.",
+    "conflict": "Người khác vừa đổi mục này. Đã tải lại; hãy xem rồi thử lại.",
+    "errorTitle": "Chưa tải được góp ý",
+    "emptyTitle": "Chưa có góp ý",
+    "emptyDescription": "Góp ý mọi người gửi sẽ hiện ở đây.",
+    "emptyFilteredTitle": "Không có kết quả",
+    "emptyFilteredDescription": "Thử từ khóa hoặc bộ lọc khác."
+  }
+}

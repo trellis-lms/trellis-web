@@ -1006,7 +1006,8 @@
       "captionKeyRemoved": "Removed a caption service key",
       "captionPolicyUpdated": "Changed caption sourcing",
       "failedTasksRetried": "Retried failed tasks",
-      "displayDataRestored": "Restored displayed data"
+      "displayDataRestored": "Restored displayed data",
+      "feedbackStateChanged": "Changed feedback status"
     },
     "types": {
       "auditExport": "History file",
@@ -1028,7 +1029,8 @@
       "questionBank": "Question bank",
       "course": "Course",
       "backgroundTask": "Background task",
-      "displayData": "Displayed data"
+      "displayData": "Displayed data",
+      "feedback": "Feedback"
     },
     "securityActions": {
       "LOGIN": "Sign in",

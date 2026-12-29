@@ -113,6 +113,10 @@
     "examDeviceRead": {
       "label": "查看考试设备",
       "description": "查看所有考试的锁定试卷和设备拒绝记录。"
+    },
+    "feedbackManage": {
+      "label": "查看和处理反馈",
+      "description": "查看大家发来的反馈，并标记为已查看或已处理。"
     }
   },
   "help": {

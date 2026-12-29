@@ -142,6 +142,7 @@ export const AUDIT_ACTION_KEYS = {
   "caption-source.policy-updated": "captionPolicyUpdated",
   "events.dlq_replayed": "failedTasksRetried",
   "read_model.rebuilt": "displayDataRestored",
+  "identity.feedback.state-changed": "feedbackStateChanged",
 } as const;
 
 export const AUDIT_AGGREGATE_KEYS = {
@@ -165,6 +166,7 @@ export const AUDIT_AGGREGATE_KEYS = {
   Course: "course",
   EventTopic: "backgroundTask",
   ReadModel: "displayData",
+  Feedback: "feedback",
 } as const;
 
 /** Backend error codes of this screen. */

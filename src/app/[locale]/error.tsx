@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { LazyFeedbackButton } from "@/features/feedback/shared/LazyFeedbackButton";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell } from "@/ui/layout/PageShell";
@@ -24,6 +25,9 @@ export default function SegmentError({
           retryLabel={t("actions.retry")}
           onRetry={reset}
         />
+        <div className="mt-4 flex justify-center">
+          <LazyFeedbackButton />
+        </div>
       </PageShell>
     </main>
   );

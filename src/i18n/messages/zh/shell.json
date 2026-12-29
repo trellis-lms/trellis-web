@@ -69,7 +69,8 @@
     "settings": "设置",
     "vocabulary": "单词",
     "adminVideos": "公开视频",
-    "adminExamDevices": "考试设备"
+    "adminExamDevices": "考试设备",
+    "adminFeedback": "意见反馈"
   },
   "groups": {
     "selfStudy": "自主学习",

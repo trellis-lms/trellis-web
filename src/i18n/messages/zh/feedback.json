@@ -1,0 +1,60 @@
+{
+  "kinds": {
+    "PROBLEM": "问题",
+    "IDEA": "建议",
+    "OTHER": "其他"
+  },
+  "states": {
+    "NEW": "新",
+    "SEEN": "已查看",
+    "DONE": "已处理"
+  },
+  "page": {
+    "inside": "“{name}”中的页面"
+  },
+  "send": {
+    "title": "意见反馈",
+    "kind": "类型",
+    "message": "内容",
+    "messageHint": "遇到了什么问题，或希望增加什么？",
+    "count": "{count}/{max} 字",
+    "messageRequired": "请先写几个字。",
+    "attachNamed": "附上页面：{name}",
+    "attachThis": "附上当前页面",
+    "attachHint": "不想附上请取消勾选。",
+    "notAttached": "为保护地址信息，不会附上此页面。",
+    "close": "关闭",
+    "submit": "发送",
+    "sent": "已发送，谢谢！",
+    "offline": "网络未连接。内容已保留，请重试。",
+    "failed": "发送失败。内容已保留，请重试。",
+    "stillSending": "正在发送，请稍后再试。"
+  },
+  "admin": {
+    "title": "意见反馈",
+    "description": "大家在应用内发来的反馈。",
+    "search": "搜索反馈",
+    "searchHint": "内容、姓名或邮箱",
+    "kind": "类型",
+    "state": "状态",
+    "allKinds": "全部类型",
+    "allStates": "全部状态",
+    "filterTitle": "筛选反馈",
+    "filterToggle": "筛选{count, plural, =0 {} other {（#）}}",
+    "filterDone": "完成",
+    "clear": "清除筛选",
+    "count": "本页 {count} 条",
+    "sender": "发送人",
+    "unknownSender": "未知发送人",
+    "page": "页面：",
+    "noPage": "未附上",
+    "changeState": "{name} 的反馈状态",
+    "stateSaved": "状态已保存。",
+    "conflict": "其他人刚刚修改了这一条，已重新加载，请查看后再试。",
+    "errorTitle": "无法加载反馈",
+    "emptyTitle": "暂无反馈",
+    "emptyDescription": "大家发送的反馈会显示在这里。",
+    "emptyFilteredTitle": "没有匹配结果",
+    "emptyFilteredDescription": "请换个关键词或筛选条件。"
+  }
+}

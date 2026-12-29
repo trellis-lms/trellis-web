@@ -1006,7 +1006,8 @@
       "captionKeyRemoved": "Xoá khoá dịch vụ phụ đề",
       "captionPolicyUpdated": "Đổi cách lấy phụ đề",
       "failedTasksRetried": "Thử lại tác vụ bị lỗi",
-      "displayDataRestored": "Khôi phục dữ liệu hiển thị"
+      "displayDataRestored": "Khôi phục dữ liệu hiển thị",
+      "feedbackStateChanged": "Đổi trạng thái góp ý"
     },
     "types": {
       "auditExport": "Tệp lịch sử",
@@ -1028,7 +1029,8 @@
       "questionBank": "Ngân hàng câu hỏi",
       "course": "Khoá học",
       "backgroundTask": "Tác vụ nền",
-      "displayData": "Dữ liệu hiển thị"
+      "displayData": "Dữ liệu hiển thị",
+      "feedback": "Góp ý"
     },
     "securityActions": {
       "LOGIN": "Đăng nhập",

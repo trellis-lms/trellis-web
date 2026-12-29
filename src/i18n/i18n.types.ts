@@ -25,6 +25,7 @@ import type instructor from "./messages/en/instructor.json";
 import type adminCaptions from "./messages/en/adminCaptions.json";
 import type publicVideos from "./messages/en/publicVideos.json";
 import type examSharing from "./messages/en/examSharing.json";
+import type feedback from "./messages/en/feedback.json";
 import type adminContent from "./messages/en/adminContent.json";
 import type messaging from "./messages/en/messaging.json";
 import type auth from "./messages/en/auth.json";
@@ -54,6 +55,7 @@ export type AppMessages = {
   adminCaptions: typeof adminCaptions;
   publicVideos: typeof publicVideos;
   examSharing: typeof examSharing;
+  feedback: typeof feedback;
   instructor: typeof instructor;
   teaching: typeof teaching;
   workbooks: typeof workbooks;
