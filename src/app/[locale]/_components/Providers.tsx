@@ -17,6 +17,7 @@ import { Link } from "@/i18n/navigation";
 import { getQueryClient } from "@/shared/api/queryClient";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
 import { useViewerTimeZoneRoot } from "@/shared/hooks/useViewerTimeZoneRoot";
+import { restoreTheme } from "@/shared/lib/theme";
 import { trellisTheme } from "@/styles/trellis";
 import { PageViewTracker } from "./PageViewTracker";
 
@@ -65,6 +66,7 @@ export function Providers({
   const mode = useThemeMode();
   const timeZone = useViewerTimeZoneRoot();
   useLayoutEffect(() => registerLocalDataCleanup(clearVideoStudyLocalData), []);
+  useLayoutEffect(restoreTheme, []);
   return (
     <Theme theme={trellisTheme} mode={mode}>
       {/* Every Astryx Button or Link with an `href` goes through next-intl's Link, so it keeps the locale prefix. */}

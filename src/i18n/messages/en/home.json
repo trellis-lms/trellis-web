@@ -19,13 +19,6 @@
     "badge": "Trellis",
     "title": "Learn languages from the videos you love",
     "subtitle": "Paste a YouTube link to study it line by line, practise dictation, save words, take practice exams and review at the right time, all in one place.",
-    "progressTitle": "Your progress",
-    "progressCaption": "Course completed",
-    "tutorTitle": "AI Tutor",
-    "tutorBody": "Practice conversation, get feedback, and improve.",
-    "playLabel": "Watch the introduction",
-    "portraitAlt": "A learner studying with headphones on",
-    "videoAlt": "A still from the lesson video",
     "ctaVideo": "Learn from a video",
     "ctaLearn": "Go to my classes",
     "ctaRegister": "Create a free account",
@@ -68,27 +61,6 @@
       "xp": "+{count} XP"
     }
   },
-  "features": {
-    "title": "Everything a class needs, in one place",
-    "subtitle": "Plan it, teach it, practise it and measure it — without stitching four tools together.",
-    "structuredTitle": "Structured learning",
-    "structuredBody": "Clear learning paths from beginner to advanced.",
-    "aiPracticeTitle": "AI-powered practice",
-    "aiPracticeBody": "Get instant feedback and personalized guidance.",
-    "progressTitle": "Track your progress",
-    "progressBody": "See real improvement with detailed insights.",
-    "teachTitle": "Teach and create",
-    "teachBody": "Write exams, give them to a class and follow each student.",
-    "explore": "Learn more"
-  },
-  "featured": {
-    "title": "Featured courses",
-    "subtitle": "Popular courses to help you build real-world skills.",
-    "viewAll": "View all courses",
-    "meta": "{level} • {weeks} weeks",
-    "rating": "{rating} ({count})",
-    "preview": "Preview {title}"
-  },
   "videoShowcase": {
     "eyebrow": "Learn from real videos",
     "title": "Paste a YouTube link, study it line by line",
@@ -122,9 +94,9 @@
   "loop": {
     "eyebrow": "The learning loop",
     "title": "One loop from the first video to your own progress",
-    "description": "Watch, read, speak, save, review and learn from your mistakes. Trellis AI prepares the transcripts, the translations and the scoring, and teachers can feed the same loop with assignments.",
+    "description": "Watch, read, speak, save, review and learn from your mistakes. Trellis AI prepares the transcripts and the translations, and teachers can feed the same loop with assignments.",
     "aria": "Diagram of the Trellis learning loop. A belt runs from Watch video through Transcript, Shadowing, Save sentence, Flashcards and Mistakes notebook to My learning. Teacher and class feed the belt from the side, and Trellis AI works in the middle.",
-    "aiNote": "Transcripts, translation, scoring",
+    "aiNote": "Transcripts, translation",
     "stations": {
       "watch": "Watch video",
       "transcript": "Transcript",
@@ -178,10 +150,5 @@
       "signIn": "Sign in"
     },
     "note": "Trellis LMS — demo. The classes, figures and students on this site are sample data."
-  },
-  "shelf": {
-    "label": "Sample classes",
-    "prev": "Scroll left",
-    "next": "Scroll right"
   }
 }

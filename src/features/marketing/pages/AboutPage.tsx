@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
+import { MOCK_DOMAIN, mockedDomains } from "@/mocks/domains";
 import { Link } from "@/i18n/navigation";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { Container } from "@/ui/layout/Container";
@@ -17,6 +18,7 @@ const SHOT_SIZES = "(min-width: 1024px) 84vw, 100vw";
 export function AboutPage() {
   const t = useTranslations("marketing.about");
   const locale = useLocale() as Locale;
+  const isDemo = mockedDomains().has(MOCK_DOMAIN.AUTH);
   return (
     <article className="bg-surface">
       <Container className="py-14 md:py-24">
@@ -38,17 +40,20 @@ export function AboutPage() {
             ))}
           </div>
         </div>
-        <figure className="mt-14 md:mt-20">
-          <Image
-            src={ABOUT_SHOT.SRC[locale]}
-            width={ABOUT_SHOT.WIDTH}
-            height={ABOUT_SHOT.HEIGHT}
-            sizes={SHOT_SIZES}
-            alt={t("shot.alt")}
-            className="h-auto w-full border border-border"
-          />
-          <figcaption className="mt-3 text-sm text-fg-muted">{t("shot.caption")}</figcaption>
-        </figure>
+        {/* The screenshot shows sample data and screens a release does not have, so it is demo only. */}
+        {isDemo ? (
+          <figure className="mt-14 md:mt-20">
+            <Image
+              src={ABOUT_SHOT.SRC[locale]}
+              width={ABOUT_SHOT.WIDTH}
+              height={ABOUT_SHOT.HEIGHT}
+              sizes={SHOT_SIZES}
+              alt={t("shot.alt")}
+              className="h-auto w-full border border-border"
+            />
+            <figcaption className="mt-3 text-sm text-fg-muted">{t("shot.caption")}</figcaption>
+          </figure>
+        ) : null}
       </Container>
     </article>
   );

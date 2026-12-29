@@ -18,6 +18,22 @@ export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem(${J
   DARK_MEDIA_QUERY,
 )}).matches;document.documentElement.classList.toggle(${JSON.stringify(DARK_CLASS)},d);}catch(e){}})();`;
 
+/**
+ * Does what `THEME_INIT_SCRIPT` does, for a document React builds in the browser: after a server
+ * render that failed (the not-found page) or a change of locale, `<html>` is new and the script
+ * does not run again.
+ */
+export function restoreTheme(): void {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    // Storage blocked: follow the system.
+  }
+  const isDark = stored ? stored === THEMES.DARK : matchMedia(DARK_MEDIA_QUERY).matches;
+  document.documentElement.classList.toggle(DARK_CLASS, isDark);
+}
+
 export function currentTheme(): Theme {
   return document.documentElement.classList.contains(DARK_CLASS) ? THEMES.DARK : THEMES.LIGHT;
 }

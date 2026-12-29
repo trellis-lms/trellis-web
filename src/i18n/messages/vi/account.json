@@ -184,6 +184,8 @@
     "title": "Tùy chọn",
     "description": "Giao diện và ngôn ngữ của Trellis trên thiết bị này.",
     "languageDescription": "Ngôn ngữ của menu, nút và thông báo.",
-    "appearanceDescription": "Chuyển giữa giao diện sáng và tối."
+    "appearanceDescription": "Chuyển giữa giao diện sáng và tối.",
+    "legalTitle": "Quyền riêng tư và điều khoản",
+    "legalDescription": "Những gì chúng tôi lưu về bạn và quy tắc dùng trang."
   }
 }

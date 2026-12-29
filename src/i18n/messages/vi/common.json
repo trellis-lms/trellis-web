@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "Bộ khung nền tảng để dựng sản phẩm."
+    "description": "Công cụ học tập: học từ video, luyện tập, ôn lại và làm bài thi."
   },
   "nav": {
     "label": "Điều hướng chính",
@@ -39,11 +39,10 @@
   "pagination": {
     "pageOf": "Trang {page}/{total}"
   },
-  "welcome": {
-    "title": "Điểm khởi đầu vững chắc cho sản phẩm tiếp theo",
-    "description": "Trellis có sẵn bộ khung nền tảng: tầng dữ liệu, design system, đa ngôn ngữ, đăng nhập và các cổng kiểm tra chất lượng. Bạn chỉ cần thêm nghiệp vụ.",
-    "ctaNotifications": "Xem tính năng mẫu",
-    "ctaSignIn": "Đăng nhập"
-  },
-  "invalidFormula": "Công thức lỗi, hãy kiểm tra lại"
+  "invalidFormula": "Công thức lỗi, hãy kiểm tra lại",
+  "legal": {
+    "label": "Pháp lý",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản sử dụng"
+  }
 }

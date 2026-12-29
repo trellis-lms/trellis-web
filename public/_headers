@@ -2,3 +2,6 @@
 # Their names contain a content hash, which makes long caching safe.
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+  X-Content-Type-Options: nosniff
+  # SPEECH_WORKER_CSP (src/shared/constants/speechModel.constants.ts); a unit test compares them.
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://*.huggingface.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'

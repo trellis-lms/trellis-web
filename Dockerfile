@@ -16,9 +16,11 @@
 #   docker buildx build -t trellis/web:<version> \
 #     --build-arg TRELLIS_RELEASE_BUILD=true \
 #     --build-arg TRELLIS_MEDIA_ORIGINS=https://storage.example.test \
-#     --build-arg TRELLIS_LIVE_ORIGINS=wss://api.example.test .
+#     --build-arg TRELLIS_LIVE_ORIGINS=wss://api.example.test \
+#     --build-arg NEXT_PUBLIC_OPERATOR_NAME="<who runs it>" \
+#     --build-arg NEXT_PUBLIC_CONTACT_EMAIL=<address people write to> .
 #
-# TRELLIS_RELEASE_BUILD=true fails the build when an origin is missing (docs/guide/release-features.md).
+# TRELLIS_RELEASE_BUILD=true fails the build when an origin or an operator setting is missing (docs/guide/release-features.md).
 
 ARG NODE_IMAGE=node:22.23.5-trixie-slim@sha256:68c76cfad89921b927eae28ba21407475e29d0ce450afcdbe70c1532db042b64
 ARG NPM_VERSION=11.21.3
@@ -53,9 +55,13 @@ ARG NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY=true
 ARG TRELLIS_RELEASE_BUILD=false
 ARG TRELLIS_MEDIA_ORIGINS=
 ARG TRELLIS_LIVE_ORIGINS=
+ARG NEXT_PUBLIC_OPERATOR_NAME=
+ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ENV TRELLIS_RELEASE_BUILD=${TRELLIS_RELEASE_BUILD} \
     TRELLIS_MEDIA_ORIGINS=${TRELLIS_MEDIA_ORIGINS} \
     TRELLIS_LIVE_ORIGINS=${TRELLIS_LIVE_ORIGINS} \
+    NEXT_PUBLIC_OPERATOR_NAME="${NEXT_PUBLIC_OPERATOR_NAME}" \
+    NEXT_PUBLIC_CONTACT_EMAIL=${NEXT_PUBLIC_CONTACT_EMAIL} \
     NEXT_PUBLIC_MOCK_DOMAINS=${NEXT_PUBLIC_MOCK_DOMAINS} \
     NEXT_PUBLIC_ANALYTICS_PROVIDER=${NEXT_PUBLIC_ANALYTICS_PROVIDER} \
     NEXT_PUBLIC_FEATURE_LEARNING=${NEXT_PUBLIC_FEATURE_LEARNING} \

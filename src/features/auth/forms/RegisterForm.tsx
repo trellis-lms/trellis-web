@@ -10,6 +10,7 @@ import type { RegisterPayload } from "@/entities/auth/auth.types";
 import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
+import { LegalNotice } from "@/features/legal/shared/LegalNotice";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
@@ -96,6 +97,7 @@ export function RegisterForm() {
         />
       </form>
       <GoogleSignInButton redirect={null} />
+      <LegalNotice />
     </div>
   );
 }

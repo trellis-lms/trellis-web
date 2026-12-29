@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
+import { LegalLinks } from "@/features/legal/shared/LegalLinks";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
 import { applyTheme, THEMES, type Theme } from "@/shared/lib/theme";
 import { SettingsRow } from "@/ui/layout/SettingsRow";
@@ -37,6 +38,9 @@ export function AccountPreferencesSection() {
           }}
           options={THEME_OPTIONS.map((value) => ({ value, label: t(`themes.${value}`) }))}
         />
+      </SettingsRow>
+      <SettingsRow label={t("preferences.legalTitle")} description={t("preferences.legalDescription")}>
+        <LegalLinks className="text-sm" />
       </SettingsRow>
     </div>
   );
