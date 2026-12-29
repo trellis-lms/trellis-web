@@ -13,11 +13,11 @@ import {
 import { AREA_IDS } from "../../../src/shared/navigation/appAreas.constants";
 import { LEARNING_ROUTES } from "../../../src/shared/constants/routes/learning.routes";
 import { STUDIO_ROUTES } from "../../../src/shared/constants/routes/studio.routes";
-import { YOUTUBE_HOSTS } from "../../../src/shared/constants/youtube.constants";
 import { ADMINISTRATOR } from "../../data/navigation";
 import { LEARNERS, TEACHER, type Account } from "../../data/release";
 import { REAL_BACKEND } from "../../data/real-backend";
 import { expect, test } from "../../fixtures/base-test";
+import { NOT_IN_LIBRARY, watchErrors } from "../../utils/hostile";
 import { api, signInByScreen } from "../../utils/release";
 
 /**
@@ -72,15 +72,6 @@ const DEAD_END =
 const RAW_CODE = /\b[A-Z]{3,}_[A-Z_]{3,}\b|\bMISSING_MESSAGE\b|\[object Object\]/;
 const SETTLE_MS = 1_500;
 const SHOWN_MS = 15_000;
-const NOT_FOUND = "status of 404";
-/** YouTube has no sharp thumbnail for a video that is not HD; the tile then draws the smaller one. */
-const NO_SHARP_THUMBNAIL = new RegExp(`^${YOUTUBE_HOSTS.image}/vi/[\\w-]+/maxresdefault\\.jpg$`);
-/** Asking for a video that is not in the learner's library yet: the screen then adds it. */
-const NOT_IN_LIBRARY = /\/api\/video-study\/me\/videos\/[^/]+$/;
-const isExpected = (text: string, url: string) =>
-  text.includes(NOT_FOUND) &&
-  (NO_SHARP_THUMBNAIL.test(url) || NOT_IN_LIBRARY.test(url.split("?", 1)[0] ?? ""));
-
 const linksOf = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
@@ -106,11 +97,7 @@ for (const { role, account, area, details } of ROLES) {
     const errors: string[] = [];
     let current = "sign-in";
     await signInByScreen(page, account as Account);
-    page.on("console", (message) => {
-      const { url } = message.location();
-      if (message.type() === "error" && !isExpected(message.text(), url))
-        errors.push(`${current}: ${message.text()} ${url}`);
-    });
+    watchErrors(page, errors, () => current);
     // Only the read may miss: a refused write to the same address is a defect.
     page.on("response", (response) => {
       const request = response.request();
@@ -121,7 +108,6 @@ for (const { role, account, area, details } of ROLES) {
       )
         errors.push(`${current}: ${request.method()} ${response.url()} -> ${response.status()}`);
     });
-    page.on("pageerror", (error) => errors.push(`${current}: ${error.message}`));
 
     const user = await api<AuthUser>(page, "GET", "/api/auth/me");
     const config = await api<{ featureFlags: FeatureFlags }>(page, "GET", "/api/app-config");
