@@ -33,6 +33,9 @@ block in `wrangler.jsonc`.
 | `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` | runtime | Optional. Backend access-token lifetime in seconds (default 900).                                    |
 | `TRELLIS_PUBLIC_ORIGIN`            | runtime | Optional. Public origin of the app for the write-origin check; otherwise forwarded headers are used. |
 | `TRELLIS_CLIENT_IP_HEADER`         | runtime | Header that carries the real client address: `cf-connecting-ip` on Workers.                          |
+| `TRELLIS_LIVE_ORIGINS`             | build   | `wss://` origin of the live connection; see [release visibility](guide/release-features.md).         |
+| `TRELLIS_MEDIA_ORIGINS`            | build   | Origin of the picture storage.                                                                       |
+| `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the two origins.                                   |
 | `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                           |
 
 `TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then

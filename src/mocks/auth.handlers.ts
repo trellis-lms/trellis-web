@@ -40,6 +40,11 @@ export const authRoutes: MockRoute[] = [
   },
   {
     method: HTTP_METHODS.POST,
+    pattern: AUTH_API.RESEND_VERIFICATION,
+    handler: ({ path }) => (passwordDisabled() ? methodDisabled(path) : noContent()),
+  },
+  {
+    method: HTTP_METHODS.POST,
     pattern: AUTH_API.VERIFY_EMAIL,
     handler: async ({ request, path }) => {
       const { token } = (await request.json()) as { token: string };

@@ -17,13 +17,17 @@ export class ApiError extends Error {
   readonly correlationId: string | undefined;
   readonly body: ApiErrorBody | undefined;
 
-  constructor(message: string, status: number, body?: ApiErrorBody) {
+  /** The `Retry-After` of a throttled answer, when it carried one. */
+  readonly retryAfterSeconds: number | undefined;
+
+  constructor(message: string, status: number, body?: ApiErrorBody, retryAfterSeconds?: number) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = body?.code ?? UNKNOWN_ERROR_CODE;
     this.correlationId = body?.correlationId;
     this.body = body;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 
   /** Narrowing helper: `if (ApiError.is(err, AUTH_ERRORS.INVALID_CREDENTIALS)) ...` */

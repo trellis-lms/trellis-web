@@ -7,6 +7,8 @@ import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { endSession } from "@/entities/auth/auth.session";
+import { AUTH_ERRORS } from "@/entities/auth/auth.constants";
+import { ApiError } from "@/shared/api/apiError";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
@@ -70,6 +72,7 @@ export function ResetPasswordForm() {
       />
       <TextInput
         label={t("fields.newPassword")}
+        description={t("reset.passwordHint")}
         value={newPassword}
         onChange={setNewPassword}
         autoComplete="new-password"
@@ -77,12 +80,18 @@ export function ResetPasswordForm() {
         size="lg"
       />
       <AuthActionResult error={reset.error} succeeded={false} successMessage="" />
+      {ApiError.is(reset.error, AUTH_ERRORS.ACTION_TOKEN_INVALID) ? (
+        <AuthLink href={AUTH_ROUTES.forgotPassword} className="self-start text-sm">
+          {t("reset.newCode")}
+        </AuthLink>
+      ) : null}
       <Button
         type="submit"
         variant="primary"
         size="lg"
         label={t("reset.submit")}
         isLoading={reset.isPending}
+        isDisabled={!email.trim() || !code.trim() || !newPassword}
         className="w-full"
       />
     </form>

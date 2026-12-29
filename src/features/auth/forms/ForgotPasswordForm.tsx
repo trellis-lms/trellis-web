@@ -2,21 +2,24 @@
 
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
+import { SendMailAgain } from "./SendMailAgain";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
+  const locale = useLocale() as Locale;
   const authMethods = useAuthMethods();
   const [email, setEmail] = useState("");
-  const recovery = useMutation({ mutationFn: authApi.forgotPassword });
+  const recovery = useMutation({ mutationFn: (to: string) => authApi.forgotPassword(to, locale) });
 
   if (!authMethods.password) {
     return (
@@ -40,12 +43,16 @@ export function ForgotPasswordForm() {
         title={t("forgot.successTitle")}
         description={t("forgot.success")}
         action={
-          <Button
-            variant="primary"
-            href={AUTH_ROUTES.resetPassword}
-            label={t("forgot.enterCode")}
-            className="w-full"
-          />
+          <div className="flex w-full flex-col gap-3">
+            <Button
+              variant="primary"
+              size="lg"
+              href={AUTH_ROUTES.resetPassword}
+              label={t("forgot.enterCode")}
+              className="w-full"
+            />
+            <SendMailAgain variant="reset" email={recovery.variables} startsWaiting />
+          </div>
         }
       />
     );
@@ -68,6 +75,7 @@ export function ForgotPasswordForm() {
         size="lg"
         label={t("forgot.submit")}
         isLoading={recovery.isPending}
+        isDisabled={!email.trim()}
         className="w-full"
       />
     </form>

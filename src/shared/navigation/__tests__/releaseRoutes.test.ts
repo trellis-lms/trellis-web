@@ -40,8 +40,6 @@ const NOT_RELEASED = "released later by decision";
 /** Page patterns that answer 404 on a release build, on purpose. */
 const CLOSED_PAGES: Readonly<Record<string, string>> = {
   "/educators": "marketing page for the teaching area, follows the studio switch",
-  "/forgot-password": NOT_RELEASED,
-  "/reset-password": NOT_RELEASED,
   "/learn/messages": NOT_RELEASED,
   "/studio/messages": NOT_RELEASED,
   "/studio/activity": SAMPLE_DATA,
@@ -57,20 +55,13 @@ const CLOSED_PAGES: Readonly<Record<string, string>> = {
 /** The whole mock admin area. */
 const CLOSED_AREA = ADMIN_PREVIEW_ROUTES.root;
 
-/**
- * Sources that name a closed destination and may: a sample screen, never drawn on a release build, or a
- * locale-aware link, which draws nothing when its destination is closed.
- */
+/** Sources that name a closed destination and may, mostly sample screens a release build never draws. */
 const SAMPLE_SCREEN = "sample screen, the server has its own";
-const HIDDEN_LINK = "the link draws nothing while closed";
 const MAY_NAME_CLOSED: Readonly<Record<string, string>> = {
   "entities/instructor/inbox/inbox.selectors.ts": SAMPLE_SCREEN,
   "entities/messaging/messaging.selectors.ts": SAMPLE_SCREEN,
   "features/admin/home/AdminHomeDashboard.tsx": "lists only the areas that are released",
   "features/admin/shared/access/GrantTable.tsx": SAMPLE_SCREEN,
-  "features/auth/forms/ForgotPasswordForm.tsx": "its own page is closed",
-  "features/auth/forms/LinkAccountForm.tsx": HIDDEN_LINK,
-  "features/auth/forms/LoginForm.tsx": HIDDEN_LINK,
   "features/learning/learner/classes/StudentClassDetail.tsx": SAMPLE_SCREEN,
   "features/learning/shared/content/ContentImportWorkspace.tsx": SAMPLE_SCREEN,
   "features/learning/shared/content/QuestionBankWorkspace.tsx": SAMPLE_SCREEN,

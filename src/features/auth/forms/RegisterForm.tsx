@@ -2,24 +2,30 @@
 
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import type { RegisterPayload } from "@/entities/auth/auth.types";
+import type { Locale } from "@/i18n/routing";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
 import { AuthActionResult } from "./AuthActionResult";
 import { GoogleSignInButton } from "./GoogleSignInButton";
+import { SendMailAgain } from "./SendMailAgain";
 
 export function RegisterForm() {
   const t = useTranslations("auth");
+  const locale = useLocale() as Locale;
   const authMethods = useAuthMethods();
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
-  const registration = useMutation({ mutationFn: authApi.register });
+  const registration = useMutation({
+    mutationFn: (payload: RegisterPayload) => authApi.register(payload, locale),
+  });
 
   if (!authMethods.password) {
     return (
@@ -42,7 +48,12 @@ export function RegisterForm() {
       <AuthConfirmation
         title={t("register.successTitle")}
         description={t("register.success")}
-        action={<AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>}
+        action={
+          <div className="flex w-full flex-col gap-4">
+            <SendMailAgain variant="verification" email={registration.variables.email} startsWaiting />
+            <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
+          </div>
+        }
       />
     );
   }

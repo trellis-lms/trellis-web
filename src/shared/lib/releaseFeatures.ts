@@ -13,7 +13,8 @@ export const RELEASE_FEATURES = {
   messaging: process.env.NEXT_PUBLIC_FEATURE_MESSAGING === "true",
   // Students sign up themselves, then join a class by code: on unless explicitly set to false.
   registration: process.env.NEXT_PUBLIC_FEATURE_REGISTRATION !== "false",
-  passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY === "true",
+  // A forgotten password must not need an administrator: on unless explicitly set to false.
+  passwordRecovery: process.env.NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY !== "false",
 } as const;
 
 /**

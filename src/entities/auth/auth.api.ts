@@ -1,4 +1,6 @@
+import type { Locale } from "@/i18n/routing";
 import { get, post } from "@/shared/api/http";
+import { HTTP_HEADERS } from "@/shared/constants/http";
 import { AUTH_API } from "./auth.constants";
 import type {
   AuthUser,
@@ -11,12 +13,21 @@ import type {
   SessionView,
 } from "./auth.types";
 
+/** For the calls that send mail: it is written in the language of the screen that asked. */
+const inLanguage = (locale: Locale) => ({
+  anonymous: true,
+  headers: { [HTTP_HEADERS.ACCEPT_LANGUAGE]: locale },
+});
+
 /** Thin typed wrappers over `http`. No caching, no UI. */
 export const authApi = {
-  register: (payload: RegisterPayload) => post<undefined>(AUTH_API.REGISTER, payload, { anonymous: true }),
+  register: (payload: RegisterPayload, locale: Locale) =>
+    post<undefined>(AUTH_API.REGISTER, payload, inLanguage(locale)),
+  resendVerification: (email: string, locale: Locale) =>
+    post<undefined>(AUTH_API.RESEND_VERIFICATION, { email }, inLanguage(locale)),
   verifyEmail: (token: string) => post<undefined>(AUTH_API.VERIFY_EMAIL, { token }, { anonymous: true }),
-  forgotPassword: (email: string) =>
-    post<undefined>(AUTH_API.FORGOT_PASSWORD, { email }, { anonymous: true }),
+  forgotPassword: (email: string, locale: Locale) =>
+    post<undefined>(AUTH_API.FORGOT_PASSWORD, { email }, inLanguage(locale)),
   resetPassword: (payload: ResetPasswordPayload) =>
     post<undefined>(AUTH_API.RESET_PASSWORD, payload, { anonymous: true }),
   login: (payload: LoginPayload) => post<SessionView>(AUTH_API.LOGIN, payload, { anonymous: true }),

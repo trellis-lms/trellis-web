@@ -4,25 +4,53 @@ The release baseline is frontend PR #24, merged into main at `1fa1011`.
 
 `src/shared/lib/releaseFeatures.ts` owns build-time visibility. The proxy returns 404 for a disabled route before rendering or authentication. Locale-aware links, including Astryx links, hide disabled destinations. API authorization remains enforced by the backend.
 
-Set these variables before building; the `Dockerfile` takes them as build args with the same defaults. VIDEO and REGISTRATION are on unless set to `false`; the others are on only for the literal `true`. Rebuild after changing them. `.env.example` and `.env.development` carry the same defaults, so local development matches what ships.
+Set these variables before building; the `Dockerfile` takes them as build args with the same defaults. VIDEO, REGISTRATION and PASSWORD_RECOVERY are on unless set to `false`; the others are on only for the literal `true`. Rebuild after changing them. `.env.example` and `.env.development` carry the same defaults, so local development matches what ships.
 
 A group is a gate over a URL prefix for screens without a backend. A screen that reads the API has its own open rule in `src/shared/navigation/appAreas.ts` (`INTEGRATED_LEARNER_ROUTES`, `INTEGRATED_STUDIO_ROUTES`) and does not follow its group. `src/shared/navigation/__tests__/releaseRoutes.test.ts` lists the pages that stay closed with the default switches, and fails for any other page, link builder, menu entry or notification that does not open.
 
-| Variable prefix `NEXT_PUBLIC_FEATURE_` | Default | What it still closes when off                                                                         |
-| -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| LEARNING                               | false   | Any `/learn` screen without an open rule, and the home page's learning journey                        |
-| STUDIO                                 | false   | Sample teaching screens (learners, activity, grading, question import), `/educators` and its band     |
-| ADMIN_PREVIEW                          | false   | `/admin-preview`: mock governance, audit, AI and operations screens                                   |
-| VIDEO                                  | true    | `/video`: the library, study pages and home showcase                                                  |
-| MESSAGING                              | false   | `/learn/messages`, `/studio/messages`, message notifications and the "message teacher" button         |
-| REGISTRATION                           | true    | `/register`, `/verify-email`                                                                          |
-| PASSWORD_RECOVERY                      | false   | `/forgot-password`, `/reset-password`: a release decision, pending end-to-end delivery being verified |
+| Variable prefix `NEXT_PUBLIC_FEATURE_` | Default | What it still closes when off                                                                     |
+| -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| LEARNING                               | false   | Any `/learn` screen without an open rule, and the home page's learning journey                    |
+| STUDIO                                 | false   | Sample teaching screens (learners, activity, grading, question import), `/educators` and its band |
+| ADMIN_PREVIEW                          | false   | `/admin-preview`: mock governance, audit, AI and operations screens                               |
+| VIDEO                                  | true    | `/video`: the library, study pages and home showcase                                              |
+| MESSAGING                              | false   | `/learn/messages`, `/studio/messages`, message notifications and the "message teacher" button     |
+| REGISTRATION                           | true    | `/register`, `/verify-email`                                                                      |
+| PASSWORD_RECOVERY                      | true    | `/forgot-password`, `/reset-password` and the sign-in page's link to them                         |
 
 With the defaults, the student and teacher homes, classes, exams and their results, live challenges, review, practice, mistakes, video lessons, the question bank, the score table, notifications, account and admin are open.
 
 Release gates are independent of app-config feature flags and localStorage. For video, both the release gate and the existing app-config flag must be enabled. A cached app-config flag cannot override a disabled release gate.
 
 Production always disables the in-browser mock backend, even when `NEXT_PUBLIC_MOCK_DOMAINS` is accidentally set. For local mock review, explicitly enable the needed release groups and set the relevant mock domains. Existing mock-only layouts still require mock auth.
+
+## Origins the browser needs
+
+The Content-Security-Policy is fixed when the app is built. Without the origins below a production
+build looks fine and blocks the live challenge and every picture, with nothing on screen.
+
+| Build variable          | Value                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `TRELLIS_LIVE_ORIGINS`  | Origin of the backend's `TRELLIS_LIVE_CHALLENGE_PUBLIC_URL`, e.g. `wss://api.example.test`            |
+| `TRELLIS_MEDIA_ORIGINS` | Origin of the backend's `TRELLIS_S3_PUBLIC_ENDPOINT` (`TRELLIS_S3_ENDPOINT` when that is blank)       |
+| `TRELLIS_RELEASE_BUILD` | `true` where the result is shipped: the build fails when an origin is missing or is not a bare origin |
+
+- Docker: pass all three as `--build-arg` (example in the `Dockerfile`). Such an image belongs to one
+  environment.
+- Cloudflare: set all three as build variables of the production build; `cf:build` reads them the same
+  way. Previews without a backend leave them unset.
+- Laptops and CI leave `TRELLIS_RELEASE_BUILD` unset and build as before.
+
+After every deployment, with the values of the deployed backend:
+
+```bash
+TRELLIS_LIVE_CHALLENGE_PUBLIC_URL=wss://api.example.test \
+TRELLIS_S3_PUBLIC_ENDPOINT=https://storage.example.test \
+  npm run release:check -- https://app.example.test
+```
+
+It reads the policy of the deployed sign-in page and fails when it would block either of them. It also
+catches a build that was made without `TRELLIS_RELEASE_BUILD`.
 
 ## Manual checks
 

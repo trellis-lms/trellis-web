@@ -4,7 +4,7 @@ import { fieldError } from "@/shared/lib/formStatus";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { AUTH_ERROR_OPTIONS } from "@/entities/auth/auth.constants";
+import { AUTH_ERROR_OPTIONS, AUTH_ERRORS } from "@/entities/auth/auth.constants";
 import { useLogin } from "@/entities/auth/auth.queries";
 import { SESSION_NOTICES, useSessionNotice } from "@/entities/auth/auth.notice";
 import { CircleAlert } from "@/ui/icons/lucide";
@@ -15,6 +15,8 @@ import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
 import { useOAuthReturn } from "../hooks/useOAuthReturn";
 import { signInRedirect } from "../redirectTarget";
 import { GoogleSignInButton } from "./GoogleSignInButton";
+import { SendMailAgain } from "./SendMailAgain";
+import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
@@ -155,6 +157,11 @@ export function LoginForm() {
           className="w-full"
         />
       </form>
+
+      {/* Outside the sign-in form, being a form of its own, and for the address just refused. */}
+      {ApiError.is(login.error, AUTH_ERRORS.EMAIL_NOT_VERIFIED) && login.variables ? (
+        <SendMailAgain key={login.variables.email} variant="verification" email={login.variables.email} />
+      ) : null}
 
       <GoogleSignInButton redirect={redirect} />
 

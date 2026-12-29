@@ -33,7 +33,8 @@
     "budget:check": "node scripts/bundle-budget.mjs",
     "contracts:generate": "node scripts/generate-operations.mjs",
     "contracts:check": "node scripts/check-contracts.mjs && node scripts/generate-operations.mjs --check && node scripts/generate-fsrs-vectors.mjs --check && node scripts/check-backend-names.mjs",
-    "contracts:deployed": "node scripts/check-backend-names.mjs --deployed"
+    "contracts:deployed": "node scripts/check-backend-names.mjs --deployed",
+    "release:check": "node scripts/check-release.mjs"
   },
   "dependencies": {
     "@astryxdesign/cli": "^0.7.16",
