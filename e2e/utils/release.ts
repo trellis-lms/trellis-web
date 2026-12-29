@@ -3,6 +3,7 @@ import { expect, type APIResponse, type Browser, type Page, type TestInfo } from
 import { AUTH_API } from "../../src/entities/auth/auth.constants";
 import { HTTP_HEADERS } from "../../src/shared/constants/http";
 import { EVIDENCE_DIR, type Account } from "../data/release";
+import { hostileIn, screenTexts } from "./hostile";
 import { LoginPage } from "../pages/login.page";
 
 const RATE_LIMITED = 429;
@@ -71,7 +72,7 @@ export async function signInByScreen(page: Page, account: Account): Promise<void
 
 /**
  * A screenshot of the settled screen, and the checks that hold for every screen: it does not scroll
- * sideways, and it prints no translation key or backend code.
+ * sideways, and it prints no translation key, backend code, identifier or hole.
  */
 export async function shot(page: Page, testInfo: TestInfo, name: string): Promise<void> {
   // Entrance animations start from invisible; a capture in the middle of one shows a blank page.
@@ -90,8 +91,5 @@ export async function shot(page: Page, testInfo: TestInfo, name: string): Promis
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect.soft(overflow, `${name}: sideways scroll in pixels`).toBeLessThanOrEqual(0);
-  const text = await page.locator("body").innerText();
-  expect
-    .soft(text.match(/\b[A-Z]{3,}_[A-Z_]{3,}\b|\bMISSING_MESSAGE\b|\[object Object\]/g), `${name}: raw codes`)
-    .toBeNull();
+  expect.soft(hostileIn(await screenTexts(page)), `${name}: machine text`).toEqual([]);
 }

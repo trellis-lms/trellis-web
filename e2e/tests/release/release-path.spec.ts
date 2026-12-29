@@ -4,6 +4,7 @@ import { ADMINISTRATOR } from "../../data/navigation";
 import { LEARNERS, MINIMUM_LEARNERS, RELEASE_CONFIGURED, TEACHER, type Account } from "../../data/release";
 import { BACKEND_ORIGIN, REAL_BACKEND } from "../../data/real-backend";
 import { expect, test } from "../../fixtures/base-test";
+import { watchErrors } from "../../utils/hostile";
 import { api, once, runMark, shot, signInByApi, signInByScreen } from "../../utils/release";
 
 /**
@@ -15,6 +16,8 @@ test.skip(!REAL_BACKEND || !RELEASE_CONFIGURED, "Needs a real backend and the ac
 
 type Created = { id: string };
 
+/** Console errors of the two screens, over the whole path. */
+const consoleErrors: string[] = [];
 let teacher: Page;
 let learner: Page;
 const classmates: Page[] = [];
@@ -29,6 +32,8 @@ test.beforeAll(async ({ browser }, testInfo) => {
   const open = async () => (await browser.newContext({ baseURL, viewport, hasTouch })).newPage();
   teacher = await open();
   learner = await open();
+  watchErrors(teacher, consoleErrors);
+  watchErrors(learner, consoleErrors);
 });
 
 test.afterAll(async () => {
@@ -340,7 +345,7 @@ test("the teacher gives the class an exam on an item set @phone", async () => {
       title: `Release item set ${mark}`,
       sections: [
         {
-          title: "Words",
+          title: `Part ${mark}`,
           items: [choice(RIGHT_PROMPT(), "lantern", "saddle"), choice(WRONG_PROMPT(), "meadow", "copper")],
         },
       ],
@@ -510,7 +515,7 @@ test("a later version of the exam's item set leaves the handed-in paper as it wa
       title: `Release item set ${mark}`,
       sections: [
         {
-          title: "Words",
+          title: `Part ${mark}`,
           items: [choice(RIGHT_PROMPT(), "lantern", "saddle"), choice(edited, "copper", "meadow")],
         },
       ],
@@ -549,4 +554,8 @@ test("another teacher gets nothing of the class @phone", async ({ browser }) => 
   await expect(other.getByRole("main").last()).toContainText(/doesn.t exist or isn.t yours/);
   await expect(other.locator("body")).not.toContainText(className);
   await shot(other, testInfo, "27-other-teacher-class");
+});
+
+test("no screen of the path logged an error @phone", () => {
+  expect(consoleErrors).toEqual([]);
 });
