@@ -6,6 +6,7 @@ import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
 import { examDeviceRoutes } from "./examDevice.handlers";
 import { feedbackRoutes } from "./feedback.handlers";
+import { mailSettingsRoutes } from "./mailSettings.handlers";
 import { guideRoutes } from "./guides.handlers";
 import { homeRoutes } from "./home.handlers";
 import { identityAdminRoutes } from "./identityAdmin.handlers";
@@ -49,4 +50,5 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.HOME]: homeRoutes,
   [MOCK_DOMAIN.GUIDES]: guideRoutes,
   [MOCK_DOMAIN.FEEDBACK]: feedbackRoutes,
+  [MOCK_DOMAIN.MAIL_SETTINGS]: mailSettingsRoutes,
 };

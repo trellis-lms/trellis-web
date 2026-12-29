@@ -38,6 +38,15 @@ export function useAuthMethods() {
   return data?.authMethods ?? cached;
 }
 
+/**
+ * False only once the server has said that it cannot send account mail: until it answers, the forms
+ * stay, and the server refuses what it cannot do.
+ */
+export function useMailAvailable() {
+  const { data } = useAppConfig(CONFIG_STALE_TIME_MS);
+  return data?.mailAvailable ?? true;
+}
+
 export function useFeatureFlag(key: FeatureFlagKey) {
   const { data } = useAppConfig(Number.POSITIVE_INFINITY);
   const cached = useSyncExternalStore(noSubscription, readCachedFlags, serverFlags);

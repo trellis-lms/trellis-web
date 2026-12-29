@@ -18,6 +18,7 @@ export const MOCK_APP_CONFIG: AppConfig = {
     password: true,
     google: false,
   },
+  mailAvailable: true,
 };
 
 export const configRoutes: MockRoute[] = [

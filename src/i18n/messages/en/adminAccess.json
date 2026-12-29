@@ -1026,7 +1026,9 @@
       "displayDataRestored": "Restored displayed data",
       "feedbackStateChanged": "Changed feedback status",
       "userPasswordSet": "Set a temporary password",
-      "passwordReplaced": "Replaced a temporary password"
+      "passwordReplaced": "Replaced a temporary password",
+      "mailSettingsUpdated": "Changed email settings",
+      "mailSettingsTested": "Sent a test email"
     },
     "types": {
       "auditExport": "History file",
@@ -1049,7 +1051,8 @@
       "course": "Course",
       "backgroundTask": "Background task",
       "displayData": "Displayed data",
-      "feedback": "Feedback"
+      "feedback": "Feedback",
+      "mailSettings": "Email settings"
     },
     "securityActions": {
       "LOGIN": "Sign in",

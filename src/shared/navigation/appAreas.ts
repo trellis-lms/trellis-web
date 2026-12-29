@@ -296,6 +296,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.FEEDBACK,
           },
           {
+            labelKey: "adminEmail",
+            href: ADMIN_ROUTES.email,
+            icon: "mail",
+            permission: PERMISSIONS.MAIL_SETTINGS_MANAGE,
+            mockDomain: MOCK_DOMAIN.MAIL_SETTINGS,
+          },
+          {
             labelKey: "adminAudit",
             href: ADMIN_ROUTES.audit,
             icon: "history",

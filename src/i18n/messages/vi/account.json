@@ -121,6 +121,10 @@
     "userSetPassword": {
       "label": "Đặt mật khẩu cho người dùng",
       "description": "Đặt mật khẩu tạm cho tài khoản khác; người đó phải đổi khi đăng nhập."
+    },
+    "mailSettingsManage": {
+      "label": "Quản lý cấu hình email",
+      "description": "Thiết lập máy chủ thư gửi các thư của tài khoản."
     }
   },
   "help": {

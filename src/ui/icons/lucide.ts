@@ -95,6 +95,7 @@ export {
   LoaderCircle,
   Lock,
   LockKeyhole,
+  Mail,
   LogIn,
   LogOut,
   MailCheck,

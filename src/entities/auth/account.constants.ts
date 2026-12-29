@@ -25,6 +25,7 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.AUDIT_READ]: { key: "auditRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.AUDIT_EXPORT]: { key: "auditExport", area: AREA_IDS.ADMIN },
   [PERMISSIONS.FEEDBACK_MANAGE]: { key: "feedbackManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.MAIL_SETTINGS_MANAGE]: { key: "mailSettingsManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_READ]: { key: "userRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_MANAGE]: { key: "userManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_SET_PASSWORD]: { key: "userSetPassword", area: AREA_IDS.ADMIN },

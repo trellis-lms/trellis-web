@@ -36,6 +36,7 @@ export const MOCK_DOMAIN = {
   /** Which guides a user closed or switched on. Mocked, kept in this browser. */
   GUIDES: "guides",
   FEEDBACK: "feedback",
+  MAIL_SETTINGS: "mailSettings",
 } as const;
 export type MockDomain = (typeof MOCK_DOMAIN)[keyof typeof MOCK_DOMAIN];
 export const MOCK_DOMAINS: readonly MockDomain[] = Object.values(MOCK_DOMAIN);

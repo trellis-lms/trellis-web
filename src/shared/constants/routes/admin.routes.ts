@@ -12,6 +12,7 @@ export const ADMIN_ROUTES = {
   videos: "/admin/videos",
   examDevices: "/admin/exam-devices",
   feedback: "/admin/feedback",
+  email: "/admin/email",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
   userSessions: (userId: string) => `${fillPath("/admin/users/:userId", { userId })}?tab=sessions`,
 } as const;

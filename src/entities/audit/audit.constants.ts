@@ -146,6 +146,8 @@ export const AUDIT_ACTION_KEYS = {
   "events.dlq_replayed": "failedTasksRetried",
   "read_model.rebuilt": "displayDataRestored",
   "identity.feedback.state-changed": "feedbackStateChanged",
+  "identity.mail-settings.updated": "mailSettingsUpdated",
+  "identity.mail-settings.tested": "mailSettingsTested",
 } as const;
 
 export const AUDIT_AGGREGATE_KEYS = {
@@ -170,6 +172,7 @@ export const AUDIT_AGGREGATE_KEYS = {
   EventTopic: "backgroundTask",
   ReadModel: "displayData",
   Feedback: "feedback",
+  MailSettings: "mailSettings",
 } as const;
 
 /** Backend error codes of this screen. */

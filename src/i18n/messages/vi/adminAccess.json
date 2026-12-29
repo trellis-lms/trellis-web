@@ -1026,7 +1026,9 @@
       "displayDataRestored": "Khôi phục dữ liệu hiển thị",
       "feedbackStateChanged": "Đổi trạng thái góp ý",
       "userPasswordSet": "Đặt mật khẩu tạm cho tài khoản",
-      "passwordReplaced": "Đổi mật khẩu tạm thành mật khẩu riêng"
+      "passwordReplaced": "Đổi mật khẩu tạm thành mật khẩu riêng",
+      "mailSettingsUpdated": "Đổi cấu hình email",
+      "mailSettingsTested": "Gửi thư thử"
     },
     "types": {
       "auditExport": "Tệp lịch sử",
@@ -1049,7 +1051,8 @@
       "course": "Khoá học",
       "backgroundTask": "Tác vụ nền",
       "displayData": "Dữ liệu hiển thị",
-      "feedback": "Góp ý"
+      "feedback": "Góp ý",
+      "mailSettings": "Cấu hình email"
     },
     "securityActions": {
       "LOGIN": "Đăng nhập",

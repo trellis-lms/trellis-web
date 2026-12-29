@@ -70,7 +70,8 @@
     "vocabulary": "Vocabulary",
     "adminVideos": "Public videos",
     "adminExamDevices": "Exam devices",
-    "adminFeedback": "Feedback"
+    "adminFeedback": "Feedback",
+    "adminEmail": "Email"
   },
   "groups": {
     "selfStudy": "Self-study",
