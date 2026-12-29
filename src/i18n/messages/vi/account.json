@@ -113,6 +113,10 @@
     "examDeviceRead": {
       "label": "Theo dõi thiết bị thi",
       "description": "Xem bài đang khoá và các lần từ chối thiết bị của mọi lượt thi."
+    },
+    "feedbackManage": {
+      "label": "Đọc và xử lý góp ý",
+      "description": "Xem góp ý mọi người gửi và đánh dấu đã xem hoặc đã xong."
     }
   },
   "help": {

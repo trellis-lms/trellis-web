@@ -1006,7 +1006,8 @@
       "captionKeyRemoved": "删除字幕服务密钥",
       "captionPolicyUpdated": "修改字幕来源设置",
       "failedTasksRetried": "重试失败任务",
-      "displayDataRestored": "恢复显示数据"
+      "displayDataRestored": "恢复显示数据",
+      "feedbackStateChanged": "修改了反馈状态"
     },
     "types": {
       "auditExport": "记录文件",
@@ -1028,7 +1029,8 @@
       "questionBank": "题库",
       "course": "课程",
       "backgroundTask": "后台任务",
-      "displayData": "显示数据"
+      "displayData": "显示数据",
+      "feedback": "意见反馈"
     },
     "securityActions": {
       "LOGIN": "登录",

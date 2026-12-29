@@ -113,6 +113,10 @@
     "examDeviceRead": {
       "label": "Watch exam devices",
       "description": "See locked papers and device refusals of every exam."
+    },
+    "feedbackManage": {
+      "label": "Read and triage feedback",
+      "description": "See what people send from the app and mark it seen or done."
     }
   },
   "help": {

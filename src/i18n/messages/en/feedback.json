@@ -1,0 +1,60 @@
+{
+  "kinds": {
+    "PROBLEM": "Problem",
+    "IDEA": "Idea",
+    "OTHER": "Other"
+  },
+  "states": {
+    "NEW": "New",
+    "SEEN": "Seen",
+    "DONE": "Done"
+  },
+  "page": {
+    "inside": "a page in {name}"
+  },
+  "send": {
+    "title": "Send feedback",
+    "kind": "About",
+    "message": "Your feedback",
+    "messageHint": "What happened, or what would help?",
+    "count": "{count}/{max} characters",
+    "messageRequired": "Write a few words first.",
+    "attachNamed": "Attach the page: {name}",
+    "attachThis": "Attach the page you are on",
+    "attachHint": "Untick to send without it.",
+    "notAttached": "This page will not be attached, to keep its address private.",
+    "close": "Close",
+    "submit": "Send",
+    "sent": "Sent. Thank you!",
+    "offline": "No connection. Your text is kept; try again.",
+    "failed": "Could not send. Your text is kept; try again.",
+    "stillSending": "Still sending. Wait a moment, then try again."
+  },
+  "admin": {
+    "title": "Feedback",
+    "description": "What people have sent from inside the app.",
+    "search": "Search feedback",
+    "searchHint": "Text, name or email",
+    "kind": "Kind",
+    "state": "Status",
+    "allKinds": "All kinds",
+    "allStates": "All statuses",
+    "filterTitle": "Filter feedback",
+    "filterToggle": "Filters{count, plural, =0 {} other { (#)}}",
+    "filterDone": "Done",
+    "clear": "Clear filters",
+    "count": "{count} on this page",
+    "sender": "Sent by",
+    "unknownSender": "Unknown sender",
+    "page": "Page:",
+    "noPage": "not attached",
+    "changeState": "Status of the feedback from {name}",
+    "stateSaved": "Status saved.",
+    "conflict": "Someone else changed this item. It was reloaded; check it and try again.",
+    "errorTitle": "Feedback could not be loaded",
+    "emptyTitle": "No feedback yet",
+    "emptyDescription": "What people send will appear here.",
+    "emptyFilteredTitle": "Nothing matches",
+    "emptyFilteredDescription": "Try other words or filters."
+  }
+}

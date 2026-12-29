@@ -69,7 +69,8 @@
     "settings": "Settings",
     "vocabulary": "Vocabulary",
     "adminVideos": "Public videos",
-    "adminExamDevices": "Exam devices"
+    "adminExamDevices": "Exam devices",
+    "adminFeedback": "Feedback"
   },
   "groups": {
     "selfStudy": "Self-study",

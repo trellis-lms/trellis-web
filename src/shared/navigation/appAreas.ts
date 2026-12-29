@@ -282,6 +282,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.ROUNDS,
           },
           {
+            labelKey: "adminFeedback",
+            href: ADMIN_ROUTES.feedback,
+            icon: "messageSquare",
+            permission: PERMISSIONS.FEEDBACK_MANAGE,
+            mockDomain: MOCK_DOMAIN.FEEDBACK,
+          },
+          {
             labelKey: "adminAudit",
             href: ADMIN_ROUTES.audit,
             icon: "history",
@@ -371,6 +378,20 @@ export const SWITCHED_ROUTE_RULES: readonly SwitchRule[] = [
   { prefix: STUDIO_ROUTES.studioLiveChallenges, switches: EXAMS_ONLY },
   { prefix: ADMIN_ROUTES.examDevices, switches: EXAMS_ONLY },
   { prefix: EXAM_LINK_ROUTES.root, switches: EXAMS_ONLY },
+];
+
+/**
+ * Screens whose address is itself a secret or names one: exam links, account links sent by mail and
+ * live challenges. Their address never leaves the browser with anything a person sends.
+ */
+export const SECRET_ADDRESS_PREFIXES: readonly string[] = [
+  EXAM_LINK_ROUTES.root,
+  AUTH_ROUTES.verifyEmail,
+  AUTH_ROUTES.forgotPassword,
+  AUTH_ROUTES.resetPassword,
+  AUTH_ROUTES.linkAccount,
+  LEARNING_ROUTES.liveChallenges,
+  STUDIO_ROUTES.studioLiveChallenges,
 ];
 
 /**

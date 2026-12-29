@@ -69,7 +69,8 @@
     "settings": "Cài đặt",
     "vocabulary": "Từ vựng",
     "adminVideos": "Video công khai",
-    "adminExamDevices": "Thiết bị thi"
+    "adminExamDevices": "Thiết bị thi",
+    "adminFeedback": "Góp ý"
   },
   "groups": {
     "selfStudy": "Tự học",

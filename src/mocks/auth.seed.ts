@@ -57,6 +57,7 @@ export const SEED_USERS: readonly SeedUser[] = [
       PERMISSIONS.USER_READ,
       PERMISSIONS.USER_MANAGE,
       PERMISSIONS.ROLE_GRANTS_MANAGE,
+      PERMISSIONS.FEEDBACK_MANAGE,
     ],
   },
 ];

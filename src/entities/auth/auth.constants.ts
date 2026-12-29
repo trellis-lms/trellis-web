@@ -124,6 +124,7 @@ export const PERMISSIONS = {
   EXAM_ROUND_MANAGE: "exam-round:manage",
   EXAM_ATTEMPT_RECOVER: "exam-attempt:recover",
   EXAM_DEVICE_READ: "exam-device:read",
+  FEEDBACK_MANAGE: "feedback:manage",
 } as const;
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
@@ -140,4 +141,5 @@ export const ADMIN_ENTRY_PERMISSIONS: readonly Permission[] = [
   PERMISSIONS.CAPTION_SOURCE_MANAGE,
   PERMISSIONS.PUBLIC_VIDEO_MODERATE,
   PERMISSIONS.EXAM_DEVICE_READ,
+  PERMISSIONS.FEEDBACK_MANAGE,
 ];
