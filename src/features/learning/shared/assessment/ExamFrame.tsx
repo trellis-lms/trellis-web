@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { InternationalizationProvider } from "@astryxdesign/core/i18n";
 import { ToastViewport } from "@astryxdesign/core/Toast";
+import { AreaSwitchGate } from "@/features/shell/AreaSwitchGate";
 import { useToastPosition } from "@/shared/hooks/useToastPosition";
 
 /** The paper's header stays on screen, so a toast always starts below it: it holds the timer and hand-in. */
@@ -23,7 +24,9 @@ export function ExamFrame({
   const locale = useLocale();
   return (
     <InternationalizationProvider locale={locale} messages={componentMessages}>
-      <ToastViewport position={toastPosition}>{children}</ToastViewport>
+      <ToastViewport position={toastPosition}>
+        <AreaSwitchGate>{children}</AreaSwitchGate>
+      </ToastViewport>
     </InternationalizationProvider>
   );
 }

@@ -10,7 +10,8 @@ export type SessionSummaryProps = {
   total: number;
   /** Average dictation accuracy, or undefined before any sentence was checked. */
   dictationAccuracy: number | undefined;
-  savedWords: number;
+  /** Absent where words cannot be saved. */
+  savedWords: number | undefined;
   watchedMs: number;
 };
 
@@ -31,7 +32,7 @@ export function SessionSummary({
       key: "dictation",
       value: dictationAccuracy === undefined ? t("none") : t("percent", { percent: dictationAccuracy }),
     },
-    { key: "words", value: String(savedWords) },
+    ...(savedWords === undefined ? [] : [{ key: "words" as const, value: String(savedWords) }]),
     { key: "time", value: formatMs(watchedMs) },
   ] as const;
 

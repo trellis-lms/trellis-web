@@ -1,4 +1,5 @@
 import { HTTP_METHODS } from "@/shared/constants/http";
+import type { FeatureFlags } from "@/shared/lib/featureFlags";
 import { APP_CONFIG_PATH } from "@/entities/appConfig/appConfig.constants";
 import type { AppConfig } from "@/entities/appConfig/appConfig.types";
 import { json, type MockRoute } from "./router";
@@ -7,8 +8,12 @@ import { json, type MockRoute } from "./router";
 export const MOCK_APP_CONFIG: AppConfig = {
   featureFlags: {
     notificationSearch: true,
-    videoStudy: true,
-  },
+    classes: true,
+    exams: true,
+    myLearning: true,
+    guestExamLinks: true,
+    videoTranscripts: true,
+  } satisfies FeatureFlags,
   authMethods: {
     password: true,
     google: false,

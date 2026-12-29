@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
@@ -54,6 +56,8 @@ export function LiveGradebookPage() {
     figures = useGradebookFigures(query, { enabled: !isRangeWrong });
   const pager = useCursorPages(rows, query);
   const items = isRangeWrong ? [] : pager.items;
+  // The file is written for one class, so there is none to write while classes are off.
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const classes = useClasses({ archived: false }),
     rounds = useRounds({});
   useAllPages(classes);
@@ -74,7 +78,7 @@ export function LiveGradebookPage() {
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="mt-2 text-sm text-fg-muted">{t("description")}</p>
         </div>
-        {items?.length ? (
+        {items?.length && isClassesOpen ? (
           <Button
             variant="primary"
             icon={<Download />}

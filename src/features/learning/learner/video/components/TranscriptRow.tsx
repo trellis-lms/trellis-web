@@ -86,7 +86,8 @@ export type TranscriptRowProps = {
   onPopoverClose: () => void;
   /** Whether the sentence is saved for practice; the save button shows on hover unless it is. */
   isSaved: boolean;
-  onToggleSave: (index: number) => void;
+  /** Left out where sentences cannot be saved. */
+  onToggleSave: ((index: number) => void) | undefined;
   mastery: Mastery | undefined;
   showReadings: boolean;
 };
@@ -224,19 +225,21 @@ export const TranscriptRow = memo(function TranscriptRow({
         ) : null}
       </div>
       <div className={cn("flex items-center gap-1 self-start", showReadings ? "pt-1.5" : null)}>
-        <button
-          type="button"
-          onClick={() => onToggleSave(index)}
-          aria-pressed={isSaved}
-          aria-label={isSaved ? t("unsaveSentence") : t("saveSentence")}
-          title={isSaved ? t("unsaveSentence") : t("saveSentence")}
-          className={cn(
-            "grid size-7 place-items-center rounded-control transition-opacity duration-fast ease-standard hover:bg-surface-sunken focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring",
-            isSaved ? "text-fg-brand" : "text-fg-subtle opacity-0 group-hover:opacity-100",
-          )}
-        >
-          <Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />
-        </button>
+        {onToggleSave ? (
+          <button
+            type="button"
+            onClick={() => onToggleSave(index)}
+            aria-pressed={isSaved}
+            aria-label={isSaved ? t("unsaveSentence") : t("saveSentence")}
+            title={isSaved ? t("unsaveSentence") : t("saveSentence")}
+            className={cn(
+              "grid size-7 place-items-center rounded-control transition-opacity duration-fast ease-standard hover:bg-surface-sunken focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring",
+              isSaved ? "text-fg-brand" : "text-fg-subtle opacity-0 group-hover:opacity-100",
+            )}
+          >
+            <Icon icon={isSaved ? BookmarkCheck : BookmarkPlus} size="sm" />
+          </button>
+        ) : null}
         {mastery && mastery !== MASTERY.NEW ? <MasteryMark mastery={mastery} /> : null}
       </div>
     </li>

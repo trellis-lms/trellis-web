@@ -11,7 +11,7 @@ import { readPendingLeaves, writePendingLeaves } from "@/entities/examAttempts/e
 import type { LeaveRequest, LeaveState } from "@/entities/examAttempts/examAttempts.types";
 import { INTEGRITY_KINDS } from "@/entities/learning/assessment/assessmentRuntime.constants";
 import type { IntegrityEvent } from "@/entities/learning/assessment/assessmentRuntime.types";
-import { ApiError } from "@/shared/api/apiError";
+import { ApiError, isFeatureDisabled } from "@/shared/api/apiError";
 import { isOutcomeUnknown } from "@/shared/hooks/useAttemptKey";
 import { HTTP_STATUS } from "@/shared/constants/http";
 
@@ -63,6 +63,8 @@ export function useLeaveQueue(
       if (retry) timer.current = setTimeout(() => void flush(), RETRY_DELAY_MS);
       // Refused for where it came from, or the session ended: kept for when this browser may write again.
       else if (deviceConflictOf(cause)) onDeviceConflict();
+      // Exams are switched off for now: kept, and sent with the next leave or visit.
+      else if (isFeatureDisabled(cause)) return;
       // Refused for good (the paper is over, or the leave does not fit): sending it again changes nothing.
       else if (!ApiError.is(cause) || cause.status !== HTTP_STATUS.UNAUTHORIZED) drop();
     } finally {

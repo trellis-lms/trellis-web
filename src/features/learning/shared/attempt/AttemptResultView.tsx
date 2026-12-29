@@ -2,7 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { RESULT_STATUS } from "@/entities/examAttempts/examAttempts.constants";
-import { shutPartsOf } from "@/entities/examAttempts/examAttempts.result";
+import { RESULT_PARTS, shutPartsOf } from "@/entities/examAttempts/examAttempts.result";
 import type { AttemptResult } from "@/entities/examAttempts/examAttempts.types";
 import { PaperScore } from "@/features/learning/shared/PaperScore";
 import type { Locale } from "@/i18n/routing";
@@ -14,10 +14,13 @@ import { ResultWaiting } from "./ResultWaiting";
 export function AttemptResultView({
   result,
   sectionTitle,
+  heldKey,
 }: {
   result: AttemptResult;
   /** Where the result is a part of a page that already names the exam. */
   sectionTitle?: string;
+  /** Set while the key is held because the exam still runs; `closesAt` where the exam has an end. */
+  heldKey?: { closesAt: string | undefined } | undefined;
 }) {
   const t = useTranslations("learnerRounds.result"),
     tResults = useTranslations("learnerRounds.results"),
@@ -62,6 +65,13 @@ export function AttemptResultView({
                   locale,
                 ),
               })}
+              {heldKey && shut.includes(RESULT_PARTS.ANSWERS)
+                ? ` ${
+                    heldKey.closesAt
+                      ? t("keyAfterCloseOn", { date: formatDateTime(heldKey.closesAt, locale) })
+                      : t("keyAfterClose")
+                  }`
+                : null}
             </p>
           ) : null}
           <LiveResultQuestions sections={result.sections ?? []} />

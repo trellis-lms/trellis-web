@@ -1,15 +1,20 @@
 import type { Permission } from "@/entities/auth/auth.constants";
 import { mockedDomains } from "@/mocks/domains";
 import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
+import type { AreaSwitch } from "@/shared/lib/featureFlags";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
-import { APP_AREAS, FOCUS_EXEMPT_PATHS, FOCUS_ROUTE_PREFIXES } from "./appAreas";
+import { APP_AREAS, FOCUS_EXEMPT_PATHS, FOCUS_ROUTE_PREFIXES, SWITCHED_ROUTE_RULES } from "./appAreas";
 import { NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, AreaId, NavGroupDef, NavItemDef } from "./appAreas.types";
 
-/** What decides which entries show: the user's permissions and whether the auth domain is mocked. */
+/**
+ * What decides which entries show: the user's permissions, whether the auth domain is mocked and
+ * what the server has switched off.
+ */
 export type NavContext = {
   can: (permission: Permission) => boolean;
   isFixtureMode: boolean;
+  closed?: ReadonlySet<AreaSwitch>;
 };
 
 const firstSegment = (path: string) => path.split("/").filter(Boolean)[0];
@@ -27,6 +32,22 @@ export function protectedSegments(): readonly string[] {
 
 export function isPathInside(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+/** The server switches the screen at a locale-less path needs. */
+export function switchesOfPath(pathname: string): readonly AreaSwitch[] {
+  let best: (typeof SWITCHED_ROUTE_RULES)[number] | undefined;
+  for (const rule of SWITCHED_ROUTE_RULES) {
+    const isMatch = isPathInside(pathname, rule.prefix) && !(rule.isBelowOnly && pathname === rule.prefix);
+    if (isMatch && rule.prefix.length > (best?.prefix.length ?? -1)) best = rule;
+  }
+  return best?.switches ?? [];
+}
+
+/** Released in this build and not switched off on the server: what a link may lead to. */
+export function isRouteOpen(href: string, closed: ReadonlySet<AreaSwitch> | undefined): boolean {
+  const pathname = href.split(/[?#]/, 1)[0] ?? href;
+  return isReleaseRouteAvailable(href) && !switchesOfPath(pathname).some((key) => closed?.has(key));
 }
 
 /** The area a locale-less path renders in, by the longest matching route prefix. */
@@ -64,7 +85,7 @@ function holdsAny(permission: Permission | readonly Permission[], can: NavContex
 function isItemVisible(item: NavItemDef, context: NavContext): boolean {
   if (item.mode === NAV_MODES.FIXTURE && !context.isFixtureMode) return false;
   if (item.permission && !holdsAny(item.permission, context.can)) return false;
-  return isReleaseRouteAvailable(item.href);
+  return isRouteOpen(item.href, context.closed);
 }
 
 /** The area's groups with only the entries this user may open today; empty groups are dropped. */

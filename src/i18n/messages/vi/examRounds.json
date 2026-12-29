@@ -61,7 +61,8 @@
     "NEVER": "Không bao giờ",
     "FINAL": "Sau khi chấm xong",
     "CLOSED": "Sau khi đóng",
-    "THRESHOLD": "Khi đạt mức điểm"
+    "THRESHOLD": "Khi đạt mức điểm",
+    "THRESHOLD_CLOSED": "Đạt mức điểm và đã đóng"
   },
   "channels": {
     "score": "Điểm",
@@ -142,7 +143,8 @@
     "linkOnly": "Chỉ qua đường dẫn",
     "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao.",
     "pickClasses": "Chọn ít nhất một lớp.",
-    "pickStudents": "Chọn ít nhất một học sinh."
+    "pickStudents": "Chọn ít nhất một học sinh.",
+    "heldInExam": "Với đề thi, mục này mở: {rule}. Đáp án được giữ kín khi còn người đang làm bài."
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",
@@ -454,7 +456,8 @@
       "roundState": "Đề không còn mở nên không làm tiếp được.",
       "roundNotFound": "Không tìm thấy đề được giao.",
       "deviceMismatch": "Bài này đang mở trên thiết bị hoặc phiên đăng nhập khác. Hãy quay lại thiết bị cũ để làm tiếp, hoặc nhờ giáo viên chuyển bài sang thiết bị này.",
-      "deviceInUse": "Bài thi của một học sinh khác đang mở trên máy này. Hãy chờ bạn ấy nộp bài, hoặc dùng thiết bị khác."
+      "deviceInUse": "Bài thi của một học sinh khác đang mở trên máy này. Hãy chờ bạn ấy nộp bài, hoặc dùng thiết bị khác.",
+      "examsOff": "Bài kiểm tra đang tạm tắt nên thay đổi mới nhất của bạn chưa được lưu."
     },
     "timeUp": "Hết giờ làm bài. Bài của bạn đang được nộp với những câu đã lưu…",
     "runningNoteTimed": "Bạn đang làm dở bài này. Thời gian vẫn tính, hãy quay lại làm tiếp.",
@@ -472,7 +475,8 @@
       "retry": "Thử lại",
       "signOut": "Đăng xuất",
       "back": "Quay lại"
-    }
+    },
+    "examsOff": "Bài kiểm tra đang tạm tắt. Câu trả lời đã lưu vẫn được giữ. Bạn chưa thể lưu hay nộp bài; phần chưa lưu vẫn còn trên trang này khi trang đang mở."
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "Đúng hết mới có điểm",

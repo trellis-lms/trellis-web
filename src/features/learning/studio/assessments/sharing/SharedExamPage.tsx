@@ -11,8 +11,7 @@ import type { ReadExam } from "@/entities/questionSetSharing/questionSetSharing.
 import { useReadExam } from "@/entities/questionSetSharing/questionSetSharing.queries";
 import type { Locale } from "@/i18n/routing";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { ApiError } from "@/shared/api/apiError";
-import { HTTP_STATUS } from "@/shared/constants/http";
+import { isMissingResource } from "@/shared/api/apiError";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { TrailName } from "@/shared/navigation/TrailName";
@@ -43,8 +42,7 @@ export function SharedExamPage({ examId }: { examId: string }) {
   );
 
   let body;
-  if (exam.error instanceof ApiError && exam.error.status === HTTP_STATUS.NOT_FOUND)
-    body = <EmptyState title={t("goneTitle")} description={t("goneNote")} />;
+  if (isMissingResource(exam.error)) body = <EmptyState title={t("goneTitle")} description={t("goneNote")} />;
   else if (exam.isError)
     body = (
       <ErrorState

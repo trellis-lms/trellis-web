@@ -6,17 +6,14 @@ import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes"
 /** When a link may be shown. Hiding is only UX: the screens still authorize on their own. */
 export const NAV_VISIBILITY = {
   ALWAYS: "always",
-  /** The `videoStudy` feature flag is on. */
-  VIDEO_STUDY: "videoStudy",
   /** Fixture-only screens: shown while the auth domain is mocked, as the studio layout decides. */
   DEMO: "demo",
 } as const;
 export type NavVisibility = (typeof NAV_VISIBILITY)[keyof typeof NAV_VISIBILITY];
 
-export type NavAvailability = { isVideoStudyOn: boolean; isDemo: boolean };
+export type NavAvailability = { isDemo: boolean };
 
 export function isNavVisible(visibility: NavVisibility, availability: NavAvailability): boolean {
-  if (visibility === NAV_VISIBILITY.VIDEO_STUDY) return availability.isVideoStudyOn;
   if (visibility === NAV_VISIBILITY.DEMO) return availability.isDemo;
   return true;
 }
@@ -35,7 +32,7 @@ export function isNavHiddenOn(entry: HeaderNavEntry, pathname: string): boolean 
 
 export const HEADER_NAV: readonly HeaderNavEntry[] = [
   { key: "home", href: SITE_ROUTES.home, visibility: NAV_VISIBILITY.ALWAYS, hideWhenActive: true },
-  { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
+  { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.ALWAYS },
   { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
   { key: "forEducators", href: STUDIO_ROUTES.studioHome, visibility: NAV_VISIBILITY.DEMO },
   { key: "aboutMe", href: SITE_ROUTES.about, visibility: NAV_VISIBILITY.ALWAYS },

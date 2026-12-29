@@ -45,9 +45,8 @@ import {
 } from "@/features/learning/shared/examText/useExamPictureUpload";
 import { isPracticeMocked } from "@/mocks/domains";
 import { useRouter } from "@/i18n/navigation";
-import { ApiError } from "@/shared/api/apiError";
+import { ApiError, isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage, useApiErrorHandler } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
@@ -92,7 +91,7 @@ function SavedPractice({ setId }: { setId: string }) {
         <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />
       </div>
     );
-  const isMissing = set.error instanceof ApiError && set.error.status === HTTP_STATUS.NOT_FOUND;
+  const isMissing = isMissingResource(set.error);
   return (
     <div className="flex flex-1 items-center justify-center p-6">
       {isMissing ? (

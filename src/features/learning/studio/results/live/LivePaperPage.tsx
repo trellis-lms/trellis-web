@@ -16,8 +16,7 @@ import { CountedScoreBadge } from "@/features/learning/shared/assessment/Counted
 import { PaperScore } from "@/features/learning/shared/PaperScore";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { ApiError } from "@/shared/api/apiError";
-import { HTTP_STATUS } from "@/shared/constants/http";
+import { isMissingResource } from "@/shared/api/apiError";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime } from "@/shared/lib/format";
 import { TrailName } from "@/shared/navigation/TrailName";
@@ -48,7 +47,7 @@ export function LivePaperPage({ attemptId }: { attemptId: string }) {
         <Skeleton height={320} />
       </div>
     );
-  return ApiError.is(paper.error) && paper.error.status === HTTP_STATUS.NOT_FOUND ? (
+  return isMissingResource(paper.error) ? (
     <EmptyState
       title={t("paper.notFoundTitle")}
       description={t("paper.notFoundNote")}

@@ -4,19 +4,21 @@ The release baseline is frontend PR #24, merged into main at `1fa1011`.
 
 `src/shared/lib/releaseFeatures.ts` owns build-time visibility. The proxy returns 404 for a disabled route before rendering or authentication. Locale-aware links, including Astryx links, hide disabled destinations. API authorization remains enforced by the backend.
 
-Set these variables before building. Only the literal `true` enables a group, except VIDEO, which is on unless set to `false`. Missing values and `false` keep the other groups hidden. Rebuild after changing them. `.env.example` and `.env.development` set every group to false except VIDEO (true), so local development matches what ships.
+Set these variables before building; the `Dockerfile` takes them as build args with the same defaults. VIDEO and REGISTRATION are on unless set to `false`; the others are on only for the literal `true`. Rebuild after changing them. `.env.example` and `.env.development` carry the same defaults, so local development matches what ships.
 
-| Variable prefix `NEXT_PUBLIC_FEATURE_` | Routes                                        | Reason for default false                                                                          |
-| -------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| LEARNING                               | `/learn`                                      | Fixture-backed learner and assessment workflows                                                   |
-| STUDIO                                 | `/studio`, `/educators`                       | Authoring and preview still include fixture-backed workflows                                      |
-| ADMIN_PREVIEW                          | `/admin-preview` except users and maintenance | Mock governance, audit, AI and operations screens                                                 |
-| VIDEO                                  | `/video`                                      | Default true: integrated end to end. Set false to hide the library, study pages and home showcase |
-| MESSAGING                              | `/learn/messages`, `/studio/messages`         | Not part of go-live; also hides message notifications and the "message teacher" button            |
-| REGISTRATION                           | `/register`, `/verify-email`                  | Full current end-to-end delivery not verified in the sign-in evidence                             |
-| PASSWORD_RECOVERY                      | `/forgot-password`, `/reset-password`         | Full current end-to-end delivery not verified in the sign-in evidence                             |
+A group is a gate over a URL prefix for screens without a backend. A screen that reads the API has its own open rule in `src/shared/navigation/appAreas.ts` (`INTEGRATED_LEARNER_ROUTES`, `INTEGRATED_STUDIO_ROUTES`) and does not follow its group. `src/shared/navigation/__tests__/releaseRoutes.test.ts` lists the pages that stay closed with the default switches, and fails for any other page, link builder, menu entry or notification that does not open.
 
-Enabled baseline includes video, home, native login/account, notifications, admin entry, user directory and maintenance. Sources include web PRs #5, #20–22 and #24, backend PRs #17–18, and `docs/tasks/TL-115/evidence-native-sign-in.md`. Registration and recovery are conservative release decisions pending verification. Static home content remains, while learning and educator sections follow their release gates.
+| Variable prefix `NEXT_PUBLIC_FEATURE_` | Default | What it still closes when off                                                                         |
+| -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| LEARNING                               | false   | Any `/learn` screen without an open rule, and the home page's learning journey                        |
+| STUDIO                                 | false   | Sample teaching screens (learners, activity, grading, question import), `/educators` and its band     |
+| ADMIN_PREVIEW                          | false   | `/admin-preview`: mock governance, audit, AI and operations screens                                   |
+| VIDEO                                  | true    | `/video`: the library, study pages and home showcase                                                  |
+| MESSAGING                              | false   | `/learn/messages`, `/studio/messages`, message notifications and the "message teacher" button         |
+| REGISTRATION                           | true    | `/register`, `/verify-email`                                                                          |
+| PASSWORD_RECOVERY                      | false   | `/forgot-password`, `/reset-password`: a release decision, pending end-to-end delivery being verified |
+
+With the defaults, the student and teacher homes, classes, exams and their results, live challenges, review, practice, mistakes, video lessons, the question bank, the score table, notifications, account and admin are open.
 
 Release gates are independent of app-config feature flags and localStorage. For video, both the release gate and the existing app-config flag must be enabled. A cached app-config flag cannot override a disabled release gate.
 
@@ -24,10 +26,14 @@ Production always disables the in-browser mock backend, even when `NEXT_PUBLIC_M
 
 ## Manual checks
 
-1. Build with all release variables false (VIDEO included) and `NEXT_PUBLIC_MOCK_DOMAINS=false`. Open home in vi/en/zh and check desktop and 375px navigation. Disabled feature links and search UI should be absent.
-2. Request `/en/learn`, `/vi/studio`, `/zh/learn/classes`, `/video`, `/en/admin-preview/ai/providers`, and `/en/learn/results/example.test`. Each should return 404, including direct navigation and refresh.
-3. Sign in and verify account, notifications, admin users and maintenance still work against the configured backend. Follow permissions for the signed-in account.
-4. Sign in with a redirect query pointing at `/learn`. The landing page should fall back to account.
+Before building, run `npm run contracts:deployed -- <backend commit that is deployed>` with the backend
+checkout alongside (or in `TRELLIS_BACKEND_DIR`). It must pass: a web ahead of or behind the deployed
+backend can wait for a field, flag or permission that never comes, with nothing on screen.
+
+1. Build with the default release variables and `NEXT_PUBLIC_MOCK_DOMAINS=false`. Open home in vi/en/zh and check desktop and 375px navigation. Disabled feature links and search UI should be absent.
+2. Request `/en/studio/learners`, `/vi/studio/activity`, `/zh/learn/messages`, `/en/educators` and `/en/admin-preview/ai/providers`. Each should return 404, including direct navigation and refresh. `/en/learn/results` asks a signed-out visitor to sign in.
+3. Run `e2e/tests/release/navigation-smoke.spec.ts` with a student, a teacher and an administrator against the configured backend.
+4. Sign in with a redirect query pointing at `/studio/learners`. The sign-in should land on the role's home instead.
 5. In local development, set one release flag true with its required mock domains, restart, and verify that group's routes and links. Restore false afterward.
 6. Build production with `NEXT_PUBLIC_MOCK_DOMAINS=true` and confirm mock sign-in is disabled and requests go to the configured backend.
 

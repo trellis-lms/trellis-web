@@ -1,6 +1,6 @@
 "use client";
 
-import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
 import { EnterAppButton } from "@/features/auth/forms/EnterAppButton";
 import { AuthMenu } from "@/features/auth/forms/AuthMenu";
 import { RegisterMenuLink } from "@/features/auth/forms/RegisterMenuLink";
@@ -12,7 +12,7 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { Container } from "@/ui/layout/Container";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { HEADER_NAV, isNavHiddenOn, isNavVisible } from "./SiteNav.constants";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -26,12 +26,12 @@ const NAV_LINK_CLASSES =
 
 export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.nav");
-  const isVideoStudyOn = useFeatureFlag("videoStudy");
+  const { closed } = useAreaSwitches();
   const pathname = usePathname();
   const entries = HEADER_NAV.filter(
     (entry) =>
-      isReleaseRouteAvailable(entry.href) &&
-      isNavVisible(entry.visibility, { isVideoStudyOn, isDemo }) &&
+      isRouteOpen(entry.href, closed) &&
+      isNavVisible(entry.visibility, { isDemo }) &&
       !isNavHiddenOn(entry, pathname),
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);

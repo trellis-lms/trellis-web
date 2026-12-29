@@ -61,7 +61,8 @@
     "NEVER": "Never",
     "FINAL": "Once graded",
     "CLOSED": "After closing",
-    "THRESHOLD": "From a score"
+    "THRESHOLD": "From a score",
+    "THRESHOLD_CLOSED": "From a score, after closing"
   },
   "channels": {
     "score": "Score",
@@ -142,7 +143,8 @@
     "linkOnly": "Link only",
     "linkOnlyNote": "No class: anyone with the public link can take it, signed in or as a guest. The link is on as soon as you assign; copy it from “Share link” on the round.",
     "pickClasses": "Choose at least one class.",
-    "pickStudents": "Choose at least one student."
+    "pickStudents": "Choose at least one student.",
+    "heldInExam": "In an exam this opens: {rule}. The key stays shut while anyone may still be writing."
   },
   "problems": {
     "REQUIRED": "Required.",
@@ -454,7 +456,8 @@
       "roundState": "This assignment isn't open any more.",
       "roundNotFound": "This assignment wasn't found.",
       "deviceMismatch": "This paper is open on another device or sign-in. Go back to the device you started on to carry on, or ask your teacher to move your paper to this device.",
-      "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device."
+      "deviceInUse": "Another student's exam is open on this computer. Wait until they hand in, or use another device.",
+      "examsOff": "Exams are turned off for now, so your latest changes are not saved."
     },
     "timeUp": "Time is up. Your paper is being handed in with the answers saved…",
     "runningNoteTimed": "You have an attempt in progress. The clock keeps running, so go back to it.",
@@ -472,7 +475,8 @@
       "retry": "Try again",
       "signOut": "Sign out",
       "back": "Back"
-    }
+    },
+    "examsOff": "Exams are turned off for now. Answers already saved are kept. You cannot save or hand in; unsaved changes stay on this page while it is open."
   },
   "statementScoring": {
     "ALL_OR_NOTHING": "All statements right, or no points",

@@ -1,5 +1,8 @@
 "use client";
+import { isKeyHeld } from "@/entities/examRounds/examRounds.release";
+import { useMyAssignment } from "@/entities/examRounds/examRounds.queries";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -7,9 +10,8 @@ import { ATTEMPT_ERROR_MESSAGES } from "@/entities/examAttempts/examAttempts.con
 import { useMyResult } from "@/entities/examAttempts/examAttempts.queries";
 import { AttemptResultView } from "@/features/learning/shared/attempt/AttemptResultView";
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
@@ -24,14 +26,23 @@ export function LiveResultDetail({ attemptId, from }: { attemptId: string; from?
     tCommon = useTranslations("examRounds.common"),
     tRoot = useTranslations();
   const result = useMyResult(attemptId);
-  const isMissing = ApiError.is(result.error) && result.error.status === HTTP_STATUS.NOT_FOUND;
+  const isMissing = isMissingResource(result.error);
+  // The result names no mode or closing time; the assignment it came from does.
+  const assignment = useMyAssignment(result.data?.roundId ?? "", { enabled: Boolean(result.data?.roundId) });
+  const [now] = useState(() => Date.now());
+  const item = assignment.data?.item;
+  const isClosed = Boolean(item?.closedAt) || Boolean(item?.closesAt && Date.parse(item.closesAt) <= now);
+  const heldKey =
+    assignment.data && isKeyHeld({ mode: assignment.data.mode, isClosed })
+      ? { closesAt: item?.closesAt }
+      : undefined;
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <ReturnButton from={from} fallback={LEARNING_ROUTES.results} />
       {result.data ? (
         <>
           <TrailName name={result.data.name} />
-          <AttemptResultView result={result.data} />
+          <AttemptResultView result={result.data} heldKey={heldKey} />
           {result.data.roundId ? <ResultMistakesNote roundId={result.data.roundId} /> : null}
         </>
       ) : result.isPending ? (

@@ -1,4 +1,5 @@
 "use client";
+import { isRoundClosed } from "@/entities/examRounds/examRounds.release";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -131,6 +132,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
         onChange={(next) => setForm({ ...form, ...next })}
         problems={problems}
         locks={locks}
+        isRoundClosed={isRoundClosed(base.state)}
         totalPoints={base.exam.totalPoints}
         hasStatements={exam.data ? hasStatementGroup(exam.data) : false}
         knownClasses={base.classes}

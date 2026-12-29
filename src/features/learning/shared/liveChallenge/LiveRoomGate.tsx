@@ -7,9 +7,8 @@ import { LIVE_ERROR_MESSAGES } from "@/entities/liveChallenge/liveChallenge.api.
 import { LIVE_LIMITS } from "@/entities/liveChallenge/liveChallenge.constants";
 import { LINK_STATES as L, type LinkState } from "@/entities/liveChallenge/liveChallenge.link";
 import { ColorBlocks } from "@/features/learning/shared/games/ColorBlocks";
-import { ApiError } from "@/shared/api/apiError";
+import { isMissingResource } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
-import { HTTP_STATUS } from "@/shared/constants/http";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Gamepad2, LogOut, MonitorSmartphone, Users, WifiOff } from "@/ui/icons/lucide";
 import { LiveNotice } from "./LiveNotice";
@@ -29,7 +28,8 @@ type Props<Room> = {
 /** What stands between a person and the room: loading, no room, no seat, or a lost connection. */
 export function LiveRoomGate<Room>({ query, room, isLive, link, onUseHere, back, children }: Props<Room>) {
   const t = useTranslations("liveChallenge"),
-    tRoot = useTranslations();
+    tRoot = useTranslations(),
+    tClosed = useTranslations("shell.closed");
   // Why the seat is gone says more than "not found", which is all the server then answers.
   if (isLive && link === L.REPLACED)
     return (
@@ -58,8 +58,9 @@ export function LiveRoomGate<Room>({ query, room, isLive, link, onUseHere, back,
         action={back}
       />
     );
-  const isMissing =
-    (ApiError.is(query.error) && query.error.status === HTTP_STATUS.NOT_FOUND) || (isLive && link === L.GONE);
+  if (isLive && link === L.OFF)
+    return <LiveNotice icon={Gamepad2} title={tClosed("title")} body={tClosed("exams")} action={back} />;
+  const isMissing = isMissingResource(query.error) || (isLive && link === L.GONE);
   if (isMissing)
     return (
       <LiveNotice

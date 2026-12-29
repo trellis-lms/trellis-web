@@ -1,5 +1,6 @@
 "use client";
 
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { GUIDE_KEYS, GUIDE_ROLES, GUIDE_STATES } from "@/entities/guides/guides.constants";
 import { useGuide } from "@/entities/guides/guides.queries";
 import type { LearnerHome } from "@/entities/learning/home/home.types";
@@ -13,5 +14,6 @@ export type StudentGuide = StartGuideView<StudentStep>;
 export function useStudentStartGuide(home: LearnerHome): StudentGuide {
   const guide = useGuide(GUIDE_ROLES.STUDENT, GUIDE_KEYS.START);
   const progress = useStudentStartProgress(home, guide.isReady && guide.state !== GUIDE_STATES.OFF);
-  return startGuideView(guide, progress && studentSteps(progress));
+  const { closed } = useAreaSwitches();
+  return startGuideView(guide, progress && studentSteps(progress, closed));
 }

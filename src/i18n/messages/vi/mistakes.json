@@ -60,7 +60,8 @@
       "ownSet": "Mở bài ôn",
       "video": "Mở video"
     },
-    "retry": "Làm lại {count} câu"
+    "retry": "Làm lại {count} câu",
+    "untitledVideo": "Video chưa có tiêu đề"
   },
   "row": {
     "fixed": "Đã sửa",

@@ -6,7 +6,6 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Pagination } from "@astryxdesign/core/Pagination";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import type { PublicVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
 import { usePublicVideos } from "@/entities/learning/videoStudy/publicVideos/publicVideos.queries";
 import { PublicVideoFacts } from "@/features/learning/shared/publicVideos/PublicVideoFacts";
@@ -17,7 +16,7 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { Play, VideoOff } from "@/ui/icons/lucide";
+import { Play } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
 import { VIDEO_AREA_VIEWS, VideoAreaSwitch } from "../components/VideoAreaSwitch";
 import { VideoThumbnail } from "../components/VideoThumbnail";
@@ -27,21 +26,9 @@ const SKELETON_ROWS = 4;
 /** Videos other people already brought in: grouped by spoken language, most kept first. */
 export function PublicVideosPage() {
   const t = useTranslations("publicVideos"),
-    tStudy = useTranslations("videoStudy"),
     tRoot = useTranslations();
-  const isEnabled = useFeatureFlag("videoStudy");
   const filters = usePublicVideoFilters();
   const videos = usePublicVideos(filters.query);
-
-  if (!isEnabled)
-    return (
-      <EmptyState
-        headingLevel={1}
-        icon={<Icon icon={VideoOff} size="lg" />}
-        title={tStudy("disabled.title")}
-        description={tStudy("disabled.description")}
-      />
-    );
 
   const data = videos.data;
   let body;

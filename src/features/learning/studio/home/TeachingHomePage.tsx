@@ -1,4 +1,7 @@
 "use client";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
+import { useNavContext } from "@/features/shell/useNavContext";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -71,6 +74,12 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
     overdue: lessons?.overdueStudents,
   };
   const name = user?.displayName;
+  // As on the student's home: a switched-off area leaves the page, with every way into it.
+  const context = useNavContext();
+  const hasExams = !context.closed?.has(AREA_SWITCHES.EXAMS),
+    hasClasses = !context.closed?.has(AREA_SWITCHES.CLASSES),
+    hasLessons = !context.closed?.has(AREA_SWITCHES.VIDEO);
+  const tiles = TILES.filter((tile) => isRouteOpen(tile.href, context.closed));
   // A brand-new teacher has only zeros to count, so the guide takes the tiles' place until something moves.
   const showTiles = guide?.kind !== "card" || Object.values(values).some(Boolean);
 
@@ -90,18 +99,22 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
           </span>
         </span>
         <span className="flex flex-wrap gap-2">
-          <Button
-            variant="secondary"
-            icon={<Icon icon={Users} size="sm" />}
-            label={t("create.class")}
-            href={STUDIO_ROUTES.studioNewCohort}
-          />
-          <Button
-            variant="primary"
-            icon={<Icon icon={PenLine} size="sm" />}
-            label={t("create.test")}
-            href={STUDIO_ROUTES.studioAssessmentFromText}
-          />
+          {hasClasses ? (
+            <Button
+              variant="secondary"
+              icon={<Icon icon={Users} size="sm" />}
+              label={t("create.class")}
+              href={STUDIO_ROUTES.studioNewCohort}
+            />
+          ) : null}
+          {hasExams ? (
+            <Button
+              variant="primary"
+              icon={<Icon icon={PenLine} size="sm" />}
+              label={t("create.test")}
+              href={STUDIO_ROUTES.studioAssessmentFromText}
+            />
+          ) : null}
         </span>
       </header>
 
@@ -109,8 +122,11 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
       {guide?.kind === "hidden" ? <RestoreGuideLink onShow={guide.onShow} /> : null}
 
       {showTiles ? (
-        <section aria-label={t("stats.label")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {TILES.map((tile) => (
+        <section
+          aria-label={t("stats.label")}
+          className={`grid grid-cols-2 gap-3 ${tiles.length === TILES.length ? "lg:grid-cols-4" : ""}`}
+        >
+          {tiles.map((tile) => (
             <Link
               key={tile.key}
               href={tile.href}
@@ -132,96 +148,109 @@ function Home({ home, onRetry }: { home: TeacherHome; onRetry: () => void }) {
         </section>
       ) : null}
 
-      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div
+        className={`grid min-w-0 items-start gap-6 ${hasClasses ? "lg:grid-cols-[minmax(0,1fr)_20rem]" : ""}`}
+      >
         <div className="flex min-w-0 flex-col gap-6">
-          <section className="min-w-0 space-y-3">
-            <span className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="text-lg font-semibold">{t("roundsTitle")}</h2>
-              <Button
-                size="sm"
-                variant="ghost"
-                label={t("seeRounds")}
-                href={STUDIO_ROUTES.studioExamRounds}
-              />
-            </span>
-            {!rounds ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : rounds.items.length ? (
-              <ul className={LIST_CLASS}>
-                {rounds.items.map((round) => (
-                  <TeacherHomeRoundRow key={round.id} round={round} />
-                ))}
-              </ul>
-            ) : (
-              <p className={NOTE_CLASS}>{t("roundsEmpty")}</p>
-            )}
-          </section>
+          {hasExams ? (
+            <section className="min-w-0 space-y-3">
+              <span className="flex flex-wrap items-end justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t("roundsTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("seeRounds")}
+                  href={STUDIO_ROUTES.studioExamRounds}
+                />
+              </span>
+              {!rounds ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : rounds.items.length ? (
+                <ul className={LIST_CLASS}>
+                  {rounds.items.map((round) => (
+                    <TeacherHomeRoundRow key={round.id} round={round} />
+                  ))}
+                </ul>
+              ) : (
+                <p className={NOTE_CLASS}>{t("roundsEmpty")}</p>
+              )}
+            </section>
+          ) : null}
 
-          <section className="min-w-0 space-y-3">
-            <span className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="text-lg font-semibold">{t("lessonsTitle")}</h2>
-              <Button
-                size="sm"
-                variant="ghost"
-                label={t("seeLessons")}
-                href={STUDIO_ROUTES.studioVideoLessons}
-              />
-            </span>
-            {!lessons ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : lessons.items.length ? (
-              <ul className={LIST_CLASS}>
-                {lessons.items.map((lesson) => (
-                  <TeacherHomeLessonRow key={lesson.lessonId} lesson={lesson} />
-                ))}
-              </ul>
-            ) : (
-              <p className={NOTE_CLASS}>{t("lessonsEmpty")}</p>
-            )}
-          </section>
+          {hasLessons ? (
+            <section className="min-w-0 space-y-3">
+              <span className="flex flex-wrap items-end justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t("lessonsTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("seeLessons")}
+                  href={STUDIO_ROUTES.studioVideoLessons}
+                />
+              </span>
+              {!lessons ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : lessons.items.length ? (
+                <ul className={LIST_CLASS}>
+                  {lessons.items.map((lesson) => (
+                    <TeacherHomeLessonRow key={lesson.lessonId} lesson={lesson} />
+                  ))}
+                </ul>
+              ) : (
+                <p className={NOTE_CLASS}>{t("lessonsEmpty")}</p>
+              )}
+            </section>
+          ) : null}
         </div>
 
-        <aside className="flex min-w-0 flex-col gap-4">
-          <section className="space-y-3 rounded-card border border-border bg-surface p-5">
-            <span className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">{t("classesTitle")}</h2>
-              <Button size="sm" variant="ghost" label={t("seeClasses")} href={STUDIO_ROUTES.studioCohorts} />
-            </span>
-            {!classes ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : classes.items.length ? null : (
-              <p className="text-sm text-fg-muted">{t("classesEmpty")}</p>
-            )}
-            <ul className="space-y-1">
-              {classes?.items.map((group) => (
-                <li key={group.classId}>
-                  <Link
-                    href={STUDIO_ROUTES.studioCohort(group.classId)}
-                    className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(group.classId)}`}
+        {hasClasses ? (
+          <aside className="flex min-w-0 flex-col gap-4">
+            <section className="space-y-3 rounded-card border border-border bg-surface p-5">
+              <span className="flex items-center justify-between gap-2">
+                <h2 className="font-semibold">{t("classesTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("seeClasses")}
+                  href={STUDIO_ROUTES.studioCohorts}
+                />
+              </span>
+              {!classes ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : classes.items.length ? null : (
+                <p className="text-sm text-fg-muted">{t("classesEmpty")}</p>
+              )}
+              <ul className="space-y-1">
+                {classes?.items.map((group) => (
+                  <li key={group.classId}>
+                    <Link
+                      href={STUDIO_ROUTES.studioCohort(group.classId)}
+                      className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
                     >
-                      {group.name.slice(0, 2).toLocaleUpperCase()}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium break-words">{group.name}</span>
-                      <span className="block truncate text-xs text-fg-muted">
-                        {t("classStudents", { count: group.students ?? 0 })}
+                      <span
+                        aria-hidden="true"
+                        className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(group.classId)}`}
+                      >
+                        {group.name.slice(0, 2).toLocaleUpperCase()}
                       </span>
-                    </span>
-                    {group.toGrade ? (
-                      <span className="shrink-0 rounded-control bg-warning-subtle px-2 py-1 text-xs">
-                        {t("classPending", { count: group.toGrade })}
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium break-words">{group.name}</span>
+                        <span className="block truncate text-xs text-fg-muted">
+                          {t("classStudents", { count: group.students ?? 0 })}
+                        </span>
                       </span>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </aside>
+                      {group.toGrade ? (
+                        <span className="shrink-0 rounded-control bg-warning-subtle px-2 py-1 text-xs">
+                          {t("classPending", { count: group.toGrade })}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+        ) : null}
       </div>
     </div>
   );

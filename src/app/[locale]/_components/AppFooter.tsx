@@ -1,6 +1,6 @@
 "use client";
 
-import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
 import { GraduationCap } from "@/ui/icons/lucide";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -8,7 +8,7 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { NOTIFICATION_ROUTES } from "@/shared/constants/routes/notification.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import {
   isNavVisible,
   NAV_VISIBILITY,
@@ -33,7 +33,7 @@ const COLUMNS: readonly FooterColumn[] = [
     key: "learn",
     visibility: NAV_VISIBILITY.ALWAYS,
     links: [
-      { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.VIDEO_STUDY },
+      { key: "videoStudy", href: VIDEO_STUDY_ROUTES.library, visibility: NAV_VISIBILITY.ALWAYS },
       { key: "myClasses", href: LEARNING_ROUTES.learn, visibility: NAV_VISIBILITY.ALWAYS },
     ],
   },
@@ -73,10 +73,10 @@ const GRID_CLASSES: Record<number, string> = {
 export function AppFooter({ isDemo }: { isDemo: boolean }) {
   const t = useTranslations("home.footer");
   const tNav = useTranslations("home.nav");
-  const isVideoStudyOn = useFeatureFlag("videoStudy");
-  const availability = { isVideoStudyOn, isDemo };
+  const { closed } = useAreaSwitches();
+  const availability = { isDemo };
   const isShown = (link: FooterColumn["links"][number]) =>
-    isReleaseRouteAvailable(link.href) && isNavVisible(link.visibility, availability);
+    isRouteOpen(link.href, closed) && isNavVisible(link.visibility, availability);
   const columns = COLUMNS.filter((column) => isNavVisible(column.visibility, availability))
     .map((column) => ({ ...column, links: column.links.filter(isShown) }))
     .filter((column) => column.links.length > 0);

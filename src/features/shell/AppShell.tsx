@@ -19,6 +19,7 @@ import { SessionNoticeToast } from "@/features/auth/shared/SessionNoticeToast";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
 import { AppSidebar } from "./AppSidebar";
+import { AreaSwitchGate } from "./AreaSwitchGate";
 import { MOBILE_NAV_ID } from "./shell.constants";
 import { AppTopBar } from "./AppTopBar";
 import { useNavContext } from "./useNavContext";
@@ -103,7 +104,7 @@ export function AppShell({
             {current.entry && !canEnterArea(current, context.can) ? (
               <RequirePermission permission={current.entry}>{children}</RequirePermission>
             ) : (
-              children
+              <AreaSwitchGate>{children}</AreaSwitchGate>
             )}
           </ContentPanel>
           {hasOpenedMenu ? (

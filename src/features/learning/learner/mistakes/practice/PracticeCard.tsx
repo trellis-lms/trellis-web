@@ -7,6 +7,7 @@ import type { Mistake } from "@/entities/learning/mistakes/mistakes.types";
 import { BOARD_CARD_BORDER, BOARD_CARD_CLASS } from "@/features/learning/shared/games/panelLook";
 import { cn } from "@/ui/lib/cn";
 import { SOURCE_LOOK } from "../mistakes.ui";
+import { useOriginTitle } from "../useOriginTitle";
 import { SESSION_ACTIONS_CLASSES } from "../../review/session/reviewSession.constants";
 
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
 export function PracticeCard({ entry, aside, actions, children }: Props) {
   const t = useTranslations("mistakes.row");
   const origin = entry.origins[0];
+  const originTitle = useOriginTitle();
   return (
     <article
       className={cn(
@@ -39,7 +41,9 @@ export function PracticeCard({ entry, aside, actions, children }: Props) {
         <p className="flex min-w-0 items-start gap-2 text-xs text-fg-muted">
           <Icon icon={SOURCE_LOOK[entry.source].icon} size="sm" className="shrink-0" />
           <span className="min-w-0 break-words">
-            {[origin?.title, origin?.note, t("misses", { count: entry.misses })].filter(Boolean).join(" · ")}
+            {[origin && originTitle(origin.title), origin?.note, t("misses", { count: entry.misses })]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
         </p>
         {children}

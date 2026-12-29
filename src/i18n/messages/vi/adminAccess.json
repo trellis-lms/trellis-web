@@ -1049,7 +1049,13 @@
       "AUTHENTICATE": "Kiểm tra đăng nhập",
       "REFRESH_REPLAY": "Dùng lại phiên đăng nhập cũ",
       "PREVIEW_START": "Bắt đầu xem thử",
-      "USER_ADMIN": "Quản lý tài khoản"
+      "USER_ADMIN": "Quản lý tài khoản",
+      "AUDIT_ACCESS": "Xem nhật ký kiểm toán",
+      "DATA_EXPORT": "Xuất dữ liệu",
+      "PLATFORM_ADMIN": "Quản trị nền tảng",
+      "CAPTION_SOURCE_ACCESS": "Dùng nguồn phụ đề",
+      "VIDEO_MODERATION": "Kiểm duyệt video",
+      "WORKER_ACCESS": "Tiến trình nền truy cập"
     }
   }
 }

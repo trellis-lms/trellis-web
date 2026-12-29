@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
@@ -27,6 +29,7 @@ const SECTIONS = [
 
 /** The exams and video lessons given to the signed-in student, grouped by what there is to do with them. */
 export function LiveAssignmentsBoard() {
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const t = useTranslations("examRounds"),
     tRoot = useTranslations();
   const counts = useMyAssignmentCounts();
@@ -56,7 +59,13 @@ export function LiveAssignmentsBoard() {
             description={t("student.emptyNote")}
             actions={
               <span className="flex flex-wrap items-center justify-center gap-2">
-                <Button variant="secondary" label={t("student.myClasses")} href={LEARNING_ROUTES.myClasses} />
+                {isClassesOpen ? (
+                  <Button
+                    variant="secondary"
+                    label={t("student.myClasses")}
+                    href={LEARNING_ROUTES.myClasses}
+                  />
+                ) : null}
                 <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
               </span>
             }

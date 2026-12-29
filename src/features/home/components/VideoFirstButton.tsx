@@ -1,9 +1,10 @@
 "use client";
 
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import type { ComponentProps } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { useEntryHref } from "@/features/shell/useEntryHref";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 
 /** `href` omitted means the app entry: sign-in when signed out, the first open area when signed in. */
 type Target = { href?: string; label: string };
@@ -17,7 +18,7 @@ export type VideoFirstButtonProps = Omit<ComponentProps<typeof Button>, "href" |
 
 /** A call to action that opens video study when it is switched on, and something else when not. */
 export function VideoFirstButton({ video, fallback, ...props }: VideoFirstButtonProps) {
-  const isVideoOn = useFeatureFlag("videoStudy");
+  const isVideoOn = useIsRouteOpen(VIDEO_STUDY_ROUTES.library);
   const entryHref = useEntryHref();
   const target = isVideoOn ? video : fallback;
   return <Button {...props} href={target.href ?? entryHref} label={target.label} />;

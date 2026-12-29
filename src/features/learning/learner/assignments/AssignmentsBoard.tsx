@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { TOUR_STEP_IDS, TOUR_TARGETS } from "@/features/onboarding/shared/onboarding.constants";
 import { TourLink } from "@/features/onboarding/shared/TourLink";
 import { GUIDE_ROLES } from "@/entities/guides/guides.constants";
@@ -32,6 +34,7 @@ const SECTIONS = [
 
 /** Everything the teacher gave this student, soonest due first, grouped by what to do about it. */
 export function AssignmentsBoard() {
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const t = useTranslations("learnerRounds.assignments"),
     { available, rounds, results } = useLearnerRounds();
   return (
@@ -48,7 +51,9 @@ export function AssignmentsBoard() {
             actions={
               available ? (
                 <span className="flex flex-wrap justify-center gap-2">
-                  <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.myClasses} />
+                  {isClassesOpen ? (
+                    <Button variant="secondary" label={t("emptyAction")} href={LEARNING_ROUTES.myClasses} />
+                  ) : null}
                   <TourLink role={GUIDE_ROLES.STUDENT} stepId={TOUR_STEP_IDS.TAKE} />
                 </span>
               ) : undefined

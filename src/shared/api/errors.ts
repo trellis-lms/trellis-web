@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import type { MessageKey } from "@/i18n/i18n.types";
-import { ApiError, NETWORK_ERROR_STATUS } from "@/shared/api/apiError";
+import { ApiError, isFeatureDisabled, NETWORK_ERROR_STATUS } from "@/shared/api/apiError";
 import { HTTP_STATUS, PLATFORM_ERROR_CODES, PROBLEM_TYPES } from "@/shared/constants/http";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
@@ -62,6 +62,7 @@ export function getApiErrorMessage(
   }
   const byCode = options.codeMessages?.[error.code];
   if (byCode) return t(byCode);
+  if (isFeatureDisabled(error)) return t("errors.featureDisabled");
 
   if (error.status >= HTTP_STATUS.INTERNAL_SERVER_ERROR) {
     return error.correlationId

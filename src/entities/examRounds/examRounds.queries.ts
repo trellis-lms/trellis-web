@@ -34,8 +34,9 @@ export const examRoundsKeys = {
   assignment: (id: string) => [...examRoundsKeys.mine(), id] as const,
 };
 
-export function useRounds(params: RoundListParams) {
+export function useRounds(params: RoundListParams, { enabled = true }: { enabled?: boolean } = {}) {
   return useInfiniteQuery({
+    enabled,
     queryKey: examRoundsKeys.list(params),
     queryFn: ({ signal, pageParam }) => examRoundsApi.rounds(params, ROUND_PAGE_SIZE, pageParam, signal),
     initialPageParam: undefined as string | undefined,
@@ -118,10 +119,11 @@ export function useMyResultCounts() {
   });
 }
 
-export function useMyAssignment(id: string) {
+export function useMyAssignment(id: string, { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: examRoundsKeys.assignment(id),
     queryFn: ({ signal }) => examRoundsApi.myAssignment(id, signal),
+    enabled,
   });
 }
 

@@ -1,5 +1,4 @@
-import { ApiError } from "@/shared/api/apiError";
-import { HTTP_STATUS } from "@/shared/constants/http";
+import { isMissingResource } from "@/shared/api/apiError";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 
 type QueryLike = {
@@ -19,9 +18,7 @@ export function screenStateOf(
 ): ScreenState {
   if (query.isPending) return SCREEN_STATES.LOADING;
   if (query.isError) {
-    return query.error instanceof ApiError && query.error.status === HTTP_STATUS.NOT_FOUND
-      ? SCREEN_STATES.NOT_FOUND
-      : SCREEN_STATES.ERROR;
+    return isMissingResource(query.error) ? SCREEN_STATES.NOT_FOUND : SCREEN_STATES.ERROR;
   }
   return isEmpty ? SCREEN_STATES.EMPTY : SCREEN_STATES.READY;
 }

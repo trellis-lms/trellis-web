@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
-import { useFeatureFlag } from "@/entities/appConfig/appConfig.queries";
 import { TRANSCRIPT_STATUSES, VIDEO_STUDY_LIMITS } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { toTranscriptView, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import { useVideoTranscript } from "@/entities/learning/videoStudy/videoStudy.queries";
@@ -31,7 +30,6 @@ export type VideoStudyPageProps = {
 };
 
 export function VideoStudyPage(props: VideoStudyPageProps) {
-  const isEnabled = useFeatureFlag("videoStudy");
   const [isLoaded, setLoaded] = useState(false);
   // `null` once IndexedDB answered that this browser has no listened transcript for the video.
   const [captured, setCaptured] = useState<CapturedTranscript | null | undefined>(undefined);
@@ -74,19 +72,6 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
   if (!isLoaded || captured === undefined || isRemoteLoading) state = SCREEN_STATES.LOADING;
   else if (!video && !isWatchOnly) state = SCREEN_STATES.NOT_FOUND;
 
-  if (!isEnabled) {
-    return (
-      <section className="py-16">
-        <EmptyState
-          headingLevel={1}
-          icon={<Icon icon={VideoOff} size="lg" />}
-          title={t("disabled.title")}
-          description={t("disabled.description")}
-          actions={<BackToLibrary />}
-        />
-      </section>
-    );
-  }
   if (state === SCREEN_STATES.LOADING) return <StudyLoading />;
   if (state === SCREEN_STATES.NOT_FOUND || (!video && !isWatchOnly)) {
     return (

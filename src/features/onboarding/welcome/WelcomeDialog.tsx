@@ -1,10 +1,11 @@
 "use client";
 
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import type { GuideRole } from "@/entities/guides/guides.constants";
-import { TOUR_CHAINS } from "../shared/onboarding.constants";
+import { openTourChain } from "../shared/onboarding.role";
 import { startTour } from "../shared/tour.store";
 
 const DIALOG_WIDTH = 480;
@@ -20,6 +21,7 @@ type Props = {
 /** One screen before the first page: what the role gets out of the product and the steps to it. */
 export function WelcomeDialog({ role, name, onSeen }: Props) {
   const t = useTranslations("onboarding");
+  const { closed } = useAreaSwitches();
   return (
     <Dialog
       isOpen
@@ -33,7 +35,7 @@ export function WelcomeDialog({ role, name, onSeen }: Props) {
       <div className="flex min-w-0 flex-col gap-4 pt-4">
         <p className="text-sm text-fg-muted">{t(`welcome.value.${role}`)}</p>
         <ol className="divide-y divide-border overflow-hidden rounded-card border border-border">
-          {TOUR_CHAINS[role].map((id, index) => (
+          {openTourChain(role, closed).map((id, index) => (
             <li key={id} className="flex min-w-0 items-center gap-3 px-4 py-3">
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-info-subtle text-sm font-semibold">
                 {index + 1}

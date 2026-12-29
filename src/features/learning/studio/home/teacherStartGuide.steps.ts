@@ -1,4 +1,6 @@
 import type { StartStep } from "@/features/learning/shared/onboarding/StartGuide";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
+import { AREA_SWITCHES, type AreaSwitch } from "@/shared/lib/featureFlags";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { Clapperboard, PenLine, Send, UserPlus, Users } from "@/ui/icons/lucide";
 
@@ -18,9 +20,9 @@ export type TeacherProgress = {
 };
 
 /** The five things that turn an empty teaching space into a working one. */
-export function teacherSteps(progress: TeacherProgress): TeacherStep[] {
+export function teacherSteps(progress: TeacherProgress, closed: ReadonlySet<AreaSwitch>): TeacherStep[] {
   const { classId, examId } = progress;
-  return [
+  const steps: TeacherStep[] = [
     { key: "class", icon: Users, href: STUDIO_ROUTES.studioNewCohort, done: progress.hasClass },
     {
       key: "invite",
@@ -39,4 +41,10 @@ export function teacherSteps(progress: TeacherProgress): TeacherStep[] {
     },
     { key: "video", icon: Clapperboard, href: STUDIO_ROUTES.studioNewVideoLesson, done: progress.hasLesson },
   ];
+  return steps.filter(
+    (step) =>
+      isRouteOpen(step.href, closed) &&
+      // Its page belongs to exams, but what it asks for is giving the exam to a class.
+      !(step.key === "assign" && closed.has(AREA_SWITCHES.CLASSES)),
+  );
 }

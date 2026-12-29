@@ -3,10 +3,6 @@
     "libraryTitle": "Học từ video YouTube",
     "studyTitle": "Học theo video"
   },
-  "disabled": {
-    "title": "Chức năng học theo video chưa mở",
-    "description": "Chức năng này đang tắt. Hãy nhờ quản trị viên bật lên."
-  },
   "notFound": {
     "title": "Không tìm thấy video",
     "description": "Video này không có trong thư viện mẫu. Hãy quay lại và dán link để tìm phụ đề."

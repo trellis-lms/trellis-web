@@ -1,12 +1,14 @@
 "use client";
 
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useWorkspaceNavigation } from "@/features/learning/shared/WorkspaceNavigationContext";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { GuideTour } from "@/ui/feedback/GuideTour";
 import { useTourData } from "../hooks/useTourData";
-import { TOUR_CHAINS, type TourStepId } from "../shared/onboarding.constants";
+import type { TourStepId } from "../shared/onboarding.constants";
+import { openTourChain } from "../shared/onboarding.role";
 import { endTour, moveTour, skipMissingStep, type TourState } from "../shared/tour.store";
 import { TOUR_STEPS } from "./tourSteps";
 
@@ -18,7 +20,8 @@ export function OnboardingTour({ tour }: { tour: TourState }) {
   const workspace = useWorkspaceNavigation();
   const opened = useRef<TourStepId | null>(null);
 
-  const chain: readonly TourStepId[] = TOUR_CHAINS[tour.role];
+  const { closed } = useAreaSwitches();
+  const chain = openTourChain(tour.role, closed);
   const data = useTourData(tour.role);
   const steps = chain.flatMap((id) => {
     const href = !data || tour.missing.includes(id) ? null : TOUR_STEPS[id].href(data);

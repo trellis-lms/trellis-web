@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
@@ -35,6 +36,7 @@ const SKELETON_HEIGHTS = [112, 48, 240];
 
 /** Everything the student got wrong and may see the answer to, grouped by where it was missed. */
 export function MistakesContent() {
+  const hasVideo = useIsRouteOpen(VIDEO_STUDY_ROUTES.library);
   const t = useTranslations("mistakes"),
     tRoot = useTranslations(),
     sessionLink = useSessionLink(),
@@ -132,7 +134,9 @@ export function MistakesContent() {
           actions={
             <>
               <Button variant="primary" label={t("empty.assignments")} href={LEARNING_ROUTES.assignments} />
-              <Button variant="secondary" label={t("empty.video")} href={VIDEO_STUDY_ROUTES.library} />
+              {hasVideo ? (
+                <Button variant="secondary" label={t("empty.video")} href={VIDEO_STUDY_ROUTES.library} />
+              ) : null}
             </>
           }
         />

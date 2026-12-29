@@ -116,7 +116,7 @@
     "statementChosen": "你选择：{answer}",
     "statementKey": "答案：{answer}",
     "statementSkipped": "未作答",
-    "shutParts": "老师尚未开放：{parts}。",
+    "shutParts": "暂时不能查看：{parts}。",
     "tally": "各题概览",
     "parts": {
       "score": "分数",
@@ -139,7 +139,9 @@
     "theirOrder": "学生的排序",
     "theirChoice": "学生选择",
     "theirStatement": "学生选择：{answer}",
-    "leftBlank": "学生没有作答这道题。"
+    "leftBlank": "学生没有作答这道题。",
+    "keyAfterClose": "考试的正确答案只能在考试截止后开放。",
+    "keyAfterCloseOn": "考试的正确答案只能在 {date} 考试截止后开放。"
   },
   "paper": {
     "title": "作答",

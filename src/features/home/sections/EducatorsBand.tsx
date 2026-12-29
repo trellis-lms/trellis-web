@@ -3,6 +3,7 @@ import { ArrowRight, ClipboardCheck, Clapperboard, Users } from "@/ui/icons/luci
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { InView, IN_VIEW_RISE } from "@/ui/motion/InView";
 import { AfterShowcaseBand } from "../components/AfterShowcaseBand";
+import { TeacherOnlyGate } from "../components/TeacherOnlyGate";
 import { Container } from "@/ui/layout/Container";
 import { cn } from "@/ui/lib/cn";
 import { Button } from "@astryxdesign/core/Button";
@@ -35,15 +36,17 @@ export function EducatorsBand() {
               <Text as="p" type="body" color="secondary" className="leading-relaxed">
                 {t("description")}
               </Text>
-              <span className="mt-2">
-                <Button
-                  variant="secondary"
-                  className="group rounded-full"
-                  href={STUDIO_ROUTES.studioHome}
-                  label={t("cta")}
-                  endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
-                />
-              </span>
+              <TeacherOnlyGate>
+                <span className="mt-2">
+                  <Button
+                    variant="secondary"
+                    className="group rounded-full"
+                    href={STUDIO_ROUTES.studioHome}
+                    label={t("cta")}
+                    endContent={<Icon icon={ArrowRight} size="sm" className={ARROW_CLASSES} />}
+                  />
+                </span>
+              </TeacherOnlyGate>
             </header>
             <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-3">
               {EDUCATOR_POINTS.map(({ key, icon, delay }) => (

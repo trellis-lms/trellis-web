@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { toLessonDraft } from "@/entities/videoLessons/videoLessons.mappers";
@@ -23,6 +25,7 @@ type Props = {
 /** One lesson of the server: how the class is doing with it and what it is made of. */
 export function LiveLessonDetail({ lessonId, opensAssign }: Props) {
   const router = useRouter();
+  const isClassesOpen = useIsAreaOpen(AREA_SWITCHES.CLASSES);
   const lesson = useVideoLesson(lessonId),
     assignments = useAssignmentsOfLesson(lessonId);
   const [assigning, setAssigning] = useState(opensAssign),
@@ -69,7 +72,7 @@ export function LiveLessonDetail({ lessonId, opensAssign }: Props) {
           ) : null
         }
       />
-      {assigning && saved ? (
+      {assigning && saved && isClassesOpen ? (
         <LiveAssignDialog
           lessonId={id}
           title={header.title}

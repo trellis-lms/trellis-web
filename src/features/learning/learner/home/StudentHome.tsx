@@ -1,4 +1,8 @@
 "use client";
+import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
+import { isRouteOpen } from "@/shared/navigation/appAreas.utils";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
@@ -95,6 +99,13 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
   // A student with no class and no hand-in has only zeros to count; the guide stands in for them.
   const showTiles = guide?.kind !== "card" || Boolean(classes?.total) || Boolean(results?.handedIn);
   const Join = isClassesMocked() ? JoinClassForm : LiveJoinClassForm;
+  // A switched-off area's blocks leave the page. The server marks them unavailable too, but in an
+  // open area that same mark is a failed read, and says so.
+  const { closed } = useAreaSwitches();
+  const hasExams = !closed.has(AREA_SWITCHES.EXAMS),
+    hasClasses = !closed.has(AREA_SWITCHES.CLASSES),
+    hasStudy = isRouteOpen(LEARNING_ROUTES.review, closed),
+    hasVideo = isRouteOpen(VIDEO_STUDY_ROUTES.library, closed);
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -103,7 +114,7 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
         <span className="min-w-0">
           {name ? <span className="block text-sm text-fg-brand">{t("home.greeting", { name })}</span> : null}
           <h1 className="text-2xl font-semibold">{t("home.title")}</h1>
-          {classes && assignments ? (
+          {hasClasses && classes && assignments ? (
             <span className="mt-1 block text-sm text-fg-muted">
               {t("home.meta", { classes: classes.total ?? 0, due: assignments.toDo ?? 0 })}
             </span>
@@ -114,7 +125,7 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
       {guide?.kind === "card" ? <StudentStartGuide guide={guide} /> : null}
       {guide?.kind === "hidden" ? <RestoreGuideLink onShow={guide.onShow} /> : null}
 
-      {showTiles ? <StudentStatTiles figures={figures} /> : null}
+      {showTiles ? <StudentStatTiles figures={figures} hasExams={hasExams} /> : null}
 
       <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -144,70 +155,80 @@ function Home({ home, onRetry }: { home: LearnerHome; onRetry: () => void }) {
             </section>
           ) : null}
 
-          <section className="min-w-0 space-y-3">
-            <span className="flex flex-wrap items-end justify-between gap-2">
-              <h2 className="text-lg font-semibold">{t("home.resultsTitle")}</h2>
-              <Button size="sm" variant="ghost" label={t("home.seeResults")} href={LEARNING_ROUTES.results} />
-            </span>
-            {!results ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : results.items.length ? (
-              <HomeResults results={results.items} />
-            ) : (
-              <p className={NOTE_CLASS}>{t("home.resultsEmpty")}</p>
-            )}
-          </section>
+          {hasExams ? (
+            <section className="min-w-0 space-y-3">
+              <span className="flex flex-wrap items-end justify-between gap-2">
+                <h2 className="text-lg font-semibold">{t("home.resultsTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("home.seeResults")}
+                  href={LEARNING_ROUTES.results}
+                />
+              </span>
+              {!results ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : results.items.length ? (
+                <HomeResults results={results.items} />
+              ) : (
+                <p className={NOTE_CLASS}>{t("home.resultsEmpty")}</p>
+              )}
+            </section>
+          ) : null}
 
-          <HomeVideosSection videos={home.videos.data} onRetry={onRetry} />
+          {hasVideo ? <HomeVideosSection videos={home.videos.data} onRetry={onRetry} /> : null}
         </div>
 
         <aside className="flex min-w-0 flex-col gap-4">
-          <HomeStudyToday home={home} onRetry={onRetry} />
-          <section className="space-y-3 rounded-card border border-border bg-surface p-5">
-            <span className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">{t("home.classesTitle")}</h2>
-              <Button
-                size="sm"
-                variant="ghost"
-                label={t("home.seeClasses")}
-                href={LEARNING_ROUTES.myClasses}
-              />
-            </span>
-            {!classes ? (
-              <HomeBlockNote onRetry={onRetry} />
-            ) : classes.items.length ? null : (
-              <p className="text-sm text-fg-muted">{t("list.emptyHint")}</p>
-            )}
-            <ul className="space-y-1">
-              {classes?.items.map((item) => (
-                <li key={item.classId}>
-                  <Link
-                    href={linkBack(LEARNING_ROUTES.classDetail(item.classId))}
-                    className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(item.classId)}`}
+          {/* The minutes, streak and cards are all counted by video study. */}
+          {hasVideo ? <HomeStudyToday home={home} onRetry={onRetry} hasStudy={hasStudy} /> : null}
+          {hasClasses ? (
+            <section className="space-y-3 rounded-card border border-border bg-surface p-5">
+              <span className="flex items-center justify-between gap-2">
+                <h2 className="font-semibold">{t("home.classesTitle")}</h2>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  label={t("home.seeClasses")}
+                  href={LEARNING_ROUTES.myClasses}
+                />
+              </span>
+              {!classes ? (
+                <HomeBlockNote onRetry={onRetry} />
+              ) : classes.items.length ? null : (
+                <p className="text-sm text-fg-muted">{t("list.emptyHint")}</p>
+              )}
+              <ul className="space-y-1">
+                {classes?.items.map((item) => (
+                  <li key={item.classId}>
+                    <Link
+                      href={linkBack(LEARNING_ROUTES.classDetail(item.classId))}
+                      className="flex min-w-0 items-center gap-3 rounded-control p-2 transition-colors duration-fast hover:bg-surface-hover"
                     >
-                      {item.name.slice(0, 2).toLocaleUpperCase()}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium break-words">{item.name}</span>
-                      <span className="block truncate text-xs text-fg-muted">
-                        {t("card.teacher", { name: item.teacherName })}
+                      <span
+                        aria-hidden="true"
+                        className={`flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold ${tileTone(item.classId)}`}
+                      >
+                        {item.name.slice(0, 2).toLocaleUpperCase()}
                       </span>
-                    </span>
-                    {item.toDo ? (
-                      <span className="shrink-0 rounded-control bg-info-subtle px-2 py-1 text-xs">
-                        {t("card.toDoBadge", { count: item.toDo })}
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium break-words">{item.name}</span>
+                        <span className="block truncate text-xs text-fg-muted">
+                          {t("card.teacher", { name: item.teacherName })}
+                        </span>
                       </span>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <Join onJoined={() => void invalidateHome()} />
+                      {item.toDo ? (
+                        <span className="shrink-0 rounded-control bg-info-subtle px-2 py-1 text-xs">
+                          {t("card.toDoBadge", { count: item.toDo })}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {hasClasses ? <Join onJoined={() => void invalidateHome()} /> : null}
         </aside>
       </div>
     </div>

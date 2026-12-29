@@ -87,5 +87,14 @@
     "rounds": "Đề đã giao",
     "publicVideos": "Video công khai",
     "signInMethods": "Phương thức đăng nhập"
+  },
+  "closed": {
+    "title": "Tính năng này đang tạm tắt",
+    "classes": "Lớp học đang tạm tắt. Không có gì bị xoá.",
+    "exams": "Bài kiểm tra đang tạm tắt. Không có gì bị xoá, câu trả lời đã lưu vẫn được giữ.",
+    "myLearning": "Phần tự học đang tạm tắt. Không có gì bị xoá.",
+    "home": "Về trang chủ",
+    "loading": "Đang tải",
+    "videoTranscripts": "Phần học qua video và thẻ từ lấy từ video đang tạm tắt. Không có gì bị xoá."
   }
 }

@@ -1,4 +1,6 @@
 "use client";
+import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useClasses } from "@/entities/classes/classes.queries";
@@ -19,9 +21,11 @@ export function LiveAssignDialog({ lessonId, title, keySentenceCount, onClose }:
   const t = useTranslations("videoLessons.assign"),
     errorText = useLessonErrorText(),
     showToast = useAppToast();
+  // A lesson may end with an exam; with exams off there is none to offer.
+  const isExamsOpen = useIsAreaOpen(AREA_SWITCHES.EXAMS);
   const classes = useClasses({ archived: false }),
-    openRounds = useRounds({ state: ROUND_STATES.OPEN }),
-    comingRounds = useRounds({ state: ROUND_STATES.SCHEDULED });
+    openRounds = useRounds({ state: ROUND_STATES.OPEN }, { enabled: isExamsOpen }),
+    comingRounds = useRounds({ state: ROUND_STATES.SCHEDULED }, { enabled: isExamsOpen });
   useAllPages(classes);
   useAllPages(openRounds);
   useAllPages(comingRounds);

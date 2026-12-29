@@ -7,6 +7,7 @@ import { Fragment, useEffect, useLayoutEffect, useState, type ReactNode } from "
 // Side-effect import: registers the auth adapter with the HTTP client before the first request.
 import { registerLocalDataCleanup } from "@/entities/auth/auth.session";
 import { clearVideoStudyLocalData } from "@/features/learning/learner/video/shared/clearVideoStudyLocalData";
+import { useFollowDisabledFeatures } from "@/entities/appConfig/appConfig.queries";
 import type { ServerMaintenance } from "@/entities/maintenance/maintenance.server";
 import { MaintenanceGate } from "@/features/maintenance/guards/MaintenanceGate";
 import { startMockBackend } from "@/mocks/browser";
@@ -47,6 +48,11 @@ function useMockBackendReady(): boolean {
   return ready;
 }
 
+function FeatureSwitchFollower() {
+  useFollowDisabledFeatures();
+  return null;
+}
+
 /** Client composition root: everything that needs context or the browser. Kept deliberately small. */
 export function Providers({
   children,
@@ -64,6 +70,7 @@ export function Providers({
       {/* Every Astryx Button or Link with an `href` goes through next-intl's Link, so it keeps the locale prefix. */}
       <LinkProvider component={Link}>
         <QueryClientProvider client={getQueryClient()}>
+          <FeatureSwitchFollower />
           {mockReady ? (
             // The gate reads the real maintenance state, so it wraps the app against a live backend too.
             <MaintenanceGate server={maintenance}>

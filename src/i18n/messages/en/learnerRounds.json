@@ -116,7 +116,7 @@
     "statementChosen": "You chose: {answer}",
     "statementKey": "Answer: {answer}",
     "statementSkipped": "Not answered",
-    "shutParts": "Your teacher has not opened: {parts}.",
+    "shutParts": "Not shown for now: {parts}.",
     "tally": "Questions at a glance",
     "parts": {
       "score": "the score",
@@ -139,7 +139,9 @@
     "theirOrder": "Student's order",
     "theirChoice": "Student's choice",
     "theirStatement": "Student chose: {answer}",
-    "leftBlank": "The student left this one blank."
+    "leftBlank": "The student left this one blank.",
+    "keyAfterClose": "In an exam, the correct answers can only open after it closes.",
+    "keyAfterCloseOn": "In an exam, the correct answers can only open after it closes on {date}."
   },
   "paper": {
     "title": "Your paper",
