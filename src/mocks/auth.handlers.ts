@@ -31,11 +31,10 @@ export const authRoutes: MockRoute[] = [
     handler: async ({ request, path }) => {
       if (passwordDisabled()) return methodDisabled(path);
       const payload = (await request.json()) as RegisterPayload;
-      if (mockUsers().some((user) => user.email === payload.email.trim().toLowerCase())) {
-        return problem(path, HTTP_STATUS.CONFLICT, AUTH_ERRORS.USER_ALREADY_EXISTS, "User already exists.");
-      }
-      registerMockUser(payload);
-      return noContent();
+      // The answer never says whether the address is taken; only the mail does, and the mock sends none.
+      const taken = mockUsers().some((user) => user.email === payload.email.trim().toLowerCase());
+      if (!taken) registerMockUser(payload);
+      return new Response(null, { status: HTTP_STATUS.ACCEPTED });
     },
   },
   {

@@ -78,7 +78,7 @@ export function VerifyEmailForm() {
             <h2 className="text-lg font-semibold text-fg">{t("verify.newLinkTitle")}</h2>
             <p className="text-sm text-fg-muted">{t("verify.newLinkHint")}</p>
           </div>
-          <SendMailAgain variant="verification" />
+          <SendMailAgain variant="verification" offersCodePage />
         </section>
       ) : null}
     </div>

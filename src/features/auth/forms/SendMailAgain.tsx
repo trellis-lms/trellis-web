@@ -6,7 +6,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { Locale } from "@/i18n/routing";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { AuthLink } from "../components/AuthLink";
 import { useCooldown } from "../hooks/useCooldown";
 import { AuthActionResult } from "./AuthActionResult";
 
@@ -19,18 +22,23 @@ const MAILS = {
 } as const;
 
 /**
- * Asks for the verification link or the reset code again. The answer never says whether the address
+ * Asks for the verification mail or the reset code again. The answer never says whether the address
  * has an account. Without `email` it asks for one.
+ *
+ * The verification mail carries a code instead of a link once an address was registered twice, so a
+ * screen with no other way to the code page asks for one with `offersCodePage`.
  */
 export function SendMailAgain({
   variant,
   email,
   startsWaiting = false,
+  offersCodePage = false,
 }: {
   variant: keyof typeof MAILS;
   email?: string;
   /** A mail has just gone out, so the wait starts at once. */
   startsWaiting?: boolean;
+  offersCodePage?: boolean;
 }) {
   const t = useTranslations("auth");
   const locale = useLocale() as Locale;
@@ -40,7 +48,10 @@ export function SendMailAgain({
   const cooldown = useCooldown(WAIT_SECONDS, startsWaiting);
   const request = useMutation({
     mutationFn: (to: string) => send(to, locale),
-    onSuccess: cooldown.restart,
+    onSuccess: (_, to) => {
+      carryEmail(to);
+      cooldown.restart();
+    },
   });
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -65,6 +76,11 @@ export function SendMailAgain({
         succeeded={request.isSuccess}
         successMessage={t(`resend.${sent}`)}
       />
+      {offersCodePage && request.isSuccess ? (
+        <AuthLink href={AUTH_ROUTES.resetPassword} className="self-start text-sm">
+          {t("register.enterCode")}
+        </AuthLink>
+      ) : null}
       <Button
         type="submit"
         variant="secondary"

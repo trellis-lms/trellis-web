@@ -48,13 +48,6 @@ const ChatContactPicker = dynamic(() =>
   import("../components/ChatAuxiliaryDialogs").then((module) => module.ChatContactPicker),
 );
 
-import type { MessagingComponentMessages } from "../components/MessagingInternationalization";
-const MessagingInternationalization = dynamic(() =>
-  import("../components/MessagingInternationalization").then(
-    (module) => module.MessagingInternationalization,
-  ),
-);
-
 type Picker = (typeof CHAT_PICKERS)[keyof typeof CHAT_PICKERS];
 /** The first message of the thread the viewer had not read, so the transcript can mark where "new" starts. */
 function firstUnreadMessageId(
@@ -69,7 +62,6 @@ function firstUnreadMessageId(
   );
 }
 type PageProps = {
-  componentMessages: MessagingComponentMessages;
   area: AreaId;
   /** The thread a link points at (the bell, a notification row); a new link remounts the page on it. */
   initialThreadId: string | null;
@@ -77,7 +69,7 @@ type PageProps = {
 export function MessagingPage(props: PageProps) {
   return <MessagingWorkspace key={props.initialThreadId ?? ""} {...props} />;
 }
-function MessagingWorkspace({ componentMessages, area, initialThreadId }: PageProps) {
+function MessagingWorkspace({ area, initialThreadId }: PageProps) {
   const t = useTranslations("messaging");
   const chat = useMessaging(area);
   const localMedia = useLocalChatMedia();
@@ -233,7 +225,6 @@ function MessagingWorkspace({ componentMessages, area, initialThreadId }: PagePr
           >
             {thread ? (
               <ConversationPane
-                componentMessages={componentMessages}
                 key={thread.id}
                 thread={thread}
                 draft={draft}
@@ -274,7 +265,7 @@ function MessagingWorkspace({ componentMessages, area, initialThreadId }: PagePr
         ) : null}
       </details>
       {picker || preview || action || startOpen ? (
-        <MessagingInternationalization messages={componentMessages}>
+        <>
           {picker && thread ? (
             <ChatMediaPicker
               kind={picker}
@@ -314,7 +305,7 @@ function MessagingWorkspace({ componentMessages, area, initialThreadId }: PagePr
               onPick={startConversation}
             />
           ) : null}
-        </MessagingInternationalization>
+        </>
       ) : null}
     </div>
   );

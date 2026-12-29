@@ -26,13 +26,8 @@ import type { MessageDialogAction } from "./MessageActionDialog";
 import { CHAT_PRESENTATION } from "../shared/messaging.presentation";
 import { MessageComposer } from "./MessageComposer";
 import { MessageRow } from "./MessageRow";
-import {
-  MessagingInternationalization,
-  type MessagingComponentMessages,
-} from "./MessagingInternationalization";
 type Picker = (typeof CHAT_PICKERS)[keyof typeof CHAT_PICKERS];
 export function ConversationPane({
-  componentMessages,
   thread,
   draft,
   chat,
@@ -43,7 +38,6 @@ export function ConversationPane({
   onAction,
   onPreview,
 }: {
-  componentMessages: MessagingComponentMessages;
   thread: ChatThread;
   draft: ChatDraft;
   chat: MessagingController;
@@ -74,7 +68,7 @@ export function ConversationPane({
   const busy = allMessages.some((item) => item.state === MESSAGE_STATES.SENDING);
   const reply = chat.model.messages.find((item) => item.id === draft.replyToId);
   return (
-    <MessagingInternationalization messages={componentMessages}>
+    <>
       <header className="flex items-center gap-2 border-b border-border px-3 py-2">
         <div className="lg:hidden">
           <IconButton
@@ -250,6 +244,6 @@ export function ConversationPane({
           </div>
         </ChatLayout>
       </div>
-    </MessagingInternationalization>
+    </>
   );
 }

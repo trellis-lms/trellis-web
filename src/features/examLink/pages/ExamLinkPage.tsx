@@ -1,8 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useSyncExternalStore, type ComponentProps } from "react";
-import { useLocale } from "next-intl";
-import { InternationalizationProvider } from "@astryxdesign/core/i18n";
+import { useSyncExternalStore } from "react";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { isRoundsMocked } from "@/mocks/domains";
 import { CONTAINER_WIDTHS, Container } from "@/ui/layout/Container";
@@ -22,13 +20,10 @@ const noopSubscribe = () => () => {};
 export function ExamLinkPage({
   code,
   screen = EXAM_LINK_SCREENS.SUMMARY,
-  componentMessages,
 }: {
   code: string;
   screen?: ExamLinkScreen;
-  componentMessages: ComponentProps<typeof InternationalizationProvider>["messages"];
 }) {
-  const locale = useLocale();
   const hydrated = useSyncExternalStore(
     noopSubscribe,
     () => true,
@@ -44,15 +39,11 @@ export function ExamLinkPage({
   ) : (
     <Live code={code} />
   );
-  return (
-    <InternationalizationProvider locale={locale} messages={componentMessages}>
-      {isTaking ? (
-        content
-      ) : (
-        <Container width={CONTAINER_WIDTHS.NARROW} className="py-8">
-          {content}
-        </Container>
-      )}
-    </InternationalizationProvider>
+  return isTaking ? (
+    content
+  ) : (
+    <Container width={CONTAINER_WIDTHS.NARROW} className="py-8">
+      {content}
+    </Container>
   );
 }

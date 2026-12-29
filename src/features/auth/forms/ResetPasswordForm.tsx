@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
+import { forgetCarriedEmail, useCarriedEmail } from "@/entities/auth/auth.carriedEmail";
 import { endSession } from "@/entities/auth/auth.session";
 import { AUTH_ERRORS } from "@/entities/auth/auth.constants";
 import { ApiError } from "@/shared/api/apiError";
@@ -18,10 +19,18 @@ import { AuthActionResult } from "./AuthActionResult";
 export function ResetPasswordForm() {
   const t = useTranslations("auth");
   const authMethods = useAuthMethods();
-  const [email, setEmail] = useState("");
+  const carriedEmail = useCarriedEmail();
+  const [typedEmail, setEmail] = useState<string | null>(null);
+  const email = typedEmail ?? carriedEmail;
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const reset = useMutation({ mutationFn: authApi.resetPassword, onSuccess: endSession });
+  const reset = useMutation({
+    mutationFn: authApi.resetPassword,
+    onSuccess: () => {
+      forgetCarriedEmail();
+      endSession();
+    },
+  });
 
   if (!authMethods.password) {
     return (
@@ -94,6 +103,10 @@ export function ResetPasswordForm() {
         isDisabled={!email.trim() || !code.trim() || !newPassword}
         className="w-full"
       />
+      {/* Here and not in the page's footer: the success card has its own way back to sign-in. */}
+      <AuthLink href={AUTH_ROUTES.login} className="self-center text-sm">
+        {t("common.backToLogin")}
+      </AuthLink>
     </form>
   );
 }
