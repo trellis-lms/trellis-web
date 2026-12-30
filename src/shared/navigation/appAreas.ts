@@ -280,6 +280,13 @@ export const APP_AREAS: readonly AreaDef[] = [
             mockDomain: MOCK_DOMAIN.CAPTION_SOURCES,
           },
           {
+            labelKey: "adminTranslation",
+            href: ADMIN_ROUTES.translation,
+            icon: "languages",
+            permission: PERMISSIONS.TRANSLATION_PROVIDER_MANAGE,
+            mockDomain: MOCK_DOMAIN.TRANSLATION_PROVIDERS,
+          },
+          {
             labelKey: "adminVideos",
             href: ADMIN_ROUTES.videos,
             icon: "clapperboard",

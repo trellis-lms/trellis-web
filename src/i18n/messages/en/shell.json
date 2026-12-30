@@ -58,6 +58,7 @@
     "adminOperations": "System operations",
     "adminProviders": "AI services & budgets",
     "adminCaptions": "Caption sources",
+    "adminTranslation": "AI translation",
     "adminRuns": "AI tasks",
     "adminQuestions": "Review questions",
     "adminDatasets": "Teaching materials",

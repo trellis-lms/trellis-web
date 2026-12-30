@@ -406,8 +406,15 @@
         "NOT_CONFIGURED": "Máy chủ chưa được cấu hình để dịch. Hãy thử lại sau.",
         "OUTPUT_INVALID": "Máy chủ chưa dịch được video này. Hãy thử lại sau.",
         "UPSTREAM_ERROR": "Dịch vụ dịch đang lỗi. Hãy thử lại sau ít phút."
+      },
+      "retryFrom": "Có thể thử lại từ {time}.",
+      "refused": {
+        "dailyLimit": "Bạn đã dùng hết số lượt dịch mới hôm nay. Có lại từ {time}; bản đã lưu vẫn xem được.",
+        "platformLimit": "Hệ thống đã hết lượt dịch mới hôm nay. Có lại từ {time}; bản đã lưu vẫn xem được.",
+        "tooLong": "Video này dài quá nên không dịch được (phụ đề hơn {max} ký tự)."
       }
-    }
+    },
+    "serverUnavailable": "Thiết bị này không tự dịch được và máy chủ hiện chưa dịch được, nên chỉ xem được các bản dịch đã lưu."
   },
   "saved": {
     "lessonLabel": "Bài học từ các câu bạn đã lưu",

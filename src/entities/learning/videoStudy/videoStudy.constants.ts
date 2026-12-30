@@ -43,6 +43,10 @@ export type FailureCode = (typeof FAILURE_CODES)[keyof typeof FAILURE_CODES];
 
 /** The person has had as many new videos transcribed today as one person may. */
 export const TRANSCRIPT_DAILY_LIMIT_CODE = "VIDEO_TRANSCRIPT_DAILY_LIMIT";
+/** Refusals of a new server translation; asking again changes nothing until they lift. */
+export const TRANSLATION_DAILY_LIMIT_CODE = "VIDEO_TRANSLATION_DAILY_LIMIT";
+export const TRANSLATION_PLATFORM_LIMIT_CODE = "VIDEO_TRANSLATION_PLATFORM_LIMIT";
+export const TRANSLATION_TOO_LONG_CODE = "VIDEO_TRANSLATION_TOO_LONG";
 export const TRANSCRIPT_REQUEST_ERROR_MESSAGES = {
   [TRANSCRIPT_DAILY_LIMIT_CODE]: "videoStudy.errors.dailyLimit",
 } as const;

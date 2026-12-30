@@ -1028,6 +1028,10 @@
       "notificationArchived": "Lưu trữ thông báo",
       "captionKeySaved": "Lưu khoá dịch vụ phụ đề",
       "captionKeyRemoved": "Xoá khoá dịch vụ phụ đề",
+      "translationKeySaved": "Lưu khóa AI dịch phụ đề",
+      "translationKeyRemoved": "Gỡ khóa AI dịch phụ đề",
+      "translationPolicyUpdated": "Đổi cài đặt AI dịch phụ đề",
+      "translationProviderTested": "Thử nhà cung cấp AI dịch",
       "captionPolicyUpdated": "Đổi cách lấy phụ đề",
       "failedTasksRetried": "Thử lại tác vụ bị lỗi",
       "displayDataRestored": "Khôi phục dữ liệu hiển thị",
@@ -1048,6 +1052,8 @@
       "roleGrant": "Vai trò",
       "captionKey": "Khoá dịch vụ phụ đề",
       "captionPolicy": "Nguồn phụ đề",
+      "translationKey": "Khóa AI dịch phụ đề",
+      "translationPolicy": "Cài đặt AI dịch phụ đề",
       "notification": "Thông báo",
       "teachingClass": "Lớp học",
       "classInvite": "Lời mời vào lớp",
@@ -1085,6 +1091,7 @@
       "DATA_EXPORT": "Xuất dữ liệu",
       "PLATFORM_ADMIN": "Quản trị nền tảng",
       "CAPTION_SOURCE_ACCESS": "Dùng nguồn phụ đề",
+      "TRANSLATION_PROVIDER_ACCESS": "Quản lý AI dịch phụ đề",
       "VIDEO_MODERATION": "Kiểm duyệt video",
       "WORKER_ACCESS": "Tiến trình nền truy cập"
     }

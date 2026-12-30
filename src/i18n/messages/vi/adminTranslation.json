@@ -1,0 +1,129 @@
+{
+  "title": "AI dịch phụ đề",
+  "description": "Chọn AI dịch phụ đề trên máy chủ, cho điện thoại và trình duyệt không tự dịch được. Thay đổi có hiệu lực trong khoảng một phút.",
+  "unavailable": {
+    "title": "Máy chủ đang chưa dịch được",
+    "description": "Chưa có nhà cung cấp nào vừa được bật vừa có khóa dùng được. Người dùng điện thoại chưa thể dịch."
+  },
+  "providersTitle": "Nhà cung cấp, theo thứ tự dùng",
+  "providersHint": "Dùng nhà cung cấp đang bật đứng đầu. Khi hết hạn mức hoặc lỗi thì chuyển sang nhà cung cấp kế tiếp.",
+  "provider": {
+    "states": {
+      "active": "Đang dùng",
+      "off": "Đang tắt",
+      "noKey": "Chưa có khóa",
+      "rejected": "Khóa bị từ chối"
+    },
+    "order": "Thứ tự {position}/{total}",
+    "moveUp": "Đưa {name} lên",
+    "moveDown": "Đưa {name} xuống",
+    "geminiNote": "Điều khoản của Google không cho dùng trong ứng dụng nhiều khả năng có người dưới 18 tuổi, và ở gói miễn phí Google được dùng văn bản gửi lên.",
+    "geminiTerms": "Xem điều khoản",
+    "endsWith": "Khóa kết thúc bằng {lastFour}",
+    "noKey": "Chưa lưu khóa.",
+    "savedMeta": "{author} lưu lúc {time}",
+    "unknownAuthor": "Tài khoản đã xóa",
+    "rejectedHint": "{name} từ chối khóa này hoặc tài khoản đã hết tiền. Hãy nhập khóa khác.",
+    "enter": "Nhập khóa",
+    "replace": "Thay khóa",
+    "remove": "Gỡ khóa",
+    "enterFor": "Nhập khóa {name}",
+    "replaceFor": "Thay khóa {name}",
+    "removeFor": "Gỡ khóa {name}",
+    "getKey": "Lấy khóa",
+    "enable": "Dùng nhà cung cấp này",
+    "model": "Mô hình",
+    "modelHint": "Mặc định: {model}",
+    "test": "Thử",
+    "testFor": "Thử {name}",
+    "outcomes": {
+      "OK": "Dùng được: khóa và mô hình đã trả lời.",
+      "KEY_REFUSED": "Khóa sai hoặc đã bị thu hồi.",
+      "QUOTA_EXHAUSTED": "Tài khoản hết tiền hoặc vượt hạn mức.",
+      "MODEL_UNKNOWN": "Nhà cung cấp không có mô hình tên này.",
+      "UNREACHABLE": "Không kết nối được tới nhà cung cấp. Thử lại sau.",
+      "FAILED": "Nhà cung cấp trả về lỗi. Thử lại sau."
+    },
+    "testErrors": {
+      "noKey": "Hãy lưu khóa trước.",
+      "tooMany": "Thử quá nhiều lần. Đợi một phút rồi thử lại.",
+      "invalid": "Kiểm tra lại tên mô hình.",
+      "failure": "Chưa thử được. Hãy thử lại."
+    },
+    "tokens": "Token hôm nay: {input} gửi đi, {output} nhận về"
+  },
+  "key": {
+    "enterTitle": "Nhập khóa {name}",
+    "replaceTitle": "Thay khóa {name}",
+    "field": "Khóa API của {name}",
+    "enterNote": "Sau khi lưu, trang chỉ hiện 4 ký tự cuối của khóa.",
+    "replaceNote": "Khóa cũ ngừng được dùng ngay khi lưu khóa mới. Chỉ hiện 4 ký tự cuối.",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "saved": "Đã lưu khóa {name}.",
+    "removed": "Đã gỡ khóa {name}.",
+    "removeTitle": "Gỡ khóa {name}?",
+    "removeDescription": "Nhà cung cấp này sẽ ngừng được dùng. Muốn dùng lại phải nhập khóa.",
+    "readOnly": "Bạn không có quyền đổi hoặc thử khóa.",
+    "errors": {
+      "forbidden": "Bạn không có quyền đổi khóa.",
+      "invalid": "Đây không giống một khóa. Hãy chép lại toàn bộ khóa, không có khoảng trắng.",
+      "failure": "Chưa lưu được. Hãy thử lại."
+    }
+  },
+  "limits": {
+    "title": "Giới hạn chống lạm dụng",
+    "today": "Bản dịch mới hôm nay: {used}/{total}",
+    "dailyRequestsPerUser": {
+      "label": "Mỗi người mỗi ngày",
+      "hint": "Số bản dịch mới một người được yêu cầu."
+    },
+    "dailyRequestsTotal": {
+      "label": "Toàn hệ thống mỗi ngày",
+      "hint": "Tổng số bản dịch mới của mọi người."
+    },
+    "maxTranscriptChars": {
+      "label": "Phụ đề dài nhất (ký tự)",
+      "hint": "Video dài hơn sẽ không được dịch."
+    },
+    "note": "Ngày tính lại lúc 00:00 UTC. Bản đã dịch vẫn đọc được và không dịch lại."
+  },
+  "conflict": {
+    "title": "Người khác vừa lưu thay đổi",
+    "description": "Tải cài đặt mới nhất rồi sửa lại. Thay đổi chưa lưu sẽ mất.",
+    "load": "Tải cài đặt mới nhất"
+  },
+  "errors": {
+    "forbidden": "Bạn không có quyền đổi cài đặt này.",
+    "conflict": "Người khác vừa lưu thay đổi.",
+    "invalid": "Kiểm tra tên mô hình và các giới hạn rồi lưu lại.",
+    "failure": "Chưa lưu. Thay đổi vẫn còn trên trang, hãy thử lại."
+  },
+  "unsaved": "Có thay đổi chưa lưu.",
+  "discard": "Bỏ thay đổi",
+  "save": "Lưu thay đổi",
+  "saved": "Đã lưu cài đặt AI dịch phụ đề.",
+  "load": {
+    "error": "Không tải được trang.",
+    "errorDescription": "Kiểm tra mạng rồi thử lại.",
+    "retry": "Thử lại",
+    "stale": "Chưa tải được số liệu mới nhất. Đang hiện dữ liệu đã tải trước."
+  },
+  "history": {
+    "title": "Lịch sử thay đổi",
+    "empty": "Chưa có thay đổi.",
+    "meta": "{author} · {time}",
+    "unknownAuthor": "Tài khoản đã xóa",
+    "error": "Không tải được lịch sử.",
+    "retry": "Thử lại",
+    "changes": {
+      "enabled": "Bật {name}",
+      "disabled": "Tắt {name}",
+      "moved": "Đưa {name} lên trước",
+      "model": "Đổi mô hình của {name}",
+      "limits": "Đổi giới hạn",
+      "keySaved": "Lưu khóa {name}",
+      "keyRemoved": "Gỡ khóa {name}"
+    }
+  }
+}

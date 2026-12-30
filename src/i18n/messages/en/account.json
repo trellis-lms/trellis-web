@@ -98,6 +98,14 @@
       "label": "Manage caption accounts",
       "description": "Connect, change and remove the paid accounts used for captions."
     },
+    "translationManage": {
+      "label": "Manage AI translation",
+      "description": "Choose the AI that translates subtitles, its order and daily limits."
+    },
+    "translationKeyManage": {
+      "label": "Manage AI translation keys",
+      "description": "Enter, change, remove and test the AI keys used for translation."
+    },
     "publicVideoModerate": {
       "label": "Moderate public videos",
       "description": "Hide videos from the public list and show them again."

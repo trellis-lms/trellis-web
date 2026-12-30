@@ -9,6 +9,7 @@ export const ADMIN_ROUTES = {
   signIn: "/admin/settings/sign-in",
   audit: "/admin/audit",
   captionSources: "/admin/caption-sources",
+  translation: "/admin/ai-translation",
   videos: "/admin/videos",
   examDevices: "/admin/exam-devices",
   feedback: "/admin/feedback",

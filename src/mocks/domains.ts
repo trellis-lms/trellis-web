@@ -15,6 +15,7 @@ export const MOCK_DOMAIN = {
   /** Question banks and exams. Mocked, they live in the sample store the class screens read. */
   ASSESSMENT: "assessment",
   CAPTION_SOURCES: "captionSources",
+  TRANSLATION_PROVIDERS: "translationProviders",
   /** Classes, invite codes and rosters. Mocked, they live in the sample store the class screens read. */
   CLASSES: "classes",
   /** A student's own practice sets. Mocked, they live in the sample store. */

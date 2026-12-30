@@ -422,7 +422,8 @@ export function StudyScreen({
         size="sm"
         variant="secondary"
         startIcon={Languages}
-        value={translationId}
+        // A choice that can no longer be made reads as none, not as an empty selector.
+        value={translation.isServerUnavailable && !translation.isStored ? NO_TRANSLATION : translationId}
         onChange={(value) => {
           setTranslationId(value);
           setBilingual(value !== NO_TRANSLATION);
@@ -603,11 +604,15 @@ export function StudyScreen({
             >
               <div className="flex flex-col gap-3 border-b border-border px-4 pt-3">
                 {languageSelectors}
+                {translation.isServerUnavailable ? (
+                  <p className="text-xs text-fg-muted">{t("translation.serverUnavailable")}</p>
+                ) : null}
                 {machineTarget !== undefined && !translation.isStored ? (
                   translation.isOnServer ? (
                     <ServerTranslationStatus
                       request={translation.server.data}
-                      isError={translation.server.isError || translation.retryServer.isError}
+                      readAt={translation.server.dataUpdatedAt}
+                      error={translation.retryServer.error ?? translation.server.error}
                       isRetrying={translation.retryServer.isPending}
                       onRetry={() => {
                         if (transcriptId)

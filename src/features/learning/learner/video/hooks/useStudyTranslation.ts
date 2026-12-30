@@ -7,6 +7,7 @@ import {
   useSaveTranslation,
   useServerTranslation,
   useStoredTranslation,
+  useVideoLearner,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
 import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
@@ -46,21 +47,22 @@ export function useStudyTranslation({
   const stored = useStoredTranslation(transcriptId, machineTarget, isStored);
   // Browsers without an on-device translator (Safari, every iOS browser, Firefox) ask the server,
   // which translates a backend transcript once for every learner.
-  const canTranslateOnServer = transcriptId !== undefined && !isCaptureTrack;
   const capabilities = useStudyCapabilities();
-  const isOnServer =
-    machineTarget !== undefined &&
-    !isStored &&
-    canTranslateOnServer &&
-    capabilities.isDetected &&
-    capabilities.translation === TRANSLATION_SOURCES.SERVER;
+  const serverTranslation = useVideoLearner().data?.serverTranslation;
+  const isBackendTrack = transcriptId !== undefined && !isCaptureTrack;
+  const needsServer =
+    isBackendTrack && capabilities.isDetected && capabilities.translation === TRANSLATION_SOURCES.SERVER;
+  // Said before anything is chosen, so nobody picks a translation that cannot be made.
+  const isServerUnavailable = needsServer && serverTranslation === false;
+  const canTranslateOnServer = isBackendTrack && serverTranslation !== false;
+  const isOnServer = machineTarget !== undefined && !isStored && needsServer && serverTranslation === true;
   const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
   const retryServer = useRetryServerTranslation();
   const saveTranslation = useSaveTranslation();
   const machine = useBrowserTranslation(
     segments,
     language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
-    isStored || isOnServer ? undefined : machineTarget,
+    isStored || needsServer ? undefined : machineTarget,
     (translated) => {
       // Only a backend transcript can be shared; listening mode's transcript stays in this browser.
       if (!transcriptId || !machineTarget || isCaptureTrack) return;
@@ -102,6 +104,7 @@ export function useStudyTranslation({
     retryServer,
     storedTargets,
     canTranslateOnServer,
+    isServerUnavailable,
     capabilities,
   };
 }

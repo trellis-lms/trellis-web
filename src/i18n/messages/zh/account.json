@@ -98,6 +98,14 @@
       "label": "管理字幕账户",
       "description": "连接、更换和移除用于获取字幕的付费账户。"
     },
+    "translationManage": {
+      "label": "管理 AI 字幕翻译",
+      "description": "选择翻译字幕的 AI、使用顺序和每日限额。"
+    },
+    "translationKeyManage": {
+      "label": "管理 AI 翻译密钥",
+      "description": "输入、更换、移除并测试用于翻译的 AI 密钥。"
+    },
     "publicVideoModerate": {
       "label": "管理公开视频",
       "description": "从公开列表中隐藏视频或重新显示。"
