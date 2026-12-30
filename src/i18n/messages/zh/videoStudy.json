@@ -27,7 +27,9 @@
       "dictation": "听写即时批改"
     },
     "languageLabel": "视频中的语言",
-    "requestError": "未能请求字幕。请稍后再试。"
+    "requestError": "未能请求字幕。请稍后再试。",
+    "alreadySaved": "这个视频已在你的视频库中。",
+    "openSaved": "打开"
   },
   "errors": {
     "empty": "请先粘贴 YouTube 链接或视频 ID。",
@@ -35,7 +37,9 @@
     "dailyLimit": "今天的新视频次数已用完，请在 00:00 UTC 后再试。"
   },
   "pending": {
-    "fetching": "正在获取字幕..."
+    "fetching": "正在获取字幕...",
+    "slow": "可能需要一点时间。可以在此等待，也可以稍后回来。",
+    "cancel": "取消"
   },
   "ready": {
     "title": "字幕已就绪",
@@ -43,7 +47,6 @@
     "translationLanguage": "翻译显示为",
     "noTranslation": "不显示翻译",
     "auto": "自动",
-    "autoNote": "自动生成的字幕可能有错误。",
     "open": "打开学习界面"
   },
   "recent": {

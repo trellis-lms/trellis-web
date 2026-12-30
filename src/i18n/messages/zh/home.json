@@ -149,5 +149,67 @@
       "signIn": "登录"
     },
     "note": "Trellis LMS 演示版。本网站上的班级、数据和学生均为示例数据。"
+  },
+  "phone": {
+    "lead": "点一下上方字幕里的单词。你自己的视频也可以这样学，支持 {count} 种语言。",
+    "stageLabel": "用电影里的一句话试一试",
+    "saveWord": "收藏单词",
+    "savedWord": "已收藏",
+    "preview": "这是预览。到这个视频里真正收藏",
+    "wordAria": "{word}：查看意思",
+    "linkLabel": "YouTube 链接",
+    "linkPlaceholder": "粘贴 YouTube 链接",
+    "submit": "学习这个视频",
+    "dock": "从视频学习",
+    "words": {
+      "could": "可不可以",
+      "i": "我",
+      "interest": "请你来点",
+      "some": "一些",
+      "peppermint": "薄荷",
+      "tea": "茶"
+    },
+    "modes": {
+      "title": "一句话，四种学法",
+      "label": "四种学法",
+      "listen": {
+        "title": "反复听",
+        "body": "单句循环，放慢到听清为止。",
+        "play": "以 {rate} 倍速听这句话",
+        "noSpeech": "此浏览器无法朗读这句话。"
+      },
+      "rebuild": {
+        "title": "默写",
+        "body": "按句子的顺序排列单词。",
+        "hint": "点击下面的单词",
+        "done": "整句正确",
+        "remove": "{word}：移除",
+        "wrong": "位置不对"
+      },
+      "flash": {
+        "title": "按时复习",
+        "body": "收藏的单词会在你快忘记时回来。",
+        "hint": "点击翻转卡片",
+        "example": "some peppermint tea"
+      },
+      "repeat": {
+        "title": "跟读",
+        "body": "录下自己的声音，和原声对比着听。",
+        "speaker": "原声",
+        "you": "你",
+        "note": "示意图。在学习页面里可以真正录音。"
+      }
+    },
+    "teach": {
+      "title": "带班教学？直接布置你选的视频",
+      "titleNoVideo": "带班教学？",
+      "invite": "邀请学生",
+      "inviteValue": "用邀请码",
+      "grading": "选择题部分",
+      "gradingValue": "自动批改",
+      "scores": "公布成绩",
+      "scoresValue": "由你决定时间",
+      "cta": "创建第一个班级"
+    }
   }
 }

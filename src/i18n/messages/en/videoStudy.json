@@ -27,7 +27,9 @@
       "dictation": "Dictation with feedback"
     },
     "languageLabel": "Language spoken in the video",
-    "requestError": "The captions could not be requested. Try again in a moment."
+    "requestError": "The captions could not be requested. Try again in a moment.",
+    "alreadySaved": "This video is already in your library.",
+    "openSaved": "Open it"
   },
   "errors": {
     "empty": "Paste a YouTube link or video id first.",
@@ -35,7 +37,9 @@
     "dailyLimit": "No new videos left for today. Try again after 00:00 UTC."
   },
   "pending": {
-    "fetching": "Getting captions..."
+    "fetching": "Getting captions...",
+    "slow": "This can take a minute. You can stay here or come back to it.",
+    "cancel": "Cancel"
   },
   "ready": {
     "title": "Captions are ready",
@@ -43,7 +47,6 @@
     "translationLanguage": "Show translation in",
     "noTranslation": "No translation",
     "auto": "auto",
-    "autoNote": "Auto-generated captions can contain mistakes.",
     "open": "Open study screen"
   },
   "recent": {

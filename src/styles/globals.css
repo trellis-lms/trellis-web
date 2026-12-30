@@ -58,6 +58,8 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-info: var(--info);
   --color-info-subtle: var(--info-subtle);
+  --color-scrim: var(--scrim);
+  --color-spotlight: var(--spotlight);
   --color-tint-amber: var(--tint-amber);
   --color-tint-mint: var(--tint-mint);
   --color-tint-rose: var(--tint-rose);
@@ -639,5 +641,37 @@
   dialog .astryx-layout-header + * {
     min-height: 0;
     overflow-y: auto;
+  }
+}
+
+/*
+ * The phone home page opens on a film that runs to the top of the screen, so the site header lies over
+ * it and scrolls away with it, in its dark-theme colours. The bar at the bottom needs room under the
+ * footer so that it never covers the last links.
+ */
+@media (width < 48rem) {
+  body:has([data-home-page]) {
+    & [data-site-header] {
+      position: absolute;
+      inset-inline: 0;
+      background: transparent;
+      border-color: transparent;
+
+      & > div:first-child {
+        color-scheme: dark;
+
+        & :is(.text-fg, .text-fg-muted) {
+          color: var(--on-overlay);
+        }
+      }
+
+      & > nav {
+        background: var(--surface);
+      }
+    }
+
+    & footer {
+      padding-bottom: 5rem;
+    }
   }
 }

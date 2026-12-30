@@ -11,6 +11,8 @@ import { endSession } from "@/entities/auth/auth.session";
 import { AUTH_ERRORS } from "@/entities/auth/auth.constants";
 import { ApiError } from "@/shared/api/apiError";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { takeReturnPath } from "@/shared/lib/returnPath";
+import { keepingRedirect, signInRedirect } from "../redirectTarget";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthLink } from "../components/AuthLink";
@@ -24,11 +26,13 @@ export function ResetPasswordForm() {
   const email = typedEmail ?? carriedEmail;
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [returnTo, setReturnTo] = useState<string | null>(null);
   const reset = useMutation({
     mutationFn: authApi.resetPassword,
     onSuccess: () => {
       forgetCarriedEmail();
       endSession();
+      setReturnTo(signInRedirect(takeReturnPath()));
     },
   });
 
@@ -54,7 +58,7 @@ export function ResetPasswordForm() {
         action={
           <Button
             variant="primary"
-            href={AUTH_ROUTES.login}
+            href={keepingRedirect(AUTH_ROUTES.login, returnTo)}
             label={t("common.backToLogin")}
             className="w-full"
           />

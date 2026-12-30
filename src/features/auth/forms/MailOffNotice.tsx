@@ -3,10 +3,17 @@
 import { useTranslations } from "next-intl";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { AuthLink } from "../components/AuthLink";
+import { keepingRedirect } from "../redirectTarget";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 
 /** What a screen that would send account mail shows while the server has no mail server. */
-export function MailOffNotice({ hasBackLink = false }: { hasBackLink?: boolean }) {
+export function MailOffNotice({
+  hasBackLink = false,
+  redirect = null,
+}: {
+  hasBackLink?: boolean;
+  redirect?: string | null;
+}) {
   const t = useTranslations("auth");
   return (
     <div className="flex flex-col gap-4">
@@ -14,8 +21,10 @@ export function MailOffNotice({ hasBackLink = false }: { hasBackLink?: boolean }
         <p className="font-semibold">{t("mailOff.title")}</p>
         <p className="mt-1">{t("mailOff.description")}</p>
       </div>
-      <GoogleSignInButton redirect={null} />
-      {hasBackLink ? <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink> : null}
+      <GoogleSignInButton redirect={redirect} />
+      {hasBackLink ? (
+        <AuthLink href={keepingRedirect(AUTH_ROUTES.login, redirect)}>{t("common.backToLogin")}</AuthLink>
+      ) : null}
     </div>
   );
 }

@@ -42,7 +42,7 @@ export function AppHeader({ isDemo }: { isDemo: boolean }) {
   const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
 
   return (
-    <header className="sticky top-0 z-sticky scroll-raise border-b border-border bg-surface">
+    <header data-site-header className="sticky top-0 z-sticky scroll-raise border-b border-border bg-surface">
       <Container className="flex h-16 items-center justify-between gap-3 lg:gap-4">
         {/* Brand and navigation on the left, controls on the right: the same split as the signed-in bar. */}
         <div className="flex min-w-0 items-center gap-3 self-stretch lg:gap-4">

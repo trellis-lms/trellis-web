@@ -149,5 +149,67 @@
       "signIn": "Đăng nhập"
     },
     "note": "Trellis LMS — bản demo. Lớp học, số liệu và học sinh trên trang này là dữ liệu mẫu."
+  },
+  "phone": {
+    "lead": "Chạm thử một từ trong phụ đề phía trên. Video của bạn cũng học được như vậy, với {count} ngôn ngữ.",
+    "stageLabel": "Thử ngay trên một câu trong phim",
+    "saveWord": "Lưu từ",
+    "savedWord": "Đã lưu",
+    "preview": "Đây là bản xem thử. Lưu thật trên video này",
+    "wordAria": "{word}: xem nghĩa",
+    "linkLabel": "Link YouTube",
+    "linkPlaceholder": "Dán link YouTube",
+    "submit": "Học video này",
+    "dock": "Học từ một video",
+    "words": {
+      "could": "có thể",
+      "i": "tôi",
+      "interest": "mời bạn dùng",
+      "some": "một chút",
+      "peppermint": "bạc hà",
+      "tea": "trà"
+    },
+    "modes": {
+      "title": "Một câu, bốn cách học",
+      "label": "Bốn cách học",
+      "listen": {
+        "title": "Nghe lại",
+        "body": "Lặp một câu, phát chậm đến khi rõ.",
+        "play": "Nghe câu này ở tốc độ {rate}×",
+        "noSpeech": "Trình duyệt này không đọc được câu thành tiếng."
+      },
+      "rebuild": {
+        "title": "Chép lại",
+        "body": "Sắp các từ theo câu trong phim.",
+        "hint": "Chạm các từ bên dưới",
+        "done": "Đúng cả câu",
+        "remove": "{word}: bỏ ra",
+        "wrong": "Sai chỗ"
+      },
+      "flash": {
+        "title": "Ôn đúng lúc",
+        "body": "Từ đã lưu quay lại khi bạn sắp quên.",
+        "hint": "Chạm để lật thẻ",
+        "example": "some peppermint tea"
+      },
+      "repeat": {
+        "title": "Nói theo",
+        "body": "Ghi âm rồi nghe hai giọng cạnh nhau.",
+        "speaker": "Người nói",
+        "you": "Bạn",
+        "note": "Hình minh họa. Bạn ghi âm thật ở màn hình học."
+      }
+    },
+    "teach": {
+      "title": "Dạy một lớp? Giao luôn video bạn chọn",
+      "titleNoVideo": "Dạy một lớp?",
+      "invite": "Mời học sinh",
+      "inviteValue": "Bằng mã mời",
+      "grading": "Phần trắc nghiệm",
+      "gradingValue": "Tự chấm",
+      "scores": "Công bố điểm",
+      "scoresValue": "Khi bạn sẵn sàng",
+      "cta": "Tạo lớp đầu tiên"
+    }
   }
 }

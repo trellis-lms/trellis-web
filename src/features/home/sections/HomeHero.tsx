@@ -10,7 +10,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { Container } from "@/ui/layout/Container";
 import { Icon } from "@astryxdesign/core/Icon";
 import { VideoFirstButton } from "../components/VideoFirstButton";
-import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { STUDY_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { HeroVisual } from "./HeroVisual";
 
 const ARROW_CLASSES = "transition-transform duration-normal ease-emphasized group-hover:translate-x-0.5";
@@ -24,7 +24,7 @@ export function HomeHero() {
         <article className="relative isolate overflow-hidden rounded-dialog border border-border bg-surface-warm px-5 py-14 text-center md:px-10 md:py-16 xl:py-20">
           <HeroVisual />
           <VStack gap={0} hAlign="center" className="relative z-dropdown mx-auto max-w-3xl">
-            <Text type="label" color="accent" className="animate-rise">
+            <Text type="label" color="accent" className="animate-settle">
               {t("badge")}
             </Text>
             <Heading level={1} type="display-1" weight="bold" textWrap="balance" className="mt-3 text-fg">
@@ -35,11 +35,11 @@ export function HomeHero() {
               type="body"
               size="lg"
               color="secondary"
-              className="mt-5 max-w-2xl animate-rise leading-relaxed stagger-2"
+              className="mt-5 max-w-2xl animate-settle leading-relaxed stagger-2"
             >
               {t("subtitle")}
             </Text>
-            <HStack gap={3} wrap="wrap" hAlign="center" className="mt-8 animate-rise stagger-3">
+            <HStack gap={3} wrap="wrap" hAlign="center" className="mt-8 animate-settle stagger-3">
               <VideoFirstButton
                 variant="primary"
                 size="lg"
@@ -80,21 +80,16 @@ const WORD_DELAYS = [
   "stagger-12",
 ];
 
-/** The headline arrives word by word. Text without spaces, as in Chinese, arrives as one piece. */
+/** The headline settles word by word, readable from the first paint. Text without spaces, as in Chinese, moves as one piece. */
 function RisingWords({ text }: { text: string }) {
   return text.split(" ").map((word, index) => (
     <Fragment key={`${index}-${word}`}>
-      <span className={cn("inline-block animate-pop-in", WORD_DELAYS[index] ?? WORD_DELAYS.at(-1))}>
+      <span className={cn("inline-block animate-settle", WORD_DELAYS[index] ?? WORD_DELAYS.at(-1))}>
         {word}
       </span>{" "}
     </Fragment>
   ));
 }
-
-/** Study languages a video can be in; "unknown" is not one a visitor can choose. */
-const STUDY_LANGUAGE_COUNT = Object.values(CONTENT_LANGUAGES).filter(
-  (language) => language !== CONTENT_LANGUAGES.UNKNOWN,
-).length;
 
 /** What a visitor gets, said plainly: no catalogue figures, nothing to count up. */
 const HERO_POINTS = [
@@ -106,13 +101,13 @@ const HERO_POINTS = [
 function HeroPoints() {
   const t = useTranslations("home.hero.points");
   return (
-    <ul className="mt-10 flex w-full max-w-3xl animate-rise flex-wrap justify-center gap-x-6 gap-y-3 border-t border-border pt-6 stagger-4">
+    <ul className="mt-10 flex w-full max-w-3xl animate-settle flex-wrap justify-center gap-x-6 gap-y-3 border-t border-border pt-6 stagger-4">
       {HERO_POINTS.map(({ key, icon }) => (
         <li key={key} className="flex items-center gap-2 text-sm font-medium text-fg-muted">
           <span className="grid size-7 place-items-center rounded-full bg-canvas text-fg-brand">
             <Icon icon={icon} size="sm" />
           </span>
-          {t(key, { count: STUDY_LANGUAGE_COUNT })}
+          {t(key, { count: STUDY_LANGUAGES.length })}
         </li>
       ))}
     </ul>

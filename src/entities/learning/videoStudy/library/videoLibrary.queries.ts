@@ -40,10 +40,11 @@ export function useLibraryVideos() {
 }
 
 /** One library entry; a 404 means the learner has not opened (or has removed) the video. */
-export function useLibraryVideo(videoId: string) {
+export function useLibraryVideo(videoId: string, isEnabled = true) {
   return useQuery({
     queryKey: videoLibraryKeys.detail(videoId),
     queryFn: ({ signal }) => videoLibraryApi.detail(videoId, signal),
+    enabled: isEnabled,
   });
 }
 

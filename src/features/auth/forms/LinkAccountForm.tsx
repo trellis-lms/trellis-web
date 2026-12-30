@@ -15,7 +15,7 @@ import { fieldError } from "@/shared/lib/formStatus";
 import { AuthAlert } from "../components/AuthAlert";
 import { AuthLink } from "../components/AuthLink";
 import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
-import { signInRedirect } from "../redirectTarget";
+import { keepingRedirect, signInRedirect } from "../redirectTarget";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 
 const PASSWORD_AUTOCOMPLETE = "current-password";
@@ -72,7 +72,7 @@ export function LinkAccountForm() {
   if (isSignedIn) return null;
 
   const back = (
-    <AuthLink href={AUTH_ROUTES.login} className="self-center text-sm">
+    <AuthLink href={keepingRedirect(AUTH_ROUTES.login, redirect)} className="self-center text-sm">
       {tAll("auth.common.backToLogin")}
     </AuthLink>
   );
