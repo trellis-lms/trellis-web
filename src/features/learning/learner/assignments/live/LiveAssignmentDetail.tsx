@@ -53,7 +53,7 @@ export function LiveAssignmentDetail({ roundId, from }: { roundId: string; from?
     );
   }
   return (
-    <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5">
+    <div className="flex w-full min-w-0 flex-col gap-5">
       {back}
       <Detail detail={assignment.data} />
     </div>

@@ -141,7 +141,8 @@
     "theirStatement": "Student chose: {answer}",
     "leftBlank": "The student left this one blank.",
     "keyAfterClose": "In an exam, the correct answers can only open after it closes.",
-    "keyAfterCloseOn": "In an exam, the correct answers can only open after it closes on {date}."
+    "keyAfterCloseOn": "In an exam, the correct answers can only open after it closes on {date}.",
+    "board": "Question board"
   },
   "paper": {
     "title": "Your paper",

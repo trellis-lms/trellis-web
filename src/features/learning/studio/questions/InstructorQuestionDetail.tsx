@@ -238,7 +238,7 @@ export function InstructorNewQuestion() {
       />
     );
   return (
-    <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-5">
+    <div className="flex w-full min-w-0 flex-col gap-5">
       <header>
         <Button size="sm" variant="ghost" label={t("back")} href={STUDIO_ROUTES.studioQuestionBank} />
         <TrailName name={t("createTitle")} />

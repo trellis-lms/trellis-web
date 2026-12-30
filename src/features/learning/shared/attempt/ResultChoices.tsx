@@ -1,5 +1,6 @@
 import { MathText } from "@/features/learning/shared/math/MathText";
 import { useTranslations } from "next-intl";
+import { cn } from "@/ui/lib/cn";
 import { Badge } from "@astryxdesign/core/Badge";
 
 /** An option of a released result: the student's pick, right or wrong, and a key the student missed. */
@@ -13,6 +14,8 @@ const CHOICE_TONES = {
 } as const;
 // Options are lettered A, B, C… in the order the student saw them on the exam page.
 const LETTER_A = 65;
+// Choices this short still read well side by side.
+const SHORT_CHOICE = 40;
 const choiceLetter = (index: number) => String.fromCharCode(LETTER_A + index);
 
 /**
@@ -34,7 +37,14 @@ export function ResultChoices({
 }) {
   const t = useTranslations("learnerRounds.result");
   return (
-    <ol className="space-y-2" aria-label={t("choices")}>
+    <ol
+      className={cn(
+        "grid gap-2",
+        choices.every((choice) => choice.text.length <= SHORT_CHOICE && !choice.text.includes("\n")) &&
+          "md:grid-cols-2",
+      )}
+      aria-label={t("choices")}
+    >
       {choices.map((choice, index) => {
         const chosen = chosenIds.includes(choice.id),
           isKey = keyIds?.includes(choice.id) ?? false;

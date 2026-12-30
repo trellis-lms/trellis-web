@@ -18,6 +18,11 @@ import { useAllPages } from "@/shared/hooks/useAllPages";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 
+const AUDIENCE_LABELS = {
+  [ROUND_AUDIENCES.CLASSES]: "wholeClasses",
+  [ROUND_AUDIENCES.STUDENTS]: "chosenStudents",
+  [ROUND_AUDIENCES.LINK]: "linkOnly",
+} as const;
 const SIDE_BY_SIDE = "horizontal" as const;
 const toggled = (values: string[], value: string, isOn: boolean) =>
   isOn ? [...new Set([...values, value])] : values.filter((item) => item !== value);
@@ -55,21 +60,35 @@ export function RoundAudienceFields({
   ];
 
   const isWithoutClasses = classes.isSuccess && !options.length;
+  if (isDisabled) {
+    const names =
+      form.audience === ROUND_AUDIENCES.CLASSES
+        ? options.filter((item) => form.classIds.includes(item.id)).map((item) => item.name)
+        : form.audience === ROUND_AUDIENCES.STUDENTS
+          ? form.studentIds.map((id) => knownStudents?.get(id) || tCommon("someone"))
+          : [];
+    return (
+      <dl className="min-w-0 space-y-1 text-sm">
+        <dt className="text-xs text-fg-muted">{t("audience")}</dt>
+        <dd className="font-medium">{t(AUDIENCE_LABELS[form.audience])}</dd>
+        {names.length ? <dd className="break-words">{names.join(", ")}</dd> : null}
+      </dl>
+    );
+  }
   return (
     <div className="space-y-4">
       <RadioList
         label={t("audience")}
         value={form.audience}
         orientation={SIDE_BY_SIDE}
-        isDisabled={isDisabled}
         onChange={(value) => {
           const audience = Object.values(ROUND_AUDIENCES).find((item) => item === value);
           if (audience) onChange({ audience });
         }}
       >
-        <RadioListItem value={ROUND_AUDIENCES.CLASSES} label={t("wholeClasses")} />
-        <RadioListItem value={ROUND_AUDIENCES.STUDENTS} label={t("chosenStudents")} />
-        <RadioListItem value={ROUND_AUDIENCES.LINK} label={t("linkOnly")} />
+        <RadioListItem value={ROUND_AUDIENCES.CLASSES} label={t(AUDIENCE_LABELS.CLASSES)} />
+        <RadioListItem value={ROUND_AUDIENCES.STUDENTS} label={t(AUDIENCE_LABELS.STUDENTS)} />
+        <RadioListItem value={ROUND_AUDIENCES.LINK} label={t(AUDIENCE_LABELS.LINK)} />
       </RadioList>
       {form.audience === ROUND_AUDIENCES.LINK ? (
         <p className="text-sm text-fg-muted">{t("linkOnlyNote")}</p>
@@ -90,7 +109,6 @@ export function RoundAudienceFields({
               key={item.id}
               label={item.name}
               value={form.classIds.includes(item.id)}
-              isDisabled={isDisabled}
               onChange={(isOn) => onChange({ classIds: toggled(form.classIds, item.id, isOn) })}
             />
           ))}
@@ -100,7 +118,6 @@ export function RoundAudienceFields({
           classes={loaded}
           studentIds={form.studentIds}
           knownStudents={knownStudents}
-          isDisabled={isDisabled}
           onChange={(studentIds) => onChange({ studentIds })}
         />
       )}
@@ -125,13 +142,11 @@ function StudentPicker({
   classes,
   studentIds,
   knownStudents,
-  isDisabled,
   onChange,
 }: {
   classes: readonly { id: string; name: string }[];
   studentIds: string[];
   knownStudents: ReadonlyMap<string, string> | undefined;
-  isDisabled: boolean;
   onChange: (ids: string[]) => void;
 }) {
   const t = useTranslations("examRounds.form"),
@@ -151,13 +166,10 @@ function StudentPicker({
         label={t("pickFrom")}
         placeholder={t("pickClass")}
         value={classId}
-        isDisabled={isDisabled}
         onChange={setClassId}
         options={classes.map((item) => ({ value: item.id, label: item.name }))}
       />
-      {classId ? (
-        <Members classId={classId} studentIds={studentIds} isDisabled={isDisabled} onToggle={toggle} />
-      ) : null}
+      {classId ? <Members classId={classId} studentIds={studentIds} onToggle={toggle} /> : null}
       {studentIds.length ? (
         <div className="space-y-2">
           <p className="text-sm text-fg-muted">{t("selected", { count: studentIds.length })}</p>
@@ -167,7 +179,6 @@ function StudentPicker({
                 <Button
                   variant="secondary"
                   size="sm"
-                  isDisabled={isDisabled}
                   label={t("removeStudent", { name: nameOf(id) })}
                   endContent={<Icon icon={X} size="xsm" />}
                   onClick={() => onChange(studentIds.filter((item) => item !== id))}
@@ -186,12 +197,10 @@ function StudentPicker({
 function Members({
   classId,
   studentIds,
-  isDisabled,
   onToggle,
 }: {
   classId: string;
   studentIds: string[];
-  isDisabled: boolean;
   onToggle: (id: string, name: string, isOn: boolean) => void;
 }) {
   const t = useTranslations("examRounds.form"),
@@ -212,7 +221,6 @@ function Members({
           key={member.studentId}
           label={member.name || tCommon("someone")}
           value={studentIds.includes(member.studentId)}
-          isDisabled={isDisabled}
           onChange={(isOn) => onToggle(member.studentId, member.name, isOn)}
         />
       ))}
