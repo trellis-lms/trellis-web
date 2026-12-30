@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Avatar } from "@astryxdesign/core/Avatar";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
 import {
   BookOpen,
@@ -14,6 +15,8 @@ import {
   ShieldCheck,
 } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
+import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
+import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { usePathname } from "@/i18n/navigation";
 import { useLogout } from "@/entities/auth/auth.queries";
@@ -34,6 +37,7 @@ const FeedbackDialog = dynamic(
 /** The guide walks the teaching or learning screens of the sample. */
 const GUIDED_ROUTES = [STUDIO_ROUTES.studioCohorts, LEARNING_ROUTES.myClasses];
 const MENU_ALIGNMENT = "end";
+const AVATAR_SIZE = 40;
 const MENU_DIVIDER = { type: "divider" } as const;
 const AREA_ICONS: Record<AreaId, LucideIcon> = {
   [AREA_IDS.LEARNER]: BookOpen,
@@ -58,19 +62,14 @@ export function AppAccountMenu({
   const tFeedback = useTranslations("feedback.send");
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const name = me?.displayName ?? t("nav.account");
-  const initials = name
-    .trim()
-    .split(/\s+/u)
-    .map((part) => part.charAt(0))
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 
   return (
     <>
       <DropdownMenu
         presentation="adaptive"
         alignment={MENU_ALIGNMENT}
+        // Titles the phone's sheet, which would otherwise repeat the button's "Open account menu".
+        aria-label={t("nav.account")}
         renderTrigger={(props) => (
           <button
             {...props}
@@ -78,8 +77,8 @@ export function AppAccountMenu({
             aria-label={t("accountMenu")}
             className="flex min-w-0 items-center gap-2 rounded-control p-1 text-left hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-brand"
           >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-sunken text-sm font-medium">
-              {initials}
+            <span aria-hidden className="shrink-0">
+              <Avatar name={name} size={AVATAR_SIZE} tooltip={false} />
             </span>
             <span className="hidden min-w-0 flex-col sm:flex">
               <span className="max-w-40 truncate text-sm font-semibold">{name}</span>
@@ -88,9 +87,15 @@ export function AppAccountMenu({
           </button>
         )}
         header={
-          <div className="max-w-xs space-y-1 border-b border-border p-4">
+          <div className="space-y-1 border-b border-border py-3 sm:max-w-xs sm:p-4">
             <p className="truncate font-semibold">{name}</p>
             <p className="truncate text-xs text-fg-muted">{me?.email}</p>
+          </div>
+        }
+        footer={
+          <div className="flex items-center justify-between gap-2 border-t border-border py-3 sm:px-4 md:hidden">
+            <LocaleSwitcher />
+            <ThemeToggle />
           </div>
         }
         items={[

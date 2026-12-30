@@ -389,6 +389,8 @@ export function ExamTextWorkspace({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <TrailName name={trailName} />
+      {/* The header names the exam in a field, which is no heading. */}
+      <h1 className="sr-only">{trailName}</h1>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-3 py-3 md:px-4">
         <Button
           isIconOnly

@@ -20,8 +20,7 @@ export function AuthMenu() {
   const tAuth = useTranslations("auth");
   const { signedIn, hydrated } = useSession();
   const me = useMe();
-  const logout = useLogout();
-  const router = useRouter();
+  const { logout, signOut } = useSiteSignOut();
 
   if (!hydrated) return <Skeleton className="h-8 w-24" />;
   if (!signedIn) {
@@ -56,40 +55,67 @@ export function AuthMenu() {
     );
   }
 
-  const onLogout = () => {
-    track({ type: EventType.LoggedOut });
-    logout.mutate(undefined, { onSettled: () => router.replace(SITE_ROUTES.home) });
-  };
-
   return (
     <div className="flex min-w-0 items-center gap-1">
-      <EnterAppButton className="hidden md:inline-flex" />
-      <LazyFeedbackButton isIconOnly />
+      <EnterAppButton />
+      {/* A phone row holds the way into the app only; the rest is in the menu. */}
+      <div className="hidden min-w-0 items-center gap-1 sm:flex">
+        <LazyFeedbackButton isIconOnly />
+        <Button
+          variant="ghost"
+          size="sm"
+          href={AUTH_ROUTES.account}
+          className="max-w-48 xl:max-w-28 2xl:max-w-48"
+          label={me.data?.displayName ?? t("account")}
+        />
+        <Button
+          variant="ghost"
+          size="sm"
+          isIconOnly
+          onClick={signOut}
+          isLoading={logout.isPending}
+          icon={<Icon icon={LogOut} size="sm" />}
+          label={t("signOut")}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** The signed-in actions the header has no room for on a phone, listed in its menu. */
+export function AuthMenuEntries() {
+  const t = useTranslations("common.nav");
+  const { signedIn } = useSession();
+  const { logout, signOut } = useSiteSignOut();
+  if (!signedIn) return null;
+  return (
+    <div className="mt-2 flex flex-col items-start gap-1 sm:hidden">
       <Button
         variant="ghost"
         size="sm"
-        isIconOnly
-        className="sm:hidden"
         href={AUTH_ROUTES.account}
         icon={<Icon icon={CircleUserRound} size="sm" />}
         label={t("account")}
       />
+      <LazyFeedbackButton />
       <Button
         variant="ghost"
         size="sm"
-        href={AUTH_ROUTES.account}
-        className="hidden max-w-28 sm:inline-flex sm:max-w-48 xl:max-w-28 2xl:max-w-48"
-        label={me.data?.displayName ?? t("account")}
-      />
-      <Button
-        variant="ghost"
-        size="sm"
-        isIconOnly
-        onClick={onLogout}
+        onClick={signOut}
         isLoading={logout.isPending}
         icon={<Icon icon={LogOut} size="sm" />}
         label={t("signOut")}
       />
     </div>
   );
+}
+
+function useSiteSignOut() {
+  const logout = useLogout();
+  const router = useRouter();
+  const signOut = () => {
+    track({ type: EventType.LoggedOut });
+    logout.mutate(undefined, { onSettled: () => router.replace(SITE_ROUTES.home) });
+  };
+  return { logout, signOut };
 }

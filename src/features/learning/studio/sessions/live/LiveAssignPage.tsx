@@ -57,13 +57,21 @@ export function LiveAssignPage({ assessmentId, classId }: { assessmentId?: strin
     );
   if (!examId)
     return (
-      <EmptyState
-        title={t("form.noExams")}
-        description={t("form.noExamsNote")}
-        actions={
-          <Button variant="primary" label={t("form.compose")} href={STUDIO_ROUTES.studioAssessmentFromText} />
-        }
-      />
+      <>
+        {/* The empty state has a title of its own, which is not the page's name. */}
+        <h1 className="sr-only">{t("form.title")}</h1>
+        <EmptyState
+          title={t("form.noExams")}
+          description={t("form.noExamsNote")}
+          actions={
+            <Button
+              variant="primary"
+              label={t("form.compose")}
+              href={STUDIO_ROUTES.studioAssessmentFromText}
+            />
+          }
+        />
+      </>
     );
   return (
     <AssignForm

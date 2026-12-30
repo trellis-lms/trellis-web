@@ -18,6 +18,7 @@ export {
   Award,
   BarChart3,
   Bell,
+  Captions,
   Bold,
   Bookmark,
   BookmarkCheck,

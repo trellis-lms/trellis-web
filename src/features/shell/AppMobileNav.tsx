@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { MobileNav } from "@astryxdesign/core/MobileNav";
 import type { AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
+import { MenuDrawer } from "@/ui/layout/MenuDrawer";
 import { NavGroups } from "./NavGroups";
 
 /** The sidebar's entries as a panel, for screens without the sidebar. It closes on navigation. */
@@ -20,18 +20,12 @@ export function AppMobileNav({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("shell");
+  const title = t(`areas.${area}`);
   return (
-    <MobileNav
-      id={id}
-      isOpen={isOpen}
-      onOpenChange={onOpenChange}
-      label={t("navLabel")}
-      header={t("navLabel")}
-      side="end"
-    >
-      <nav aria-label={t("navLabel")} className="flex flex-col gap-4">
+    <MenuDrawer id={id} title={title} isOpen={isOpen} onOpenChange={onOpenChange}>
+      <nav aria-label={title} className="flex flex-col gap-4">
         <NavGroups area={area} groups={groups} onNavigate={() => onOpenChange(false)} />
       </nav>
-    </MobileNav>
+    </MenuDrawer>
   );
 }

@@ -2,11 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import { GraduationCap, PanelLeftClose, PanelLeftOpen } from "@/ui/icons/lucide";
-import { Link } from "@/i18n/navigation";
-import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
+import { PanelLeftClose, PanelLeftOpen } from "@/ui/icons/lucide";
 import type { AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { cn } from "@/ui/lib/cn";
+import { BrandLink } from "./BrandLink";
 import { NavGroups } from "./NavGroups";
 
 /**
@@ -38,12 +37,7 @@ export function AppSidebar({
           isCollapsed && "flex-col gap-2 px-2 py-2.5",
         )}
       >
-        <Link href={SITE_ROUTES.home} className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-control bg-brand text-on-brand">
-            <Icon icon={GraduationCap} size="md" />
-          </span>
-          {isCollapsed ? null : <span className="truncate text-lg font-semibold text-fg">{t("brand")}</span>}
-        </Link>
+        <BrandLink nameClassName={isCollapsed ? "sr-only" : undefined} />
         <button
           type="button"
           onClick={onToggle}
@@ -58,7 +52,7 @@ export function AppSidebar({
         </button>
       </div>
       <nav
-        aria-label={t("navLabel")}
+        aria-label={t(`areas.${area}`)}
         className={cn("flex min-h-0 flex-1 flex-col gap-3 py-3", isCollapsed ? "px-2" : "px-3")}
       >
         <NavGroups area={area} groups={groups} isCollapsed={isCollapsed} />
