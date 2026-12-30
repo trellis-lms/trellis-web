@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import {
   BookOpen,
   CircleHelp,
@@ -39,6 +40,11 @@ const FeedbackDialog = dynamic(
 const GUIDED_ROUTES = [STUDIO_ROUTES.studioCohorts, LEARNING_ROUTES.myClasses];
 const MENU_ALIGNMENT = "end";
 const AVATAR_SIZE = 40;
+// Below the width where the header drops language and theme, the menu carries them and is a sheet for
+// any pointer: a popover hanging under the header runs off a short window.
+const NARROW_QUERY = "(max-width: 767px)";
+// On wider screens the longest menu has to show all its rows: the default cap is 300px.
+const MENU_MAX_HEIGHT = 640;
 const MENU_DIVIDER = { type: "divider" } as const;
 const AREA_ICONS: Record<AreaId, LucideIcon> = {
   [AREA_IDS.LEARNER]: BookOpen,
@@ -64,12 +70,14 @@ export function AppAccountMenu({
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const teaching = useStartTeachingEntry(() => navigate(STUDIO_ROUTES.studioHome));
   const name = me?.displayName ?? t("nav.account");
+  const isNarrow = useMediaQuery(NARROW_QUERY);
 
   return (
     <>
       <DropdownMenu
-        presentation="adaptive"
+        presentation={isNarrow ? "bottom-sheet" : "adaptive"}
         alignment={MENU_ALIGNMENT}
+        menuMaxHeight={MENU_MAX_HEIGHT}
         // Titles the phone's sheet, which would otherwise repeat the button's "Open account menu".
         aria-label={t("nav.account")}
         renderTrigger={(props) => (
