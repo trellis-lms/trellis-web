@@ -261,7 +261,8 @@
       "byHand": "AI translation is not set up on the server, so there are no suggested words. Add them by hand.",
       "failed": "Suggested words could not be loaded.",
       "retry": "Try again"
-    }
+    },
+    "ownLanguage": "This video has no {asked} captions, so the lesson uses its {spoken} captions."
   },
   "errors": {
     "notFound": "This lesson or class no longer exists.",

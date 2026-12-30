@@ -3,6 +3,7 @@ import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 import { VIDEO_STUDY_QUERY, VIDEO_STUDY_VIEWS } from "@/shared/constants/routes/videoStudy.routes";
 import { VideoStudyPage } from "@/features/learning/learner/video/pages/VideoStudyPage";
+import { MISSING_LANGUAGE_QUERY } from "@/features/learning/learner/video/translation/translation.constants";
 
 const MS_PER_SECOND = 1000;
 
@@ -43,6 +44,7 @@ export default async function VideoStudyRoute({ params, searchParams }: PageProp
       initialTrackId={firstValue(query[VIDEO_STUDY_QUERY.TRACK])}
       initialTranslationId={firstValue(query[VIDEO_STUDY_QUERY.TRANSLATION])}
       startMs={startMs}
+      missingLanguage={firstValue(query[MISSING_LANGUAGE_QUERY])}
       view={view}
       stressCount={stressCount}
     />

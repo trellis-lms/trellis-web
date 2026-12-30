@@ -48,6 +48,16 @@ export function toContentLanguage(code: string): ContentLanguage {
   return Object.values(CONTENT_LANGUAGES).find((language) => language === base) ?? CONTENT_LANGUAGES.UNKNOWN;
 }
 
+/**
+ * The language of a track's lines: the app's own code, or the captions' base tag for a language it
+ * has none for, so they are still translated, saved and kept under what they are.
+ */
+export function trackLanguageTag(track: CaptionTrack | undefined): string {
+  if (!track) return CONTENT_LANGUAGES.UNKNOWN;
+  if (track.language !== CONTENT_LANGUAGES.UNKNOWN || !track.sourceTag) return track.language;
+  return track.sourceTag.toLowerCase().split("-")[0] ?? CONTENT_LANGUAGES.UNKNOWN;
+}
+
 export function transcriptStatusOf(response: TranscriptResponse): TranscriptStatus {
   return STATUSES[response.status];
 }

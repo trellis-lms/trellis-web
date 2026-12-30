@@ -8,10 +8,8 @@ import {
   toTranscriptView,
   transcriptStatusOf,
 } from "@/entities/learning/videoStudy/videoStudy.mapping";
-import {
-  useRequestVideoTranscript,
-  useVideoTranscript,
-} from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useRequestVideoTranscript } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useStudiedTranscript } from "@/entities/learning/videoStudy/videoStudy.studied";
 import type { CaptureLanguage } from "../capture/capture.constants";
 
 export type CaptionRequest = {
@@ -45,7 +43,7 @@ export function useCaptionRequest() {
   const resumed = first?.isOpened ? undefined : first;
   /** Asked for by a press on this visit: only then may the study screen open by itself. */
   const [isAskedHere, setIsAskedHere] = useState(false);
-  const transcript = useVideoTranscript(current?.transcriptId);
+  const transcript = useStudiedTranscript(current?.transcriptId);
   const response = current ? transcript.data : undefined;
   const status = response ? transcriptStatusOf(response) : undefined;
   const error = request.error ?? (current ? transcript.error : null);
@@ -87,5 +85,9 @@ export function useCaptionRequest() {
     failure: response && status === TRANSCRIPT_STATUSES.FAILED ? failureCodeOf(response) : undefined,
     readyVideo: response && status === TRANSCRIPT_STATUSES.READY ? toTranscriptView(response) : undefined,
     error,
+    /** The transcript to open: of the video's own captions when it has none in the asked language. */
+    transcriptId: response?.id,
+    /** The asked language, only when the video has no captions in it. */
+    missingLanguage: current && transcript.isFallback ? current.language : undefined,
   };
 }

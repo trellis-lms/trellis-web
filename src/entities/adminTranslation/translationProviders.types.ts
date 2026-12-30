@@ -43,9 +43,16 @@ export type TranslationProviderStatus = {
   outputTokensToday: number;
 };
 
+/** A provider this build does not know: not shown, and saved back as it was, where it was. */
+export type UnknownTranslationSetting = {
+  position: number;
+  setting: Schemas["SaveTranslationProvidersRequest"]["providers"][number];
+};
+
 export type TranslationProvidersModel = {
   version: number;
   settings: TranslationProviderSetting[];
+  unknownSettings: UnknownTranslationSetting[];
   providers: TranslationProviderStatus[];
   limits: TranslationLimits;
   requestsToday: number;
@@ -55,6 +62,7 @@ export type TranslationProvidersModel = {
 export type TranslationPolicySave = {
   expectedVersion: number;
   settings: TranslationProviderSetting[];
+  unknownSettings: UnknownTranslationSetting[];
   limits: TranslationLimits;
 };
 /** `key: null` removes the saved key. */

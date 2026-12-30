@@ -127,7 +127,12 @@ function TranslationSettingsForm({ model }: { model: TranslationProvidersModel }
   function apply() {
     if (!edited) return;
     save.mutate(
-      { expectedVersion: edited.version, settings: edited.settings, limits: edited.limits },
+      {
+        expectedVersion: edited.version,
+        settings: edited.settings,
+        unknownSettings: model.unknownSettings,
+        limits: edited.limits,
+      },
       {
         onSuccess: () => {
           setEdited(null);

@@ -10,10 +10,8 @@ import {
   TRANSCRIPT_STATUSES,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { failureCodeOf, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
-import {
-  useRequestVideoTranscript,
-  useVideoTranscript,
-} from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useRequestVideoTranscript } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useStudiedTranscript } from "@/entities/learning/videoStudy/videoStudy.studied";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { useMutationFeedback } from "@/shared/hooks/useMutationFeedback";
 import { RefreshCw } from "@/ui/icons/lucide";
@@ -45,8 +43,8 @@ export function ReloadTranscriptButton({ videoId, language, onReady }: ReloadTra
       }),
   });
   const needsComputer = needsHostedCaptions(useStudyCapabilities());
-  const transcriptId = request.data?.id;
-  const transcript = useVideoTranscript(transcriptId);
+  const transcript = useStudiedTranscript(request.data?.id);
+  const transcriptId = transcript.data?.id;
   const status = transcript.data ? transcriptStatusOf(transcript.data) : undefined;
   const isWorking = request.isPending || status === TRANSCRIPT_STATUSES.PENDING;
 

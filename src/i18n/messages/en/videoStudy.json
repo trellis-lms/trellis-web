@@ -466,5 +466,11 @@
     "kept": "You missed this sentence, so it stays for review. You can turn off automatic sentence cards in the review settings.",
     "saveFailed": "That change to the sentence could not be saved. Please try again."
   },
-  "untitled": "Untitled video"
+  "untitled": "Untitled video",
+  "missingLanguage": {
+    "translated": "This video is in {spoken}. You study the {spoken} lines with a {asked} translation.",
+    "untranslated": "This video is in {spoken}. You study the {spoken} lines; the {asked} translation is not available right now.",
+    "original": "This video is in {spoken}. It has no {asked} captions, so you study the {spoken} lines.",
+    "dismiss": "Dismiss"
+  }
 }
