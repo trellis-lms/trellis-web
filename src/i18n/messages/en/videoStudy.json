@@ -415,18 +415,19 @@
       "requestError": "The translation request could not be sent. Try again.",
       "retry": "Try again",
       "failed": {
-        "NOT_CONFIGURED": "The server is not set up to translate yet. Try again later.",
-        "OUTPUT_INVALID": "The server could not translate this video. Try again later.",
-        "UPSTREAM_ERROR": "The translation service is failing. Try again in a few minutes."
+        "OUTPUT_INVALID": "The server could not translate this video. Try again later."
       },
       "retryFrom": "You can try again from {time}.",
       "refused": {
         "dailyLimit": "You have used all your new translations for today. More from {time}; saved translations still work.",
-        "platformLimit": "Today's limit for new translations has been reached for everyone. More from {time}; saved translations still work.",
         "tooLong": "This video is too long to translate (over {max} characters of subtitles)."
       }
     },
-    "serverUnavailable": "This device cannot translate by itself and translation on the server is not available yet, so only translations already saved can be shown."
+    "unavailable": {
+      "phoneTitle": "Translation on phones is still being improved",
+      "browserTitle": "Translation in this browser is still being improved",
+      "text": "This video cannot be translated yet. For the best experience, open Trellis in Chrome on a computer. You can still read the original lines and saved translations."
+    }
   },
   "saved": {
     "lessonLabel": "Lesson from your saved sentences",

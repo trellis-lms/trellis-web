@@ -14,6 +14,8 @@ import { ApiError } from "@/shared/api/apiError";
 import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { RefreshCw } from "@/ui/icons/lucide";
 import { TypingDots } from "../capture/LiveFeedback";
+import { TranslationUnavailableNotice } from "./TranslationUnavailableNotice";
+import { isServiceUnavailable } from "./translationUnavailable";
 
 export type ServerTranslationStatusProps = {
   request: TranslationRequestResponse | undefined;
@@ -24,15 +26,16 @@ export type ServerTranslationStatusProps = {
   onRetry: () => void;
 };
 
-/** What a refusal to translate says, or undefined for a fault that asking again may get past. */
+type RefusalBody = { resetsAt?: string; maxCharacters?: number } | undefined;
+
+/** What a refusal the person can act on says, or undefined for anything else. */
 function useRefusalMessage(error: unknown): string | undefined {
   const t = useTranslations("videoStudy.translation.serverStatus.refused");
   const locale = useLocale();
   if (!ApiError.is(error)) return undefined;
-  const body = error.body as { resetsAt?: string; maxCharacters?: number } | undefined;
+  const body = error.body as RefusalBody;
   const time = body?.resetsAt ? formatDateTime(body.resetsAt, locale) : "";
   if (ApiError.is(error, TRANSLATION_DAILY_LIMIT_CODE)) return t("dailyLimit", { time });
-  if (ApiError.is(error, TRANSLATION_PLATFORM_LIMIT_CODE)) return t("platformLimit", { time });
   if (ApiError.is(error, TRANSLATION_TOO_LONG_CODE))
     return t("tooLong", { max: formatNumber(body?.maxCharacters ?? 0, locale) });
   return undefined;
@@ -58,30 +61,42 @@ export function ServerTranslationStatus({
       </p>
     );
   }
+  // The platform's limit ends at a set time, so there is nothing to press before it.
+  const isPlatformLimit = ApiError.is(error, TRANSLATION_PLATFORM_LIMIT_CODE);
+  const retryAt = isPlatformLimit ? (error.body as RefusalBody)?.resetsAt : request?.retryAt;
+  const isPaused = retryAt !== undefined && Date.parse(retryAt) > readAt;
+  const retryFrom = isPaused ? t("retryFrom", { time: formatDateTime(retryAt, locale) }) : undefined;
+  const retry = (
+    <span className="shrink-0">
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={<Icon icon={RefreshCw} size="sm" />}
+        label={t("retry")}
+        isLoading={isRetrying}
+        isDisabled={isPaused}
+        onClick={onRetry}
+      />
+    </span>
+  );
+  if (isServiceUnavailable(request, error)) {
+    return (
+      <TranslationUnavailableNotice>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-fg-muted">{retryFrom}</p>
+          {isPlatformLimit ? null : retry}
+        </div>
+      </TranslationUnavailableNotice>
+    );
+  }
   if (failureCode !== undefined || error) {
-    const retryAt = request?.retryAt;
-    const isPaused = retryAt !== undefined && Date.parse(retryAt) > readAt;
     return (
       <div className="flex items-center justify-between gap-3">
         <p role="alert" className="text-xs text-danger">
-          {failureCode ? t(`failed.${failureCode}`) : t("requestError")}
-          {isPaused ? (
-            <span className="block text-fg-muted">
-              {t("retryFrom", { time: formatDateTime(retryAt, locale) })}
-            </span>
-          ) : null}
+          {failureCode ? t("failed.OUTPUT_INVALID") : t("requestError")}
+          {retryFrom ? <span className="block text-fg-muted">{retryFrom}</span> : null}
         </p>
-        <span className="shrink-0">
-          <Button
-            variant="secondary"
-            size="sm"
-            icon={<Icon icon={RefreshCw} size="sm" />}
-            label={t("retry")}
-            isLoading={isRetrying}
-            isDisabled={isPaused}
-            onClick={onRetry}
-          />
-        </span>
+        {retry}
       </div>
     );
   }

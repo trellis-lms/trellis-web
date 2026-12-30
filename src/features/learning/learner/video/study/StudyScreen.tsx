@@ -75,6 +75,7 @@ import { formatMs } from "../shared/video.format";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { MissingLanguageNotice } from "../translation/MissingLanguageNotice";
 import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
+import { TranslationUnavailableNotice } from "../translation/TranslationUnavailableNotice";
 import { machineTranslationTarget } from "../translation/translation.constants";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
 import { HistoryTab } from "./HistoryTab";
@@ -618,8 +619,8 @@ export function StudyScreen({
                     translation={translation}
                   />
                 ) : null}
-                {translation.isServerUnavailable ? (
-                  <p className="text-xs text-fg-muted">{t("translation.serverUnavailable")}</p>
+                {translation.isServerUnavailable && !translation.isStored ? (
+                  <TranslationUnavailableNotice />
                 ) : null}
                 {machineTarget !== undefined && !translation.isStored ? (
                   translation.isOnServer ? (

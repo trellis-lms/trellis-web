@@ -415,18 +415,19 @@
       "requestError": "无法发送翻译请求。请重试。",
       "retry": "重试",
       "failed": {
-        "NOT_CONFIGURED": "服务器尚未配置翻译。请稍后再试。",
-        "OUTPUT_INVALID": "服务器暂时无法翻译此视频。请稍后再试。",
-        "UPSTREAM_ERROR": "翻译服务出错。请几分钟后再试。"
+        "OUTPUT_INVALID": "服务器暂时无法翻译此视频。请稍后再试。"
       },
       "retryFrom": "{time} 之后可以重试。",
       "refused": {
         "dailyLimit": "你今天的新翻译次数已用完。{time} 起恢复，已保存的译文仍可查看。",
-        "platformLimit": "今天全平台的新翻译额度已用完。{time} 起恢复，已保存的译文仍可查看。",
         "tooLong": "此视频过长，无法翻译（字幕超过 {max} 个字符）。"
       }
     },
-    "serverUnavailable": "此设备无法自行翻译，服务器翻译暂不可用，因此只能显示已保存的译文。"
+    "unavailable": {
+      "phoneTitle": "手机上的翻译功能仍在完善中",
+      "browserTitle": "此浏览器上的翻译功能仍在完善中",
+      "text": "暂时无法翻译此视频。为获得最佳体验，请在电脑上用 Chrome 打开 Trellis。你仍可查看原文台词和已保存的译文。"
+    }
   },
   "saved": {
     "lessonLabel": "由你保存的句子组成的课程",

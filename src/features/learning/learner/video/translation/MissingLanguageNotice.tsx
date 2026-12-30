@@ -9,6 +9,7 @@ import { X } from "@/ui/icons/lucide";
 import { isCaptureLanguage } from "../capture/capture.constants";
 import type { useStudyTranslation } from "../hooks/useStudyTranslation";
 import { TRANSLATION_STATUSES, type TranslationStatus } from "./translation.constants";
+import { isServiceUnavailable } from "./translationUnavailable";
 
 const DEVICE_REFUSALS: readonly TranslationStatus[] = [
   TRANSLATION_STATUSES.UNSUPPORTED,
@@ -22,10 +23,13 @@ function messageKeyOf(asked: string, translation: ReturnType<typeof useStudyTran
   const { machineTarget, isStored, isOnServer, server, retryServer, isServerUnavailable } = translation;
   if (machineTarget !== asked) return "original";
   if (isStored) return "translated";
+  const error = retryServer.error ?? server.error;
+  // The notice below then says why there is no translation, so this one only says what is studied.
+  if (isServerUnavailable || (isOnServer && isServiceUnavailable(server.data, error))) return "original";
   const isRefused = isOnServer
-    ? Boolean(server.error ?? retryServer.error) || server.data?.status === BACKEND_TRANSCRIPT_STATUSES.FAILED
+    ? Boolean(error) || server.data?.status === BACKEND_TRANSCRIPT_STATUSES.FAILED
     : DEVICE_REFUSALS.includes(translation.machine.status);
-  return isServerUnavailable || isRefused ? "untranslated" : "translated";
+  return isRefused ? "untranslated" : "translated";
 }
 
 export type MissingLanguageNoticeProps = {
