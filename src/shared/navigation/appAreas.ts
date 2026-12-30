@@ -213,7 +213,12 @@ export const APP_AREAS: readonly AreaDef[] = [
             icon: "clapperboard",
             matchDescendants: true,
           },
-          { labelKey: "learners", href: STUDIO_ROUTES.studioLearners, icon: "users", matchDescendants: true },
+          {
+            labelKey: "learners",
+            href: STUDIO_ROUTES.studioLearners,
+            icon: "graduationCap",
+            matchDescendants: true,
+          },
         ],
       },
       {
@@ -270,7 +275,7 @@ export const APP_AREAS: readonly AreaDef[] = [
           {
             labelKey: "adminCaptions",
             href: ADMIN_ROUTES.captionSources,
-            icon: "clapperboard",
+            icon: "captions",
             permission: PERMISSIONS.CAPTION_SOURCE_MANAGE,
             mockDomain: MOCK_DOMAIN.CAPTION_SOURCES,
           },

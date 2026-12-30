@@ -213,7 +213,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
           <Avatar name={learner.name} size="md" />
           <div className="min-w-0 flex-1">
             <p className="flex min-w-0 flex-wrap items-center gap-2">
-              <span className="text-lg font-semibold break-words">{learner.name}</span>
+              <h1 className="text-lg font-semibold break-words">{learner.name}</h1>
               <ParticipantViaBadge via={learner.via} />
             </p>
           </div>
