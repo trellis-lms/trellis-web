@@ -425,6 +425,7 @@ export function StudyScreen({
         // A choice that can no longer be made reads as none, not as an empty selector.
         value={translation.isServerUnavailable && !translation.isStored ? NO_TRANSLATION : translationId}
         onChange={(value) => {
+          translation.prepareChoice(value);
           setTranslationId(value);
           setBilingual(value !== NO_TRANSLATION);
         }}
@@ -620,7 +621,11 @@ export function StudyScreen({
                       }}
                     />
                   ) : (
-                    <TranslationStatusLine translation={translation.machine} total={segments.length} />
+                    <TranslationStatusLine
+                      translation={translation.machine}
+                      total={segments.length}
+                      onTranslateOnServer={translation.serverInstead}
+                    />
                   )
                 ) : null}
                 <TabList

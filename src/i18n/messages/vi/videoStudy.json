@@ -395,10 +395,19 @@
       "translating": "Đang dịch {done}/{total} câu",
       "unsupported": "Trình duyệt này không dịch được. Hãy dùng Chrome 138 trở lên trên máy tính.",
       "unavailable": "Trình duyệt chưa dịch được cặp ngôn ngữ này.",
-      "failed": "Dịch không thành công. Chọn lại ngôn ngữ để thử lại.",
-      "needsDownload": "Chrome cần tải gói ngôn ngữ này một lần (gói được giữ lại trên máy)."
+      "failed": "Dịch trên máy này không thành công.",
+      "noAnswer": "Bộ dịch của trình duyệt này không phản hồi.",
+      "needsDownload": "Máy này chưa có gói ngôn ngữ cần dùng."
     },
     "download": "Tải gói dịch",
+    "downloadingLive": "Đang tải gói ngôn ngữ. Bản dịch sẽ hiện khi tải xong.",
+    "retry": "Thử lại",
+    "translateOnServer": "Dịch bằng máy chủ",
+    "dialog": {
+      "title": "Tải gói dịch?",
+      "body": "Chrome sẽ tải gói ngôn ngữ cho cặp ngôn ngữ này. Chỉ tải một lần, gói được giữ trên máy tính này và việc dịch diễn ra ngay trên máy.",
+      "notNow": "Để sau"
+    },
     "saved": "Đã có bản dịch lưu sẵn",
     "server": "Dịch trên máy chủ",
     "serverStatus": {

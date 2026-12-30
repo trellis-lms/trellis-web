@@ -10,7 +10,7 @@ import {
   type TranslationStatus,
 } from "./translation.constants";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
-import { translateOnServerInstead, TRANSLATION_SOURCES } from "../shared/studyCapabilities";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 
 /** Translations already made in this page load, so switching languages back and forth is instant. */
 const translated = new Map<string, string>();
@@ -29,8 +29,17 @@ export type BrowserTranslation = {
   /** One entry per source segment; an empty text marks a sentence not translated yet. */
   segments: readonly TranscriptSegment[] | undefined;
   done: number;
+  /** The language pair the status is about, or an empty text when nothing is translated. */
+  pair: string;
+  /**
+   * Makes the translator for a target about to be shown. Chrome downloads a missing language pack
+   * only during a user gesture, so call it in the event handler itself, before any `await`.
+   */
+  prepare: (target: string) => void;
   /** Starts the language-pack download; call it from a click, as Chrome requires. */
   download: () => void;
+  /** Tries again after a failure or no answer; call it from a click too. */
+  retry: () => void;
 };
 
 /**
@@ -46,23 +55,42 @@ export function useBrowserTranslation(
 ): BrowserTranslation {
   const onCompleteRef = useLatest(onComplete);
   const onDevice = useStudyCapabilities().translation === TRANSLATION_SOURCES.ON_DEVICE;
-  const [status, setStatus] = useState<TranslationStatus>(TRANSLATION_STATUSES.IDLE);
+  // Kept with its pair, so that the status of the last language is never read as the next one's.
+  const [state, setState] = useState<{ pair: string; status: TranslationStatus }>({
+    pair: "",
+    status: TRANSLATION_STATUSES.IDLE,
+  });
   const [progress, setProgress] = useState(0);
   // Bumped after each batch so the render below reads the shared cache again.
   const [revision, setRevision] = useState(0);
 
+  const prepare = useCallback(
+    (targetLanguage: string) => {
+      if (!source || source === targetLanguage) return;
+      const pair = pairKey(source, targetLanguage);
+      if (translators.has(pair)) return;
+      setProgress(0);
+      const created = createTranslator(source, targetLanguage, setProgress);
+      translators.set(pair, created);
+      // A refused creation (no user gesture) must be tried again next time.
+      created.catch(() => translators.delete(pair));
+    },
+    [source],
+  );
+
   const download = useCallback(() => {
+    if (!target) return;
+    prepare(target);
+    setRevision((value) => value + 1);
+  }, [target, prepare]);
+
+  const retry = useCallback(() => {
     if (!source || !target) return;
     const pair = pairKey(source, target);
-    if (!translators.has(pair)) {
-      // Created inside the click itself, while Chrome still counts it as the learner's gesture.
-      const created = createTranslator(source, target, setProgress);
-      translators.set(pair, created);
-      created.catch(() => translators.delete(pair));
-    }
-    setStatus(TRANSLATION_STATUSES.DOWNLOADING);
-    setRevision((value) => value + 1);
-  }, [source, target]);
+    translators.delete(pair);
+    setState({ pair: "", status: TRANSLATION_STATUSES.IDLE });
+    download();
+  }, [source, target, download]);
 
   // The Translator API is an external system: create, translate and release it here.
   useEffect(() => {
@@ -74,11 +102,14 @@ export function useBrowserTranslation(
       (text) => !translated.has(textKey(pair, text)),
     );
 
+    const setStatus = (status: TranslationStatus) => setState({ pair, status });
+
     async function run(sourceLanguage: string, targetLanguage: string) {
       const availability = await translatorAvailability(sourceLanguage, targetLanguage);
       if (abort.signal.aborted) return;
       if (availability === undefined) {
-        translateOnServerInstead();
+        // Said, not worked around: the server translation uses the learner's daily limit.
+        setStatus(TRANSLATION_STATUSES.NO_ANSWER);
         return;
       }
       if (availability === "unavailable") {
@@ -96,12 +127,10 @@ export function useBrowserTranslation(
       }
       if (availability !== "available") setStatus(TRANSLATION_STATUSES.DOWNLOADING);
       if (!translator) {
-        translator = createTranslator(sourceLanguage, targetLanguage, setProgress);
-        translators.set(pair, translator);
-        // A failed creation (no user gesture) must be retried next time.
-        translator.catch(() => translators.delete(pair));
+        prepare(targetLanguage);
+        translator = translators.get(pair);
       }
-      const ready = await translator;
+      const ready = await (translator as Promise<BrowserTranslator>);
       setStatus(TRANSLATION_STATUSES.TRANSLATING);
       for (let index = 0; index < missing.length; index += 1) {
         if (abort.signal.aborted) return;
@@ -132,13 +161,12 @@ export function useBrowserTranslation(
     });
     return () => abort.abort();
     // `revision` restarts the run after `download` created the translator.
-  }, [segments, source, target, revision, onCompleteRef, onDevice]);
+  }, [segments, source, target, revision, onCompleteRef, onDevice, prepare]);
 
-  if (!target || !source)
-    return { status: TRANSLATION_STATUSES.IDLE, progress: 0, segments: undefined, done: 0, download };
-  if (!onDevice) {
-    return { status: TRANSLATION_STATUSES.UNSUPPORTED, progress: 0, segments: undefined, done: 0, download };
-  }
+  const actions = { prepare, download, retry };
+  const none = { progress: 0, segments: undefined, done: 0, pair: "", ...actions };
+  if (!target || !source) return { status: TRANSLATION_STATUSES.IDLE, ...none };
+  if (!onDevice) return { status: TRANSLATION_STATUSES.UNSUPPORTED, ...none };
   const pair = pairKey(source, target);
   const output = segments.map((segment) => ({
     ...segment,
@@ -146,10 +174,11 @@ export function useBrowserTranslation(
     text: translated.get(textKey(pair, segment.text)) ?? "",
   }));
   return {
-    status,
+    status: state.pair === pair ? state.status : TRANSLATION_STATUSES.IDLE,
     progress,
     segments: output,
     done: output.filter((segment) => segment.text.length > 0).length,
-    download,
+    pair,
+    ...actions,
   };
 }

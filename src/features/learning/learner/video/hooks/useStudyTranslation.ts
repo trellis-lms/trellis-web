@@ -10,7 +10,7 @@ import {
   useVideoLearner,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
-import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
+import { translateOnServerInstead, TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 import { machineTranslationTarget } from "../translation/translation.constants";
 import { useBrowserTranslation } from "../translation/useBrowserTranslation";
 import { useStudyCapabilities } from "./useStudyCapabilities";
@@ -74,6 +74,13 @@ export function useStudyTranslation({
       });
     },
   );
+  /** In the selector's own event handler: the gesture a missing language pack needs. */
+  const prepareChoice = (optionId: string) => {
+    const target = machineTranslationTarget(optionId);
+    if (!target || capabilities.translation !== TRANSLATION_SOURCES.ON_DEVICE) return;
+    if (!isCaptureTrack && storedTargets.includes(target)) return;
+    machine.prepare(target);
+  };
   const storedSegments = useMemo(
     () =>
       stored.data
@@ -105,6 +112,9 @@ export function useStudyTranslation({
     storedTargets,
     canTranslateOnServer,
     isServerUnavailable,
+    prepareChoice,
+    /** Given when the server can translate instead of this browser; only ever pressed, never automatic. */
+    serverInstead: isBackendTrack && serverTranslation === true ? translateOnServerInstead : undefined,
     capabilities,
   };
 }

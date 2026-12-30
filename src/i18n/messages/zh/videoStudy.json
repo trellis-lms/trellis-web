@@ -395,10 +395,19 @@
       "translating": "正在翻译 {done}/{total} 句",
       "unsupported": "此浏览器无法翻译。请在电脑上使用 Chrome 138 或更高版本。",
       "unavailable": "此浏览器无法翻译这对语言。",
-      "failed": "翻译失败。请重新选择语言以重试。",
-      "needsDownload": "Chrome 需要下载一次此语言包（之后保留在本设备上）。"
+      "failed": "在本机翻译失败。",
+      "noAnswer": "此浏览器的翻译功能没有响应。",
+      "needsDownload": "本机还没有所需的语言包。"
     },
     "download": "下载语言包",
+    "downloadingLive": "正在下载语言包，下载完成后会显示译文。",
+    "retry": "重试",
+    "translateOnServer": "用服务器翻译",
+    "dialog": {
+      "title": "下载翻译语言包？",
+      "body": "Chrome 会下载这组语言的语言包。只需下载一次，语言包保留在此电脑上，之后直接在本机翻译。",
+      "notNow": "暂不"
+    },
     "saved": "已有保存的译文",
     "server": "由服务器翻译",
     "serverStatus": {
