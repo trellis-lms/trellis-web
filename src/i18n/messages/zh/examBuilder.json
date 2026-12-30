@@ -9,7 +9,6 @@
   "stats": "{questions} 题 · {points, number} 分",
   "statsQuestions": "{questions} 题",
   "issueCount": "{count} 个问题",
-  "issueNext": "跳到下一个问题",
   "ready": "没有问题",
   "toolbar": {
     "label": "组卷工具",
@@ -53,7 +52,10 @@
     "emptyTitle": "开始编写试卷",
     "emptyDescription": "在文本栏输入或粘贴题目。每道题以“题 1.”开头，* 标记正确答案。输入时试卷会在这里实时显示。",
     "sample": "使用示例试卷",
-    "upload": "上传 .txt 文件"
+    "upload": "上传 .txt 文件",
+    "unreadTitle": "没有读出任何题目",
+    "unreadExpected": "每道题应这样开头：题 1. 越南的首都是哪里？",
+    "unreadGo": "转到第 {line} 行"
   },
   "question": {
     "number": "第 {number} 题",
@@ -87,16 +89,17 @@
   },
   "issues": {
     "at": "第 {line} 行",
-    "noCorrect": "尚未标记正确答案：在字母前加 *。",
-    "noAnswer": "请添加选项（A. …）、答案行（答案：…），或“论述”一行。",
-    "fewChoices": "至少需要两个选项。",
-    "duplicateLetter": "有两个选项使用了相同字母。",
+    "noCorrect": "还没有标出正确答案。",
+    "noAnswer": "本题没有选项或答案。",
+    "fewChoices": "本题只有一个选项。",
+    "duplicateLetter": "有两个选项用了同一个字母。",
     "emptyChoice": "有选项没有内容。",
-    "emptyPrompt": "在题号后写出题目内容。",
-    "mixedChoices": "只能使用一种：A. 选项或 a) 陈述。",
-    "strayLine": "这一行不属于任何题目。",
-    "essayMixed": "论述题没有选项或答案。请删除它们，或删掉“论述”这一行。",
-    "badPoints": "每题分值须在 0.01 到 100 之间，最多两位小数。"
+    "emptyPrompt": "题目没有内容。",
+    "mixedChoices": "A. 选项和 a) 判断混在了一起。",
+    "strayLine": "不属于任何题目。",
+    "essayMixed": "论述题里出现了选项或答案。",
+    "badPoints": "本题分值无效。",
+    "range": "第 {start}-{end} 行"
   },
   "pointsDialog": {
     "title": "分配分数",
@@ -473,5 +476,23 @@
       "type": "仅支持 PNG、JPEG、WebP 或 GIF 图片。"
     },
     "notOnDevice": "此设备上没有图片“{alt}”。"
+  },
+  "issueFixes": {
+    "noCorrect": "在正确选项的字母前加 *，例如：*B. 河内",
+    "noAnswer": "添加选项（A. 顺化  *B. 河内）、一行“答案: 河内”，或一行“论述”。",
+    "fewChoices": "再添加至少一个选项，例如：B. 岘港",
+    "duplicateLetter": "每个选项用不同的字母（A.、B.、C.）。如果下一题从这里开始，请在上面加一行如“题 2.”。",
+    "emptyChoice": "在字母后写上内容，例如：C. 芹苴",
+    "emptyPrompt": "在题号后写题目，例如：题 1. 越南的首都是哪里？",
+    "mixedChoices": "只用一种写法：A. B. C. 或 a) b) c)。",
+    "strayLine": "每道题以题号和句点开头，例如：题 1. 越南的首都是哪里？或删除这一行。",
+    "essayMixed": "删除选项和答案，或删除“论述”这一行。",
+    "badPoints": "分值为 0.01 到 100，最多两位小数，例如：题 2 [0.5]."
+  },
+  "issueList": {
+    "title": "需要修改的地方",
+    "noQuestions": "暂时无法保存：没有读出任何题目。",
+    "blocked": "全部改好后才能保存试卷。",
+    "skipped": "有问题的题目不会进入闪卡和游戏。"
   }
 }

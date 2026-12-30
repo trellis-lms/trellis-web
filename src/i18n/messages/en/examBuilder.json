@@ -9,7 +9,6 @@
   "stats": "{questions, plural, one {# question} other {# questions}} · {points, number} pts",
   "statsQuestions": "{questions, plural, one {# question} other {# questions}}",
   "issueCount": "{count, plural, one {# issue} other {# issues}}",
-  "issueNext": "Go to the next issue",
   "ready": "No issues",
   "toolbar": {
     "label": "Exam tools",
@@ -53,7 +52,10 @@
     "emptyTitle": "Start your exam",
     "emptyDescription": "Type or paste questions in the text pane. Each one starts with \"Question 1.\", and * marks the correct answer. The structured exam appears here as you type.",
     "sample": "Use the sample exam",
-    "upload": "Upload a .txt file"
+    "upload": "Upload a .txt file",
+    "unreadTitle": "No question could be read",
+    "unreadExpected": "Each question should start like this: Question 1. What is the capital of Vietnam?",
+    "unreadGo": "Go to line {line}"
   },
   "question": {
     "number": "Question {number}",
@@ -87,16 +89,17 @@
   },
   "issues": {
     "at": "Line {line}",
-    "noCorrect": "Mark the correct answer: put * before its letter.",
-    "noAnswer": "Add options (A. …), an answer line (Answer: …), or an \"Essay\" line.",
-    "fewChoices": "Add at least two choices.",
+    "noCorrect": "No correct answer is marked.",
+    "noAnswer": "The question has no choices or answer.",
+    "fewChoices": "The question has only one choice.",
     "duplicateLetter": "Two choices use the same letter.",
     "emptyChoice": "A choice has no text.",
-    "emptyPrompt": "Write the question text after the number.",
-    "mixedChoices": "Use either A. choices or a) statements, not both.",
-    "strayLine": "This line is not part of a question.",
-    "essayMixed": "An essay question has no options or answer. Remove them, or remove the \"Essay\" line.",
-    "badPoints": "Points must be between 0.01 and 100, with at most two decimals."
+    "emptyPrompt": "The question has no text.",
+    "mixedChoices": "A. choices and a) statements are mixed.",
+    "strayLine": "Not part of any question.",
+    "essayMixed": "An essay question has choices or an answer.",
+    "badPoints": "The points are not valid.",
+    "range": "Lines {start}-{end}"
   },
   "pointsDialog": {
     "title": "Spread points",
@@ -473,5 +476,23 @@
       "type": "Only PNG, JPEG, WebP or GIF pictures are accepted."
     },
     "notOnDevice": "The picture “{alt}” is not on this device."
+  },
+  "issueFixes": {
+    "noCorrect": "Put * before the right letter, for example: *B. Hanoi",
+    "noAnswer": "Add choices (A. Hue  *B. Hanoi), a line \"Answer: Hanoi\", or a line \"Essay\".",
+    "fewChoices": "Add at least one more choice, for example: B. Da Nang",
+    "duplicateLetter": "Give each choice its own letter (A., B., C.). If the next question starts here, add a line such as \"Question 2.\" above it.",
+    "emptyChoice": "Write the text after the letter, for example: C. Can Tho",
+    "emptyPrompt": "Write the question after its number, for example: Question 1. What is the capital of Vietnam?",
+    "mixedChoices": "Keep one style: A. B. C. or a) b) c).",
+    "strayLine": "Start each question with its number and a full stop, for example: Question 1. What is the capital of Vietnam? Or delete this line.",
+    "essayMixed": "Remove the choices and answer, or remove the \"Essay\" line.",
+    "badPoints": "Use 0.01 to 100 with at most two decimals, for example: Question 2 [0.5]."
+  },
+  "issueList": {
+    "title": "Things to fix",
+    "noQuestions": "Saving is not possible yet: no question could be read.",
+    "blocked": "Fix all of these before the exam can be saved.",
+    "skipped": "Questions with problems are left out of flashcards and games."
   }
 }

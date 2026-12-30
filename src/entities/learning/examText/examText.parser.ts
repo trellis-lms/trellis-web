@@ -145,9 +145,28 @@ export function tokenizeExamLine(line: string): ExamToken[] {
 
 type Mode = "prompt" | "choices" | "answer" | "explanation";
 
+const issueAt = (code: ExamIssue["code"], line: number, questionKey: string | null): ExamIssue => ({
+  code,
+  line,
+  endLine: line,
+  questionKey,
+});
+
+/** Joins the repeats of one problem that only blank lines separate, so a single cause reads as one. */
+function mergeNeighbours(issues: readonly ExamIssue[], lines: readonly string[]): ExamIssue[] {
+  const merged: ExamIssue[] = [];
+  for (const issue of issues) {
+    const previous = merged.findLast((item) => item.code === issue.code);
+    if (previous && lines.slice(previous.endLine + 1, issue.line).every((line) => !line.trim()))
+      previous.endLine = issue.endLine;
+    else merged.push({ ...issue });
+  }
+  return merged;
+}
+
 function finishQuestion(question: ExamQuestion): ExamQuestion {
-  const issue = (code: ExamIssue["code"], line = question.startLine) =>
-    question.issues.push({ code, line, questionKey: question.key });
+  const issue = (code: ExamIssue["code"]) =>
+    question.issues.push(issueAt(code, question.startLine, question.key));
   if (!question.prompt.trim()) issue(I.EMPTY_PROMPT);
   const { points } = question;
   if (points < EXAM_POINT_RANGE.MIN || points > EXAM_POINT_RANGE.MAX || roundPoints(points) !== points)
@@ -179,7 +198,11 @@ export function parseExamText(source: string): ExamDraft {
   let mode: Mode = "prompt";
 
   const close = () => {
-    if (current) questions.push(finishQuestion(current));
+    if (current) {
+      const question = finishQuestion(current);
+      question.issues = mergeNeighbours(question.issues, lines);
+      questions.push(question);
+    }
     current = null;
   };
   const sectionForQuestion = () => {
@@ -225,7 +248,7 @@ export function parseExamText(source: string): ExamDraft {
     }
     const question: ExamQuestion | null = current;
     if (!question) {
-      stray.push({ code: I.STRAY_LINE, line, questionKey: null });
+      stray.push(issueAt(I.STRAY_LINE, line, null));
       continue;
     }
     question.endLine = line;
@@ -252,7 +275,7 @@ export function parseExamText(source: string): ExamDraft {
     const kind = choiceKindOf(text);
     if (kind) {
       if (question.choiceKind && question.choiceKind !== kind)
-        question.issues.push({ code: I.MIXED_CHOICES, line, questionKey: question.key });
+        question.issues.push(issueAt(I.MIXED_CHOICES, line, question.key));
       question.choiceKind ??= kind;
       question.choices.push(...splitChoices(text, kind));
       mode = "choices";
@@ -264,14 +287,14 @@ export function parseExamText(source: string): ExamDraft {
       continue;
     }
     if (mode === "prompt") question.prompt = question.prompt ? `${question.prompt}\n${text}` : text;
-    else question.issues.push({ code: I.STRAY_LINE, line, questionKey: question.key });
+    else question.issues.push(issueAt(I.STRAY_LINE, line, question.key));
   }
   close();
 
   for (const question of questions) sections[question.sectionIndex]?.questions.push(question);
   for (const section of sections)
     section.points = roundPoints(section.questions.reduce((sum, item) => sum + item.points, 0));
-  const issues = [...stray, ...questions.flatMap((question) => question.issues)].sort(
+  const issues = [...mergeNeighbours(stray, lines), ...questions.flatMap((question) => question.issues)].sort(
     (a, b) => a.line - b.line,
   );
   return {

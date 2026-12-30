@@ -180,6 +180,7 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
       exam.title.trim() || t("editor.titlePlaceholder"),
       set?.subject ?? "",
       exam.text,
+      set?.questions,
     );
     if (!isSampled) {
       setPreparing(true);

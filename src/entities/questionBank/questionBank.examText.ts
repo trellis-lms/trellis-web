@@ -6,6 +6,7 @@ import {
   EXAM_STATEMENT_LETTERS,
 } from "@/entities/learning/examText/examText.constants";
 import { formatQuestion } from "@/entities/learning/examText/examText.edits";
+import { normalizeExamText } from "@/entities/learning/examText/examText.normalize";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import type { ExamDraft, ExamKeywordLocale, ExamQuestion } from "@/entities/learning/examText/examText.types";
 import { QUESTION_KINDS as K } from "@/entities/learning/studio/studio.constants";
@@ -71,8 +72,10 @@ const textOf = (question: ExamQuestion) =>
 
 /** What two questions share when the text says the same thing, however it was spaced. */
 function signature(question: ExamQuestion): string {
-  const parsed = parseExamText(textOf(question)).questions[0];
-  return parsed ? textOf(parsed) : textOf(question);
+  // A question saved before text was normalised still reads the same as the one in the editor.
+  const source = normalizeExamText(textOf(question));
+  const parsed = parseExamText(source).questions[0];
+  return parsed ? textOf(parsed) : source;
 }
 
 /** A saved question the text format cannot write (matching, ordering); it is placed beside the text. */
@@ -130,7 +133,7 @@ export type ExamDetails = {
 
 /** Two-character runs, so wording is compared the same way with and without spaces between words. */
 function bigrams(value: string): Set<string> {
-  const text = value.toLowerCase().replace(/\s+/g, " ").trim();
+  const text = normalizeExamText(value).toLowerCase().replace(/\s+/g, " ").trim();
   return new Set(Array.from({ length: Math.max(1, text.length - 1) }, (_, at) => text.slice(at, at + 2)));
 }
 
@@ -146,7 +149,7 @@ const REWORDED_LIKENESS = 0.6;
 
 const choicesOf = (question: ExamQuestion) =>
   question.choices
-    .map((choice) => choice.text.trim())
+    .map((choice) => normalizeExamText(choice.text).trim())
     .sort()
     .join("\n");
 

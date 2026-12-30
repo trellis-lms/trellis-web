@@ -2,6 +2,7 @@
 
 import { useImperativeHandle, useLayoutEffect, useMemo, useRef, type KeyboardEvent, type Ref } from "react";
 import { EXAM_TOKEN_TONES as T } from "@/entities/learning/examText/examText.constants";
+import { normalizeExamEdit } from "@/entities/learning/examText/examText.normalize";
 import { tokenizeExamLine } from "@/entities/learning/examText/examText.parser";
 import type { ExamTokenTone } from "@/entities/learning/examText/examText.types";
 import { cn } from "@/ui/lib/cn";
@@ -46,6 +47,7 @@ function lineAt(value: string, offset: number) {
 export function ExamTextEditor({
   value,
   onChange,
+  onCompose,
   label,
   placeholder,
   issueLines,
@@ -57,6 +59,8 @@ export function ExamTextEditor({
 }: {
   value: string;
   onChange: (value: string) => void;
+  /** The value while an input method is composing, which must reach the screen untouched. */
+  onCompose: (value: string) => void;
   label: string;
   placeholder: string;
   issueLines: ReadonlySet<number>;
@@ -122,6 +126,17 @@ export function ExamTextEditor({
     onChange(`${area.value.slice(0, start)}\n${indent}${area.value.slice(area.selectionEnd)}`);
   };
 
+  // Cleaning the value here, on the element, keeps the caret where React would send it to the end.
+  const commit = (area: HTMLTextAreaElement) => {
+    const next = normalizeExamEdit(area.value, area.selectionStart);
+    if (next.text !== area.value) {
+      area.value = next.text;
+      area.setSelectionRange(next.caret, next.caret);
+    }
+    onChange(next.text);
+    onCursorLine(lineAt(next.text, next.caret));
+  };
+
   const reportCursor = () => {
     const area = areaRef.current;
     if (area) onCursorLine(lineAt(area.value, area.selectionStart));
@@ -179,9 +194,11 @@ export function ExamTextEditor({
           autoCorrect="off"
           wrap="off"
           onChange={(event) => {
-            onChange(event.target.value);
-            onCursorLine(lineAt(event.target.value, event.target.selectionStart));
+            const isComposing = "isComposing" in event.nativeEvent && event.nativeEvent.isComposing === true;
+            if (isComposing) onCompose(event.target.value);
+            else commit(event.target);
           }}
+          onCompositionEnd={(event) => commit(event.currentTarget)}
           onKeyDown={keepIndent}
           onPaste={(event) => {
             const image = onImage && firstImage(event.clipboardData.files);

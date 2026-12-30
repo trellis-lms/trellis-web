@@ -9,7 +9,6 @@
   "stats": "{questions} câu · {points, number} điểm",
   "statsQuestions": "{questions} câu",
   "issueCount": "{count} lỗi",
-  "issueNext": "Tới lỗi tiếp theo",
   "ready": "Không có lỗi",
   "toolbar": {
     "label": "Công cụ soạn đề",
@@ -53,7 +52,10 @@
     "emptyTitle": "Bắt đầu soạn đề",
     "emptyDescription": "Gõ hoặc dán câu hỏi vào khung văn bản. Mỗi câu bắt đầu bằng \"Câu 1.\", dấu * đánh dấu đáp án đúng. Đề thi hiện ra ở đây ngay khi bạn gõ.",
     "sample": "Dùng đề mẫu",
-    "upload": "Tải lên file .txt"
+    "upload": "Tải lên file .txt",
+    "unreadTitle": "Chưa đọc được câu nào",
+    "unreadExpected": "Mỗi câu cần bắt đầu như: Câu 1. Thủ đô của Việt Nam là gì?",
+    "unreadGo": "Tới dòng {line}"
   },
   "question": {
     "number": "Câu {number}",
@@ -87,16 +89,17 @@
   },
   "issues": {
     "at": "Dòng {line}",
-    "noCorrect": "Chưa có đáp án đúng: đặt dấu * trước chữ cái của đáp án.",
-    "noAnswer": "Thêm lựa chọn (A. …), dòng đáp án (Đáp án: …), hoặc dòng \"Tự luận\".",
-    "fewChoices": "Cần ít nhất hai lựa chọn.",
-    "duplicateLetter": "Có hai lựa chọn trùng chữ cái.",
+    "noCorrect": "Chưa đánh dấu đáp án đúng.",
+    "noAnswer": "Câu chưa có lựa chọn hay đáp án.",
+    "fewChoices": "Câu chỉ có một lựa chọn.",
+    "duplicateLetter": "Hai lựa chọn trùng chữ cái.",
     "emptyChoice": "Có lựa chọn chưa có nội dung.",
-    "emptyPrompt": "Viết nội dung câu hỏi sau số câu.",
-    "mixedChoices": "Chỉ dùng một kiểu: lựa chọn A. hoặc nhận định a).",
-    "strayLine": "Dòng này không thuộc câu hỏi nào.",
-    "essayMixed": "Câu tự luận không có lựa chọn hay đáp án. Xóa chúng, hoặc bỏ dòng \"Tự luận\".",
-    "badPoints": "Điểm mỗi câu từ 0,01 đến 100, tối đa hai chữ số thập phân."
+    "emptyPrompt": "Câu hỏi chưa có nội dung.",
+    "mixedChoices": "Lẫn cả lựa chọn A. và nhận định a).",
+    "strayLine": "Không thuộc câu hỏi nào.",
+    "essayMixed": "Câu tự luận lại có lựa chọn hoặc đáp án.",
+    "badPoints": "Điểm của câu không hợp lệ.",
+    "range": "Dòng {start}-{end}"
   },
   "pointsDialog": {
     "title": "Chia điểm",
@@ -473,5 +476,23 @@
       "type": "Chỉ nhận ảnh PNG, JPEG, WebP hoặc GIF."
     },
     "notOnDevice": "Ảnh “{alt}” không có trên thiết bị này."
+  },
+  "issueFixes": {
+    "noCorrect": "Đặt dấu * trước chữ cái đúng, ví dụ: *B. Hà Nội",
+    "noAnswer": "Thêm lựa chọn (A. Huế  *B. Hà Nội), dòng \"Đáp án: Hà Nội\", hoặc dòng \"Tự luận\".",
+    "fewChoices": "Thêm ít nhất một lựa chọn nữa, ví dụ: B. Đà Nẵng",
+    "duplicateLetter": "Đổi chữ cái cho khác nhau (A., B., C.). Nếu đây là câu kế tiếp, thêm dòng như \"Câu 2.\" phía trên.",
+    "emptyChoice": "Viết nội dung sau chữ cái, ví dụ: C. Cần Thơ",
+    "emptyPrompt": "Viết câu hỏi sau số câu, ví dụ: Câu 1. Thủ đô của Việt Nam là gì?",
+    "mixedChoices": "Chỉ giữ một kiểu: A. B. C. hoặc a) b) c).",
+    "strayLine": "Mỗi câu bắt đầu bằng số câu và dấu chấm, ví dụ: Câu 1. Thủ đô của Việt Nam là gì? Hoặc xóa dòng này.",
+    "essayMixed": "Xóa lựa chọn và đáp án, hoặc bỏ dòng \"Tự luận\".",
+    "badPoints": "Ghi điểm từ 0,01 đến 100, tối đa hai chữ số thập phân, ví dụ: Câu 2 [0,5]."
+  },
+  "issueList": {
+    "title": "Những chỗ cần sửa",
+    "noQuestions": "Chưa lưu được vì chưa đọc được câu nào.",
+    "blocked": "Cần sửa hết các lỗi này thì mới lưu được đề.",
+    "skipped": "Câu còn lỗi chưa luyện được bằng flashcard và trò chơi."
   }
 }
