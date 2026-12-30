@@ -14,7 +14,7 @@ import { AuthLink } from "../components/AuthLink";
 import { useLeaveWhenSignedIn } from "../hooks/useLeaveWhenSignedIn";
 import { useOAuthReturn } from "../hooks/useOAuthReturn";
 import { LegalNotice } from "@/features/legal/shared/LegalNotice";
-import { signInRedirect } from "../redirectTarget";
+import { keepingRedirect, signInRedirect } from "../redirectTarget";
 import { ChooseOwnPassword } from "./ChooseOwnPassword";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import { SendMailAgain } from "./SendMailAgain";
@@ -24,6 +24,7 @@ import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.rout
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import { EventType, track } from "@/shared/lib/analytics";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
+import { rememberReturnPath } from "@/shared/lib/returnPath";
 import { Button } from "@astryxdesign/core/Button";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
@@ -67,7 +68,10 @@ export function LoginForm() {
     login
       .mutateAsync({ email: email.trim(), password })
       .then(() => track({ type: EventType.LoginSucceeded }))
-      .catch(() => undefined);
+      .catch((error: unknown) => {
+        // They go to their mail now, and come back by a page that does not know where they were going.
+        if (ApiError.is(error, AUTH_ERRORS.EMAIL_NOT_VERIFIED)) rememberReturnPath(redirect);
+      });
   };
 
   if (oauth.isCompleting) {
@@ -183,7 +187,8 @@ export function LoginForm() {
       {/* The link renders nothing when sign-up is closed, so the question must go with it. */}
       {isReleaseRouteAvailable(AUTH_ROUTES.register) ? (
         <p className="pt-3 text-center text-sm text-fg-muted">
-          {t("noAccount")} <AuthLink href={AUTH_ROUTES.register}>{t("createAccount")}</AuthLink>
+          {t("noAccount")}{" "}
+          <AuthLink href={keepingRedirect(AUTH_ROUTES.register, redirect)}>{t("createAccount")}</AuthLink>
         </p>
       ) : null}
       <LegalNotice />

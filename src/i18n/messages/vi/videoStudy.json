@@ -27,7 +27,9 @@
       "dictation": "Chép chính tả có chấm"
     },
     "languageLabel": "Ngôn ngữ nói trong video",
-    "requestError": "Chưa gửi được yêu cầu lấy phụ đề. Hãy thử lại sau giây lát."
+    "requestError": "Chưa gửi được yêu cầu lấy phụ đề. Hãy thử lại sau giây lát.",
+    "alreadySaved": "Video này đã có trong thư viện của bạn.",
+    "openSaved": "Mở video"
   },
   "errors": {
     "empty": "Hãy dán link YouTube hoặc mã video trước.",
@@ -35,7 +37,9 @@
     "dailyLimit": "Hôm nay đã hết lượt video mới. Thử lại sau 00:00 UTC."
   },
   "pending": {
-    "fetching": "Đang lấy phụ đề..."
+    "fetching": "Đang lấy phụ đề...",
+    "slow": "Có thể mất một lúc. Bạn có thể ở lại đây hoặc quay lại sau.",
+    "cancel": "Hủy"
   },
   "ready": {
     "title": "Đã có phụ đề",
@@ -43,7 +47,6 @@
     "translationLanguage": "Hiện bản dịch bằng",
     "noTranslation": "Không dịch",
     "auto": "tự động",
-    "autoNote": "Phụ đề tự động có thể có lỗi.",
     "open": "Mở màn hình học"
   },
   "recent": {

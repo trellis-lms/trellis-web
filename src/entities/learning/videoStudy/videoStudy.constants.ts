@@ -121,6 +121,24 @@ export const CONTENT_LANGUAGES = {
 } as const;
 export type ContentLanguage = (typeof CONTENT_LANGUAGES)[keyof typeof CONTENT_LANGUAGES];
 
+/**
+ * The languages a learner can study a video in: what the product offers and counts. Traditional
+ * Chinese is a caption variant of Chinese, not another language.
+ */
+export const STUDY_LANGUAGES = [
+  CONTENT_LANGUAGES.EN,
+  CONTENT_LANGUAGES.ZH,
+  CONTENT_LANGUAGES.JA,
+  CONTENT_LANGUAGES.KO,
+  CONTENT_LANGUAGES.ES,
+  CONTENT_LANGUAGES.VI,
+  CONTENT_LANGUAGES.RU,
+  CONTENT_LANGUAGES.FR,
+  CONTENT_LANGUAGES.DE,
+  CONTENT_LANGUAGES.PT,
+  CONTENT_LANGUAGES.IT,
+] as const;
+
 /** Languages written without spaces, whose words are short: blanks use a shorter minimum length. */
 export const CJK_LANGUAGES: readonly string[] = [
   CONTENT_LANGUAGES.ZH,

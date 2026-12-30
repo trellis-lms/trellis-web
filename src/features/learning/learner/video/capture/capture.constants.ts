@@ -1,4 +1,4 @@
-import { CONTENT_LANGUAGES, type ContentLanguage } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { STUDY_LANGUAGES, type ContentLanguage } from "@/entities/learning/videoStudy/videoStudy.constants";
 
 /**
  * Listening mode: the page records its own tab's audio while the YouTube player plays and turns it
@@ -23,19 +23,7 @@ export type AsrDevice = keyof typeof ASR_DTYPES;
 export const ASR_SAMPLE_RATE = 16_000;
 
 /** The languages a learner may ask Whisper for; the content languages minus "unknown". */
-export const CAPTURE_LANGUAGES = [
-  CONTENT_LANGUAGES.EN,
-  CONTENT_LANGUAGES.ZH,
-  CONTENT_LANGUAGES.JA,
-  CONTENT_LANGUAGES.KO,
-  CONTENT_LANGUAGES.ES,
-  CONTENT_LANGUAGES.VI,
-  CONTENT_LANGUAGES.RU,
-  CONTENT_LANGUAGES.FR,
-  CONTENT_LANGUAGES.DE,
-  CONTENT_LANGUAGES.PT,
-  CONTENT_LANGUAGES.IT,
-] as const;
+export const CAPTURE_LANGUAGES = STUDY_LANGUAGES;
 export type CaptureLanguage = (typeof CAPTURE_LANGUAGES)[number];
 
 export function isCaptureLanguage(value: ContentLanguage | string): value is CaptureLanguage {

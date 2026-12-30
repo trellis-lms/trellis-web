@@ -1,5 +1,6 @@
 /** Query parameters of the study route, shared by the link builder and the page that reads them. */
 export const VIDEO_STUDY_QUERY = {
+  LIBRARY_VIDEO: "video",
   TRACK: "track",
   TRANSLATION: "translation",
   VIEW: "view",
@@ -19,6 +20,9 @@ export type VideoStudyView = (typeof VIDEO_STUDY_VIEWS)[keyof typeof VIDEO_STUDY
 export const VIDEO_STUDY_ROUTES = {
   library: "/video",
   publicList: "/video/public",
+  /** The library with a video already in its link field, as the home page sends it on. */
+  libraryWith: (videoId: string) =>
+    `/video?${VIDEO_STUDY_QUERY.LIBRARY_VIDEO}=${encodeURIComponent(videoId)}`,
   study: (
     videoId: string,
     query?: {

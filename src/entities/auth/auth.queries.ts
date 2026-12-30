@@ -8,6 +8,7 @@ import { authApi } from "./auth.api";
 import { AUTH_ERRORS, type Permission } from "./auth.constants";
 import { SESSION_NOTICES, setSessionNotice } from "./auth.notice";
 import { endSession, forgetLocalData, startSession, useSession } from "./auth.session";
+import { forgetReturnPath } from "@/shared/lib/forgetReturnPath";
 import type { LoginPayload, OAuthLinkPayload, SessionView, TemporaryPasswordPayload } from "./auth.types";
 
 /** Query keys for the auth domain, all under one prefix so one call invalidates the domain. */
@@ -42,6 +43,8 @@ function useAdoptSession() {
     // The answer already carries the user, so `useMe()` starts with it instead of asking again.
     queryClient.setQueryData(authKeys.me(), user);
     startSession(accessExpiresAt);
+    // Signed in: whoever signs in here next must not be sent where this person was going.
+    forgetReturnPath();
   };
 }
 
@@ -104,6 +107,7 @@ export function useLogout() {
     onSettled: () => {
       endSession();
       forgetLocalData();
+      forgetReturnPath();
       queryClient.removeQueries();
     },
   });

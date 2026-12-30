@@ -3,13 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { authApi } from "@/entities/auth/auth.api";
 import { carryEmail } from "@/entities/auth/auth.carriedEmail";
 import type { RegisterPayload } from "@/entities/auth/auth.types";
 import type { Locale } from "@/i18n/routing";
-import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
+import { rememberReturnPath } from "@/shared/lib/returnPath";
+import { keepingRedirect, signInRedirect } from "../redirectTarget";
 import { useAuthMethods, useMailAvailable } from "@/entities/appConfig/appConfig.queries";
 import { MailOffNotice } from "./MailOffNotice";
 import { LegalNotice } from "@/features/legal/shared/LegalNotice";
@@ -22,6 +25,8 @@ import { SendMailAgain } from "./SendMailAgain";
 export function RegisterForm() {
   const t = useTranslations("auth");
   const locale = useLocale() as Locale;
+  const redirect = signInRedirect(useSearchParams().get(REDIRECT_PARAM));
+  const loginHref = keepingRedirect(AUTH_ROUTES.login, redirect);
   const authMethods = useAuthMethods();
   const mailAvailable = useMailAvailable();
   const [email, setEmail] = useState("");
@@ -29,7 +34,10 @@ export function RegisterForm() {
   const [password, setPassword] = useState("");
   const registration = useMutation({
     mutationFn: (payload: RegisterPayload) => authApi.register(payload, locale),
-    onSuccess: (_, payload) => carryEmail(payload.email),
+    onSuccess: (_, payload) => {
+      carryEmail(payload.email);
+      rememberReturnPath(redirect);
+    },
   });
 
   if (!authMethods.password) {
@@ -38,12 +46,12 @@ export function RegisterForm() {
         <p role="status" className="rounded-control bg-info-subtle px-3 py-2.5 text-sm text-fg-brand">
           {t("login.passwordDisabledNotice")}
         </p>
-        <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
+        <AuthLink href={loginHref}>{t("common.backToLogin")}</AuthLink>
       </div>
     );
   }
 
-  if (!mailAvailable) return <MailOffNotice hasBackLink />;
+  if (!mailAvailable) return <MailOffNotice hasBackLink redirect={redirect} />;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,7 +73,7 @@ export function RegisterForm() {
               className="w-full"
             />
             <SendMailAgain variant="verification" email={registration.variables.email} startsWaiting />
-            <AuthLink href={AUTH_ROUTES.login}>{t("common.backToLogin")}</AuthLink>
+            <AuthLink href={loginHref}>{t("common.backToLogin")}</AuthLink>
           </div>
         }
       />
@@ -109,11 +117,11 @@ export function RegisterForm() {
           className="w-full"
         />
       </form>
-      <GoogleSignInButton redirect={null} />
+      <GoogleSignInButton redirect={redirect} />
       <LegalNotice />
       {/* Here and not in the page's footer: the success card has its own way back to sign-in. */}
       <p className="pt-3 text-center text-sm text-fg-muted">
-        {t("register.haveAccount")} <AuthLink href={AUTH_ROUTES.login}>{t("login.submit")}</AuthLink>
+        {t("register.haveAccount")} <AuthLink href={loginHref}>{t("login.submit")}</AuthLink>
       </p>
     </div>
   );

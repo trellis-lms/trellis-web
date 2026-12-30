@@ -45,6 +45,9 @@
   --overlay: rgb(10 12 18 / 0.45);
   /* Text and icons over a photo or a scrim: white in both themes, because the photo does not change. */
   --on-overlay: #ffffff;
+  /* The dark ends of the scrim over a film, and a picked word on it: the same in both themes. */
+  --scrim: rgb(10 12 20 / 0.88);
+  --spotlight: #ffd98a;
 
   /* No shadows on this site: depth comes from solid colour blocks and borders. The tokens stay so a component can still name one. */
   --shadow-raised: none;

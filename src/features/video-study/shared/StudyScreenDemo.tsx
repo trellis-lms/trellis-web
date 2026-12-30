@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type AnimationEvent, type RefObject } from "react";
+import { useRef, type AnimationEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
@@ -9,10 +9,10 @@ import { Languages, Repeat } from "@/ui/icons/lucide";
 import { IN_VIEW_SCALE } from "@/ui/motion/InView";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
+import { LoopClip, useIsWatched } from "./LoopClip";
 import { DictationScene, WordsScene } from "./studyDemo.panels";
 import { SHOWCASE_SCENES, useShowcaseScene, type ShowcaseScene } from "./studyDemo.scene";
 import {
-  SHOWCASE_CLIP,
   SHOWCASE_LINES,
   SHOWCASE_LINE_INDEX,
   SHOWCASE_TRANSLATION_KEYS,
@@ -35,56 +35,6 @@ const KARAOKE_DELAYS = ["stagger-3", "stagger-4", "stagger-5", "stagger-6", "sta
 const SHOWCASE_RATE = 0.75;
 const CHIP =
   "flex h-7 items-center gap-1.5 rounded-control border border-border bg-surface px-2 text-xs font-semibold text-fg-muted";
-
-/** True while the mock is on screen and the tab is in front, so nothing animates unseen. */
-function useIsWatched(ref: RefObject<HTMLDivElement | null>) {
-  const [isOnScreen, setIsOnScreen] = useState(false);
-  const [isTabVisible, setIsTabVisible] = useState(true);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(Boolean(entry?.isIntersecting)));
-    observer.observe(node);
-    const onVisibility = () => setIsTabVisible(document.visibilityState === "visible");
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [ref]);
-  return isOnScreen && isTabVisible;
-}
-
-/**
- * Plays the silent loop only while it can be seen. Playing and pausing a media element is driving an
- * external system, which is what an effect is for; muted + playsInline is what lets phones autoplay.
- */
-function LoopClip({ isPlaying }: { isPlaying: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    if (isPlaying) {
-      // A refused autoplay (data saver, low power) just leaves the poster showing.
-      void video.play().catch(() => undefined);
-    } else {
-      video.pause();
-    }
-  }, [isPlaying]);
-  return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={SHOWCASE_CLIP.poster}
-      className="absolute inset-0 size-full object-cover transition-transform duration-slow ease-standard group-hover:scale-105"
-    >
-      <source src={SHOWCASE_CLIP.mp4} type="video/mp4" />
-    </video>
-  );
-}
 
 /**
  * A picture of the study screen, drawn in markup around a short silent loop of the film; no player
@@ -123,7 +73,10 @@ export function StudyScreenDemo() {
         >
           {/* Poster frame, with the caption the way the study screen lays it over the player. */}
           <div className="relative aspect-video overflow-hidden bg-fg">
-            <LoopClip isPlaying={isWatched && !isStill} />
+            <LoopClip
+              isPlaying={isWatched && !isStill}
+              className="transition-transform duration-slow ease-standard group-hover:scale-105"
+            />
             <span className="absolute top-3 left-3 flex max-w-3/4 items-center gap-2 rounded-control bg-overlay px-2 py-1 text-xs font-semibold text-on-overlay">
               <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-danger" />
               <span className="truncate">{SHOWCASE_VIDEO.title}</span>

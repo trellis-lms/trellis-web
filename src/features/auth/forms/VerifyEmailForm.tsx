@@ -10,6 +10,8 @@ import { authApi } from "@/entities/auth/auth.api";
 import { AUTH_ERRORS } from "@/entities/auth/auth.constants";
 import { ApiError } from "@/shared/api/apiError";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
+import { takeReturnPath } from "@/shared/lib/returnPath";
+import { keepingRedirect, signInRedirect } from "../redirectTarget";
 import { AuthConfirmation } from "../components/AuthConfirmation";
 import { AuthActionResult } from "./AuthActionResult";
 import { SendMailAgain } from "./SendMailAgain";
@@ -20,10 +22,12 @@ export function VerifyEmailForm() {
   const [token, setToken] = useState(params.get("token") ?? "");
   // A link from the mail brings its code, which nobody needs to see or type.
   const [isFromLink] = useState(() => Boolean(params.get("token")));
+  const [returnTo, setReturnTo] = useState<string | null>(null);
   const verification = useMutation({
     mutationFn: authApi.verifyEmail,
     onSuccess: () => {
       setToken("");
+      setReturnTo(signInRedirect(takeReturnPath()));
       window.history.replaceState(null, "", window.location.pathname);
     },
   });
@@ -39,7 +43,7 @@ export function VerifyEmailForm() {
         action={
           <Button
             variant="primary"
-            href={AUTH_ROUTES.login}
+            href={keepingRedirect(AUTH_ROUTES.login, returnTo)}
             label={t("common.backToLogin")}
             className="w-full"
           />
