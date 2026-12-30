@@ -17,9 +17,22 @@ const CORRECT_STATUS = { type: "success" } as const;
 const ACCENT_STATUS = { type: "warning" } as const;
 const WRONG_STATUS = { type: "error" } as const;
 const CHARACTER_WIDTH_PX = 12;
-/** Room for the padding and the right or wrong mark. */
-const BLANK_EXTRA_PX = 44;
-const MIN_BLANK_WIDTH_PX = 96;
+/** Chinese, Japanese and Korean characters are drawn one em wide, more than a Latin letter. */
+const WIDE_CHARACTER_WIDTH_PX = 17;
+const WIDE_CHARACTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Hangul}\u3000-\u30FF\uFF00-\uFF60]/u;
+/** Room for the padding and the right or wrong mark, kept from the start so checking moves nothing. */
+const BLANK_EXTRA_PX = 56;
+const MIN_BLANK_WIDTH_PX = 112;
+
+const blankWidth = (answer: string) =>
+  Math.max(
+    MIN_BLANK_WIDTH_PX,
+    Array.from(answer).reduce(
+      (sum, character) =>
+        sum + (WIDE_CHARACTER.test(character) ? WIDE_CHARACTER_WIDTH_PX : CHARACTER_WIDTH_PX),
+      BLANK_EXTRA_PX,
+    ),
+  );
 
 /** Fill in the hidden words. Which words hide is fixed by rule, so a sentence always reads the same. */
 export default function ClozeExercise({
@@ -72,7 +85,7 @@ export default function ClozeExercise({
             part.kind === "text" ? (
               <span key={position}>{part.text}</span>
             ) : (
-              <div key={position} className="mx-1 inline-block align-middle">
+              <div key={position} className="mx-1 inline-block max-w-full align-middle">
                 <TextInput
                   label={t("blankLabel", { number: part.slot + 1 })}
                   isLabelHidden
@@ -86,10 +99,7 @@ export default function ClozeExercise({
                   onEnter={() => {
                     if (hasAnswer && !isLocked) check();
                   }}
-                  width={Math.max(
-                    MIN_BLANK_WIDTH_PX,
-                    part.answer.length * CHARACTER_WIDTH_PX + BLANK_EXTRA_PX,
-                  )}
+                  width={blankWidth(part.answer)}
                   status={statusOf(part)}
                   autoComplete="off"
                   hasSpellCheck={false}

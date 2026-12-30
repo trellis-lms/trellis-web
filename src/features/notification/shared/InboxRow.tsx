@@ -1,6 +1,7 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
+import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { INBOX_KINDS, type InboxKind } from "@/entities/instructor/inbox/inbox.constants";
@@ -37,7 +38,10 @@ const KIND_LOOK: Record<InboxKind, { icon: typeof FileText; tile: string; ink: s
   [INBOX_KINDS.OTHER]: { icon: Bell, tile: "bg-info-subtle", ink: "text-info" },
 };
 
-/** One notification: what happened, to what, and when; opening it marks it read. */
+/**
+ * One notification: what happened, to what, and when; opening it marks it read. What it points at can be
+ * switched off on the server: the row then stays, and opening it only marks it read.
+ */
 export function InboxRow({
   item,
   isUnread,
@@ -52,15 +56,13 @@ export function InboxRow({
   const t = useTranslations("notification.inbox"),
     locale = useLocale() as Locale;
   const look = KIND_LOOK[item.kind];
-  return (
-    <Link
-      href={item.href}
-      onClick={() => onOpen(item)}
-      className={cn(
-        "flex min-w-0 items-start gap-3 px-4 py-3 transition-colors duration-fast hover:bg-surface-hover",
-        isUnread && "bg-canvas",
-      )}
-    >
+  const isOpen = useIsRouteOpen(item.href);
+  const className = cn(
+    "flex min-w-0 items-start gap-3 px-4 py-3 transition-colors duration-fast hover:bg-surface-hover",
+    isUnread && "bg-canvas",
+  );
+  const content = (
+    <>
       <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-control", look.tile)}>
         <Icon icon={look.icon} size="sm" className={look.ink} />
       </span>
@@ -81,6 +83,15 @@ export function InboxRow({
       {isUnread ? (
         <span aria-label={t("unread")} className="mt-2 size-2 shrink-0 rounded-full bg-brand" />
       ) : null}
+    </>
+  );
+  return isOpen ? (
+    <Link href={item.href} onClick={() => onOpen(item)} className={className}>
+      {content}
     </Link>
+  ) : (
+    <button type="button" onClick={() => onOpen(item)} className={cn(className, "w-full text-left")}>
+      {content}
+    </button>
   );
 }

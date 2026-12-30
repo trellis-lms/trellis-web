@@ -82,6 +82,17 @@ A run only adds data, each record carrying its own mark: classes, lessons, exams
 answers only cards it saved itself. The video player is YouTube's, so the watch steps need a network. The
 backend allows five sign-ins a minute per account; the specs wait that out.
 
+Three parts need more than accounts, and are skipped without it:
+
+- Server switches are set in the backend's environment, so no spec changes one. Start the backend once per
+  state and run `release/server-switches release/navigation-smoke` against each.
+- First accounts: have the backend's setup job create them (`TRELLIS_FIRST_*_EMAIL` and `_PASSWORD`, new
+  addresses each run), then give `E2E_FIRST_ADMIN_EMAIL`, `E2E_FIRST_TEACHER_EMAIL`,
+  `E2E_FIRST_STUDENT_EMAIL` and `E2E_FIRST_PASSWORD`.
+- Mail: a Mailpit beside the backend, `E2E_MAIL_HOST` and `E2E_MAIL_PORT` (465, 587 or 2525) as the backend
+  reaches it, and `E2E_MAIL_API_URL`. The run leaves that server saved as the mail setting, so use a stack
+  whose mail may point there.
+
 ## Needs a person
 
 - Sound: the video and "Listen" play the right stretch, nothing plays aloud by itself, after seeking and after
