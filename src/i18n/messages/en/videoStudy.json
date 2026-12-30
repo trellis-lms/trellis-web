@@ -395,10 +395,19 @@
       "translating": "Translating {done}/{total} sentences",
       "unsupported": "This browser cannot translate. Use Chrome 138 or later on a computer.",
       "unavailable": "This browser cannot translate this language pair.",
-      "failed": "Translation failed. Choose the language again to retry.",
-      "needsDownload": "Chrome needs to download this language pack once (it stays on this device)."
+      "failed": "Translation on this computer failed.",
+      "noAnswer": "This browser's translator is not answering.",
+      "needsDownload": "This language pack is not on this computer yet."
     },
     "download": "Download",
+    "downloadingLive": "Downloading the language pack. The translation appears when it is ready.",
+    "retry": "Try again",
+    "translateOnServer": "Translate on the server",
+    "dialog": {
+      "title": "Download the translation pack?",
+      "body": "Chrome downloads the language pack for this pair of languages. It happens once, the pack stays on this computer, and translating then takes place here.",
+      "notNow": "Not now"
+    },
     "saved": "Saved by an earlier learner",
     "server": "Translated on the server",
     "serverStatus": {

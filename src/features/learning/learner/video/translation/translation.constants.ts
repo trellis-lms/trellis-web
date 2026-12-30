@@ -37,6 +37,8 @@ export const TRANSLATION_STATUSES = {
   NEEDS_DOWNLOAD: "needsDownload",
   DOWNLOADING: "downloading",
   TRANSLATING: "translating",
+  /** The browser has a translator that does not answer. */
+  NO_ANSWER: "noAnswer",
   READY: "ready",
   FAILED: "failed",
 } as const;

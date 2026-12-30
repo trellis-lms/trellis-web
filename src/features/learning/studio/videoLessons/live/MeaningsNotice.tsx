@@ -13,6 +13,7 @@ const PERCENT = 100;
 /** How far the meanings of the sentences are, or what the teacher can do when they do not come. */
 export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof useLessonEnrichment> }) {
   const t = useTranslations("videoLessons.editor.meanings");
+  const tStudy = useTranslations("videoStudy.translation");
   const { translation, total, isTranslating } = enrichment;
   if (!isTranslating) return null;
   const { machine, isOnServer, server, retryServer } = translation;
@@ -43,9 +44,13 @@ export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof u
   } else if (
     machine.status === TRANSLATION_STATUSES.UNAVAILABLE ||
     machine.status === TRANSLATION_STATUSES.UNSUPPORTED ||
-    machine.status === TRANSLATION_STATUSES.FAILED
+    machine.status === TRANSLATION_STATUSES.FAILED ||
+    machine.status === TRANSLATION_STATUSES.NO_ANSWER
   ) {
     text = t("failed");
+    // Pressed, never automatic: the server translation counts against a daily limit.
+    if (translation.serverInstead)
+      action = { label: tStudy("translateOnServer"), onClick: translation.serverInstead };
   }
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-sunken px-4 py-2 text-sm">
