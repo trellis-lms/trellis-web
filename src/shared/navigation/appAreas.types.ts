@@ -36,8 +36,7 @@ export type NavGroupDef = {
   titleKey: NavGroupKey | null;
   items: readonly NavItemDef[];
   /**
-   * Secondary entries: the heading becomes a toggle and the list starts folded unless the current
-   * page is inside it, so the area's main chain stays in view.
+   * Secondary entries: the heading becomes a toggle. The list starts open and can be folded away.
    */
   foldable?: boolean;
 };

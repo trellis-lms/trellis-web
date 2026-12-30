@@ -104,21 +104,18 @@ function FoldableGroup({
   onNavigate?: (() => void) | undefined;
   hasUnread: boolean;
 }) {
-  const pathname = usePathname();
-  const holdsCurrent = items.some((item) => isNavItemCurrent(pathname, item));
-  const [open, setOpen] = useState(holdsCurrent);
-  const shown = open || holdsCurrent;
+  const [open, setOpen] = useState(true);
   return (
     <div className="flex flex-col gap-1">
-      <button type="button" aria-expanded={shown} onClick={() => setOpen(!shown)} className={TOGGLE_CLASSES}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={TOGGLE_CLASSES}>
         <span>{title}</span>
         <Icon
           icon={ChevronDown}
           size="sm"
-          className={cn("transition-transform duration-fast", !shown && "-rotate-90")}
+          className={cn("transition-transform duration-fast", !open && "-rotate-90")}
         />
       </button>
-      {shown ? (
+      {open ? (
         <NavList items={items} isCollapsed={false} onNavigate={onNavigate} hasUnread={hasUnread} />
       ) : null}
     </div>
