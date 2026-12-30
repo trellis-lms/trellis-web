@@ -6,6 +6,7 @@ import {
   TRANSLATION_FAILURE_CODES,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { TRANSLATION_STATUSES } from "@/features/learning/learner/video/translation/translation.constants";
+import { isServiceUnavailable } from "@/features/learning/learner/video/translation/translationUnavailable";
 import type { useLessonEnrichment } from "./useLessonEnrichment";
 
 const PERCENT = 100;
@@ -20,19 +21,22 @@ export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof u
 
   let text: string = t("waiting");
   let action: { label: string; onClick: () => void } | undefined;
-  if (isOnServer) {
-    // Asking again changes nothing until the server has a translation provider.
-    if (server.data?.failureCode === TRANSLATION_FAILURE_CODES.NOT_CONFIGURED) text = t("notConfigured");
-    else if (server.isError || server.data?.status === STATUS.FAILED) {
-      text = t("failed");
+  if (translation.isServerUnavailable) {
+    text = t("unavailable");
+  } else if (isOnServer) {
+    const error = retryServer.error ?? server.error;
+    if (server.isError || server.data?.status === STATUS.FAILED) {
       const failed = server.data;
-      action = {
-        label: t("retry"),
-        onClick: () =>
-          failed
-            ? retryServer.mutate({ id: failed.transcriptId, language: failed.targetLanguage })
-            : void server.refetch(),
-      };
+      text = isServiceUnavailable(failed, error) ? t("unavailable") : t("failed");
+      // Asking again changes nothing until the server has a translation provider.
+      if (failed?.failureCode !== TRANSLATION_FAILURE_CODES.NOT_CONFIGURED)
+        action = {
+          label: t("retry"),
+          onClick: () =>
+            failed
+              ? retryServer.mutate({ id: failed.transcriptId, language: failed.targetLanguage })
+              : void server.refetch(),
+        };
     }
   } else if (machine.status === TRANSLATION_STATUSES.NEEDS_DOWNLOAD) {
     text = t("download");

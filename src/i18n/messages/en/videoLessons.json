@@ -251,7 +251,7 @@
       "downloading": "Downloading the language pack… {percent}%",
       "failed": "The sentences could not be translated. You can write each meaning yourself.",
       "retry": "Translate again",
-      "notConfigured": "AI translation is not set up on the server, so the sentences have no meanings yet. You can type a meaning for each sentence."
+      "unavailable": "The sentences cannot be translated on this device for now. You can type each meaning yourself, or open Trellis in Chrome on a computer."
     },
     "autoCaptions": "These captions were made by a machine and may contain mistakes, especially names and short words. Before assigning, listen to every sentence used for dictation or fill-in and fix it.",
     "unknownCaptions": "We cannot tell whether a person or a machine made these captions, so they may contain mistakes, especially names and short words. Before assigning, listen to every sentence used for dictation or fill-in and fix it.",

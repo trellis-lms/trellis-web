@@ -251,7 +251,7 @@
       "downloading": "Đang tải gói ngôn ngữ… {percent}%",
       "failed": "Chưa dịch được nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu.",
       "retry": "Dịch lại",
-      "notConfigured": "Máy chủ chưa bật dịch bằng AI nên chưa có nghĩa các câu. Bạn có thể tự điền nghĩa ở từng câu."
+      "unavailable": "Hiện chưa dịch được các câu trên thiết bị này. Bạn có thể tự gõ nghĩa từng câu, hoặc mở Trellis bằng Chrome trên máy tính."
     },
     "autoCaptions": "Phụ đề này do máy tạo nên có thể nghe nhầm, nhất là tên riêng và từ ngắn. Trước khi giao bài, hãy nghe lại từng câu sẽ dùng để chép chính tả hoặc điền từ và sửa cho đúng.",
     "unknownCaptions": "Không rõ phụ đề này do người hay máy làm nên có thể có lỗi, nhất là ở tên riêng và từ ngắn. Trước khi giao bài, hãy nghe lại từng câu sẽ dùng để chép chính tả hoặc điền từ và sửa cho đúng.",

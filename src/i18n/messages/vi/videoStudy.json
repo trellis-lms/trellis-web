@@ -415,18 +415,19 @@
       "requestError": "Không gửi được yêu cầu dịch. Hãy thử lại.",
       "retry": "Thử lại",
       "failed": {
-        "NOT_CONFIGURED": "Máy chủ chưa được cấu hình để dịch. Hãy thử lại sau.",
-        "OUTPUT_INVALID": "Máy chủ chưa dịch được video này. Hãy thử lại sau.",
-        "UPSTREAM_ERROR": "Dịch vụ dịch đang lỗi. Hãy thử lại sau ít phút."
+        "OUTPUT_INVALID": "Máy chủ chưa dịch được video này. Hãy thử lại sau."
       },
       "retryFrom": "Có thể thử lại từ {time}.",
       "refused": {
         "dailyLimit": "Bạn đã dùng hết số lượt dịch mới hôm nay. Có lại từ {time}; bản đã lưu vẫn xem được.",
-        "platformLimit": "Hệ thống đã hết lượt dịch mới hôm nay. Có lại từ {time}; bản đã lưu vẫn xem được.",
         "tooLong": "Video này dài quá nên không dịch được (phụ đề hơn {max} ký tự)."
       }
     },
-    "serverUnavailable": "Thiết bị này không tự dịch được và máy chủ hiện chưa dịch được, nên chỉ xem được các bản dịch đã lưu."
+    "unavailable": {
+      "phoneTitle": "Phần dịch trên điện thoại đang được hoàn thiện",
+      "browserTitle": "Phần dịch trên trình duyệt này đang được hoàn thiện",
+      "text": "Hiện chưa dịch được video này. Để có trải nghiệm tốt nhất, hãy mở Trellis bằng Chrome trên máy tính. Bạn vẫn xem được lời thoại gốc và các bản dịch đã lưu."
+    }
   },
   "saved": {
     "lessonLabel": "Bài học từ các câu bạn đã lưu",
