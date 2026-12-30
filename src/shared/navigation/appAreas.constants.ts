@@ -16,6 +16,7 @@ export const NAV_ICON_KEYS = [
   "bookOpen",
   "bookX",
   "captions",
+  "languages",
   "circleUser",
   "clapperboard",
   "clipboardCheck",

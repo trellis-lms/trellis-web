@@ -1,0 +1,129 @@
+{
+  "title": "AI translation",
+  "description": "Choose the AI that translates subtitles on the server, for phones and browsers that cannot translate by themselves. A change takes effect within about a minute.",
+  "unavailable": {
+    "title": "Server translation is off",
+    "description": "No provider is both switched on and holding a working key. People on phones cannot translate until one is."
+  },
+  "providersTitle": "Providers, in order of use",
+  "providersHint": "The first one that is on is used. If it runs out of quota or fails, the next one takes over.",
+  "provider": {
+    "states": {
+      "active": "In use",
+      "off": "Off",
+      "noKey": "No key",
+      "rejected": "Key refused"
+    },
+    "order": "Order {position} of {total}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "geminiNote": "Google's terms do not allow apps likely to be used by people under 18, and on the free tier Google may use the text sent.",
+    "geminiTerms": "Read the terms",
+    "endsWith": "Key ends with {lastFour}",
+    "noKey": "No key saved yet.",
+    "savedMeta": "Saved by {author}, {time}",
+    "unknownAuthor": "Deleted account",
+    "rejectedHint": "{name} refused this key or it has no credit. Enter another one.",
+    "enter": "Enter key",
+    "replace": "Replace key",
+    "remove": "Remove key",
+    "enterFor": "Enter the {name} key",
+    "replaceFor": "Replace the {name} key",
+    "removeFor": "Remove the {name} key",
+    "getKey": "Get a key",
+    "enable": "Use this provider",
+    "model": "Model",
+    "modelHint": "Default: {model}",
+    "test": "Test",
+    "testFor": "Test {name}",
+    "outcomes": {
+      "OK": "It works: the key and the model answered.",
+      "KEY_REFUSED": "The key is wrong or has been revoked.",
+      "QUOTA_EXHAUSTED": "The account is out of credit or over its quota.",
+      "MODEL_UNKNOWN": "The provider has no model with this name.",
+      "UNREACHABLE": "The provider could not be reached. Try again later.",
+      "FAILED": "The provider answered with an error. Try again later."
+    },
+    "testErrors": {
+      "noKey": "Save a key first.",
+      "tooMany": "Too many tests. Wait a minute and try again.",
+      "invalid": "Check the model name.",
+      "failure": "The test could not be run. Try again."
+    },
+    "tokens": "Tokens today: {input} in, {output} out"
+  },
+  "key": {
+    "enterTitle": "Enter the {name} key",
+    "replaceTitle": "Replace the {name} key",
+    "field": "{name} API key",
+    "enterNote": "Once saved, this page shows only the last 4 characters of the key.",
+    "replaceNote": "The old key stops being used as soon as the new one is saved. Only the last 4 characters are shown.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "{name} key saved.",
+    "removed": "{name} key removed.",
+    "removeTitle": "Remove the {name} key?",
+    "removeDescription": "This provider stops being used. To use it again you must enter a key.",
+    "readOnly": "You do not have permission to change or test keys.",
+    "errors": {
+      "forbidden": "You do not have permission to change keys.",
+      "invalid": "This does not look like a key. Copy the whole key again, without spaces.",
+      "failure": "This was not saved. Try again."
+    }
+  },
+  "limits": {
+    "title": "Limits against abuse",
+    "today": "New translations today: {used} of {total}",
+    "dailyRequestsPerUser": {
+      "label": "Per person per day",
+      "hint": "New translations one person may ask for."
+    },
+    "dailyRequestsTotal": {
+      "label": "Whole platform per day",
+      "hint": "New translations everyone together may ask for."
+    },
+    "maxTranscriptChars": {
+      "label": "Longest transcript (characters)",
+      "hint": "Longer videos are not translated."
+    },
+    "note": "Days start again at 00:00 UTC. Translations already made stay readable and are never redone."
+  },
+  "conflict": {
+    "title": "Someone else has just saved a change",
+    "description": "Load the latest settings and edit them again. Your unsaved changes will be lost.",
+    "load": "Load the latest settings"
+  },
+  "errors": {
+    "forbidden": "You do not have permission to change these settings.",
+    "conflict": "Someone else has just saved a change.",
+    "invalid": "Check the model names and limits, then save again.",
+    "failure": "Not saved. Your changes are still on the page; try again."
+  },
+  "unsaved": "There are unsaved changes.",
+  "discard": "Discard changes",
+  "save": "Save changes",
+  "saved": "AI translation settings saved.",
+  "load": {
+    "error": "The page could not be loaded.",
+    "errorDescription": "Check your connection and try again.",
+    "retry": "Try again",
+    "stale": "Could not load the latest figures. You are seeing what was loaded before."
+  },
+  "history": {
+    "title": "Change history",
+    "empty": "No changes yet.",
+    "meta": "{author} · {time}",
+    "unknownAuthor": "Deleted account",
+    "error": "Could not load the history.",
+    "retry": "Try again",
+    "changes": {
+      "enabled": "Turned on {name}",
+      "disabled": "Turned off {name}",
+      "moved": "Moved {name} up",
+      "model": "Changed the model of {name}",
+      "limits": "Changed the limits",
+      "keySaved": "Saved the {name} key",
+      "keyRemoved": "Removed the {name} key"
+    }
+  }
+}

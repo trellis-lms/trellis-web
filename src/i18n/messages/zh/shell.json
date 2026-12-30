@@ -58,6 +58,7 @@
     "adminOperations": "系统运维",
     "adminProviders": "AI 服务与预算",
     "adminCaptions": "字幕来源",
+    "adminTranslation": "AI 字幕翻译",
     "adminRuns": "AI 任务",
     "adminQuestions": "题目审核",
     "adminDatasets": "教学资料",

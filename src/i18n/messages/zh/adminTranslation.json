@@ -1,0 +1,129 @@
+{
+  "title": "AI 字幕翻译",
+  "description": "选择在服务器上翻译字幕的 AI，供手机和无法自行翻译的浏览器使用。更改约在一分钟内生效。",
+  "unavailable": {
+    "title": "服务器翻译未启用",
+    "description": "没有任何服务商同时处于开启状态且密钥可用。在此之前手机用户无法翻译。"
+  },
+  "providersTitle": "服务商（按使用顺序）",
+  "providersHint": "优先使用排在最前且已开启的服务商。额度用尽或出错时由下一个接替。",
+  "provider": {
+    "states": {
+      "active": "使用中",
+      "off": "已关闭",
+      "noKey": "未设置密钥",
+      "rejected": "密钥被拒"
+    },
+    "order": "顺序 {position}/{total}",
+    "moveUp": "上移 {name}",
+    "moveDown": "下移 {name}",
+    "geminiNote": "Google 的条款不允许用于未满 18 岁人士可能使用的应用，且免费层级下 Google 可使用所发送的文本。",
+    "geminiTerms": "查看条款",
+    "endsWith": "密钥末尾为 {lastFour}",
+    "noKey": "尚未保存密钥。",
+    "savedMeta": "由 {author} 于 {time} 保存",
+    "unknownAuthor": "已删除的账号",
+    "rejectedHint": "{name} 拒绝了该密钥，或账户余额不足。请输入另一个密钥。",
+    "enter": "输入密钥",
+    "replace": "更换密钥",
+    "remove": "移除密钥",
+    "enterFor": "输入 {name} 密钥",
+    "replaceFor": "更换 {name} 密钥",
+    "removeFor": "移除 {name} 密钥",
+    "getKey": "获取密钥",
+    "enable": "使用此服务商",
+    "model": "模型",
+    "modelHint": "默认：{model}",
+    "test": "测试",
+    "testFor": "测试 {name}",
+    "outcomes": {
+      "OK": "可用：密钥和模型均有响应。",
+      "KEY_REFUSED": "密钥错误或已被撤销。",
+      "QUOTA_EXHAUSTED": "账户余额不足或超出配额。",
+      "MODEL_UNKNOWN": "服务商没有这个名称的模型。",
+      "UNREACHABLE": "无法连接到服务商，请稍后再试。",
+      "FAILED": "服务商返回错误，请稍后再试。"
+    },
+    "testErrors": {
+      "noKey": "请先保存密钥。",
+      "tooMany": "测试过于频繁，请一分钟后再试。",
+      "invalid": "请检查模型名称。",
+      "failure": "无法运行测试，请重试。"
+    },
+    "tokens": "今日 Token：输入 {input}，输出 {output}"
+  },
+  "key": {
+    "enterTitle": "输入 {name} 密钥",
+    "replaceTitle": "更换 {name} 密钥",
+    "field": "{name} API 密钥",
+    "enterNote": "保存后本页仅显示密钥的后 4 位。",
+    "replaceNote": "保存新密钥后旧密钥立即停用。仅显示后 4 位。",
+    "cancel": "取消",
+    "save": "保存",
+    "saved": "已保存 {name} 密钥。",
+    "removed": "已移除 {name} 密钥。",
+    "removeTitle": "移除 {name} 密钥？",
+    "removeDescription": "该服务商将停用。再次使用需重新输入密钥。",
+    "readOnly": "你无权更改或测试密钥。",
+    "errors": {
+      "forbidden": "你无权更改密钥。",
+      "invalid": "这不像是密钥。请重新完整复制，不含空格。",
+      "failure": "未能保存，请重试。"
+    }
+  },
+  "limits": {
+    "title": "防滥用限额",
+    "today": "今日新翻译：{used}/{total}",
+    "dailyRequestsPerUser": {
+      "label": "每人每天",
+      "hint": "每人可请求的新翻译数。"
+    },
+    "dailyRequestsTotal": {
+      "label": "全平台每天",
+      "hint": "所有人合计可请求的新翻译数。"
+    },
+    "maxTranscriptChars": {
+      "label": "最长字幕（字符数）",
+      "hint": "超过此长度的视频不翻译。"
+    },
+    "note": "每日于 UTC 00:00 重置。已有翻译仍可阅读，且不会重做。"
+  },
+  "conflict": {
+    "title": "其他人刚刚保存了更改",
+    "description": "请载入最新设置后重新编辑。未保存的更改将丢失。",
+    "load": "载入最新设置"
+  },
+  "errors": {
+    "forbidden": "你无权更改这些设置。",
+    "conflict": "其他人刚刚保存了更改。",
+    "invalid": "请检查模型名称和限额后再保存。",
+    "failure": "未保存。更改仍在页面上，请重试。"
+  },
+  "unsaved": "有未保存的更改。",
+  "discard": "放弃更改",
+  "save": "保存更改",
+  "saved": "已保存 AI 翻译设置。",
+  "load": {
+    "error": "页面加载失败。",
+    "errorDescription": "请检查网络后重试。",
+    "retry": "重试",
+    "stale": "无法加载最新数据，当前显示之前的内容。"
+  },
+  "history": {
+    "title": "更改记录",
+    "empty": "暂无更改。",
+    "meta": "{author} · {time}",
+    "unknownAuthor": "已删除的账号",
+    "error": "无法加载记录。",
+    "retry": "重试",
+    "changes": {
+      "enabled": "开启 {name}",
+      "disabled": "关闭 {name}",
+      "moved": "将 {name} 前移",
+      "model": "更改 {name} 的模型",
+      "limits": "更改限额",
+      "keySaved": "保存 {name} 密钥",
+      "keyRemoved": "移除 {name} 密钥"
+    }
+  }
+}

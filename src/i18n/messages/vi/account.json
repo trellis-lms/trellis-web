@@ -98,6 +98,14 @@
       "label": "Quản lý tài khoản lấy phụ đề",
       "description": "Kết nối, đổi và ngắt tài khoản trả phí dùng để lấy phụ đề."
     },
+    "translationManage": {
+      "label": "Quản lý AI dịch phụ đề",
+      "description": "Chọn AI dịch phụ đề, thứ tự dùng và giới hạn mỗi ngày."
+    },
+    "translationKeyManage": {
+      "label": "Quản lý khóa AI dịch",
+      "description": "Nhập, đổi, gỡ và thử khóa AI dùng để dịch."
+    },
     "publicVideoModerate": {
       "label": "Quản lý video công khai",
       "description": "Ẩn video khỏi danh sách công khai và hiện lại."

@@ -23,6 +23,7 @@ import type examLink from "./messages/en/examLink.json";
 import type teaching from "./messages/en/teaching.json";
 import type instructor from "./messages/en/instructor.json";
 import type adminCaptions from "./messages/en/adminCaptions.json";
+import type adminTranslation from "./messages/en/adminTranslation.json";
 import type publicVideos from "./messages/en/publicVideos.json";
 import type examSharing from "./messages/en/examSharing.json";
 import type feedback from "./messages/en/feedback.json";
@@ -55,6 +56,7 @@ export type AppMessages = {
   adminAi: typeof adminAi;
   adminContent: typeof adminContent;
   adminCaptions: typeof adminCaptions;
+  adminTranslation: typeof adminTranslation;
   publicVideos: typeof publicVideos;
   examSharing: typeof examSharing;
   feedback: typeof feedback;

@@ -67,6 +67,7 @@ function resolveLearner(userId: string): VideoLearnerResponse {
   const created: VideoLearnerResponse = {
     learnerId: userId,
     timeZone: VIDEO_LEARNER_DEFAULTS.TIME_ZONE,
+    serverTranslation: true,
   };
   learners.set(userId, created);
   return created;

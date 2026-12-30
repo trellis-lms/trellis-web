@@ -1,44 +1,87 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
-import { BACKEND_TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import {
+  BACKEND_TRANSCRIPT_STATUSES,
+  TRANSLATION_DAILY_LIMIT_CODE,
+  TRANSLATION_PLATFORM_LIMIT_CODE,
+  TRANSLATION_TOO_LONG_CODE,
+} from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranslationRequestResponse } from "@/entities/learning/videoStudy/videoStudy.api";
+import { ApiError } from "@/shared/api/apiError";
+import { formatDateTime, formatNumber } from "@/shared/lib/format";
 import { RefreshCw } from "@/ui/icons/lucide";
 import { TypingDots } from "../capture/LiveFeedback";
 
 export type ServerTranslationStatusProps = {
   request: TranslationRequestResponse | undefined;
-  isError: boolean;
+  /** When `request` was last read, to tell whether its retry pause is over. */
+  readAt: number;
+  error: unknown;
   isRetrying: boolean;
   onRetry: () => void;
 };
 
+/** What a refusal to translate says, or undefined for a fault that asking again may get past. */
+function useRefusalMessage(error: unknown): string | undefined {
+  const t = useTranslations("videoStudy.translation.serverStatus.refused");
+  const locale = useLocale();
+  if (!ApiError.is(error)) return undefined;
+  const body = error.body as { resetsAt?: string; maxCharacters?: number } | undefined;
+  const time = body?.resetsAt ? formatDateTime(body.resetsAt, locale) : "";
+  if (ApiError.is(error, TRANSLATION_DAILY_LIMIT_CODE)) return t("dailyLimit", { time });
+  if (ApiError.is(error, TRANSLATION_PLATFORM_LIMIT_CODE)) return t("platformLimit", { time });
+  if (ApiError.is(error, TRANSLATION_TOO_LONG_CODE))
+    return t("tooLong", { max: formatNumber(body?.maxCharacters ?? 0, locale) });
+  return undefined;
+}
+
 /** One line under the language selectors while the server translates, or why it could not. */
 export function ServerTranslationStatus({
   request,
-  isError,
+  readAt,
+  error,
   isRetrying,
   onRetry,
 }: ServerTranslationStatusProps) {
   const t = useTranslations("videoStudy.translation.serverStatus");
+  const locale = useLocale();
+  const refusal = useRefusalMessage(error);
   const failureCode =
     request?.status === BACKEND_TRANSCRIPT_STATUSES.FAILED ? request.failureCode : undefined;
-  if (failureCode !== undefined || isError) {
+  if (refusal !== undefined) {
+    return (
+      <p role="alert" className="text-xs text-danger">
+        {refusal}
+      </p>
+    );
+  }
+  if (failureCode !== undefined || error) {
+    const retryAt = request?.retryAt;
+    const isPaused = retryAt !== undefined && Date.parse(retryAt) > readAt;
     return (
       <div className="flex items-center justify-between gap-3">
         <p role="alert" className="text-xs text-danger">
           {failureCode ? t(`failed.${failureCode}`) : t("requestError")}
+          {isPaused ? (
+            <span className="block text-fg-muted">
+              {t("retryFrom", { time: formatDateTime(retryAt, locale) })}
+            </span>
+          ) : null}
         </p>
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<Icon icon={RefreshCw} size="sm" />}
-          label={t("retry")}
-          isLoading={isRetrying}
-          onClick={onRetry}
-        />
+        <span className="shrink-0">
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<Icon icon={RefreshCw} size="sm" />}
+            label={t("retry")}
+            isLoading={isRetrying}
+            isDisabled={isPaused}
+            onClick={onRetry}
+          />
+        </span>
       </div>
     );
   }

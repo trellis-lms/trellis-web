@@ -19,6 +19,8 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.CAPTION_SOURCE_MANAGE]: { key: "captionSourceManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.PUBLIC_VIDEO_MODERATE]: { key: "publicVideoModerate", area: AREA_IDS.ADMIN },
   [PERMISSIONS.CAPTION_KEY_MANAGE]: { key: "captionKeyManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.TRANSLATION_PROVIDER_MANAGE]: { key: "translationManage", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.TRANSLATION_KEY_MANAGE]: { key: "translationKeyManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.SETTINGS_READ]: { key: "settingsRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.SETTINGS_WRITE]: { key: "settingsWrite", area: AREA_IDS.ADMIN },
   [PERMISSIONS.MAINTENANCE_MANAGE]: { key: "maintenanceManage", area: AREA_IDS.ADMIN },

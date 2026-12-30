@@ -2,6 +2,7 @@ import { auditRoutes } from "./audit.handlers";
 import { authRoutes } from "./auth.handlers";
 import { authSettingsRoutes } from "./authSettings.handlers";
 import { captionSourceRoutes } from "./captionSources.handlers";
+import { translationProviderRoutes } from "./translationProviders.handlers";
 import { configRoutes } from "./config.handlers";
 import { MOCK_DOMAIN, type MockDomain } from "./domains";
 import { examDeviceRoutes } from "./examDevice.handlers";
@@ -36,6 +37,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.INBOX]: [],
   [MOCK_DOMAIN.ASSESSMENT]: questionSetSharingRoutes,
   [MOCK_DOMAIN.CAPTION_SOURCES]: captionSourceRoutes,
+  [MOCK_DOMAIN.TRANSLATION_PROVIDERS]: translationProviderRoutes,
   // No HTTP handlers either: mocked classes live in the sample store the class screens read.
   [MOCK_DOMAIN.CLASSES]: [],
   [MOCK_DOMAIN.PRACTICE]: practiceSetRoutes,
