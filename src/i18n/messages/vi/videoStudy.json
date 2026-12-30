@@ -466,5 +466,11 @@
     "kept": "Câu này bạn làm chưa đúng nên được giữ lại để ôn. Bạn có thể tắt thẻ câu tự động trong cài đặt ôn tập.",
     "saveFailed": "Chưa lưu được thay đổi cho câu này. Hãy thử lại."
   },
-  "untitled": "Video chưa có tên"
+  "untitled": "Video chưa có tên",
+  "missingLanguage": {
+    "translated": "Video này nói {spoken}. Bạn học câu {spoken}, có bản dịch {asked} đi kèm.",
+    "untranslated": "Video này nói {spoken}. Bạn học câu {spoken}; hiện chưa có bản dịch {asked}.",
+    "original": "Video này nói {spoken}. Video không có phụ đề {asked} nên bạn học câu {spoken}.",
+    "dismiss": "Đóng"
+  }
 }

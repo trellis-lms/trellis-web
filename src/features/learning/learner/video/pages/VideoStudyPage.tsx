@@ -25,6 +25,8 @@ export type VideoStudyPageProps = {
   /** Where to start, from a link to one sentence; it wins over the place the learner stopped at. */
   startMs: number | undefined;
   view: VideoStudyView | undefined;
+  /** The language asked for, when the video has no captions in it. */
+  missingLanguage: string | undefined;
   /** Development only: replace the transcript with this many synthetic sentences. */
   stressCount: number | undefined;
 };

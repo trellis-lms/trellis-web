@@ -261,7 +261,8 @@
       "byHand": "Máy chủ chưa bật dịch bằng AI nên chưa có từ gợi ý. Hãy tự thêm từ.",
       "failed": "Chưa lấy được từ gợi ý.",
       "retry": "Thử lại"
-    }
+    },
+    "ownLanguage": "Video không có phụ đề {asked} nên bài học dùng phụ đề {spoken} của video."
   },
   "errors": {
     "notFound": "Bài học hoặc lớp này không còn tồn tại.",

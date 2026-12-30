@@ -43,6 +43,23 @@ export type BrowserTranslation = {
 };
 
 /**
+ * Makes the translator of a pair unless there is one already. For a press that leads to the study
+ * screen: a missing language pack downloads only from the press itself.
+ */
+export function prepareTranslator(
+  source: string,
+  target: string,
+  onProgress: (loaded: number) => void = () => undefined,
+): void {
+  const pair = pairKey(source, target);
+  if (source === target || translators.has(pair)) return;
+  const created = createTranslator(source, target, onProgress);
+  translators.set(pair, created);
+  // A refused creation (no user gesture) must be tried again next time.
+  created.catch(() => translators.delete(pair));
+}
+
+/**
  * Translates a transcript in the browser, sentence by sentence, when `target` is set. New
  * sentences (listening mode adds them while the video plays) are translated as they arrive.
  */
@@ -67,13 +84,9 @@ export function useBrowserTranslation(
   const prepare = useCallback(
     (targetLanguage: string) => {
       if (!source || source === targetLanguage) return;
-      const pair = pairKey(source, targetLanguage);
-      if (translators.has(pair)) return;
+      if (translators.has(pairKey(source, targetLanguage))) return;
       setProgress(0);
-      const created = createTranslator(source, targetLanguage, setProgress);
-      translators.set(pair, created);
-      // A refused creation (no user gesture) must be tried again next time.
-      created.catch(() => translators.delete(pair));
+      prepareTranslator(source, targetLanguage, setProgress);
     },
     [source],
   );

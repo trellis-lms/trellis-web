@@ -18,22 +18,31 @@ const providerParams = (provider: TranslationProviderId) => ({
   pathParams: { provider: TRANSLATION_PROVIDER_CODES[provider] },
 });
 
+function toProviderRequests(
+  settings: TranslationPolicySave["settings"],
+  unknownSettings: TranslationPolicySave["unknownSettings"],
+): Schemas["SaveTranslationProvidersRequest"]["providers"] {
+  const requests: Schemas["SaveTranslationProvidersRequest"]["providers"] = settings.map((setting) => ({
+    provider: TRANSLATION_PROVIDER_CODES[setting.id],
+    enabled: setting.enabled,
+    model: setting.model.trim(),
+  }));
+  for (const { position, setting } of unknownSettings) requests.splice(position, 0, setting);
+  return requests;
+}
+
 export const translationProvidersApi = {
   providers: async (signal?: AbortSignal) =>
     toTranslationProvidersModel(
       await get<Schemas["TranslationProvidersView"]>(TRANSLATION_API.ROOT, { signal }),
     ),
 
-  savePolicy: async ({ expectedVersion, settings, limits }: TranslationPolicySave) =>
+  savePolicy: async ({ expectedVersion, settings, unknownSettings, limits }: TranslationPolicySave) =>
     toTranslationProvidersModel(
       await put<Schemas["TranslationProvidersView"]>(
         TRANSLATION_API.ROOT,
         {
-          providers: settings.map((setting) => ({
-            provider: TRANSLATION_PROVIDER_CODES[setting.id],
-            enabled: setting.enabled,
-            model: setting.model.trim(),
-          })),
+          providers: toProviderRequests(settings, unknownSettings),
           ...limits,
         } satisfies Schemas["SaveTranslationProvidersRequest"],
         { headers: { [HTTP_HEADERS.IF_MATCH]: `"${expectedVersion}"` } },

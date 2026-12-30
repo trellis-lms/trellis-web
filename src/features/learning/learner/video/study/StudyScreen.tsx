@@ -29,6 +29,7 @@ import {
   findSegmentAtOrAfter,
   isSpokenIn,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
+import { trackLanguageTag } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import type {
   CaptionTrack,
   TranscriptSegment,
@@ -72,6 +73,7 @@ import { useSentencePractice } from "../practice/useSentencePractice";
 import { clearRecordings } from "../shared/recordingCache";
 import { formatMs } from "../shared/video.format";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
+import { MissingLanguageNotice } from "../translation/MissingLanguageNotice";
 import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
 import { machineTranslationTarget } from "../translation/translation.constants";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
@@ -109,6 +111,7 @@ export function StudyScreen({
   initialTrackId,
   initialTranslationId,
   startMs,
+  missingLanguage,
   video,
   captured,
   isWatchOnly,
@@ -158,7 +161,7 @@ export function StudyScreen({
     track?.sourceTag,
     captionSegments,
   );
-  const language = track?.language ?? CONTENT_LANGUAGES.UNKNOWN;
+  const language = trackLanguageTag(track);
   const isSpokenInVideo = isSpokenIn(video?.source, language);
   const translation = useStudyTranslation({
     video,
@@ -374,7 +377,10 @@ export function StudyScreen({
 
   const trackOptions = studyTracks.map((candidate) => ({
     value: candidate.id,
-    label: t(`languages.${candidate.language}`),
+    label:
+      candidate.language === CONTENT_LANGUAGES.UNKNOWN && candidate.sourceTag
+        ? (new Intl.DisplayNames([locale], { type: "language" }).of(trackLanguageTag(candidate)) ?? "")
+        : t(`languages.${candidate.language}`),
     description: t(`trackKinds.${candidate.kind}`),
   }));
   const translationOptions = [
@@ -605,6 +611,13 @@ export function StudyScreen({
             >
               <div className="flex flex-col gap-3 border-b border-border px-4 pt-3">
                 {languageSelectors}
+                {missingLanguage && !isCaptureTrack ? (
+                  <MissingLanguageNotice
+                    spoken={language}
+                    asked={missingLanguage}
+                    translation={translation}
+                  />
+                ) : null}
                 {translation.isServerUnavailable ? (
                   <p className="text-xs text-fg-muted">{t("translation.serverUnavailable")}</p>
                 ) : null}

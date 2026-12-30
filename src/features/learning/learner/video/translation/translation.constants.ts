@@ -54,3 +54,9 @@ export function machineTranslationTarget(optionId: string): string | undefined {
     ? optionId.slice(MACHINE_TRANSLATION_PREFIX.length)
     : undefined;
 }
+
+/**
+ * Query of the study route: the language asked for, when the video has no captions in it. Kept here
+ * rather than with the routes, which every page loads.
+ */
+export const MISSING_LANGUAGE_QUERY = "asked";

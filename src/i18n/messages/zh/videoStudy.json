@@ -466,5 +466,11 @@
     "kept": "这个句子你还没答对，所以会保留在复习里。你可以在复习设置中关闭自动句子卡片。",
     "saveFailed": "无法保存对这个句子的更改，请重试。"
   },
-  "untitled": "未命名视频"
+  "untitled": "未命名视频",
+  "missingLanguage": {
+    "translated": "这个视频是{spoken}。你学习{spoken}原句，并配有{asked}翻译。",
+    "untranslated": "这个视频是{spoken}。你学习{spoken}原句；目前没有{asked}翻译。",
+    "original": "这个视频是{spoken}，没有{asked}字幕，所以你学习{spoken}原句。",
+    "dismiss": "关闭"
+  }
 }

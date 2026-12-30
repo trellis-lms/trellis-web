@@ -53,12 +53,19 @@ import { ContinueWatching } from "../components/ContinueWatching";
 import { RecentVideoTile, type RecentVideoEntry } from "../components/RecentVideoTile";
 import { useImportLegacyRecentVideos } from "../hooks/useImportLegacyRecentVideos";
 import { useStudyCapabilities } from "../hooks/useStudyCapabilities";
-import { LISTENING_SOURCES, needsHostedCaptions } from "../shared/studyCapabilities";
+import { LISTENING_SOURCES, TRANSLATION_SOURCES, needsHostedCaptions } from "../shared/studyCapabilities";
+import { machineTranslationTarget } from "../translation/translation.constants";
+import { prepareTranslator } from "../translation/useBrowserTranslation";
+import { trackLanguageTag } from "@/entities/learning/videoStudy/videoStudy.mapping";
 import { readVideoLink } from "@/features/video-study/shared/readVideoLink";
 import { YOUTUBE_WATCH_URL } from "@/shared/constants/youtube.constants";
 import { CaptionRequestState } from "../components/CaptionRequestState";
 import { useCaptionRequest } from "../hooks/useCaptionRequest";
-import { initialTranslationOf } from "../translation/initialTranslation";
+import {
+  initialTranslationOf,
+  missingLanguageTranslationOf,
+  withMissingLanguage,
+} from "../translation/initialTranslation";
 import { StudyScreenDemo } from "@/features/video-study/shared/StudyScreenDemo";
 import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.scene";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
@@ -157,17 +164,30 @@ export function VideoLibraryPage() {
     ? getApiErrorMessage(captions.error, tAll, { codeMessages: TRANSCRIPT_REQUEST_ERROR_MESSAGES })
     : undefined;
 
-  const openStudy = () => {
-    if (!readyVideo || !current?.transcriptId) return;
+  const openStudy = (isPressed = false) => {
+    const { transcriptId, missingLanguage } = captions;
+    if (!readyVideo || !current || !transcriptId) return;
     const track = studyTracksOf(readyVideo)[0]?.id;
     captions.handOver();
-    router.push(
-      VIDEO_STUDY_ROUTES.study(current.videoId, {
-        transcript: current.transcriptId,
-        track,
-        translation: track ? initialTranslationOf(readyVideo, track, locale) : undefined,
-      }),
-    );
+    const translation = missingLanguage
+      ? missingLanguageTranslationOf(missingLanguage)
+      : track
+        ? initialTranslationOf(readyVideo, track, locale)
+        : undefined;
+    const target = translation ? machineTranslationTarget(translation) : undefined;
+    // A missing language pack downloads only from a press, and this one is it.
+    const isToTranslate =
+      isPressed &&
+      target !== undefined &&
+      capabilities.translation === TRANSLATION_SOURCES.ON_DEVICE &&
+      !readyVideo.storedTranslations?.includes(target);
+    if (isToTranslate) prepareTranslator(trackLanguageTag(readyVideo.tracks[0]), target);
+    const path = VIDEO_STUDY_ROUTES.study(current.videoId, {
+      transcript: transcriptId,
+      track,
+      translation,
+    });
+    router.push(withMissingLanguage(path, missingLanguage));
   };
   // Navigation is an external system. Only for a press made on this visit: somebody who left and came
   // back is shown that the video is ready, not taken into it.
@@ -297,7 +317,7 @@ export function VideoLibraryPage() {
                     size="lg"
                     label={t("ready.open")}
                     icon={<Icon icon={Play} size="sm" />}
-                    onClick={openStudy}
+                    onClick={() => openStudy(true)}
                   />
                   <Button variant="ghost" size="lg" label={t("failed.tryAnother")} onClick={stopWaiting} />
                 </div>

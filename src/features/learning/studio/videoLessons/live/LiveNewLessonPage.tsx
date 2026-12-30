@@ -10,10 +10,8 @@ import {
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { LOOKUP_FAILURES } from "@/entities/instructor/videoLessons/videoLessons.constants";
 import { BACKEND_TRANSCRIPT_STATUSES as STATUS } from "@/entities/learning/videoStudy/videoStudy.constants";
-import {
-  useRequestVideoTranscript,
-  useVideoTranscript,
-} from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useRequestVideoTranscript } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useStudiedTranscript } from "@/entities/learning/videoStudy/videoStudy.studied";
 import { DRAFT_SHELF_SIZE } from "@/entities/videoLessons/videoLessons.constants";
 import { lessonFromTranscript, lookupFailureOf } from "@/entities/videoLessons/videoLessons.create";
 import { toLessonBody, toLessonCard, toLessonQuery } from "@/entities/videoLessons/videoLessons.mappers";
@@ -34,6 +32,7 @@ import {
   type ImportFailure,
   type ImportSource,
 } from "../import/videoImport.store";
+import { ASKED_LANGUAGE_QUERY } from "./OwnLanguageNotice";
 import { useLessonErrorText } from "./useLessonErrorText";
 
 // Only shown once a link was sent, so the first paint of the form does not carry it.
@@ -54,8 +53,9 @@ export function LiveNewLessonPage() {
     { open: openDocument } = useOpenDocument();
   const [source, setSource] = useState<ImportSource | null>(null);
   const request = useRequestVideoTranscript();
-  const polled = useVideoTranscript(request.data?.id);
-  const transcript = polled.data ?? request.data;
+  const polled = useStudiedTranscript(request.data?.id);
+  // An answer that only names the video's own captions is not the outcome: those are read first.
+  const transcript = polled.data ?? (request.data?.fallbackTranscriptId ? undefined : request.data);
   const create = useCreateVideoLesson();
   const drafts = useVideoLessons(DRAFTS, DRAFT_SHELF_SIZE);
 
@@ -73,7 +73,14 @@ export function LiveNewLessonPage() {
     create.mutate(
       { content: toLessonBody(draft), key: randomId("video-lesson-") },
       {
-        onSuccess: (lesson) => openDocument(STUDIO_ROUTES.studioEditVideoLesson(lesson.id)),
+        onSuccess: (lesson) => {
+          const editor = STUDIO_ROUTES.studioEditVideoLesson(lesson.id);
+          openDocument(
+            polled.isFallback && source?.kind === IMPORT_SOURCES.LINK
+              ? `${editor}?${new URLSearchParams({ [ASKED_LANGUAGE_QUERY]: source.language })}`
+              : editor,
+          );
+        },
         onError: (error) => {
           cancel();
           showToast({ body: errorText(error), tone: TOAST_TONES.ERROR });

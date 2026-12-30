@@ -24,6 +24,7 @@ import { AFTER_SAVE, LessonEditorView, type AfterSave } from "../editor/LessonEd
 import { AutoCaptionsNotice } from "./AutoCaptionsNotice";
 import { LessonQueryState } from "./LessonQueryState";
 import { MeaningsNotice } from "./MeaningsNotice";
+import { OwnLanguageNotice } from "./OwnLanguageNotice";
 import { useLessonEnrichment } from "./useLessonEnrichment";
 import { useWordSuggestions } from "./useWordSuggestions";
 import { useLessonErrorText } from "./useLessonErrorText";
@@ -139,6 +140,7 @@ function Editor({ lesson, initial, onReload }: Props) {
         suggestionNotice={suggestions.notice}
         notice={
           <>
+            {isNew ? <OwnLanguageNotice language={content.language} /> : null}
             <AutoCaptionsNotice transcriptId={isNew ? initial.transcriptId : undefined} />
             <MeaningsNotice enrichment={enrichment} />
           </>

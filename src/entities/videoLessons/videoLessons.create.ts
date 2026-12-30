@@ -7,6 +7,7 @@ import {
 import { withSuggestions } from "@/entities/instructor/videoLessons/videoLessons.editing";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type { TranscriptResponse } from "@/entities/learning/videoStudy/videoStudy.api";
+import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { toTranscriptView } from "@/entities/learning/videoStudy/videoStudy.mapping";
 
 const FAILURES: Partial<Record<NonNullable<TranscriptResponse["failureCode"]>, LookupFailure>> = {
@@ -25,7 +26,8 @@ export const lookupFailureOf = ({ failureCode }: TranscriptResponse): LookupFail
 export function lessonFromTranscript(response: TranscriptResponse, locale: Locale): VideoLessonDraft {
   const { source, tracks, segmentsByTrack } = toTranscriptView(response);
   const track = tracks[0];
-  const language = track?.language ?? response.language;
+  // A language the app has no name of its own for is kept as the server names it.
+  const language = track && track.language !== CONTENT_LANGUAGES.UNKNOWN ? track.language : response.language;
   return withSuggestions(
     {
       videoId: source.videoId,

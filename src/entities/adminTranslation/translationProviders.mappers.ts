@@ -6,27 +6,34 @@ import type {
   TranslationProvidersModel,
 } from "./translationProviders.types";
 
-export function toTranslationProviderId(code: string): TranslationProviderId {
+/** Undefined for a provider the backend lists and this build does not know yet. */
+export function toTranslationProviderId(code: string): TranslationProviderId | undefined {
   const ids = Object.keys(TRANSLATION_PROVIDER_CODES) as TranslationProviderId[];
-  const id = ids.find((key) => TRANSLATION_PROVIDER_CODES[key] === code);
-  if (!id) throw new Error(`Unknown translation provider ${code}`);
-  return id;
+  return ids.find((key) => TRANSLATION_PROVIDER_CODES[key] === code);
 }
 
 export function toTranslationProvidersModel(
   view: Schemas["TranslationProvidersView"],
 ): TranslationProvidersModel {
+  const items = view.providers.map((item, position) => ({
+    item,
+    position,
+    id: toTranslationProviderId(item.provider),
+  }));
+  const known = items.flatMap(({ item, id }) => (id ? [{ item, id }] : []));
   return {
     version: view.version,
-    settings: view.providers.map((item) => ({
-      id: toTranslationProviderId(item.provider),
-      enabled: item.enabled,
-      model: item.model,
-    })),
-    providers: view.providers.map((item) => ({
-      id: toTranslationProviderId(item.provider),
+    settings: known.map(({ item, id }) => ({ id, enabled: item.enabled, model: item.model })),
+    unknownSettings: items
+      .filter(({ id }) => !id)
+      .map(({ item, position }) => ({
+        position,
+        setting: { provider: item.provider, enabled: item.enabled, model: item.model },
+      })),
+    providers: known.map(({ item, id }) => ({
+      id,
       defaultModel: item.defaultModel,
-      // Every provider the contract lists today is an outside account.
+      // Every provider the screen knows is an outside account.
       needsKey: true,
       saved:
         item.lastFour && item.savedAt
@@ -54,10 +61,11 @@ export function toTranslationHistoryPage(
       id: item.id,
       at: item.at,
       author: item.author ?? null,
-      changes: item.changes.map((change) => ({
-        kind: TRANSLATION_CHANGE_KINDS[change.kind],
-        provider: change.provider ? toTranslationProviderId(change.provider) : null,
-      })),
+      changes: item.changes.flatMap((change) => {
+        const provider = change.provider ? toTranslationProviderId(change.provider) : null;
+        // A change of a provider the screen cannot name is left out.
+        return provider === undefined ? [] : [{ kind: TRANSLATION_CHANGE_KINDS[change.kind], provider }];
+      }),
     })),
     nextCursor: page.hasNext ? page.nextCursor : undefined,
   };
