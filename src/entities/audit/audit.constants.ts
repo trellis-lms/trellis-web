@@ -95,6 +95,7 @@ export const AUDIT_ACTION_KEYS = {
   "identity.register": "registered",
   "identity.user-provisioned": "userProvisioned",
   "identity.first-account-created": "firstAccountCreated",
+  "identity.teaching.started": "teachingStarted",
   "identity.verify-email": "emailVerified",
   "identity.forgot-password": "passwordForgotten",
   "identity.reset-password": "passwordReset",

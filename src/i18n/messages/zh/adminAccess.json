@@ -310,12 +310,12 @@
   },
   "authMethods": {
     "title": "登录方式",
-    "description": "选择用户的登录方式。更改对所有人生效。",
+    "description": "选择用户的登录方式，以及能否自行开始授课。更改对所有人生效。",
     "googleNotConfigured": "暂时无法开启：服务器尚未设置 Google 登录。",
     "reason": "变更原因",
     "reasonHint": "填写后才能保存。原因会记录在变更历史中。",
-    "save": "保存登录方式",
-    "saved": "登录方式已保存。",
+    "save": "保存设置",
+    "saved": "设置已保存。",
     "unsaved": "你有未保存的更改。",
     "readOnly": "你可以查看这些设置，但当前账户无权修改。",
     "loadCurrent": "加载当前设置",
@@ -332,6 +332,10 @@
       "passwordIsOff": "密码登录：已关闭",
       "googleIsOn": "Google 登录：已开启",
       "googleIsOff": "Google 登录：已关闭",
+      "selfTeachingOn": "已开启自行开始授课",
+      "selfTeachingOff": "已关闭自行开始授课",
+      "selfTeachingIsOn": "自行开始授课：开",
+      "selfTeachingIsOff": "自行开始授课：关",
       "none": "开关没有变化"
     }
   },
@@ -418,14 +422,16 @@
     "inactivityMinutes": "无操作后退出登录（分钟）",
     "notificationSearch": "公告搜索",
     "authPasswordLogin": "邮箱与密码登录",
-    "authGoogleLogin": "Google 登录"
+    "authGoogleLogin": "Google 登录",
+    "selfTeaching": "自行开始授课"
   },
   "settingDescriptions": {
     "uploadLimitMiB": "用户可上传的最大文件大小。此演示不更改实际上传限制。",
     "inactivityMinutes": "无操作后需要重新登录的时间。此演示不更改真实登录会话。",
     "notificationSearch": "控制公告搜索是否可用。此演示不更改实际功能。",
     "authPasswordLogin": "使用邮箱和密码登录。此项始终开启，以便管理员仍能进入系统。",
-    "authGoogleLogin": "也可以使用 Google 账号登录。"
+    "authGoogleLogin": "也可以使用 Google 账号登录。",
+    "selfTeaching": "用户可以自己为账号开启授课，无需管理员。"
   },
   "overview": {
     "title": "平台总览",
@@ -976,6 +982,7 @@
       "registered": "注册账号",
       "userProvisioned": "通过外部登录创建账号",
       "firstAccountCreated": "为服务器创建了初始账号",
+      "teachingStarted": "自行开始授课",
       "emailVerified": "验证邮箱",
       "passwordForgotten": "申请重置密码",
       "passwordReset": "重置密码",

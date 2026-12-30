@@ -310,12 +310,12 @@
   },
   "authMethods": {
     "title": "Sign-in methods",
-    "description": "Choose how people can sign in. A change applies to everyone.",
+    "description": "Choose how people can sign in and whether they may start teaching by themselves. A change applies to everyone.",
     "googleNotConfigured": "You can't turn this on yet: Google sign-in has not been set up on the server.",
     "reason": "Reason for the change",
     "reasonHint": "Needed before you can save. It is kept in the change history.",
-    "save": "Save sign-in methods",
-    "saved": "Sign-in methods saved.",
+    "save": "Save settings",
+    "saved": "Settings saved.",
     "unsaved": "You have unsaved changes.",
     "readOnly": "You can view these settings, but your account cannot change them.",
     "loadCurrent": "Load current settings",
@@ -332,6 +332,10 @@
       "passwordIsOff": "Password sign-in: off",
       "googleIsOn": "Google sign-in: on",
       "googleIsOff": "Google sign-in: off",
+      "selfTeachingOn": "Starting to teach turned on",
+      "selfTeachingOff": "Starting to teach turned off",
+      "selfTeachingIsOn": "Starting to teach: on",
+      "selfTeachingIsOff": "Starting to teach: off",
       "none": "No switch changed"
     }
   },
@@ -418,14 +422,16 @@
     "inactivityMinutes": "Sign out after inactivity (minutes)",
     "notificationSearch": "Notification search",
     "authPasswordLogin": "Email & password sign-in",
-    "authGoogleLogin": "Google sign-in"
+    "authGoogleLogin": "Google sign-in",
+    "selfTeaching": "Start teaching by themselves"
   },
   "settingDescriptions": {
     "uploadLimitMiB": "Maximum file size a user may upload. This demonstration does not change real upload limits.",
     "inactivityMinutes": "Time without activity before a sign-in should end. This demonstration does not change real sign-in sessions.",
     "notificationSearch": "Controls whether announcement search is available. The actual feature is unchanged in this demonstration.",
     "authPasswordLogin": "People sign in with their email and password. This always stays on, so an administrator can still get in.",
-    "authGoogleLogin": "People can also sign in with their Google account."
+    "authGoogleLogin": "People can also sign in with their Google account.",
+    "selfTeaching": "People turn teaching on for their own account, without an administrator."
   },
   "overview": {
     "title": "Platform overview",
@@ -976,6 +982,7 @@
       "registered": "Registered an account",
       "userProvisioned": "Created an account from external sign-in",
       "firstAccountCreated": "Created a first account for the server",
+      "teachingStarted": "Started teaching",
       "emailVerified": "Verified an email",
       "passwordForgotten": "Asked to reset a password",
       "passwordReset": "Reset a password",
