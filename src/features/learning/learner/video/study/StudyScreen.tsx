@@ -19,6 +19,7 @@ import {
   STUDY_PANELS,
   SUBTITLE_VISIBILITY,
   TRACK_KINDS,
+  type FailureCode,
   type StudyPanel,
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
@@ -58,6 +59,7 @@ import { StudyControlBar, type AbLoop } from "../components/StudyControlBar";
 import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPanel";
 import { WordPopoverContent } from "../components/WordPopoverContent";
 import { WordsPanel } from "../components/WordsPanel";
+import { useForgetCaptionRequest } from "../hooks/useCaptionRequest";
 import { useCaptionTracks } from "../hooks/useCaptionTracks";
 import { useStudyShortcuts } from "../hooks/useStudyShortcuts";
 import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslation";
@@ -72,15 +74,19 @@ import type { PracticeChoice, PracticeRound } from "../practice/practice.types";
 import { useSentencePractice } from "../practice/useSentencePractice";
 import { clearRecordings } from "../shared/recordingCache";
 import { formatMs } from "../shared/video.format";
+import { initialTranslationOf, missingLanguageTranslationOf } from "../translation/initialTranslation";
 import { machineTranslationOptions } from "../translation/machineTranslationOptions";
 import { MissingLanguageNotice } from "../translation/MissingLanguageNotice";
 import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
 import { TranslationUnavailableNotice } from "../translation/TranslationUnavailableNotice";
 import { machineTranslationTarget } from "../translation/translation.constants";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
+import { CaptionsPending } from "./CaptionsPending";
 import { HistoryTab } from "./HistoryTab";
 import { NotesTab } from "./NotesTab";
 import { PlayerErrorScreen } from "./PlayerErrorScreen";
+import { StudyCaptionFailure } from "./StudyCaptionFailure";
+import { useArrivingCaptions } from "./useArrivingCaptions";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 // The exercises load when the learner opens the tab: watching a video needs none of them.
@@ -102,6 +108,8 @@ type StudyScreenProps = VideoStudyPageProps & {
   video: TranscriptView | undefined;
   captured: CapturedTranscript | undefined;
   isWatchOnly: boolean;
+  /** Where the captions of a backend transcript are while they are not on the screen. */
+  captionWait: { isPending: boolean; failure: FailureCode | undefined };
   onRetry: () => void;
 };
 
@@ -116,6 +124,7 @@ export function StudyScreen({
   video,
   captured,
   isWatchOnly,
+  captionWait,
   onRetry,
 }: StudyScreenProps) {
   const t = useTranslations("videoStudy"),
@@ -151,6 +160,9 @@ export function StudyScreen({
       ? (initialTranslationId ?? NO_TRANSLATION)
       : NO_TRANSLATION,
   );
+  // Whether this visit began before the lines were here; what a ready address opens with is then decided now.
+  const [wasWaiting] = useState(captionWait.isPending);
+  const arriving = !trackId ? studyTracks[0] : undefined;
   const track: CaptionTrack | undefined = tracks.find((candidate) => candidate.id === trackId);
   const isCaptureTrack = trackId === CAPTURE_TRACK_ID;
   const fixtureSegments = useMemo(() => video?.segmentsByTrack[trackId] ?? [], [video, trackId]);
@@ -230,6 +242,36 @@ export function StudyScreen({
   const [selectedIndex, setSelectedIndex] = useState(() =>
     startMs === undefined ? 0 : findSegmentAtOrAfter(segments, startMs),
   );
+  if (arriving && video) {
+    // Set during render, so no frame shows the lines without their language and translation.
+    setTrackId(arriving.id);
+    const asked = video.tracks.some((candidate) => candidate.id === initialTranslationId)
+      ? initialTranslationId
+      : undefined;
+    const opening =
+      translationId !== NO_TRANSLATION
+        ? translationId
+        : (asked ??
+          (wasWaiting
+            ? missingLanguage
+              ? missingLanguageTranslationOf(missingLanguage)
+              : initialTranslationOf(video, arriving.id, locale)
+            : undefined) ??
+          NO_TRANSLATION);
+    setTranslationId(opening);
+    setBilingual(opening !== NO_TRANSLATION);
+    if (startMs !== undefined) {
+      setSelectedIndex(findSegmentAtOrAfter(video.segmentsByTrack[arriving.id] ?? [], startMs));
+    }
+  }
+  useArrivingCaptions({
+    isArrived: wasWaiting && trackId !== "",
+    transcriptId,
+    trackId,
+    translationId,
+    missingLanguage,
+  });
+  useForgetCaptionRequest(videoId, wasWaiting && !captionWait.isPending);
   const [selectedWord, setSelectedWord] = useState<SelectedWord | undefined>(undefined);
   const [noteSeed, setNoteSeed] = useState("");
 
@@ -312,6 +354,7 @@ export function StudyScreen({
   useVideoLibrarySync({
     videoId,
     isEnabled: !isWatchOnly,
+    isDescribed: !captionWait.isPending && !captionWait.failure,
     details: {
       title: libraryTitle(video?.source.title, videoId),
       channelName: video?.source.channel || undefined,
@@ -400,6 +443,8 @@ export function StudyScreen({
     ),
   ];
 
+  const hasNoLines = captionWait.isPending || captionWait.failure !== undefined;
+  const needsLines = panel === STUDY_PANELS.TRANSCRIPT || panel === STUDY_PANELS.PRACTICE;
   const languageSelectors = (
     // Side by side, a phone cuts both language names down to their first word.
     <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
@@ -418,6 +463,7 @@ export function StudyScreen({
           if (value === translationId) setTranslationId(NO_TRANSLATION);
         }}
         options={trackOptions}
+        isDisabled={hasNoLines}
         width="100%"
       />
       <span className="hidden sm:block">
@@ -437,6 +483,7 @@ export function StudyScreen({
           setBilingual(value !== NO_TRANSLATION);
         }}
         options={translationOptions}
+        isDisabled={hasNoLines}
         width="100%"
       />
     </div>
@@ -545,6 +592,7 @@ export function StudyScreen({
                   language={language}
                   showReadings={showReadings}
                   isConcealed={isConcealed}
+                  isAwaited={captionWait.isPending}
                 />
               )}
             </div>
@@ -683,9 +731,11 @@ export function StudyScreen({
                     className={segments.length > 0 ? "border-b border-border" : undefined}
                   />
                 ) : null}
-                {segments.length === 0 &&
-                !isListening &&
-                (panel === STUDY_PANELS.TRANSCRIPT || panel === STUDY_PANELS.PRACTICE) ? (
+                {needsLines && captionWait.isPending ? <CaptionsPending /> : null}
+                {needsLines && captionWait.failure ? (
+                  <StudyCaptionFailure videoId={videoId} code={captionWait.failure} />
+                ) : null}
+                {segments.length === 0 && !hasNoLines && !isListening && needsLines ? (
                   <EmptyState
                     isCompact
                     title={t("transcript.emptyTitle")}

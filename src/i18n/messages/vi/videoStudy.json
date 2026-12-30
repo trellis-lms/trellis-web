@@ -39,6 +39,7 @@
   "pending": {
     "fetching": "Đang lấy phụ đề...",
     "slow": "Có thể mất một lúc. Bạn có thể ở lại đây hoặc quay lại sau.",
+    "takingLonger": "Lần này lâu hơn bình thường. Bạn cứ xem tiếp, phụ đề sẽ tự hiện ở đây.",
     "cancel": "Hủy"
   },
   "ready": {

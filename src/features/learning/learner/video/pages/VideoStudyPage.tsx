@@ -5,8 +5,13 @@ import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TRANSCRIPT_STATUSES, VIDEO_STUDY_LIMITS } from "@/entities/learning/videoStudy/videoStudy.constants";
-import { toTranscriptView, transcriptStatusOf } from "@/entities/learning/videoStudy/videoStudy.mapping";
+import {
+  failureCodeOf,
+  toTranscriptView,
+  transcriptStatusOf,
+} from "@/entities/learning/videoStudy/videoStudy.mapping";
 import { useVideoTranscript } from "@/entities/learning/videoStudy/videoStudy.queries";
+import { useStudiedTranscript } from "@/entities/learning/videoStudy/videoStudy.studied";
 import { VIDEO_STUDY_VIEWS, type VideoStudyView } from "@/shared/constants/routes/videoStudy.routes";
 import { VideoOff } from "@/ui/icons/lucide";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
@@ -36,19 +41,25 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
   // `null` once IndexedDB answered that this browser has no listened transcript for the video.
   const [captured, setCaptured] = useState<CapturedTranscript | null | undefined>(undefined);
   const t = useTranslations("videoStudy");
-  const remote = useVideoTranscript(props.transcriptId);
-  const remoteStatus = remote.data ? transcriptStatusOf(remote.data) : undefined;
+  const asked = useVideoTranscript(props.transcriptId);
+  const studied = useStudiedTranscript(props.transcriptId);
+  const studiedStatus = studied.data ? transcriptStatusOf(studied.data) : undefined;
+  const isReady = studiedStatus === TRANSCRIPT_STATUSES.READY;
+  // A transcript of another video (an edited URL) is not shown under this player.
+  const response = asked.data?.videoId === props.videoId ? asked.data : undefined;
   const video = useMemo(() => {
     if (props.transcriptId === undefined) {
       return resolveVideo(props.videoId, props.stressCount, captured ?? undefined);
     }
-    // A transcript of another video (an edited URL) is not shown under this player.
-    return remote.data && remoteStatus === TRANSCRIPT_STATUSES.READY && remote.data.videoId === props.videoId
-      ? toTranscriptView(remote.data)
-      : undefined;
-  }, [props.transcriptId, props.videoId, props.stressCount, captured, remote.data, remoteStatus]);
-  const isRemoteLoading =
-    props.transcriptId !== undefined && (remote.isPending || remoteStatus === TRANSCRIPT_STATUSES.PENDING);
+    if (!response) return undefined;
+    if (isReady && studied.data) return toTranscriptView(studied.data);
+    // Until the lines are here only the video's own details are used, never the language asked for.
+    return { ...toTranscriptView(response), tracks: [], segmentsByTrack: {} };
+  }, [props.transcriptId, props.videoId, props.stressCount, captured, response, isReady, studied.data]);
+  const failure =
+    studiedStatus === TRANSCRIPT_STATUSES.FAILED && studied.data ? failureCodeOf(studied.data) : undefined;
+  const isPendingCaptions = response !== undefined && !isReady && failure === undefined;
+  const isRemoteLoading = props.transcriptId !== undefined && asked.isPending;
   // Bumping the key remounts the screen, which builds a fresh player after an error.
   const [attempt, setAttempt] = useState(0);
 
@@ -91,8 +102,15 @@ export function VideoStudyPage(props: VideoStudyPageProps) {
   return (
     <StudyScreen
       // A new transcript (reloaded from the backend) starts the screen over, like a retry does.
+      // The address, not the studied id: captions arriving must not rebuild the player.
       key={`${attempt}:${props.transcriptId ?? ""}`}
       {...props}
+      transcriptId={props.transcriptId === undefined ? undefined : isReady ? studied.data?.id : undefined}
+      // Only known once the video's own captions stand in for the language asked for.
+      missingLanguage={
+        props.missingLanguage ?? (asked.data?.fallbackTranscriptId ? asked.data.language : undefined)
+      }
+      captionWait={{ isPending: isPendingCaptions, failure }}
       video={video}
       captured={captured ?? undefined}
       isWatchOnly={isWatchOnly}

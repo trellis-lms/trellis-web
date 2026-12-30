@@ -20,6 +20,8 @@ export type VideoLibrarySyncInput = {
   videoId: string;
   /** False for view-only mode, which leaves no trace in the library. */
   isEnabled: boolean;
+  /** False while the captions are on their way: the video is not listed with a guessed language. */
+  isDescribed: boolean;
   details: OpenLibraryVideoBody;
   isPlayerReady: boolean;
   isPlaying: boolean;
@@ -39,6 +41,7 @@ export type VideoLibrarySyncInput = {
 export function useVideoLibrarySync({
   videoId,
   isEnabled,
+  isDescribed,
   details,
   isPlayerReady,
   isPlaying,
@@ -54,16 +57,28 @@ export function useVideoLibrarySync({
   const { title, channelName, durationSeconds, language, transcriptId } = details;
   // Syncs the library on the backend, an external system, when the video's details are known or change.
   useEffect(() => {
-    if (!isEnabled) return;
+    if (!isEnabled || !isDescribed) return;
     openVideo({ videoId, body: { title, channelName, durationSeconds, language, transcriptId } });
-  }, [isEnabled, videoId, title, channelName, durationSeconds, language, transcriptId, openVideo]);
+  }, [
+    isEnabled,
+    isDescribed,
+    videoId,
+    title,
+    channelName,
+    durationSeconds,
+    language,
+    transcriptId,
+    openVideo,
+  ]);
 
   const hasResumed = useRef(false);
   const hasPlayed = useRef(false);
   const lastSavedMs = useRef<number | undefined>(undefined);
   const isResumeKnown = !entry.isPending;
   const savedMs = entry.data?.resumePositionMs ?? 0;
-  const durationMs = durationSeconds === undefined ? undefined : durationSeconds * MS_PER_SECOND;
+  // While the captions are on their way only the saved entry knows how long the video is.
+  const knownSeconds = durationSeconds ?? entry.data?.durationSeconds ?? undefined;
+  const durationMs = knownSeconds === undefined ? undefined : knownSeconds * MS_PER_SECOND;
   // Seeks the player, an external system, once, as soon as it is ready and the saved position is known.
   useEffect(() => {
     if (!isEnabled || hasResumed.current || !isPlayerReady || !isResumeKnown) return;

@@ -20,6 +20,8 @@ export type CurrentCaptionProps = {
   showReadings: boolean;
   /** An exercise is asking for this very sentence, so neither it nor its translation is shown. */
   isConcealed: boolean;
+  /** The captions are still being fetched, so no sentence is not yet "no caption here". */
+  isAwaited?: boolean;
 };
 
 const VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -38,6 +40,7 @@ export function CurrentCaption({
   language,
   showReadings,
   isConcealed,
+  isAwaited = false,
 }: CurrentCaptionProps) {
   const t = useTranslations("videoStudy.player"),
     tPractice = useTranslations("videoPractice");
@@ -68,7 +71,7 @@ export function CurrentCaption({
             <p className="text-sm text-fg-muted md:text-base">{translation.text}</p>
           ) : null}
         </>
-      ) : (
+      ) : isAwaited ? null : (
         <p className="text-sm text-fg-subtle">{t("noCaption")}</p>
       )}
     </div>

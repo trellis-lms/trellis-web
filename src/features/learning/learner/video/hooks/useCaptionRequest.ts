@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import {
@@ -90,4 +90,16 @@ export function useCaptionRequest() {
     /** The asked language, only when the video has no captions in it. */
     missingLanguage: current && transcript.isFallback ? current.language : undefined,
   };
+}
+
+/** The study screen has shown how a wait ended, so the library has nothing left to offer for it. */
+export function useForgetCaptionRequest(videoId: string, isSettled: boolean) {
+  const queryClient = useQueryClient();
+  // The query cache is an external store; it is cleared once the answer has been seen.
+  useEffect(() => {
+    if (!isSettled) return;
+    if (queryClient.getQueryData<CaptionRequest | null>(WAITING_KEY)?.videoId === videoId) {
+      queryClient.setQueryData(WAITING_KEY, null);
+    }
+  }, [isSettled, videoId, queryClient]);
 }
