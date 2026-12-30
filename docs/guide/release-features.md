@@ -30,14 +30,18 @@ Production always disables the in-browser mock backend, even when `NEXT_PUBLIC_M
 
 ## Origins the browser needs
 
-The Content-Security-Policy is fixed when the app is built. Without the origins below a production
+The Content-Security-Policy and the public pages are fixed when the app is built. Without the origins below a production
 build looks fine and blocks the live challenge and every picture, with nothing on screen.
 
-| Build variable          | Value                                                                                                 |
-| ----------------------- | ----------------------------------------------------------------------------------------------------- |
-| `TRELLIS_LIVE_ORIGINS`  | Origin of the backend's `TRELLIS_LIVE_CHALLENGE_PUBLIC_URL`, e.g. `wss://api.example.test`            |
-| `TRELLIS_MEDIA_ORIGINS` | Origin of the backend's `TRELLIS_S3_PUBLIC_ENDPOINT` (`TRELLIS_S3_ENDPOINT` when that is blank)       |
-| `TRELLIS_RELEASE_BUILD` | `true` where the result is shipped: the build fails when an origin is missing or is not a bare origin |
+| Build variable          | Value                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `TRELLIS_LIVE_ORIGINS`  | Origin of the backend's `TRELLIS_LIVE_CHALLENGE_PUBLIC_URL`, e.g. `wss://api.example.test`                      |
+| `TRELLIS_MEDIA_ORIGINS` | Origin of the backend's `TRELLIS_S3_PUBLIC_ENDPOINT` (`TRELLIS_S3_ENDPOINT` when that is blank)                 |
+| `TRELLIS_PUBLIC_ORIGIN` | The address people open, e.g. `https://app.example.test`: canonical links, the sitemap and link pictures use it |
+| `TRELLIS_RELEASE_BUILD` | `true` where the result is shipped: the build fails when an origin is missing or is not a bare origin           |
+
+Set `TRELLIS_PUBLIC_ORIGIN` both for the build and for the running server. A build without it gives
+shared links no picture and no canonical address.
 
 The same release build also needs the two facts printed on `/privacy` and `/terms`, and fails without
 them. Other builds show a marked placeholder instead.

@@ -10,7 +10,10 @@ import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
-export const generateMetadata = createLocalizedMetadata("auth.forgot.title", { robots: { index: false } });
+export const generateMetadata = createLocalizedMetadata("auth.forgot.title", {
+  robots: { index: false },
+  publicPath: AUTH_ROUTES.forgotPassword,
+});
 
 export default async function Page({ params }: PageProps) {
   setRequestLocale((await params).locale);

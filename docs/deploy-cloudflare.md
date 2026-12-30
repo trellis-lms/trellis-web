@@ -25,20 +25,20 @@ block in `wrangler.jsonc`.
 
 ## Variables
 
-| Variable                           | When    | Meaning                                                                                              |
-| ---------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| `TRELLIS_BACKEND_URL`              | runtime | Backend origin. Without it `/api/...` answers 503.                                                   |
-| `TRELLIS_SESSION_SECRET`           | runtime | Secret (base64, 32 bytes) sealing the session cookie. Without it `/api/...` answers 503.             |
-| `TRELLIS_SESSION_SECRET_PREVIOUS`  | runtime | Optional. The key before a rotation, accepted for decryption only.                                   |
-| `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` | runtime | Optional. Backend access-token lifetime in seconds (default 900).                                    |
-| `TRELLIS_PUBLIC_ORIGIN`            | runtime | Optional. Public origin of the app for the write-origin check; otherwise forwarded headers are used. |
-| `TRELLIS_CLIENT_IP_HEADER`         | runtime | Header that carries the real client address: `cf-connecting-ip` on Workers.                          |
-| `TRELLIS_LIVE_ORIGINS`             | build   | `wss://` origin of the live connection; see [release visibility](guide/release-features.md).         |
-| `TRELLIS_MEDIA_ORIGINS`            | build   | Origin of the picture storage.                                                                       |
-| `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the two origins and the two operator settings.     |
-| `NEXT_PUBLIC_OPERATOR_NAME`        | build   | Who runs this deployment, printed on `/privacy` and `/terms`.                                        |
-| `NEXT_PUBLIC_CONTACT_EMAIL`        | build   | Email address for questions and data requests, printed on the same pages.                            |
-| `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                           |
+| Variable                           | When    | Meaning                                                                                            |
+| ---------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| `TRELLIS_BACKEND_URL`              | runtime | Backend origin. Without it `/api/...` answers 503.                                                 |
+| `TRELLIS_SESSION_SECRET`           | runtime | Secret (base64, 32 bytes) sealing the session cookie. Without it `/api/...` answers 503.           |
+| `TRELLIS_SESSION_SECRET_PREVIOUS`  | runtime | Optional. The key before a rotation, accepted for decryption only.                                 |
+| `TRELLIS_ACCESS_TOKEN_TTL_SECONDS` | runtime | Optional. Backend access-token lifetime in seconds (default 900).                                  |
+| `TRELLIS_PUBLIC_ORIGIN`            | both    | Public origin of the app: the write-origin check, link pictures, canonical links and the sitemap.  |
+| `TRELLIS_CLIENT_IP_HEADER`         | runtime | Header that carries the real client address: `cf-connecting-ip` on Workers.                        |
+| `TRELLIS_LIVE_ORIGINS`             | build   | `wss://` origin of the live connection; see [release visibility](guide/release-features.md).       |
+| `TRELLIS_MEDIA_ORIGINS`            | build   | Origin of the picture storage.                                                                     |
+| `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the three origins and the two operator settings. |
+| `NEXT_PUBLIC_OPERATOR_NAME`        | build   | Who runs this deployment, printed on `/privacy` and `/terms`.                                      |
+| `NEXT_PUBLIC_CONTACT_EMAIL`        | build   | Email address for questions and data requests, printed on the same pages.                          |
+| `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                         |
 
 `TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then
 `wrangler secret put TRELLIS_SESSION_SECRET`), never a `vars` entry. To rotate it, put the new key in

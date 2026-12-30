@@ -7,6 +7,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { readMaintenanceOnServer } from "@/entities/maintenance/maintenance.server";
 import { getComponentMessages } from "@/i18n/componentMessages";
+import { publicOrigin } from "@/shared/api/backend";
+import { SITE_ICONS } from "@/shared/constants/linkPreview.constants";
 import { INTL_LOCALES, LOCALES, routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/ui/lib/cn";
 import { THEME_INIT_SCRIPT } from "@/shared/lib/theme";
@@ -34,9 +36,14 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     locale: hasLocale(LOCALES, locale) ? locale : routing.defaultLocale,
     namespace: "common.metadata",
   });
-  // Only title and description here: Next merges nested metadata shallowly, so an openGraph or
-  // canonical set in a layout leaks into every child page that does not override it.
+  // Nothing about one page here: Next merges nested metadata shallowly, so an openGraph or
+  // canonical set in a layout leaks into every child page that does not override it. Pages get those
+  // from createLocalizedMetadata; what is below is the same for all of them.
+  const origin = publicOrigin();
   return {
+    metadataBase: origin ? new URL(origin) : undefined,
+    manifest: SITE_ICONS.manifest,
+    icons: { icon: SITE_ICONS.small, apple: SITE_ICONS.apple },
     title: { template: `%s | ${t("siteName")}`, default: t("siteName") },
     description: t("description"),
   };

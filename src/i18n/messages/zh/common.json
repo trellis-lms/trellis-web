@@ -1,7 +1,8 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "学习工具：用视频学习、练习、复习和考试。"
+    "description": "粘贴 YouTube 链接，逐句学外语：双语字幕、听写练习、收藏生词并按时复习。老师还可以创建班级、布置视频作业和考试，学生在线完成后查看成绩与讲解。",
+    "imageAlt": "Trellis：带双语字幕的视频，逐句学外语"
   },
   "nav": {
     "label": "主导航",
