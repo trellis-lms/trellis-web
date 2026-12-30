@@ -18,6 +18,7 @@ import type { LucideIcon } from "lucide-react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
+import { useStartTeachingEntry } from "@/features/teaching/shared/useStartTeachingEntry";
 import { usePathname } from "@/i18n/navigation";
 import { useLogout } from "@/entities/auth/auth.queries";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
@@ -61,6 +62,7 @@ export function AppAccountMenu({
   const pathname = usePathname();
   const tFeedback = useTranslations("feedback.send");
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const teaching = useStartTeachingEntry(() => navigate(STUDIO_ROUTES.studioHome));
   const name = me?.displayName ?? t("nav.account");
 
   return (
@@ -105,6 +107,7 @@ export function AppAccountMenu({
             description: item.id === area ? t("currentArea") : undefined,
             onClick: () => navigate(landingOfArea(item, context)),
           })),
+          ...teaching.items,
           ...(areas.length > 0 ? [MENU_DIVIDER] : []),
           { label: t("nav.account"), icon: CircleUserRound, onClick: () => navigate(AUTH_ROUTES.account) },
           ...(GUIDED_ROUTES.some(isReleaseRouteAvailable)
@@ -123,6 +126,7 @@ export function AppAccountMenu({
           { label: t("signOut"), icon: LogOut, isDisabled: logout.isPending, onClick: () => logout.mutate() },
         ]}
       />
+      {teaching.dialog}
       {isFeedbackOpen ? <FeedbackDialog onClose={() => setIsFeedbackOpen(false)} /> : null}
     </>
   );

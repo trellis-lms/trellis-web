@@ -21,6 +21,7 @@ export function SignInHistory({ entries }: { entries: AuthMethodSettings["histor
       return [
         t(entry.password ? "changes.passwordIsOn" : "changes.passwordIsOff"),
         t(entry.google ? "changes.googleIsOn" : "changes.googleIsOff"),
+        t(entry.selfTeaching ? "changes.selfTeachingIsOn" : "changes.selfTeachingIsOff"),
       ];
     }
     const lines: string[] = [];
@@ -29,6 +30,9 @@ export function SignInHistory({ entries }: { entries: AuthMethodSettings["histor
     }
     if (entry.google !== previous.google) {
       lines.push(t(entry.google ? "changes.googleOn" : "changes.googleOff"));
+    }
+    if (entry.selfTeaching !== previous.selfTeaching) {
+      lines.push(t(entry.selfTeaching ? "changes.selfTeachingOn" : "changes.selfTeachingOff"));
     }
     return lines.length > 0 ? lines : [t("changes.none")];
   }

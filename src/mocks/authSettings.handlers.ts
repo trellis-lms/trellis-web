@@ -16,6 +16,7 @@ const MOCK_ACTOR_NAME = "Sample Administrator";
 const MOCK_GOOGLE_CONFIGURED = false;
 
 let revision = 1;
+let selfTeaching = true;
 let updatedAt = new Date().toISOString();
 let updatedBy = "system";
 const history: AuthMethodSettings["history"] = [
@@ -23,6 +24,7 @@ const history: AuthMethodSettings["history"] = [
     revision,
     password: true,
     google: false,
+    selfTeaching: true,
     reason: "Initial platform default",
     changedBy: "system",
     changedAt: updatedAt,
@@ -33,6 +35,7 @@ function view(): AuthMethodSettings {
   return {
     authMethods: MOCK_APP_CONFIG.authMethods,
     googleConfigured: MOCK_GOOGLE_CONFIGURED,
+    selfTeaching,
     history: [...history].reverse(),
     revision,
     updatedAt,
@@ -114,10 +117,12 @@ export const authSettingsRoutes: MockRoute[] = [
       updatedAt = new Date().toISOString();
       updatedBy = MOCK_ACTOR;
       MOCK_APP_CONFIG.authMethods = { password: body.password, google: body.google };
+      selfTeaching = body.selfTeaching ?? selfTeaching;
       history.push({
         revision,
         password: body.password,
         google: body.google,
+        selfTeaching,
         reason: body.reason.trim(),
         changedBy: MOCK_ACTOR,
         changedByName: MOCK_ACTOR_NAME,

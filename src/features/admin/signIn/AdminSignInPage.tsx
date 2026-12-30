@@ -68,7 +68,7 @@ function SignInSettings() {
 }
 
 /** The switches as edited, and the revision they were edited from. */
-type Draft = { password: boolean; google: boolean; revision: number };
+type Draft = { password: boolean; google: boolean; selfTeaching: boolean; revision: number };
 
 function SignInForm({ settings, reload }: { settings: AuthMethodSettings; reload: () => void }) {
   const t = useTranslations("adminAccess");
@@ -80,23 +80,29 @@ function SignInForm({ settings, reload }: { settings: AuthMethodSettings; reload
   const [reason, setReason] = useState("");
 
   const canWrite = can(PERMISSIONS.SETTINGS_WRITE);
-  const { password, google } = draft ?? settings.authMethods;
+  const { password, google, selfTeaching } = draft ?? {
+    ...settings.authMethods,
+    selfTeaching: settings.selfTeaching,
+  };
   // Someone else saved after this draft was started: keep what was typed until the person reloads.
   const isStale = draft !== null && draft.revision !== settings.revision;
-  const changed = password !== settings.authMethods.password || google !== settings.authMethods.google;
+  const changed =
+    password !== settings.authMethods.password ||
+    google !== settings.authMethods.google ||
+    selfTeaching !== settings.selfTeaching;
   const lastMethod = !password && !google;
   const canSave =
     canWrite && changed && !isStale && !lastMethod && reason.trim().length > 0 && !update.isPending;
 
   function edit(next: Partial<Omit<Draft, "revision">>) {
-    setDraft({ password, google, revision: draft?.revision ?? settings.revision, ...next });
+    setDraft({ password, google, selfTeaching, revision: draft?.revision ?? settings.revision, ...next });
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSave || draft === null) return;
     update.mutate(
-      { password, google, reason: reason.trim(), expectedRevision: draft.revision },
+      { password, google, selfTeaching, reason: reason.trim(), expectedRevision: draft.revision },
       {
         onSuccess: (result) => {
           setDraft(null);
@@ -144,6 +150,18 @@ function SignInForm({ settings, reload }: { settings: AuthMethodSettings; reload
             value={google}
             onChange={(value) => edit({ google: value })}
             isDisabled={!canWrite || update.isPending || (!settings.googleConfigured && !google)}
+          />
+        </SettingsRow>
+        <SettingsRow
+          label={t("settingLabels.selfTeaching")}
+          description={t("settingDescriptions.selfTeaching")}
+        >
+          <Switch
+            label={t("settingLabels.selfTeaching")}
+            isLabelHidden
+            value={selfTeaching}
+            onChange={(value) => edit({ selfTeaching: value })}
+            isDisabled={!canWrite || update.isPending}
           />
         </SettingsRow>
         {lastMethod ? (
