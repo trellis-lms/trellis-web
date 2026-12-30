@@ -39,6 +39,7 @@
   "pending": {
     "fetching": "Getting captions...",
     "slow": "This can take a minute. You can stay here or come back to it.",
+    "takingLonger": "This is taking longer than usual. You can keep watching; the lines appear here by themselves.",
     "cancel": "Cancel"
   },
   "ready": {

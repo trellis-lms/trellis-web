@@ -158,7 +158,9 @@ export function VideoLibraryPage() {
   }, []);
   const { current, readyVideo, failure, forget } = captions;
   const videoId = current?.videoId;
-  const isOpening = current?.isOpened === true || (captions.isAskedHere && readyVideo !== undefined);
+  // Accepted: there is a transcript to study, its lines ready or still on their way.
+  const isAccepted = captions.transcriptId !== undefined && !failure;
+  const isOpening = current?.isOpened === true || (captions.isAskedHere && isAccepted);
   const isPending = captions.isPending || isOpening;
   const requestError = captions.error
     ? getApiErrorMessage(captions.error, tAll, { codeMessages: TRANSCRIPT_REQUEST_ERROR_MESSAGES })
@@ -166,7 +168,14 @@ export function VideoLibraryPage() {
 
   const openStudy = (isPressed = false) => {
     const { transcriptId, missingLanguage } = captions;
-    if (!readyVideo || !current || !transcriptId) return;
+    if (!current || !transcriptId) return;
+    if (!readyVideo) {
+      // The lines are still coming: the study screen waits for them with the video already playing.
+      // The wait is kept, so coming Back here finds it.
+      const waiting = VIDEO_STUDY_ROUTES.study(current.videoId, { transcript: transcriptId });
+      router.push(withMissingLanguage(waiting, missingLanguage));
+      return;
+    }
     const track = studyTracksOf(readyVideo)[0]?.id;
     captions.handOver();
     const translation = missingLanguage
@@ -191,7 +200,7 @@ export function VideoLibraryPage() {
   };
   // Navigation is an external system. Only for a press made on this visit: somebody who left and came
   // back is shown that the video is ready, not taken into it.
-  const isToOpen = captions.isAskedHere && readyVideo !== undefined && !current?.isOpened;
+  const isToOpen = captions.isAskedHere && isAccepted && !current?.isOpened;
   const openWhenReady = useEffectEvent(openStudy);
   useEffect(() => {
     if (isToOpen) openWhenReady();
