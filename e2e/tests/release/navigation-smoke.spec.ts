@@ -7,6 +7,7 @@ import {
   enterableAreas,
   landingFor,
   landingOfArea,
+  isRouteOpen,
   visibleGroups,
   type NavContext,
 } from "../../../src/shared/navigation/appAreas.utils";
@@ -130,7 +131,10 @@ for (const { role, account, area, details } of ROLES) {
       await settle(page, `/en${start === "/" ? "" : start}`);
       for (const link of await linksOf(page)) offered.add(link);
     }
-    for (const { list, under } of details) {
+    // A list behind a switch that is off has nothing to open; its own menu entry is gone too.
+    for (const { list, under } of details.filter(({ under }) =>
+      isRouteOpen(`${under}/probe`, context.closed),
+    )) {
       current = list;
       await settle(page, `/en${list}`);
       const item = (await linksOf(page)).find(
@@ -154,6 +158,8 @@ for (const { role, account, area, details } of ROLES) {
         const text = await page.locator("body").innerText();
         expect.soft(text.match(DEAD_END)?.[0], `${target}: dead end`).toBeUndefined();
         expect.soft(text.match(RAW_CODE)?.[0], `${target}: raw code`).toBeUndefined();
+        const shut = (await linksOf(page)).filter((link) => !isRouteOpen(link, context.closed));
+        expect.soft(shut, `${target}: links to a screen that is not open`).toEqual([]);
       });
     }
     expect(errors, "console errors").toEqual([]);
