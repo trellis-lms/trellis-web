@@ -85,5 +85,42 @@
       "title": "复习指南",
       "description": "复习页面的分步指引。"
     }
+  },
+  "video": {
+    "label": "入门视频",
+    "steps": "视频中的步骤",
+    "noScript": "你的浏览器无法播放此视频。",
+    "learning": {
+      "name": "用视频学习",
+      "captions": {
+        "paste": "粘贴视频链接。",
+        "transcript": "<em>字幕文稿</em>显示在播放器旁。",
+        "languages": "可学习 <em>11 种语言</em>。",
+        "sentence": "逐句学习，附<em>注音和译文</em>。",
+        "loop": "<em>循环播放</em>一句，或放慢语速。",
+        "word": "点击单词，连同句子一起<em>保存</em>。",
+        "shadow": "<em>跟读</em>：录下自己的声音并对比。",
+        "dictation": "<em>听写</em>，看看漏掉了什么。",
+        "quiz": "<em>填空练习</em>。",
+        "review": "保存的单词会变成<em>复习卡片</em>。",
+        "mistakes": "答错的句子收进<em>错题本</em>。",
+        "streak": "保持<em>连续学习天数</em>。"
+      }
+    },
+    "teacher": {
+      "name": "教师视频",
+      "title": "从新建班级到<em>发布成绩</em>",
+      "captions": {
+        "create": "为学生创建一个<em>班级</em>。",
+        "invite": "生成<em>邀请码</em>并发给学生。",
+        "write": "输入或粘贴题目，它们会变成一份<em>试卷</em>。",
+        "save": "检查题目，然后<em>保存</em>试卷。",
+        "assign": "把试卷<em>布置</em>给班级。",
+        "handIns": "交卷后，选择题<em>已经自动评分</em>。",
+        "mark": "<em>批改</em>主观题并写评语。",
+        "release": "准备好后<em>发布</em>成绩。",
+        "released": "现在学生可以看到<em>分数</em>了。"
+      }
+    }
   }
 }

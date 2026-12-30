@@ -2,6 +2,7 @@
 .git
 .gitlab-ci.yml
 node_modules
+scripts/onboarding
 .next
 .open-next
 .wrangler

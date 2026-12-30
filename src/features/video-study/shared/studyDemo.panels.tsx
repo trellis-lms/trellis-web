@@ -15,8 +15,8 @@ import {
   type DictationState,
 } from "./studyDemo.constants";
 
-/** Rows past the third are hidden on a phone, so the popover has room under the active row. */
-const PHONE_ROWS = 3;
+/** Only the rows that fit above the popover, so it never covers a line. */
+const VISIBLE_ROWS = 3;
 
 /** Same tokens as the real dictation panel, so the marks mean what they mean on the study screen. */
 const TOKEN_CLASSES: Record<DictationState, string> = {
@@ -77,23 +77,22 @@ export function WordsScene({ isStill }: PanelProps) {
   const meaning = tm("meaning");
   const word = SHOWCASE_LINES[activeIndex]?.words[SHOWCASE_WORD_INDEX] ?? "";
   return (
-    <div className="relative h-full overflow-hidden">
+    <div className="@container flex h-full flex-col justify-between overflow-hidden">
       <ul>
-        {SHOWCASE_LINES.map((line, index) => {
+        {SHOWCASE_LINES.slice(0, VISIBLE_ROWS).map((line, index) => {
           const isActive = index === activeIndex;
           return (
             <li
               key={line.startSeconds}
               className={cn(
-                "h-9 items-center gap-3 px-3 text-sm",
-                index < PHONE_ROWS ? "flex" : "hidden sm:flex",
+                "flex min-h-9 items-center gap-3 px-3 py-1 text-sm",
                 isActive ? "bg-brand/10 font-medium text-fg" : "text-fg-muted",
               )}
             >
               <span className="w-8 shrink-0 font-mono text-xs text-fg-subtle tabular-nums">
                 {formatClock(line.startSeconds)}
               </span>
-              <span className="flex min-w-0 gap-x-1 whitespace-nowrap">
+              <span className="flex min-w-0 flex-wrap gap-x-1">
                 {line.words.map((text, wordIndex) => {
                   const isPicked = isActive && wordIndex === SHOWCASE_WORD_INDEX;
                   return (
@@ -114,7 +113,7 @@ export function WordsScene({ isStill }: PanelProps) {
               {isActive ? (
                 <span className="ml-auto flex shrink-0 items-center gap-1 text-xs text-fg-muted">
                   <Icon icon={Bookmark} size="sm" />
-                  <span className="hidden sm:inline">{t("transcript.saveSentence")}</span>
+                  <span className="hidden @lg:inline">{t("transcript.saveSentence")}</span>
                 </span>
               ) : null}
             </li>
@@ -123,7 +122,7 @@ export function WordsScene({ isStill }: PanelProps) {
       </ul>
       <div
         className={cn(
-          "absolute inset-x-2 bottom-2 flex items-center gap-3 rounded-card border border-border bg-canvas p-3 sm:inset-x-auto sm:right-3 sm:w-64",
+          "mx-2 mb-2 flex shrink-0 items-center gap-3 rounded-card border border-border bg-canvas p-3 sm:mr-3 sm:ml-auto sm:w-64",
           !isStill && "animate-appear stagger-5",
         )}
       >

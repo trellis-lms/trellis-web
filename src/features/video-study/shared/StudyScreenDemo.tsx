@@ -186,7 +186,7 @@ export function StudyScreenDemo() {
             ))}
           </div>
 
-          <div key={scene} className={cn("h-44 sm:h-48", !isStill && "animate-fade-in")}>
+          <div key={scene} className={cn("h-52", !isStill && "animate-fade-in")}>
             {scene === SHOWCASE_SCENES.DICTATION ? <DictationScene {...scenePanelProps} /> : null}
             {scene === SHOWCASE_SCENES.WORDS ? <WordsScene {...scenePanelProps} /> : null}
           </div>

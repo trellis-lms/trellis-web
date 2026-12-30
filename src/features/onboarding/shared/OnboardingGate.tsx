@@ -7,7 +7,7 @@ import { GUIDE_STATES } from "@/entities/guides/guides.constants";
 import { usePathname } from "@/i18n/navigation";
 import { useWelcomeDue } from "../hooks/useWelcomeDue";
 import { roleOfPath } from "./onboarding.role";
-import { claimTour, useTour } from "./tour.store";
+import { claimTour, closeWelcome, useAskedWelcome, useTour } from "./tour.store";
 
 // Every signed-in route carries this gate, so what it shows loads only when it is about to show.
 const WelcomeDialog = dynamic(() => import("../welcome/WelcomeDialog").then((mod) => mod.WelcomeDialog), {
@@ -17,10 +17,11 @@ const OnboardingTour = dynamic(() => import("../tours/OnboardingTour").then((mod
   ssr: false,
 });
 
-/** Shows the running tour, or the welcome to someone entering an area for the first time. */
+/** Shows the running tour, or the welcome: asked for, or to someone new to an area. */
 export function OnboardingGate() {
   const user = useMe().data;
   const tour = useTour();
+  const asked = useAskedWelcome();
   const pathname = usePathname();
   const userId = user?.id;
   const role = tour?.role ?? roleOfPath(pathname);
@@ -40,6 +41,7 @@ export function OnboardingGate() {
 
   if (!user) return null;
   if (tour) return <OnboardingTour tour={tour} />;
+  if (asked) return <WelcomeDialog role={asked} name={user.displayName} onSeen={closeWelcome} />;
   if (!role || !isDue) return null;
   return <WelcomeDialog role={role} name={user.displayName} onSeen={() => setEnabled(false)} />;
 }

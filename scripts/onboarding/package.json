@@ -1,0 +1,13 @@
+{
+  "name": "trellis-onboarding-films",
+  "private": true,
+  "type": "module",
+  "description": "Renders the introduction videos. Its packages stay out of the app: install them here only.",
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  }
+}

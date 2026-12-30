@@ -58,5 +58,7 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Include dotted dynamic route parameters so release gates also cover those URLs.
-  matcher: ["/((?!api|_next|_vercel|images/|videos/|static/|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: [
+    "/((?!api|_next|_vercel|images/|videos/|onboarding/|static/|favicon.ico|robots.txt|sitemap.xml).*)",
+  ],
 };

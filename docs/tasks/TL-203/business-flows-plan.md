@@ -587,8 +587,11 @@ Status on 2026-12-22:
   - a guided tour per area on the real pages; steps with no data are left out;
   - "Hướng dẫn" in the account menu runs the current area's tour;
   - "Xem cách làm" links from the empty states and the getting-started cards.
-- The welcome has no video until TL-214 (Sprint 09) records the role videos from the real screens.
-- The public landing videos come with TL-214.
+- The introduction videos are in (TL-214): learning from a video link on the public home page and in the learner's welcome, and the class and exam chain for teachers.
+  The account menu's "Guide" reopens the welcome, where the tour starts. The films have music and no
+  narration, play only on a click, and have their steps written out in `onboarding.video` of the messages.
+  `scripts/onboarding/build.sh` records them again from a release build against a fresh backend, not from
+  the mock: the mock's screens are not the released ones. Files in `public/onboarding/`.
 
 Reference the owner sent: a two-minute product video (an agent-browser tool shared in a developer
 group). What works in it, and what we take: it opens on one sentence of value, then shows the real

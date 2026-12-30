@@ -85,5 +85,42 @@
       "title": "Review guide",
       "description": "The walkthrough of the review page."
     }
+  },
+  "video": {
+    "label": "Introduction video",
+    "steps": "Steps in the video",
+    "noScript": "Your browser cannot play this video.",
+    "learning": {
+      "name": "Learning from a video",
+      "captions": {
+        "paste": "Paste the link of a video.",
+        "transcript": "Its <em>transcript</em> appears beside the player.",
+        "languages": "Study in <em>11 languages</em>.",
+        "sentence": "Go line by line with <em>readings and translation</em>.",
+        "loop": "<em>Loop</em> a line or slow it down.",
+        "word": "Tap a word to <em>save it</em> with its sentence.",
+        "shadow": "<em>Shadow</em> the speaker: record yourself and compare.",
+        "dictation": "<em>Type what you hear</em> and see what you missed.",
+        "quiz": "<em>Fill in the blanks</em>.",
+        "review": "Saved words come back as <em>review cards</em>.",
+        "mistakes": "Lines you missed wait in the <em>mistakes notebook</em>.",
+        "streak": "Keep your <em>study streak</em> going."
+      }
+    },
+    "teacher": {
+      "name": "Video for teachers",
+      "title": "From a new class to <em>released scores</em>",
+      "captions": {
+        "create": "Create a <em>class</em> for your students.",
+        "invite": "Make an <em>invite code</em> and send it to a student.",
+        "write": "Type or paste your questions. They become an <em>exam</em>.",
+        "save": "Check the questions, then <em>save</em> the exam.",
+        "assign": "<em>Assign</em> it to your class.",
+        "handIns": "Hand-ins arrive with choice questions <em>already scored</em>.",
+        "mark": "<em>Mark</em> the written answer and add a comment.",
+        "release": "<em>Release</em> the results when you are ready.",
+        "released": "Now your student can see the <em>score</em>."
+      }
+    }
   }
 }
