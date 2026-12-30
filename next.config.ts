@@ -13,6 +13,7 @@ import {
 } from "./src/shared/constants/youtube.constants";
 import { SPEECH_WORKER_CSP, STATIC_SCRIPTS_PATH } from "./src/shared/constants/speechModel.constants";
 import { releaseOperatorProblems, releaseOriginProblems } from "./src/shared/lib/releaseOrigins";
+import { INTRO_VIDEO_CACHE, INTRO_VIDEO_PATH } from "./src/shared/constants/introVideo.constants";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -196,6 +197,10 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: VIDEO_STUDY_REFERRER_POLICY },
         ],
       })),
+      {
+        source: `${INTRO_VIDEO_PATH}/:path*`,
+        headers: [{ key: "Cache-Control", value: INTRO_VIDEO_CACHE }],
+      },
       {
         source: `${STATIC_SCRIPTS_PATH}/:path*`,
         headers: [{ key: "Content-Security-Policy", value: SPEECH_WORKER_CSP }],

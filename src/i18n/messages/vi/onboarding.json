@@ -85,5 +85,42 @@
       "title": "Hướng dẫn ôn tập",
       "description": "Chỉ dẫn từng bước trên trang ôn tập."
     }
+  },
+  "video": {
+    "label": "Video hướng dẫn",
+    "steps": "Các bước trong video",
+    "noScript": "Trình duyệt của bạn không phát được video.",
+    "learning": {
+      "name": "Học từ một video",
+      "captions": {
+        "paste": "Dán đường dẫn của một video.",
+        "transcript": "<em>Lời thoại</em> hiện ngay cạnh trình phát.",
+        "languages": "Học <em>11 ngôn ngữ</em>.",
+        "sentence": "Học từng câu, có <em>phiên âm và bản dịch</em>.",
+        "loop": "<em>Lặp lại</em> một câu hoặc phát chậm hơn.",
+        "word": "Chạm vào một từ để <em>lưu</em> cùng câu chứa nó.",
+        "shadow": "<em>Nói đuổi</em> theo người nói: ghi âm rồi so sánh.",
+        "dictation": "<em>Gõ lại điều bạn nghe</em> và xem mình sót gì.",
+        "quiz": "<em>Điền vào chỗ trống</em>.",
+        "review": "Từ đã lưu quay lại dưới dạng <em>thẻ ôn tập</em>.",
+        "mistakes": "Câu bạn làm sai nằm trong <em>sổ lỗi sai</em>.",
+        "streak": "Giữ <em>chuỗi ngày học</em> của bạn."
+      }
+    },
+    "teacher": {
+      "name": "Video cho giáo viên",
+      "title": "Từ lớp mới đến <em>công bố điểm</em>",
+      "captions": {
+        "create": "Tạo một <em>lớp</em> cho học sinh của bạn.",
+        "invite": "Tạo <em>mã mời</em> và gửi cho học sinh.",
+        "write": "Gõ hoặc dán câu hỏi, chúng trở thành <em>đề thi</em>.",
+        "save": "Kiểm tra lại câu hỏi rồi <em>lưu đề</em>.",
+        "assign": "<em>Giao đề</em> cho lớp của bạn.",
+        "handIns": "Bài nộp hiện ra, câu trắc nghiệm <em>đã được chấm sẵn</em>.",
+        "mark": "<em>Chấm</em> câu tự luận và thêm nhận xét.",
+        "release": "<em>Công bố</em> kết quả khi bạn sẵn sàng.",
+        "released": "Giờ học sinh đã xem được <em>điểm</em>."
+      }
+    }
   }
 }

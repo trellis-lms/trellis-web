@@ -12,11 +12,36 @@ export type TourState = {
 
 // Outside the shell on purpose: a step on another area's page remounts the shell, and the tour goes on.
 let current: TourState | null = null;
+/** The welcome asked for by hand, from the account menu: it holds the film and the way into the tour. */
+let askedWelcome: GuideRole | null = null;
 const listeners = new Set<() => void>();
+
+function emit(): void {
+  listeners.forEach((listener) => listener());
+}
 
 function set(next: TourState | null): void {
   current = next;
-  listeners.forEach((listener) => listener());
+  emit();
+}
+
+export function openWelcome(role: GuideRole): void {
+  current = null;
+  askedWelcome = role;
+  emit();
+}
+
+export function closeWelcome(): void {
+  askedWelcome = null;
+  emit();
+}
+
+export function useAskedWelcome(): GuideRole | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => askedWelcome,
+    () => null,
+  );
 }
 
 export function startTour(role: GuideRole, stepId: TourStepId | null = null): void {
@@ -39,7 +64,10 @@ let owner: string | undefined;
 
 /** A tour left running belongs to the account that started it: another one signing in ends it. */
 export function claimTour(userId: string): void {
-  if (owner && owner !== userId) endTour();
+  if (owner && owner !== userId) {
+    askedWelcome = null;
+    endTour();
+  }
   owner = userId;
 }
 
