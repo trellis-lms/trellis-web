@@ -144,7 +144,11 @@
     "linkOnlyNote": "No class: anyone with the public link can take it, signed in or as a guest. The link is on as soon as you assign; copy it from “Share link” on the round.",
     "pickClasses": "Choose at least one class.",
     "pickStudents": "Choose at least one student.",
-    "heldInExam": "In an exam this opens: {rule}. The key stays shut while anyone may still be writing."
+    "heldInExam": "In an exam this opens: {rule}. The key stays shut while anyone may still be writing.",
+    "on": "On",
+    "off": "Off",
+    "noLimit": "No limit",
+    "notSet": "Not set"
   },
   "problems": {
     "REQUIRED": "Required.",

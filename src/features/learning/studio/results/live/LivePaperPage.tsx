@@ -38,11 +38,7 @@ export function LivePaperPage({ attemptId }: { attemptId: string }) {
   if (paper.data) return <Paper key={paper.data.attemptId} paper={paper.data} />;
   if (paper.isPending)
     return (
-      <div
-        role="status"
-        aria-label={t("common.loading")}
-        className="mx-auto flex w-full max-w-4xl flex-col gap-4"
-      >
+      <div role="status" aria-label={t("common.loading")} className="flex w-full flex-col gap-4">
         <Skeleton height={160} />
         <Skeleton height={320} />
       </div>
@@ -80,7 +76,7 @@ function Paper({ paper }: { paper: TeacherPaper }) {
       paper.paperStatus === PAPER_STATUS.CHANGED ||
       (hasSaved && paper.paperStatus === PAPER_STATUS.RELEASED));
   return (
-    <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-4">
+    <div className="flex w-full min-w-0 flex-col gap-4">
       <TrailName name={name} />
       <nav aria-label={t("paperNav")} className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <Button

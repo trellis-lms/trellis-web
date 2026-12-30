@@ -2,7 +2,7 @@ import { EXAM_QUESTION_TYPES } from "@/entities/learning/examText/examText.const
 import type { ExamQuestion } from "@/entities/learning/examText/examText.types";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
 import { QUESTION_STATES } from "./selfStudy.constants";
-import { contentOf, identifyQuestions } from "./selfStudy.questions";
+import { contentOf, identifyContents, identifyQuestions } from "./selfStudy.questions";
 import type {
   PracticeProgress,
   PracticeSetBody,
@@ -24,14 +24,21 @@ const WIRE_KINDS: Record<
 };
 
 /** The server gives each content its id, so only the contents go up, in the order of the text. */
-export function toPracticeSetBody(title: string, subject: string, text: string): PracticeSetBody {
+export function toPracticeSetBody(
+  title: string,
+  subject: string,
+  text: string,
+  previous: PracticeSetView["questions"] = [],
+): PracticeSetBody {
+  const questions = parseExamText(text).questions;
+  const identified = identifyContents(questions.map(contentOf), previous, String);
   return {
     title,
     subject,
     text,
     // The kind and explanation are what the mistakes notebook shows a question with.
-    questions: parseExamText(text).questions.map((question) => ({
-      content: contentOf(question),
+    questions: questions.map((question, index) => ({
+      content: identified[index]?.content ?? contentOf(question),
       kind: question.type ? WIRE_KINDS[question.type] : undefined,
       explanation: question.explanation ?? undefined,
     })),

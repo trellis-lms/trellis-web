@@ -139,6 +139,7 @@ export function ExamTextBuilder({
       titlePlaceholder={t("titlePlaceholder")}
       swapFor={bankSwap}
       hasPractice={!isServerBacked}
+      issuesBlockSaving
       tools={
         <>
           <Button

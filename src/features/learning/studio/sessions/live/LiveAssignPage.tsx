@@ -160,7 +160,7 @@ function AssignForm({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
+    <div className="flex w-full min-w-0 flex-col gap-4">
       {back}
       <TrailName name={t("form.title")} />
       <h1 className="text-2xl font-semibold">{t("form.title")}</h1>
@@ -209,7 +209,7 @@ function AssignForm({
               {t("form.fix")}
             </p>
           ) : null}
-          <div className="flex flex-wrap gap-2">
+          <div className="sticky bottom-0 z-sticky flex min-w-0 flex-wrap items-center gap-2 border-t border-border bg-surface py-3">
             <Button type="submit" variant="primary" label={t("form.assign")} isLoading={create.isPending} />
             <Button
               variant="secondary"

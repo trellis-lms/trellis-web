@@ -144,7 +144,11 @@
     "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao.",
     "pickClasses": "Chọn ít nhất một lớp.",
     "pickStudents": "Chọn ít nhất một học sinh.",
-    "heldInExam": "Với đề thi, mục này mở: {rule}. Đáp án được giữ kín khi còn người đang làm bài."
+    "heldInExam": "Với đề thi, mục này mở: {rule}. Đáp án được giữ kín khi còn người đang làm bài.",
+    "on": "Bật",
+    "off": "Tắt",
+    "noLimit": "Không giới hạn",
+    "notSet": "Chưa đặt"
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",

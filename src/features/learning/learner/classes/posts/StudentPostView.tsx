@@ -14,7 +14,7 @@ import { ArrowLeft } from "@/ui/icons/lucide";
 export function StudentPostView({ post }: { post: ReadPost }) {
   const metaOf = usePostMeta();
   return (
-    <article className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
+    <article className="flex w-full min-w-0 flex-col gap-4">
       <TrailName name={post.title} />
       <span className="-ml-2 self-start">
         <Button

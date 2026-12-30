@@ -170,7 +170,7 @@ export function StudentPaperPage({ sessionId, attemptId }: { sessionId: string; 
   const share = maximum > 0 ? Math.round((result.score / maximum) * PERCENT) : 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-4">
+    <div className="flex w-full min-w-0 flex-col gap-4">
       <TrailName name={learner.name} />
       <nav aria-label={t("paperNav")} className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <Button

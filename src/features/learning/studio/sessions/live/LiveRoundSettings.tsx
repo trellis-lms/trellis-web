@@ -80,6 +80,23 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
   const needsReason = (base.startedCount ?? 0) > 0;
   const problems = isChecked ? problemsOf(form, base.exam.totalPoints, new Date(), isOpenWithoutTimes) : {};
 
+  // Why something cannot change, said once for the whole form.
+  const lockNote = locks.isReadOnly
+    ? "form.readOnly"
+    : locks.rules
+      ? "form.lockedStarted"
+      : base.state === ROUND_STATES.CLOSED
+        ? "form.lockedClosed"
+        : locks.audience
+          ? "form.lockedOpened"
+          : undefined;
+  const notes = [
+    ...(lockNote ? [t(lockNote)] : []),
+    // A closed round that nobody started has both its times and its takers fixed.
+    ...(lockNote === "form.lockedClosed" && locks.audience ? [t("form.lockedOpened")] : []),
+    ...(isOpenWithoutTimes ? [t("form.noWindowOpen")] : []),
+  ];
+
   function take(next: RoundView) {
     setBase(next);
     setForm(formOfSettings(next.settings));
@@ -113,20 +130,14 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
 
   return (
     <form
-      className="flex w-full max-w-3xl min-w-0 flex-col gap-4"
+      className="flex w-full min-w-0 flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         save();
       }}
     >
       <UnsavedGuard isDirty={isDirty} />
-      {locks.isReadOnly ? <Note text={t("form.readOnly")} /> : null}
-      {!locks.isReadOnly && locks.rules ? <Note text={t("form.lockedStarted")} /> : null}
-      {!locks.isReadOnly && !locks.rules && base.state === ROUND_STATES.CLOSED ? (
-        <Note text={t("form.lockedClosed")} />
-      ) : null}
-      {!locks.isReadOnly && !locks.rules && locks.audience ? <Note text={t("form.lockedOpened")} /> : null}
-      {isOpenWithoutTimes ? <Note text={t("form.noWindowOpen")} /> : null}
+      {notes.length ? <p className="rounded-control bg-info-subtle p-3 text-sm">{notes.join(" ")}</p> : null}
       <RoundSettingsFields
         form={form}
         onChange={(next) => setForm({ ...form, ...next })}
@@ -179,7 +190,7 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
         </p>
       ) : null}
       {locks.isReadOnly ? null : (
-        <div className="flex flex-wrap gap-2">
+        <div className="sticky bottom-0 z-sticky flex min-w-0 flex-wrap items-center gap-2 border-t border-border bg-surface py-3">
           <Button
             type="submit"
             variant="primary"
@@ -191,8 +202,4 @@ export function LiveRoundSettings({ round }: { round: RoundView }) {
       )}
     </form>
   );
-}
-
-function Note({ text }: { text: string }) {
-  return <p className="rounded-control bg-info-subtle p-3 text-sm">{text}</p>;
 }

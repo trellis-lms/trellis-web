@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
 import type { ExamBankIssue, ExamDraft } from "@/entities/learning/examText/examText.types";
+import { useExamIssueText } from "@/features/learning/shared/examText/ExamIssues";
 import { CircleCheck, TriangleAlert } from "@/ui/icons/lucide";
 
 /** What is about to be saved: counts, the questions to look at again and those that cannot be stored. */
@@ -23,6 +24,7 @@ export function ExamSummaryOverview({
 }) {
   const t = useTranslations("examBuilder");
   const format = useFormatter();
+  const issueText = useExamIssueText();
   // A question the parser already flagged is listed with its line, so it is not repeated below.
   const flagged = new Set(draft.issues.map((issue) => issue.questionKey));
   const unstorable = blocked.filter((issue) => !flagged.has(issue.questionKey));
@@ -69,7 +71,7 @@ export function ExamSummaryOverview({
                   className="text-left text-sm text-fg underline-offset-2 hover:underline"
                   onClick={() => onReveal(issue.line)}
                 >
-                  {t("issues.at", { line: issue.line + 1 })}: {t(`issues.${issue.code}`)}
+                  {issueText.lines(issue)}: {issueText.problem(issue)}
                 </button>
               </li>
             ))}

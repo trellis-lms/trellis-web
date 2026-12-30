@@ -26,6 +26,7 @@ import {
   TriangleAlert,
 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { useExamIssueText } from "./ExamIssues";
 import { EXAM_PRESENTATION, QUESTION_ACTIONS, type QuestionAction } from "./examBuilder.constants";
 
 const TRUE_FALSE = { TRUE: "true", FALSE: "false" } as const;
@@ -62,6 +63,7 @@ export function ExamQuestionCard({
   const t = useTranslations("examBuilder");
   const correct = question.choices.filter((choice) => choice.isCorrect).length;
   const hasIssues = question.issues.length > 0;
+  const issueText = useExamIssueText();
   const isChoice = question.choiceKind === "letter";
 
   const reveal = (event: MouseEvent<HTMLElement>) => {
@@ -297,11 +299,9 @@ export function ExamQuestionCard({
               >
                 <Icon icon={TriangleAlert} size="sm" className="mt-0.5 shrink-0 text-warning" />
                 <span>
-                  <span className="font-medium text-fg-muted">
-                    {t("issues.at", { line: issue.line + 1 })}
-                  </span>
+                  <span className="font-medium text-fg-muted">{issueText.lines(issue)}</span>
                   {" · "}
-                  {t(`issues.${issue.code}`)}
+                  {issueText.problem(issue)}
                 </span>
               </button>
             </li>

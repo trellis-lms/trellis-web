@@ -42,7 +42,13 @@ export type ExamSection = {
   points: number;
 };
 
-export type ExamIssue = { code: ExamIssueCode; line: number; questionKey: string | null };
+/** One problem; a cause that spreads over neighbouring lines is one issue from `line` to `endLine`. */
+export type ExamIssue = {
+  code: ExamIssueCode;
+  line: number;
+  endLine: number;
+  questionKey: string | null;
+};
 
 export type ExamDraft = {
   sections: ExamSection[];

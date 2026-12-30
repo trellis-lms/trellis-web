@@ -34,7 +34,7 @@ export function LiveReport({
   const [view, setView] = useState<View>(VIEWS.PLAYERS);
   const lowest = Math.min(...report.questions.map(rightShare));
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 p-4 py-8 lg:p-8">
+    <div className="flex w-full flex-col gap-8 p-4 py-8 lg:p-8">
       <LivePodium rows={room.board} />
       <section className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

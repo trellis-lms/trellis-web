@@ -141,7 +141,8 @@
     "theirStatement": "Học sinh chọn: {answer}",
     "leftBlank": "Học sinh bỏ trống câu này.",
     "keyAfterClose": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đóng đề.",
-    "keyAfterCloseOn": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đề đóng vào {date}."
+    "keyAfterCloseOn": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đề đóng vào {date}.",
+    "board": "Bảng câu hỏi"
   },
   "paper": {
     "title": "Làm bài",

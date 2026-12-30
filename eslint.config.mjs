@@ -10,6 +10,7 @@ import noHardcodedColors from "./eslint-rules/no-hardcoded-colors.mjs";
 import noRawFetch from "./eslint-rules/no-raw-fetch.mjs";
 import uiBoundary from "./eslint-rules/ui-boundary.mjs";
 import noContainerWidthClassname from "./eslint-rules/no-container-width-classname.mjs";
+import noCappedPageColumn from "./eslint-rules/no-capped-page-column.mjs";
 import sourceOrganization from "./eslint-rules/source-organization.mjs";
 
 /**
@@ -42,9 +43,22 @@ const local = {
     "no-raw-fetch": noRawFetch,
     "no-container-width-classname": noContainerWidthClassname,
     "ui-boundary": uiBoundary,
+    "no-capped-page-column": noCappedPageColumn,
     "source-organization": sourceOrganization,
   },
 };
+
+/** Full-screen surfaces where a centred, capped column is the design. */
+const CENTRED_SCREENS = [
+  "studio/liveChallenge/LiveHostConsole.tsx", // projector: the host screen shown to the room
+  "studio/liveChallenge/LiveProjector.tsx", // projector
+  "learner/liveChallenge/LivePlayer.tsx", // game, held like a controller
+  "learner/review/ExamCardPractice.tsx", // game-like card practice, one card at a time
+  "learner/review/session/SessionBoard.tsx", // full-screen review session, one card at a time
+  "learner/review/session/SentenceCardFace.tsx", // face of a card in that session
+  "learner/mistakes/practice/MistakePractice.tsx", // game-like practice, one card at a time
+  "learner/mistakes/practice/PracticeCard.tsx", // the card of that practice
+];
 
 /** JSX attributes that never hold user-visible copy (DataHub keeps a similar allow-list). */
 const NON_COPY_ATTRIBUTES = [
@@ -190,6 +204,10 @@ export default tseslint.config(
       "react-hooks/rules-of-hooks": "off",
       "no-empty-pattern": "off",
     },
+  },
+  {
+    files: ["src/features/learning/{studio,learner}/**/*.tsx"],
+    rules: { "local/no-capped-page-column": ["error", { allow: CENTRED_SCREENS }] },
   },
   prettier,
 );

@@ -30,6 +30,7 @@ import {
   EXAM_UPLOAD,
 } from "@/entities/learning/examText/examText.constants";
 import { countExamImages, examImageTag } from "@/entities/learning/examText/examImage";
+import { normalizeExamText } from "@/entities/learning/examText/examText.normalize";
 import { EXAM_DRAFT_SCOPES, examDraftId, examPictures } from "@/entities/learning/examText/examPictures";
 import { MEDIA_LIMITS } from "@/entities/media/media.constants";
 import { IMAGE_FILE_ERRORS, shrinkImage } from "./examImageFile";
@@ -76,6 +77,7 @@ import {
   type QuestionAction,
 } from "./examBuilder.constants";
 import { ExamFlashcardDeck } from "./ExamFlashcardDeck";
+import { ExamIssuesButton, useExamIssueText } from "./ExamIssues";
 import { ExamGamesHub } from "./games/ExamGamesHub";
 import { ExamQuestionCard } from "./ExamQuestionCard";
 import { ExamTextEditor, type ExamEditorHandle } from "./ExamTextEditor";
@@ -150,6 +152,8 @@ type ExamTextWorkspaceProps = {
   /** Points per question; a student's own set is for practice, so it has none to show. */
   hasPoints?: boolean;
   onPractice?: (practice: ExamPractice) => void;
+  /** Whether the page refuses to save while any problem is left; the problem list says so. */
+  issuesBlockSaving?: boolean;
   /** Which draft pasted pictures belong to, so saving it can discard the ones it did not use. */
   draftScope?: string;
   handleRef?: Ref<ExamWorkspaceHandle>;
@@ -179,6 +183,7 @@ export function ExamTextWorkspace({
   hasPoints = true,
   hasPractice = true,
   onPractice,
+  issuesBlockSaving = false,
   draftScope = EXAM_DRAFT_SCOPES.SAMPLE,
   handleRef,
   children,
@@ -191,7 +196,8 @@ export function ExamTextWorkspace({
   const notify = (message: string) => feedback.onSuccess(message);
   const fail = (message: string) => feedback.onError(message);
 
-  const { text, setText, title, setTitle, draft } = exam;
+  const { text, setText, setComposingText, title, setTitle, draft } = exam;
+  const issueText = useExamIssueText();
   const [cursorLine, setCursorLine] = useState<number | null>(null);
   const [pane, setPane] = useState<Pane>(PANES.EXAM);
   const [mode, setMode] = useState<ExamMode>(EXAM_MODES.EDIT);
@@ -221,7 +227,10 @@ export function ExamTextWorkspace({
   const active = questionAt(draft, cursorLine);
   const issueLines = useMemo(() => new Set(draft.issues.map((issue) => issue.line)), [draft]);
   const usedPrompts = useMemo(() => new Set(draft.questions.map((question) => question.prompt)), [draft]);
-  const cursorIssue = draft.issues.find((issue) => issue.line === cursorLine);
+  const cursorIssue = draft.issues.find(
+    (issue) => cursorLine !== null && cursorLine >= issue.line && cursorLine <= issue.endLine,
+  );
+  const firstIssue = draft.issues[0];
 
   const showCard = (question: ExamQuestion | undefined) =>
     question &&
@@ -272,11 +281,6 @@ export function ExamTextWorkspace({
   };
   useImperativeHandle(handleRef, () => ({ reveal, activeQuestion: () => active, practise }));
   const focusCards = focus ? deck.cards.filter((card) => focus.includes(card.prompt)) : deck.cards;
-
-  const nextIssue = () => {
-    const issue = draft.issues.find((item) => item.line > (cursorLine ?? -1)) ?? draft.issues[0];
-    if (issue) reveal(issue.line);
-  };
 
   const updateQuestion = (question: ExamQuestion, next: ExamQuestion) => {
     if (next.type === Q.MULTIPLE && next.choices.filter((choice) => choice.isCorrect).length < 2)
@@ -334,7 +338,7 @@ export function ExamTextWorkspace({
     if (!file.name.toLowerCase().endsWith(EXAM_UPLOAD.TEXT_EXTENSION)) return fail(t("toasts.docxLater"));
     if (file.size > EXAM_UPLOAD.MAX_BYTES) return fail(t("toasts.tooLarge"));
     try {
-      const content = await file.text();
+      const content = normalizeExamText(await file.text());
       if (!content.trim()) return fail(t("toasts.emptyFile"));
       if (EXAM_BINARY_CONTENT.test(content)) return fail(t("toasts.notText"));
       const next = text.trim() ? insertText(text, text.length, content) : content;
@@ -433,14 +437,7 @@ export function ExamTextWorkspace({
             </span>
           ) : null}
           {draft.issues.length ? (
-            <Button
-              size="sm"
-              variant="secondary"
-              label={t("issueCount", { count: draft.issues.length })}
-              tooltip={t("issueNext")}
-              icon={<Icon icon={TriangleAlert} size="sm" className="text-warning" />}
-              onClick={nextIssue}
-            />
+            <ExamIssuesButton draft={draft} isSaveBlocked={issuesBlockSaving} onReveal={reveal} />
           ) : draft.questions.length ? (
             <span className="flex items-center gap-1.5 px-1 text-sm text-success">
               <Icon icon={CircleCheck} size="sm" />
@@ -634,6 +631,27 @@ export function ExamTextWorkspace({
                       ))}
                     </div>
                   ))
+                ) : text.trim() ? (
+                  <div className="flex min-h-full items-center justify-center py-10">
+                    <EmptyState
+                      icon={<Icon icon={TriangleAlert} size="lg" />}
+                      title={t("outline.unreadTitle")}
+                      description={
+                        firstIssue
+                          ? `${issueText.lines(firstIssue)}: ${issueText.problem(firstIssue)} ${t("outline.unreadExpected")}`
+                          : t("outline.unreadExpected")
+                      }
+                      actions={
+                        firstIssue ? (
+                          <Button
+                            variant="secondary"
+                            label={t("outline.unreadGo", { line: firstIssue.line + 1 })}
+                            onClick={() => reveal(firstIssue.line)}
+                          />
+                        ) : undefined
+                      }
+                    />
+                  </div>
                 ) : (
                   <div className="flex min-h-full items-center justify-center py-10">
                     <EmptyState
@@ -705,6 +723,7 @@ export function ExamTextWorkspace({
                 ref={editor}
                 value={text}
                 onChange={setText}
+                onCompose={setComposingText}
                 label={t("editor.label")}
                 placeholder={t("editor.placeholder")}
                 issueLines={issueLines}
@@ -721,7 +740,7 @@ export function ExamTextWorkspace({
                 {cursorIssue ? (
                   <span className="flex min-w-0 items-center gap-1.5 text-danger">
                     <Icon icon={TriangleAlert} size="sm" className="shrink-0" />
-                    <span className="truncate">{t(`issues.${cursorIssue.code}`)}</span>
+                    <span className="truncate">{issueText.problem(cursorIssue)}</span>
                   </span>
                 ) : null}
               </div>

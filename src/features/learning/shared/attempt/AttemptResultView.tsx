@@ -7,7 +7,7 @@ import type { AttemptResult } from "@/entities/examAttempts/examAttempts.types";
 import { PaperScore } from "@/features/learning/shared/PaperScore";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime, formatList } from "@/shared/lib/format";
-import { LiveResultQuestions } from "./LiveResultQuestions";
+import { LiveResultQuestions, ResultBoard } from "./LiveResultQuestions";
 import { ResultWaiting } from "./ResultWaiting";
 
 /** A handed-in paper as far as its taker may read it now: waiting, or the parts that are open. */
@@ -28,8 +28,16 @@ export function AttemptResultView({
     locale = useLocale() as Locale;
   const isReleased = result.status === RESULT_STATUS.RELEASED;
   const shut = isReleased ? shutPartsOf(result) : [];
+  const score =
+    result.score !== undefined && result.maxScore !== undefined ? (
+      <>
+        <span className="block text-xs text-fg-muted">{t("score")}</span>
+        <PaperScore score={result.score} maximum={result.maxScore} className="text-xl" hasPoints />
+      </>
+    ) : null;
+  const sections = isReleased ? (result.sections ?? []) : [];
   return (
-    <>
+    <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_18rem] xl:items-start">
       <header className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-2">
           {sectionTitle ? (
@@ -48,37 +56,40 @@ export function AttemptResultView({
           </p>
           <p className="text-xs text-fg-muted">{tAttempt(`kinds.${result.handInKind}`)}</p>
         </div>
-        {result.score !== undefined && result.maxScore !== undefined ? (
-          <p className="shrink-0 sm:text-right">
-            <span className="block text-xs text-fg-muted">{t("score")}</span>
-            <PaperScore score={result.score} maximum={result.maxScore} className="text-xl" hasPoints />
-          </p>
-        ) : null}
+        {score ? <p className="shrink-0 sm:text-right xl:hidden">{score}</p> : null}
       </header>
-      {isReleased ? (
-        <>
-          {shut.length ? (
-            <p className="rounded-control bg-info-subtle p-3 text-sm">
-              {t("shutParts", {
-                parts: formatList(
-                  shut.map((part) => t(`parts.${part}`)),
-                  locale,
-                ),
-              })}
-              {heldKey && shut.includes(RESULT_PARTS.ANSWERS)
-                ? ` ${
-                    heldKey.closesAt
-                      ? t("keyAfterCloseOn", { date: formatDateTime(heldKey.closesAt, locale) })
-                      : t("keyAfterClose")
-                  }`
-                : null}
-            </p>
-          ) : null}
-          <LiveResultQuestions sections={result.sections ?? []} />
-        </>
-      ) : (
-        <ResultWaiting />
-      )}
-    </>
+      <aside className="min-w-0 space-y-4 xl:sticky xl:top-20 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+        {score ? (
+          <p className="hidden rounded-card border border-border bg-surface p-5 xl:block">{score}</p>
+        ) : null}
+        <ResultBoard sections={sections} />
+      </aside>
+      <div className="flex min-w-0 flex-col gap-4 xl:col-start-1">
+        {isReleased ? (
+          <>
+            {shut.length ? (
+              <p className="rounded-control bg-info-subtle p-3 text-sm">
+                {t("shutParts", {
+                  parts: formatList(
+                    shut.map((part) => t(`parts.${part}`)),
+                    locale,
+                  ),
+                })}
+                {heldKey && shut.includes(RESULT_PARTS.ANSWERS)
+                  ? ` ${
+                      heldKey.closesAt
+                        ? t("keyAfterCloseOn", { date: formatDateTime(heldKey.closesAt, locale) })
+                        : t("keyAfterClose")
+                    }`
+                  : null}
+              </p>
+            ) : null}
+            <LiveResultQuestions sections={sections} />
+          </>
+        ) : (
+          <ResultWaiting />
+        )}
+      </div>
+    </div>
   );
 }

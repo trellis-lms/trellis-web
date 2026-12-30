@@ -86,7 +86,7 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
     return <Receipt view={attempt.data} roundName={assignment.data?.item.name} detailHref={detailHref} />;
   })();
 
-  return <div className="mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-5">{body}</div>;
+  return <div className="flex w-full min-w-0 flex-col gap-5">{body}</div>;
 }
 
 function Receipt({

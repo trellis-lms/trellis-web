@@ -1,6 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
+import { Icon } from "@astryxdesign/core/Icon";
+import { Check, CircleMinus, Minus, X } from "@/ui/icons/lucide";
 import { markOf, RESULT_MARKS, type ResultMark } from "@/entities/examAttempts/examAttempts.result";
 import type { ResultQuestion, ResultSection } from "@/entities/examAttempts/examAttempts.types";
 import { MathText } from "@/features/learning/shared/math/MathText";
@@ -13,6 +15,52 @@ const MARK_BADGES = {
   [RESULT_MARKS.WRONG]: "error",
   [RESULT_MARKS.UNANSWERED]: "neutral",
 } as const satisfies Record<ResultMark, string>;
+
+const anchorOf = (number: number) => `result-question-${number}`;
+const MARK_ICONS = {
+  [RESULT_MARKS.RIGHT]: Check,
+  [RESULT_MARKS.PARTLY]: CircleMinus,
+  [RESULT_MARKS.WRONG]: X,
+  [RESULT_MARKS.UNANSWERED]: Minus,
+} as const satisfies Record<ResultMark, unknown>;
+const MARK_TONES = {
+  [RESULT_MARKS.RIGHT]: "border-success bg-success-subtle",
+  [RESULT_MARKS.PARTLY]: "border-border-strong bg-warning-subtle",
+  [RESULT_MARKS.WRONG]: "border-danger bg-danger-subtle",
+  [RESULT_MARKS.UNANSWERED]: "border-border",
+} as const satisfies Record<ResultMark, string>;
+
+/** Every question number, with its mark where it is known, jumping to the question. */
+export function ResultBoard({ sections }: { sections: readonly ResultSection[] }) {
+  const t = useTranslations("learnerRounds.result");
+  const questions = sections.flatMap((section) => section.questions);
+  if (!questions.length) return null;
+  return (
+    <nav aria-label={t("board")} className="min-w-0">
+      <ol className="flex flex-wrap gap-1.5">
+        {questions.map((question, index) => {
+          const number = index + 1,
+            mark = markOf(question);
+          const name = t("question", { number });
+          return (
+            <li key={question.questionRevisionId}>
+              <a
+                href={`#${anchorOf(number)}`}
+                aria-label={mark ? `${name}: ${t(`marks.${mark}`)}` : name}
+                className={`flex h-9 min-w-12 items-center justify-center gap-1 rounded-control border px-2 text-sm font-semibold ${
+                  mark ? MARK_TONES[mark] : "border-border"
+                }`}
+              >
+                {number}
+                {mark ? <Icon icon={MARK_ICONS[mark]} size="xsm" /> : null}
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
 
 /** The paper question by question, in the order the student saw it, with the parts that are open. */
 export function LiveResultQuestions({ sections }: { sections: readonly ResultSection[] }) {
@@ -47,7 +95,11 @@ export function LiveResultQuestions({ sections }: { sections: readonly ResultSec
           ) : null}
           <ol className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
             {section.questions.map((question, index) => (
-              <li key={question.questionRevisionId}>
+              <li
+                key={question.questionRevisionId}
+                id={anchorOf((starts[at] ?? 0) + index + 1)}
+                className="scroll-mt-20"
+              >
                 <QuestionResult question={question} number={(starts[at] ?? 0) + index + 1} />
               </li>
             ))}
