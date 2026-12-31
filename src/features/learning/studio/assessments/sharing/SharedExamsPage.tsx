@@ -19,7 +19,7 @@ import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDate } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { Users } from "@/ui/icons/lucide";
 import { AccessPathBadges } from "./AccessPathBadges";
 import { EXAM_AREA_VIEWS, ExamAreaSwitch } from "./ExamAreaSwitch";
@@ -136,7 +136,7 @@ export function SharedExamsPage() {
         </div>
         <div className="hidden w-60 sm:block">{subjectField}</div>
         <div className="flex flex-wrap items-center gap-2 sm:hidden">
-          <PhoneFilterDialog
+          <FilterDialog
             title={t("filterTitle")}
             toggleLabel={t("filterToggle", { count: filters.activeCount })}
             clearLabel={t("clearFilters")}
@@ -144,7 +144,7 @@ export function SharedExamsPage() {
             onClear={filters.isFiltered ? filters.clear : undefined}
           >
             {subjectField}
-          </PhoneFilterDialog>
+          </FilterDialog>
           {filters.query.subject ? <Badge variant="info" label={filters.query.subject} /> : null}
         </div>
         {filters.isFiltered ? (

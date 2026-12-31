@@ -5,6 +5,8 @@ import { PUBLIC_VIDEO_PATHS } from "./publicVideos.constants";
 export type PublicVideo = components["schemas"]["PublicVideoView"];
 export type PublicVideoPage = components["schemas"]["PublicVideoPageView"];
 export type PublicVideoFacets = components["schemas"]["PublicVideoFacetsView"];
+export type PublicVideoSections = components["schemas"]["PublicVideoSectionsView"];
+export type PublicVideoSection = components["schemas"]["PublicVideoSectionView"];
 export type FacetCount = components["schemas"]["FacetCountView"];
 export type HiddenVideo = components["schemas"]["HiddenVideoView"];
 export type HiddenVideoPage = components["schemas"]["HiddenVideoPageView"];
@@ -15,6 +17,8 @@ export type PublicVideoParams = NonNullable<operations["listPublicVideos"]["para
 export const publicVideosApi = {
   list: (query: PublicVideoParams, signal?: AbortSignal) =>
     get<PublicVideoPage>(PUBLIC_VIDEO_PATHS.LIST, { params: query, signal }),
+  sections: (sort: PublicVideoParams["sort"], size: number, signal?: AbortSignal) =>
+    get<PublicVideoSections>(PUBLIC_VIDEO_PATHS.SECTIONS, { params: { sort, size }, signal }),
   hidden: (page: number, size: number, signal?: AbortSignal) =>
     get<HiddenVideoPage>(PUBLIC_VIDEO_PATHS.HIDDEN, { params: { page, size }, signal }),
   setVisibility: (videoId: string, body: VisibilityBody) =>

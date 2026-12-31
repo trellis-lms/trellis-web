@@ -6,7 +6,7 @@ import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes"
 import { Play } from "@/ui/icons/lucide";
 import { formatMs } from "../shared/video.format";
 import { resumeProgress, type RecentVideoEntry } from "./RecentVideoTile";
-import { VideoThumbnail } from "./VideoThumbnail";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 
 export type ContinueWatchingProps = { entry: RecentVideoEntry };
 

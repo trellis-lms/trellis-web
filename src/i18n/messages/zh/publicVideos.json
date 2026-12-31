@@ -1,16 +1,14 @@
 {
-  "title": "公开视频",
-  "description": "大家添加的视频，按视频中的语言分组。学习人数最多的排在前面。",
+  "title": "视频库",
   "switch": {
     "label": "视频区",
     "mine": "我的视频",
-    "public": "公开视频"
+    "public": "视频库"
   },
-  "search": "搜索视频",
+  "search": "搜索视频或频道",
   "searchPlaceholder": "标题或频道",
   "allLanguages": "所有语言",
   "otherLanguage": "其他语言",
-  "all": "全部",
   "option": "{label}（{count}）",
   "filters": {
     "language": "语言",
@@ -34,9 +32,9 @@
     "SONG": "歌曲"
   },
   "lengths": {
-    "SHORT": "短（4分钟以内）",
-    "MEDIUM": "中（4–20分钟）",
-    "LONG": "长（20分钟及以上）"
+    "SHORT": "短（10分钟以内）",
+    "MEDIUM": "中（10–30分钟）",
+    "LONG": "长（30分钟及以上）"
   },
   "captions": {
     "MANUAL": "人工字幕",
@@ -85,5 +83,23 @@
       "hiddenDone": "视频已隐藏",
       "shownDone": "视频已重新显示"
     }
-  }
+  },
+  "filtersButton": "筛选",
+  "showResults": "查看 {count, plural, other {# 个视频}}",
+  "removeFilter": "移除筛选 {name}",
+  "activeFilters": "当前筛选",
+  "sort": {
+    "label": "排序",
+    "POPULAR": "学习人数最多",
+    "NEWEST": "最新添加",
+    "SHORTEST": "时长最短"
+  },
+  "videoCount": "{count, plural, other {# 个视频}}",
+  "seeAll": "查看全部",
+  "seeAllOf": "查看“{topic}”主题的全部视频",
+  "suggestions": {
+    "title": "大家正在学的视频",
+    "action": "打开视频库"
+  },
+  "filtersButtonCount": "筛选 · {count}"
 }

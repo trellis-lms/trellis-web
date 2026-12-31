@@ -1,15 +1,13 @@
 import { formatDateTime } from "@/shared/lib/format";
 import { useLocale, useTranslations } from "next-intl";
-import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { CONTENT_LANGUAGES, type ContentLanguage } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { X } from "@/ui/icons/lucide";
 import { formatMs } from "../shared/video.format";
-import { VideoThumbnail } from "./VideoThumbnail";
+import { VideoCard } from "@/features/learning/shared/video/VideoCard";
 
 const PERCENT = 100;
 const MS_PER_SECOND = 1000;
@@ -52,54 +50,49 @@ export function RecentVideoTile({ entry, onRemove }: RecentVideoTileProps) {
   const language = knownLanguage(entry.language);
   const progress = resumeProgress(entry);
 
+  const title = entry.title || t("untitled");
   return (
-    <li className="relative">
-      <Link
+    <li className="min-w-0">
+      <VideoCard
         href={VIDEO_STUDY_ROUTES.study(entry.videoId, { transcript: entry.transcriptId })}
-        className="group flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-3 transition-colors duration-fast ease-standard hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        videoId={entry.videoId}
+        durationSeconds={entry.durationSeconds}
+        title={title}
+        channel={entry.channel}
+        badge={language && language !== CONTENT_LANGUAGES.UNKNOWN ? t(`languages.${language}`) : undefined}
+        stats={
+          Number.isFinite(Date.parse(entry.openedAt)) ? (
+            <time dateTime={entry.openedAt}>
+              {t("recent.openedAt", { date: formatDateTime(entry.openedAt, locale) })}
+            </time>
+          ) : null
+        }
+        action={
+          onRemove ? (
+            <Button
+              isIconOnly
+              className="absolute top-2 right-2 bg-surface"
+              label={t("recent.remove", { title })}
+              icon={<Icon icon={X} size="sm" />}
+              variant="secondary"
+              size="sm"
+              onClick={() => onRemove(entry.videoId)}
+            />
+          ) : null
+        }
       >
-        <VideoThumbnail videoId={entry.videoId} durationSeconds={entry.durationSeconds} />
-        <div className="flex min-w-0 flex-1 flex-col gap-3 px-1 pb-1">
-          <div className="flex flex-col gap-1">
-            <h3 className="line-clamp-2 text-base font-semibold text-fg group-hover:text-fg-brand">
-              {entry.title || t("untitled")}
-            </h3>
-            <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
-              {entry.channel ? <span>{entry.channel}</span> : null}
-              {language && language !== CONTENT_LANGUAGES.UNKNOWN ? (
-                <Badge variant="neutral" label={t(`languages.${language}`)} />
-              ) : null}
-            </p>
-            {Number.isFinite(Date.parse(entry.openedAt)) ? (
-              <time dateTime={entry.openedAt} className="text-xs text-fg-subtle">
-                {t("recent.openedAt", { date: formatDateTime(entry.openedAt, locale) })}
-              </time>
-            ) : null}
-          </div>
-          <div className="mt-auto flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="text-fg-subtle">
-                {entry.resumePositionMs > 0
-                  ? t("recent.stoppedAt", { time: formatMs(entry.resumePositionMs) })
-                  : t("recent.notStarted")}
-              </span>
-              <span className="font-semibold text-fg">{t("recent.percent", { percent: progress })}</span>
-            </div>
-            <ProgressBar label={t("recent.progressLabel")} isLabelHidden value={progress} />
-          </div>
-        </div>
-      </Link>
-      {onRemove ? (
-        <Button
-          isIconOnly
-          className="absolute top-5 right-5"
-          label={t("recent.remove", { title: entry.title || t("untitled") })}
-          icon={<Icon icon={X} size="sm" />}
-          variant="secondary"
-          size="sm"
-          onClick={() => onRemove(entry.videoId)}
-        />
-      ) : null}
+        <span className="mt-auto flex flex-col gap-1.5 pt-2">
+          <span className="flex items-center justify-between gap-2 text-xs">
+            <span className="text-fg-subtle">
+              {entry.resumePositionMs > 0
+                ? t("recent.stoppedAt", { time: formatMs(entry.resumePositionMs) })
+                : t("recent.notStarted")}
+            </span>
+            <span className="font-semibold text-fg">{t("recent.percent", { percent: progress })}</span>
+          </span>
+          <ProgressBar label={t("recent.progressLabel")} isLabelHidden value={progress} />
+        </span>
+      </VideoCard>
     </li>
   );
 }

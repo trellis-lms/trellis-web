@@ -5,7 +5,7 @@ import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { toRosterStatus, WIRE_ROSTER_STATUSES } from "@/entities/videoLessons/videoLessons.mappers";
 import type { RosterCountsDto, RosterQuery } from "@/entities/videoLessons/videoLessons.types";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 
 const ALL = "all";
 
@@ -53,7 +53,7 @@ export function RosterFilters({
         <div className="hidden sm:block">{status}</div>
       </div>
       <div className="flex flex-wrap items-center gap-2 empty:hidden">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("title")}
           toggleLabel={t("toggle", { count: query.status ? 1 : 0 })}
           clearLabel={t("clear")}
@@ -61,7 +61,7 @@ export function RosterFilters({
           onClear={hasFilters ? clear : undefined}
         >
           {status}
-        </PhoneFilterDialog>
+        </FilterDialog>
         {hasFilters ? <Button size="sm" variant="ghost" label={t("clear")} onClick={clear} /> : null}
       </div>
     </search>

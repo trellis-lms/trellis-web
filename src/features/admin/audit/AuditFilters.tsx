@@ -15,7 +15,7 @@ import {
 } from "@/entities/audit/audit.constants";
 import type { AuditSearch } from "@/entities/audit/audit.types";
 import { isAuditSearchFiltered, parseSecurityOutcome } from "@/entities/audit/audit.utils";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { AuditActorFilter } from "./AuditActorFilter";
 import { AuditTextFilter } from "./AuditTextFilter";
 import { useAuditLabels } from "./useAuditLabels";
@@ -150,7 +150,7 @@ export function AuditFilters({
     <div className="mb-4 flex flex-col gap-3">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <AuditActorFilter actor={search.actor} onChange={(actor) => onChange({ actor })} />
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filters.title")}
           toggleLabel={t("filters.toggle", { count: hiddenCount })}
           clearLabel={t("filters.clear")}
@@ -159,7 +159,7 @@ export function AuditFilters({
         >
           {choices(false)}
           {technical}
-        </PhoneFilterDialog>
+        </FilterDialog>
         <div className="hidden min-w-0 flex-wrap items-center gap-2 sm:flex">
           {choices(true)}
           <Button

@@ -1,0 +1,43 @@
+import type { LucideIcon } from "lucide-react";
+import type { PublicVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
+import {
+  Briefcase,
+  Cpu,
+  GraduationCap,
+  Heart,
+  HeartPulse,
+  House,
+  Landmark,
+  Leaf,
+  Palette,
+  PawPrint,
+  Plane,
+  Scale,
+  Shirt,
+  Smile,
+  Trophy,
+  Users,
+  Utensils,
+  Wallet,
+} from "@/ui/icons/lucide";
+
+export const TOPIC_ICONS: Record<NonNullable<PublicVideo["topic"]>, LucideIcon> = {
+  FEELINGS: Heart,
+  CHARACTER: Smile,
+  PEOPLE: Users,
+  HOME: House,
+  FOOD: Utensils,
+  CLOTHES: Shirt,
+  HEALTH: HeartPulse,
+  SCHOOL: GraduationCap,
+  WORK: Briefcase,
+  MONEY: Wallet,
+  TRAVEL: Plane,
+  NATURE: Leaf,
+  ANIMALS: PawPrint,
+  ARTS: Palette,
+  SPORTS: Trophy,
+  TECHNOLOGY: Cpu,
+  LAW: Scale,
+  CULTURE: Landmark,
+};

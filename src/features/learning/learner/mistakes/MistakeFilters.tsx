@@ -7,7 +7,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { MISTAKE_SORTS } from "@/entities/learning/mistakes/mistakes.constants";
 import { useMistakeOrigins } from "@/entities/learning/mistakes/mistakes.queries";
 import type { MistakeOrigin } from "@/entities/learning/mistakes/mistakes.types";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { ALL, type useMistakeFilters } from "./useMistakeFilters";
 
 const SORTS = Object.values(MISTAKE_SORTS);
@@ -63,7 +63,7 @@ export function MistakeFilters({ filters, chosen }: Props) {
         />
       </div>
       <div className="hidden sm:contents">{fields}</div>
-      <PhoneFilterDialog
+      <FilterDialog
         title={t("title")}
         toggleLabel={t("toggle", { count: activeCount })}
         clearLabel={t("clear")}
@@ -71,7 +71,7 @@ export function MistakeFilters({ filters, chosen }: Props) {
         onClear={filters.isNarrowed ? filters.clear : undefined}
       >
         {fields}
-      </PhoneFilterDialog>
+      </FilterDialog>
     </div>
   );
 }

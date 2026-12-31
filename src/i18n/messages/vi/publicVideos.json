@@ -1,16 +1,14 @@
 {
-  "title": "Video công khai",
-  "description": "Video mọi người đã thêm vào, xếp theo ngôn ngữ nói trong video. Video nhiều học sinh học nhất đứng đầu.",
+  "title": "Thư viện video",
   "switch": {
     "label": "Khu video",
     "mine": "Của tôi",
-    "public": "Công khai"
+    "public": "Thư viện"
   },
-  "search": "Tìm video",
+  "search": "Tìm video hoặc kênh",
   "searchPlaceholder": "Tên video hoặc tên kênh",
   "allLanguages": "Tất cả ngôn ngữ",
   "otherLanguage": "Ngôn ngữ khác",
-  "all": "Tất cả",
   "option": "{label} ({count})",
   "filters": {
     "language": "Ngôn ngữ",
@@ -23,7 +21,7 @@
   "filterTitle": "Lọc video",
   "filterToggle": "Bộ lọc ({count})",
   "filterDone": "Xong",
-  "clearFilters": "Xóa bộ lọc",
+  "clearFilters": "Xoá lọc",
   "kinds": {
     "TALK": "Bài nói",
     "INTERVIEW": "Phỏng vấn",
@@ -34,9 +32,9 @@
     "SONG": "Bài hát"
   },
   "lengths": {
-    "SHORT": "Ngắn (dưới 4 phút)",
-    "MEDIUM": "Vừa (4–20 phút)",
-    "LONG": "Dài (từ 20 phút)"
+    "SHORT": "Ngắn (dưới 10 phút)",
+    "MEDIUM": "Vừa (10–30 phút)",
+    "LONG": "Dài (từ 30 phút)"
   },
   "captions": {
     "MANUAL": "Phụ đề do người làm",
@@ -85,5 +83,23 @@
       "hiddenDone": "Đã ẩn video",
       "shownDone": "Video đã hiện lại"
     }
-  }
+  },
+  "filtersButton": "Bộ lọc",
+  "showResults": "Xem {count, plural, other {# video}}",
+  "removeFilter": "Bỏ lọc {name}",
+  "activeFilters": "Đang lọc",
+  "sort": {
+    "label": "Sắp xếp",
+    "POPULAR": "Nhiều người học",
+    "NEWEST": "Mới thêm",
+    "SHORTEST": "Ngắn nhất"
+  },
+  "videoCount": "{count, plural, other {# video}}",
+  "seeAll": "Xem tất cả",
+  "seeAllOf": "Xem tất cả video chủ đề {topic}",
+  "suggestions": {
+    "title": "Video mọi người đang học",
+    "action": "Xem thư viện video"
+  },
+  "filtersButtonCount": "Bộ lọc · {count}"
 }

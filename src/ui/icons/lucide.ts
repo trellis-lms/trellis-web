@@ -174,4 +174,7 @@ export {
   X,
   Zap,
   WifiOff,
+  Cpu,
+  House,
+  Utensils,
 } from "lucide-react";

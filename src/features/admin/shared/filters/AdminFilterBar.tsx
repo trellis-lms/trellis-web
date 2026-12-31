@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { DateRangeInput } from "@astryxdesign/core/DateRangeInput";
 import { Selector } from "@astryxdesign/core/Selector";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { FILTER_ALL } from "@/entities/identityAdmin/identityAdmin.constants";
 import {
   ADMIN_FILTER_KINDS,
@@ -62,7 +62,7 @@ export function AdminFilterBar<T>({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2 sm:hidden">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filterTitle")}
           toggleLabel={t("filterToggle", { count: activeCount })}
           clearLabel={t("clearFilters")}
@@ -70,7 +70,7 @@ export function AdminFilterBar<T>({
           onClear={isFiltered ? onClear : undefined}
         >
           {inputs}
-        </PhoneFilterDialog>
+        </FilterDialog>
         {isFiltered ? <Button variant="ghost" size="sm" label={t("clearFilters")} onClick={onClear} /> : null}
       </div>
       <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">{inputs}</div>

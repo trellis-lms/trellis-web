@@ -12,7 +12,7 @@ import {
   type LessonCardItem,
   type LessonStatus,
 } from "@/entities/instructor/videoLessons/videoLessons.list";
-import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";

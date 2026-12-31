@@ -168,6 +168,7 @@ export const APP_AREAS: readonly AreaDef[] = [
             icon: "clapperboard",
             matchDescendants: true,
           },
+          { labelKey: "videoLibrary", href: VIDEO_STUDY_ROUTES.publicList, icon: "library" },
         ],
       },
     ],

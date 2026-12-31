@@ -9,7 +9,7 @@ import {
   PARTICIPANT_STATUS,
 } from "@/entities/examRounds/examRounds.constants";
 import type { RoundView } from "@/entities/examRounds/examRounds.types";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { PARTICIPANT_QUERY as Q, type useParticipantFilters } from "./useParticipantFilters";
 
 const ALL = "all";
@@ -86,7 +86,7 @@ export function ParticipantFilterBar({
         <div className="hidden sm:contents">{fields}</div>
       </div>
       <div className="flex flex-wrap items-center gap-2 empty:hidden">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filters.title")}
           toggleLabel={t("filters.toggle", { count: hiddenCount })}
           clearLabel={t("filters.clear")}
@@ -94,7 +94,7 @@ export function ParticipantFilterBar({
           onClear={hasFilters ? clear : undefined}
         >
           {fields}
-        </PhoneFilterDialog>
+        </FilterDialog>
         {hasFilters ? <Button size="sm" variant="ghost" label={t("filters.clear")} onClick={clear} /> : null}
       </div>
     </search>

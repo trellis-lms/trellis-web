@@ -7,7 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ChevronDown } from "@/ui/icons/lucide";
 import { FOOTER_NAV_ENTRIES } from "@/shared/navigation/appAreas";
 import type { NavActionId, NavEntryDef, NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
-import { isNavItemCurrent } from "@/shared/navigation/appAreas.utils";
+import { currentNavItem } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useUnreadMessages } from "@/features/messaging/hooks/useUnreadMessages";
 import { cn } from "@/ui/lib/cn";
@@ -127,6 +127,11 @@ function FoldableGroup({
 function NavList({ items, isCollapsed, onNavigate, onAction, hasUnread }: ListProps) {
   const t = useTranslations("shell");
   const pathname = usePathname();
+  // One entry per list is lit: a page under two entries belongs to the more specific one.
+  const currentItem = currentNavItem(
+    [{ titleKey: null, items: items.filter((item): item is NavItemDef => !("action" in item)) }],
+    pathname,
+  );
   return (
     <ul className="flex flex-col gap-1">
       {items.map((item) => {
@@ -152,7 +157,7 @@ function NavList({ items, isCollapsed, onNavigate, onAction, hasUnread }: ListPr
             </li>
           );
         }
-        const current = isNavItemCurrent(pathname, item);
+        const current = item === currentItem;
         const look = NAV_LOOKS[item.icon];
         return (
           <li key={`${item.href}-${item.labelKey}`}>

@@ -7,7 +7,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import type { Locale } from "@/i18n/routing";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { formatClock } from "@/features/learning/shared/learning.format";
-import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 import { formatDate, formatLanguage } from "@/shared/lib/format";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { useOpenDocument } from "@/shared/hooks/useOpenDocument";

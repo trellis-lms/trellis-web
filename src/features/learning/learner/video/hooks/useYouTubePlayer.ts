@@ -19,7 +19,7 @@ import {
   YOUTUBE_THUMBNAIL_FILES,
 } from "@/shared/constants/youtube.constants";
 import { useLatest } from "@/shared/hooks/useLatest";
-import { thumbnailUrl } from "../shared/video.format";
+import { thumbnailUrl } from "@/features/learning/shared/video/thumbnailUrl";
 import type { YtNamespace, YtPlayer } from "./youtubePlayer.types";
 
 const MS_PER_SECOND = 1000;
