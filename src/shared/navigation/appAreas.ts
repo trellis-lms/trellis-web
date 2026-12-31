@@ -22,8 +22,8 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { AREA_SWITCHES as SWITCH } from "@/shared/lib/featureFlags";
-import { AREA_IDS, NAV_MODES } from "./appAreas.constants";
-import type { AreaDef, NavItemDef, RouteRule, SwitchRule } from "./appAreas.types";
+import { AREA_IDS, NAV_ACTIONS, NAV_MODES } from "./appAreas.constants";
+import type { AreaDef, NavActionDef, NavEntryDef, NavItemDef, RouteRule, SwitchRule } from "./appAreas.types";
 
 const FIXTURE = NAV_MODES.FIXTURE;
 
@@ -362,6 +362,15 @@ export const ACCOUNT_NAV_ITEM: NavItemDef = {
   href: AUTH_ROUTES.account,
   icon: "circleUser",
 };
+
+const FEEDBACK_NAV_ACTION: NavActionDef = {
+  labelKey: "feedback",
+  icon: "lightbulb",
+  action: NAV_ACTIONS.FEEDBACK,
+};
+
+/** The foot of every area's sidebar and phone menu, in order. */
+export const FOOTER_NAV_ENTRIES: readonly NavEntryDef[] = [FEEDBACK_NAV_ACTION, ACCOUNT_NAV_ITEM];
 
 /** Gated routes that belong to no sidebar: the public site, shared links and the auth flows. */
 export const UNLISTED_ROUTE_RULES: readonly RouteRule[] = [

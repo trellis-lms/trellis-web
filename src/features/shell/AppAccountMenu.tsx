@@ -1,20 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
-import {
-  BookOpen,
-  CircleHelp,
-  CircleUserRound,
-  GraduationCap,
-  LogOut,
-  MessageSquare,
-  ShieldCheck,
-} from "@/ui/icons/lucide";
+import { BookOpen, CircleHelp, CircleUserRound, GraduationCap, LogOut, ShieldCheck } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
@@ -30,11 +20,6 @@ import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
 import type { AreaDef, AreaId } from "@/shared/navigation/appAreas.types";
 import { landingOfArea, type NavContext } from "@/shared/navigation/appAreas.utils";
 import { useGuardedNavigate } from "./navigation";
-
-const FeedbackDialog = dynamic(
-  () => import("@/features/feedback/shared/FeedbackDialog").then((module) => module.FeedbackDialog),
-  { ssr: false },
-);
 
 /** The guide walks the teaching or learning screens of the sample. */
 const GUIDED_ROUTES = [STUDIO_ROUTES.studioCohorts, LEARNING_ROUTES.myClasses];
@@ -66,8 +51,6 @@ export function AppAccountMenu({
   const logout = useLogout();
   const navigate = useGuardedNavigate();
   const pathname = usePathname();
-  const tFeedback = useTranslations("feedback.send");
-  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const teaching = useStartTeachingEntry(() => navigate(STUDIO_ROUTES.studioHome));
   const name = me?.displayName ?? t("nav.account");
   const isNarrow = useMediaQuery(NARROW_QUERY);
@@ -130,12 +113,10 @@ export function AppAccountMenu({
                 },
               ]
             : []),
-          { label: tFeedback("title"), icon: MessageSquare, onClick: () => setIsFeedbackOpen(true) },
           { label: t("signOut"), icon: LogOut, isDisabled: logout.isPending, onClick: () => logout.mutate() },
         ]}
       />
       {teaching.dialog}
-      {isFeedbackOpen ? <FeedbackDialog onClose={() => setIsFeedbackOpen(false)} /> : null}
     </>
   );
 }

@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
 import { TextArea } from "@astryxdesign/core/TextArea";
@@ -35,7 +34,6 @@ import { isOutcomeUnknown } from "@/shared/hooks/useAttemptKey";
 import { fieldError } from "@/shared/lib/formStatus";
 import { attachablePagePath } from "@/shared/navigation/pagePath";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { usePageName } from "./usePageName";
 
 const DIALOG_WIDTH = "34rem";
 const MESSAGE_ROWS = 5;
@@ -54,7 +52,6 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
   const isSending = useIsSendingFeedback();
   const showToast = useAppToast();
   const handleApiError = useApiErrorHandler();
-  const pageName = usePageName();
   const page = attachablePagePath(pathname, FEEDBACK_PAGE_PATH_MAX_LENGTH);
 
   const send = useMutation({
@@ -81,8 +78,6 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
 
   const trimmed = draft.message.trim();
   const messageError = trimmed ? undefined : t("messageRequired");
-  const attached = page && draft.withPage ? page : undefined;
-  const name = page ? pageName(page) : undefined;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,7 +85,7 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
     // Asked of the client, not of the render: a second click lands before the button redraws.
     if (messageError || queryClient.isMutating({ mutationKey: feedbackKeys.send() })) return;
     send.mutate(
-      { kind: draft.kind, message: trimmed, uiLanguage: locale, pagePath: attached },
+      { kind: draft.kind, message: trimmed, uiLanguage: locale, pagePath: page ?? undefined },
       { onSuccess: onClose },
     );
   }
@@ -122,17 +117,6 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
           status={isSubmitted ? fieldError(messageError) : undefined}
           statusVariant="detached"
         />
-        {page ? (
-          <CheckboxInput
-            label={name ? t("attachNamed", { name }) : t("attachThis")}
-            description={t("attachHint")}
-            value={draft.withPage}
-            isDisabled={isSending}
-            onChange={(withPage) => change({ withPage })}
-          />
-        ) : (
-          <p className="text-sm text-fg-muted">{t("notAttached")}</p>
-        )}
         <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
           <Button label={t("close")} onClick={onClose} />
           <Button type="submit" variant="primary" label={t("submit")} isLoading={isSending} />

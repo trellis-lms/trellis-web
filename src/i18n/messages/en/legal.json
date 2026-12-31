@@ -27,7 +27,7 @@
             "i6": "During an exam: your IP address, browser, a code that recognises the device and how often you leave the exam page, to keep exams fair.",
             "i7": "If you take an exam from a link without an account: the name and email you type.",
             "i8": "Pictures you upload for questions or answers.",
-            "i9": "Feedback you send from inside the app: its type, your text, the page address (if you choose to attach it) and the language in use; administrators can read it.",
+            "i9": "Feedback you send from inside the app: its type, your text, the address of the page you sent it from (left out where the address is private) and the language in use; administrators can read it.",
             "i10": "Notices inside the app, and a record of important actions on the system (who did what, and when)."
           },
           "p1": "The server and the company hosting the site also write technical logs, with IP addresses and the addresses of pages opened (including words typed in a search box when they are part of the address)."

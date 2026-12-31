@@ -17,7 +17,7 @@ export type VideoThumbnailProps = {
   className?: string;
 };
 
-const TILE_SIZES = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw";
+const TILE_SIZES = "(min-width: 1280px) 20vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 /** The YouTube thumbnail with the length in the corner and a play button that appears on hover. */
 export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThumbnailProps) {

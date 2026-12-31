@@ -72,7 +72,7 @@ import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 
-const RECENT_SKELETON_COUNT = 3;
+const RECENT_SKELETON_COUNT = 4;
 const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
 const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
 
@@ -450,7 +450,7 @@ export function VideoLibraryPage() {
           ) : null}
           {recentState === SCREEN_STATES.READY ? (
             <>
-              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {recent.map((entry) => (
                   <RecentVideoTile
                     key={entry.videoId}
@@ -523,7 +523,7 @@ function RecentLoading() {
       role="status"
       aria-busy="true"
       aria-label={t("loading")}
-      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
       {Array.from({ length: RECENT_SKELETON_COUNT }, (_, index) => (
         <li key={index}>

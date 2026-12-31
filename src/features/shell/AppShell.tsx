@@ -11,8 +11,10 @@ import {
   isFocusPath,
   visibleGroups,
 } from "@/shared/navigation/appAreas.utils";
-import type { AreaId } from "@/shared/navigation/appAreas.types";
+import type { AreaId, NavActionId } from "@/shared/navigation/appAreas.types";
+import { NAV_ACTIONS } from "@/shared/navigation/appAreas.constants";
 import { useToastPosition } from "@/shared/hooks/useToastPosition";
+import { useFeedbackDialog } from "@/features/feedback/shared/useFeedbackDialog";
 import { SessionNoticeToast } from "@/features/auth/shared/SessionNoticeToast";
 import { ContentPanel } from "@/ui/layout/ContentPanel";
 import { cn } from "@/ui/lib/cn";
@@ -54,6 +56,10 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
   const isCollapsed = collapsedChoice ?? isFocus;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
+  const feedback = useFeedbackDialog();
+  // A `Record`, so an action added to the registry cannot be left without a handler.
+  const navActions: Record<NavActionId, () => void> = { [NAV_ACTIONS.FEEDBACK]: feedback.open };
+  const runNavAction = (action: NavActionId) => navActions[action]();
 
   return (
     <ToastViewport position={toastPosition}>
@@ -70,6 +76,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
           groups={groups}
           isCollapsed={isCollapsed}
           onToggle={() => setCollapsedChoice(!isCollapsed)}
+          onAction={runNavAction}
         />
         <ContentPanel
           isFlush={isFocus}
@@ -101,9 +108,11 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
             groups={groups}
             isOpen={isMenuOpen}
             onOpenChange={setIsMenuOpen}
+            onAction={runNavAction}
           />
         ) : null}
       </div>
+      {feedback.dialog}
     </ToastViewport>
   );
 }
