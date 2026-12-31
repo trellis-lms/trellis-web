@@ -127,13 +127,15 @@
       "right": "正确",
       "partly": "部分正确",
       "wrong": "错误",
-      "unanswered": "未作答"
+      "unanswered": "未作答",
+      "waiting": "待批改"
     },
     "tallyOf": {
       "right": "{count, plural, other {正确 #}}",
       "partly": "{count, plural, other {部分正确 #}}",
       "wrong": "{count, plural, other {错误 #}}",
-      "unanswered": "{count, plural, other {未作答 #}}"
+      "unanswered": "{count, plural, other {未作答 #}}",
+      "waiting": "{count, plural, other {待批改 #}}"
     },
     "theirText": "学生的作答",
     "theirOrder": "学生的排序",
@@ -142,7 +144,9 @@
     "leftBlank": "学生没有作答这道题。",
     "keyAfterClose": "考试的正确答案只能在考试截止后开放。",
     "keyAfterCloseOn": "考试的正确答案只能在 {date} 考试截止后开放。",
-    "board": "题号面板"
+    "board": "题号面板",
+    "markingTitle": "等待老师批改",
+    "markingNote": "还有题目等待老师批改，批改后显示分数。"
   },
   "paper": {
     "title": "作答",

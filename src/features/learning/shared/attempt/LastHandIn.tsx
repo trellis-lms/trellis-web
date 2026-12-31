@@ -7,7 +7,7 @@ import { PaperScore } from "@/features/learning/shared/PaperScore";
 import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 
-/** When and how the last paper was handed in, its score once open, and the way to its result. */
+/** When and how the last paper was handed in, its score once open, and the way to its result page. */
 export function LastHandIn({
   item,
   resultHref,
@@ -19,6 +19,8 @@ export function LastHandIn({
   const t = useTranslations("examRounds.attempt"),
     locale = useLocale() as Locale;
   const isReleased = item.resultStatus === RESULT_STATUS.RELEASED;
+  // A waiting paper has a result page too: it shows what is already marked.
+  const attemptId = isReleased ? item.resultAttemptId : item.lastHandedInAttemptId;
   return (
     <div className="space-y-1">
       <p className="text-base font-semibold">{t("handedInTitle")}</p>
@@ -37,9 +39,9 @@ export function LastHandIn({
       ) : isReleased ? null : (
         <p className="text-sm text-fg-muted">{t("resultsLater")}</p>
       )}
-      {isReleased && item.resultAttemptId && resultHref ? (
+      {attemptId && resultHref ? (
         <span className="flex pt-2">
-          <Button variant="secondary" label={t("seeResult")} href={resultHref(item.resultAttemptId)} />
+          <Button variant="secondary" label={t("seeResult")} href={resultHref(attemptId)} />
         </span>
       ) : null}
     </div>

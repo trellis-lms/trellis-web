@@ -71,6 +71,7 @@ export const RELEASE_RULES = {
 
 export const RELEASE_CHANNELS = [
   "score",
+  "marks",
   "responses",
   "answers",
   "explanations",
@@ -158,17 +159,36 @@ export const ROUND_LIMITS = {
   /** Papers in one release. */
 } as const;
 
+const releaseAll = (rule: ReleaseRule): Record<ReleaseChannel, ReleaseRule> => ({
+  score: "FINAL",
+  marks: rule,
+  responses: rule,
+  answers: rule,
+  explanations: rule,
+});
+
 /** What the web fills in when a mode is chosen; the server only checks the ranges. */
 export const MODE_PRESETS = {
-  EXAM: { durationMinutes: 30, maxAttempts: 1, release: "CLOSED", releaseAtHandIn: false },
-  PRACTICE: { durationMinutes: null, maxAttempts: null, release: "FINAL", releaseAtHandIn: true },
-  HOMEWORK: { durationMinutes: null, maxAttempts: 1, release: "FINAL", releaseAtHandIn: false },
+  // An exam shows how each question went at hand-in; the key waits until nobody can still be writing.
+  EXAM: {
+    durationMinutes: 30,
+    maxAttempts: 1,
+    release: { ...releaseAll("CLOSED"), marks: "FINAL", responses: "FINAL" },
+    releaseAtHandIn: true,
+  },
+  PRACTICE: {
+    durationMinutes: null,
+    maxAttempts: null,
+    release: releaseAll("FINAL"),
+    releaseAtHandIn: true,
+  },
+  HOMEWORK: { durationMinutes: null, maxAttempts: 1, release: releaseAll("FINAL"), releaseAtHandIn: false },
 } as const satisfies Record<
   RoundMode,
   {
     durationMinutes: number | null;
     maxAttempts: number | null;
-    release: ReleaseRule;
+    release: Record<ReleaseChannel, ReleaseRule>;
     releaseAtHandIn: boolean;
   }
 >;

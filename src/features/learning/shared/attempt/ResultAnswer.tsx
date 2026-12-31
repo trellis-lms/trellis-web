@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { ATTEMPT_QUESTION_TYPES as T } from "@/entities/examAttempts/examAttempts.constants";
-import { wasAnswered } from "@/entities/examAttempts/examAttempts.result";
+import { markOf, RESULT_MARKS, wasAnswered } from "@/entities/examAttempts/examAttempts.result";
 import type { ResultQuestion } from "@/entities/examAttempts/examAttempts.types";
 import { BOOLEAN_OPTIONS } from "@/entities/learning/assessment/question.constants";
 import { MathText } from "@/features/learning/shared/math/MathText";
@@ -37,8 +37,8 @@ export function ResultAnswer({
   return (
     <div className="min-w-0 space-y-3">
       <Answer question={question} isForTeacher={isForTeacher} />
-      {/* With a score shown, the question's mark already says it was left blank. */}
-      {wasAnswered(question) === false && question.points === undefined ? (
+      {/* Where the question's mark already says it was left blank, say it once. */}
+      {wasAnswered(question) === false && markOf(question) !== RESULT_MARKS.UNANSWERED ? (
         <p className="text-sm text-fg-muted">{t(isForTeacher ? "leftBlank" : "notAnswered")}</p>
       ) : null}
     </div>

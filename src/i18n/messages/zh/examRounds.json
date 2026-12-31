@@ -68,7 +68,8 @@
     "score": "分数",
     "responses": "学生作答",
     "answers": "参考答案",
-    "explanations": "解析"
+    "explanations": "解析",
+    "marks": "每题对错"
   },
   "form": {
     "title": "布置考试",
@@ -138,7 +139,7 @@
     "takeTheirs": "查看最新内容",
     "richLabel": "文本编辑器",
     "releaseAtHandIn": "交卷后立即显示成绩",
-    "releaseAtHandInNote": "学生交卷后即可看到你开放的内容。已作答问答题的答卷需等你批改。考试的答案和解析在考试关闭后才显示。",
+    "releaseAtHandInNote": "学生交卷后即可看到你开放的内容。已作答问答题的答卷在你批改后才有分数，期间可先查看对错。考试的答案和解析在考试关闭后才显示。",
     "statementScoring": "多项判断题的计分方式",
     "linkOnly": "仅通过链接",
     "linkOnlyNote": "不关联班级：任何拿到公开链接的人都能作答，可登录或以访客身份。布置后链接即开启，可在该次布置的“分享链接”中复制。",
@@ -148,7 +149,10 @@
     "on": "开",
     "off": "关",
     "noLimit": "不限",
-    "notSet": "未设置"
+    "notSet": "未设置",
+    "marksHeld": "仍可再次作答的学生要到考试关闭后才能看到此项。",
+    "noClosingNote": "未设置截止时间。需等关闭后才开放的内容，只有在你手动关闭后才会显示。",
+    "guestMarksHeld": "通过公开链接作答的访客要到考试关闭后才能看到此项。"
   },
   "problems": {
     "REQUIRED": "必填。",
@@ -447,7 +451,7 @@
       "leaveLimit": "{count, plural, other {离开答题页面 # 次，答卷将自动提交。}}",
       "autosave": "答题过程中答案会自动保存。",
       "resultsLater": "分数和答案在老师公布后可见。",
-      "resultsAtOnce": "交卷后即可看到成绩。含问答题的答卷需等老师批改。"
+      "resultsAtOnce": "交卷后即可看到成绩。含问答题的答卷在老师批改后才有分数。"
     },
     "errors": {
       "notFound": "找不到这份答卷。",

@@ -1,6 +1,11 @@
 "use client";
 import type { ReleaseChannel } from "@/entities/examRounds/examRounds.types";
-import { effectiveRelease } from "@/entities/examRounds/examRounds.release";
+import {
+  areGuestMarksHeld,
+  areMarksHeld,
+  effectiveRelease,
+  waitsForClosing,
+} from "@/entities/examRounds/examRounds.release";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
@@ -124,6 +129,11 @@ export function RoundSettingsFields({
   // Said under a rule that will not do what its words say while the exam runs.
   const heldNote = (channel: ReleaseChannel) => {
     const chosen = form.release[channel];
+    if (channel === "marks" && !isRoundClosed) {
+      if (chosen === RELEASE_RULES.NEVER || chosen === RELEASE_RULES.CLOSED) return undefined;
+      if (areMarksHeld(form)) return t("form.marksHeld");
+      return areGuestMarksHeld(form) ? t("form.guestMarksHeld") : undefined;
+    }
     const real = effectiveRelease(chosen, channel, { mode: form.mode, isClosed: isRoundClosed });
     return real === chosen ? undefined : t("form.heldInExam", { rule: t(`release.${real}`) });
   };
@@ -355,6 +365,9 @@ export function RoundSettingsFields({
               />
             ))}
           </div>
+          {!form.closesAt && !isRoundClosed && waitsForClosing(form) ? (
+            <p className="rounded-control bg-warning-subtle p-3 text-sm">{t("form.noClosingNote")}</p>
+          ) : null}
           {usesThreshold ? (
             <NumberInput
               label={t("form.threshold", { max: totalPoints })}

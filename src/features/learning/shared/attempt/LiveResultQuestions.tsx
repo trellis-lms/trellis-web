@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Check, CircleMinus, Minus, X } from "@/ui/icons/lucide";
+import { Check, CircleMinus, Clock, Minus, X } from "@/ui/icons/lucide";
 import { markOf, RESULT_MARKS, type ResultMark } from "@/entities/examAttempts/examAttempts.result";
 import type { ResultQuestion, ResultSection } from "@/entities/examAttempts/examAttempts.types";
 import { MathText } from "@/features/learning/shared/math/MathText";
@@ -14,6 +14,7 @@ const MARK_BADGES = {
   [RESULT_MARKS.PARTLY]: "warning",
   [RESULT_MARKS.WRONG]: "error",
   [RESULT_MARKS.UNANSWERED]: "neutral",
+  [RESULT_MARKS.WAITING]: "info",
 } as const satisfies Record<ResultMark, string>;
 
 const anchorOf = (number: number) => `result-question-${number}`;
@@ -22,13 +23,21 @@ const MARK_ICONS = {
   [RESULT_MARKS.PARTLY]: CircleMinus,
   [RESULT_MARKS.WRONG]: X,
   [RESULT_MARKS.UNANSWERED]: Minus,
+  [RESULT_MARKS.WAITING]: Clock,
 } as const satisfies Record<ResultMark, unknown>;
 const MARK_TONES = {
   [RESULT_MARKS.RIGHT]: "border-success bg-success-subtle",
   [RESULT_MARKS.PARTLY]: "border-border-strong bg-warning-subtle",
   [RESULT_MARKS.WRONG]: "border-danger bg-danger-subtle",
   [RESULT_MARKS.UNANSWERED]: "border-border",
+  [RESULT_MARKS.WAITING]: "border-border-strong bg-info-subtle",
 } as const satisfies Record<ResultMark, string>;
+
+function MarkBadge({ mark, label }: { mark: ResultMark; label: string }) {
+  return (
+    <Badge variant={MARK_BADGES[mark]} icon={<Icon icon={MARK_ICONS[mark]} size="xsm" />} label={label} />
+  );
+}
 
 /** Every question number, with its mark where it is known, jumping to the question. */
 export function ResultBoard({ sections }: { sections: readonly ResultSection[] }) {
@@ -82,7 +91,7 @@ export function LiveResultQuestions({ sections }: { sections: readonly ResultSec
           <ul className="flex flex-wrap gap-1.5" aria-label={t("tally")}>
             {tally.map(({ mark, count }) => (
               <li key={mark}>
-                <Badge variant={MARK_BADGES[mark]} label={t(`tallyOf.${mark}`, { count })} />
+                <MarkBadge mark={mark} label={t(`tallyOf.${mark}`, { count })} />
               </li>
             ))}
           </ul>
@@ -119,7 +128,7 @@ function QuestionResult({ question, number }: { question: ResultQuestion; number
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <h4 className="text-sm font-semibold">{t("question", { number })}</h4>
-          {mark ? <Badge variant={MARK_BADGES[mark]} label={t(`marks.${mark}`)} /> : null}
+          {mark ? <MarkBadge mark={mark} label={t(`marks.${mark}`)} /> : null}
         </span>
         {question.points === undefined ? (
           <span className="text-xs text-fg-muted">{t("outOf", { maximum: question.maxPoints })}</span>

@@ -1,3 +1,4 @@
+import { RESULT_STATUS } from "./examAttempts.constants";
 import type { AttemptResult, ResultQuestion } from "./examAttempts.types";
 
 export const RESULT_MARKS = {
@@ -5,6 +6,7 @@ export const RESULT_MARKS = {
   PARTLY: "partly",
   WRONG: "wrong",
   UNANSWERED: "unanswered",
+  WAITING: "waiting",
 } as const;
 export type ResultMark = (typeof RESULT_MARKS)[keyof typeof RESULT_MARKS];
 
@@ -23,13 +25,34 @@ export function wasAnswered({ response }: ResultQuestion): boolean | undefined {
   );
 }
 
-/** How a question went; `undefined` while its points are not open to the student. */
-export function markOf(question: ResultQuestion): ResultMark | undefined {
-  if (question.points === undefined) return undefined;
-  if (question.points >= question.maxPoints) return RESULT_MARKS.RIGHT;
-  if (question.points > 0) return RESULT_MARKS.PARTLY;
-  return wasAnswered(question) === false ? RESULT_MARKS.UNANSWERED : RESULT_MARKS.WRONG;
+const SERVER_MARKS = {
+  RIGHT: RESULT_MARKS.RIGHT,
+  PARTLY: RESULT_MARKS.PARTLY,
+  WRONG: RESULT_MARKS.WRONG,
+  WAITING: RESULT_MARKS.WAITING,
+} as const satisfies Record<NonNullable<ResultQuestion["mark"]>, ResultMark>;
+
+function markOfPoints({ points, maxPoints }: ResultQuestion): ResultMark | undefined {
+  if (points === undefined) return undefined;
+  if (points >= maxPoints) return RESULT_MARKS.RIGHT;
+  return points > 0 ? RESULT_MARKS.PARTLY : RESULT_MARKS.WRONG;
 }
+
+/**
+ * How a question went; `undefined` while that is not open. The student's result names the mark, which
+ * can be open while the points are not; a teacher's paper has points only.
+ */
+export function markOf(question: ResultQuestion): ResultMark | undefined {
+  const mark = question.mark ? SERVER_MARKS[question.mark] : markOfPoints(question);
+  return mark === RESULT_MARKS.WRONG && wasAnswered(question) === false ? RESULT_MARKS.UNANSWERED : mark;
+}
+
+/**
+ * Whether the result page has more than "waiting" to show: a released result, or a paper still being
+ * marked whose marked questions already show. Lists only say WAITING for the latter.
+ */
+export const hasResultToRead = ({ status, sections }: AttemptResult) =>
+  status === RESULT_STATUS.RELEASED || Boolean(sections?.length);
 
 export const RESULT_PARTS = {
   SCORE: "score",

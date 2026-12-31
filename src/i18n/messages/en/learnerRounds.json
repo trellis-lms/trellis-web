@@ -127,13 +127,15 @@
       "right": "Right",
       "partly": "Partly right",
       "wrong": "Wrong",
-      "unanswered": "Not answered"
+      "unanswered": "Not answered",
+      "waiting": "Waiting for marking"
     },
     "tallyOf": {
       "right": "{count, plural, other {# right}}",
       "partly": "{count, plural, other {# partly right}}",
       "wrong": "{count, plural, other {# wrong}}",
-      "unanswered": "{count, plural, other {# not answered}}"
+      "unanswered": "{count, plural, other {# not answered}}",
+      "waiting": "{count, plural, other {# waiting for marking}}"
     },
     "theirText": "Student's answer",
     "theirOrder": "Student's order",
@@ -142,7 +144,9 @@
     "leftBlank": "The student left this one blank.",
     "keyAfterClose": "In an exam, the correct answers can only open after it closes.",
     "keyAfterCloseOn": "In an exam, the correct answers can only open after it closes on {date}.",
-    "board": "Question board"
+    "board": "Question board",
+    "markingTitle": "Waiting for your teacher to mark",
+    "markingNote": "Your teacher still has to mark some answers. The score appears after that."
   },
   "paper": {
     "title": "Your paper",
