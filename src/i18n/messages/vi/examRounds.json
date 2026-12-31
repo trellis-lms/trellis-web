@@ -68,7 +68,8 @@
     "score": "Điểm",
     "responses": "Bài đã làm",
     "answers": "Đáp án",
-    "explanations": "Lời giải"
+    "explanations": "Lời giải",
+    "marks": "Đúng/sai từng câu"
   },
   "form": {
     "title": "Giao đề",
@@ -138,7 +139,7 @@
     "takeTheirs": "Xem bản mới nhất",
     "richLabel": "Soạn nội dung",
     "releaseAtHandIn": "Cho xem kết quả ngay khi nộp",
-    "releaseAtHandInNote": "Học sinh nộp xong là xem được các phần bạn mở. Bài có câu tự luận đã trả lời thì chờ bạn chấm. Với bài thi, đáp án và lời giải chỉ mở sau khi đóng đề.",
+    "releaseAtHandInNote": "Học sinh nộp xong là xem được các phần bạn mở. Bài có câu tự luận đã trả lời thì có điểm sau khi bạn chấm; đúng/sai vẫn xem được trong lúc chờ. Với bài thi, đáp án và lời giải chỉ mở sau khi đóng đề.",
     "statementScoring": "Cách chấm câu đúng/sai nhiều mệnh đề",
     "linkOnly": "Chỉ qua đường dẫn",
     "linkOnlyNote": "Không gắn lớp nào: ai có đường dẫn công khai thì làm được, học sinh đăng nhập hoặc khách. Đường dẫn được bật sẵn khi giao; lấy nó ở nút “Chia sẻ đường dẫn” của lần giao.",
@@ -148,7 +149,10 @@
     "on": "Bật",
     "off": "Tắt",
     "noLimit": "Không giới hạn",
-    "notSet": "Chưa đặt"
+    "notSet": "Chưa đặt",
+    "marksHeld": "Học sinh còn lượt làm lại chỉ thấy mục này sau khi đóng.",
+    "noClosingNote": "Chưa đặt giờ đóng. Những mục chờ đến khi đóng chỉ mở khi bạn tự đóng đề.",
+    "guestMarksHeld": "Khách làm qua đường dẫn công khai chỉ thấy mục này sau khi đóng."
   },
   "problems": {
     "REQUIRED": "Chưa nhập.",
@@ -447,7 +451,7 @@
       "leaveLimit": "{count, plural, other {Rời màn hình làm bài # lần thì bài được nộp tự động.}}",
       "autosave": "Câu trả lời được lưu tự động trong lúc bạn làm.",
       "resultsLater": "Điểm và đáp án có sau, khi giáo viên công bố.",
-      "resultsAtOnce": "Nộp xong là xem được kết quả. Bài có câu tự luận thì chờ giáo viên chấm."
+      "resultsAtOnce": "Nộp xong là xem được kết quả. Bài có câu tự luận thì có điểm sau khi giáo viên chấm."
     },
     "errors": {
       "notFound": "Không tìm thấy bài làm này.",

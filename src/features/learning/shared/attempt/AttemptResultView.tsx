@@ -35,7 +35,8 @@ export function AttemptResultView({
         <PaperScore score={result.score} maximum={result.maxScore} className="text-xl" hasPoints />
       </>
     ) : null;
-  const sections = isReleased ? (result.sections ?? []) : [];
+  // A paper still being marked has sections too, where the round shows right and wrong meanwhile.
+  const sections = result.sections ?? [];
   return (
     <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_18rem] xl:items-start">
       <header className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-start sm:justify-between">
@@ -84,11 +85,11 @@ export function AttemptResultView({
                   : null}
               </p>
             ) : null}
-            <LiveResultQuestions sections={sections} />
           </>
         ) : (
-          <ResultWaiting />
+          <ResultWaiting isMarking={sections.length > 0} />
         )}
+        {sections.length ? <LiveResultQuestions sections={sections} /> : null}
       </div>
     </div>
   );

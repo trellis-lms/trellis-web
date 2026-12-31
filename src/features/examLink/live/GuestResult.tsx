@@ -2,6 +2,7 @@
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useTranslations } from "next-intl";
 import { EXAM_LINK_ERROR_MESSAGES } from "@/entities/examLinks/examLinks.constants";
+import { hasResultToRead } from "@/entities/examAttempts/examAttempts.result";
 import { useMyResult } from "@/entities/examAttempts/examAttempts.queries";
 import { AttemptResultView } from "@/features/learning/shared/attempt/AttemptResultView";
 import { getApiErrorMessage } from "@/shared/api/errors";
@@ -13,7 +14,11 @@ export function GuestResult({ attemptId }: { attemptId: string }) {
     tLink = useTranslations("examLink"),
     tRoot = useTranslations();
   const result = useMyResult(attemptId);
-  if (result.data) return <AttemptResultView result={result.data} sectionTitle={tLink("resultTitle")} />;
+  // With nothing open yet, the last hand-in above already says when the result comes.
+  if (result.data)
+    return hasResultToRead(result.data) ? (
+      <AttemptResultView result={result.data} sectionTitle={tLink("resultTitle")} />
+    ) : null;
   if (result.isPending)
     return (
       <div role="status" aria-label={t("loading")}>

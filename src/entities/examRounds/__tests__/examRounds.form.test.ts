@@ -27,7 +27,7 @@ describe("round form settings", () => {
 
   it.each([
     [ROUND_MODES.PRACTICE, true],
-    [ROUND_MODES.EXAM, false],
+    [ROUND_MODES.EXAM, true],
     [ROUND_MODES.HOMEWORK, false],
   ])("presets releaseAtHandIn for %s", (mode, expected) => {
     expect(modePreset(mode).releaseAtHandIn).toBe(expected);

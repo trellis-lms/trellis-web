@@ -60,12 +60,7 @@ export function modePreset(mode: RoundMode) {
     durationMinutes: preset.durationMinutes,
     maxAttempts: preset.maxAttempts,
     releaseAtHandIn: preset.releaseAtHandIn,
-    release: {
-      score: RELEASE_RULES.FINAL,
-      responses: preset.release,
-      answers: preset.release,
-      explanations: preset.release,
-    },
+    release: { ...preset.release },
   };
 }
 
@@ -112,6 +107,7 @@ export function formOfSettings(settings: RoundSettings): RoundForm {
     leaveLimit: settings.leaveLimit ?? null,
     release: {
       score: settings.release.score ?? RELEASE_RULES.NEVER,
+      marks: settings.release.marks ?? RELEASE_RULES.NEVER,
       responses: settings.release.responses ?? RELEASE_RULES.NEVER,
       answers: settings.release.answers ?? RELEASE_RULES.NEVER,
       explanations: settings.release.explanations ?? RELEASE_RULES.NEVER,

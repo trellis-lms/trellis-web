@@ -16,7 +16,7 @@ import { exitFullScreen } from "@/shared/lib/fullScreen";
 import { GuestAttempts } from "./GuestAttempts";
 import { LinkAttempts } from "./LinkAttempts";
 
-// Only a guest whose result is open needs the question-by-question view.
+// Only a guest who has handed in needs the question-by-question view.
 const GuestResult = dynamic(() => import("./GuestResult").then((module) => module.GuestResult));
 
 /** The server has the last word; this only catches a slip before the request. */
@@ -39,7 +39,10 @@ export function GuestEntry({ code, link }: { code: string; link: ExamLink }) {
         onError: exitFullScreen,
       }),
   };
-  const resultId = assignment?.resultStatus === RESULT_STATUS.RELEASED && assignment.resultAttemptId;
+  const resultId =
+    assignment?.resultStatus === RESULT_STATUS.RELEASED
+      ? assignment.resultAttemptId
+      : assignment?.lastHandedInAttemptId;
   return (
     <>
       {isKnown ? (

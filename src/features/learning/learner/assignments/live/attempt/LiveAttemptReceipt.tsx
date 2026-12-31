@@ -4,13 +4,10 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import {
-  ATTEMPT_ERROR_MESSAGES,
-  ATTEMPT_STATES,
-  RESULT_STATUS,
-} from "@/entities/examAttempts/examAttempts.constants";
+import { ATTEMPT_ERROR_MESSAGES, ATTEMPT_STATES } from "@/entities/examAttempts/examAttempts.constants";
 import { useMyAttempt, useMyResult } from "@/entities/examAttempts/examAttempts.queries";
 import type { AttemptView } from "@/entities/examAttempts/examAttempts.types";
+import { hasResultToRead } from "@/entities/examAttempts/examAttempts.result";
 import { useMyAssignment } from "@/entities/examRounds/examRounds.queries";
 import type { Locale } from "@/i18n/routing";
 import { isMissingResource } from "@/shared/api/apiError";
@@ -25,8 +22,8 @@ import { GoTo } from "@/features/learning/shared/attempt/GoTo";
 import { answeredOf } from "@/features/learning/shared/attempt/handInSummary";
 
 /**
- * What a student sees after handing in, however the paper was handed in: the result when it is open
- * already, else when, how, and how many answered.
+ * What a student sees after handing in, however the paper was handed in: the result when some of it
+ * is open already, else when, how, and how many answered.
  */
 export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; attemptId: string }) {
   const t = useTranslations("examRounds.attempt"),
@@ -79,7 +76,7 @@ export function LiveAttemptReceipt({ roundId, attemptId }: { roundId: string; at
           }
         />
       );
-    if (result.data?.status === RESULT_STATUS.RELEASED)
+    if (result.data && hasResultToRead(result.data))
       return (
         <GoTo href={withReturnTo(LEARNING_ROUTES.result(attemptId), detailHref)} note={t("openingResult")} />
       );

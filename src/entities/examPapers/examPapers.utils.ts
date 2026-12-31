@@ -1,4 +1,4 @@
-import { markOf } from "@/entities/examAttempts/examAttempts.result";
+import { markOf, RESULT_MARKS } from "@/entities/examAttempts/examAttempts.result";
 import { PAPER_MARKS, POINTS_PROBLEMS, type PaperMark, type PointsProblem } from "./examPapers.constants";
 import type { PaperQuestion } from "./examPapers.types";
 
@@ -15,7 +15,8 @@ export function parsePoints(text: string, maximum: number): { points: number } |
 
 export function paperMarkOf(question: PaperQuestion): PaperMark {
   if (question.manual) return question.points === undefined ? PAPER_MARKS.PENDING : PAPER_MARKS.GRADED;
-  return markOf(question) ?? PAPER_MARKS.PENDING;
+  const mark = markOf(question);
+  return !mark || mark === RESULT_MARKS.WAITING ? PAPER_MARKS.PENDING : mark;
 }
 
 /**

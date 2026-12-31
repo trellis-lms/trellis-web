@@ -127,13 +127,15 @@
       "right": "Đúng",
       "partly": "Đúng một phần",
       "wrong": "Sai",
-      "unanswered": "Chưa trả lời"
+      "unanswered": "Chưa trả lời",
+      "waiting": "Chờ chấm"
     },
     "tallyOf": {
       "right": "{count, plural, other {Đúng #}}",
       "partly": "{count, plural, other {Đúng một phần #}}",
       "wrong": "{count, plural, other {Sai #}}",
-      "unanswered": "{count, plural, other {Chưa trả lời #}}"
+      "unanswered": "{count, plural, other {Chưa trả lời #}}",
+      "waiting": "{count, plural, other {Chờ chấm #}}"
     },
     "theirText": "Câu trả lời của học sinh",
     "theirOrder": "Thứ tự học sinh xếp",
@@ -142,7 +144,9 @@
     "leftBlank": "Học sinh bỏ trống câu này.",
     "keyAfterClose": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đóng đề.",
     "keyAfterCloseOn": "Với đề thi, đáp án đúng chỉ có thể mở sau khi đề đóng vào {date}.",
-    "board": "Bảng câu hỏi"
+    "board": "Bảng câu hỏi",
+    "markingTitle": "Đang chờ giáo viên chấm",
+    "markingNote": "Còn câu chờ giáo viên chấm. Điểm sẽ hiện sau đó."
   },
   "paper": {
     "title": "Làm bài",
