@@ -1,16 +1,14 @@
 {
-  "title": "Public videos",
-  "description": "Videos people have added, grouped by spoken language. The ones most students study come first.",
+  "title": "Video library",
   "switch": {
     "label": "Video area",
     "mine": "My videos",
-    "public": "Public"
+    "public": "Library"
   },
-  "search": "Search videos",
+  "search": "Search videos or channels",
   "searchPlaceholder": "Title or channel",
   "allLanguages": "All languages",
   "otherLanguage": "Other language",
-  "all": "All",
   "option": "{label} ({count})",
   "filters": {
     "language": "Language",
@@ -34,9 +32,9 @@
     "SONG": "Song"
   },
   "lengths": {
-    "SHORT": "Short (under 4 min)",
-    "MEDIUM": "Medium (4–20 min)",
-    "LONG": "Long (20 min or more)"
+    "SHORT": "Short (under 10 min)",
+    "MEDIUM": "Medium (10–30 min)",
+    "LONG": "Long (30 min or more)"
   },
   "captions": {
     "MANUAL": "Manual captions",
@@ -85,5 +83,23 @@
       "hiddenDone": "Video hidden",
       "shownDone": "Video shown again"
     }
-  }
+  },
+  "filtersButton": "Filters",
+  "showResults": "Show {count, plural, one {# video} other {# videos}}",
+  "removeFilter": "Remove filter {name}",
+  "activeFilters": "Active filters",
+  "sort": {
+    "label": "Sort by",
+    "POPULAR": "Most studied",
+    "NEWEST": "Newest",
+    "SHORTEST": "Shortest"
+  },
+  "videoCount": "{count, plural, one {# video} other {# videos}}",
+  "seeAll": "See all",
+  "seeAllOf": "See all videos about {topic}",
+  "suggestions": {
+    "title": "What others are studying",
+    "action": "Open the video library"
+  },
+  "filtersButtonCount": "Filters · {count}"
 }

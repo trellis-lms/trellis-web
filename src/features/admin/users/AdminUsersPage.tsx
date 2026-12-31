@@ -32,7 +32,7 @@ import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Search } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { AdminUserFilterFields } from "./AdminUserFilterFields";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { userRowLink } from "./userRowLink";
@@ -114,7 +114,7 @@ function UserDirectory() {
             }}
           />
         </div>
-        <PhoneFilterDialog
+        <FilterDialog
           title={tFilters("filterTitle")}
           toggleLabel={tFilters("filterToggle", { count: choiceCount })}
           clearLabel={t("list.clear")}
@@ -122,7 +122,7 @@ function UserDirectory() {
           onClear={isFiltered ? resetFilters : undefined}
         >
           <AdminUserFilterFields state={filterState} />
-        </PhoneFilterDialog>
+        </FilterDialog>
         <div className="hidden flex-wrap items-center gap-2 sm:flex">
           <AdminUserFilterFields state={filterState} isLabelHidden />
         </div>

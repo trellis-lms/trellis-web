@@ -7,7 +7,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { cn } from "@/ui/lib/cn";
 import { formatClock } from "@/features/learning/shared/learning.format";
 import { YOUTUBE_PLACEHOLDER_WIDTH, YOUTUBE_THUMBNAIL_FILES } from "@/shared/constants/youtube.constants";
-import { thumbnailUrl } from "../shared/video.format";
+import { thumbnailUrl } from "./thumbnailUrl";
 
 export type VideoThumbnailProps = {
   /** Decorative: the title next to the tile names the video. */
@@ -15,12 +15,14 @@ export type VideoThumbnailProps = {
   /** Absent while the length is not known yet. */
   durationSeconds: number | undefined;
   className?: string;
+  /** Words in the top left corner, such as the spoken language. */
+  badge?: string;
 };
 
 const TILE_SIZES = "(min-width: 1280px) 20vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
 /** The YouTube thumbnail with the length in the corner and a play button that appears on hover. */
-export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThumbnailProps) {
+export function VideoThumbnail({ videoId, durationSeconds, className, badge }: VideoThumbnailProps) {
   const [hasFailed, setHasFailed] = useState(false);
   // Starts with the sharp file; a missing one comes back as a tiny placeholder, so step down once.
   const [file, setFile] = useState<(typeof YOUTUBE_THUMBNAIL_FILES)[keyof typeof YOUTUBE_THUMBNAIL_FILES]>(
@@ -51,7 +53,7 @@ export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThu
           onLoad={(event) => {
             if (event.currentTarget.naturalWidth <= YOUTUBE_PLACEHOLDER_WIDTH) stepDown();
           }}
-          className="object-cover transition-transform duration-slow ease-standard group-hover:scale-105"
+          className="object-cover transition-transform duration-slow ease-standard motion-safe:group-hover:scale-[1.03]"
         />
       )}
       <span
@@ -62,6 +64,11 @@ export function VideoThumbnail({ videoId, durationSeconds, className }: VideoThu
           <Icon icon={Play} size="md" />
         </span>
       </span>
+      {badge ? (
+        <span className="absolute top-2 left-2 rounded-control bg-overlay px-2 py-0.5 text-xs text-on-overlay">
+          {badge}
+        </span>
+      ) : null}
       {durationSeconds === undefined ? null : (
         <span className="absolute right-2 bottom-2 rounded-control bg-overlay px-1.5 py-0.5 font-mono text-xs text-on-overlay">
           {formatClock(durationSeconds)}

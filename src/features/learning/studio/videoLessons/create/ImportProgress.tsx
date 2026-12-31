@@ -4,7 +4,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Spinner } from "@astryxdesign/core/Spinner";
 import type { VideoFacts } from "@/entities/instructor/videoLessons/videoLessons.lookup";
-import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 import { CircleCheck, Clapperboard } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";

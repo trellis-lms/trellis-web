@@ -3,11 +3,15 @@ import type {
   FacetCount,
   HiddenVideoPage,
   PublicVideoPage,
+  PublicVideoSections,
   VideoVisibility,
 } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
 import {
   PUBLIC_VIDEO_PAGE_SIZE,
   PUBLIC_VIDEO_PATHS,
+  PUBLIC_VIDEO_ROW_SIZE,
+  PUBLIC_VIDEO_SORTS,
+  PUBLIC_VIDEO_TOPICS,
   VISIBILITY_REASON_MAX_LENGTH,
 } from "@/entities/learning/videoStudy/publicVideos/publicVideos.constants";
 import { HTTP_METHODS, HTTP_STATUS, PROBLEM_TYPES } from "@/shared/constants/http";
@@ -56,45 +60,86 @@ function pageOfQuery(url: URL) {
 const slice = <T>(items: readonly T[], page: number, size: number) =>
   items.slice(page * size, (page + 1) * size);
 
+/** Learners study from this list; a moderator reads it without that permission. */
+function readerOf(request: Request, path: string) {
+  const moderator = guard(request, path, PERMISSIONS.PUBLIC_VIDEO_MODERATE);
+  return "error" in moderator ? guard(request, path, PERMISSIONS.VIDEO_STUDY_USE) : moderator;
+}
+
+/** The seed is in listing order, so the last row is the newest. */
+function ordered(videos: readonly MockPublicVideo[], sort: string | null) {
+  if (sort === PUBLIC_VIDEO_SORTS.NEWEST) return videos.toReversed();
+  if (sort === PUBLIC_VIDEO_SORTS.SHORTEST)
+    return videos.toSorted((left, right) => (left.durationSeconds ?? 0) - (right.durationSeconds ?? 0));
+  return videos.toSorted((left, right) => right.learners - left.learners);
+}
+
+const shown = ({ hidden: _hidden, reason: _reason, changedAt: _changedAt, ...video }: MockPublicVideo) =>
+  video;
+
+const facetsOf = (videos: readonly MockPublicVideo[]) => ({
+  language: facet(videos, "language"),
+  kind: facet(videos, "kind"),
+  topic: facet(videos, "topic"),
+  level: facet(videos, "level"),
+  length: facet(videos, "length"),
+  captionKind: facet(videos, "captionKind"),
+});
+
 export const publicVideoRoutes: MockRoute[] = [
+  {
+    method: HTTP_METHODS.GET,
+    pattern: PUBLIC_VIDEO_PATHS.SECTIONS,
+    handler: ({ request, path }) => {
+      const auth = readerOf(request, path);
+      if ("error" in auth) return auth.error;
+      const params = new URL(request.url).searchParams;
+      const size = Number(params.get("size")) || PUBLIC_VIDEO_ROW_SIZE;
+      const listed = mockPublicVideos.filter((video) => !video.hidden);
+      const sections = Object.values(PUBLIC_VIDEO_TOPICS)
+        .map((topic) => ({ topic, videos: listed.filter((video) => video.topic === topic) }))
+        .filter((section) => section.videos.length)
+        .toSorted((left, right) => right.videos.length - left.videos.length)
+        .map(({ topic, videos }) => ({
+          topic,
+          count: videos.length,
+          items: ordered(videos, params.get("sort")).slice(0, size).map(shown),
+        }));
+      return json({
+        total: listed.length,
+        sections,
+        facets: facetsOf(listed),
+      } satisfies PublicVideoSections);
+    },
+  },
   {
     method: HTTP_METHODS.GET,
     pattern: PUBLIC_VIDEO_PATHS.LIST,
     handler: ({ request, path }) => {
-      // Learners study from this list; a moderator reads it without that permission.
-      const moderator = guard(request, path, PERMISSIONS.PUBLIC_VIDEO_MODERATE);
-      const auth = "error" in moderator ? guard(request, path, PERMISSIONS.VIDEO_STUDY_USE) : moderator;
+      const auth = readerOf(request, path);
       if ("error" in auth) return auth.error;
       const url = new URL(request.url);
       const needle = plain(url.searchParams.get("q")?.trim() ?? "");
       const searched = mockPublicVideos.filter(
         (video) => !video.hidden && plain(`${video.title} ${video.channelName ?? ""}`).includes(needle),
       );
-      const listed = searched
-        .filter((video) =>
+      const listed = ordered(
+        searched.filter((video) =>
           FACET_NAMES.every((name) => {
             const wanted = url.searchParams.get(name);
             return !wanted || valueOf(video, name) === wantedValue(name, wanted);
           }),
-        )
-        .toSorted((left, right) => right.learners - left.learners);
+        ),
+        url.searchParams.get("sort"),
+      );
       const { page, size } = pageOfQuery(url);
       return json({
-        items: slice(listed, page, size).map(
-          ({ hidden: _hidden, reason: _reason, changedAt: _changedAt, ...video }) => video,
-        ),
+        items: slice(listed, page, size).map(shown),
         page,
         size,
         total: listed.length,
         // Counts cover what the search matches, whatever filters are chosen.
-        facets: {
-          language: facet(searched, "language"),
-          kind: facet(searched, "kind"),
-          topic: facet(searched, "topic"),
-          level: facet(searched, "level"),
-          length: facet(searched, "length"),
-          captionKind: facet(searched, "captionKind"),
-        },
+        facets: facetsOf(searched),
       } satisfies PublicVideoPage);
     },
   },

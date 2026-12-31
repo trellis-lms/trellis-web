@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Spinner } from "@astryxdesign/core/Spinner";
 import { useLocale, useTranslations } from "next-intl";
@@ -71,6 +72,11 @@ import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.s
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
+
+// Only somebody with no videos yet sees these, so the rest do not download them.
+const PublicSuggestions = dynamic(() =>
+  import("../components/PublicSuggestions").then((module) => module.PublicSuggestions),
+);
 
 const RECENT_SKELETON_COUNT = 4;
 const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
@@ -418,6 +424,8 @@ export function VideoLibraryPage() {
         <div>
           <ContinueWatching entry={lastOpened} />
         </div>
+      ) : library.isSuccess ? (
+        <PublicSuggestions />
       ) : null}
 
       <div>

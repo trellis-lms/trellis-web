@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import type { LibraryVideo } from "@/entities/instructor/videoLessons/videoLessons.lookup";
 import type { LessonCardItem } from "@/entities/instructor/videoLessons/videoLessons.list";
-import { VideoThumbnail } from "@/features/learning/learner/video/components/VideoThumbnail";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { formatDateTime, formatLanguage } from "@/shared/lib/format";
 import { useOpenDocument } from "@/shared/hooks/useOpenDocument";

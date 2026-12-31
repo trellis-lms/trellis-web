@@ -14,7 +14,7 @@ import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { screenStateOf } from "@/shared/lib/screenState";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { PageShell } from "@/ui/layout/PageShell";
 import { DeviceFilterFields } from "./DeviceFilterFields";
 import { EventCard, LockCard } from "./DeviceCards";
@@ -56,7 +56,7 @@ export function ExamDevicePanel({ roundId, title, description, sessionsHref }: P
         <Tab value={DEVICE_VIEWS.EVENTS} label={t("events")} />
       </TabList>
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filterTitle")}
           toggleLabel={t("filterToggle", { count })}
           clearLabel={t("clear")}
@@ -64,7 +64,7 @@ export function ExamDevicePanel({ roundId, title, description, sessionsHref }: P
           onClear={count ? clear : undefined}
         >
           <DeviceFilterFields state={state} hasRoundSearch={!roundId} />
-        </PhoneFilterDialog>
+        </FilterDialog>
         <div className="hidden min-w-0 flex-wrap items-center gap-2 sm:flex">
           <DeviceFilterFields state={state} hasRoundSearch={!roundId} isLabelHidden />
         </div>

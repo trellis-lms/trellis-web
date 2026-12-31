@@ -29,7 +29,7 @@ import { screenStateOf } from "@/shared/lib/screenState";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { Search } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
 import { FeedbackFilterFields } from "./FeedbackFilterFields";
@@ -105,7 +105,7 @@ function FeedbackList() {
               }}
             />
           </div>
-          <PhoneFilterDialog
+          <FilterDialog
             title={t("filterTitle")}
             toggleLabel={t("filterToggle", { count: choiceCount })}
             clearLabel={t("clear")}
@@ -113,7 +113,7 @@ function FeedbackList() {
             onClear={isFiltered ? resetFilters : undefined}
           >
             <FeedbackFilterFields filters={filters} onChange={change} />
-          </PhoneFilterDialog>
+          </FilterDialog>
           <div className="hidden flex-wrap items-center gap-2 sm:flex">
             <FeedbackFilterFields filters={filters} onChange={change} isLabelHidden />
           </div>

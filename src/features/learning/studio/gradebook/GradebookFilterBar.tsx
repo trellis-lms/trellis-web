@@ -15,7 +15,7 @@ import {
 } from "@/entities/instructor/gradebook/gradebook.constants";
 import type { GradebookFilters } from "@/entities/instructor/gradebook/gradebook.types";
 import { SlidersHorizontal } from "@/ui/icons/lucide";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
 import type { useGradebookFilters } from "./useGradebookFilters";
 
 export type GradebookChoice = { value: string; label: string };
@@ -146,7 +146,7 @@ export function GradebookFilterBar({
       ) : null}
       {rangeError}
       <div className="flex flex-wrap items-center gap-2">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filters.title")}
           toggleLabel={t("filters.toggle", { count: hiddenCount })}
           clearLabel={t("filters.clear")}
@@ -156,7 +156,7 @@ export function GradebookFilterBar({
           {basic}
           {advanced}
           {rangeError}
-        </PhoneFilterDialog>
+        </FilterDialog>
         <span className="hidden sm:flex">
           <Button
             size="sm"

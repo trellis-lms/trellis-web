@@ -4,6 +4,7 @@ type Video = components["schemas"]["PublicVideoView"];
 
 export const PUBLIC_VIDEO_PATHS = {
   LIST: "/api/videos/public",
+  SECTIONS: "/api/videos/public/sections",
   HIDDEN: "/api/admin/videos/hidden",
   VISIBILITY: "/api/admin/videos/:videoId/visibility",
 } as const;
@@ -59,6 +60,17 @@ export const PUBLIC_VIDEO_CAPTIONS = {
   GENERATED: "GENERATED",
 } as const satisfies Record<string, Video["captionKind"]>;
 
+export const PUBLIC_VIDEO_SORTS = {
+  POPULAR: "POPULAR",
+  NEWEST: "NEWEST",
+  SHORTEST: "SHORTEST",
+} as const satisfies Record<string, string>;
+export type PublicVideoSort = (typeof PUBLIC_VIDEO_SORTS)[keyof typeof PUBLIC_VIDEO_SORTS];
+
 export const PUBLIC_VIDEO_PAGE_SIZE = 10;
+/** A library page fills four, three, two or one column evenly. */
+export const PUBLIC_LIBRARY_PAGE_SIZE = 24;
+/** Cards shown under each topic, and on the empty video page. */
+export const PUBLIC_VIDEO_ROW_SIZE = 4;
 /** The longest reason the backend keeps for a change of visibility. */
 export const VISIBILITY_REASON_MAX_LENGTH = 500;

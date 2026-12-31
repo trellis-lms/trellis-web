@@ -36,9 +36,9 @@ const ROWS: readonly Row[] = [
 const KINDS = [K.VLOG, K.NEWS, K.TALK, K.LESSON, K.INTERVIEW, K.STORY] as const;
 const TOPICS = [T.FOOD, T.NATURE, T.TRAVEL, T.SCHOOL, T.CULTURE, T.ANIMALS] as const;
 const LEVELS = [V.A2, V.B1, V.B2, V.A1, V.C1] as const;
-const DURATIONS = [190, 540, 1_520, 320, 95] as const;
-const MEDIUM_FROM_SECONDS = 240;
-const LONG_FROM_SECONDS = 1_200;
+const DURATIONS = [190, 720, 2_100, 320, 95] as const;
+const MEDIUM_FROM_SECONDS = 600;
+const LONG_FROM_SECONDS = 1_800;
 
 const lengthOf = (seconds: number) => {
   if (seconds < MEDIUM_FROM_SECONDS) return L.SHORT;

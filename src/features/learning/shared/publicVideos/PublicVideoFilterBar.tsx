@@ -6,78 +6,34 @@ import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import type { PublicVideoFacets } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
-import {
-  PUBLIC_VIDEO_CAPTIONS,
-  PUBLIC_VIDEO_KINDS,
-  PUBLIC_VIDEO_LENGTHS,
-  PUBLIC_VIDEO_LEVELS,
-  PUBLIC_VIDEO_TOPICS,
-} from "@/entities/learning/videoStudy/publicVideos/publicVideos.constants";
-import { PhoneFilterDialog } from "@/ui/filters/PhoneFilterDialog";
+import { FilterDialog } from "@/ui/filters/FilterDialog";
+import { languagesOf } from "./publicVideoLanguages";
 import { PUBLIC_VIDEO_QUERY, type usePublicVideoFilters } from "./usePublicVideoFilters";
 import { usePublicVideoLabels } from "./usePublicVideoLabels";
 
 const ALL = "all";
 
 /**
- * The spoken language first, as groups with their counts, then search. With `hasGroupFilters` the
- * sorted groups can be picked too. On a phone every choice sits in one dialog, the language on top.
+ * The moderation list's narrowing: the spoken language first, as groups with their counts, then
+ * search. On a phone the language sits in a dialog.
  */
 export function PublicVideoFilterBar({
   filters,
   facets,
-  hasGroupFilters = false,
 }: {
   filters: ReturnType<typeof usePublicVideoFilters>;
   facets: PublicVideoFacets | undefined;
-  hasGroupFilters?: boolean;
 }) {
   const t = useTranslations("publicVideos"),
     labels = usePublicVideoLabels();
   const { query, setFilter, activeCount } = filters;
-  const languages = [...(facets?.language ?? [])].toSorted((left, right) => right.count - left.count);
-  const everyLanguage = languages.reduce((sum, group) => sum + group.count, 0);
-  // The chosen language stays listed when the search matches nothing in it.
-  if (query.language && !languages.some((group) => group.value === query.language))
-    languages.push({ value: query.language, count: 0 });
+  const { languages, total } = languagesOf(facets, query.language);
   const option = (label: string, count: number) => t("option", { label, count });
-  const chosen = (value: string) => (value === ALL ? undefined : value);
-
-  const groupFields = [
-    { name: PUBLIC_VIDEO_QUERY.KIND, values: PUBLIC_VIDEO_KINDS, label: labels.kind },
-    { name: PUBLIC_VIDEO_QUERY.TOPIC, values: PUBLIC_VIDEO_TOPICS, label: labels.topic },
-    { name: PUBLIC_VIDEO_QUERY.LEVEL, values: PUBLIC_VIDEO_LEVELS, label: (value: string) => value },
-    { name: PUBLIC_VIDEO_QUERY.LENGTH, values: PUBLIC_VIDEO_LENGTHS, label: labels.length },
-    { name: PUBLIC_VIDEO_QUERY.CAPTIONS, values: PUBLIC_VIDEO_CAPTIONS, label: labels.captions },
-  ] as const;
-
-  const groupInputs = hasGroupFilters
-    ? groupFields.map(({ name, values, label }) => {
-        const counts = new Map((facets?.[name] ?? []).map((facet) => [facet.value, facet.count]));
-        const selected = query[name];
-        // Each label function is only ever given the values of its own list.
-        const labelOf = label as (value: string) => string;
-        return (
-          <Selector
-            key={name}
-            label={t(`filters.${name}`)}
-            value={selected ?? ALL}
-            onChange={(value) => setFilter(name, chosen(value))}
-            options={[
-              { value: ALL, label: t("all") },
-              ...Object.values<string>(values)
-                .filter((value) => counts.has(value) || value === selected)
-                .map((value) => ({ value, label: option(labelOf(value), counts.get(value) ?? 0) })),
-            ]}
-          />
-        );
-      })
-    : null;
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div role="group" aria-label={t("filters.language")} className="hidden flex-wrap gap-2 sm:flex">
-        {[{ value: undefined, count: everyLanguage }, ...languages].map((group) => (
+        {[{ value: undefined, count: total }, ...languages].map((group) => (
           <Button
             key={group.value ?? ALL}
             size="sm"
@@ -100,7 +56,7 @@ export function PublicVideoFilterBar({
         />
       </div>
       <div className="flex flex-wrap items-center gap-2 sm:hidden">
-        <PhoneFilterDialog
+        <FilterDialog
           title={t("filterTitle")}
           toggleLabel={t("filterToggle", { count: activeCount })}
           clearLabel={t("clearFilters")}
@@ -110,22 +66,18 @@ export function PublicVideoFilterBar({
           <Selector
             label={t("filters.language")}
             value={query.language ?? ALL}
-            onChange={(value) => setFilter(PUBLIC_VIDEO_QUERY.LANGUAGE, chosen(value))}
+            onChange={(value) => setFilter(PUBLIC_VIDEO_QUERY.LANGUAGE, value === ALL ? undefined : value)}
             options={[
-              { value: ALL, label: option(t("allLanguages"), everyLanguage) },
+              { value: ALL, label: option(t("allLanguages"), total) },
               ...languages.map((group) => ({
                 value: group.value,
                 label: option(labels.language(group.value), group.count),
               })),
             ]}
           />
-          {groupInputs}
-        </PhoneFilterDialog>
+        </FilterDialog>
         <Badge variant="info" label={query.language ? labels.language(query.language) : t("allLanguages")} />
       </div>
-      {groupInputs ? (
-        <div className="hidden gap-3 sm:grid sm:grid-cols-3 xl:grid-cols-5">{groupInputs}</div>
-      ) : null}
       {filters.isFiltered ? (
         <span className="hidden self-start sm:block">
           <Button variant="ghost" size="sm" label={t("clearFilters")} onClick={filters.clear} />
