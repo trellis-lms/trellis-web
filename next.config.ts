@@ -107,7 +107,15 @@ const contentSecurityPolicy = serializePolicy(globalPolicy);
  */
 const COMMON_CHUNK_MIN_ENTRIES = 40;
 
+/**
+ * Route files named `page.preview.tsx` and `layout.preview.tsx` are sample-data screens. Mocks are off
+ * in a production build, where such a screen could only answer 404, so it is left out of the build.
+ */
+const PREVIEW_PAGE_EXTENSION = "preview.tsx";
+const PAGE_EXTENSIONS = ["tsx", "ts"];
+
 const nextConfig: NextConfig = {
+  pageExtensions: isProduction ? PAGE_EXTENSIONS : [PREVIEW_PAGE_EXTENSION, ...PAGE_EXTENSIONS],
   output,
   allowedDevOrigins,
   reactStrictMode: true,

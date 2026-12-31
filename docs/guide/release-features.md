@@ -18,6 +18,10 @@ A group is a gate over a URL prefix for screens without a backend. A screen that
 | REGISTRATION                           | true    | `/register`, `/verify-email`                                                                      |
 | PASSWORD_RECOVERY                      | true    | `/forgot-password`, `/reset-password` and the sign-in page's link to them                         |
 
+The `/admin-preview` screens run on sample data, so only a development build has them: their route
+files are `*.preview.tsx` (`pageExtensions` in `next.config.ts`). A production build answers 404
+whatever the flag says.
+
 With the defaults, the student and teacher homes, classes, exams and their results, live challenges, review, practice, mistakes, video lessons, the question bank, the score table, notifications, account and admin are open.
 
 Release gates are independent of app-config feature flags and localStorage. For video, both the release gate and the existing app-config flag must be enabled. A cached app-config flag cannot override a disabled release gate.

@@ -4,17 +4,19 @@ import { join } from "node:path";
 export const APP_ROOT = join(process.cwd(), "src", "app", "[locale]");
 export const PROTECTED_ROOT = join(APP_ROOT, "(protected)");
 
+/** A preview page is a page of the development build (next.config.ts). */
+const PAGE_FILES = ["page.tsx", "page.preview.tsx"];
+
 const isGroup = (name: string) => name.startsWith("(") && name.endsWith(")");
 const isRouteFolder = (name: string) => !name.startsWith("_") && !name.startsWith("@");
 
 export type AppPage = { pattern: string; source: string };
 
-/** Every `page.tsx` under `dir` with its URL pattern, route groups removed: `/studio/cohorts/[cohortId]`. */
+/** Every page file under `dir` with its URL pattern, route groups removed: `/studio/cohorts/[cohortId]`. */
 export function appPages(dir: string, prefix = ""): AppPage[] {
   const entries = readdirSync(dir, { withFileTypes: true });
-  const own = entries.some((entry) => entry.isFile() && entry.name === "page.tsx")
-    ? [{ pattern: prefix || "/", source: readFileSync(join(dir, "page.tsx"), "utf8") }]
-    : [];
+  const file = entries.find((entry) => entry.isFile() && PAGE_FILES.includes(entry.name))?.name;
+  const own = file ? [{ pattern: prefix || "/", source: readFileSync(join(dir, file), "utf8") }] : [];
   const nested = entries
     .filter((entry) => entry.isDirectory() && isRouteFolder(entry.name))
     .flatMap((entry) =>
