@@ -117,8 +117,8 @@ export const PERMISSIONS = {
   NOTIFICATION_READ_STAFF: "notification:read-staff",
   NOTIFICATION_MANAGE: "notification:manage",
   VIDEO_STUDY_USE: "video-study:use",
-  // What the backend's instructor role carries: an account holding it teaches.
-  TEACH: "course:create",
+  // An account that may open the teaching home teaches; the backend draws the same line.
+  TEACH: "exam-round:read",
   CAPTION_SOURCE_MANAGE: "caption-source:manage",
   CAPTION_KEY_MANAGE: "caption-source-key:manage",
   TRANSLATION_PROVIDER_MANAGE: "translation-provider:manage",
