@@ -9,7 +9,8 @@ import { useVideoTranscript } from "./videoStudy.queries";
  */
 export function useStudiedTranscript(id: string | undefined) {
   const asked = useVideoTranscript(id);
-  const ownId = asked.data?.fallbackTranscriptId;
+  // The backend answers `null`, not a missing field, when the video has the asked language.
+  const ownId = asked.data?.fallbackTranscriptId ?? undefined;
   const own = useVideoTranscript(ownId);
   const { data, error, isError } = ownId ? own : asked;
   return { data, error, isError, isFallback: ownId !== undefined };
