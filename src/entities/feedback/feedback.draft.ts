@@ -12,10 +12,9 @@ import type { FeedbackKind, SendFeedbackRequest } from "./feedback.types";
 export type FeedbackDraft = {
   kind: FeedbackKind;
   message: string;
-  withPage: boolean;
 };
 
-const EMPTY: FeedbackDraft = { kind: FEEDBACK_KINDS.PROBLEM, message: "", withPage: true };
+const EMPTY: FeedbackDraft = { kind: FEEDBACK_KINDS.PROBLEM, message: "" };
 
 let owner: string | undefined;
 let draft = EMPTY;

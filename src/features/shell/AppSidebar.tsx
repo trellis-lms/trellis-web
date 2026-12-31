@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { PanelLeftClose, PanelLeftOpen } from "@/ui/icons/lucide";
-import type { AreaId, NavGroupDef } from "@/shared/navigation/appAreas.types";
+import type { AreaId, NavActionId, NavGroupDef } from "@/shared/navigation/appAreas.types";
 import { cn } from "@/ui/lib/cn";
 import { BrandLink } from "./BrandLink";
 import { NavGroups } from "./NavGroups";
@@ -17,11 +17,13 @@ export function AppSidebar({
   groups,
   isCollapsed,
   onToggle,
+  onAction,
 }: {
   area: AreaId;
   groups: readonly NavGroupDef[];
   isCollapsed: boolean;
   onToggle: () => void;
+  onAction: (action: NavActionId) => void;
 }) {
   const t = useTranslations("shell");
   return (
@@ -55,7 +57,7 @@ export function AppSidebar({
         aria-label={t(`areas.${area}`)}
         className={cn("flex min-h-0 flex-1 flex-col gap-3 py-3", isCollapsed ? "px-2" : "px-3")}
       >
-        <NavGroups area={area} groups={groups} isCollapsed={isCollapsed} />
+        <NavGroups area={area} groups={groups} isCollapsed={isCollapsed} onAction={onAction} />
       </nav>
     </aside>
   );

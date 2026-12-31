@@ -92,6 +92,7 @@ export {
   Link2,
   List,
   ListChecks,
+  Lightbulb,
   ListOrdered,
   LoaderCircle,
   Lock,

@@ -27,7 +27,7 @@
             "i6": "Khi làm bài thi: địa chỉ IP, trình duyệt, một mã nhận ra thiết bị và số lần bạn rời trang làm bài, để bài thi công bằng.",
             "i7": "Làm bài bằng đường dẫn mà không có tài khoản: tên và email bạn nhập.",
             "i8": "Ảnh bạn tải lên cho câu hỏi hoặc câu trả lời.",
-            "i9": "Ý kiến bạn gửi từ trong ứng dụng: loại, nội dung, địa chỉ trang (nếu bạn chọn đính kèm) và ngôn ngữ đang dùng; người quản trị đọc được.",
+            "i9": "Ý kiến bạn gửi từ trong ứng dụng: loại, nội dung, địa chỉ trang nơi bạn gửi (bỏ qua nếu địa chỉ cần giữ kín) và ngôn ngữ đang dùng; người quản trị đọc được.",
             "i10": "Thông báo trong ứng dụng, và hồ sơ về các việc quan trọng đã làm trên hệ thống (ai, làm gì, lúc nào)."
           },
           "p1": "Máy chủ và công ty lưu trang web cũng ghi nhật ký kỹ thuật, gồm địa chỉ IP và địa chỉ các trang được mở (kể cả chữ gõ vào ô tìm kiếm nếu nằm trong địa chỉ đó)."

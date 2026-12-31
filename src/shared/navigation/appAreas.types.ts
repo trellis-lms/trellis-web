@@ -3,7 +3,7 @@ import type { Permission } from "@/entities/auth/auth.constants";
 import type { MockDomain } from "@/mocks/domains";
 import type { AreaSwitch } from "@/shared/lib/featureFlags";
 import type { RELEASE_FEATURES } from "@/shared/lib/releaseFeatures";
-import type { AREA_IDS, NAV_ICON_KEYS, NAV_MODES } from "./appAreas.constants";
+import type { AREA_IDS, NAV_ACTIONS, NAV_ICON_KEYS, NAV_MODES } from "./appAreas.constants";
 
 export type AreaId = (typeof AREA_IDS)[keyof typeof AREA_IDS];
 export type NavIconKey = (typeof NAV_ICON_KEYS)[number];
@@ -30,6 +30,13 @@ export type NavItemDef = {
   /** The backend domain the entry's screen reads: mocked, the screen shows sample data. */
   mockDomain?: MockDomain;
 };
+
+export type NavActionId = (typeof NAV_ACTIONS)[keyof typeof NAV_ACTIONS];
+
+/** An entry with no address: the shell carries out its action. */
+export type NavActionDef = Pick<NavItemDef, "labelKey" | "icon"> & { action: NavActionId };
+
+export type NavEntryDef = NavItemDef | NavActionDef;
 
 export type NavGroupDef = {
   /** `null` for the first group, which carries no heading. */

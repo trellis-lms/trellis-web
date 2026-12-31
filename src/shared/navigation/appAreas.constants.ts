@@ -33,9 +33,13 @@ export const NAV_ICON_KEYS = [
   "megaphone",
   "notebookPen",
   "messageSquare",
+  "lightbulb",
   "rotateCcw",
   "settings",
   "shieldCheck",
   "sparkles",
   "users",
 ] as const;
+
+/** Sidebar entries that open something over the current screen instead of going to a page. */
+export const NAV_ACTIONS = { FEEDBACK: "feedback" } as const;

@@ -1,7 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -9,10 +7,7 @@ import { ToastViewport } from "@astryxdesign/core/Toast";
 import { useSession } from "@/entities/auth/auth.session";
 import { useToastPosition } from "@/shared/hooks/useToastPosition";
 import { MessageSquare } from "@/ui/icons/lucide";
-
-const FeedbackDialog = dynamic(() => import("./FeedbackDialog").then((module) => module.FeedbackDialog), {
-  ssr: false,
-});
+import { useFeedbackDialog } from "./useFeedbackDialog";
 
 /**
  * "Send feedback" for screens without the app shell: the public header and the error pages. It
@@ -21,7 +16,7 @@ const FeedbackDialog = dynamic(() => import("./FeedbackDialog").then((module) =>
 export function FeedbackButton({ isIconOnly = false }: { isIconOnly?: boolean }) {
   const t = useTranslations("feedback.send");
   const { signedIn, hydrated } = useSession();
-  const [isOpen, setIsOpen] = useState(false);
+  const feedback = useFeedbackDialog();
   const toastPosition = useToastPosition();
   if (!hydrated || !signedIn) return null;
   return (
@@ -33,9 +28,9 @@ export function FeedbackButton({ isIconOnly = false }: { isIconOnly?: boolean })
         icon={<Icon icon={MessageSquare} size="sm" />}
         label={t("title")}
         aria-haspopup="dialog"
-        onClick={() => setIsOpen(true)}
+        onClick={feedback.open}
       />
-      {isOpen ? <FeedbackDialog onClose={() => setIsOpen(false)} /> : null}
+      {feedback.dialog}
     </ToastViewport>
   );
 }

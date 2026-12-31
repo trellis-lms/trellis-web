@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ChevronDown } from "@/ui/icons/lucide";
-import { ACCOUNT_NAV_ITEM } from "@/shared/navigation/appAreas";
-import type { NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
+import { FOOTER_NAV_ENTRIES } from "@/shared/navigation/appAreas";
+import type { NavActionId, NavEntryDef, NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
 import { isNavItemCurrent } from "@/shared/navigation/appAreas.utils";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useUnreadMessages } from "@/features/messaging/hooks/useUnreadMessages";
@@ -23,30 +23,31 @@ const HEADING_CLASSES = "px-1.5 pb-1 text-xs font-semibold text-fg-muted";
 const TOGGLE_CLASSES =
   "flex w-full items-center justify-between gap-2 rounded-control px-1.5 py-1.5 text-xs font-semibold text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
 
-const FOOTER_ITEMS: readonly NavItemDef[] = [ACCOUNT_NAV_ITEM];
-
 type ListProps = {
-  items: readonly NavItemDef[];
+  items: readonly NavEntryDef[];
   isCollapsed: boolean;
   onNavigate?: (() => void) | undefined;
+  onAction?: ((action: NavActionId) => void) | undefined;
   /** Entries that carry a dot show it only while this is true. */
   hasUnread: boolean;
 };
 
 /**
- * The area's groups, then the account entry every area carries at the foot, so opening the account
- * never changes the sidebar. The groups scroll; the account entry stays in view.
+ * The area's groups, then the entries every area carries at the foot, so opening one of them never
+ * changes the sidebar. The groups scroll; the foot stays in view.
  */
 export function NavGroups({
   area,
   groups,
   isCollapsed = false,
   onNavigate,
+  onAction,
 }: {
   area: AreaId;
   groups: readonly NavGroupDef[];
   isCollapsed?: boolean;
   onNavigate?: () => void;
+  onAction: (action: NavActionId) => void;
 }) {
   const t = useTranslations("shell");
   const hasUnread = useUnreadMessages(area) > 0;
@@ -83,9 +84,10 @@ export function NavGroups({
       </div>
       <div className="shrink-0 border-t border-border pt-3">
         <NavList
-          items={FOOTER_ITEMS}
+          items={FOOTER_NAV_ENTRIES}
           isCollapsed={isCollapsed}
           onNavigate={onNavigate}
+          onAction={onAction}
           hasUnread={hasUnread}
         />
       </div>
@@ -122,12 +124,34 @@ function FoldableGroup({
   );
 }
 
-function NavList({ items, isCollapsed, onNavigate, hasUnread }: ListProps) {
+function NavList({ items, isCollapsed, onNavigate, onAction, hasUnread }: ListProps) {
   const t = useTranslations("shell");
   const pathname = usePathname();
   return (
     <ul className="flex flex-col gap-1">
       {items.map((item) => {
+        if ("action" in item) {
+          const label = t(`nav.${item.labelKey}`);
+          const look = NAV_LOOKS[item.icon];
+          return (
+            <li key={item.action}>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={isCollapsed ? label : undefined}
+                title={isCollapsed ? label : undefined}
+                onClick={() => {
+                  onNavigate?.();
+                  onAction?.(item.action);
+                }}
+                className={cn(ITEM_CLASSES, "text-left", isCollapsed && "justify-center")}
+              >
+                <IconTile icon={look.icon} className={cn("size-8", look.tile)} />
+                {isCollapsed ? null : <span className="truncate">{label}</span>}
+              </button>
+            </li>
+          );
+        }
         const current = isNavItemCurrent(pathname, item);
         const look = NAV_LOOKS[item.icon];
         return (
