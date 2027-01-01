@@ -219,7 +219,8 @@
     "label": "View",
     "edit": "Edit",
     "flashcards": "Flashcards",
-    "games": "Games"
+    "games": "Games",
+    "mock": "Mock exam"
   },
   "flashcards": {
     "label": "Flashcard review",

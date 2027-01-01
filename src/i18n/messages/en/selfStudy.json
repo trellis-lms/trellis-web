@@ -87,5 +87,63 @@
     "upload": "A picture did not finish uploading. Save again to retry.",
     "storage": "The pictures could not be uploaded. Check your connection and save again; your set is unchanged.",
     "tooMany": "A set can hold up to {count} pictures. Remove some, then save again."
+  },
+  "mock": {
+    "title": "Mock exam",
+    "note": "Sit it like the real thing; scored out of 10.",
+    "count": "Questions (up to {total})",
+    "timed": "Time limit",
+    "minutes": "Minutes",
+    "shuffle": "Shuffle questions",
+    "onlyWrong": "Only questions missed before ({count})",
+    "start": "Start",
+    "startFailed": "Could not start the exam. Try again.",
+    "saveFirst": "Save the set before a mock exam",
+    "saveFirstNote": "A mock exam is marked against the saved set. Save it to start.",
+    "history": "Past attempts",
+    "noHistory": "No attempt yet.",
+    "historyLine": "{right}/{marked} marked right · {total} questions",
+    "historyEssay": "Essay answers saved for self-review · {total} questions",
+    "historyOpen": "In progress · {total} questions",
+    "resume": "Continue",
+    "selfCheck": "Self-check",
+    "loading": "Loading the exam",
+    "loadFailed": "Could not load the exam",
+    "backToHistory": "Back to attempts",
+    "result": "Result",
+    "rightLine": "{right}/{marked} right",
+    "selfCheckLine": "{count} to check yourself",
+    "essaySaved": "Your essay answers are saved for you to review.",
+    "handedIn": "Handed in {date}",
+    "retryWrong": "Retake the wrong ones",
+    "question": "Question {number}",
+    "yours": "Your choice",
+    "keyed": "Answer",
+    "statementLine": "Answer: {key} · You: {given}",
+    "true": "True",
+    "false": "False",
+    "noAnswer": "Not answered",
+    "yourAnswer": "Your answer",
+    "modelAnswer": "Model answer",
+    "explanation": "Explanation",
+    "timeUp": "Time is up. Handing in…",
+    "submitFailed": "Could not hand in yet. It will be tried again.",
+    "status": {
+      "saving": "Saving…",
+      "saved": "Answers saved",
+      "failed": "Not saved yet; your answers are kept on this device"
+    },
+    "marks": {
+      "CORRECT": "Right",
+      "PARTIAL": "Partly right",
+      "WRONG": "Wrong",
+      "SELF_CHECK": "Self-check"
+    },
+    "errors": {
+      "notFound": "This exam was not found.",
+      "closed": "The exam is over.",
+      "conflict": "That start was already used. Try again.",
+      "empty": "No question fits these settings."
+    }
   }
 }

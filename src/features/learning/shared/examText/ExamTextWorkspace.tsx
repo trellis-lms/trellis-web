@@ -152,6 +152,10 @@ type ExamTextWorkspaceProps = {
   /** Points per question; a student's own set is for practice, so it has none to show. */
   hasPoints?: boolean;
   onPractice?: (practice: ExamPractice) => void;
+  /** The mock exam mode's screen; the mode is offered only where the page can run one. */
+  mockExam?: ReactNode;
+  initialMode?: ExamMode;
+  onModeChange?: (mode: ExamMode) => void;
   /** Whether the page refuses to save while any problem is left; the problem list says so. */
   issuesBlockSaving?: boolean;
   /** Which draft pasted pictures belong to, so saving it can discard the ones it did not use. */
@@ -183,6 +187,9 @@ export function ExamTextWorkspace({
   hasPoints = true,
   hasPractice = true,
   onPractice,
+  mockExam,
+  initialMode = EXAM_MODES.EDIT,
+  onModeChange,
   issuesBlockSaving = false,
   draftScope = EXAM_DRAFT_SCOPES.SAMPLE,
   handleRef,
@@ -200,7 +207,7 @@ export function ExamTextWorkspace({
   const issueText = useExamIssueText();
   const [cursorLine, setCursorLine] = useState<number | null>(null);
   const [pane, setPane] = useState<Pane>(PANES.EXAM);
-  const [mode, setMode] = useState<ExamMode>(EXAM_MODES.EDIT);
+  const [mode, setMode] = useState<ExamMode>(initialMode);
   /** Questions a "practise these again" asked for; the deck shows only them until the mode changes. */
   const [focus, setFocus] = useState<string[] | null>(null);
   const [progress, setProgress] = useState<GameStats>({
@@ -419,13 +426,17 @@ export function ExamTextWorkspace({
             label={t("modes.label")}
             value={mode}
             onChange={(value) => {
+              const next =
+                Object.values(EXAM_MODES).find((candidate) => candidate === value) ?? EXAM_MODES.EDIT;
               setFocus(null);
-              setMode(Object.values(EXAM_MODES).find((candidate) => candidate === value) ?? EXAM_MODES.EDIT);
+              setMode(next);
+              onModeChange?.(next);
             }}
           >
             <SegmentedControlItem value={EXAM_MODES.EDIT} label={t("modes.edit")} />
             <SegmentedControlItem value={EXAM_MODES.FLASHCARDS} label={t("modes.flashcards")} />
             <SegmentedControlItem value={EXAM_MODES.GAMES} label={t("modes.games")} />
+            {mockExam ? <SegmentedControlItem value={EXAM_MODES.MOCK} label={t("modes.mock")} /> : null}
           </SegmentedControl>
         ) : null}
         <span className="flex flex-wrap items-center gap-2">
@@ -747,6 +758,10 @@ export function ExamTextWorkspace({
             </section>
           </div>
         </>
+      ) : mode === EXAM_MODES.MOCK ? (
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5">
+          <div className="mx-auto w-full max-w-3xl">{mockExam}</div>
+        </div>
       ) : mode === EXAM_MODES.FLASHCARDS ? (
         <ExamFlashcardDeck
           key={focus?.join("\n") ?? ""}

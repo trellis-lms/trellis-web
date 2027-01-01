@@ -203,6 +203,7 @@
     "true": "对",
     "false": "错",
     "pickTruth": "逐条选择对或错",
-    "statementOf": "第 {letter} 条"
+    "statementOf": "第 {letter} 条",
+    "leave": "离开试卷"
   }
 }

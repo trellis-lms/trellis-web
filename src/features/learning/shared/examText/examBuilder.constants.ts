@@ -22,7 +22,12 @@ export const EXAM_PRESENTATION = {
 } as const;
 
 /** The two ways to look at the same exam: write it, or review it as flashcards. */
-export const EXAM_MODES = { EDIT: "edit", FLASHCARDS: "flashcards", GAMES: "games" } as const;
+export const EXAM_MODES = {
+  EDIT: "edit",
+  FLASHCARDS: "flashcards",
+  GAMES: "games",
+  MOCK: "mock",
+} as const;
 export type ExamMode = (typeof EXAM_MODES)[keyof typeof EXAM_MODES];
 
 /** A self-rating after a card is turned; each value is also an i18n key segment. */

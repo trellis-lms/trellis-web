@@ -219,7 +219,8 @@
     "label": "视图",
     "edit": "编辑",
     "flashcards": "闪卡",
-    "games": "游戏"
+    "games": "游戏",
+    "mock": "模拟考试"
   },
   "flashcards": {
     "label": "闪卡复习",

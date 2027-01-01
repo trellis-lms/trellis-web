@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Button } from "@astryxdesign/core/Button";
@@ -31,7 +32,11 @@ import type { PracticeSetView } from "@/entities/learning/selfStudy/selfStudy.ty
 import { examImageIds, isLocalImage, replaceExamImages } from "@/entities/learning/examText/examImage";
 import { EXAM_DRAFT_SCOPES } from "@/entities/learning/examText/examPictures";
 import { MEDIA_LIMITS } from "@/entities/media/media.constants";
-import { EXAM_GAMES, type ExamGame } from "@/features/learning/shared/examText/examBuilder.constants";
+import {
+  EXAM_GAMES,
+  EXAM_MODES,
+  type ExamGame,
+} from "@/features/learning/shared/examText/examBuilder.constants";
 import {
   ExamTextWorkspace,
   type ExamPractice,
@@ -55,7 +60,13 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { ArrowLeft, Save, Trash2 } from "@/ui/icons/lucide";
 import { PracticeBanner } from "./PracticeBanner";
+import { inMockMode, readMockLocation, writeMockLocation } from "./mockExam/mockLocation";
 import { QuestionMap } from "./QuestionMap";
+
+// The paper and its results are their own chunk, fetched when the mode is opened.
+const MockExamPanel = dynamic(() => import("./mockExam/MockExamPanel").then((mod) => mod.MockExamPanel), {
+  loading: () => <Skeleton className="h-64 w-full rounded-card" />,
+});
 
 /** Racing and spaced review; a student alone has no class to host a live round for. */
 const SELF_STUDY_GAMES: readonly ExamGame[] = [EXAM_GAMES.TIME_ATTACK, EXAM_GAMES.SPACED];
@@ -213,7 +224,9 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
             attempt.settle(true);
             settlePictures();
             toast({ body: t("editor.created") });
-            router.replace(LEARNING_ROUTES.practiceSet(view.id));
+            const href = LEARNING_ROUTES.practiceSet(view.id);
+            // Saved from the mock exam screen: stay there.
+            router.replace(readMockLocation().isMock ? inMockMode(href) : href);
           },
           onError: (error) => {
             attempt.settle(!isOutcomeUnknown(error));
@@ -250,6 +263,31 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
     });
   }
 
+  // The sample backend has no mock exams.
+  const mockExam = isSampled ? undefined : set && !isDirty && !hasDraftPictures ? (
+    <MockExamPanel
+      setId={set.id}
+      title={set.title}
+      total={set.questions.length}
+      wrong={saved.data?.weak.length ?? 0}
+    />
+  ) : (
+    <EmptyState
+      title={t("mock.saveFirst")}
+      description={t("mock.saveFirstNote")}
+      actions={
+        <Button
+          variant="primary"
+          label={t("editor.save")}
+          icon={<Icon icon={Save} size="sm" />}
+          isDisabled={!exam.draft.questions.length}
+          isLoading={isPreparing || create.isPending || update.isPending}
+          onClick={() => void save()}
+        />
+      }
+    />
+  );
+
   const progress = toSelfStudyProgress(saved.data, exam.draft.questions, set);
   // A new set has no practice to read; a saved one waits for it, so zeros are never shown as progress.
   const isAwaited = Boolean(set) && saved.isPending;
@@ -269,6 +307,9 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
       hasPoints={false}
       bestScore={progress.best ?? set?.bestScore}
       onPractice={record}
+      mockExam={mockExam}
+      initialMode={set && !isSampled && readMockLocation().isMock ? EXAM_MODES.MOCK : undefined}
+      onModeChange={(mode) => writeMockLocation(mode === EXAM_MODES.MOCK, null)}
       gamesLead={
         isAwaited ? (
           <Skeleton className="h-64 w-full rounded-card" aria-label={t("loading")} />

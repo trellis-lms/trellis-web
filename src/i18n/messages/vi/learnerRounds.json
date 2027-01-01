@@ -203,6 +203,7 @@
     "true": "Đúng",
     "false": "Sai",
     "pickTruth": "Chọn Đúng hoặc Sai cho từng ý",
-    "statementOf": "Ý {letter}"
+    "statementOf": "Ý {letter}",
+    "leave": "Rời bài thi"
   }
 }
