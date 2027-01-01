@@ -815,7 +815,9 @@
       "cancel": "Hủy",
       "confirmGrant": "Gán vai trò",
       "confirmRevokeGrant": "Gỡ vai trò",
-      "setPassword": "Đặt mật khẩu mới"
+      "setPassword": "Đặt mật khẩu mới",
+      "edit": "Sửa thông tin",
+      "delete": "Xoá tài khoản"
     },
     "dialog": {
       "reason": "Lý do",
@@ -845,7 +847,11 @@
       "revokeSession": "Đã đăng xuất thiết bị.",
       "grant": "Đã gán vai trò.",
       "revokeGrant": "Đã gỡ vai trò.",
-      "setPassword": "Đã đặt mật khẩu tạm và đăng xuất tài khoản."
+      "setPassword": "Đã đặt mật khẩu tạm và đăng xuất tài khoản.",
+      "edited": "Đã lưu thông tin tài khoản.",
+      "emailRequested": "Đã gửi liên kết xác nhận tới {email}. Địa chỉ sẽ đổi sau khi liên kết được mở.",
+      "DELETED": "Đã xoá tài khoản.",
+      "ANONYMISED": "Đã xoá tài khoản. Dữ liệu phải giữ không còn nêu tên người đó."
     },
     "errors": {
       "lastAdmin": "Đây là tài khoản cuối cùng có quyền quản lý người dùng nên không thể tạm khóa hoặc gỡ vai trò đó.",
@@ -858,7 +864,13 @@
       "failed": "Không thực hiện được thao tác. Nội dung đã nhập được giữ lại; hãy thử lại.",
       "accountProtected": "Đây là tài khoản khôi phục khẩn cấp, không thể đăng xuất hay đình chỉ.",
       "selfPassword": "Bạn không thể đặt mật khẩu cho chính mình ở đây. Hãy dùng \"Quên mật khẩu\".",
-      "passwordNotSupported": "Tài khoản này không đăng nhập bằng email và mật khẩu."
+      "passwordNotSupported": "Tài khoản này không đăng nhập bằng email và mật khẩu.",
+      "selfDelete": "Bạn không thể xoá tài khoản của chính mình.",
+      "readOnly": "Không thể thay đổi tài khoản dịch vụ.",
+      "deleted": "Tài khoản này đã bị xoá.",
+      "emailTaken": "Địa chỉ này đã được tài khoản khác dùng.",
+      "emailManaged": "Địa chỉ này lấy từ nhà cung cấp đăng nhập.",
+      "mailNotAvailable": "Chưa thiết lập email nên không thể xác nhận địa chỉ mới."
     },
     "password": {
       "label": "Mật khẩu tạm",
@@ -869,6 +881,44 @@
       "copy": "Sao chép",
       "copied": "Đã sao chép mật khẩu.",
       "copyFailed": "Không sao chép được. Hãy hiện mật khẩu và chép tay."
+    },
+    "edit": {
+      "title": "Sửa thông tin",
+      "name": "Tên hiển thị",
+      "nameInvalid": "Nhập tên tối đa {max} ký tự.",
+      "emailHint": "Địa chỉ mới sẽ nhận liên kết xác nhận. Tài khoản vẫn dùng địa chỉ cũ cho tới khi liên kết được mở.",
+      "emailManaged": "Địa chỉ này lấy từ nhà cung cấp đăng nhập (ví dụ Google) nên không đổi ở đây được.",
+      "emailInvalid": "Nhập địa chỉ email hợp lệ.",
+      "rolesHint": "Vai trò được quản lý ở thẻ Quyền truy cập.",
+      "openRoles": "Mở vai trò",
+      "save": "Lưu thay đổi"
+    },
+    "delete": {
+      "title": "Xoá tài khoản",
+      "irreversible": "Không thể hoàn tác. Nếu người dùng đã xin bản sao dữ liệu, hãy xuất trước.",
+      "removedTitle": "Bị xoá",
+      "removed": {
+        "access": "Cách đăng nhập, phiên đăng nhập và vai trò",
+        "study": "Dữ liệu tự học: thẻ, sổ lỗi sai, ghi chú, thư viện video và bộ luyện tập",
+        "feedback": "Góp ý người đó đã gửi"
+      },
+      "anonymisedTitle": "Giữ lại nhưng ẩn danh",
+      "anonymised": {
+        "identity": "Tên và email bị gỡ; tài khoản hiện là “Deleted account” và bị khoá",
+        "scores": "Điểm vẫn nằm trong sổ của giáo viên; câu trả lời tự luận và nhận xét về người đó bị xoá",
+        "teaching": "Lớp của giáo viên được lưu trữ, đợt thi đang mở bị đóng, đợt đã hẹn bị huỷ; bài giảng và ngân hàng câu hỏi được giữ",
+        "records": "Nhật ký kiểm tra và bảo mật chỉ chứa số tài khoản; bản sao lưu còn tới khi hết hạn"
+      },
+      "unused": "Tài khoản chưa xác nhận email, chưa từng đăng nhập và không có dữ liệu sẽ bị xoá hẳn.",
+      "confirmEmail": "Nhập email của tài khoản để xác nhận",
+      "confirmName": "Nhập tên tài khoản để xác nhận"
+    },
+    "protection": {
+      "SELF": "Bạn không thể xoá tài khoản của chính mình.",
+      "SERVICE": "Tài khoản dịch vụ chỉ được thay đổi khi triển khai hệ thống.",
+      "RECOVERY": "Đây là tài khoản khôi phục khẩn cấp.",
+      "DELETED": "Tài khoản này đã bị xoá.",
+      "LAST_ADMIN": "Đây là quản trị viên đang hoạt động duy nhất."
     }
   },
   "settings": {
@@ -1039,7 +1089,12 @@
       "userPasswordSet": "Đặt mật khẩu tạm cho tài khoản",
       "passwordReplaced": "Đổi mật khẩu tạm thành mật khẩu riêng",
       "mailSettingsUpdated": "Đổi cấu hình email",
-      "mailSettingsTested": "Gửi thư thử"
+      "mailSettingsTested": "Gửi thư thử",
+      "userNameChanged": "Đổi tên tài khoản",
+      "userEmailChangeRequested": "Yêu cầu đổi email",
+      "userEmailChanged": "Đổi email tài khoản",
+      "userDeleted": "Xoá tài khoản",
+      "userAnonymised": "Xoá và ẩn danh tài khoản"
     },
     "types": {
       "auditExport": "Tệp lịch sử",

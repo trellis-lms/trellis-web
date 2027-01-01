@@ -12,13 +12,14 @@ import { useCan, useMe } from "@/entities/auth/auth.queries";
 import { useAuthMethods } from "@/entities/appConfig/appConfig.queries";
 import type { RoleGrant } from "@/entities/identityAdmin/grants/roleGrants.types";
 import {
+  ADMIN_USER_PROTECTIONS,
   ADMIN_USER_STATUSES,
   ADMIN_USER_TYPES,
   USER_ACTIONS,
 } from "@/entities/identityAdmin/users/adminUsers.constants";
 import { useAdminUser } from "@/entities/identityAdmin/users/adminUsers.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
 import { formatDateTime } from "@/shared/lib/format";
@@ -31,6 +32,9 @@ import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
 import { GrantRoleDialog, RevokeGrantDialog } from "./RoleGrantDialogs";
 import { UserActionDialog, type UserActionRequest } from "./UserActionDialog";
 import { SetPasswordDialog } from "./SetPasswordDialog";
+import { DeleteUserDialog } from "./DeleteUserDialog";
+import { EditUserDialog } from "./EditUserDialog";
+import { useAccountActions } from "./useAccountActions";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 const TABS = { OVERVIEW: "overview", ACCESS: "access", SESSIONS: "sessions" } as const;
@@ -70,6 +74,10 @@ function UserDetail({ userId }: { userId: string }) {
   const [request, setRequest] = useState<UserActionRequest | null>(null);
   const [granting, setGranting] = useState(false);
   const [settingPassword, setSettingPassword] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const router = useRouter();
+  const actionsFor = useAccountActions();
   const me = useMe();
   const authMethods = useAuthMethods();
   const [revokingGrant, setRevokingGrant] = useState<RoleGrant | null>(null);
@@ -78,6 +86,8 @@ function UserDetail({ userId }: { userId: string }) {
   const canManageRoles = can(PERMISSIONS.ROLE_GRANTS_MANAGE);
   const suspended = user?.status === ADMIN_USER_STATUSES.DISABLED;
   const state = screenStateOf(query);
+  const { edit, remove } = user ? actionsFor(user) : { edit: undefined, remove: undefined };
+  const deleted = user?.protection === ADMIN_USER_PROTECTIONS.DELETED;
   // The accounts the backend would refuse get no button: yourself, recovery and service accounts.
   const canSetPassword =
     can(PERMISSIONS.USER_SET_PASSWORD) &&
@@ -104,7 +114,16 @@ function UserDetail({ userId }: { userId: string }) {
         actions={
           user ? (
             <>
-              {canManageRoles ? (
+              {edit ? (
+                <Button
+                  variant="secondary"
+                  label={t("actions.edit")}
+                  isDisabled={Boolean(edit.blocked)}
+                  tooltip={edit.blocked}
+                  onClick={() => setEditing(true)}
+                />
+              ) : null}
+              {canManageRoles && !deleted ? (
                 <Button variant="secondary" label={t("actions.grant")} onClick={() => setGranting(true)} />
               ) : null}
               {canManageUsers && user.activeSessionCount > 0 ? (
@@ -121,13 +140,22 @@ function UserDetail({ userId }: { userId: string }) {
                   onClick={() => setSettingPassword(true)}
                 />
               ) : null}
-              {canManageUsers && user.status !== ADMIN_USER_STATUSES.PENDING_VERIFICATION ? (
+              {canManageUsers && !deleted && user.status !== ADMIN_USER_STATUSES.PENDING_VERIFICATION ? (
                 <Button
                   variant={suspended ? "primary" : "destructive"}
                   label={t(suspended ? "actions.restore" : "actions.suspend")}
                   onClick={() =>
                     setRequest({ kind: suspended ? USER_ACTIONS.RESTORE : USER_ACTIONS.SUSPEND })
                   }
+                />
+              ) : null}
+              {remove ? (
+                <Button
+                  variant="destructive"
+                  label={t("actions.delete")}
+                  isDisabled={Boolean(remove.blocked)}
+                  tooltip={remove.blocked}
+                  onClick={() => setDeleting(true)}
                 />
               ) : null}
             </>
@@ -160,7 +188,8 @@ function UserDetail({ userId }: { userId: string }) {
               <AdminUserStatusBadge status={user.status} />
               <span className="text-sm text-fg-muted">{t(`type.${user.type}`)}</span>
             </div>
-            {suspended ? (
+            {remove?.blocked ? <p className="text-sm text-fg-muted">{remove.blocked}</p> : null}
+            {suspended && !deleted ? (
               <p className="rounded-control bg-warning-subtle p-3 text-sm text-fg">
                 {t("detail.suspendedNote")}
               </p>
@@ -255,6 +284,23 @@ function UserDetail({ userId }: { userId: string }) {
       ) : null}
       {user && settingPassword ? (
         <SetPasswordDialog user={user} onClose={() => setSettingPassword(false)} onDone={done} />
+      ) : null}
+      {user && editing ? (
+        <EditUserDialog
+          userId={user.id}
+          onClose={() => setEditing(false)}
+          onOpenRoles={() => {
+            setEditing(false);
+            setTab(TABS.ACCESS);
+          }}
+        />
+      ) : null}
+      {user && deleting ? (
+        <DeleteUserDialog
+          user={user}
+          onClose={() => setDeleting(false)}
+          onDeleted={() => router.push(ADMIN_ROUTES.users)}
+        />
       ) : null}
       {user && granting ? (
         <GrantRoleDialog user={user} onClose={() => setGranting(false)} onDone={done} />

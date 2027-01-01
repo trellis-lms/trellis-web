@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/routing";
 import { isOutcomeUnknown, useAttemptKey } from "@/shared/hooks/useAttemptKey";
 import { adminUsersApi } from "./adminUsers.api";
 import { ADMIN_USER_PAGE_SIZE, ADMIN_USER_SESSION_PAGE_SIZE } from "./adminUsers.constants";
-import type { AdminUserFilters } from "./adminUsers.types";
+import type { AdminUserFilters, UpdateUserRequest } from "./adminUsers.types";
 
 /** Query keys of the user directory; invalidate `adminUserKeys.all` after any change to an account. */
 export const adminUserKeys = {
@@ -101,4 +101,25 @@ export function useSetAdminUserPassword(userId: string, password: string, reason
   return useUserAction(`${userId}:set-password:${password}:${reason}`, (text, key) =>
     adminUsersApi.setPassword(userId, { newPassword: password, reason: text }, key, locale),
   );
+}
+
+export function useUpdateAdminUser(userId: string, locale: Locale) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: UpdateUserRequest) => adminUsersApi.update(userId, body, locale),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: adminUserKeys.all }),
+  });
+}
+
+export function useDeleteAdminUser(userId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => adminUsersApi.remove(userId),
+    // The account's own queries are dropped, not refetched: a removed one would only answer 404.
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: adminUserKeys.detail(userId) });
+      queryClient.removeQueries({ queryKey: adminUserKeys.sessions(userId) });
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: adminUserKeys.lists() }),
+  });
 }

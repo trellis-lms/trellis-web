@@ -15,5 +15,6 @@ export const ADMIN_ROUTES = {
   feedback: "/admin/feedback",
   email: "/admin/email",
   user: (userId: string) => fillPath("/admin/users/:userId", { userId }),
+  userAccess: (userId: string) => `${fillPath("/admin/users/:userId", { userId })}?tab=access`,
   userSessions: (userId: string) => `${fillPath("/admin/users/:userId", { userId })}?tab=sessions`,
 } as const;

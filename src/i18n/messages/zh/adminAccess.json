@@ -815,7 +815,9 @@
       "cancel": "取消",
       "confirmGrant": "分配角色",
       "confirmRevokeGrant": "移除角色",
-      "setPassword": "设置新密码"
+      "setPassword": "设置新密码",
+      "edit": "编辑资料",
+      "delete": "删除账号"
     },
     "dialog": {
       "reason": "原因",
@@ -845,7 +847,11 @@
       "revokeSession": "会话已结束。",
       "grant": "角色已分配。",
       "revokeGrant": "角色已移除。",
-      "setPassword": "已设置临时密码，该账号已退出登录。"
+      "setPassword": "已设置临时密码，该账号已退出登录。",
+      "edited": "账号资料已保存。",
+      "emailRequested": "确认链接已发送至 {email}。打开链接后邮箱才会更改。",
+      "DELETED": "账号已删除。",
+      "ANONYMISED": "账号已删除。必须保留的记录不再显示本人姓名。"
     },
     "errors": {
       "lastAdmin": "这是最后一个可管理用户的账号，因此不能暂停，也不能移除该角色。",
@@ -858,7 +864,13 @@
       "failed": "无法完成操作。已保留你的输入，请重试。",
       "accountProtected": "这是紧急恢复账户，无法退出其登录或停用。",
       "selfPassword": "不能在这里设置自己的密码，请使用“忘记密码”。",
-      "passwordNotSupported": "该账号不使用邮箱和密码登录。"
+      "passwordNotSupported": "该账号不使用邮箱和密码登录。",
+      "selfDelete": "不能删除自己的账号。",
+      "readOnly": "服务账号无法更改。",
+      "deleted": "该账号已被删除。",
+      "emailTaken": "该邮箱已被其他账号使用。",
+      "emailManaged": "该邮箱来自登录服务商。",
+      "mailNotAvailable": "邮件服务尚未设置，无法确认新邮箱。"
     },
     "password": {
       "label": "临时密码",
@@ -869,6 +881,44 @@
       "copy": "复制",
       "copied": "密码已复制。",
       "copyFailed": "无法复制。请显示密码后手动抄写。"
+    },
+    "edit": {
+      "title": "编辑资料",
+      "name": "显示名称",
+      "nameInvalid": "请输入不超过 {max} 个字符的名称。",
+      "emailHint": "新邮箱会收到确认链接。打开链接之前，账号仍使用原邮箱。",
+      "emailManaged": "该邮箱来自登录服务商（例如 Google），无法在此修改。",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "rolesHint": "角色在“访问权限”标签页中管理。",
+      "openRoles": "打开角色",
+      "save": "保存更改"
+    },
+    "delete": {
+      "title": "删除账号",
+      "irreversible": "此操作无法撤销。如果本人要求过数据副本，请先导出。",
+      "removedTitle": "将被删除",
+      "removed": {
+        "access": "登录方式、登录会话和角色",
+        "study": "个人学习数据：卡片、错题本、笔记、视频库和练习集",
+        "feedback": "本人提交的反馈"
+      },
+      "anonymisedTitle": "保留但匿名",
+      "anonymised": {
+        "identity": "姓名和邮箱将被移除；账号显示为“Deleted account”并保持停用",
+        "scores": "成绩保留在教师记录中；本人的作答文字和评语将被清除",
+        "teaching": "教师的班级将归档，进行中的考试关闭，已安排的考试取消；课程和题库保留",
+        "records": "审计和安全记录仅含账号编号；备份保留至过期"
+      },
+      "unused": "从未确认邮箱、从未登录且没有任何数据的账号将被彻底删除。",
+      "confirmEmail": "输入账号邮箱以确认",
+      "confirmName": "输入账号名称以确认"
+    },
+    "protection": {
+      "SELF": "不能删除自己的账号。",
+      "SERVICE": "服务账号只能通过部署更改。",
+      "RECOVERY": "这是紧急恢复账号。",
+      "DELETED": "该账号已被删除。",
+      "LAST_ADMIN": "这是唯一的活动管理员。"
     }
   },
   "settings": {
@@ -1039,7 +1089,12 @@
       "userPasswordSet": "为账号设置了临时密码",
       "passwordReplaced": "已将临时密码改为自己的密码",
       "mailSettingsUpdated": "修改了邮件设置",
-      "mailSettingsTested": "发送了测试邮件"
+      "mailSettingsTested": "发送了测试邮件",
+      "userNameChanged": "修改账号名称",
+      "userEmailChangeRequested": "请求修改邮箱",
+      "userEmailChanged": "已修改账号邮箱",
+      "userDeleted": "删除账号",
+      "userAnonymised": "删除并匿名化账号"
     },
     "types": {
       "auditExport": "记录文件",

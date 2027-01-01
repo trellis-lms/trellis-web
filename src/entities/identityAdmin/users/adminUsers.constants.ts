@@ -1,5 +1,10 @@
 import type { ErrorMessageMap } from "@/shared/api/errors";
-import type { AdminUserStatus, AdminUserType, SessionEndReason } from "./adminUsers.types";
+import type {
+  AdminUserProtection,
+  AdminUserStatus,
+  AdminUserType,
+  SessionEndReason,
+} from "./adminUsers.types";
 
 export const ADMIN_USERS_API = {
   LIST: "/api/admin/users",
@@ -59,6 +64,18 @@ export const ADMIN_USER_TYPES = {
   SERVICE: "SERVICE",
 } as const satisfies Record<AdminUserType, AdminUserType>;
 
+export const ADMIN_USER_PROTECTIONS = {
+  SERVICE: "SERVICE",
+  RECOVERY: "RECOVERY",
+  DELETED: "DELETED",
+  LAST_ADMIN: "LAST_ADMIN",
+} as const satisfies Record<AdminUserProtection, AdminUserProtection>;
+
+export const ADMIN_USER_NAME_MAX_LENGTH = 200;
+export const ADMIN_USER_EMAIL_MAX_LENGTH = 320;
+/** Field names of `UpdateUserRequest`, as a validation problem reports them. */
+export const ADMIN_USER_FIELDS = { NAME: "displayName", EMAIL: "email" } as const;
+
 export const SESSION_END_REASONS = {
   LOGOUT: "LOGOUT",
   REPLACED: "REPLACED",
@@ -86,6 +103,12 @@ export const ADMIN_USER_ERRORS = {
   SELF_PASSWORD_SET: "SELF_PASSWORD_SET",
   PASSWORD_NOT_SUPPORTED: "PASSWORD_NOT_SUPPORTED",
   AUTH_METHOD_DISABLED: "AUTH_METHOD_DISABLED",
+  SELF_DELETE: "SELF_DELETE",
+  ACCOUNT_READ_ONLY: "ACCOUNT_READ_ONLY",
+  ACCOUNT_DELETED: "ACCOUNT_DELETED",
+  EMAIL_TAKEN: "EMAIL_TAKEN",
+  EMAIL_MANAGED_EXTERNALLY: "EMAIL_MANAGED_EXTERNALLY",
+  MAIL_NOT_AVAILABLE: "MAIL_NOT_AVAILABLE",
 } as const;
 
 export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
@@ -97,6 +120,12 @@ export const ADMIN_USER_ERROR_MESSAGES: ErrorMessageMap = {
   [ADMIN_USER_ERRORS.SELF_PASSWORD_SET]: "adminAccess.userDirectory.errors.selfPassword",
   [ADMIN_USER_ERRORS.PASSWORD_NOT_SUPPORTED]: "adminAccess.userDirectory.errors.passwordNotSupported",
   [ADMIN_USER_ERRORS.AUTH_METHOD_DISABLED]: "auth.errors.authMethodDisabled",
+  [ADMIN_USER_ERRORS.SELF_DELETE]: "adminAccess.userDirectory.errors.selfDelete",
+  [ADMIN_USER_ERRORS.ACCOUNT_READ_ONLY]: "adminAccess.userDirectory.errors.readOnly",
+  [ADMIN_USER_ERRORS.ACCOUNT_DELETED]: "adminAccess.userDirectory.errors.deleted",
+  [ADMIN_USER_ERRORS.EMAIL_TAKEN]: "adminAccess.userDirectory.errors.emailTaken",
+  [ADMIN_USER_ERRORS.EMAIL_MANAGED_EXTERNALLY]: "adminAccess.userDirectory.errors.emailManaged",
+  [ADMIN_USER_ERRORS.MAIL_NOT_AVAILABLE]: "adminAccess.userDirectory.errors.mailNotAvailable",
 };
 
 /** The "no filter" choice of the status and type selectors; never sent to the backend. */

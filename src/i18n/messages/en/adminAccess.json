@@ -815,7 +815,9 @@
       "cancel": "Cancel",
       "confirmGrant": "Assign role",
       "confirmRevokeGrant": "Remove role",
-      "setPassword": "Set a new password"
+      "setPassword": "Set a new password",
+      "edit": "Edit details",
+      "delete": "Delete account"
     },
     "dialog": {
       "reason": "Reason",
@@ -845,7 +847,11 @@
       "revokeSession": "The session is ended.",
       "grant": "The role is assigned.",
       "revokeGrant": "The role is removed.",
-      "setPassword": "Temporary password set and the account signed out."
+      "setPassword": "Temporary password set and the account signed out.",
+      "edited": "Account details saved.",
+      "emailRequested": "A confirmation link was sent to {email}. The address changes once it is opened.",
+      "DELETED": "Account deleted.",
+      "ANONYMISED": "Account deleted. Records that must stay no longer name the person."
     },
     "errors": {
       "lastAdmin": "This is the last account that can manage users, so it cannot be suspended or lose that role.",
@@ -858,7 +864,13 @@
       "failed": "Could not complete the action. Your input is kept; try again.",
       "accountProtected": "This is an emergency recovery account and cannot be signed out or suspended.",
       "selfPassword": "You cannot set your own password here. Use \"Forgot password\".",
-      "passwordNotSupported": "This account does not sign in with an email and password."
+      "passwordNotSupported": "This account does not sign in with an email and password.",
+      "selfDelete": "You cannot delete your own account.",
+      "readOnly": "Service accounts cannot be changed.",
+      "deleted": "This account was already deleted.",
+      "emailTaken": "Another account already uses this address.",
+      "emailManaged": "This address comes from the sign-in provider.",
+      "mailNotAvailable": "Email is not set up, so the new address cannot be confirmed."
     },
     "password": {
       "label": "Temporary password",
@@ -869,6 +881,44 @@
       "copy": "Copy",
       "copied": "Password copied.",
       "copyFailed": "Could not copy. Show the password and copy it by hand."
+    },
+    "edit": {
+      "title": "Edit details",
+      "name": "Display name",
+      "nameInvalid": "Enter a name of up to {max} characters.",
+      "emailHint": "A new address gets a confirmation link. The account keeps the old one until the link is opened.",
+      "emailManaged": "This address comes from the sign-in provider (such as Google) and cannot be changed here.",
+      "emailInvalid": "Enter a valid email address.",
+      "rolesHint": "Roles are managed on the Access tab.",
+      "openRoles": "Open roles",
+      "save": "Save changes"
+    },
+    "delete": {
+      "title": "Delete account",
+      "irreversible": "This cannot be undone. If the person asked for a copy of their data, make it first.",
+      "removedTitle": "Removed",
+      "removed": {
+        "access": "Sign-in methods, sessions and roles",
+        "study": "Own study data: cards, mistake notebook, notes, video library and practice sets",
+        "feedback": "Feedback the person sent"
+      },
+      "anonymisedTitle": "Kept without the person",
+      "anonymised": {
+        "identity": "Name and email are removed; the account shows as “Deleted account” and stays disabled",
+        "scores": "Scores stay in teachers' records; typed answers and comments about the person are erased",
+        "teaching": "A teacher's classes are archived, open rounds closed and scheduled ones cancelled; lessons and question banks stay",
+        "records": "Audit and security records, which hold only an account number; backups until they expire"
+      },
+      "unused": "An account that never confirmed its email, never signed in and owns nothing is removed completely.",
+      "confirmEmail": "Type the account's email to confirm",
+      "confirmName": "Type the account's name to confirm"
+    },
+    "protection": {
+      "SELF": "You cannot delete your own account.",
+      "SERVICE": "Service accounts are changed by the deployment only.",
+      "RECOVERY": "This is an emergency recovery account.",
+      "DELETED": "This account was already deleted.",
+      "LAST_ADMIN": "This is the only active administrator."
     }
   },
   "settings": {
@@ -1039,7 +1089,12 @@
       "userPasswordSet": "Set a temporary password",
       "passwordReplaced": "Replaced a temporary password",
       "mailSettingsUpdated": "Changed email settings",
-      "mailSettingsTested": "Sent a test email"
+      "mailSettingsTested": "Sent a test email",
+      "userNameChanged": "Renamed an account",
+      "userEmailChangeRequested": "Asked to change an email",
+      "userEmailChanged": "Changed an account email",
+      "userDeleted": "Deleted an account",
+      "userAnonymised": "Deleted and anonymised an account"
     },
     "types": {
       "auditExport": "History file",
