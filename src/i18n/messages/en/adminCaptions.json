@@ -25,7 +25,10 @@
     "success": "Successful",
     "cost": "Cost",
     "none": "None yet",
-    "ofCap": "{cost} / {cap}"
+    "ofCap": "{cost} / {cap}",
+    "today": "Today",
+    "resets": "Resets at {time}",
+    "period": "{days} days: {calls, plural, one {# call} other {# calls}} · {successes, plural, other {# successful}} · {cost}"
   },
   "enable": "Use this source",
   "moveUp": "Move {name} up",
@@ -33,7 +36,6 @@
   "costCap": "Highest cost per day",
   "callCap": "Most calls per day",
   "noLimit": "No limit",
-  "dayNote": "Figures are for today and start again with the limits at 00:00 UTC.",
   "warnings": {
     "allOff": {
       "title": "Every source is off",

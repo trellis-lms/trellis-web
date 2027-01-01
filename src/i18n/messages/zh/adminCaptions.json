@@ -25,7 +25,10 @@
     "success": "成功率",
     "cost": "费用",
     "none": "暂无",
-    "ofCap": "{cost} / {cap}"
+    "ofCap": "{cost} / {cap}",
+    "today": "今天",
+    "resets": "{time} 重置",
+    "period": "近 {days} 天：{calls, plural, other {调用 # 次}} · {successes, plural, other {成功 # 次}} · {cost}"
   },
   "enable": "启用",
   "moveUp": "上移 {name}",
@@ -33,7 +36,6 @@
   "costCap": "每日最高费用",
   "callCap": "每日最多调用次数",
   "noLimit": "不限",
-  "dayNote": "数据为今日数据，与限额一同在 UTC 0 点重新计算。",
   "warnings": {
     "allOff": {
       "title": "所有来源均已关闭",

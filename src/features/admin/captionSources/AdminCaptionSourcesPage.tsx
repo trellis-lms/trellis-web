@@ -174,6 +174,7 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
               activity={activity}
               keyState={sourceKeyState(setting.id, model.keys)}
               readAt={readAt}
+              resetsAt={model.todayResetsAt}
               order={{
                 position: index + 1,
                 total: ordered.length,
@@ -192,6 +193,7 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
             activity={checkActivity}
             keyState={sourceKeyState(check.id, model.keys)}
             readAt={readAt}
+            resetsAt={model.todayResetsAt}
             onChange={change}
           />
         </ul>
@@ -209,7 +211,6 @@ function CaptionPolicyForm({ model, readAt }: { model: CaptionSourcesModel; read
           onChange={(next: number) => edit(draft, next)}
         />
       </div>
-      <p className="text-xs text-fg-muted">{t("dayNote")}</p>
       {stale ? (
         <Banner
           status={BANNER_TONES.ERROR}

@@ -41,6 +41,12 @@ const state: State = {
     successes: 0,
     costMicros: 0,
   })),
+  todayResetsAt: new Date(new Date().setUTCHours(24, 0, 0, 0)).toISOString(),
+  periods: Object.values(CAPTION_SOURCE_CODES).map((source) => ({
+    source,
+    last7Days: { calls: 0, successes: 0, costMicros: 0 },
+    last30Days: { calls: 0, successes: 0, costMicros: 0 },
+  })),
 };
 const changes: Schemas["CaptionChangeSetView"][] = [];
 

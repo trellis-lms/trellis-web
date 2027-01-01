@@ -26,8 +26,11 @@ export const toProviderId = (code: string): CaptionProviderId => idOf(CAPTION_PR
 
 export function toCaptionSourcesModel(view: Schemas["CaptionSourcesView"]): CaptionSourcesModel {
   const today = new Map(view.today.map((item) => [item.source, item]));
+  const periods = new Map(view.periods.map((item) => [item.source, item]));
+  const noCalls = { calls: 0, successes: 0, costMicros: 0 };
   return {
     version: view.version,
+    todayResetsAt: view.todayResetsAt,
     dailyRequestsPerUser: view.dailyRequestsPerUser,
     settings: view.sources.map((source) => ({
       id: toSourceId(source.source),
@@ -44,6 +47,8 @@ export function toCaptionSourcesModel(view: Schemas["CaptionSourcesView"]): Capt
       settled: today.get(source.source)?.settled ?? 0,
       successes: today.get(source.source)?.successes ?? 0,
       costMicros: today.get(source.source)?.costMicros ?? 0,
+      last7Days: periods.get(source.source)?.last7Days ?? noCalls,
+      last30Days: periods.get(source.source)?.last30Days ?? noCalls,
     })),
     keys: view.keys.map((key) => ({
       provider: toProviderId(key.provider),
