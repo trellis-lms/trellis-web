@@ -1,15 +1,8 @@
-import type { Locale } from "@/i18n/routing";
-
 /** Who the about page introduces. Everything here is public. */
 export const MAKER = { name: "Tam Nguyen Thanh" } as const;
 
-/** The student's home page in the reader's own language, taken from the app with its sample data. */
-export const ABOUT_SHOT = {
-  WIDTH: 2560,
-  HEIGHT: 1500,
-  SRC: {
-    vi: "/images/about/home-vi.jpg",
-    en: "/images/about/home-en.jpg",
-    zh: "/images/about/home-zh.jpg",
-  } satisfies Record<Locale, string>,
+/** Data shown to learners that comes from elsewhere and asks to be credited. */
+export const DATA_SOURCE_LINKS = {
+  wiktionary: "https://www.wiktionary.org/",
+  license: "https://creativecommons.org/licenses/by-sa/4.0/",
 } as const;

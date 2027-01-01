@@ -34,19 +34,115 @@
   },
   "about": {
     "meta": {
-      "title": "关于我"
+      "title": "关于",
+      "description": "Trellis 是什么、内容如何制作，以及数据来自哪里。"
     },
-    "role": "Trellis 制作者",
     "seeProduct": "查看 Trellis 首页",
     "letter": {
-      "why": "我做 Trellis，是想让学语言可以从你本来就想看的视频开始。",
       "how": "你一句一句地听，把听到的写下来，再把生词连同原句一起保存。答错的题会一直留在错题本里，直到你答对为止。",
       "teachers": "教师用同样的工具编写试卷、给班级布置作业，并了解哪些学生需要帮助。",
       "now": "Trellis 每天都在继续完善。每个新功能都从一个问题开始：这能帮助某个人多学会一句话吗？"
     },
-    "shot": {
-      "alt": "Trellis 的学生首页，显示本周要完成的作业",
-      "caption": "Trellis 的学生首页（示例数据）。"
+    "product": {
+      "title": "Trellis 是什么？",
+      "body": "一位教师教自己的学生。学校可免费使用。"
+    },
+    "content": {
+      "title": "内容是如何制作的？",
+      "body": "视频通过 YouTube 播放器播放，版权归各自所有者。字幕、翻译和词义可能由 AI 生成，可能有错误。"
+    },
+    "contact": {
+      "sendEmail": "发送邮件",
+      "contactPage": "联系页面"
+    },
+    "sources": {
+      "title": "数据来自哪里？",
+      "wiktionary": "词语释义基于 <wiktionary>Wiktionary</wiktionary>，采用 <license>CC BY-SA 4.0</license> 许可协议。"
+    },
+    "hero": {
+      "title": "每个视频都是一堂课。",
+      "subtitle": "Trellis 帮助学习者通过视频学外语，也帮助教师布置作业、跟进自己的班级。",
+      "chips": {
+        "word": "点一个词看释义",
+        "mistakes": "错题本",
+        "class": "跟进整个班级"
+      }
+    },
+    "mission": "我做 Trellis，是想让学语言从<b>你本来就想看的视频</b>开始，让你听到的每一句话都变成<b>一次练习</b>。",
+    "steps": {
+      "watch": {
+        "title": "看",
+        "body": "选一个你喜欢的视频"
+      },
+      "listen": {
+        "title": "听写",
+        "body": "一句一句来"
+      },
+      "save": {
+        "title": "存词",
+        "body": "连同原句和读音"
+      },
+      "review": {
+        "title": "复习",
+        "body": "错题直到答对"
+      }
+    },
+    "learners": {
+      "badge": "学习者",
+      "title": "从你想看的视频里学",
+      "body": "不需要现成的教材。粘贴视频链接，Trellis 获取字幕，把每一句变成听力练习。",
+      "points": {
+        "tap": "点字幕里的词，查看释义和读音。",
+        "dictation": "逐句听写，马上知道哪里错了。",
+        "mistakes": "答错的句子留在错题本里，直到你答对。"
+      }
+    },
+    "teachers": {
+      "badge": "教师",
+      "title": "教你自己的学生",
+      "body": "教师用同样的工具出题、布置作业、跟进班级，不需要另一套系统。",
+      "points": {
+        "create": "用视频和现有课程出题。",
+        "assign": "给班级布置作业并设定截止时间。",
+        "follow": "了解哪些学生需要帮助。"
+      }
+    },
+    "letterTitle": "来自 Trellis 制作者的话",
+    "faq": {
+      "badge": "问答",
+      "title": "常见问题",
+      "subtitle": "开始之前值得了解的事。",
+      "languages": {
+        "title": "Trellis 支持哪些语言？",
+        "body": "界面有越南语、英语和中文。只要视频有字幕，你也可以从其他语言的视频中学习。"
+      }
+    },
+    "contactCta": {
+      "title": "有问题或建议？",
+      "body": "发现内容有误，或希望 Trellis 多做些什么，欢迎写信给我。"
+    },
+    "mock": {
+      "caption": "Every video is a",
+      "word": "lesson",
+      "ipa": "/ˈlɛs.ən/",
+      "meaning": "课；一节课",
+      "listen": "第 3 句",
+      "typed": "Every video is a",
+      "wrong": "lesion",
+      "right": "lesson",
+      "score": "8/10",
+      "classTitle": "晚间英语班",
+      "done": "已提交",
+      "needsHelp": "需要帮助",
+      "learners": "学生",
+      "mistakesTitle": "错题本",
+      "mistakeA": "I have been waiting for an hour.",
+      "mistakeB": "She doesn't like coffee.",
+      "again": "再做一次",
+      "assignTitle": "听力：简短采访",
+      "due": "截止：周五",
+      "assigned": "布置给全班",
+      "assign": "布置作业"
     }
   }
 }

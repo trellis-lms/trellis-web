@@ -12,7 +12,7 @@
     "label": "Điều hướng chính",
     "openMenu": "Mở menu",
     "home": "Trang chủ",
-    "aboutMe": "Về tôi"
+    "aboutMe": "Giới thiệu"
   },
   "hero": {
     "badge": "Trellis",
@@ -144,7 +144,7 @@
       "myClasses": "Lớp học của tôi",
       "studio": "Studio",
       "questionBank": "Ngân hàng câu hỏi",
-      "aboutMe": "Về tôi",
+      "aboutMe": "Giới thiệu",
       "notifications": "Thông báo",
       "signIn": "Đăng nhập"
     },

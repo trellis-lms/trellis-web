@@ -38,6 +38,8 @@ block in `wrangler.jsonc`.
 | `TRELLIS_RELEASE_BUILD`            | build   | `true` for the production build: it fails without the three origins and the two operator settings. |
 | `NEXT_PUBLIC_OPERATOR_NAME`        | build   | Who runs this deployment, printed on `/privacy` and `/terms`.                                      |
 | `NEXT_PUBLIC_CONTACT_EMAIL`        | build   | Email address for questions and data requests, printed on the same pages.                          |
+| `TRELLIS_CONTACT_EMAIL`            | runtime | Optional. Contact address on `/about`; unset, `NEXT_PUBLIC_CONTACT_EMAIL` is shown.                |
+| `TRELLIS_CONTACT_URL`              | runtime | Optional. Contact web address (`http(s)://`) on `/about`.                                          |
 | `NEXT_PUBLIC_MOCK_DOMAINS`         | build   | `true` serves the in-browser mock backend, for demos only.                                         |
 
 `TRELLIS_SESSION_SECRET` is a Workers secret (`openssl rand -base64 32`, then

@@ -34,19 +34,115 @@
   },
   "about": {
     "meta": {
-      "title": "Về tôi"
+      "title": "Giới thiệu",
+      "description": "Trellis là gì, nội dung được tạo ra thế nào và dữ liệu lấy từ đâu."
     },
-    "role": "Người làm ra Trellis",
     "seeProduct": "Xem trang chủ Trellis",
     "letter": {
-      "why": "Tôi làm Trellis để việc học ngôn ngữ bắt đầu từ chính video bạn đang muốn xem.",
       "how": "Bạn nghe từng câu, chép lại, rồi lưu từ mới kèm câu gốc. Câu nào làm sai thì nằm trong Sổ lỗi sai cho đến khi bạn làm đúng.",
       "teachers": "Giáo viên dùng cùng những công cụ ấy để soạn đề, giao bài cho lớp và biết học sinh nào đang cần giúp.",
       "now": "Trellis vẫn đang được làm tiếp mỗi ngày. Mỗi tính năng mới đều bắt đầu từ một câu hỏi: điều này có giúp ai đó học thêm được một câu không?"
     },
-    "shot": {
-      "alt": "Trang chủ của học sinh trong Trellis, với các bài cần làm trong tuần",
-      "caption": "Trang chủ của học sinh trong Trellis, với dữ liệu mẫu."
+    "product": {
+      "title": "Trellis là gì?",
+      "body": "Một giáo viên dạy chính học viên của mình. Trường học dùng miễn phí."
+    },
+    "content": {
+      "title": "Nội dung được tạo thế nào?",
+      "body": "Video phát bằng trình phát của YouTube và thuộc về chủ sở hữu của chúng. Phụ đề, bản dịch và nghĩa của từ có thể do AI tạo ra và có thể sai."
+    },
+    "contact": {
+      "sendEmail": "Gửi email",
+      "contactPage": "Trang liên hệ"
+    },
+    "sources": {
+      "title": "Dữ liệu lấy từ đâu?",
+      "wiktionary": "Nội dung giải nghĩa từ dựa trên <wiktionary>Wiktionary</wiktionary>, theo giấy phép <license>CC BY-SA 4.0</license>."
+    },
+    "hero": {
+      "title": "Mỗi video là một bài học.",
+      "subtitle": "Trellis giúp học viên học ngoại ngữ qua video, và giúp giáo viên giao bài, theo dõi lớp của mình.",
+      "chips": {
+        "word": "Bấm từ để xem nghĩa",
+        "mistakes": "Sổ lỗi sai",
+        "class": "Theo dõi cả lớp"
+      }
+    },
+    "mission": "Tôi làm Trellis để việc học ngôn ngữ bắt đầu từ <b>chính video bạn muốn xem</b>, và mỗi câu bạn nghe đều trở thành <b>một bài luyện tập</b>.",
+    "steps": {
+      "watch": {
+        "title": "Xem",
+        "body": "Chọn video bạn thích"
+      },
+      "listen": {
+        "title": "Nghe và chép",
+        "body": "Từng câu một"
+      },
+      "save": {
+        "title": "Lưu từ",
+        "body": "Kèm câu gốc và phiên âm"
+      },
+      "review": {
+        "title": "Ôn lại",
+        "body": "Câu sai đến khi làm đúng"
+      }
+    },
+    "learners": {
+      "badge": "Học viên",
+      "title": "Học từ chính video bạn muốn xem",
+      "body": "Không cần giáo trình soạn sẵn. Dán link video, Trellis lấy phụ đề và biến từng câu thành bài luyện nghe.",
+      "points": {
+        "tap": "Bấm vào một từ trong phụ đề để xem nghĩa và phiên âm.",
+        "dictation": "Nghe từng câu rồi chép lại, biết ngay chỗ sai.",
+        "mistakes": "Câu sai nằm trong Sổ lỗi sai cho đến khi bạn làm đúng."
+      }
+    },
+    "teachers": {
+      "badge": "Giáo viên",
+      "title": "Dạy chính học viên của mình",
+      "body": "Giáo viên dùng cùng những công cụ ấy để soạn đề, giao bài và theo dõi lớp, không cần một hệ thống riêng.",
+      "points": {
+        "create": "Soạn đề từ video và bài học có sẵn.",
+        "assign": "Giao bài cho lớp và đặt hạn nộp.",
+        "follow": "Biết học viên nào đang cần giúp."
+      }
+    },
+    "letterTitle": "Lời từ người làm Trellis",
+    "faq": {
+      "badge": "Hỏi đáp",
+      "title": "Câu hỏi thường gặp",
+      "subtitle": "Những điều nên biết trước khi bắt đầu.",
+      "languages": {
+        "title": "Trellis có những ngôn ngữ nào?",
+        "body": "Giao diện có tiếng Việt, tiếng Anh và tiếng Trung. Bạn có thể học từ video ở nhiều ngôn ngữ khác, miễn là video có phụ đề."
+      }
+    },
+    "contactCta": {
+      "title": "Có câu hỏi hoặc góp ý?",
+      "body": "Thấy nội dung sai hay muốn Trellis làm thêm điều gì, hãy viết cho tôi."
+    },
+    "mock": {
+      "caption": "Every video is a",
+      "word": "lesson",
+      "ipa": "/ˈlɛs.ən/",
+      "meaning": "bài học; buổi học",
+      "listen": "Nghe câu 3",
+      "typed": "Every video is a",
+      "wrong": "lesion",
+      "right": "lesson",
+      "score": "8/10",
+      "classTitle": "Lớp tiếng Anh buổi tối",
+      "done": "Đã nộp",
+      "needsHelp": "Cần giúp",
+      "learners": "Học viên",
+      "mistakesTitle": "Sổ lỗi sai",
+      "mistakeA": "I have been waiting for an hour.",
+      "mistakeB": "She doesn't like coffee.",
+      "again": "Làm lại",
+      "assignTitle": "Bài nghe: phỏng vấn ngắn",
+      "due": "Hạn nộp: thứ Sáu",
+      "assigned": "Giao cho cả lớp",
+      "assign": "Giao bài"
     }
   }
 }

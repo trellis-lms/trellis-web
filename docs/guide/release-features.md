@@ -51,6 +51,9 @@ them. Other builds show a marked placeholder instead.
 | `NEXT_PUBLIC_OPERATOR_NAME` | Who runs this deployment                          |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | The email address for questions and data requests |
 
+`/about` shows a contact read when the server runs, not at build: `TRELLIS_CONTACT_EMAIL` (unset, the
+address above) and `TRELLIS_CONTACT_URL`. With neither and no address above, it has no contact section.
+
 The text of those pages is in `src/i18n/messages/<locale>/legal.json` and describes this application
 with its standard backend deployment (retention, backups, outside services). Check it against the
 deployment, and move `LEGAL_VERSION_DATE` (`src/features/legal/shared/legal.constants.ts`) with any

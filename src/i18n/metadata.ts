@@ -20,6 +20,8 @@ type PageMetadata = Omit<Metadata, "title"> & {
    * answers with the sign-in page.
    */
   publicPath?: string | ((params: RouteParams) => string);
+  /** What a public page says about itself; without one it takes the site's description. */
+  descriptionKey?: MessageKey;
 };
 
 /** For pages that stay reachable by URL but are not part of the public offer. */
@@ -38,7 +40,10 @@ export function languagePaths(path: string): Record<string, string> {
 }
 
 /** Creates page metadata while preserving the locale layout's title template. */
-export function createLocalizedMetadata(title: MessageKey, { publicPath, ...metadata }: PageMetadata = {}) {
+export function createLocalizedMetadata(
+  title: MessageKey,
+  { publicPath, descriptionKey, ...metadata }: PageMetadata = {},
+) {
   return async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
     const values = await params;
     const { locale } = values;
@@ -46,7 +51,7 @@ export function createLocalizedMetadata(title: MessageKey, { publicPath, ...meta
     if (publicPath === undefined) return { ...metadata, title: t(title) };
 
     const path = typeof publicPath === "function" ? publicPath(values) : publicPath;
-    const shared = { title: t(title), description: t("common.metadata.description") };
+    const shared = { title: t(title), description: t(descriptionKey ?? "common.metadata.description") };
     // Without a configured address Next would write http://localhost into pages built ahead, so a
     // build that has none states no address and no picture.
     const addressed = publicOrigin() !== undefined;

@@ -52,7 +52,12 @@ export function AuthLayout({ controls, children }: AuthLayoutProps) {
           <div className="w-full max-w-sm">{children}</div>
         </main>
 
-        <footer className="text-center text-xs text-fg-subtle lg:text-left">{t("footer")}</footer>
+        <footer className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-fg-subtle lg:justify-start">
+          <span>{t("footer")}</span>
+          <Link href={SITE_ROUTES.about} className="underline-offset-4 hover:text-fg-brand hover:underline">
+            {tNav("aboutMe")}
+          </Link>
+        </footer>
       </div>
 
       <aside className="relative hidden overflow-hidden p-3 lg:block" aria-label={t("panelLabel")}>
