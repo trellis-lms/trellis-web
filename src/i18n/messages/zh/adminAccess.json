@@ -1025,7 +1025,6 @@
       "maintenanceUpdated": "修改维护公告",
       "login": "登录",
       "logout": "退出登录",
-      "sessionRefreshed": "续期登录会话",
       "sessionReplaced": "新登录替换了旧会话",
       "sessionRevoked": "退出某台设备",
       "sessionsRevoked": "退出全部设备",

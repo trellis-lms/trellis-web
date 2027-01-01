@@ -1025,7 +1025,6 @@
       "maintenanceUpdated": "Edited the maintenance notice",
       "login": "Signed in",
       "logout": "Signed out",
-      "sessionRefreshed": "Renewed a sign-in",
       "sessionReplaced": "A new sign-in replaced the old one",
       "sessionRevoked": "Signed out a device",
       "sessionsRevoked": "Signed out all devices",

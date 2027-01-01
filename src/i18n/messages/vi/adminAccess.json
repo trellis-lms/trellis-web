@@ -1025,7 +1025,6 @@
       "maintenanceUpdated": "Sửa thông báo bảo trì",
       "login": "Đăng nhập",
       "logout": "Đăng xuất",
-      "sessionRefreshed": "Gia hạn phiên đăng nhập",
       "sessionReplaced": "Phiên cũ bị thay bằng lần đăng nhập mới",
       "sessionRevoked": "Đăng xuất một thiết bị",
       "sessionsRevoked": "Đăng xuất mọi thiết bị",
