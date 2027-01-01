@@ -28,6 +28,7 @@ export function ContentPanel({
     >
       {header}
       <main
+        data-flush={isFlush || undefined}
         className={cn("min-w-0 flex-1", isFlush ? "flex min-h-0 flex-col" : "px-4 py-6 md:px-6 md:pb-10")}
       >
         {children}

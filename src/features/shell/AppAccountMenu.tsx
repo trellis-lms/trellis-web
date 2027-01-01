@@ -1,16 +1,18 @@
 "use client";
 
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
+import { Spinner } from "@astryxdesign/core/Spinner";
 import { BookOpen, CircleHelp, CircleUserRound, GraduationCap, LogOut, ShieldCheck } from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
 import { useAuthenticatedUser } from "@/features/auth/shared/AuthenticatedUserContext";
 import { useStartTeachingEntry } from "@/features/teaching/shared/useStartTeachingEntry";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useLogout } from "@/entities/auth/auth.queries";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
@@ -54,10 +56,36 @@ export function AppAccountMenu({
   const teaching = useStartTeachingEntry(() => navigate(STUDIO_ROUTES.studioHome));
   const name = me?.displayName ?? t("nav.account");
   const isNarrow = useMediaQuery(NARROW_QUERY);
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+  const [target, setTarget] = useState<AreaId | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const switching = isPending ? target : null;
+  const switchingLabel = switching ? t("switchingTo", { area: t(`areas.${switching}`) }) : undefined;
+
+  const openChanged = (open: boolean) => {
+    setIsOpen(open);
+    // The rows are buttons, so nothing prefetches them as it would a link.
+    if (open)
+      areas
+        .filter((item) => item.id !== area)
+        .forEach((item) => router.prefetch(landingOfArea(item, context)));
+  };
+
+  const switchArea = (item: AreaDef) => {
+    setTarget(item.id);
+    startTransition(() => {
+      navigate(landingOfArea(item, context));
+      // Held back by the transition, so the menu and its spinner stay until the new screen is drawn.
+      setIsOpen(false);
+    });
+  };
 
   return (
     <>
       <DropdownMenu
+        isMenuOpen={isOpen}
+        onOpenChange={openChanged}
         presentation={isNarrow ? "bottom-sheet" : "adaptive"}
         alignment={MENU_ALIGNMENT}
         menuMaxHeight={MENU_MAX_HEIGHT}
@@ -70,8 +98,14 @@ export function AppAccountMenu({
             aria-label={t("accountMenu")}
             className="flex min-w-0 items-center gap-2 rounded-control p-1 text-left hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-brand"
           >
-            <span aria-hidden className="shrink-0">
+            <span aria-hidden className="relative shrink-0">
               <Avatar name={name} size={AVATAR_SIZE} tooltip={false} />
+              {/* Still says "working" if the menu is closed before the screen changes. */}
+              {switching ? (
+                <span className="absolute inset-0 grid place-items-center rounded-full bg-surface">
+                  <Spinner size="sm" />
+                </span>
+              ) : null}
             </span>
             <span className="hidden min-w-0 flex-col sm:flex">
               <span className="max-w-40 truncate text-sm font-semibold">{name}</span>
@@ -96,16 +130,25 @@ export function AppAccountMenu({
             label: t(`areas.${item.id}`),
             icon: AREA_ICONS[item.id],
             description: item.id === area ? t("currentArea") : undefined,
-            onClick: () => navigate(landingOfArea(item, context)),
+            endContent: item.id === switching ? <Spinner size="sm" aria-label={switchingLabel} /> : undefined,
+            isDisabled: isPending,
+            hasCloseOnSelect: false,
+            onClick: () => switchArea(item),
           })),
-          ...teaching.items,
+          ...teaching.items.map((item) => ({ ...item, isDisabled: isPending })),
           ...(areas.length > 0 ? [MENU_DIVIDER] : []),
-          { label: t("nav.account"), icon: CircleUserRound, onClick: () => navigate(AUTH_ROUTES.account) },
+          {
+            label: t("nav.account"),
+            icon: CircleUserRound,
+            isDisabled: isPending,
+            onClick: () => navigate(AUTH_ROUTES.account),
+          },
           ...(GUIDED_ROUTES.some(isReleaseRouteAvailable)
             ? [
                 {
                   label: t("guide"),
                   icon: CircleHelp,
+                  isDisabled: isPending,
                   onClick: () =>
                     void import("@/features/onboarding/shared/openRoleTour").then((module) =>
                       module.openRoleTour(pathname, context),
@@ -113,9 +156,17 @@ export function AppAccountMenu({
                 },
               ]
             : []),
-          { label: t("signOut"), icon: LogOut, isDisabled: logout.isPending, onClick: () => logout.mutate() },
+          {
+            label: t("signOut"),
+            icon: LogOut,
+            isDisabled: isPending || logout.isPending,
+            onClick: () => logout.mutate(),
+          },
         ]}
       />
+      <span role="status" className="sr-only">
+        {switchingLabel}
+      </span>
       {teaching.dialog}
     </>
   );

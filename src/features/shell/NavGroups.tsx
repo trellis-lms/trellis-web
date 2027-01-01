@@ -28,6 +28,7 @@ type ListProps = {
   isCollapsed: boolean;
   onNavigate?: (() => void) | undefined;
   onAction?: ((action: NavActionId) => void) | undefined;
+  currentItem: NavItemDef | undefined;
   /** Entries that carry a dot show it only while this is true. */
   hasUnread: boolean;
 };
@@ -51,6 +52,19 @@ export function NavGroups({
 }) {
   const t = useTranslations("shell");
   const hasUnread = useUnreadMessages(area) > 0;
+  const pathname = usePathname();
+  // Chosen across all lists: a page under two entries (also in different groups) lights only the
+  // more specific one.
+  const currentItem = currentNavItem(
+    [
+      ...groups,
+      {
+        titleKey: null,
+        items: FOOTER_NAV_ENTRIES.filter((item): item is NavItemDef => !("action" in item)),
+      },
+    ],
+    pathname,
+  );
   return (
     <>
       <div className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", isCollapsed ? "gap-3" : "gap-5")}>
@@ -60,6 +74,7 @@ export function NavGroups({
               key={group.titleKey}
               title={t(`groups.${group.titleKey}`)}
               items={group.items}
+              currentItem={currentItem}
               onNavigate={onNavigate}
               hasUnread={hasUnread}
             />
@@ -74,6 +89,7 @@ export function NavGroups({
               ) : null}
               <NavList
                 items={group.items}
+                currentItem={currentItem}
                 isCollapsed={isCollapsed}
                 onNavigate={onNavigate}
                 hasUnread={hasUnread}
@@ -85,6 +101,7 @@ export function NavGroups({
       <div className="shrink-0 border-t border-border pt-3">
         <NavList
           items={FOOTER_NAV_ENTRIES}
+          currentItem={currentItem}
           isCollapsed={isCollapsed}
           onNavigate={onNavigate}
           onAction={onAction}
@@ -98,11 +115,13 @@ export function NavGroups({
 function FoldableGroup({
   title,
   items,
+  currentItem,
   onNavigate,
   hasUnread,
 }: {
   title: string;
   items: readonly NavItemDef[];
+  currentItem: NavItemDef | undefined;
   onNavigate?: (() => void) | undefined;
   hasUnread: boolean;
 }) {
@@ -118,20 +137,20 @@ function FoldableGroup({
         />
       </button>
       {open ? (
-        <NavList items={items} isCollapsed={false} onNavigate={onNavigate} hasUnread={hasUnread} />
+        <NavList
+          items={items}
+          currentItem={currentItem}
+          isCollapsed={false}
+          onNavigate={onNavigate}
+          hasUnread={hasUnread}
+        />
       ) : null}
     </div>
   );
 }
 
-function NavList({ items, isCollapsed, onNavigate, onAction, hasUnread }: ListProps) {
+function NavList({ items, currentItem, isCollapsed, onNavigate, onAction, hasUnread }: ListProps) {
   const t = useTranslations("shell");
-  const pathname = usePathname();
-  // One entry per list is lit: a page under two entries belongs to the more specific one.
-  const currentItem = currentNavItem(
-    [{ titleKey: null, items: items.filter((item): item is NavItemDef => !("action" in item)) }],
-    pathname,
-  );
   return (
     <ul className="flex flex-col gap-1">
       {items.map((item) => {

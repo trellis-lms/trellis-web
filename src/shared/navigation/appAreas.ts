@@ -113,6 +113,12 @@ export const APP_AREAS: readonly AreaDef[] = [
         items: [
           { labelKey: "dashboard", href: LEARNING_ROUTES.learn, icon: "home" },
           {
+            labelKey: "video",
+            href: VIDEO_STUDY_ROUTES.library,
+            icon: "clapperboard",
+            matchDescendants: true,
+          },
+          {
             labelKey: "myClasses",
             href: LEARNING_ROUTES.myClasses,
             icon: "users",
@@ -160,12 +166,6 @@ export const APP_AREAS: readonly AreaDef[] = [
             href: LEARNING_ROUTES.practice,
             mockDomain: MOCK_DOMAIN.PRACTICE,
             icon: "notebookPen",
-            matchDescendants: true,
-          },
-          {
-            labelKey: "video",
-            href: VIDEO_STUDY_ROUTES.library,
-            icon: "clapperboard",
             matchDescendants: true,
           },
           { labelKey: "videoLibrary", href: VIDEO_STUDY_ROUTES.publicList, icon: "library" },
