@@ -235,7 +235,6 @@
     "backToPlaying": "Về câu đang phát"
   },
   "popover": {
-    "noDictionary": "Chưa có từ điển. Hãy tự ghi nghĩa để lưu cùng từ.",
     "ownMeaning": "Nghĩa của bạn",
     "ownMeaningPlaceholder": "Ở đây từ này nghĩa là gì?",
     "save": "Lưu từ",
@@ -243,7 +242,26 @@
     "note": "Ghi chú tại đây",
     "replay": "Phát lại câu này",
     "unsave": "Bỏ lưu",
-    "saveFailed": "Chưa lưu được từ này. Hãy thử lại."
+    "saveFailed": "Chưa lưu được từ này. Hãy thử lại.",
+    "listen": "Nghe phát âm",
+    "meaningLoading": "Đang tra nghĩa",
+    "meaningUnavailable": "Chưa tra được nghĩa tự động ở đây. Bạn cứ tự ghi nghĩa để lưu.",
+    "meaningFailed": "Chưa tra được nghĩa lúc này. Bạn có thể thử lại hoặc tự ghi nghĩa.",
+    "retry": "Thử lại",
+    "wordClass": {
+      "NOUN": "Danh từ",
+      "VERB": "Động từ",
+      "ADJ": "Tính từ",
+      "ADV": "Trạng từ",
+      "PRONOUN": "Đại từ",
+      "PREPOSITION": "Giới từ",
+      "CONJUNCTION": "Liên từ",
+      "PARTICLE": "Trợ từ",
+      "INTERJECTION": "Thán từ",
+      "DETERMINER": "Từ hạn định",
+      "NUMERAL": "Số từ",
+      "OTHER": "Khác"
+    }
   },
   "shadowing": {
     "stepsLabel": "Các bước nói theo",

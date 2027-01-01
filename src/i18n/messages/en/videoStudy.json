@@ -235,7 +235,6 @@
     "backToPlaying": "Back to current line"
   },
   "popover": {
-    "noDictionary": "No dictionary yet. Write your own meaning to save with the word.",
     "ownMeaning": "Your meaning",
     "ownMeaningPlaceholder": "What does it mean here?",
     "save": "Save word",
@@ -243,7 +242,26 @@
     "note": "Note here",
     "replay": "Replay sentence",
     "unsave": "Unsave",
-    "saveFailed": "The word could not be saved. Please try again."
+    "saveFailed": "The word could not be saved. Please try again.",
+    "listen": "Listen",
+    "meaningLoading": "Looking up the meaning",
+    "meaningUnavailable": "Automatic meanings are not available here. Write your own to save the word.",
+    "meaningFailed": "The meaning could not be looked up just now. Try again, or write your own.",
+    "retry": "Try again",
+    "wordClass": {
+      "NOUN": "Noun",
+      "VERB": "Verb",
+      "ADJ": "Adjective",
+      "ADV": "Adverb",
+      "PRONOUN": "Pronoun",
+      "PREPOSITION": "Preposition",
+      "CONJUNCTION": "Conjunction",
+      "PARTICLE": "Particle",
+      "INTERJECTION": "Interjection",
+      "DETERMINER": "Determiner",
+      "NUMERAL": "Numeral",
+      "OTHER": "Other"
+    }
   },
   "shadowing": {
     "stepsLabel": "Shadowing steps",

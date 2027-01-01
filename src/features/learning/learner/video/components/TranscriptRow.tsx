@@ -24,7 +24,9 @@ import { READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
 import { ReadingWord } from "../../practice/pronunciation/ReadingWord";
 import { useReadingStyle } from "../../practice/pronunciation/usePronunciation";
 import { CAPTION_SIZE_CLASSES, type CaptionSize } from "../hooks/useCaptionSize";
+import { useFocusBackToWord, WORD_TOKEN_ATTRIBUTE } from "../hooks/useFocusBackToWord";
 import { formatMs } from "../shared/video.format";
+import { WORD_POPUP_STYLE } from "./wordPopup";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
   [SUBTITLE_VISIBILITY.SHOWN]: "",
@@ -139,6 +141,7 @@ export const TranscriptRow = memo(function TranscriptRow({
     [showReadings, segment, language, readingStyle],
   );
   const isCovered = (tokenIndex: number) => (readings.get(tokenIndex)?.start ?? tokenIndex) < tokenIndex;
+  const { line, focusBack } = useFocusBackToWord<HTMLDivElement>();
   let wordCounter = -1;
   const isInteractive = visibility !== SUBTITLE_VISIBILITY.HIDDEN;
 
@@ -164,6 +167,7 @@ export const TranscriptRow = memo(function TranscriptRow({
       </button>
       <div className="min-w-0 flex-1">
         <div
+          ref={line}
           className={cn(
             "text-fg",
             CAPTION_SIZE_CLASSES[size].line,
@@ -192,6 +196,7 @@ export const TranscriptRow = memo(function TranscriptRow({
                   const button = (
                     <button
                       type="button"
+                      {...{ [WORD_TOKEN_ATTRIBUTE]: tokenIndex }}
                       disabled={!isInteractive}
                       onClick={() => onWord(index, tokenIndex, word)}
                       className={cn(
@@ -208,11 +213,15 @@ export const TranscriptRow = memo(function TranscriptRow({
                       key={tokenIndex}
                       isOpen
                       onOpenChange={(open) => {
-                        if (!open) onPopoverClose();
+                        if (open) return;
+                        onPopoverClose();
+                        focusBack(tokenIndex);
                       }}
                       label={t("wordPopover", { word })}
                       content={popoverContent}
+                      presentation="adaptive"
                       width={320}
+                      style={WORD_POPUP_STYLE}
                     >
                       {button}
                     </Popover>

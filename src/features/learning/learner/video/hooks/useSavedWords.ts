@@ -3,11 +3,15 @@
 import { useTranslations } from "next-intl";
 import { lemmaOf } from "@/entities/learning/review/review.lemma";
 import { useRemoveWordSource, useSaveWord, useVideoSaved } from "@/entities/learning/review/review.queries";
+import type { WordMeaning } from "@/entities/learning/videoStudy/wordMeaning/wordMeaning.api";
 import { pronunciationOfWord } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import type { SavedWord, TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { isReviewMocked } from "@/mocks/domains";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
+
+/** The parts of speech a card keeps. */
+const SAVED_PARTS_OF_SPEECH = ["NOUN", "VERB", "ADJ", "ADV"] as const;
 
 type Input = {
   videoId: string;
@@ -52,6 +56,7 @@ export function useSavedWords({
         id: entry.sourceId,
         word: entry.surface,
         meaning: entry.meaning,
+        pronunciation: entry.pronunciation,
         sentence: entry.sentence,
         startMs: entry.startMs,
         endMs: entry.endMs,
@@ -67,9 +72,14 @@ export function useSavedWords({
       isLive
         ? serverEntry(word, segment) !== undefined
         : sessionWords.some((entry) => entry.word === word && entry.startMs === segment.startMs),
-    save: (word: string, meaning: string, segment: TranscriptSegment) => {
+    save: (word: string, meaning: string, segment: TranscriptSegment, found?: WordMeaning) => {
+      // The looked-up one is of this very word in this line; the track's readings fill in without it.
+      const pronunciation = found?.cardPronunciation.length
+        ? found.cardPronunciation
+        : pronunciationOfWord(segment, word, language);
       if (!isLive) {
         saveToSession({
+          pronunciation,
           word,
           meaning,
           sentence: segment.text,
@@ -78,18 +88,42 @@ export function useSavedWords({
         });
         return;
       }
-      const pronunciation = pronunciationOfWord(segment, word, language);
+      const partOfSpeech = SAVED_PARTS_OF_SPEECH.find((value) => value === found?.wordClass);
       save.mutate(
         {
           surface: word,
           language,
           ...(pronunciation.length ? { pronunciation } : {}),
           ...(meaning ? { meaning } : {}),
+          ...(partOfSpeech ? { partOfSpeech } : {}),
           source: {
             videoId,
             sentence: segment.text,
             startMs: segment.startMs,
             endMs: segment.endMs,
+            ...(transcriptId ? { transcriptId } : {}),
+          },
+        },
+        { onError },
+      );
+    },
+    /**
+     * Gives a word saved from this sentence the pronunciation its card still lacks. The card keeps
+     * its meaning: saving a word the learner has only fills what is empty.
+     */
+    fillPronunciation: (word: string, segment: TranscriptSegment, said: readonly string[]) => {
+      const entry = isLive ? serverEntry(word, segment) : undefined;
+      if (!entry || entry.pronunciation.length > 0 || said.length === 0) return;
+      save.mutate(
+        {
+          surface: entry.surface,
+          language,
+          pronunciation: [...said],
+          source: {
+            videoId,
+            sentence: entry.sentence,
+            startMs: entry.startMs,
+            endMs: entry.endMs,
             ...(transcriptId ? { transcriptId } : {}),
           },
         },

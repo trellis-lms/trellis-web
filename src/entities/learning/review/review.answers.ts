@@ -12,8 +12,11 @@ const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ｦ-ﾟー\s]+$/u;
 function isReading(typed: string, card: ReviewCard): boolean {
   if (baseLanguageOf(card.language) !== ANSWER_LANGUAGES.JA) return false;
   if (!KANJI.test(card.surface) || !KANA_ONLY.test(typed)) return false;
-  const reading = answerKey(card.pronunciation.join(""), card.language);
-  return reading.length > 0 && answerKey(typed, card.language) === reading;
+  // A looked-up word keeps its kana and its romaji; a saved sentence one text cut into pieces.
+  const key = answerKey(typed, card.language);
+  return [card.pronunciation.join(""), ...card.pronunciation].some(
+    (reading) => reading.length > 0 && answerKey(reading, card.language) === key,
+  );
 }
 
 const DIGIT = /\p{Nd}/u;

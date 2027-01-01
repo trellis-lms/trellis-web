@@ -7,6 +7,7 @@ import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
+import { WordReading } from "../../review/words/WordReading";
 import type { SavedWord } from "@/entities/learning/videoStudy/videoStudy.types";
 import { BookOpen, Trash2, Volume2 } from "@/ui/icons/lucide";
 import type { PlayerRange } from "../hooks/useYouTubePlayer";
@@ -14,6 +15,8 @@ import { formatMs } from "../shared/video.format";
 
 export type WordsPanelProps = {
   words: readonly SavedWord[];
+  /** Of the words, which is how their readings are written. */
+  language: string;
   /** Whether the words outlive this visit, which the empty state tells the learner. */
   isKept: boolean;
   onRemove: (id: string) => void;
@@ -22,7 +25,7 @@ export type WordsPanelProps = {
 };
 
 /** Saved words with the sentence they came from, and a flashcard review over them. */
-export function WordsPanel({ words, isKept, onRemove, onSeek, onPlayRange }: WordsPanelProps) {
+export function WordsPanel({ words, language, isKept, onRemove, onSeek, onPlayRange }: WordsPanelProps) {
   const t = useTranslations("videoStudy.words");
   const [isReviewing, setReviewing] = useState(false);
 
@@ -52,7 +55,10 @@ export function WordsPanel({ words, isKept, onRemove, onSeek, onPlayRange }: Wor
         {words.map((word) => (
           <li key={word.id} className="flex items-start gap-2 px-3 py-3">
             <div className="min-w-0 flex-1">
-              <p className="text-base font-semibold text-fg">{word.word}</p>
+              <p lang={language} className="text-base font-semibold text-fg">
+                {word.word}
+              </p>
+              <WordReading pronunciation={word.pronunciation ?? []} language={language} />
               <p className="text-sm text-fg-muted">{word.meaning || t("noMeaning")}</p>
               <p className="mt-1 text-sm text-fg">{word.sentence}</p>
             </div>
@@ -75,7 +81,12 @@ export function WordsPanel({ words, isKept, onRemove, onSeek, onPlayRange }: Wor
         ))}
       </ul>
       {isReviewing ? (
-        <Flashcards words={words} onClose={() => setReviewing(false)} onPlayRange={onPlayRange} />
+        <Flashcards
+          words={words}
+          language={language}
+          onClose={() => setReviewing(false)}
+          onPlayRange={onPlayRange}
+        />
       ) : null}
     </div>
   );
@@ -83,12 +94,13 @@ export function WordsPanel({ words, isKept, onRemove, onSeek, onPlayRange }: Wor
 
 type FlashcardsProps = {
   words: readonly SavedWord[];
+  language: string;
   onClose: () => void;
   onPlayRange: (range: PlayerRange) => void;
 };
 
 /** Front: the word. Back: its meaning and sentence, with a button that plays exactly that stretch of the video. */
-function Flashcards({ words, onClose, onPlayRange }: FlashcardsProps) {
+function Flashcards({ words, language, onClose, onPlayRange }: FlashcardsProps) {
   const t = useTranslations("videoStudy.words");
   const [position, setPosition] = useState(0);
   const [isFlipped, setFlipped] = useState(false);
@@ -114,6 +126,7 @@ function Flashcards({ words, onClose, onPlayRange }: FlashcardsProps) {
           <div className="grid min-h-40 place-items-center rounded-card bg-info-subtle p-5 text-center">
             {isFlipped ? (
               <div className="flex flex-col gap-2">
+                <WordReading pronunciation={word.pronunciation ?? []} language={language} />
                 <p className="text-sm text-fg-muted">{word.meaning || t("noMeaning")}</p>
                 <p className="text-lg text-fg">{word.sentence}</p>
               </div>

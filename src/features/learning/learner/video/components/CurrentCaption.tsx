@@ -8,7 +8,7 @@ import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStud
 import { EyeOff } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { CAPTION_SIZE_CLASSES, type CaptionSize } from "../hooks/useCaptionSize";
-import { ReadingText } from "../../practice/pronunciation/ReadingText";
+import { CaptionWords, type CaptionWordPress } from "./CaptionWords";
 
 export type CurrentCaptionProps = {
   segment: TranscriptSegment | undefined;
@@ -26,6 +26,7 @@ export type CurrentCaptionProps = {
   size: CaptionSize;
   /** Pinned with the video on a phone: tighter, and a long sentence is cut (the transcript has it all). */
   isPinned?: boolean;
+  words: CaptionWordPress;
 };
 
 const VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -47,6 +48,7 @@ export function CurrentCaption({
   isAwaited = false,
   size,
   isPinned = false,
+  words,
 }: CurrentCaptionProps) {
   const t = useTranslations("videoStudy.player"),
     tPractice = useTranslations("videoPractice");
@@ -66,7 +68,8 @@ export function CurrentCaption({
         </p>
       ) : segment ? (
         <>
-          <ReadingText
+          <CaptionWords
+            {...words}
             text={segment.text}
             language={language}
             pieces={segment.pieces}

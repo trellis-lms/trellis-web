@@ -34,6 +34,7 @@ import {
   findVideoFixture,
   RECENT_VIDEOS,
 } from "@/entities/learning/videoStudy/videoStudy.fixtures";
+import { VIDEO_WORD_MEANINGS_PATH } from "@/entities/learning/videoStudy/wordMeaning/wordMeaning.api";
 import { guard } from "./guard";
 import { mockPublicVideos } from "./publicVideos.seed";
 import { json, problem, type MockRoute } from "./router";
@@ -183,6 +184,23 @@ function publicTranscript(id: string | undefined): TranscriptResponse | undefine
 }
 
 export const videoRoutes: MockRoute[] = [
+  {
+    method: HTTP_METHODS.POST,
+    pattern: VIDEO_WORD_MEANINGS_PATH,
+    // The sample backend asks nobody: every word gets the same made-up entry.
+    handler: ({ request, path }) => {
+      const auth = guard(request, path, PERMISSIONS.VIDEO_STUDY_USE);
+      if ("error" in auth) return auth.error;
+      return json({
+        meaning: "Sample meaning",
+        wordClass: "OTHER",
+        explanation: "The sample backend has no dictionary.",
+        pronunciation: "",
+        reading: "",
+        cardPronunciation: [],
+      });
+    },
+  },
   {
     method: HTTP_METHODS.POST,
     pattern: VIDEO_TRANSCRIPTS_PATH,

@@ -86,6 +86,8 @@ export type SavedWord = {
   word: string;
   /** The learner's own meaning, or the glossary one when the fixture had it. */
   meaning: string;
+  /** How the word is said, as its card keeps it; left out where it is not known. */
+  pronunciation?: readonly string[];
   sentence: string;
   startMs: number;
   endMs: number;
