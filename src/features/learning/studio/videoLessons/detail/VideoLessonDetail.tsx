@@ -31,8 +31,9 @@ import { LessonPage } from "./LessonPage";
 import { REMINDED_STATUSES } from "./videoLessonDetail.constants";
 
 // Loaded on its own so pages that never need it stay light.
-const AssignVideoDialog = dynamic(() =>
-  import("./AssignVideoDialog").then((module) => module.AssignVideoDialog),
+const AssignVideoDialog = dynamic(
+  () => import("./AssignVideoDialog").then((module) => module.AssignVideoDialog),
+  { loading: () => null },
 );
 
 /** One lesson: who to remind, which sentences to teach again, and what the lesson is made of. */

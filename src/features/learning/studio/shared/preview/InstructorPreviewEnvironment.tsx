@@ -10,8 +10,9 @@ import { cn } from "@/ui/lib/cn";
 import { useInstructorPreview } from "./InstructorPreviewContext";
 
 // Loaded on its own so pages that never need it stay light.
-const VideoImportWatcher = dynamic(() =>
-  import("../../videoLessons/import/VideoImportWatcher").then((module) => module.VideoImportWatcher),
+const VideoImportWatcher = dynamic(
+  () => import("../../videoLessons/import/VideoImportWatcher").then((module) => module.VideoImportWatcher),
+  { loading: () => null },
 );
 
 type EnvironmentProps = {

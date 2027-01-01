@@ -1,18 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useTranslations } from "next-intl";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { MistakePracticeLoading } from "./MistakePracticeLoading";
 
 const MistakePractice = dynamic(() => import("./MistakePractice").then((mod) => mod.MistakePractice), {
   ssr: false,
-  loading: () => <PracticeSkeleton />,
+  loading: () => <MistakePracticeLoading />,
 });
-
-function PracticeSkeleton() {
-  const t = useTranslations("mistakes");
-  return <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />;
-}
 
 export function MistakePracticePage() {
   return <MistakePractice />;

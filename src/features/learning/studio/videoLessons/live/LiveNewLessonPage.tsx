@@ -34,9 +34,17 @@ import {
 } from "../import/videoImport.store";
 import { ASKED_LANGUAGE_QUERY } from "./OwnLanguageNotice";
 import { useLessonErrorText } from "./useLessonErrorText";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // Only shown once a link was sent, so the first paint of the form does not carry it.
-const ImportProgress = dynamic(() => import("../create/ImportProgress").then((m) => m.ImportProgress));
+const ImportProgress = dynamic(() => import("../create/ImportProgress").then((m) => m.ImportProgress), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 
 const DRAFTS = toLessonQuery({
   ...DEFAULT_LESSON_FILTER,

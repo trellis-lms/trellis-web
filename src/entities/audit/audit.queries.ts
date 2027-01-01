@@ -1,6 +1,13 @@
 "use client";
 
-import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan, useMe } from "@/entities/auth/auth.queries";
@@ -30,6 +37,8 @@ export function useAuditEvents(query: AuditEventQuery, enabled = true, first = A
     initialPageParam: undefined as string | undefined,
     getNextPageParam: nextAuditCursor,
     enabled,
+    // A changed filter keeps the rows on screen until its own arrive.
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -40,6 +49,8 @@ export function useSecurityEvents(query: SecurityEventQuery, enabled = true) {
     initialPageParam: undefined as string | undefined,
     getNextPageParam: nextAuditCursor,
     enabled,
+    // A changed filter keeps the rows on screen until its own arrive.
+    placeholderData: keepPreviousData,
   });
 }
 

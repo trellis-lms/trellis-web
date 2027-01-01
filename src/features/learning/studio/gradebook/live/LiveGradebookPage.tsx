@@ -27,8 +27,9 @@ import { GradebookTable } from "../GradebookTable";
 import { useGradebookFilters } from "../useGradebookFilters";
 import { useGradebookErrorText } from "./useGradebookErrorText";
 
-const LiveExportDialog = dynamic(() =>
-  import("./LiveExportDialog").then((module) => module.LiveExportDialog),
+const LiveExportDialog = dynamic(
+  () => import("./LiveExportDialog").then((module) => module.LiveExportDialog),
+  { loading: () => null },
 );
 const LOADING_HEIGHT = 320;
 /** Rounds the gradebook has rows for: their students have been given the exam. */

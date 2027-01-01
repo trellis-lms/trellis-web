@@ -24,8 +24,9 @@ import { tileTone } from "@/features/learning/shared/tileTone";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 // Key terms are a side list below the paper: loaded after it, so the page's first load does not carry them.
-const AssignToClassDialog = dynamic(() =>
-  import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
+const AssignToClassDialog = dynamic(
+  () => import("./AssignToClassDialog").then((module) => module.AssignToClassDialog),
+  { loading: () => null },
 );
 
 /** One exam: hand it out, revise it, and follow every round it was given in. */

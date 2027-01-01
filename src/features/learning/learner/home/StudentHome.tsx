@@ -7,7 +7,6 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useMe } from "@/entities/auth/auth.queries";
 import type { AssignmentItem } from "@/entities/examRounds/examRounds.types";
 import { GRADE_SCALE } from "@/entities/learning/assessment/scoring.constants";
@@ -30,13 +29,35 @@ import { HomeStudyToday } from "./HomeStudyToday";
 import { HomeVideosSection } from "./HomeVideosSection";
 import { useStudentStartGuide } from "./useStudentStartGuide";
 import { RestoreGuideLink } from "@/features/learning/shared/onboarding/RestoreGuideLink";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
+import { HomeSkeleton } from "@/ui/loading/SkeletonShapes";
 
 // Only a student with steps left sees it.
-const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide));
+const StudentStartGuide = dynamic(() => import("./StudentStartGuide").then((m) => m.StudentStartGuide), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 // Mocked classes join through the sample store, real ones through the server.
-const JoinClassForm = dynamic(() => import("../classes/JoinClassForm").then((m) => m.JoinClassForm));
-const LiveJoinClassForm = dynamic(() =>
-  import("../classes/live/LiveJoinClassForm").then((m) => m.LiveJoinClassForm),
+const JoinClassForm = dynamic(() => import("../classes/JoinClassForm").then((m) => m.JoinClassForm), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-28" />
+    </LoadingRegion>
+  ),
+});
+const LiveJoinClassForm = dynamic(
+  () => import("../classes/live/LiveJoinClassForm").then((m) => m.LiveJoinClassForm),
+  {
+    loading: () => (
+      <LoadingRegion>
+        <BlockSkeleton className="h-28" />
+      </LoadingRegion>
+    ),
+  },
 );
 
 const LIST_CLASS = "divide-y divide-border overflow-hidden rounded-card border border-border bg-surface";
@@ -58,7 +79,11 @@ export function StudentHome() {
   return (
     <PageShell
       state={screenStateOf(home)}
-      loading={<Skeleton className="h-96 w-full rounded-card" />}
+      loading={
+        <LoadingRegion>
+          <HomeSkeleton />
+        </LoadingRegion>
+      }
       error={error}
       notFound={error}
     >

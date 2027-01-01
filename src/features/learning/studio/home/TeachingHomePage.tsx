@@ -20,11 +20,12 @@ import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Clapperboard, ClipboardCheck, Clock, PenLine, PlayCircle, Users } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
-import { HomeSkeleton } from "./HomeSkeleton";
 import { TeacherHomeLessonRow } from "./TeacherHomeLessonRow";
 import { TeacherHomeRoundRow } from "./TeacherHomeRoundRow";
 import { TeacherStartGuide } from "./TeacherStartGuide";
 import { useTeacherStartGuide } from "./useTeacherStartGuide";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { HomeSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const LIST_CLASS = "divide-y divide-border overflow-hidden rounded-card border border-border bg-surface";
 const NOTE_CLASS = "rounded-card border border-border bg-surface p-5 text-sm text-fg-muted";
@@ -54,7 +55,16 @@ export function TeachingHomePage() {
     />
   );
   return (
-    <PageShell state={state} loading={<HomeSkeleton />} error={error} notFound={error}>
+    <PageShell
+      state={state}
+      loading={
+        <LoadingRegion>
+          <HomeSkeleton />
+        </LoadingRegion>
+      }
+      error={error}
+      notFound={error}
+    >
       {home.data ? <Home home={home.data} onRetry={() => void home.refetch()} /> : null}
     </PageShell>
   );

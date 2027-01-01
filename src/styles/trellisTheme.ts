@@ -22,6 +22,9 @@ export const trellisTheme = defineTheme({
     "--color-background-body": "var(--canvas)",
     "--color-background-surface": "var(--surface)",
     "--color-text-primary": "var(--fg)",
+    // Astryx rests a skeleton at a quarter opacity for its first second, which over its own near-white
+    // grey cannot be seen on a light panel. The control border, a little darker, can be, in both modes.
+    "--color-skeleton": "color-mix(in srgb, var(--border-strong) 80%, var(--fg))",
     "--radius-element": "0.5rem",
     "--radius-container": "1rem",
     "--radius-page": "1.5rem",

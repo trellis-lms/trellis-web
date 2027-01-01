@@ -8,7 +8,7 @@ import type { Permission } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { PageLoading } from "@/shared/loading/PageLoading";
 
 /**
  * Hides a whole surface from users without `permission` (or, given a list, without any of them).
@@ -23,10 +23,7 @@ export function RequirePermission({
 }) {
   const t = useTranslations("common.states");
   const { canAny, isPending } = useCan();
-  if (isPending)
-    return (
-      <PageShell state={SCREEN_STATES.LOADING} loading={<Skeleton className="h-40 w-full rounded-card" />} />
-    );
+  if (isPending) return <PageShell state={SCREEN_STATES.LOADING} loading={<PageLoading />} />;
   if (canAny(typeof permission === "string" ? [permission] : permission)) return children;
   return (
     <PageShell>

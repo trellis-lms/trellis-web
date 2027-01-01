@@ -266,6 +266,12 @@ constants as the app, never bare literals. Sample accounts: `mocks/auth.seed.ts`
 - **Five screen states** for every data-driven screen: loading (skeleton shaped like the content), empty
   (says how to move forward), error (mapped message + retry), not found (also used for "not yours"),
   ready. Use `PageShell` with `state={screenStateOf(query, { isEmpty })}`.
+- **One loading system:** shapes in `ui/loading/` (`SkeletonBlocks`, `SkeletonShapes`). Every route has exactly one
+  `loading.tsx` (`shared/loading/RouteLoading`) above its page, so a page with child routes sits in an
+  `(index)` group: a second boundary higher up is prefetched in its place. A section's first load draws the
+  same shape (`shared/loading/LoadingRegion`); data already shown stays while refetching
+  (`keepPreviousData`). A `dynamic()` drawn after its screen needs `loading:`, or it replaces the screen
+  with the route's skeleton.
 - Hooks in `shared/hooks/`: `useDebouncedCallback` (debounce only the expensive part),
   `useStableValue`, `useLatest`, `usePagination` / `useUrlPagination` (needs `<Suspense>`),
   `useAttemptKey`, `useFeatureFlag(key)` (typed keys, safe defaults, localStorage cache).

@@ -27,25 +27,32 @@ import { useLocalChatMedia } from "../hooks/useLocalChatMedia";
 import { ConversationInbox } from "../components/ConversationInbox";
 
 import type { MessageDialogAction } from "../components/MessageActionDialog";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { ChatSkeleton } from "@/ui/loading/SkeletonShapes";
 const ConversationPane = dynamic(
   () => import("../components/ConversationPane").then((module) => module.ConversationPane),
   { loading: () => <Skeleton className="h-128 rounded-control" /> },
 );
-const ChatMediaPicker = dynamic(() =>
-  import("../components/ChatMediaPicker").then((module) => module.ChatMediaPicker),
+const ChatMediaPicker = dynamic(
+  () => import("../components/ChatMediaPicker").then((module) => module.ChatMediaPicker),
+  { loading: () => null },
 );
-const MessageActionDialog = dynamic(() =>
-  import("../components/MessageActionDialog").then((module) => module.MessageActionDialog),
+const MessageActionDialog = dynamic(
+  () => import("../components/MessageActionDialog").then((module) => module.MessageActionDialog),
+  { loading: () => null },
 );
 
-const MessagingScenarios = dynamic(() =>
-  import("../components/MessagingScenarios").then((module) => module.MessagingScenarios),
+const MessagingScenarios = dynamic(
+  () => import("../components/MessagingScenarios").then((module) => module.MessagingScenarios),
+  { loading: () => null },
 );
-const ChatImagePreview = dynamic(() =>
-  import("../components/ChatAuxiliaryDialogs").then((module) => module.ChatImagePreview),
+const ChatImagePreview = dynamic(
+  () => import("../components/ChatAuxiliaryDialogs").then((module) => module.ChatImagePreview),
+  { loading: () => null },
 );
-const ChatContactPicker = dynamic(() =>
-  import("../components/ChatAuxiliaryDialogs").then((module) => module.ChatContactPicker),
+const ChatContactPicker = dynamic(
+  () => import("../components/ChatAuxiliaryDialogs").then((module) => module.ChatContactPicker),
+  { loading: () => null },
 );
 
 type Picker = (typeof CHAT_PICKERS)[keyof typeof CHAT_PICKERS];
@@ -176,10 +183,9 @@ function MessagingWorkspace({ area, initialThreadId }: PageProps) {
       <p className="text-xs text-fg-subtle">{t("previewShortNotice")}</p>
 
       {shown === SCREEN_STATES.LOADING ? (
-        <div aria-busy="true" className="grid gap-4 lg:grid-cols-3">
-          <Skeleton className="h-96 rounded-card" />
-          <Skeleton className="h-96 rounded-card lg:col-span-2" />
-        </div>
+        <LoadingRegion>
+          <ChatSkeleton />
+        </LoadingRegion>
       ) : shown !== SCREEN_STATES.READY ? (
         <EmptyState
           title={t(`screens.${shown}`)}

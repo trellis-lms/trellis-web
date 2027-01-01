@@ -3,7 +3,6 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useMe } from "@/entities/auth/auth.queries";
 import { ACCOUNT_PREVIEW_ROLES } from "@/entities/auth/account.constants";
 import { accountPreviewProfile } from "@/entities/auth/account.fixtures";
@@ -13,9 +12,19 @@ import { SettingsLayout, type SettingsNavItem } from "@/ui/layout/SettingsLayout
 import { AccountAccess } from "./AccountAccess";
 import { AccountPreferencesSection } from "./AccountPreferencesSection";
 import { AccountProfileSection } from "./AccountProfileSection";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
+import { SettingsSkeleton } from "@/ui/loading/SkeletonShapes";
 
-const GuideSettingsSection = dynamic(() =>
-  import("@/features/onboarding/shared/GuideSettingsSection").then((mod) => mod.GuideSettingsSection),
+const GuideSettingsSection = dynamic(
+  () => import("@/features/onboarding/shared/GuideSettingsSection").then((mod) => mod.GuideSettingsSection),
+  {
+    loading: () => (
+      <LoadingRegion>
+        <BlockSkeleton className="h-64" />
+      </LoadingRegion>
+    ),
+  },
 );
 
 const ACCOUNT_SECTIONS = {
@@ -38,7 +47,12 @@ export function AccountPanel({ isPreview = false }: { isPreview?: boolean }) {
   const t = useTranslations("account");
   const { data: me } = useMe();
   const [section, setSection] = useState<AccountSection>(ACCOUNT_SECTIONS.PROFILE);
-  if (!me) return <Skeleton className="h-80 w-full rounded-card" />;
+  if (!me)
+    return (
+      <LoadingRegion>
+        <SettingsSkeleton />
+      </LoadingRegion>
+    );
   const profile = isPreview ? accountPreviewProfile(me.id) : undefined;
   const fullAdmin = profile?.role === ACCOUNT_PREVIEW_ROLES.ADMIN;
 

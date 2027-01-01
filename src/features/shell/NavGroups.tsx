@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Spinner } from "@astryxdesign/core/Spinner";
+import { Link, useLinkStatus, usePathname } from "@/i18n/navigation";
 import { ChevronDown } from "@/ui/icons/lucide";
 import { FOOTER_NAV_ENTRIES } from "@/shared/navigation/appAreas";
 import type { NavActionId, NavEntryDef, NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
@@ -19,6 +20,8 @@ const ITEM_CLASSES =
   "relative flex w-full shrink-0 items-center gap-3 rounded-control p-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
 const CURRENT_CLASSES = "bg-info-subtle font-semibold text-fg-brand hover:bg-info-subtle hover:text-fg-brand";
 const CURRENT_TILE = "bg-brand text-on-brand";
+// The clicked row answers at once, before the address (and so the current row) moves.
+const PENDING_CLASSES = "has-data-nav-pending:bg-info-subtle has-data-nav-pending:text-fg-brand";
 const HEADING_CLASSES = "px-1.5 pb-1 text-xs font-semibold text-fg-muted";
 const TOGGLE_CLASSES =
   "flex w-full items-center justify-between gap-2 rounded-control px-1.5 py-1.5 text-xs font-semibold text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
@@ -185,10 +188,16 @@ function NavList({ items, currentItem, isCollapsed, onNavigate, onAction, hasUnr
               onClick={onNavigate}
               title={isCollapsed ? t(`nav.${item.labelKey}`) : undefined}
               aria-current={current ? "page" : undefined}
-              className={cn(ITEM_CLASSES, isCollapsed && "justify-center", current && CURRENT_CLASSES)}
+              className={cn(
+                ITEM_CLASSES,
+                PENDING_CLASSES,
+                isCollapsed && "justify-center",
+                current && CURRENT_CLASSES,
+              )}
             >
               <IconTile icon={look.icon} className={cn("size-8", current ? CURRENT_TILE : look.tile)} />
               {isCollapsed ? null : <span className="truncate">{t(`nav.${item.labelKey}`)}</span>}
+              <NavPending isCollapsed={isCollapsed} />
               {item.hasDot && hasUnread ? (
                 <span
                   aria-label={t("unreadDot")}
@@ -203,5 +212,16 @@ function NavList({ items, currentItem, isCollapsed, onNavigate, onAction, hasUnr
         );
       })}
     </ul>
+  );
+}
+
+function NavPending({ isCollapsed }: { isCollapsed: boolean }) {
+  const t = useTranslations("shell.closed");
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return (
+    <span data-nav-pending className={isCollapsed ? "absolute top-1 right-1" : "mr-1.5 ml-auto"}>
+      <Spinner size="sm" aria-label={t("loading")} />
+    </span>
   );
 }

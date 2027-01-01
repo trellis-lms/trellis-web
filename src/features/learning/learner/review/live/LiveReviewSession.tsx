@@ -3,7 +3,6 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { toReviewDeck } from "@/entities/learning/review/review.mappers";
 import { useReviewDecks } from "@/entities/learning/review/review.queries";
 import { isWordTopic } from "@/entities/learning/review/review.topics";
@@ -19,14 +18,14 @@ import { SessionBoard } from "../session/SessionBoard";
 import { sourceVideoHref } from "../shared/sentenceVideoHref";
 import { useDeckLabel } from "../shared/useDeckLabel";
 import { useLiveReviewSession } from "./useLiveReviewSession";
+import { ReviewSessionLoading } from "../ReviewSessionLoading";
 
 const NO_ATTEMPTS: readonly never[] = [];
 
 /** The review session on the backend; the scheduler library is not loaded, the server schedules. */
 export function LiveReviewSession() {
-  const t = useTranslations("learnerReview.session");
   return (
-    <Suspense fallback={<Skeleton className="m-4 h-96 rounded-card" aria-label={t("loading")} />}>
+    <Suspense fallback={<ReviewSessionLoading />}>
       <ScopedSession />
     </Suspense>
   );

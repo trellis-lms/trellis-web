@@ -17,7 +17,10 @@ import { PANEL_CLASS } from "../detail/videoLessonDetail.constants";
 import { IMPORT_SOURCES, type ImportSource, type VideoImport } from "../import/videoImport.store";
 
 // Shown only after a link was refused.
-const LookupFailureBanner = dynamic(() => import("./LookupFailureBanner").then((m) => m.LookupFailureBanner));
+const LookupFailureBanner = dynamic(
+  () => import("./LookupFailureBanner").then((m) => m.LookupFailureBanner),
+  { loading: () => null },
+);
 
 const FIELD_ERROR = "error" as const;
 const CAPTION_FILE = /\.(vtt|srt)$/i;

@@ -25,7 +25,9 @@ import { MOBILE_NAV_ID } from "./shell.constants";
 import { AppTopBar } from "./AppTopBar";
 import { useNavContext } from "./useNavContext";
 
-const AppMobileNav = dynamic(() => import("./AppMobileNav").then((module) => module.AppMobileNav));
+const AppMobileNav = dynamic(() => import("./AppMobileNav").then((module) => module.AppMobileNav), {
+  loading: () => null,
+});
 
 // Its seen-state check and everything it shows stay out of every signed-in route's first load.
 const OnboardingGate = dynamic(
@@ -34,8 +36,9 @@ const OnboardingGate = dynamic(
 );
 
 // Loaded only for someone who may not be here.
-const RequirePermission = dynamic(() =>
-  import("@/features/auth/guards/RequirePermission").then((module) => module.RequirePermission),
+const RequirePermission = dynamic(
+  () => import("@/features/auth/guards/RequirePermission").then((module) => module.RequirePermission),
+  { loading: () => null },
 );
 
 /**

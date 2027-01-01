@@ -27,8 +27,9 @@ import { ExamRoundsList, ROUND_FOCUS } from "./catalog/ExamRoundsList";
 import { EXAM_AREA_VIEWS, ExamAreaSwitch } from "./sharing/ExamAreaSwitch";
 import { teacherExams } from "./catalog/examCatalog.utils";
 
-const ExamFromBankDialog = dynamic(() =>
-  import("./catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
+const ExamFromBankDialog = dynamic(
+  () => import("./catalog/ExamFromBankDialog").then((module) => module.ExamFromBankDialog),
+  { loading: () => null },
 );
 const FIRST_STEPS = ["write", "check", "assign"] as const;
 const isTab = (value: string): value is ExamCatalogTab => Object.values<string>(TABS).includes(value);

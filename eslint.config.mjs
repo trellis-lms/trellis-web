@@ -123,6 +123,8 @@ export default tseslint.config(
           paths: [
             {
               name: "next/link",
+              // `useLinkStatus` is a hook, not a link: i18n/navigation re-exports it.
+              importNames: ["default"],
               message: "Use Link from @/i18n/navigation, which keeps the locale prefix.",
             },
             { name: "axios", message: "Use the HTTP client in @/shared/api/http." },

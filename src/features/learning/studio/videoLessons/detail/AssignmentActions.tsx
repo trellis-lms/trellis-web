@@ -9,7 +9,9 @@ import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import type { ChangeOutcome } from "./assignmentChange.types";
 
 // The date field is heavy and most visits never open it.
-const ChangeDueDialog = dynamic(() => import("./ChangeDueDialog").then((module) => module.ChangeDueDialog));
+const ChangeDueDialog = dynamic(() => import("./ChangeDueDialog").then((module) => module.ChangeDueDialog), {
+  loading: () => null,
+});
 
 type Props = {
   title: string;

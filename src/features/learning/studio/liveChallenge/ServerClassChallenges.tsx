@@ -10,8 +10,9 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ClassChallenges } from "./ClassChallenges";
 
 // Most visits to a class only read, so the form loads when it is opened.
-const ServerCreateChallenge = dynamic(() =>
-  import("./ServerCreateChallenge").then((module) => module.ServerCreateChallenge),
+const ServerCreateChallenge = dynamic(
+  () => import("./ServerCreateChallenge").then((module) => module.ServerCreateChallenge),
+  { loading: () => null },
 );
 const LIST_HEIGHT = 120;
 

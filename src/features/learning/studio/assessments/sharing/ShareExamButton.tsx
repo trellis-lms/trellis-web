@@ -7,7 +7,9 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Users } from "@/ui/icons/lucide";
 
-const ShareExamDialog = dynamic(() => import("./ShareExamDialog").then((module) => module.ShareExamDialog));
+const ShareExamDialog = dynamic(() => import("./ShareExamDialog").then((module) => module.ShareExamDialog), {
+  loading: () => null,
+});
 
 /** The owner's way into sharing one exam; the dialog loads when it is opened. */
 export function ShareExamButton({ examId }: { examId: string }) {

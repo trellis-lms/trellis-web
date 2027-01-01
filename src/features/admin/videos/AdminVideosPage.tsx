@@ -6,7 +6,6 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Pagination } from "@astryxdesign/core/Pagination";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import type { HiddenVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
 import {
@@ -25,6 +24,8 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { PageShell } from "@/ui/layout/PageShell";
 import { ModeratedVideos, ROW, ROWS } from "./ModeratedVideos";
 import { VisibilityDialog, type VisibilityTarget } from "./VisibilityDialog";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { TableSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const VIEWS = { LISTED: "listed", REVIEW: "review", HIDDEN: "hidden" } as const;
 type View = (typeof VIEWS)[keyof typeof VIEWS];
@@ -219,6 +220,9 @@ function Failed({ error, retry }: { error: unknown; retry: () => void }) {
 }
 
 function Loading() {
-  const t = useTranslations("publicVideos");
-  return <Skeleton className="h-64 w-full rounded-card" aria-label={t("loading")} />;
+  return (
+    <LoadingRegion>
+      <TableSkeleton />
+    </LoadingRegion>
+  );
 }

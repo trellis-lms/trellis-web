@@ -14,7 +14,6 @@ import {
 } from "@/entities/learning/videoStudy/publicVideos/publicVideos.queries";
 import { PublicVideoCard } from "@/features/learning/shared/publicVideos/PublicVideoCard";
 import { usePublicVideoFilters } from "@/features/learning/shared/publicVideos/usePublicVideoFilters";
-import { VideoCardSkeleton } from "@/features/learning/shared/video/VideoCard";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
@@ -24,6 +23,7 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { VIDEO_AREA_VIEWS, VideoAreaSwitch } from "../components/VideoAreaSwitch";
 import { LibraryFilters } from "./LibraryFilters";
 import { TopicSections } from "./TopicSections";
+import { VideoCardSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const SKELETON_CARDS = 8;
 const GRID = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";

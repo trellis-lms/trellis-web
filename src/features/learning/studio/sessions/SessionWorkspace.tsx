@@ -21,10 +21,32 @@ import { SessionCommandDialog } from "./SessionCommandDialog";
 import { SessionRail } from "./hub/SessionRail";
 import { ResultsRoster } from "./hub/ResultsRoster";
 import { TrailName } from "@/shared/navigation/TrailName";
-const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm));
-const Results = dynamic(() => import("../results/SessionResults").then((m) => m.SessionResults));
-const Insights = dynamic(() => import("./SessionInsights").then((m) => m.SessionInsights));
-const Share = dynamic(() => import("../participants/SessionShareDialog").then((m) => m.SessionShareDialog));
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
+const Settings = dynamic(() => import("./SessionSettingsForm").then((m) => m.SessionSettingsForm), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-64" />
+    </LoadingRegion>
+  ),
+});
+const Results = dynamic(() => import("../results/SessionResults").then((m) => m.SessionResults), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-64" />
+    </LoadingRegion>
+  ),
+});
+const Insights = dynamic(() => import("./SessionInsights").then((m) => m.SessionInsights), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-64" />
+    </LoadingRegion>
+  ),
+});
+const Share = dynamic(() => import("../participants/SessionShareDialog").then((m) => m.SessionShareDialog), {
+  loading: () => null,
+});
 
 const LIFECYCLE = new Set<SessionAction>([A.SCHEDULE, A.OPEN, A.CLOSE, A.CANCEL, A.ARCHIVE]);
 

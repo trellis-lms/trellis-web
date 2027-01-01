@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { RequireAuth } from "@/features/auth/guards/RequireAuth";
+import { PageLoading } from "@/shared/loading/PageLoading";
 import { InboxStream } from "@/features/notification/shared/InboxStream";
 import { TimeZoneSync } from "../_components/TimeZoneSync";
 
@@ -12,7 +13,7 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
     <>
       <InboxStream />
       <Suspense>
-        <RequireAuth>
+        <RequireAuth fallback={<PageLoading className="p-6" />}>
           <TimeZoneSync />
           {children}
         </RequireAuth>

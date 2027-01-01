@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   CAPTION_ERRORS,
   CAPTION_LIMITS,
@@ -45,6 +44,9 @@ import { CaptionUsageSection } from "./CaptionUsageSection";
 import { useCaptionSourceName } from "./useCaptionSourceName";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { RowsSkeleton } from "@/ui/loading/SkeletonBlocks";
+import { FormSkeleton } from "@/ui/loading/SkeletonShapes";
 
 type CaptionPolicyDraft = CaptionPolicySave & { version: number };
 
@@ -67,7 +69,11 @@ function CaptionSourcesScreen() {
       description={t("description")}
       // A failed refresh keeps the loaded page, so an unsaved draft survives it.
       state={query.data ? SCREEN_STATES.READY : screenStateOf(query)}
-      loading={<Skeleton className="h-64 w-full rounded-card" />}
+      loading={
+        <LoadingRegion>
+          <FormSkeleton />
+        </LoadingRegion>
+      }
       error={
         <ErrorState
           title={t("load.error")}
@@ -262,7 +268,11 @@ function CaptionPolicyHistory() {
       <h2 id="caption-history" className="text-lg font-semibold">
         {t("historyTitle")}
       </h2>
-      {history.isPending ? <Skeleton className="mt-3 h-24 w-full rounded-card" /> : null}
+      {history.isPending ? (
+        <LoadingRegion className="mt-3">
+          <RowsSkeleton count={2} />
+        </LoadingRegion>
+      ) : null}
       {history.isSuccess && !entries.length ? (
         <p className="mt-3 text-sm text-fg-muted">{t("historyEmpty")}</p>
       ) : null}
