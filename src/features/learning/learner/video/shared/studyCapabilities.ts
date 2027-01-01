@@ -1,3 +1,5 @@
+import { ON_DEVICE_ROUTES, OTHER_BROWSER_ROUTES } from "@/entities/appConfig/appConfig.constants";
+import type { TranslationRouting } from "@/entities/appConfig/appConfig.types";
 import { isTabAudioSupported } from "../capture/tabAudio";
 import { isBrowserTranslationSupported } from "../translation/browserTranslator";
 
@@ -8,10 +10,11 @@ export const LISTENING_SOURCES = {
 } as const;
 export type ListeningSource = (typeof LISTENING_SOURCES)[keyof typeof LISTENING_SOURCES];
 
-/** Where a machine translation is made: in the browser when it has a translator, else on the server. */
+/** Where a machine translation is made: by what the browser can do and what the administrator allows. */
 export const TRANSLATION_SOURCES = {
   ON_DEVICE: "onDevice",
   SERVER: "server",
+  OFF: "off",
 } as const;
 export type TranslationSource = (typeof TRANSLATION_SOURCES)[keyof typeof TRANSLATION_SOURCES];
 
@@ -24,6 +27,10 @@ export type TranslationSource = (typeof TRANSLATION_SOURCES)[keyof typeof TRANSL
 export type StudyCapabilities = {
   listening: ListeningSource;
   translation: TranslationSource;
+  /** The server may translate for this browser, at once or when its own translator cannot. */
+  canUseServer: boolean;
+  /** A translation made in this browser is saved for other learners. */
+  sharesTranslations: boolean;
   /** Shadowing can record the learner's voice. */
   canRecordVoice: boolean;
   /** False until read in the browser; the server cannot know, so nothing should act on its guess. */
@@ -34,6 +41,8 @@ export type StudyCapabilities = {
 export const UNDETECTED_CAPABILITIES: StudyCapabilities = {
   listening: LISTENING_SOURCES.NONE,
   translation: TRANSLATION_SOURCES.SERVER,
+  canUseServer: true,
+  sharesTranslations: true,
   canRecordVoice: false,
   isDetected: false,
 };
@@ -47,26 +56,43 @@ export function needsHostedCaptions(capabilities: StudyCapabilities): boolean {
   return capabilities.isDetected && capabilities.listening === LISTENING_SOURCES.NONE;
 }
 
+/**
+ * The one place that joins what the browser can do with the administrator's routing. `translation`
+ * comes in as what the browser itself has: a translator of its own, or only the server.
+ */
+export function routeStudyCapabilities(
+  capabilities: StudyCapabilities,
+  routing: TranslationRouting,
+): StudyCapabilities {
+  if (!capabilities.isDetected) return capabilities;
+  const routed = { ...capabilities, sharesTranslations: routing.shareBrowserTranslations };
+  if (capabilities.translation !== TRANSLATION_SOURCES.ON_DEVICE) {
+    const isAllowed = routing.otherBrowsers === OTHER_BROWSER_ROUTES.SERVER;
+    return {
+      ...routed,
+      translation: isAllowed ? TRANSLATION_SOURCES.SERVER : TRANSLATION_SOURCES.OFF,
+      canUseServer: isAllowed,
+    };
+  }
+  return {
+    ...routed,
+    translation:
+      routing.onDevice === ON_DEVICE_ROUTES.SERVER_ONLY
+        ? TRANSLATION_SOURCES.SERVER
+        : TRANSLATION_SOURCES.ON_DEVICE,
+    canUseServer: routing.onDevice !== ON_DEVICE_ROUTES.ON_DEVICE_ONLY,
+  };
+}
+
 let detected: StudyCapabilities | undefined;
-const listeners = new Set<() => void>();
-
-export function subscribeToCapabilities(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-/** For a browser that declares a translator which turns out not to answer. */
-export function translateOnServerInstead(): void {
-  detected = { ...detectStudyCapabilities(), translation: TRANSLATION_SOURCES.SERVER };
-  listeners.forEach((listener) => listener());
-}
-
-/** Reads the browser once; only a translator found not to answer changes this later. */
+/** Reads the browser once. */
 export function detectStudyCapabilities(): StudyCapabilities {
   if (typeof window === "undefined") return UNDETECTED_CAPABILITIES;
   detected ??= {
     listening: isTabAudioSupported() ? LISTENING_SOURCES.TAB_AUDIO : LISTENING_SOURCES.NONE,
     translation: isBrowserTranslationSupported() ? TRANSLATION_SOURCES.ON_DEVICE : TRANSLATION_SOURCES.SERVER,
+    canUseServer: true,
+    sharesTranslations: true,
     canRecordVoice:
       typeof MediaRecorder !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function",
     isDetected: true,

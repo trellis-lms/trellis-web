@@ -403,7 +403,6 @@
     "download": "Tải gói dịch",
     "downloadingLive": "Đang tải gói ngôn ngữ. Bản dịch sẽ hiện khi tải xong.",
     "retry": "Thử lại",
-    "translateOnServer": "Dịch bằng máy chủ",
     "dialog": {
       "title": "Tải gói dịch?",
       "body": "Chrome sẽ tải gói ngôn ngữ cho cặp ngôn ngữ này. Chỉ tải một lần, gói được giữ trên máy tính này và việc dịch diễn ra ngay trên máy.",
@@ -425,10 +424,10 @@
       }
     },
     "unavailable": {
-      "phoneTitle": "Phần dịch trên điện thoại đang được hoàn thiện",
-      "browserTitle": "Phần dịch trên trình duyệt này đang được hoàn thiện",
+      "title": "Chưa dịch được lúc này",
       "text": "Hiện chưa dịch được video này. Để có trải nghiệm tốt nhất, hãy mở Trellis bằng Chrome trên máy tính. Bạn vẫn xem được lời thoại gốc và các bản dịch đã lưu."
-    }
+    },
+    "off": "Dịch máy đang tắt cho trình duyệt này."
   },
   "saved": {
     "lessonLabel": "Bài học từ các câu bạn đã lưu",

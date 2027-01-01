@@ -10,8 +10,8 @@ import {
   useVideoLearner,
 } from "@/entities/learning/videoStudy/videoStudy.queries";
 import type { TranscriptSegment, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
-import { translateOnServerInstead, TRANSLATION_SOURCES } from "../shared/studyCapabilities";
-import { machineTranslationTarget } from "../translation/translation.constants";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
+import { DEVICE_FAILURES, machineTranslationTarget } from "../translation/translation.constants";
 import { useBrowserTranslation } from "../translation/useBrowserTranslation";
 import { useStudyCapabilities } from "./useStudyCapabilities";
 
@@ -45,27 +45,22 @@ export function useStudyTranslation({
   const storedTargets = video?.storedTranslations ?? [];
   const isStored = machineTarget !== undefined && !isCaptureTrack && storedTargets.includes(machineTarget);
   const stored = useStoredTranslation(transcriptId, machineTarget, isStored);
-  // Browsers without an on-device translator (Safari, every iOS browser, Firefox) ask the server,
-  // which translates a backend transcript once for every learner.
+  // Where this browser translates, by what it can do and what the administrator allows.
   const capabilities = useStudyCapabilities();
   const serverTranslation = useVideoLearner().data?.serverTranslation;
   const isBackendTrack = transcriptId !== undefined && !isCaptureTrack;
-  const needsServer =
+  const usesServer =
     isBackendTrack && capabilities.isDetected && capabilities.translation === TRANSLATION_SOURCES.SERVER;
-  // Said before anything is chosen, so nobody picks a translation that cannot be made.
-  const isServerUnavailable = needsServer && serverTranslation === false;
-  const canTranslateOnServer = isBackendTrack && serverTranslation !== false;
-  const isOnServer = machineTarget !== undefined && !isStored && needsServer && serverTranslation === true;
-  const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
-  const retryServer = useRetryServerTranslation();
   const saveTranslation = useSaveTranslation();
   const machine = useBrowserTranslation(
     segments,
     language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
-    isStored || needsServer ? undefined : machineTarget,
+    isStored || usesServer || capabilities.translation === TRANSLATION_SOURCES.OFF
+      ? undefined
+      : machineTarget,
     (translated) => {
       // Only a backend transcript can be shared; listening mode's transcript stays in this browser.
-      if (!transcriptId || !machineTarget || isCaptureTrack) return;
+      if (!transcriptId || !machineTarget || isCaptureTrack || !capabilities.sharesTranslations) return;
       if (translated.some((segment) => segment.text.length === 0)) return;
       saveTranslation.mutate({
         id: transcriptId,
@@ -74,6 +69,18 @@ export function useStudyTranslation({
       });
     },
   );
+  const fallsBack =
+    isBackendTrack &&
+    capabilities.canUseServer &&
+    serverTranslation === true &&
+    DEVICE_FAILURES.includes(machine.status);
+  // Said before anything is chosen, so nobody picks a translation that cannot be made.
+  const isServerUnavailable = usesServer && serverTranslation === false;
+  const canTranslateOnServer = isBackendTrack && capabilities.canUseServer && serverTranslation !== false;
+  const isOnServer =
+    machineTarget !== undefined && !isStored && (usesServer || fallsBack) && serverTranslation === true;
+  const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
+  const retryServer = useRetryServerTranslation();
   /** In the selector's own event handler: the gesture a missing language pack needs. */
   const prepareChoice = (optionId: string) => {
     const target = machineTranslationTarget(optionId);
@@ -113,8 +120,6 @@ export function useStudyTranslation({
     canTranslateOnServer,
     isServerUnavailable,
     prepareChoice,
-    /** Given when the server can translate instead of this browser; only ever pressed, never automatic. */
-    serverInstead: isBackendTrack && serverTranslation === true ? translateOnServerInstead : undefined,
     capabilities,
   };
 }

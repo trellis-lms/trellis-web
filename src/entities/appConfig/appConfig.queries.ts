@@ -13,7 +13,7 @@ import {
 } from "@/shared/lib/featureFlags";
 import { fetchAppConfig } from "./appConfig.api";
 import { readCachedAuthMethods } from "./appConfig.cache";
-import { DEFAULT_AUTH_METHODS } from "./appConfig.constants";
+import { DEFAULT_AUTH_METHODS, DEFAULT_TRANSLATION_ROUTING } from "./appConfig.constants";
 
 export const appConfigKeys = { all: ["appConfig"] as const };
 
@@ -45,6 +45,12 @@ export function useAuthMethods() {
 export function useMailAvailable() {
   const { data } = useAppConfig(CONFIG_STALE_TIME_MS);
   return data?.mailAvailable ?? true;
+}
+
+/** Which translator the administrator lets each kind of browser use. */
+export function useTranslationRouting() {
+  const { data } = useAppConfig(CONFIG_STALE_TIME_MS);
+  return data?.translation ?? DEFAULT_TRANSLATION_ROUTING;
 }
 
 export function useFeatureFlag(key: FeatureFlagKey) {

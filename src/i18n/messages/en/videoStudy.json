@@ -403,7 +403,6 @@
     "download": "Download",
     "downloadingLive": "Downloading the language pack. The translation appears when it is ready.",
     "retry": "Try again",
-    "translateOnServer": "Translate on the server",
     "dialog": {
       "title": "Download the translation pack?",
       "body": "Chrome downloads the language pack for this pair of languages. It happens once, the pack stays on this computer, and translating then takes place here.",
@@ -425,10 +424,10 @@
       }
     },
     "unavailable": {
-      "phoneTitle": "Translation on phones is still being improved",
-      "browserTitle": "Translation in this browser is still being improved",
+      "title": "Cannot translate right now",
       "text": "This video cannot be translated yet. For the best experience, open Trellis in Chrome on a computer. You can still read the original lines and saved translations."
-    }
+    },
+    "off": "Machine translation is off for this browser."
   },
   "saved": {
     "lessonLabel": "Lesson from your saved sentences",
