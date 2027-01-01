@@ -25,7 +25,10 @@
     "success": "Thành công",
     "cost": "Chi phí",
     "none": "Chưa có",
-    "ofCap": "{cost} / {cap}"
+    "ofCap": "{cost} / {cap}",
+    "today": "Hôm nay",
+    "resets": "Đặt lại lúc {time}",
+    "period": "{days} ngày: {calls, plural, other {# lượt gọi}} · {successes, plural, other {# thành công}} · {cost}"
   },
   "enable": "Sử dụng",
   "moveUp": "Đưa {name} lên trên",
@@ -33,7 +36,6 @@
   "costCap": "Chi phí tối đa mỗi ngày",
   "callCap": "Số lượt gọi tối đa mỗi ngày",
   "noLimit": "Không giới hạn",
-  "dayNote": "Số liệu là của hôm nay và tính lại cùng hạn mức lúc 0 giờ UTC.",
   "warnings": {
     "allOff": {
       "title": "Tất cả nguồn đều đang tắt",

@@ -47,7 +47,12 @@ export type CaptionSourceActivity = {
   settled: number;
   successes: number;
   costMicros: number;
+  last7Days: CaptionPeriodTotals;
+  last30Days: CaptionPeriodTotals;
 };
+
+/** Sums over the last UTC days, today included. */
+export type CaptionPeriodTotals = { calls: number; successes: number; costMicros: number };
 
 /** What may be shown about a provider's key. The key itself is write-only and never comes back. */
 export type CaptionProviderKey = {
@@ -90,6 +95,8 @@ export type CaptionSourcesModel = {
   settings: CaptionSourceSetting[];
   activity: CaptionSourceActivity[];
   keys: CaptionProviderKey[];
+  /** When the day that `activity` and the daily caps count ends. */
+  todayResetsAt: string;
   /** New videos one person may have transcribed per UTC day. */
   dailyRequestsPerUser: number;
 };

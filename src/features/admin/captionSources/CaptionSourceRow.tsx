@@ -10,6 +10,7 @@ import {
   CAPTION_CURRENCY,
   CAPTION_LIMITS,
   CAPTION_SOURCE_STATES,
+  CAPTION_USAGE_PERIODS,
   MICROS_PER_DOLLAR,
   MOVE_DIRECTIONS,
 } from "@/entities/adminCaptionSources/captionSources.constants";
@@ -40,6 +41,7 @@ export function CaptionSourceRow({
   activity,
   keyState,
   readAt,
+  resetsAt,
   order,
   onChange,
 }: {
@@ -48,6 +50,8 @@ export function CaptionSourceRow({
   keyState: CaptionKeyState;
   /** When the figures were read; a rest that ended before then no longer shows. */
   readAt: string;
+  /** When today's figures and the daily caps start again. */
+  resetsAt: string;
   /** Absent for the video check, which has no place in the order. */
   order?: { position: number; total: number; onMove: (direction: MoveDirection) => void };
   onChange: (next: CaptionSourceSetting) => void;
@@ -72,6 +76,10 @@ export function CaptionSourceRow({
           ? cost
           : t("figures.ofCap", { cost, cap: formatCaptionCost(setting.dailyCostCapMicros, locale) }),
     },
+  ];
+  const periods = [
+    { days: CAPTION_USAGE_PERIODS.WEEK, totals: activity.last7Days },
+    { days: CAPTION_USAGE_PERIODS.MONTH, totals: activity.last30Days },
   ];
   return (
     <li className="grid min-w-0 gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6">
@@ -101,6 +109,10 @@ export function CaptionSourceRow({
             <p className="mt-1 text-sm text-fg-muted">{t(`sources.${setting.id}`)}</p>
           </div>
         </div>
+        <p className="flex flex-wrap gap-x-2 text-xs text-fg-muted">
+          <span className="font-semibold text-fg">{t("figures.today")}</span>
+          <span>{t("figures.resets", { time: formatTime(resetsAt, locale) })}</span>
+        </p>
         <dl className="grid grid-cols-3 gap-3 text-sm">
           {figures.map((figure) => (
             <div key={figure.key} className="min-w-0">
@@ -109,6 +121,18 @@ export function CaptionSourceRow({
             </div>
           ))}
         </dl>
+        <ul className="flex flex-col gap-1 text-xs text-fg-muted tabular-nums">
+          {periods.map(({ days, totals }) => (
+            <li key={days}>
+              {t("figures.period", {
+                days,
+                calls: totals.calls,
+                successes: totals.successes,
+                cost: formatCaptionCost(totals.costMicros, locale),
+              })}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
