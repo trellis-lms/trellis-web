@@ -36,8 +36,9 @@ import {
   type LibraryVideo,
 } from "@/entities/learning/videoStudy/library/videoLibrary.api";
 import type { CaptionTrack, TranscriptView } from "@/entities/learning/videoStudy/videoStudy.types";
-import { Bookmark, Check, CircleCheck, Link2, Mic, PenLine, Play, Sparkles } from "@/ui/icons/lucide";
+import { Bookmark, CircleCheck, Link2, Mic, PenLine, Play } from "@/ui/icons/lucide";
 import { ErrorState } from "@/ui/feedback/ErrorState";
+import { cn } from "@/ui/lib/cn";
 import { TintCard } from "@/ui/card/TintCard";
 import { SCREEN_STATES, type ScreenState } from "@/ui/layout/PageShell";
 import { useRecentPractice } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
@@ -61,26 +62,22 @@ import { trackLanguageTag } from "@/entities/learning/videoStudy/videoStudy.mapp
 import { readVideoLink } from "@/features/video-study/shared/readVideoLink";
 import { YOUTUBE_WATCH_URL } from "@/shared/constants/youtube.constants";
 import { CaptionRequestState } from "../components/CaptionRequestState";
+import { VideoHero } from "../components/VideoHero";
 import { useCaptionRequest } from "../hooks/useCaptionRequest";
 import {
   initialTranslationOf,
   missingLanguageTranslationOf,
   withMissingLanguage,
 } from "../translation/initialTranslation";
-import { StudyScreenDemo } from "@/features/video-study/shared/StudyScreenDemo";
-import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.scene";
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 
-// Only somebody with no videos yet sees these, so the rest do not download them.
-const PublicSuggestions = dynamic(() =>
-  import("../components/PublicSuggestions").then((module) => module.PublicSuggestions),
-);
+// Below the fold, so it is not part of what the page downloads first.
+const FromLibrary = dynamic(() => import("../components/FromLibrary").then((module) => module.FromLibrary));
 
 const RECENT_SKELETON_COUNT = 4;
 const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
-const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
 
 /** A sample video as a recent-video entry, so samples and opened videos share one tile. */
 function sampleEntry(video: TranscriptView): RecentVideoEntry {
@@ -260,172 +257,144 @@ export function VideoLibraryPage() {
   else if (practice.isError) practiceState = SCREEN_STATES.ERROR;
   else if (practiceEntries.length === 0) practiceState = SCREEN_STATES.EMPTY;
   const lastOpened = saved[0];
+  // Only somebody known to have no video yet is shown the big one: most who open this page have some.
+  const isCompact = !library.isSuccess || Boolean(lastOpened);
 
   return (
     <div className="flex flex-col gap-10 pb-12 lg:gap-12">
       <div className="flex flex-col gap-4 pt-2 lg:pt-4">
         <VideoAreaSwitch current={VIDEO_AREA_VIEWS.MINE} />
-        <section
-          aria-labelledby="video-library-heading"
-          className="grid gap-10 rounded-dialog bg-surface-warm px-4 py-5 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"
-        >
-          <div className="flex min-w-0 flex-col gap-4 md:gap-6">
-            <p className="hidden w-fit items-center gap-2 rounded-control bg-surface px-3 py-1.5 text-xs font-semibold text-fg-brand md:inline-flex">
-              <Icon icon={Sparkles} size="xsm" />
-              {t("library.eyebrow")}
-            </p>
-            <h1 id="video-library-heading" className="text-2xl font-bold text-balance text-fg md:text-5xl">
-              {t("library.title")}
-            </h1>
-            <p className="max-w-xl text-base text-fg-muted max-md:order-1 md:text-lg">
-              {t("library.description")}
-            </p>
-            {isPending ? (
-              <CaptionRequestState>
-                <div role="status" className="flex flex-col items-start gap-3 rounded-card bg-surface p-5">
-                  <p className="flex items-center gap-2 text-base font-semibold text-fg">
-                    <Spinner size="sm" aria-label={t("pending.fetching")} />
-                    {t("pending.fetching")}
-                  </p>
-                  <p className="text-sm text-fg-muted">{t("pending.slow")}</p>
-                  {isOpening ? null : (
-                    <Button variant="secondary" label={t("pending.cancel")} onClick={stopWaiting} />
-                  )}
-                </div>
-              </CaptionRequestState>
-            ) : failure && videoId ? (
-              <CaptionRequestState>
-                <CaptionFailureState
-                  needsComputer={needsComputer}
-                  code={failure}
-                  onUploaded={(segments) => {
-                    rememberUploadedCaptions(videoId, segments);
-                    forget();
-                    router.push(VIDEO_STUDY_ROUTES.study(videoId));
-                  }}
-                  onWatchOnly={() => {
-                    forget();
-                    router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }));
-                  }}
-                  // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
-                  onListen={
-                    canListen
-                      ? () => {
-                          forget();
-                          router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }));
-                        }
-                      : undefined
-                  }
-                  onRetry={stopWaiting}
-                />
-              </CaptionRequestState>
-            ) : readyVideo ? (
+        <VideoHero isCompact={isCompact}>
+          {isPending ? (
+            <CaptionRequestState>
               <div role="status" className="flex flex-col items-start gap-3 rounded-card bg-surface p-5">
-                <p className="flex items-center gap-2 text-sm font-semibold text-success">
-                  <Icon icon={CircleCheck} size="sm" />
-                  {t("ready.title")}
+                <p className="flex items-center gap-2 text-base font-semibold text-fg">
+                  <Spinner size="sm" aria-label={t("pending.fetching")} />
+                  {t("pending.fetching")}
                 </p>
-                <p className="text-base font-semibold text-fg">{readyVideo.source.title || t("untitled")}</p>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    label={t("ready.open")}
-                    icon={<Icon icon={Play} size="sm" />}
-                    onClick={() => openStudy(true)}
-                  />
-                  <Button variant="ghost" size="lg" label={t("failed.tryAnother")} onClick={stopWaiting} />
-                </div>
+                <p className="text-sm text-fg-muted">{t("pending.slow")}</p>
+                {isOpening ? null : (
+                  <Button variant="secondary" label={t("pending.cancel")} onClick={stopWaiting} />
+                )}
               </div>
-            ) : (
-              <>
-                {arrived && link.endsWith(arrived.videoId) ? (
-                  <div
-                    role="status"
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-surface px-3 py-2.5 text-sm text-fg"
-                  >
-                    {t("library.alreadySaved")}
-                    <Button
-                      variant="secondary"
-                      label={t("library.openSaved")}
-                      href={VIDEO_STUDY_ROUTES.study(arrived.videoId, { transcript: arrived.transcriptId })}
-                    />
-                  </div>
-                ) : null}
-                <form
-                  ref={formRef}
-                  className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    submit(link);
-                  }}
+            </CaptionRequestState>
+          ) : failure && videoId ? (
+            <CaptionRequestState>
+              <CaptionFailureState
+                needsComputer={needsComputer}
+                code={failure}
+                onUploaded={(segments) => {
+                  rememberUploadedCaptions(videoId, segments);
+                  forget();
+                  router.push(VIDEO_STUDY_ROUTES.study(videoId));
+                }}
+                onWatchOnly={() => {
+                  forget();
+                  router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }));
+                }}
+                // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
+                onListen={
+                  canListen
+                    ? () => {
+                        forget();
+                        router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }));
+                      }
+                    : undefined
+                }
+                onRetry={stopWaiting}
+              />
+            </CaptionRequestState>
+          ) : readyVideo ? (
+            <div role="status" className="flex flex-col items-start gap-3 rounded-card bg-surface p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-success">
+                <Icon icon={CircleCheck} size="sm" />
+                {t("ready.title")}
+              </p>
+              <p className="text-base font-semibold text-fg">{readyVideo.source.title || t("untitled")}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  label={t("ready.open")}
+                  icon={<Icon icon={Play} size="sm" />}
+                  onClick={() => openStudy(true)}
+                />
+                <Button variant="ghost" size="lg" label={t("failed.tryAnother")} onClick={stopWaiting} />
+              </div>
+            </div>
+          ) : (
+            <>
+              {arrived && link.endsWith(arrived.videoId) ? (
+                <div
+                  role="status"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-surface px-3 py-2.5 text-sm text-fg"
                 >
-                  {/* A row of its own: beside the preview the link had no room, and its message less. */}
-                  <div className="min-w-0 sm:basis-full">
-                    <TextInput
-                      label={t("library.linkLabel")}
-                      isLabelHidden
-                      size="lg"
-                      value={link}
-                      onChange={(value) => {
-                        setLink(value);
-                        setInputError(undefined);
-                      }}
-                      placeholder={t("library.linkPlaceholder")}
-                      startIcon={Link2}
-                      status={fieldError(inputError ?? requestError)}
-                      width="100%"
-                      autoComplete="off"
-                      hasSpellCheck={false}
-                    />
-                  </div>
-                  <Selector
-                    label={t("library.languageLabel")}
+                  {t("library.alreadySaved")}
+                  <Button
+                    variant="secondary"
+                    label={t("library.openSaved")}
+                    href={VIDEO_STUDY_ROUTES.study(arrived.videoId, { transcript: arrived.transcriptId })}
+                  />
+                </div>
+              ) : null}
+              <form
+                ref={formRef}
+                className={cn("flex flex-col gap-3 sm:flex-row sm:items-start", !isCompact && "sm:flex-wrap")}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  submit(link);
+                }}
+              >
+                {/* Beside the preview the link had no room for a row shared with the other two. */}
+                <div className={cn("min-w-0", isCompact ? "sm:flex-1" : "sm:basis-full")}>
+                  <TextInput
+                    label={t("library.linkLabel")}
                     isLabelHidden
                     size="lg"
-                    value={language}
+                    value={link}
                     onChange={(value) => {
-                      if (isCaptureLanguage(value)) setLanguage(value);
+                      setLink(value);
+                      setInputError(undefined);
                     }}
-                    options={CAPTURE_LANGUAGES.map((code) => ({
-                      value: code,
-                      label: t(`languages.${code}`),
-                    }))}
+                    placeholder={t("library.linkPlaceholder")}
+                    startIcon={Link2}
+                    status={fieldError(inputError ?? requestError)}
+                    width="100%"
+                    autoComplete="off"
+                    hasSpellCheck={false}
                   />
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    type="submit"
-                    label={t("library.start")}
-                    icon={<Icon icon={Play} size="sm" />}
-                  />
-                </form>
-                <p className="text-sm text-fg-subtle">{t("library.formats")}</p>
-              </>
-            )}
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-fg max-md:order-2">
-              {HIGHLIGHTS.map((key) => (
-                <li key={key} className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-success-subtle text-success">
-                    <Icon icon={Check} size="xsm" />
-                  </span>
-                  {t(`library.highlights.${key}`)}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ShowcaseSceneProvider>
-            <StudyScreenDemo />
-          </ShowcaseSceneProvider>
-        </section>
+                </div>
+                <Selector
+                  label={t("library.languageLabel")}
+                  isLabelHidden
+                  size="lg"
+                  value={language}
+                  onChange={(value) => {
+                    if (isCaptureLanguage(value)) setLanguage(value);
+                  }}
+                  options={CAPTURE_LANGUAGES.map((code) => ({
+                    value: code,
+                    label: t(`languages.${code}`),
+                  }))}
+                />
+                <Button
+                  variant="primary"
+                  size="lg"
+                  type="submit"
+                  label={t("library.start")}
+                  icon={<Icon icon={Play} size="sm" />}
+                />
+              </form>
+              {isCompact ? null : <p className="text-sm text-fg-subtle">{t("library.formats")}</p>}
+            </>
+          )}
+        </VideoHero>
       </div>
 
       {lastOpened ? (
         <div>
           <ContinueWatching entry={lastOpened} />
         </div>
-      ) : library.isSuccess ? (
-        <PublicSuggestions />
       ) : null}
 
       <div>
@@ -474,6 +443,10 @@ export function VideoLibraryPage() {
           ) : null}
         </section>
       </div>
+
+      {library.isSuccess ? (
+        <FromLibrary listedIds={new Set([...saved, ...unopened].map((entry) => entry.videoId))} />
+      ) : null}
 
       <div>
         <RecentPracticeSection

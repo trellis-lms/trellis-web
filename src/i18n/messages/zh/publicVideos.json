@@ -82,6 +82,38 @@
       "show": "重新显示",
       "hiddenDone": "视频已隐藏",
       "shownDone": "视频已重新显示"
+    },
+    "review": "待复查",
+    "emptyReviewTitle": "没有需要复查的视频",
+    "emptyReviewNote": "主题为推测、无法分类或分类出错的视频会显示在这里。",
+    "sorting": {
+      "running": "正在分类",
+      "byAdmin": "已手动设置",
+      "unknown": "暂无分类结果",
+      "outcomes": {
+        "SORTED": "已分类",
+        "GUESSED": "推测结果，请复查",
+        "NOT_SORTABLE": "对白太少",
+        "FAILED": "分类出错"
+      },
+      "topics": "主题：{topics}",
+      "kinds": "类型：{kinds}",
+      "titleOnly": "仅根据标题和频道推测。",
+      "confirm": "确认",
+      "edit": "修改分组",
+      "again": "重新分类",
+      "requested": "已请求重新分类",
+      "refused": "视频仍在分类中，请完成后再试。"
+    },
+    "groups": {
+      "title": "修改主题和类型",
+      "note": "自动分类不会更改你的选择。",
+      "topic": "主题",
+      "kind": "类型",
+      "noKind": "暂无类型",
+      "cancel": "取消",
+      "save": "保存",
+      "saved": "主题和类型已保存"
     }
   },
   "filtersButton": "筛选",
@@ -98,8 +130,9 @@
   "seeAll": "查看全部",
   "seeAllOf": "查看“{topic}”主题的全部视频",
   "suggestions": {
-    "title": "大家正在学的视频",
-    "action": "打开视频库"
+    "title": "视频库推荐",
+    "action": "查看视频库"
   },
-  "filtersButtonCount": "筛选 · {count}"
+  "filtersButtonCount": "筛选 · {count}",
+  "otherTopic": "其他主题"
 }

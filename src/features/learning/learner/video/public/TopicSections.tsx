@@ -3,19 +3,14 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { PublicVideoSection } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
-import { PublicVideoCard } from "@/features/learning/shared/publicVideos/PublicVideoCard";
+import { PublicVideoRow } from "@/features/learning/shared/publicVideos/PublicVideoRow";
 import { TOPIC_ICONS } from "@/features/learning/shared/publicVideos/publicVideoTopics.constants";
 import { PUBLIC_VIDEO_QUERY } from "@/features/learning/shared/publicVideos/usePublicVideoFilters";
 import { usePublicVideoLabels } from "@/features/learning/shared/publicVideos/usePublicVideoLabels";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
-import { cn } from "@/ui/lib/cn";
 
-const CARD_CLASSES = "w-64 shrink-0 snap-start sm:w-auto";
-/** From `sm` up a row is one line, so a card past the last column is left out: by position. */
-const PAST_COLUMNS = ["", "", "sm:hidden lg:block", "sm:hidden xl:block"] as const;
-
-/** One row per topic: a sideways scroller on a phone, a grid from `sm` up. */
+/** One row per topic, and one for the videos with none, in the order they are sent. */
 export function TopicSections({ sections, sort }: { sections: PublicVideoSection[]; sort?: string }) {
   const t = useTranslations("publicVideos"),
     labels = usePublicVideoLabels();
@@ -49,13 +44,7 @@ export function TopicSections({ sections, sort }: { sections: PublicVideoSection
                 {t("seeAll")}
               </Link>
             </div>
-            <ul className="-mx-1 flex snap-x gap-3 overflow-x-auto p-1 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-3 xl:grid-cols-4">
-              {section.items.map((video, index) => (
-                <li key={video.videoId} className={cn(CARD_CLASSES, PAST_COLUMNS[index])}>
-                  <PublicVideoCard video={video} />
-                </li>
-              ))}
-            </ul>
+            <PublicVideoRow videos={section.items} />
           </section>
         );
       })}

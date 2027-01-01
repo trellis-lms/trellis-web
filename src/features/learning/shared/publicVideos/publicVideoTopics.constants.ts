@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { PublicVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
+import type { PublicVideoTopic } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
 import {
   Briefcase,
   Cpu,
@@ -13,6 +13,7 @@ import {
   PawPrint,
   Plane,
   Scale,
+  Shapes,
   Shirt,
   Smile,
   Trophy,
@@ -21,7 +22,7 @@ import {
   Wallet,
 } from "@/ui/icons/lucide";
 
-export const TOPIC_ICONS: Record<NonNullable<PublicVideo["topic"]>, LucideIcon> = {
+export const TOPIC_ICONS: Record<PublicVideoTopic, LucideIcon> = {
   FEELINGS: Heart,
   CHARACTER: Smile,
   PEOPLE: Users,
@@ -40,4 +41,5 @@ export const TOPIC_ICONS: Record<NonNullable<PublicVideo["topic"]>, LucideIcon> 
   TECHNOLOGY: Cpu,
   LAW: Scale,
   CULTURE: Landmark,
+  OTHER: Shapes,
 };

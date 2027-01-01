@@ -9,6 +9,7 @@ import {
   canEnterArea,
   enterableAreas,
   isFocusPath,
+  shellAreaOf,
   visibleGroups,
 } from "@/shared/navigation/appAreas.utils";
 import type { AreaId, NavActionId } from "@/shared/navigation/appAreas.types";
@@ -40,15 +41,17 @@ const RequirePermission = dynamic(() =>
 /**
  * The frame of every signed-in area: a sidebar on the canvas, and one rounded surface (the
  * content panel) holding the top bar and the page. The area comes from the route group, so a user
- * moving between pages of an area never sees the frame change. It also hosts the toast viewport
+ * moving between pages of an area never sees the frame change. An address of an area the account may
+ * not use keeps the account's own frame (`shellAreaOf`). It also hosts the toast viewport
  * (the one place the toast position is set).
  */
 export function AppShell({ area, children }: { area: AreaId; children: ReactNode }) {
   const toastPosition = useToastPosition();
   const pathname = usePathname();
   const context = useNavContext();
-  const current = areaById(area);
-  const groups = visibleGroups(current, context);
+  const requested = areaById(area);
+  const shown = shellAreaOf(requested, context);
+  const groups = visibleGroups(shown, context);
   const areas = enterableAreas(context);
   const isFocus = isFocusPath(pathname);
   // `null` until the user toggles: a focus screen starts collapsed, with no effect syncing it.
@@ -72,7 +75,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
         )}
       >
         <AppSidebar
-          area={area}
+          area={shown.id}
           groups={groups}
           isCollapsed={isCollapsed}
           onToggle={() => setCollapsedChoice(!isCollapsed)}
@@ -82,7 +85,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
           isFlush={isFocus}
           header={
             <AppTopBar
-              area={area}
+              area={shown.id}
               areas={areas}
               groups={groups}
               context={context}
@@ -95,8 +98,8 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
           }
         >
           {/* An area with an entry permission refuses the rest here, so no page of it can forget to. */}
-          {current.entry && !canEnterArea(current, context.can) ? (
-            <RequirePermission permission={current.entry}>{children}</RequirePermission>
+          {requested.entry && !canEnterArea(requested, context.can) ? (
+            <RequirePermission permission={requested.entry}>{children}</RequirePermission>
           ) : (
             <AreaSwitchGate>{children}</AreaSwitchGate>
           )}
@@ -104,7 +107,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
         {hasOpenedMenu ? (
           <AppMobileNav
             id={MOBILE_NAV_ID}
-            area={area}
+            area={shown.id}
             groups={groups}
             isOpen={isMenuOpen}
             onOpenChange={setIsMenuOpen}

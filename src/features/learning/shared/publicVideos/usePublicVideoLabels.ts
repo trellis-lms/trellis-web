@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from "next-intl";
 import { WORD_TOPICS } from "@/entities/learning/review/review.topics.constants";
 import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { PublicVideo } from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
+import type {
+  PublicVideo,
+  PublicVideoTopic,
+} from "@/entities/learning/videoStudy/publicVideos/publicVideos.api";
+import { PUBLIC_VIDEO_TOPICS } from "@/entities/learning/videoStudy/publicVideos/publicVideos.constants";
 import type { Locale } from "@/i18n/routing";
 import { formatLanguage } from "@/shared/lib/format";
 
@@ -24,7 +28,8 @@ export function usePublicVideoLabels() {
   }
 
   const kind = (value: NonNullable<PublicVideo["kind"]>) => t(`kinds.${value}`);
-  const topic = (value: NonNullable<PublicVideo["topic"]>) => tReview(`topics.names.${WORD_TOPICS[value]}`);
+  const topic = (value: PublicVideoTopic) =>
+    value === PUBLIC_VIDEO_TOPICS.OTHER ? t("otherTopic") : tReview(`topics.names.${WORD_TOPICS[value]}`);
   const length = (value: NonNullable<PublicVideo["lengthBand"]>) => t(`lengths.${value}`);
   const captions = (value: PublicVideo["captionKind"]) => t(`captions.${value}`);
   const unknownCaptions = () => t("captions.UNKNOWN");

@@ -5,6 +5,9 @@ import type { ErrorMessageMap } from "@/shared/api/errors";
 /** Recent videos fetched per page (keyset: "load more" appends the next). */
 export const LIBRARY_PAGE_SIZE = 12;
 
+/** The most the backend returns at once: how far back "already opened" is looked up for suggestions. */
+export const LIBRARY_MEMBERSHIP_SIZE = 100;
+
 /** The player saves where the learner is this often while a video plays (the backend allows 60/min). */
 export const POSITION_SAVE_INTERVAL_MS = 15_000;
 

@@ -134,6 +134,7 @@ export {
   RotateCcw,
   Save,
   Scale,
+  Shapes,
   Search,
   SearchX,
   Send,
