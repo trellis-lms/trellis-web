@@ -38,9 +38,7 @@ export function PublicVideosPage() {
   const filters = usePublicVideoFilters();
   const top = useRef<HTMLDivElement>(null);
   const overview = usePublicVideoSections(filters.query.sort);
-  // Videos not sorted into a topic yet would otherwise leave the library looking empty.
-  const hasNoTopics = Boolean(overview.data?.total) && !overview.data?.sections.length;
-  const isGrid = filters.isFiltered || (filters.query.page ?? FIRST_PAGE) > FIRST_PAGE || hasNoTopics;
+  const isGrid = filters.isFiltered || (filters.query.page ?? FIRST_PAGE) > FIRST_PAGE;
   const videos = usePublicVideos({ ...filters.query, size: PUBLIC_LIBRARY_PAGE_SIZE }, isGrid);
   const source = isGrid ? videos : overview;
   const data = videos.data;

@@ -82,6 +82,38 @@
       "show": "Show again",
       "hiddenDone": "Video hidden",
       "shownDone": "Video shown again"
+    },
+    "review": "To review",
+    "emptyReviewTitle": "Nothing to review",
+    "emptyReviewNote": "Videos with a guessed topic, that could not be sorted or that failed appear here.",
+    "sorting": {
+      "running": "Sorting",
+      "byAdmin": "Set by hand",
+      "unknown": "No result recorded",
+      "outcomes": {
+        "SORTED": "Sorted",
+        "GUESSED": "Guessed, please check",
+        "NOT_SORTABLE": "Too little speech",
+        "FAILED": "Sorting failed"
+      },
+      "topics": "Topic: {topics}",
+      "kinds": "Kind: {kinds}",
+      "titleOnly": "Guessed from the title and channel only.",
+      "confirm": "Confirm",
+      "edit": "Change groups",
+      "again": "Sort again",
+      "requested": "Asked to sort again",
+      "refused": "The video is still being sorted. Try again when it is done."
+    },
+    "groups": {
+      "title": "Change topic and kind",
+      "note": "Automatic sorting will not change what you pick.",
+      "topic": "Topic",
+      "kind": "Kind",
+      "noKind": "No kind yet",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Topic and kind saved"
     }
   },
   "filtersButton": "Filters",
@@ -98,8 +130,9 @@
   "seeAll": "See all",
   "seeAllOf": "See all videos about {topic}",
   "suggestions": {
-    "title": "What others are studying",
-    "action": "Open the video library"
+    "title": "From the library",
+    "action": "Open the library"
   },
-  "filtersButtonCount": "Filters · {count}"
+  "filtersButtonCount": "Filters · {count}",
+  "otherTopic": "Other topics"
 }

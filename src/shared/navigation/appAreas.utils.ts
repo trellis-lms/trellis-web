@@ -4,7 +4,7 @@ import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import type { AreaSwitch } from "@/shared/lib/featureFlags";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { APP_AREAS, FOCUS_EXEMPT_PATHS, FOCUS_ROUTE_PREFIXES, SWITCHED_ROUTE_RULES } from "./appAreas";
-import { NAV_MODES } from "./appAreas.constants";
+import { AREA_IDS, NAV_MODES } from "./appAreas.constants";
 import type { AreaDef, AreaId, NavGroupDef, NavItemDef } from "./appAreas.types";
 
 /**
@@ -106,11 +106,25 @@ export function landingOfArea(area: AreaDef, context: NavContext): string {
   return visibleGroups(area, context)[0]?.items[0]?.href ?? SITE_ROUTES.home;
 }
 
+/** The area an account calls home: the one it starts in. */
+function homeAreaOf(context: NavContext): AreaDef | undefined {
+  const areas = enterableAreas(context);
+  return areas.find((candidate) => candidate.landsFirst) ?? areas[0];
+}
+
 /** Where a signed-in user starts: the first open entry of the first area they may enter. */
 export function landingFor(context: NavContext): string {
-  const areas = enterableAreas(context);
-  const area = areas.find((candidate) => candidate.landsFirst) ?? areas[0];
+  const area = homeAreaOf(context);
   return area ? landingOfArea(area, context) : SITE_ROUTES.home;
+}
+
+/**
+ * The area the frame around a screen speaks for. The address names one, but an account that may not
+ * enter it keeps its own menus and role name beside the refusal.
+ */
+export function shellAreaOf(requested: AreaDef, context: NavContext): AreaDef {
+  if (canEnterArea(requested, context.can)) return requested;
+  return homeAreaOf(context) ?? areaById(AREA_IDS.LEARNER);
 }
 
 export function areaById(id: AreaId): AreaDef {

@@ -12,9 +12,9 @@ import type { HiddenVideo } from "@/entities/learning/videoStudy/publicVideos/pu
 import {
   useHiddenVideos,
   usePublicVideos,
+  useVideosToReview,
 } from "@/entities/learning/videoStudy/publicVideos/publicVideos.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
-import { PublicVideoFacts } from "@/features/learning/shared/publicVideos/PublicVideoFacts";
 import { PublicVideoFilterBar } from "@/features/learning/shared/publicVideos/PublicVideoFilterBar";
 import { usePublicVideoFilters } from "@/features/learning/shared/publicVideos/usePublicVideoFilters";
 import type { Locale } from "@/i18n/routing";
@@ -23,12 +23,12 @@ import { FIRST_PAGE, FIRST_URL_PAGE } from "@/shared/constants/pagination";
 import { formatDateTime } from "@/shared/lib/format";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { PageShell } from "@/ui/layout/PageShell";
+import { ModeratedVideos, ROW, ROWS } from "./ModeratedVideos";
 import { VisibilityDialog, type VisibilityTarget } from "./VisibilityDialog";
 
-const VIEWS = { LISTED: "listed", HIDDEN: "hidden" } as const;
+const VIEWS = { LISTED: "listed", REVIEW: "review", HIDDEN: "hidden" } as const;
 type View = (typeof VIEWS)[keyof typeof VIEWS];
-const ROWS = "divide-y divide-border overflow-hidden rounded-card border border-border bg-surface";
-const ROW = "flex min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between";
+const LISTS = { [VIEWS.LISTED]: Listed, [VIEWS.REVIEW]: ToReview, [VIEWS.HIDDEN]: Hidden };
 
 export function AdminVideosPage() {
   return (
@@ -42,6 +42,7 @@ function VideosScreen() {
   const t = useTranslations("publicVideos.admin");
   const [view, setView] = useState<View>(VIEWS.LISTED);
   const [target, setTarget] = useState<VisibilityTarget | null>(null);
+  const List = LISTS[view];
   return (
     <PageShell title={t("title")} description={t("description")}>
       <div className="flex min-w-0 flex-col gap-5">
@@ -57,7 +58,7 @@ function VideosScreen() {
             />
           ))}
         </div>
-        {view === VIEWS.LISTED ? <Listed onChoose={setTarget} /> : <Hidden onChoose={setTarget} />}
+        <List onChoose={setTarget} />
       </div>
       {target ? <VisibilityDialog target={target} onClose={() => setTarget(null)} /> : null}
     </PageShell>
@@ -86,21 +87,7 @@ function Listed({ onChoose }: ListProps) {
   else
     body = (
       <>
-        <ul className={ROWS}>
-          {data.items.map((video) => (
-            <li key={video.videoId} className={ROW}>
-              <PublicVideoFacts video={video} />
-              <span className="shrink-0 self-start sm:self-center">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  label={t("admin.hide")}
-                  onClick={() => onChoose({ videoId: video.videoId, title: video.title, hidden: true })}
-                />
-              </span>
-            </li>
-          ))}
-        </ul>
+        <ModeratedVideos videos={data.items} onChoose={onChoose} />
         <Pager page={data.page} size={data.size} total={data.total} onChange={filters.setPage} />
       </>
     );
@@ -108,6 +95,24 @@ function Listed({ onChoose }: ListProps) {
     <div className="flex min-w-0 flex-col gap-4">
       <PublicVideoFilterBar filters={filters} facets={data?.facets} />
       {body}
+    </div>
+  );
+}
+
+function ToReview({ onChoose }: ListProps) {
+  const t = useTranslations("publicVideos");
+  const [page, setPage] = useState<number>(FIRST_PAGE);
+  const videos = useVideosToReview(page);
+  const data = videos.data;
+  if (videos.isError) return <Failed error={videos.error} retry={() => void videos.refetch()} />;
+  if (!data) return <Loading />;
+  if (!data.total)
+    return <EmptyState title={t("admin.emptyReviewTitle")} description={t("admin.emptyReviewNote")} />;
+  if (!data.items.length) return <PageGone onFirst={() => setPage(FIRST_PAGE)} />;
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <ModeratedVideos videos={data.items} onChoose={onChoose} />
+      <Pager page={data.page} size={data.size} total={data.total} onChange={setPage} />
     </div>
   );
 }

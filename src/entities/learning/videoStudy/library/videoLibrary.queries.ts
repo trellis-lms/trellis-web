@@ -10,7 +10,7 @@ import {
 import { useRef } from "react";
 import { isOutcomeUnknown } from "@/shared/hooks/useAttemptKey";
 import { randomId } from "@/shared/lib/id";
-import { LIBRARY_PAGE_SIZE, NOTES_PAGE_SIZE } from "./videoLibrary.constants";
+import { LIBRARY_MEMBERSHIP_SIZE, LIBRARY_PAGE_SIZE, NOTES_PAGE_SIZE } from "./videoLibrary.constants";
 import {
   videoLibraryApi,
   type ImportLibraryBody,
@@ -36,6 +36,21 @@ export function useLibraryVideos() {
     queryFn: ({ signal, pageParam }) => videoLibraryApi.list(LIBRARY_PAGE_SIZE, pageParam, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+  });
+}
+
+/**
+ * The ids of the most recently opened videos, in one read of the largest page: for leaving them out
+ * of suggestions without walking the whole library. Its key is below the list's, so what makes the
+ * list stale makes this stale too.
+ */
+export function useOpenedVideoIds() {
+  return useQuery({
+    queryKey: [...videoLibraryKeys.list(), "openedIds"],
+    queryFn: async ({ signal }) => {
+      const page = await videoLibraryApi.list(LIBRARY_MEMBERSHIP_SIZE, undefined, signal);
+      return page.items.map((video) => video.videoId);
+    },
   });
 }
 

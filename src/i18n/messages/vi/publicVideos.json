@@ -82,6 +82,38 @@
       "show": "Hiện lại",
       "hiddenDone": "Đã ẩn video",
       "shownDone": "Video đã hiện lại"
+    },
+    "review": "Cần xem lại",
+    "emptyReviewTitle": "Không có video cần xem lại",
+    "emptyReviewNote": "Video được đoán chủ đề, không phân loại được hoặc bị lỗi sẽ hiện ở đây.",
+    "sorting": {
+      "running": "Đang phân loại",
+      "byAdmin": "Đã chọn tay",
+      "unknown": "Chưa ghi nhận kết quả",
+      "outcomes": {
+        "SORTED": "Đã phân loại",
+        "GUESSED": "Đoán, nên xem lại",
+        "NOT_SORTABLE": "Quá ít lời thoại",
+        "FAILED": "Lỗi lúc phân loại"
+      },
+      "topics": "Chủ đề: {topics}",
+      "kinds": "Thể loại: {kinds}",
+      "titleOnly": "Chỉ đoán từ tên video và kênh.",
+      "confirm": "Xác nhận",
+      "edit": "Sửa nhóm",
+      "again": "Phân loại lại",
+      "requested": "Đã gửi yêu cầu phân loại lại",
+      "refused": "Video đang được phân loại. Đợi xong rồi thử lại."
+    },
+    "groups": {
+      "title": "Sửa chủ đề và thể loại",
+      "note": "Phân loại tự động sẽ không đổi lựa chọn của bạn.",
+      "topic": "Chủ đề",
+      "kind": "Thể loại",
+      "noKind": "Chưa có thể loại",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "saved": "Đã lưu chủ đề và thể loại"
     }
   },
   "filtersButton": "Bộ lọc",
@@ -98,8 +130,9 @@
   "seeAll": "Xem tất cả",
   "seeAllOf": "Xem tất cả video chủ đề {topic}",
   "suggestions": {
-    "title": "Video mọi người đang học",
-    "action": "Xem thư viện video"
+    "title": "Từ thư viện",
+    "action": "Xem thư viện"
   },
-  "filtersButtonCount": "Bộ lọc · {count}"
+  "filtersButtonCount": "Bộ lọc · {count}",
+  "otherTopic": "Chủ đề khác"
 }
