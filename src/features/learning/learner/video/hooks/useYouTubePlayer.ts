@@ -20,6 +20,7 @@ import {
 } from "@/shared/constants/youtube.constants";
 import { useLatest } from "@/shared/hooks/useLatest";
 import { thumbnailUrl } from "@/features/learning/shared/video/thumbnailUrl";
+import { PHONE_QUERY } from "../shared/phone";
 import type { YtNamespace, YtPlayer } from "./youtubePlayer.types";
 
 const MS_PER_SECOND = 1000;
@@ -133,7 +134,18 @@ function hideCaptions(player: YtPlayer | undefined) {
   }
 }
 
-function embedUrl(videoId: string, startMs: number): string {
+/** On a phone, the learner asked for YouTube's own buttons (there is no fullscreen to give there). */
+const YOUTUBE_BUTTONS_KEY = "trellis.video.youtubeButtons";
+
+function prefersYouTubeButtons(): boolean {
+  try {
+    return window.localStorage.getItem(YOUTUBE_BUTTONS_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function embedUrl(videoId: string, startMs: number, hasControls: boolean): string {
   const params = new URLSearchParams({
     enablejsapi: "1",
     origin: window.location.origin,
@@ -142,6 +154,13 @@ function embedUrl(videoId: string, startMs: number): string {
     playsinline: "1",
     start: String(Math.floor(startMs / MS_PER_SECOND)),
   });
+  // The documented parameters: the video alone, its title and logo still as YouTube shows them.
+  if (!hasControls) {
+    params.set("controls", "0");
+    params.set("disablekb", "1");
+    params.set("fs", "0");
+    params.set("iv_load_policy", "3");
+  }
   return `${YOUTUBE_HOSTS.frame}${YOUTUBE_EMBED_PATH}${encodeURIComponent(videoId)}?${params.toString()}`;
 }
 
@@ -173,6 +192,17 @@ export type YouTubePlayerState = {
   rate: number;
   error: PlayerErrorKind | undefined;
   range: PlayerRange | undefined;
+  durationMs: number;
+};
+
+/** What a phone's player offers in place of the buttons it was loaded without. */
+export type PhonePlayer = {
+  /** Where the browser cannot show the video in fullscreen: whether YouTube's buttons are on instead. */
+  youtubeButtons: boolean;
+  /** Reloads the player with or without them, at the same position. */
+  setYoutubeButtons: (value: boolean) => void;
+  /** Undefined where the browser has no fullscreen for an element (iPhone). */
+  enterFullscreen: (() => void) | undefined;
 };
 
 /**
@@ -188,11 +218,14 @@ export function useYouTubePlayer(
   {
     hidesCaptions = false,
     homeRange,
+    plainOnPhone = false,
   }: {
     /** Keeps YouTube's own captions off, where they would give an answer away. */
     hidesCaptions?: boolean;
     /** The only part to play: the player's own button plays it too, and it waits at the start again after. */
     homeRange?: PlayerRange;
+    /** On a phone, load the video without YouTube's buttons; the page must then offer its own. */
+    plainOnPhone?: boolean;
   } = {},
 ): {
   /** Attach to the empty element the iframe is appended to. */
@@ -200,6 +233,8 @@ export function useYouTubePlayer(
   state: YouTubePlayerState;
   controls: YouTubePlayerControls;
   getOption: (module: string, option: string) => unknown;
+  /** Set when this player was loaded as a phone's. Turning the screen does not change it. */
+  phone: PhonePlayer | undefined;
   /** `undefined` unless the video is playing; cheap enough to call for every audio frame. */
   samplePlayback: () => PlaybackSample | undefined;
 } {
@@ -216,12 +251,35 @@ export function useYouTubePlayer(
   const [rate, setRateState] = useState<number>(DEFAULT_PLAYBACK_RATE);
   const [error, setError] = useState<PlayerErrorKind | undefined>(undefined);
   const [range, setRangeState] = useState<PlayerRange | undefined>(undefined);
+  const [durationMs, setDurationMs] = useState(0);
+  const [isPhone, setPhone] = useState(false);
+  const [youtubeButtons, setButtons] = useState(false);
+  const [build, setBuild] = useState(0);
+  const iframeRef = useRef<HTMLIFrameElement | undefined>(undefined);
+  const phoneRef = useRef(false);
+  // Read once, when the player's place appears: turning the phone must not reload the player.
+  const containerRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      if (element) {
+        phoneRef.current = plainOnPhone && window.matchMedia(PHONE_QUERY).matches;
+        setPhone(phoneRef.current);
+        setButtons(phoneRef.current && prefersYouTubeButtons());
+      }
+      setContainer(element);
+    },
+    [plainOnPhone],
+  );
+  /** Where the next player starts when this one is replaced by it. */
+  const restartMsRef = useRef<number | undefined>(undefined);
+  const rateRef = useLatest(rate);
 
-  const hidesCaptionsRef = useLatest(hidesCaptions);
+  // Without YouTube's buttons nobody could turn its captions off again.
+  const keepsCaptionsOff = hidesCaptions || (isPhone && !youtubeButtons);
+  const hidesCaptionsRef = useLatest(keepsCaptionsOff);
   const homeRangeRef = useLatest(homeRange);
   useEffect(() => {
-    if (hidesCaptions) hideCaptions(playerRef.current);
-  }, [hidesCaptions]);
+    if (keepsCaptionsOff) hideCaptions(playerRef.current);
+  }, [keepsCaptionsOff]);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current !== undefined) window.clearInterval(pollRef.current);
@@ -233,9 +291,17 @@ export function useYouTubePlayer(
     let isCancelled = false;
     const iframe = document.createElement("iframe");
     const home = homeRangeRef.current;
-    rangeRef.current = home;
-    remainingPlaysRef.current = home?.plays ?? 0;
-    iframe.src = embedUrl(videoId, home?.startMs ?? 0);
+    const restartMs = restartMsRef.current;
+    restartMsRef.current = undefined;
+    // A rebuilt player goes on with the range it had.
+    if (restartMs === undefined) {
+      rangeRef.current = home;
+      remainingPlaysRef.current = home?.plays ?? 0;
+    }
+    const isPhoneNow = phoneRef.current;
+    const wantsButtons = isPhoneNow && prefersYouTubeButtons();
+    iframe.src = embedUrl(videoId, restartMs ?? home?.startMs ?? 0, !isPhoneNow || wantsButtons);
+    iframeRef.current = iframe;
     iframe.setAttribute("aria-label", frameTitle);
     // The API writes the video's name into `title`, which the browser shows as a tooltip over the lesson.
     const titleObserver = new MutationObserver(() => {
@@ -276,13 +342,16 @@ export function useYouTubePlayer(
             onReady: (event) => {
               if (!isCancelled) {
                 setReady(true);
-                setPositionMs(Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
+                setPositionMs(restartMs ?? Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
+                setDurationMs(Math.round(event.target.getDuration() * MS_PER_SECOND));
+                if (rateRef.current !== DEFAULT_PLAYBACK_RATE) event.target.setPlaybackRate(rateRef.current);
               }
             },
             onStateChange: (event) => {
               const playing = event.data === PLAYER_STATES.PLAYING;
               setPlaying(playing);
               stopPolling();
+              setDurationMs(Math.round(event.target.getDuration() * MS_PER_SECOND));
               if (playing && hidesCaptionsRef.current) hideCaptions(event.target);
               if (playing) pollRef.current = window.setInterval(() => poll(event.target), PLAYER_POLL_MS);
               else setPositionMs(Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
@@ -309,10 +378,11 @@ export function useYouTubePlayer(
       playerRef.current?.destroy();
       playerRef.current = undefined;
       iframe.remove();
+      iframeRef.current = undefined;
       setReady(false);
       setPlaying(false);
     };
-  }, [container, videoId, frameTitle, stopPolling, hidesCaptionsRef, homeRangeRef]);
+  }, [container, videoId, frameTitle, stopPolling, hidesCaptionsRef, homeRangeRef, build, rateRef]);
 
   const seekToMs = useCallback((target: number) => {
     playerRef.current?.seekTo(Math.max(0, target) / MS_PER_SECOND, true);
@@ -363,9 +433,30 @@ export function useYouTubePlayer(
     return { positionMs: player.getCurrentTime() * MS_PER_SECOND, rate: player.getPlaybackRate() };
   }, []);
 
+  const phone: PhonePlayer | undefined = isPhone
+    ? {
+        youtubeButtons,
+        setYoutubeButtons: (value) => {
+          try {
+            if (value) window.localStorage.setItem(YOUTUBE_BUTTONS_KEY, "1");
+            else window.localStorage.removeItem(YOUTUBE_BUTTONS_KEY);
+          } catch {
+            return;
+          }
+          restartMsRef.current = positionMs;
+          setButtons(value);
+          setBuild((count) => count + 1);
+        },
+        enterFullscreen: document.fullscreenEnabled
+          ? () => void iframeRef.current?.requestFullscreen().catch(() => {})
+          : undefined,
+      }
+    : undefined;
+
   return {
-    containerRef: setContainer,
-    state: { isReady, isPlaying, positionMs, watchedMs, rate, error, range },
+    containerRef,
+    phone,
+    state: { isReady, isPlaying, positionMs, watchedMs, rate, error, range, durationMs },
     controls,
     getOption,
     samplePlayback,

@@ -152,6 +152,16 @@
     "noCaption": "Lúc này không có phụ đề."
   },
   "controls": {
+    "translation": "Bản dịch",
+    "seek": "Vị trí trong video",
+    "fullscreen": "Toàn màn hình",
+    "youtubeButtons": "Nút của YouTube",
+    "captionSize": "Cỡ phụ đề",
+    "captionSizes": {
+      "small": "Nhỏ",
+      "medium": "Vừa",
+      "large": "Lớn"
+    },
     "previous": "Câu trước",
     "previousHint": "Câu trước (phím mũi tên trái)",
     "next": "Câu sau",
@@ -175,7 +185,8 @@
     "bilingual": "Song ngữ",
     "autoScroll": "Cuộn theo video",
     "shortcuts": "Phím tắt: Space phát hoặc dừng, mũi tên trái và phải đổi câu, R lặp câu.",
-    "shortcutsShort": "Space · ← → · R"
+    "shortcutsShort": "Space · ← → · R",
+    "settings": "Tuỳ chỉnh và số liệu"
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
@@ -193,6 +204,12 @@
       "shadowed": "Đã nói theo",
       "dictation": "Chính tả",
       "words": "Từ đã lưu",
+      "time": "Thời gian"
+    },
+    "shortLabels": {
+      "shadowed": "Nói theo",
+      "dictation": "Chính tả",
+      "words": "Từ lưu",
       "time": "Thời gian"
     },
     "shadowedValue": "{done}/{total}",
@@ -214,7 +231,8 @@
     "emptyTitle": "Track này chưa có phụ đề",
     "emptyDescription": "Hãy chọn ngôn ngữ khác, hoặc tải tệp phụ đề lên ở trang video.",
     "saveSentence": "Lưu câu",
-    "unsaveSentence": "Đã lưu"
+    "unsaveSentence": "Đã lưu",
+    "backToPlaying": "Về câu đang phát"
   },
   "popover": {
     "noDictionary": "Chưa có từ điển. Hãy tự ghi nghĩa để lưu cùng từ.",

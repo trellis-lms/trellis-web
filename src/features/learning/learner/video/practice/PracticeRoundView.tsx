@@ -1,5 +1,8 @@
 "use client";
 
+import { useContext } from "react";
+import { TranslationShownContext } from "../translation/TranslationShown";
+
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -105,6 +108,7 @@ function RoundItem({
   onAnswered: (outcome: ExerciseOutcome) => void;
   onNext: () => void;
 }) {
+  const showsTranslation = useContext(TranslationShownContext);
   const t = useTranslations("videoPractice.set");
   const [outcome, setOutcome] = useState<ExerciseOutcome | null>(null);
   const reason = useReasonLabel(item, practice.now);
@@ -130,7 +134,7 @@ function RoundItem({
       {outcome ? (
         <ExerciseAnswerPanel
           sentence={sentence}
-          translation={sentence.translation}
+          translation={showsTranslation ? sentence.translation : ""}
           outcome={outcome}
           showReadings={showReadings}
         >

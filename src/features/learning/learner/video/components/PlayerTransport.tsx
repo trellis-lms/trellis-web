@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Icon } from "@astryxdesign/core/Icon";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Slider } from "@astryxdesign/core/Slider";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { PLAYBACK_RATES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { ChevronLeft, ChevronRight, Maximize, Pause, Play, Settings } from "@/ui/icons/lucide";
+import type { PhonePlayer, YouTubePlayerState } from "../hooks/useYouTubePlayer";
+import { formatMs } from "../shared/video.format";
+
+const MS_PER_SECOND = 1000;
+/** The time is written under the bar instead. */
+const NO_VALUE_DISPLAY = "none";
+
+/**
+ * A phone's controls under a player loaded without YouTube's, in one row so the video stays large:
+ * the sentence steps where the page has them, play, the seek bar over the time, speed and fullscreen
+ * (or YouTube's buttons).
+ */
+export function PlayerTransport({
+  state,
+  phone,
+  onToggle,
+  onSeek,
+  onRate,
+  onPrevious,
+  onNext,
+}: {
+  state: YouTubePlayerState;
+  phone: PhonePlayer;
+  onToggle: () => void;
+  onSeek: (positionMs: number) => void;
+  onRate: (rate: number) => void;
+  onPrevious?: () => void;
+  onNext?: () => void;
+}) {
+  const t = useTranslations("videoStudy.controls");
+  // Where the thumb is while it is held; the player is told when it is let go.
+  const [held, setHeld] = useState<number | undefined>(undefined);
+  const duration = Math.max(1, Math.floor(state.durationMs / MS_PER_SECOND));
+  const at = held ?? Math.min(duration, Math.floor(state.positionMs / MS_PER_SECOND));
+  return (
+    <div className="flex min-w-0 items-center gap-0.5">
+      {onPrevious ? (
+        <IconButton
+          label={t("previous")}
+          icon={<Icon icon={ChevronLeft} size="sm" />}
+          variant="ghost"
+          onClick={onPrevious}
+        />
+      ) : null}
+      <IconButton
+        label={state.isPlaying ? t("pause") : t("play")}
+        icon={<Icon icon={state.isPlaying ? Pause : Play} size="sm" />}
+        variant="secondary"
+        isDisabled={!state.isReady}
+        onClick={onToggle}
+      />
+      {onNext ? (
+        <IconButton
+          label={t("next")}
+          icon={<Icon icon={ChevronRight} size="sm" />}
+          variant="ghost"
+          onClick={onNext}
+        />
+      ) : null}
+      <div className="flex min-w-0 flex-1 flex-col px-1.5">
+        <Slider
+          label={t("seek")}
+          isLabelHidden
+          min={0}
+          max={duration}
+          value={at}
+          valueDisplay={NO_VALUE_DISPLAY}
+          isDisabled={!state.isReady || state.durationMs === 0}
+          formatValue={(value) => formatMs(value * MS_PER_SECOND)}
+          onChange={(value: number) => setHeld(value)}
+          onChangeEnd={(value: number) => {
+            setHeld(undefined);
+            onSeek(value * MS_PER_SECOND);
+          }}
+        />
+        <span className="truncate text-center font-mono text-xs leading-none text-fg-muted tabular-nums">
+          {formatMs(at * MS_PER_SECOND)} / {formatMs(state.durationMs)}
+        </span>
+      </div>
+      <Selector
+        label={t("speed")}
+        isLabelHidden
+        variant="secondary"
+        value={String(state.rate)}
+        onChange={(value) => onRate(Number(value))}
+        options={PLAYBACK_RATES.map((rate) => ({ value: String(rate), label: t("rate", { rate }) }))}
+      />
+      {phone.enterFullscreen ? (
+        <IconButton
+          label={t("fullscreen")}
+          icon={<Icon icon={Maximize} size="sm" />}
+          variant="ghost"
+          onClick={phone.enterFullscreen}
+        />
+      ) : (
+        <ToggleButton
+          label={t("youtubeButtons")}
+          isIconOnly
+          icon={<Icon icon={Settings} size="sm" />}
+          isPressed={phone.youtubeButtons}
+          onPressedChange={phone.setYoutubeButtons}
+        />
+      )}
+    </div>
+  );
+}

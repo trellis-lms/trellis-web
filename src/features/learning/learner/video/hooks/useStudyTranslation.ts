@@ -25,6 +25,8 @@ type Input = {
   language: string;
   translationId: string;
   isCaptureTrack: boolean;
+  /** False while the learner has the translation turned off: nothing new is asked for or shown. */
+  isShown?: boolean;
 };
 
 /**
@@ -38,6 +40,7 @@ export function useStudyTranslation({
   language,
   translationId,
   isCaptureTrack,
+  isShown = true,
 }: Input) {
   const machineTarget = machineTranslationTarget(translationId);
   // A backend transcript may already have this translation saved by an earlier learner; then it is
@@ -55,7 +58,7 @@ export function useStudyTranslation({
   const machine = useBrowserTranslation(
     segments,
     language === CONTENT_LANGUAGES.UNKNOWN ? undefined : language,
-    isStored || usesServer || capabilities.translation === TRANSLATION_SOURCES.OFF
+    !isShown || isStored || usesServer || capabilities.translation === TRANSLATION_SOURCES.OFF
       ? undefined
       : machineTarget,
     (translated) => {
@@ -79,7 +82,7 @@ export function useStudyTranslation({
   const canTranslateOnServer = isBackendTrack && capabilities.canUseServer && serverTranslation !== false;
   const isOnServer =
     machineTarget !== undefined && !isStored && (usesServer || fallsBack) && serverTranslation === true;
-  const server = useServerTranslation(transcriptId, machineTarget, isOnServer);
+  const server = useServerTranslation(transcriptId, machineTarget, isOnServer && isShown);
   const retryServer = useRetryServerTranslation();
   /** In the selector's own event handler: the gesture a missing language pack needs. */
   const prepareChoice = (optionId: string) => {
@@ -109,7 +112,9 @@ export function useStudyTranslation({
         : video?.segmentsByTrack[translationId];
 
   return {
-    translations,
+    translations: isShown ? translations : undefined,
+    /** The lines whether shown or not, for what is saved with a sentence. */
+    heldTranslations: translations,
     machineTarget,
     machine,
     isStored,

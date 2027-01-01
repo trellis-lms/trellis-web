@@ -95,6 +95,7 @@ export {
   Lightbulb,
   ListOrdered,
   LoaderCircle,
+  LocateFixed,
   Lock,
   LockKeyhole,
   Mail,

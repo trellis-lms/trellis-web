@@ -152,6 +152,16 @@
     "noCaption": "此刻没有字幕。"
   },
   "controls": {
+    "translation": "译文",
+    "seek": "视频进度",
+    "fullscreen": "全屏",
+    "youtubeButtons": "YouTube 按钮",
+    "captionSize": "字幕大小",
+    "captionSizes": {
+      "small": "小",
+      "medium": "中",
+      "large": "大"
+    },
     "previous": "上一句",
     "previousHint": "上一句（左方向键）",
     "next": "下一句",
@@ -175,7 +185,8 @@
     "bilingual": "双语",
     "autoScroll": "跟随视频",
     "shortcuts": "快捷键：空格播放或暂停，左右方向键切换句子，R 循环本句。",
-    "shortcutsShort": "空格 · ← → · R"
+    "shortcutsShort": "空格 · ← → · R",
+    "settings": "设置与统计"
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
@@ -194,6 +205,12 @@
       "dictation": "听写正确率",
       "words": "已存生词",
       "time": "学习时间"
+    },
+    "shortLabels": {
+      "shadowed": "跟读",
+      "dictation": "听写",
+      "words": "生词",
+      "time": "时间"
     },
     "shadowedValue": "{done}/{total}",
     "none": "-",
@@ -214,7 +231,8 @@
     "emptyTitle": "这条字幕轨道是空的",
     "emptyDescription": "请选择其他语言，或在视频页面上传字幕文件。",
     "saveSentence": "保存句子",
-    "unsaveSentence": "已保存"
+    "unsaveSentence": "已保存",
+    "backToPlaying": "回到当前句"
   },
   "popover": {
     "noDictionary": "暂无词典。请写下你自己的释义，与单词一起保存。",
