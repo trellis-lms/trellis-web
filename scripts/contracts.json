@@ -5,5 +5,5 @@
   "published": false,
   "generatedDirs": ["src/shared/api/generated"],
   "schemaRepository": "trellis-lms/trellis-backend",
-  "schemaRevision": "928c0e0ba0f41d82507961e515ba04fa6b56efca"
+  "schemaRevision": "d5ec751b3716bc13b54ba7479b75841702dceb83"
 }

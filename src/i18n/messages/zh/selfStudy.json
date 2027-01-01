@@ -87,5 +87,63 @@
     "upload": "有图片尚未上传完成。请重新保存以重试。",
     "storage": "图片未能上传。请检查网络后重新保存，练习内容不会丢失。",
     "tooMany": "每个练习最多 {count} 张图片。请删减后再保存。"
+  },
+  "mock": {
+    "title": "模拟考试",
+    "note": "像正式考试一样作答，满分 10 分。",
+    "count": "题数（最多 {total}）",
+    "timed": "限时",
+    "minutes": "分钟",
+    "shuffle": "打乱题目顺序",
+    "onlyWrong": "只考答错过的题（{count} 题）",
+    "start": "开始考试",
+    "startFailed": "无法开始考试，请重试。",
+    "saveFirst": "请先保存，再进行模拟考试",
+    "saveFirstNote": "模拟考试按已保存的版本评分。保存后即可开始。",
+    "history": "考试记录",
+    "noHistory": "还没有考过。",
+    "historyLine": "答对 {right}/{marked} · 共 {total} 题",
+    "historyEssay": "论述题作答已保存，供自行核对 · 共 {total} 题",
+    "historyOpen": "进行中 · 共 {total} 题",
+    "resume": "继续作答",
+    "selfCheck": "自行核对",
+    "loading": "正在加载考试",
+    "loadFailed": "无法加载考试",
+    "backToHistory": "返回考试记录",
+    "result": "成绩",
+    "rightLine": "答对 {right}/{marked} 题",
+    "selfCheckLine": "{count} 题需自行核对",
+    "essaySaved": "你的论述题作答已保存，供你自行核对。",
+    "handedIn": "交卷时间 {date}",
+    "retryWrong": "重考错题",
+    "question": "第 {number} 题",
+    "yours": "你的选择",
+    "keyed": "正确答案",
+    "statementLine": "答案：{key} · 你：{given}",
+    "true": "正确",
+    "false": "错误",
+    "noAnswer": "未作答",
+    "yourAnswer": "你的回答",
+    "modelAnswer": "参考答案",
+    "explanation": "解析",
+    "timeUp": "时间到，正在交卷…",
+    "submitFailed": "暂时无法交卷，将自动重试。",
+    "status": {
+      "saving": "正在保存…",
+      "saved": "答案已保存",
+      "failed": "尚未保存；答案保留在本设备上"
+    },
+    "marks": {
+      "CORRECT": "正确",
+      "PARTIAL": "部分正确",
+      "WRONG": "错误",
+      "SELF_CHECK": "自行核对"
+    },
+    "errors": {
+      "notFound": "找不到这场考试。",
+      "closed": "考试已结束。",
+      "conflict": "该开始请求已使用过，请重试。",
+      "empty": "没有符合这些设置的题目。"
+    }
   }
 }

@@ -203,6 +203,7 @@
     "true": "True",
     "false": "False",
     "pickTruth": "Mark each statement true or false",
-    "statementOf": "Statement {letter}"
+    "statementOf": "Statement {letter}",
+    "leave": "Leave the paper"
   }
 }

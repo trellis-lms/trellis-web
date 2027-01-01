@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
@@ -68,6 +68,7 @@ export function ExamPaperView({
   flagScope,
   notice,
   onHandIn,
+  onLeave,
 }: {
   title: string;
   subtitle?: string | undefined;
@@ -82,11 +83,14 @@ export function ExamPaperView({
   /** A line under the header that the taker must not miss (the clock ran out). */
   notice?: string | undefined;
   onHandIn: () => void;
+  /** Offers a way back out of the paper, where leaving does not end the attempt. */
+  onLeave?: (() => void) | undefined;
 }) {
   const t = useTranslations("learnerRounds.exam"),
     tPaper = useTranslations("learnerRounds.paper"),
     tRuntime = useTranslations("importFirst.runtime"),
     fullScreen = useFullScreen();
+  const body = useRef<HTMLElement>(null);
   const showFullScreenBar = requireFullScreen && fullScreen.supported && !fullScreen.active;
   const total = questions.length;
   const revisionIds = questions.map((q) => q.revisionId);
@@ -114,13 +118,24 @@ export function ExamPaperView({
   }
   function turnPage(next: number) {
     flushSync(() => setPage(next));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // The paper may sit in its own scrolling box, so the window is not what to scroll.
+    (body.current?.closest("dialog") ?? window).scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
     <div className="flex min-h-dvh min-w-0 flex-col bg-canvas">
       <header className="sticky top-0 z-sticky border-b border-border bg-surface">
         <div className="mx-auto flex h-16 w-full max-w-6xl min-w-0 items-center gap-3 px-4 sm:gap-4 sm:px-6">
+          {onLeave ? (
+            <Button
+              isIconOnly
+              variant="ghost"
+              size="sm"
+              label={t("leave")}
+              icon={<Icon icon={ArrowLeft} />}
+              onClick={onLeave}
+            />
+          ) : null}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-base font-semibold">{title}</h1>
             {subtitle ? <p className="hidden truncate text-xs text-fg-muted sm:block">{subtitle}</p> : null}
@@ -179,7 +194,10 @@ export function ExamPaperView({
         ) : null}
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-8">
+      <main
+        ref={body}
+        className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-8"
+      >
         <aside className="min-w-0 lg:sticky lg:top-24">
           <QuestionNavigator
             revisionIds={revisionIds}

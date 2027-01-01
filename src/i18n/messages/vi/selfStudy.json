@@ -87,5 +87,63 @@
     "upload": "Ảnh chưa tải lên xong. Bạn lưu lại để thử lần nữa.",
     "storage": "Chưa tải được ảnh lên. Bạn kiểm tra kết nối rồi lưu lại nhé, bài ôn vẫn còn nguyên.",
     "tooMany": "Mỗi bài ôn có tối đa {count} ảnh. Bạn hãy bớt ảnh rồi lưu lại."
+  },
+  "mock": {
+    "title": "Thi thử",
+    "note": "Làm bài như thi thật, chấm điểm trên thang 10.",
+    "count": "Số câu (tối đa {total})",
+    "timed": "Giới hạn thời gian",
+    "minutes": "Số phút",
+    "shuffle": "Xáo trộn câu hỏi",
+    "onlyWrong": "Chỉ câu từng sai ({count} câu)",
+    "start": "Bắt đầu thi",
+    "startFailed": "Chưa bắt đầu được bài thi. Thử lại.",
+    "saveFirst": "Lưu bài trước khi thi thử",
+    "saveFirstNote": "Thi thử chấm theo bản đã lưu. Lưu bài để bắt đầu.",
+    "history": "Các lần thi",
+    "noHistory": "Chưa thi lần nào.",
+    "historyLine": "Đúng {right}/{marked} câu chấm được · {total} câu",
+    "historyEssay": "Bài tự luận đã lưu để tự đối chiếu · {total} câu",
+    "historyOpen": "Đang làm dở · {total} câu",
+    "resume": "Làm tiếp",
+    "selfCheck": "Tự đối chiếu",
+    "loading": "Đang tải bài thi",
+    "loadFailed": "Không tải được bài thi",
+    "backToHistory": "Về lịch sử thi",
+    "result": "Kết quả",
+    "rightLine": "Đúng {right}/{marked} câu",
+    "selfCheckLine": "{count} câu tự đối chiếu",
+    "essaySaved": "Bài tự luận đã được lưu để bạn tự đối chiếu.",
+    "handedIn": "Nộp lúc {date}",
+    "retryWrong": "Thi lại câu sai",
+    "question": "Câu {number}",
+    "yours": "Bạn chọn",
+    "keyed": "Đáp án",
+    "statementLine": "Đáp án: {key} · Bạn: {given}",
+    "true": "Đúng",
+    "false": "Sai",
+    "noAnswer": "Chưa trả lời",
+    "yourAnswer": "Câu trả lời của bạn",
+    "modelAnswer": "Đáp án mẫu",
+    "explanation": "Giải thích",
+    "timeUp": "Hết giờ. Đang nộp bài…",
+    "submitFailed": "Chưa nộp được bài. Hệ thống sẽ thử lại.",
+    "status": {
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu câu trả lời",
+      "failed": "Chưa lưu được; câu trả lời vẫn giữ trên máy này"
+    },
+    "marks": {
+      "CORRECT": "Đúng",
+      "PARTIAL": "Đúng một phần",
+      "WRONG": "Sai",
+      "SELF_CHECK": "Tự đối chiếu"
+    },
+    "errors": {
+      "notFound": "Không tìm thấy bài thi này.",
+      "closed": "Bài thi đã kết thúc.",
+      "conflict": "Yêu cầu bắt đầu bị trùng. Thử lại.",
+      "empty": "Không có câu nào phù hợp với lựa chọn này."
+    }
   }
 }
