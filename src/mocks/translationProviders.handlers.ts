@@ -1,3 +1,4 @@
+import { DEFAULT_TRANSLATION_ROUTING } from "@/entities/appConfig/appConfig.constants";
 import {
   TRANSLATION_API,
   TRANSLATION_PROVIDER_CONFLICT_CODE,
@@ -16,7 +17,9 @@ const MOCK_MODELS = [
   ["GEMINI", "gemini-3.5-flash-lite"],
   ["ANTHROPIC", "claude-haiku-5-5"],
   ["OPENAI", "gpt-6-luna"],
+  ["GOOGLE_TRANSLATE", "nmt"],
 ] as const;
+const MOCK_CHARACTER_LIMIT = 490_000;
 
 let stored: Schemas["TranslationProvidersView"] = {
   version: 0,
@@ -28,7 +31,12 @@ let stored: Schemas["TranslationProvidersView"] = {
     rejected: false,
     inputTokensToday: 0,
     outputTokensToday: 0,
+    charactersThisMonth: 0,
+    charactersReserved: 0,
+    capReached: false,
+    monthlyCharLimit: provider === "GOOGLE_TRANSLATE" ? MOCK_CHARACTER_LIMIT : undefined,
   })),
+  routing: DEFAULT_TRANSLATION_ROUTING,
   dailyRequestsPerUser: 10,
   dailyRequestsTotal: 200,
   maxTranscriptChars: 60_000,
@@ -65,10 +73,12 @@ export const translationProviderRoutes: MockRoute[] = [
       if (request.headers.get(HTTP_HEADERS.IF_MATCH) !== `"${stored.version}"`) {
         return problem(path, HTTP_STATUS.CONFLICT, TRANSLATION_PROVIDER_CONFLICT_CODE, "Changed.");
       }
-      const { providers, ...limits } = (await request.json()) as Schemas["SaveTranslationProvidersRequest"];
+      const { providers, routing, ...limits } =
+        (await request.json()) as Schemas["SaveTranslationProvidersRequest"];
       return store({
         ...stored,
         ...limits,
+        routing: routing ?? stored.routing,
         version: stored.version + 1,
         providers: providers.flatMap((item) => {
           const known = stored.providers.find((candidate) => candidate.provider === item.provider);
@@ -113,6 +123,22 @@ export const translationProviderRoutes: MockRoute[] = [
         savedAt: undefined,
         savedBy: undefined,
       }));
+    },
+  },
+  {
+    method: HTTP_METHODS.POST,
+    pattern: TRANSLATION_API.PREVIEW,
+    handler: async ({ request, path }) => {
+      const session = guard(request, path, PERMISSIONS.TRANSLATION_KEY_MANAGE);
+      if ("error" in session) return session.error;
+      const { text } = (await request.json()) as Schemas["PreviewTranslationRequest"];
+      const lines = text.split("\n").filter((line) => line.trim());
+      return json({
+        outcome: TRANSLATION_TEST_OUTCOMES.OK,
+        lines,
+        characters: lines.join("").length,
+        millis: 120,
+      });
     },
   },
   {

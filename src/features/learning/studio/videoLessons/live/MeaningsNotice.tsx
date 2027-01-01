@@ -5,6 +5,7 @@ import {
   BACKEND_TRANSCRIPT_STATUSES as STATUS,
   TRANSLATION_FAILURE_CODES,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { TRANSLATION_SOURCES } from "@/features/learning/learner/video/shared/studyCapabilities";
 import { TRANSLATION_STATUSES } from "@/features/learning/learner/video/translation/translation.constants";
 import { isServiceUnavailable } from "@/features/learning/learner/video/translation/translationUnavailable";
 import type { useLessonEnrichment } from "./useLessonEnrichment";
@@ -14,14 +15,14 @@ const PERCENT = 100;
 /** How far the meanings of the sentences are, or what the teacher can do when they do not come. */
 export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof useLessonEnrichment> }) {
   const t = useTranslations("videoLessons.editor.meanings");
-  const tStudy = useTranslations("videoStudy.translation");
   const { translation, total, isTranslating } = enrichment;
   if (!isTranslating) return null;
   const { machine, isOnServer, server, retryServer } = translation;
 
   let text: string = t("waiting");
   let action: { label: string; onClick: () => void } | undefined;
-  if (translation.isServerUnavailable) {
+  const isOff = translation.capabilities.translation === TRANSLATION_SOURCES.OFF;
+  if (translation.isServerUnavailable || isOff) {
     text = t("unavailable");
   } else if (isOnServer) {
     const error = retryServer.error ?? server.error;
@@ -52,9 +53,6 @@ export function MeaningsNotice({ enrichment }: { enrichment: ReturnType<typeof u
     machine.status === TRANSLATION_STATUSES.NO_ANSWER
   ) {
     text = t("failed");
-    // Pressed, never automatic: the server translation counts against a daily limit.
-    if (translation.serverInstead)
-      action = { label: tStudy("translateOnServer"), onClick: translation.serverInstead };
   }
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-sunken px-4 py-2 text-sm">

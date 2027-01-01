@@ -12,7 +12,11 @@
       "active": "In use",
       "off": "Off",
       "noKey": "No key",
-      "rejected": "Key refused"
+      "rejected": "Key refused",
+      "rateLimited": "Out of quota since {time}",
+      "noCredit": "Out of credit since {time}",
+      "overloaded": "Overloaded since {time}",
+      "capReached": "Monthly limit used up"
     },
     "order": "Order {position} of {total}",
     "moveUp": "Move {name} up",
@@ -42,15 +46,22 @@
       "QUOTA_EXHAUSTED": "The account is out of credit or over its quota.",
       "MODEL_UNKNOWN": "The provider has no model with this name.",
       "UNREACHABLE": "The provider could not be reached. Try again later.",
-      "FAILED": "The provider answered with an error. Try again later."
+      "FAILED": "The provider answered with an error. Try again later.",
+      "CAP_REACHED": "Not enough is left of this month's character limit."
     },
     "testErrors": {
       "noKey": "Save a key first.",
       "tooMany": "Too many tests. Wait a minute and try again.",
-      "invalid": "Check the model name.",
-      "failure": "The test could not be run. Try again."
+      "invalid": "Check what you entered and try again.",
+      "failure": "The test could not be run. Try again.",
+      "model": "Check the model name.",
+      "tooLong": "Too long: at most {lines, number} lines and {chars, number} characters."
     },
-    "tokens": "Tokens today: {input} in, {output} out"
+    "tokens": "Tokens today: {input} in, {output} out",
+    "characterLimit": "Monthly character limit",
+    "characterLimitHint": "At this figure the provider is skipped until next month (a month by Google's Pacific time).",
+    "characters": "This month: {used} of {limit} characters",
+    "charactersReserved": "{reserved} characters held for requests not yet finished"
   },
   "key": {
     "enterTitle": "Enter the {name} key",
@@ -123,7 +134,39 @@
       "model": "Changed the model of {name}",
       "limits": "Changed the limits",
       "keySaved": "Saved the {name} key",
-      "keyRemoved": "Removed the {name} key"
+      "keyRemoved": "Removed the {name} key",
+      "characterLimit": "Changed the character limit of {name}",
+      "routing": "Changed how translation is done"
     }
+  },
+  "routing": {
+    "title": "How translation is done",
+    "hint": "A saved translation is always used first.",
+    "onDevice": {
+      "label": "Browsers that translate on the device",
+      "hint": "Chrome and Edge on a computer.",
+      "ON_DEVICE_THEN_SERVER": "On the device, else the server",
+      "ON_DEVICE_ONLY": "On the device only",
+      "SERVER_ONLY": "On the server only"
+    },
+    "otherBrowsers": {
+      "label": "Other browsers",
+      "hint": "Phones, Safari, Firefox.",
+      "SERVER": "On the server",
+      "OFF": "Machine translation off"
+    },
+    "share": "Share translations made in browsers"
+  },
+  "preview": {
+    "title": "Try a translation",
+    "hint": "Paste a few lines to see what a provider makes of them. Learners' translations are not touched; characters sent to Google count against the limit.",
+    "provider": "Provider",
+    "source": "From",
+    "target": "To",
+    "text": "Text",
+    "textHint": "One sentence per line, at most {lines, number} lines and {chars, number} characters.",
+    "run": "Translate",
+    "cost": "{characters} characters · {millis} ms",
+    "noProvider": "Save a key before trying."
   }
 }

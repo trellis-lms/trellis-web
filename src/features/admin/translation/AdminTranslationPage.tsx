@@ -28,6 +28,7 @@ import {
   translationErrorKey,
   translationKeyErrorKey,
 } from "@/entities/adminTranslation/translationProviders.utils";
+import type { TranslationRouting } from "@/entities/appConfig/appConfig.types";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
 import { RequirePermission } from "@/features/auth/guards/RequirePermission";
@@ -38,11 +39,18 @@ import { ErrorState } from "@/ui/feedback/ErrorState";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
 import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
+import { TranslationPreviewCard } from "./TranslationPreviewCard";
+import { TranslationRoutingCard } from "./TranslationRoutingCard";
 import { TranslationHistory } from "./TranslationHistory";
 import { TranslationKeyDialog } from "./TranslationKeyDialog";
 import { TranslationProviderCard } from "./TranslationProviderCard";
 
-type Draft = { version: number; settings: TranslationProviderSetting[]; limits: TranslationLimits };
+type Draft = {
+  version: number;
+  settings: TranslationProviderSetting[];
+  limits: TranslationLimits;
+  routing: TranslationRouting;
+};
 
 const BANNER_TONES = { WARNING: "warning", ERROR: "error" } as const;
 const LIMIT_FIELDS = [
@@ -115,14 +123,16 @@ function TranslationSettingsForm({ model }: { model: TranslationProvidersModel }
   const [edited, setEdited] = useState<Draft | null>(null);
   const settings = edited?.settings ?? model.settings;
   const limits = edited?.limits ?? model.limits;
+  const routing = edited?.routing ?? model.routing;
   const stale = edited !== null && edited.version !== model.version;
   const dirty =
     edited !== null &&
-    JSON.stringify([edited.settings, edited.limits]) !== JSON.stringify([model.settings, model.limits]);
+    JSON.stringify([edited.settings, edited.limits, edited.routing]) !==
+      JSON.stringify([model.settings, model.limits, model.routing]);
   const canManageKey = can(PERMISSIONS.TRANSLATION_KEY_MANAGE);
 
-  const edit = (next: Partial<Pick<Draft, "settings" | "limits">>) =>
-    setEdited({ version: edited?.version ?? model.version, settings, limits, ...next });
+  const edit = (next: Partial<Omit<Draft, "version">>) =>
+    setEdited({ version: edited?.version ?? model.version, settings, limits, routing, ...next });
 
   function apply() {
     if (!edited) return;
@@ -132,6 +142,7 @@ function TranslationSettingsForm({ model }: { model: TranslationProvidersModel }
         settings: edited.settings,
         unknownSettings: model.unknownSettings,
         limits: edited.limits,
+        routing: edited.routing,
       },
       {
         onSuccess: () => {
@@ -203,6 +214,8 @@ function TranslationSettingsForm({ model }: { model: TranslationProvidersModel }
         {!canManageKey ? <p className="text-sm text-fg-muted">{t("key.readOnly")}</p> : null}
       </section>
 
+      <TranslationRoutingCard routing={routing} onChange={(next) => edit({ routing: next })} />
+
       <section aria-labelledby="translation-limits" className="flex min-w-0 flex-col gap-4">
         <div>
           <h2 id="translation-limits" className="text-lg font-semibold">
@@ -233,6 +246,14 @@ function TranslationSettingsForm({ model }: { model: TranslationProvidersModel }
         </div>
         <p className="text-xs text-fg-muted">{t("limits.note")}</p>
       </section>
+
+      {canManageKey ? (
+        <TranslationPreviewCard
+          providers={settings.filter((setting) =>
+            model.providers.some((item) => item.id === setting.id && item.saved !== null),
+          )}
+        />
+      ) : null}
 
       {stale ? (
         <Banner

@@ -1,3 +1,4 @@
+import type { TranslationRouting } from "@/entities/appConfig/appConfig.types";
 import type { components } from "@/shared/api/generated/openapi";
 import type {
   TRANSLATION_CHANGE_KINDS,
@@ -23,6 +24,8 @@ export type TranslationProviderSetting = {
   id: TranslationProviderId;
   enabled: boolean;
   model: string;
+  /** Only for a provider billed by the character. */
+  monthlyCharLimit?: number;
 };
 
 export type TranslationLimits = {
@@ -39,8 +42,12 @@ export type TranslationProviderStatus = {
   needsKey: boolean;
   saved: { lastFour: string; by: string | null; at: string } | null;
   isRejected: boolean;
+  /** Why the last real job got no answer, until a later answer or a passed test. */
+  limit: { kind: NonNullable<Schemas["TranslationProviderView"]["limit"]>; since: string } | null;
   inputTokensToday: number;
   outputTokensToday: number;
+  /** This billing month's characters; null for a provider billed by tokens. */
+  characters: { used: number; reserved: number; isCapReached: boolean } | null;
 };
 
 /** A provider this build does not know: not shown, and saved back as it was, where it was. */
@@ -55,6 +62,7 @@ export type TranslationProvidersModel = {
   unknownSettings: UnknownTranslationSetting[];
   providers: TranslationProviderStatus[];
   limits: TranslationLimits;
+  routing: TranslationRouting;
   requestsToday: number;
   isAvailable: boolean;
 };
@@ -64,6 +72,14 @@ export type TranslationPolicySave = {
   settings: TranslationProviderSetting[];
   unknownSettings: UnknownTranslationSetting[];
   limits: TranslationLimits;
+  routing: TranslationRouting;
+};
+export type TranslationPreview = {
+  provider: TranslationProviderId;
+  model: string;
+  sourceLanguage: string;
+  targetLanguage: string;
+  text: string;
 };
 /** `key: null` removes the saved key. */
 export type TranslationKeySave = { provider: TranslationProviderId; key: string | null };

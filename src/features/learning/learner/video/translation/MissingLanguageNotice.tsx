@@ -7,6 +7,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { BACKEND_TRANSCRIPT_STATUSES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { X } from "@/ui/icons/lucide";
 import { isCaptureLanguage } from "../capture/capture.constants";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 import type { useStudyTranslation } from "../hooks/useStudyTranslation";
 import { TRANSLATION_STATUSES, type TranslationStatus } from "./translation.constants";
 import { isServiceUnavailable } from "./translationUnavailable";
@@ -25,7 +26,9 @@ function messageKeyOf(asked: string, translation: ReturnType<typeof useStudyTran
   if (isStored) return "translated";
   const error = retryServer.error ?? server.error;
   // The notice below then says why there is no translation, so this one only says what is studied.
-  if (isServerUnavailable || (isOnServer && isServiceUnavailable(server.data, error))) return "original";
+  const isOff = translation.capabilities.translation === TRANSLATION_SOURCES.OFF;
+  if (isOff || isServerUnavailable || (isOnServer && isServiceUnavailable(server.data, error)))
+    return "original";
   const isRefused = isOnServer
     ? Boolean(error) || server.data?.status === BACKEND_TRANSCRIPT_STATUSES.FAILED
     : DEVICE_REFUSALS.includes(translation.machine.status);

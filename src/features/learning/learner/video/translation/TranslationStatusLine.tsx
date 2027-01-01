@@ -28,12 +28,9 @@ const asked = new Set<string>();
 export function TranslationStatusLine({
   translation,
   total,
-  onTranslateOnServer,
 }: {
   translation: BrowserTranslation;
   total: number;
-  /** Given when the server can translate this video. */
-  onTranslateOnServer: (() => void) | undefined;
 }) {
   const t = useTranslations("videoStudy.translation");
   const { status, progress, done, pair } = translation;
@@ -86,27 +83,15 @@ export function TranslationStatusLine({
             label={t("download")}
             onClick={translation.download}
           />
-        ) : (
-          <>
-            {status !== TRANSLATION_STATUSES.UNSUPPORTED ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={<Icon icon={RefreshCw} size="sm" />}
-                label={t("retry")}
-                onClick={translation.retry}
-              />
-            ) : null}
-            {onTranslateOnServer ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                label={t("translateOnServer")}
-                onClick={onTranslateOnServer}
-              />
-            ) : null}
-          </>
-        )}
+        ) : status !== TRANSLATION_STATUSES.UNSUPPORTED ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<Icon icon={RefreshCw} size="sm" />}
+            label={t("retry")}
+            onClick={translation.retry}
+          />
+        ) : null}
       </span>
       {needsDownload && !asked.has(pair) ? (
         <LanguagePackDialog

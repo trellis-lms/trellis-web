@@ -12,7 +12,11 @@
       "active": "使用中",
       "off": "已关闭",
       "noKey": "未设置密钥",
-      "rejected": "密钥被拒"
+      "rejected": "密钥被拒",
+      "rateLimited": "自 {time} 起额度已用尽",
+      "noCredit": "自 {time} 起余额不足",
+      "overloaded": "自 {time} 起服务繁忙",
+      "capReached": "本月额度已用完"
     },
     "order": "顺序 {position}/{total}",
     "moveUp": "上移 {name}",
@@ -42,15 +46,22 @@
       "QUOTA_EXHAUSTED": "账户余额不足或超出配额。",
       "MODEL_UNKNOWN": "服务商没有这个名称的模型。",
       "UNREACHABLE": "无法连接到服务商，请稍后再试。",
-      "FAILED": "服务商返回错误，请稍后再试。"
+      "FAILED": "服务商返回错误，请稍后再试。",
+      "CAP_REACHED": "本月字符额度不足。"
     },
     "testErrors": {
       "noKey": "请先保存密钥。",
       "tooMany": "测试过于频繁，请一分钟后再试。",
-      "invalid": "请检查模型名称。",
-      "failure": "无法运行测试，请重试。"
+      "invalid": "请检查输入的内容后重试。",
+      "failure": "无法运行测试，请重试。",
+      "model": "请检查模型名称。",
+      "tooLong": "内容过长：最多 {lines, number} 行、{chars, number} 个字符。"
     },
-    "tokens": "今日 Token：输入 {input}，输出 {output}"
+    "tokens": "今日 Token：输入 {input}，输出 {output}",
+    "characterLimit": "每月字符上限",
+    "characterLimitHint": "达到该值后，本月内跳过此服务商（月份按 Google 的太平洋时间计算）。",
+    "characters": "本月：{used} / {limit} 个字符",
+    "charactersReserved": "另有 {reserved} 个字符为未完成的请求保留"
   },
   "key": {
     "enterTitle": "输入 {name} 密钥",
@@ -123,7 +134,39 @@
       "model": "更改 {name} 的模型",
       "limits": "更改限额",
       "keySaved": "保存 {name} 密钥",
-      "keyRemoved": "移除 {name} 密钥"
+      "keyRemoved": "移除 {name} 密钥",
+      "characterLimit": "修改了 {name} 的字符上限",
+      "routing": "修改了翻译方式"
     }
+  },
+  "routing": {
+    "title": "翻译方式",
+    "hint": "始终优先使用已保存的译文。",
+    "onDevice": {
+      "label": "支持本机翻译的浏览器",
+      "hint": "电脑上的 Chrome 和 Edge。",
+      "ON_DEVICE_THEN_SERVER": "先本机，不行再用服务器",
+      "ON_DEVICE_ONLY": "仅本机",
+      "SERVER_ONLY": "仅服务器"
+    },
+    "otherBrowsers": {
+      "label": "其他浏览器",
+      "hint": "手机、Safari、Firefox。",
+      "SERVER": "服务器翻译",
+      "OFF": "关闭机器翻译"
+    },
+    "share": "共享浏览器生成的译文"
+  },
+  "preview": {
+    "title": "试译",
+    "hint": "粘贴几行文字查看服务商的译文。不会改动学习者的译文；发送给 Google 的字符仍计入上限。",
+    "provider": "服务商",
+    "source": "原文语言",
+    "target": "目标语言",
+    "text": "文本",
+    "textHint": "每行一句，最多 {lines, number} 行、{chars, number} 个字符。",
+    "run": "试译",
+    "cost": "{characters} 个字符 · {millis} 毫秒",
+    "noProvider": "请先保存密钥再试。"
   }
 }

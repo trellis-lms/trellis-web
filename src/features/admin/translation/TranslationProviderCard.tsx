@@ -5,10 +5,12 @@ import { Badge, type BadgeVariant } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
 import { Switch } from "@astryxdesign/core/Switch";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import {
   GEMINI_TERMS_URL,
+  TRANSLATION_LIMIT_MAXIMA,
   TRANSLATION_PROVIDER_KEY_PAGES,
   TRANSLATION_PROVIDER_NAMES,
   TRANSLATION_PROVIDER_STATES,
@@ -24,7 +26,8 @@ import {
   translationProviderState,
   translationTestErrorKey,
 } from "@/entities/adminTranslation/translationProviders.utils";
-import { formatDateTime, formatNumber } from "@/shared/lib/format";
+import type { Locale } from "@/i18n/routing";
+import { DATE_STYLES, dayKey, formatDateTime, formatNumber, formatTime } from "@/shared/lib/format";
 import { ArrowDown, ArrowUp, ExternalLink } from "@/ui/icons/lucide";
 
 const STATE_VARIANTS: Record<TranslationProviderState, BadgeVariant> = {
@@ -32,6 +35,10 @@ const STATE_VARIANTS: Record<TranslationProviderState, BadgeVariant> = {
   [TRANSLATION_PROVIDER_STATES.OFF]: "neutral",
   [TRANSLATION_PROVIDER_STATES.NO_KEY]: "neutral",
   [TRANSLATION_PROVIDER_STATES.REJECTED]: "error",
+  [TRANSLATION_PROVIDER_STATES.RATE_LIMITED]: "warning",
+  [TRANSLATION_PROVIDER_STATES.NO_CREDIT]: "error",
+  [TRANSLATION_PROVIDER_STATES.OVERLOADED]: "warning",
+  [TRANSLATION_PROVIDER_STATES.CAP_REACHED]: "error",
 };
 const LINK_CLASSES = "inline-flex items-center gap-1 text-sm font-medium text-fg-brand underline";
 
@@ -48,6 +55,13 @@ export type TranslationProviderCardProps = {
   onRemoveKey: () => void;
 };
 
+/** The hour alone while it happened today, which is what the reader compares with the clock. */
+function since(at: string, locale: Locale): string {
+  return dayKey(at) === dayKey(new Date().toISOString())
+    ? formatTime(at, locale)
+    : formatDateTime(at, locale, DATE_STYLES.SHORT);
+}
+
 /** One AI account: its key, its model, whether and when it is used, and a way to try it. */
 export function TranslationProviderCard({
   status,
@@ -61,7 +75,7 @@ export function TranslationProviderCard({
   onRemoveKey,
 }: TranslationProviderCardProps) {
   const t = useTranslations("adminTranslation.provider");
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const test = useTestTranslationProvider();
   const name = TRANSLATION_PROVIDER_NAMES[status.id];
   const state = translationProviderState(status, setting.enabled);
@@ -74,7 +88,10 @@ export function TranslationProviderCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold">{name}</h3>
-            <Badge variant={STATE_VARIANTS[state]} label={t(`states.${state}`)} />
+            <Badge
+              variant={STATE_VARIANTS[state]}
+              label={t(`states.${state}`, { time: status.limit ? since(status.limit.since, locale) : "" })}
+            />
           </div>
           <p className="mt-1 text-xs text-fg-muted">{t("order", { position, total })}</p>
         </div>
@@ -172,6 +189,33 @@ export function TranslationProviderCard({
         onChange={(model: string) => onChange({ ...setting, model })}
       />
 
+      {status.characters && setting.monthlyCharLimit !== undefined ? (
+        <div className="flex min-w-0 flex-col gap-2">
+          <NumberInput
+            label={t("characterLimit")}
+            description={t("characterLimitHint")}
+            value={setting.monthlyCharLimit}
+            min={0}
+            max={TRANSLATION_LIMIT_MAXIMA.MONTHLY_CHARS}
+            isIntegerOnly
+            isWheelEnabled={false}
+            width="100%"
+            onChange={(monthlyCharLimit: number) => onChange({ ...setting, monthlyCharLimit })}
+          />
+          <p className="text-sm">
+            {t("characters", {
+              used: formatNumber(status.characters.used, locale),
+              limit: formatNumber(setting.monthlyCharLimit, locale),
+            })}
+            {status.characters.reserved > 0 ? (
+              <span className="block text-xs text-fg-muted">
+                {t("charactersReserved", { reserved: formatNumber(status.characters.reserved, locale) })}
+              </span>
+            ) : null}
+          </p>
+        </div>
+      ) : null}
+
       {canManageKey && (status.saved || !status.needsKey) ? (
         <div className="flex min-w-0 flex-col items-start gap-2">
           <Button
@@ -189,12 +233,14 @@ export function TranslationProviderCard({
         </div>
       ) : null}
 
-      <p className="text-xs text-fg-muted">
-        {t("tokens", {
-          input: formatNumber(status.inputTokensToday, locale),
-          output: formatNumber(status.outputTokensToday, locale),
-        })}
-      </p>
+      {status.characters ? null : (
+        <p className="text-xs text-fg-muted">
+          {t("tokens", {
+            input: formatNumber(status.inputTokensToday, locale),
+            output: formatNumber(status.outputTokensToday, locale),
+          })}
+        </p>
+      )}
     </li>
   );
 }

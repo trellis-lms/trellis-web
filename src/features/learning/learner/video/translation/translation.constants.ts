@@ -42,6 +42,12 @@ export const TRANSLATION_STATUSES = {
   READY: "ready",
   FAILED: "failed",
 } as const;
+/** The browser's translator gave up on a language pair, so the server takes over where allowed. */
+export const DEVICE_FAILURES: readonly string[] = [
+  TRANSLATION_STATUSES.UNAVAILABLE,
+  TRANSLATION_STATUSES.FAILED,
+  TRANSLATION_STATUSES.NO_ANSWER,
+];
 export type TranslationStatus = (typeof TRANSLATION_STATUSES)[keyof typeof TRANSLATION_STATUSES];
 
 export function machineTranslationId(target: string): string {

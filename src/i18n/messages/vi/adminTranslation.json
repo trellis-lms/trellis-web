@@ -12,7 +12,11 @@
       "active": "Đang dùng",
       "off": "Đang tắt",
       "noKey": "Chưa có khóa",
-      "rejected": "Khóa bị từ chối"
+      "rejected": "Khóa bị từ chối",
+      "rateLimited": "Đã hết lượt từ {time}",
+      "noCredit": "Hết tiền từ {time}",
+      "overloaded": "Đang quá tải từ {time}",
+      "capReached": "Đã dùng hết giới hạn tháng này"
     },
     "order": "Thứ tự {position}/{total}",
     "moveUp": "Đưa {name} lên",
@@ -42,15 +46,22 @@
       "QUOTA_EXHAUSTED": "Tài khoản hết tiền hoặc vượt hạn mức.",
       "MODEL_UNKNOWN": "Nhà cung cấp không có mô hình tên này.",
       "UNREACHABLE": "Không kết nối được tới nhà cung cấp. Thử lại sau.",
-      "FAILED": "Nhà cung cấp trả về lỗi. Thử lại sau."
+      "FAILED": "Nhà cung cấp trả về lỗi. Thử lại sau.",
+      "CAP_REACHED": "Giới hạn ký tự tháng này không còn đủ."
     },
     "testErrors": {
       "noKey": "Hãy lưu khóa trước.",
       "tooMany": "Thử quá nhiều lần. Đợi một phút rồi thử lại.",
-      "invalid": "Kiểm tra lại tên mô hình.",
-      "failure": "Chưa thử được. Hãy thử lại."
+      "invalid": "Kiểm tra lại những gì bạn đã nhập rồi thử lại.",
+      "failure": "Chưa thử được. Hãy thử lại.",
+      "model": "Kiểm tra lại tên mô hình.",
+      "tooLong": "Dài quá: tối đa {lines, number} dòng và {chars, number} ký tự."
     },
-    "tokens": "Token hôm nay: {input} gửi đi, {output} nhận về"
+    "tokens": "Token hôm nay: {input} gửi đi, {output} nhận về",
+    "characterLimit": "Giới hạn ký tự mỗi tháng",
+    "characterLimitHint": "Đến mức này thì nhà cung cấp được bỏ qua tới tháng sau (tháng tính theo giờ Thái Bình Dương của Google).",
+    "characters": "Tháng này: {used} / {limit} ký tự",
+    "charactersReserved": "Đang giữ {reserved} ký tự cho yêu cầu chưa xong"
   },
   "key": {
     "enterTitle": "Nhập khóa {name}",
@@ -123,7 +134,39 @@
       "model": "Đổi mô hình của {name}",
       "limits": "Đổi giới hạn",
       "keySaved": "Lưu khóa {name}",
-      "keyRemoved": "Gỡ khóa {name}"
+      "keyRemoved": "Gỡ khóa {name}",
+      "characterLimit": "Đổi giới hạn ký tự của {name}",
+      "routing": "Đổi cách dịch"
     }
+  },
+  "routing": {
+    "title": "Cách dịch",
+    "hint": "Bản dịch đã lưu luôn được dùng trước.",
+    "onDevice": {
+      "label": "Trình duyệt có dịch trên máy",
+      "hint": "Chrome, Edge trên máy tính.",
+      "ON_DEVICE_THEN_SERVER": "Dịch trên máy, không được thì máy chủ",
+      "ON_DEVICE_ONLY": "Chỉ dịch trên máy",
+      "SERVER_ONLY": "Chỉ dịch trên máy chủ"
+    },
+    "otherBrowsers": {
+      "label": "Trình duyệt khác",
+      "hint": "Điện thoại, Safari, Firefox.",
+      "SERVER": "Dịch trên máy chủ",
+      "OFF": "Tắt dịch máy"
+    },
+    "share": "Dùng chung bản dịch của trình duyệt"
+  },
+  "preview": {
+    "title": "Thử dịch",
+    "hint": "Dán vài dòng để xem nhà cung cấp dịch ra sao. Không lưu vào bản dịch của người học; ký tự gửi tới Google vẫn tính vào giới hạn.",
+    "provider": "Nhà cung cấp",
+    "source": "Từ",
+    "target": "Sang",
+    "text": "Văn bản",
+    "textHint": "Mỗi dòng một câu, tối đa {lines, number} dòng và {chars, number} ký tự.",
+    "run": "Dịch thử",
+    "cost": "{characters} ký tự · {millis} ms",
+    "noProvider": "Lưu một khóa trước khi thử."
   }
 }

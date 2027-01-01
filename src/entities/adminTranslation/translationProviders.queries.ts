@@ -1,11 +1,13 @@
 "use client";
 
+import { appConfigKeys } from "@/entities/appConfig/appConfig.queries";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { translationProvidersApi } from "./translationProviders.api";
 import { TRANSLATION_REFRESH_MS } from "./translationProviders.constants";
 import type {
   TranslationKeySave,
   TranslationPolicySave,
+  TranslationPreview,
   TranslationProviderTest,
   TranslationProvidersModel,
 } from "./translationProviders.types";
@@ -48,7 +50,11 @@ export function useSaveTranslationPolicy() {
   const apply = useApplySaved();
   return useMutation({
     mutationFn: (command: TranslationPolicySave) => translationProvidersApi.savePolicy(command),
-    onSuccess: apply,
+    onSuccess: (model) => {
+      apply(model);
+      // The routing reaches browsers through app-config, this tab's included.
+      void queryClient.invalidateQueries({ queryKey: appConfigKeys.all });
+    },
     // A conflict carries what the other admin saved, so the form can offer to load it.
     onError: (cause) => {
       const current = translationConflictCurrent(cause);
@@ -75,5 +81,14 @@ export function useTestTranslationProvider() {
   return useMutation({
     mutationFn: (command: TranslationProviderTest) => translationProvidersApi.test(command),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: translationProvidersKeys.providers() }),
+  });
+}
+
+/** A trial spends characters and may mark or clear the key, so the page state is read again. */
+export function usePreviewTranslation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (command: TranslationPreview) => translationProvidersApi.preview(command),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: translationProvidersKeys.providers() }),
   });
 }

@@ -63,6 +63,7 @@ import { useForgetCaptionRequest } from "../hooks/useCaptionRequest";
 import { useCaptionTracks } from "../hooks/useCaptionTracks";
 import { useStudyShortcuts } from "../hooks/useStudyShortcuts";
 import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslation";
+import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
 import { LOOP_FOREVER, useYouTubePlayer, type PlayerRange } from "../hooks/useYouTubePlayer";
@@ -186,6 +187,8 @@ export function StudyScreen({
     isCaptureTrack,
   });
   const { translations, machineTarget } = translation;
+  const isTranslationOff =
+    translation.capabilities.translation === TRANSLATION_SOURCES.OFF && !translation.isStored;
   // The player pinned over the page on smaller screens; the transcript scrolls its lines below it.
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -476,7 +479,11 @@ export function StudyScreen({
         variant="secondary"
         startIcon={Languages}
         // A choice that can no longer be made reads as none, not as an empty selector.
-        value={translation.isServerUnavailable && !translation.isStored ? NO_TRANSLATION : translationId}
+        value={
+          isTranslationOff || (translation.isServerUnavailable && !translation.isStored)
+            ? NO_TRANSLATION
+            : translationId
+        }
         onChange={(value) => {
           translation.prepareChoice(value);
           setTranslationId(value);
@@ -670,6 +677,7 @@ export function StudyScreen({
                 {translation.isServerUnavailable && !translation.isStored ? (
                   <TranslationUnavailableNotice />
                 ) : null}
+                {isTranslationOff ? <p className="text-xs text-fg-muted">{t("translation.off")}</p> : null}
                 {machineTarget !== undefined && !translation.isStored ? (
                   translation.isOnServer ? (
                     <ServerTranslationStatus
@@ -683,11 +691,7 @@ export function StudyScreen({
                       }}
                     />
                   ) : (
-                    <TranslationStatusLine
-                      translation={translation.machine}
-                      total={segments.length}
-                      onTranslateOnServer={translation.serverInstead}
-                    />
+                    <TranslationStatusLine translation={translation.machine} total={segments.length} />
                   )
                 ) : null}
                 <TabList

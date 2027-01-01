@@ -9,5 +9,10 @@ export async function fetchAppConfig(signal?: AbortSignal) {
   const featureFlags = { ...DEFAULT_FEATURE_FLAGS, ...config.featureFlags };
   writeCachedFlags(featureFlags);
   writeCachedAuthMethods(config.authMethods);
-  return { featureFlags, authMethods: config.authMethods, mailAvailable: config.mailAvailable };
+  return {
+    featureFlags,
+    authMethods: config.authMethods,
+    mailAvailable: config.mailAvailable,
+    translation: config.translation,
+  };
 }

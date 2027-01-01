@@ -403,7 +403,6 @@
     "download": "下载语言包",
     "downloadingLive": "正在下载语言包，下载完成后会显示译文。",
     "retry": "重试",
-    "translateOnServer": "用服务器翻译",
     "dialog": {
       "title": "下载翻译语言包？",
       "body": "Chrome 会下载这组语言的语言包。只需下载一次，语言包保留在此电脑上，之后直接在本机翻译。",
@@ -425,10 +424,10 @@
       }
     },
     "unavailable": {
-      "phoneTitle": "手机上的翻译功能仍在完善中",
-      "browserTitle": "此浏览器上的翻译功能仍在完善中",
+      "title": "暂时无法翻译",
       "text": "暂时无法翻译此视频。为获得最佳体验，请在电脑上用 Chrome 打开 Trellis。你仍可查看原文台词和已保存的译文。"
-    }
+    },
+    "off": "此浏览器已关闭机器翻译。"
   },
   "saved": {
     "lessonLabel": "由你保存的句子组成的课程",

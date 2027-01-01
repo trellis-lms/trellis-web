@@ -10,6 +10,7 @@ import { toTranslationHistoryPage, toTranslationProvidersModel } from "./transla
 import type {
   Schemas,
   TranslationPolicySave,
+  TranslationPreview,
   TranslationProviderId,
   TranslationProviderTest,
 } from "./translationProviders.types";
@@ -26,6 +27,7 @@ function toProviderRequests(
     provider: TRANSLATION_PROVIDER_CODES[setting.id],
     enabled: setting.enabled,
     model: setting.model.trim(),
+    monthlyCharLimit: setting.monthlyCharLimit,
   }));
   for (const { position, setting } of unknownSettings) requests.splice(position, 0, setting);
   return requests;
@@ -37,13 +39,20 @@ export const translationProvidersApi = {
       await get<Schemas["TranslationProvidersView"]>(TRANSLATION_API.ROOT, { signal }),
     ),
 
-  savePolicy: async ({ expectedVersion, settings, unknownSettings, limits }: TranslationPolicySave) =>
+  savePolicy: async ({
+    expectedVersion,
+    settings,
+    unknownSettings,
+    limits,
+    routing,
+  }: TranslationPolicySave) =>
     toTranslationProvidersModel(
       await put<Schemas["TranslationProvidersView"]>(
         TRANSLATION_API.ROOT,
         {
           providers: toProviderRequests(settings, unknownSettings),
           ...limits,
+          routing,
         } satisfies Schemas["SaveTranslationProvidersRequest"],
         { headers: { [HTTP_HEADERS.IF_MATCH]: `"${expectedVersion}"` } },
       ),
@@ -67,6 +76,13 @@ export const translationProvidersApi = {
     post<Schemas["TranslationProviderTestView"]>(
       TRANSLATION_API.TEST,
       { model: model.trim() || undefined } satisfies Schemas["TestTranslationProviderRequest"],
+      providerParams(provider),
+    ),
+
+  preview: ({ provider, model, ...text }: TranslationPreview) =>
+    post<Schemas["TranslationPreviewView"]>(
+      TRANSLATION_API.PREVIEW,
+      { ...text, model: model.trim() || undefined } satisfies Schemas["PreviewTranslationRequest"],
       providerParams(provider),
     ),
 

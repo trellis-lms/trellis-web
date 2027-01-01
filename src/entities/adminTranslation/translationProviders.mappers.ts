@@ -23,12 +23,23 @@ export function toTranslationProvidersModel(
   const known = items.flatMap(({ item, id }) => (id ? [{ item, id }] : []));
   return {
     version: view.version,
-    settings: known.map(({ item, id }) => ({ id, enabled: item.enabled, model: item.model })),
+    settings: known.map(({ item, id }) => ({
+      id,
+      enabled: item.enabled,
+      model: item.model,
+      // The server sends null, not nothing, for a provider billed by tokens.
+      monthlyCharLimit: item.monthlyCharLimit ?? undefined,
+    })),
     unknownSettings: items
       .filter(({ id }) => !id)
       .map(({ item, position }) => ({
         position,
-        setting: { provider: item.provider, enabled: item.enabled, model: item.model },
+        setting: {
+          provider: item.provider,
+          enabled: item.enabled,
+          model: item.model,
+          monthlyCharLimit: item.monthlyCharLimit ?? undefined,
+        },
       })),
     providers: known.map(({ item, id }) => ({
       id,
@@ -40,14 +51,24 @@ export function toTranslationProvidersModel(
           ? { lastFour: item.lastFour, by: item.savedBy ?? null, at: item.savedAt }
           : null,
       isRejected: item.rejected,
+      limit: item.limit && item.limitedAt ? { kind: item.limit, since: item.limitedAt } : null,
       inputTokensToday: item.inputTokensToday,
       outputTokensToday: item.outputTokensToday,
+      characters:
+        typeof item.monthlyCharLimit !== "number"
+          ? null
+          : {
+              used: item.charactersThisMonth,
+              reserved: item.charactersReserved,
+              isCapReached: item.capReached,
+            },
     })),
     limits: {
       dailyRequestsPerUser: view.dailyRequestsPerUser,
       dailyRequestsTotal: view.dailyRequestsTotal,
       maxTranscriptChars: view.maxTranscriptChars,
     },
+    routing: view.routing,
     requestsToday: view.requestsToday,
     isAvailable: view.available,
   };
