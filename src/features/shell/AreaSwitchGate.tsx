@@ -2,11 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useAreaSwitches } from "@/entities/appConfig/appConfig.queries";
 import { usePathname } from "@/i18n/navigation";
 import { switchesOfPath } from "@/shared/navigation/appAreas.utils";
+import { AreaSkeleton } from "./AreaSkeleton";
 
 // Only a switched-off area shows it, so no other page carries its code.
 const AreaClosed = dynamic(() => import("./AreaClosed").then((module) => module.AreaClosed));
@@ -19,7 +18,6 @@ const AreaClosed = dynamic(() => import("./AreaClosed").then((module) => module.
  */
 export function AreaSwitchGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const t = useTranslations("shell.closed");
   const { closed, isAnswered } = useAreaSwitches();
   const switches = switchesOfPath(pathname);
   const off = switches.find((area) => closed.has(area));
@@ -30,10 +28,5 @@ export function AreaSwitchGate({ children }: { children: ReactNode }) {
 
   if (isOpenable || (opened.pathname === pathname && opened.isOpen)) return children;
   if (off) return <AreaClosed area={off} />;
-  return (
-    <div role="status" aria-label={t("loading")} className="flex w-full min-w-0 flex-col gap-4 p-6">
-      <Skeleton height={64} />
-      <Skeleton height={240} />
-    </div>
-  );
+  return <AreaSkeleton className="p-6" />;
 }

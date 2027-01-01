@@ -7,6 +7,7 @@
   "guide": "使用指南",
   "signOut": "退出登录",
   "currentArea": "当前模式",
+  "switchingTo": "正在切换到{area}",
   "areas": {
     "learner": "学习",
     "instructor": "教学",

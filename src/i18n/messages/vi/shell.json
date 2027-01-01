@@ -7,6 +7,7 @@
   "guide": "Hướng dẫn",
   "signOut": "Đăng xuất",
   "currentArea": "Chế độ hiện tại",
+  "switchingTo": "Đang chuyển sang {area}",
   "areas": {
     "learner": "Học",
     "instructor": "Dạy",
