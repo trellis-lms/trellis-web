@@ -13,11 +13,25 @@ import { useInstructorPreview } from "../../shared/preview/InstructorPreviewCont
 import { IMPORT_SOURCES, IMPORT_STEPS, useVideoImport, videoImport } from "../import/videoImport.store";
 import { AddVideoPanel } from "./AddVideoPanel";
 import { NewLessonFrame } from "./NewLessonFrame";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // Only shown once an import is running, so the first paint of the form does not carry it.
-const ImportProgress = dynamic(() => import("./ImportProgress").then((m) => m.ImportProgress));
+const ImportProgress = dynamic(() => import("./ImportProgress").then((m) => m.ImportProgress), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 
-const LibraryShelf = dynamic(() => import("./LibraryShelf").then((m) => m.LibraryShelf));
+const LibraryShelf = dynamic(() => import("./LibraryShelf").then((m) => m.LibraryShelf), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 
 /** Bring a video in: paste a link, drop a file, or pick one whose captions are already here. */
 export function NewVideoLessonPage() {

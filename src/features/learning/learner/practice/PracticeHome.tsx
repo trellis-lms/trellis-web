@@ -8,7 +8,6 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useReviewProgress } from "@/entities/learning/review/review.queries";
 import { usePracticeSets, usePracticeSummary } from "@/entities/learning/selfStudy/selfStudy.queries";
@@ -25,6 +24,9 @@ import { formatTimeAgo } from "@/shared/lib/format";
 import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronRight, CircleCheck, Flame, NotebookPen, Plus, Trophy } from "@/ui/icons/lucide";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { RowsSkeleton } from "@/ui/loading/SkeletonBlocks";
+import { OverviewSkeleton } from "@/ui/loading/SkeletonShapes";
 
 /** Shown for a figure that could not be read. */
 const NO_VALUE = "—";
@@ -32,13 +34,12 @@ const NO_VALUE = "—";
 // Replaying released papers brings the game code; it loads after the student's own list.
 const ReplayExams = dynamic(() => import("./ReplayExams").then((mod) => mod.ReplayExams), {
   ssr: false,
-  loading: () => <ReplaySkeleton />,
+  loading: () => (
+    <LoadingRegion>
+      <RowsSkeleton count={2} />
+    </LoadingRegion>
+  ),
 });
-
-function ReplaySkeleton() {
-  const t = useTranslations("selfStudy");
-  return <Skeleton className="h-48 w-full rounded-card" aria-label={t("loading")} />;
-}
 
 /**
  * The student's own question sets, the one practised last first, with what each one stands at;
@@ -82,7 +83,12 @@ export function PracticeHome() {
 
   let body;
   if (summary.isError) body = failure(summary.error, () => void summary.refetch());
-  else if (!summary.data) body = <Skeleton className="h-72 w-full rounded-card" aria-label={t("loading")} />;
+  else if (!summary.data)
+    body = (
+      <LoadingRegion>
+        <OverviewSkeleton />
+      </LoadingRegion>
+    );
   else if (!summary.data.sets)
     body = (
       <EmptyState
@@ -119,7 +125,12 @@ export function PracticeHome() {
     const shownStats = stats.filter((stat) => isStudyOpen || stat.key !== "streak");
     let list;
     if (sets.isError) list = failure(sets.error, () => void sets.refetch());
-    else if (!pager.items) list = <Skeleton className="h-48 w-full rounded-card" aria-label={t("loading")} />;
+    else if (!pager.items)
+      list = (
+        <LoadingRegion>
+          <RowsSkeleton count={3} />
+        </LoadingRegion>
+      );
     else if (!pager.items.length) list = <EmptyState title={t("noMatch")} description={t("noMatchNote")} />;
     else
       list = (

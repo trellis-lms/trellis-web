@@ -16,8 +16,9 @@ import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 
-const ResultMistakesNote = dynamic(() =>
-  import("../../mistakes/ResultMistakesNote").then((module) => module.ResultMistakesNote),
+const ResultMistakesNote = dynamic(
+  () => import("../../mistakes/ResultMistakesNote").then((module) => module.ResultMistakesNote),
+  { loading: () => null },
 );
 
 /** One handed-in paper as the server lets its student read it now: waiting, or the parts that are open. */

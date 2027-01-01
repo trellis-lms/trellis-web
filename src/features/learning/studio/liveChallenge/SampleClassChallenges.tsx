@@ -13,8 +13,9 @@ import { ClassChallenges } from "./ClassChallenges";
 import type { CreateChallenge } from "./CreateChallengeDialog";
 
 // Most visits to a class only read, so the form loads when it is opened.
-const CreateChallengeDialog = dynamic(() =>
-  import("./CreateChallengeDialog").then((module) => module.CreateChallengeDialog),
+const CreateChallengeDialog = dynamic(
+  () => import("./CreateChallengeDialog").then((module) => module.CreateChallengeDialog),
+  { loading: () => null },
 );
 
 const ROOM_ID_PREFIX = "live-";

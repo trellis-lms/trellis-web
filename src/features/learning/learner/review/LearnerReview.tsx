@@ -5,19 +5,24 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useHasReviewed } from "@/features/learning/hooks/useHasReviewed";
 import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardingOverlay";
 import { sentenceCardSettings } from "@/entities/learning/review/review.selectors";
 import { ReviewHomeHeader } from "./home/ReviewHomeHeader";
 import { useReviewLearner } from "./shared/useReviewLearner";
 import { useReviewSettingsDialog } from "./shared/useReviewSettingsDialog";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { OverviewSkeleton } from "@/ui/loading/SkeletonShapes";
 
 // This route sits close to its size budget, so only the header loads with it. Today, the tabs and
 // everything under them are one chunk that loads next; the guide is another.
 const ReviewHomeBody = dynamic(() => import("./home/ReviewHomeBody").then((mod) => mod.ReviewHomeBody), {
   ssr: false,
-  loading: () => <BodySkeleton />,
+  loading: () => (
+    <LoadingRegion>
+      <OverviewSkeleton />
+    </LoadingRegion>
+  ),
 });
 const ReviewGuide = dynamic(() => import("./home/ReviewGuide").then((mod) => mod.ReviewGuide), {
   ssr: false,
@@ -27,11 +32,6 @@ const ReviewSettingsDialog = dynamic(
   () => import("./home/ReviewSettingsDialog").then((mod) => mod.ReviewSettingsDialog),
   { ssr: false },
 );
-
-function BodySkeleton() {
-  const t = useTranslations("learnerReview");
-  return <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />;
-}
 
 /**
  * Review home: what to do today, how it is going, where the cards come from. No card is answered here;

@@ -18,7 +18,9 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
 // The drawer stays out of the public pages' first load until somebody asks for it.
-const MenuDrawer = dynamic(() => import("@/ui/layout/MenuDrawer").then((module) => module.MenuDrawer));
+const MenuDrawer = dynamic(() => import("@/ui/layout/MenuDrawer").then((module) => module.MenuDrawer), {
+  loading: () => null,
+});
 const SITE_MENU_ID = "site-menu";
 
 /*

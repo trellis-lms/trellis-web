@@ -47,11 +47,20 @@ import { ClassArenaGame } from "./ClassArenaGame";
 import { BACKDROPS, GameBackdrop } from "@/features/learning/shared/games/GameBackdrop";
 import { GameProgressStrip, PlayerBanner } from "./GameProgressBar";
 import { SpacedReviewGame } from "./SpacedReviewGame";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // The race and its motion library load when the teacher opens it, not with the exam builder.
 const TimeAttackGame = dynamic(
   () => import("@/features/learning/shared/games/TimeAttackGame").then((mod) => mod.TimeAttackGame),
-  { ssr: false },
+  {
+    ssr: false,
+    loading: () => (
+      <LoadingRegion>
+        <BlockSkeleton className="h-64" />
+      </LoadingRegion>
+    ),
+  },
 );
 
 /** Each game owns one colour, used for its art, border, facts and button. */

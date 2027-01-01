@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Link } from "@/i18n/navigation";
 import { VideoThumbnail } from "./VideoThumbnail";
 
@@ -51,19 +50,6 @@ export function VideoCard({
         </span>
       </Link>
       {action}
-    </div>
-  );
-}
-
-/** The shape of a card while its video is read. */
-export function VideoCardSkeleton() {
-  return (
-    <div className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface">
-      <Skeleton className="aspect-video w-full" />
-      <div className="flex flex-col gap-2 p-3">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-3 w-2/3" />
-      </div>
     </div>
   );
 }

@@ -3,7 +3,13 @@
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useIsRouteOpen } from "@/entities/appConfig/appConfig.queries";
 import { useCallback } from "react";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useMe } from "@/entities/auth/auth.queries";
 import {
   reviewApi,
@@ -154,6 +160,7 @@ export function useReviewCards(query: Omit<CardListQuery, "after">) {
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     enabled: Boolean(userId),
+    placeholderData: keepPreviousData,
   });
 }
 

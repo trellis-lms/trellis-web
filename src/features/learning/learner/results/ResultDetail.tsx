@@ -14,13 +14,28 @@ import { useOptionalAssessmentRuntime } from "@/features/learning/shared/assessm
 import { ReturnButton } from "@/features/learning/shared/navigation/ReturnButton";
 import { TrailName } from "@/shared/navigation/TrailName";
 import { ResultWaiting } from "@/features/learning/shared/attempt/ResultWaiting";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // Only a released result or a retaken round shows these, so their code is fetched only then.
-const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown));
-const ResultMistakesNote = dynamic(() =>
-  import("../mistakes/ResultMistakesNote").then((m) => m.ResultMistakesNote),
+const ResultBreakdown = dynamic(() => import("./ResultBreakdown").then((m) => m.ResultBreakdown), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
+const ResultMistakesNote = dynamic(
+  () => import("../mistakes/ResultMistakesNote").then((m) => m.ResultMistakesNote),
+  { loading: () => null },
 );
-const ReleasedAttempts = dynamic(() => import("./ReleasedAttempts").then((m) => m.ReleasedAttempts));
+const ReleasedAttempts = dynamic(() => import("./ReleasedAttempts").then((m) => m.ReleasedAttempts), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 
 /**
  * One hand-in. Only this student's own attempts are in the runtime, so another student's id is "not

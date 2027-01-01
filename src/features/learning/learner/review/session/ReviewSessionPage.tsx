@@ -4,7 +4,6 @@ import { Suspense, use } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { reviewDecks } from "@/entities/learning/review/review.stats";
 import { isWordTopic } from "@/entities/learning/review/review.topics";
 import { getScheduler, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
@@ -22,15 +21,15 @@ import { useDeckLabel } from "../shared/useDeckLabel";
 import { lessonHref } from "../shared/lessonHref";
 import { SessionBoard } from "./SessionBoard";
 import { useReviewSession } from "./useReviewSession";
+import { ReviewSessionLoading } from "../ReviewSessionLoading";
 
 /**
  * The review session: one card at a time, the answer on Space, the rating on
  * 1–4, the last answer back on Z. The scheduler loads with this page only.
  */
 export function ReviewSessionPage() {
-  const t = useTranslations("learnerReview.session");
   return (
-    <Suspense fallback={<Skeleton className="m-4 h-96 rounded-card" aria-label={t("loading")} />}>
+    <Suspense fallback={<ReviewSessionLoading />}>
       <SessionLoader />
     </Suspense>
   );

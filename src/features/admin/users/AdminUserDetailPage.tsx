@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
 import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan, useMe } from "@/entities/auth/auth.queries";
@@ -36,6 +35,8 @@ import { DeleteUserDialog } from "./DeleteUserDialog";
 import { EditUserDialog } from "./EditUserDialog";
 import { useAccountActions } from "./useAccountActions";
 import { TrailName } from "@/shared/navigation/TrailName";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { DetailSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const TABS = { OVERVIEW: "overview", ACCESS: "access", SESSIONS: "sessions" } as const;
 type Tab = (typeof TABS)[keyof typeof TABS];
@@ -161,7 +162,11 @@ function UserDetail({ userId }: { userId: string }) {
             </>
           ) : undefined
         }
-        loading={<Skeleton className="h-64 w-full rounded-card" />}
+        loading={
+          <LoadingRegion>
+            <DetailSkeleton />
+          </LoadingRegion>
+        }
         error={
           <>
             <BackLink />

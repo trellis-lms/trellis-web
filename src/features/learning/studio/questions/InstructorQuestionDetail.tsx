@@ -25,8 +25,9 @@ import { useInstructorPreview } from "../shared/preview/InstructorPreviewContext
 import { QuestionAuthoringForm } from "@/features/learning/shared/content/QuestionAuthoringForm";
 import { QuestionPayloadView } from "@/features/learning/shared/content/QuestionPayloadView";
 import { TrailName } from "@/shared/navigation/TrailName";
-const ActionDialog = dynamic(() =>
-  import("./QuestionActionDialog").then((module) => module.QuestionActionDialog),
+const ActionDialog = dynamic(
+  () => import("./QuestionActionDialog").then((module) => module.QuestionActionDialog),
+  { loading: () => null },
 );
 export function InstructorQuestionDetail({ questionId }: { questionId: string }) {
   const t = useTranslations("instructor.questions");

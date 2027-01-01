@@ -6,10 +6,19 @@ import type { Locale } from "@/i18n/routing";
 import { formatDateTime } from "@/shared/lib/format";
 import { LiveRoundParticipants } from "./LiveRoundParticipants";
 import { useAudienceLabel } from "./useAudienceLabel";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { RowsSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // Only a timed round locks devices, so the section loads for those.
-const RoundDevices = dynamic(() =>
-  import("@/features/examDevices/shared/RoundDevices").then((module) => module.RoundDevices),
+const RoundDevices = dynamic(
+  () => import("@/features/examDevices/shared/RoundDevices").then((module) => module.RoundDevices),
+  {
+    loading: () => (
+      <LoadingRegion>
+        <RowsSkeleton count={2} />
+      </LoadingRegion>
+    ),
+  },
 );
 
 /** The round's facts and the students it reaches. */

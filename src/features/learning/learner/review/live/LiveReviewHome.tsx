@@ -7,7 +7,6 @@ import { useHadOnboardingOverlay } from "@/features/onboarding/hooks/useOnboardi
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { DEFAULT_ANSWER_SECONDS, FORECAST_DAYS } from "@/entities/learning/review/review.constants";
 import {
   toBuckets,
@@ -36,6 +35,8 @@ import { ReviewHomeHeader } from "../home/ReviewHomeHeader";
 import { ReviewHomeLayout } from "../home/ReviewHomeLayout";
 import { useReviewSettingsDialog } from "../shared/useReviewSettingsDialog";
 import { LiveReviewCalendar } from "./LiveReviewCalendar";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { OverviewSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const ReviewGuide = dynamic(() => import("../home/ReviewGuide").then((mod) => mod.ReviewGuide), {
   ssr: false,
@@ -107,7 +108,11 @@ export function LiveReviewHome() {
       />
     );
   } else if (!queue.data || !totals.data || !decks.data || !forecast.data || isProgressAwaited) {
-    body = <Skeleton className="h-96 w-full rounded-card" aria-label={t("loading")} />;
+    body = (
+      <LoadingRegion>
+        <OverviewSkeleton />
+      </LoadingRegion>
+    );
   } else if (!total) {
     body = <ReviewGuideEmpty />;
   } else {

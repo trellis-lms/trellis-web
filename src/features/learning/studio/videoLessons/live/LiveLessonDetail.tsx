@@ -12,8 +12,9 @@ import { LessonQueryState } from "./LessonQueryState";
 import { LiveAssignmentReport } from "./LiveAssignmentReport";
 
 // Loaded on its own so pages that never need it stay light.
-const LiveAssignDialog = dynamic(() =>
-  import("./LiveAssignDialog").then((module) => module.LiveAssignDialog),
+const LiveAssignDialog = dynamic(
+  () => import("./LiveAssignDialog").then((module) => module.LiveAssignDialog),
+  { loading: () => null },
 );
 
 type Props = {

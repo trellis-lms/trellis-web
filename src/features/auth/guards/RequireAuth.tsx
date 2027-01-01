@@ -14,14 +14,20 @@ import { screenStateOf } from "@/shared/lib/screenState";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { CONTAINER_WIDTHS } from "@/ui/layout/Container";
 import { PageShell, SCREEN_STATES } from "@/ui/layout/PageShell";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 /**
  * Client-side gate for signed-in areas. UX only: `src/proxy.ts` already redirects a request with
  * no valid session cookie before anything renders, and the backend authorizes every request. This
  * covers a session that ends while the page is open.
  */
-export function RequireAuth({ children }: { children: ReactNode }) {
+export function RequireAuth({
+  children,
+  fallback,
+}: {
+  children: ReactNode;
+  /** What stands here until the account is read; a Server Component, so its shape adds no script. */
+  fallback: ReactNode;
+}) {
   const t = useTranslations();
   const { signedIn, hydrated } = useSession();
   const me = useMe();
@@ -41,7 +47,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (state === SCREEN_STATES.READY && me.data)
     // Keyed by account, so screen state of one user is never carried over to the next.
     return (
-      <AccountBoundary key={me.data.id} user={me.data}>
+      <AccountBoundary key={me.data.id} user={me.data} fallback={fallback}>
         {children}
       </AccountBoundary>
     );
@@ -51,7 +57,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
       <PageShell
         width={CONTAINER_WIDTHS.DEFAULT}
         state={state}
-        loading={<Skeleton className="h-40 w-full rounded-card" />}
+        loading={fallback}
         error={
           <ErrorState
             title={t("common.states.errorTitle")}
@@ -65,7 +71,15 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   );
 }
 
-function AccountBoundary({ user, children }: { user: AuthUser; children: ReactNode }) {
+function AccountBoundary({
+  user,
+  children,
+  fallback,
+}: {
+  user: AuthUser;
+  children: ReactNode;
+  fallback: ReactNode;
+}) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let active = true;
@@ -77,9 +91,5 @@ function AccountBoundary({ user, children }: { user: AuthUser; children: ReactNo
     };
   }, [user.id]);
 
-  return ready ? (
-    <AuthenticatedUserProvider user={user}>{children}</AuthenticatedUserProvider>
-  ) : (
-    <Skeleton className="h-40 w-full rounded-card" />
-  );
+  return ready ? <AuthenticatedUserProvider user={user}>{children}</AuthenticatedUserProvider> : fallback;
 }

@@ -20,10 +20,17 @@ import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { Gamepad2, ListChecks, Trophy } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // A game and its motion library load when a student opens a paper, not with the list.
 const ReviewGamePanel = dynamic(() => import("./ReviewGamePanel").then((mod) => mod.ReviewGamePanel), {
   ssr: false,
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-64" />
+    </LoadingRegion>
+  ),
 });
 
 const SKELETON_HEIGHT = 208;

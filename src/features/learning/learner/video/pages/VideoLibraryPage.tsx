@@ -9,7 +9,6 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { getApiErrorMessage } from "@/shared/api/errors";
@@ -72,11 +71,14 @@ import { ShowcaseSceneProvider } from "@/features/video-study/shared/studyDemo.s
 import { rememberUploadedCaptions } from "../shared/uploadedCaptions";
 import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { CursorPager } from "@/shared/pagination/CursorPager";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { VideoGridSkeleton } from "@/ui/loading/SkeletonShapes";
 
 // Below the fold, so it is not part of what the page downloads first.
-const FromLibrary = dynamic(() => import("../components/FromLibrary").then((module) => module.FromLibrary));
+const FromLibrary = dynamic(() => import("../components/FromLibrary").then((module) => module.FromLibrary), {
+  loading: () => null,
+});
 
-const RECENT_SKELETON_COUNT = 4;
 const TINT_VARIANTS = { SHADOWING: "amber", DICTATION: "mint", WORDS: "rose" } as const;
 const HIGHLIGHTS = ["transcript", "shadowing", "dictation"] as const;
 
@@ -442,7 +444,11 @@ export function VideoLibraryPage() {
               </p>
             ) : null}
           </div>
-          {recentState === SCREEN_STATES.LOADING ? <RecentLoading /> : null}
+          {recentState === SCREEN_STATES.LOADING ? (
+            <LoadingRegion>
+              <VideoGridSkeleton />
+            </LoadingRegion>
+          ) : null}
           {recentState === SCREEN_STATES.ERROR ? (
             <ErrorState
               title={t("recent.errorTitle")}
@@ -526,25 +532,6 @@ export function VideoLibraryPage() {
         </section>
       </div>
     </div>
-  );
-}
-
-/** The shape of the recent-video grid while the first page loads. */
-function RecentLoading() {
-  const t = useTranslations("videoStudy.recent");
-  return (
-    <ul
-      role="status"
-      aria-busy="true"
-      aria-label={t("loading")}
-      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
-      {Array.from({ length: RECENT_SKELETON_COUNT }, (_, index) => (
-        <li key={index}>
-          <Skeleton className="h-72 w-full rounded-card" />
-        </li>
-      ))}
-    </ul>
   );
 }
 

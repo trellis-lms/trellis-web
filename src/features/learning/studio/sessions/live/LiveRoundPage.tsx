@@ -24,7 +24,9 @@ import { RoundStateBadge } from "./RoundStateBadge";
 import { useRoundErrorText } from "./useRoundErrorText";
 
 // Its QR code library is worth loading only when the teacher shares.
-const Share = dynamic(() => import("./LiveRoundShare").then((module) => module.LiveRoundShare));
+const Share = dynamic(() => import("./LiveRoundShare").then((module) => module.LiveRoundShare), {
+  loading: () => null,
+});
 
 /** One round: where it stands, what may be done with it, its students and its settings. */
 export function LiveRoundPage({ roundId, isSettings }: { roundId: string; isSettings: boolean }) {

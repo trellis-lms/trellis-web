@@ -16,8 +16,9 @@ import { GradebookFilterBar } from "./GradebookFilterBar";
 import { GradebookTable } from "./GradebookTable";
 import { useGradebookFilters } from "./useGradebookFilters";
 
-const GradebookExportDialog = dynamic(() =>
-  import("./GradebookExportDialog").then((module) => module.GradebookExportDialog),
+const GradebookExportDialog = dynamic(
+  () => import("./GradebookExportDialog").then((module) => module.GradebookExportDialog),
+  { loading: () => null },
 );
 const PAGE_SIZE = 20;
 

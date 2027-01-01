@@ -52,11 +52,13 @@ const AdminFilterBar = dynamic(
 const NoticeTable = dynamic(() => import("../components/NoticeTable").then((module) => module.NoticeTable), {
   loading: () => <NoticesSkeleton />,
 });
-const NoticeConfirmDialog = dynamic(() =>
-  import("../components/NoticeConfirmDialog").then((module) => module.NoticeConfirmDialog),
+const NoticeConfirmDialog = dynamic(
+  () => import("../components/NoticeConfirmDialog").then((module) => module.NoticeConfirmDialog),
+  { loading: () => null },
 );
-const NoticeComposeDialog = dynamic(() =>
-  import("../components/NoticeComposeDialog").then((module) => module.NoticeComposeDialog),
+const NoticeComposeDialog = dynamic(
+  () => import("../components/NoticeComposeDialog").then((module) => module.NoticeComposeDialog),
+  { loading: () => null },
 );
 
 type ComposeTarget = { notificationCode?: string };

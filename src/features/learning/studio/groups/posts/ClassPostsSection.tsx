@@ -16,9 +16,17 @@ import { TOAST_TONES } from "@/ui/feedback/ToastCard";
 import { MoreHorizontal, PenLine, Pin, PinOff, Trash2 } from "@/ui/icons/lucide";
 import type { ClassPickerProps } from "./ClassPicker";
 import type { PostActions } from "./classPosts.types";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { BlockSkeleton } from "@/ui/loading/SkeletonBlocks";
 
 // Most visits to a class only read, so the form loads when it is opened.
-const PostComposer = dynamic(() => import("./PostComposer").then((module) => module.PostComposer));
+const PostComposer = dynamic(() => import("./PostComposer").then((module) => module.PostComposer), {
+  loading: () => (
+    <LoadingRegion>
+      <BlockSkeleton className="h-40" />
+    </LoadingRegion>
+  ),
+});
 
 const MENU_ALIGNMENT = "end";
 const NEW_POST = "new";

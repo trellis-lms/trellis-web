@@ -19,7 +19,9 @@ import { copySourceOf } from "./copySource";
 import { ShareExamButton } from "../sharing/ShareExamButton";
 import { PaperQuestionList } from "../detail/PaperQuestionList";
 
-const LiveCopyDialog = dynamic(() => import("./LiveCopyDialog").then((module) => module.LiveCopyDialog));
+const LiveCopyDialog = dynamic(() => import("./LiveCopyDialog").then((module) => module.LiveCopyDialog), {
+  loading: () => null,
+});
 
 /** One exam on the server: its saved versions, the paper of each, revising and copying from it. */
 export function LiveExamDetailPage({ examId }: { examId: string }) {

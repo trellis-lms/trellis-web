@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Switch } from "@astryxdesign/core/Switch";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { AUTH_ERRORS, AUTH_ERROR_MESSAGES, PERMISSIONS } from "@/entities/auth/auth.constants";
@@ -25,6 +24,8 @@ import { SettingsRow } from "@/ui/layout/SettingsRow";
 import { SettingsSaveBar } from "@/ui/layout/SettingsSaveBar";
 import { SettingsSectionHeader } from "@/ui/layout/SettingsSectionHeader";
 import { SignInHistory } from "./SignInHistory";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { FormSkeleton } from "@/ui/loading/SkeletonShapes";
 
 const ERROR_MESSAGES = {
   codeMessages: { ...AUTH_ERROR_MESSAGES, ...AUTH_SETTINGS_ERROR_MESSAGES },
@@ -61,7 +62,9 @@ function SignInSettings() {
           />
         </div>
       ) : (
-        <Skeleton className="h-40 w-full rounded-card" />
+        <LoadingRegion>
+          <FormSkeleton />
+        </LoadingRegion>
       )}
     </div>
   );

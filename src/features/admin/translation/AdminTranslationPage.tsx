@@ -6,7 +6,6 @@ import { AlertDialog } from "@astryxdesign/core/AlertDialog";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   TRANSLATION_ERRORS,
   TRANSLATION_LIMIT_MAXIMA,
@@ -44,6 +43,8 @@ import { TranslationRoutingCard } from "./TranslationRoutingCard";
 import { TranslationHistory } from "./TranslationHistory";
 import { TranslationKeyDialog } from "./TranslationKeyDialog";
 import { TranslationProviderCard } from "./TranslationProviderCard";
+import { LoadingRegion } from "@/shared/loading/LoadingRegion";
+import { FormSkeleton } from "@/ui/loading/SkeletonShapes";
 
 type Draft = {
   version: number;
@@ -76,7 +77,11 @@ function TranslationScreen() {
       description={t("description")}
       // A failed refresh keeps the loaded page, so an unsaved draft survives it.
       state={query.data ? SCREEN_STATES.READY : screenStateOf(query)}
-      loading={<Skeleton className="h-64 w-full rounded-card" />}
+      loading={
+        <LoadingRegion>
+          <FormSkeleton />
+        </LoadingRegion>
+      }
       error={
         <ErrorState
           title={t("load.error")}

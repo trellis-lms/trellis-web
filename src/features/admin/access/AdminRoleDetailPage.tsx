@@ -18,8 +18,9 @@ import { previewCommand } from "../shared/access/adminPreview.commands";
 import { TrailName } from "@/shared/navigation/TrailName";
 
 // Loaded only when someone changes a grant.
-const AccessActionDialog = dynamic(() =>
-  import("../shared/access/AccessActionDialog").then((module) => module.AccessActionDialog),
+const AccessActionDialog = dynamic(
+  () => import("../shared/access/AccessActionDialog").then((module) => module.AccessActionDialog),
+  { loading: () => null },
 );
 
 export function AdminRoleDetailPage({ roleId }: { roleId: string }) {

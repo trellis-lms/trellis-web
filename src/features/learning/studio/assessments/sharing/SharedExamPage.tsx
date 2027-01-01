@@ -20,8 +20,9 @@ import { ArrowLeft, Copy } from "@/ui/icons/lucide";
 import { AccessPathBadges } from "./AccessPathBadges";
 import { SharedExamQuestion } from "./SharedExamQuestion";
 
-const LiveCopyDialog = dynamic(() =>
-  import("../live/LiveCopyDialog").then((module) => module.LiveCopyDialog),
+const LiveCopyDialog = dynamic(
+  () => import("../live/LiveCopyDialog").then((module) => module.LiveCopyDialog),
+  { loading: () => null },
 );
 
 /** An exam someone else owns: what it asks and why the reader can see it, with nothing to change in it. */
