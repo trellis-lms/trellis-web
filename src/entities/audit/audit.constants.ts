@@ -89,7 +89,6 @@ export const AUDIT_ACTION_KEYS = {
   "maintenance.updated": "maintenanceUpdated",
   "identity.login": "login",
   "identity.logout": "logout",
-  "identity.refresh": "sessionRefreshed",
   "identity.session.replaced": "sessionReplaced",
   "identity.session.revoked": "sessionRevoked",
   "identity.sessions.revoked": "sessionsRevoked",
