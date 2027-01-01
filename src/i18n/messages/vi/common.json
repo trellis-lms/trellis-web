@@ -1,7 +1,8 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "Công cụ học tập: học từ video, luyện tập, ôn lại và làm bài thi."
+    "description": "Dán link YouTube để học ngoại ngữ từng câu: phụ đề song ngữ, chép chính tả, lưu từ để ôn. Giáo viên tạo lớp, giao bài và đề thi.",
+    "imageAlt": "Trellis: video có phụ đề song ngữ để học ngoại ngữ từng câu"
   },
   "nav": {
     "label": "Điều hướng chính",

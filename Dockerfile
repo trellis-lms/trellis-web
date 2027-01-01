@@ -10,13 +10,14 @@
 # origin, IdP URL) must be read at runtime on the server instead, or "build once, promote by retag"
 # breaks. The build args below are for values that are the same everywhere.
 #
-# The exception: the Content-Security-Policy is fixed at build time, so the picture storage and live
-# connection origins are build args too, and a shipped image is built for one environment:
+# The exception: the Content-Security-Policy and the public pages are fixed at build time, so the picture
+# storage, live connection and public origins are build args too, and a shipped image is built for one environment:
 #
 #   docker buildx build -t trellis/web:<version> \
 #     --build-arg TRELLIS_RELEASE_BUILD=true \
 #     --build-arg TRELLIS_MEDIA_ORIGINS=https://storage.example.test \
 #     --build-arg TRELLIS_LIVE_ORIGINS=wss://api.example.test \
+#     --build-arg TRELLIS_PUBLIC_ORIGIN=https://app.example.test \
 #     --build-arg NEXT_PUBLIC_OPERATOR_NAME="<who runs it>" \
 #     --build-arg NEXT_PUBLIC_CONTACT_EMAIL=<address people write to> .
 #
@@ -55,11 +56,13 @@ ARG NEXT_PUBLIC_FEATURE_PASSWORD_RECOVERY=true
 ARG TRELLIS_RELEASE_BUILD=false
 ARG TRELLIS_MEDIA_ORIGINS=
 ARG TRELLIS_LIVE_ORIGINS=
+ARG TRELLIS_PUBLIC_ORIGIN=
 ARG NEXT_PUBLIC_OPERATOR_NAME=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ENV TRELLIS_RELEASE_BUILD=${TRELLIS_RELEASE_BUILD} \
     TRELLIS_MEDIA_ORIGINS=${TRELLIS_MEDIA_ORIGINS} \
     TRELLIS_LIVE_ORIGINS=${TRELLIS_LIVE_ORIGINS} \
+    TRELLIS_PUBLIC_ORIGIN=${TRELLIS_PUBLIC_ORIGIN} \
     NEXT_PUBLIC_OPERATOR_NAME="${NEXT_PUBLIC_OPERATOR_NAME}" \
     NEXT_PUBLIC_CONTACT_EMAIL=${NEXT_PUBLIC_CONTACT_EMAIL} \
     NEXT_PUBLIC_MOCK_DOMAINS=${NEXT_PUBLIC_MOCK_DOMAINS} \

@@ -1,7 +1,8 @@
 {
   "metadata": {
     "siteName": "Trellis",
-    "description": "Learning tools: study from video, practise, review and take exams."
+    "description": "Paste a YouTube link and learn a language line by line: bilingual subtitles, dictation, word review. Teachers run classes and exams.",
+    "imageAlt": "Trellis: a video with bilingual subtitles for learning a language line by line"
   },
   "nav": {
     "label": "Main",

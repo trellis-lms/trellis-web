@@ -6,6 +6,8 @@
 const ORIGIN_SCHEMES = {
   TRELLIS_LIVE_ORIGINS: ["wss:", "ws:"],
   TRELLIS_MEDIA_ORIGINS: ["https:", "http:"],
+  // Canonical addresses and link pictures must be absolute, and the public pages are built ahead.
+  TRELLIS_PUBLIC_ORIGIN: ["https:", "http:"],
 } as const;
 
 /** A source with a path only matches that path, so anything but a bare origin is refused. */

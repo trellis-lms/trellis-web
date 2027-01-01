@@ -18,4 +18,7 @@ export const routing = defineRouting({
   defaultLocale: DEFAULT_LOCALE,
   // Every URL carries its locale, so a shared link always opens in the language it was copied from.
   localePrefix: "always",
+  // Page metadata states the other languages, from the configured public address and only on pages
+  // search engines may list; the middleware's Link header did it for every page, from request headers.
+  alternateLinks: false,
 });

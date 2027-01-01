@@ -3,12 +3,16 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { AuthScreen } from "@/features/auth/components/AuthScreen";
 import { ResetPasswordForm } from "@/features/auth/forms/ResetPasswordForm";
+import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { createLocalizedMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
-export const generateMetadata = createLocalizedMetadata("auth.reset.title", { robots: { index: false } });
+export const generateMetadata = createLocalizedMetadata("auth.reset.title", {
+  robots: { index: false },
+  publicPath: AUTH_ROUTES.resetPassword,
+});
 
 export default async function Page({ params }: PageProps) {
   setRequestLocale((await params).locale);
