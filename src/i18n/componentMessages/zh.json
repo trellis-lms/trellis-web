@@ -36,6 +36,8 @@
   "@astryx.multiSelector.selectedCount": "{count, plural, other {已选 # 项}}",
   "@astryx.numberInput.invalidNumber": "数字无效",
   "@astryx.scrollRegion.label": "内容",
+  "@astryx.slider.maximumThumb": "最大值",
+  "@astryx.slider.minimumThumb": "最小值",
   "@astryx.switch.loading": "正在加载",
   "@astryx.table.columnResize.resizeColumn": "调整“{label}”列宽",
   "@astryx.table.columnResize.widthValue": "{width, number} 像素",

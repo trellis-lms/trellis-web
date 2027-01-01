@@ -152,6 +152,16 @@
     "noCaption": "No caption at this moment."
   },
   "controls": {
+    "translation": "Translation",
+    "seek": "Position in the video",
+    "fullscreen": "Fullscreen",
+    "youtubeButtons": "YouTube's buttons",
+    "captionSize": "Caption size",
+    "captionSizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
     "previous": "Previous sentence",
     "previousHint": "Previous sentence (Left arrow)",
     "next": "Next sentence",
@@ -175,7 +185,8 @@
     "bilingual": "Bilingual",
     "autoScroll": "Follow video",
     "shortcuts": "Shortcuts: Space play or pause, Left and Right arrows change sentence, R loops the sentence.",
-    "shortcutsShort": "Space · ← → · R"
+    "shortcutsShort": "Space · ← → · R",
+    "settings": "Settings and stats"
   },
   "study": {
     "credit": "{channel} · {license} · {attribution}",
@@ -193,6 +204,12 @@
       "shadowed": "Shadowed",
       "dictation": "Dictation",
       "words": "Saved words",
+      "time": "Time"
+    },
+    "shortLabels": {
+      "shadowed": "Shadowed",
+      "dictation": "Dictation",
+      "words": "Words",
       "time": "Time"
     },
     "shadowedValue": "{done}/{total}",
@@ -214,7 +231,8 @@
     "emptyTitle": "No captions in this track",
     "emptyDescription": "Choose another language, or upload a caption file from the video page.",
     "saveSentence": "Save sentence",
-    "unsaveSentence": "Saved"
+    "unsaveSentence": "Saved",
+    "backToPlaying": "Back to current line"
   },
   "popover": {
     "noDictionary": "No dictionary yet. Write your own meaning to save with the word.",

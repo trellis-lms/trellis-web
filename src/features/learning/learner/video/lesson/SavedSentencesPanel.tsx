@@ -1,5 +1,8 @@
 "use client";
 
+import { useContext } from "react";
+import { TranslationShownContext } from "../translation/TranslationShown";
+
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -40,6 +43,7 @@ export function SavedSentencesPanel({
   onRemove,
   onAnswered,
 }: SavedSentencesPanelProps) {
+  const showsTranslation = useContext(TranslationShownContext);
   const t = useTranslations("videoStudy.saved");
   const lesson = useMemo(() => buildSentenceLesson(videoId, sentences), [videoId, sentences]);
   const [position, setPosition] = useState(0);
@@ -89,7 +93,7 @@ export function SavedSentencesPanel({
               onClick={() => setPosition(current + 1)}
             />
           </div>
-          {exercise.sentence.translation ? (
+          {showsTranslation && exercise.sentence.translation ? (
             <p className="rounded-card bg-surface-sunken px-3 py-2 text-sm text-fg-muted">
               {exercise.sentence.translation}
             </p>
@@ -125,7 +129,7 @@ export function SavedSentencesPanel({
               </button>
               <span className="min-w-0 text-sm text-fg">
                 {sentence.text}
-                {sentence.translation ? (
+                {showsTranslation && sentence.translation ? (
                   <span className="block text-xs text-fg-muted">{sentence.translation}</span>
                 ) : null}
               </span>

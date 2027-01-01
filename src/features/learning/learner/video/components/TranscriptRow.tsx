@@ -23,6 +23,7 @@ import { MasteryMark } from "../../practice/MasteryMark";
 import { READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
 import { ReadingWord } from "../../practice/pronunciation/ReadingWord";
 import { useReadingStyle } from "../../practice/pronunciation/usePronunciation";
+import { CAPTION_SIZE_CLASSES, type CaptionSize } from "../hooks/useCaptionSize";
 import { formatMs } from "../shared/video.format";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -90,6 +91,7 @@ export type TranscriptRowProps = {
   onToggleSave: ((index: number) => void) | undefined;
   mastery: Mastery | undefined;
   showReadings: boolean;
+  size: CaptionSize;
 };
 
 /**
@@ -115,6 +117,7 @@ export const TranscriptRow = memo(function TranscriptRow({
   onToggleSave,
   mastery,
   showReadings,
+  size,
 }: TranscriptRowProps) {
   const t = useTranslations("videoStudy.transcript");
   const tokens = useMemo(() => tokenizeText(segment.text, language), [segment.text, language]);
@@ -162,8 +165,9 @@ export const TranscriptRow = memo(function TranscriptRow({
       <div className="min-w-0 flex-1">
         <div
           className={cn(
-            "text-base text-fg",
-            showReadings ? `leading-loose ${READING_LINE_CLASSES}` : "leading-7",
+            "text-fg",
+            CAPTION_SIZE_CLASSES[size].line,
+            showReadings && `leading-loose ${READING_LINE_CLASSES}`,
             TEXT_VISIBILITY_CLASSES[visibility],
           )}
         >
@@ -221,7 +225,9 @@ export const TranscriptRow = memo(function TranscriptRow({
           )}
         </div>
         {isBilingual && translation ? (
-          <p className="mt-0.5 text-sm leading-6 text-fg-muted">{translation.text}</p>
+          <p className={cn("mt-0.5 text-fg-muted", CAPTION_SIZE_CLASSES[size].lineTranslation)}>
+            {translation.text}
+          </p>
         ) : null}
       </div>
       <div className={cn("flex items-center gap-1 self-start", showReadings ? "pt-1.5" : null)}>

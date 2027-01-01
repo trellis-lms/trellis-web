@@ -72,6 +72,9 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
         className={cn(
           "flex flex-1 gap-3 bg-canvas p-3",
           isFocus && "lg:h-dvh lg:max-h-dvh lg:flex-none lg:overflow-hidden",
+          // A focus screen may ask to stand still on a phone too; only its own box then scrolls.
+          isFocus &&
+            "has-data-fixed-screen:h-dvh has-data-fixed-screen:max-h-dvh has-data-fixed-screen:flex-none has-data-fixed-screen:overflow-hidden",
         )}
       >
         <AppSidebar

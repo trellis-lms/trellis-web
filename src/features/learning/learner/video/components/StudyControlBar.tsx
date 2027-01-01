@@ -15,6 +15,8 @@ import {
   type SubtitleVisibility,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { ChevronLeft, ChevronRight, Keyboard, Pause, Play, Repeat, X } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
+import { CAPTION_SIZES, type CaptionSize } from "../hooks/useCaptionSize";
 import { formatMs } from "../shared/video.format";
 
 export type AbLoop = { startMs: number | undefined; endMs: number | undefined };
@@ -27,6 +29,7 @@ export type StudyControlBarProps = {
   abLoop: AbLoop;
   positionMs: number;
   visibility: SubtitleVisibility;
+  captionSize: CaptionSize;
   isBilingual: boolean;
   hasTranslation: boolean;
   autoScroll: boolean;
@@ -39,6 +42,7 @@ export type StudyControlBarProps = {
   onSetB: () => void;
   onClearAb: () => void;
   onVisibility: (value: SubtitleVisibility) => void;
+  onCaptionSize: (value: CaptionSize) => void;
   onBilingual: (value: boolean) => void;
   onAutoScroll: (value: boolean) => void;
   /** The switch for readings, where the language has any. */
@@ -47,6 +51,10 @@ export type StudyControlBarProps = {
   note?: string | undefined;
   /** A transcript action (reload) shown with the subtitle settings, on every screen size. */
   transcriptAction?: ReactNode;
+  /** A phone shows play, the sentence steps and speed with the player, so they are not repeated here. */
+  hasOwnTransport?: boolean;
+  /** A phone's button for the translation; it takes the place of the bilingual switch. */
+  translationToggle?: ReactNode;
 };
 
 /** Transport and study controls under the player. Every control has a text or aria label. */
@@ -56,46 +64,48 @@ export function StudyControlBar(props: StudyControlBarProps) {
   const hasAb = abLoop.startMs !== undefined || abLoop.endMs !== undefined;
 
   return (
-    <div className="@container flex flex-col border-t border-border">
+    <div className={cn("@container flex flex-col", !props.hasOwnTransport && "border-t border-border")}>
       {/* Two groups, playing and repeating: one line when the player is wide, one line each when it is not. */}
       <div className="flex flex-col gap-3 px-3 py-3 md:px-4 @2xl:flex-row @2xl:items-center @2xl:justify-between">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <IconButton
-            label={t("previous")}
-            tooltip={t("previousHint")}
-            icon={<Icon icon={ChevronLeft} size="sm" />}
-            variant="ghost"
-            onClick={props.onPrevious}
-          />
-          <Button
-            variant="primary"
-            label={props.isPlaying ? t("pause") : t("play")}
-            icon={<Icon icon={props.isPlaying ? Pause : Play} size="sm" />}
-            isDisabled={!props.isReady}
-            onClick={props.onToggle}
-          />
-          <IconButton
-            label={t("next")}
-            tooltip={t("nextHint")}
-            icon={<Icon icon={ChevronRight} size="sm" />}
-            variant="ghost"
-            onClick={props.onNext}
-          />
-          <span className="px-1.5 font-mono text-sm text-fg-muted tabular-nums">
-            {formatMs(props.positionMs)}
-          </span>
-          <div className="ml-auto @2xl:ml-0">
-            <Selector
-              label={t("speed")}
-              isLabelHidden
-              size="sm"
-              variant="secondary"
-              value={String(props.rate)}
-              onChange={(value) => props.onRate(Number(value))}
-              options={PLAYBACK_RATES.map((rate) => ({ value: String(rate), label: t("rate", { rate }) }))}
+        {props.hasOwnTransport ? null : (
+          <div className="flex min-w-0 items-center gap-1.5">
+            <IconButton
+              label={t("previous")}
+              tooltip={t("previousHint")}
+              icon={<Icon icon={ChevronLeft} size="sm" />}
+              variant="ghost"
+              onClick={props.onPrevious}
             />
+            <Button
+              variant="primary"
+              label={props.isPlaying ? t("pause") : t("play")}
+              icon={<Icon icon={props.isPlaying ? Pause : Play} size="sm" />}
+              isDisabled={!props.isReady}
+              onClick={props.onToggle}
+            />
+            <IconButton
+              label={t("next")}
+              tooltip={t("nextHint")}
+              icon={<Icon icon={ChevronRight} size="sm" />}
+              variant="ghost"
+              onClick={props.onNext}
+            />
+            <span className="px-1.5 font-mono text-sm text-fg-muted tabular-nums">
+              {formatMs(props.positionMs)}
+            </span>
+            <div className="ml-auto @2xl:ml-0">
+              <Selector
+                label={t("speed")}
+                isLabelHidden
+                size="sm"
+                variant="secondary"
+                value={String(props.rate)}
+                onChange={(value) => props.onRate(Number(value))}
+                options={PLAYBACK_RATES.map((rate) => ({ value: String(rate), label: t("rate", { rate }) }))}
+              />
+            </div>
           </div>
-        </div>
+        )}
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <ToggleButton
             size="sm"
@@ -146,13 +156,28 @@ export function StudyControlBar(props: StudyControlBarProps) {
           <SegmentedControlItem value={SUBTITLE_VISIBILITY.HIDDEN} label={t("hide")} />
         </SegmentedControl>
         {props.transcriptAction}
+        <SegmentedControl
+          label={t("captionSize")}
+          size="sm"
+          value={props.captionSize}
+          onChange={(value) => {
+            const next = Object.values(CAPTION_SIZES).find((candidate) => candidate === value);
+            if (next) props.onCaptionSize(next);
+          }}
+        >
+          {Object.values(CAPTION_SIZES).map((size) => (
+            <SegmentedControlItem key={size} value={size} label={t(`captionSizes.${size}`)} />
+          ))}
+        </SegmentedControl>
         <div className="flex min-w-0 basis-full flex-wrap items-center gap-x-5 gap-y-3 @2xl:basis-auto">
-          <Switch
-            label={t("bilingual")}
-            value={props.isBilingual}
-            onChange={props.onBilingual}
-            isDisabled={!props.hasTranslation}
-          />
+          {props.translationToggle ?? (
+            <Switch
+              label={t("bilingual")}
+              value={props.isBilingual}
+              onChange={props.onBilingual}
+              isDisabled={!props.hasTranslation}
+            />
+          )}
           {props.readingsSwitch}
           <Switch label={t("autoScroll")} value={props.autoScroll} onChange={props.onAutoScroll} />
         </div>

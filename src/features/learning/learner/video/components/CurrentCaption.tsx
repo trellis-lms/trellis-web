@@ -7,6 +7,7 @@ import {
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { EyeOff } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
+import { CAPTION_SIZE_CLASSES, type CaptionSize } from "../hooks/useCaptionSize";
 import { ReadingText } from "../../practice/pronunciation/ReadingText";
 
 export type CurrentCaptionProps = {
@@ -22,6 +23,9 @@ export type CurrentCaptionProps = {
   isConcealed: boolean;
   /** The captions are still being fetched, so no sentence is not yet "no caption here". */
   isAwaited?: boolean;
+  size: CaptionSize;
+  /** Pinned with the video on a phone: tighter, and a long sentence is cut (the transcript has it all). */
+  isPinned?: boolean;
 };
 
 const VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
@@ -41,13 +45,19 @@ export function CurrentCaption({
   showReadings,
   isConcealed,
   isAwaited = false,
+  size,
+  isPinned = false,
 }: CurrentCaptionProps) {
   const t = useTranslations("videoStudy.player"),
     tPractice = useTranslations("videoPractice");
+  const sizes = CAPTION_SIZE_CLASSES[size];
   return (
     <div
       aria-live="off"
-      className="flex min-h-24 flex-col items-center justify-center gap-1.5 border-t border-border px-5 py-4 text-center"
+      className={cn(
+        "flex flex-col items-center justify-center border-t border-border text-center",
+        isPinned ? "min-h-14 gap-0.5 px-3 py-1" : "min-h-24 gap-1.5 px-5 py-4",
+      )}
     >
       {isConcealed ? (
         <p className="flex items-center gap-2 text-sm text-fg-subtle">
@@ -62,13 +72,23 @@ export function CurrentCaption({
             pieces={segment.pieces}
             showReadings={showReadings}
             className={cn(
-              "text-lg leading-snug font-semibold md:text-xl",
+              "leading-snug font-semibold",
+              sizes.caption,
+              isPinned && "line-clamp-2 leading-tight",
               isUpcoming ? "text-fg-subtle" : "text-fg",
               VISIBILITY_CLASSES[visibility],
             )}
           />
           {isBilingual && translation ? (
-            <p className="text-sm text-fg-muted md:text-base">{translation.text}</p>
+            <p
+              className={cn(
+                "text-fg-muted",
+                sizes.captionTranslation,
+                isPinned && ["leading-tight", sizes.pinnedTranslation],
+              )}
+            >
+              {translation.text}
+            </p>
           ) : null}
         </>
       ) : isAwaited ? null : (

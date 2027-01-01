@@ -11,6 +11,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Tab, TabList } from "@astryxdesign/core/TabList";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
 import type { ExerciseKind, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { PracticeEntry } from "@/entities/learning/videoStudy/practice/videoPractice.api";
@@ -40,8 +41,9 @@ import { useRouter } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { useLatest } from "@/shared/hooks/useLatest";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { speak, stopSpeaking } from "@/shared/lib/speech";
-import { ArrowRight, BookOpen, ExternalLink, Languages } from "@/ui/icons/lucide";
+import { ArrowRight, BookOpen, Check, ExternalLink, Languages } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { PronunciationSwitch } from "../../practice/pronunciation/PronunciationSwitch";
 import { usePronunciation } from "../../practice/pronunciation/usePronunciation";
@@ -58,11 +60,12 @@ import { SessionSummary } from "../components/SessionSummary";
 import { StudyControlBar, type AbLoop } from "../components/StudyControlBar";
 import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPanel";
 import { WordPopoverContent } from "../components/WordPopoverContent";
-import { WordsPanel } from "../components/WordsPanel";
 import { useForgetCaptionRequest } from "../hooks/useCaptionRequest";
+import { useCaptionSize } from "../hooks/useCaptionSize";
 import { useCaptionTracks } from "../hooks/useCaptionTracks";
 import { useStudyShortcuts } from "../hooks/useStudyShortcuts";
 import { NO_TRANSLATION, useStudyTranslation } from "../hooks/useStudyTranslation";
+import { FIXED_STUDY_QUERY } from "../shared/phone";
 import { TRANSLATION_SOURCES } from "../shared/studyCapabilities";
 import { useVideoLibrarySync } from "../hooks/useVideoLibrarySync";
 import { useVideoStudySession } from "../hooks/useVideoStudySession";
@@ -80,10 +83,11 @@ import { machineTranslationOptions } from "../translation/machineTranslationOpti
 import { MissingLanguageNotice } from "../translation/MissingLanguageNotice";
 import { ServerTranslationStatus } from "../translation/ServerTranslationStatus";
 import { TranslationUnavailableNotice } from "../translation/TranslationUnavailableNotice";
-import { machineTranslationTarget } from "../translation/translation.constants";
+import { machineTranslationId, machineTranslationTarget } from "../translation/translation.constants";
+import { TranslationShownContext } from "../translation/TranslationShown";
+import { useTranslationVisibility } from "../translation/useTranslationVisibility";
 import { TranslationStatusLine } from "../translation/TranslationStatusLine";
 import { CaptionsPending } from "./CaptionsPending";
-import { HistoryTab } from "./HistoryTab";
 import { NotesTab } from "./NotesTab";
 import { PlayerErrorScreen } from "./PlayerErrorScreen";
 import { StudyCaptionFailure } from "./StudyCaptionFailure";
@@ -100,6 +104,24 @@ function PracticeSkeleton() {
   const t = useTranslations("videoPractice");
   return <Skeleton className="h-72 w-full rounded-card" aria-label={t("loading")} />;
 }
+
+// Likewise the tabs that are not open on arrival.
+const HistoryTab = dynamic(() => import("./HistoryTab").then((mod) => mod.HistoryTab), { ssr: false });
+const WordsPanel = dynamic(() => import("../components/WordsPanel").then((mod) => mod.WordsPanel), {
+  ssr: false,
+});
+
+// Only phones have it, so it stays out of every computer's first load. The box keeps its line.
+const PlayerTransport = dynamic(
+  () => import("../components/PlayerTransport").then((mod) => mod.PlayerTransport),
+  { ssr: false, loading: () => <div className="h-10" /> },
+);
+
+// Only an upright phone folds the settings away, so the fold stays out of the first load too.
+const Collapsible = dynamic(() => import("@astryxdesign/core/Collapsible").then((mod) => mod.Collapsible), {
+  ssr: false,
+  loading: () => <div className="h-9" />,
+});
 
 const AB_POINTS = { START: "startMs", END: "endMs" } as const satisfies Record<string, keyof AbLoop>;
 const META_CHIP_CLASSES = "rounded-control bg-surface-sunken px-2 py-0.5";
@@ -137,6 +159,8 @@ export function StudyScreen({
   const canKeep = useIsAreaOpen(AREA_SWITCHES.MY_LEARNING);
   const player = useYouTubePlayer(videoId, t("player.label"), {
     hidesCaptions: panel === STUDY_PANELS.PRACTICE,
+    // Watch-only has no control bar, so it keeps YouTube's.
+    plainOnPhone: !isWatchOnly,
   });
   const { state: playback, controls } = player;
 
@@ -177,6 +201,8 @@ export function StudyScreen({
   );
   const language = trackLanguageTag(track);
   const isSpokenInVideo = isSpokenIn(video?.source, language);
+  const shownState = useTranslationVisibility(missingLanguage !== undefined);
+  const selectorsRef = useRef<HTMLDivElement>(null);
   const translation = useStudyTranslation({
     video,
     transcriptId,
@@ -185,10 +211,14 @@ export function StudyScreen({
     language,
     translationId,
     isCaptureTrack,
+    isShown: shownState.isShown,
   });
-  const { translations, machineTarget } = translation;
+  const { translations, heldTranslations, machineTarget } = translation;
   const isTranslationOff =
     translation.capabilities.translation === TRANSLATION_SOURCES.OFF && !translation.isStored;
+  // On an upright phone the screen stands still and only this box, under the player, scrolls.
+  const isFixed = useMediaQuery(FIXED_STUDY_QUERY) && !isWatchOnly;
+  const scrollerRef = useRef<HTMLDivElement>(null);
   // The player pinned over the page on smaller screens; the transcript scrolls its lines below it.
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -200,7 +230,7 @@ export function StudyScreen({
     isSpokenInVideo,
     language,
     segments,
-    translations,
+    translations: heldTranslations,
   });
   const savedWords = useSavedWords({
     videoId,
@@ -221,7 +251,13 @@ export function StudyScreen({
   );
   // Read through refs so the callback stays the same object: every transcript row is memoised and
   // the page re-renders on each player poll.
-  const saveContextRef = useLatest({ segments, translations, language, practice, saved });
+  const saveContextRef = useLatest({
+    segments,
+    translations: heldTranslations,
+    language,
+    practice,
+    saved,
+  });
   const toggleSavedSentence = useCallback(
     (index: number) => {
       const context = saveContextRef.current;
@@ -236,6 +272,7 @@ export function StudyScreen({
   const [practiceChoice, setPracticeChoice] = useState<PracticeChoice>(EXERCISE_KINDS.LISTEN_REPEAT);
   const [round, setRound] = useState<PracticeRound | null>(null);
   const [areReadingsOn] = usePronunciation(language);
+  const [captionSize, setCaptionSize] = useCaptionSize();
   const [visibility, setVisibility] = useState<SubtitleVisibility>(SUBTITLE_VISIBILITY.SHOWN);
   // From the choice, not the data: a saved translation is still loading on the first render.
   const [isBilingual, setBilingual] = useState(translationId !== NO_TRANSLATION);
@@ -448,9 +485,52 @@ export function StudyScreen({
 
   const hasNoLines = captionWait.isPending || captionWait.failure !== undefined;
   const needsLines = panel === STUDY_PANELS.TRANSCRIPT || panel === STUDY_PANELS.PRACTICE;
+  const hasChoices = translationOptions.length > 1;
+  // Where the routing makes none here and none is saved, there is nothing to choose.
+  const hasTranslationSelector =
+    hasChoices || translation.capabilities.translation !== TRANSLATION_SOURCES.OFF;
+  const shownTranslationId = translationOptions.some((option) => option.value === translationId)
+    ? translationId
+    : NO_TRANSLATION;
+  const isTranslationOn = shownState.isShown && shownTranslationId !== NO_TRANSLATION;
+
+  function chooseTranslation(value: string) {
+    translation.prepareChoice(value);
+    setTranslationId(value);
+    setBilingual(value !== NO_TRANSLATION);
+    if (value !== NO_TRANSLATION) shownState.setShown(true);
+  }
+
+  function toggleTranslation(button: HTMLElement) {
+    // Lines above the button change height; the button, under the learner's finger, stays put.
+    const top = button.getBoundingClientRect().top;
+    const box = (isFixed && scrollerRef.current) || window;
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => box.scrollBy(0, button.getBoundingClientRect().top - top)),
+    );
+    if (isTranslationOn) {
+      shownState.setShown(false);
+      return;
+    }
+    shownState.setShown(true);
+    setBilingual(true);
+    if (shownTranslationId !== NO_TRANSLATION) return;
+    const own =
+      language === locale
+        ? undefined
+        : translationOptions.find(
+            (option) => option.value === machineTranslationId(locale) || option.value === locale,
+          );
+    if (own) chooseTranslation(own.value);
+    else selectorsRef.current?.querySelectorAll<HTMLElement>('[aria-haspopup="listbox"]').item(1)?.click();
+  }
+
   const languageSelectors = (
     // Side by side, a phone cuts both language names down to their first word.
-    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+    <div
+      ref={selectorsRef}
+      className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+    >
       <Selector
         label={t("ready.studyLanguage")}
         isLabelHidden
@@ -469,30 +549,26 @@ export function StudyScreen({
         isDisabled={hasNoLines}
         width="100%"
       />
-      <span className="hidden sm:block">
-        <Icon icon={ArrowRight} size="sm" color="tertiary" />
-      </span>
-      <Selector
-        label={t("ready.translationLanguage")}
-        isLabelHidden
-        size="sm"
-        variant="secondary"
-        startIcon={Languages}
-        // A choice that can no longer be made reads as none, not as an empty selector.
-        value={
-          isTranslationOff || (translation.isServerUnavailable && !translation.isStored)
-            ? NO_TRANSLATION
-            : translationId
-        }
-        onChange={(value) => {
-          translation.prepareChoice(value);
-          setTranslationId(value);
-          setBilingual(value !== NO_TRANSLATION);
-        }}
-        options={translationOptions}
-        isDisabled={hasNoLines}
-        width="100%"
-      />
+      {hasTranslationSelector ? (
+        <>
+          <span className="hidden sm:block">
+            <Icon icon={ArrowRight} size="sm" color="tertiary" />
+          </span>
+          <Selector
+            label={t("ready.translationLanguage")}
+            isLabelHidden
+            size="sm"
+            variant="secondary"
+            startIcon={Languages}
+            // A choice that can no longer be made reads as none, not as an empty selector.
+            value={shownTranslationId}
+            onChange={chooseTranslation}
+            options={translationOptions}
+            isDisabled={hasNoLines}
+            width="100%"
+          />
+        </>
+      ) : null}
     </div>
   );
   const scrollsItself = panel === STUDY_PANELS.TRANSCRIPT && (segments.length > 0 || isCaptureTrack);
@@ -533,11 +609,123 @@ export function StudyScreen({
       actions.recordDictation(segmentIndex, result.score);
   }
 
+  // A phone shows them under the controls, so that the video starts higher.
+  const summary = (
+    <SessionSummary
+      shadowed={Object.keys(session.attempts).length}
+      total={segments.length}
+      dictationAccuracy={dictationAverage}
+      savedWords={canKeep ? savedWords.words.length : undefined}
+      watchedMs={playback.watchedMs}
+    />
+  );
+
+  const controlBar = isWatchOnly ? null : (
+    <StudyControlBar
+      hasOwnTransport={player.phone !== undefined}
+      translationToggle={
+        shownState.isPhone && hasChoices && !hasNoLines ? (
+          <ToggleButton
+            size="sm"
+            className="min-h-11"
+            isPressed={isTranslationOn}
+            label={t("controls.translation")}
+            icon={<Icon icon={Languages} size="sm" />}
+            pressedIcon={<Icon icon={Check} size="sm" />}
+            onPressedChange={(_, event) => toggleTranslation(event.currentTarget as HTMLElement)}
+          />
+        ) : undefined
+      }
+      isPlaying={playback.isPlaying}
+      isReady={playback.isReady}
+      rate={playback.rate}
+      isLooping={isLooping}
+      abLoop={abLoop}
+      positionMs={playback.positionMs}
+      visibility={visibility}
+      captionSize={captionSize}
+      onCaptionSize={setCaptionSize}
+      isBilingual={isBilingual}
+      hasTranslation={translations !== undefined}
+      autoScroll={autoScroll}
+      onToggle={controls.toggle}
+      onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
+      onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
+      onRate={controls.setRate}
+      onToggleLoop={toggleLoop}
+      onSetA={() => setPoint(AB_POINTS.START)}
+      onSetB={() => setPoint(AB_POINTS.END)}
+      onClearAb={clearAb}
+      onVisibility={setVisibility}
+      onBilingual={setBilingual}
+      onAutoScroll={setAutoScroll}
+      readingsSwitch={
+        readingsExist || readingsState === READINGS_STATES.PREPARING ? (
+          <PronunciationSwitch language={language} isPreparing={!readingsExist} />
+        ) : undefined
+      }
+      note={
+        showReadings && !isConcealed && hasUncertainReadings(segments)
+          ? tReadings("uncertainNote")
+          : undefined
+      }
+      transcriptAction={
+        language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
+          <ReloadTranscriptButton videoId={videoId} language={language} onReady={openBackendTranscript} />
+        )
+      }
+    />
+  );
+
+  const translationNotices = (
+    <>
+      {missingLanguage && !isCaptureTrack ? (
+        <MissingLanguageNotice spoken={language} asked={missingLanguage} translation={translation} />
+      ) : null}
+      {translation.isServerUnavailable && !translation.isStored ? <TranslationUnavailableNotice /> : null}
+      {isTranslationOff ? <p className="text-xs text-fg-muted">{t("translation.off")}</p> : null}
+      {shownState.isShown && machineTarget !== undefined && !translation.isStored ? (
+        translation.isOnServer ? (
+          <ServerTranslationStatus
+            request={translation.server.data}
+            readAt={translation.server.dataUpdatedAt}
+            error={translation.retryServer.error ?? translation.server.error}
+            isRetrying={translation.retryServer.isPending}
+            onRetry={() => {
+              if (transcriptId) translation.retryServer.mutate({ id: transcriptId, language: machineTarget });
+            }}
+          />
+        ) : (
+          <TranslationStatusLine translation={translation.machine} total={segments.length} />
+        )
+      ) : null}
+    </>
+  );
+
   return (
-    <div className="flex flex-col px-3 py-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:px-5 lg:py-4">
+    <div
+      // The shell holds a screen marked this way to the height of the window.
+      data-fixed-screen={isFixed || undefined}
+      className={cn(
+        "flex flex-col px-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:px-5 lg:py-4",
+        isFixed ? "min-h-0 flex-1 py-2" : "py-3",
+      )}
+    >
       {/* One workspace fills the viewport: a header row, then the stage and the study panel side by side. */}
-      <div className="flex flex-col overflow-clip rounded-card border border-border bg-surface lg:min-h-0 lg:flex-1">
-        <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 py-3 lg:px-5">
+      <div
+        className={cn(
+          "flex flex-col overflow-clip rounded-card border border-border bg-surface lg:min-h-0 lg:flex-1",
+          isFixed && "min-h-0 flex-1",
+        )}
+      >
+        <header
+          className={cn(
+            "flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border px-4 lg:px-5",
+            isFixed ? "py-2" : "py-3",
+            // A short phone gives these lines to the transcript; the player names the video itself.
+            isFixed && "[@media(max-height:700px)]:sr-only",
+          )}
+        >
           <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
               {source?.title ? <TrailName name={source.title} /> : null}
@@ -565,27 +753,29 @@ export function StudyScreen({
               </ul>
             ) : null}
           </div>
-          {isWatchOnly ? null : (
-            <SessionSummary
-              shadowed={Object.keys(session.attempts).length}
-              total={segments.length}
-              dictationAccuracy={dictationAverage}
-              savedWords={canKeep ? savedWords.words.length : undefined}
-              watchedMs={playback.watchedMs}
-            />
-          )}
+          {isWatchOnly || shownState.isPhone ? null : summary}
         </header>
 
-        <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_28rem]">
+        <div
+          className={cn(
+            "lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_28rem]",
+            isFixed && "flex min-h-0 flex-1 flex-col",
+          )}
+        >
           <div className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:border-r lg:border-border">
             <div
               ref={stageRef}
-              className="sticky top-0 z-sticky bg-surface lg:static lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+              className={cn(
+                "bg-surface lg:static lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
+                // A box that scrolls under it leaves nothing to stick over.
+                isFixed ? "shrink-0" : "sticky top-0 z-sticky [@media(max-height:500px)]:static",
+              )}
             >
               <PlayerFrame
                 containerRef={player.containerRef}
                 isReady={playback.isReady}
-                className="lg:aspect-auto lg:min-h-0 lg:flex-1"
+                // YouTube asks for 200 px at least; a phone turned on its side keeps room for the controls.
+                className="min-h-50 lg:aspect-auto lg:min-h-0 lg:flex-1 [@media(max-height:500px)]:aspect-auto [@media(max-height:500px)]:h-[75dvh]"
               />
               {isWatchOnly ? null : (
                 <CurrentCaption
@@ -600,53 +790,34 @@ export function StudyScreen({
                   showReadings={showReadings}
                   isConcealed={isConcealed}
                   isAwaited={captionWait.isPending}
+                  size={captionSize}
+                  isPinned={player.phone !== undefined}
                 />
               )}
+              {/* Pinned with the video: following the transcript must not take the buttons away. */}
+              {!isWatchOnly && player.phone ? (
+                <div className="border-y border-border px-2 py-1.5">
+                  <PlayerTransport
+                    state={playback}
+                    phone={player.phone}
+                    onToggle={controls.toggle}
+                    onRate={controls.setRate}
+                    onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
+                    onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
+                    onSeek={(atMs) => {
+                      // Going elsewhere by hand ends a repeat.
+                      setLooping(false);
+                      setAbLoop({ startMs: undefined, endMs: undefined });
+                      seekTo(atMs);
+                    }}
+                  />
+                </div>
+              ) : null}
             </div>
-            {isWatchOnly ? null : (
-              <StudyControlBar
-                isPlaying={playback.isPlaying}
-                isReady={playback.isReady}
-                rate={playback.rate}
-                isLooping={isLooping}
-                abLoop={abLoop}
-                positionMs={playback.positionMs}
-                visibility={visibility}
-                isBilingual={isBilingual}
-                hasTranslation={translations !== undefined}
-                autoScroll={autoScroll}
-                onToggle={controls.toggle}
-                onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
-                onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
-                onRate={controls.setRate}
-                onToggleLoop={toggleLoop}
-                onSetA={() => setPoint(AB_POINTS.START)}
-                onSetB={() => setPoint(AB_POINTS.END)}
-                onClearAb={clearAb}
-                onVisibility={setVisibility}
-                onBilingual={setBilingual}
-                onAutoScroll={setAutoScroll}
-                readingsSwitch={
-                  readingsExist || readingsState === READINGS_STATES.PREPARING ? (
-                    <PronunciationSwitch language={language} isPreparing={!readingsExist} />
-                  ) : undefined
-                }
-                note={
-                  showReadings && !isConcealed && hasUncertainReadings(segments)
-                    ? tReadings("uncertainNote")
-                    : undefined
-                }
-                transcriptAction={
-                  language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
-                    <ReloadTranscriptButton
-                      videoId={videoId}
-                      language={language}
-                      onReady={openBackendTranscript}
-                    />
-                  )
-                }
-              />
-            )}
+            {isFixed ? null : controlBar}
+            {!isWatchOnly && !isFixed && shownState.isPhone ? (
+              <div className="border-t border-border px-3 py-3">{summary}</div>
+            ) : null}
           </div>
 
           {isWatchOnly ? (
@@ -663,42 +834,23 @@ export function StudyScreen({
           ) : (
             <section
               aria-label={t("panel.label")}
-              className="flex min-w-0 flex-col border-t border-border lg:min-h-0 lg:border-t-0"
+              className={cn(
+                "flex min-w-0 flex-col border-t border-border lg:min-h-0 lg:border-t-0",
+                isFixed && "min-h-0 flex-1",
+              )}
             >
-              <div className="flex flex-col gap-3 border-b border-border px-4 pt-3">
-                {languageSelectors}
-                {missingLanguage && !isCaptureTrack ? (
-                  <MissingLanguageNotice
-                    spoken={language}
-                    asked={missingLanguage}
-                    translation={translation}
-                  />
-                ) : null}
-                {translation.isServerUnavailable && !translation.isStored ? (
-                  <TranslationUnavailableNotice />
-                ) : null}
-                {isTranslationOff ? <p className="text-xs text-fg-muted">{t("translation.off")}</p> : null}
-                {machineTarget !== undefined && !translation.isStored ? (
-                  translation.isOnServer ? (
-                    <ServerTranslationStatus
-                      request={translation.server.data}
-                      readAt={translation.server.dataUpdatedAt}
-                      error={translation.retryServer.error ?? translation.server.error}
-                      isRetrying={translation.retryServer.isPending}
-                      onRetry={() => {
-                        if (transcriptId)
-                          translation.retryServer.mutate({ id: transcriptId, language: machineTarget });
-                      }}
-                    />
-                  ) : (
-                    <TranslationStatusLine translation={translation.machine} total={segments.length} />
-                  )
-                ) : null}
+              <div
+                className={cn("flex flex-col gap-3 border-b border-border px-4", isFixed ? "pt-1" : "pt-3")}
+              >
+                {isFixed ? null : languageSelectors}
+                {isFixed ? null : translationNotices}
                 <TabList
                   value={panel}
-                  onChange={(value) =>
-                    setPanel(PANEL_ORDER.find((candidate) => candidate === value) ?? STUDY_PANELS.TRANSCRIPT)
-                  }
+                  onChange={(value) => {
+                    // Each tab is read from its top, not from where the one before was left.
+                    scrollerRef.current?.scrollTo(0, 0);
+                    setPanel(PANEL_ORDER.find((candidate) => candidate === value) ?? STUDY_PANELS.TRANSCRIPT);
+                  }}
                   size="sm"
                   role="tablist"
                 >
@@ -718,112 +870,140 @@ export function StudyScreen({
                 </TabList>
               </div>
 
+              {/* On a desktop this wrapper is not there; on an upright phone it is the box that scrolls. */}
               <div
-                role="tabpanel"
-                id={`video-panel-${panel}`}
-                aria-label={t(`tabs.${panel}`)}
-                tabIndex={0}
-                className={cn(
-                  "min-w-0 focus-visible:outline-2 focus-visible:outline-ring lg:min-h-0 lg:flex-1",
-                  scrollsItself ? "flex flex-col" : "overflow-y-auto p-4",
-                )}
+                ref={scrollerRef}
+                className={isFixed ? "min-h-0 flex-1 overflow-y-auto overscroll-contain" : "contents"}
               >
-                {isListening ? (
-                  <CapturePanel
-                    transcription={transcription}
-                    hasSegments={segments.length > 0}
-                    className={segments.length > 0 ? "border-b border-border" : undefined}
-                  />
+                {isFixed ? (
+                  <>
+                    <Collapsible
+                      className="border-b border-border py-2"
+                      defaultIsOpen={false}
+                      trigger={<span className="px-3 text-sm font-semibold">{t("controls.settings")}</span>}
+                    >
+                      <div className="flex flex-col pt-2">
+                        {controlBar}
+                        <div className="flex flex-col gap-3 px-3 pt-3">
+                          {languageSelectors}
+                          {summary}
+                        </div>
+                      </div>
+                    </Collapsible>
+                    <div className="flex flex-col gap-2 px-4 pt-2 empty:hidden">{translationNotices}</div>
+                  </>
                 ) : null}
-                {needsLines && captionWait.isPending ? <CaptionsPending /> : null}
-                {needsLines && captionWait.failure ? (
-                  <StudyCaptionFailure videoId={videoId} code={captionWait.failure} />
-                ) : null}
-                {segments.length === 0 && !hasNoLines && !isListening && needsLines ? (
-                  <EmptyState
-                    isCompact
-                    title={t("transcript.emptyTitle")}
-                    description={t("transcript.emptyDescription")}
-                  />
-                ) : null}
-                {panel === STUDY_PANELS.TRANSCRIPT && segments.length > 0 ? (
-                  <TranscriptPanel
-                    segments={segments}
-                    translations={isBilingual ? translations : undefined}
-                    language={language}
-                    activeIndex={activeIndex}
-                    positionMs={playback.positionMs}
-                    isKaraoke={isGenerated}
-                    visibility={visibility}
-                    isBilingual={isBilingual}
-                    autoScroll={autoScroll}
-                    selectedWord={selectedWord}
-                    popoverContent={popoverContent}
-                    onSeek={(index) => goTo(index, { keepLoop: false })}
-                    onWord={openWord}
-                    onPopoverClose={() => setSelectedWord(undefined)}
-                    savedStartMs={savedStartMs}
-                    onToggleSave={canKeep ? toggleSavedSentence : undefined}
-                    mastery={practice.mastery}
-                    showReadings={showReadings}
-                    pinnedTopRef={stageRef}
-                    footer={
-                      isCaptureTrack ? (
-                        <LiveRows pending={transcription.pendingSpans} live={transcription.live} />
-                      ) : undefined
-                    }
-                  />
-                ) : null}
-                {panel === STUDY_PANELS.PRACTICE && segments.length > 0 ? (
-                  <PracticeTab
-                    videoId={videoId}
-                    practice={practice}
-                    segments={segments}
-                    index={currentIndex}
-                    rate={playback.rate}
-                    showReadings={showReadings}
-                    choice={practiceChoice}
-                    round={round}
-                    savedSentences={saved.sentences}
-                    isSaved={currentSegment !== undefined && savedStartMs.has(currentSegment.startMs)}
-                    onChoice={setPracticeChoice}
-                    onRound={openRound}
-                    onMove={(delta) => goTo(currentIndex + delta, { keepLoop: false })}
-                    onToggleSave={canKeep ? () => toggleSavedSentence(currentIndex) : undefined}
-                    onRemoveSaved={(sentence) => {
-                      saved.remove(sentence.id);
-                      practice.setCard(practice.toSentence(sentence, 0), false);
-                    }}
-                    onSeek={seekTo}
-                    isSpokenInVideo={isSpokenInVideo}
-                    onPlaySentence={playSentence}
-                    onAnswered={countAnswer}
-                  />
-                ) : null}
-                {panel === STUDY_PANELS.NOTES ? (
-                  <NotesTab
-                    key={noteSeed}
-                    videoId={videoId}
-                    positionMs={playback.positionMs}
-                    draftSeed={noteSeed}
-                    onSeek={seekTo}
-                  />
-                ) : null}
-                {panel === STUDY_PANELS.HISTORY ? (
-                  <HistoryTab videoId={videoId} onPractise={practiseAgain} />
-                ) : null}
-                {panel === STUDY_PANELS.WORDS ? (
-                  <WordsPanel
-                    words={savedWords.words}
-                    isKept={savedWords.isKept}
-                    onRemove={savedWords.removeById}
-                    onSeek={(startMs) => {
-                      controls.clearRange();
-                      controls.seekToMs(startMs);
-                    }}
-                    onPlayRange={playRange}
-                  />
-                ) : null}
+                <div
+                  role="tabpanel"
+                  id={`video-panel-${panel}`}
+                  aria-label={t(`tabs.${panel}`)}
+                  tabIndex={0}
+                  className={cn(
+                    "min-w-0 focus-visible:outline-2 focus-visible:outline-ring lg:min-h-0 lg:flex-1",
+                    scrollsItself ? "flex flex-col" : "overflow-y-auto p-4",
+                  )}
+                >
+                  {isListening ? (
+                    <CapturePanel
+                      transcription={transcription}
+                      hasSegments={segments.length > 0}
+                      className={segments.length > 0 ? "border-b border-border" : undefined}
+                    />
+                  ) : null}
+                  {needsLines && captionWait.isPending ? <CaptionsPending /> : null}
+                  {needsLines && captionWait.failure ? (
+                    <StudyCaptionFailure videoId={videoId} code={captionWait.failure} />
+                  ) : null}
+                  {segments.length === 0 && !hasNoLines && !isListening && needsLines ? (
+                    <EmptyState
+                      isCompact
+                      title={t("transcript.emptyTitle")}
+                      description={t("transcript.emptyDescription")}
+                    />
+                  ) : null}
+                  {panel === STUDY_PANELS.TRANSCRIPT && segments.length > 0 ? (
+                    <TranscriptPanel
+                      segments={segments}
+                      translations={isBilingual ? translations : undefined}
+                      language={language}
+                      activeIndex={activeIndex}
+                      positionMs={playback.positionMs}
+                      isKaraoke={isGenerated}
+                      visibility={visibility}
+                      isBilingual={isBilingual}
+                      autoScroll={autoScroll}
+                      selectedWord={selectedWord}
+                      popoverContent={popoverContent}
+                      onSeek={(index) => goTo(index, { keepLoop: false })}
+                      onWord={openWord}
+                      onPopoverClose={() => setSelectedWord(undefined)}
+                      savedStartMs={savedStartMs}
+                      onToggleSave={canKeep ? toggleSavedSentence : undefined}
+                      mastery={practice.mastery}
+                      showReadings={showReadings}
+                      size={captionSize}
+                      pinnedTopRef={stageRef}
+                      scrollerRef={isFixed ? scrollerRef : undefined}
+                      footer={
+                        isCaptureTrack ? (
+                          <LiveRows pending={transcription.pendingSpans} live={transcription.live} />
+                        ) : undefined
+                      }
+                    />
+                  ) : null}
+                  {panel === STUDY_PANELS.PRACTICE && segments.length > 0 ? (
+                    <TranslationShownContext value={shownState.isShown}>
+                      <PracticeTab
+                        videoId={videoId}
+                        practice={practice}
+                        segments={segments}
+                        index={currentIndex}
+                        rate={playback.rate}
+                        showReadings={showReadings}
+                        choice={practiceChoice}
+                        round={round}
+                        savedSentences={saved.sentences}
+                        isSaved={currentSegment !== undefined && savedStartMs.has(currentSegment.startMs)}
+                        onChoice={setPracticeChoice}
+                        onRound={openRound}
+                        onMove={(delta) => goTo(currentIndex + delta, { keepLoop: false })}
+                        onToggleSave={canKeep ? () => toggleSavedSentence(currentIndex) : undefined}
+                        onRemoveSaved={(sentence) => {
+                          saved.remove(sentence.id);
+                          practice.setCard(practice.toSentence(sentence, 0), false);
+                        }}
+                        onSeek={seekTo}
+                        isSpokenInVideo={isSpokenInVideo}
+                        onPlaySentence={playSentence}
+                        onAnswered={countAnswer}
+                      />
+                    </TranslationShownContext>
+                  ) : null}
+                  {panel === STUDY_PANELS.NOTES ? (
+                    <NotesTab
+                      key={noteSeed}
+                      videoId={videoId}
+                      positionMs={playback.positionMs}
+                      draftSeed={noteSeed}
+                      onSeek={seekTo}
+                    />
+                  ) : null}
+                  {panel === STUDY_PANELS.HISTORY ? (
+                    <HistoryTab videoId={videoId} onPractise={practiseAgain} />
+                  ) : null}
+                  {panel === STUDY_PANELS.WORDS ? (
+                    <WordsPanel
+                      words={savedWords.words}
+                      isKept={savedWords.isKept}
+                      onRemove={savedWords.removeById}
+                      onSeek={(startMs) => {
+                        controls.clearRange();
+                        controls.seekToMs(startMs);
+                      }}
+                      onPlayRange={playRange}
+                    />
+                  ) : null}
+                </div>
               </div>
             </section>
           )}

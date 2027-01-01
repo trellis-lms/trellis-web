@@ -1,5 +1,6 @@
 "use client";
 import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
+import { useLatest } from "@/shared/hooks/useLatest";
 import { useIsAreaOpen } from "@/entities/appConfig/appConfig.queries";
 import dynamic from "next/dynamic";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
@@ -20,6 +21,7 @@ import {
 import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import { PlayerTransport } from "@/features/learning/learner/video/components/PlayerTransport";
 import { PlayerFrame } from "@/features/learning/learner/video/components/PlayerFrame";
 import { useYouTubePlayer } from "@/features/learning/learner/video/hooks/useYouTubePlayer";
 import { LEARNING_ROUTES, VIDEO_START_PARAM } from "@/shared/constants/routes/learning.routes";
@@ -120,6 +122,7 @@ export function LessonWorkspace({
   const active: LessonTabId = view?.tab ?? pendingStep ?? RESULT_TAB;
   const player = useYouTubePlayer(isOpen ? lesson.videoId : undefined, t("playerLabel"), {
     hidesCaptions: active === VIDEO_STEPS.DICTATION,
+    plainOnPhone: true,
   });
   const audio = useLessonAudio(player, lesson.language);
 
@@ -173,6 +176,19 @@ export function LessonWorkspace({
       player.controls.playRange({ startMs: from.startMs, endMs: last.endMs, plays: PLAY_ONCE });
   };
   const hasPlayed = player.state.isPlaying || player.state.watchedMs > 0;
+  // On a phone nothing lies over the player, so a first press on YouTube's own button starts the film
+  // at 0:00 and is sent on to the lesson's part.
+  const isFromTheStart =
+    player.phone !== undefined &&
+    player.state.isPlaying &&
+    player.state.watchedMs === 0 &&
+    player.state.range === undefined &&
+    player.state.positionMs < MS_PER_SECOND;
+  const startRef = useLatest(() => (isSentenceStep && cue ? audio.play(cue) : playPart()));
+  // The player is an external system.
+  useEffect(() => {
+    if (isFromTheStart) startRef.current();
+  }, [isFromTheStart, startRef]);
 
   const tabs = [
     ...steps.map((item) => ({
@@ -241,10 +257,10 @@ export function LessonWorkspace({
                     <PlayerFrame
                       containerRef={player.containerRef}
                       isReady={player.state.isReady}
-                      className="rounded-card"
+                      className="min-h-50 rounded-card"
                     />
                     {/* YouTube's own button would start the whole film at 0:00, so the first press is ours. */}
-                    {player.state.isReady && !hasPlayed ? (
+                    {player.state.isReady && !hasPlayed && !player.phone ? (
                       <button
                         type="button"
                         aria-label={t("playVideo")}
@@ -254,6 +270,23 @@ export function LessonWorkspace({
                     ) : null}
                   </div>
                 )}
+                {player.phone && !player.state.error ? (
+                  <div className="pt-2">
+                    <PlayerTransport
+                      state={player.state}
+                      phone={player.phone}
+                      onToggle={() => {
+                        if (hasPlayed) player.controls.toggle();
+                        else startRef.current();
+                      }}
+                      onRate={player.controls.setRate}
+                      onSeek={(atMs) => {
+                        player.controls.clearRange();
+                        player.controls.seekToMs(atMs);
+                      }}
+                    />
+                  </div>
+                ) : null}
               </div>
               {active === VIDEO_STEPS.WATCH ? (
                 hasWords ? (

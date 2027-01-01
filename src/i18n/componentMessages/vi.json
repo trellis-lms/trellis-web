@@ -36,6 +36,8 @@
   "@astryx.multiSelector.selectedCount": "{count, plural, other {Đã chọn #}}",
   "@astryx.numberInput.invalidNumber": "Số không hợp lệ",
   "@astryx.scrollRegion.label": "Nội dung",
+  "@astryx.slider.maximumThumb": "Giá trị cao nhất",
+  "@astryx.slider.minimumThumb": "Giá trị thấp nhất",
   "@astryx.switch.loading": "Đang tải",
   "@astryx.table.columnResize.resizeColumn": "Đổi độ rộng cột {label}",
   "@astryx.table.columnResize.widthValue": "{width, number} px",
