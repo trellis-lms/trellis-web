@@ -1,4 +1,4 @@
-import { get, post } from "@/shared/api/http";
+import { del, get, patch, post } from "@/shared/api/http";
 import type { Locale } from "@/i18n/routing";
 import { HTTP_HEADERS } from "@/shared/constants/http";
 import { CURSOR_QUERY } from "@/shared/constants/pagination";
@@ -8,8 +8,10 @@ import type {
   AdminUserFilters,
   AdminUserListPage,
   AdminUserSessionPage,
+  DeletedUser,
   RevokedSessions,
   SetUserPasswordRequest,
+  UpdateUserRequest,
   UserAdminReasonRequest,
 } from "./adminUsers.types";
 import { toAdminUserQuery } from "./adminUsers.utils";
@@ -37,6 +39,15 @@ export const adminUsersApi = {
       params: { [CURSOR_QUERY.FIRST]: first, [CURSOR_QUERY.AFTER]: after },
       signal,
     }),
+
+  /** A changed address is only mailed a link, in the language of the screen that asked. */
+  update: (userId: string, body: UpdateUserRequest, locale: Locale) =>
+    patch<AdminUserDetail>(ADMIN_USERS_API.DETAIL, body, {
+      pathParams: { userId },
+      headers: { [HTTP_HEADERS.ACCEPT_LANGUAGE]: locale },
+    }),
+
+  remove: (userId: string) => del<DeletedUser>(ADMIN_USERS_API.DETAIL, { pathParams: { userId } }),
 
   suspend: (userId: string, body: UserAdminReasonRequest, key: string) =>
     post<AdminUserDetail>(ADMIN_USERS_API.SUSPEND, body, { pathParams: { userId }, ...idempotent(key) }),

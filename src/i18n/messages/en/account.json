@@ -133,6 +133,10 @@
     "mailSettingsManage": {
       "label": "Manage email settings",
       "description": "Set the mail server that sends account messages."
+    },
+    "userDelete": {
+      "label": "Delete user accounts",
+      "description": "Delete an account and erase what it holds about the person."
     }
   },
   "help": {

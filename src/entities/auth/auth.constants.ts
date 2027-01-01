@@ -132,6 +132,7 @@ export const PERMISSIONS = {
   USER_READ: "user:read",
   USER_MANAGE: "user:manage",
   USER_SET_PASSWORD: "user:set-password",
+  USER_DELETE: "user:delete",
   ROLE_GRANTS_MANAGE: "platform.role-grants:manage",
   EXAM_ROUND_MANAGE: "exam-round:manage",
   EXAM_ATTEMPT_RECOVER: "exam-attempt:recover",

@@ -4,6 +4,7 @@ import { useCursorPages } from "@/shared/hooks/useCursorPages";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
+import { List, ListItem } from "@astryxdesign/core/List";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { HStack, VStack } from "@astryxdesign/core/Layout";
@@ -35,6 +36,9 @@ import { PageShell } from "@/ui/layout/PageShell";
 import { FilterDialog } from "@/ui/filters/FilterDialog";
 import { AdminUserFilterFields } from "./AdminUserFilterFields";
 import { AdminUserStatusBadge } from "./AdminUserStatusBadge";
+import { DeleteUserDialog } from "./DeleteUserDialog";
+import { EditUserDialog } from "./EditUserDialog";
+import { useAccountActions } from "./useAccountActions";
 import { userRowLink } from "./userRowLink";
 import { useAdminUserFilters } from "./useAdminUserFilters";
 import { CursorPager } from "@/shared/pagination/CursorPager";
@@ -88,6 +92,9 @@ function UserDirectory() {
   const applySearch = useDebouncedCallback(setSearch, ADMIN_USER_SEARCH_DEBOUNCE_MS);
 
   const users = useAdminUsers(filters);
+  const actionsFor = useAccountActions();
+  const [editing, setEditing] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<AdminUserListItem | null>(null);
   const pager = useCursorPages(users, filters);
   const items = pager.items;
   const state = screenStateOf(users, { isEmpty: items?.length === 0 });
@@ -187,19 +194,7 @@ function UserDirectory() {
       width: pixel(ACTIONS_COLUMN_WIDTH_PX),
       align: "end",
       resizable: false,
-      renderCell: (user) => (
-        <MoreMenu
-          size="sm"
-          alignment={MENU_ALIGNMENT}
-          label={t("list.rowActions", { name: user.displayName })}
-          items={[
-            {
-              label: t("list.viewDetails"),
-              onClick: () => router.push(ADMIN_ROUTES.user(user.id)),
-            },
-          ]}
-        />
-      ),
+      renderCell: (user) => rowMenu(user),
     },
   ];
 
@@ -244,24 +239,95 @@ function UserDirectory() {
         <>
           {toolbar}
           <div className="overflow-hidden rounded-card border border-border">
-            <Table
-              data={[...items]}
-              columns={columns}
-              idKey={USER_ID_KEY}
-              hasHover
-              textOverflow={TRUNCATE_CELLS}
-              plugins={{
-                rowLink: userRowLink((user: AdminUserListItem) => router.push(ADMIN_ROUTES.user(user.id))),
-              }}
-            />
+            {/* The table is wider than a phone, and a row's actions must not be the part scrolled away. */}
+            <div className="sm:hidden">
+              <List hasDividers>
+                {items.map((user) => (
+                  <ListItem
+                    key={user.id}
+                    label={<Link href={ADMIN_ROUTES.user(user.id)}>{user.displayName}</Link>}
+                    description={
+                      <span className="flex flex-col items-start gap-1">
+                        <span className="break-all">{user.email ?? t("detail.noEmail")}</span>
+                        <AdminUserStatusBadge status={user.status} />
+                      </span>
+                    }
+                    endContent={rowMenu(user)}
+                  />
+                ))}
+              </List>
+            </div>
+            <div className="hidden sm:block">
+              <Table
+                data={[...items]}
+                columns={columns}
+                idKey={USER_ID_KEY}
+                hasHover
+                textOverflow={TRUNCATE_CELLS}
+                plugins={{
+                  rowLink: userRowLink((user: AdminUserListItem) => router.push(ADMIN_ROUTES.user(user.id))),
+                }}
+              />
+            </div>
           </div>
           <div className="mt-4 flex flex-col items-center gap-2">
             <CursorPager pager={pager} />
           </div>
         </>
       ) : null}
+      {editing ? (
+        <EditUserDialog
+          userId={editing}
+          onClose={() => setEditing(null)}
+          onOpenRoles={() => router.push(ADMIN_ROUTES.userAccess(editing))}
+        />
+      ) : null}
+      {deleting ? (
+        <DeleteUserDialog
+          user={deleting}
+          onClose={() => setDeleting(null)}
+          onDeleted={() => setDeleting(null)}
+        />
+      ) : null}
     </PageShell>
   );
+
+  function rowMenu(user: AdminUserListItem) {
+    const { edit, remove } = actionsFor(user);
+    return (
+      <MoreMenu
+        size="sm"
+        alignment={MENU_ALIGNMENT}
+        label={t("list.rowActions", { name: user.displayName })}
+        items={[
+          {
+            label: t("list.viewDetails"),
+            onClick: () => router.push(ADMIN_ROUTES.user(user.id)),
+          },
+          ...(edit
+            ? [
+                {
+                  label: t("actions.edit"),
+                  description: edit.blocked,
+                  isDisabled: Boolean(edit.blocked),
+                  onClick: () => setEditing(user.id),
+                },
+              ]
+            : []),
+          ...(remove
+            ? [
+                {
+                  label: t("actions.delete"),
+                  description: remove.blocked,
+                  isDisabled: Boolean(remove.blocked),
+                  onClick: () => setDeleting(user),
+                },
+              ]
+            : []),
+        ]}
+      />
+    );
+  }
 
   function roleName(role: string) {
     const known = Object.values(GRANTABLE_ROLES).find((value) => value === role);

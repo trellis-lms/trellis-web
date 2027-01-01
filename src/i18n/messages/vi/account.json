@@ -133,6 +133,10 @@
     "mailSettingsManage": {
       "label": "Quản lý cấu hình email",
       "description": "Thiết lập máy chủ thư gửi các thư của tài khoản."
+    },
+    "userDelete": {
+      "label": "Xoá tài khoản người dùng",
+      "description": "Xoá tài khoản và xoá dữ liệu cá nhân của người đó."
     }
   },
   "help": {

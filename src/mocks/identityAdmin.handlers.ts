@@ -13,7 +13,9 @@ import type {
 } from "@/entities/identityAdmin/grants/roleGrants.types";
 import {
   ADMIN_USER_ERRORS,
+  ADMIN_USER_FIELDS,
   ADMIN_USER_LIST_PARAMS,
+  ADMIN_USER_PROTECTIONS,
   ADMIN_USER_QUERY,
   ADMIN_USER_REASON_MAX_LENGTH,
   ADMIN_USER_STATUSES,
@@ -346,7 +348,13 @@ function toSummary(user: StoredUser): AdminUserSummary {
     type: user.type,
     createdAt: user.createdAt,
     emailVerifiedAt: user.emailVerifiedAt,
+    protection: protectionOf(user),
   };
+}
+
+function protectionOf(user: StoredUser): AdminUserSummary["protection"] {
+  if (user.type === ADMIN_USER_TYPES.SERVICE) return ADMIN_USER_PROTECTIONS.SERVICE;
+  return isLastAdmin(user) ? ADMIN_USER_PROTECTIONS.LAST_ADMIN : undefined;
 }
 
 const globalRoles = (user: StoredUser) => user.grants.filter(isGlobal).map((grant) => grant.role);
@@ -374,6 +382,7 @@ function toDetail(user: StoredUser): AdminUserDetail {
     activeSessionCount: activeSessions(user).length,
     globalRoles: globalRoles(user),
     emergencyAccount: false,
+    emailManagedExternally: false,
   };
 }
 
@@ -509,6 +518,34 @@ export const identityAdminRoutes: MockRoute[] = [
       if ("error" in auth) return auth.error;
       const user = directory.find((candidate) => candidate.id === params.userId);
       return user ? json(toDetail(user)) : notFound(path, "User not found");
+    },
+  },
+  {
+    method: HTTP_METHODS.PATCH,
+    pattern: ADMIN_USERS_API.DETAIL,
+    handler: async ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.USER_MANAGE);
+      if ("error" in auth) return auth.error;
+      const user = directory.find((candidate) => candidate.id === params.userId);
+      if (!user) return notFound(path, "User not found");
+      const body: unknown = await request.json().catch(() => null);
+      const name =
+        typeof body === "object" && body !== null ? Reflect.get(body, ADMIN_USER_FIELDS.NAME) : undefined;
+      // The address would move only once its link is opened, which the mock cannot receive.
+      if (typeof name === "string" && name.trim()) user.displayName = name.trim();
+      return json(toDetail(user));
+    },
+  },
+  {
+    method: HTTP_METHODS.DELETE,
+    pattern: ADMIN_USERS_API.DETAIL,
+    handler: ({ request, params, path }) => {
+      const auth = guard(request, path, PERMISSIONS.USER_DELETE);
+      if ("error" in auth) return auth.error;
+      const index = directory.findIndex((candidate) => candidate.id === params.userId);
+      if (index < 0) return notFound(path, "User not found");
+      directory.splice(index, 1);
+      return json({ outcome: "DELETED" });
     },
   },
   {

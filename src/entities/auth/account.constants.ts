@@ -31,6 +31,7 @@ export const PERMISSION_CATALOG = {
   [PERMISSIONS.USER_READ]: { key: "userRead", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_MANAGE]: { key: "userManage", area: AREA_IDS.ADMIN },
   [PERMISSIONS.USER_SET_PASSWORD]: { key: "userSetPassword", area: AREA_IDS.ADMIN },
+  [PERMISSIONS.USER_DELETE]: { key: "userDelete", area: AREA_IDS.ADMIN },
   [PERMISSIONS.ROLE_GRANTS_MANAGE]: { key: "roleGrantsManage", area: AREA_IDS.ADMIN },
 } as const satisfies Record<Permission, { key: string; area: AreaId }>;
 
