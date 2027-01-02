@@ -77,3 +77,57 @@ jobs:
             junit.xml
           if-no-files-found: ignore
           retention-days: 7
+
+  publish-image:
+    name: Publish images
+    needs: web
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Variables only, no reviewer: the values end up in the public pages and headers.
+    environment: production-build
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A missing variable would publish an image that only looks deployable.
+      - name: Check the build variables
+        env:
+          TRELLIS_RELEASE_BUILD: ${{ vars.TRELLIS_RELEASE_BUILD }}
+          TRELLIS_LIVE_ORIGINS: ${{ vars.TRELLIS_LIVE_ORIGINS }}
+          TRELLIS_MEDIA_ORIGINS: ${{ vars.TRELLIS_MEDIA_ORIGINS }}
+          TRELLIS_PUBLIC_ORIGIN: ${{ vars.TRELLIS_PUBLIC_ORIGIN }}
+          NEXT_PUBLIC_OPERATOR_NAME: ${{ vars.NEXT_PUBLIC_OPERATOR_NAME }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+        run: |
+          for name in TRELLIS_RELEASE_BUILD TRELLIS_LIVE_ORIGINS TRELLIS_MEDIA_ORIGINS \
+            TRELLIS_PUBLIC_ORIGIN NEXT_PUBLIC_OPERATOR_NAME NEXT_PUBLIC_CONTACT_EMAIL; do
+            [ -n "${!name}" ] || { echo "::error::variable $name of environment production-build is empty"; exit 1; }
+          done
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          # Without it the action builds the git tree, not this workspace.
+          context: .
+          build-args: |
+            TRELLIS_RELEASE_BUILD=${{ vars.TRELLIS_RELEASE_BUILD }}
+            TRELLIS_LIVE_ORIGINS=${{ vars.TRELLIS_LIVE_ORIGINS }}
+            TRELLIS_MEDIA_ORIGINS=${{ vars.TRELLIS_MEDIA_ORIGINS }}
+            TRELLIS_PUBLIC_ORIGIN=${{ vars.TRELLIS_PUBLIC_ORIGIN }}
+            NEXT_PUBLIC_OPERATOR_NAME=${{ vars.NEXT_PUBLIC_OPERATOR_NAME }}
+            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+          tags: ghcr.io/trellis-lms/trellis-web:${{ github.sha }}
