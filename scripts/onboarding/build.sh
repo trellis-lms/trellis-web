@@ -83,3 +83,4 @@ ${lock[@]+"${lock[@]}"} nice node "$here/render.mjs" learn "$work/learn" "$work/
 # The poster is taken at the given second of each film.
 node "$here/encode.mjs" "$work/teacher.mp4" teacher 1280 12.8
 node "$here/encode.mjs" "$work/learn.mp4" learn 1280 6
+node "$here/name.mjs"

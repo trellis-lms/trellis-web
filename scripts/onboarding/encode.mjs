@@ -1,6 +1,6 @@
 /**
  * Writes the served files of one film from its master: `node encode.mjs <master.mp4> <name> <width> <poster second>`
- * gives public/onboarding/<name>.{mp4,webm,jpg}. Uses the ffmpeg that ships with Remotion.
+ * gives public/onboarding/<name>.{mp4,webm,jpg}, which name.mjs then renames. Uses the ffmpeg that ships with Remotion.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, statSync } from "node:fs";

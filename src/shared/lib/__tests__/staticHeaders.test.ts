@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -16,7 +17,7 @@ describe("the files Cloudflare serves without the app", () => {
 });
 
 describe("the introduction films", () => {
-  it("are all there, small enough to serve, and cached as next.config.ts says", () => {
+  it("are all there, named by their content, small enough to serve, and cached as next.config.ts says", () => {
     const headers = readFileSync(join(process.cwd(), "public/_headers"), "utf8");
     expect(headers).toContain(`\n  Cache-Control: ${INTRO_VIDEO_CACHE}\n`);
     // Without this the proxy sends a film to a locale path that does not exist.
@@ -24,7 +25,10 @@ describe("the introduction films", () => {
     expect(proxy).toContain(`|${INTRO_VIDEO_PATH.slice(1)}/|`);
 
     for (const file of Object.values(INTRO_VIDEOS).flatMap((film) => Object.values(film))) {
-      expect(statSync(join(process.cwd(), "public", file)).size, file).toBeLessThan(MAX_FILM_BYTES);
+      const path = join(process.cwd(), "public", file);
+      expect(statSync(path).size, file).toBeLessThan(MAX_FILM_BYTES);
+      const hash = createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 8);
+      expect(file).toContain(`.${hash}.`);
     }
   });
 });

@@ -8,11 +8,14 @@ import { useIsWatched } from "@/shared/hooks/useIsWatched";
 import { cn } from "@/ui/lib/cn";
 
 const PLAY_AT_RATIO = 0.5;
+/** One screen above and below. */
+const FETCH_MARGIN = "100% 0px";
 
 /**
  * A film with what happens in it written out in the reader's language: the captions in the picture are
  * English and the sound is music only. It plays muted by itself while at least half of it is on screen
- * and pauses otherwise, so several films on one page do not all decode at once.
+ * and pauses otherwise, so several films on one page do not all decode at once; nothing but the poster is
+ * fetched until it is about a screen away.
  */
 export function IntroVideo({ film, className }: { film: IntroFilm; className?: string }) {
   const t = useTranslations("onboarding.video");
@@ -20,6 +23,7 @@ export function IntroVideo({ film, className }: { film: IntroFilm; className?: s
   const files = INTRO_VIDEOS[film];
   const ref = useRef<HTMLVideoElement>(null);
   const isWatched = useIsWatched(ref, PLAY_AT_RATIO);
+  const isNear = useIsWatched(ref, 0, FETCH_MARGIN);
   // React does not write `muted` into server HTML, and set once it leaves the viewer free to unmute.
   useEffect(() => {
     if (ref.current) ref.current.muted = true;
@@ -44,11 +48,10 @@ export function IntroVideo({ film, className }: { film: IntroFilm; className?: s
         <video
           ref={ref}
           controls
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={isNear ? "auto" : "none"}
           poster={files.poster}
           width={INTRO_VIDEO_SIZE.width}
           height={INTRO_VIDEO_SIZE.height}

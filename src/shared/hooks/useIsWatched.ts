@@ -2,9 +2,9 @@ import { useEffect, useState, type RefObject } from "react";
 
 /**
  * True while the element is on screen and the tab is in front, so nothing moves unseen. `minRatio` is
- * how much of it has to be showing.
+ * how much of it has to be showing, `rootMargin` how far outside the screen still counts.
  */
-export function useIsWatched(ref: RefObject<Element | null>, minRatio = 0) {
+export function useIsWatched(ref: RefObject<Element | null>, minRatio = 0, rootMargin = "0px") {
   const [isOnScreen, setIsOnScreen] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
   useEffect(() => {
@@ -13,7 +13,7 @@ export function useIsWatched(ref: RefObject<Element | null>, minRatio = 0) {
     const observer = new IntersectionObserver(
       ([entry]) =>
         setIsOnScreen(Boolean(entry?.isIntersecting) && (entry?.intersectionRatio ?? 0) >= minRatio),
-      { threshold: minRatio },
+      { threshold: minRatio, rootMargin },
     );
     observer.observe(node);
     const onVisibility = () => setIsTabVisible(document.visibilityState === "visible");
@@ -22,6 +22,6 @@ export function useIsWatched(ref: RefObject<Element | null>, minRatio = 0) {
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [ref, minRatio]);
+  }, [ref, minRatio, rootMargin]);
   return isOnScreen && isTabVisible;
 }
