@@ -1,5 +1,8 @@
 {
   "versionDate": "Version of {date}",
+  "eyebrow": "Legal",
+  "toc": "Contents",
+  "contactTitle": "Questions about your data?",
   "placeholder": {
     "operator": "[Operator name not configured]",
     "contact": "[Contact email not configured]"

@@ -2,6 +2,7 @@
 
 import { useRef, type AnimationEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useIsWatched } from "@/shared/hooks/useIsWatched";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { formatClock } from "@/features/learning/shared/learning.format";
@@ -9,7 +10,7 @@ import { Languages, Repeat } from "@/ui/icons/lucide";
 import { IN_VIEW_SCALE } from "@/ui/motion/InView";
 import { cn } from "@/ui/lib/cn";
 import { Icon } from "@astryxdesign/core/Icon";
-import { LoopClip, useIsWatched } from "./LoopClip";
+import { LoopClip } from "./LoopClip";
 import { DictationScene, WordsScene } from "./studyDemo.panels";
 import { SHOWCASE_SCENES, useShowcaseScene, type ShowcaseScene } from "./studyDemo.scene";
 import {

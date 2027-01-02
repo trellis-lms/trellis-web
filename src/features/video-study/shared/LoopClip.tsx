@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/ui/lib/cn";
 import { SHOWCASE_CLIP } from "./studyDemo.constants";
 
@@ -36,23 +36,4 @@ export function LoopClip({ isPlaying, className }: { isPlaying: boolean; classNa
       <source src={SHOWCASE_CLIP.mp4} type="video/mp4" />
     </video>
   );
-}
-
-/** True while the element is on screen and the tab is in front, so nothing moves unseen. */
-export function useIsWatched(ref: RefObject<Element | null>) {
-  const [isOnScreen, setIsOnScreen] = useState(false);
-  const [isTabVisible, setIsTabVisible] = useState(true);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(Boolean(entry?.isIntersecting)));
-    observer.observe(node);
-    const onVisibility = () => setIsTabVisible(document.visibilityState === "visible");
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [ref]);
-  return isOnScreen && isTabVisible;
 }

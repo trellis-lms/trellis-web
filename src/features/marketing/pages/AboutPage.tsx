@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { LucideIcon } from "lucide-react";
-import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { Card } from "@/ui/card/Card";
 import {
   BarChart3,
@@ -12,7 +10,6 @@ import {
   ChevronDown,
   ClipboardCheck,
   Languages,
-  Mail,
   PenLine,
   PlayCircle,
   RotateCcw,
@@ -21,8 +18,8 @@ import {
 import { CallToAction } from "@/ui/layout/CallToAction";
 import { Container } from "@/ui/layout/Container";
 import { cn } from "@/ui/lib/cn";
+import { Eyebrow } from "@/ui/primitives/Eyebrow";
 import { IconTile } from "@/ui/primitives/IconTile";
-import type { SiteContact } from "../about.contact";
 import { DATA_SOURCE_LINKS, MAKER } from "../about.constants";
 import {
   AssignMock,
@@ -31,6 +28,8 @@ import {
   MistakesMock,
   WordMock,
 } from "../components/AboutIllustrations";
+import { ContactActions } from "../shared/ContactActions";
+import type { SiteContact } from "../shared/site.contact";
 
 const LINK_CLASSES = "font-medium text-fg-brand underline decoration-1 underline-offset-4 hover:decoration-2";
 const BODY_CLASSES = "text-base leading-relaxed text-pretty";
@@ -83,21 +82,6 @@ const SOURCE_LINKS = {
 const MISSION_TAGS = {
   b: (chunks: ReactNode) => <strong className="font-semibold text-fg">{chunks}</strong>,
 };
-
-/** The small label over a heading, the same pill `PageHero` opens with. */
-function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn(
-        "inline-flex items-center gap-2 rounded-control border border-border bg-surface px-3 py-1 text-xs font-semibold text-fg-brand",
-        className,
-      )}
-    >
-      <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-      {children}
-    </p>
-  );
-}
 
 /** The tinted panel an illustration sits on, named by a small label at its top. */
 const PANEL_TONES = {
@@ -320,29 +304,6 @@ function Faq() {
         </div>
       </Container>
     </section>
-  );
-}
-
-function ContactActions({ contact }: { contact?: SiteContact }) {
-  const t = useTranslations("marketing.about");
-  if (!contact) {
-    return <Button size="lg" variant="secondary" href={SITE_ROUTES.home} label={t("seeProduct")} />;
-  }
-  return (
-    <>
-      {contact.email ? (
-        <Button
-          size="lg"
-          variant="secondary"
-          href={`mailto:${contact.email}`}
-          icon={<Icon icon={Mail} size="sm" />}
-          label={t("contact.sendEmail")}
-        />
-      ) : null}
-      {contact.url ? (
-        <Button size="lg" variant="secondary" href={contact.url} label={t("contact.contactPage")} />
-      ) : null}
-    </>
   );
 }
 
