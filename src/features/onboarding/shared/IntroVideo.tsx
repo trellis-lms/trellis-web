@@ -13,7 +13,7 @@ const FETCH_MARGIN = "100% 0px";
 
 /**
  * A film with what happens in it written out in the reader's language: the captions in the picture are
- * English and the sound is music only. It plays muted by itself while at least half of it is on screen
+ * in the film's own language and the sound is music only. It plays muted by itself while at least half of it is on screen
  * and pauses otherwise, so several films on one page do not all decode at once; nothing but the poster is
  * fetched until it is about a screen away.
  */
