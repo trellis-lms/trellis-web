@@ -5,7 +5,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { VideoLessonDraft } from "@/entities/instructor/videoLessons/videoLessons.types";
 import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
-import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import type { CheckAnswer, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { ExerciseView } from "@/features/learning/learner/practice/exercises/ExerciseView";
 import { ArrowRight, RotateCcw } from "@/ui/icons/lucide";
@@ -20,15 +20,28 @@ type Props = {
   cue: TranscriptSegment;
   position: number;
   audio: LessonAudio;
-  onWritten: (result: ExerciseResult) => void;
+  check: CheckAnswer;
+  isMarked: boolean;
+  onMarked: (isMarked: boolean) => void;
+  onWritten: ((result: ExerciseResult) => void) | undefined;
   onNext: () => void;
 };
 
 /** One sentence by ear: write it, see what was missed, try again or go on. Remount per sentence. */
-export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, onNext }: Props) {
+export function WritePanel({
+  lesson,
+  cueIndex,
+  cue,
+  position,
+  audio,
+  check,
+  isMarked,
+  onMarked,
+  onWritten,
+  onNext,
+}: Props) {
   const t = useTranslations("videoLessons.student");
   const [attempt, setAttempt] = useState(0);
-  const [isMarked, setMarked] = useState(false);
   return (
     <section className={cn(PANEL_CLASS, "flex flex-col")} aria-label={t("write.title")}>
       <SentenceTools position={position} total={lesson.keyCueIndexes.length} audio={audio} />
@@ -38,9 +51,11 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
           kind={EXERCISE_KINDS.DICTATION}
           sentence={{ ...cue, language: lesson.language, pieces: cue.pieces }}
           audio={{ play: (plays) => audio.play(cue, plays), rate: audio.rate }}
+          check={check}
+          onRecorded={() => onMarked(true)}
           onResult={(result) => {
-            setMarked(true);
-            onWritten(result);
+            onMarked(true);
+            onWritten?.(result);
           }}
         />
         {isMarked && lesson.translations[cueIndex] ? (
@@ -55,7 +70,7 @@ export function WritePanel({ lesson, cueIndex, cue, position, audio, onWritten, 
               icon={<Icon icon={RotateCcw} size="sm" />}
               label={t("write.again")}
               onClick={() => {
-                setMarked(false);
+                onMarked(false);
                 setAttempt((value) => value + 1);
               }}
             />

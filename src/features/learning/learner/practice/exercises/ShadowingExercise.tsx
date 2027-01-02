@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
-import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { selfRatedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
 import {
   SHADOWING_STEPS,
   VIDEO_STUDY_LIMITS,
@@ -185,7 +185,7 @@ export default function ShadowingExercise({
               isDisabled={isOneShot && rating !== null}
               onRate={(value) => {
                 setRating(value);
-                onResult(gradeExercise(item, { typed: [], selfRating: value }));
+                onResult(selfRatedResult(item.kind, value));
                 // Rating ends the attempt: the take is deleted, not kept (storage policy).
                 recorder.finish();
               }}

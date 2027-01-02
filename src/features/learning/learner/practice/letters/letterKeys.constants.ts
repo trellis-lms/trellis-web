@@ -1,4 +1,4 @@
-import { ANSWER_LANGUAGES } from "@/entities/learning/answerText/answerText.constants";
+import { ANSWER_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.languages";
 
 /** The letters an English or Vietnamese keyboard lacks, in the order the language lists them. */
 export const LETTER_KEYS: Readonly<Record<string, readonly string[]>> = {

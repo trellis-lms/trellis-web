@@ -78,8 +78,7 @@
     "unavailable": "Bạn không dùng được trò ôn đề",
     "unavailableNote": "Tài khoản của bạn không được chơi lại đề.",
     "partial": "Một số câu chưa hiển thị",
-    "formerClass": "{name} (lớp cũ)",
-    "saveRetry": "Lưu lại"
+    "formerClass": "{name} (lớp cũ)"
   },
   "session": {
     "metaTitle": "Ôn thẻ",

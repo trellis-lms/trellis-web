@@ -20,7 +20,7 @@ import {
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import type { VideoLessonDraft, VideoProgress } from "@/entities/instructor/videoLessons/videoLessons.types";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import type { CheckAnswer, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { PlayerTransport } from "@/features/learning/learner/video/components/PlayerTransport";
 import { PlayerFrame } from "@/features/learning/learner/video/components/PlayerFrame";
 import { useYouTubePlayer } from "@/features/learning/learner/video/hooks/useYouTubePlayer";
@@ -87,7 +87,9 @@ type Props = {
   onWatched: (cueIndex: number) => void;
   /** Answers whether the rating was taken, so the student may go on. */
   onRated: (cueIndex: number, rating: SelfRating) => boolean;
-  onWritten: (cueIndex: number, result: ExerciseResult) => void;
+  /** Marks what was written for one sentence. */
+  checkWritten: (cueIndex: number) => CheckAnswer;
+  onWritten?: (cueIndex: number, result: ExerciseResult) => void;
   onToggleWord: (wordId: string) => void;
 };
 
@@ -108,6 +110,7 @@ export function LessonWorkspace({
   notice,
   onWatched,
   onRated,
+  checkWritten,
   onWritten,
   onToggleWord,
 }: Props) {
@@ -118,6 +121,13 @@ export function LessonWorkspace({
     timeLeft = useTimeLeft();
   const { isStepsComplete: stepsComplete, isComplete, isLate, isQuizMissed } = outcome;
   const [view, setView] = useState<OpenView | null>(null);
+  /** The sentence whose dictation on screen has been marked. */
+  const [markedCue, setMarkedCue] = useState<number | null>(null);
+  /** Opening anything starts its exercise afresh. */
+  const open = (next: OpenView | null) => {
+    setMarkedCue(null);
+    setView(next);
+  };
   const pendingStep = steps.find((step) => !isStepDone(step, lesson, progress));
   const active: LessonTabId = view?.tab ?? pendingStep ?? RESULT_TAB;
   const player = useYouTubePlayer(isOpen ? lesson.videoId : undefined, t("playerLabel"), {
@@ -159,13 +169,13 @@ export function LessonWorkspace({
       (index) => index === cueIndex || isSentenceDone(step, index, progress),
       position,
     );
-    setView(next < 0 ? null : { tab: active, position: next });
+    open(next < 0 ? null : { tab: active, position: next });
   };
   /** Opening a sentence also plays it: the student picks a sentence to hear it. */
   const openSentence = (next: number) => {
     const picked = lesson.cues[lesson.keyCueIndexes[next] ?? -1];
     if (picked) audio.play(picked);
-    setView({ tab: active, position: next });
+    open({ tab: active, position: next });
   };
   /** The part of the video with every key sentence, from the first one not heard yet. */
   const playPart = () => {
@@ -246,7 +256,7 @@ export function LessonWorkspace({
       {notice}
       {isOpen ? (
         <>
-          <LessonStepBar tabs={tabs} active={active} onOpen={(tab) => setView({ tab })} />
+          <LessonStepBar tabs={tabs} active={active} onOpen={(tab) => open({ tab })} />
           <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
             <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
               <div className="sticky top-0 z-sticky min-w-0 bg-canvas lg:static">
@@ -298,6 +308,7 @@ export function LessonWorkspace({
                   progress={progress}
                   position={isSentenceStep ? position : (view?.position ?? null)}
                   onOpen={openSentence}
+                  dictating={active === VIDEO_STEPS.DICTATION && markedCue !== cueIndex ? cueIndex : null}
                 />
               )}
             </div>
@@ -313,7 +324,7 @@ export function LessonWorkspace({
                   onWatched(index);
                 }}
                 onStart={playPart}
-                onNextStep={() => setView(null)}
+                onNextStep={() => open(null)}
               />
             ) : active === VIDEO_STEPS.SHADOW && cue ? (
               <SpeakPanel
@@ -349,10 +360,14 @@ export function LessonWorkspace({
                 cue={cue}
                 position={position}
                 audio={audio}
-                onWritten={(result) => {
+                isMarked={markedCue === cueIndex}
+                onMarked={(isMarked) => setMarkedCue(isMarked ? cueIndex : null)}
+                check={(answer, request) => {
+                  // Stays on this sentence: the progress that comes back would move on by itself.
                   setView({ tab: VIDEO_STEPS.DICTATION, position });
-                  onWritten(cueIndex, result);
+                  return checkWritten(cueIndex)(answer, request);
                 }}
+                onWritten={onWritten && ((result) => onWritten(cueIndex, result))}
                 onNext={goOn}
               />
             ) : active === WORDS_TAB ? (
@@ -369,9 +384,9 @@ export function LessonWorkspace({
                 progress={progress}
                 quiz={isComplete ? undefined : quiz}
                 isQuizMissed={isQuizMissed}
-                onRedo={(next) => setView({ tab: lastStep, position: next })}
+                onRedo={(next) => open({ tab: lastStep, position: next })}
                 onToggleWord={toggleWord}
-                onOpenWords={() => setView({ tab: WORDS_TAB })}
+                onOpenWords={() => open({ tab: WORDS_TAB })}
               />
             )}
           </div>

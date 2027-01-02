@@ -12,14 +12,17 @@ import { useReviewProgress } from "@/entities/learning/review/review.queries";
 import {
   PRACTICE_PICTURE_ERROR_MESSAGES,
   PRACTICE_RUN_ID_PREFIX,
+  PRACTICE_RUN_MODES,
   SELF_STUDY_ERRORS,
   SELF_STUDY_ERROR_MESSAGES,
 } from "@/entities/learning/selfStudy/selfStudy.constants";
 import {
   toPracticeSetBody,
-  toRunOutcomes,
+  savedQuestionId,
+  toRunAnswers,
   toSelfStudyProgress,
 } from "@/entities/learning/selfStudy/selfStudy.mappers";
+import { selfStudyApi } from "@/entities/learning/selfStudy/selfStudy.api";
 import {
   useCreatePracticeSet,
   useDeletePracticeSet,
@@ -28,7 +31,7 @@ import {
   useRecordPracticeRun,
   useUpdatePracticeSet,
 } from "@/entities/learning/selfStudy/selfStudy.queries";
-import type { PracticeSetView } from "@/entities/learning/selfStudy/selfStudy.types";
+import type { PracticeCheckBody, PracticeSetView } from "@/entities/learning/selfStudy/selfStudy.types";
 import { examImageIds, isLocalImage, replaceExamImages } from "@/entities/learning/examText/examImage";
 import { EXAM_DRAFT_SCOPES } from "@/entities/learning/examText/examPictures";
 import { MEDIA_LIMITS } from "@/entities/media/media.constants";
@@ -155,9 +158,10 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
   const remove = useDeletePracticeSet();
   const saved = usePracticeProgress(set?.id ?? "");
   const streak = useReviewProgress();
-  const run = useRecordPracticeRun((error) =>
-    showError(error, { codeMessages: SELF_STUDY_ERROR_MESSAGES, fallback: "selfStudy.editor.runFailed" }),
-  );
+  const runFailed = (error: unknown) =>
+    showError(error, { codeMessages: SELF_STUDY_ERROR_MESSAGES, fallback: "selfStudy.editor.runFailed" });
+  const run = useRecordPracticeRun(runFailed);
+  const race = useRecordPracticeRun(runFailed, 0);
   // The same text saved again after no answer is the same attempt, so it still makes one set.
   const attempt = useAttemptKey(`${CREATE_ATTEMPT}:${exam.title}\n${exam.text}`);
   const isDirty = set ? exam.text !== set.text || exam.title !== set.title : exam.draft.questions.length > 0;
@@ -247,21 +251,32 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
     });
   }
 
-  function record({ score, outcomes }: ExamPractice) {
+  function record({ mode, answers }: ExamPractice) {
     // Practice before the first save has nowhere to be kept; the panel says so.
     if (!set) return;
-    const known = toRunOutcomes(outcomes, exam.draft.questions, set);
-    if (score === null && !known.length) return;
-    run.mutate({
+    const replies = toRunAnswers(answers, exam.draft.questions, set);
+    if (!replies.length) return;
+    const recorder = mode === PRACTICE_RUN_MODES.RACE ? race : run;
+    recorder.mutate({
       id: set.id,
       body: {
         clientRunId: randomId(PRACTICE_RUN_ID_PREFIX),
-        score: score ?? undefined,
-        outcomes: known,
+        mode,
+        answers: replies,
         practisedAt: new Date().toISOString(),
       },
     });
   }
+
+  // The server marks the race, so it opens once what is on screen is saved.
+  const checkQuestion =
+    set && !isDirty && !hasDraftPictures
+      ? (key: string) => {
+          const questionId = savedQuestionId(key, exam.draft.questions, set) ?? key;
+          return (body: PracticeCheckBody, signal: AbortSignal) =>
+            selfStudyApi.check(set.id, questionId, body, signal);
+        }
+      : undefined;
 
   // The sample backend has no mock exams.
   const mockExam = isSampled ? undefined : set && !isDirty && !hasDraftPictures ? (
@@ -307,6 +322,12 @@ function PracticeWorkspace({ set, onReload }: { set?: PracticeSetView; onReload?
       hasPoints={false}
       bestScore={progress.best ?? set?.bestScore}
       onPractice={record}
+      checkQuestion={checkQuestion}
+      raceResult={{
+        score: race.data?.score ?? undefined,
+        isSaving: race.isPending,
+        onRetry: race.isError ? () => race.mutate(race.variables) : undefined,
+      }}
       mockExam={mockExam}
       initialMode={set && !isSampled && readMockLocation().isMock ? EXAM_MODES.MOCK : undefined}
       onModeChange={(mode) => writeMockLocation(mode === EXAM_MODES.MOCK, null)}

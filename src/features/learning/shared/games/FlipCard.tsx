@@ -14,19 +14,24 @@ export function FlipCard({
   card,
   isFlipped,
   onFlip,
+  isBusy = false,
 }: {
   card: ExamFlashcard;
   isFlipped: boolean;
   onFlip: () => void;
+  /** The back is still being read from the server. */
+  isBusy?: boolean;
 }) {
   const t = useTranslations("examBuilder.flashcards");
   return (
     <button
       type="button"
       aria-pressed={isFlipped}
+      aria-busy={isBusy}
+      disabled={isBusy}
       aria-label={isFlipped ? t("showQuestion") : t("showAnswer")}
       onClick={onFlip}
-      className="group w-full rounded-card text-left outline-none perspective-distant focus-visible:ring-2 focus-visible:ring-ring"
+      className="group w-full rounded-card text-left outline-none perspective-distant focus-visible:ring-2 focus-visible:ring-ring disabled:animate-pulse"
     >
       <span
         className={cn(

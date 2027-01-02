@@ -1,4 +1,4 @@
-import { baseLanguageOf, ANSWER_LANGUAGES } from "../answerText/answerText.constants";
+import { baseLanguageOf, ANSWER_LANGUAGES } from "./videoStudy.languages";
 import { CONTENT_LANGUAGES, READING_STYLES, type ReadingStyle } from "./videoStudy.constants";
 import { tokenizeText, type TextToken } from "./videoStudy.selectors";
 import type { ReadingPiece, TranscriptSegment } from "./videoStudy.types";

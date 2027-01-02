@@ -1,3 +1,4 @@
+import type { components } from "@/shared/api/generated/openapi";
 import type { SelfRating } from "../videoStudy/videoStudy.constants";
 import type { ClozePart, ReadingPiece } from "../videoStudy/videoStudy.types";
 import type {
@@ -40,11 +41,23 @@ export type ExerciseSentence = {
 export type ExerciseItem =
   | { kind: "listenRepeat"; pauseMs: number }
   | { kind: "shadowing" }
-  | { kind: "dictation"; target: string; language: string; pieces: readonly ReadingPiece[] | undefined }
+  | { kind: "dictation"; language: string }
   | { kind: "cloze"; parts: ClozePart[]; language: string };
 
-/** What the learner gave: typed texts, or how they rated themselves. */
-export type ExerciseAnswer = { typed: readonly string[]; selfRating: SelfRating | null };
+/** The server's marking of one typed answer. */
+export type ExerciseGrading = components["schemas"]["PracticeGradingView"];
+
+type TypedBlank = components["schemas"]["TypedBlankRequest"];
+
+/** What the learner typed, as it is sent to be checked. */
+export type TypedAnswer =
+  { kind: "dictation"; typed: string } | { kind: "cloze"; blanks: readonly TypedBlank[] };
+
+/** One try of a check; a resend of the same answer carries the same key. */
+export type CheckRequest = { signal: AbortSignal; idempotencyKey: string };
+
+/** Resolves to null when this try was already stored, so the server has no marking to repeat. */
+export type CheckAnswer = (answer: TypedAnswer, request: CheckRequest) => Promise<ExerciseGrading | null>;
 
 export type ExerciseResult = {
   kind: ExerciseKind;

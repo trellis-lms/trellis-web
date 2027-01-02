@@ -285,6 +285,7 @@
     "hub": {
       "timeAttack": "Chạy đua 60 giây",
       "timeAttackDescription": "Một phút, trả lời được bao nhiêu câu tùy bạn. Đúng liền tay để nhân điểm lên tới x3!",
+      "saveFirst": "Lưu để chơi",
       "timeAttackMeta": "{count} lượt hỏi · Kỷ lục {best}",
       "spaced": "Hộp trí nhớ",
       "spacedDescription": "Thẻ nào nhớ rồi thì hẹn gặp lại sau, thẻ nào quên thì ôn tiếp ngày mai. Nhớ lâu mà không mệt.",
@@ -329,6 +330,7 @@
       "correct": "Câu đúng",
       "answered": "Đã trả lời",
       "xpEarned": "XP nhận được",
+      "saveRetry": "Lưu lại",
       "again": "Chơi thêm ván nữa",
       "ruleTime": "{seconds} giây đếm ngược",
       "ruleCombo": "Đúng liên tiếp, điểm nhân tới x{max}",

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { insertQuestions, setQuestionPoints, splitPoints } from "@/entities/learning/examText/examText.edits";
+import { sampleQuestionCheck } from "@/entities/learning/examText/examText.sample";
 import type {
   ExamBankEntry,
   ExamDraft,
@@ -139,6 +140,7 @@ export function ExamTextBuilder({
       titlePlaceholder={t("titlePlaceholder")}
       swapFor={bankSwap}
       hasPractice={!isServerBacked}
+      checkQuestion={isServerBacked ? undefined : sampleQuestionCheck}
       issuesBlockSaving
       tools={
         <>

@@ -11,6 +11,7 @@ import {
 import { useMe } from "@/entities/auth/auth.queries";
 import { useInvalidateReviewProgress } from "@/entities/learning/review/review.queries";
 import { isOutcomeUnknown } from "@/shared/hooks/useAttemptKey";
+import { CHECK_TIMEOUT_MS } from "@/shared/hooks/useCheckRequest";
 import { selfStudyApi } from "./selfStudy.api";
 import type { PracticeRunBody, PracticeSetBody } from "./selfStudy.types";
 
@@ -141,15 +142,17 @@ export function useDeletePracticeSet() {
  * Records a practice. A retry resends the same body, so the same client run id is stored once.
  *
  * @param onError told once the run could not be recorded
+ * @param retries none where the learner is waiting for the score and retries by hand
  */
-export function useRecordPracticeRun(onError: (error: unknown) => void) {
+export function useRecordPracticeRun(onError: (error: unknown) => void, retries = RUN_RETRIES) {
   const queryClient = useQueryClient();
   const userId = useLearnerKey();
   const invalidate = useInvalidateOverview();
   const invalidateStreak = useInvalidateReviewProgress();
   return useMutation({
-    mutationFn: ({ id, body }: { id: string; body: PracticeRunBody }) => selfStudyApi.recordRun(id, body),
-    retry: (failures, error) => failures < RUN_RETRIES && isOutcomeUnknown(error),
+    mutationFn: ({ id, body }: { id: string; body: PracticeRunBody }) =>
+      selfStudyApi.recordRun(id, body, AbortSignal.timeout(CHECK_TIMEOUT_MS)),
+    retry: (failures, error) => failures < retries && isOutcomeUnknown(error),
     onError,
     onSettled: (_run, _error, { id }) => {
       void queryClient.invalidateQueries({ queryKey: selfStudyKeys.progress(userId, id) });

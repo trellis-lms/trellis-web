@@ -324,7 +324,8 @@
     "legendUnchecked": "Màu xanh dương là chỗ viết bằng kana thay cho kanji, chưa kiểm tra.",
     "check": "Trả lời",
     "next": "Câu tiếp",
-    "legendAccent": "Màu vàng là đúng từ nhưng sai dấu, chưa tính là đúng."
+    "legendAccent": "Màu vàng là đúng từ nhưng sai dấu, chưa tính là đúng.",
+    "recorded": "Câu trả lời đã được lưu."
   },
   "cloze": {
     "hint": "Điền các từ còn thiếu. Phát câu nếu cần gợi ý.",
@@ -334,7 +335,9 @@
     "play": "Phát câu này",
     "check": "Trả lời",
     "reveal": "Xem đáp án",
-    "accentSlips": "{count, plural, other {# từ chỉ sai dấu, hãy xem lại dấu.}}"
+    "accentSlips": "{count, plural, other {# từ chỉ sai dấu, hãy xem lại dấu.}}",
+    "recorded": "Câu trả lời đã được lưu.",
+    "expected": "Chỗ trống {number}: {expected}"
   },
   "notes": {
     "label": "Ghi chú",
@@ -481,7 +484,8 @@
     "seekTo": "Tua đến {time}",
     "remove": "Bỏ lưu",
     "emptyTitle": "Chưa có câu nào được lưu",
-    "emptyDescription": "Lưu câu từ lời thoại (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây."
+    "emptyDescription": "Lưu câu từ lời thoại (biểu tượng đánh dấu ở mỗi dòng) hoặc khi luyện tập. Các câu đã lưu sẽ thành bài điền từ ở đây.",
+    "needsTranscript": "Video này chưa có bản chép lời trên máy chủ nên chưa điền từ được."
   },
   "practiceHistory": {
     "loading": "Đang tải bài đã luyện",

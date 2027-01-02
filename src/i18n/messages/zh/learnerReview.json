@@ -78,8 +78,7 @@
     "unavailable": "你无法使用试卷复习游戏",
     "unavailableNote": "你的账号不能重玩试卷。",
     "partial": "部分题目尚未显示",
-    "formerClass": "{name}（以前的班级）",
-    "saveRetry": "重新保存"
+    "formerClass": "{name}（以前的班级）"
   },
   "session": {
     "metaTitle": "复习卡片",

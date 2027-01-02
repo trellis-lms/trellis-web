@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Switch } from "@astryxdesign/core/Switch";
-import { ANSWER_LANGUAGES, baseLanguageOf } from "@/entities/learning/answerText/answerText.constants";
+import { ANSWER_LANGUAGES, baseLanguageOf } from "@/entities/learning/videoStudy/videoStudy.languages";
 import { READING_STYLES, type ReadingStyle } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { usePronunciation, useReadingStyle } from "./usePronunciation";
 

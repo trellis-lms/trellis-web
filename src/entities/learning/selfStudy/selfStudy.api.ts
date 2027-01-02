@@ -2,6 +2,8 @@ import { del, get, post, put } from "@/shared/api/http";
 import { HTTP_HEADERS } from "@/shared/constants/http";
 import { SELF_STUDY_API } from "./selfStudy.constants";
 import type {
+  PracticeCheck,
+  PracticeCheckBody,
   PracticeProgress,
   PracticeRun,
   PracticeRunBody,
@@ -34,6 +36,9 @@ export const selfStudyApi = {
     }),
   remove: (id: string) => del<undefined>(SELF_STUDY_API.SET, { pathParams: { id } }),
   /** The body's client id makes a resend of the same run be stored once. */
-  recordRun: (id: string, body: PracticeRunBody) =>
-    post<PracticeRun>(SELF_STUDY_API.RUNS, body, { pathParams: { id } }),
+  recordRun: (id: string, body: PracticeRunBody, signal?: AbortSignal) =>
+    post<PracticeRun>(SELF_STUDY_API.RUNS, body, { pathParams: { id }, signal }),
+  /** How one answer would be marked; nothing is stored. Choice ids are the options' places, from "1". */
+  check: (id: string, questionId: string, body: PracticeCheckBody, signal?: AbortSignal) =>
+    post<PracticeCheck>(SELF_STUDY_API.CHECK, body, { pathParams: { id, questionId }, signal }),
 };

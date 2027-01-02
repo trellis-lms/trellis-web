@@ -1,17 +1,19 @@
-import { PRACTICE_EXERCISE_KINDS, SELF_RATINGS, type SelfRating } from "../videoStudy/videoStudy.constants";
-import { buildCloze, isClozeAnswerCorrect } from "../videoStudy/videoStudy.cloze";
-import { compareDictation } from "../videoStudy/videoStudy.dictation";
+import {
+  PRACTICE_EXERCISE_KINDS,
+  PRACTICE_OUTCOMES,
+  SELF_RATINGS,
+  type SelfRating,
+} from "../videoStudy/videoStudy.constants";
+import { buildCloze } from "../videoStudy/videoStudy.cloze";
 import {
   CLOZE_LADDER,
   EXERCISE_KINDS,
   EXERCISE_NEEDS,
-  EXERCISE_OUTCOME,
   EXERCISE_OUTCOMES,
-  FULL_SCORE,
   LISTEN_REPEAT,
 } from "./videoPractice.constants";
 import type {
-  ExerciseAnswer,
+  ExerciseGrading,
   ExerciseItem,
   ExerciseKind,
   ExerciseNeed,
@@ -21,7 +23,6 @@ import type {
 } from "./videoPractice.types";
 
 type PracticeWireKind = (typeof PRACTICE_EXERCISE_KINDS)[keyof typeof PRACTICE_EXERCISE_KINDS];
-type Grade = Pick<ExerciseResult, "score" | "correctCount" | "totalCount">;
 type BuildOptions = { blanks: number };
 type ExerciseDefinition<K extends ExerciseKind> = {
   needs: readonly ExerciseNeed[];
@@ -29,8 +30,6 @@ type ExerciseDefinition<K extends ExerciseKind> = {
   wireKind: PracticeWireKind | null;
   /** Pure: the same sentence always gives the same item, so a retry sees what it saw before. */
   build: (sentence: ExerciseSentence, options: BuildOptions) => Extract<ExerciseItem, { kind: K }>;
-  grade: (item: Extract<ExerciseItem, { kind: K }>, answer: ExerciseAnswer) => Grade;
-  outcome: (grade: Grade, answer: ExerciseAnswer) => ExerciseOutcome;
 };
 
 const RATING_OUTCOMES: Record<SelfRating, ExerciseOutcome> = {
@@ -39,24 +38,15 @@ const RATING_OUTCOMES: Record<SelfRating, ExerciseOutcome> = {
   [SELF_RATINGS.GOOD]: EXERCISE_OUTCOMES.FINE,
 };
 
-function scoreOutcome(score: number, shakyFrom: number, fineFrom: number): ExerciseOutcome {
-  if (score >= fineFrom) return EXERCISE_OUTCOMES.FINE;
-  return score >= shakyFrom ? EXERCISE_OUTCOMES.SHAKY : EXERCISE_OUTCOMES.MISSED;
-}
-
-const selfRated = {
-  grade: (_item: ExerciseItem, answer: ExerciseAnswer): Grade => ({
-    score: null,
-    correctCount: answer.selfRating === SELF_RATINGS.HARD ? 0 : 1,
-    totalCount: 1,
-  }),
-  outcome: (_grade: Grade, answer: ExerciseAnswer) => RATING_OUTCOMES[answer.selfRating ?? SELF_RATINGS.HARD],
+const WIRE_OUTCOMES: Record<ExerciseGrading["outcome"], ExerciseOutcome> = {
+  [PRACTICE_OUTCOMES.MISSED]: EXERCISE_OUTCOMES.MISSED,
+  [PRACTICE_OUTCOMES.SHAKY]: EXERCISE_OUTCOMES.SHAKY,
+  [PRACTICE_OUTCOMES.FINE]: EXERCISE_OUTCOMES.FINE,
 };
 
 /** Every way to practise a sentence. A new kind is one entry here and one component; no page changes. */
 export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefinition<K> } = {
   [EXERCISE_KINDS.LISTEN_REPEAT]: {
-    ...selfRated,
     needs: [EXERCISE_NEEDS.LISTEN],
     wireKind: PRACTICE_EXERCISE_KINDS.LISTEN_REPEAT,
     build: (sentence) => ({
@@ -68,7 +58,6 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
     }),
   },
   [EXERCISE_KINDS.SHADOWING]: {
-    ...selfRated,
     needs: [EXERCISE_NEEDS.LISTEN, EXERCISE_NEEDS.MICROPHONE],
     wireKind: PRACTICE_EXERCISE_KINDS.SHADOWING,
     build: () => ({ kind: EXERCISE_KINDS.SHADOWING }),
@@ -76,41 +65,16 @@ export const VIDEO_EXERCISE_KINDS: { readonly [K in ExerciseKind]: ExerciseDefin
   [EXERCISE_KINDS.DICTATION]: {
     needs: [EXERCISE_NEEDS.LISTEN, EXERCISE_NEEDS.KEYBOARD],
     wireKind: PRACTICE_EXERCISE_KINDS.DICTATION,
-    build: (sentence) => ({
-      kind: EXERCISE_KINDS.DICTATION,
-      target: sentence.text,
-      language: sentence.language,
-      pieces: sentence.pieces,
-    }),
-    grade: (item, answer) => {
-      const score = compareDictation(answer.typed[0] ?? "", item.target, item.language, item.pieces).accuracy;
-      return { score, correctCount: score === FULL_SCORE ? 1 : 0, totalCount: 1 };
-    },
-    outcome: ({ score }) =>
-      scoreOutcome(score ?? 0, EXERCISE_OUTCOME.DICTATION_SHAKY_FROM, EXERCISE_OUTCOME.DICTATION_FINE_FROM),
+    build: (sentence) => ({ kind: EXERCISE_KINDS.DICTATION, language: sentence.language }),
   },
   [EXERCISE_KINDS.CLOZE]: {
     needs: [EXERCISE_NEEDS.LISTEN, EXERCISE_NEEDS.KEYBOARD],
     wireKind: PRACTICE_EXERCISE_KINDS.FILL_BLANK,
     build: (sentence, { blanks }) => ({
       kind: EXERCISE_KINDS.CLOZE,
-      parts: buildCloze(sentence.text, sentence.language, blanks, sentence.pieces),
+      parts: buildCloze(sentence.text, sentence.language, blanks),
       language: sentence.language,
     }),
-    grade: (item, answer) => {
-      const blanks = item.parts.flatMap((part) => (part.kind === "blank" ? [part] : []));
-      const correctCount = blanks.filter((blank) =>
-        isClozeAnswerCorrect(answer.typed[blank.slot] ?? "", blank.answer, item.language, blank.pieces),
-      ).length;
-      const totalCount = blanks.length;
-      return {
-        score: totalCount ? Math.round((correctCount / totalCount) * FULL_SCORE) : 0,
-        correctCount,
-        totalCount,
-      };
-    },
-    outcome: ({ score }) =>
-      scoreOutcome(score ?? 0, EXERCISE_OUTCOME.CLOZE_SHAKY_FROM, EXERCISE_OUTCOME.CLOZE_FINE_FROM),
   },
 };
 
@@ -142,31 +106,35 @@ export function playableKind(kind: ExerciseKind, sentence: ExerciseSentence): Ex
   return hasBlank ? kind : EXERCISE_KINDS.DICTATION;
 }
 
-function gradeWith<K extends ExerciseKind>(
-  kind: K,
-  item: Extract<ExerciseItem, { kind: K }>,
-  answer: ExerciseAnswer,
-): ExerciseResult {
-  const definition = definitionOf(kind);
-  const grade = definition.grade(item, answer);
+export function selfRatedResult(kind: ExerciseKind, selfRating: SelfRating): ExerciseResult {
   return {
     kind,
-    ...grade,
-    selfRating: answer.selfRating,
-    typed: answer.typed,
-    outcome: definition.outcome(grade, answer),
+    score: null,
+    selfRating,
+    typed: [],
+    correctCount: selfRating === SELF_RATINGS.HARD ? 0 : 1,
+    totalCount: 1,
+    outcome: RATING_OUTCOMES[selfRating],
   };
 }
 
-export function gradeExercise(item: ExerciseItem, answer: ExerciseAnswer): ExerciseResult {
-  switch (item.kind) {
-    case EXERCISE_KINDS.CLOZE:
-      return gradeWith(item.kind, item, answer);
-    case EXERCISE_KINDS.DICTATION:
-      return gradeWith(item.kind, item, answer);
-    case EXERCISE_KINDS.LISTEN_REPEAT:
-      return gradeWith(item.kind, item, answer);
-    case EXERCISE_KINDS.SHADOWING:
-      return gradeWith(item.kind, item, answer);
-  }
+export function gradedResult(
+  kind: ExerciseKind,
+  typed: readonly string[],
+  { score, correctCount, totalCount, outcome }: ExerciseGrading,
+): ExerciseResult {
+  return {
+    kind,
+    score,
+    selfRating: null,
+    typed,
+    correctCount,
+    totalCount,
+    outcome: WIRE_OUTCOMES[outcome],
+  };
+}
+
+/** A kind that is answered by typing, so it needs the server to mark it. */
+export function isTypedKind(kind: ExerciseKind): boolean {
+  return VIDEO_EXERCISE_KINDS[kind].needs.includes(EXERCISE_NEEDS.KEYBOARD);
 }

@@ -10,7 +10,7 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
-import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import type { CheckAnswer, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { BookmarkPlus, ChevronLeft, ChevronRight, Trash2 } from "@/ui/icons/lucide";
 import { ExerciseView } from "../../practice/exercises/ExerciseView";
 import type { SentenceAudio } from "../../practice/exercises/exercise.types";
@@ -25,6 +25,8 @@ export type SavedSentencesPanelProps = {
   audioOf: (sentence: SavedSentence) => SentenceAudio;
   /** How the sentence is read, from the transcript on screen. */
   piecesOf: (sentence: SavedSentence) => readonly ReadingPiece[] | undefined;
+  /** Marks a fill-in answer; left out where the server holds no transcript to mark it against. */
+  checkerFor: ((sentence: SavedSentence) => CheckAnswer) | undefined;
   onSeek: (startMs: number) => void;
   onRemove: (sentence: SavedSentence) => void;
   onAnswered: (sentence: SavedSentence, result: ExerciseResult) => void;
@@ -39,6 +41,7 @@ export function SavedSentencesPanel({
   sentences,
   audioOf,
   piecesOf,
+  checkerFor,
   onSeek,
   onRemove,
   onAnswered,
@@ -64,7 +67,7 @@ export function SavedSentencesPanel({
 
   return (
     <div className="flex flex-col gap-6">
-      {exercise ? (
+      {exercise && checkerFor ? (
         <section aria-label={t("lessonLabel")} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <ProgressBar label={t("progress")} isLabelHidden value={current + 1} max={total} />
@@ -104,11 +107,12 @@ export function SavedSentencesPanel({
             blanks={LESSON_BLANKS_PER_SENTENCE}
             sentence={{ ...exercise.sentence, pieces: piecesOf(exercise.sentence) }}
             audio={audioOf(exercise.sentence)}
+            check={checkerFor(exercise.sentence)}
             onResult={(result) => onAnswered(exercise.sentence, result)}
           />
         </section>
       ) : (
-        <p className="text-sm text-fg-muted">{t("noExercise")}</p>
+        <p className="text-sm text-fg-muted">{t(checkerFor ? "noExercise" : "needsTranscript")}</p>
       )}
 
       <section aria-label={t("listLabel")} className="flex flex-col gap-2">

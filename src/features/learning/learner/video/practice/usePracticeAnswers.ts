@@ -8,7 +8,12 @@ import type {
   PracticeAnswerResponse,
 } from "@/entities/learning/videoStudy/videoStudy.api";
 import { PRACTICE_CONTEXTS } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
+import {
+  practiceAnswerBody,
+  typedFields,
+  type selfRatedFields,
+} from "@/entities/learning/videoStudy/practice/videoPractice.utils";
+import type { CheckAnswer } from "@/entities/learning/videoPractice/videoPractice.types";
 import { videoPracticeHistoryApi } from "@/entities/learning/videoStudy/practice/videoPractice.api";
 import { PRACTICE_SEND_ATTEMPTS } from "@/entities/learning/videoStudy/practice/videoPractice.constants";
 import { videoPracticeKeys } from "@/entities/learning/videoStudy/practice/videoPractice.queries";
@@ -27,8 +32,8 @@ export const ANSWER_DEBOUNCE_MS = 800;
 const KEY_PREFIX = "answer-";
 
 export type PracticeAnswer = {
-  /** What the exercise result puts on the wire: kind, answers, counts, score and any self-rating. */
-  fields: NonNullable<ReturnType<typeof practiceAnswerFields>>;
+  /** What the exercise result puts on the wire: the kind and the self-rating. */
+  fields: NonNullable<ReturnType<typeof selfRatedFields>>;
   segment: TranscriptSegment;
   /** The sentence's translation, kept on a sentence card the answer may make. */
   translation: string;
@@ -38,7 +43,8 @@ export type PracticeAnswer = {
 type PendingAnswer = { body: PracticeAnswerBody; key: string; attempts: number };
 
 /**
- * Records answered exercises on the backend, for the learner's history, progress and lessons. Only
+ * Records answered exercises on the backend, for the learner's history, progress and lessons. A typed
+ * answer is sent at once and waited for; a self-rated one is sent in the background. Only
  * answers are recorded (an exercise skipped or only revealed sends nothing). Pending answers are
  * kept per exercise, so answering two sentences quickly sends both, each with its last answer.
  *
@@ -62,17 +68,22 @@ export function usePracticeAnswers(context: {
   // Set once the debounced flush exists: a retry needs it, and it needs `send`.
   const retryRef = useRef<() => void>(() => undefined);
 
+  const stored = useCallback(
+    (saved: PracticeAnswerResponse) => {
+      void queryClient.invalidateQueries({ queryKey: videoPracticeKeys.all });
+      void invalidateProgress();
+      if (!saved.sentenceCard?.created) return;
+      void invalidateReview();
+      onCardRef.current?.();
+    },
+    [queryClient, invalidateReview, invalidateProgress, onCardRef],
+  );
+
   const send = useCallback(
     (slot: string, answer: PendingAnswer, keepalive: boolean) => {
       videoPracticeHistoryApi
-        .record(answer.body, answer.key, keepalive)
-        .then((saved: PracticeAnswerResponse) => {
-          void queryClient.invalidateQueries({ queryKey: videoPracticeKeys.all });
-          void invalidateProgress();
-          if (!saved.sentenceCard?.created) return;
-          void invalidateReview();
-          onCardRef.current?.();
-        })
+        .record(answer.body, answer.key, { keepalive })
+        .then(stored)
         .catch((error: unknown) => {
           // A lost answer is not worth interrupting practice for. Only an unknown outcome is tried
           // again, with the same key, and never over a newer answer of the same exercise.
@@ -83,7 +94,7 @@ export function usePracticeAnswers(context: {
           retryRef.current();
         });
     },
-    [queryClient, invalidateReview, invalidateProgress, onCardRef],
+    [stored],
   );
 
   const flush = useDebouncedCallback(() => {
@@ -104,28 +115,39 @@ export function usePracticeAnswers(context: {
     };
   }, [send, flush]);
 
-  return useCallback(
-    (answer: PracticeAnswer) => {
-      if (!answer.fields.answers.some((entry) => entry.trim().length > 0)) return;
-      const slot = `${answer.fields.kind}:${answer.segment.startMs}`;
-      pendingRef.current.set(slot, {
-        key: randomId(KEY_PREFIX),
-        attempts: 0,
-        body: {
-          videoId: context.videoId,
-          transcriptId: context.transcriptId,
-          language: context.language,
-          ...answer.fields,
-          segmentStartMs: answer.segment.startMs,
-          segmentEndMs: answer.segment.endMs,
-          sentence: answer.segment.text,
-          context: PRACTICE_CONTEXTS.SELF_STUDY,
-          ...(context.videoTitle ? { videoTitle: context.videoTitle } : {}),
-          ...(answer.translation ? { translation: answer.translation } : {}),
-        },
-      });
-      flush();
-    },
-    [context.videoId, context.videoTitle, context.transcriptId, context.language, flush],
-  );
+  const lineOf = (segment: TranscriptSegment, translation: string) => ({
+    videoId: context.videoId,
+    videoTitle: context.videoTitle,
+    transcriptId: context.transcriptId,
+    language: context.language,
+    text: segment.text,
+    startMs: segment.startMs,
+    endMs: segment.endMs,
+    translation,
+  });
+
+  function record({ fields, segment, translation }: PracticeAnswer) {
+    pendingRef.current.set(`${fields.kind}:${segment.startMs}`, {
+      key: randomId(KEY_PREFIX),
+      attempts: 0,
+      body: practiceAnswerBody(lineOf(segment, translation), fields, PRACTICE_CONTEXTS.SELF_STUDY),
+    });
+    flush();
+  }
+
+  /** The checker of one sentence's typed answers. */
+  const checkerFor =
+    (segment: TranscriptSegment, translation: string): CheckAnswer =>
+    async (answer, { signal, idempotencyKey }) => {
+      const body = practiceAnswerBody(
+        lineOf(segment, translation),
+        typedFields(answer),
+        PRACTICE_CONTEXTS.SELF_STUDY,
+      );
+      const saved = await videoPracticeHistoryApi.record(body, idempotencyKey, { signal });
+      stored(saved);
+      return saved.grading;
+    };
+
+  return { record, checkerFor };
 }

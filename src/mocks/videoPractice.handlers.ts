@@ -10,7 +10,8 @@ import {
   type PracticeAnswerBody,
   type PracticeAnswerResponse,
 } from "@/entities/learning/videoStudy/videoStudy.api";
-import { EXERCISE_OUTCOME } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { sampleGrading } from "@/entities/learning/videoPractice/videoPractice.sample";
+import type { TypedAnswer } from "@/entities/learning/videoPractice/videoPractice.types";
 import {
   PRACTICE_EXERCISE_KINDS,
   PRACTICE_OUTCOMES,
@@ -25,7 +26,16 @@ import { json, problem, type MockRoute } from "./router";
 const VALIDATION_FAILED = "VALIDATION_FAILED";
 const DEFAULT_FIRST = 20;
 const MAX_FIRST = 100;
-const MAX_SCORE = 100;
+const SELF_RATING_SCORES = {
+  [PRACTICE_SELF_RATINGS.HARD]: 30,
+  [PRACTICE_SELF_RATINGS.OK]: 70,
+  [PRACTICE_SELF_RATINGS.GOOD]: 100,
+} as const;
+const SELF_RATING_OUTCOMES = {
+  [PRACTICE_SELF_RATINGS.HARD]: PRACTICE_OUTCOMES.MISSED,
+  [PRACTICE_SELF_RATINGS.OK]: PRACTICE_OUTCOMES.SHAKY,
+  [PRACTICE_SELF_RATINGS.GOOD]: PRACTICE_OUTCOMES.FINE,
+} as const;
 const KINDS: readonly string[] = Object.values(PRACTICE_EXERCISE_KINDS);
 
 /** One learner's answers of this page load, oldest first, keyed by the signed-in user id. */
@@ -68,32 +78,24 @@ function isAnswerBody(value: unknown): value is PracticeAnswerBody {
     typeof body.segmentStartMs === "number" &&
     typeof body.segmentEndMs === "number" &&
     body.segmentEndMs > body.segmentStartMs &&
-    typeof body.sentence === "string" &&
-    Array.isArray(body.answers) &&
-    body.answers.some((entry) => entry.trim() !== "") &&
-    typeof body.score === "number" &&
-    body.score >= 0 &&
-    body.score <= MAX_SCORE
+    Boolean(body.selfRating ?? body.typed?.trim() ?? body.blanks?.some((blank) => blank.typed.trim()))
   );
 }
 
-type WireOutcome = PracticeAnswerResponse["outcome"];
-
-/** The server's grading: the self-rated kinds by their rating, the typed ones by their score. */
-function outcomeOf(body: PracticeAnswerBody): WireOutcome {
-  if (
-    body.kind === PRACTICE_EXERCISE_KINDS.SHADOWING ||
-    body.kind === PRACTICE_EXERCISE_KINDS.LISTEN_REPEAT
-  ) {
-    if (body.selfRating === PRACTICE_SELF_RATINGS.GOOD) return PRACTICE_OUTCOMES.FINE;
-    return body.selfRating === PRACTICE_SELF_RATINGS.OK ? PRACTICE_OUTCOMES.SHAKY : PRACTICE_OUTCOMES.MISSED;
+function gradingOf(body: PracticeAnswerBody): PracticeAnswerResponse["grading"] {
+  if (body.selfRating) {
+    return {
+      score: SELF_RATING_SCORES[body.selfRating],
+      correctCount: body.selfRating === PRACTICE_SELF_RATINGS.HARD ? 0 : 1,
+      totalCount: 1,
+      outcome: SELF_RATING_OUTCOMES[body.selfRating],
+      blanks: [],
+    };
   }
-  const [shakyFrom, fineFrom] =
-    body.kind === PRACTICE_EXERCISE_KINDS.DICTATION
-      ? [EXERCISE_OUTCOME.DICTATION_SHAKY_FROM, EXERCISE_OUTCOME.DICTATION_FINE_FROM]
-      : [EXERCISE_OUTCOME.CLOZE_SHAKY_FROM, EXERCISE_OUTCOME.CLOZE_FINE_FROM];
-  if (body.score >= fineFrom) return PRACTICE_OUTCOMES.FINE;
-  return body.score >= shakyFrom ? PRACTICE_OUTCOMES.SHAKY : PRACTICE_OUTCOMES.MISSED;
+  const typed: TypedAnswer = body.blanks
+    ? { kind: "cloze", blanks: body.blanks }
+    : { kind: "dictation", typed: body.typed ?? "" };
+  return sampleGrading(typed);
 }
 
 const newestFirst = (answers: readonly WirePracticeEntry[]) => answers.toReversed();
@@ -114,11 +116,13 @@ export const videoPracticeRoutes: MockRoute[] = [
       const replay = key ? practice.keys.get(key) : undefined;
       if (replay) return json(replay, HTTP_STATUS.CREATED);
 
+      const grading = gradingOf(body);
       const recorded: PracticeAnswerResponse = {
         id: String(practice.nextId++),
         answeredAt: new Date().toISOString(),
         // Mocked, sentence cards live in the sample store, which the player fills itself.
-        outcome: outcomeOf(body),
+        outcome: grading.outcome,
+        grading,
       };
       practice.answers.push({
         id: recorded.id,
@@ -128,11 +132,13 @@ export const videoPracticeRoutes: MockRoute[] = [
         kind: body.kind,
         segmentStartMs: body.segmentStartMs,
         segmentEndMs: body.segmentEndMs,
-        sentence: body.sentence,
-        answers: body.answers,
-        correctCount: body.correctCount,
-        totalCount: body.totalCount,
-        score: body.score,
+        sentence: body.sentence ?? "",
+        answers: body.selfRating
+          ? [body.selfRating]
+          : (body.blanks?.map((blank) => blank.typed) ?? [body.typed ?? ""]),
+        correctCount: grading.correctCount,
+        totalCount: grading.totalCount,
+        score: grading.score,
         answeredAt: recorded.answeredAt,
       });
       if (key) practice.keys.set(key, recorded);

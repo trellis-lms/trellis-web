@@ -18,10 +18,12 @@ type Props = {
   /** Position in the key sentences, or null when no single sentence is open. */
   position: number | null;
   onOpen: (position: number) => void;
+  /** The sentence being written down and not yet marked. */
+  dictating: number | null;
 };
 
 /** Every sentence of the step with how it went: rows beside the exercise, numbers on a phone. */
-export function LessonSentenceList({ step, lesson, progress, position, onOpen }: Props) {
+export function LessonSentenceList({ step, lesson, progress, position, onOpen, dictating }: Props) {
   const t = useTranslations("videoLessons.student"),
     tRatings = useTranslations("videoStudy.shadowing.ratings");
 
@@ -80,7 +82,8 @@ export function LessonSentenceList({ step, lesson, progress, position, onOpen }:
           const cue = lesson.cues[cueIndex];
           // Until a sentence is written down, showing it would give the answer away.
           const isHidden =
-            step === VIDEO_STEPS.DICTATION && progress?.written[String(cueIndex)] === undefined;
+            step === VIDEO_STEPS.DICTATION &&
+            (cueIndex === dictating || progress?.written[String(cueIndex)] === undefined);
           return cue ? (
             <li key={cueIndex}>
               <button

@@ -4,8 +4,9 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { useMe } from "@/entities/auth/auth.queries";
 import { ApiError } from "@/shared/api/apiError";
 import { HTTP_STATUS } from "@/shared/constants/http";
+import { CHECK_TIMEOUT_MS } from "@/shared/hooks/useCheckRequest";
 import { reviewGamesApi } from "./reviewGames.api";
-import type { ReviewGameDeckWire, ReviewGameQuery } from "./reviewGames.types";
+import type { ReviewGameDeckWire, ReviewGameQuery, ReviewRunBody } from "./reviewGames.types";
 
 /** Keys per signed-in learner, so a second account on the same tab never reads the first one's. */
 export const reviewGameKeys = {
@@ -55,12 +56,13 @@ export function useReviewDeck(roundId: string) {
   });
 }
 
-export function useSaveReviewScore(roundId: string) {
+export function useSaveReviewRun(roundId: string, onError: (error: unknown) => void) {
   const userId = useLearnerKey();
   const queryClient = useQueryClient();
   const refreshList = () => queryClient.invalidateQueries({ queryKey: reviewGameKeys.lists(userId) });
   return useMutation({
-    mutationFn: (score: number) => reviewGamesApi.saveScore(roundId, { score }),
+    mutationFn: (body: ReviewRunBody) =>
+      reviewGamesApi.saveRun(roundId, body, AbortSignal.timeout(CHECK_TIMEOUT_MS)),
     onSuccess: ({ bestScore }) => {
       queryClient.setQueryData<ReviewGameDeckWire>(
         reviewGameKeys.deck(userId, roundId),
@@ -69,6 +71,7 @@ export function useSaveReviewScore(roundId: string) {
       void refreshList();
     },
     onError: (error) => {
+      onError(error);
       if (isGameGone(error)) void refreshList();
     },
   });

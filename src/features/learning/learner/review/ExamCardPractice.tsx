@@ -4,8 +4,13 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { shuffled, type ExamFlashcard } from "@/entities/learning/examText/examText.flashcards";
+import { shuffled } from "@/entities/learning/examText/examText.flashcards";
+import { reviewGamesApi } from "@/entities/learning/reviewGames/reviewGames.api";
+import { REVIEW_GAME_ERROR_MESSAGES } from "@/entities/learning/reviewGames/reviewGames.constants";
+import { revealCard } from "@/entities/learning/reviewGames/reviewGames.mappers";
+import type { ReviewCard, ReviewCheck } from "@/entities/learning/reviewGames/reviewGames.types";
 import { FlipCard } from "@/features/learning/shared/games/FlipCard";
+import { useCheckRequest } from "@/shared/hooks/useCheckRequest";
 import { Check, RotateCcw, Shuffle, Trophy } from "@/ui/icons/lucide";
 
 /**
@@ -13,13 +18,17 @@ import { Check, RotateCcw, Shuffle, Trophy } from "@/ui/icons/lucide";
  * A card not yet remembered returns at the end of the pass. Nothing is stored: the saved-word deck
  * owns the spaced schedule, and these cards are the paper itself, read again.
  */
-export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
+export function ExamCardPractice({ roundId, cards }: { roundId: string; cards: ReviewCard[] }) {
   const t = useTranslations("learnerReview.games.cards");
   const [queue, setQueue] = useState(() => cards.map((card) => card.key));
   const [known, setKnown] = useState<ReadonlySet<string>>(new Set());
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [flipped, setFlipped] = useState<string | null>(null);
+  /** The keys the server has given so far, by card. */
+  const [keys, setKeys] = useState<ReadonlyMap<string, ReviewCheck>>(new Map());
   const byKey = new Map(cards.map((card) => [card.key, card]));
   const current = queue[0] ? byKey.get(queue[0]) : undefined;
+  const isFlipped = current !== undefined && flipped === current.key;
+  const { isChecking, run } = useCheckRequest(current?.key ?? "", REVIEW_GAME_ERROR_MESSAGES);
   // Rating removes its own buttons; the keyboard goes on to the next card.
   const focusCard = useCallback((card: HTMLDivElement | null) => {
     card?.querySelector("button")?.focus({ preventScroll: true });
@@ -28,12 +37,21 @@ export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
   const restart = (order: string[]) => {
     setQueue(order);
     setKnown(new Set());
-    setIsFlipped(false);
+    setFlipped(null);
+  };
+  const flip = async (key: string) => {
+    if (isFlipped) return setFlipped(null);
+    if (!keys.has(key)) {
+      const check = await run(({ signal }) => reviewGamesApi.check(roundId, key, {}, signal));
+      if (!check) return;
+      setKeys((previous) => new Map(previous).set(key, check));
+    }
+    setFlipped(key);
   };
   const rate = (isKnown: boolean) => {
     if (!queue[0]) return;
     const [head, ...rest] = queue;
-    setIsFlipped(false);
+    setFlipped(null);
     if (isKnown) {
       setKnown(new Set(known).add(head));
       setQueue(rest);
@@ -79,7 +97,12 @@ export function ExamCardPractice({ cards }: { cards: ExamFlashcard[] }) {
         max={cards.length}
       />
       <div key={current.key} ref={focusCard}>
-        <FlipCard card={current} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} />
+        <FlipCard
+          card={revealCard(current, keys.get(current.key))}
+          isFlipped={isFlipped}
+          isBusy={isChecking}
+          onFlip={() => void flip(current.key)}
+        />
       </div>
       {isFlipped ? (
         <div className="grid grid-cols-2 gap-3">

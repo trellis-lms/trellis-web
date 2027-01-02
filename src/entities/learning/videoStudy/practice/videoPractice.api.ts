@@ -28,10 +28,15 @@ export const videoPracticeHistoryApi = {
    * One answer, sent with its own `Idempotency-Key` so a resend (a retry, or the flush when the
    * page is left) is stored once. `keepalive` lets the request finish while the page closes.
    */
-  record: (body: PracticeAnswerBody, idempotencyKey: string, keepalive = false) =>
+  record: (
+    body: PracticeAnswerBody,
+    idempotencyKey: string,
+    { keepalive, signal }: { keepalive?: boolean; signal?: AbortSignal } = {},
+  ) =>
     post<PracticeAnswerResponse>(VIDEO_PRACTICE_ANSWERS_PATH, body, {
       headers: { [HTTP_HEADERS.IDEMPOTENCY_KEY]: idempotencyKey },
       keepalive,
+      signal,
     }),
   /** Newest first; `videoId` and `kind` narrow it. */
   history: async (

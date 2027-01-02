@@ -1,3 +1,4 @@
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { ReadingStyle } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
@@ -121,6 +122,6 @@ export type VideoLessonCommand =
 export type VideoProgressCommand = { assignmentId: string } & (
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.WATCH; cueIndex: number }
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.SHADOW; cueIndex: number; rating: SelfRating }
-  | { kind: typeof VIDEO_PROGRESS_ACTIONS.DICTATE; cueIndex: number; typed: string }
+  | { kind: typeof VIDEO_PROGRESS_ACTIONS.DICTATE; cueIndex: number; result: ExerciseResult }
   | { kind: typeof VIDEO_PROGRESS_ACTIONS.TOGGLE_WORD; wordId: string }
 );

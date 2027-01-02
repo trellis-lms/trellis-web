@@ -10,6 +10,10 @@ export type PracticeSummary = Schemas["PracticeSummaryView"];
 export type PracticeProgress = Schemas["PracticeProgressView"];
 export type PracticeRunBody = Schemas["PracticeRunRequest"];
 export type PracticeRun = Schemas["PracticeRunView"];
+/** What was answered to one question: the chosen options, the typed text, or the learner's own verdict. */
+export type PracticeReply = Schemas["PracticeAnswerRequest"];
+export type PracticeCheck = Schemas["PracticeCheckView"];
+export type PracticeCheckBody = Schemas["PracticeCheckRequest"];
 
 export type QuestionState = (typeof QUESTION_STATES)[keyof typeof QUESTION_STATES];
 
@@ -33,7 +37,7 @@ export type SelfStudySet = {
 export type SelfStudyQuestion = { id: string; content: string };
 
 /** How a question went once: turned and known, or missed. */
-export type SelfStudyOutcome = Schemas["PracticeOutcomeRequest"];
+export type SelfStudyOutcome = Schemas["PracticeOutcomeView"];
 
 /** One practice of a set: a race with its score, or cards the student rated. */
 export type SelfStudyRun = {

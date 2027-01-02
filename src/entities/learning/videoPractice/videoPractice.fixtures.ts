@@ -1,7 +1,7 @@
 /*
  * What the sample learner did on her own two videos over the last days: twelve lines she knows, five she
  * is still learning, and the sentence cards that came from the misses and from the lines she saved.
- * Every attempt is graded by the registry, so the sample can never disagree with the rules.
+ * The server marks typed answers, so each typed attempt carries the marking it was given.
  */
 import type { InstructorModel } from "@/entities/instructor/model/instructor.types";
 import {
@@ -14,16 +14,21 @@ import type { ReviewCard, ReviewLog, ReviewRating, ReviewState } from "../review
 import { SELF_RATINGS, type SelfRating } from "../videoStudy/videoStudy.constants";
 import { findVideoFixture } from "../videoStudy/videoStudy.fixtures";
 import { isSpokenIn } from "../videoStudy/videoStudy.selectors";
-import { buildExercise, gradeExercise } from "./exerciseRegistry";
+import { gradedResult, selfRatedResult } from "./exerciseRegistry";
 import { EXERCISE_CONTEXTS, EXERCISE_KINDS } from "./videoPractice.constants";
 import { recordExerciseAttempt, saveSentenceCard, sentenceCardId } from "./videoPractice.preview";
 import { practiceSentenceOf } from "./videoPractice.selectors";
-import type { ExerciseKind, PracticeSentence } from "./videoPractice.types";
+import type { ExerciseGrading, ExerciseKind, PracticeSentence } from "./videoPractice.types";
 
 const VIDEOS = { SPRITE: "_cMxraX_5RE", SINTEL: "eRsGyueVLvQ" } as const;
 const TRACKS = { EN: "en", ZH: "zh", ZH_TW: "zh-TW" } as const;
 const TRANSLATION_TRACK = "vi";
 const ANSWER_MS = 14_000;
+
+type Marking = Pick<ExerciseGrading, "score" | "outcome">;
+const RIGHT: Marking = { score: 100, outcome: "FINE" };
+const shaky = (score: number): Marking => ({ score, outcome: "SHAKY" });
+const missed = (score: number): Marking => ({ score, outcome: "MISSED" });
 
 type Attempt = {
   video: string;
@@ -31,8 +36,9 @@ type Attempt = {
   cue: number;
   daysAgo: number;
   kind: ExerciseKind;
-  /** Null types the sentence exactly right. */
-  typed?: string[] | null;
+  /** Left out types the sentence exactly right. */
+  typed?: string;
+  marking?: Marking;
   rating?: SelfRating;
   inReview?: boolean;
 };
@@ -48,26 +54,45 @@ const sprite = (cue: number, daysAgo: number, rest: Pick<Attempt, "kind"> & Part
 
 const ATTEMPTS: readonly Attempt[] = [
   ...KNOWN_CUES.flatMap((cue, index) => [
-    sprite(cue, 6 + (index % 3), { kind: EXERCISE_KINDS.DICTATION, typed: null }),
+    sprite(cue, 6 + (index % 3), { kind: EXERCISE_KINDS.DICTATION }),
     sprite(cue, 2 + (index % 3), {
       kind: index % 2 ? EXERCISE_KINDS.SHADOWING : EXERCISE_KINDS.LISTEN_REPEAT,
       rating: SELF_RATINGS.GOOD,
     }),
   ]),
-  sprite(14, 8, { kind: EXERCISE_KINDS.DICTATION, typed: ["we should disrupt their habit"] }),
-  sprite(14, 5, { kind: EXERCISE_KINDS.CLOZE, typed: ["disrupted"], inReview: true }),
+  sprite(14, 8, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: "we should disrupt their habit",
+    marking: missed(50),
+  }),
+  sprite(14, 5, { kind: EXERCISE_KINDS.CLOZE, typed: "disrupted", marking: missed(0), inReview: true }),
   sprite(10, 5, {
     kind: EXERCISE_KINDS.DICTATION,
-    typed: ["and i bet we make fortune if we catch this things"],
+    typed: "and i bet we make fortune if we catch this things",
+    marking: shaky(64),
   }),
   sprite(10, 4, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK, inReview: true }),
-  sprite(19, 4, { kind: EXERCISE_KINDS.DICTATION, typed: ["can i interest you in some paper mint tea"] }),
-  sprite(19, 2, { kind: EXERCISE_KINDS.DICTATION, typed: ["could i interest you in some pepper mint tea"] }),
+  sprite(19, 4, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: "can i interest you in some paper mint tea",
+    marking: shaky(75),
+  }),
+  sprite(19, 2, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: "could i interest you in some pepper mint tea",
+    marking: shaky(88),
+  }),
   sprite(21, 1, {
     kind: EXERCISE_KINDS.DICTATION,
-    typed: ["we are sprites we spread balance to the forest"],
+    typed: "we are sprites we spread balance to the forest",
+    marking: shaky(89),
   }),
-  sprite(10, 1, { kind: EXERCISE_KINDS.DICTATION, typed: ["i bet we'll make a four tune"], inReview: true }),
+  sprite(10, 1, {
+    kind: EXERCISE_KINDS.DICTATION,
+    typed: "i bet we'll make a four tune",
+    marking: missed(36),
+    inReview: true,
+  }),
   sprite(25, 1, { kind: EXERCISE_KINDS.LISTEN_REPEAT, rating: SELF_RATINGS.OK }),
   {
     video: VIDEOS.SINTEL,
@@ -75,7 +100,8 @@ const ATTEMPTS: readonly Attempt[] = [
     cue: 6,
     daysAgo: 3,
     kind: EXERCISE_KINDS.DICTATION,
-    typed: ["what bring you the land"],
+    typed: "what bring you the land",
+    marking: missed(44),
   },
 ];
 
@@ -183,14 +209,19 @@ export function addVideoPracticeFixtures(
     if (sentence) next = saveSentenceCard(next, learnerId, sentence, at(daysAgo));
   }
   const inOrder = ATTEMPTS.toSorted((a, b) => b.daysAgo - a.daysAgo);
-  inOrder.forEach(({ video, track, cue, daysAgo, kind, typed, rating, inReview }, index) => {
+  inOrder.forEach(({ video, track, cue, daysAgo, kind, typed, marking, rating, inReview }, index) => {
     const sentence = sentenceAt(video, track, cue);
     if (!sentence) return;
-    const answer = rating ? [] : (typed ?? [sentence.text]);
-    const result = gradeExercise(buildExercise(kind, sentence, 1), {
-      typed: answer,
-      selfRating: rating ?? null,
-    });
+    const { score, outcome } = marking ?? RIGHT;
+    const result = rating
+      ? selfRatedResult(kind, rating)
+      : gradedResult(kind, [typed ?? sentence.text], {
+          score,
+          outcome,
+          correctCount: score === RIGHT.score ? 1 : 0,
+          totalCount: 1,
+          blanks: [],
+        });
     const recorded = recordExerciseAttempt(
       next,
       learnerId,

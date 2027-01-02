@@ -285,6 +285,7 @@
     "hub": {
       "timeAttack": "60-second race",
       "timeAttackDescription": "One minute, as many answers as you can. Keep the streak going to multiply your points up to x3!",
+      "saveFirst": "Save to play",
       "timeAttackMeta": "{count, plural, one {# prompt} other {# prompts}} · Record {best}",
       "spaced": "Memory box",
       "spacedDescription": "Cards you know come back later, cards you forget come back tomorrow. Remember more without the grind.",
@@ -329,6 +330,7 @@
       "correct": "Correct",
       "answered": "Answered",
       "xpEarned": "XP earned",
+      "saveRetry": "Retry saving",
       "again": "One more round",
       "ruleTime": "{seconds}-second countdown",
       "ruleCombo": "Answer in a row to multiply up to x{max}",

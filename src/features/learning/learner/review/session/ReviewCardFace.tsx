@@ -36,6 +36,7 @@ type Props = {
   typed: string;
   typedResult: TypedAnswerResult | null;
   onTyped: (value: string) => void;
+  isChecking: boolean;
   onReveal: () => void;
   /** Lesson pages where the sentences of this card can be watched. */
   links: readonly string[];
@@ -64,6 +65,7 @@ export function ReviewCardFace({
   canSpeak,
   typed,
   typedResult,
+  isChecking,
   onTyped,
   onReveal,
   links,
@@ -134,6 +136,7 @@ export function ReviewCardFace({
                       value={typed}
                       onChange={onTyped}
                       onEnter={onReveal}
+                      isDisabled={isChecking}
                       isOptional
                       autoComplete="off"
                       hasSpellCheck={false}

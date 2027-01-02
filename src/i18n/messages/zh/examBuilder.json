@@ -285,6 +285,7 @@
     "hub": {
       "timeAttack": "60 秒竞速",
       "timeAttackDescription": "一分钟内能答多少就答多少。连续答对，分数最高翻三倍！",
+      "saveFirst": "保存后可玩",
       "timeAttackMeta": "{count} 个小题 · 纪录 {best}",
       "spaced": "记忆盒子",
       "spacedDescription": "记住的卡片稍后再见，忘记的明天再复习。轻松记得更久。",
@@ -329,6 +330,7 @@
       "correct": "答对",
       "answered": "已作答",
       "xpEarned": "获得 XP",
+      "saveRetry": "重新保存",
       "again": "再来一局",
       "ruleTime": "{seconds} 秒倒计时",
       "ruleCombo": "连续答对，分数最高 x{max}",

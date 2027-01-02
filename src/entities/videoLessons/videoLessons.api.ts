@@ -96,10 +96,11 @@ export const videoLessonsApi = {
     put<MyLessonProgressDto>(API.MY_WATCHED, undefined, {
       pathParams: { id, cueIndex: String(cueIndex) },
     }).then(withoutNulls),
-  answer: (id: string, cueIndex: number, body: LessonAnswerBody) =>
-    post<LessonAnswerDto>(API.MY_ANSWERS, body, { pathParams: { id, cueIndex: String(cueIndex) } }).then(
-      withoutNulls,
-    ),
+  answer: (id: string, cueIndex: number, body: LessonAnswerBody, signal?: AbortSignal) =>
+    post<LessonAnswerDto>(API.MY_ANSWERS, body, {
+      pathParams: { id, cueIndex: String(cueIndex) },
+      signal,
+    }).then(withoutNulls),
   saveWord: (id: string, wordId: string) =>
     put<MyLessonProgressDto>(API.MY_WORD, undefined, { pathParams: { id, wordId } }).then(withoutNulls),
   removeWord: (id: string, wordId: string) =>

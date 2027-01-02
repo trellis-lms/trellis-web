@@ -15,7 +15,7 @@ import {
   VIDEO_STEP_ORDER,
 } from "./videoLessons.constants";
 import { removeWordSource, saveWordCard } from "@/entities/learning/review/review.preview";
-import { buildExercise, gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { selfRatedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
 import { EXERCISE_CONTEXTS, EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
 import { recordExerciseAttempt } from "@/entities/learning/videoPractice/videoPractice.preview";
 import { practiceSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
@@ -337,17 +337,11 @@ export function applyVideoProgress(
       let result: ExerciseResult;
       let tries: number;
       if (command.kind === PA.SHADOW) {
-        result = gradeExercise(buildExercise(EXERCISE_KINDS.SHADOWING, sentence), {
-          typed: [],
-          selfRating: command.rating,
-        });
+        result = selfRatedResult(EXERCISE_KINDS.SHADOWING, command.rating);
         tries = (current.spoken[key]?.tries ?? 0) + 1;
         next = { ...current, spoken: { ...current.spoken, [key]: { rating: command.rating, tries } } };
       } else {
-        result = gradeExercise(buildExercise(EXERCISE_KINDS.DICTATION, sentence), {
-          typed: [command.typed],
-          selfRating: null,
-        });
+        result = command.result;
         tries = (current.written[key]?.tries ?? 0) + 1;
         const best = Math.max(current.written[key]?.best ?? 0, result.score ?? 0);
         next = { ...current, written: { ...current.written, [key]: { best, tries } } };

@@ -1,16 +1,29 @@
 import { EXAM_QUESTION_TYPES as Q } from "@/entities/learning/examText/examText.constants";
 import type { ExamFlashcard } from "@/entities/learning/examText/examText.flashcards";
-import { QUIZ_KINDS, TRUTH } from "@/entities/learning/examText/examText.games";
+import {
+  QUIZ_KINDS,
+  TRUTH,
+  type QuizReply,
+  type RaceVerdict,
+} from "@/entities/learning/examText/examText.games";
 import type { components } from "@/shared/api/generated/openapi";
 import { REVIEW_RESULTS } from "./reviewGames.constants";
-import type { ReviewDeck, ReviewGameDeckWire, ReviewItem, ReviewQuestion } from "./reviewGames.types";
+import type {
+  ReviewCard,
+  ReviewCheck,
+  ReviewCheckBody,
+  ReviewDeck,
+  ReviewGameDeckWire,
+  ReviewItem,
+  ReviewQuestion,
+  ReviewRunBody,
+} from "./reviewGames.types";
 
 type WireQuestion = components["schemas"]["ReviewGameQuestionView"];
 /** The words for the two sides of a true/false question, which the server leaves unnamed. */
 export type TruthLabels = Record<(typeof TRUTH)[keyof typeof TRUTH], string>;
 
 const CHOICE_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const ACCEPTED_SEPARATOR = " / ";
 
 const letterAt = (slot: number) => CHOICE_LETTERS[slot] ?? `${slot + 1}`;
 
@@ -23,7 +36,7 @@ const TYPES: Partial<Record<WireQuestion["kind"], ExamFlashcard["type"]>> = {
   FILL_BLANK: Q.FILL_BLANK,
 };
 
-function toCard(wire: WireQuestion, type: ExamFlashcard["type"], truth: TruthLabels): ExamFlashcard {
+function toCard(wire: WireQuestion, type: ExamFlashcard["type"], truth: TruthLabels): ReviewCard {
   const { question } = wire;
   const isTruth = wire.kind === "TRUE_FALSE";
   return {
@@ -36,11 +49,47 @@ function toCard(wire: WireQuestion, type: ExamFlashcard["type"], truth: TruthLab
     choices: question.options.map((option, slot) => ({
       letter: letterAt(slot),
       text: isTruth ? (option.id === TRUTH.TRUE ? truth.true : truth.false) : option.text,
-      isCorrect: option.correct,
+      isCorrect: false,
     })),
-    answer: wire.kind === "FILL_BLANK" ? question.accepted.join(ACCEPTED_SEPARATOR) : null,
+    choiceIds: question.options.map((option) => option.id),
+    answer: null,
     explanation: question.explanation ?? null,
   };
+}
+
+/** The card with the key the server gave; before that it shows neither key nor explanation. */
+export function revealCard(card: ReviewCard, check: ReviewCheck | undefined): ExamFlashcard {
+  if (!check) return { ...card, explanation: null };
+  return {
+    ...card,
+    choices: card.choices.map((choice, slot) => ({
+      ...choice,
+      isCorrect: check.correctChoiceIds.includes(card.choiceIds[slot] ?? ""),
+    })),
+    answer: check.answer ?? null,
+  };
+}
+
+/** One race reply as the server takes it, to check it and to report it in the run. */
+export function reviewReplyBody(item: ReviewItem, reply: QuizReply): ReviewCheckBody {
+  if (item.kind === QUIZ_KINDS.TEXT) return { typed: reply.typed ?? "" };
+  return {
+    ...(item.statementId ? { statementId: item.statementId } : {}),
+    choiceIds: reply.optionId === null ? [] : [reply.optionId],
+  };
+}
+
+export function reviewVerdict({ mark, correctChoiceIds, answer }: ReviewCheck): RaceVerdict {
+  return { isCorrect: mark === "CORRECT", rightOptionIds: correctChoiceIds, answer: answer ?? null };
+}
+
+export function reviewRunAnswers(
+  replies: readonly (QuizReply & { item: ReviewItem })[],
+): ReviewRunBody["answers"] {
+  return replies.map(({ item, ...reply }) => ({
+    questionId: item.questionKey,
+    ...reviewReplyBody(item, reply),
+  }));
 }
 
 function toItems(wire: WireQuestion): ReviewItem[] {
@@ -53,48 +102,22 @@ function toItems(wire: WireQuestion): ReviewItem[] {
     statement: null,
     answer: null,
   };
-  const truthOptions = (isTrue: boolean) => [
-    { id: TRUTH.TRUE, text: "", isCorrect: isTrue },
-    { id: TRUTH.FALSE, text: "", isCorrect: !isTrue },
+  const truthOptions = [
+    { id: TRUTH.TRUE, text: "" },
+    { id: TRUTH.FALSE, text: "" },
   ];
-  if (wire.kind === "SINGLE")
-    return [
-      {
-        ...base,
-        kind: QUIZ_KINDS.CHOICE,
-        options: question.options.map((option, slot) => ({
-          id: letterAt(slot),
-          text: option.text,
-          isCorrect: option.correct,
-        })),
-      },
-    ];
-  if (wire.kind === "TRUE_FALSE")
-    return [
-      {
-        ...base,
-        kind: QUIZ_KINDS.TRUTH,
-        options: truthOptions(question.options.some((option) => option.id === TRUTH.TRUE && option.correct)),
-      },
-    ];
+  if (wire.kind === "SINGLE") return [{ ...base, kind: QUIZ_KINDS.CHOICE, options: question.options }];
+  if (wire.kind === "TRUE_FALSE") return [{ ...base, kind: QUIZ_KINDS.TRUTH, options: truthOptions }];
   if (wire.kind === "STATEMENTS")
     return question.options.map((statement) => ({
       ...base,
       key: `${wire.id}:${statement.id}`,
       kind: QUIZ_KINDS.TRUTH,
+      statementId: statement.id,
       statement: statement.text,
-      options: truthOptions(statement.correct),
+      options: truthOptions,
     }));
-  if (wire.kind === "FILL_BLANK" && question.accepted.length)
-    return [
-      {
-        ...base,
-        kind: QUIZ_KINDS.TEXT,
-        options: [],
-        answer: question.accepted[0] ?? null,
-        accepted: question.accepted,
-      },
-    ];
+  if (wire.kind === "FILL_BLANK") return [{ ...base, kind: QUIZ_KINDS.TEXT, options: [] }];
   return [];
 }
 

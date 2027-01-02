@@ -1,5 +1,7 @@
 "use client";
 
+import type { RaceReply } from "@/entities/learning/examText/examText.games";
+import type { RaceCheck, RaceResult } from "@/features/learning/shared/games/TimeAttackGame";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
@@ -7,6 +9,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Icon } from "@astryxdesign/core/Icon";
 import type { ExamFlashcard } from "@/entities/learning/examText/examText.flashcards";
+import { SELF_STUDY_ERROR_MESSAGES } from "@/entities/learning/selfStudy/selfStudy.constants";
 import {
   BADGES,
   BADGE_IDS,
@@ -118,6 +121,8 @@ export function ExamGamesHub({
   schedule,
   today,
   onTimeAttackDone,
+  checkRace,
+  raceResult,
   onReview,
   onNextDay,
   onArenaDone,
@@ -132,7 +137,10 @@ export function ExamGamesHub({
   playerName: string;
   schedule: ReadonlyMap<string, LeitnerCard>;
   today: number;
-  onTimeAttackDone: (score: number) => void;
+  onTimeAttackDone: (replies: RaceReply[], localScore: number) => void;
+  /** The server marks every race answer; unset until there is something saved for it to mark. */
+  checkRace?: RaceCheck | undefined;
+  raceResult?: RaceResult | undefined;
   onReview: (card: LeitnerCard, isKnown: boolean) => void;
   onNextDay: () => void;
   onArenaDone: () => void;
@@ -153,7 +161,9 @@ export function ExamGamesHub({
   const due = cards.filter((card) => (schedule.get(card.key)?.dueDay ?? 0) <= today).length;
   const arenaItems = items.filter((item) => item.kind !== QUIZ_KINDS.TEXT);
   const meta: Record<ExamGame, string> = {
-    [EXAM_GAMES.TIME_ATTACK]: t("hub.timeAttackMeta", { best: stats.best, count: items.length }),
+    [EXAM_GAMES.TIME_ATTACK]: checkRace
+      ? t("hub.timeAttackMeta", { best: stats.best, count: items.length })
+      : t("hub.saveFirst"),
     [EXAM_GAMES.SPACED]: t("hub.spacedMeta", { due, count: cards.length }),
     [EXAM_GAMES.ARENA]: t("hub.arenaMeta", { count: arenaItems.length }),
   };
@@ -201,12 +211,17 @@ export function ExamGamesHub({
             {hasRewards ? <GameProgressStrip stats={stats} /> : null}
           </div>
           {game === EXAM_GAMES.TIME_ATTACK ? (
-            <TimeAttackGame
-              items={items}
-              best={stats.best}
-              awardsXp={hasRewards}
-              onFinish={onTimeAttackDone}
-            />
+            checkRace ? (
+              <TimeAttackGame
+                items={items}
+                best={stats.best}
+                awardsXp={hasRewards}
+                check={checkRace}
+                result={raceResult}
+                errorMessages={SELF_STUDY_ERROR_MESSAGES}
+                onFinish={onTimeAttackDone}
+              />
+            ) : null
           ) : game === EXAM_GAMES.SPACED ? (
             <SpacedReviewGame
               cards={cards}
@@ -249,9 +264,10 @@ export function ExamGamesHub({
                 <li key={value} className="flex">
                   <button
                     type="button"
+                    disabled={value === EXAM_GAMES.TIME_ATTACK && !checkRace}
                     onClick={() => setGame(value)}
                     className={cn(
-                      "group flex w-full flex-col overflow-hidden rounded-card border-2 bg-surface text-left transition-transform duration-normal ease-emphasized hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      "group flex w-full flex-col overflow-hidden rounded-card border-2 bg-surface text-left transition-transform duration-normal ease-emphasized hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60",
                       look.edge,
                     )}
                   >

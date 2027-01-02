@@ -1,10 +1,8 @@
-import { isSameAnswer } from "../answerText/answerAlignment";
-import { baseLanguageOf } from "../answerText/answerText.constants";
 import { CJK_LANGUAGES, CONTENT_LANGUAGES, VIDEO_STUDY_LIMITS } from "./videoStudy.constants";
 import { ELIDED_PREFIXES, FUNCTION_WORDS } from "./videoStudy.functionWords";
-import { piecesBetween } from "./videoStudy.pronunciation";
+import { baseLanguageOf } from "./videoStudy.languages";
 import { tokenizeText } from "./videoStudy.selectors";
-import type { ClozePart, ReadingPiece } from "./videoStudy.types";
+import type { ClozePart } from "./videoStudy.types";
 
 /**
  * Splits "dell'acqua" or "l'homme", which the segmenter keeps whole, so that the article stays in view.
@@ -25,7 +23,6 @@ export function buildCloze(
   text: string,
   language: string,
   maxBlanks: number = VIDEO_STUDY_LIMITS.MAX_BLANKS,
-  pieces?: readonly ReadingPiece[],
 ): ClozePart[] {
   const tokens = tokenizeText(text, language);
   const base = baseLanguageOf(language);
@@ -63,21 +60,9 @@ export function buildCloze(
     pending += token.text.slice(0, skip);
     if (pending) parts.push({ kind: "text", text: pending });
     pending = "";
-    const read = piecesBetween(text, pieces, from + skip, at);
-    const answer = token.text.slice(skip);
-    parts.push({ kind: "blank", answer, slot, ...(read ? { pieces: read } : {}) });
+    parts.push({ kind: "blank", answer: token.text.slice(skip), slot, start: from + skip, end: at });
     slot += 1;
   });
   if (pending) parts.push({ kind: "text", text: pending });
   return parts;
-}
-
-/** Whether a typed answer says the hidden word, in any spelling that sounds the same. */
-export function isClozeAnswerCorrect(
-  typed: string,
-  answer: string,
-  language: string,
-  pieces?: readonly ReadingPiece[],
-): boolean {
-  return isSameAnswer(typed, answer, language, pieces);
 }

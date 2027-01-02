@@ -5,9 +5,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextInput } from "@astryxdesign/core/TextInput";
-import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
-import { isAccentSlip } from "@/entities/learning/answerText/answerAlignment";
-import { isClozeAnswerCorrect } from "@/entities/learning/videoStudy/videoStudy.cloze";
+import { gradedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { ExerciseGrading } from "@/entities/learning/videoPractice/videoPractice.types";
+import { PRACTICE_ANSWER_ERROR_MESSAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
+import { useCheckRequest } from "@/shared/hooks/useCheckRequest";
 import { Volume2 } from "@/ui/icons/lucide";
 import { LetterKeys } from "../letters/LetterKeys";
 import type { ExerciseProps } from "./exercise.types";
@@ -39,40 +41,39 @@ export default function ClozeExercise({
   item,
   audio,
   onResult,
+  check,
+  onRecorded,
   isOneShot = false,
   isHintHidden = false,
 }: ExerciseProps<"cloze">) {
   const t = useTranslations("videoStudy.cloze");
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [score, setScore] = useState<{ correct: number; total: number } | null>(null);
+  /** Null once the answer is stored but the server has no marking to repeat. */
+  const [reply, setReply] = useState<ExerciseGrading | null | undefined>(undefined);
   const [isRevealed, setRevealed] = useState(false);
   const blanks = item.parts.flatMap((part) => (part.kind === "blank" ? [part] : []));
-  const hasAnswer = blanks.some((blank) => (answers[blank.slot] ?? "").trim().length > 0);
-  const isLocked = isRevealed || (isOneShot && score !== null);
+  const typed = blanks.map((blank) => answers[blank.slot] ?? "");
+  const { isChecking, run, cancel } = useCheckRequest(JSON.stringify(typed), PRACTICE_ANSWER_ERROR_MESSAGES);
+  const hasAnswer = typed.some((answer) => answer.trim().length > 0);
+  const isLocked = isRevealed || isChecking || (isOneShot && reply !== undefined);
+  const marks = isRevealed ? undefined : reply?.blanks;
+  const missed = marks?.filter((mark) => !mark.correct) ?? [];
+  const accentSlips = missed.filter((mark) => mark.accentSlip).length;
 
-  const accentSlips = new Set(
-    score && !isRevealed
-      ? blanks
-          .filter((blank) => isAccentSlip(answers[blank.slot] ?? "", blank.answer, item.language))
-          .map((blank) => blank.slot)
-      : [],
-  );
-
-  function statusOf(blank: (typeof blanks)[number]) {
-    if (!score || isRevealed) return undefined;
-    if (isClozeAnswerCorrect(answers[blank.slot] ?? "", blank.answer, item.language, blank.pieces)) {
-      return CORRECT_STATUS;
-    }
-    return accentSlips.has(blank.slot) ? ACCENT_STATUS : WRONG_STATUS;
+  function statusOf(slot: number) {
+    const mark = marks?.find((candidate) => candidate.position === slot);
+    if (!mark) return undefined;
+    if (mark.correct) return CORRECT_STATUS;
+    return mark.accentSlip ? ACCENT_STATUS : WRONG_STATUS;
   }
 
-  function check() {
-    const result = gradeExercise(item, {
-      typed: blanks.map((blank) => answers[blank.slot] ?? ""),
-      selfRating: null,
-    });
-    setScore({ correct: result.correctCount, total: result.totalCount });
-    onResult(result);
+  async function submit() {
+    const sent = blanks.map(({ start, end, slot }) => ({ start, end, typed: answers[slot] ?? "" }));
+    const grading = await run((request) => check({ kind: "cloze", blanks: sent }, request));
+    if (grading === undefined) return;
+    setReply(grading);
+    if (grading) onResult(gradedResult(EXERCISE_KINDS.CLOZE, typed, grading));
+    else onRecorded?.();
   }
 
   if (!blanks.length) return <p className="text-sm text-fg-muted">{t("noBlanks")}</p>;
@@ -94,13 +95,13 @@ export default function ClozeExercise({
                   isReadOnly={isLocked}
                   onChange={(value) => {
                     setAnswers((current) => ({ ...current, [part.slot]: value }));
-                    setScore(null);
+                    setReply(undefined);
                   }}
                   onEnter={() => {
-                    if (hasAnswer && !isLocked) check();
+                    if (hasAnswer && !isLocked) void submit();
                   }}
                   width={blankWidth(part.answer)}
-                  status={statusOf(part)}
+                  status={statusOf(part.slot)}
                   autoComplete="off"
                   hasSpellCheck={false}
                 />
@@ -109,11 +110,22 @@ export default function ClozeExercise({
           )}
         </div>
       </LetterKeys>
-      {score && !isRevealed ? (
+      {reply && !isRevealed ? (
         <div role="status" className="text-sm text-fg">
-          <p className="font-medium">{t("score", score)}</p>
-          {accentSlips.size ? <p>{t("accentSlips", { count: accentSlips.size })}</p> : null}
+          <p className="font-medium">
+            {t("score", { correct: reply.correctCount, total: reply.totalCount })}
+          </p>
+          {accentSlips ? <p>{t("accentSlips", { count: accentSlips })}</p> : null}
+          {missed.map((mark) => (
+            <p key={mark.position} lang={item.language}>
+              {t("expected", { number: mark.position + 1, expected: mark.expected })}
+            </p>
+          ))}
         </div>
+      ) : reply === null ? (
+        <p role="status" className="text-sm text-fg-muted">
+          {t("recorded")}
+        </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
         <Button
@@ -122,13 +134,14 @@ export default function ClozeExercise({
           icon={<Icon icon={Volume2} size="sm" />}
           onClick={() => audio.play(PLAY_ONCE)}
         />
-        {isOneShot && isLocked ? null : (
+        {isOneShot && (isRevealed || reply !== undefined) ? null : (
           <Button
             variant="primary"
             label={t("check")}
             // Nothing typed is not an answer: it is neither checked nor recorded.
-            isDisabled={!hasAnswer || isLocked}
-            onClick={check}
+            isDisabled={!hasAnswer || isRevealed || (isOneShot && reply !== undefined)}
+            isLoading={isChecking}
+            onClick={() => void submit()}
           />
         )}
         {isOneShot ? null : (
@@ -136,7 +149,10 @@ export default function ClozeExercise({
             variant="ghost"
             label={t("reveal")}
             isDisabled={isRevealed}
-            onClick={() => setRevealed(true)}
+            onClick={() => {
+              cancel();
+              setRevealed(true);
+            }}
           />
         )}
       </div>

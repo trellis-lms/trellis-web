@@ -16,11 +16,15 @@ export const QUESTION_STATES = { KNOWN: "KNOWN", MISSED: "MISSED", NEW: "NEW" } 
   State
 >;
 
+/** How a run was played: the server marks a quiz and scores a race; flashcards are the learner's verdicts. */
+export const PRACTICE_RUN_MODES = { QUIZ: "QUIZ", RACE: "RACE", FLASHCARD: "FLASHCARD" } as const;
+
 export const SELF_STUDY_API = {
   SETS: "/api/me/practice-sets",
   SUMMARY: "/api/me/practice-sets/summary",
   SET: "/api/me/practice-sets/:id",
   RUNS: "/api/me/practice-sets/:id/runs",
+  CHECK: "/api/me/practice-sets/:id/questions/:questionId/check",
   PROGRESS: "/api/me/practice-sets/:id/progress",
 } as const;
 
@@ -28,6 +32,7 @@ export const SELF_STUDY_ERRORS = {
   NOT_FOUND: "PRACTICE_SET_NOT_FOUND",
   VERSION_MISMATCH: "ASSESSMENT_VERSION_MISMATCH",
   RUN_CONFLICT: "PRACTICE_RUN_CONFLICT",
+  QUESTION_NOT_FOUND: "PRACTICE_QUESTION_NOT_FOUND",
   VALIDATION_FAILED: "VALIDATION_FAILED",
 } as const;
 
@@ -35,6 +40,7 @@ export const SELF_STUDY_ERROR_MESSAGES: ErrorMessageMap = {
   [SELF_STUDY_ERRORS.NOT_FOUND]: "selfStudy.errors.notFound",
   [SELF_STUDY_ERRORS.VERSION_MISMATCH]: "selfStudy.errors.changed",
   [SELF_STUDY_ERRORS.RUN_CONFLICT]: "selfStudy.errors.runConflict",
+  [SELF_STUDY_ERRORS.QUESTION_NOT_FOUND]: "selfStudy.errors.questionGone",
 };
 
 /** The picture refusals a save of a set can meet, worded for a set rather than an exam. */

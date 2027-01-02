@@ -18,11 +18,11 @@ import type {
   PracticeSentence,
   PracticeSetItem,
 } from "@/entities/learning/videoPractice/videoPractice.types";
-import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
+import { selfRatedFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
 import { CONTENT_LANGUAGES } from "@/entities/learning/videoStudy/videoStudy.constants";
 import type { TranscriptSegment } from "@/entities/learning/videoStudy/videoStudy.types";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
-import { isReviewMocked } from "@/mocks/domains";
+import { isReviewMocked, isVideoMocked } from "@/mocks/domains";
 import { useAppToast } from "@/shared/hooks/useAppToast";
 import { randomId } from "@/shared/lib/id";
 import { TOAST_TONES } from "@/ui/feedback/ToastCard";
@@ -52,7 +52,7 @@ export function useSentencePractice(input: Input) {
   // On the backend a missed sentence becomes a card there; the sample store makes its own.
   const isReviewLive = !isReviewMocked();
   const savedOnServer = useVideoSaved(videoId, isReviewLive && isLanguageKnown);
-  const sendAnswer = usePracticeAnswers({
+  const answers = usePracticeAnswers({
     videoId,
     videoTitle,
     transcriptId,
@@ -83,8 +83,8 @@ export function useSentencePractice(input: Input) {
 
   function record(sentence: PracticeSentence, result: ExerciseResult) {
     if (!isLanguageKnown) return;
-    const fields = practiceAnswerFields(result);
-    if (fields) sendAnswer({ fields, segment: sentence, translation: sentence.translation });
+    const fields = selfRatedFields(result);
+    if (fields) answers.record({ fields, segment: sentence, translation: sentence.translation });
     const saved = preview?.recordExercise({
       id: randomId(ATTEMPT_PREFIX),
       sentence,
@@ -103,6 +103,9 @@ export function useSentencePractice(input: Input) {
     now: preview?.classNow ?? "",
     toSentence,
     record,
+    /** Whether this video's lines are held by the server, which typed answers need. */
+    canType: transcriptId !== undefined || isVideoMocked(),
+    checkerFor: (sentence: PracticeSentence) => answers.checkerFor(sentence, sentence.translation),
     hasCard: (sentence: PracticeSentence) => {
       if (isReviewLive)
         return savedOnServer.data?.sentences.some((card) => card.startMs === sentence.startMs) ?? false;

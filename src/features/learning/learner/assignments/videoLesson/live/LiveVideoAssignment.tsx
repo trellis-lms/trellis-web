@@ -21,13 +21,7 @@ import {
 } from "@/entities/videoLessons/videoLessons.mappers";
 import { useMyVideoAssignment } from "@/entities/videoLessons/videoLessons.queries";
 import type { MyVideoAssignmentDto } from "@/entities/videoLessons/videoLessons.types";
-import {
-  progressWith,
-  ratedWork,
-  watchedWork,
-  wordWork,
-  writtenWork,
-} from "@/entities/videoLessons/videoLessons.work";
+import { progressWith, ratedWork, watchedWork, wordWork } from "@/entities/videoLessons/videoLessons.work";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
 import { HTTP_STATUS } from "@/shared/constants/http";
@@ -118,7 +112,7 @@ function Lesson({ assignment, learnerId }: { assignment: MyVideoAssignmentDto; l
     () => navigator.onLine,
     () => true,
   );
-  const { pending, isStuck, add } = useLessonWork(assignment.id, learnerId, () =>
+  const { pending, isStuck, add, writeSentence } = useLessonWork(assignment.id, learnerId, () =>
     showToast({ body: t("refused"), tone: TOAST_TONES.ERROR }),
   );
   const lesson = assignment.content ? toLessonDraft(assignment.content) : closedLesson(assignment);
@@ -165,10 +159,7 @@ function Lesson({ assignment, learnerId }: { assignment: MyVideoAssignmentDto; l
         add(ratedWork(cueIndex, rating));
         return true;
       }}
-      onWritten={(cueIndex, result) => {
-        const work = writtenWork(cueIndex, result);
-        if (work) add(work);
-      }}
+      checkWritten={writeSentence}
       onToggleWord={(wordId) => add(wordWork(wordId, !progress.savedWordIds.includes(wordId)))}
     />
   );
