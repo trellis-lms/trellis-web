@@ -1093,7 +1093,8 @@
       "userEmailChangeRequested": "Yêu cầu đổi email",
       "userEmailChanged": "Đổi email tài khoản",
       "userDeleted": "Xoá tài khoản",
-      "userAnonymised": "Xoá và ẩn danh tài khoản"
+      "userAnonymised": "Xoá và ẩn danh tài khoản",
+      "seoUpdated": "Đổi cấu hình SEO"
     },
     "types": {
       "auditExport": "Tệp lịch sử",
@@ -1119,7 +1120,8 @@
       "backgroundTask": "Tác vụ nền",
       "displayData": "Dữ liệu hiển thị",
       "feedback": "Góp ý",
-      "mailSettings": "Cấu hình email"
+      "mailSettings": "Cấu hình email",
+      "seo": "Cấu hình SEO"
     },
     "securityActions": {
       "LOGIN": "Đăng nhập",
@@ -1148,6 +1150,66 @@
       "TRANSLATION_PROVIDER_ACCESS": "Quản lý AI dịch phụ đề",
       "VIDEO_MODERATION": "Kiểm duyệt video",
       "WORKER_ACCESS": "Tiến trình nền truy cập"
+    }
+  },
+  "seo": {
+    "title": "SEO",
+    "description": "Cách trang web xuất hiện trên công cụ tìm kiếm và khi được chia sẻ. Thay đổi có hiệu lực sau khoảng một phút.",
+    "verification": "Xác minh với công cụ tìm kiếm",
+    "pasteHint": "Dán mã xác minh hoặc cả thẻ meta mà công cụ tìm kiếm đưa cho bạn.",
+    "google": "Mã xác minh Google",
+    "bing": "Mã xác minh Bing",
+    "openSearchConsole": "Mở Google Search Console",
+    "extraTags": "Thẻ meta khác",
+    "extraTagsHint": "Tối đa 20 thẻ, áp dụng cho mọi trang.",
+    "attribute": "Loại thẻ {position}",
+    "key": "Tên thẻ {position}",
+    "content": "Nội dung thẻ {position}",
+    "keyPlaceholder": "Tên, ví dụ fb:app_id",
+    "contentPlaceholder": "Nội dung",
+    "addTag": "Thêm thẻ",
+    "remove": "Xoá",
+    "removeTag": "Xoá thẻ {position}",
+    "indexing": "Cho phép công cụ tìm kiếm lập chỉ mục",
+    "indexingHint": "Khi bật, trang chủ và các trang công khai có thể xuất hiện trong kết quả tìm kiếm.",
+    "indexingOff": "Đang tắt: toàn bộ trang web bị chặn khỏi công cụ tìm kiếm và có thể biến mất khỏi kết quả tìm kiếm.",
+    "homeText": "Tiêu đề và mô tả trang chủ",
+    "homeTextHint": "Để trống thì dùng nội dung có sẵn (chữ mờ trong ô). Tên trang được tự thêm vào sau tiêu đề.",
+    "homeTitle": "Tiêu đề",
+    "homeDescription": "Mô tả",
+    "counter": "{count}/{limit} ký tự",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "Tiếng Anh",
+      "zh": "Tiếng Trung"
+    },
+    "shareImage": "Ảnh chia sẻ mặc định",
+    "shareImageHint": "Địa chỉ https của ảnh, dùng cho trang chưa có ảnh chia sẻ riêng.",
+    "previewAlt": "Xem trước ảnh chia sẻ",
+    "previewFailed": "Không xem trước được ảnh từ địa chỉ này tại đây.",
+    "openImage": "Mở ảnh",
+    "save": "Lưu thay đổi",
+    "saved": "Đã lưu cấu hình SEO.",
+    "unsaved": "Bạn có thay đổi chưa lưu.",
+    "updated": "Cập nhật lần cuối {time}",
+    "updatedBy": "Cập nhật lần cuối {time} bởi {name}",
+    "loadCurrent": "Tải cấu hình hiện tại",
+    "errors": {
+      "forbidden": "Bạn không có quyền thay đổi cấu hình này.",
+      "conflict": "Cấu hình đã đổi ở nơi khác. Tải phiên bản hiện tại trước khi lưu.",
+      "checkFields": "Chưa lưu được. Kiểm tra các ô được đánh dấu.",
+      "failed": "Chưa lưu được thay đổi. Nội dung đã nhập vẫn được giữ; vui lòng thử lại."
+    },
+    "fieldErrors": {
+      "verificationFormat": "Mã không đúng định dạng. Dán lại đúng mã hoặc cả thẻ meta.",
+      "keyFormat": "Tên thẻ chỉ gồm chữ không dấu, số và các dấu : . _ - (tối đa 100 ký tự).",
+      "contentFormat": "Nội dung không được chứa dấu < hoặc >.",
+      "urlFormat": "Nhập địa chỉ đầy đủ bắt đầu bằng https://.",
+      "required": "Không được để trống.",
+      "reserved": "Trang web đã tự ghi thẻ này.",
+      "tooLong": "Quá dài.",
+      "tooMany": "Quá nhiều thẻ.",
+      "invalid": "Giá trị không hợp lệ."
     }
   }
 }

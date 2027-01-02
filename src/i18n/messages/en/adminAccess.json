@@ -1093,7 +1093,8 @@
       "userEmailChangeRequested": "Asked to change an email",
       "userEmailChanged": "Changed an account email",
       "userDeleted": "Deleted an account",
-      "userAnonymised": "Deleted and anonymised an account"
+      "userAnonymised": "Deleted and anonymised an account",
+      "seoUpdated": "SEO settings changed"
     },
     "types": {
       "auditExport": "History file",
@@ -1119,7 +1120,8 @@
       "backgroundTask": "Background task",
       "displayData": "Displayed data",
       "feedback": "Feedback",
-      "mailSettings": "Email settings"
+      "mailSettings": "Email settings",
+      "seo": "SEO settings"
     },
     "securityActions": {
       "LOGIN": "Sign in",
@@ -1148,6 +1150,66 @@
       "TRANSLATION_PROVIDER_ACCESS": "Manage AI translation",
       "VIDEO_MODERATION": "Moderate a video",
       "WORKER_ACCESS": "Background worker call"
+    }
+  },
+  "seo": {
+    "title": "SEO",
+    "description": "How the site appears in search engines and shared links. Changes apply after about a minute.",
+    "verification": "Search engine verification",
+    "pasteHint": "Paste the verification code, or the whole meta tag the search engine gave you.",
+    "google": "Google verification code",
+    "bing": "Bing verification code",
+    "openSearchConsole": "Open Google Search Console",
+    "extraTags": "Other meta tags",
+    "extraTagsHint": "Up to 20 tags, added to every page.",
+    "attribute": "Type of tag {position}",
+    "key": "Name of tag {position}",
+    "content": "Content of tag {position}",
+    "keyPlaceholder": "Name, e.g. fb:app_id",
+    "contentPlaceholder": "Content",
+    "addTag": "Add tag",
+    "remove": "Remove",
+    "removeTag": "Remove tag {position}",
+    "indexing": "Allow search engines to index the site",
+    "indexingHint": "When on, the home page and other public pages can appear in search results.",
+    "indexingOff": "Off: search engines are blocked from the whole site, and it may disappear from search results.",
+    "homeText": "Home page title and description",
+    "homeTextHint": "Leave blank to use the built-in text (shown faded). The site name is added after the title.",
+    "homeTitle": "Title",
+    "homeDescription": "Description",
+    "counter": "{count}/{limit} characters",
+    "languages": {
+      "vi": "Vietnamese",
+      "en": "English",
+      "zh": "Chinese"
+    },
+    "shareImage": "Default share image",
+    "shareImageHint": "The https address of a picture, used by pages without a share picture of their own.",
+    "previewAlt": "Share image preview",
+    "previewFailed": "The image at this address cannot be previewed here.",
+    "openImage": "Open image",
+    "save": "Save changes",
+    "saved": "SEO settings saved.",
+    "unsaved": "You have unsaved changes.",
+    "updated": "Last updated {time}",
+    "updatedBy": "Last updated {time} by {name}",
+    "loadCurrent": "Load current settings",
+    "errors": {
+      "forbidden": "You do not have permission to change these settings.",
+      "conflict": "These settings were changed elsewhere. Load the current version before saving.",
+      "checkFields": "Not saved. Check the marked fields.",
+      "failed": "Could not save the change. Your input is preserved; please try again."
+    },
+    "fieldErrors": {
+      "verificationFormat": "This is not a valid code. Paste the code or the whole meta tag again.",
+      "keyFormat": "Use letters without accents, digits and : . _ - only (up to 100 characters).",
+      "contentFormat": "The content cannot contain < or >.",
+      "urlFormat": "Enter a full address starting with https://.",
+      "required": "This cannot be empty.",
+      "reserved": "The site already writes this tag.",
+      "tooLong": "Too long.",
+      "tooMany": "Too many tags.",
+      "invalid": "This value is not valid."
     }
   }
 }

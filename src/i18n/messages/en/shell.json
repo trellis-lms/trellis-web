@@ -91,7 +91,8 @@
     "reviewSession": "Review cards",
     "rounds": "Assigned exams",
     "publicVideos": "Public videos",
-    "signInMethods": "Sign-in methods"
+    "signInMethods": "Sign-in methods",
+    "seo": "SEO"
   },
   "closed": {
     "title": "This feature is turned off",

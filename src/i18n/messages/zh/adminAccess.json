@@ -1093,7 +1093,8 @@
       "userEmailChangeRequested": "请求修改邮箱",
       "userEmailChanged": "已修改账号邮箱",
       "userDeleted": "删除账号",
-      "userAnonymised": "删除并匿名化账号"
+      "userAnonymised": "删除并匿名化账号",
+      "seoUpdated": "更改了 SEO 设置"
     },
     "types": {
       "auditExport": "记录文件",
@@ -1119,7 +1120,8 @@
       "backgroundTask": "后台任务",
       "displayData": "显示数据",
       "feedback": "意见反馈",
-      "mailSettings": "邮件设置"
+      "mailSettings": "邮件设置",
+      "seo": "SEO 设置"
     },
     "securityActions": {
       "LOGIN": "登录",
@@ -1148,6 +1150,66 @@
       "TRANSLATION_PROVIDER_ACCESS": "管理 AI 字幕翻译",
       "VIDEO_MODERATION": "审核视频",
       "WORKER_ACCESS": "后台任务访问"
+    }
+  },
+  "seo": {
+    "title": "SEO",
+    "description": "网站在搜索引擎和分享链接中的呈现方式。更改约一分钟后生效。",
+    "verification": "搜索引擎验证",
+    "pasteHint": "粘贴验证码，或搜索引擎提供的整个 meta 标签。",
+    "google": "Google 验证码",
+    "bing": "Bing 验证码",
+    "openSearchConsole": "打开 Google Search Console",
+    "extraTags": "其他 meta 标签",
+    "extraTagsHint": "最多 20 个标签，添加到所有页面。",
+    "attribute": "标签 {position} 的类型",
+    "key": "标签 {position} 的名称",
+    "content": "标签 {position} 的内容",
+    "keyPlaceholder": "名称，例如 fb:app_id",
+    "contentPlaceholder": "内容",
+    "addTag": "添加标签",
+    "remove": "删除",
+    "removeTag": "删除标签 {position}",
+    "indexing": "允许搜索引擎收录",
+    "indexingHint": "开启后，首页和其他公开页面可以出现在搜索结果中。",
+    "indexingOff": "已关闭：整个网站被搜索引擎屏蔽，可能从搜索结果中消失。",
+    "homeText": "首页标题和描述",
+    "homeTextHint": "留空则使用内置文字（灰色显示）。标题后会自动加上网站名称。",
+    "homeTitle": "标题",
+    "homeDescription": "描述",
+    "counter": "{count}/{limit} 个字符",
+    "languages": {
+      "vi": "越南语",
+      "en": "英语",
+      "zh": "中文"
+    },
+    "shareImage": "默认分享图片",
+    "shareImageHint": "图片的 https 地址，用于没有专属分享图片的页面。",
+    "previewAlt": "分享图片预览",
+    "previewFailed": "此处无法预览该地址的图片。",
+    "openImage": "打开图片",
+    "save": "保存更改",
+    "saved": "SEO 设置已保存。",
+    "unsaved": "你有未保存的更改。",
+    "updated": "最后更新于 {time}",
+    "updatedBy": "最后由 {name} 于 {time} 更新",
+    "loadCurrent": "加载当前设置",
+    "errors": {
+      "forbidden": "你无权更改这些设置。",
+      "conflict": "设置已在别处更改，请先加载当前版本。",
+      "checkFields": "未保存。请检查标记的字段。",
+      "failed": "无法保存更改。输入内容已保留，请重试。"
+    },
+    "fieldErrors": {
+      "verificationFormat": "验证码格式不正确。请重新粘贴验证码或整个 meta 标签。",
+      "keyFormat": "只能使用不带声调的字母、数字和 : . _ -（最多 100 个字符）。",
+      "contentFormat": "内容不能包含 < 或 >。",
+      "urlFormat": "请输入以 https:// 开头的完整地址。",
+      "required": "不能为空。",
+      "reserved": "网站已自动写入此标签。",
+      "tooLong": "内容过长。",
+      "tooMany": "标签过多。",
+      "invalid": "该值无效。"
     }
   }
 }

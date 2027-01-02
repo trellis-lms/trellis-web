@@ -115,6 +115,8 @@ const PREVIEW_PAGE_EXTENSION = "preview.tsx";
 const PAGE_EXTENSIONS = ["tsx", "ts"];
 
 const nextConfig: NextConfig = {
+  // Metadata stays in <head> for every visitor: site verification and link previews read it there.
+  htmlLimitedBots: /.*/,
   pageExtensions: isProduction ? PAGE_EXTENSIONS : [PREVIEW_PAGE_EXTENSION, ...PAGE_EXTENSIONS],
   output,
   allowedDevOrigins,

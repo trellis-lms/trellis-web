@@ -7,6 +7,7 @@ export const ADMIN_ROUTES = {
   notifications: "/admin/notifications",
   maintenance: "/admin/settings/maintenance",
   signIn: "/admin/settings/sign-in",
+  seo: "/admin/settings/seo",
   audit: "/admin/audit",
   captionSources: "/admin/caption-sources",
   translation: "/admin/ai-translation",

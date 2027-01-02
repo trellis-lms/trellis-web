@@ -12,10 +12,11 @@ import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes"
 import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { formatClock } from "@/shared/lib/format";
 import { Play } from "@/ui/icons/lucide";
+import { cn } from "@/ui/lib/cn";
 
 const MS_PER_SECOND = 1000;
 
-/** The video left part way, above a grid of the others opened lately; each opens where it was left. */
+/** The video left part way, first in a grid with the others opened lately; each opens where it was left. */
 export function HomeVideosSection({
   videos,
   onRetry,
@@ -35,16 +36,12 @@ export function HomeVideosSection({
       {!videos ? (
         <HomeBlockNote onRetry={onRetry} />
       ) : continued || recent.length ? (
-        <>
-          {continued ? <ContinueCard video={continued} /> : null}
-          {recent.length ? (
-            <ul className="grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4">
-              {recent.map((video) => (
-                <RecentCard key={video.videoId} video={video} />
-              ))}
-            </ul>
-          ) : null}
-        </>
+        <ul className="grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4">
+          {continued ? <ContinueCard video={continued} isAlone={!recent.length} /> : null}
+          {recent.map((video) => (
+            <RecentCard key={video.videoId} video={video} />
+          ))}
+        </ul>
       ) : (
         <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
           {t("videosEmpty")}
@@ -86,45 +83,53 @@ function useHomeVideo(video: LearnerHomeVideo) {
   };
 }
 
-function ContinueCard({ video }: { video: LearnerHomeVideo }) {
+/** Takes two columns of the grid, and the whole row when there is nothing to put beside it. */
+function ContinueCard({ video, isAlone }: { video: LearnerHomeVideo; isAlone: boolean }) {
   const t = useTranslations("learnerClasses.home");
   const { href, onClick, title, position, progress } = useHomeVideo(video);
   return (
-    <div className="group relative grid min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @xl:grid-cols-[20rem_minmax(0,1fr)]">
-      <div className="min-w-0 self-center">
-        <VideoThumbnail
-          videoId={video.videoId}
-          durationSeconds={video.durationSeconds}
-          className="rounded-none"
-        />
-        {progress}
-      </div>
-      <div className="flex min-w-0 flex-col items-start justify-center gap-1 px-4 py-2">
-        <span className="text-xs font-medium text-fg-brand">{t("continueWatching")}</span>
-        {/* The title's link covers the whole card; the button sits beside it, never inside. */}
-        <Link
-          href={href}
-          onClick={onClick}
-          className="line-clamp-2 text-base font-semibold break-words text-fg after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
-        >
-          {title}
-        </Link>
-        {video.channelName ? (
-          <span className="max-w-full truncate text-sm text-fg-muted">{video.channelName}</span>
-        ) : null}
-        {position ? <span className="text-sm text-fg-muted">{position}</span> : null}
-        <span className="relative mt-1">
-          <Button
-            size="sm"
-            variant="primary"
-            label={t("continueWatching")}
-            icon={<Icon icon={Play} size="sm" />}
+    <li className={cn("min-w-0 @md:col-span-full", !isAlone && "@xl:col-span-2")}>
+      <div
+        className={cn(
+          "group relative grid h-full min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
+          isAlone ? "@xl:grid-cols-[20rem_minmax(0,1fr)]" : "@xl:grid-cols-2 @xl:items-center @xl:pl-3",
+        )}
+      >
+        <div className="min-w-0 self-center">
+          <VideoThumbnail
+            videoId={video.videoId}
+            durationSeconds={video.durationSeconds}
+            className={cn("rounded-none", !isAlone && "@xl:rounded-control")}
+          />
+          {progress}
+        </div>
+        <div className="flex min-w-0 flex-col items-start justify-center gap-1 px-4 py-2">
+          <span className="text-xs font-medium text-fg-brand">{t("continueWatching")}</span>
+          {/* The title's link covers the whole card; the button sits beside it, never inside. */}
+          <Link
             href={href}
             onClick={onClick}
-          />
-        </span>
+            className="line-clamp-2 text-base font-semibold break-words text-fg after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
+          >
+            {title}
+          </Link>
+          {video.channelName ? (
+            <span className="max-w-full truncate text-sm text-fg-muted">{video.channelName}</span>
+          ) : null}
+          {position ? <span className="text-sm text-fg-muted">{position}</span> : null}
+          <span className="relative mt-1">
+            <Button
+              size="sm"
+              variant="primary"
+              label={t("continueWatching")}
+              icon={<Icon icon={Play} size="sm" />}
+              href={href}
+              onClick={onClick}
+            />
+          </span>
+        </div>
       </div>
-    </div>
+    </li>
   );
 }
 

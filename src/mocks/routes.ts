@@ -20,6 +20,7 @@ import { practiceSetRoutes } from "./practiceSets.handlers";
 import { publicVideoRoutes } from "./publicVideos.handlers";
 import { questionSetSharingRoutes } from "./questionSetSharing.handlers";
 import type { MockRoute } from "./router";
+import { seoRoutes } from "./seo.handlers";
 import { videoRoutes } from "./video.handlers";
 import { videoLibraryRoutes } from "./videoLibrary.handlers";
 import { videoPracticeRoutes } from "./videoPractice.handlers";
@@ -32,6 +33,7 @@ export const routeGroups: Record<MockDomain, MockRoute[]> = {
   [MOCK_DOMAIN.VIDEO]: [...videoRoutes, ...videoLibraryRoutes, ...videoPracticeRoutes, ...publicVideoRoutes],
   [MOCK_DOMAIN.MAINTENANCE]: maintenanceRoutes,
   [MOCK_DOMAIN.AUDIT]: auditRoutes,
+  [MOCK_DOMAIN.SEO]: seoRoutes,
   [MOCK_DOMAIN.IDENTITY_ADMIN]: identityAdminRoutes,
   // No HTTP handlers: the mocked inbox is derived from the sample store (entities/instructor/inbox).
   [MOCK_DOMAIN.INBOX]: [],

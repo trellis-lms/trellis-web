@@ -12,8 +12,6 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useReviewProgress } from "@/entities/learning/review/review.queries";
 import { usePracticeSets, usePracticeSummary } from "@/entities/learning/selfStudy/selfStudy.queries";
 import type { PracticeSetListItem } from "@/entities/learning/selfStudy/selfStudy.types";
-import { useIntroFilms } from "@/features/onboarding/shared/useIntroFilms";
-import { INTRO_FILMS } from "@/shared/constants/introVideo.constants";
 import { LIST_PAGE_SIZES } from "@/features/learning/shared/lists/lists.constants";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { Link } from "@/i18n/navigation";
@@ -27,7 +25,7 @@ import { CursorPager } from "@/shared/pagination/CursorPager";
 import { ErrorState } from "@/ui/feedback/ErrorState";
 import { ChevronRight, CircleCheck, Flame, NotebookPen, Plus, Trophy } from "@/ui/icons/lucide";
 import { LoadingRegion } from "@/shared/loading/LoadingRegion";
-import { BlockSkeleton, RowsSkeleton } from "@/ui/loading/SkeletonBlocks";
+import { RowsSkeleton } from "@/ui/loading/SkeletonBlocks";
 import { OverviewSkeleton } from "@/ui/loading/SkeletonShapes";
 
 /** Shown for a figure that could not be read. */
@@ -42,19 +40,6 @@ const ReplayExams = dynamic(() => import("./ReplayExams").then((mod) => mod.Repl
     </LoadingRegion>
   ),
 });
-
-// Only a student with no set yet sees it.
-const IntroVideo = dynamic(
-  () => import("@/features/onboarding/shared/IntroVideo").then((m) => m.IntroVideo),
-  {
-    ssr: false,
-    loading: () => (
-      <LoadingRegion>
-        <BlockSkeleton className="aspect-video w-full max-w-2xl self-center" />
-      </LoadingRegion>
-    ),
-  },
-);
 
 /**
  * The student's own question sets, the one practised last first, with what each one stands at;
@@ -71,7 +56,6 @@ export function PracticeHome() {
   const summary = usePracticeSummary();
   const progress = useReviewProgress();
   const isStudyOpen = useIsRouteOpen(LEARNING_ROUTES.review);
-  const hasFilm = useIntroFilms().includes(INTRO_FILMS.REVIEW);
 
   const header = (
     <header className="flex min-w-0 flex-wrap items-start justify-between gap-3">
@@ -107,22 +91,19 @@ export function PracticeHome() {
     );
   else if (!summary.data.sets)
     body = (
-      <>
-        <EmptyState
-          icon={<Icon icon={NotebookPen} size="lg" />}
-          title={t("emptyTitle")}
-          description={t("emptyNote")}
-          actions={
-            <Button
-              variant="primary"
-              label={t("emptyAction")}
-              icon={<Icon icon={Plus} size="sm" />}
-              href={LEARNING_ROUTES.practiceNew}
-            />
-          }
-        />
-        {hasFilm ? <IntroVideo film={INTRO_FILMS.REVIEW} className="max-w-2xl" /> : null}
-      </>
+      <EmptyState
+        icon={<Icon icon={NotebookPen} size="lg" />}
+        title={t("emptyTitle")}
+        description={t("emptyNote")}
+        actions={
+          <Button
+            variant="primary"
+            label={t("emptyAction")}
+            icon={<Icon icon={Plus} size="sm" />}
+            href={LEARNING_ROUTES.practiceNew}
+          />
+        }
+      />
     );
   else {
     const stats = [

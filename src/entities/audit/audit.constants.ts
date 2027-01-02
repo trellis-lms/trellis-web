@@ -87,6 +87,7 @@ export const AUDIT_ACTION_KEYS = {
   "maintenance.enabled": "maintenanceEnabled",
   "maintenance.disabled": "maintenanceDisabled",
   "maintenance.updated": "maintenanceUpdated",
+  "seo.updated": "seoUpdated",
   "identity.login": "login",
   "identity.logout": "logout",
   "identity.session.replaced": "sessionReplaced",
@@ -163,6 +164,7 @@ export const AUDIT_ACTION_KEYS = {
 export const AUDIT_AGGREGATE_KEYS = {
   AuditExport: "auditExport",
   [AUDIT_AGGREGATE_MAINTENANCE]: "maintenance",
+  PlatformSeo: "seo",
   Identity: "account",
   [AUDIT_AGGREGATE_USER]: "user",
   UserSession: "userSession",

@@ -66,6 +66,10 @@
       "label": "Manage maintenance mode",
       "description": "Turn maintenance mode on or off and edit its notice."
     },
+    "seoManage": {
+      "label": "Manage SEO",
+      "description": "Edit meta tags, verification codes and whether search engines may index the site."
+    },
     "auditRead": {
       "label": "View activity history",
       "description": "Read the record of who changed what."
