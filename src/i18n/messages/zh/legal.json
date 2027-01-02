@@ -1,5 +1,8 @@
 {
   "versionDate": "版本日期：{date}",
+  "eyebrow": "法律信息",
+  "toc": "目录",
+  "contactTitle": "对你的数据有疑问？",
   "placeholder": {
     "operator": "[尚未配置运营者名称]",
     "contact": "[尚未配置联系邮箱]"

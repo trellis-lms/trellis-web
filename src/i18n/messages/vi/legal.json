@@ -1,5 +1,8 @@
 {
   "versionDate": "Phiên bản ngày {date}",
+  "eyebrow": "Pháp lý",
+  "toc": "Mục lục",
+  "contactTitle": "Có câu hỏi về dữ liệu của bạn?",
   "placeholder": {
     "operator": "[Chưa cấu hình tên đơn vị vận hành]",
     "contact": "[Chưa cấu hình email liên hệ]"
