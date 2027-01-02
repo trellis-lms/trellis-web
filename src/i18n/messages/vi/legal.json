@@ -1,208 +1,206 @@
 {
-  "versionDate": "Phiên bản ngày {date}",
-  "eyebrow": "Pháp lý",
-  "toc": "Mục lục",
-  "contactTitle": "Có câu hỏi về dữ liệu của bạn?",
+  "versionDate": "Có hiệu lực từ ngày {date}",
+  "onThisPage": "Trên trang này",
   "placeholder": {
     "operator": "[Chưa cấu hình tên đơn vị vận hành]",
     "contact": "[Chưa cấu hình email liên hệ]"
   },
   "privacy": {
     "title": "Chính sách quyền riêng tư",
-    "description": "Trellis LMS lưu những gì về bạn, ai xem được, và cách xin bản sao hoặc xoá.",
-    "intro": "Trang này nói Trellis LMS biết gì về bạn, dùng để làm gì và ai xem được.",
+    "description": "Chính sách này mô tả dữ liệu cá nhân mà Trellis LMS thu thập, mục đích sử dụng, những ai được tiếp cận và quyền của bạn đối với dữ liệu đó.",
+    "intro": "Chính sách quyền riêng tư này áp dụng cho trang Trellis LMS. Chính sách nêu rõ chúng tôi thu thập những thông tin nào về bạn, sử dụng vào mục đích gì và những ai được phép xem.",
     "sections": {
       "who": {
-        "title": "Ai vận hành trang này",
+        "title": "Đơn vị vận hành",
         "blocks": {
-          "p1": "{operator} vận hành trang Trellis LMS này. Bạn có thể liên hệ qua <mail>{contact}</mail>."
+          "p1": "Trang Trellis LMS này do {operator} vận hành. Mọi yêu cầu liên quan đến dữ liệu cá nhân, vui lòng gửi về <mail>{contact}</mail>."
         }
       },
       "collect": {
-        "title": "Chúng tôi lưu gì và để làm gì",
+        "title": "Dữ liệu chúng tôi thu thập và mục đích sử dụng",
         "blocks": {
           "list1": {
-            "i1": "Tên, email và trạng thái tài khoản: để bạn đăng nhập, có tên trong danh sách lớp và trong kết quả.",
-            "i2": "Mật khẩu chỉ được lưu dưới dạng đã xáo trộn một chiều (băm), không lưu nguyên văn. Nếu bạn đăng nhập bằng Google, chúng tôi nhận từ Google mã tài khoản, tên và email của bạn.",
-            "i3": "Mỗi lần đăng nhập: thời gian, địa chỉ IP (địa chỉ mạng của bạn) và loại trình duyệt, để bảo vệ tài khoản.",
-            "i4": "Việc học: thẻ ôn tập và các lần ôn, ghi chú, danh sách video của bạn, câu trả lời luyện tập, chuỗi ngày học, sổ lỗi sai, bộ câu hỏi tự tạo, tiến độ bài học và điểm trò chơi trực tiếp.",
-            "i5": "Lớp và đề thi: lớp, bài đăng, câu hỏi, đề, câu trả lời của bạn, điểm và nhận xét của giáo viên.",
-            "i6": "Khi làm bài thi: địa chỉ IP, trình duyệt, một mã nhận ra thiết bị và số lần bạn rời trang làm bài, để bài thi công bằng.",
-            "i7": "Làm bài bằng đường dẫn mà không có tài khoản: tên và email bạn nhập.",
-            "i8": "Ảnh bạn tải lên cho câu hỏi hoặc câu trả lời.",
-            "i9": "Ý kiến bạn gửi từ trong ứng dụng: loại, nội dung, địa chỉ trang nơi bạn gửi (bỏ qua nếu địa chỉ cần giữ kín) và ngôn ngữ đang dùng; người quản trị đọc được.",
-            "i10": "Thông báo trong ứng dụng, và hồ sơ về các việc quan trọng đã làm trên hệ thống (ai, làm gì, lúc nào)."
+            "i1": "Thông tin tài khoản (họ tên, email, trạng thái tài khoản): dùng để xác thực đăng nhập và hiển thị bạn trong danh sách lớp cũng như bảng kết quả.",
+            "i2": "Mật khẩu: chỉ được lưu dưới dạng mã băm một chiều, không bao giờ lưu nguyên văn. Khi bạn đăng nhập bằng Google, chúng tôi nhận từ Google mã định danh tài khoản, họ tên và email của bạn.",
+            "i3": "Nhật ký đăng nhập: thời điểm, địa chỉ IP và loại trình duyệt của mỗi lần đăng nhập, nhằm bảo vệ tài khoản.",
+            "i4": "Dữ liệu học tập: thẻ ôn tập và lịch sử ôn, ghi chú, danh sách video, câu trả lời luyện tập, chuỗi ngày học, sổ lỗi sai, bộ câu hỏi tự tạo, tiến độ bài học và điểm trò chơi trực tiếp.",
+            "i5": "Dữ liệu lớp học và đề thi: lớp, bài đăng, câu hỏi, đề thi, câu trả lời của bạn, điểm và nhận xét của giáo viên.",
+            "i6": "Dữ liệu khi làm bài thi: địa chỉ IP, trình duyệt, một mã nhận diện thiết bị và số lần bạn rời khỏi trang làm bài, nhằm bảo đảm tính công bằng của bài thi.",
+            "i7": "Người làm bài qua đường dẫn mà không có tài khoản: họ tên và email do người đó nhập.",
+            "i8": "Hình ảnh bạn tải lên cho câu hỏi hoặc câu trả lời.",
+            "i9": "Góp ý gửi từ trong ứng dụng: loại góp ý, nội dung, địa chỉ trang nơi gửi (được lược bỏ nếu địa chỉ đó cần giữ kín) và ngôn ngữ đang dùng. Quản trị viên có thể đọc các góp ý này.",
+            "i10": "Thông báo trong ứng dụng và nhật ký các thao tác quan trọng trên hệ thống (người thực hiện, nội dung, thời điểm)."
           },
-          "p1": "Máy chủ và công ty lưu trang web cũng ghi nhật ký kỹ thuật, gồm địa chỉ IP và địa chỉ các trang được mở (kể cả chữ gõ vào ô tìm kiếm nếu nằm trong địa chỉ đó)."
+          "p1": "Ngoài ra, máy chủ và nhà cung cấp dịch vụ lưu trữ trang web ghi nhật ký kỹ thuật, bao gồm địa chỉ IP và địa chỉ các trang được truy cập (kể cả nội dung tìm kiếm nếu nằm trong địa chỉ trang)."
         }
       },
       "teachers": {
-        "title": "Giáo viên thấy gì",
+        "title": "Thông tin giáo viên được xem",
         "blocks": {
-          "p1": "Giáo viên của lớp hoặc đề bạn tham gia thấy:",
+          "p1": "Giáo viên phụ trách lớp hoặc đề thi mà bạn tham gia được xem:",
           "list1": {
-            "i1": "Tên và email của bạn.",
-            "i2": "Bài thi: câu trả lời, điểm, nhận xét, thời gian làm bài, thiết bị, trình duyệt, địa chỉ mạng, số lần bạn rời trang, và việc một thiết bị được nhiều người dùng.",
-            "i3": "Bài học video được giao: với từng câu, bạn đã xem chưa, số lần luyện nói theo, bạn tự đánh giá mình thế nào, số lần chép chính tả và điểm cao nhất.",
+            "i1": "Họ tên và email của bạn.",
+            "i2": "Đối với bài thi: câu trả lời, điểm, nhận xét, thời gian làm bài, thiết bị, trình duyệt, địa chỉ IP, số lần rời trang và trường hợp một thiết bị được nhiều người sử dụng.",
+            "i3": "Đối với bài học video được giao: với từng câu, bạn đã xem hay chưa, số lần luyện nói theo, mức tự đánh giá, số lần chép chính tả và điểm cao nhất.",
             "i4": "Điểm của bạn trong trò chơi trực tiếp."
           },
-          "p2": "Giáo viên không thấy bạn đã đánh giá từng thẻ ôn tập thế nào. Về thẻ ôn tập, giáo viên chỉ thấy con số tổng của cả lớp, và chỉ khi có ít nhất 3 học sinh. Ghi chú, sổ lỗi sai, danh sách video và bộ câu hỏi tự học của bạn cũng không hiện cho giáo viên."
+          "p2": "Giáo viên không xem được cách bạn tự đánh giá từng thẻ ôn tập. Đối với thẻ ôn tập, giáo viên chỉ thấy số liệu tổng hợp của cả lớp, và chỉ khi lớp có từ 3 học sinh trở lên. Ghi chú, sổ lỗi sai, danh sách video và bộ câu hỏi tự học của bạn không hiển thị cho giáo viên."
         }
       },
       "others": {
-        "title": "Người khác thấy gì",
+        "title": "Thông tin người khác được xem",
         "blocks": {
           "list1": {
             "i1": "Người chơi cùng một trò chơi trực tiếp thấy tên và điểm của bạn.",
-            "i2": "Nếu bạn thêm một video YouTube công khai, video đó có thể xuất hiện trong danh sách video công khai cho người dùng khác, kèm số người học, không kèm tên bạn.",
-            "i3": "Người quản trị thấy tài khoản, lịch sử đăng nhập và hồ sơ hoạt động. Người quản lý máy chủ có thể truy cập cơ sở dữ liệu."
+            "i2": "Khi bạn thêm một video YouTube công khai, video đó có thể xuất hiện trong thư viện video công khai cho người dùng khác, kèm số người học nhưng không kèm tên bạn.",
+            "i3": "Quản trị viên xem được tài khoản, lịch sử đăng nhập và nhật ký hoạt động. Người quản lý máy chủ có quyền truy cập cơ sở dữ liệu."
           }
         }
       },
       "voice": {
         "title": "Micro và âm thanh",
         "blocks": {
-          "p1": "Khi bạn ghi âm để luyện nói theo, bản ghi chỉ nằm trên thiết bị của bạn, trong tab đang mở. Nó không được gửi lên máy chủ. Nó bị xoá khi bạn đánh giá xong hoặc rời video, và giữ tối đa 30 phút.",
-          "p2": "Ở chế độ nghe, bạn chia sẻ âm thanh của tab để máy chép thành chữ. Việc chép chạy ngay trên thiết bị; âm thanh không được gửi đi. Phần chữ được lưu trong trình duyệt và bị xoá khi bạn đăng xuất."
+          "p1": "Bản ghi âm khi bạn luyện nói theo chỉ được lưu trên thiết bị của bạn, trong thẻ trình duyệt đang mở, và không được gửi lên máy chủ. Bản ghi bị xoá khi bạn đánh giá xong hoặc rời video, và được giữ tối đa 30 phút.",
+          "p2": "Ở chế độ nghe, bạn chia sẻ âm thanh của thẻ trình duyệt để chuyển thành văn bản. Việc chuyển đổi diễn ra ngay trên thiết bị và âm thanh không được gửi đi. Văn bản thu được lưu trong trình duyệt và bị xoá khi bạn đăng xuất."
         }
       },
       "recipients": {
-        "title": "Dịch vụ bên ngoài nhận dữ liệu",
+        "title": "Bên thứ ba nhận dữ liệu",
         "blocks": {
           "list1": {
-            "i1": "Cloudflare, nơi chạy trang web: mọi lượt truy cập, gồm địa chỉ IP.",
-            "i2": "Nơi lưu máy chủ, cơ sở dữ liệu, ảnh và bản sao lưu.",
-            "i3": "Dịch vụ gửi email: địa chỉ, tên, liên kết xác minh hoặc mã đặt lại mật khẩu.",
-            "i4": "Google, nếu bạn đăng nhập bằng Google: Google biết bạn đăng nhập vào trang này.",
-            "i5": "YouTube (trình phát và ảnh thu nhỏ của video): địa chỉ IP và trình duyệt của bạn, gửi thẳng từ trình duyệt.",
-            "i6": "Hugging Face và jsDelivr, khi bạn dùng chế độ nghe: thiết bị tải mô hình nhận giọng nói từ họ, nên họ thấy địa chỉ IP của bạn.",
-            "i7": "Bộ dịch và giọng đọc có sẵn trong trình duyệt: một số trình duyệt gửi đoạn chữ đang học cho hãng làm trình duyệt.",
-            "i8": "Supadata và Apify, khi lấy phụ đề hoặc kiểm tra video: chỉ mã của video YouTube.",
-            "i9": "Nếu trang bật dịch bằng máy: phụ đề của video được gửi cho Google (Gemini), Anthropic hoặc OpenAI."
+            "i1": "Cloudflare (hạ tầng chạy trang web): mọi lượt truy cập, bao gồm địa chỉ IP.",
+            "i2": "Nhà cung cấp lưu trữ: máy chủ, cơ sở dữ liệu, hình ảnh và bản sao lưu.",
+            "i3": "Dịch vụ gửi email: địa chỉ email, họ tên, liên kết xác minh hoặc mã đặt lại mật khẩu.",
+            "i4": "Google, khi bạn đăng nhập bằng Google: Google biết bạn đăng nhập vào trang này.",
+            "i5": "YouTube (trình phát và ảnh thu nhỏ của video): địa chỉ IP và trình duyệt của bạn, được gửi trực tiếp từ trình duyệt.",
+            "i6": "Hugging Face và jsDelivr, khi bạn dùng chế độ nghe: thiết bị của bạn tải mô hình nhận dạng giọng nói từ các dịch vụ này, nên họ thấy địa chỉ IP của bạn.",
+            "i7": "Tính năng dịch và đọc văn bản có sẵn trong trình duyệt: một số trình duyệt gửi đoạn văn bản đang học đến nhà phát triển trình duyệt.",
+            "i8": "Supadata và Apify, khi lấy phụ đề hoặc kiểm tra video: chỉ mã định danh của video YouTube.",
+            "i9": "Nếu tính năng dịch máy được bật: phụ đề video được gửi đến Google (Gemini), Anthropic hoặc OpenAI."
           },
-          "p1": "Các công ty này có thể xử lý dữ liệu ở nước khác. Bản dịch phụ đề được lưu và có thể dùng lại cho người khác xem cùng video. Từ bạn lưu (kèm câu chứa nó) được xử lý bằng chương trình do chúng tôi tự chạy."
+          "p1": "Các bên này có thể xử lý dữ liệu tại quốc gia khác. Bản dịch phụ đề được lưu lại và có thể được dùng lại cho người khác xem cùng video. Các từ bạn lưu (kèm câu chứa từ đó) được xử lý bằng chương trình do chúng tôi tự vận hành."
         }
       },
       "cookies": {
-        "title": "Cookie và dữ liệu lưu trong trình duyệt",
+        "title": "Cookie và bộ nhớ trình duyệt",
         "blocks": {
-          "p1": "Cookie là mẩu dữ liệu nhỏ trang web nhờ trình duyệt giữ. Cookie của riêng chúng tôi đều phục vụ việc chạy trang:",
+          "p1": "Cookie là tệp dữ liệu nhỏ mà trang web lưu trong trình duyệt của bạn. Mọi cookie của chúng tôi đều phục vụ hoạt động của trang:",
           "list1": {
-            "i1": "Cookie đăng nhập, đã mã hoá, tối đa 30 ngày.",
-            "i2": "Cookie chứa một số ngẫu nhiên để nhận ra trình duyệt này, có thể được đặt ngay lần đầu bạn vào; dùng để gắn một bài thi có giờ với một trình duyệt, tối đa 400 ngày.",
-            "i3": "Cookie của người làm bài bằng đường dẫn không có tài khoản, tối đa 400 ngày.",
-            "i4": "Cookie nhớ ngôn ngữ, và cookie tạm trong vài phút khi bạn đăng nhập bằng Google."
+            "i1": "Cookie đăng nhập, được mã hoá, thời hạn tối đa 30 ngày.",
+            "i2": "Cookie chứa một số ngẫu nhiên để nhận diện trình duyệt, có thể được tạo ngay từ lần truy cập đầu tiên; dùng để gắn một bài thi có giới hạn thời gian với một trình duyệt, thời hạn tối đa 400 ngày.",
+            "i3": "Cookie dành cho người làm bài qua đường dẫn không có tài khoản, thời hạn tối đa 400 ngày.",
+            "i4": "Cookie ghi nhớ ngôn ngữ, và cookie tạm thời trong vài phút khi bạn đăng nhập bằng Google."
           },
-          "p2": "Ngoại lệ là YouTube: khi bạn phát video, trình phát của YouTube lưu cookie riêng của YouTube trong trình duyệt của bạn, dù chúng tôi dùng địa chỉ phát ít theo dõi hơn (youtube-nocookie). Chúng tôi không kiểm soát các cookie đó.",
-          "p3": "Chúng tôi không dùng cookie quảng cáo và không dùng dịch vụ thống kê người truy cập.",
-          "p4": "Trình duyệt cũng lưu: trạng thái đăng nhập, giao diện và tuỳ chọn, bài làm chưa gửi kịp, và dữ liệu học với video (bị xoá khi đăng xuất). Nếu làm bài bằng đường dẫn mà không có tài khoản, tên và email của bạn ở lại trong trình duyệt đó cho đến khi bạn xoá dữ liệu trang web. Trên máy dùng chung, hãy xoá sau khi làm xong."
+          "p2": "Ngoại lệ là YouTube: khi bạn phát video, trình phát của YouTube lưu cookie riêng của YouTube trong trình duyệt, dù chúng tôi đã dùng địa chỉ phát hạn chế theo dõi (youtube-nocookie). Chúng tôi không kiểm soát các cookie này.",
+          "p3": "Chúng tôi không sử dụng cookie quảng cáo và không dùng dịch vụ thống kê truy cập.",
+          "p4": "Trình duyệt còn lưu trạng thái đăng nhập, giao diện và tuỳ chọn, bài làm chưa kịp gửi, và dữ liệu học với video (bị xoá khi đăng xuất). Nếu bạn làm bài qua đường dẫn mà không có tài khoản, họ tên và email của bạn được giữ trong trình duyệt đó cho đến khi bạn xoá dữ liệu trang web. Trên máy dùng chung, vui lòng xoá dữ liệu sau khi làm bài xong."
         }
       },
       "retention": {
-        "title": "Lưu bao lâu",
+        "title": "Thời hạn lưu trữ",
         "blocks": {
           "list1": {
             "i1": "Phiên đăng nhập hết hạn sau tối đa 30 ngày.",
-            "i2": "Địa chỉ IP và trình duyệt trên bài thi được xoá 12 tháng sau khi đề đóng.",
-            "i3": "Tên và email của khách làm bài bằng đường dẫn được xoá sau 12 tháng; khách chưa bắt đầu làm bài bị xoá sau 1 ngày.",
-            "i4": "Ảnh không còn dùng được xoá sau khoảng 1 ngày."
+            "i2": "Địa chỉ IP và thông tin trình duyệt gắn với bài thi được xoá 12 tháng sau khi đề thi đóng.",
+            "i3": "Họ tên và email của người làm bài qua đường dẫn được xoá sau 12 tháng; trường hợp chưa bắt đầu làm bài được xoá sau 1 ngày.",
+            "i4": "Hình ảnh không còn được sử dụng được xoá sau khoảng 1 ngày."
           },
-          "p1": "Hiện chưa có thời hạn xoá cho: tài khoản, lịch sử đăng nhập, bài thi và điểm, dữ liệu học, lớp và đề, thông báo, ý kiến đã gửi và hồ sơ hoạt động. Chúng được giữ cho đến khi bị xoá theo yêu cầu (xem phần dưới).",
-          "p2": "Bản sao lưu cơ sở dữ liệu được mã hoá, giữ bản hằng ngày trong 7 ngày và bản hằng tuần trong 4 tuần. Ảnh đã xoá còn trong bản sao lưu thêm 30 ngày."
+          "p1": "Các dữ liệu sau hiện chưa có thời hạn xoá: tài khoản, lịch sử đăng nhập, bài thi và điểm, dữ liệu học tập, lớp và đề thi, thông báo, góp ý đã gửi và nhật ký hoạt động. Các dữ liệu này được lưu cho đến khi bị xoá theo yêu cầu (xem mục dưới đây).",
+          "p2": "Bản sao lưu cơ sở dữ liệu được mã hoá; bản hằng ngày được giữ 7 ngày và bản hằng tuần được giữ 4 tuần. Hình ảnh đã xoá vẫn còn trong bản sao lưu thêm 30 ngày."
         }
       },
       "rights": {
-        "title": "Xin bản sao hoặc xoá tài khoản",
+        "title": "Yêu cầu bản sao hoặc xoá dữ liệu",
         "blocks": {
-          "p1": "Hiện chưa có nút tự làm việc này. Hãy viết tới <mail>{contact}</mail>. Chúng tôi sẽ gửi một mã tới email của tài khoản và nhờ bạn gửi lại, để chắc đúng là bạn. Chúng tôi không hỏi giấy tờ tuỳ thân. Khách không có tài khoản hãy viết từ đúng email đã nhập khi làm bài.",
-          "p2": "Chúng tôi cố gắng xác nhận trong 3 ngày và làm xong trong 30 ngày.",
-          "p3": "Khi xoá tài khoản, tên, email, liên kết đăng nhập và dữ liệu tự học bị xoá, kể cả ý kiến bạn đã gửi. Câu trả lời tự gõ và nhận xét của giáo viên về bạn cũng bị xoá. Điểm và đáp án trắc nghiệm được giữ lại không kèm tên. Nội dung giảng dạy (lớp, đề, bài học) và hồ sơ bảo mật (chỉ có số tài khoản) được giữ. Chữ người khác viết có thể vẫn nhắc tên bạn. Bản sao lưu giữ dữ liệu cũ cho đến khi hết hạn."
+          "p1": "Hiện chưa có chức năng để bạn tự thực hiện việc này. Vui lòng gửi yêu cầu đến <mail>{contact}</mail>. Để xác minh, chúng tôi sẽ gửi một mã đến email của tài khoản và đề nghị bạn gửi lại mã đó. Chúng tôi không yêu cầu giấy tờ tuỳ thân. Người làm bài không có tài khoản vui lòng gửi yêu cầu từ chính email đã nhập khi làm bài.",
+          "p2": "Chúng tôi cố gắng xác nhận yêu cầu trong vòng 3 ngày và hoàn tất trong vòng 30 ngày.",
+          "p3": "Khi tài khoản bị xoá, họ tên, email, liên kết đăng nhập, dữ liệu tự học và các góp ý bạn đã gửi sẽ bị xoá. Câu trả lời dạng tự nhập và nhận xét của giáo viên về bạn cũng bị xoá. Điểm và đáp án trắc nghiệm được giữ lại ở dạng không kèm tên. Nội dung giảng dạy (lớp, đề thi, bài học) và nhật ký bảo mật (chỉ chứa mã số tài khoản) được giữ lại. Nội dung do người khác viết có thể vẫn nhắc đến tên bạn. Bản sao lưu vẫn chứa dữ liệu cũ cho đến khi hết hạn."
         }
       },
       "children": {
-        "title": "Trẻ em và trường học",
+        "title": "Trẻ em và nhà trường",
         "blocks": {
-          "p1": "Đây là công cụ học tập nên người dùng có thể là trẻ em. Nếu bạn chưa đủ tuổi trưởng thành, hãy hỏi cha mẹ, người giám hộ hoặc giáo viên trước khi tạo tài khoản hoặc làm bài ở đây. Cha mẹ hoặc trường muốn hỏi về dữ liệu của học sinh có thể viết tới <mail>{contact}</mail>."
+          "p1": "Vì đây là công cụ học tập, người dùng có thể là trẻ em. Nếu bạn chưa đủ tuổi thành niên, vui lòng hỏi ý kiến cha mẹ, người giám hộ hoặc giáo viên trước khi tạo tài khoản hoặc làm bài tại đây. Cha mẹ hoặc nhà trường có thắc mắc về dữ liệu của học sinh có thể liên hệ <mail>{contact}</mail>."
         }
       },
       "changes": {
-        "title": "Khi trang này thay đổi",
+        "title": "Thay đổi chính sách",
         "blocks": {
-          "p1": "Nếu nội dung thay đổi, chúng tôi sửa trang này và ghi ngày phiên bản mới ở đầu trang. Xem thêm <terms>Điều khoản sử dụng</terms>."
+          "p1": "Khi có thay đổi, chúng tôi sẽ cập nhật trang này và ghi ngày của phiên bản mới ở đầu trang. Vui lòng xem thêm <terms>Điều khoản sử dụng</terms>."
         }
       }
     }
   },
   "terms": {
     "title": "Điều khoản sử dụng",
-    "description": "Những điều bạn đồng ý khi dùng Trellis LMS.",
-    "intro": "Đây là những quy tắc khi dùng Trellis LMS. Bạn tạo tài khoản hoặc làm bài ở đây nghĩa là đồng ý với chúng.",
+    "description": "Các điều khoản áp dụng khi bạn sử dụng Trellis LMS.",
+    "intro": "Điều khoản sử dụng này quy định việc sử dụng Trellis LMS. Khi tạo tài khoản hoặc làm bài trên trang, bạn đồng ý tuân thủ các điều khoản này.",
     "sections": {
       "who": {
-        "title": "Ai vận hành",
+        "title": "Đơn vị vận hành",
         "blocks": {
-          "p1": "{operator} vận hành trang này. Liên hệ: <mail>{contact}</mail>."
+          "p1": "Trang này do {operator} vận hành. Liên hệ: <mail>{contact}</mail>."
         }
       },
       "free": {
-        "title": "Miễn phí",
+        "title": "Phí sử dụng",
         "blocks": {
-          "p1": "Bạn dùng Trellis LMS mà không phải trả tiền."
+          "p1": "Trellis LMS được cung cấp miễn phí."
         }
       },
       "account": {
         "title": "Tài khoản",
         "blocks": {
           "list1": {
-            "i1": "Hãy dùng tên và email của chính bạn.",
-            "i2": "Giữ kín mật khẩu. Đừng cho người khác dùng tài khoản.",
-            "i3": "Mỗi tài khoản chỉ dùng được ở một nơi cùng lúc: đăng nhập nơi mới thì nơi cũ bị đăng xuất."
+            "i1": "Bạn phải sử dụng họ tên và email của chính mình.",
+            "i2": "Bạn có trách nhiệm giữ bí mật mật khẩu và không cho người khác sử dụng tài khoản.",
+            "i3": "Mỗi tài khoản chỉ được đăng nhập tại một nơi trong cùng một thời điểm: khi đăng nhập ở nơi mới, phiên ở nơi cũ sẽ tự động kết thúc."
           }
         }
       },
       "allowed": {
-        "title": "Được làm và không được làm",
+        "title": "Hành vi được phép và bị cấm",
         "blocks": {
-          "p1": "Bạn được dùng trang để học và dạy. Bạn không được:",
+          "p1": "Bạn được sử dụng trang cho mục đích học tập và giảng dạy. Bạn không được:",
           "list1": {
-            "i1": "Vào tài khoản, lớp, đề hoặc dữ liệu mà bạn không được phép.",
-            "i2": "Phá hoại, làm quá tải hoặc dò tìm lỗ hổng để lợi dụng.",
-            "i3": "Đăng nội dung phạm pháp, xúc phạm, quấy rối, hoặc thông tin riêng tư của người khác.",
-            "i4": "Đăng thứ bạn không có quyền dùng, hoặc dùng trang để gửi quảng cáo."
+            "i1": "Truy cập tài khoản, lớp học, đề thi hoặc dữ liệu mà bạn không có quyền.",
+            "i2": "Phá hoại, gây quá tải hệ thống hoặc dò tìm lỗ hổng để khai thác.",
+            "i3": "Đăng tải nội dung vi phạm pháp luật, xúc phạm, quấy rối, hoặc thông tin riêng tư của người khác.",
+            "i4": "Đăng tải nội dung bạn không có quyền sử dụng, hoặc dùng trang để gửi quảng cáo."
           }
         }
       },
       "content": {
-        "title": "Nội dung của bạn",
+        "title": "Nội dung của người dùng",
         "blocks": {
-          "p1": "Những gì bạn viết và tải lên vẫn là của bạn. Bạn cho phép chúng tôi lưu, sao lưu và hiển thị chúng cho bạn và những người bạn chia sẻ (ví dụ học sinh trong lớp), để trang hoạt động.",
-          "p2": "Nếu bạn là giáo viên, bạn chịu trách nhiệm về nội dung mình giao và về cách bạn dùng thông tin của học sinh.",
-          "p3": "Video được phát từ YouTube và thuộc về người đăng chúng; khi xem, quy định của YouTube cũng áp dụng."
+          "p1": "Bạn giữ quyền sở hữu đối với nội dung bạn viết và tải lên. Bạn cho phép chúng tôi lưu trữ, sao lưu và hiển thị nội dung đó cho bạn và những người bạn chia sẻ (ví dụ học sinh trong lớp) để trang có thể hoạt động.",
+          "p2": "Giáo viên chịu trách nhiệm về nội dung mình giao và về việc sử dụng thông tin của học sinh.",
+          "p3": "Video được phát từ YouTube và thuộc quyền sở hữu của người đăng tải; khi xem video, điều khoản của YouTube cũng được áp dụng."
         }
       },
       "exams": {
-        "title": "Thi và gian lận",
+        "title": "Thi cử và gian lận",
         "blocks": {
-          "p1": "Làm bài của chính mình, theo quy định giáo viên đặt ra. Khi thi, hệ thống ghi lại thiết bị, trình duyệt, địa chỉ mạng và số lần rời trang, và giáo viên thấy được. Những ghi nhận này không tự nói lên rằng ai đó gian lận; giáo viên là người xem xét và quyết định."
+          "p1": "Bạn phải tự làm bài và tuân thủ quy định do giáo viên đặt ra. Trong khi thi, hệ thống ghi nhận thiết bị, trình duyệt, địa chỉ IP và số lần rời trang, và giáo viên được xem các ghi nhận này. Bản thân các ghi nhận này không chứng minh hành vi gian lận; giáo viên là người xem xét và quyết định."
         }
       },
       "availability": {
-        "title": "Không bảo đảm luôn hoạt động",
+        "title": "Giới hạn về tính sẵn sàng của dịch vụ",
         "blocks": {
-          "p1": "Trang được cung cấp như hiện có. Nó có thể lỗi, tạm ngừng, thay đổi hoặc ngừng hẳn, và dữ liệu có thể mất. Hãy tự giữ bản sao những gì quan trọng.",
-          "p2": "Phụ đề, bản dịch, phiên âm và chữ chép từ giọng nói do máy tạo ra có thể sai."
+          "p1": "Trang được cung cấp theo hiện trạng. Dịch vụ có thể gặp lỗi, tạm ngừng, thay đổi hoặc chấm dứt, và dữ liệu có thể bị mất. Bạn nên tự lưu bản sao những nội dung quan trọng.",
+          "p2": "Phụ đề, bản dịch, phiên âm và văn bản chuyển từ giọng nói do máy tạo ra có thể không chính xác."
         }
       },
       "closing": {
-        "title": "Đóng tài khoản",
+        "title": "Chấm dứt tài khoản",
         "blocks": {
-          "p1": "Bạn có thể yêu cầu xoá tài khoản bất cứ lúc nào, theo cách ghi trong <privacy>Chính sách quyền riêng tư</privacy>. Chúng tôi có thể tạm khoá tài khoản vi phạm các quy tắc này hoặc gây rủi ro cho người khác."
+          "p1": "Bạn có thể yêu cầu xoá tài khoản bất cứ lúc nào theo hướng dẫn trong <privacy>Chính sách quyền riêng tư</privacy>. Chúng tôi có thể tạm khoá tài khoản vi phạm các điều khoản này hoặc gây rủi ro cho người khác."
         }
       },
       "changes": {
-        "title": "Thay đổi và liên hệ",
+        "title": "Sửa đổi điều khoản và liên hệ",
         "blocks": {
-          "p1": "Nếu điều khoản thay đổi, chúng tôi sửa trang này và ghi ngày phiên bản mới. Câu hỏi xin gửi tới <mail>{contact}</mail>."
+          "p1": "Khi điều khoản thay đổi, chúng tôi sẽ cập nhật trang này và ghi ngày của phiên bản mới. Mọi thắc mắc xin gửi về <mail>{contact}</mail>."
         }
       }
     }

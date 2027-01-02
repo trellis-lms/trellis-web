@@ -13,16 +13,16 @@ import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useUnreadMessages } from "@/features/messaging/hooks/useUnreadMessages";
 import { cn } from "@/ui/lib/cn";
 import { IconTile } from "@/ui/primitives/IconTile";
+import {
+  NAV_HEADING_CLASSES as HEADING_CLASSES,
+  NAV_ITEM_CLASSES as ITEM_CLASSES,
+  NAV_ITEM_CURRENT_CLASSES as CURRENT_CLASSES,
+  NAV_ITEM_CURRENT_TILE as CURRENT_TILE,
+} from "@/ui/navigation/navItem.classes";
 import { NAV_LOOKS } from "./navIcons";
 
-/** Shared by the sidebar and the phone panel, so both rows keep the same metrics. */
-const ITEM_CLASSES =
-  "relative flex w-full shrink-0 items-center gap-3 rounded-control p-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
-const CURRENT_CLASSES = "bg-info-subtle font-semibold text-fg-brand hover:bg-info-subtle hover:text-fg-brand";
-const CURRENT_TILE = "bg-brand text-on-brand";
 // The clicked row answers at once, before the address (and so the current row) moves.
 const PENDING_CLASSES = "has-data-nav-pending:bg-info-subtle has-data-nav-pending:text-fg-brand";
-const HEADING_CLASSES = "px-1.5 pb-1 text-xs font-semibold text-fg-muted";
 const TOGGLE_CLASSES =
   "flex w-full items-center justify-between gap-2 rounded-control px-1.5 py-1.5 text-xs font-semibold text-fg-muted transition-colors duration-fast ease-standard hover:bg-surface-hover hover:text-fg";
 
