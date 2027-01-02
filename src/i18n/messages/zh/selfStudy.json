@@ -78,7 +78,8 @@
   "errors": {
     "notFound": "找不到这个复习集，可能已被删除。",
     "changed": "此复习集已在别处修改，请重新加载查看最新版本。",
-    "runConflict": "本次练习无法记录。"
+    "runConflict": "本次练习无法记录。",
+    "questionGone": "这道题已不在题组中。请刷新页面后重试。"
   },
   "pictures": {
     "notFound": "练习中有图片已无法使用。请重新粘贴该图片后再保存。",

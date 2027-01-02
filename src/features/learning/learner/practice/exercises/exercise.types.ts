@@ -1,4 +1,5 @@
 import type {
+  CheckAnswer,
   ExerciseItem,
   ExerciseKind,
   ExerciseResult,
@@ -14,6 +15,10 @@ export type ExerciseProps<K extends ExerciseKind = ExerciseKind> = {
   sentence: ExerciseSentence;
   audio: SentenceAudio;
   onResult: (result: ExerciseResult) => void;
+  /** Marks a typed answer on the server; only the typed kinds use it. */
+  check: CheckAnswer;
+  /** A typed answer the server had already stored, so there is no marking to show. */
+  onRecorded?: () => void;
   /** Counted once: the first answer is final and the answer is not shown before it. */
   isOneShot?: boolean;
   /** The screen already says what to do. */

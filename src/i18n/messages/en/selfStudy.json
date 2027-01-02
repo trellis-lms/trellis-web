@@ -78,7 +78,8 @@
   "errors": {
     "notFound": "This practice set was not found. It may have been deleted.",
     "changed": "This set was changed elsewhere. Reload to see the latest version.",
-    "runConflict": "This practice could not be recorded."
+    "runConflict": "This practice could not be recorded.",
+    "questionGone": "This question is no longer in the set. Reload the page and try again."
   },
   "pictures": {
     "notFound": "The set names a picture that can no longer be used. Paste it again, then save.",

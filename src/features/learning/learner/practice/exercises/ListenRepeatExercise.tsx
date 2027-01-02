@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { selfRatedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
 import type { SelfRating } from "@/entities/learning/videoStudy/videoStudy.constants";
 import { Ear, Eye, Mic, Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
@@ -77,7 +77,7 @@ export default function ListenRepeatExercise({
 
   function rate(value: SelfRating) {
     setRating(value);
-    onResult(gradeExercise(item, { typed: [], selfRating: value }));
+    onResult(selfRatedResult(item.kind, value));
   }
 
   const isBusy = phase === PHASES.LISTEN || phase === PHASES.SPEAK;

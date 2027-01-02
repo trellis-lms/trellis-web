@@ -15,15 +15,8 @@ export const EXERCISE_OUTCOMES = { MISSED: "missed", SHAKY: "shaky", FINE: "fine
 
 export const EXERCISE_CONTEXTS = { SELF_STUDY: "selfStudy", REVIEW: "review", LESSON: "lesson" } as const;
 
-export const FULL_SCORE = 100;
-/** Where a 0–100 score turns into an outcome. */
-export const EXERCISE_OUTCOME = {
-  DICTATION_SHAKY_FROM: 60,
-  DICTATION_FINE_FROM: 90,
-  /** A cloze is fine only when every blank is right, and missed only when none is. */
-  CLOZE_SHAKY_FROM: 1,
-  CLOZE_FINE_FROM: FULL_SCORE,
-} as const;
+/** A dictation scored below this marks a lesson sentence as weak. */
+export const EXERCISE_OUTCOME = { DICTATION_SHAKY_FROM: 60 } as const;
 
 export const LISTEN_REPEAT = {
   /** The learner speaks more slowly than the video, so the pause is longer than the sentence. */

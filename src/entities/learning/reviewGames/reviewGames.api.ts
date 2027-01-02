@@ -1,10 +1,14 @@
-import { get, put } from "@/shared/api/http";
-import type { components } from "@/shared/api/generated/openapi";
+import { get, post } from "@/shared/api/http";
 import { REVIEW_GAME_API, REVIEW_GAME_PAGE_SIZE } from "./reviewGames.constants";
-import type { ReviewGameDeckWire, ReviewGamePage, ReviewGameQuery } from "./reviewGames.types";
-
-type SaveScoreBody = components["schemas"]["SaveReviewGameScoreRequest"];
-type WireBest = components["schemas"]["ReviewGameBestView"];
+import type {
+  ReviewCheck,
+  ReviewCheckBody,
+  ReviewGameDeckWire,
+  ReviewGamePage,
+  ReviewGameQuery,
+  ReviewRun,
+  ReviewRunBody,
+} from "./reviewGames.types";
 
 /** The signed-in student's own released papers. */
 export const reviewGamesApi = {
@@ -15,7 +19,10 @@ export const reviewGamesApi = {
     }),
   deck: (roundId: string, signal?: AbortSignal) =>
     get<ReviewGameDeckWire>(REVIEW_GAME_API.DECK, { pathParams: { roundId }, signal }),
-  /** The server keeps the higher score, so sending one twice changes nothing. */
-  saveScore: (roundId: string, body: SaveScoreBody) =>
-    put<WireBest>(REVIEW_GAME_API.BEST, body, { pathParams: { roundId } }),
+  /** How one answer would be marked; nothing is stored. An empty body reveals the key for a card. */
+  check: (roundId: string, questionId: string, body: ReviewCheckBody, signal?: AbortSignal) =>
+    post<ReviewCheck>(REVIEW_GAME_API.CHECK, body, { pathParams: { roundId, questionId }, signal }),
+  /** The server marks and scores the run; one sent again keeps its first score. */
+  saveRun: (roundId: string, body: ReviewRunBody, signal?: AbortSignal) =>
+    post<ReviewRun>(REVIEW_GAME_API.RUNS, body, { pathParams: { roundId }, signal }),
 };

@@ -8,9 +8,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { playableKind } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { isTypedKind, playableKind } from "@/entities/learning/videoPractice/exerciseRegistry";
 import { addDays, studyDayOf } from "@/entities/learning/review/review.selectors";
 import {
+  EXERCISE_KINDS,
   EXERCISE_OUTCOMES,
   PRACTICE_REASONS,
 } from "@/entities/learning/videoPractice/videoPractice.constants";
@@ -119,7 +120,12 @@ function RoundItem({
         <span className="font-mono text-xs text-fg-subtle">{formatMs(startMs)}</span>
       </div>
       <ExerciseView
-        kind={playableKind(item.kind, sentence)}
+        kind={
+          practice.canType || !isTypedKind(item.kind)
+            ? playableKind(item.kind, sentence)
+            : EXERCISE_KINDS.LISTEN_REPEAT
+        }
+        check={practice.checkerFor(sentence)}
         blanks={item.blanks}
         sentence={sentence}
         audio={audio}

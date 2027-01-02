@@ -3,6 +3,10 @@
  * every stage (finished, halfway, not started), and one not given to any class yet. Built through
  * the same commands the screens use. Replaced by the video lesson contract when it lands.
  */
+import { gradedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { EXERCISE_KINDS, EXERCISE_OUTCOME } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { sampleGrading } from "@/entities/learning/videoPractice/videoPractice.sample";
+import type { ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { findVideoFixture } from "@/entities/learning/videoStudy/videoStudy.fixtures";
 import { addReviewFixtures } from "@/entities/learning/review/review.fixtures";
 import { addVideoPracticeFixtures } from "@/entities/learning/videoPractice/videoPractice.fixtures";
@@ -83,14 +87,23 @@ function workOf(
       assignmentId,
       kind: PA.DICTATE,
       cueIndex,
-      typed: withoutLastWords(lesson.cues[cueIndex]?.text ?? "", missed[order] ?? 0),
+      result: writtenWithout(lesson.cues[cueIndex]?.text ?? "", missed[order] ?? 0),
     })),
   ].map((command) => [learnerId, command]);
 }
 
-function withoutLastWords(text: string, count: number): string {
+/** A dictation with the last words left out, marked as the share of words written. */
+function writtenWithout(text: string, count: number): ExerciseResult {
   const words = text.split(" ");
-  return words.slice(0, words.length - count).join(" ");
+  const kept = words.slice(0, words.length - count);
+  const score = Math.round((kept.length / words.length) * 100);
+  const marking = sampleGrading({ kind: "dictation", typed: kept.join(" ") });
+  return gradedResult(EXERCISE_KINDS.DICTATION, [kept.join(" ")], {
+    ...marking,
+    score,
+    correctCount: count === 0 ? 1 : 0,
+    outcome: count === 0 ? "FINE" : score >= EXERCISE_OUTCOME.DICTATION_SHAKY_FROM ? "SHAKY" : "MISSED",
+  });
 }
 
 function lessonFor(

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ANSWER_LANGUAGES, baseLanguageOf } from "@/entities/learning/answerText/answerText.constants";
+import { ANSWER_LANGUAGES, baseLanguageOf } from "@/entities/learning/videoStudy/videoStudy.languages";
 import type { ReadingPart } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { cn } from "@/ui/lib/cn";
 

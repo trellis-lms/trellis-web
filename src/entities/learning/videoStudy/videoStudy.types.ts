@@ -103,4 +103,5 @@ export type DictationResult = { tokens: DictationToken[]; accuracy: number };
 
 export type ClozePart =
   | { kind: "text"; text: string }
-  | { kind: "blank"; answer: string; slot: number; pieces?: readonly ReadingPiece[] };
+  /** `start` and `end` are the UTF-16 offsets of the hidden word in the sentence. */
+  | { kind: "blank"; answer: string; slot: number; start: number; end: number };

@@ -1,4 +1,4 @@
-import { normalizeShortAnswer } from "@/entities/learning/assessment/shortAnswer.utils";
+import type { components } from "@/shared/api/generated/openapi";
 import { EXAM_QUESTION_TYPES as Q } from "./examText.constants";
 import type { ExamDraft } from "./examText.types";
 
@@ -36,18 +36,21 @@ export type QuizKind = (typeof QUIZ_KINDS)[keyof typeof QUIZ_KINDS];
 
 export const TRUTH = { TRUE: "true", FALSE: "false" } as const;
 
-export type QuizOption = { id: string; text: string; isCorrect: boolean };
+/** `isCorrect` is known only where the key is in the browser; a race asks the server. */
+export type QuizOption = { id: string; text: string; isCorrect?: boolean };
 export type QuizItem = {
   key: string;
+  /** The question the item comes from; several statements share one. */
+  questionKey: string;
   number: number;
   prompt: string;
   kind: QuizKind;
   /** The statement to judge, for a true/false item. */
   statement: string | null;
+  /** The server's id of the statement a true/false item judges. */
+  statementId?: string;
   options: QuizOption[];
   answer: string | null;
-  /** Every typed answer that counts, when there is more than the one shown. */
-  accepted?: string[];
 };
 
 export function comboMultiplier(streak: number): number {
@@ -80,6 +83,7 @@ export function quizItems(draft: ExamDraft): QuizItem[] {
         {
           ...base,
           key: question.key,
+          questionKey: question.key,
           kind: QUIZ_KINDS.CHOICE,
           options: question.choices.map((choice) => ({
             id: choice.letter,
@@ -89,9 +93,11 @@ export function quizItems(draft: ExamDraft): QuizItem[] {
         },
       ];
     if (question.type === Q.TRUE_FALSE)
-      return question.choices.map((choice) => ({
+      return question.choices.map((choice, slot) => ({
         ...base,
+        statementId: String(slot + 1),
         key: `${question.key}-${choice.letter}`,
+        questionKey: question.key,
         kind: QUIZ_KINDS.TRUTH,
         statement: choice.text,
         options: [
@@ -100,13 +106,57 @@ export function quizItems(draft: ExamDraft): QuizItem[] {
         ],
       }));
     if (question.type === Q.FILL_BLANK)
-      return [{ ...base, key: question.key, kind: QUIZ_KINDS.TEXT, options: [], answer: question.answer }];
+      return [
+        {
+          ...base,
+          key: question.key,
+          questionKey: question.key,
+          kind: QUIZ_KINDS.TEXT,
+          options: [],
+          answer: question.answer,
+        },
+      ];
     return [];
   });
 }
 
-export function isTextCorrect(input: string, answer: string | null): boolean {
-  return answer !== null && normalizeShortAnswer(input) === normalizeShortAnswer(answer);
+/** What was chosen or typed for one item. */
+export type QuizReply = { optionId: string | null; typed: string | null };
+/** One answer of a race: the item it was given to and the reply. */
+export type RaceReply = QuizReply & { item: QuizItem };
+type CheckBody = components["schemas"]["PracticeCheckRequest"];
+type Check = components["schemas"]["PracticeCheckView"];
+/** Answers one question of a saved set, by its parsed key. */
+export type QuestionAnswer = CheckBody & { key: string; isKnown?: boolean };
+
+/** A choice id is the option's place, from "1"; a statement is judged on its own, as true or false. */
+export function checkBodyOf(item: QuizItem, reply: QuizReply): CheckBody {
+  if (item.kind === QUIZ_KINDS.TEXT) return { typed: reply.typed ?? "" };
+  if (item.kind === QUIZ_KINDS.TRUTH)
+    return {
+      ...(item.statementId ? { statementId: item.statementId } : {}),
+      choiceIds: reply.optionId === null ? [] : [reply.optionId],
+    };
+  return { choiceIds: [String(item.options.findIndex((option) => option.id === reply.optionId) + 1)] };
+}
+
+/** The server's marking of one race answer, in the item's own option ids. */
+export type RaceVerdict = { isCorrect: boolean; rightOptionIds: string[]; answer: string | null };
+
+export function verdictOf(item: QuizItem, { mark, correctChoiceIds, answer }: Check): RaceVerdict {
+  return {
+    isCorrect: mark === "CORRECT",
+    rightOptionIds:
+      item.kind === QUIZ_KINDS.TRUTH
+        ? correctChoiceIds
+        : correctChoiceIds.flatMap((id) => item.options[Number(id) - 1]?.id ?? []),
+    answer: answer ?? null,
+  };
+}
+
+/** A race's replies as the server takes them; a question may appear several times. */
+export function raceAnswers(replies: readonly RaceReply[]): QuestionAnswer[] {
+  return replies.map(({ item, ...reply }) => ({ key: item.questionKey, ...checkBodyOf(item, reply) }));
 }
 
 export type LeitnerCard = { key: string; box: number; dueDay: number };

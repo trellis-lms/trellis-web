@@ -1,3 +1,4 @@
+import type { QuestionAnswer } from "../examText/examText.games";
 import { EXAM_QUESTION_TYPES } from "@/entities/learning/examText/examText.constants";
 import type { ExamQuestion } from "@/entities/learning/examText/examText.types";
 import { parseExamText } from "@/entities/learning/examText/examText.parser";
@@ -7,7 +8,7 @@ import type {
   PracticeProgress,
   PracticeSetBody,
   PracticeSetView,
-  SelfStudyOutcome,
+  PracticeReply,
   SelfStudyProgress,
 } from "./selfStudy.types";
 
@@ -82,18 +83,26 @@ export function toSelfStudyProgress(
 }
 
 /**
- * What a game reports by parsed question key, as saved question ids. A question edited since the last
- * save has no saved id, and starts over when it is saved.
+ * The saved id of a parsed question. A question edited since the last save has none, and starts over
+ * when it is saved.
  */
-export function toRunOutcomes(
-  outcomes: readonly { key: string; isKnown: boolean }[],
+export function savedQuestionId(
+  key: string,
   draft: readonly ExamQuestion[],
   set: PracticeSetView,
-): SelfStudyOutcome[] {
-  const asked = draftQuestions(draft, set);
-  const saved = new Set(set.questions.map((question) => question.id));
-  return outcomes.flatMap(({ key, isKnown }) => {
-    const questionId = asked[draft.findIndex((question) => question.key === key)]?.id;
-    return questionId && saved.has(questionId) ? [{ questionId, isKnown }] : [];
+): string | undefined {
+  const id = draftQuestions(draft, set)[draft.findIndex((question) => question.key === key)]?.id;
+  return set.questions.some((question) => question.id === id) ? id : undefined;
+}
+
+/** What a game reports by parsed question key, as replies to saved questions. */
+export function toRunAnswers(
+  answers: readonly QuestionAnswer[],
+  draft: readonly ExamQuestion[],
+  set: PracticeSetView,
+): PracticeReply[] {
+  return answers.flatMap(({ key, ...reply }) => {
+    const questionId = savedQuestionId(key, draft, set);
+    return questionId ? [{ questionId, ...reply }] : [];
   });
 }

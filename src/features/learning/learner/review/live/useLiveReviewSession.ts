@@ -10,6 +10,8 @@ import {
   REVIEW_ERROR_CODES,
   REVIEW_RATINGS,
   REVIEW_STATES,
+  TYPED_ANSWER_RESULTS,
+  type TypedAnswerResult,
 } from "@/entities/learning/review/review.constants";
 import { reviewApi, type QueueQuery, type WireReviewCard } from "@/entities/learning/review/review.api";
 import {
@@ -24,16 +26,23 @@ import {
   useReviewProgress,
   useReviewQueue,
 } from "@/entities/learning/review/review.queries";
-import { typedAnswerResult } from "@/entities/learning/review/review.answers";
-import type { TypedAnswerResult } from "@/entities/learning/review/review.constants";
 import { studyDayStart } from "@/entities/learning/review/review.selectors";
 import type { BatchSummary, ReviewRating, ReviewState } from "@/entities/learning/review/review.types";
 import { videoPracticeHistoryApi } from "@/entities/learning/videoStudy/practice/videoPractice.api";
-import { practiceAnswerFields } from "@/entities/learning/videoStudy/practice/videoPractice.utils";
+import {
+  practiceAnswerBody,
+  selfRatedFields,
+  typedFields,
+} from "@/entities/learning/videoStudy/practice/videoPractice.utils";
 import { PRACTICE_CONTEXTS } from "@/entities/learning/videoStudy/videoStudy.constants";
-import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
+import type {
+  CheckAnswer,
+  ExerciseOutcome,
+  ExerciseResult,
+} from "@/entities/learning/videoPractice/videoPractice.types";
 import { ApiError } from "@/shared/api/apiError";
 import { getApiErrorMessage } from "@/shared/api/errors";
+import { useCheckRequest } from "@/shared/hooks/useCheckRequest";
 import { randomId } from "@/shared/lib/id";
 import { viewerTimeZone } from "@/shared/lib/timeZone";
 import { MAX_ANSWER_MS, RATING_ORDER, sentenceRatings } from "../session/reviewSession.constants";
@@ -41,6 +50,12 @@ import type { SessionModel, SessionScope } from "../session/reviewSession.types"
 
 const SESSION_PREFIX = "review-";
 const PRACTICE_PREFIX = "review-practice-";
+
+const TYPED_RESULTS = {
+  RIGHT: TYPED_ANSWER_RESULTS.RIGHT,
+  NEAR: TYPED_ANSWER_RESULTS.NEAR,
+  WRONG: TYPED_ANSWER_RESULTS.WRONG,
+} as const;
 
 type Answered = { rating: ReviewRating; stateBefore: ReviewState; durationMs: number };
 
@@ -157,16 +172,44 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
   const card = wire ? toReviewCard(wire) : undefined;
   const previews = wire ? toPreviews(wire) : null;
   const ratings = card?.sentence ? sentenceRatings(state.outcome) : RATING_ORDER;
+  const typedCheck = useCheckRequest(`${state.serial}:${state.typed}`);
 
-  function reveal(typed?: string) {
-    if (!card || state.revealed) return;
-    setState({
-      ...state,
-      revealed: true,
-      typed: typed ?? state.typed,
-      typedResult: typed?.trim() ? typedAnswerResult(typed, card) : null,
-    });
+  async function reveal(typed?: string) {
+    if (!wire || state.revealed) return;
+    if (!typed?.trim()) {
+      typedCheck.cancel();
+      setState({ ...state, revealed: true, typed: typed ?? state.typed, typedResult: null });
+      return;
+    }
+    const checked = await typedCheck.run(({ signal }) => reviewApi.check(wire.id, typed, signal));
+    if (!checked) return;
+    // The card may have left the screen while its answer was being checked.
+    setState((previous) =>
+      previous.serial === state.serial && previous.queue[0] === wire.id
+        ? { ...previous, revealed: true, typed, typedResult: TYPED_RESULTS[checked.result] }
+        : previous,
+    );
   }
+
+  function lineOf(asked: WireReviewCard & { sentence: NonNullable<WireReviewCard["sentence"]> }) {
+    return {
+      videoId: asked.sentence.videoId,
+      transcriptId: asked.sentence.transcriptId,
+      reviewCardId: asked.id,
+      language: asked.language,
+      text: asked.surface,
+      startMs: asked.sentence.startMs,
+      endMs: asked.sentence.endMs,
+    };
+  }
+
+  const checkSentence: CheckAnswer = async (answer, { signal, idempotencyKey }) => {
+    if (!wire?.sentence) return null;
+    const line = lineOf({ ...wire, sentence: wire.sentence });
+    const body = practiceAnswerBody(line, typedFields(answer), PRACTICE_CONTEXTS.REVIEW);
+    const saved = await videoPracticeHistoryApi.record(body, idempotencyKey, { signal });
+    return saved.grading;
+  };
 
   function setTyped(typed: string) {
     setState((previous) => ({ ...previous, typed }));
@@ -175,22 +218,12 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
   /** A sentence card's exercise is a practice answer in review; what it came to limits the rating. */
   function answerSentence(result: ExerciseResult) {
     if (!wire?.sentence || state.revealed) return;
-    const fields = practiceAnswerFields(result);
+    // A typed answer was sent when it was checked.
+    const fields = selfRatedFields(result);
     if (fields) {
+      const line = lineOf({ ...wire, sentence: wire.sentence });
       void videoPracticeHistoryApi
-        .record(
-          {
-            ...fields,
-            videoId: wire.sentence.videoId,
-            transcriptId: wire.sentence.transcriptId,
-            language: wire.language,
-            segmentStartMs: wire.sentence.startMs,
-            segmentEndMs: wire.sentence.endMs,
-            sentence: wire.surface,
-            context: PRACTICE_CONTEXTS.REVIEW,
-          },
-          randomId(PRACTICE_PREFIX),
-        )
+        .record(practiceAnswerBody(line, fields, PRACTICE_CONTEXTS.REVIEW), randomId(PRACTICE_PREFIX))
         // The rating is what schedules the card; a lost practice answer only misses the history.
         .catch(() => undefined);
     }
@@ -341,7 +374,9 @@ export function useLiveReviewSession(scope: SessionScope): SessionModel {
         : null,
     notice: state.notice,
     isBusy: queue.isPending || state.loaded !== state.batch,
-    reveal,
+    reveal: (typed?: string) => void reveal(typed),
+    isChecking: typedCheck.isChecking,
+    checkSentence,
     setTyped,
     rate,
     answerSentence,

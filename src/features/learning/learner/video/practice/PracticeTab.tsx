@@ -5,7 +5,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Selector } from "@astryxdesign/core/Selector";
-import { EXERCISE_ORDER, VIDEO_EXERCISE_KINDS } from "@/entities/learning/videoPractice/exerciseRegistry";
+import {
+  EXERCISE_ORDER,
+  VIDEO_EXERCISE_KINDS,
+  isTypedKind,
+} from "@/entities/learning/videoPractice/exerciseRegistry";
 import {
   EXERCISE_KINDS,
   EXERCISE_NEEDS,
@@ -66,7 +70,11 @@ type Props = {
 
 /** Practising the video sentence by sentence: what is left to learn, then any sentence in any way. */
 export function PracticeTab(props: Props) {
-  const { videoId, practice, segments, index, rate, showReadings, choice, round, isSaved } = props;
+  const { videoId, practice, segments, index, rate, showReadings, round, isSaved } = props;
+  const choice =
+    !practice.canType && props.choice !== SAVED_SENTENCES && isTypedKind(props.choice)
+      ? EXERCISE_KINDS.LISTEN_REPEAT
+      : props.choice;
   const segment = segments[index];
   const t = useTranslations("videoPractice");
   const audioOf = (sentence: TranscriptSegment): SentenceAudio => ({
@@ -100,6 +108,7 @@ export function PracticeTab(props: Props) {
       ) : null}
       <PracticePicker
         choice={choice}
+        canType={practice.canType}
         isSaved={isSaved}
         canSave={segment !== undefined && choice !== SAVED_SENTENCES}
         onChoice={props.onChoice}
@@ -118,6 +127,16 @@ export function PracticeTab(props: Props) {
             const at = segments.findIndex((candidate) => candidate.startMs === sentence.startMs);
             practice.record(practice.toSentence(sentence, Math.max(at, 0), sentence.translation), result);
           }}
+          checkerFor={
+            practice.canType
+              ? (sentence) => {
+                  const at = segments.findIndex((candidate) => candidate.startMs === sentence.startMs);
+                  return practice.checkerFor(
+                    practice.toSentence(sentence, Math.max(at, 0), sentence.translation),
+                  );
+                }
+              : undefined
+          }
           onSeek={props.onSeek}
           onRemove={props.onRemoveSaved}
         />
@@ -150,12 +169,14 @@ export function PracticeTab(props: Props) {
 
 function PracticePicker({
   choice,
+  canType,
   isSaved,
   canSave,
   onChoice,
   onToggleSave,
 }: {
   choice: PracticeChoice;
+  canType: boolean;
   isSaved: boolean;
   canSave: boolean;
   onChoice: (choice: PracticeChoice) => void;
@@ -165,7 +186,10 @@ function PracticePicker({
     tRow = useTranslations("videoStudy.transcript");
   const { isDetected, canRecordVoice } = useStudyCapabilities();
   const lacksMicrophone = isDetected && !canRecordVoice;
-  const options = CHOICES.filter((value) => onToggleSave || value !== SAVED_SENTENCES).map((value) => {
+  const offered = CHOICES.filter((value) =>
+    value === SAVED_SENTENCES ? onToggleSave !== undefined : canType || !isTypedKind(value),
+  );
+  const options = offered.map((value) => {
     const isBlocked =
       value !== SAVED_SENTENCES &&
       lacksMicrophone &&
@@ -239,6 +263,7 @@ function FreeExercise({
         audio={audio}
         showReadings={showReadings}
         recordingKey={takeKey}
+        check={practice.checkerFor(sentence)}
         onResult={(result) => {
           setOutcome(result.outcome);
           onAnswered(index, result);

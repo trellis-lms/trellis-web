@@ -8,6 +8,10 @@ export type ReviewGameRow = components["schemas"]["ReviewGameView"];
 export type ReviewGamePage = components["schemas"]["ReviewGamePageView"];
 export type ReviewGameDeckWire = components["schemas"]["ReviewGameDeckView"];
 export type ReviewGameQuery = { q: string; page: number };
+export type ReviewCheck = components["schemas"]["PracticeCheckView"];
+export type ReviewCheckBody = components["schemas"]["ReviewGameCheckRequest"];
+export type ReviewRunBody = components["schemas"]["SaveReviewGameRunRequest"];
+export type ReviewRun = components["schemas"]["ReviewGameRunView"];
 
 /** One playable question as the picker lists it, with how the student did on it in the paper. */
 export type ReviewQuestion = {
@@ -21,11 +25,14 @@ export type ReviewQuestion = {
 };
 
 /** One thing the race asks; a question of several statements makes one item of each. */
-export type ReviewItem = QuizItem & { questionKey: string };
+export type ReviewItem = QuizItem;
+
+/** A card of a released paper; `choiceIds` are the server's ids of its choices, in the same order. */
+export type ReviewCard = ExamFlashcard & { choiceIds: string[] };
 
 export type ReviewDeck = {
   items: ReviewItem[];
-  cards: ExamFlashcard[];
+  cards: ReviewCard[];
   /** The cards in paper order, for choosing what to practise. */
   questions: ReviewQuestion[];
 };

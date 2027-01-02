@@ -100,5 +100,8 @@
     "label": "Chữ có trong ngôn ngữ này",
     "show": "Hiện bảng chữ cái",
     "hide": "Ẩn bảng chữ cái"
+  },
+  "errors": {
+    "sentenceUnknown": "Máy chủ không còn giữ câu này. Tải lại trang rồi thử lại."
   }
 }

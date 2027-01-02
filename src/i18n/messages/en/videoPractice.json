@@ -100,5 +100,8 @@
     "label": "Letters of this language",
     "show": "Show the alphabet",
     "hide": "Hide the alphabet"
+  },
+  "errors": {
+    "sentenceUnknown": "The server no longer holds this sentence. Reload the page and try again."
   }
 }

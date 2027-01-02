@@ -42,6 +42,11 @@ export const FAILURE_CODES = {
 export type FailureCode = (typeof FAILURE_CODES)[keyof typeof FAILURE_CODES];
 
 /** The person has had as many new videos transcribed today as one person may. */
+export const PRACTICE_SENTENCE_UNKNOWN_CODE = "PRACTICE_SENTENCE_UNKNOWN";
+export const PRACTICE_ANSWER_ERROR_MESSAGES = {
+  [PRACTICE_SENTENCE_UNKNOWN_CODE]: "videoPractice.errors.sentenceUnknown",
+} as const;
+
 export const TRANSCRIPT_DAILY_LIMIT_CODE = "VIDEO_TRANSCRIPT_DAILY_LIMIT";
 /** Refusals of a new server translation; asking again changes nothing until they lift. */
 export const TRANSLATION_DAILY_LIMIT_CODE = "VIDEO_TRANSLATION_DAILY_LIMIT";

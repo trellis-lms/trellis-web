@@ -5,19 +5,30 @@ import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { TextArea } from "@astryxdesign/core/TextArea";
-import { gradeExercise } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { gradedResult } from "@/entities/learning/videoPractice/exerciseRegistry";
+import { EXERCISE_KINDS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import type { ExerciseGrading } from "@/entities/learning/videoPractice/videoPractice.types";
 import {
   DICTATION_TOKEN_STATES,
+  PRACTICE_ANSWER_ERROR_MESSAGES,
   type DictationTokenState,
 } from "@/entities/learning/videoStudy/videoStudy.constants";
-import { compareDictation } from "@/entities/learning/videoStudy/videoStudy.dictation";
-import type { DictationResult } from "@/entities/learning/videoStudy/videoStudy.types";
+import { useCheckRequest } from "@/shared/hooks/useCheckRequest";
 import { Volume2 } from "@/ui/icons/lucide";
 import { cn } from "@/ui/lib/cn";
 import { LetterKeys } from "../letters/LetterKeys";
 import type { ExerciseProps } from "./exercise.types";
 
 const PLAY_ONCE = 1;
+type WireState = NonNullable<ExerciseGrading["dictation"]>["tokens"][number]["state"];
+const TOKEN_STATES: Record<WireState, DictationTokenState> = {
+  CORRECT: DICTATION_TOKEN_STATES.CORRECT,
+  WRONG: DICTATION_TOKEN_STATES.WRONG,
+  MISSING: DICTATION_TOKEN_STATES.MISSING,
+  EXTRA: DICTATION_TOKEN_STATES.EXTRA,
+  UNCHECKED: DICTATION_TOKEN_STATES.UNCHECKED,
+  ACCENT: DICTATION_TOKEN_STATES.ACCENT,
+};
 const TOKEN_CLASSES: Record<DictationTokenState, string> = {
   [DICTATION_TOKEN_STATES.CORRECT]: "bg-success-subtle text-fg",
   [DICTATION_TOKEN_STATES.ACCENT]: "bg-warning-subtle text-fg",
@@ -32,17 +43,26 @@ export default function DictationExercise({
   item,
   audio,
   onResult,
+  check,
+  onRecorded,
   isHintHidden = false,
 }: ExerciseProps<"dictation">) {
   const t = useTranslations("videoStudy.dictation");
   const [typed, setTyped] = useState("");
-  const [marked, setMarked] = useState<DictationResult | undefined>(undefined);
+  /** Null once the answer is stored but the server has no marking to repeat. */
+  const [reply, setReply] = useState<ExerciseGrading | null | undefined>(undefined);
+  const { isChecking, run } = useCheckRequest(typed, PRACTICE_ANSWER_ERROR_MESSAGES);
+  const marked = reply?.dictation;
+  const tokens = marked?.tokens.map((token) => ({ text: token.text, state: TOKEN_STATES[token.state] }));
 
-  const has = (state: DictationTokenState) => marked?.tokens.some((token) => token.state === state) ?? false;
+  const has = (state: DictationTokenState) => tokens?.some((token) => token.state === state) ?? false;
 
-  function check() {
-    setMarked(compareDictation(typed, item.target, item.language, item.pieces));
-    onResult(gradeExercise(item, { typed: [typed], selfRating: null }));
+  async function submit() {
+    const grading = await run((request) => check({ kind: "dictation", typed }, request));
+    if (grading === undefined) return;
+    setReply(grading);
+    if (grading) onResult(gradedResult(EXERCISE_KINDS.DICTATION, [typed], grading));
+    else onRecorded?.();
   }
 
   return (
@@ -56,23 +76,27 @@ export default function DictationExercise({
           onClick={() => audio.play(PLAY_ONCE)}
         />
       </div>
-      <LetterKeys language={item.language} isHidden={marked !== undefined}>
+      <LetterKeys language={item.language} isHidden={reply !== undefined}>
         <TextArea
           label={t("answerLabel")}
           value={typed}
           onChange={setTyped}
           rows={3}
-          isDisabled={marked !== undefined}
+          isDisabled={reply !== undefined || isChecking}
           placeholder={t("placeholder")}
           hasSpellCheck={false}
           width="100%"
         />
       </LetterKeys>
-      {marked ? (
+      {reply === null ? (
+        <p role="status" className="text-sm text-fg-muted">
+          {t("recorded")}
+        </p>
+      ) : marked ? (
         <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4" role="status">
           <p className="text-sm font-medium text-fg">{t("accuracy", { percent: marked.accuracy })}</p>
           <p lang={item.language} className="flex flex-wrap gap-x-1 gap-y-1 text-lg leading-relaxed">
-            {marked.tokens.map((token, position) => (
+            {tokens?.map((token, position) => (
               <span
                 key={position}
                 className={cn("rounded-control px-1", TOKEN_CLASSES[token.state])}
@@ -91,7 +115,13 @@ export default function DictationExercise({
         </div>
       ) : (
         <div>
-          <Button variant="primary" label={t("check")} isDisabled={!typed.trim()} onClick={check} />
+          <Button
+            variant="primary"
+            label={t("check")}
+            isDisabled={!typed.trim()}
+            isLoading={isChecking}
+            onClick={() => void submit()}
+          />
         </div>
       )}
     </div>

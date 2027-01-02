@@ -1,4 +1,4 @@
-import { baseLanguageOf } from "../answerText/answerText.constants";
+import { baseLanguageOf } from "./videoStudy.languages";
 import { tokenizeText } from "./videoStudy.selectors";
 
 const HYPHENS = new Set(["-", "‐", "‑"]);

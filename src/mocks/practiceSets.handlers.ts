@@ -4,6 +4,7 @@ import { REVIEW_PATHS, type WireReviewProgress } from "@/entities/learning/revie
 import { streakDays } from "@/entities/learning/review/review.selectors";
 import type { ReviewStore } from "@/entities/learning/review/review.types";
 import {
+  PRACTICE_RUN_MODES,
   QUESTION_STATES,
   SELF_STUDY_API,
   SELF_STUDY_ERRORS,
@@ -13,6 +14,8 @@ import {
 import { recordSelfStudyRun } from "@/entities/learning/selfStudy/selfStudy.preview";
 import { identifyContents } from "@/entities/learning/selfStudy/selfStudy.questions";
 import type {
+  PracticeCheck,
+  PracticeCheckBody,
   PracticeProgress,
   PracticeRunBody,
   PracticeSetBody,
@@ -34,6 +37,7 @@ const SEARCH_PARAM = "q";
 const DEFAULT_FIRST = 20;
 const MAX_FIRST = 100;
 const QUESTION_ID_PREFIX = "question-";
+const SAMPLE_POINTS = 10;
 
 /** `Idempotency-Key` per learner -> the set the first create made. */
 const createdSets = new Map<string, string>();
@@ -261,10 +265,19 @@ const recordRun: Handler = async (context, caller) => {
   const body = (await context.request.json()) as PracticeRunBody;
   const set = findSet(context, caller);
   if (!set) return notFound(context.path);
+  // The server marks and scores a run; the sample counts every answer as right.
+  const answers = body.answers ?? [];
+  // A question answered several times, as a race does by statement, is one turn.
+  const outcomes = [
+    ...new Map(
+      answers.map(({ questionId, isKnown }) => [questionId, { questionId, isKnown: isKnown ?? true }]),
+    ).values(),
+  ];
+  const score = body.mode === PRACTICE_RUN_MODES.RACE ? answers.length * SAMPLE_POINTS : null;
   // The sample's class clock stands still, so the run is dated by it rather than by `practisedAt`.
   const result = recordSelfStudyRun(
     caller.store.getModel(),
-    { clientRunId: body.clientRunId, setId: set.id, score: body.score ?? null, outcomes: body.outcomes },
+    { clientRunId: body.clientRunId, setId: set.id, score, outcomes },
     caller.learnerId,
     caller.store.getNow(),
   );
@@ -276,10 +289,17 @@ const recordRun: Handler = async (context, caller) => {
   return json({
     clientRunId: body.clientRunId,
     practiceSetId: set.id,
-    score: body.score,
-    outcomes: body.outcomes,
+    score: score ?? undefined,
+    outcomes,
     practisedAt: caller.store.getNow(),
   });
+};
+
+/** Marking is the server's, so the sample takes whatever was chosen as the right answer. */
+const check: Handler = async (context, caller) => {
+  const body = (await context.request.json()) as PracticeCheckBody;
+  if (!findSet(context, caller)) return notFound(context.path);
+  return json({ mark: "CORRECT", correctChoiceIds: body.choiceIds ?? [] } satisfies PracticeCheck);
 };
 
 const progress: Handler = (context, caller) => {
@@ -303,6 +323,7 @@ export const practiceSetRoutes: MockRoute[] = [
   { method: HTTP_METHODS.PUT, pattern: SELF_STUDY_API.SET, handler: asLearner(update) },
   { method: HTTP_METHODS.DELETE, pattern: SELF_STUDY_API.SET, handler: asLearner(remove) },
   { method: HTTP_METHODS.POST, pattern: SELF_STUDY_API.RUNS, handler: asLearner(recordRun) },
+  { method: HTTP_METHODS.POST, pattern: SELF_STUDY_API.CHECK, handler: asLearner(check) },
   { method: HTTP_METHODS.GET, pattern: SELF_STUDY_API.PROGRESS, handler: asLearner(progress) },
   { method: HTTP_METHODS.GET, pattern: REVIEW_PATHS.PROGRESS, handler: asLearner(reviewProgress) },
 ];

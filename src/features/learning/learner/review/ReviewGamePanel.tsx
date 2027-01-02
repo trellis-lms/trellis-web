@@ -2,19 +2,31 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@astryxdesign/core/Button";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { TRUTH } from "@/entities/learning/examText/examText.games";
-import { REVIEW_GAMES, type ReviewGame } from "@/entities/learning/reviewGames/reviewGames.constants";
-import { toDeck } from "@/entities/learning/reviewGames/reviewGames.mappers";
+import { reviewGamesApi } from "@/entities/learning/reviewGames/reviewGames.api";
+import {
+  REVIEW_GAMES,
+  REVIEW_GAME_ERROR_MESSAGES,
+  REVIEW_RUN_ID_PREFIX,
+  REVIEW_RUN_MAX_ANSWERS,
+  type ReviewGame,
+} from "@/entities/learning/reviewGames/reviewGames.constants";
+import {
+  reviewReplyBody,
+  reviewRunAnswers,
+  reviewVerdict,
+  toDeck,
+} from "@/entities/learning/reviewGames/reviewGames.mappers";
 import {
   isGameGone,
   useReviewDeck,
-  useSaveReviewScore,
+  useSaveReviewRun,
 } from "@/entities/learning/reviewGames/reviewGames.queries";
 import { initialSelection, narrowDeck } from "@/entities/learning/reviewGames/reviewGames.selectors";
 import type { ReviewSelection } from "@/entities/learning/reviewGames/reviewGames.types";
-import { getApiErrorMessage } from "@/shared/api/errors";
+import { getApiErrorMessage, useApiErrorHandler } from "@/shared/api/errors";
+import { randomId } from "@/shared/lib/id";
 import { GamePanel } from "@/features/learning/shared/games/GamePanel";
 import { TimeAttackGame } from "@/features/learning/shared/games/TimeAttackGame";
 import { PANEL_LOOK } from "@/features/learning/shared/games/panelLook";
@@ -46,7 +58,13 @@ export function ReviewGamePanel({
     tRoot = useTranslations(),
     tQuestion = useTranslations("examBuilder.question");
   const query = useReviewDeck(roundId);
-  const save = useSaveReviewScore(roundId);
+  const showError = useApiErrorHandler();
+  const save = useSaveReviewRun(roundId, (error) =>
+    showError(error, {
+      codeMessages: REVIEW_GAME_ERROR_MESSAGES,
+      fallback: "learnerReview.games.errors.failure",
+    }),
+  );
   const [playing, setPlaying] = useState<{ game: ReviewGame; keys: string[] } | null>(null);
 
   const deck = useMemo(
@@ -103,28 +121,33 @@ export function ReviewGamePanel({
         />
       );
     if (playing.game === REVIEW_GAMES.CARDS)
-      return <ExamCardPractice key={playing.keys.join()} cards={narrowed.cards} />;
+      return <ExamCardPractice key={playing.keys.join()} roundId={roundId} cards={narrowed.cards} />;
     return (
-      <>
-        {save.isError ? (
-          <div role="alert" className="flex min-w-0 flex-wrap items-center gap-3">
-            <span className="min-w-0 text-sm text-danger">{t("errors.failure")}</span>
-            <Button
-              size="sm"
-              variant="secondary"
-              label={t("saveRetry")}
-              isLoading={save.isPending}
-              onClick={() => save.mutate(save.variables)}
-            />
-          </div>
-        ) : null}
-        <TimeAttackGame
-          key={playing.keys.join()}
-          items={narrowed.items}
-          best={query.data?.game.bestScore ?? 0}
-          onFinish={(score) => save.mutate(score)}
-        />
-      </>
+      <TimeAttackGame
+        key={playing.keys.join()}
+        items={narrowed.items}
+        best={query.data?.game.bestScore ?? 0}
+        check={(item) => async (reply, signal) =>
+          reviewVerdict(
+            await reviewGamesApi.check(roundId, item.questionKey, reviewReplyBody(item, reply), signal),
+          )
+        }
+        result={{
+          score: save.data?.score,
+          isSaving: save.isPending,
+          onRetry: save.isError ? () => save.mutate(save.variables) : undefined,
+        }}
+        errorMessages={REVIEW_GAME_ERROR_MESSAGES}
+        onFinish={(replies) => {
+          save.reset();
+          if (!replies.length) return;
+          const answers = reviewRunAnswers(replies);
+          save.mutate({
+            clientRunId: randomId(REVIEW_RUN_ID_PREFIX),
+            answers: answers.slice(0, REVIEW_RUN_MAX_ANSWERS),
+          });
+        }}
+      />
     );
   }
 

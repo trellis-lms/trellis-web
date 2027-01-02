@@ -96,6 +96,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
         now={session.now}
         ratings={session.ratings}
         isRevealSecondary={card.sentence !== null}
+        isRevealing={session.isChecking}
         onReveal={() => session.reveal(state.typed)}
         onRate={session.rate}
       />
@@ -184,6 +185,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
             attempts={attemptsOf(card)}
             now={session.now}
             actions={actions}
+            check={session.checkSentence}
             onAnswered={session.answerSentence}
           />
         ) : (
@@ -198,6 +200,7 @@ export function SessionBoard({ session, title, homeHref, homeLabel, linksOf, att
               typed={state.typed}
               typedResult={state.typedResult}
               onTyped={session.setTyped}
+              isChecking={session.isChecking}
               onReveal={() => session.reveal(state.typed)}
               links={links}
             />

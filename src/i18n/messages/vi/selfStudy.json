@@ -78,7 +78,8 @@
   "errors": {
     "notFound": "Không tìm thấy bộ ôn này. Có thể bộ này đã bị xoá.",
     "changed": "Bộ ôn này đã được sửa ở nơi khác. Hãy tải lại để xem bản mới nhất.",
-    "runConflict": "Không ghi lại được lượt luyện này."
+    "runConflict": "Không ghi lại được lượt luyện này.",
+    "questionGone": "Câu hỏi này không còn trong bộ. Tải lại trang rồi thử lại."
   },
   "pictures": {
     "notFound": "Bài ôn có ảnh không còn dùng được. Bạn hãy dán lại ảnh đó rồi lưu.",

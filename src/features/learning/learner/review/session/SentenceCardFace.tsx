@@ -12,6 +12,7 @@ import {
   sentenceCardExercise,
 } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import type {
+  CheckAnswer,
   ExerciseAttempt,
   ExerciseOutcome,
   ExerciseResult,
@@ -42,6 +43,7 @@ type Props = {
   now: string;
   /** Show the answer, then the ratings. */
   actions: ReactNode;
+  check: CheckAnswer;
   onAnswered: (result: ExerciseResult) => void;
 };
 
@@ -57,6 +59,7 @@ export function SentenceCardFace({
   attempts,
   now,
   actions,
+  check,
   onAnswered,
 }: Props) {
   const t = useTranslations("learnerReview.sentence"),
@@ -114,6 +117,7 @@ export function SentenceCardFace({
             isOneShot
             isHintHidden
             showReadings={showReadings}
+            check={check}
             onResult={onAnswered}
           />
         )}

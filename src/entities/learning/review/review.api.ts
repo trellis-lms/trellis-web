@@ -39,6 +39,7 @@ export const REVIEW_PATHS = {
   VIDEO_SAVED: "/api/review/videos/:videoId/saved",
   CARDS: "/api/review/cards",
   CARD: "/api/review/cards/:id",
+  CARD_CHECK: "/api/review/cards/:id/check",
   CARD_TOTALS: "/api/review/cards/totals",
   CARD_ACTIONS: "/api/review/cards/actions",
   CARD_TOPIC: "/api/review/cards/topic",
@@ -59,6 +60,9 @@ export const reviewApi = {
     get<WireReviewQueue>(REVIEW_PATHS.QUEUE, { params: query, signal }),
   /** The client's id makes a resend of the same answer land once; a stale version is a 409. */
   answer: (body: Schemas["AnswerReviewCardRequest"]) => post<WireReviewAnswer>(REVIEW_PATHS.ANSWERS, body),
+  /** Marks a typed flashcard answer; nothing is stored, the rating that follows is the answer. */
+  check: (id: string, typed: string, signal?: AbortSignal) =>
+    post<Schemas["TypedAnswerCheckView"]>(REVIEW_PATHS.CARD_CHECK, { typed }, { pathParams: { id }, signal }),
   undo: (clientReviewId: string) =>
     post<WireReviewCard>(REVIEW_PATHS.UNDO, undefined, { pathParams: { clientReviewId } }),
   settings: (signal?: AbortSignal) => get<WireReviewSettings>(REVIEW_PATHS.SETTINGS, { signal }),

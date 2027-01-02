@@ -126,6 +126,7 @@ function Round({ first, scope }: { first: readonly Mistake[]; scope: MistakeScop
             key={key}
             entry={current}
             isLast={isLast}
+            check={practice.checkerFor(current)}
             onAnswer={async (result) => {
               const isStored = await practice.answerSentence(current, result);
               if (!isStored) warn();

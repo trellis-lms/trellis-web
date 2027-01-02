@@ -107,7 +107,13 @@ export function QuestionBoard({ entry, isLast, onAnswer, onNext }: Props) {
         isDisabled={isSending}
         onClick={() => void settle({ answer: null, isRight: false })}
       />
-      <Button variant="primary" label={t("check")} isDisabled={!canCheck || isSending} onClick={check} />
+      <Button
+        variant="primary"
+        label={t("check")}
+        isDisabled={!canCheck}
+        isLoading={isSending}
+        onClick={check}
+      />
     </>
   );
 

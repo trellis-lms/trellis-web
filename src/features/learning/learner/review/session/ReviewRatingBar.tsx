@@ -17,6 +17,7 @@ type Props = {
   ratings: readonly ReviewRating[];
   /** The card has its own way to answer, so showing the answer is the way out, not the way on. */
   isRevealSecondary: boolean;
+  isRevealing: boolean;
   onReveal: () => void;
   onRate: (rating: ReviewRating) => void;
 };
@@ -40,6 +41,7 @@ export function ReviewRatingBar({
   now,
   ratings,
   isRevealSecondary,
+  isRevealing,
   onReveal,
   onRate,
 }: Props) {
@@ -52,6 +54,7 @@ export function ReviewRatingBar({
         width="100%"
         label={t("reveal")}
         tooltip={t("revealHint")}
+        isLoading={isRevealing}
         onClick={onReveal}
       />
     );

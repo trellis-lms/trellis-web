@@ -15,6 +15,7 @@ import {
   quizRecord,
 } from "@/entities/instructor/videoLessons/videoLessons.selectors";
 import { isFinishedLate } from "@/entities/learning/assessment/lateness.utils";
+import { sampleGrading } from "@/entities/learning/videoPractice/videoPractice.sample";
 import { useOptionalInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
 import { useAppToast } from "@/shared/hooks/useAppToast";
@@ -79,9 +80,8 @@ export function VideoAssignmentPage({ assignmentId }: { assignmentId: string }) 
       quiz={quiz ? { id: quiz.id, name: quiz.settings.name } : undefined}
       onWatched={(cueIndex) => record({ assignmentId, kind: PA.WATCH, cueIndex })}
       onRated={(cueIndex, rating) => record({ assignmentId, kind: PA.SHADOW, cueIndex, rating })}
-      onWritten={(cueIndex, result) =>
-        record({ assignmentId, kind: PA.DICTATE, cueIndex, typed: result.typed[0] ?? "" })
-      }
+      checkWritten={() => async (answer) => sampleGrading(answer)}
+      onWritten={(cueIndex, result) => record({ assignmentId, kind: PA.DICTATE, cueIndex, result })}
       onToggleWord={(wordId) => record({ assignmentId, kind: PA.TOGGLE_WORD, wordId })}
     />
   );

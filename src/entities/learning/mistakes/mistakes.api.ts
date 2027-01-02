@@ -41,8 +41,8 @@ export const mistakesApi = {
       }),
     ),
   /** The body's client id makes a resend of the same answer count once. */
-  retry: async (id: string, body: RetryMistakeBody) => {
-    const result = await post<WireRetry>(MISTAKE_API.RETRIES, body, { pathParams: { id } });
+  retry: async (id: string, body: RetryMistakeBody, signal?: AbortSignal) => {
+    const result = await post<WireRetry>(MISTAKE_API.RETRIES, body, { pathParams: { id }, signal });
     return { correct: result.correct, entry: toMistake(result.entry) };
   },
 };

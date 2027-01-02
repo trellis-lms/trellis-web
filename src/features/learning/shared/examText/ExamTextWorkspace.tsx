@@ -47,6 +47,10 @@ import {
   GAME_XP,
   levelOf,
   quizItems,
+  raceAnswers,
+  checkBodyOf,
+  verdictOf,
+  type QuestionAnswer,
   reviewCard,
   type GameStats,
   type LeitnerCard,
@@ -78,6 +82,9 @@ import {
 } from "./examBuilder.constants";
 import { ExamFlashcardDeck } from "./ExamFlashcardDeck";
 import { ExamIssuesButton, useExamIssueText } from "./ExamIssues";
+import { PRACTICE_RUN_MODES } from "@/entities/learning/selfStudy/selfStudy.constants";
+import type { components } from "@/shared/api/generated/openapi";
+import type { RaceResult } from "@/features/learning/shared/games/TimeAttackGame";
 import { ExamGamesHub } from "./games/ExamGamesHub";
 import { ExamQuestionCard } from "./ExamQuestionCard";
 import { ExamTextEditor, type ExamEditorHandle } from "./ExamTextEditor";
@@ -123,7 +130,13 @@ export type ExamWorkspaceHandle = {
 
 /** One practice the learner finished, so the page can record when the set was last used and the best race. */
 /** `key` is the parsed question's key, so the page can tell which saved question it was. */
-export type ExamPractice = { score: number | null; outcomes: { key: string; isKnown: boolean }[] };
+export type ExamPractice = {
+  mode: (typeof PRACTICE_RUN_MODES)[keyof typeof PRACTICE_RUN_MODES];
+  answers: QuestionAnswer[];
+};
+
+type CheckBody = components["schemas"]["PracticeCheckRequest"];
+type CheckView = components["schemas"]["PracticeCheckView"];
 
 type ExamTextWorkspaceProps = {
   exam: ExamText;
@@ -152,6 +165,9 @@ type ExamTextWorkspaceProps = {
   /** Points per question; a student's own set is for practice, so it has none to show. */
   hasPoints?: boolean;
   onPractice?: (practice: ExamPractice) => void;
+  /** The server's check of one question, by parsed key; the race is closed without it. */
+  checkQuestion?: ((key: string) => (body: CheckBody, signal: AbortSignal) => Promise<CheckView>) | undefined;
+  raceResult?: RaceResult | undefined;
   /** The mock exam mode's screen; the mode is offered only where the page can run one. */
   mockExam?: ReactNode;
   initialMode?: ExamMode;
@@ -187,6 +203,8 @@ export function ExamTextWorkspace({
   hasPoints = true,
   hasPractice = true,
   onPractice,
+  checkQuestion,
+  raceResult,
   mockExam,
   initialMode = EXAM_MODES.EDIT,
   onModeChange,
@@ -776,14 +794,14 @@ export function ExamTextWorkspace({
           onSave={(count) => notify(t("flashcards.saved", { count }))}
           onKnown={() => award(GAME_XP.CARD_KNOWN)}
           onRate={(key, isKnown) => {
-            onPractice?.({ score: null, outcomes: [{ key, isKnown }] });
+            onPractice?.({ mode: PRACTICE_RUN_MODES.FLASHCARD, answers: [{ key, isKnown }] });
           }}
         />
       ) : (
         <ExamGamesHub
           items={items}
           cards={deck.cards}
-          stats={progress}
+          stats={{ ...progress, best: Math.max(progress.best, bestScore ?? 0, raceResult?.score ?? 0) }}
           playerName={me.data?.displayName ?? ""}
           schedule={schedule}
           today={today}
@@ -791,17 +809,29 @@ export function ExamTextWorkspace({
           hasRewards={hasRewards}
           lead={gamesLead}
           aside={gamesAside}
-          onTimeAttackDone={(score) => {
-            onPractice?.({ score, outcomes: [] });
+          checkRace={
+            checkQuestion &&
+            ((item) => {
+              const send = checkQuestion(item.questionKey);
+              return async (reply, signal) => verdictOf(item, await send(checkBodyOf(item, reply), signal));
+            })
+          }
+          raceResult={raceResult}
+          onTimeAttackDone={(replies, score) => {
+            onPractice?.({ mode: PRACTICE_RUN_MODES.RACE, answers: raceAnswers(replies) });
             award(score, {
-              best: Math.max(progress.best, score),
+              // A recorded run takes its record from the server.
+              best: raceResult ? progress.best : Math.max(progress.best, score),
               raceToday: Math.max(progress.raceToday, score),
               gamesPlayed: progress.gamesPlayed + 1,
             });
             if (hasRewards) notify(t("games.progress.earned", { xp: score }));
           }}
           onReview={(card, isKnown) => {
-            onPractice?.({ score: null, outcomes: [{ key: card.key, isKnown }] });
+            onPractice?.({
+              mode: PRACTICE_RUN_MODES.FLASHCARD,
+              answers: [{ key: card.key, isKnown }],
+            });
             setSchedule(new Map(schedule).set(card.key, reviewCard(card, isKnown, today)));
             award(isKnown ? GAME_XP.CARD_KNOWN : 0, {
               reviewedToday: progress.reviewedToday + 1,

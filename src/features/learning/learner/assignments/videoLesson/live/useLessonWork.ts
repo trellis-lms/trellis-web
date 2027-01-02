@@ -2,6 +2,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useInvalidateReview, useInvalidateReviewProgress } from "@/entities/learning/review/review.queries";
+import type { CheckAnswer } from "@/entities/learning/videoPractice/videoPractice.types";
 import { videoLessonsApi } from "@/entities/videoLessons/videoLessons.api";
 import { useInvalidateMyAssignments, videoLessonsKeys } from "@/entities/videoLessons/videoLessons.queries";
 import type { MyLessonProgressDto, MyVideoAssignmentDto } from "@/entities/videoLessons/videoLessons.types";
@@ -55,6 +56,30 @@ export function useLessonWork(assignmentId: string, learnerId: string, onRefused
     setPending(next);
   }
 
+  /** Puts what the server answered on screen. */
+  function apply({ progress, movesCards }: Sent) {
+    queryClient.setQueryData<MyVideoAssignmentDto>(videoLessonsKeys.mine(assignmentId), (current) =>
+      current ? { ...current, progress } : current,
+    );
+    void (movesCards ? invalidateReview() : invalidateStreak());
+    void invalidateAssignments();
+  }
+
+  /** A dictation is marked by the server, so it is sent at once and waited for, not queued. */
+  const writeSentence =
+    (cueIndex: number): CheckAnswer =>
+    async (answer, { signal, idempotencyKey }) => {
+      if (answer.kind !== "dictation") return null;
+      const saved = await videoLessonsApi.answer(
+        assignmentId,
+        cueIndex,
+        { clientAnswerId: idempotencyKey, kind: "DICTATION", typed: answer.typed },
+        signal,
+      );
+      apply({ progress: saved.progress, movesCards: saved.sentenceCardCreated });
+      return saved.grading ?? null;
+    };
+
   async function flush() {
     clearTimeout(timer.current);
     if (isSending.current) return;
@@ -63,12 +88,7 @@ export function useLessonWork(assignmentId: string, learnerId: string, onRefused
       for (let work = readPending<LessonWork>(key)[0]; work; work = readPending<LessonWork>(key)[0]) {
         const { id } = work;
         try {
-          const { progress, movesCards } = await send(assignmentId, work);
-          queryClient.setQueryData<MyVideoAssignmentDto>(videoLessonsKeys.mine(assignmentId), (current) =>
-            current ? { ...current, progress } : current,
-          );
-          void (movesCards ? invalidateReview() : invalidateStreak());
-          void invalidateAssignments();
+          apply(await send(assignmentId, work));
         } catch (cause) {
           const isTemporary =
             isOutcomeUnknown(cause) || (ApiError.is(cause) && cause.status === HTTP_STATUS.TOO_MANY_REQUESTS);
@@ -106,6 +126,7 @@ export function useLessonWork(assignmentId: string, learnerId: string, onRefused
     pending,
     /** The last send did not get through; a send merely under way is not worth a word. */
     isStuck,
+    writeSentence,
     add: (work: LessonWork) => {
       update((items) => [...items, work]);
       void flush();

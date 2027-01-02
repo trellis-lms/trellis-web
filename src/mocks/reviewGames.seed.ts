@@ -2,7 +2,16 @@ import type { components } from "@/shared/api/generated/openapi";
 
 type Deck = components["schemas"]["ReviewGameDeckView"];
 
-const option = (id: string, text: string, correct: boolean) => ({ id, text, correct });
+const option = (id: string, text: string) => ({ id, text });
+
+/** The key of each question, which only the check route tells. */
+export const REVIEW_GAME_KEY: Record<string, { choiceIds: string[]; answer?: string }> = {
+  "11": { choiceIds: ["A"] },
+  "12": { choiceIds: ["true"] },
+  "13": { choiceIds: ["s1"] },
+  "14": { choiceIds: [], answer: "goes" },
+  "15": { choiceIds: ["A", "C"] },
+};
 
 /** One released paper, with a question of every kind the games ask. */
 export const REVIEW_GAME_SEED: readonly Deck[] = [
@@ -25,8 +34,7 @@ export const REVIEW_GAME_SEED: readonly Deck[] = [
         correct: false,
         question: {
           prompt: "Which word means 'happy'?",
-          options: [option("A", "glad", true), option("B", "sad", false), option("C", "angry", false)],
-          accepted: [],
+          options: [option("A", "glad"), option("B", "sad"), option("C", "angry")],
           explanation: "Glad and happy mean the same.",
         },
       },
@@ -37,8 +45,7 @@ export const REVIEW_GAME_SEED: readonly Deck[] = [
         correct: true,
         question: {
           prompt: "'Children' is the plural of 'child'.",
-          options: [option("true", "", true), option("false", "", false)],
-          accepted: [],
+          options: [option("true", ""), option("false", "")],
         },
       },
       {
@@ -48,11 +55,7 @@ export const REVIEW_GAME_SEED: readonly Deck[] = [
         correct: false,
         question: {
           prompt: "About the past simple:",
-          options: [
-            option("s1", "'Went' is the past of 'go'.", true),
-            option("s2", "'Goed' is correct.", false),
-          ],
-          accepted: [],
+          options: [option("s1", "'Went' is the past of 'go'."), option("s2", "'Goed' is correct.")],
         },
       },
       {
@@ -63,7 +66,6 @@ export const REVIEW_GAME_SEED: readonly Deck[] = [
         question: {
           prompt: "She ___ to school every day.",
           options: [],
-          accepted: ["goes", "walks"],
         },
       },
       {
@@ -73,8 +75,7 @@ export const REVIEW_GAME_SEED: readonly Deck[] = [
         correct: true,
         question: {
           prompt: "Which are fruits?",
-          options: [option("A", "apple", true), option("B", "carrot", false), option("C", "mango", true)],
-          accepted: [],
+          options: [option("A", "apple"), option("B", "carrot"), option("C", "mango")],
         },
       },
     ],

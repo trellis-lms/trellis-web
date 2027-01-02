@@ -3,7 +3,7 @@
 import { useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { baseLanguageOf } from "@/entities/learning/answerText/answerText.constants";
+import { baseLanguageOf } from "@/entities/learning/videoStudy/videoStudy.languages";
 import { LETTER_KEYS, MAX_OPEN_KEYS } from "./letterKeys.constants";
 
 type TextField = HTMLInputElement | HTMLTextAreaElement;

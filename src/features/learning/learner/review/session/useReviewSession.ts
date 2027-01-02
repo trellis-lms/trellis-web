@@ -6,6 +6,8 @@ import {
   LEARN_AHEAD_MINUTES,
   MS_PER_MINUTE,
   REVIEW_STATES,
+  TYPED_ANSWER_RESULTS,
+  type TypedAnswerResult,
 } from "@/entities/learning/review/review.constants";
 import { scheduleOf } from "@/entities/learning/review/review.preview";
 import {
@@ -14,11 +16,10 @@ import {
   dayQueue,
   findReviewCard,
 } from "@/entities/learning/review/review.selectors";
-import { typedAnswerResult } from "@/entities/learning/review/review.answers";
-import type { TypedAnswerResult } from "@/entities/learning/review/review.constants";
 import type { ReviewCard, ReviewRating } from "@/entities/learning/review/review.types";
 import { previewAnswers, type FsrsScheduler } from "@/entities/learning/review/reviewScheduler";
 import { EXERCISE_CONTEXTS } from "@/entities/learning/videoPractice/videoPractice.constants";
+import { sampleGrading } from "@/entities/learning/videoPractice/videoPractice.sample";
 import { cardSentenceOf } from "@/entities/learning/videoPractice/videoPractice.selectors";
 import type { ExerciseOutcome, ExerciseResult } from "@/entities/learning/videoPractice/videoPractice.types";
 import { useInstructorPreview } from "@/features/learning/studio/shared/preview/InstructorPreviewContext";
@@ -108,7 +109,8 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
       ...state,
       revealed: true,
       typed: typed ?? state.typed,
-      typedResult: typed?.trim() ? typedAnswerResult(typed, card) : null,
+      // The server judges a typed word, so the sample gives every one the same result.
+      typedResult: typed?.trim() ? TYPED_ANSWER_RESULTS.RIGHT : null,
     });
   }
 
@@ -230,6 +232,8 @@ export function useReviewSession(scheduler: FsrsScheduler, scope: SessionScope):
         ? dayQueue(preview.model, learnerId, now, { ...WHOLE_DAY, zone }).length
         : 0,
     reveal,
+    isChecking: false,
+    checkSentence: async (answer) => sampleGrading(answer),
     setTyped,
     rate,
     undo,

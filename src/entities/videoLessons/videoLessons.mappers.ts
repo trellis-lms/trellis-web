@@ -257,9 +257,8 @@ export function toSentenceWork(
     ),
     written: Object.fromEntries(
       sentences.flatMap(({ cueIndex, dictationBest, dictationTries }) =>
-        dictationBest === undefined
-          ? []
-          : [[String(cueIndex), { best: dictationBest, tries: dictationTries }]],
+        // The server sends null, not a missing field, before the first try.
+        dictationBest == null ? [] : [[String(cueIndex), { best: dictationBest, tries: dictationTries }]],
       ),
     ),
   };
