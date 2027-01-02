@@ -13,6 +13,8 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { requestFullScreen } from "@/shared/lib/fullScreen";
 import { Play } from "@/ui/icons/lucide";
 
+const HEADING_ID = "link-your-work";
+
 /**
  * What a person may do with the paper behind a link: go back to the running attempt, start, or read
  * how the last one was handed in. The same for a signed-in person and a guest; `children` is what
@@ -58,7 +60,13 @@ export function LinkAttempts({
     else onStart();
   };
   return (
-    <section className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-5">
+    <section
+      aria-labelledby={HEADING_ID}
+      className="min-w-0 space-y-4 rounded-card border border-border bg-surface p-5"
+    >
+      <h2 id={HEADING_ID} className="text-lg font-semibold">
+        {tLink("yourWork")}
+      </h2>
       {assignment?.restricted ? (
         <p role="status" className="rounded-control bg-warning-subtle p-3 text-sm">
           {tStudent("restricted")}
@@ -69,7 +77,9 @@ export function LinkAttempts({
           {t(link.durationMinutes || link.closesAt ? "runningNoteTimed" : "runningNote")}
         </p>
       ) : null}
-      {!isRunning && used && assignment ? <LastHandIn item={assignment} resultHref={resultHref} /> : null}
+      {!isRunning && used && assignment ? (
+        <LastHandIn item={assignment} resultHref={resultHref} isResultMain={!canAct} />
+      ) : null}
       {canStart && !isRunning && !used ? <AttemptRules rules={link} /> : null}
       {children}
       {conflict ? (

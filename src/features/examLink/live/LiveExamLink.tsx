@@ -23,7 +23,14 @@ import { getApiErrorMessage } from "@/shared/api/errors";
 import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.routes";
 import { AREA_SWITCHES } from "@/shared/lib/featureFlags";
 import { ErrorState } from "@/ui/feedback/ErrorState";
-import { AvailabilityNote, ExamLinkNotFound, OwnerPreviewBanner, RoundHeader } from "../pages/LinkSummary";
+import {
+  AvailabilityNote,
+  ExamLinkNotFound,
+  LinkLayout,
+  type LinkedRound,
+  OwnerPreviewBanner,
+  RoundFacts,
+} from "../pages/LinkSummary";
 import { GuestEntry } from "./GuestEntry";
 import { MemberEntry } from "./MemberEntry";
 
@@ -55,12 +62,17 @@ export function LiveExamLink({ code }: { code: string }) {
         {link.data.viewer === EXAM_LINK_VIEWERS.OWNER && link.data.roundId ? (
           <OwnerPreviewBanner roundId={link.data.roundId} />
         ) : null}
-        <Summary link={link.data} />
-        {isGuest && guest.data ? (
-          <GuestEntry code={code} link={guest.data} />
-        ) : link.data.viewer === EXAM_LINK_VIEWERS.OWNER ? null : (
-          <MemberEntry code={code} link={link.data} name={me.data?.displayName ?? ""} />
-        )}
+        <LinkLayout
+          round={roundOf(link.data)}
+          summary={<Summary link={link.data} />}
+          panel={
+            isGuest && guest.data ? (
+              <GuestEntry code={code} link={guest.data} />
+            ) : link.data.viewer === EXAM_LINK_VIEWERS.OWNER ? null : (
+              <MemberEntry code={code} link={link.data} name={me.data?.displayName ?? ""} />
+            )
+          }
+        />
       </div>
     );
   if (link.isPending) return <Loading />;
@@ -70,8 +82,8 @@ export function LiveExamLink({ code }: { code: string }) {
   return <LoadFailure error={link.error} onRetry={() => void link.refetch()} />;
 }
 
-function Summary({ link }: { link: ExamLink }) {
-  const round = {
+function roundOf(link: ExamLink): LinkedRound {
+  return {
     name: link.title,
     teacherName: link.teacherName,
     availability: AVAILABILITY_OF[link.state],
@@ -81,9 +93,13 @@ function Summary({ link }: { link: ExamLink }) {
     maxAttempts: link.maxAttempts,
     questionCount: link.questionCount ?? 0,
   };
+}
+
+function Summary({ link }: { link: ExamLink }) {
+  const round = roundOf(link);
   return (
     <>
-      <RoundHeader round={round} />
+      <RoundFacts round={round} />
       <AvailabilityNote round={round} seated={Boolean(link.assignment?.attemptsUsed)} />
     </>
   );

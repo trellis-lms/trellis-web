@@ -14,7 +14,13 @@ import { AUTH_ROUTES, REDIRECT_PARAM } from "@/shared/constants/routes/auth.rout
 import { EXAM_LINK_ROUTES } from "@/shared/constants/routes/examLink.routes";
 import { requestFullScreen } from "@/shared/lib/fullScreen";
 import { fieldError } from "@/shared/lib/formStatus";
-import { AvailabilityNote, ExamLinkNotFound, OwnerPreviewBanner, RoundHeader } from "./LinkSummary";
+import {
+  AvailabilityNote,
+  ExamLinkNotFound,
+  LinkLayout,
+  OwnerPreviewBanner,
+  RoundFacts,
+} from "./LinkSummary";
 
 const Runtime = dynamic(() =>
   import("@/features/learning/shared/assessment/LearnerAssessmentRuntime").then(
@@ -46,13 +52,22 @@ export function ExamLinkBody({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       {ownerPreview ? <OwnerPreviewBanner roundId={view.sessionId} /> : null}
-      <RoundHeader round={view} />
-      <AvailabilityNote round={view} seated={seated} />
-      {ownerPreview ? null : seated ? (
-        <Runtime roundId={view.sessionId} takeHref={EXAM_LINK_ROUTES.take(code)} />
-      ) : view.availability === AVAILABILITY.OPEN ? (
-        <Entry code={code} memberName={memberName} enter={enter} />
-      ) : null}
+      <LinkLayout
+        round={view}
+        summary={
+          <>
+            <RoundFacts round={view} />
+            <AvailabilityNote round={view} seated={seated} />
+          </>
+        }
+        panel={
+          ownerPreview ? null : seated ? (
+            <Runtime roundId={view.sessionId} takeHref={EXAM_LINK_ROUTES.take(code)} />
+          ) : view.availability === AVAILABILITY.OPEN ? (
+            <Entry code={code} memberName={memberName} enter={enter} />
+          ) : null
+        }
+      />
     </div>
   );
 }
