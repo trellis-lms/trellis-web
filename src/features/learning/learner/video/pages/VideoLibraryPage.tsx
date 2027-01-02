@@ -131,7 +131,7 @@ export function VideoLibraryPage() {
   const capabilities = useStudyCapabilities();
   const canListen = capabilities.listening === LISTENING_SOURCES.TAB_AUDIO;
   const needsComputer = needsHostedCaptions(capabilities);
-  // A video the home page passed along. It is filled in, never fetched: a link somebody else sends
+  // A video passed along in the address. It is filled in, never fetched: a link somebody else sends
   // must not spend the learner's daily limit, and the spoken language would be a guess.
   const captions = useCaptionRequest();
   const [arrivedId] = useState(() => parseYoutubeVideoId(params.get(VIDEO_STUDY_QUERY.LIBRARY_VIDEO) ?? ""));
