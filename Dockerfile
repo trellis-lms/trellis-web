@@ -105,7 +105,8 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    TRELLIS_HEALTH_PATH=/api/health
+    TRELLIS_HEALTH_PATH=/api/health \
+    NEXT_MANUAL_SIG_HANDLE=true
 COPY --from=build --chown=app:app /repo/.next/standalone/ ./
 COPY --from=build --chown=app:app /repo/.next/static/ ./.next/static/
 COPY --from=build --chown=app:app /repo/public/ ./public/
