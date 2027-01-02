@@ -92,14 +92,15 @@ function ContinueCard({ video, isAlone }: { video: LearnerHomeVideo; isAlone: bo
       <div
         className={cn(
           "group relative grid h-full min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
-          isAlone ? "@xl:grid-cols-[20rem_minmax(0,1fr)]" : "@xl:grid-cols-2 @xl:items-center @xl:pl-3",
+          isAlone ? "@xl:grid-cols-[20rem_minmax(0,1fr)]" : "@xl:grid-cols-2",
         )}
       >
-        <div className="min-w-0 self-center">
+        {/* The picture starts at 16:9 and grows to the row's height, cropping instead of leaving a gap. */}
+        <div className="flex min-w-0 flex-col">
           <VideoThumbnail
             videoId={video.videoId}
             durationSeconds={video.durationSeconds}
-            className={cn("rounded-none", !isAlone && "@xl:rounded-control")}
+            className="grow rounded-none"
           />
           {progress}
         </div>
