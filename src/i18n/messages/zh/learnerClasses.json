@@ -67,7 +67,9 @@
     "videosTitle": "视频",
     "seeVideos": "视频库",
     "videosEmpty": "打开过的视频会显示在这里，方便继续观看。",
-    "continueWatching": "继续观看"
+    "continueWatching": "继续观看",
+    "videoPosition": "已看到 {position} / {duration}",
+    "videoWatched": "观看进度"
   },
   "list": {
     "title": "我的班级",

@@ -67,7 +67,9 @@
     "videosTitle": "Video",
     "seeVideos": "Thư viện video",
     "videosEmpty": "Video bạn đã mở sẽ hiện ở đây để xem tiếp.",
-    "continueWatching": "Xem tiếp"
+    "continueWatching": "Xem tiếp",
+    "videoPosition": "Đang ở {position} / {duration}",
+    "videoWatched": "Đã xem"
   },
   "list": {
     "title": "Lớp của tôi",

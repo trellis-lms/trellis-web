@@ -5,15 +5,17 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import type { LearnerHomeVideo, LearnerHomeVideos } from "@/entities/learning/home/home.types";
 import { HomeBlockNote } from "@/features/learning/shared/home/HomeBlockNote";
+import { VideoCard } from "@/features/learning/shared/video/VideoCard";
+import { VideoThumbnail } from "@/features/learning/shared/video/VideoThumbnail";
 import { Link } from "@/i18n/navigation";
 import { VIDEO_STUDY_ROUTES } from "@/shared/constants/routes/videoStudy.routes";
 import { useOpenDocument } from "@/shared/hooks/useOpenDocument";
 import { formatClock } from "@/shared/lib/format";
-import { Clapperboard } from "@/ui/icons/lucide";
+import { Play } from "@/ui/icons/lucide";
 
 const MS_PER_SECOND = 1000;
 
-/** The video left part way, then the others opened lately; each opens where it was left. */
+/** The video left part way, large, above the others opened lately; each opens where it was left. */
 export function HomeVideosSection({
   videos,
   onRetry,
@@ -22,26 +24,27 @@ export function HomeVideosSection({
   onRetry: () => void;
 }) {
   const t = useTranslations("learnerClasses.home");
-  const all = videos ? [videos.continueWatching, ...videos.recent] : [];
-  const listed = all.filter((video): video is LearnerHomeVideo => Boolean(video));
+  const continued = videos?.continueWatching;
+  const recent: LearnerHomeVideo[] = videos?.recent.filter((v) => v.videoId !== continued?.videoId) ?? [];
   return (
-    <section className="min-w-0 space-y-3">
+    <section className="@container min-w-0 space-y-3">
       <span className="flex flex-wrap items-end justify-between gap-2">
         <h2 className="text-lg font-semibold">{t("videosTitle")}</h2>
         <Button size="sm" variant="ghost" label={t("seeVideos")} href={VIDEO_STUDY_ROUTES.library} />
       </span>
       {!videos ? (
         <HomeBlockNote onRetry={onRetry} />
-      ) : listed.length ? (
-        <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
-          {listed.map((video) => (
-            <VideoRow
-              key={video.videoId}
-              video={video}
-              isContinued={video.videoId === videos.continueWatching?.videoId}
-            />
-          ))}
-        </ul>
+      ) : continued || recent.length ? (
+        <>
+          {continued ? <ContinueCard video={continued} /> : null}
+          {recent.length ? (
+            <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2">
+              {recent.map((video) => (
+                <RecentCard key={video.videoId} video={video} />
+              ))}
+            </ul>
+          ) : null}
+        </>
       ) : (
         <p className="rounded-card border border-border bg-surface p-5 text-sm text-fg-muted">
           {t("videosEmpty")}
@@ -51,7 +54,7 @@ export function HomeVideosSection({
   );
 }
 
-function VideoRow({ video, isContinued }: { video: LearnerHomeVideo; isContinued: boolean }) {
+function useHomeVideo(video: LearnerHomeVideo) {
   const t = useTranslations("learnerClasses.home"),
     { onLinkClick } = useOpenDocument();
   const resumeSeconds = Math.floor((video.resumePositionMs ?? 0) / MS_PER_SECOND);
@@ -59,43 +62,86 @@ function VideoRow({ video, isContinued }: { video: LearnerHomeVideo; isContinued
     transcript: video.transcriptId,
     startSeconds: resumeSeconds || undefined,
   });
-  const duration = video.durationSeconds ?? 0;
+  const duration = video.durationSeconds;
+  return {
+    href,
+    onClick: onLinkClick(href),
+    // A video opened before its title was known is stored under its id, which is not shown.
+    title: video.title === video.videoId ? t("videosTitle") : video.title,
+    position:
+      resumeSeconds && duration
+        ? t("videoPosition", { position: formatClock(resumeSeconds), duration: formatClock(duration) })
+        : undefined,
+    progress:
+      resumeSeconds && duration ? (
+        <span className="block">
+          <ProgressBar
+            label={t("videoWatched")}
+            isLabelHidden
+            value={Math.min(resumeSeconds, duration)}
+            max={duration}
+          />
+        </span>
+      ) : null,
+  };
+}
+
+function ContinueCard({ video }: { video: LearnerHomeVideo }) {
+  const t = useTranslations("learnerClasses.home");
+  const { href, onClick, title, position, progress } = useHomeVideo(video);
   return (
-    <li>
-      <Link
-        href={href}
-        onClick={onLinkClick(href)}
-        className="flex min-w-0 items-center gap-3 px-4 py-4 transition-colors duration-fast hover:bg-surface-hover"
-      >
-        <span
-          aria-hidden="true"
-          className="flex size-10 shrink-0 items-center justify-center rounded-control bg-tint-rose"
+    <div className="group relative grid min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+      <div className="min-w-0 self-center">
+        <VideoThumbnail
+          videoId={video.videoId}
+          durationSeconds={video.durationSeconds}
+          className="rounded-none"
+        />
+        {progress}
+      </div>
+      <div className="flex min-w-0 flex-col items-start justify-center gap-2 p-4">
+        <span className="text-xs font-medium text-fg-brand">{t("continueWatching")}</span>
+        {/* The title's link covers the whole card; the button sits beside it, never inside. */}
+        <Link
+          href={href}
+          onClick={onClick}
+          className="line-clamp-2 text-lg font-semibold break-words text-fg after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
         >
-          <Icon icon={Clapperboard} size="sm" />
+          {title}
+        </Link>
+        {video.channelName ? (
+          <span className="max-w-full truncate text-sm text-fg-muted">{video.channelName}</span>
+        ) : null}
+        {position ? <span className="text-sm text-fg-muted">{position}</span> : null}
+        <span className="relative mt-1">
+          <Button
+            variant="primary"
+            label={t("continueWatching")}
+            icon={<Icon icon={Play} size="sm" />}
+            href={href}
+            onClick={onClick}
+          />
         </span>
-        <span className="min-w-0 flex-1 space-y-1">
-          {isContinued ? (
-            <span className="block text-xs font-medium text-fg-brand">{t("continueWatching")}</span>
-          ) : null}
-          <span className="block font-semibold break-words">
-            {/* A video opened before its title was known is stored under its id, which is not shown. */}
-            {video.title === video.videoId ? t("videosTitle") : video.title}
-          </span>
-          <span className="block text-xs break-words text-fg-muted">
-            {[video.channelName, duration ? `${formatClock(resumeSeconds)} / ${formatClock(duration)}` : ""]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
-          {duration && resumeSeconds ? (
-            <ProgressBar
-              label={t("continueWatching")}
-              isLabelHidden
-              value={Math.min(resumeSeconds, duration)}
-              max={duration}
-            />
-          ) : null}
-        </span>
-      </Link>
+      </div>
+    </div>
+  );
+}
+
+function RecentCard({ video }: { video: LearnerHomeVideo }) {
+  const { href, onClick, title, position, progress } = useHomeVideo(video);
+  return (
+    <li className="min-w-0">
+      <VideoCard
+        isRowWhenNarrow
+        href={href}
+        onClick={onClick}
+        videoId={video.videoId}
+        durationSeconds={video.durationSeconds}
+        title={title}
+        channel={video.channelName}
+        progress={progress}
+        stats={position}
+      />
     </li>
   );
 }

@@ -67,7 +67,9 @@
     "videosTitle": "Videos",
     "seeVideos": "Video library",
     "videosEmpty": "Videos you open appear here, so you can pick up where you left off.",
-    "continueWatching": "Continue watching"
+    "continueWatching": "Continue watching",
+    "videoPosition": "At {position} / {duration}",
+    "videoWatched": "Watched"
   },
   "list": {
     "title": "My classes",
