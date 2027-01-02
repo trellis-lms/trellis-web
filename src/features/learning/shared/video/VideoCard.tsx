@@ -14,7 +14,7 @@ export type VideoCardProps = {
   badge?: string;
   /** A thin bar right under the picture. */
   progress?: ReactNode;
-  /** Picture beside the words while the enclosing `@container` is narrower than `xl`. */
+  /** Picture beside the words while the enclosing `@container` is narrower than `md`. */
   isRowWhenNarrow?: boolean;
   /** One small line of figures. */
   stats?: ReactNode;
@@ -46,19 +46,19 @@ export function VideoCard({
         onClick={onClick}
         className={cn(
           "group flex h-full min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          isRow ? "items-start gap-3 p-2 @xl:flex-col @xl:items-stretch @xl:gap-0 @xl:p-0" : "flex-col",
+          isRow ? "items-start gap-3 p-2 @md:flex-col @md:items-stretch @md:gap-0 @md:p-0" : "flex-col",
         )}
       >
-        <div className={isRow ? "w-2/5 shrink-0 @xl:w-full" : undefined}>
+        <div className={isRow ? "w-2/5 shrink-0 @md:w-full" : undefined}>
           <VideoThumbnail
             videoId={videoId}
             durationSeconds={durationSeconds}
             badge={badge}
-            className={isRow ? "rounded-control @xl:rounded-none" : "rounded-none"}
+            className={isRow ? "rounded-control @md:rounded-none" : "rounded-none"}
           />
           {progress}
         </div>
-        <span className={cn("flex min-w-0 flex-1 flex-col gap-1", isRow ? "@xl:p-3" : "p-3")}>
+        <span className={cn("flex min-w-0 flex-1 flex-col gap-1", isRow ? "@md:p-3" : "p-3")}>
           <span className="line-clamp-2 text-sm font-semibold break-words text-fg">{title}</span>
           {channel ? <span className="truncate text-xs text-fg-muted">{channel}</span> : null}
           {stats ? <span className="text-xs text-fg-subtle">{stats}</span> : null}

@@ -15,7 +15,7 @@ import { Play } from "@/ui/icons/lucide";
 
 const MS_PER_SECOND = 1000;
 
-/** The video left part way, large, above the others opened lately; each opens where it was left. */
+/** The video left part way, above a grid of the others opened lately; each opens where it was left. */
 export function HomeVideosSection({
   videos,
   onRetry,
@@ -38,7 +38,7 @@ export function HomeVideosSection({
         <>
           {continued ? <ContinueCard video={continued} /> : null}
           {recent.length ? (
-            <ul className="grid grid-cols-1 gap-3 @xl:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4">
               {recent.map((video) => (
                 <RecentCard key={video.videoId} video={video} />
               ))}
@@ -90,7 +90,7 @@ function ContinueCard({ video }: { video: LearnerHomeVideo }) {
   const t = useTranslations("learnerClasses.home");
   const { href, onClick, title, position, progress } = useHomeVideo(video);
   return (
-    <div className="group relative grid min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+    <div className="group relative grid min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-colors duration-fast hover:bg-surface-hover @md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @xl:grid-cols-[20rem_minmax(0,1fr)]">
       <div className="min-w-0 self-center">
         <VideoThumbnail
           videoId={video.videoId}
@@ -99,13 +99,13 @@ function ContinueCard({ video }: { video: LearnerHomeVideo }) {
         />
         {progress}
       </div>
-      <div className="flex min-w-0 flex-col items-start justify-center gap-2 p-4">
+      <div className="flex min-w-0 flex-col items-start justify-center gap-1 px-4 py-2">
         <span className="text-xs font-medium text-fg-brand">{t("continueWatching")}</span>
         {/* The title's link covers the whole card; the button sits beside it, never inside. */}
         <Link
           href={href}
           onClick={onClick}
-          className="line-clamp-2 text-lg font-semibold break-words text-fg after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
+          className="line-clamp-2 text-base font-semibold break-words text-fg after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
         >
           {title}
         </Link>
@@ -115,6 +115,7 @@ function ContinueCard({ video }: { video: LearnerHomeVideo }) {
         {position ? <span className="text-sm text-fg-muted">{position}</span> : null}
         <span className="relative mt-1">
           <Button
+            size="sm"
             variant="primary"
             label={t("continueWatching")}
             icon={<Icon icon={Play} size="sm" />}
