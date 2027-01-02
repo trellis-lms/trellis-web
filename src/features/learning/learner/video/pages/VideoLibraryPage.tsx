@@ -131,7 +131,7 @@ export function VideoLibraryPage() {
   const capabilities = useStudyCapabilities();
   const canListen = capabilities.listening === LISTENING_SOURCES.TAB_AUDIO;
   const needsComputer = needsHostedCaptions(capabilities);
-  // A video the home page passed along. It is filled in, never fetched: a link somebody else sends
+  // A video passed along in the address. It is filled in, never fetched: a link somebody else sends
   // must not spend the learner's daily limit, and the spoken language would be a guess.
   const captions = useCaptionRequest();
   const [arrivedId] = useState(() => parseYoutubeVideoId(params.get(VIDEO_STUDY_QUERY.LIBRARY_VIDEO) ?? ""));
@@ -267,21 +267,145 @@ export function VideoLibraryPage() {
         <VideoAreaSwitch current={VIDEO_AREA_VIEWS.MINE} />
         <section
           aria-labelledby="video-library-heading"
-          className="grid gap-10 rounded-dialog bg-surface-warm px-4 py-5 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14"
+          className="grid gap-8.5 rounded-dialog bg-surface-warm px-3.5 py-4 md:px-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12"
         >
-          <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+          <div className="flex min-w-0 flex-col gap-3.5 md:gap-5">
             <p className="hidden w-fit items-center gap-2 rounded-control bg-surface px-3 py-1.5 text-xs font-semibold text-fg-brand md:inline-flex">
               <Icon icon={Sparkles} size="xsm" />
               {t("library.eyebrow")}
             </p>
-            <h1 id="video-library-heading" className="text-2xl font-bold text-balance text-fg md:text-5xl">
+            <h1 id="video-library-heading" className="text-xl font-bold text-balance text-fg md:text-4xl">
               {t("library.title")}
             </h1>
-            <p className="max-w-xl text-base text-fg-muted md:text-lg">{t("library.description")}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-fg">
+            <p className="max-w-lg text-sm text-fg-muted max-md:order-1 md:text-base">
+              {t("library.description")}
+            </p>
+            {isPending ? (
+              <CaptionRequestState>
+                <div role="status" className="flex flex-col items-start gap-3 rounded-card bg-surface p-5">
+                  <p className="flex items-center gap-2 text-base font-semibold text-fg">
+                    <Spinner size="sm" aria-label={t("pending.fetching")} />
+                    {t("pending.fetching")}
+                  </p>
+                  <p className="text-sm text-fg-muted">{t("pending.slow")}</p>
+                  {isOpening ? null : (
+                    <Button variant="secondary" label={t("pending.cancel")} onClick={stopWaiting} />
+                  )}
+                </div>
+              </CaptionRequestState>
+            ) : failure && videoId ? (
+              <CaptionRequestState>
+                <CaptionFailureState
+                  needsComputer={needsComputer}
+                  code={failure}
+                  onUploaded={(segments) => {
+                    rememberUploadedCaptions(videoId, segments);
+                    forget();
+                    router.push(VIDEO_STUDY_ROUTES.study(videoId));
+                  }}
+                  onWatchOnly={() => {
+                    forget();
+                    router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }));
+                  }}
+                  // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
+                  onListen={
+                    canListen
+                      ? () => {
+                          forget();
+                          router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }));
+                        }
+                      : undefined
+                  }
+                  onRetry={stopWaiting}
+                />
+              </CaptionRequestState>
+            ) : readyVideo ? (
+              <div role="status" className="flex flex-col items-start gap-3 rounded-card bg-surface p-5">
+                <p className="flex items-center gap-2 text-sm font-semibold text-success">
+                  <Icon icon={CircleCheck} size="sm" />
+                  {t("ready.title")}
+                </p>
+                <p className="text-base font-semibold text-fg">{readyVideo.source.title || t("untitled")}</p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    label={t("ready.open")}
+                    icon={<Icon icon={Play} size="sm" />}
+                    onClick={() => openStudy(true)}
+                  />
+                  <Button variant="ghost" size="lg" label={t("failed.tryAnother")} onClick={stopWaiting} />
+                </div>
+              </div>
+            ) : (
+              <>
+                {arrived && link.endsWith(arrived.videoId) ? (
+                  <div
+                    role="status"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-surface px-3 py-2.5 text-sm text-fg"
+                  >
+                    {t("library.alreadySaved")}
+                    <Button
+                      variant="secondary"
+                      label={t("library.openSaved")}
+                      href={VIDEO_STUDY_ROUTES.study(arrived.videoId, { transcript: arrived.transcriptId })}
+                    />
+                  </div>
+                ) : null}
+                <form
+                  ref={formRef}
+                  className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    submit(link);
+                  }}
+                >
+                  <div className="min-w-0 sm:basis-full">
+                    <TextInput
+                      label={t("library.linkLabel")}
+                      isLabelHidden
+                      size="lg"
+                      value={link}
+                      onChange={(value) => {
+                        setLink(value);
+                        setInputError(undefined);
+                      }}
+                      placeholder={t("library.linkPlaceholder")}
+                      startIcon={Link2}
+                      status={fieldError(inputError ?? requestError)}
+                      width="100%"
+                      autoComplete="off"
+                      hasSpellCheck={false}
+                    />
+                  </div>
+                  <Selector
+                    label={t("library.languageLabel")}
+                    isLabelHidden
+                    size="lg"
+                    value={language}
+                    onChange={(value) => {
+                      if (isCaptureLanguage(value)) setLanguage(value);
+                    }}
+                    options={CAPTURE_LANGUAGES.map((code) => ({
+                      value: code,
+                      label: t(`languages.${code}`),
+                    }))}
+                  />
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    type="submit"
+                    label={t("library.start")}
+                    icon={<Icon icon={Play} size="sm" />}
+                  />
+                </form>
+                <p className="text-sm text-fg-subtle">{t("library.formats")}</p>
+              </>
+            )}
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-fg max-md:order-2">
               {HIGHLIGHTS.map((key) => (
                 <li key={key} className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-success-subtle text-success">
+                  <span className="grid size-4 place-items-center rounded-full bg-success-subtle text-success">
                     <Icon icon={Check} size="xsm" />
                   </span>
                   {t(`library.highlights.${key}`)}
@@ -289,141 +413,13 @@ export function VideoLibraryPage() {
               ))}
             </ul>
           </div>
-          {/* Stacked under the text it would push the link form off the first screen. */}
-          <div className="hidden min-w-0 lg:block">
+          {/* Beside the text only: stacked under it the hero runs long. Zoom also shrinks the fixed-height rows. */}
+          <div className="mx-auto hidden w-17/20 min-w-0 [zoom:0.85] lg:block">
             <ShowcaseSceneProvider>
               <StudyScreenDemo />
             </ShowcaseSceneProvider>
           </div>
         </section>
-        {isPending ? (
-          <CaptionRequestState>
-            <div
-              role="status"
-              className="flex flex-col items-start gap-3 rounded-card border border-border bg-surface p-5"
-            >
-              <p className="flex items-center gap-2 text-base font-semibold text-fg">
-                <Spinner size="sm" aria-label={t("pending.fetching")} />
-                {t("pending.fetching")}
-              </p>
-              <p className="text-sm text-fg-muted">{t("pending.slow")}</p>
-              {isOpening ? null : (
-                <Button variant="secondary" label={t("pending.cancel")} onClick={stopWaiting} />
-              )}
-            </div>
-          </CaptionRequestState>
-        ) : failure && videoId ? (
-          <CaptionRequestState>
-            <CaptionFailureState
-              needsComputer={needsComputer}
-              code={failure}
-              onUploaded={(segments) => {
-                rememberUploadedCaptions(videoId, segments);
-                forget();
-                router.push(VIDEO_STUDY_ROUTES.study(videoId));
-              }}
-              onWatchOnly={() => {
-                forget();
-                router.push(VIDEO_STUDY_ROUTES.study(videoId, { view: VIDEO_STUDY_VIEWS.WATCH }));
-              }}
-              // Listening mode needs a shared tab's audio, which no phone or tablet browser offers.
-              onListen={
-                canListen
-                  ? () => {
-                      forget();
-                      router.push(VIDEO_STUDY_ROUTES.study(videoId, { track: CAPTURE_TRACK_ID }));
-                    }
-                  : undefined
-              }
-              onRetry={stopWaiting}
-            />
-          </CaptionRequestState>
-        ) : readyVideo ? (
-          <div
-            role="status"
-            className="flex flex-col items-start gap-3 rounded-card border border-border bg-surface p-5"
-          >
-            <p className="flex items-center gap-2 text-sm font-semibold text-success">
-              <Icon icon={CircleCheck} size="sm" />
-              {t("ready.title")}
-            </p>
-            <p className="text-base font-semibold text-fg">{readyVideo.source.title || t("untitled")}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant="primary"
-                size="lg"
-                label={t("ready.open")}
-                icon={<Icon icon={Play} size="sm" />}
-                onClick={() => openStudy(true)}
-              />
-              <Button variant="ghost" size="lg" label={t("failed.tryAnother")} onClick={stopWaiting} />
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 md:p-5">
-            {arrived && link.endsWith(arrived.videoId) ? (
-              <div
-                role="status"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-control bg-surface-warm px-3 py-2.5 text-sm text-fg"
-              >
-                {t("library.alreadySaved")}
-                <Button
-                  variant="secondary"
-                  label={t("library.openSaved")}
-                  href={VIDEO_STUDY_ROUTES.study(arrived.videoId, { transcript: arrived.transcriptId })}
-                />
-              </div>
-            ) : null}
-            <form
-              ref={formRef}
-              className="flex flex-col gap-3 sm:flex-row sm:items-start"
-              onSubmit={(event) => {
-                event.preventDefault();
-                submit(link);
-              }}
-            >
-              <div className="min-w-0 sm:flex-1">
-                <TextInput
-                  label={t("library.linkLabel")}
-                  isLabelHidden
-                  size="lg"
-                  value={link}
-                  onChange={(value) => {
-                    setLink(value);
-                    setInputError(undefined);
-                  }}
-                  placeholder={t("library.linkPlaceholder")}
-                  startIcon={Link2}
-                  status={fieldError(inputError ?? requestError)}
-                  width="100%"
-                  autoComplete="off"
-                  hasSpellCheck={false}
-                />
-              </div>
-              <Selector
-                label={t("library.languageLabel")}
-                isLabelHidden
-                size="lg"
-                value={language}
-                onChange={(value) => {
-                  if (isCaptureLanguage(value)) setLanguage(value);
-                }}
-                options={CAPTURE_LANGUAGES.map((code) => ({
-                  value: code,
-                  label: t(`languages.${code}`),
-                }))}
-              />
-              <Button
-                variant="primary"
-                size="lg"
-                type="submit"
-                label={t("library.start")}
-                icon={<Icon icon={Play} size="sm" />}
-              />
-            </form>
-            <p className="text-sm text-fg-subtle">{t("library.formats")}</p>
-          </div>
-        )}
       </div>
 
       {lastOpened ? (
