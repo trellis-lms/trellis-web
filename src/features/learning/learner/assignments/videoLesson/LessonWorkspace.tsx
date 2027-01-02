@@ -253,22 +253,13 @@ export function LessonWorkspace({
                 {player.state.error ? (
                   <VideoLossNotice videoId={lesson.videoId} error={player.state.error} />
                 ) : (
-                  <div className="relative">
-                    <PlayerFrame
-                      containerRef={player.containerRef}
-                      isReady={player.state.isReady}
-                      className="min-h-50 rounded-card"
-                    />
-                    {/* YouTube's own button would start the whole film at 0:00, so the first press is ours. */}
-                    {player.state.isReady && !hasPlayed && !player.phone ? (
-                      <button
-                        type="button"
-                        aria-label={t("playVideo")}
-                        className="absolute inset-0 cursor-pointer rounded-card"
-                        onClick={() => (isSentenceStep && cue ? audio.play(cue) : playPart())}
-                      />
-                    ) : null}
-                  </div>
+                  <PlayerFrame
+                    containerRef={player.containerRef}
+                    isReady={player.state.isReady}
+                    // The film's own start is 0:00: the first press goes to the lesson's part.
+                    poster={player.poster && { ...player.poster, play: () => startRef.current() }}
+                    className="min-h-50 rounded-card"
+                  />
                 )}
                 {player.phone && !player.state.error ? (
                   <div className="pt-2">
@@ -282,7 +273,7 @@ export function LessonWorkspace({
                       onRate={player.controls.setRate}
                       onSeek={(atMs) => {
                         player.controls.clearRange();
-                        player.controls.seekToMs(atMs);
+                        player.controls.jumpTo(atMs);
                       }}
                     />
                   </div>

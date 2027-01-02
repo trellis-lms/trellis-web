@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Popover } from "@astryxdesign/core/Popover";
 import { matchingPieces, readingGroups } from "@/entities/learning/videoStudy/videoStudy.pronunciation";
 import { tokenizeText } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import type { ReadingPiece } from "@/entities/learning/videoStudy/videoStudy.types";
@@ -11,7 +10,7 @@ import { READING_LINE_CLASSES } from "../../practice/pronunciation/ReadingText";
 import { ReadingWord } from "../../practice/pronunciation/ReadingWord";
 import { useReadingStyle } from "../../practice/pronunciation/usePronunciation";
 import { useFocusBackToWord, WORD_TOKEN_ATTRIBUTE } from "../hooks/useFocusBackToWord";
-import { WORD_POPUP_STYLE } from "./wordPopup";
+import { WordLookupPopup } from "./WordLookupPopup";
 
 export type CaptionWordPress = {
   /** Token index of the word whose popup is open, if it is one of this line's. */
@@ -83,22 +82,17 @@ export function CaptionWords({
           </button>
         );
         return selectedToken === start ? (
-          <Popover
+          <WordLookupPopup
             key={start}
-            isOpen
-            onOpenChange={(open) => {
-              if (open) return;
+            label={t("wordPopover", { word })}
+            content={popoverContent}
+            onClose={() => {
               onPopoverClose();
               focusBack(start);
             }}
-            label={t("wordPopover", { word })}
-            content={popoverContent}
-            presentation="adaptive"
-            width={320}
-            style={WORD_POPUP_STYLE}
           >
             {button}
-          </Popover>
+          </WordLookupPopup>
         ) : (
           <span key={start}>{button}</span>
         );

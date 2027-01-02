@@ -149,12 +149,15 @@
   },
   "player": {
     "label": "Video player",
+    "play": "Play video",
     "noCaption": "No caption at this moment."
   },
   "controls": {
     "translation": "Translation",
     "seek": "Position in the video",
     "fullscreen": "Fullscreen",
+    "playerSettings": "Player settings",
+    "closeSettings": "Close settings",
     "youtubeButtons": "YouTube's buttons",
     "captionSize": "Caption size",
     "captionSizes": {
@@ -235,6 +238,7 @@
     "backToPlaying": "Back to current line"
   },
   "popover": {
+    "close": "Close",
     "ownMeaning": "Your meaning",
     "ownMeaningPlaceholder": "What does it mean here?",
     "save": "Save word",

@@ -42,12 +42,13 @@ export function useSentenceAudio(line: SpokenLine | null) {
   const [hasTimedOut, setTimedOut] = useState(false);
   const source = isAllowed && line?.isSpokenInVideo ? line : null;
   const homeRange = source ? { startMs: source.startMs, endMs: source.endMs, plays: PLAY_ONCE } : undefined;
-  const { containerRef, state, controls } = useYouTubePlayer(source?.videoId, t("player.label"), {
+  const { containerRef, poster, state, controls } = useYouTubePlayer(source?.videoId, t("player.label"), {
     hidesCaptions: true,
     homeRange,
   });
   const usesVideo = source !== null && !state.error && !hasTimedOut;
-  const isWaiting = usesVideo && !state.isReady;
+  // Only a player the listener has asked for is waited on.
+  const isWaiting = usesVideo && state.isStarted && !state.isReady;
 
   useEffect(() => {
     if (!isWaiting) return undefined;
@@ -60,7 +61,7 @@ export function useSentenceAudio(line: SpokenLine | null) {
     containerRef,
     usesVideo,
     isReady: state.isReady,
-    isWaiting,
+    poster,
     play: () => {
       if (usesVideo && homeRange) controls.playRange(homeRange);
       else if (line) speak(line.text, line.language);

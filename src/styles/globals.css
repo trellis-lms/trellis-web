@@ -179,11 +179,11 @@
 
   /* Tailwind's defaults, declared so the scale is visible and owned here. */
   /*
-   * What sits around a page in the shell: the shell's padding, the top bar and the page gutter. A board
+   * What sits around a page in the shell: the top bar and the page gutter. A board
    * that fills the panel is the screen minus this; the card on it keeps the rest of the board's chrome.
    */
-  --board-offset: 9rem;
-  --board-chrome: 27rem;
+  --board-offset: 7.5rem;
+  --board-chrome: 25.5rem;
   --board-card-min: 20rem;
   --board-card-max: 32rem;
 

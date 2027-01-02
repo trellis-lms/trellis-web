@@ -91,6 +91,7 @@ export function SentenceCardFace({
         <PlayerFrame
           containerRef={audio.containerRef}
           isReady={audio.isReady}
+          poster={audio.poster}
           className="order-last min-h-50 lg:order-none"
         />
       ) : null}
@@ -104,7 +105,7 @@ export function SentenceCardFace({
         {kind === EXERCISE_KINDS.CLOZE && card.meaning && !revealed ? (
           <p className="rounded-control bg-surface-sunken px-4 py-3 text-sm break-words">{card.meaning}</p>
         ) : null}
-        {(revealed && !outcome) || audio.isWaiting ? null : (
+        {revealed && !outcome ? null : (
           <ExerciseView
             kind={kind}
             blanks={step.blanks}

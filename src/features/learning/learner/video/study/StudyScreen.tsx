@@ -58,7 +58,12 @@ import { CurrentCaption } from "../components/CurrentCaption";
 import { PlayerFrame } from "../components/PlayerFrame";
 import { ReloadTranscriptButton } from "../components/ReloadTranscriptButton";
 import { SessionSummary } from "../components/SessionSummary";
-import { StudyControlBar, type AbLoop } from "../components/StudyControlBar";
+import {
+  StudyControlBar,
+  StudySettings,
+  type AbLoop,
+  type StudyControlBarProps,
+} from "../components/StudyControlBar";
 import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPanel";
 import { WordSkeleton } from "../components/WordSkeleton";
 import { useForgetCaptionRequest } from "../hooks/useCaptionRequest";
@@ -146,6 +151,10 @@ type StudyScreenProps = VideoStudyPageProps & {
 /** The word whose popup is open, where it was pressed, and whether closing it plays on. */
 type OpenedWord = SelectedWord & { isCaption: boolean; resumes: boolean };
 
+const MS_PER_SECOND = 1000;
+/** Marks the language selectors, which are both on the page and in a phone's settings sheet. */
+const LANGUAGE_SELECTORS_ATTRIBUTE = "data-language-selectors";
+
 /** One video under study: the player and its controls, and the panel of transcript, practice, notes and words. */
 export function StudyScreen({
   videoId,
@@ -171,6 +180,7 @@ export function StudyScreen({
     hidesCaptions: panel === STUDY_PANELS.PRACTICE,
     // Watch-only has no control bar, so it keeps YouTube's.
     plainOnPhone: !isWatchOnly,
+    knownDurationMs: (video?.source.durationSeconds ?? 0) * MS_PER_SECOND,
   });
   const { state: playback, controls } = player;
 
@@ -212,7 +222,6 @@ export function StudyScreen({
   const language = trackLanguageTag(track);
   const isSpokenInVideo = isSpokenIn(video?.source, language);
   const shownState = useTranslationVisibility(missingLanguage !== undefined);
-  const selectorsRef = useRef<HTMLDivElement>(null);
   const translation = useStudyTranslation({
     video,
     transcriptId,
@@ -359,7 +368,7 @@ export function StudyScreen({
       playRange({ startMs: target.startMs, endMs: target.endMs, plays: LOOP_FOREVER });
     } else {
       controls.clearRange();
-      controls.seekToMs(target.startMs);
+      controls.jumpTo(target.startMs);
     }
   }
 
@@ -531,9 +540,11 @@ export function StudyScreen({
     // Lines above the button change height; the button, under the learner's finger, stays put.
     const top = button.getBoundingClientRect().top;
     const box = (isFixed && scrollerRef.current) || window;
-    window.requestAnimationFrame(() =>
-      window.requestAnimationFrame(() => box.scrollBy(0, button.getBoundingClientRect().top - top)),
-    );
+    // In the settings sheet the button does not move with the lines.
+    if (!button.closest("dialog"))
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => box.scrollBy(0, button.getBoundingClientRect().top - top)),
+      );
     if (isTranslationOn) {
       shownState.setShown(false);
       return;
@@ -548,13 +559,17 @@ export function StudyScreen({
             (option) => option.value === machineTranslationId(locale) || option.value === locale,
           );
     if (own) chooseTranslation(own.value);
-    else selectorsRef.current?.querySelectorAll<HTMLElement>('[aria-haspopup="listbox"]').item(1)?.click();
+    else
+      (button.closest("dialog") ?? document)
+        .querySelectorAll<HTMLElement>(`[${LANGUAGE_SELECTORS_ATTRIBUTE}] [aria-haspopup="listbox"]`)
+        .item(1)
+        ?.click();
   }
 
   const languageSelectors = (
     // Side by side, a phone cuts both language names down to their first word.
     <div
-      ref={selectorsRef}
+      {...{ [LANGUAGE_SELECTORS_ATTRIBUTE]: true }}
       className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
     >
       <Selector
@@ -610,7 +625,7 @@ export function StudyScreen({
   function seekTo(atMs: number) {
     setSelectedIndex(findSegmentAtOrAfter(segments, atMs));
     controls.clearRange();
-    controls.seekToMs(atMs);
+    controls.jumpTo(atMs);
   }
 
   /** Seeks to the answered sentence and opens the exercise it was answered in. */
@@ -646,62 +661,55 @@ export function StudyScreen({
     />
   );
 
-  const controlBar = isWatchOnly ? null : (
-    <StudyControlBar
-      hasOwnTransport={player.phone !== undefined}
-      translationToggle={
-        shownState.isPhone && hasChoices && !hasNoLines ? (
-          <ToggleButton
-            size="sm"
-            className="min-h-11"
-            isPressed={isTranslationOn}
-            label={t("controls.translation")}
-            icon={<Icon icon={Languages} size="sm" />}
-            pressedIcon={<Icon icon={Check} size="sm" />}
-            onPressedChange={(_, event) => toggleTranslation(event.currentTarget as HTMLElement)}
-          />
-        ) : undefined
-      }
-      isPlaying={playback.isPlaying}
-      isReady={playback.isReady}
-      rate={playback.rate}
-      isLooping={isLooping}
-      abLoop={abLoop}
-      positionMs={playback.positionMs}
-      visibility={visibility}
-      captionSize={captionSize}
-      onCaptionSize={setCaptionSize}
-      isBilingual={isBilingual}
-      hasTranslation={translations !== undefined}
-      autoScroll={autoScroll}
-      onToggle={controls.toggle}
-      onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
-      onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
-      onRate={controls.setRate}
-      onToggleLoop={toggleLoop}
-      onSetA={() => setPoint(AB_POINTS.START)}
-      onSetB={() => setPoint(AB_POINTS.END)}
-      onClearAb={clearAb}
-      onVisibility={setVisibility}
-      onBilingual={setBilingual}
-      onAutoScroll={setAutoScroll}
-      readingsSwitch={
-        readingsExist || readingsState === READINGS_STATES.PREPARING ? (
-          <PronunciationSwitch language={language} isPreparing={!readingsExist} />
-        ) : undefined
-      }
-      note={
-        showReadings && !isConcealed && hasUncertainReadings(segments)
-          ? tReadings("uncertainNote")
-          : undefined
-      }
-      transcriptAction={
-        language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
-          <ReloadTranscriptButton videoId={videoId} language={language} onReady={openBackendTranscript} />
-        )
-      }
-    />
-  );
+  const controlBarProps: StudyControlBarProps = {
+    hasOwnTransport: player.phone !== undefined,
+    translationToggle:
+      shownState.isPhone && hasChoices && !hasNoLines ? (
+        <ToggleButton
+          size="sm"
+          className="min-h-11"
+          isPressed={isTranslationOn}
+          label={t("controls.translation")}
+          icon={<Icon icon={Languages} size="sm" />}
+          pressedIcon={<Icon icon={Check} size="sm" />}
+          onPressedChange={(_, event) => toggleTranslation(event.currentTarget as HTMLElement)}
+        />
+      ) : undefined,
+    isPlaying: playback.isPlaying,
+    isReady: playback.isReady,
+    rate: playback.rate,
+    isLooping: isLooping,
+    abLoop: abLoop,
+    positionMs: playback.positionMs,
+    visibility: visibility,
+    captionSize: captionSize,
+    onCaptionSize: setCaptionSize,
+    isBilingual: isBilingual,
+    hasTranslation: translations !== undefined,
+    autoScroll: autoScroll,
+    onToggle: controls.toggle,
+    onPrevious: () => goTo(currentIndex - 1, { keepLoop: true }),
+    onNext: () => goTo(currentIndex + 1, { keepLoop: true }),
+    onRate: controls.setRate,
+    onToggleLoop: toggleLoop,
+    onSetA: () => setPoint(AB_POINTS.START),
+    onSetB: () => setPoint(AB_POINTS.END),
+    onClearAb: clearAb,
+    onVisibility: setVisibility,
+    onBilingual: setBilingual,
+    onAutoScroll: setAutoScroll,
+    readingsSwitch:
+      readingsExist || readingsState === READINGS_STATES.PREPARING ? (
+        <PronunciationSwitch language={language} isPreparing={!readingsExist} />
+      ) : undefined,
+    note:
+      showReadings && !isConcealed && hasUncertainReadings(segments) ? tReadings("uncertainNote") : undefined,
+    transcriptAction:
+      language === CONTENT_LANGUAGES.UNKNOWN ? undefined : (
+        <ReloadTranscriptButton videoId={videoId} language={language} onReady={openBackendTranscript} />
+      ),
+  };
+  const controlBar = isWatchOnly ? null : <StudyControlBar {...controlBarProps} />;
 
   const translationNotices = (
     <>
@@ -800,6 +808,7 @@ export function StudyScreen({
               <PlayerFrame
                 containerRef={player.containerRef}
                 isReady={playback.isReady}
+                poster={player.poster}
                 // YouTube asks for 200 px at least; a phone turned on its side keeps room for the controls.
                 className="min-h-50 lg:aspect-auto lg:min-h-0 lg:flex-1 [@media(max-height:500px)]:aspect-auto [@media(max-height:500px)]:h-[75dvh]"
               />
@@ -839,6 +848,12 @@ export function StudyScreen({
                     onRate={controls.setRate}
                     onPrevious={() => goTo(currentIndex - 1, { keepLoop: true })}
                     onNext={() => goTo(currentIndex + 1, { keepLoop: true })}
+                    settings={
+                      <>
+                        <div className="px-3">{languageSelectors}</div>
+                        <StudySettings {...controlBarProps} isInSheet />
+                      </>
+                    }
                     onSeek={(atMs) => {
                       // Going elsewhere by hand ends a repeat.
                       setLooping(false);
@@ -1034,7 +1049,7 @@ export function StudyScreen({
                       onRemove={savedWords.removeById}
                       onSeek={(startMs) => {
                         controls.clearRange();
-                        controls.seekToMs(startMs);
+                        controls.jumpTo(startMs);
                       }}
                       onPlayRange={playRange}
                     />

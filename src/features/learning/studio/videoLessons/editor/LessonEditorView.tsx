@@ -72,7 +72,7 @@ export function LessonEditorView({
   const t = useTranslations("videoLessons.editor");
   const [tab, setTab] = useState<EditorTab>(EDITOR_TABS.TRANSCRIPT),
     [isDiscarding, setDiscarding] = useState(false);
-  const player = useYouTubePlayer(content.videoId, t("playerLabel"));
+  const player = useYouTubePlayer(content.videoId, t("playerLabel"), { eager: true });
   const { isPlaying, positionMs } = player.state;
   const isBlocked = player.state.error === PLAYER_ERROR_KINDS.NOT_EMBEDDABLE;
   const { isReady } = player.state;

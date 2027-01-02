@@ -3,7 +3,6 @@
 import { memo, useMemo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Popover } from "@astryxdesign/core/Popover";
 import {
   SUBTITLE_VISIBILITY,
   type SubtitleVisibility,
@@ -26,7 +25,7 @@ import { useReadingStyle } from "../../practice/pronunciation/usePronunciation";
 import { CAPTION_SIZE_CLASSES, type CaptionSize } from "../hooks/useCaptionSize";
 import { useFocusBackToWord, WORD_TOKEN_ATTRIBUTE } from "../hooks/useFocusBackToWord";
 import { formatMs } from "../shared/video.format";
-import { WORD_POPUP_STYLE } from "./wordPopup";
+import { WordLookupPopup } from "./WordLookupPopup";
 
 const TEXT_VISIBILITY_CLASSES: Record<SubtitleVisibility, string> = {
   [SUBTITLE_VISIBILITY.SHOWN]: "",
@@ -209,22 +208,17 @@ export const TranscriptRow = memo(function TranscriptRow({
                     </button>
                   );
                   return selectedToken === tokenIndex ? (
-                    <Popover
+                    <WordLookupPopup
                       key={tokenIndex}
-                      isOpen
-                      onOpenChange={(open) => {
-                        if (open) return;
+                      label={t("wordPopover", { word })}
+                      content={popoverContent}
+                      onClose={() => {
                         onPopoverClose();
                         focusBack(tokenIndex);
                       }}
-                      label={t("wordPopover", { word })}
-                      content={popoverContent}
-                      presentation="adaptive"
-                      width={320}
-                      style={WORD_POPUP_STYLE}
                     >
                       {button}
-                    </Popover>
+                    </WordLookupPopup>
                   ) : (
                     <span key={tokenIndex}>{button}</span>
                   );

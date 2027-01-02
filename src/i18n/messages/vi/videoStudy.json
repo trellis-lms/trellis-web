@@ -149,12 +149,15 @@
   },
   "player": {
     "label": "Trình phát video",
+    "play": "Phát video",
     "noCaption": "Lúc này không có phụ đề."
   },
   "controls": {
     "translation": "Bản dịch",
     "seek": "Vị trí trong video",
     "fullscreen": "Toàn màn hình",
+    "playerSettings": "Cài đặt",
+    "closeSettings": "Đóng cài đặt",
     "youtubeButtons": "Nút của YouTube",
     "captionSize": "Cỡ phụ đề",
     "captionSizes": {
@@ -235,6 +238,7 @@
     "backToPlaying": "Về câu đang phát"
   },
   "popover": {
+    "close": "Đóng",
     "ownMeaning": "Nghĩa của bạn",
     "ownMeaningPlaceholder": "Ở đây từ này nghĩa là gì?",
     "save": "Lưu từ",

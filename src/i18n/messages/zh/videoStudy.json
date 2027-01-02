@@ -149,12 +149,15 @@
   },
   "player": {
     "label": "视频播放器",
+    "play": "播放视频",
     "noCaption": "此刻没有字幕。"
   },
   "controls": {
     "translation": "译文",
     "seek": "视频进度",
     "fullscreen": "全屏",
+    "playerSettings": "播放器设置",
+    "closeSettings": "关闭设置",
     "youtubeButtons": "YouTube 按钮",
     "captionSize": "字幕大小",
     "captionSizes": {
@@ -235,6 +238,7 @@
     "backToPlaying": "回到当前句"
   },
   "popover": {
+    "close": "关闭",
     "ownMeaning": "你的释义",
     "ownMeaningPlaceholder": "这里是什么意思？",
     "save": "保存单词",

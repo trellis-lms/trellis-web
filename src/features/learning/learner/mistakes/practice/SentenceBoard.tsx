@@ -78,7 +78,12 @@ export function SentenceBoard({ entry, isLast, onAnswer, onGiveUp, onNext }: Pro
       aside={
         audio.usesVideo ? (
           <>
-            <PlayerFrame containerRef={audio.containerRef} isReady={audio.isReady} className="min-h-50" />
+            <PlayerFrame
+              containerRef={audio.containerRef}
+              isReady={audio.isReady}
+              poster={audio.poster}
+              className="min-h-50"
+            />
             <dl className="grid grid-cols-2 gap-4 p-5 text-sm">
               <div className="min-w-0">
                 <dt className="text-xs text-fg-muted">{t("moment")}</dt>
@@ -108,7 +113,7 @@ export function SentenceBoard({ entry, isLast, onAnswer, onGiveUp, onNext }: Pro
           {tRow("meaning", { text: sentence.translation })}
         </p>
       ) : null}
-      {hasGivenUp || audio.isWaiting ? null : (
+      {hasGivenUp ? null : (
         <ExerciseView
           key={attempt}
           kind={kind}

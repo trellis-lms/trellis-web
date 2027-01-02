@@ -73,7 +73,7 @@ export function AppShell({ area, children }: { area: AreaId; children: ReactNode
       <OnboardingGate />
       <div
         className={cn(
-          "flex flex-1 gap-3 bg-canvas p-3",
+          "flex flex-1 gap-3 bg-canvas",
           isFocus && "lg:h-dvh lg:max-h-dvh lg:flex-none lg:overflow-hidden",
           // A focus screen may ask to stand still on a phone too; only its own box then scrolls.
           isFocus &&
