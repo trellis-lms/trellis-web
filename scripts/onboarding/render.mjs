@@ -1,5 +1,5 @@
 /**
- * Renders one film master: `node render.mjs <learn|teacher> <pictures dir> <out.mp4>`. The pictures
+ * Renders one film master: `node render.mjs <learn|teacher|review> <pictures dir> <out.mp4>`. The pictures
  * dir holds the captured screens and `score.wav`. One render at a time.
  */
 import { readFileSync } from "node:fs";
@@ -17,12 +17,17 @@ if (!id || !pictures || !out) throw new Error("Usage: node render.mjs <film> <pi
 const HERE = dirname(fileURLToPath(import.meta.url));
 const isTeacher = id === "teacher";
 const serveUrl = await bundle({
-  entryPoint: join(HERE, isTeacher ? "teacher/index.js" : "learn/index.js"),
+  entryPoint: join(HERE, id, "index.js"),
   publicDir: pictures,
 });
 // Playwright's browser, so nothing else is downloaded.
 const browserExecutable = chromium.executablePath();
-const inputProps = isTeacher ? teacherProps(JSON.parse(readFileSync(join(pictures, "teacher.json")))) : {};
+const captured = (file) => JSON.parse(readFileSync(join(pictures, file)));
+const inputProps = isTeacher
+  ? teacherProps(captured("teacher.json"))
+  : id === "review"
+    ? { points: captured("points.json") }
+    : {};
 const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable });
 await renderMedia({
   serveUrl,

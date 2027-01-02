@@ -121,6 +121,19 @@
         "release": "<em>Release</em> the results when you are ready.",
         "released": "Now your student can see the <em>score</em>."
       }
+    },
+    "review": {
+      "name": "Review your own set",
+      "captions": {
+        "create": "Write a <em>set of your own</em> and name it.",
+        "paste": "Paste your questions, with <em>a * before the right answer</em>.",
+        "cards": "<em>Flip the cards</em> and say what you remember.",
+        "race": "Beat your own record in the <em>60-second race</em>.",
+        "progress": "See how many you know and <em>practise only the rest</em>.",
+        "mistakes": "What you get wrong goes to the <em>mistakes notebook</em>.",
+        "boxes": "<em>Memory boxes</em> bring a forgotten question back sooner.",
+        "streak": "Keep your <em>study streak</em>."
+      }
     }
   }
 }

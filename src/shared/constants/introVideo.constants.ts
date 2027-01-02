@@ -11,12 +11,13 @@ const files = ({ webm, mp4, jpg }: { webm: string; mp4: string; jpg: string }) =
   poster: `${INTRO_VIDEO_PATH}/${jpg}`,
 });
 
-export const INTRO_FILMS = { LEARNING: "learning", TEACHER: "teacher" } as const;
+export const INTRO_FILMS = { LEARNING: "learning", TEACHER: "teacher", REVIEW: "review" } as const;
 export type IntroFilm = (typeof INTRO_FILMS)[keyof typeof INTRO_FILMS];
 
 export const INTRO_VIDEOS = {
   learning: files(INTRO_VIDEO_FILES.learn),
   teacher: files(INTRO_VIDEO_FILES.teacher),
+  review: files(INTRO_VIDEO_FILES.review),
 } as const;
 
 /** The names carry a content hash, so a kept copy never goes stale. */

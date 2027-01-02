@@ -121,6 +121,19 @@
         "release": "<em>Công bố</em> kết quả khi bạn sẵn sàng.",
         "released": "Giờ học sinh đã xem được <em>điểm</em>."
       }
+    },
+    "review": {
+      "name": "Ôn bài tự soạn",
+      "captions": {
+        "create": "Soạn <em>bài ôn</em> của riêng bạn và đặt tên.",
+        "paste": "Dán câu hỏi, đặt <em>dấu *</em> trước đáp án đúng.",
+        "cards": "<em>Lật thẻ</em> và tự chấm: đã nhớ hay chưa.",
+        "race": "<em>Chạy đua 60 giây</em> để phá kỷ lục của mình.",
+        "progress": "Xem bạn đã thuộc bao nhiêu câu và <em>ôn riêng câu chưa thuộc</em>.",
+        "mistakes": "Câu làm sai nằm trong <em>sổ lỗi sai</em>.",
+        "boxes": "<em>Hộp trí nhớ</em> hẹn lại: câu hay quên quay lại sớm hơn.",
+        "streak": "Giữ <em>chuỗi ngày học</em> của bạn."
+      }
     }
   }
 }

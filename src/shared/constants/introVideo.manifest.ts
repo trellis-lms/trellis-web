@@ -5,6 +5,11 @@ export const INTRO_VIDEO_FILES = {
     mp4: "learn.3d52ffbc.mp4",
     webm: "learn.5e8653f3.webm",
   },
+  review: {
+    mp4: "review.001d4e40.mp4",
+    webm: "review.9d8f0091.webm",
+    jpg: "review.f5acd429.jpg",
+  },
   teacher: {
     mp4: "teacher.9ecc3461.mp4",
     jpg: "teacher.a5182b0e.jpg",

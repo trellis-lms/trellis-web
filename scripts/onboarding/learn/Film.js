@@ -9,19 +9,19 @@ import { CUES, FPS } from "./timeline.js";
 
 export const FILM = { fps: FPS, frames: Math.round(CUES.total * FPS), width: 1920, height: 1080 };
 
-const h = React.createElement;
+export const h = React.createElement;
 const FONT = '"Helvetica Neue", "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", sans-serif';
 const BRAND = "#3b4fd8";
 const INK = "#14161f";
 /** The recorded window in CSS px; everything drawn over a picture is placed in these. */
-const PAGE = { w: 1280, h: 720 };
+export const PAGE = { w: 1280, h: 720 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" };
 const inOut = Easing.bezier(0.45, 0, 0.25, 1);
-const ease = (t, from, to, a = 0, b = 1, easing = inOut) =>
+export const ease = (t, from, to, a = 0, b = 1, easing = inOut) =>
   interpolate(t, [from, to], [a, b], { ...clamp, easing });
 
-const picture = (name, style) =>
+export const picture = (name, style) =>
   h(Img, {
     key: name,
     src: staticFile(name),
@@ -29,7 +29,7 @@ const picture = (name, style) =>
   });
 
 /** Screens stacked in the order they arrive; each fades in over the one before. */
-function states(t, list) {
+export function states(t, list) {
   let current = 0;
   for (let i = 1; i < list.length; i++) if (t >= list[i][0]) current = i;
   const [at, name, fade = 0.25] = list[current];
@@ -37,7 +37,7 @@ function states(t, list) {
   return [p < 1 ? picture(list[current - 1][1]) : null, picture(name, { opacity: p })];
 }
 
-function cursor(t, keys, clicks) {
+export function cursor(t, keys, clicks) {
   if (t < keys[0][0]) return null;
   let [, x, y] = keys[0];
   for (let i = 1; i < keys.length; i++) {
@@ -332,8 +332,8 @@ const CAPTIONS = [
   [CUES.end, CUES.total + 1, "Learn from real videos."],
 ];
 
-function Labels({ t }) {
-  return CAPTIONS.map(([from, to, text]) => {
+function Labels({ t, captions, font }) {
+  return captions.map(([from, to, text]) => {
     if (t < from || t >= to) return null;
     const p = Math.min(ease(t, from, from + 0.35), ease(t, to - 0.25, to, 1, 0));
     return h(
@@ -348,7 +348,7 @@ function Labels({ t }) {
           padding: "2px 18px",
           background: INK,
           color: "#fff",
-          fontFamily: FONT,
+          fontFamily: font,
           fontSize: 34,
           fontWeight: 700,
           lineHeight: "44px",
@@ -361,18 +361,21 @@ function Labels({ t }) {
   });
 }
 
-export function Film() {
+/** Scenes joined by short dissolves, their chapter labels and the score; every film of this look is one. */
+export function Story({ scenes, captions, font = FONT }) {
   const t = useCurrentFrame() / FPS;
   let i = 0;
-  for (let k = 1; k < SCENES.length; k++) if (t >= SCENES[k].at) i = k;
-  const scene = SCENES[i];
+  for (let k = 1; k < scenes.length; k++) if (t >= scenes[k].at) i = k;
+  const scene = scenes[i];
   const p = i === 0 ? 1 : ease(t, scene.at, scene.at + 0.4, 0, 1, Easing.linear);
   return h(
     AbsoluteFill,
     { style: { overflow: "hidden", background: "#fff" } },
-    p < 1 ? h(AbsoluteFill, { key: i - 1 }, h(Screen, { scene: SCENES[i - 1], t })) : null,
+    p < 1 ? h(AbsoluteFill, { key: i - 1 }, h(Screen, { scene: scenes[i - 1], t })) : null,
     h(AbsoluteFill, { key: i, style: { opacity: p } }, h(Screen, { scene, t })),
-    h(Labels, { t }),
+    h(Labels, { t, captions, font }),
     h(Audio, { src: staticFile("score.wav") }),
   );
 }
+
+export const Film = () => h(Story, { scenes: SCENES, captions: CAPTIONS });

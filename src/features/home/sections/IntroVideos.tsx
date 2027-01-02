@@ -9,7 +9,7 @@ import { Container } from "@/ui/layout/Container";
 import { AfterShowcaseBand, type AfterShowcasePosition } from "../components/AfterShowcaseBand";
 
 /**
- * Learning from a video first and large, then the class and exam film for teachers. Any home layout can
+ * Learning from a video first and large, then the teacher's film and the student's review film. Any home layout can
  * mount it as it is: it reads what may be shown itself and renders nothing until a film may. `position`
  * only picks the background tone between the bands around it.
  */

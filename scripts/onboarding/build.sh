@@ -7,6 +7,7 @@
 #
 # Its own compose project, database volume included, is created and removed by this script. The
 # ports below can be moved; TRELLIS_BACKEND_VERSION reuses a backend image instead of building one.
+# ONBOARDING_FILMS records only the named ones (default "teacher learn review"); the others keep their files.
 # ONBOARDING_WORK_DIR keeps the captured screens and the full-size masters; ONBOARDING_LOCK is put in
 # front of each render, for example "lockf -k /tmp/heavy.lock".
 set -euo pipefail
@@ -23,6 +24,8 @@ export TRELLIS_APP_ORIGINS="http://localhost:$web_port"
 project=trellis-onboarding
 compose=(docker compose -p "$project" -f "$backend/build-logic/docker/compose.yml" --profile app)
 read -r -a lock <<<"${ONBOARDING_LOCK:-}"
+films=" ${ONBOARDING_FILMS:-teacher learn review} "
+wants() { [[ $films == *" $1 "* ]]; }
 
 if [ -n "${ONBOARDING_WORK_DIR:-}" ]; then
   mkdir -p "$ONBOARDING_WORK_DIR"
@@ -68,19 +71,31 @@ export ONBOARDING_WEB_URL="http://localhost:$web_port"
 export ONBOARDING_DB="$project-postgres-1"
 
 # The learning film first: once the class chain has an exam whose key is hidden, the mistakes page says so.
-learn="$here/learn/capture"
-node --input-type=module -e "await (await import('$learn/story.mjs')).prepare()"
-node "$learn/desktop.mjs" "$work/learn"
-python3 "$here/score.py" "$work/learn/score.wav"
+if wants learn; then
+  learn="$here/learn/capture"
+  node --input-type=module -e "await (await import('$learn/story.mjs')).prepare()"
+  node "$learn/desktop.mjs" "$work/learn"
+  python3 "$here/score.py" "$work/learn/score.wav"
+fi
 
-ONBOARDING_CAPTURE_DIR="$work/teacher" node "$here/teacher/record.mjs"
-node "$here/teacher/events.mjs" "$work/teacher"
-python3 "$here/score.py" "$work/teacher/score.wav" "$work/teacher/events.json"
+if wants teacher; then
+  ONBOARDING_CAPTURE_DIR="$work/teacher" node "$here/teacher/record.mjs"
+  node "$here/teacher/events.mjs" "$work/teacher"
+  python3 "$here/score.py" "$work/teacher/score.wav" "$work/teacher/events.json"
+fi
 
-${lock[@]+"${lock[@]}"} nice node "$here/render.mjs" teacher "$work/teacher" "$work/teacher.mp4"
-${lock[@]+"${lock[@]}"} nice node "$here/render.mjs" learn "$work/learn" "$work/learn.mp4"
+# Its own student, so nothing the other films did shows in it.
+if wants review; then
+  node "$here/review/capture/desktop.mjs" "$work/review"
+  node "$here/review/events.mjs" "$work/review"
+  python3 "$here/score.py" "$work/review/score.wav" "$work/review/events.json"
+fi
 
 # The poster is taken at the given second of each film.
-node "$here/encode.mjs" "$work/teacher.mp4" teacher 1280 12.8
-node "$here/encode.mjs" "$work/learn.mp4" learn 1280 6
+for film in teacher:12.8 learn:6 review:38; do
+  name=${film%:*}
+  wants "$name" || continue
+  ${lock[@]+"${lock[@]}"} nice node "$here/render.mjs" "$name" "$work/$name" "$work/$name.mp4"
+  node "$here/encode.mjs" "$work/$name.mp4" "$name" 1280 "${film#*:}"
+done
 node "$here/name.mjs"
