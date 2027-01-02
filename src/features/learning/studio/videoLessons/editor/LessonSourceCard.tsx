@@ -64,7 +64,11 @@ export function LessonSourceCard({ content, onChange, player }: Props) {
           </span>
         </div>
       ) : (
-        <PlayerFrame containerRef={player.containerRef} isReady={player.state.isReady} />
+        <PlayerFrame
+          containerRef={player.containerRef}
+          isReady={player.state.isReady}
+          poster={player.poster}
+        />
       )}
       <div className="flex min-w-0 flex-col gap-4 p-4">
         <TextInput

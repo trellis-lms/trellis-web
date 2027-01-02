@@ -1,25 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Slider } from "@astryxdesign/core/Slider";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Switch } from "@astryxdesign/core/Switch";
 import { PLAYBACK_RATES } from "@/entities/learning/videoStudy/videoStudy.constants";
-import { ChevronLeft, ChevronRight, Maximize, Pause, Play, Settings } from "@/ui/icons/lucide";
+import { ChevronLeft, ChevronRight, Maximize, Pause, Play, Settings, X } from "@/ui/icons/lucide";
 import type { PhonePlayer, YouTubePlayerState } from "../hooks/useYouTubePlayer";
 import { formatMs } from "../shared/video.format";
 
 const MS_PER_SECOND = 1000;
+const BottomSheet = dynamic(() => import("@astryxdesign/core/BottomSheet").then((mod) => mod.BottomSheet), {
+  ssr: false,
+});
 /** The time is written under the bar instead. */
 const NO_VALUE_DISPLAY = "none";
 
 /**
  * A phone's controls under a player loaded without YouTube's, in one row so the video stays large:
  * the sentence steps where the page has them, play, the seek bar over the time, speed and fullscreen
- * (or YouTube's buttons).
+ * (or, where there is none, the gear that opens the settings).
  */
 export function PlayerTransport({
   state,
@@ -29,6 +33,7 @@ export function PlayerTransport({
   onRate,
   onPrevious,
   onNext,
+  settings,
 }: {
   state: YouTubePlayerState;
   phone: PhonePlayer;
@@ -37,10 +42,13 @@ export function PlayerTransport({
   onRate: (rate: number) => void;
   onPrevious?: () => void;
   onNext?: () => void;
+  /** The page's own study settings, shown in the sheet the gear opens. */
+  settings?: ReactNode;
 }) {
   const t = useTranslations("videoStudy.controls");
   // Where the thumb is while it is held; the player is told when it is let go.
   const [held, setHeld] = useState<number | undefined>(undefined);
+  const [areSettingsOpen, setSettingsOpen] = useState(false);
   const duration = Math.max(1, Math.floor(state.durationMs / MS_PER_SECOND));
   const at = held ?? Math.min(duration, Math.floor(state.positionMs / MS_PER_SECOND));
   return (
@@ -104,13 +112,41 @@ export function PlayerTransport({
           onClick={phone.enterFullscreen}
         />
       ) : (
-        <ToggleButton
-          label={t("youtubeButtons")}
-          isIconOnly
-          icon={<Icon icon={Settings} size="sm" />}
-          isPressed={phone.youtubeButtons}
-          onPressedChange={phone.setYoutubeButtons}
-        />
+        <>
+          <IconButton
+            label={t("playerSettings")}
+            icon={<Icon icon={Settings} size="sm" />}
+            variant="ghost"
+            onClick={() => setSettingsOpen(true)}
+          />
+          <BottomSheet
+            isOpen={areSettingsOpen}
+            onOpenChange={setSettingsOpen}
+            label={t("playerSettings")}
+            height="hug"
+            padding={0}
+          >
+            <div className="flex flex-col gap-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="flex items-center justify-between gap-2 px-3">
+                <h2 className="text-lg font-semibold text-fg">{t("playerSettings")}</h2>
+                <IconButton
+                  label={t("closeSettings")}
+                  icon={<Icon icon={X} size="sm" />}
+                  variant="ghost"
+                  onClick={() => setSettingsOpen(false)}
+                />
+              </div>
+              {settings}
+              <div className="px-3">
+                <Switch
+                  label={t("youtubeButtons")}
+                  value={phone.youtubeButtons}
+                  onChange={phone.setYoutubeButtons}
+                />
+              </div>
+            </div>
+          </BottomSheet>
+        </>
       )}
     </div>
   );

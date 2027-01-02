@@ -141,52 +141,65 @@ export function StudyControlBar(props: StudyControlBarProps) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-border bg-canvas px-3 py-3 md:px-4 @2xl:justify-start">
-        <SegmentedControl
-          label={t("subtitles")}
-          size="sm"
-          value={props.visibility}
-          onChange={(value) => {
-            const next = Object.values(SUBTITLE_VISIBILITY).find((candidate) => candidate === value);
-            if (next) props.onVisibility(next);
-          }}
-        >
-          <SegmentedControlItem value={SUBTITLE_VISIBILITY.SHOWN} label={t("show")} />
-          <SegmentedControlItem value={SUBTITLE_VISIBILITY.BLURRED} label={t("blur")} />
-          <SegmentedControlItem value={SUBTITLE_VISIBILITY.HIDDEN} label={t("hide")} />
-        </SegmentedControl>
-        {props.transcriptAction}
-        <SegmentedControl
-          label={t("captionSize")}
-          size="sm"
-          value={props.captionSize}
-          onChange={(value) => {
-            const next = Object.values(CAPTION_SIZES).find((candidate) => candidate === value);
-            if (next) props.onCaptionSize(next);
-          }}
-        >
-          {Object.values(CAPTION_SIZES).map((size) => (
-            <SegmentedControlItem key={size} value={size} label={t(`captionSizes.${size}`)} />
-          ))}
-        </SegmentedControl>
-        <div className="flex min-w-0 basis-full flex-wrap items-center gap-x-5 gap-y-3 @2xl:basis-auto">
-          {props.translationToggle ?? (
-            <Switch
-              label={t("bilingual")}
-              value={props.isBilingual}
-              onChange={props.onBilingual}
-              isDisabled={!props.hasTranslation}
-            />
-          )}
-          {props.readingsSwitch}
-          <Switch label={t("autoScroll")} value={props.autoScroll} onChange={props.onAutoScroll} />
-        </div>
-        <p className="hidden items-center gap-1.5 text-xs text-fg-subtle sm:flex xl:ml-auto">
-          <Icon icon={Keyboard} size="xsm" />
-          {t("shortcutsShort")}
-        </p>
-        {props.note ? <p className="basis-full text-xs text-fg-muted">{props.note}</p> : null}
+      <StudySettings {...props} />
+    </div>
+  );
+}
+
+/** How the subtitles are shown and followed: under the transport, and in a phone's settings sheet. */
+export function StudySettings(props: StudyControlBarProps & { isInSheet?: boolean }) {
+  const t = useTranslations("videoStudy.controls");
+  return (
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-between gap-x-5 gap-y-3 px-3",
+        !props.isInSheet && "border-t border-border bg-canvas py-3 md:px-4 @2xl:justify-start",
+      )}
+    >
+      <SegmentedControl
+        label={t("subtitles")}
+        size="sm"
+        value={props.visibility}
+        onChange={(value) => {
+          const next = Object.values(SUBTITLE_VISIBILITY).find((candidate) => candidate === value);
+          if (next) props.onVisibility(next);
+        }}
+      >
+        <SegmentedControlItem value={SUBTITLE_VISIBILITY.SHOWN} label={t("show")} />
+        <SegmentedControlItem value={SUBTITLE_VISIBILITY.BLURRED} label={t("blur")} />
+        <SegmentedControlItem value={SUBTITLE_VISIBILITY.HIDDEN} label={t("hide")} />
+      </SegmentedControl>
+      {props.transcriptAction}
+      <SegmentedControl
+        label={t("captionSize")}
+        size="sm"
+        value={props.captionSize}
+        onChange={(value) => {
+          const next = Object.values(CAPTION_SIZES).find((candidate) => candidate === value);
+          if (next) props.onCaptionSize(next);
+        }}
+      >
+        {Object.values(CAPTION_SIZES).map((size) => (
+          <SegmentedControlItem key={size} value={size} label={t(`captionSizes.${size}`)} />
+        ))}
+      </SegmentedControl>
+      <div className="flex min-w-0 basis-full flex-wrap items-center gap-x-5 gap-y-3 @2xl:basis-auto">
+        {props.translationToggle ?? (
+          <Switch
+            label={t("bilingual")}
+            value={props.isBilingual}
+            onChange={props.onBilingual}
+            isDisabled={!props.hasTranslation}
+          />
+        )}
+        {props.readingsSwitch}
+        <Switch label={t("autoScroll")} value={props.autoScroll} onChange={props.onAutoScroll} />
       </div>
+      <p className="hidden items-center gap-1.5 text-xs text-fg-subtle sm:flex xl:ml-auto">
+        <Icon icon={Keyboard} size="xsm" />
+        {t("shortcutsShort")}
+      </p>
+      {props.note ? <p className="basis-full text-xs text-fg-muted">{props.note}</p> : null}
     </div>
   );
 }

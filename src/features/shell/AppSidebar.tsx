@@ -29,7 +29,7 @@ export function AppSidebar({
   return (
     <aside
       className={cn(
-        "sticky top-3 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-card bg-surface transition-[width] duration-normal ease-standard xl:flex",
+        "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden rounded-card bg-surface transition-[width] duration-normal ease-standard xl:flex",
         isCollapsed ? "w-16" : "w-64",
       )}
     >

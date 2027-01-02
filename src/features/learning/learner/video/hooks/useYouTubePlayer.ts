@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   DEFAULT_PLAYBACK_RATE,
   LOOP_END_TOLERANCE_MS,
@@ -28,6 +29,8 @@ const IFRAME_ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen"
 const IFRAME_REFERRER_POLICY = "strict-origin-when-cross-origin";
 const IFRAME_API_SCRIPT_ATTRIBUTE = "data-youtube-iframe-api";
 const NAVIGATION_ENTRY = "navigation";
+/** A video asked to play and still not playing by now was refused by the browser's autoplay rule. */
+const AUTOPLAY_CHECK_MS = 2_000;
 /** Pages whose document allows the player and the microphone. */
 const FULL_POLICY_PATHS = [VIDEO_STUDY_PATH_SEGMENT, VIDEO_LESSON_PATH];
 /** Pages whose document allows the player only, which is all they need from each other. */
@@ -145,7 +148,7 @@ function prefersYouTubeButtons(): boolean {
   }
 }
 
-function embedUrl(videoId: string, startMs: number, hasControls: boolean): string {
+function embedUrl(videoId: string, startMs: number, hasControls: boolean, autoplays: boolean): string {
   const params = new URLSearchParams({
     enablejsapi: "1",
     origin: window.location.origin,
@@ -154,6 +157,7 @@ function embedUrl(videoId: string, startMs: number, hasControls: boolean): strin
     playsinline: "1",
     start: String(Math.floor(startMs / MS_PER_SECOND)),
   });
+  if (autoplays) params.set("autoplay", "1");
   // The documented parameters: the video alone, its title and logo still as YouTube shows them.
   if (!hasControls) {
     params.set("controls", "0");
@@ -177,6 +181,8 @@ export type YouTubePlayerControls = {
   pause: () => void;
   toggle: () => void;
   seekToMs: (positionMs: number) => void;
+  /** A seek the viewer asked for: it also starts a player that is still a poster. */
+  jumpTo: (positionMs: number) => void;
   setRate: (rate: number) => void;
   /** Plays a range, `plays` times, then pauses (or loops until `clearRange`). */
   playRange: (range: PlayerRange) => void;
@@ -184,7 +190,10 @@ export type YouTubePlayerControls = {
 };
 
 export type YouTubePlayerState = {
+  /** The controls may be used: the player answers, or is still a poster that takes what is asked. */
   isReady: boolean;
+  /** The iframe exists, or is on its way. */
+  isStarted: boolean;
   isPlaying: boolean;
   positionMs: number;
   /** Total time the video has been playing in this visit, for the session summary. */
@@ -205,11 +214,15 @@ export type PhonePlayer = {
   enterFullscreen: (() => void) | undefined;
 };
 
+/** What stands in the player's place until the viewer first plays. */
+export type PlayerPoster = { videoId: string; play: () => void };
+
 /**
  * Owns one YouTube player. The hook builds the `<iframe>` itself (privacy-enhanced host, referrer
  * policy, no microphone in `allow`) and only then hands it to `YT.Player`, so the page controls
  * the attributes. `getCurrentTime` is read every `PLAYER_POLL_MS` while playing and not at all
- * while paused.
+ * while paused. No iframe exists before the first play, unless `eager`: the page shows the poster,
+ * and what is asked of the player meanwhile is applied as it loads.
  */
 export function useYouTubePlayer(
   videoId: string | undefined,
@@ -219,6 +232,8 @@ export function useYouTubePlayer(
     hidesCaptions = false,
     homeRange,
     plainOnPhone = false,
+    eager = false,
+    knownDurationMs = 0,
   }: {
     /** Keeps YouTube's own captions off, where they would give an answer away. */
     hidesCaptions?: boolean;
@@ -226,6 +241,10 @@ export function useYouTubePlayer(
     homeRange?: PlayerRange;
     /** On a phone, load the video without YouTube's buttons; the page must then offer its own. */
     plainOnPhone?: boolean;
+    /** Loads the player at once, where the page has to learn whether the video may be embedded. */
+    eager?: boolean;
+    /** Shown until the player says how long the video is. */
+    knownDurationMs?: number;
   } = {},
 ): {
   /** Attach to the empty element the iframe is appended to. */
@@ -233,6 +252,8 @@ export function useYouTubePlayer(
   state: YouTubePlayerState;
   controls: YouTubePlayerControls;
   getOption: (module: string, option: string) => unknown;
+  /** Set while there is no iframe yet. */
+  poster: PlayerPoster | undefined;
   /** Set when this player was loaded as a phone's. Turning the screen does not change it. */
   phone: PhonePlayer | undefined;
   /** `undefined` unless the video is playing; cheap enough to call for every audio frame. */
@@ -244,7 +265,12 @@ export function useYouTubePlayer(
   const remainingPlaysRef = useRef(0);
   const pollRef = useRef<number | undefined>(undefined);
 
-  const [isReady, setReady] = useState(false);
+  const [isLoaded, setLoaded] = useState(false);
+  const [startedVideoId, setStartedVideoId] = useState<string | undefined>(undefined);
+  const isStarted = videoId !== undefined && (eager || startedVideoId === videoId);
+  const wantsPlayRef = useRef(false);
+  /** A position asked for while there was no player to take it. */
+  const pendingMsRef = useRef<number | undefined>(undefined);
   const [isPlaying, setPlaying] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
   const [watchedMs, setWatchedMs] = useState(0);
@@ -273,6 +299,19 @@ export function useYouTubePlayer(
   const restartMsRef = useRef<number | undefined>(undefined);
   const rateRef = useLatest(rate);
 
+  // Loads the API ahead of the first press, so the player is made inside it, and a blocked script shows
+  // before the viewer relies on the video.
+  useEffect(() => {
+    if (!container || !videoId || isStarted) return undefined;
+    let isCancelled = false;
+    loadIframeApi().catch(() => {
+      if (!isCancelled) setError(PLAYER_ERROR_KINDS.SCRIPT_BLOCKED);
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, [container, videoId, isStarted]);
+
   // Without YouTube's buttons nobody could turn its captions off again.
   const keepsCaptionsOff = hidesCaptions || (isPhone && !youtubeButtons);
   const hidesCaptionsRef = useLatest(keepsCaptionsOff);
@@ -287,20 +326,25 @@ export function useYouTubePlayer(
   }, []);
 
   useEffect(() => {
-    if (!container || !videoId) return undefined;
+    if (!container || !videoId || !isStarted) return undefined;
     let isCancelled = false;
+    let instance: YtPlayer | undefined;
+    let autoplayTimer: number | undefined;
+    let isMutedToStart = false;
     const iframe = document.createElement("iframe");
     const home = homeRangeRef.current;
-    const restartMs = restartMsRef.current;
+    const restartMs = pendingMsRef.current ?? restartMsRef.current;
     restartMsRef.current = undefined;
-    // A rebuilt player goes on with the range it had.
+    pendingMsRef.current = undefined;
+    // A rebuilt player goes on with the range it had, as does one started by asking for a range.
     if (restartMs === undefined) {
       rangeRef.current = home;
       remainingPlaysRef.current = home?.plays ?? 0;
     }
     const isPhoneNow = phoneRef.current;
     const wantsButtons = isPhoneNow && prefersYouTubeButtons();
-    iframe.src = embedUrl(videoId, restartMs ?? home?.startMs ?? 0, !isPhoneNow || wantsButtons);
+    const startMs = restartMs ?? home?.startMs ?? 0;
+    iframe.src = embedUrl(videoId, startMs, !isPhoneNow || wantsButtons, wantsPlayRef.current);
     iframeRef.current = iframe;
     iframe.setAttribute("aria-label", frameTitle);
     // The API writes the video's name into `title`, which the browser shows as a tooltip over the lesson.
@@ -337,18 +381,38 @@ export function useYouTubePlayer(
     loadIframeApi()
       .then((yt) => {
         if (isCancelled) return;
-        playerRef.current = new yt.Player(iframe, {
+        instance = new yt.Player(iframe, {
           events: {
             onReady: (event) => {
-              if (!isCancelled) {
-                setReady(true);
-                setPositionMs(restartMs ?? Math.round(event.target.getCurrentTime() * MS_PER_SECOND));
-                setDurationMs(Math.round(event.target.getDuration() * MS_PER_SECOND));
-                if (rateRef.current !== DEFAULT_PLAYBACK_RATE) event.target.setPlaybackRate(rateRef.current);
-              }
+              if (isCancelled) return;
+              const player = event.target;
+              // Only now has the object its methods.
+              playerRef.current = player;
+              const asked = pendingMsRef.current;
+              pendingMsRef.current = undefined;
+              if (asked !== undefined) player.seekTo(asked / MS_PER_SECOND, true);
+              setLoaded(true);
+              setPositionMs(asked ?? (startMs || Math.round(player.getCurrentTime() * MS_PER_SECOND)));
+              setDurationMs(Math.round(player.getDuration() * MS_PER_SECOND));
+              if (rateRef.current !== DEFAULT_PLAYBACK_RATE) player.setPlaybackRate(rateRef.current);
+              if (!wantsPlayRef.current) return;
+              player.playVideo();
+              autoplayTimer = window.setTimeout(() => {
+                const state = player.getPlayerState();
+                const isGoing = state === PLAYER_STATES.PLAYING || state === PLAYER_STATES.BUFFERING;
+                if (!wantsPlayRef.current || isGoing || player.isMuted()) return;
+                isMutedToStart = true;
+                player.mute();
+                player.playVideo();
+              }, AUTOPLAY_CHECK_MS);
             },
             onStateChange: (event) => {
               const playing = event.data === PLAYER_STATES.PLAYING;
+              if (playing) {
+                wantsPlayRef.current = false;
+                if (isMutedToStart) event.target.unMute();
+                isMutedToStart = false;
+              }
               setPlaying(playing);
               stopPolling();
               setDurationMs(Math.round(event.target.getDuration() * MS_PER_SECOND));
@@ -375,19 +439,43 @@ export function useYouTubePlayer(
       isCancelled = true;
       stopPolling();
       titleObserver.disconnect();
-      playerRef.current?.destroy();
+      window.clearTimeout(autoplayTimer);
+      instance?.destroy();
       playerRef.current = undefined;
       iframe.remove();
       iframeRef.current = undefined;
-      setReady(false);
+      setLoaded(false);
       setPlaying(false);
     };
-  }, [container, videoId, frameTitle, stopPolling, hidesCaptionsRef, homeRangeRef, build, rateRef]);
+  }, [
+    container,
+    videoId,
+    isStarted,
+    frameTitle,
+    stopPolling,
+    hidesCaptionsRef,
+    homeRangeRef,
+    build,
+    rateRef,
+  ]);
 
   const seekToMs = useCallback((target: number) => {
-    playerRef.current?.seekTo(Math.max(0, target) / MS_PER_SECOND, true);
-    setPositionMs(Math.max(0, target));
+    const next = Math.max(0, target);
+    if (playerRef.current) playerRef.current.seekTo(next / MS_PER_SECOND, true);
+    else pendingMsRef.current = next;
+    setPositionMs(next);
   }, []);
+
+  /** Must run inside the viewer's press: the browser lets only that start a video with sound. */
+  function start() {
+    wantsPlayRef.current = true;
+    if (!isStarted) flushSync(() => setStartedVideoId(videoId));
+  }
+
+  function play() {
+    if (playerRef.current) playerRef.current.playVideo();
+    else start();
+  }
 
   const clearRange = useCallback(() => {
     rangeRef.current = undefined;
@@ -395,15 +483,21 @@ export function useYouTubePlayer(
   }, []);
 
   const controls: YouTubePlayerControls = {
-    play: () => playerRef.current?.playVideo(),
-    pause: () => playerRef.current?.pauseVideo(),
+    play,
+    pause: () => {
+      wantsPlayRef.current = false;
+      playerRef.current?.pauseVideo();
+    },
     toggle: () => {
       const player = playerRef.current;
-      if (!player) return;
-      if (player.getPlayerState() === PLAYER_STATES.PLAYING) player.pauseVideo();
-      else player.playVideo();
+      if (player?.getPlayerState() === PLAYER_STATES.PLAYING) player.pauseVideo();
+      else play();
     },
     seekToMs,
+    jumpTo: (target) => {
+      seekToMs(target);
+      if (!isStarted) start();
+    },
     setRate: (next) => {
       playerRef.current?.setPlaybackRate(next);
       setRateState(next);
@@ -413,7 +507,7 @@ export function useYouTubePlayer(
       remainingPlaysRef.current = next.plays;
       setRangeState(next);
       seekToMs(next.startMs);
-      playerRef.current?.playVideo();
+      play();
     },
     clearRange,
   };
@@ -443,12 +537,15 @@ export function useYouTubePlayer(
           } catch {
             return;
           }
-          restartMsRef.current = positionMs;
+          if (isStarted) restartMsRef.current = positionMs;
           setButtons(value);
           setBuild((count) => count + 1);
         },
         enterFullscreen: document.fullscreenEnabled
-          ? () => void iframeRef.current?.requestFullscreen().catch(() => {})
+          ? () => {
+              if (!iframeRef.current) start();
+              void iframeRef.current?.requestFullscreen().catch(() => {});
+            }
           : undefined,
       }
     : undefined;
@@ -456,7 +553,18 @@ export function useYouTubePlayer(
   return {
     containerRef,
     phone,
-    state: { isReady, isPlaying, positionMs, watchedMs, rate, error, range, durationMs },
+    poster: videoId !== undefined && !isStarted ? { videoId, play } : undefined,
+    state: {
+      isReady: isLoaded || (!isStarted && videoId !== undefined && error === undefined),
+      isStarted,
+      isPlaying,
+      positionMs,
+      watchedMs,
+      rate,
+      error,
+      range,
+      durationMs: durationMs || knownDurationMs,
+    },
     controls,
     getOption,
     samplePlayback,
