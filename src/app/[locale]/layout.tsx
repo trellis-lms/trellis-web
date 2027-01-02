@@ -6,6 +6,8 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { readMaintenanceOnServer } from "@/entities/maintenance/maintenance.server";
+import { seoPropertyTags, siteSeoMetadata } from "@/entities/seo/seo.metadata";
+import { readSeoOnServer } from "@/entities/seo/seo.server";
 import { getComponentMessages } from "@/i18n/componentMessages";
 import { publicOrigin } from "@/shared/api/backend";
 import { SITE_ICONS } from "@/shared/constants/linkPreview.constants";
@@ -46,6 +48,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     icons: { icon: SITE_ICONS.small, apple: SITE_ICONS.apple },
     title: { template: `%s | ${t("siteName")}`, default: t("siteName") },
     description: t("description"),
+    ...siteSeoMetadata(await readSeoOnServer()),
   };
 }
 
@@ -53,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const maintenance = await readMaintenanceOnServer();
+  const [maintenance, seo] = await Promise.all([readMaintenanceOnServer(), readSeoOnServer()]);
   // One provider for every page: a field outside it would show the design system's English words.
   const componentMessages = await getComponentMessages();
 
@@ -66,6 +69,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     >
       <head>
         <InlineScript html={THEME_INIT_SCRIPT} />
+        {seoPropertyTags(seo).map((tag, index) => (
+          <meta key={index} property={tag.key} content={tag.content} />
+        ))}
       </head>
       <body className="flex min-h-dvh flex-col bg-canvas text-fg">
         <NextIntlClientProvider>

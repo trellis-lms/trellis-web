@@ -91,7 +91,8 @@
     "reviewSession": "复习卡片",
     "rounds": "已布置的考试",
     "publicVideos": "公开视频",
-    "signInMethods": "登录方式"
+    "signInMethods": "登录方式",
+    "seo": "SEO"
   },
   "closed": {
     "title": "此功能目前已关闭",

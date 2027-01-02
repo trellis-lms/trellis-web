@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { seoShareImages } from "@/entities/seo/seo.metadata";
+import { readSeoOnServer } from "@/entities/seo/seo.server";
 import { publicOrigin } from "@/shared/api/backend";
 import {
   DEFAULT_HREFLANG,
@@ -51,7 +53,13 @@ export function createLocalizedMetadata(
     if (publicPath === undefined) return { ...metadata, title: t(title) };
 
     const path = typeof publicPath === "function" ? publicPath(values) : publicPath;
-    const shared = { title: t(title), description: t(descriptionKey ?? "common.metadata.description") };
+    const seo = await readSeoOnServer();
+    // The admin's own words are for the home page only; blank keeps the built-in text.
+    const override = path === SITE_ROUTES.home ? seo?.locales[locale] : undefined;
+    const shared = {
+      title: override?.title || t(title),
+      description: override?.description || t(descriptionKey ?? "common.metadata.description"),
+    };
     // Without a configured address Next would write http://localhost into pages built ahead, so a
     // build that has none states no address and no picture.
     const addressed = publicOrigin() !== undefined;
@@ -66,13 +74,13 @@ export function createLocalizedMetadata(
             alt: t("common.metadata.imageAlt"),
           },
         ]
-      : undefined;
+      : seoShareImages(seo);
     return {
       ...metadata,
       ...shared,
       // A canonical on a page kept out of search would contradict its noindex.
       alternates:
-        url !== undefined && metadata.robots === undefined
+        url !== undefined && metadata.robots === undefined && seo?.indexingAllowed !== false
           ? { canonical: url, languages: languagePaths(path) }
           : undefined,
       openGraph: {

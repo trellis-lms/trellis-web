@@ -66,6 +66,10 @@
       "label": "管理维护模式",
       "description": "开启或关闭维护模式并编辑其公告。"
     },
+    "seoManage": {
+      "label": "管理 SEO",
+      "description": "编辑 meta 标签、验证码以及是否允许搜索引擎收录。"
+    },
     "auditRead": {
       "label": "查看操作记录",
       "description": "阅读谁更改了什么的记录。"

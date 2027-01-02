@@ -6,7 +6,7 @@ import { PERMISSIONS } from "@/entities/auth/auth.constants";
 import { useCan } from "@/entities/auth/auth.queries";
 import { usePathname } from "@/i18n/navigation";
 import { ADMIN_ROUTES } from "@/shared/constants/routes/admin.routes";
-import { LogIn, Wrench } from "@/ui/icons/lucide";
+import { LogIn, Search, Wrench } from "@/ui/icons/lucide";
 import { PageShell } from "@/ui/layout/PageShell";
 import { SettingsLayout, type SettingsNavItem } from "@/ui/layout/SettingsLayout";
 
@@ -18,6 +18,7 @@ export function AdminSettingsLayout({ children }: { children: ReactNode }) {
   const t = useTranslations("adminAccess.settings");
   const tMaintenance = useTranslations("adminAccess.maintenance");
   const tSignIn = useTranslations("adminAccess.authMethods");
+  const tSeo = useTranslations("adminAccess.seo");
   const pathname = usePathname();
   const { can } = useCan();
 
@@ -41,6 +42,17 @@ export function AdminSettingsLayout({ children }: { children: ReactNode }) {
             icon: LogIn,
             href: ADMIN_ROUTES.signIn,
             isSelected: pathname === ADMIN_ROUTES.signIn,
+          },
+        ]
+      : []),
+    ...(can(PERMISSIONS.SEO_MANAGE)
+      ? [
+          {
+            key: "seo",
+            label: tSeo("title"),
+            icon: Search,
+            href: ADMIN_ROUTES.seo,
+            isSelected: pathname === ADMIN_ROUTES.seo,
           },
         ]
       : []),

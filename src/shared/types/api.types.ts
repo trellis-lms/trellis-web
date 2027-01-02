@@ -21,6 +21,7 @@ export type PageParams = {
 export type FieldViolation = {
   field: string;
   message: string;
+  code?: string;
 };
 
 /**
