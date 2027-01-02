@@ -16,6 +16,7 @@ import {
   Users,
 } from "@/ui/icons/lucide";
 import { CallToAction } from "@/ui/layout/CallToAction";
+import { initialsOf } from "@/shared/lib/initials";
 import { Container } from "@/ui/layout/Container";
 import { cn } from "@/ui/lib/cn";
 import { Eyebrow } from "@/ui/primitives/Eyebrow";
@@ -229,12 +230,7 @@ function Feature({
 /** The maker's note, signed, as a single card. */
 function Letter() {
   const t = useTranslations("marketing.about");
-  const initials = MAKER.name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("");
+  const initials = initialsOf(MAKER.name);
   return (
     <section className="border-y border-border bg-canvas">
       <Container className="py-16 lg:py-24">

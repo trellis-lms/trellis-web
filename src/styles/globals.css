@@ -484,6 +484,14 @@
   background-size: 2.5rem 2.5rem;
 }
 
+/* The same grid, faint, for a pale brand-tinted band. */
+@utility bg-grid-brand {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
 /* Freezes an infinite animation, e.g. the showcase scenes while off screen. */
 @utility animation-paused {
   animation-play-state: paused;
