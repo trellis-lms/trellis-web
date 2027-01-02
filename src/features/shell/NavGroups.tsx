@@ -9,6 +9,7 @@ import { ChevronDown } from "@/ui/icons/lucide";
 import { FOOTER_NAV_ENTRIES } from "@/shared/navigation/appAreas";
 import type { NavActionId, NavEntryDef, NavGroupDef, NavItemDef } from "@/shared/navigation/appAreas.types";
 import { currentNavItem } from "@/shared/navigation/appAreas.utils";
+import { usePrefetchOnIntent } from "@/shared/navigation/usePrefetchOnIntent";
 import type { AreaId } from "@/shared/navigation/appAreas.types";
 import { useUnreadMessages } from "@/features/messaging/hooks/useUnreadMessages";
 import { cn } from "@/ui/lib/cn";
@@ -154,6 +155,7 @@ function FoldableGroup({
 
 function NavList({ items, currentItem, isCollapsed, onNavigate, onAction, hasUnread }: ListProps) {
   const t = useTranslations("shell");
+  const prefetchOnIntent = usePrefetchOnIntent();
   return (
     <ul className="flex flex-col gap-1">
       {items.map((item) => {
@@ -185,6 +187,8 @@ function NavList({ items, currentItem, isCollapsed, onNavigate, onAction, hasUnr
           <li key={`${item.href}-${item.labelKey}`}>
             <Link
               href={item.href}
+              prefetch={false}
+              {...prefetchOnIntent(item.href)}
               onClick={onNavigate}
               title={isCollapsed ? t(`nav.${item.labelKey}`) : undefined}
               aria-current={current ? "page" : undefined}
