@@ -6,7 +6,15 @@ import { Avatar } from "@astryxdesign/core/Avatar";
 import { DropdownMenu } from "@astryxdesign/core/DropdownMenu";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { Spinner } from "@astryxdesign/core/Spinner";
-import { BookOpen, CircleHelp, CircleUserRound, GraduationCap, LogOut, ShieldCheck } from "@/ui/icons/lucide";
+import {
+  BookOpen,
+  CircleHelp,
+  CircleUserRound,
+  GraduationCap,
+  Info,
+  LogOut,
+  ShieldCheck,
+} from "@/ui/icons/lucide";
 import type { LucideIcon } from "lucide-react";
 import { LocaleSwitcher } from "@/app/[locale]/_components/LocaleSwitcher";
 import { ThemeToggle } from "@/app/[locale]/_components/ThemeToggle";
@@ -16,6 +24,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { useLogout } from "@/entities/auth/auth.queries";
 import { AUTH_ROUTES } from "@/shared/constants/routes/auth.routes";
 import { LEARNING_ROUTES } from "@/shared/constants/routes/learning.routes";
+import { SITE_ROUTES } from "@/shared/constants/routes/site.routes";
 import { STUDIO_ROUTES } from "@/shared/constants/routes/studio.routes";
 import { isReleaseRouteAvailable } from "@/shared/lib/releaseFeatures";
 import { AREA_IDS } from "@/shared/navigation/appAreas.constants";
@@ -156,6 +165,12 @@ export function AppAccountMenu({
                 },
               ]
             : []),
+          {
+            label: t("about"),
+            icon: Info,
+            isDisabled: isPending,
+            onClick: () => navigate(SITE_ROUTES.about),
+          },
           {
             label: t("signOut"),
             icon: LogOut,

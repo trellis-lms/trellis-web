@@ -34,19 +34,115 @@
   },
   "about": {
     "meta": {
-      "title": "About me"
+      "title": "About",
+      "description": "What Trellis is, how its content is made and where its data comes from."
     },
-    "role": "Maker of Trellis",
     "seeProduct": "Visit the Trellis home page",
     "letter": {
-      "why": "I make Trellis so that learning a language can start from the video you already want to watch.",
       "how": "You listen sentence by sentence, write down what you hear, then save new words with the sentence they came from. Anything you get wrong stays in Mistakes until you get it right.",
       "teachers": "Teachers use the same tools to write exams, give their classes work and see which students need help.",
       "now": "Trellis is still being built, a little more every day. Each new feature starts from one question: does this help someone learn one more sentence?"
     },
-    "shot": {
-      "alt": "The student home page in Trellis, showing the work to do this week",
-      "caption": "The student home page in Trellis, with sample data."
+    "product": {
+      "title": "What is Trellis?",
+      "body": "One teacher teaching their own learners. Free for schools."
+    },
+    "content": {
+      "title": "How is the content made?",
+      "body": "Videos play in YouTube's player and belong to their owners. Captions, translations and word meanings may be produced by AI and may contain mistakes."
+    },
+    "contact": {
+      "sendEmail": "Send email",
+      "contactPage": "Contact page"
+    },
+    "sources": {
+      "title": "Where does the data come from?",
+      "wiktionary": "Word explanations are based on <wiktionary>Wiktionary</wiktionary>, under the <license>CC BY-SA 4.0</license> licence."
+    },
+    "hero": {
+      "title": "Every video is a lesson.",
+      "subtitle": "Trellis helps learners study a language through video, and helps teachers set work and follow their class.",
+      "chips": {
+        "word": "Tap a word for its meaning",
+        "mistakes": "Mistakes",
+        "class": "Follow the whole class"
+      }
+    },
+    "mission": "I make Trellis so that learning a language starts from <b>the video you already want to watch</b>, and every sentence you hear becomes <b>something to practise</b>.",
+    "steps": {
+      "watch": {
+        "title": "Watch",
+        "body": "Pick a video you like"
+      },
+      "listen": {
+        "title": "Listen and write",
+        "body": "One sentence at a time"
+      },
+      "save": {
+        "title": "Save words",
+        "body": "With the sentence and pronunciation"
+      },
+      "review": {
+        "title": "Review",
+        "body": "Mistakes until you get them right"
+      }
+    },
+    "learners": {
+      "badge": "Learners",
+      "title": "Learn from the videos you want to watch",
+      "body": "No textbook needed. Paste a video link; Trellis takes its captions and turns each sentence into listening practice.",
+      "points": {
+        "tap": "Tap a word in the captions to see its meaning and pronunciation.",
+        "dictation": "Listen to each sentence, write it down, and see right away what you missed.",
+        "mistakes": "Wrong answers stay in Mistakes until you get them right."
+      }
+    },
+    "teachers": {
+      "badge": "Teachers",
+      "title": "Teach your own learners",
+      "body": "Teachers use the same tools to write exams, set work and follow their class, with no separate system.",
+      "points": {
+        "create": "Build exams from videos and existing lessons.",
+        "assign": "Give work to a class with a due date.",
+        "follow": "See which learners need help."
+      }
+    },
+    "letterTitle": "A note from the maker",
+    "faq": {
+      "badge": "Questions",
+      "title": "Frequently asked questions",
+      "subtitle": "What to know before you start.",
+      "languages": {
+        "title": "Which languages does Trellis support?",
+        "body": "The interface is in Vietnamese, English and Chinese. You can learn from videos in many other languages, as long as they have captions."
+      }
+    },
+    "contactCta": {
+      "title": "Questions or ideas?",
+      "body": "Found a mistake or want Trellis to do something more? Write to me."
+    },
+    "mock": {
+      "caption": "Chaque vidéo est une",
+      "word": "leçon",
+      "ipa": "/lə.sɔ̃/",
+      "meaning": "lesson; a class",
+      "listen": "Sentence 3",
+      "typed": "Chaque vidéo est une",
+      "wrong": "maison",
+      "right": "leçon",
+      "score": "8/10",
+      "classTitle": "Evening French class",
+      "done": "Handed in",
+      "needsHelp": "Needs help",
+      "learners": "Learners",
+      "mistakesTitle": "Mistakes",
+      "mistakeA": "J'attends depuis une heure.",
+      "mistakeB": "Elle n'aime pas le café.",
+      "again": "Try again",
+      "assignTitle": "Listening: a short interview",
+      "due": "Due Friday",
+      "assigned": "For the whole class",
+      "assign": "Set work"
     }
   }
 }

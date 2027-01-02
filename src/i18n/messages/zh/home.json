@@ -12,7 +12,7 @@
     "label": "主导航",
     "openMenu": "打开菜单",
     "home": "首页",
-    "aboutMe": "关于我"
+    "aboutMe": "关于"
   },
   "hero": {
     "badge": "Trellis",
@@ -144,7 +144,7 @@
       "myClasses": "我的班级",
       "studio": "工作台",
       "questionBank": "题库",
-      "aboutMe": "关于我",
+      "aboutMe": "关于",
       "notifications": "通知",
       "signIn": "登录"
     },

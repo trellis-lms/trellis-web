@@ -12,7 +12,7 @@
     "label": "Main",
     "openMenu": "Open menu",
     "home": "Home",
-    "aboutMe": "About me"
+    "aboutMe": "About"
   },
   "hero": {
     "badge": "Trellis",
@@ -144,7 +144,7 @@
       "myClasses": "My classes",
       "studio": "Studio",
       "questionBank": "Question bank",
-      "aboutMe": "About me",
+      "aboutMe": "About",
       "notifications": "Notifications",
       "signIn": "Sign in"
     },
