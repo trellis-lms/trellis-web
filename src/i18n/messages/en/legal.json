@@ -1,208 +1,206 @@
 {
-  "versionDate": "Version of {date}",
-  "eyebrow": "Legal",
-  "toc": "Contents",
-  "contactTitle": "Questions about your data?",
+  "versionDate": "Effective {date}",
+  "onThisPage": "On this page",
   "placeholder": {
     "operator": "[Operator name not configured]",
     "contact": "[Contact email not configured]"
   },
   "privacy": {
-    "title": "Privacy policy",
-    "description": "What Trellis LMS keeps about you, who can see it, and how to get a copy or delete it.",
-    "intro": "This page says what Trellis LMS knows about you, what it is used for and who can see it.",
+    "title": "Privacy Policy",
+    "description": "This policy describes the personal data Trellis LMS collects, why it is used, who can access it and your rights over it.",
+    "intro": "This Privacy Policy applies to the Trellis LMS site. It sets out what information we collect about you, the purposes for which we use it and who is permitted to see it.",
     "sections": {
       "who": {
-        "title": "Who runs this site",
+        "title": "Operator",
         "blocks": {
-          "p1": "{operator} runs this Trellis LMS site. You can write to <mail>{contact}</mail>."
+          "p1": "This Trellis LMS site is operated by {operator}. Please send any request concerning personal data to <mail>{contact}</mail>."
         }
       },
       "collect": {
-        "title": "What we keep and why",
+        "title": "Data we collect and why",
         "blocks": {
           "list1": {
-            "i1": "Your name, email and account status: so you can sign in and appear in class lists and results.",
-            "i2": "Your password is kept only in a one-way scrambled form (a hash), never as you typed it. If you sign in with Google, we receive your account number, name and email from Google.",
-            "i3": "Each sign-in: the time, your IP address (your network address) and your browser type, to protect the account.",
-            "i4": "Your study: review cards and reviews, notes, your video list, practice answers, study streak, mistake notebook, question sets you make, lesson progress and live game points.",
-            "i5": "Classes and exams: classes, posts, questions, exams, your answers, scores and teacher comments.",
-            "i6": "During an exam: your IP address, browser, a code that recognises the device and how often you leave the exam page, to keep exams fair.",
-            "i7": "If you take an exam from a link without an account: the name and email you type.",
-            "i8": "Pictures you upload for questions or answers.",
-            "i9": "Feedback you send from inside the app: its type, your text, the address of the page you sent it from (left out where the address is private) and the language in use; administrators can read it.",
-            "i10": "Notices inside the app, and a record of important actions on the system (who did what, and when)."
+            "i1": "Account information (name, email address, account status): used to authenticate you and to show you in class rosters and results.",
+            "i2": "Passwords: stored only as a one-way hash, never in plain text. If you sign in with Google, we receive your Google account identifier, name and email address from Google.",
+            "i3": "Sign-in records: the time, IP address and browser type of each sign-in, to protect your account.",
+            "i4": "Learning data: review cards and review history, notes, your video list, practice answers, study streaks, mistake log, self-made question sets, lesson progress and live game scores.",
+            "i5": "Class and exam data: classes, posts, questions, exams, your answers, and teachers' scores and feedback.",
+            "i6": "Exam session data: IP address, browser, a device identifier and the number of times you leave the exam page, to keep exams fair.",
+            "i7": "People who take an exam through a link without an account: the name and email address they enter.",
+            "i8": "Images you upload for questions or answers.",
+            "i9": "Feedback sent from within the app: its type, content, the address of the page it was sent from (omitted where that address must stay private) and the language in use. Administrators can read this feedback.",
+            "i10": "In-app notifications, and a record of significant actions taken on the system (who, what and when)."
           },
-          "p1": "The server and the company hosting the site also write technical logs, with IP addresses and the addresses of pages opened (including words typed in a search box when they are part of the address)."
+          "p1": "In addition, the server and the site's hosting providers keep technical logs, including IP addresses and the addresses of pages visited (including search terms where they form part of the address)."
         }
       },
       "teachers": {
-        "title": "What a teacher can see",
+        "title": "What teachers can see",
         "blocks": {
-          "p1": "A teacher of your class or exam sees:",
+          "p1": "Teachers of the classes or exams you take part in can see:",
           "list1": {
-            "i1": "Your name and email.",
-            "i2": "Exams: your answers, score, comments, time of the work, device, browser, network address, how often you left the page, and whether one device was used by several people.",
-            "i3": "Assigned video lessons: for each sentence, whether you watched it, how many times you practised saying it, how you rated yourself, your dictation tries and best score.",
-            "i4": "Your points in live games."
+            "i1": "Your name and email address.",
+            "i2": "For exams: your answers, scores, feedback, time taken, device, browser, IP address, the number of times you left the page, and whether one device was used by more than one person.",
+            "i3": "For assigned video lessons: for each line, whether you watched it, how many times you practised speaking it, how you rated yourself, how many dictation attempts you made and your best score.",
+            "i4": "Your scores in live games."
           },
-          "p2": "A teacher cannot see how you rated any single review card. About review cards, a teacher sees only totals for the whole class, and only when there are at least 3 students. Your notes, mistake notebook, video list and self-study question sets are not shown to teachers either."
+          "p2": "Teachers cannot see how you rated individual review cards. For review cards, teachers see only class-wide totals, and only where a class has at least 3 students. Your notes, mistake log, video list and self-study question sets are not shown to teachers."
         }
       },
       "others": {
-        "title": "What other people can see",
+        "title": "What others can see",
         "blocks": {
           "list1": {
-            "i1": "People in the same live game see your name and points.",
-            "i2": "If you add a public YouTube video, it may appear in the list of public videos for other users, with the number of students and without your name.",
-            "i3": "Administrators see accounts, sign-in history and the activity record. Whoever manages the server can access the database."
+            "i1": "Players in the same live game see your name and score.",
+            "i2": "If you add a public YouTube video, it may appear in the public video library for other users, with its number of learners but without your name.",
+            "i3": "Administrators can see accounts, sign-in history and activity records. Server administrators have access to the database."
           }
         }
       },
       "voice": {
-        "title": "Microphone and sound",
+        "title": "Microphone and audio",
         "blocks": {
-          "p1": "When you record yourself to practise speaking, the recording stays on your device, in the open tab. It is not sent to our server. It is deleted when you finish rating it or leave the video, and is kept for 30 minutes at most.",
-          "p2": "In listening mode you share the tab's sound so it can be turned into text. This happens on your device; the sound is not sent anywhere. The text is kept in your browser and deleted when you sign out."
+          "p1": "Recordings made while you practise speaking are kept only on your device, in the open browser tab, and are never sent to the server. A recording is deleted once you finish rating it or leave the video, and is kept for no more than 30 minutes.",
+          "p2": "In listening mode, you share a browser tab's audio so it can be transcribed. Transcription runs on your device and the audio is not sent anywhere. The resulting text is stored in your browser and deleted when you sign out."
         }
       },
       "recipients": {
-        "title": "Outside services that receive data",
+        "title": "Third parties that receive data",
         "blocks": {
           "list1": {
-            "i1": "Cloudflare, which runs the website: every visit, including your IP address.",
-            "i2": "The providers that host our server, database, pictures and backups.",
-            "i3": "The email service: your address, name, verification link or password reset code.",
-            "i4": "Google, if you sign in with Google: Google learns that you sign in to this site.",
-            "i5": "YouTube (video player and small preview pictures): your IP address and browser, straight from your browser.",
-            "i6": "Hugging Face and jsDelivr, when you use listening mode: your device downloads the speech model from them, so they see your IP address.",
-            "i7": "The translator and voices built into your browser: some browsers send the text you study to the company that makes the browser.",
-            "i8": "Supadata and Apify, to fetch subtitles or check a video: only the YouTube video's code.",
-            "i9": "If machine translation is turned on: the video's subtitles are sent to Google (Gemini), Anthropic or OpenAI."
+            "i1": "Cloudflare (the infrastructure that serves the site): every visit, including IP addresses.",
+            "i2": "Hosting providers: the server, database, images and backups.",
+            "i3": "The email delivery service: email address, name, and verification links or password reset codes.",
+            "i4": "Google, if you sign in with Google: Google learns that you signed in to this site.",
+            "i5": "YouTube (the video player and thumbnails): your IP address and browser, sent directly from your browser.",
+            "i6": "Hugging Face and jsDelivr, when you use listening mode: your device downloads the speech recognition model from them, so they see your IP address.",
+            "i7": "Built-in browser translation and read-aloud features: some browsers send the text being studied to the browser vendor.",
+            "i8": "Supadata and Apify, when fetching subtitles or checking a video: only the YouTube video identifier.",
+            "i9": "Where machine translation is enabled: video subtitles are sent to Google (Gemini), Anthropic or OpenAI."
           },
-          "p1": "These companies may process data in other countries. Translated subtitles are saved and may be reused for others watching the same video. Words you save (with the sentence they came from) are processed by programs we run ourselves."
+          "p1": "These parties may process data in other countries. Subtitle translations are stored and may be reused for others watching the same video. Words you save (with the sentence containing them) are processed by software we run ourselves."
         }
       },
       "cookies": {
-        "title": "Cookies and data kept in your browser",
+        "title": "Cookies and browser storage",
         "blocks": {
-          "p1": "A cookie is a small piece of data a website asks your browser to keep. Our own cookies are all there to make the site work:",
+          "p1": "Cookies are small data files a website stores in your browser. All of our own cookies are needed for the site to work:",
           "list1": {
-            "i1": "A sign-in cookie, encrypted, for up to 30 days.",
-            "i2": "A cookie with a random number that recognises this browser. It may be set on your first visit, and is used to tie a timed exam to one browser. Up to 400 days.",
-            "i3": "A cookie for someone taking an exam from a link without an account, for up to 400 days.",
-            "i4": "A cookie that remembers your language, and short-lived ones for a few minutes while you sign in with Google."
+            "i1": "An encrypted sign-in cookie, lasting up to 30 days.",
+            "i2": "A cookie holding a random number that identifies this browser, which may be set on your first visit; it ties a timed exam to one browser and lasts up to 400 days.",
+            "i3": "A cookie for people who take an exam through a link without an account, lasting up to 400 days.",
+            "i4": "A cookie that remembers your language, and a temporary cookie lasting a few minutes while you sign in with Google."
           },
-          "p2": "YouTube is the exception: when you play a video, YouTube's player stores YouTube's own cookies in your browser, even though we use its lower-tracking player address (youtube-nocookie). We do not control those cookies.",
-          "p3": "We use no advertising cookies and no visitor statistics service.",
-          "p4": "Your browser also keeps: that you are signed in, appearance and settings, work not yet sent, and video study data (removed when you sign out). If you take an exam from a link without an account, your name and email stay in that browser until you clear the site's data. On a shared computer, clear it when you finish."
+          "p2": "The exception is YouTube: when you play a video, YouTube's player stores YouTube's own cookies in your browser, even though we use its reduced-tracking address (youtube-nocookie). We do not control those cookies.",
+          "p3": "We do not use advertising cookies or visitor analytics services.",
+          "p4": "Your browser also stores your sign-in state, appearance and preferences, answers not yet submitted, and video study data (deleted when you sign out). If you take an exam through a link without an account, your name and email address remain in that browser until you clear the site's data. On a shared computer, please clear it when you have finished."
         }
       },
       "retention": {
-        "title": "How long we keep it",
+        "title": "Retention",
         "blocks": {
           "list1": {
-            "i1": "A sign-in session ends after 30 days at most.",
-            "i2": "IP address and browser on exam papers are erased 12 months after the exam closes.",
-            "i3": "The name and email of a link guest are erased after 12 months; a guest who never started is deleted after 1 day.",
-            "i4": "Pictures no longer used are deleted after about 1 day."
+            "i1": "Sign-in sessions expire after at most 30 days.",
+            "i2": "IP addresses and browser details attached to exams are deleted 12 months after the exam closes.",
+            "i3": "Names and email addresses of people taking exams through a link are deleted after 12 months; those who never started are deleted after 1 day.",
+            "i4": "Images no longer in use are deleted after about 1 day."
           },
-          "p1": "Today there is no end date for: accounts, sign-in history, exams and scores, study data, classes and exams you make, notices, feedback you sent and the activity record. They are kept until deleted on request (see below).",
-          "p2": "Database backups are encrypted; daily copies are kept for 7 days and weekly copies for 4 weeks. A deleted picture stays in the backup for 30 more days."
+          "p1": "The following currently have no deletion period: accounts, sign-in history, exams and scores, learning data, classes and exams, notifications, submitted feedback and activity records. They are kept until deleted on request (see the section below).",
+          "p2": "Database backups are encrypted; daily backups are kept for 7 days and weekly backups for 4 weeks. Deleted images remain in backups for a further 30 days."
         }
       },
       "rights": {
-        "title": "Getting a copy or deleting your account",
+        "title": "Requesting a copy or deletion of your data",
         "blocks": {
-          "p1": "There is no button for this yet. Write to <mail>{contact}</mail>. We send a code to the account's email and ask you to send it back, to make sure it is you. We do not ask for identity documents. A guest without an account should write from the email typed for the exam.",
-          "p2": "We try to confirm within 3 days and finish within 30 days.",
-          "p3": "When an account is deleted, your name, email, sign-in links, self-study data and the feedback you sent are removed. Answers you typed and a teacher's comments about you are erased too. Scores and multiple-choice answers are kept without your name. Teaching material (classes, exams, lessons) and security records (which hold only an account number) are kept. Text written by others may still mention you. Backups hold old data until they expire."
+          "p1": "There is not yet a self-service option for this. Please send your request to <mail>{contact}</mail>. To verify your identity, we will send a code to the account's email address and ask you to send it back. We do not ask for identity documents. If you took an exam without an account, please write from the email address you entered.",
+          "p2": "We aim to confirm requests within 3 days and complete them within 30 days.",
+          "p3": "When an account is deleted, its name, email address, sign-in links and self-study data are deleted, including any feedback you sent. Free-text answers and teachers' feedback about you are also deleted. Scores and multiple-choice answers are kept without your name. Teaching content (classes, exams, lessons) and security records (containing only an account number) are kept. Text written by others may still mention your name. Backups retain older data until they expire."
         }
       },
       "children": {
         "title": "Children and schools",
         "blocks": {
-          "p1": "This is a learning tool, so some users may be children. If you are not yet an adult, ask a parent, guardian or teacher before you make an account or take an exam here. A parent or school with a question about a student's data can write to <mail>{contact}</mail>."
+          "p1": "As this is a learning tool, some users may be children. If you are under the age of majority, please ask a parent, guardian or teacher before creating an account or taking an exam here. Parents or schools with questions about a student's data may contact <mail>{contact}</mail>."
         }
       },
       "changes": {
-        "title": "When this page changes",
+        "title": "Changes to this policy",
         "blocks": {
-          "p1": "If the text changes, we update this page and put the new version date at the top. See also the <terms>Terms of use</terms>."
+          "p1": "If this policy changes, we will update this page and show the date of the new version at the top. See also the <terms>Terms of Use</terms>."
         }
       }
     }
   },
   "terms": {
-    "title": "Terms of use",
-    "description": "What you agree to when you use Trellis LMS.",
-    "intro": "These are the rules for using Trellis LMS. Making an account or taking an exam here means you agree to them.",
+    "title": "Terms of Use",
+    "description": "The terms that apply when you use Trellis LMS.",
+    "intro": "These Terms of Use govern your use of Trellis LMS. By creating an account or taking an exam on this site, you agree to be bound by them.",
     "sections": {
       "who": {
-        "title": "Who runs it",
+        "title": "Operator",
         "blocks": {
-          "p1": "{operator} runs this site. Contact: <mail>{contact}</mail>."
+          "p1": "This site is operated by {operator}. Contact: <mail>{contact}</mail>."
         }
       },
       "free": {
-        "title": "Free to use",
+        "title": "Fees",
         "blocks": {
-          "p1": "You do not pay to use Trellis LMS."
+          "p1": "Trellis LMS is provided free of charge."
         }
       },
       "account": {
         "title": "Accounts",
         "blocks": {
           "list1": {
-            "i1": "Use your own name and email.",
-            "i2": "Keep your password secret. Do not let others use your account.",
-            "i3": "An account works in one place at a time: signing in somewhere new signs the old one out."
+            "i1": "You must use your own name and email address.",
+            "i2": "You are responsible for keeping your password confidential and must not let anyone else use your account.",
+            "i3": "An account can be signed in at only one place at a time: signing in somewhere new ends the earlier session."
           }
         }
       },
       "allowed": {
-        "title": "What is allowed",
+        "title": "Permitted and prohibited use",
         "blocks": {
-          "p1": "You may use the site to learn and to teach. You may not:",
+          "p1": "You may use the site for learning and teaching. You must not:",
           "list1": {
-            "i1": "Get into accounts, classes, exams or data you are not allowed to.",
-            "i2": "Damage or overload the site, or look for weak points to abuse.",
-            "i3": "Post unlawful, insulting or harassing content, or other people's private information.",
-            "i4": "Post things you have no right to use, or use the site to send advertising."
+            "i1": "Access accounts, classes, exams or data you are not authorised to access.",
+            "i2": "Damage or overload the system, or probe it for vulnerabilities to exploit.",
+            "i3": "Post unlawful, abusive or harassing content, or other people's private information.",
+            "i4": "Post material you do not have the right to use, or use the site to send advertising."
           }
         }
       },
       "content": {
         "title": "Your content",
         "blocks": {
-          "p1": "What you write and upload stays yours. You let us store it, back it up and show it to you and the people you share it with (such as students in your class), so the site can work.",
-          "p2": "If you are a teacher, you are responsible for what you assign and for how you use information about your students.",
-          "p3": "Videos are played from YouTube and belong to the people who posted them; YouTube's rules also apply when you watch."
+          "p1": "You retain ownership of what you write and upload. You permit us to store, back up and display it to you and to the people you share it with (for example, students in a class), so that the site can operate.",
+          "p2": "Teachers are responsible for the content they assign and for how they use students' information.",
+          "p3": "Videos are played from YouTube and belong to those who published them; YouTube's terms also apply when you watch them."
         }
       },
       "exams": {
-        "title": "Exams and cheating",
+        "title": "Exams and academic integrity",
         "blocks": {
-          "p1": "Do your own work and follow the teacher's rules. During an exam the system records the device, browser, network address and how often you leave the page, and the teacher can see this. These records do not by themselves show that someone cheated; the teacher looks and decides."
+          "p1": "You must complete your own work and follow the rules set by your teacher. During an exam the system records your device, browser, IP address and the number of times you leave the page, and teachers can see these records. These records alone do not establish that anyone cheated; the teacher reviews them and decides."
         }
       },
       "availability": {
-        "title": "No promise that it is always available",
+        "title": "Service availability",
         "blocks": {
-          "p1": "The site is offered as it is. It may have errors, pause, change or stop, and data may be lost. Keep your own copy of anything important.",
-          "p2": "Subtitles, translations, readings and speech-to-text made by machines can be wrong."
+          "p1": "The site is provided as is. It may contain errors, be suspended, change or be discontinued, and data may be lost. You should keep your own copies of anything important.",
+          "p2": "Machine-generated subtitles, translations, transcriptions and speech-to-text may be inaccurate."
         }
       },
       "closing": {
-        "title": "Closing accounts",
+        "title": "Closing an account",
         "blocks": {
-          "p1": "You can ask for your account to be deleted at any time, as described in the <privacy>Privacy policy</privacy>. We may suspend an account that breaks these rules or puts others at risk."
+          "p1": "You may request deletion of your account at any time, as described in the <privacy>Privacy Policy</privacy>. We may suspend accounts that breach these terms or put others at risk."
         }
       },
       "changes": {
         "title": "Changes and contact",
         "blocks": {
-          "p1": "If these terms change, we update this page and the version date. Send questions to <mail>{contact}</mail>."
+          "p1": "If these terms change, we will update this page and show the date of the new version. Please send any questions to <mail>{contact}</mail>."
         }
       }
     }
