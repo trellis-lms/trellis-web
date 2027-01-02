@@ -235,7 +235,6 @@
     "backToPlaying": "回到当前句"
   },
   "popover": {
-    "noDictionary": "暂无词典。请写下你自己的释义，与单词一起保存。",
     "ownMeaning": "你的释义",
     "ownMeaningPlaceholder": "这里是什么意思？",
     "save": "保存单词",
@@ -243,7 +242,26 @@
     "note": "在此记笔记",
     "replay": "重播本句",
     "unsave": "取消保存",
-    "saveFailed": "无法保存这个词，请重试。"
+    "saveFailed": "无法保存这个词，请重试。",
+    "listen": "听发音",
+    "meaningLoading": "正在查询释义",
+    "meaningUnavailable": "这里暂时无法自动查词。请自己写下释义再保存。",
+    "meaningFailed": "暂时查不到释义。请重试，或自己写下释义。",
+    "retry": "重试",
+    "wordClass": {
+      "NOUN": "名词",
+      "VERB": "动词",
+      "ADJ": "形容词",
+      "ADV": "副词",
+      "PRONOUN": "代词",
+      "PREPOSITION": "介词",
+      "CONJUNCTION": "连词",
+      "PARTICLE": "助词",
+      "INTERJECTION": "叹词",
+      "DETERMINER": "限定词",
+      "NUMERAL": "数词",
+      "OTHER": "其他"
+    }
   },
   "shadowing": {
     "stepsLabel": "跟读步骤",

@@ -12,6 +12,11 @@ const SPEECH_LANGUAGES: Readonly<Record<string, string>> = {
   vi: "vi-VN",
   zh: "zh-CN",
   "zh-TW": "zh-TW",
+  fr: "fr-FR",
+  de: "de-DE",
+  pt: "pt-PT",
+  it: "it-IT",
+  ru: "ru-RU",
   ja: "ja-JP",
   ko: "ko-KR",
 };
@@ -21,15 +26,39 @@ export function isSpeechSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 }
 
+// Chinese voices differ by what they speak, not just by region: a Hong Kong one speaks Cantonese.
+const CHINESE_REGIONS: Readonly<Record<string, RegExp>> = {
+  "zh-CN": /^(zh|zh-(cn|sg|hans)(-.*)?)$/i,
+  "zh-TW": /^zh-(tw|hant)(-(?!hk).*)?$/i,
+};
+
+const speechTag = (language: string) => SPEECH_LANGUAGES[language] ?? language;
+
 function pickVoice(tag: string): SpeechSynthesisVoice | undefined {
-  const base = tag.split("-")[0] ?? tag;
-  const voices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.startsWith(base));
+  const base = tag.split("-")[0]?.toLowerCase() ?? tag;
+  // Android writes "en_US".
+  const tagOf = (voice: SpeechSynthesisVoice) => voice.lang.replace(/_/g, "-");
+  const voices = window.speechSynthesis.getVoices().filter((voice) => {
+    const lang = tagOf(voice);
+    return CHINESE_REGIONS[tag]?.test(lang) ?? lang.split("-")[0]?.toLowerCase() === base;
+  });
   // A voice stored on the device is ready at once; a network voice may stall before it starts.
   return (
-    voices.find((voice) => voice.lang === tag && voice.localService) ??
-    voices.find((v) => v.localService) ??
+    voices.find((voice) => tagOf(voice) === tag && voice.localService) ??
+    voices.find((voice) => voice.localService) ??
     voices[0]
   );
+}
+
+/** Whether this browser has a voice that speaks the language; voices can arrive after the page. */
+export function hasVoice(language: string): boolean {
+  return isSpeechSupported() && pickVoice(speechTag(language)) !== undefined;
+}
+
+export function subscribeToVoices(onChange: () => void): () => void {
+  if (!isSpeechSupported()) return () => undefined;
+  window.speechSynthesis.addEventListener("voiceschanged", onChange);
+  return () => window.speechSynthesis.removeEventListener("voiceschanged", onChange);
 }
 
 /**
@@ -38,7 +67,7 @@ function pickVoice(tag: string): SpeechSynthesisVoice | undefined {
  */
 export function speak(text: string, language: string, { plays = 1, rate = 1 } = {}): boolean {
   if (!isSpeechSupported() || !text.trim()) return false;
-  const tag = SPEECH_LANGUAGES[language] ?? language;
+  const tag = speechTag(language);
   const voice = pickVoice(tag);
   // Safari can drop an utterance queued straight after cancel(), so cancel only what is still playing.
   if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();

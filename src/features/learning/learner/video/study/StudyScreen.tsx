@@ -32,6 +32,7 @@ import {
   isSpokenIn,
 } from "@/entities/learning/videoStudy/videoStudy.selectors";
 import { trackLanguageTag } from "@/entities/learning/videoStudy/videoStudy.mapping";
+import { lookupWord } from "@/entities/learning/videoStudy/videoStudy.words";
 import type {
   CaptionTrack,
   TranscriptSegment,
@@ -59,7 +60,7 @@ import { ReloadTranscriptButton } from "../components/ReloadTranscriptButton";
 import { SessionSummary } from "../components/SessionSummary";
 import { StudyControlBar, type AbLoop } from "../components/StudyControlBar";
 import { TranscriptPanel, type SelectedWord } from "../components/TranscriptPanel";
-import { WordPopoverContent } from "../components/WordPopoverContent";
+import { WordSkeleton } from "../components/WordSkeleton";
 import { useForgetCaptionRequest } from "../hooks/useCaptionRequest";
 import { useCaptionSize } from "../hooks/useCaptionSize";
 import { useCaptionTracks } from "../hooks/useCaptionTracks";
@@ -111,6 +112,12 @@ const WordsPanel = dynamic(() => import("../components/WordsPanel").then((mod) =
   ssr: false,
 });
 
+// Fetched at the first pressed word.
+const WordPopoverContent = dynamic(
+  () => import("../components/WordPopoverContent").then((mod) => mod.WordPopoverContent),
+  { ssr: false, loading: () => <WordSkeleton /> },
+);
+
 // Only phones have it, so it stays out of every computer's first load. The box keeps its line.
 const PlayerTransport = dynamic(
   () => import("../components/PlayerTransport").then((mod) => mod.PlayerTransport),
@@ -135,6 +142,9 @@ type StudyScreenProps = VideoStudyPageProps & {
   captionWait: { isPending: boolean; failure: FailureCode | undefined };
   onRetry: () => void;
 };
+
+/** The word whose popup is open, where it was pressed, and whether closing it plays on. */
+type OpenedWord = SelectedWord & { isCaption: boolean; resumes: boolean };
 
 /** One video under study: the player and its controls, and the panel of transcript, practice, notes and words. */
 export function StudyScreen({
@@ -312,7 +322,7 @@ export function StudyScreen({
     missingLanguage,
   });
   useForgetCaptionRequest(videoId, wasWaiting && !captionWait.isPending);
-  const [selectedWord, setSelectedWord] = useState<SelectedWord | undefined>(undefined);
+  const [selectedWord, setSelectedWord] = useState<OpenedWord | undefined>(undefined);
   const [noteSeed, setNoteSeed] = useState("");
 
   const activeIndex = findActiveSegmentIndex(segments, playback.positionMs);
@@ -325,6 +335,8 @@ export function StudyScreen({
   }
   const currentIndex = Math.min(selectedIndex, Math.max(segments.length - 1, 0));
   const currentSegment = segments[currentIndex];
+  // Between sentences, or before play, the caption shows the sentence under study.
+  const captionIndex = activeIndex >= 0 ? activeIndex : currentIndex;
 
   const playRange = useCallback((range: PlayerRange) => controls.playRange(range), [controls]);
 
@@ -377,10 +389,18 @@ export function StudyScreen({
     controls.clearRange();
   }
 
-  function openWord(segmentIndex: number, tokenIndex: number, word: string) {
+  function openWord(segmentIndex: number, tokenIndex: number, pressed: string, isCaption = false) {
+    const line = segments[segmentIndex]?.text ?? "";
+    const word = lookupWord(line, language, tokenIndex, pressed);
+    const resumes = selectedWord ? selectedWord.resumes : playback.isPlaying;
     controls.pause();
     setSelectedIndex(segmentIndex);
-    setSelectedWord({ segmentIndex, tokenIndex, word });
+    setSelectedWord({ segmentIndex, tokenIndex, word, isCaption, resumes });
+  }
+
+  function closeWord() {
+    if (selectedWord?.resumes) controls.play();
+    setSelectedWord(undefined);
   }
 
   const router = useRouter();
@@ -441,12 +461,18 @@ export function StudyScreen({
         key={`${selectedWord.segmentIndex}:${selectedWord.tokenIndex}`}
         word={selectedWord.word}
         sentence={popoverSegment.text}
+        transcriptId={transcriptId}
+        language={language}
+        targetLanguage={locale}
         glossaryMeaning={glossaryMeaning}
         isSaved={savedWords.isSaved(selectedWord.word, popoverSegment)}
         isBusy={savedWords.isSaving}
         onSave={
-          canKeep ? (meaning) => savedWords.save(selectedWord.word, meaning, popoverSegment) : undefined
+          canKeep
+            ? (meaning, found) => savedWords.save(selectedWord.word, meaning, popoverSegment, found)
+            : undefined
         }
+        onPronounced={(said) => savedWords.fillPronunciation(selectedWord.word, popoverSegment, said)}
         onRemove={
           savedWords.remove ? () => savedWords.remove?.(selectedWord.word, popoverSegment) : undefined
         }
@@ -779,10 +805,19 @@ export function StudyScreen({
               />
               {isWatchOnly ? null : (
                 <CurrentCaption
+                  words={{
+                    selectedToken:
+                      selectedWord?.isCaption && selectedWord.segmentIndex === captionIndex
+                        ? selectedWord.tokenIndex
+                        : undefined,
+                    popoverContent,
+                    onWord: (tokenIndex, word) => openWord(captionIndex, tokenIndex, word, true),
+                    onPopoverClose: closeWord,
+                  }}
                   // Between sentences (or before play) the sentence under study shows, muted, so the
                   // stage never sits empty.
-                  segment={activeIndex >= 0 ? segments[activeIndex] : currentSegment}
-                  translation={translations?.[activeIndex >= 0 ? activeIndex : currentIndex]}
+                  segment={segments[captionIndex]}
+                  translation={translations?.[captionIndex]}
                   isUpcoming={activeIndex < 0}
                   visibility={visibility}
                   isBilingual={isBilingual}
@@ -932,11 +967,11 @@ export function StudyScreen({
                       visibility={visibility}
                       isBilingual={isBilingual}
                       autoScroll={autoScroll}
-                      selectedWord={selectedWord}
+                      selectedWord={selectedWord?.isCaption ? undefined : selectedWord}
                       popoverContent={popoverContent}
                       onSeek={(index) => goTo(index, { keepLoop: false })}
                       onWord={openWord}
-                      onPopoverClose={() => setSelectedWord(undefined)}
+                      onPopoverClose={closeWord}
                       savedStartMs={savedStartMs}
                       onToggleSave={canKeep ? toggleSavedSentence : undefined}
                       mastery={practice.mastery}
@@ -994,6 +1029,7 @@ export function StudyScreen({
                   {panel === STUDY_PANELS.WORDS ? (
                     <WordsPanel
                       words={savedWords.words}
+                      language={language}
                       isKept={savedWords.isKept}
                       onRemove={savedWords.removeById}
                       onSeek={(startMs) => {
